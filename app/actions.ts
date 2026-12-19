@@ -1,9 +1,26 @@
 'use server';
-import {endSession,errorCode,otpRequest,otpVerify,review} from '../lib/session';
+import {
+ endSession,
+ errorCode,
+ guestUpgradeOtpRequest,
+ guestUpgradeOtpVerify,
+ guestUpgradeResolveConflict,
+ otpRequest,
+ otpVerify,
+ review,
+} from '../lib/session';
 import {redirect} from 'next/navigation';
 import {revalidatePath} from 'next/cache';
 
 type SignInState={step:'email'|'code';email?:string;message?:string};
+export type GuestUpgradeState={
+ step:'email'|'code'|'conflict'|'done';
+ email?:string;
+ conflictToken?:string;
+ canMerge?:boolean;
+ message?:string;
+ tone?:'ok'|'error';
+};
 const emailValid=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export async function signIn(state:SignInState,form:FormData):Promise<SignInState>{
  const step=state.step==='code'?'code':'email';
@@ -21,6 +38,74 @@ export async function signIn(state:SignInState,form:FormData):Promise<SignInStat
  try{ok=await otpVerify(email,token);}catch{/* Show only the generic failure below. */}
  if(!ok)return {step,email,message:'That code is invalid or expired. Try again or request a new code.'};
  redirect('/');
+}
+export async function upgradeGuestEmail(state:GuestUpgradeState,form:FormData):Promise<GuestUpgradeState>{
+ if(form.get('different')==='1')return {step:'email'};
+ const redirectTo=form.get('redirectTo')==='/'?'/':null;
+ const step=state.step==='code'||state.step==='conflict'?state.step:'email';
+ const email=String(form.get('email')??state.email??'').trim().toLowerCase();
+ if(email.length>254||!emailValid.test(email)||email.endsWith('@guest.recall.invalid')){
+  return {step:'email',tone:'error',message:'Enter a valid email address.'};
+ }
+ if(step==='email'){
+  // Generic response avoids leaking whether an email is already registered or rate-limited.
+  try{await guestUpgradeOtpRequest(email);}catch{/* Do not expose mail or provider internals. */}
+  return {step:'code',email,message:'If this email can receive a code, a 6-digit code will arrive shortly.'};
+ }
+ if(step==='code'){
+  const token=String(form.get('token')??'').trim();
+  if(!/^\d{6}$/.test(token)){
+   return {step:'code',email,tone:'error',message:'Enter the 6-digit code from your email.'};
+  }
+  let result:Awaited<ReturnType<typeof guestUpgradeOtpVerify>>={status:'invalid'};
+  try{result=await guestUpgradeOtpVerify(email,token);}catch{/* Show only generic failure. */}
+  if(result.status==='invalid'){
+   return {step:'code',email,tone:'error',message:'That code is invalid or expired. Try again or request a new code.'};
+  }
+  if(result.status==='conflict'){
+   return {
+    step:'conflict',
+    email:result.email,
+    conflictToken:result.conflictToken,
+    canMerge:result.canMerge,
+    message:`An account already exists for ${result.email}.`,
+   };
+  }
+  revalidatePath('/settings');
+  revalidatePath('/');
+  if(redirectTo)redirect(redirectTo);
+  return {
+   step:'done',
+   email:result.email,
+   tone:'ok',
+   message:`Progress saved to ${result.email}. You can now sign in on any device.`,
+  };
+ }
+ const rawMode=form.get('mode');
+ const mode=rawMode==='merge'?'merge':rawMode==='switch'?'switch':null;
+ const conflictToken=String(form.get('conflictToken')??state.conflictToken??'');
+ if(!mode||!conflictToken){
+  return {step:'email',tone:'error',message:'Your verification expired. Request a new code and try again.'};
+ }
+ let resolved:Awaited<ReturnType<typeof guestUpgradeResolveConflict>>={
+  ok:false,
+  message:'Could not complete account switch. Try again.',
+ };
+ try{resolved=await guestUpgradeResolveConflict(conflictToken,email,mode);}catch{/* Generic fallback above. */}
+ if(!resolved.ok){
+  return {step:'email',tone:'error',message:resolved.message};
+ }
+ revalidatePath('/settings');
+ revalidatePath('/');
+ if(redirectTo)redirect(redirectTo);
+ return {
+  step:'done',
+  email,
+  tone:'ok',
+  message:mode==='merge'
+   ?`Guest progress merged into ${email}.`
+   :`Switched to ${email}.`,
+ };
 }
 export async function signOut(){
  await endSession();

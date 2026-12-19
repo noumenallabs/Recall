@@ -47,6 +47,8 @@ test('a visitor starts without an account, studies, and keeps progress across re
 
  // Same browser, fresh load: the progress is still there.
  await page.goto('/traps');
+ await expect(page.getByText('Guest GT 1')).toBeVisible();
+ await page.getByRole('link',{name:/Open/}).click();
  await expect(page.getByText('Wenckebach (Mobitz I)')).toBeVisible();
  await page.goto('/study');
  await expect(page.getByText('Fixture core idea.',{exact:false})).toBeVisible();
@@ -113,7 +115,8 @@ test('baseline check, then daily practice and progress; keys stay on the server'
    await page.getByRole('button',{name:'Report',exact:true}).click();
    await page.getByLabel('Issue category').selectOption('answer_key');
    await page.getByRole('button',{name:'Send report'}).click();
-   await expect(page.getByText('Report saved for this question version.')).toBeVisible();
+   await expect(page.getByRole('region',{name:'Report question issue'}).getByText('Report saved for this question version.')).toBeVisible();
+   await expect(page.getByRole('status')).toContainText('Report saved for this question version.');
    const exported=await page.request.get('/settings/export');
    expect(exported.ok()).toBe(true);
    const {questionIssues}=await exported.json();

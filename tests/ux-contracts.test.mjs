@@ -137,6 +137,55 @@ test('the recheck opens when the server says so, to the minute', () => {
   assert.match(src('app/(student)/recheck/page.tsx'), /It opens at \$\{formatOpensAt\(p\.recheckOpensAt\)\}/);
 });
 
+test('OptionButton destructures ringedWrong and styles sure-but-wrong options without leaking DOM props', () => {
+  const optionBtn = src('components/ui/OptionButton.tsx');
+  assert.match(optionBtn, /ringedWrong\s*=\s*false/);
+  assert.match(optionBtn, /data-ringed-wrong=\{ringedWrong && state === 'wrong' \? 'true' : undefined\}/);
+  const css = src('app/globals.css');
+  assert.match(css, /\.ui-option\[data-state="wrong"\]\[data-ringed-wrong="true"\]\s*\{[^}]*var\(--(?:pen|ring-pen-wide)\)/);
+});
+
+test('.mp-kbd--btn overrides surface background for legible Enter badge on primary buttons', () => {
+  const css = src('app/globals.css');
+  const match = css.match(/\.mp-kbd--btn\s*\{([^}]+)\}/);
+  assert.ok(match, '.mp-kbd--btn rule exists');
+  assert.match(match[1], /background\s*:\s*(?:transparent|color-mix\()/);
+  assert.doesNotMatch(match[1], /var\(--surface\)/);
+  assert.match(css, /@media\s*\(max-width:\s*959px\)\s*\{\s*\.mp-kbd\s*\{\s*display:\s*none;/);
+});
+
+test('focus-session screens with sticky bars reserve bottom clearance for MissPicker', () => {
+  const css = src('app/globals.css');
+  assert.match(css, /\.student-main:has\(\.focus-session\):has\(\.student-sticky\)\s*>\s*\.student-stack\s*\{[^}]*padding-bottom:/);
+  assert.match(css, /\.miss\s*\{[^}]*scroll-margin-bottom:/);
+  const q2Css = src('app/styles/redesign-question.css');
+  assert.match(q2Css, /\.q2-miss\s*\{[^}]*scroll-margin-bottom:/);
+});
+
+test('My tests defaults to a unified Tests hub with timed mocks and external GTs', () => {
+  const page = src('app/(student)/traps/page.tsx');
+  assert.match(page, /recentMocks\(/);
+  assert.match(page, /recentMocks=\{mocks \?\? \[\]\}/);
+  const view = src('components/student/TrapsView.tsx');
+  assert.match(view, /export function parseTab[\s\S]*?return 'gts';/);
+  assert.match(view, /href="\/mock"/);
+  assert.match(view, /Start timed mock/);
+  assert.match(view, /href=\{`\/mock\/review\/\$\{m\.sessionId\}`\}/);
+  assert.match(view, /href=\{`\/receipt\/\$\{g\.gtId\}`\}/);
+});
+
+test('mobile StudentAppBar persists Guide and Settings and Mark sheet keeps export in header', () => {
+  const appBar = src('components/ui/StudentAppBar.tsx');
+  assert.match(appBar, /if \(isFocusPath\(pathname\)\) return null;/);
+  assert.match(appBar, /href="\/guide"/);
+  assert.match(appBar, /href="\/settings"/);
+  assert.doesNotMatch(appBar, /pathname === '\/'/);
+  assert.doesNotMatch(appBar, /\/settings\/export/);
+  const progressView = src('components/student/ProgressView.tsx');
+  assert.match(progressView, /href="\/settings\/export"/);
+  assert.match(progressView, /Export my study history/);
+});
+
 test('study modes consolidate onto Question Bank and unified confident-miss queue', () => {
   // No student-facing links point to legacy /hunt or /blind routes.
   for (const f of [
@@ -201,7 +250,8 @@ test('SetBuilder clears stale counts and shows an inline Retry button on count f
 test('SettingsForm shows Saving…, rolls back all preference fields on failed save, and guards replayOnboardingAction', () => {
   const form = src('components/student/SettingsForm.tsx');
   assert.match(form, /\{saving \|\| status \?/);
-  assert.match(form, /role=\{!saving && status\?\.tone === 'error' \? 'alert' : 'status'\}/);
+  assert.match(form, /\{saving \? 'Saving…' : status\?\.text\}/);
+  assert.match(form, /announceAssertive/);
   assert.match(form, /function restorePrefs\(prev: PrefsSnapshot\)/);
   for (const field of ['exam', 'showMarks', 'reminder', 'reminderTz', 'reminderEnabled', 'reminderChannel']) {
     assert.match(form, new RegExp(`prev\\.${field}`), `restorePrefs must restore ${field}`);
