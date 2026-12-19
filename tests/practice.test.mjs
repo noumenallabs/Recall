@@ -531,4 +531,204 @@ test('daily practice, diagnostic, recheck and progress', async t => {
   assert.ok(after.items.some(i => reserved.has(i.itemId)));
  });
 
+ await t.test('progress single-pass CTE matches the original definition across zero, IST midnight, legacy, and retention cases', async () => {
+  const prevSql = await readFile('postgres/migrations/202612121700_recheck_clock.sql', 'utf8');
+  const refFn = prevSql.slice(prevSql.indexOf('create or replace function traps.progress()'), prevSql.lastIndexOf('commit;'));
+  await db.exec(refFn.replace('traps.progress()', 'traps.progress_reference()'));
+  await db.exec('revoke execute on function traps.progress_reference() from public; grant execute on function traps.progress_reference() to recall_web');
+
+  const compare = async studentId => {
+   const optimized = await call(studentId, 'traps.progress()');
+   const original = await call(studentId, 'traps.progress_reference()');
+   assert.deepEqual(optimized, original);
+   return optimized;
+  };
+
+  // 1. Zero attempts: streak is 0, counts are 0, subjects is [], retention is {answered: 0, correct: 0}.
+  const who = await newId('student');
+  let p = await compare(who);
+  assert.equal(p.streak, 0);
+  assert.equal(p.answered, 0);
+  assert.equal(p.answeredToday, 0);
+  assert.equal(p.dailyDoneToday, 0);
+  assert.deepEqual(p.subjects, []);
+  assert.deepEqual(p.retention, {answered: 0, correct: 0});
+
+  // 2. IST midnight boundary timestamps: dayStart - 1us (yesterday), dayStart (today),
+  //    dayEnd - 1us (today), and dayEnd (tomorrow).
+  const qs = (await db.query("select item_id, version_id, concept_id from traps.published where kind = 'question' order by item_id limit 4")).rows;
+  const insertAttempt = (item, opts) => db.query(`
+   insert into traps.attempts (student_id, concept_id, item_id, version_id, chosen, choice_indices, correct, confidence, mode, result_cleared, created_at)
+   values ($1, $2, $3, $4, $5, $6, $7, 'sure', $8, $9, (traps.today()::timestamp at time zone 'Asia/Kolkata') + $10::interval)
+  `, [
+   who,
+   item.concept_id,
+   item.item_id,
+   opts.legacy ? null : item.version_id,
+   opts.correct ? 2 : 0,
+   opts.legacy ? null : [opts.correct ? 2 : 0],
+   opts.correct,
+   opts.mode,
+   opts.legacy ? null : false,
+   opts.offset,
+  ]);
+
+  await insertAttempt(qs[0], {correct: true, mode: 'daily', offset: '-1 microsecond'});
+  await insertAttempt(qs[1], {correct: true, mode: 'daily', offset: '0 seconds'});
+  await insertAttempt(qs[2], {correct: false, mode: 'practice', offset: '1 day - 1 microsecond'});
+  await insertAttempt(qs[3], {correct: true, mode: 'daily', offset: '1 day'});
+  p = await compare(who);
+  assert.equal(p.streak, 2);
+  assert.equal(p.answered, 4);
+  assert.equal(p.answeredToday, 2);
+  assert.equal(p.dailyDoneToday, 1);
+  assert.deepEqual(p.retention, {answered: 0, correct: 0});
+
+  // 3. Legacy unversioned attempts (version_id is null) separated by > 7 days must not count for retention.
+  await insertAttempt(qs[0], {legacy: true, correct: true, mode: 'practice', offset: '-20 days'});
+  await insertAttempt(qs[0], {legacy: true, correct: true, mode: 'practice', offset: '-10 days'});
+  p = await compare(who);
+  assert.deepEqual(p.retention, {answered: 0, correct: 0});
+
+  // 4. Repeat versioned attempts separated by < 7 days vs >= 7 days (exact 7 days and > 7 days).
+  await insertAttempt(qs[1], {correct: false, mode: 'practice', offset: '-10 days'});
+  await insertAttempt(qs[1], {correct: true, mode: 'practice', offset: '-3 days - 1 minute'}); // 6d 23h 59m: excluded
+  await insertAttempt(qs[1], {correct: true, mode: 'practice', offset: '-3 days'}); // exact 7d: included (correct)
+  await insertAttempt(qs[1], {correct: false, mode: 'practice', offset: '-1 day'}); // 9d: included (incorrect)
+  // qs[1] also has an attempt at offset '0 seconds' (10d after -10d, correct): included (correct)
+  await insertAttempt(qs[2], {correct: true, mode: 'practice', offset: '-15 days'});
+  // qs[2] has an attempt at offset '1 day - 1 microsecond' (~16d after -15d, incorrect): included (incorrect)
+  p = await compare(who);
+  assert.deepEqual(p.retention, {answered: 4, correct: 2});
+ });
+
+ await t.test('progress single-pass CTE scans traps.attempts once and reduces latency on 5,000 seeded attempts', async () => {
+  const heavy = await newId('student');
+  const qs = (await db.query("select item_id, version_id, concept_id from traps.published where kind = 'question' order by item_id")).rows;
+  assert.ok(qs.length >= 20);
+  await db.query(`
+   with q as (
+    select item_id, version_id, concept_id, row_number() over (order by item_id) - 1 as idx
+    from traps.published where kind = 'question'
+   ),
+   q_count as (select count(*)::int as n from q)
+   insert into traps.attempts (student_id, concept_id, item_id, version_id, chosen, choice_indices, correct, confidence, mode, result_cleared, created_at)
+   select
+    $1,
+    q.concept_id,
+    q.item_id,
+    q.version_id,
+    case when g % 3 = 0 then 0 else 2 end,
+    array[case when g % 3 = 0 then 0 else 2 end],
+    (g % 3 <> 0),
+    'sure',
+    case when g % 2 = 0 then 'daily' else 'practice' end,
+    false,
+    (traps.today()::timestamp at time zone 'Asia/Kolkata') - ((5000 - g) * interval '15 minutes')
+   from generate_series(1, 5000) g
+   cross join q_count
+   join q on q.idx = (g % q_count.n)
+  `, [heavy]);
+  await db.exec('analyze traps.attempts');
+
+  const optimized = await call(heavy, 'traps.progress()');
+  const original = await call(heavy, 'traps.progress_reference()');
+  assert.deepEqual(optimized, original);
+  assert.equal(optimized.answered, 5000);
+  assert.ok(optimized.retention.answered > 4000);
+
+  const countNodes = (plan, pred) =>
+   (pred(plan) ? 1 : 0) + (plan.Plans ?? []).reduce((sum, child) => sum + countNodes(child, pred), 0);
+
+  const beforePlan = (await db.query(`
+   explain (analyze, buffers, format json)
+   select jsonb_build_object(
+    'days', (select array_agg(distinct (a.created_at at time zone 'Asia/Kolkata')::date)
+      from traps.attempts a where a.student_id = $1 and a.created_at > clock_timestamp() - interval '400 days'),
+    'answered', (select count(*)::int from traps.attempts a where a.student_id = $1),
+    'answeredToday', (select count(*)::int from traps.attempts a where a.student_id = $1
+      and (a.created_at at time zone 'Asia/Kolkata')::date = traps.today()),
+    'dailyDoneToday', (select count(*)::int from traps.attempts a where a.student_id = $1 and a.mode = 'daily'
+      and (a.created_at at time zone 'Asia/Kolkata')::date = traps.today()),
+    'subjects', coalesce((select jsonb_agg(jsonb_build_object('subject', x.subject, 'answered', x.n, 'correct', x.ok) order by x.subject)
+      from (select c.subject, count(*)::int as n, count(*) filter (where a.correct)::int as ok
+       from traps.attempts a join traps.concepts c on c.concept_id = a.concept_id
+       where a.student_id = $1 group by c.subject) x), '[]'::jsonb),
+    'retention', (select jsonb_build_object('answered', count(*)::int, 'correct', count(*) filter (where a.correct)::int)
+      from traps.attempts a
+      where a.student_id = $1 and exists (select 1 from traps.attempts f
+       where f.student_id = $1 and f.item_id = a.item_id and f.version_id = a.version_id and f.created_at <= a.created_at - interval '7 days'))
+   )
+  `, [heavy])).rows[0]['QUERY PLAN'][0];
+
+  const afterPlan = (await db.query(`
+   explain (analyze, buffers, format json)
+   with params as (
+    select
+     traps.today() as v_today,
+     clock_timestamp() as v_now,
+     (traps.today()::timestamp at time zone 'Asia/Kolkata') as v_day_start,
+     ((traps.today() + 1)::timestamp at time zone 'Asia/Kolkata') as v_day_end
+   ),
+   my_attempts as materialized (
+    select
+     a.concept_id,
+     a.mode,
+     a.correct,
+     a.created_at,
+     a.version_id,
+     min(a.created_at) over (partition by a.item_id, a.version_id) as first_version_at
+    from traps.attempts a
+    where a.student_id = $1
+   ),
+   summary as (
+    select
+     array_agg(distinct (m.created_at at time zone 'Asia/Kolkata')::date)
+      filter (where m.created_at > p.v_now - interval '400 days') as days,
+     count(*)::int as answered,
+     count(*) filter (where m.created_at >= p.v_day_start and m.created_at < p.v_day_end)::int as answered_today,
+     count(*) filter (where m.mode = 'daily' and m.created_at >= p.v_day_start and m.created_at < p.v_day_end)::int as daily_done_today,
+     jsonb_build_object(
+      'answered', count(*) filter (where m.version_id is not null and m.first_version_at <= m.created_at - interval '7 days')::int,
+      'correct', count(*) filter (where m.version_id is not null and m.first_version_at <= m.created_at - interval '7 days' and m.correct)::int
+     ) as retention
+    from my_attempts m cross join params p
+   ),
+   subjects as (
+    select coalesce(
+     jsonb_agg(jsonb_build_object('subject', x.subject, 'answered', x.n, 'correct', x.ok) order by x.subject),
+     '[]'::jsonb
+    ) as val
+    from (
+     select c.subject, count(*)::int as n, count(*) filter (where m.correct)::int as ok
+     from my_attempts m
+     join traps.concepts c on c.concept_id = m.concept_id
+     group by c.subject
+    ) x
+   )
+   select s.days, s.answered, s.answered_today, s.daily_done_today, s.retention, subj.val
+   from summary s, subjects subj
+  `, [heavy])).rows[0]['QUERY PLAN'][0];
+
+  const beforeScans = countNodes(beforePlan.Plan, n => n['Relation Name'] === 'attempts');
+  const afterScans = countNodes(afterPlan.Plan, n => n['Relation Name'] === 'attempts');
+  const afterCteScans = countNodes(afterPlan.Plan, n => n['Node Type'] === 'CTE Scan' && n['CTE Name'] === 'my_attempts');
+  assert.ok(beforeScans >= 6, `expected >= 6 scans of traps.attempts before migration, got ${beforeScans}`);
+  assert.equal(afterScans, 1, `expected exactly 1 scan of traps.attempts after migration, got ${afterScans}`);
+  assert.equal(afterCteScans, 2, `expected 2 CTE Scans of my_attempts (summary + subjects), got ${afterCteScans}`);
+  assert.ok(afterPlan['Execution Time'] < beforePlan['Execution Time'],
+   `expected single-pass CTE (${afterPlan['Execution Time']}ms) to beat multi-scan (${beforePlan['Execution Time']}ms)`);
+
+  // End-to-end function latency benchmark (5 runs after warm-up).
+  const bench = async fn => {
+   await call(heavy, fn);
+   const start = performance.now();
+   for (let i = 0; i < 5; i++) await call(heavy, fn);
+   return (performance.now() - start) / 5;
+  };
+  const beforeMs = await bench('traps.progress_reference()');
+  const afterMs = await bench('traps.progress()');
+  assert.ok(afterMs < beforeMs, `expected traps.progress() (${afterMs.toFixed(1)}ms) to be faster than traps.progress_reference() (${beforeMs.toFixed(1)}ms)`);
+ });
+
 });
