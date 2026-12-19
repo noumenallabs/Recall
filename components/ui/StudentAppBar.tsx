@@ -38,16 +38,21 @@ export function StudentAppBar({showGuide = false}: {showGuide?: boolean}) {
     ) : null;
 
   return (
-    <AppBar
-      as="p"
-      title="Recall"
-      className="student-bar"
-      right={
-        <>
-          {mobileAction}
-          <TopNav showGuide={showGuide} />
-        </>
-      }
-    />
+    <>
+      <a className="skip" href="#main-content">
+        Skip to main content
+      </a>
+      <AppBar
+        as="p"
+        title="Recall"
+        className="student-bar"
+        right={
+          <>
+            {mobileAction}
+            <TopNav showGuide={showGuide} />
+          </>
+        }
+      />
+    </>
   );
 }
