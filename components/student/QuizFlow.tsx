@@ -2,7 +2,7 @@
 
 import {useCallback, useEffect, useRef, useState} from 'react';
 import Link from 'next/link';
-import {Clock, Flag} from 'lucide-react';
+import {Clock, EyeOff, Flag, PauseCircle, RotateCcw} from 'lucide-react';
 import {Button, LinkButton, buttonClassName} from '../ui';
 import type {Confidence, ConfidencePreview} from '../ui';
 import type {
@@ -25,6 +25,7 @@ import {
 } from '../../lib/paged-run';
 import {enqueueOfflineAction, flushOfflineQueue, readOfflineQueue, type OfflineAction} from '../../lib/offline-queue';
 import {chooseOption, newRequestKey, previewActions, realActions} from './actions';
+import {useReviewShortcuts} from './useReviewShortcuts';
 import {QuestionView} from './QuestionView';
 import {report as reportPerf} from '../../lib/perf-client';
 import {FocusHeader} from './FocusHeader';
@@ -161,6 +162,10 @@ export function QuizFlow({
   const [sessionExpired, setSessionExpired] = useState(false);
   const [syncState, setSyncState] = useState<'saved' | 'local' | null>(null);
   const [flushing, setFlushing] = useState(false);
+  const [canUndo, setCanUndo] = useState(false);
+  const [actionBusy, setActionBusy] = useState<'undo' | 'bury' | 'suspend' | null>(null);
+  const [actionNotice, setActionNotice] = useState<string | null>(null);
+  const [previewReload, setPreviewReload] = useState(0);
 
   // Paged run state: fetch cursor stays in memory only; resume cursor goes in the URL.
   const [hasMore, setHasMore] = useState<boolean>(() => Boolean(pagedRun?.initialHasMore));
@@ -260,7 +265,7 @@ export function QuizFlow({
 
   // Fetch interval preview whenever the current item changes
   useEffect(() => {
-    if (preview || !currentItem || finished || checkpointOpen) {
+    if (!currentItem || finished || checkpointOpen) {
       setIntervalPreview(null);
       return;
     }
@@ -278,7 +283,7 @@ export function QuizFlow({
       }
     });
     return () => { alive = false; };
-  }, [act, checkpointOpen, currentItem, finished, preview]);
+  }, [act, checkpointOpen, currentItem, finished, previewReload]);
 
   // Flush any previously queued offline answers on mount and when back online
   async function flushQueued() {
@@ -370,54 +375,101 @@ export function QuizFlow({
     return () => {cancelAnimationFrame(paint); cancelAnimationFrame(painted);};
   }, [preview, reveal]);
 
-  // Keyboard shortcuts: A-D / 1-9 for options, S/U/G for confidence, Enter for Check/Next
-  useEffect(() => {
-    if (finished || checkpointOpen) return;
-    function onKey(event: KeyboardEvent) {
-      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
-      const target = event.target instanceof HTMLElement ? event.target : null;
-      const textField = target?.closest('input,select,textarea,[contenteditable=true]');
-      if (textField) return;
-      const interactive = target?.closest('button,a,summary');
+  const allowDeferAndUndo = !diagnosticMode;
 
-      if (event.key === 'Enter') {
-        const onConfidence = target?.getAttribute('role') === 'radio';
-        if (!onConfidence && interactive) return;
-        event.preventDefault();
-        if (reveal) advance();
-        else void check();
-        return;
-      }
-
+  useReviewShortcuts({
+    enabled: !finished && !checkpointOpen && Boolean(currentItem),
+    phase: reveal ? 'reveal' : 'test',
+    optionCount: currentItem?.options.length ?? 0,
+    hasSelection: selected.length > 0,
+    locked: Boolean(requestKey.current),
+    canAskConfidence: true,
+    canUndo: allowDeferAndUndo && canUndo && !actionBusy,
+    canBury: allowDeferAndUndo && !actionBusy,
+    canSuspend: allowDeferAndUndo && !actionBusy,
+    onSelectOption: (i) => {
+      if (!currentItem || reveal || requestKey.current) return;
+      setSelected((p) => chooseOption(p, i, currentItem.selectionKind === 'multiple'));
+    },
+    onSelectConfidence: (value) => {
       if (reveal || requestKey.current) return;
-      const item = items[index];
-      if (!item) return;
-
-      const lower = event.key.toLowerCase();
-      if (/^[1-9]$/.test(event.key)) {
-        const i = Number(event.key) - 1;
-        if (i < item.options.length) {
-          event.preventDefault();
-          setSelected((p) => chooseOption(p, i, item.selectionKind === 'multiple'));
-        }
-        return;
-      }
-      if (lower >= 'a' && lower <= 'h') {
-        const i = lower.charCodeAt(0) - 97;
-        if (i < item.options.length) {
-          event.preventDefault();
-          setSelected((p) => chooseOption(p, i, item.selectionKind === 'multiple'));
-        }
-        return;
-      }
-      if (selected.length > 0 && (lower === 's' || lower === 'u' || lower === 'g')) {
-        event.preventDefault();
-        setConfidence(lower === 's' ? 'sure' : lower === 'u' ? 'unsure' : 'guess');
-      }
-    }
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+      setConfidence(value);
+    },
+    onSubmit: () => { void check(); },
+    onNext: advance,
+    onUndo: () => { void undo(); },
+    onBury: () => { void bury(); },
+    onSuspend: () => { void suspend(); },
   });
+
+  async function undo() {
+    if (!allowDeferAndUndo || !reveal || !canUndo || !currentItem || sending.current || actionBusy) return;
+    sending.current = true;
+    setActionBusy('undo');
+    setError(null);
+    setActionNotice(null);
+    try {
+      const r = await act.undoLastAttemptAction({itemId: currentItem.itemId, mode: ANSWER_MODE[mode]});
+      if (!r.ok) {
+        setError(r.message);
+        return;
+      }
+      requestKey.current = null;
+      setReveal(null);
+      setCanUndo(false);
+      setSyncState(null);
+      setSourcesOpen(false);
+      setReportOpen(false);
+      setAnswers((list) => list.slice(0, -1));
+      if (pagedRun) {
+        setStretchAnswers((list) => list.slice(0, -1));
+        setRunAnswered((n) => Math.max(0, n - 1));
+      }
+      setPreviewReload((n) => n + 1);
+      setActionNotice('Last answer undone. Choose again.');
+    } finally {
+      sending.current = false;
+      setActionBusy(null);
+    }
+  }
+
+  async function bury() {
+    if (!allowDeferAndUndo || !currentItem || sending.current || actionBusy) return;
+    sending.current = true;
+    setActionBusy('bury');
+    setError(null);
+    setActionNotice(null);
+    try {
+      const r = await act.buryItemAction(currentItem.itemId, ANSWER_MODE[mode]);
+      if (!r.ok) {
+        setError(r.message);
+        return;
+      }
+      advance();
+    } finally {
+      sending.current = false;
+      setActionBusy(null);
+    }
+  }
+
+  async function suspend() {
+    if (!allowDeferAndUndo || !currentItem || sending.current || actionBusy) return;
+    sending.current = true;
+    setActionBusy('suspend');
+    setError(null);
+    setActionNotice(null);
+    try {
+      const r = await act.suspendItemAction(currentItem.itemId, ANSWER_MODE[mode]);
+      if (!r.ok) {
+        setError(r.message);
+        return;
+      }
+      advance();
+    } finally {
+      sending.current = false;
+      setActionBusy(null);
+    }
+  }
 
   async function toggleSave(itemId: string) {
     if (preview || saveBusy) return;
@@ -476,6 +528,8 @@ export function QuizFlow({
       }
       setSyncState('saved');
       setReveal(r.data);
+      setCanUndo(allowDeferAndUndo);
+      setActionNotice(null);
       const ans: Answer = {title: item.title, correct: r.data.correct, sure: effectiveConfidence === 'sure'};
       setAnswers((list) => [...list, ans]);
       if (pagedRun) {
@@ -500,6 +554,8 @@ export function QuizFlow({
   function advance() {
     requestKey.current = null;
     setError(null);
+    setActionNotice(null);
+    setCanUndo(false);
     setSkippable(false);
     setSourcesOpen(false);
     setReportOpen(false);
@@ -760,6 +816,7 @@ export function QuizFlow({
 
       <div className="student-sticky q2-sticky">
         {error ? <p className="student-error" role="alert">{error}</p> : null}
+        {actionNotice ? <p className="student-notice" role="status">{actionNotice}</p> : null}
         {error && skippable && !reveal ? (
           <div className="student-cta-group">
             <Button variant="secondary" size="lg" className="student-cta" onClick={advance}>Skip this question</Button>
@@ -779,6 +836,44 @@ export function QuizFlow({
                 ) : null}
               </span>
               <span className="q2-sticky__actions">
+                {allowDeferAndUndo && canUndo ? (
+                  <button
+                    type="button"
+                    className="q2-sticky__link"
+                    disabled={Boolean(actionBusy)}
+                    aria-keyshortcuts="z"
+                    onClick={() => void undo()}
+                  >
+                    <RotateCcw size={14} strokeWidth={1.7} aria-hidden="true" />
+                    <span>{actionBusy === 'undo' ? 'Undoing…' : 'Undo'}</span>
+                    <kbd className="mp-kbd" aria-hidden="true">Z</kbd>
+                  </button>
+                ) : null}
+                {allowDeferAndUndo ? (
+                  <>
+                    <button
+                      type="button"
+                      className="q2-sticky__link"
+                      disabled={Boolean(actionBusy)}
+                      aria-keyshortcuts="b"
+                      onClick={() => void bury()}
+                    >
+                      <EyeOff size={14} strokeWidth={1.7} aria-hidden="true" />
+                      <span>{actionBusy === 'bury' ? 'Burying…' : 'Bury'}</span>
+                      <kbd className="mp-kbd" aria-hidden="true">B</kbd>
+                    </button>
+                    <button
+                      type="button"
+                      className="q2-sticky__link"
+                      disabled={Boolean(actionBusy)}
+                      aria-keyshortcuts="Shift+S"
+                      onClick={() => void suspend()}
+                    >
+                      <PauseCircle size={14} strokeWidth={1.7} aria-hidden="true" />
+                      <span>{actionBusy === 'suspend' ? 'Suspending…' : 'Suspend'}</span>
+                    </button>
+                  </>
+                ) : null}
                 <button
                   type="button"
                   className="q2-sticky__link"
@@ -812,17 +907,46 @@ export function QuizFlow({
             </Button>
           </>
         ) : (
-          <Button
-            size="lg"
-            className="student-cta q2-sticky__btn"
-            disabled={selected.length === 0 || confidence === null || skippable}
-            loading={busy}
-            onClick={() => void check()}
-            aria-keyshortcuts="Enter"
-          >
-            Check answer
-            <kbd className="mp-kbd mp-kbd--btn" aria-hidden="true">Enter</kbd>
-          </Button>
+          <>
+            {allowDeferAndUndo ? (
+              <div className="q2-sticky__meta">
+                <span className="q2-sticky__due" />
+                <span className="q2-sticky__actions">
+                  <button
+                    type="button"
+                    className="q2-sticky__link"
+                    disabled={Boolean(actionBusy)}
+                    aria-keyshortcuts="Shift+B"
+                    onClick={() => void bury()}
+                  >
+                    <EyeOff size={14} strokeWidth={1.7} aria-hidden="true" />
+                    <span>{actionBusy === 'bury' ? 'Burying…' : 'Bury'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="q2-sticky__link"
+                    disabled={Boolean(actionBusy)}
+                    aria-keyshortcuts="Shift+S"
+                    onClick={() => void suspend()}
+                  >
+                    <PauseCircle size={14} strokeWidth={1.7} aria-hidden="true" />
+                    <span>{actionBusy === 'suspend' ? 'Suspending…' : 'Suspend'}</span>
+                  </button>
+                </span>
+              </div>
+            ) : null}
+            <Button
+              size="lg"
+              className="student-cta q2-sticky__btn"
+              disabled={selected.length === 0 || confidence === null || skippable}
+              loading={busy}
+              onClick={() => void check()}
+              aria-keyshortcuts="Enter"
+            >
+              Check answer
+              <kbd className="mp-kbd mp-kbd--btn" aria-hidden="true">Enter</kbd>
+            </Button>
+          </>
         )}
       </div>
     </>

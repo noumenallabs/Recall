@@ -2,6 +2,7 @@ import {PGlite} from '@electric-sql/pglite';
 import {readdir, readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
+import {ratingFromAttempt, scheduleFsrs} from '../lib/fsrs.mjs';
 
 const DENIED = {code: '42501'};
 const INVALID = {code: '22023'};
@@ -86,10 +87,16 @@ test('missing-pieces SQL migrations (Phases 1-4)', async (t) => {
   const answer = (who, item, chosen, confidence, mode = 'practice') =>
     call(who, 'traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,$6::uuid)', [item, versionByItem.get(item), [chosen], confidence, mode, null]);
 
-  await t.test('4.4 preview_intervals matches traps.answer across new, same-day, aged, and wrong', async () => {
+  await t.test('4.4 preview_intervals matches traps.answer across new, same-day, aged, and wrong (FSRS-5)', async () => {
     const item = qRows[0].item_id;
     const pNew = await call(s1, 'traps.preview_intervals($1::uuid)', [item]);
-    assert.deepEqual(pNew, {sure: 3, unsure: 2, guess: 1, wrong: 1, sameDay: false});
+    assert.deepEqual(pNew, {
+      sure: scheduleFsrs(null, ratingFromAttempt(true, 'sure')).intervalDays,
+      unsure: scheduleFsrs(null, ratingFromAttempt(true, 'unsure')).intervalDays,
+      guess: scheduleFsrs(null, ratingFromAttempt(true, 'guess')).intervalDays,
+      wrong: scheduleFsrs(null, ratingFromAttempt(false, 'sure')).intervalDays,
+      sameDay: false,
+    });
 
     const g1 = await answer(s1, item, 1, 'sure');
     assert.equal(g1.correct, true);
@@ -101,24 +108,31 @@ test('missing-pieces SQL migrations (Phases 1-4)', async (t) => {
     // Same-day repeat: preview reports sameDay = true and interval does not move on repeat.
     const pSame = await call(s1, 'traps.preview_intervals($1::uuid)', [item]);
     assert.equal(pSame.sameDay, true);
-    assert.equal(pSame.sure, 3);
+    assert.equal(pSame.sure, pNew.sure);
     await answer(s1, item, 1, 'sure');
     const dueSame = (await db.query('select due_on - traps.today() as diff from traps.item_schedule where student_id = $1 and item_id = $2', [s1, item])).rows[0].diff;
-    assert.equal(dueSame, 3);
+    assert.equal(dueSame, pNew.sure);
 
-    // Aged reps=2 at 8 days: sure = ceil(8 * 2.5) = 20, unsure = ceil(8 * 1.5) = 12
-    await db.query("update traps.item_schedule set reps = 2, interval_days = 8, last_at = clock_timestamp() - interval '2 days' where student_id = $1 and item_id = $2", [s1, item]);
+    // Aged reps=2 with stability=8, difficulty=5, elapsed=2 days: matches scheduleFsrs
+    await db.query("update traps.item_schedule set reps = 2, interval_days = 8, stability = 8, difficulty = 5, last_at = clock_timestamp() - interval '2 days' where student_id = $1 and item_id = $2", [s1, item]);
+    const agedState = {stability: 8, difficulty: 5, reps: 2, lapses: 0};
     const pAged = await call(s1, 'traps.preview_intervals($1::uuid)', [item]);
-    assert.deepEqual(pAged, {sure: 20, unsure: 12, guess: 1, wrong: 1, sameDay: false});
+    assert.deepEqual(pAged, {
+      sure: scheduleFsrs(agedState, ratingFromAttempt(true, 'sure'), 2).intervalDays,
+      unsure: scheduleFsrs(agedState, ratingFromAttempt(true, 'unsure'), 2).intervalDays,
+      guess: scheduleFsrs(agedState, ratingFromAttempt(true, 'guess'), 2).intervalDays,
+      wrong: scheduleFsrs(agedState, ratingFromAttempt(false, 'sure'), 2).intervalDays,
+      sameDay: false,
+    });
     await answer(s1, item, 1, 'sure');
     const dueAged = (await db.query('select due_on - traps.today() as diff from traps.item_schedule where student_id = $1 and item_id = $2', [s1, item])).rows[0].diff;
-    assert.equal(dueAged, 20);
+    assert.equal(dueAged, pAged.sure);
 
-    // Wrong answer resets to 1 day
+    // Wrong answer resets due interval to 1 day and increments lapses
     await answer(s1, item, 0, 'sure');
-    const dueWrong = (await db.query('select due_on - traps.today() as diff, reps from traps.item_schedule where student_id = $1 and item_id = $2', [s1, item])).rows[0];
+    const dueWrong = (await db.query('select due_on - traps.today() as diff, lapses from traps.item_schedule where student_id = $1 and item_id = $2', [s1, item])).rows[0];
     assert.equal(dueWrong.diff, 1);
-    assert.equal(dueWrong.reps, 0);
+    assert.equal(dueWrong.lapses, 1);
   });
 
   await t.test('4.1 queue_counts equals queue_set length for all three queues', async () => {

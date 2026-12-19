@@ -45,6 +45,7 @@ export default async function BankPage({
         <h1 className="rd-h1">Questions</h1>
         <div className="student-actions-row">
           <Link href="/mock" className="rd-link">Timed mock</Link>
+          <Link href="/settings/paused" className="rd-link">Paused cards</Link>
           {subjects.length > 0 ? (
             <Link href="/progress" className="rd-link rd-num rd-bank-head__stat">
               {n(answered)} answered{answered > 0 ? ` · ${pct}% right` : ''}
