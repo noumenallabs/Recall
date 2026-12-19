@@ -5,7 +5,7 @@
 .rd-chev {
   color: var(--line-strong);
   flex: none;
-  transition: transform 0.15s ease;
+  transition: transform var(--dur-base) var(--ease-out);
 }
 .rd-chev--open {
   transform: rotate(90deg);
@@ -529,23 +529,35 @@
   padding: 0;
   background: var(--line-strong);
   position: relative;
+  overflow: hidden;
   cursor: pointer;
-  transition: background-color 0.15s ease;
 }
 
-.rd-switch--on {
+.rd-switch::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
   background: var(--accent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.rd-switch--on::before {
+  opacity: 1;
 }
 
 .rd-switch__thumb {
   position: absolute;
+  z-index: 1;
   left: 3px;
   top: 3px;
   width: 22px;
   height: 22px;
   border-radius: 11px;
   background: var(--surface);
-  transition: transform 0.15s ease;
+  transition: transform var(--dur-base) var(--ease-out);
 }
 
 .rd-switch--on .rd-switch__thumb {

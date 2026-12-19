@@ -373,6 +373,19 @@
   font-weight: 600;
   color: var(--ink-2);
   text-decoration: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+}
+
+.mt2-tab:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mt2-tab {
+    transition: none;
+  }
 }
 
 .mt2-tab[aria-current="page"] {

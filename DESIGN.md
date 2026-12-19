@@ -88,6 +88,7 @@ Each subject has one mark: a Lucide glyph in the subject's own colour with a sho
 - **Radii:** `--radius-s` 8px (buttons, inputs, compact options), `--radius-m` 12px (cards, search bars, segmented tracks, question options), 999px pill (filter chips and status badges), 50% for round marks. The design check caps other raw radii at today's count; lower the cap in `tests/design-tokens.test.mjs` when you clean one up, never raise it.
 - **Spacing:** `--space-1`…`--space-8` = 4, 8, 12, 16, 20, 24, 32, 48px.
 - **Elevation:** `--shadow-1` (cards that lift), `--shadow-sheet` (bottom sheets), `--shadow-pop` (popovers and the tour card). Nothing else casts a shadow.
+- **Motion:** `--dur-fast` 80ms (tactile press feedback on tabs and options), `--dur-base` 150ms (progress fills, switches, chevrons, sheets, toasts, and rationale reveals), `--dur-slow` 200ms (home tour spotlight movement), paired with `--ease-out` (`cubic-bezier(.2,.7,.2,1)`). Student stylesheets animate only `transform` and `opacity` and resolve immediately under `prefers-reduced-motion: reduce`; `tests/design-tokens.test.mjs` guards both rules.
 - **Mobile app bar:** 52px tall, serif 21px wordmark on the left, at most one 44px icon button on the right (Settings gear on `/`, Export download on `/progress`, none elsewhere). Desktop uses `TopNav`.
 - **Focus header:** 56px tall, 44px close button (`Leave paper`), 4px segmented progress strip, tabular `{n}/{total}` count.
 - **Touch targets:** 44px minimum on interactive controls.
