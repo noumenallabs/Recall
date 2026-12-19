@@ -3,7 +3,7 @@
 import {useState} from 'react';
 import type {ReactNode} from 'react';
 import Link from 'next/link';
-import {Button, LinkButton, TextField} from '../ui';
+import {Button, LinkButton, TextField, useAnnouncer} from '../ui';
 import type {Prefs} from '../../lib/traps';
 import {examMeta} from '../../lib/onboarding';
 import {previewActions, realActions} from './actions';
@@ -73,6 +73,7 @@ export function SettingsForm({
   signOutSlot?: ReactNode;
 }) {
   const act = preview ? previewActions : realActions;
+  const {announceAssertive, announcePolite} = useAnnouncer();
   const [exam, setExam] = useState<Prefs['exam']>(initial.exam);
   const [showMarks, setShowMarks] = useState(initial.showMarks);
   const [reminder, setReminder] = useState(initial.reminder ?? '');
@@ -98,7 +99,13 @@ export function SettingsForm({
       reminder: next.reminder === '' ? null : next.reminder,
     });
     setSaving(false);
-    setStatus(r.ok ? {tone: 'ok', text: 'Saved.'} : {tone: 'error', text: r.message});
+    if (r.ok) {
+      setStatus({tone: 'ok', text: 'Saved.'});
+      announcePolite('Saved.');
+    } else {
+      setStatus({tone: 'error', text: r.message});
+      announceAssertive(r.message);
+    }
   }
 
   function handleExam(nextExam: Prefs['exam']) {
@@ -123,8 +130,10 @@ export function SettingsForm({
     setReplaying(true);
     setTipsResetNotice(null);
     if (preview) {
+      const msg = 'Tips will show again on each page’s next visit.';
       setReplaying(false);
-      setTipsResetNotice('Tips will show again on each page’s next visit.');
+      setTipsResetNotice(msg);
+      announcePolite(msg);
       return;
     }
     const r = await replayOnboardingAction();
@@ -134,9 +143,14 @@ export function SettingsForm({
       // Storage may be unavailable.
     }
     setReplaying(false);
-    setTipsResetNotice(
-      r.ok ? 'Tips will show again on each page’s next visit.' : r.message,
-    );
+    if (r.ok) {
+      const msg = 'Tips will show again on each page’s next visit.';
+      setTipsResetNotice(msg);
+      announcePolite(msg);
+    } else {
+      setTipsResetNotice(r.message);
+      announceAssertive(r.message);
+    }
   }
 
   async function deleteAll() {
@@ -147,16 +161,18 @@ export function SettingsForm({
     setDeleting(false);
     if (!r.ok) {
       setStatus({tone: 'error', text: r.message});
+      announceAssertive(r.message);
       return;
     }
     clearRecallStorage();
+    announcePolite('Your study data was deleted.');
     setDeleted(true);
   }
 
   if (deleted) {
     return (
       <section className="student-section" aria-labelledby="deleted-heading" style={{marginTop: 22}}>
-        <h2 id="deleted-heading" className="ui-heading" role="status">Your study data was deleted.</h2>
+        <h2 id="deleted-heading" className="ui-heading">Your study data was deleted.</h2>
         <p className="ui-small student-muted">
           Removed: your answers, review schedule, baseline and recheck results, logged tests and mistakes, concept
           progress, question reports and settings. Browser drafts on this device were cleared too.
@@ -172,7 +188,6 @@ export function SettingsForm({
     <div className="rd-set-wrap">
       {status ? (
         <p
-          role="status"
           className={`rd-set-status ${status.tone === 'error' ? 'student-error' : 'rd-meta'}`}
         >
           {saving ? 'Saving…' : status.text}
@@ -382,12 +397,14 @@ export function SettingsForm({
                   <span className="rd-set-row__title">
                     {replaying ? 'Resetting tips…' : 'Show tips again'}
                   </span>
-                  {tipsResetNotice ? (
-                    <span className="rd-meta rd-set-row__sub" role="status">{tipsResetNotice}</span>
-                  ) : null}
                 </span>
                 <Chevron />
               </button>
+              {tipsResetNotice ? (
+                <p className="rd-meta rd-set-row__sub" style={{padding: '0 14px 10px'}}>
+                  {tipsResetNotice}
+                </p>
+              ) : null}
             </>
           ) : null}
 

@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
 import {redirect} from 'next/navigation';
 import type {ReactNode} from 'react';
-import {BottomNav} from '../../components/ui';
+import {BottomNav, LiveRegionProvider} from '../../components/ui';
 import {StudentAppBar} from '../../components/ui/StudentAppBar';
 import {PwaManager} from '../../components/ui/PwaManager';
 import {ProfileScope} from '../../components/student/ProfileScope';
@@ -25,12 +25,12 @@ export default async function StudentLayout({children}: {children: ReactNode}) {
   if (role !== 'student') redirect('/');
   const user = await verifiedUser();
   return (
-    <>
+    <LiveRegionProvider>
       {user ? <ProfileScope profile={profileKey(user.id)} /> : null}
       <StudentAppBar showGuide={onboardingEnabled()} />
       <PwaManager />
       {children}
       <BottomNav />
-    </>
+    </LiveRegionProvider>
   );
 }

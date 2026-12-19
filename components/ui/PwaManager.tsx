@@ -1,8 +1,9 @@
 'use client';
 
-import {useEffect, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {BrandMark} from '../svg/BrandMark';
 import {OfflineSyncGlyph} from '../svg/ExamPrimitives';
+import {useAnnouncer} from './LiveRegion';
 
 const SESSION_COUNT_KEY = 'recall.pwa.sessions';
 const INSTALL_DISMISSED_KEY = 'recall.pwa.installDismissed';
@@ -18,9 +19,12 @@ type BeforeInstallPromptEvent = Event & {
  * and offers an install prompt after the learner's 3rd session (A16).
  */
 export function PwaManager() {
+  const {announceAssertive, announcePolite} = useAnnouncer();
   const [offline, setOffline] = useState(false);
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [showInstall, setShowInstall] = useState(false);
+  const prevOfflineRef = useRef(false);
+  const prevShowInstallRef = useRef(false);
 
   useEffect(() => {
     if ('serviceWorker' in navigator && process.env.NODE_ENV === 'production') {
@@ -70,10 +74,30 @@ export function PwaManager() {
     setShowInstall(false);
   }
 
+  useEffect(() => {
+    const wasOffline = prevOfflineRef.current;
+    prevOfflineRef.current = offline;
+    if (offline && !wasOffline) {
+      announceAssertive(
+        'You’re offline. Answers you’ve already checked are saved. Reconnect to check new ones.',
+      );
+    } else if (!offline && wasOffline) {
+      announcePolite('You’re back online.');
+    }
+  }, [offline, announceAssertive, announcePolite]);
+
+  useEffect(() => {
+    const wasShown = prevShowInstallRef.current;
+    prevShowInstallRef.current = showInstall;
+    if (showInstall && !wasShown && !offline) {
+      announcePolite('Install Recall on your home screen for faster daily sessions.');
+    }
+  }, [showInstall, offline, announcePolite]);
+
   if (!offline && !showInstall) return null;
 
   return (
-    <div className="pwa-banner" role="status" aria-live="polite">
+    <div className="pwa-banner">
       {offline ? (
         <p className="pwa-banner__text" style={{display: 'inline-flex', alignItems: 'center', gap: 8}}>
           <OfflineSyncGlyph mode="offline" size={16} />

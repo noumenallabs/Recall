@@ -1,7 +1,7 @@
 'use client';
 
 import {useEffect, useMemo, useRef, useState} from 'react';
-import {Button, ConfidenceStrip, LinkButton, OptionButton, Palette, type Confidence} from '../ui';
+import {Button, ConfidenceStrip, LinkButton, OptionButton, Palette, useAnnouncer, type Confidence} from '../ui';
 import type {MockProfileId, RecentMockRow, ServerMockItem, ServerMockResult, ServerMockSession} from '../../lib/traps';
 import {chooseOption, realActions} from './actions';
 import {formatDay} from './format';
@@ -12,6 +12,8 @@ const PROFILES: ReadonlyArray<{id: MockProfileId; title: string; meta: string}> 
 ];
 
 const letter = (i: number) => String.fromCharCode(65 + i);
+const FIVE_MIN_MS = 5 * 60 * 1000;
+const ONE_MIN_MS = 60 * 1000;
 
 function formatClock(ms: number): string {
   const totalSec = Math.max(0, Math.floor(ms / 1000));
@@ -33,6 +35,7 @@ export function ServerMockFlow({
   defaultProfile?: MockProfileId;
   recent?: ReadonlyArray<RecentMockRow>;
 }) {
+  const {announceAssertive, announcePolite} = useAnnouncer();
   const [profile, setProfile] = useState<MockProfileId>(defaultProfile);
   const [session, setSession] = useState<ServerMockSession | null>(null);
   const [items, setItems] = useState<ServerMockItem[]>([]);
@@ -43,6 +46,8 @@ export function ServerMockFlow({
   const [error, setError] = useState<string | null>(null);
   const [confirmSubmit, setConfirmSubmit] = useState(false);
   const deadlineEpochRef = useRef<number>(0);
+  const prevRemainingMsRef = useRef<number>(0);
+  const announcedMilestonesRef = useRef<Set<number>>(new Set());
 
   async function start() {
     if (busy) return;
@@ -51,16 +56,20 @@ export function ServerMockFlow({
     const r = await realActions.startMockAction(profile);
     setBusy(false);
     if (!r.ok || !r.data) {
-      setError(r.ok ? 'Could not start mock.' : r.message);
+      const msg = r.ok ? 'Could not start mock.' : r.message;
+      setError(msg);
+      announceAssertive(msg);
       return;
     }
     const s = r.data;
-    const serverDelta = Date.parse(s.deadlineAt) - Date.parse(s.serverNow);
-    deadlineEpochRef.current = Date.now() + Math.max(0, serverDelta);
+    const serverDelta = Math.max(0, Date.parse(s.deadlineAt) - Date.parse(s.serverNow));
+    deadlineEpochRef.current = Date.now() + serverDelta;
+    prevRemainingMsRef.current = serverDelta;
+    announcedMilestonesRef.current.clear();
     setSession(s);
     setItems(s.items);
     setCurrentIndex(0);
-    setRemainingMs(Math.max(0, serverDelta));
+    setRemainingMs(serverDelta);
     setResult(null);
     setConfirmSubmit(false);
   }
@@ -84,7 +93,9 @@ export function ServerMockFlow({
     const r = await realActions.submitMockAction(session.sessionId);
     setBusy(false);
     if (!r.ok || !r.data) {
-      setError(r.ok ? 'Could not submit mock.' : r.message);
+      const msg = r.ok ? 'Could not submit mock.' : r.message;
+      setError(msg);
+      announceAssertive(msg);
       return;
     }
     setResult(r.data);
@@ -98,11 +109,35 @@ export function ServerMockFlow({
       setRemainingMs(left);
       if (left === 0) {
         window.clearInterval(id);
+        announceAssertive('Time expired. Submitting your mock exam.');
         void finishMock();
       }
     }, 1000);
     return () => window.clearInterval(id);
-  }, [session]);
+  }, [session, announceAssertive]);
+
+  useEffect(() => {
+    if (!session) return;
+    const prev = prevRemainingMsRef.current;
+    prevRemainingMsRef.current = remainingMs;
+    if (
+      prev > FIVE_MIN_MS &&
+      remainingMs <= FIVE_MIN_MS &&
+      remainingMs > 0 &&
+      !announcedMilestonesRef.current.has(FIVE_MIN_MS)
+    ) {
+      announcedMilestonesRef.current.add(FIVE_MIN_MS);
+      announcePolite('5 minutes remaining.');
+    } else if (
+      prev > ONE_MIN_MS &&
+      remainingMs <= ONE_MIN_MS &&
+      remainingMs > 0 &&
+      !announcedMilestonesRef.current.has(ONE_MIN_MS)
+    ) {
+      announcedMilestonesRef.current.add(ONE_MIN_MS);
+      announcePolite('1 minute remaining.');
+    }
+  }, [session, remainingMs, announcePolite]);
 
   const paletteItems = useMemo(
     () =>
@@ -269,12 +304,12 @@ export function ServerMockFlow({
             <strong>Q {currentIndex + 1} of {items.length}</strong>
             {item.subject ? ` · ${item.subject}` : ''}
           </span>
-          <span className="mp-mock-timer ui-num" data-urgent={urgent ? 'true' : undefined}>
+          <span className="mp-mock-timer ui-num" aria-live="off" data-urgent={urgent ? 'true' : undefined}>
             {formatClock(remainingMs)}
           </span>
         </header>
 
-        {error ? <p className="student-error" role="alert">{error}</p> : null}
+        {error ? <p className="student-error">{error}</p> : null}
 
         <div className="mp-quiz-split">
           <div className="mp-quiz-split__left">
@@ -384,7 +419,7 @@ export function ServerMockFlow({
         </p>
       </header>
 
-      {error ? <p className="student-error" role="alert">{error}</p> : null}
+      {error ? <p className="student-error">{error}</p> : null}
 
       <section className="ui-card student-section" aria-label="Choose mock exam">
         <h2 className="ui-heading">Exam format</h2>

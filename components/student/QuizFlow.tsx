@@ -3,7 +3,7 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
 import Link from 'next/link';
 import {Clock, Flag} from 'lucide-react';
-import {Button, LinkButton, buttonClassName} from '../ui';
+import {Button, LinkButton, buttonClassName, useAnnouncer} from '../ui';
 import type {Confidence, ConfidencePreview} from '../ui';
 import type {
   BankDifficulty,
@@ -847,6 +847,7 @@ export function MissPicker({
   act: typeof realActions;
   confidence?: Confidence | null;
 }) {
+  const {announceAssertive, announcePolite} = useAnnouncer();
   const [picked, setPicked] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const [contrast, setContrast] = useState<ContrastCard | null>(null);
@@ -868,11 +869,14 @@ export function MissPicker({
     setNote(null);
     const r = await act.tagMissAction(itemId, reason);
     if (!r.ok) {
+      const msg = `Not saved. ${r.message}`;
       setPicked(before);
-      setNote(`Not saved. ${r.message}`);
+      setNote(msg);
+      announceAssertive(msg);
       return;
     }
     setNote('Noted.');
+    announcePolite('Noted.');
     if (reason === 'mixed_up' && conceptId) {
       const c = await act.contrastCardForConceptAction(conceptId);
       if (c.ok && c.data) setContrast(c.data);
@@ -897,7 +901,7 @@ export function MissPicker({
           </button>
         ))}
       </div>
-      {note ? <p className="q2-miss__note" aria-live="polite">{note}</p> : null}
+      {note ? <p className="q2-miss__note">{note}</p> : null}
       {contrast ? (
         <p className="ui-small">
           Compare look-alikes:{' '}

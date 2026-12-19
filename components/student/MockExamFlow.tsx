@@ -17,6 +17,7 @@ import {
   type MockSession,
 } from '../../lib/mock-exam';
 import { CalibrationGauge, ExamStructureDiagram, ProgressRing, TimelineBar } from '../svg/Charts';
+import { useAnnouncer } from '../ui';
 
 export interface MockExamFlowProps {
   items: MockItem[];
@@ -29,6 +30,8 @@ type PaletteState = 'unvisited' | 'answered' | 'marked' | 'answered+marked';
 
 const PROFILE_ORDER: readonly MockProfileId[] = ['neet-pg', 'ini-cet'];
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+const FIVE_MIN_MS = 5 * 60 * 1000;
+const ONE_MIN_MS = 60 * 1000;
 
 function formatCountdown(ms: number): string {
   const totalSeconds = Math.max(0, Math.ceil(ms / 1000));
@@ -84,6 +87,7 @@ export function MockExamFlow({
   defaultProfile = 'neet-pg',
   answerKeyByItemId,
 }: MockExamFlowProps) {
+  const { announceAssertive, announcePolite } = useAnnouncer();
   const [selectedProfile, setSelectedProfile] = useState<MockProfileId>(defaultProfile);
   const [phase, setPhase] = useState<FlowPhase>('pre-start');
   const [session, setSession] = useState<MockSession | null>(null);
@@ -92,6 +96,8 @@ export function MockExamFlow({
   const [confirmSubmit, setConfirmSubmit] = useState<boolean>(false);
 
   const questionEnteredAtRef = useRef<number>(Date.now());
+  const prevRemainingMsRef = useRef<number>(0);
+  const announcedMilestonesRef = useRef<Set<number>>(new Set());
 
   const activeSection = useMemo(() => {
     if (!session || session.completed) return null;
@@ -175,10 +181,47 @@ export function MockExamFlow({
   }, [phase, activeSection]);
 
   useEffect(() => {
-    if (phase === 'active' && activeSection && remainingMs === 0) {
+    if (phase !== 'active' || !activeSection) return;
+    announcedMilestonesRef.current.clear();
+    prevRemainingMsRef.current = activeSection.durationMs;
+  }, [phase, activeSection]);
+
+  useEffect(() => {
+    if (phase !== 'active' || !activeSection) return;
+    const prev = prevRemainingMsRef.current;
+    prevRemainingMsRef.current = remainingMs;
+    if (
+      prev > FIVE_MIN_MS &&
+      remainingMs <= FIVE_MIN_MS &&
+      remainingMs > 0 &&
+      !announcedMilestonesRef.current.has(FIVE_MIN_MS)
+    ) {
+      announcedMilestonesRef.current.add(FIVE_MIN_MS);
+      announcePolite('5 minutes remaining in this section.');
+    } else if (
+      prev > ONE_MIN_MS &&
+      remainingMs <= ONE_MIN_MS &&
+      remainingMs > 0 &&
+      !announcedMilestonesRef.current.has(ONE_MIN_MS)
+    ) {
+      announcedMilestonesRef.current.add(ONE_MIN_MS);
+      announcePolite('1 minute remaining in this section.');
+    }
+  }, [phase, activeSection, remainingMs, announcePolite]);
+
+  useEffect(() => {
+    if (phase === 'active' && session && activeSection && remainingMs === 0) {
+      const nextSection = session.sections[session.activeSectionIndex + 1];
+      if (nextSection) {
+        announceAssertive(
+          `Time expired. ${activeSection.label} is locked. Moving to ${nextSection.label}.`,
+        );
+      } else {
+        announceAssertive('Time expired. Mock exam submitted automatically.');
+      }
       handleAdvanceSection();
     }
-  }, [phase, activeSection, remainingMs, handleAdvanceSection]);
+  }, [phase, session, activeSection, remainingMs, handleAdvanceSection, announceAssertive]);
 
   const handleReset = useCallback(() => {
     setSession(null);
