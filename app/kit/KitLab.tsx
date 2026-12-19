@@ -2,6 +2,17 @@
 
 import Link from 'next/link';
 import {useState} from 'react';
+
+const KIT_RADIO_OPTIONS = ['NEET PG', 'INI-CET'] as const;
+
+function LiveRegionSpecimen() {
+  const {announcePolite} = useAnnouncer();
+  return (
+    <Button variant="secondary" onClick={() => announcePolite('Saved.')}>
+      Announce “Saved.” (LiveRegion)
+    </Button>
+  );
+}
 import {ChevronRight} from 'lucide-react';
 import {
   AppBar,
@@ -16,6 +27,7 @@ import {
   Palette,
   Progress,
   PwaManager,
+  RadioGroup,
   ReviewBadge,
   SegmentedTabs,
   SelectField,
@@ -29,6 +41,7 @@ import {
   Timeline,
   ToastProvider,
   TopNav,
+  useAnnouncer,
 } from '../../components/ui';
 import type {PaletteItem, TimelineStep} from '../../components/ui';
 import {KitInteractive} from '../../components/ui/KitInteractive';
@@ -183,6 +196,7 @@ export function KitLab() {
   const [activeCategory, setActiveCategory] = useState<Category>('primitives');
   const [paletteIndex, setPaletteIndex] = useState(2);
   const [segmentedTab, setSegmentedTab] = useState<'all' | 'saved' | 'contrasts'>('all');
+  const [radioValue, setRadioValue] = useState<(typeof KIT_RADIO_OPTIONS)[number]>('NEET PG');
 
   return (
     <ToastProvider>
@@ -297,6 +311,16 @@ export function KitLab() {
                     {id: 'contrasts', label: 'Contrasts'},
                   ]}
                 />
+                <p className="kit-note">RadioGroup (roving tabindex, arrow keys move and select).</p>
+                <RadioGroup options={KIT_RADIO_OPTIONS} value={radioValue} onChange={setRadioValue} aria-label="Exam demo" className="kit-row">
+                  {({option, checked, optionProps}) => (
+                    <button key={option} type="button" {...optionProps} className={`rd-log-platform${checked ? ' rd-log-platform--on' : ''}`}>
+                      {option}
+                    </button>
+                  )}
+                </RadioGroup>
+                <p className="kit-note">LiveRegion: useAnnouncer speaks status changes through one shared polite or assertive region.</p>
+                <LiveRegionSpecimen />
                 <p className="kit-note">Tabs (accessible tablist with keyboard arrow navigation and tabpanels).</p>
                 <Tabs
                   label="Analytics views demo"

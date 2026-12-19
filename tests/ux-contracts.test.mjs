@@ -142,7 +142,7 @@ test('OptionButton destructures ringedWrong and styles sure-but-wrong options wi
   assert.match(optionBtn, /ringedWrong\s*=\s*false/);
   assert.match(optionBtn, /data-ringed-wrong=\{ringedWrong && state === 'wrong' \? 'true' : undefined\}/);
   const css = src('app/globals.css');
-  assert.match(css, /\.ui-option\[data-state="wrong"\]\[data-ringed-wrong="true"\]\s*\{[^}]*var\(--pen\)/);
+  assert.match(css, /\.ui-option\[data-state="wrong"\]\[data-ringed-wrong="true"\]\s*\{[^}]*var\(--(?:pen|ring-pen-wide)\)/);
 });
 
 test('.mp-kbd--btn overrides surface background for legible Enter badge on primary buttons', () => {

@@ -244,13 +244,13 @@ export function MockExamFlow({
       <section className="student-stack">
         <header>
           <h1 className="student-h1">Timed Mock Exam</h1>
-          <p className="home-muted" style={{ marginTop: '0.5rem' }}>
+          <p className="home-muted mock-lead">
             Timed practice simulation with locked section progression. Once you submit a section
             or its timer expires, you cannot reopen it.
           </p>
         </header>
 
-        <div className="home-paper student-stack" style={{ padding: '1.25rem' }}>
+        <div className="home-paper student-stack mock-card">
           <h2 className="home-h3">Choose exam profile</h2>
 
           <RadioGroup
@@ -280,11 +280,11 @@ export function MockExamFlow({
             }}
           </RadioGroup>
 
-          <div style={{ margin: '4px 0' }}>
+          <div className="mock-diagram-wrap">
             <ExamStructureDiagram exam={selectedProfile} width={300} height={48} />
           </div>
 
-          <p className="home-muted" style={{ margin: 0 }}>
+          <p className="home-muted mock-note">
             {items.length === 0 ? (
               'No mock questions are available in this pool yet.'
             ) : (
@@ -326,12 +326,9 @@ export function MockExamFlow({
 
     return (
       <section className="student-stack">
-        <header
-          className="home-paper home-row"
-          style={{ flexWrap: 'wrap', gap: 12, padding: '0.9rem 1.1rem' }}
-        >
-          <div style={{ display: 'inline-flex', alignItems: 'baseline', flexWrap: 'wrap', gap: '4px 10px' }}>
-            <h1 style={{ margin: 0, fontSize: 'inherit', lineHeight: 'inherit', fontWeight: 700 }}>
+        <header className="home-paper home-row mock-active-head">
+          <div className="mock-active-title">
+            <h1 className="mock-active-h1">
               {session.profile.label} · {activeSection.label} of {session.sections.length}
             </h1>
             <span className="home-muted">
@@ -339,7 +336,7 @@ export function MockExamFlow({
               {item.subject ? ` · ${item.subject}` : ''}
             </span>
           </div>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+          <div className="mock-timer">
             <ProgressRing
               value={remainingMs}
               max={Math.max(1, activeSection.durationMs)}
@@ -348,14 +345,17 @@ export function MockExamFlow({
               tone="blue"
               label={`Section time remaining ${formatCountdown(remainingMs)}`}
             />
-            <div className="ui-num" aria-live="off" style={{ fontWeight: lowTime ? 800 : 700, fontSize: '1.05rem' }}>
+            <div
+              className={lowTime ? 'ui-num mock-timer__val mock-timer__val--low' : 'ui-num mock-timer__val'}
+              aria-live="off"
+            >
               {formatCountdown(remainingMs)}
             </div>
           </div>
         </header>
 
-        <div className="home-paper student-stack" style={{ padding: '1.25rem' }}>
-          <p style={{ margin: 0, lineHeight: 1.6, fontSize: '1.02rem' }}>{item.stem}</p>
+        <div className="home-paper student-stack mock-card">
+          <p className="mock-stem">{item.stem}</p>
 
           {item.selectionKind === 'multiple' ? (
             <div
@@ -400,8 +400,8 @@ export function MockExamFlow({
             </RadioGroup>
           )}
 
-          <div className="home-row" style={{ flexWrap: 'wrap', gap: 8 }}>
-            <div style={{ display: 'inline-flex', gap: 8, flexWrap: 'wrap' }}>
+          <div className="home-row mock-controls-row">
+            <div className="mock-controls-group">
               <button
                 type="button"
                 className="ui-btn ui-btn--secondary"
@@ -420,7 +420,7 @@ export function MockExamFlow({
               </button>
             </div>
 
-            <div style={{ display: 'inline-flex', gap: 8, flexWrap: 'wrap' }}>
+            <div className="mock-controls-group">
               <button
                 type="button"
                 className="ui-btn ui-btn--secondary"
@@ -441,25 +441,19 @@ export function MockExamFlow({
           </div>
         </div>
 
-        <div className="home-paper student-stack" style={{ padding: '1rem 1.25rem' }}>
-          <div className="home-row" style={{ flexWrap: 'wrap', gap: 8 }}>
+        <div className="home-paper student-stack mock-card--compact">
+          <div className="home-row mock-controls-row">
             <h2 className="home-h3">
               {activeSection.label} palette (locked sections cannot be reopened)
             </h2>
-            <div style={{ display: 'inline-flex', gap: 10, fontSize: '0.875rem' }} className="home-muted">
+            <div className="home-muted mock-palette-legend">
               <span>Blue: answered</span>
               <span>Dark corner: marked</span>
               <span>Blue with a white corner: answered &amp; marked</span>
             </div>
           </div>
 
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(44px, 1fr))',
-              gap: 6,
-            }}
-          >
+          <div className="mock-palette-grid">
             {activeSection.itemIndices.map((idx, localPos) => {
               const state = getPaletteState(session, idx);
               const isAnswered = state === 'answered' || state === 'answered+marked';
@@ -479,7 +473,7 @@ export function MockExamFlow({
                     viewBox="0 0 20 20"
                     aria-hidden="true"
                     focusable="false"
-                    style={{ position: 'absolute', inset: 0 }}
+                    className="mock-palette-svg"
                   >
                     <use href={getPaletteSymbol(state)} />
                     {isCurrent ? <use href="#omr-current" /> : null}
@@ -490,7 +484,7 @@ export function MockExamFlow({
             })}
           </div>
 
-          <div className="home-row" style={{ flexWrap: 'wrap', gap: 8 }}>
+          <div className="home-row mock-controls-row">
             {!confirmSubmit ? (
               <button
                 type="button"
@@ -500,7 +494,7 @@ export function MockExamFlow({
                 {isLastSection ? 'Finish mock' : `Submit ${activeSection.label}`}
               </button>
             ) : (
-              <div style={{ display: 'inline-flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+              <div className="mock-controls-group">
                 <span className="home-muted">
                   Lock {activeSection.label} permanently?
                 </span>
@@ -529,10 +523,10 @@ export function MockExamFlow({
   if (phase === 'results' && session && score) {
     return (
       <section className="student-stack">
-        <header className="home-row" style={{ flexWrap: 'wrap', gap: 12 }}>
+        <header className="home-row mock-results-head">
           <div>
             <h1 className="student-h1">{session.profile.label} Simulation Results</h1>
-            <p className="home-muted" style={{ marginTop: 4 }}>
+            <p className="home-muted mock-results-sub">
               Average time per question: <strong>{formatDuration(score.avgTimeMs)}</strong> · Total
               time: <strong>{formatDuration(score.totalTimeMs)}</strong>
             </p>
@@ -542,42 +536,34 @@ export function MockExamFlow({
           </button>
         </header>
 
-        <div
-          className="home-paper"
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
-            gap: 12,
-            padding: '1.25rem',
-          }}
-        >
+        <div className="home-paper mock-kpi-grid">
           <div>
-            <p className="home-muted" style={{ margin: 0, fontSize: '0.82rem' }}>Net score</p>
-            <p className="ui-num" style={{ margin: '4px 0 0', fontSize: '1.5rem', fontWeight: 700 }}>
+            <p className="home-muted mock-kpi__label">Net score</p>
+            <p className="ui-num mock-kpi__val mock-kpi__val--net">
               {formatMarks(score.rawScore)} / {formatMarks(score.maxScore)}
             </p>
           </div>
           <div>
-            <p className="home-muted" style={{ margin: 0, fontSize: '0.82rem' }}>Marks gained</p>
-            <p className="ui-num" style={{ margin: '4px 0 0', fontSize: '1.25rem', fontWeight: 700, color: 'var(--ok)' }}>
+            <p className="home-muted mock-kpi__label">Marks gained</p>
+            <p className="ui-num mock-kpi__val mock-kpi__val--ok">
               +{formatMarks(score.marksGained)} ({score.correct} right)
             </p>
           </div>
           <div>
-            <p className="home-muted" style={{ margin: 0, fontSize: '0.82rem' }}>Lost to negative marking</p>
-            <p className="ui-num" style={{ margin: '4px 0 0', fontSize: '1.25rem', fontWeight: 700, color: 'var(--pen)' }}>
+            <p className="home-muted mock-kpi__label">Lost to negative marking</p>
+            <p className="ui-num mock-kpi__val mock-kpi__val--pen">
               -{formatMarks(score.marksLostNegative)} ({score.incorrect} wrong)
             </p>
           </div>
           <div>
-            <p className="home-muted" style={{ margin: 0, fontSize: '0.82rem' }}>Skipped (left on table)</p>
-            <p className="ui-num" style={{ margin: '4px 0 0', fontSize: '1.25rem', fontWeight: 700 }}>
+            <p className="home-muted mock-kpi__label">Skipped (left on table)</p>
+            <p className="ui-num mock-kpi__val">
               {formatMarks(score.marksLeftUnanswered)} ({score.unanswered} skipped)
             </p>
           </div>
         </div>
 
-        <div className="home-paper student-stack" style={{ padding: '1.25rem' }}>
+        <div className="home-paper student-stack mock-card">
           <TimelineBar
             segments={[
               { frac: score.correct, tone: 'ok' },
@@ -587,7 +573,7 @@ export function MockExamFlow({
             height={16}
             label={`Score breakdown: ${score.correct} right, ${score.incorrect} wrong, ${score.unanswered} skipped`}
           />
-          <h2 className="home-h2" style={{ marginBottom: 4 }}>Per-subject breakdown</h2>
+          <h2 className="home-h2 mock-breakdown-title">Per-subject breakdown</h2>
           <div className="msheet-table-wrap">
             <table className="msheet-table">
               <thead>
@@ -607,7 +593,7 @@ export function MockExamFlow({
                     <td className="msheet-num ui-num">{row.incorrect}</td>
                     <td className="msheet-num ui-num">{row.unanswered}</td>
                     <td className="msheet-num ui-num">
-                      <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                      <div className="mock-net-cell">
                         <CalibrationGauge
                           gainMarks={Math.max(0, row.correct * session.profile.marksCorrect)}
                           penaltyMarks={Math.max(0, row.incorrect * Math.abs(session.profile.marksWrong))}

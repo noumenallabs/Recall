@@ -718,7 +718,7 @@ export function SettingsForm({
                   <div
                     style={{
                       padding: '10px 12px',
-                      borderRadius: 'var(--radius-sm, 6px)',
+                      borderRadius: 'var(--radius-s)',
                       border: '1px solid var(--line)',
                       background: 'var(--surface)',
                       display: 'flex',
