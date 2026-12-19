@@ -77,6 +77,86 @@ test('raw font-size values do not grow', () => {
   assert.ok(n <= MAX_RAW_FONT_SIZE, `${n} off-scale font sizes (limit ${MAX_RAW_FONT_SIZE}). Use a type style from DESIGN.md.`);
 });
 
+// Parity checks: every UI primitive, student chart, and student route stays registered in /kit or /preview/[screen].
+const UI_KIT_SOURCES = [
+  'app/kit/page.tsx',
+  'app/kit/KitLab.tsx',
+  'components/ui/KitInteractive.tsx',
+].map((rel) => readFileSync(join(ROOT, rel), 'utf8')).join('\n');
+
+// Map module base names to the exported component symbol(s) expected in /kit when they differ from filename.
+const UI_MODULE_SYMBOLS = {
+  Field: 'TextField',
+  Toast: 'ToastProvider',
+  Chip: 'Tag',
+};
+
+test('every components/ui/* primitive module is covered in /kit', () => {
+  const uiFiles = readdirSync(join(ROOT, 'components/ui'))
+    .filter((f) => f.endsWith('.tsx') && f !== 'KitInteractive.tsx')
+    .map((f) => f.replace(/\.tsx$/, ''))
+    .sort();
+  const missing = uiFiles.filter((mod) => {
+    const symbol = UI_MODULE_SYMBOLS[mod] ?? mod;
+    return !new RegExp(`\\b${symbol}\\b`).test(UI_KIT_SOURCES);
+  });
+  assert.deepEqual(
+    missing,
+    [],
+    `Unregistered UI primitive module(s) missing from /kit: ${missing.join(', ')}. Add a live specimen in app/kit/KitLab.tsx.`,
+  );
+});
+
+test('every components/student/charts/* module is covered in /kit', () => {
+  const chartFiles = readdirSync(join(ROOT, 'components/student/charts'))
+    .filter((f) => f.endsWith('.tsx'))
+    .map((f) => f.replace(/\.tsx$/, ''))
+    .sort();
+  const missing = chartFiles.filter((mod) => !new RegExp(`\\b${mod}\\b`).test(UI_KIT_SOURCES));
+  assert.deepEqual(
+    missing,
+    [],
+    `Unregistered chart module(s) missing from /kit: ${missing.join(', ')}. Add a live specimen in app/kit/KitLab.tsx.`,
+  );
+});
+
+test('every app/(student)/**/page.tsx route is registered in /preview/[screen]', () => {
+  const studentPages = walk('app/(student)', ['.tsx'])
+    .filter((rel) => rel.endsWith('/page.tsx'))
+    .map((rel) => '/' + rel.slice('app/(student)/'.length, -'/page.tsx'.length))
+    .sort();
+
+  const registrySrc = readFileSync(join(ROOT, 'lib/preview-routes.ts'), 'utf8');
+  const previewSrc = readFileSync(join(ROOT, 'app/(preview)/preview/[screen]/page.tsx'), 'utf8');
+
+  const registered = new Map();
+  for (const m of registrySrc.matchAll(/slug:\s*'([^']+)'[^}]*routePattern:\s*'([^']+)'/g)) {
+    registered.set(m[2], m[1]);
+  }
+
+  const missingFromRegistry = studentPages.filter((route) => !registered.has(route));
+  assert.deepEqual(
+    missingFromRegistry,
+    [],
+    `Unregistered student route(s) missing from lib/preview-routes.ts: ${missingFromRegistry.join(', ')}.`,
+  );
+
+  const missingFromSwitch = studentPages.filter((route) => {
+    const slug = registered.get(route);
+    return !new RegExp(`case\\s+'${slug}'\\s*:`).test(previewSrc);
+  });
+  assert.deepEqual(
+    missingFromSwitch,
+    [],
+    `Registered student route(s) missing a render case in app/(preview)/preview/[screen]/page.tsx: ${missingFromSwitch.join(', ')}.`,
+  );
+});
+
+test('DESIGN.md stays in-repo with no external Claude artifact links', () => {
+  const doc = readFileSync(join(ROOT, 'DESIGN.md'), 'utf8');
+  assert.equal(/claude\.ai\/artifact/i.test(doc), false, 'DESIGN.md must not delegate component reference to external Claude artifacts.');
+});
+
 const COMPOSITED_PROPS = new Set(['transform', 'opacity', 'none']);
 // Ratchet: remaining raw duration literals (infinite loading indicators ui-spin and ui-nav-pending).
 // Never raise this; use var(--dur-fast), var(--dur-base), or var(--dur-slow) for UI motion.

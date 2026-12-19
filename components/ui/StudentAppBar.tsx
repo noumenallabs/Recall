@@ -13,8 +13,17 @@ import {TopNav, isActivePath, isFocusPath} from './BottomNav';
  *   (Guide when onboarding is enabled + Settings gear on every non-focus route).
  * - On desktop (>=960px): TopNav.
  */
-export function StudentAppBar({showGuide = false}: {showGuide?: boolean}) {
-  const pathname = usePathname() ?? '/';
+export type StudentAppBarProps = {
+  showGuide?: boolean;
+  /** Overrides the active pathname for /preview/[screen] and /kit visual QA. */
+  pathnameOverride?: string;
+  /** Renders TopNav inline so /kit can demonstrate the bar on narrow viewports. */
+  inline?: boolean;
+};
+
+export function StudentAppBar({showGuide = false, pathnameOverride, inline = false}: StudentAppBarProps) {
+  const livePathname = usePathname() ?? '/';
+  const pathname = pathnameOverride ?? livePathname;
   if (isFocusPath(pathname)) return null;
 
   const mobileActions = (
@@ -52,7 +61,7 @@ export function StudentAppBar({showGuide = false}: {showGuide?: boolean}) {
         right={
           <>
             {mobileActions}
-            <TopNav showGuide={showGuide} />
+            <TopNav showGuide={showGuide} activePath={pathnameOverride} inline={inline} />
           </>
         }
       />
