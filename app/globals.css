@@ -2641,29 +2641,6 @@ body:has(main .msheet) .ui-appbar__inner { padding-inline: calc(max(0px, 50% - 5
 .cov__seg[data-s="unseen"] { background: var(--surface-2); }
 .cov__seg:hover { filter: brightness(1.12); }
 
-.activity { display: grid; gap: var(--space-3); padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--surface); }
-.activity__stats { display: flex; flex-wrap: wrap; gap: var(--space-6); }
-.stat { display: grid; gap: 2px; margin: 0; }
-.stat__label { font-size: 12px; color: var(--ink-2); }
-.stat__value { font-size: 26px; line-height: 30px; font-weight: 650; font-variant-numeric: tabular-nums; }
-.activity__plot { padding-top: var(--space-5); }
-.activity__cols { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 4px; align-items: end; height: 120px; border-bottom: 1px solid var(--line-strong); }
-.activity__col { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; cursor: default; }
-.activity__col:hover { background: color-mix(in srgb, var(--chart-hold) 18%, transparent); border-radius: 4px 4px 0 0; }
-.activity__stack { position: relative; display: flex; flex-direction: column; gap: 2px; width: min(100%, 20px); min-height: 0; }
-.activity__seg { min-height: 2px; }
-.activity__seg:first-child { border-radius: 4px 4px 0 0; }
-.activity__seg[data-s="right"] { background: var(--chart-right); }
-.activity__seg[data-s="wrong"] { background: repeating-linear-gradient(135deg, var(--chart-wrong) 0 2px, color-mix(in srgb, var(--chart-wrong) 35%, transparent) 2px 4px); }
-.activity__n { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); font-size: 12px; font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.activity__axis { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 4px; padding-top: 4px; font-size: 11px; color: var(--ink-2); }
-.activity__axis span { text-align: center; white-space: nowrap; overflow: visible; }
-.activity__axis span:last-child { text-align: right; }
-.chart-table summary { cursor: pointer; font-size: 13px; color: var(--ink-2); }
-.chart-table table { margin-top: var(--space-2); width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
-.chart-table th, .chart-table td { padding: 4px 6px; border-bottom: 1px solid var(--line); text-align: right; }
-.chart-table th[scope="row"], .chart-table thead th:first-child { text-align: left; font-weight: 500; }
-
 .concepts { display: grid; gap: var(--space-3); }
 .concepts__filters { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .chip-filter {
