@@ -3,6 +3,7 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {Button, ConfidenceStrip, LinkButton, OptionButton, Palette, type Confidence} from '../ui';
 import type {MockProfileId, RecentMockRow, ServerMockItem, ServerMockResult, ServerMockSession} from '../../lib/traps';
+import {createMockAnswerFlusher, type MockAnswerFlusher} from '../../lib/mock-answer-flusher';
 import {chooseOption, realActions} from './actions';
 import {formatDay} from './format';
 
@@ -132,6 +133,17 @@ export function ServerMockFlow({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [confirmSubmit, setConfirmSubmit] = useState(false);
+  const itemsRef = useRef<ServerMockItem[]>([]);
+  const flusherRef = useRef<MockAnswerFlusher | null>(null);
+  const submittingRef = useRef(false);
+  const prevIndexRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      flusherRef.current?.dispose();
+      flusherRef.current = null;
+    };
+  }, []);
 
   async function start() {
     if (busy) return;
@@ -148,6 +160,13 @@ export function ServerMockFlow({
     const initialRemainingMs = Math.max(0, Number.isFinite(serverDelta) ? serverDelta : 0);
     const deadlineEpoch = Date.now() + initialRemainingMs;
     setTimerConfig({deadlineEpoch, initialRemainingMs});
+    flusherRef.current?.dispose();
+    flusherRef.current = createMockAnswerFlusher({
+      saveBatch: (answers) => realActions.saveMockAnswersAction({sessionId: s.sessionId, answers}),
+    });
+    itemsRef.current = s.items;
+    submittingRef.current = false;
+    prevIndexRef.current = 0;
     setSession(s);
     setItems(s.items);
     setCurrentIndex(0);
@@ -155,32 +174,59 @@ export function ServerMockFlow({
     setConfirmSubmit(false);
   }
 
-  async function persistItem(nextItem: ServerMockItem) {
-    if (!session) return;
-    await realActions.saveMockAnswerAction({
-      sessionId: session.sessionId,
-      itemIndex: nextItem.itemIndex,
-      selectedIndices: nextItem.selectedIndices,
-      confidence: nextItem.confidence,
-      marked: nextItem.marked,
-      visited: true,
-    });
+  function goToQuestion(nextIndex: number) {
+    setCurrentIndex(nextIndex);
+    void flusherRef.current?.flushNow();
   }
 
-  async function finishMock() {
-    if (!session || busy) return;
+  async function finishMock(reason: 'manual' | 'timer' = 'manual') {
+    if (!session || submittingRef.current) return;
+    submittingRef.current = true;
     setBusy(true);
     setError(null);
+    const flushed = await flusherRef.current?.drain();
+    if (flushed && !flushed.ok) {
+      if (reason === 'manual' || flushed.message !== 'The time limit for this mock has passed.') {
+        submittingRef.current = false;
+        setBusy(false);
+        setError(flushed.message || 'Could not save your latest answers. Check your connection and try again.');
+        return;
+      }
+    }
     const r = await realActions.submitMockAction(session.sessionId);
+    submittingRef.current = false;
     setBusy(false);
     if (!r.ok || !r.data) {
       setError(r.ok ? 'Could not submit mock.' : r.message);
       return;
     }
+    flusherRef.current?.dispose();
+    flusherRef.current = null;
     setResult(r.data);
     setSession(null);
   }
 
+  useEffect(() => {
+    if (!session) {
+      prevIndexRef.current = null;
+      return;
+    }
+    if (prevIndexRef.current !== null && prevIndexRef.current !== currentIndex) {
+      void flusherRef.current?.flushNow();
+    }
+    prevIndexRef.current = currentIndex;
+  }, [session, currentIndex]);
+
+  useEffect(() => {
+    if (!session) return;
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+        void flusherRef.current?.flushNow();
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => document.removeEventListener('visibilitychange', onVisibilityChange);
+  }, [session]);
   const paletteItems = useMemo(
     () =>
       items.map((it, idx) => ({
@@ -333,9 +379,18 @@ export function ServerMockFlow({
     const item = items[currentIndex];
 
     function updateCurrent(patch: Partial<ServerMockItem>) {
-      const next = {...item, ...patch, visited: true};
-      setItems((prev) => prev.map((it, idx) => (idx === currentIndex ? next : it)));
-      void persistItem(next);
+      const current = itemsRef.current[currentIndex] ?? item;
+      const next = {...current, ...patch, visited: true};
+      const updated = itemsRef.current.map((it, idx) => (idx === currentIndex ? next : it));
+      itemsRef.current = updated;
+      setItems(updated);
+      flusherRef.current?.markDirty({
+        itemIndex: next.itemIndex,
+        selectedIndices: next.selectedIndices,
+        confidence: next.confidence,
+        marked: next.marked,
+        visited: true,
+      });
     }
 
     return (
@@ -349,7 +404,7 @@ export function ServerMockFlow({
             key={session.sessionId}
             deadlineEpoch={timerConfig.deadlineEpoch}
             initialRemainingMs={timerConfig.initialRemainingMs}
-            onExpire={() => void finishMock()}
+            onExpire={() => void finishMock('timer')}
           />
         </header>
 
@@ -411,14 +466,14 @@ export function ServerMockFlow({
               <Button
                 variant="secondary"
                 disabled={currentIndex === 0}
-                onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
+                onClick={() => goToQuestion(Math.max(0, currentIndex - 1))}
               >
                 Previous
               </Button>
               <Button
                 variant="secondary"
                 disabled={currentIndex >= items.length - 1}
-                onClick={() => setCurrentIndex((i) => Math.min(items.length - 1, i + 1))}
+                onClick={() => goToQuestion(Math.min(items.length - 1, currentIndex + 1))}
               >
                 Next
               </Button>
@@ -439,7 +494,7 @@ export function ServerMockFlow({
               </Button>
             ) : (
               <>
-                <Button size="lg" loading={busy} onClick={() => void finishMock()}>
+                <Button size="lg" loading={busy} onClick={() => void finishMock('manual')}>
                   Yes, grade my paper
                 </Button>
                 <Button variant="secondary" onClick={() => setConfirmSubmit(false)}>

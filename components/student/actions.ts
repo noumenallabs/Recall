@@ -16,6 +16,7 @@ import {
   previewIntervalsAction,
   removeEntryAction,
   saveMockAnswerAction,
+  saveMockAnswersAction,
   setPrefsAction,
   startMockAction,
   submitMockAction,
@@ -40,6 +41,7 @@ const serverActions = {
   contrastCardAfterMissesAction,
   startMockAction,
   saveMockAnswerAction,
+  saveMockAnswersAction,
   submitMockAction,
   nextCardAction,
   huntAction,
@@ -71,6 +73,10 @@ function succeeded(result: unknown): boolean {
   return !(result && typeof result === 'object' && 'ok' in result && result.ok === false);
 }
 
+// Batched mock answer saves are managed by the single-flight dirty-map flusher, which
+// retries the newest snapshot on failure and must not blindly replay stale payloads.
+const NO_RETRY = new Set(['saveMockAnswersAction']);
+
 function resilient<A extends unknown[], R>(name: string, action: (...args: A) => Promise<R>): (...args: A) => Promise<R | Failure> {
   return async (...args: A) => {
     for (let attempt = 0; ; attempt++) {
@@ -83,7 +89,7 @@ function resilient<A extends unknown[], R>(name: string, action: (...args: A) =>
         if (/server action/i.test(text)) {
           return {ok: false, message: 'Recall was updated. Reload the page to continue; your answers so far are saved.'};
         }
-        if (attempt >= 1) {
+        if (NO_RETRY.has(name) || attempt >= 1) {
           return {ok: false, message: 'Could not reach Recall. Check your connection and try again.'};
         }
         await new Promise((resolve) => setTimeout(resolve, 800));
@@ -200,6 +206,7 @@ export const previewActions: StudentActions = {
   contrastCardAfterMissesAction: async () => ({ok: true, data: null}),
   startMockAction: async () => ({ok: false, message: 'Preview mode has no live mock session.'}),
   saveMockAnswerAction: async () => ({ok: true, data: {ok: true, savedAt: new Date().toISOString()}}),
+  saveMockAnswersAction: async (input) => ({ok: true, data: {ok: true, savedCount: input.answers.length, savedAt: new Date().toISOString()}}),
   submitMockAction: async () => ({ok: false, message: 'Preview mode has no live mock session.'}),
   diagnosticSummaryAction: async () => ({ok: true, data: {result: null, comparison: null}}),
   nextCardAction: async () => {

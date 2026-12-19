@@ -20,7 +20,7 @@ test('the timed mock is graded on the server with no client answer keys', () => 
   assert.match(mockPage, /ServerMockFlow/);
   const mockFlow = src('components/student/ServerMockFlow.tsx');
   assert.match(mockFlow, /startMockAction/);
-  assert.match(mockFlow, /saveMockAnswerAction/);
+  assert.match(mockFlow, /saveMockAnswersAction/);
   assert.match(mockFlow, /submitMockAction/);
   assert.doesNotMatch(mockFlow, /answerKeyByItemId|scoreMockSession/);
 });
