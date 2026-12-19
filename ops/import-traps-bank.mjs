@@ -314,8 +314,32 @@ export async function importInto(client, plan, {agent} = {}) {
     throw fail(`concept upsert failed: ${err.code ?? ''} ${err.message}`.trim());
   }
 
+  // Packets are all-or-nothing, so a key already in draft_packet_entries is a committed packet.
+  // Look them up once so a resumed run doesn't spend a round trip on each one.
+  let committed = new Set();
+  try {
+    const {rows} = await client.query(
+      'select distinct packet_key from gate.draft_packet_entries where packet_key = any($1::text[])',
+      [plan.packets.map((p) => p.key)],
+    );
+    committed = new Set(rows.map((r) => r.packet_key));
+  } catch {
+    // Without read access to the gate, fall back to asking the RPC about every packet.
+  }
+
   const packets = [];
   for (const packet of plan.packets) {
+    if (committed.has(packet.key)) {
+      packets.push({
+        key: packet.key,
+        concepts: packet.conceptIds.length,
+        notes: packet.noteCount,
+        questions: packet.questionCount,
+        inserted: 0,
+        unchanged: packet.entries.length,
+      });
+      continue;
+    }
     await client.query('begin');
     try {
       await asAgent();

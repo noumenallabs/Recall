@@ -287,18 +287,24 @@ export function reserveRows(records) {
   });
 }
 
-// Inserts reserved questions in one transaction; existing item_ids are left as they are.
+// Inserts reserved questions in one transaction; existing item_ids are left as they are. Rows go in
+// batches (one statement each), so a slow link to a remote database costs a few round trips, not one per row.
+const RESERVE_BATCH = 500;
 export async function importReserve(client, rows) {
   let inserted = 0;
   await client.query('begin');
   try {
-    for (const r of rows) {
+    for (let i = 0; i < rows.length; i += RESERVE_BATCH) {
+      const batch = rows.slice(i, i + RESERVE_BATCH);
       const res = await client.query(
         `insert into question_reserve.past_exam_questions
            (item_id, collection, source_id, subject, stem, options, answer_index, flags, provenance)
-         values ($1, $2, $3, $4, $5, $6::jsonb, $7, array(select jsonb_array_elements_text($8::jsonb)), $9::jsonb)
+         select r.item_id, r.collection, r.source_id, r.subject, r.stem, r.options, r.answer_index,
+           array(select jsonb_array_elements_text(r.flags)), r.provenance
+         from jsonb_to_recordset($1::jsonb) as r(item_id text, collection text, source_id text, subject text, stem text,
+           options jsonb, answer_index int, flags jsonb, provenance jsonb)
          on conflict (item_id) do nothing`,
-        [r.item_id, r.collection, r.source_id, r.subject, r.stem, JSON.stringify(r.options), r.answer_index, JSON.stringify(r.flags), JSON.stringify(r.provenance)],
+        [JSON.stringify(batch)],
       );
       inserted += res.rowCount ?? res.affectedRows ?? 0;
     }
