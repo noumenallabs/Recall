@@ -10,7 +10,7 @@ export type ProgressProps = {
 
 export function Progress({label, value, max = 100, className}: ProgressProps) {
   const clamped = Math.min(max, Math.max(0, value));
-  const percent = max > 0 ? (clamped / max) * 100 : 0;
+  const ratio = max > 0 ? clamped / max : 0;
   return (
     <div
       role="progressbar"
@@ -20,7 +20,7 @@ export function Progress({label, value, max = 100, className}: ProgressProps) {
       aria-valuenow={clamped}
       className={cx('ui-progress', className)}
     >
-      <div className="ui-progress__bar" style={{width: `${percent}%`}} />
+      <div className="ui-progress__bar" style={{transform: `scaleX(${ratio})`}} />
     </div>
   );
 }

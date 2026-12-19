@@ -51,6 +51,11 @@ export function addDaysIso(isoDate: string, days: number): string;
 
 export function buildCountdownPlan(input: CountdownPlanInput): CountdownPlan;
 
+export function computeMissedDays(
+  activityDays: readonly { day: string; answered: number }[] | null | undefined,
+  today: string
+): number;
+
 export function replanAfterMissedDays(
   planInput: CountdownPlanInput,
   missedDays?: number

@@ -5,10 +5,10 @@ import {Button, LinkButton, Tag} from '../ui';
 import type {Confidence} from '../ui';
 import type {Graded, StudyCard} from '../../lib/traps';
 import {chooseOption, newRequestKey, previewActions, realActions} from './actions';
-import {QuestionView} from './QuestionView';
 import {FocusHeader} from './FocusHeader';
 import {ReviewProvenance} from './ReviewProvenance';
-import {MissPicker} from './QuizFlow';
+import {PracticeSessionShell, PracticeSessionSummary} from './PracticeSessionShell';
+import {usePracticeSession} from './usePracticeSession';
 import {ClearedStamp} from '../svg/BrandMark';
 import {ClearedMark, TrapMarginHook} from '../svg/ExamPrimitives';
 
@@ -26,13 +26,13 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
   const [error, setError] = useState<string | null>(null);
   const [skippable, setSkippable] = useState(false);
   const stem = useRef<HTMLHeadingElement>(null);
-  useEffect(() => {if (phase === 'test') stem.current?.focus();}, [phase, position]);
+  useEffect(() => {
+    if (phase === 'test') stem.current?.focus();
+  }, [phase, position]);
   // Set synchronously: two taps in one frame both see busy === false.
   const sending = useRef(false);
   // One request key per card answer, reused if Check is sent again.
   const answerKey = useRef<string | null>(null);
-
-  const ready = !skippable && selected.length > 0 && (!card?.askConfidence || confidence !== null);
 
   async function check(overrideConfidence?: Confidence) {
     const effectiveConfidence = overrideConfidence ?? confidence;
@@ -42,22 +42,38 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     setBusy(true);
     setError(null);
     answerKey.current ??= newRequestKey();
-    const r = await act.answerAction({
+    const payload = {
       requestKey: answerKey.current,
       itemId: card.itemId,
       versionId: card.versionId,
       selectedIndices: selected,
       confidence: card.askConfidence ? effectiveConfidence : null,
       mode: card.mode,
-    });
-    sending.current = false;
-    setBusy(false);
-    if (!r.ok) {
-      setError(r.message);
-      setSkippable('skippable' in r && Boolean(r.skippable));
-      return;
+    };
+    try {
+      const r = await act.answerAction(payload);
+      sending.current = false;
+      setBusy(false);
+      if (!r.ok) {
+        const expired = Boolean('sessionExpired' in r && r.sessionExpired);
+        if (expired) {
+          session.enqueueOfflineAnswer(payload, {sessionExpired: true});
+        }
+        setError(r.message);
+        setSkippable('skippable' in r && Boolean(r.skippable));
+        return;
+      }
+      session.setSyncState('saved');
+      setGraded(r.data);
+    } catch {
+      sending.current = false;
+      setBusy(false);
+      if (session.enqueueOfflineAnswer(payload)) {
+        setError('Could not reach Recall. Kept on this phone for 7 days; it will save when you reconnect.');
+      } else {
+        setError('Could not reach Recall. Try again.');
+      }
     }
-    setGraded(r.data);
   }
 
   async function next() {
@@ -73,6 +89,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
       return;
     }
     answerKey.current = null;
+    session.resetForNextQuestion();
     setSelected([]);
     setSkippable(false);
     setConfidence(null);
@@ -87,132 +104,173 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     setPhase('read');
   }
 
-  // Keys: 1 to 4 choose an option, Enter moves on. Native buttons keep their own Enter behaviour.
-  useEffect(() => {
-    if (phase !== 'test' || !card) return;
-    const optionCount = card.options.length;
-    function onKey(event: KeyboardEvent) {
-      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
-      const target = event.target as HTMLElement | null;
-      const tag = target?.tagName ?? '';
-      if (event.key === 'Enter') {
-        // A confidence choice keeps focus after it is picked; Enter there checks the answer.
-        const onConfidence = (event.target as HTMLElement | null)?.getAttribute('role') === 'radio';
-        if (!onConfidence && ['BUTTON', 'INPUT', 'SELECT', 'TEXTAREA', 'A', 'SUMMARY'].includes(tag)) return;
-        event.preventDefault();
-        if (graded) void next();
-        else void check();
-        return;
+  const session = usePracticeSession({
+    act,
+    preview,
+    active: phase === 'test' && Boolean(card),
+    itemId: card?.itemId ?? null,
+    optionCount: card?.options.length ?? 0,
+    askConfidence: Boolean(card?.askConfidence),
+    selectedCount: selected.length,
+    revealed: Boolean(graded),
+    locked: Boolean(answerKey.current),
+    onSelectOption: (index) => {
+      if (card && !graded && !answerKey.current) {
+        setSelected((p) => chooseOption(p, index, card.selectionKind === 'multiple'));
       }
-      if (/^[1-9]$/.test(event.key) && !graded && target?.closest('.student-question')) {
-        const index = Number(event.key) - 1;
-        if (index < optionCount && !answerKey.current) setSelected((p) => chooseOption(p, index, card?.selectionKind === 'multiple'));
-      }
-    }
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    },
+    onSelectConfidence: (value) => {
+      if (!answerKey.current) setConfidence(value);
+    },
+    onCheck: () => {
+      void check();
+    },
+    onAdvance: () => {
+      void next();
+    },
   });
 
   if (phase === 'done' || !card) {
     return (
-      <div className="student-stack focus-session">
-        <FocusHeader label="Study session" mode="study" />
-        <div style={{margin: '8px 0'}}>
-          <ClearedStamp size={96} label="All study cards cleared for today" />
-        </div>
-        <h1 className="student-h1">Clear. Nothing left for today.</h1>
-        <div className="student-cta-group">
-          <LinkButton href="/bank" size="lg" variant="secondary" className="student-cta">
-            Keep going: practise a subject
-          </LinkButton>
-          <LinkButton href="/" size="lg" variant="ghost" className="student-cta">
-            Back to home
-          </LinkButton>
-        </div>
-      </div>
+      <PracticeSessionSummary
+        headerLabel="Study session"
+        mode="study"
+        mark={
+          <div style={{margin: '8px 0'}}>
+            <ClearedStamp size={96} label="All study cards cleared for today" />
+          </div>
+        }
+        heading="Clear. Nothing left for today."
+        actions={
+          <>
+            <LinkButton href="/bank" size="lg" variant="secondary" className="student-cta">
+              Keep going: practise a subject
+            </LinkButton>
+            <LinkButton href="/" size="lg" variant="ghost" className="student-cta">
+              Back to home
+            </LinkButton>
+          </>
+        }
+      />
     );
   }
 
-  const bar = (
-    <div className="student-sticky">
-      {error ? <p className="student-error" role="alert">{error}</p> : null}
-      {phase === 'read' ? (
-        <Button size="lg" className="student-cta" onClick={() => setPhase('test')}>
-          I’ve read it. Test me
-        </Button>
-      ) : graded || skippable ? (
-        <Button size="lg" className="student-cta" loading={busy} onClick={() => void next()}>
-          {skippable ? 'Refresh card' : 'Next card'}
-        </Button>
-      ) : (
-        <Button size="lg" className="student-cta" disabled={!ready} loading={busy} onClick={() => void check()}>
-          {selected.length === 0 ? 'Choose an answer' : card?.askConfidence && confidence === null ? 'Select confidence' : 'Check answer'}
-        </Button>
-      )}
-    </div>
-  );
+  // The badge belongs to what is on screen: the note while reading, the question when testing.
+  const provenance = <ReviewProvenance basis={phase === 'read' ? (card.card.reviewBasis ?? null) : card.reviewBasis} />;
 
-  return (
-    <>
-      <div className="student-stack focus-session">
-        <FocusHeader label="Study progress" done={position - 1} total={position - 1 + card.queueRemaining} mode="study" />
-        <div className="student-card-head">
-          <p className="ui-caption student-muted">
-            Card {position} of {position - 1 + card.queueRemaining}
-          </p>
-          <div className="student-card-tags">
-            <Tag>{card.subject}</Tag>
-            {/* The badge belongs to what is on screen: the note while reading, the question when testing. */}
-            <ReviewProvenance basis={phase === 'read' ? (card.card.reviewBasis ?? null) : card.reviewBasis} />
+  if (phase === 'read') {
+    return (
+      <>
+        <div className="student-stack focus-session">
+          <FocusHeader label="Study progress" done={position - 1} total={position - 1 + card.queueRemaining} mode="study" />
+          <div className="student-card-head">
+            <p className="ui-caption student-muted">
+              Card {position} of {position - 1 + card.queueRemaining}
+            </p>
+            <div className="student-card-tags">
+              <Tag>{card.subject}</Tag>
+              {provenance}
+            </div>
           </div>
-        </div>
-        <h1 className="student-h1">{card.title}</h1>
-
-        {phase === 'read' ? (
+          <h1 className="student-h1">{card.title}</h1>
           <div className="student-stack">
             <p className="student-core">{card.card.core}</p>
             <section className="student-trap" aria-labelledby={`trap-${card.itemId}`}>
-              <p id={`trap-${card.itemId}`} className="ui-caption student-trap__label" style={{display: 'inline-flex', alignItems: 'center', gap: 6}}>
+              <p
+                id={`trap-${card.itemId}`}
+                className="ui-caption student-trap__label"
+                style={{display: 'inline-flex', alignItems: 'center', gap: 6}}
+              >
                 <TrapMarginHook size={15} />
                 <span>The trap</span>
               </p>
               <p>{card.card.trap}</p>
             </section>
           </div>
-        ) : (
-          <QuestionView
-            stem={card.stem}
-            options={card.options}
-            selected={selected}
-            multiple={card.selectionKind === 'multiple'}
-            stemRef={stem}
-            stemLabel={'Card ' + position}
-            reviewBasis={card.reviewBasis}
-            reviewedAt={card.reviewedAt}
-            itemId={preview ? undefined : card.itemId}
-            versionId={preview ? undefined : card.versionId}
-            onSelect={(index) => {
-              if (!graded && !answerKey.current) setSelected((p) => chooseOption(p, index, card.selectionKind === 'multiple'));
-            }}
-            askConfidence={card.askConfidence}
-            confidence={confidence}
-            onConfidence={(value) => {
-              if (answerKey.current) return;
-              setConfidence(value);
-            }}
-            reveal={graded}
-          />
-        )}
+        </div>
+        <div className="student-sticky">
+          {error ? (
+            <p className="student-error" role="alert">
+              {error}
+            </p>
+          ) : null}
+          <Button size="lg" className="student-cta" onClick={() => setPhase('test')}>
+            I’ve read it. Test me
+          </Button>
+        </div>
+      </>
+    );
+  }
 
-        {graded && !graded.correct ? <MissPicker key={card.itemId} itemId={card.itemId} act={act} confidence={confidence} /> : null}
-        {graded?.cleared ? (
+  return (
+    <PracticeSessionShell
+      questionRoot={session.questionRoot}
+      headerLabel="Study progress"
+      done={graded ? position : position - 1}
+      current={position - 1}
+      total={position - 1 + card.queueRemaining}
+      mode="study"
+      srHeading={card.title}
+      subject={card.subject}
+      contextTitle={card.title}
+      provenance={provenance}
+      itemId={card.itemId}
+      versionId={card.versionId}
+      conceptId={card.conceptId}
+      stem={card.stem}
+      options={card.options}
+      selected={selected}
+      multiple={card.selectionKind === 'multiple'}
+      stemRef={stem}
+      stemLabel={'Card ' + position}
+      reviewBasis={card.reviewBasis}
+      reviewedAt={card.reviewedAt}
+      askConfidence={card.askConfidence}
+      confidence={confidence}
+      onSelect={(index) => {
+        if (!graded && !answerKey.current) setSelected((p) => chooseOption(p, index, card.selectionKind === 'multiple'));
+      }}
+      onConfidence={(value) => {
+        if (answerKey.current) return;
+        setConfidence(value);
+      }}
+      reveal={graded}
+      preview={preview}
+      act={act}
+      intervalPreview={session.intervalPreview}
+      saved={session.savedIds.has(card.itemId)}
+      onToggleSave={() => void session.toggleSave(card.itemId)}
+      saveBusy={session.saveBusy}
+      queuedCount={session.queuedCount}
+      queuedVersionChanged={session.queuedVersionChanged}
+      sessionExpired={session.sessionExpired}
+      syncState={session.syncState}
+      flushing={session.flushing}
+      onFlushQueued={() => void session.flushQueued()}
+      sourcesOpen={session.sourcesOpen}
+      reportOpen={session.reportOpen}
+      onToggleSources={session.toggleSources}
+      onToggleReport={session.toggleReport}
+      afterQuestion={
+        graded?.cleared ? (
           <p className="student-cleared" style={{display: 'inline-flex', alignItems: 'center', gap: 8}}>
             <ClearedMark size={22} />
             <span>Cleared. Off your list.</span>
           </p>
-        ) : null}
-      </div>
-      {bar}
-    </>
+        ) : null
+      }
+      error={error}
+      skippable={skippable}
+      skippableActions={
+        <Button size="lg" variant="secondary" className="student-cta" loading={busy} onClick={() => void next()}>
+          Refresh card
+        </Button>
+      }
+      busy={busy}
+      onCheck={() => void check()}
+      onNext={() => void next()}
+      nextLabel={skippable ? 'Refresh card' : 'Next card'}
+      checkLabel="Check answer"
+    />
   );
 }

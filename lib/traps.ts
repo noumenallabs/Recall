@@ -1,6 +1,6 @@
 import 'server-only';
 import {cache} from 'react';
-import {asVerified,asVerifiedBatch,asVerifiedOnce,authConfig,errorCode,type RuntimeTiming,type VerifiedBatchClient} from './session';
+import {asVerifiedOnce,asVerifiedPipelined,authConfig,errorCode,type RuntimeTiming} from './session';
 import type {BankDifficulty,BankSource} from './paged-run';
 
 // Typed wrappers over the traps.* RPCs. Identity always comes from the server
@@ -16,7 +16,12 @@ export type Receipt={gtId:string;name:string;platform:string;takenOn:string;trap
  readyNow:number;later:number;waiting:number;cleared:number;disputedOnly:number};
 export type ConceptRow={conceptId:string;title:string;subject:string;timesLogged:number;firstLoggedAt:string;clearedAt:string|null;studyable:boolean;sureCorrect:number};
 export type GtRow={gtId:string;name:string;takenOn:string;traps:number;rate:number|null};
-export type Prefs={exam:'neetpg'|'inicet';showMarks:boolean;reminder:string|null};
+export type ReminderChannel='email'|'push';
+export type Prefs={exam:'neetpg'|'inicet';showMarks:boolean;reminder:string|null;reminderTz?:string;reminderEnabled?:boolean;reminderChannel?:ReminderChannel};
+export type StudyProfile={exam:'neetpg'|'inicet';showMarks:boolean;reminder:string|null;targetSitting:string|null;dailyMinutes:number;reminderTz:string;reminderEnabled:boolean;reminderChannel:ReminderChannel;hasPushSubscription:boolean;dailyTarget:number;reviewTarget:number;newTarget:number;missedDays:number};
+export type SavedPlanner={targetSitting:string|null;dailyMinutes:number;dailyTarget:number;missedDays:number};
+export type LatestGtSummary={gtId:string;name:string;traps:number};
+export type TodayTrapSummary={studyableTraps:number;latestGt:LatestGtSummary|null};
 export type Overview={concepts:ConceptRow[];gts:GtRow[];prefs:Prefs|null};
 export type StudyCard={conceptId:string;title:string;subject:string;card:{core:string;trap:string;itemId?:string;reviewBasis?:'ai'|'clinician'|null};mode:'practice'|'retest';
  itemId:string;versionId:string;selectionKind:'single'|'multiple';reviewedAt:string|null;stem:string;options:string[];askConfidence:boolean;queueRemaining:number;reviewBasis:'ai'|'clinician'|null};
@@ -40,7 +45,7 @@ export type DiagnosticComparison={matched:number;baselineCorrect:number;recheckC
  byConfidence?:{sure:ComparisonConfidencePair;unsure:ComparisonConfidencePair;guess:ComparisonConfidencePair};
  sureDropped?:{itemId:string;conceptId:string;title:string}[]};
 export type DiagnosticSummary={result:DiagnosticResult|null;comparison:DiagnosticComparison|null};
-export type Progress={streak:number;answered:number;answeredToday:number;dailyDoneToday:number;dueToday:number;dailySize:number;
+export type Progress={streak:number;answered:number;answeredToday:number;dailyDoneToday:number;dueToday:number;dailySize:number;missedDays?:number;
  subjects:SubjectScore[];retention:{answered:number;correct:number};baseline:DiagnosticResult|null;recheck:DiagnosticResult|null;comparison:DiagnosticComparison|null;recheckOpensOn:string|null;recheckOpensAt:string|null;recheckOpen:boolean};
 
 export type MissReason='didnt_know'|'mixed_up'|'misread'|'trap';
@@ -70,10 +75,12 @@ export type QuestionIssueRow={id:string;itemId:string;versionId:string;kind:stri
 export type ContrastCard={cardId:string;versionId:string;conceptA:string;conceptB:string;titleA:string;titleB:string;subject:string|null;
  rows:{feature:string;a:string;b:string}[];tell:string;sources:{label:string;url:string}[];reviewBasis:'ai'|'clinician'|null};
 export type MockProfileId='neet-pg'|'ini-cet';
+export type ServerMockSection={index:number;label:string;startIndex:number;endIndex:number;durationSeconds?:number;
+ startedAt?:string|null;deadlineAt?:string|null;locked?:boolean;lockedAt?:string|null};
 export type ServerMockItem={itemIndex:number;itemId:string;versionId:string;subject:string|null;selectionKind:'single'|'multiple';
  stem:string;options:string[];selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;marked:boolean;visited:boolean};
 export type ServerMockSession={sessionId:string;profileId:MockProfileId;startedAt:string;deadlineAt:string;serverNow:string;
- totalItems:number;sections:{index:number;label:string;startIndex:number;endIndex:number}[];items:ServerMockItem[]};
+ totalItems:number;activeSectionIndex:number;lastVisitedIndex?:number;sections:ServerMockSection[];items:ServerMockItem[]};
 export type MockConfidenceStat={right:number;wrong:number;marks:number};
 export type ServerMockResult={sessionId:string;profileId:MockProfileId;submittedAt:string;totalItems:number;answered:number;
  correct:number;wrong:number;skipped:number;score:number;maxScore:number;markCorrect:number;markWrong:number;
@@ -90,19 +97,18 @@ export const configured=()=>Boolean(authConfig());
 
 async function rpc<T>(sql:string,args:unknown[]=[],timing:RuntimeTiming='rpc'):Promise<T|null>{
  if(!args.length){const r=await asVerifiedOnce<{r:T}>(sql,timing);return r&&((r.rows[0]?.r??null) as T);}
- return asVerified(async c=>{
-  const {rows}=await c.query(sql,args);
-  return (rows[0]?.r??null) as T;
- },timing);
+ const r=await asVerifiedPipelined<{r:T}>(sql,args,timing);
+ return r&&((r.rows[0]?.r??null) as T);
 }
 
 async function exec(sql:string,args:unknown[]=[],timing:RuntimeTiming='rpc'):Promise<true|null>{
  if(!args.length)return (await asVerifiedOnce(sql,timing))&&true;
- return asVerified(async c=>{await c.query(sql,args);return true as const;},timing);
+ return (await asVerifiedPipelined(sql,args,timing))&&true;
 }
 async function rpcBox<T>(sql:string,args:unknown[]=[],timing:RuntimeTiming='rpc'):Promise<{value:T|null}|null>{
  if(!args.length){const r=await asVerifiedOnce<{r:T}>(sql,timing);return r&&{value:(r.rows[0]?.r??null) as T|null};}
- return asVerified(async c=>({value:((await c.query(sql,args)).rows[0]?.r??null) as T|null}),timing);
+ const r=await asVerifiedPipelined<{r:T}>(sql,args,timing);
+ return r&&{value:(r.rows[0]?.r??null) as T|null};
 }
 async function optionalRpc<T>(sql:string,args:unknown[]=[],timing:RuntimeTiming='rpc'):Promise<T|null>{
  try{return await rpc<T>(sql,args,timing);}
@@ -114,6 +120,8 @@ export const myRole=cache(async():Promise<Role|undefined>=>{
  return r===null?undefined:((r.rows[0]?.r??null) as Role);
 });
 export const overview=()=>rpc<Overview>('select traps.overview() as r');
+export const studentPrefs=()=>optionalRpc<Prefs>('select traps.student_prefs() as r');
+export const todayTrapSummary=()=>optionalRpc<TodayTrapSummary>('select traps.today_trap_summary() as r');
 export const receipt=(gt:string)=>rpc<Receipt>('select traps.receipt($1::uuid) as r',[gt]);
 export const nextCard=()=>rpcBox<StudyCard>('select traps.next_card() as r');
 export const weakestSubject=()=>rpc<string|null>('select traps.weakest_subject() as r');
@@ -175,15 +183,24 @@ export const contrastCardAfterMisses=(conceptId:string)=>optionalRpc<ContrastCar
 export const contrastSet=(cardId:string,limit=5)=>optionalRpc<QuizItem[]>('select traps.contrast_set($1::uuid,$2) as r',[cardId,limit]);
 
 // Phase 4 RPCs (server-graded timed mock)
+export type MockAnswerInput={itemIndex:number;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;marked:boolean;visited:boolean};
 export const startMock=(profile:MockProfileId='neet-pg')=>optionalRpc<ServerMockSession>('select traps.start_mock($1) as r',[profile]);
+export const activeMock=()=>optionalRpc<ServerMockSession>('select traps.active_mock() as r');
 export const saveMockAnswer=(input:{sessionId:string;itemIndex:number;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;marked:boolean;visited:boolean})=>
  optionalRpc<{ok:boolean;savedAt:string}>('select traps.save_mock_answer($1::uuid,$2,$3::int[],$4,$5,$6) as r',
   [input.sessionId,input.itemIndex,input.selectedIndices,input.confidence,input.marked,input.visited]);
+export const advanceMockSection=(sessionId:string,expectedSection:number|null=null)=>
+ optionalRpc<ServerMockSession>('select traps.advance_mock_section($1::uuid,$2) as r',[sessionId,expectedSection]);
+export const saveMockAnswers=(input:{sessionId:string;answers:MockAnswerInput[]})=>
+ optionalRpc<{ok:boolean;savedCount:number;savedAt:string}>('select traps.save_mock_answers($1::uuid,$2::jsonb) as r',
+  [input.sessionId,JSON.stringify(input.answers)]);
 export const submitMock=(sessionId:string)=>optionalRpc<ServerMockResult>('select traps.submit_mock($1::uuid) as r',[sessionId]);
 export const recentMocks=(limit=10)=>optionalRpc<RecentMockRow[]>('select traps.recent_mocks($1) as r',[limit]);
-export type MockReviewItem={itemIndex:number;itemId:string;title:string;subject:string;stem:string;
- options:{text:string;rationale:string|null}[];selectedIndices:number[];answerIndices:number[];confidence:'sure'|'unsure'|'guess'|null};
-/** Wrong answers in a submitted mock, with keys and rationales. Refused before submission. */
+export type MockReviewOutcome='wrong'|'skipped'|'correct';
+export type MockReviewItem={itemIndex:number;itemId:string;sectionIndex:number;title:string;subject:string;stem:string;
+ options:{text:string;rationale:string|null}[];selectedIndices:number[];answerIndices:number[];confidence:'sure'|'unsure'|'guess'|null;
+ marked:boolean;outcome:MockReviewOutcome};
+/** All items in a submitted mock with outcomes, keys, and rationales. Refused before submission. */
 export const mockReview=(sessionId:string)=>optionalRpc<MockReviewItem[]>('select traps.mock_review($1::uuid) as r',[sessionId]);
 /** The mock's Sure-and-wrong questions as a practice set (no keys). */
 export const mockMissesSet=(sessionId:string,limit=20)=>optionalRpc<QuizItem[]>('select traps.mock_misses_set($1::uuid,$2) as r',[sessionId,limit]);
@@ -211,73 +228,21 @@ export async function answer(input:{itemId:string;versionId:string;selectedIndic
  });
  return {...graded,sources};
 }
-export const setPrefs=(p:Prefs)=>exec('select traps.set_prefs($1,$2,$3) as r',[p.exam,p.showMarks,p.reminder]);
+export const setPrefs=(p:Prefs)=>exec('select traps.set_prefs($1,$2,$3,$4,$5,$6) as r',[p.exam,p.showMarks,p.reminder,p.reminderTz??null,p.reminderEnabled??null,p.reminderChannel??null]);
+export const studyProfile=()=>optionalRpc<StudyProfile>('select traps.study_profile() as r');
+export const savePlanner=(targetSitting:string|null,dailyMinutes:number)=>
+ rpc<SavedPlanner>('select traps.save_planner($1::date,$2) as r',[targetSitting,dailyMinutes]);
+export const savePushSubscription=(input:{endpoint:string;p256dh:string;auth:string})=>
+ rpc<boolean>('select traps.save_push_subscription($1,$2,$3) as r',[input.endpoint,input.p256dh,input.auth]);
+export const deletePushSubscription=(endpoint:string|null=null)=>
+ rpc<boolean>('select traps.delete_push_subscription($1) as r',[endpoint]);
 export const deleteMyData=()=>exec('select traps.delete_my_data() as r');
 
 export async function onboardingState():Promise<import('./onboarding').OnboardingState|null>{
  return optionalRpc<import('./onboarding').OnboardingState>('select traps.onboarding_state() as r');
 }
-
-async function batchRpc<T>(batch:VerifiedBatchClient,sql:string,args:readonly unknown[]=[]):Promise<T|null>{
- const {rows}=await batch.query<{r:T}>(sql,args);
- return (rows[0]?.r??null) as T|null;
-}
-async function batchOptionalRpc<T>(batch:VerifiedBatchClient,sql:string,args:readonly unknown[]=[]):Promise<T|null>{
- const r=await batch.optionalQuery<{r:T}>(sql,args);
- return r?((r.rows[0]?.r??null) as T|null):null;
-}
-
-export type HomeBundle={
- overview:Overview|null;
- progress:Progress|null;
- home:Home|null;
- activity:ActivityDay[]|null;
- onboarding:import('./onboarding').OnboardingState|null;
- queues:QueueCounts|null;
- resolvedIssues:number|null;
-};
-
-/** Loads all Student Home datasets on a single reviewDb checkout and transaction. */
-export async function homeBundle(includeOnboarding:boolean):Promise<HomeBundle|null>{
- return asVerifiedBatch(async batch=>{
-  const ov=await batchRpc<Overview>(batch,'select traps.overview() as r');
-  const prog=await batchRpc<Progress>(batch,'select traps.progress() as r');
-  const h=await batchRpc<Home>(batch,'select traps.home() as r');
-  const act=await batchOptionalRpc<ActivityDay[]>(batch,'select traps.activity($1) as r',[7]);
-  const ob=includeOnboarding
-   ? await batchOptionalRpc<import('./onboarding').OnboardingState>(batch,'select traps.onboarding_state() as r')
-   : null;
-  const queues=await batchOptionalRpc<QueueCounts>(batch,'select traps.queue_counts() as r');
-  const resolvedIssues=await batchOptionalRpc<number>(batch,'select traps.resolved_issues_count() as r');
-  return {overview:ov,progress:prog,home:h,activity:act,onboarding:ob,queues,resolvedIssues};
- },{timing:'home',readOnly:!includeOnboarding});
-}
-
-export type ProgressBundle={
- progress:Progress|null;
- home:Home|null;
- onboarding:import('./onboarding').OnboardingState|null;
- overview:Overview|null;
- activity:ActivityDay[]|null;
- readiness:SubjectReadinessRow[]|null;
-};
-
-/** Loads all Mark sheet datasets on a single reviewDb checkout and transaction. */
-export async function progressBundle(includeOnboarding:boolean):Promise<ProgressBundle|null>{
- return asVerifiedBatch(async batch=>{
-  const prog=await batchRpc<Progress>(batch,'select traps.progress() as r');
-  const h=await batchRpc<Home>(batch,'select traps.home() as r');
-  const ob=includeOnboarding
-   ? await batchOptionalRpc<import('./onboarding').OnboardingState>(batch,'select traps.onboarding_state() as r')
-   : null;
-  const ov=await batchRpc<Overview>(batch,'select traps.overview() as r');
-  const act=await batchOptionalRpc<ActivityDay[]>(batch,'select traps.activity($1) as r',[60]);
-  const readiness=await batchOptionalRpc<SubjectReadinessRow[]>(batch,'select traps.subject_readiness() as r');
-  return {progress:prog,home:h,onboarding:ob,overview:ov,activity:act,readiness};
- },{timing:'progress',readOnly:!includeOnboarding});
-}
-export const saveOnboardingPaper=(exam:'neetpg'|'inicet',targetSitting:string|null)=>
- rpc<import('./onboarding').OnboardingState>('select traps.save_onboarding_paper($1,$2::date) as r',[exam,targetSitting]);
+export const saveOnboardingPaper=(exam:'neetpg'|'inicet',targetSitting:string|null,dailyMinutes:number|null=null)=>
+ rpc<import('./onboarding').OnboardingState>('select traps.save_onboarding_paper($1,$2::date,$3) as r',[exam,targetSitting,dailyMinutes]);
 export const finishOnboarding=(intent:'complete'|'skip')=>
  rpc<import('./onboarding').OnboardingState>('select traps.finish_onboarding($1) as r',[intent]);
 export const markTipSeen=(tipId:'traps'|'progress'|'log')=>

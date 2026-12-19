@@ -1,0 +1,19 @@
+name: Setup PostgreSQL 17
+description: Install native PostgreSQL 17 from PGDG with GPG fingerprint verification for disposable tests.
+runs:
+  using: composite
+  steps:
+    - name: Install native PostgreSQL 17 for disposable tests
+      shell: bash
+      run: |
+        set -euo pipefail
+        signing_key="$RUNNER_TEMP/recall-pgdg.asc"
+        curl --fail --silent --show-error --location --retry 2 https://www.postgresql.org/media/keys/ACCC4CF8.asc -o "$signing_key"
+        fingerprint=$(gpg --batch --show-keys --with-colons "$signing_key" | awk -F: '$1 == "pub" {primary=1} $1 == "fpr" && primary {print $10; primary=0}')
+        test "$fingerprint" = B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8
+        sudo install -m 0644 "$signing_key" /usr/share/keyrings/recall-pgdg.asc
+        printf '%s\n' 'deb [signed-by=/usr/share/keyrings/recall-pgdg.asc] https://apt.postgresql.org/pub/repos/apt noble-pgdg main' | sudo tee /etc/apt/sources.list.d/recall-pgdg.list >/dev/null
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends postgresql-17 postgresql-client-17
+        echo 'PG_BINDIR=/usr/lib/postgresql/17/bin' >> "$GITHUB_ENV"
+        /usr/lib/postgresql/17/bin/postgres --version

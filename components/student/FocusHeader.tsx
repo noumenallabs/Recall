@@ -31,7 +31,7 @@ export function FocusHeader({
   const segmented = done !== undefined && total !== undefined && total > 0;
   const currentNum = segmented ? Math.min((current ?? done) + 1, total) : 0;
   const useContinuousBar = segmented && total > 25;
-  const pct = segmented ? Math.min(100, Math.round((done / total) * 100)) : 0;
+  const ratio = segmented ? Math.min(1, Math.max(0, done / total)) : 0;
 
   return (
     <header className={`q2-header${runStatus ? ' q2-header--paged' : ''}`}>
@@ -52,7 +52,7 @@ export function FocusHeader({
                 aria-valuetext={`${done} of ${total} in this stretch`}
                 className="q2-header__bar"
               >
-                <span className="q2-header__bar-fill" style={{width: `${pct}%`}} />
+                <span className="q2-header__bar-fill" style={{transform: `scaleX(${ratio})`}} />
               </div>
             ) : (
               <div

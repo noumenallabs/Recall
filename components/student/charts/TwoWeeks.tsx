@@ -2,6 +2,7 @@
 
 import {useId} from 'react';
 import type {ActivityDay} from '../../../lib/traps';
+import {twoWeeksBandLabels} from './twoWeeksLayout';
 
 export type ForecastDay = {day: string; count: number};
 
@@ -9,8 +10,14 @@ function dayMeta(iso: string) {
   const d = new Date(`${iso}T00:00:00Z`);
   const shortDay = d.toLocaleDateString('en-IN', {weekday: 'short', timeZone: 'UTC'});
   const fullDay = d.toLocaleDateString('en-IN', {weekday: 'long', timeZone: 'UTC'});
+  const tableDay = d.toLocaleDateString('en-IN', {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+    timeZone: 'UTC',
+  });
   const num = d.getUTCDate();
-  return {initial: shortDay.slice(0, 1), shortDay, fullDay, num};
+  return {initial: shortDay.slice(0, 1), shortDay, fullDay, tableDay, num};
 }
 
 /**
@@ -31,6 +38,7 @@ export function TwoWeeks({
 }) {
   const uid = useId().replace(/:/g, '');
   const hatchId = `tw-hatch-${uid}`;
+  const tableSummaryId = `tw-table-${uid}`;
 
   const past = activity ? activity.slice(-7) : [];
   const future = forecast.slice(0, 7);
@@ -40,6 +48,7 @@ export function TwoWeeks({
   if (pastTotal === 0 && futureTotal === 0) return null;
 
   const hasPast = past.length > 0;
+  const labels = twoWeeksBandLabels(hasPast, future.length > 0);
   const colCount = (hasPast ? past.length : 0) + future.length;
   if (colCount === 0) return null;
 
@@ -63,7 +72,7 @@ export function TwoWeeks({
   const futureStartX = hasPast ? past.length * colW : 0;
   const futureBandW = future.length * colW;
 
-  // Build descriptive aria-label
+  // Build concise summary aria-label referencing the full data table below
   const pastSummary = hasPast
     ? (() => {
         const todayEntry = past.find((d) => d.day === today);
@@ -73,21 +82,23 @@ export function TwoWeeks({
         return `Last 7 days: ${pastTotal} answered.`;
       })()
     : '';
-  const dueParts = future
-    .filter((d) => d.count > 0)
-    .slice(0, 4)
-    .map((d) => `${d.count} due ${dayMeta(d.day).fullDay}`);
   const futureSummary =
-    dueParts.length > 0
-      ? `Next 7 days: ${dueParts.join(', ')}.`
+    futureTotal > 0
+      ? `Next 7 days: ${futureTotal} due for review.`
       : 'Next 7 days: none scheduled.';
-  const ariaLabel = [pastSummary, futureSummary].filter(Boolean).join(' ');
+  const ariaLabel = [
+    pastSummary,
+    futureSummary,
+    'Complete daily counts are in the table below.',
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <section className="h2-card h2-tw" aria-labelledby="h2-tw-heading">
       <div className="h2-tw__head">
-        <h2 id="h2-tw-heading" className="h2-section-title">{hasPast ? 'Two weeks' : 'This week'}</h2>
-        <span className="h2-meta">{hasPast ? 'done, then due' : 'coming up'}</span>
+        <h2 id="h2-tw-heading" className="h2-section-title">{labels.title}</h2>
+        <span className="h2-meta">{labels.meta}</span>
       </div>
       <div className="h2-tw__chart">
         <svg
@@ -96,6 +107,7 @@ export function TwoWeeks({
           viewBox={`0 0 ${width} ${height}`}
           role="img"
           aria-label={ariaLabel}
+          aria-describedby={tableSummaryId}
           className="h2-tw__svg"
         >
           <defs>
@@ -124,7 +136,7 @@ export function TwoWeeks({
 
           <line x1={0} y1={axisY} x2={width} y2={axisY} stroke="var(--line-strong)" />
 
-          {hasPast ? (
+          {labels.showDoneBandLabel ? (
             <text
               x={2}
               y={capsY}
@@ -138,7 +150,7 @@ export function TwoWeeks({
             </text>
           ) : null}
 
-          {future.length > 0 ? (
+          {labels.showComingUpBandLabel ? (
             <text
               x={futureStartX + 8}
               y={capsY}
@@ -198,6 +210,7 @@ export function TwoWeeks({
                       fontWeight={700}
                       fill="var(--ink)"
                       fontFamily="var(--font-serif)"
+                      style={{fontVariantNumeric: 'tabular-nums', fontOpticalSizing: 'auto'}}
                     >
                       {d.answered}
                     </text>
@@ -222,6 +235,7 @@ export function TwoWeeks({
                   fontWeight={isToday ? 700 : 400}
                   fill={isToday ? 'var(--ink)' : 'var(--ink-3)'}
                   fontFamily="var(--font-ui)"
+                  style={{fontVariantNumeric: 'tabular-nums'}}
                 >
                   {meta.num}
                 </text>
@@ -258,6 +272,7 @@ export function TwoWeeks({
                       fontWeight={700}
                       fill="var(--accent)"
                       fontFamily="var(--font-serif)"
+                      style={{fontVariantNumeric: 'tabular-nums', fontOpticalSizing: 'auto'}}
                     >
                       {d.count}
                     </text>
@@ -281,6 +296,7 @@ export function TwoWeeks({
                   fontSize={9.5}
                   fill="var(--ink-3)"
                   fontFamily="var(--font-ui)"
+                  style={{fontVariantNumeric: 'tabular-nums'}}
                 >
                   {meta.num}
                 </text>
@@ -307,6 +323,57 @@ export function TwoWeeks({
           Due for review
         </span>
       </div>
+      <details className="chart-table h2-tw__table">
+        <summary id={tableSummaryId}>Show as table</summary>
+        {hasPast ? (
+          <table>
+            <caption className="sr-only">Last 7 days answered</caption>
+            <thead>
+              <tr>
+                <th scope="col">Day</th>
+                <th scope="col">Answered</th>
+                <th scope="col">Right</th>
+                <th scope="col">Wrong</th>
+              </tr>
+            </thead>
+            <tbody>
+              {past.map((d) => {
+                const wrong = Math.max(0, d.answered - d.correct);
+                return (
+                  <tr key={`tp-${d.day}`}>
+                    <th scope="row">
+                      {dayMeta(d.day).tableDay}
+                      {d.day === today ? ' (Today)' : ''}
+                    </th>
+                    <td>{d.answered.toLocaleString('en-IN')}</td>
+                    <td>{d.correct.toLocaleString('en-IN')}</td>
+                    <td>{wrong.toLocaleString('en-IN')}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        ) : null}
+        {future.length > 0 ? (
+          <table>
+            <caption className="sr-only">Next 7 days due for review</caption>
+            <thead>
+              <tr>
+                <th scope="col">Day</th>
+                <th scope="col">Due for review</th>
+              </tr>
+            </thead>
+            <tbody>
+              {future.map((d) => (
+                <tr key={`tf-${d.day}`}>
+                  <th scope="row">{dayMeta(d.day).tableDay}</th>
+                  <td>{d.count.toLocaleString('en-IN')}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ) : null}
+      </details>
     </section>
   );
 }
