@@ -96,6 +96,35 @@ export const realActions = Object.fromEntries(
   Object.entries(serverActions).map(([name, action]) => [name, resilient(name, action as (...args: unknown[]) => Promise<unknown>)]),
 ) as unknown as StudentActions;
 
+export type ReplayAnswerResult =
+  | Awaited<ReturnType<typeof answerAction>>
+  | {ok: false; message: string; transportError: true; sessionExpired?: false; versionChanged?: false};
+
+/** Single-attempt answer replay for offline queue flushing: no 800ms retry sleep, classifies transport errors. */
+export async function replayAnswerAction(
+  input: Parameters<typeof answerAction>[0],
+): Promise<ReplayAnswerResult> {
+  try {
+    const result = await answerAction(input);
+    if (succeeded(result)) markDataChanged();
+    return result;
+  } catch (error) {
+    const text = error instanceof Error ? error.message : '';
+    if (/server action/i.test(text)) {
+      return {
+        ok: false,
+        message: 'Recall was updated. Reload the page to continue; your answers so far are saved.',
+        transportError: true,
+      };
+    }
+    return {
+      ok: false,
+      message: 'Could not reach Recall. Check your connection and try again.',
+      transportError: true,
+    };
+  }
+}
+
 const PREVIEW_DELAY_MS = 350;
 const wait = () => new Promise<void>((resolve) => setTimeout(resolve, PREVIEW_DELAY_MS));
 
