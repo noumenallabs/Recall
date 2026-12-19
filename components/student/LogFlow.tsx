@@ -565,9 +565,9 @@ export function LogFlow({
           onKeyDown={onSearchKeyDown}
           hint={
             indexFailed
-              ? 'The public list did not load. You can still look for released concepts or log by subject.'
+              ? 'The main topic list did not load. You can still search available topics or log by subject.'
               : lookupReleased && released?.term === term && released.failed
-                ? 'Released-concept lookup is unavailable. You can still use the public list or log by subject.'
+                ? 'Extra topic lookup is unavailable. You can still use the main topic list or log by subject.'
                 : 'A listed name does not guarantee practice content.'
           }
         />

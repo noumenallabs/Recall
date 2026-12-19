@@ -258,8 +258,8 @@ export default function Today({
         ) : null}
 
         {baselineDone && queueCards.some((q) => q.count > 0) ? (
-          <section className="student-section" aria-label="Study queues">
-            <h2 className="h2-section-title">Named queues</h2>
+          <section className="student-section" aria-label="Focused review sets">
+            <h2 className="h2-section-title">Focused review sets</h2>
             <div className="mp-queue-grid">
               {queueCards.map((q) => (
                 <Link key={q.key} href={q.href} className="mp-queue-card">
@@ -279,7 +279,7 @@ export default function Today({
               </LinkButton>
             ) : null}
             {queueCards.some((q) => q.count > 10) ? (
-              <p className="ui-small student-muted">Queues are served 10 at a time.</p>
+              <p className="ui-small student-muted">Each set runs 10 questions at a time.</p>
             ) : null}
           </section>
         ) : null}
