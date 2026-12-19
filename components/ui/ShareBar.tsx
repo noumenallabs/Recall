@@ -15,12 +15,16 @@ export function ShareBar({percent, label, isCorrect = false, isPicked = false, c
     <div
       className={cx('mp-sharebar', className)}
       data-tone={tone}
+      role="meter"
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={clamped}
       aria-label={label ?? `${clamped}% picked this option`}
     >
       <div className="mp-sharebar__track" aria-hidden="true">
         <span className="mp-sharebar__fill" style={{width: `${clamped}%`}} />
       </div>
-      <span className="mp-sharebar__pct ui-num">{clamped}%</span>
+      <span className="mp-sharebar__pct ui-num" aria-hidden="true">{clamped}%</span>
     </div>
   );
 }

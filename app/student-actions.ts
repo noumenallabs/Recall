@@ -1,6 +1,7 @@
 'use server';
 import {revalidatePath} from 'next/cache';
 import * as traps from '../lib/traps';
+import {isValidTimeZone} from '../lib/reminder-schedule';
 import {BANK_DIFFICULTIES,BANK_SOURCES} from '../lib/paged-run';
 
 // Every server action validates its input shape before any database call.
@@ -36,6 +37,10 @@ function fail(error:unknown):{ok:false;message:string;skippable?:boolean;session
    'mock session not found':'That mock session could not be found.',
    'mock already submitted':'This mock has already been submitted.',
    'mock deadline passed':'The time limit for this mock has passed.',
+   'section is locked':'This section is locked and can no longer be edited.',
+   'section not open yet':'This section is not open yet.',
+   'section deadline passed':'Time for this section has expired.',
+   'no next section':'This is the final section. Submit the mock to finish.',
   };
   return {
    ok:false,
@@ -173,6 +178,26 @@ export async function saveMockAnswerAction(input:{sessionId:string;itemIndex:num
   return {ok:false,message:'Check your mock answer.'} as const;
  return run(()=>traps.saveMockAnswer(input));
 }
+export async function advanceMockSectionAction(sessionId:string,expectedSection:number|null=null){
+ if(!uuid.test(sessionId)||(expectedSection!==null&&(!Number.isInteger(expectedSection)||expectedSection<0)))
+  return {ok:false,message:'Invalid mock session.'} as const;
+ return run(()=>traps.advanceMockSection(sessionId,expectedSection));
+}
+const MAX_MOCK_ANSWER_BATCH=200;
+export async function saveMockAnswersAction(input:{sessionId:string;answers:traps.MockAnswerInput[]}){
+ if(!input||!uuid.test(input.sessionId)||!Array.isArray(input.answers)
+  ||input.answers.length<1||input.answers.length>MAX_MOCK_ANSWER_BATCH)
+  return {ok:false,message:'Check your mock answers.'} as const;
+ for(const a of input.answers){
+  if(!a||!Number.isInteger(a.itemIndex)||a.itemIndex<0||a.itemIndex>=MAX_MOCK_ANSWER_BATCH
+   ||!Array.isArray(a.selectedIndices)||a.selectedIndices.length>12
+   ||a.selectedIndices.some(i=>!Number.isInteger(i)||i<0||i>11)
+   ||!(a.confidence===null||['sure','unsure','guess'].includes(a.confidence))
+   ||typeof a.marked!=='boolean'||typeof a.visited!=='boolean')
+   return {ok:false,message:'Check your mock answers.'} as const;
+ }
+ return run(()=>traps.saveMockAnswers(input));
+}
 export async function submitMockAction(sessionId:string){
  if(!uuid.test(sessionId))return {ok:false,message:'Invalid mock session.'} as const;
  const r=await run(()=>traps.submitMock(sessionId));
@@ -196,14 +221,67 @@ export async function huntAction(subject:string){
 export async function setPrefsAction(p:traps.Prefs){
  if(!p||!['neetpg','inicet'].includes(p.exam)||typeof p.showMarks!=='boolean'||!(p.reminder===null||/^([01]\d|2[0-3]):[0-5]\d$/.test(p.reminder)))
   return {ok:false,message:'Check your settings.'} as const;
+ if(p.reminderTz!==undefined&&!isValidTimeZone(p.reminderTz))
+  return {ok:false,message:'Choose a valid timezone.'} as const;
+ if(p.reminderEnabled!==undefined&&typeof p.reminderEnabled!=='boolean')
+  return {ok:false,message:'Check your reminder settings.'} as const;
+ if(p.reminderChannel!==undefined&&p.reminderChannel!=='email'&&p.reminderChannel!=='push')
+  return {ok:false,message:'Choose email or push reminders.'} as const;
  const r=await run(()=>traps.setPrefs(p));
+ if(r.ok){
+  revalidatePath('/settings');
+  revalidatePath('/progress');
+ }
+ return r;
+}
+function isValidPlannerDate(iso:string):boolean{
+ if(!date.test(iso))return false;
+ const [yStr,mStr,dStr]=iso.split('-');
+ const y=Number(yStr),m=Number(mStr),d=Number(dStr);
+ const parsed=new Date(Date.UTC(y,m-1,d));
+ if(parsed.getUTCFullYear()!==y||parsed.getUTCMonth()!==m-1||parsed.getUTCDate()!==d)return false;
+ const now=new Date();
+ const minDate=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),1);
+ const maxDate=Date.UTC(2100,11,31);
+ return parsed.getTime()>=minDate&&parsed.getTime()<=maxDate;
+}
+export async function savePlannerAction(input:{examDate:string|null;dailyMinutes:number}){
+ if(!input||!Number.isInteger(input.dailyMinutes)||input.dailyMinutes<15||input.dailyMinutes>360)
+  return {ok:false,message:'Choose a daily study budget between 15 and 360 minutes.'} as const;
+ if(input.examDate!==null&&(typeof input.examDate!=='string'||!isValidPlannerDate(input.examDate)))
+  return {ok:false,message:'Pick a valid upcoming exam date.'} as const;
+ const r=await run(()=>traps.savePlanner(input.examDate,input.dailyMinutes));
+ if(r.ok){
+  revalidatePath('/');
+  revalidatePath('/progress');
+  revalidatePath('/settings');
+ }
+ return r;
+}
+export async function savePushSubscriptionAction(input:{endpoint:string;p256dh:string;auth:string}){
+ if(!input||typeof input.endpoint!=='string'||!input.endpoint.startsWith('https://')||input.endpoint.length>2048
+  ||typeof input.p256dh!=='string'||input.p256dh.trim().length<8||input.p256dh.length>512
+  ||typeof input.auth!=='string'||input.auth.trim().length<8||input.auth.length>256)
+  return {ok:false,message:'Browser push subscription is invalid.'} as const;
+ const r=await run(()=>traps.savePushSubscription(input));
+ if(r.ok)revalidatePath('/settings');
+ return r;
+}
+export async function deletePushSubscriptionAction(endpoint:string|null=null){
+ if(endpoint!==null&&(typeof endpoint!=='string'||endpoint.length>2048))
+  return {ok:false,message:'Invalid push subscription.'} as const;
+ const r=await run(()=>traps.deletePushSubscription(endpoint));
  if(r.ok)revalidatePath('/settings');
  return r;
 }
 export async function deleteMyDataAction(confirm:string){
  if(confirm!=='DELETE')return {ok:false,message:'Type DELETE to confirm.'} as const;
  const r=await run(()=>traps.deleteMyData());
- if(r.ok)revalidatePath('/');
+ if(r.ok){
+  revalidatePath('/');
+  revalidatePath('/progress');
+  revalidatePath('/settings');
+ }
  return r;
 }
 

@@ -101,8 +101,11 @@ registerHooks({
       return {url: 'virtual:next-headers', shortCircuit: true};
     }
     if (specifier === 'pg') return {url: 'virtual:pg', shortCircuit: true};
-    if (specifier === './session-policy' && context.parentURL?.endsWith('/lib/session.ts')) {
-      return nextResolve('./session-policy.ts', context);
+    if (
+      (specifier === './session-policy' || specifier === './session-pipeline') &&
+      context.parentURL?.endsWith('/lib/session.ts')
+    ) {
+      return nextResolve(`${specifier}.ts`, context);
     }
     return nextResolve(specifier, context);
   },

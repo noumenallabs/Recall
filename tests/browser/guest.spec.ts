@@ -12,6 +12,12 @@ async function axeViolations(page:Page){
 // Guest mode (RECALL_GUEST_MODE=1): no sign-in. Seeded by native-staging.mjs (RECALL_TEST_TRAPS=1).
 const startName='Start my baseline';
 const owner=()=>new Pool({connectionString:'postgres://recall_owner@127.0.0.1:4183/postgres',max:1});
+async function startToBaseline(page:Page){
+ await page.getByRole('button',{name:startName}).click();
+ await expect(page).toHaveURL(/\/onboarding$/);
+ await page.getByRole('button',{name:'Skip setup'}).click();
+ await expect(page.getByRole('heading',{name:'Baseline check'})).toBeVisible();
+}
 
 test('a visitor starts without an account, studies, and keeps progress across reloads',async({page})=>{
  await page.goto('/');
@@ -24,8 +30,7 @@ test('a visitor starts without an account, studies, and keeps progress across re
  await expect(page.getByText(/saved to a guest profile/i)).toBeVisible();
  // The maker's mark is a quiet footer line; Recall stays the product name.
  await expect(page.locator('footer').getByText(/made by Noumenal Labs/i)).toBeVisible();
- await page.getByRole('button',{name:startName}).click();
- await expect(page.getByRole('heading',{name:'Baseline check'})).toBeVisible();
+ await startToBaseline(page);
  await page.goto('/');
  await expect(page.getByRole('heading',{name:'The bank, by subject',exact:true})).toBeVisible();
 
@@ -61,8 +66,7 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  const bodies:string[]=[];
  page.on('response',async r=>{if(r.request().method()==='POST'){try{bodies.push(await r.text());}catch{}}});
  await page.goto('/');
- await page.getByRole('button',{name:startName}).click();
- await expect(page.getByRole('heading',{name:'Baseline check'})).toBeVisible();
+ await startToBaseline(page);
  // A second Start (double tap, back button) keeps this guest and resumes the same baseline.
  const again=await page.request.post('/start',{headers:{'sec-fetch-site':'same-origin'},maxRedirects:0});
  expect(again.status()).toBe(303);
@@ -139,11 +143,13 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  await expect(examDate).toHaveValue('');
  await expect(page.getByRole('img',{name:/^Exam runway/})).toHaveCount(0);
  await page.getByRole('button',{name:'45 min'}).click();
+ await expect(page.getByText('Plan saved across devices.')).toBeVisible();
  await page.reload();
  await expect(examDate).toHaveValue('');
  await expect(countdownRow).toContainText('Set a date');
  await examDate.fill('2099-01-01');
  await expect(page.getByRole('img',{name:/^Exam runway/})).toHaveCount(1);
+ await expect(page.getByText('Plan saved across devices.')).toBeVisible();
  await page.reload();
  await expect(countdownRow).toContainText(/\d+ days left/);
  await expect(page.getByRole('button',{name:'45 min'})).toHaveAttribute('aria-pressed','true');
@@ -239,6 +245,8 @@ test('Start works before scripts load (JavaScript off), and cross-site posts are
  const page=await ctx.newPage();
  await page.goto('/');
  await page.getByRole('button',{name:startName}).click();
+ await expect(page).toHaveURL(/\/onboarding$/);
+ await page.getByRole('button',{name:'Skip setup'}).click();
  await expect(page.getByRole('heading',{name:'Baseline check'})).toBeVisible();
  expect(new URL(page.url()).pathname).toBe('/diagnostic');
  expect((await ctx.cookies()).some(c=>c.name.endsWith('session_token')&&c.httpOnly)).toBeTruthy();
@@ -275,7 +283,7 @@ test('native multiple selection uses accessible checkboxes and the exact-set gra
  // finished, and this fixture question must not be one of them.
  await page.setViewportSize({width:320,height:800});
  await page.goto('/');
- await page.getByRole('button',{name:startName}).click();
+ await startToBaseline(page);
  await expect(page).toHaveURL(/\/diagnostic/);
  const db=owner();
  const actor=(i:number)=>`10000000-0000-4000-8000-00000000000${i}`;
@@ -326,8 +334,7 @@ test('native multiple selection uses accessible checkboxes and the exact-set gra
 
 test('a tapped tab shows it is loading at once, even when the server is slow',async({page})=>{
  await page.goto('/');
- await page.getByRole('button',{name:startName}).click();
- await expect(page.getByRole('heading',{name:'Baseline check'})).toBeVisible();
+ await startToBaseline(page);
  await page.goto('/traps');
  const nav=page.getByRole('navigation',{name:'Primary'}).last();
  await expect(nav).toBeVisible();
@@ -346,8 +353,7 @@ test('a tapped tab shows it is loading at once, even when the server is slow',as
 
 test('tabs are preloaded, and a preloaded page never keeps counts from before an answer',async({page})=>{
  await page.goto('/');
- await page.getByRole('button',{name:startName}).click();
- await expect(page.getByRole('heading',{name:'Baseline check'})).toBeVisible();
+ await startToBaseline(page);
  await page.getByRole('link',{name:'Leave baseline'}).click();
  await expect(page.getByRole('link',{name:'Resume at question 1'})).toBeVisible();
  const nav=page.getByRole('navigation',{name:'Primary'}).last();
@@ -385,7 +391,7 @@ test('unknown links get a Recall 404 with a way back, and pages carry their own 
  await expect(page.getByRole('main').getByText('Noumenal Labs',{exact:true})).toBeVisible();
  await page.getByRole('link',{name:'Back to Recall'}).click();
  await expect(page).toHaveURL(/\/$/);
- await page.getByRole('button',{name:startName}).click();
+ await startToBaseline(page);
  await expect(page).toHaveTitle('Baseline check · Recall');
  await page.goto('/progress');
  await expect(page).toHaveTitle('Mark sheet · Recall');
@@ -401,8 +407,7 @@ test('the link-preview image is a PNG',async({request})=>{
 
 test('the guide page plays the three-minute tour in a same-site frame',async({page,request})=>{
  await page.goto('/');
- await page.getByRole('button',{name:startName}).click();
- await expect(page.getByRole('heading',{name:'Baseline check'})).toBeVisible();
+ await startToBaseline(page);
  await page.goto('/guide');
  await expect(page.getByRole('heading',{name:'How Recall works'})).toBeVisible();
  const frameEl=page.locator('iframe[title="Recall in three minutes"]');
@@ -441,6 +446,153 @@ test('the guide page plays the three-minute tour in a same-site frame',async({pa
  expect((await request.get('/guide')).headers()['x-frame-options']).toBe('DENY');
 });
 
+test('new guest sets exam target on onboarding and sees it hydrated and persisted in CountdownPlanner',async({page})=>{
+ await page.goto('/');
+ await page.getByRole('button',{name:startName}).click();
+ await expect(page).toHaveURL(/\/onboarding$/);
+ await page.getByRole('button',{name:/INI-CET/}).click();
+ const future=new Date();
+ future.setUTCDate(future.getUTCDate()+45);
+ const examDate=future.toISOString().slice(0,10);
+ await page.getByLabel('Target exam date (optional)').fill(examDate);
+ await page.getByText('90 min').click();
+ await page.getByRole('button',{name:'Start my baseline'}).click();
+ await expect(page.getByRole('heading',{name:'Baseline check'})).toBeVisible();
+
+ await page.goto('/progress');
+ await expect(page.getByLabel('Exam date')).toHaveValue(examDate);
+ await expect(page.getByRole('button',{name:'90 min'})).toHaveAttribute('aria-pressed','true');
+ await expect(page.getByRole('link',{name:/Exam countdown/})).toContainText(/days left/);
+
+ // Edit daily minutes in CountdownPlanner and reload to verify server persistence.
+ await page.getByRole('button',{name:'45 min'}).click();
+ await expect(page.getByText('Plan saved across devices.')).toBeVisible();
+ await page.reload();
+ await expect(page.getByLabel('Exam date')).toHaveValue(examDate);
+ await expect(page.getByRole('button',{name:'45 min'})).toHaveAttribute('aria-pressed','true');
+});
+
+test('HomeTour traps keyboard focus, marks background landmarks inert, and restores focus on Escape and Done',async({page})=>{
+ await page.goto('/');
+ await startToBaseline(page);
+ await page.goto('/');
+ await expect(page.locator('#home-h1')).toBeVisible();
+
+ // Open the tour from the offer banner (which unmounts its trigger button on start).
+ const showMe=page.getByRole('button',{name:'Show me'});
+ await expect(showMe).toBeVisible();
+ await showMe.click();
+
+ const dialog=page.locator('.tour__card[role="dialog"][aria-modal="true"]');
+ await expect(dialog).toBeVisible();
+ await expect(dialog).toBeFocused();
+
+ // Background landmarks are inert and aria-hidden while touring; .tour is a direct child of body.
+ const whileTouring=await page.evaluate(()=>{
+  const tour=document.querySelector('.tour');
+  const main=document.querySelector('body > main.student-main');
+  const header=document.querySelector('body > header');
+  const nav=document.querySelector('body > nav');
+  return {
+   tourParentIsBody:tour?.parentElement===document.body,
+   mainInert:main?.hasAttribute('inert')??false,
+   mainAriaHidden:main?.getAttribute('aria-hidden')??null,
+   headerInert:header?.hasAttribute('inert')??false,
+   headerAriaHidden:header?.getAttribute('aria-hidden')??null,
+   navInert:nav?.hasAttribute('inert')??false,
+   navAriaHidden:nav?.getAttribute('aria-hidden')??null,
+  };
+ });
+ expect(whileTouring).toEqual({
+  tourParentIsBody:true,
+  mainInert:true,
+  mainAriaHidden:'true',
+  headerInert:true,
+  headerAriaHidden:'true',
+  navInert:true,
+  navAriaHidden:'true',
+ });
+
+ // Tab and Shift+Tab stay confined and cycle inside .tour__card.
+ await page.keyboard.press('Tab');
+ await expect(dialog.getByRole('button',{name:'Skip tour'})).toBeFocused();
+ await page.keyboard.press('Tab');
+ await expect(dialog.getByRole('button',{name:'Next'})).toBeFocused();
+ // Wrapping forward from last button returns to first button inside the dialog.
+ await page.keyboard.press('Tab');
+ await expect(dialog.getByRole('button',{name:'Skip tour'})).toBeFocused();
+ // Wrapping backward from first button jumps to last button inside the dialog.
+ await page.keyboard.press('Shift+Tab');
+ await expect(dialog.getByRole('button',{name:'Next'})).toBeFocused();
+
+ // Advance to step 2 and verify focus moves to the dialog and traps all three buttons.
+ await page.keyboard.press('Enter');
+ await expect(dialog.getByRole('button',{name:'Back'})).toBeVisible();
+ await expect(dialog).toBeFocused();
+ await page.keyboard.press('Shift+Tab');
+ await expect(dialog.getByRole('button',{name:/^(Next|Done)$/})).toBeFocused();
+
+ // Pressing Escape closes the tour, clears inert/aria-hidden on landmarks, and restores focus to #home-h1.
+ await page.keyboard.press('Escape');
+ await expect(dialog).toHaveCount(0);
+ const afterEscape=await page.evaluate(()=>{
+  const active=document.activeElement as HTMLElement|null;
+  const main=document.querySelector('main.student-main');
+  const header=document.querySelector('header');
+  const nav=document.querySelector('nav');
+  const svgDefs=document.querySelector('body > svg');
+  return {
+   activeId:active?.id??'',
+   activeTag:active?.tagName??'',
+   mainInert:main?.hasAttribute('inert')??false,
+   mainAriaHidden:main?.getAttribute('aria-hidden')??null,
+   headerInert:header?.hasAttribute('inert')??false,
+   headerAriaHidden:header?.getAttribute('aria-hidden')??null,
+   navInert:nav?.hasAttribute('inert')??false,
+   navAriaHidden:nav?.getAttribute('aria-hidden')??null,
+   svgDefsInert:svgDefs?.hasAttribute('inert')??false,
+   svgDefsAriaHidden:svgDefs?.getAttribute('aria-hidden')??null,
+  };
+ });
+ expect(afterEscape.activeTag).not.toBe('BODY');
+ expect(afterEscape.activeId==='home-h1'||afterEscape.activeTag==='MAIN').toBe(true);
+ expect(afterEscape.mainInert).toBe(false);
+ expect(afterEscape.mainAriaHidden).toBeNull();
+ expect(afterEscape.headerInert).toBe(false);
+ expect(afterEscape.headerAriaHidden).toBeNull();
+ expect(afterEscape.navInert).toBe(false);
+ expect(afterEscape.navAriaHidden).toBeNull();
+ expect(afterEscape.svgDefsInert).toBe(false);
+ expect(afterEscape.svgDefsAriaHidden).toBe('true');
+
+ // Re-opening via /?tour=1 and completing via Done also restores focus and clears inert background.
+ await page.goto('/?tour=1');
+ await expect(dialog).toBeVisible();
+ for(let step=0;step<5;step++){
+  const done=dialog.getByRole('button',{name:'Done'});
+  if(await done.count()>0){
+   await done.click();
+   break;
+  }
+  await dialog.getByRole('button',{name:'Next'}).click();
+ }
+ await expect(dialog).toHaveCount(0);
+ const afterDone=await page.evaluate(()=>{
+  const active=document.activeElement as HTMLElement|null;
+  const main=document.querySelector('main.student-main');
+  return {
+   activeId:active?.id??'',
+   activeTag:active?.tagName??'',
+   mainInert:main?.hasAttribute('inert')??false,
+   mainAriaHidden:main?.getAttribute('aria-hidden')??null,
+  };
+ });
+ expect(afterDone.activeTag).not.toBe('BODY');
+ expect(afterDone.activeId==='home-h1'||afterDone.activeTag==='MAIN').toBe(true);
+ expect(afterDone.mainInert).toBe(false);
+ expect(afterDone.mainAriaHidden).toBeNull();
+});
+
 test('landing TrapUnderline aligns with Recall and selected mock cards do not use solid --accent',async({page})=>{
  for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
   await page.setViewportSize(viewport);
@@ -465,8 +617,7 @@ test('landing TrapUnderline aligns with Recall and selected mock cards do not us
 
  // Start a guest session and check that selected mock profile cards use tinted selection, not solid --accent.
  await page.setViewportSize({width:1280,height:800});
- await page.getByRole('button',{name:startName}).click();
- await expect(page.getByRole('heading',{name:'Baseline check'})).toBeVisible();
+ await startToBaseline(page);
  await page.goto('/mock');
  const selectedCard=page.getByRole('radiogroup',{name:'Exam profile'}).getByRole('radio',{checked:true});
  const startMockBtn=page.getByRole('button',{name:/Start timed mock/i});

@@ -53,8 +53,9 @@ main:has(.ms2) {
 
 .ms2-h1 {
   font-family: var(--font-serif);
+  font-optical-sizing: auto;
   font-weight: 700;
-  font-size: 28px;
+  font-size: var(--text-h1);
   line-height: 1.15;
   letter-spacing: -0.015em;
   color: var(--ink);
@@ -62,6 +63,7 @@ main:has(.ms2) {
 
 .ms2-h2 {
   font-family: var(--font-serif);
+  font-optical-sizing: auto;
   font-weight: 700;
   font-size: 18px;
   line-height: 1.25;
@@ -113,6 +115,7 @@ main:has(.ms2) {
 
 .ms2-tile__num {
   font-family: var(--font-serif);
+  font-optical-sizing: auto;
   font-weight: 700;
   font-size: 28px;
   line-height: 38px;
@@ -214,6 +217,10 @@ main:has(.ms2) {
   height: 6px;
   border-radius: 3px;
   background: var(--ok);
+}
+
+.ms2-subj-row__fill[data-low="true"] {
+  background: var(--trap);
 }
 
 .ms2-subj-row__due {
@@ -376,8 +383,9 @@ main:has(.mt2) {
 
 .mt2-h1 {
   font-family: var(--font-serif);
+  font-optical-sizing: auto;
   font-weight: 700;
-  font-size: 28px;
+  font-size: var(--text-h1);
   line-height: 1.15;
   letter-spacing: -0.015em;
   color: var(--ink);
@@ -385,6 +393,7 @@ main:has(.mt2) {
 
 .mt2-h2 {
   font-family: var(--font-serif);
+  font-optical-sizing: auto;
   font-weight: 700;
   font-size: 18px;
   line-height: 1.25;
@@ -395,41 +404,6 @@ main:has(.mt2) {
   font-size: 13px;
   line-height: 18px;
   color: var(--ink-2);
-}
-
-.mt2-tabs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 4px;
-  padding: 4px;
-  border-radius: 12px;
-  background: var(--surface-2);
-}
-
-.mt2-tab {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  height: 38px;
-  border-radius: 9px;
-  border: 1px solid transparent;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ink-2);
-  text-decoration: none;
-}
-
-.mt2-tab[aria-current="page"] {
-  background: var(--surface);
-  border-color: var(--control-border);
-  color: var(--ink);
-  box-shadow: var(--shadow-1);
-}
-
-.mt2-tab__count {
-  color: var(--ink-3);
-  font-weight: 500;
 }
 
 .mt2-empty {

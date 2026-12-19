@@ -27,7 +27,7 @@ test('all five student flows use shared RadioGroup and preserve multi-select che
     {file: 'components/student/ServerMockFlow.tsx', minGroups: 2},
     {file: 'components/student/LogFlow.tsx', minGroups: 1},
     {file: 'components/student/SetBuilder.tsx', minGroups: 2},
-    {file: 'components/student/SettingsForm.tsx', minGroups: 1},
+    {file: 'components/ui/SegmentedTabs.tsx', minGroups: 1},
   ];
 
   for (const {file, minGroups} of flows) {
@@ -39,6 +39,10 @@ test('all five student flows use shared RadioGroup and preserve multi-select che
     );
     assert.doesNotMatch(code, /role="radiogroup"/, `${file} should not hand-roll role="radiogroup"`);
   }
+
+  const settings = src('components/student/SettingsForm.tsx');
+  assert.match(settings, /<SegmentedTabs[\s\S]*mode="radiogroup"/, 'SettingsForm should use SegmentedTabs in radiogroup mode');
+  assert.doesNotMatch(settings, /role="radiogroup"/, 'SettingsForm should not hand-roll role="radiogroup"');
 
   for (const file of ['components/student/MockExamFlow.tsx', 'components/student/ServerMockFlow.tsx']) {
     const code = src(file);
