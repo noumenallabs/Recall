@@ -55,7 +55,10 @@ test('prohibited aria-label attributes are removed from generic divs and spans',
   assert.match(pv, /<span className="sr-only">No total yet<\/span>/);
 
   const charts = src('components/svg/Charts.tsx');
-  const scoreMarkFn = charts.slice(charts.indexOf('export function ExaminerScoreMark'), charts.indexOf('export function HeroScoreRing'));
+  const scoreMarkStart = charts.indexOf('export function ExaminerScoreMark');
+  assert.notEqual(scoreMarkStart, -1);
+  const nextExport = charts.indexOf('\nexport function ', scoreMarkStart + 1);
+  const scoreMarkFn = charts.slice(scoreMarkStart, nextExport === -1 ? charts.length : nextExport);
   assert.doesNotMatch(scoreMarkFn, /aria-label=/);
   assert.match(scoreMarkFn, /<span className="sr-only">Score \{score\} out of \{total\}<\/span>/);
 });
