@@ -16,8 +16,9 @@
 
 .ms2-h1 {
   font-family: var(--font-serif);
+  font-optical-sizing: auto;
   font-weight: 700;
-  font-size: 28px;
+  font-size: var(--text-h1);
   line-height: 1.15;
   letter-spacing: -0.015em;
   color: var(--ink);
@@ -25,6 +26,7 @@
 
 .ms2-h2 {
   font-family: var(--font-serif);
+  font-optical-sizing: auto;
   font-weight: 700;
   font-size: 18px;
   line-height: 1.25;
@@ -76,6 +78,7 @@
 
 .ms2-tile__num {
   font-family: var(--font-serif);
+  font-optical-sizing: auto;
   font-weight: 700;
   font-size: 28px;
   line-height: 38px;
@@ -331,8 +334,9 @@
 
 .mt2-h1 {
   font-family: var(--font-serif);
+  font-optical-sizing: auto;
   font-weight: 700;
-  font-size: 28px;
+  font-size: var(--text-h1);
   line-height: 1.15;
   letter-spacing: -0.015em;
   color: var(--ink);
@@ -340,6 +344,7 @@
 
 .mt2-h2 {
   font-family: var(--font-serif);
+  font-optical-sizing: auto;
   font-weight: 700;
   font-size: 18px;
   line-height: 1.25;

@@ -274,7 +274,7 @@ export default function Today({
               ))}
             </div>
             {largestQueue ? (
-              <LinkButton href={largestQueue.href} variant="secondary" className="student-cta">
+              <LinkButton href={largestQueue.href} variant="secondary" className="student-cta ui-num">
                 Start {largestQueue.title.toLowerCase()} ({Math.min(10, largestQueue.count)})
               </LinkButton>
             ) : null}

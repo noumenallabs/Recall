@@ -20,7 +20,8 @@ Single source of truth for the student app and the review desk. Matches `app/glo
 
 ## Typography
 
-- **Serif (`--font-serif`, also `--font-display`):** Source Serif 4 (`700` for H1 26–28px `-0.015em`, section headings 17–18px, and big numerals; `400`/`600` for question stems 18.5px/1.45 and options 15–16.5px).
+- **Serif (`--font-serif`, also `--font-display`):** Source Serif 4 variable (`wght` + `opsz`, `font-optical-sizing: auto`; normal face preloaded, true italic face loaded on demand via `--font-serif-italic` with `preload: false` and `display: 'swap'`). `700` for student H1 via `--text-h1` (26px mobile, 28px at `>=960px`, `-0.015em`), section headings 17–18px, and big numerals; `400`/`600` for question stems 18.5px/1.45 and options 15–16.5px. Display exceptions: `.land-h1` (public landing page marketing hero, `clamp(36px, 5vw, 58px)`) and `.intro h1` (review desk heading, `39px`).
+- **Question prose measure:** clinical stems and rationales (`.q2-stem`, `.q2-why`, `.student-stem`, `.student-rationale`) cap line length at `max-width: 65ch` with `text-wrap: pretty`.
 - **UI (`--font-ui`):** platform system UI stack (`-apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, system-ui, sans-serif`) for body 15px, meta 13px `--ink-2`, and caps labels 12px 700 tracking `.06em`.
 - **Examiner pen (`--font-hand`):** Caveat 700, used strictly for short handwritten marks (verdicts, trap counts, circled win marks, "Cleared").
 - Numerals that compare (rates, counts, progress) use `font-variant-numeric: tabular-nums`. Nothing interactive is smaller than 14px. Use these sizes; the design check caps off-scale `font-size` values at today's count.

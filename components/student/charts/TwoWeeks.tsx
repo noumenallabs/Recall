@@ -198,6 +198,7 @@ export function TwoWeeks({
                       fontWeight={700}
                       fill="var(--ink)"
                       fontFamily="var(--font-serif)"
+                      style={{fontVariantNumeric: 'tabular-nums', fontOpticalSizing: 'auto'}}
                     >
                       {d.answered}
                     </text>
@@ -222,6 +223,7 @@ export function TwoWeeks({
                   fontWeight={isToday ? 700 : 400}
                   fill={isToday ? 'var(--ink)' : 'var(--ink-3)'}
                   fontFamily="var(--font-ui)"
+                  style={{fontVariantNumeric: 'tabular-nums'}}
                 >
                   {meta.num}
                 </text>
@@ -258,6 +260,7 @@ export function TwoWeeks({
                       fontWeight={700}
                       fill="var(--accent)"
                       fontFamily="var(--font-serif)"
+                      style={{fontVariantNumeric: 'tabular-nums', fontOpticalSizing: 'auto'}}
                     >
                       {d.count}
                     </text>
@@ -281,6 +284,7 @@ export function TwoWeeks({
                   fontSize={9.5}
                   fill="var(--ink-3)"
                   fontFamily="var(--font-ui)"
+                  style={{fontVariantNumeric: 'tabular-nums'}}
                 >
                   {meta.num}
                 </text>
