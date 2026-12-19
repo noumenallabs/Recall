@@ -50,7 +50,7 @@ const serverActions = {
 };
 
 export type StudentActions = typeof serverActions;
-type Failure = {ok: false; message: string; sessionExpired?: boolean; versionChanged?: boolean};
+type Failure = {ok: false; message: string; sessionExpired?: boolean; versionChanged?: boolean; networkError?: boolean};
 
 /** A request key for one student action: reuse it when the same action is sent again. */
 export const newRequestKey = (): string => crypto.randomUUID();
@@ -73,6 +73,9 @@ function succeeded(result: unknown): boolean {
 
 function resilient<A extends unknown[], R>(name: string, action: (...args: A) => Promise<R>): (...args: A) => Promise<R | Failure> {
   return async (...args: A) => {
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      return {ok: false, networkError: true, message: 'Could not reach Recall. Check your connection and try again.'};
+    }
     for (let attempt = 0; ; attempt++) {
       try {
         const result = await action(...args);
@@ -83,8 +86,8 @@ function resilient<A extends unknown[], R>(name: string, action: (...args: A) =>
         if (/server action/i.test(text)) {
           return {ok: false, message: 'Recall was updated. Reload the page to continue; your answers so far are saved.'};
         }
-        if (attempt >= 1) {
-          return {ok: false, message: 'Could not reach Recall. Check your connection and try again.'};
+        if (attempt >= 1 || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
+          return {ok: false, networkError: true, message: 'Could not reach Recall. Check your connection and try again.'};
         }
         await new Promise((resolve) => setTimeout(resolve, 800));
       }

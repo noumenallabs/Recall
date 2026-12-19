@@ -2,6 +2,7 @@ import type {Metadata} from 'next';
 import {notFound} from 'next/navigation';
 import {mockReview, requireStudent} from '../../../../../lib/traps';
 import {FocusHeader} from '../../../../../components/student/FocusHeader';
+import {QuestionIssueForm} from '../../../../../components/student/QuestionIssueForm';
 import {EmptyState, LinkButton, OptionButton} from '../../../../../components/ui';
 
 export const metadata: Metadata = {title: 'Mock review'};
@@ -77,6 +78,9 @@ export default async function MockReviewPage({params}: {params: Promise<{session
                       );
                     })}
                   </div>
+                  {it.versionId ? (
+                    <QuestionIssueForm itemId={it.itemId} versionId={it.versionId} />
+                  ) : null}
                 </li>
               ))}
             </ol>

@@ -87,8 +87,8 @@ export default async function ReportsPage() {
                 <Timeline steps={buildSteps(issue)} label="Report status" />
                 {issue.status === 'fixed' ? (
                   <div>
-                    <LinkButton href="/practice" variant="secondary" size="md">
-                      Practise updated queue
+                    <LinkButton href={`/practice?item=${issue.itemId}`} variant="secondary" size="md">
+                      Practise updated question
                     </LinkButton>
                   </div>
                 ) : null}

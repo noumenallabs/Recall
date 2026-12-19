@@ -15,6 +15,14 @@ export async function POST(req: NextRequest) {
   if (!sameSite) return new NextResponse(null, {status: 403});
   let result: Awaited<ReturnType<typeof startGuest>> = false;
   try { result = await startGuest(); } catch { /* falls through to the retry message */ }
+  const wantsJson = (req.headers.get('accept') ?? '').includes('application/json')
+    || req.headers.get('x-recall-renew') === '1';
+  if (wantsJson) {
+    if (result === 'guest' || result === 'member') {
+      return NextResponse.json({ok: true, role: result}, {status: 200, headers: {'Cache-Control': 'no-store'}});
+    }
+    return NextResponse.json({ok: false, message: 'Could not renew guest session.'}, {status: 503, headers: {'Cache-Control': 'no-store'}});
+  }
   // Setup is optional: a new guest lands on the first baseline question. Exam and sitting month
   // can be set later from the baseline result or Settings.
   const guestDest = '/diagnostic?from=start';

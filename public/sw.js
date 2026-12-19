@@ -1,7 +1,9 @@
-// Recall service worker (A16): precaches static shell assets, serves offline fallback for
-// navigations, and strictly bypasses caching for personalized/API/auth endpoints.
-const CACHE_NAME = 'recall-static-v1';
-const PRECACHE = ['/icon.svg', '/manifest.json'];
+// Recall service worker (A16): precaches static shell assets and the offline practice shell,
+// serves cached offline practice on /practice navigation failures, and strictly bypasses
+// caching for personalized/API/auth endpoints.
+const CACHE_NAME = 'recall-static-v2';
+const OFFLINE_PRACTICE_URL = '/offline-practice';
+const PRECACHE = ['/icon.svg', '/manifest.json', OFFLINE_PRACTICE_URL];
 const NETWORK_ONLY_PREFIXES = ['/api/', '/start', '/sign-in', '/settings/export', '/build-info', '/onboarding', '/guide'];
 
 const OFFLINE_HTML = `<!doctype html>
@@ -13,20 +15,29 @@ const OFFLINE_HTML = `<!doctype html>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 32px 20px; background: #fff; color: #15171c; max-width: 520px; }
     h1 { font-family: Georgia, serif; font-size: 24px; margin: 0 0 12px; }
-    p { line-height: 1.5; color: #4a5060; }
-    button { margin-top: 16px; min-height: 44px; padding: 10px 18px; border: 0; border-radius: 8px; background: #2340c8; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+    p { line-height: 1.5; color: #4a5060; margin: 0 0 12px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    button, a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 18px; border-radius: 8px; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+    button { border: 0; background: #2340c8; color: #fff; }
+    a { border: 1px solid #d0d5e0; background: #f6f7fa; color: #15171c; }
   </style>
 </head>
 <body>
   <h1>You’re offline.</h1>
-  <p>Recall couldn’t reach the server right now. Answers you’ve already checked are saved. Reconnect to check new ones.</p>
-  <button type="button" onclick="location.reload()">Try again</button>
+  <p>Recall couldn’t reach the server right now, and no cached daily pack was found for this screen.</p>
+  <p>Any answers you already submitted or queued are kept on this device for 7 days. Reconnect once to cache Today’s paper for offline practice.</p>
+  <div class="actions">
+    <button type="button" onclick="location.reload()">Try again</button>
+    <a href="/practice">Open Today’s paper</a>
+  </div>
 </body>
 </html>`;
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE)).then(() => self.skipWaiting()),
+    caches.open(CACHE_NAME)
+      .then((cache) => Promise.allSettled(PRECACHE.map((url) => cache.add(url))))
+      .then(() => self.skipWaiting()),
   );
 });
 
@@ -46,8 +57,8 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (NETWORK_ONLY_PREFIXES.some((prefix) => url.pathname.startsWith(prefix))) return;
 
-  // Immutable Next.js static bundles and icons: cache-first.
-  if (url.pathname.startsWith('/_next/static/') || PRECACHE.includes(url.pathname)) {
+  // Immutable Next.js static bundles and precached shell assets: cache-first.
+  if (url.pathname.startsWith('/_next/static/') || url.pathname === '/icon.svg' || url.pathname === '/manifest.json') {
     event.respondWith(
       caches.match(req).then((hit) => hit || fetch(req).then((res) => {
         if (res.ok && res.type === 'basic') {
@@ -60,15 +71,39 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // HTML page navigations: network-first so personalized state stays fresh, with offline fallback.
-  if (req.mode === 'navigate') {
+  // Offline practice shell: network-first when online so updates propagate, cached fallback offline.
+  if (url.pathname === OFFLINE_PRACTICE_URL) {
     event.respondWith(
-      fetch(req).catch(() =>
-        new Response(OFFLINE_HTML, {
+      fetch(req)
+        .then((res) => {
+          if (res.ok && res.type === 'basic') {
+            const copy = res.clone();
+            void caches.open(CACHE_NAME).then((cache) => cache.put(OFFLINE_PRACTICE_URL, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(OFFLINE_PRACTICE_URL).then((hit) => hit || new Response(OFFLINE_HTML, {
           status: 503,
           headers: {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store'},
-        }),
-      ),
+        }))),
+    );
+    return;
+  }
+
+  // HTML page navigations: network-first so personalized state stays fresh.
+  // When /practice fails offline, serve the cached offline practice shell if available.
+  if (req.mode === 'navigate') {
+    event.respondWith(
+      fetch(req).catch(async () => {
+        if (url.pathname === '/practice' || url.pathname.startsWith('/practice/')) {
+          const shell = await caches.match(OFFLINE_PRACTICE_URL);
+          if (shell) return shell;
+        }
+        return new Response(OFFLINE_HTML, {
+          status: 503,
+          headers: {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store'},
+        });
+      }),
     );
   }
 });

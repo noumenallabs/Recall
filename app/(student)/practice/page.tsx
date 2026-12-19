@@ -1,6 +1,7 @@
 import type {Metadata} from 'next';
 import {redirect} from 'next/navigation';
-import {daily, dailyExtra, home, mockMissesSet, queueSet, recheckDroppedSet, requireStudent, type QueueName} from '../../../lib/traps';
+import {daily, dailyExtra, home, mockMissesSet, practiceItem, queueSet, recheckDroppedSet, requireStudent, type QueueName} from '../../../lib/traps';
+import {authConfig} from '../../../lib/session';
 import {QuizFlow} from '../../../components/student/QuizFlow';
 import {FocusHeader} from '../../../components/student/FocusHeader';
 import {EmptyState, LinkButton} from '../../../components/ui';
@@ -23,11 +24,47 @@ function parseQueue(raw?: string): QueueName | null {
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-/** Today's paper: the rest of today's set, a named queue, a mock's confident misses, or explicit extra practice. */
-export default async function PracticePage({searchParams}: {searchParams: Promise<{extra?: string; queue?: string; mock?: string; recheck?: string}>}) {
+/** Today's paper: the rest of today's set, a targeted item, a named queue, a mock's confident misses, or explicit extra practice. */
+export default async function PracticePage({searchParams}: {searchParams: Promise<{extra?: string; queue?: string; mock?: string; recheck?: string; item?: string}>}) {
   await requireStudent();
+  const cfg = authConfig();
+  const guestMode = Boolean(cfg?.guest);
+  const allowSignIn = Boolean(cfg?.smtp);
   const params = await searchParams;
   const queue = parseQueue(params.queue);
+
+  const singleItemId = params.item && UUID.test(params.item) ? params.item : null;
+  if (singleItemId) {
+    const item = await practiceItem(singleItemId).catch(() => null);
+    if (!item) {
+      return (
+        <main className="student-main">
+          <div className="student-stack focus-session">
+            <FocusHeader label="Updated question" exitHref="/settings/reports" />
+            <h1 className="student-h1">Updated question</h1>
+            <EmptyState
+              title="This question is no longer available."
+              body="It may have been withdrawn or replaced. You can return to your reports or continue with Today’s paper."
+              action={<LinkButton href="/settings/reports" variant="secondary">Back to your reports</LinkButton>}
+            />
+          </div>
+        </main>
+      );
+    }
+    return (
+      <main className="student-main">
+        <QuizFlow
+          mode="blind"
+          title="Updated question"
+          items={[item]}
+          answeredBefore={0}
+          backHref="/settings/reports"
+          guestMode={guestMode}
+          allowSignIn={allowSignIn}
+        />
+      </main>
+    );
+  }
 
   const fromMock = params.mock && UUID.test(params.mock) ? params.mock : null;
   if (fromMock || params.recheck === 'dropped') {
@@ -54,7 +91,7 @@ export default async function PracticePage({searchParams}: {searchParams: Promis
     }
     return (
       <main className="student-main">
-        <QuizFlow mode="blind" title={title} items={items} answeredBefore={0} />
+        <QuizFlow mode="blind" title={title} items={items} answeredBefore={0} guestMode={guestMode} allowSignIn={allowSignIn} />
       </main>
     );
   }
@@ -83,6 +120,8 @@ export default async function PracticePage({searchParams}: {searchParams: Promis
           title={QUEUE_TITLES[queue]}
           items={items}
           answeredBefore={0}
+          guestMode={guestMode}
+          allowSignIn={allowSignIn}
         />
       </main>
     );
@@ -142,7 +181,14 @@ export default async function PracticePage({searchParams}: {searchParams: Promis
   }
   return (
     <main className="student-main">
-      <QuizFlow mode="daily" extra={extra} items={set.items} answeredBefore={extra ? 0 : set.doneToday} />
+      <QuizFlow
+        mode="daily"
+        extra={extra}
+        items={set.items}
+        answeredBefore={extra ? 0 : set.doneToday}
+        guestMode={guestMode}
+        allowSignIn={allowSignIn}
+      />
     </main>
   );
 }
