@@ -33,6 +33,7 @@ export default async function ProgressPage() {
         targetSitting={ob?.targetSitting ?? null}
         activityDays={act}
         readiness={readiness}
+        concepts={ov?.concepts ?? []}
       />
     </main>
   );

@@ -23,6 +23,7 @@ function fail(error:unknown):{ok:false;message:string;skippable?:boolean;session
   const msg=typeof error==='object'&&error&&'message' in error&&typeof error.message==='string'?error.message:'';
   const known:Record<string,string>={
    'too many attempts today':'You have reached today’s answer limit. Come back tomorrow.',
+   'too many entries for this GT':'This test already has the maximum of 60 logged traps.',
    'item not available':'This question is no longer available. It was not graded.',
    'question version changed':'This question changed since you opened it. It was not graded. Refresh to load the current set.',
    'question version required':'Recall was updated. Refresh the page to keep practising.',

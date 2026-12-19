@@ -285,7 +285,7 @@ export function CountdownPlanner({ today, register, dueNow, targetSitting = null
                 }}
               >
                 <div>
-                  <Link href={`/hunt?subject=${encodeURIComponent(item.subject)}`}>
+                  <Link href={`/bank/${encodeURIComponent(item.subject)}`}>
                     <strong>{item.subject}</strong>
                   </Link>
                   <span className="home-muted"> · {item.reason}</span>
@@ -297,7 +297,7 @@ export function CountdownPlanner({ today, register, dueNow, targetSitting = null
         </div>
       ) : (
         <p className="home-muted" style={{ margin: 0 }}>
-          Your register is clear. <Link href="/hunt">Practise a subject</Link>
+          Your register is clear. <Link href="/bank">Practise a subject</Link>
         </p>
       )}
       </> : null}
@@ -327,5 +327,3 @@ export function CountdownLinkMeta({
   }, [today, validSitting]);
   return <span className="ms2-meta">{label}</span>;
 }
-
-export default CountdownPlanner;
