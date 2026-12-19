@@ -190,10 +190,14 @@ export const contrastCardAfterMisses=(conceptId:string)=>optionalRpc<ContrastCar
 export const contrastSet=(cardId:string,limit=5)=>optionalRpc<QuizItem[]>('select traps.contrast_set($1::uuid,$2) as r',[cardId,limit]);
 
 // Phase 4 RPCs (server-graded timed mock)
+export type MockAnswerInput={itemIndex:number;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;marked:boolean;visited:boolean};
 export const startMock=(profile:MockProfileId='neet-pg')=>optionalRpc<ServerMockSession>('select traps.start_mock($1) as r',[profile]);
 export const saveMockAnswer=(input:{sessionId:string;itemIndex:number;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;marked:boolean;visited:boolean})=>
  optionalRpc<{ok:boolean;savedAt:string}>('select traps.save_mock_answer($1::uuid,$2,$3::int[],$4,$5,$6) as r',
   [input.sessionId,input.itemIndex,input.selectedIndices,input.confidence,input.marked,input.visited]);
+export const saveMockAnswers=(input:{sessionId:string;answers:MockAnswerInput[]})=>
+ optionalRpc<{ok:boolean;savedCount:number;savedAt:string}>('select traps.save_mock_answers($1::uuid,$2::jsonb) as r',
+  [input.sessionId,JSON.stringify(input.answers)]);
 export const submitMock=(sessionId:string)=>optionalRpc<ServerMockResult>('select traps.submit_mock($1::uuid) as r',[sessionId]);
 export const mockResult=(sessionId:string)=>optionalRpc<ServerMockResult>('select traps.mock_result($1::uuid) as r',[sessionId]);
 export const recentMocks=(limit=10)=>optionalRpc<RecentMockRow[]>('select traps.recent_mocks($1) as r',[limit]);
