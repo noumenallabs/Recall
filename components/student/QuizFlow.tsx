@@ -4,7 +4,7 @@ import {useCallback, useEffect, useRef, useState} from 'react';
 import Link from 'next/link';
 import {Clock, Flag} from 'lucide-react';
 import {Button, LinkButton, buttonClassName} from '../ui';
-import type {Confidence, ConfidencePreview} from '../ui';
+import type {Confidence} from '../ui';
 import type {
   BankDifficulty,
   BankSource,
@@ -24,6 +24,11 @@ import {
   type SetSize,
 } from '../../lib/paged-run';
 import {enqueueOfflineAction, flushOfflineQueue, readOfflineQueue, type OfflineAction} from '../../lib/offline-queue';
+import {
+  resolveIntervalPreview,
+  shouldFetchIntervalPreview,
+  type FetchedIntervalPreview,
+} from '../../lib/interval-preview';
 import {chooseOption, newRequestKey, previewActions, realActions} from './actions';
 import {QuestionView} from './QuestionView';
 import {report as reportPerf} from '../../lib/perf-client';
@@ -153,7 +158,7 @@ export function QuizFlow({
   const [skippable, setSkippable] = useState(false);
   const [sourcesOpen, setSourcesOpen] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
-  const [intervalPreview, setIntervalPreview] = useState<{itemId: string; preview: ConfidencePreview} | null>(null);
+  const [fetchedIntervalPreview, setFetchedIntervalPreview] = useState<FetchedIntervalPreview | null>(null);
   const [savedIds, setSavedIds] = useState<Set<string>>(() => new Set());
   const [saveBusy, setSaveBusy] = useState(false);
   const [queuedCount, setQueuedCount] = useState(0);
@@ -185,6 +190,11 @@ export function QuizFlow({
   const diagnosticMode = mode === 'diagnostic' || mode === 'recheck';
   const total = answeredBefore + items.length;
   const currentItem = items[index];
+  const intervalPreview = resolveIntervalPreview(
+    currentItem,
+    {preview, finished, checkpointOpen},
+    fetchedIntervalPreview,
+  );
 
   // Put the run seed into the URL on mount (preserving any existing `at` resume position).
   useEffect(() => {
@@ -260,17 +270,17 @@ export function QuizFlow({
     return undefined;
   }, [checkpointOpen, fetchingMore, finished, hasMore, index, items.length, pagedRun]);
 
-  // Fetch interval preview whenever the current item changes
+  // Fetch interval preview only as a rolling-deploy fallback when the RPC omitted intervalPreview
   useEffect(() => {
-    if (preview || !currentItem || finished || checkpointOpen) {
+    if (!shouldFetchIntervalPreview(currentItem, {preview, finished, checkpointOpen}) || !currentItem) {
       return;
     }
     let alive = true;
-    const targetItemId = currentItem.itemId;
-    void act.previewIntervalsAction(targetItemId).then((r) => {
+    const itemId = currentItem.itemId;
+    void act.previewIntervalsAction(itemId).then((r) => {
       if (alive && r.ok && r.data) {
-        setIntervalPreview({
-          itemId: targetItemId,
+        setFetchedIntervalPreview({
+          itemId,
           preview: {
             sure: r.data.sure,
             unsure: r.data.unsure,
@@ -728,7 +738,7 @@ export function QuizFlow({
             if (requestKey.current) return;
             setConfidence(value);
           }}
-          intervalPreview={!preview && currentItem && !finished && !checkpointOpen && intervalPreview?.itemId === currentItem.itemId ? intervalPreview.preview : null}
+          intervalPreview={intervalPreview}
           showShortcuts
           exam={exam}
           saved={savedIds.has(item.itemId)}
