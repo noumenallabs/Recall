@@ -1,7 +1,7 @@
 'use client';
 
 import {useEffect, useRef, useState} from 'react';
-import {Button, Chip, EmptyState, LinkButton, SelectField} from '../ui';
+import {Button, Chip, EmptyState, LinkButton, SelectField, useTransitionFocus} from '../ui';
 import type {Confidence} from '../ui';
 import type {Graded, HuntItem, Subject} from '../../lib/traps';
 import {chooseOption, newRequestKey, previewActions, realActions} from './actions';
@@ -50,13 +50,17 @@ export function HuntFlow({
   const [error, setError] = useState<string | null>(null);
   const [skippable, setSkippable] = useState(false);
   const stem = useRef<HTMLHeadingElement>(null);
-  useEffect(() => { if (phase === 'asking') stem.current?.focus(); }, [index, phase]);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  useTransitionFocus(headingRef, phase, {enabled: phase === 'pick' || phase === 'empty' || phase === 'summary'});
+  useTransitionFocus(stem, `${phase}:${index}`, {enabled: phase === 'asking'});
 
   useEffect(() => {
     if (phase !== 'asking') return;
     function onKey(event: KeyboardEvent) {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
-      const tag = (event.target as HTMLElement | null)?.tagName ?? '';
+      const target = event.target as HTMLElement | null;
+      if (target?.closest('dialog')) return;
+      const tag = target?.tagName ?? '';
       if (event.key === 'Enter') {
         // A confidence choice keeps focus after it is picked; Enter there checks the answer.
         const onConfidence = (event.target as HTMLElement | null)?.getAttribute('role') === 'radio';
@@ -210,7 +214,7 @@ export function HuntFlow({
         <FocusHeader label="Subject practice" mode="hunt" />
         <div style={{display: 'inline-flex', alignItems: 'center', gap: 10}}>
           <HuntReticleMark size={28} />
-          <h1 className="student-h1" style={{margin: 0}}>Subject practice</h1>
+          <h1 className="student-h1" style={{margin: 0}} tabIndex={-1} ref={headingRef}>Subject practice</h1>
         </div>
         <p className="student-muted">Five questions from one subject. You’ll say how sure you were on each.</p>
         <SelectField label="Subject" value={subject} onChange={(e) => setSubject(e.target.value as Subject)}>
@@ -232,7 +236,7 @@ export function HuntFlow({
     return (
       <div className="student-stack focus-session">
         <FocusHeader label="Subject practice" mode="hunt" />
-        <h1 className="student-h1">Subject practice</h1>
+        <h1 className="student-h1" tabIndex={-1} ref={headingRef}>Subject practice</h1>
         <div style={{margin: '8px 0'}}><EmptyArtwork variant="cleared" /></div>
         <EmptyState
           title={`No questions to show in ${subject} right now.`}
@@ -248,7 +252,7 @@ export function HuntFlow({
       <div className="student-stack focus-session">
         <FocusHeader label="Subject practice" mode="hunt" />
         {answers.length > 0 ? <ExaminerScoreMark score={rightCount} total={answers.length} /> : null}
-        <h1 className="student-h1">{rightCount} of {answers.length} right.</h1>
+        <h1 className="student-h1" tabIndex={-1} ref={headingRef}>{rightCount} of {answers.length} right.</h1>
         {sureWrong.length > 0 ? (
           <p>
             {sureWrong.length === 1 ? '1 sure-but-wrong:' : `${sureWrong.length} sure-but-wrong:`}{' '}

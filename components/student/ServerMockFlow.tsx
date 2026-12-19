@@ -1,7 +1,7 @@
 'use client';
 
 import {useEffect, useMemo, useRef, useState} from 'react';
-import {Button, ConfidenceStrip, LinkButton, OptionButton, Palette, type Confidence} from '../ui';
+import {Button, ConfidenceStrip, LinkButton, OptionButton, Palette, useTransitionFocus, type Confidence} from '../ui';
 import type {MockProfileId, RecentMockRow, ServerMockItem, ServerMockResult, ServerMockSession} from '../../lib/traps';
 import {chooseOption, realActions} from './actions';
 import {formatDay} from './format';
@@ -42,7 +42,21 @@ export function ServerMockFlow({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [confirmSubmit, setConfirmSubmit] = useState(false);
+  const [cancelCount, setCancelCount] = useState(0);
   const deadlineEpochRef = useRef<number>(0);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const stemRef = useRef<HTMLHeadingElement>(null);
+  const confirmActionRef = useRef<HTMLButtonElement>(null);
+  const submitTriggerRef = useRef<HTMLButtonElement>(null);
+
+  const phase = result ? 'results' : session ? 'active' : 'pre-start';
+
+  useTransitionFocus(headingRef, phase, {enabled: phase === 'pre-start' || phase === 'results'});
+  useTransitionFocus(stemRef, `${phase}:${session?.sessionId ?? ''}:${currentIndex}`, {enabled: phase === 'active'});
+  useTransitionFocus(confirmActionRef, confirmSubmit, {enabled: phase === 'active' && confirmSubmit});
+  useTransitionFocus(submitTriggerRef, cancelCount, {
+    enabled: phase === 'active' && !confirmSubmit && cancelCount > 0,
+  });
 
   async function start() {
     if (busy) return;
@@ -129,7 +143,7 @@ export function ServerMockFlow({
       <div className="student-stack">
         <header className="student-section">
           <p className="ui-small student-muted">{result.profileId === 'ini-cet' ? 'INI-CET' : 'NEET-PG'} · Server-graded</p>
-          <h1 className="student-h1">Where the marks went</h1>
+          <h1 className="student-h1" tabIndex={-1} ref={headingRef}>Where the marks went</h1>
           <p className="ui-num">
             <strong>{fmtMarks(result.score)} / {fmtMarks(result.maxScore)}</strong> · {result.correct} right, {result.wrong} wrong, {result.skipped} skipped.
           </p>
@@ -278,7 +292,7 @@ export function ServerMockFlow({
 
         <div className="mp-quiz-split">
           <div className="mp-quiz-split__left">
-            <h2 className="student-stem">{item.stem}</h2>
+            <h2 className="student-stem" tabIndex={-1} ref={stemRef}>{item.stem}</h2>
           </div>
           <div className="mp-quiz-split__right">
             <div
@@ -355,15 +369,21 @@ export function ServerMockFlow({
           />
           <div className="student-actions-row">
             {!confirmSubmit ? (
-              <Button size="lg" className="student-cta" onClick={() => setConfirmSubmit(true)}>
+              <Button ref={submitTriggerRef} size="lg" className="student-cta" onClick={() => setConfirmSubmit(true)}>
                 Submit mock
               </Button>
             ) : (
               <>
-                <Button size="lg" loading={busy} onClick={() => void finishMock()}>
+                <Button ref={confirmActionRef} size="lg" loading={busy} onClick={() => void finishMock()}>
                   Yes, grade my paper
                 </Button>
-                <Button variant="secondary" onClick={() => setConfirmSubmit(false)}>
+                <Button
+                  variant="secondary"
+                  onClick={() => {
+                    setConfirmSubmit(false);
+                    setCancelCount((c) => c + 1);
+                  }}
+                >
                   Keep working
                 </Button>
               </>
@@ -378,7 +398,7 @@ export function ServerMockFlow({
   return (
     <div className="student-stack">
       <header className="student-section">
-        <h1 className="student-h1">Timed mock</h1>
+        <h1 className="student-h1" tabIndex={-1} ref={headingRef}>Timed mock</h1>
         <p className="ui-small student-muted">
           Graded on the server after you submit. Answer keys never reach the browser while you take the paper.
         </p>

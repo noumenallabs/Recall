@@ -1955,7 +1955,10 @@ textarea {
   overflow-wrap: anywhere;
 }
 
+.student-stem:focus { outline: none; }
 .student-stem:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+.student-h1:focus { outline: none; }
+.student-h1:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
 
 .student-options {
   display: grid;

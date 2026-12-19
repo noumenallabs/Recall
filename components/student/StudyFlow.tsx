@@ -1,7 +1,7 @@
 'use client';
 
 import {useEffect, useRef, useState} from 'react';
-import {Button, LinkButton, Tag} from '../ui';
+import {Button, LinkButton, Tag, useTransitionFocus} from '../ui';
 import type {Confidence} from '../ui';
 import type {Graded, StudyCard} from '../../lib/traps';
 import {chooseOption, newRequestKey, previewActions, realActions} from './actions';
@@ -26,7 +26,10 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
   const [error, setError] = useState<string | null>(null);
   const [skippable, setSkippable] = useState(false);
   const stem = useRef<HTMLHeadingElement>(null);
-  useEffect(() => {if (phase === 'test') stem.current?.focus();}, [phase, position]);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const transitionKey = `${phase}:${position}`;
+  useTransitionFocus(headingRef, transitionKey, {enabled: phase === 'read' || phase === 'done' || !card});
+  useTransitionFocus(stem, transitionKey, {enabled: phase === 'test' && Boolean(card)});
   // Set synchronously: two taps in one frame both see busy === false.
   const sending = useRef(false);
   // One request key per card answer, reused if Check is sent again.
@@ -94,6 +97,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     function onKey(event: KeyboardEvent) {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
       const target = event.target as HTMLElement | null;
+      if (target?.closest('dialog')) return;
       const tag = target?.tagName ?? '';
       if (event.key === 'Enter') {
         // A confidence choice keeps focus after it is picked; Enter there checks the answer.
@@ -120,7 +124,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
         <div style={{margin: '8px 0'}}>
           <ClearedStamp size={96} label="All study cards cleared for today" />
         </div>
-        <h1 className="student-h1">Clear. Nothing left for today.</h1>
+        <h1 className="student-h1" tabIndex={-1} ref={headingRef}>Clear. Nothing left for today.</h1>
         <div className="student-cta-group">
           <LinkButton href="/hunt" size="lg" variant="secondary" className="student-cta">
             Keep going: practise a subject
@@ -166,7 +170,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
             <ReviewProvenance basis={phase === 'read' ? (card.card.reviewBasis ?? null) : card.reviewBasis} />
           </div>
         </div>
-        <h1 className="student-h1">{card.title}</h1>
+        <h1 className="student-h1" tabIndex={-1} ref={headingRef}>{card.title}</h1>
 
         {phase === 'read' ? (
           <div className="student-stack">

@@ -1,9 +1,9 @@
 'use client';
 
-import {useCallback, useEffect, useRef, useState} from 'react';
+import {useCallback, useEffect, useRef, useState, type Ref} from 'react';
 import Link from 'next/link';
 import {Clock, Flag} from 'lucide-react';
-import {Button, LinkButton, buttonClassName} from '../ui';
+import {Button, LinkButton, Sheet, buttonClassName, useTransitionFocus} from '../ui';
 import type {Confidence, ConfidencePreview} from '../ui';
 import type {
   BankDifficulty,
@@ -25,7 +25,8 @@ import {
 } from '../../lib/paged-run';
 import {enqueueOfflineAction, flushOfflineQueue, readOfflineQueue, type OfflineAction} from '../../lib/offline-queue';
 import {chooseOption, newRequestKey, previewActions, realActions} from './actions';
-import {QuestionView} from './QuestionView';
+import {QuestionView, SourcesList, localDate, reviewSources} from './QuestionView';
+import {QuestionIssueForm} from './QuestionIssueForm';
 import {report as reportPerf} from '../../lib/perf-client';
 import {FocusHeader} from './FocusHeader';
 import {ReviewProvenance} from './ReviewProvenance';
@@ -89,6 +90,8 @@ const ANSWER_MODE = {
   blind: 'practice',
   bank: 'practice',
 } as const;
+
+const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
 
 function shortDate(iso?: string | null): string | null {
   if (!iso || !/^\d{4}-\d{2}-\d{2}/.test(iso)) return null;
@@ -177,7 +180,7 @@ export function QuizFlow({
   const sending = useRef(false);
   const questionRoot = useRef<HTMLDivElement>(null);
   const stem = useRef<HTMLHeadingElement>(null);
-  const focusNewQuestion = useRef(false);
+  const viewHeadingRef = useRef<HTMLHeadingElement>(null);
   const checkStartedAt = useRef<number | null>(null);
   const [diagnostic, setDiagnostic] = useState<DiagnosticSummary | null>(null);
   const [summaryError, setSummaryError] = useState<string | null>(null);
@@ -332,11 +335,23 @@ export function QuizFlow({
     return () => window.removeEventListener('online', onOnline);
   }, [preview]);
 
-  useEffect(() => {
-    if (!focusNewQuestion.current || checkpointOpen) return;
-    focusNewQuestion.current = false;
-    stem.current?.focus();
-  }, [checkpointOpen, index]);
+  const viewState =
+    pagedRun && checkpointOpen
+      ? 'checkpoint'
+      : finished
+        ? diagnosticMode && !preview && !diagnostic
+          ? 'diagnostic-loading'
+          : pagedRun
+            ? 'bank-summary'
+            : 'summary'
+        : !currentItem
+          ? pagedRun
+            ? 'paged-loading'
+            : 'empty'
+          : 'question';
+
+  useTransitionFocus(viewHeadingRef, viewState, {enabled: viewState !== 'question' && viewState !== 'empty'});
+  useTransitionFocus(stem, `${viewState}:${index}`, {enabled: viewState === 'question'});
 
   useEffect(() => {
     if (!finished || !diagnosticMode || preview) return;
@@ -351,14 +366,6 @@ export function QuizFlow({
 
   useEffect(() => {
     if (!reveal) return;
-    const verdict = questionRoot.current?.querySelector<HTMLElement>('.student-reveal__verdict');
-    if (!verdict) return;
-    const sticky = document.querySelector('.student-sticky')?.getBoundingClientRect().top ?? window.innerHeight;
-    if (verdict.getBoundingClientRect().bottom > sticky - 24) {
-      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      verdict.scrollIntoView({block: 'start', behavior: smooth ? 'smooth' : 'auto'});
-    }
-    verdict.focus({preventScroll: true});
     const start = checkStartedAt.current;
     if (preview || start === null) return;
     let painted = 0;
@@ -372,10 +379,11 @@ export function QuizFlow({
 
   // Keyboard shortcuts: A-D / 1-9 for options, S/U/G for confidence, Enter for Check/Next
   useEffect(() => {
-    if (finished || checkpointOpen) return;
+    if (finished || checkpointOpen || sourcesOpen || reportOpen) return;
     function onKey(event: KeyboardEvent) {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
       const target = event.target instanceof HTMLElement ? event.target : null;
+      if (target?.closest('dialog')) return;
       const textField = target?.closest('input,select,textarea,[contenteditable=true]');
       if (textField) return;
       const interactive = target?.closest('button,a,summary');
@@ -530,12 +538,10 @@ export function QuizFlow({
         return;
       }
 
-      focusNewQuestion.current = true;
       return;
     }
 
     if (index + 1 < items.length) {
-      focusNewQuestion.current = true;
       setIndex(index + 1);
       setSelected([]);
       setConfidence(null);
@@ -548,7 +554,6 @@ export function QuizFlow({
   function keepGoing() {
     setStretchAnswers([]);
     setCheckpointOpen(false);
-    focusNewQuestion.current = true;
   }
 
   // Paged run checkpoint summary (every N questions, while more remain)
@@ -562,6 +567,7 @@ export function QuizFlow({
         scopeName={pagedRun.scopeName}
         backHref={pagedRun.backHref}
         onKeepGoing={keepGoing}
+        headingRef={viewHeadingRef}
       />
     );
   }
@@ -571,7 +577,7 @@ export function QuizFlow({
       return (
         <div className="student-stack focus-session">
           <FocusHeader label={extra ? EXTRA_LABEL : LABEL[mode]} mode={mode} />
-          <h1 className="student-h1">Your check result</h1>
+          <h1 className="student-h1" tabIndex={-1} ref={viewHeadingRef}>Your check result</h1>
           <p role={summaryError ? 'alert' : 'status'}>{summaryError ?? 'Loading all saved answers…'}</p>
           {summaryError ? <Button onClick={() => {setSummaryError(null); setSummaryRetry((n) => n + 1);}}>Try again</Button> : null}
         </div>
@@ -586,6 +592,7 @@ export function QuizFlow({
           heldInScope={answers.length === 0 ? (pagedRun.heldInScope ?? 0) : 0}
           nextHref={nextHref}
           backHref={pagedRun.backHref}
+          headingRef={viewHeadingRef}
           bank={{
             filter: pagedRun.filter,
             left: 0,
@@ -598,7 +605,7 @@ export function QuizFlow({
         />
       );
     }
-    return <Summary mode={mode} extra={extra} answers={answers} diagnostic={diagnostic} preview={preview} nextHref={nextHref} backHref={backHref} bank={bank} />;
+    return <Summary mode={mode} extra={extra} answers={answers} diagnostic={diagnostic} preview={preview} nextHref={nextHref} backHref={backHref} bank={bank} headingRef={viewHeadingRef} />;
   }
 
   const item = items[index];
@@ -607,7 +614,7 @@ export function QuizFlow({
       return (
         <div className="student-stack focus-session">
           <FocusHeader label={`${pagedRun.scopeName} progress`} exitHref={pagedRun.backHref} mode="bank" />
-          <h1 className="student-h1">Loading next questions…</h1>
+          <h1 className="student-h1" tabIndex={-1} ref={viewHeadingRef}>Loading next questions…</h1>
           {fetchError ? (
             <>
               <p className="student-error" role="alert">{fetchError}</p>
@@ -727,8 +734,6 @@ export function QuizFlow({
           syncState={syncState}
           reveal={reveal}
           externalMetaControls
-          sourcesOpen={sourcesOpen}
-          reportOpen={reportOpen}
         />
 
         {showFirstNote && mode === 'diagnostic' && position === 0 ? (
@@ -782,22 +787,22 @@ export function QuizFlow({
                 <button
                   type="button"
                   className="q2-sticky__link"
-                  aria-expanded={sourcesOpen}
+                  aria-haspopup="dialog"
                   onClick={() => {
-                    setSourcesOpen((v) => !v);
                     setReportOpen(false);
+                    setSourcesOpen(true);
                   }}
                 >
                   Sources
                 </button>
-                {!preview ? (
+                {!preview && uuid.test(item.itemId) && uuid.test(item.versionId) && reveal.versionId === item.versionId ? (
                   <button
                     type="button"
                     className="q2-sticky__link"
-                    aria-expanded={reportOpen}
+                    aria-haspopup="dialog"
                     onClick={() => {
-                      setReportOpen((v) => !v);
                       setSourcesOpen(false);
+                      setReportOpen(true);
                     }}
                   >
                     <Flag size={14} strokeWidth={1.7} aria-hidden="true" />
@@ -825,6 +830,24 @@ export function QuizFlow({
           </Button>
         )}
       </div>
+
+      {reveal ? (
+        <>
+          <Sheet open={sourcesOpen} onClose={() => setSourcesOpen(false)} title="Review and sources">
+            <SourcesList
+              reviewBasis={item.reviewBasis}
+              reviewed={localDate(item.reviewedAt)}
+              shownVersion={reveal.versionId ?? item.versionId}
+              sources={reviewSources(reveal.sources)}
+            />
+          </Sheet>
+          {!preview && uuid.test(item.itemId) && uuid.test(item.versionId) && reveal.versionId === item.versionId ? (
+            <Sheet open={reportOpen} onClose={() => setReportOpen(false)} title="Report question issue">
+              <QuestionIssueForm key={item.versionId} itemId={item.itemId} versionId={item.versionId} inline />
+            </Sheet>
+          ) : null}
+        </>
+      ) : null}
     </>
   );
 }
@@ -917,6 +940,7 @@ function PagedCheckpointSummary({
   scopeName,
   backHref,
   onKeepGoing,
+  headingRef,
 }: {
   answers: Answer[];
   runAnswered: number;
@@ -924,6 +948,7 @@ function PagedCheckpointSummary({
   scopeName: string;
   backHref: string;
   onKeepGoing: () => void;
+  headingRef?: Ref<HTMLHeadingElement>;
 }) {
   const right = answers.filter((a) => a.correct).length;
   const sureWrong = [...new Set(answers.filter((a) => !a.correct && a.sure).map((a) => a.title))];
@@ -932,7 +957,7 @@ function PagedCheckpointSummary({
     <div className="student-stack focus-session">
       <FocusHeader label={`${scopeName} checkpoint`} exitHref={backHref} mode="bank" />
       <ExaminerScoreMark score={right} total={answers.length} />
-      <h1 className="student-h1">{right} of {answers.length} right.</h1>
+      <h1 className="student-h1" tabIndex={-1} ref={headingRef}>{right} of {answers.length} right.</h1>
       <p className="student-muted ui-num">
         {fmt(runAnswered)} answered in this run · {fmt(leftInScope)} left in {scopeName}.
       </p>
@@ -963,6 +988,7 @@ function Summary({
   backHref = '/bank',
   bank,
   extra = false,
+  headingRef,
 }: {
   mode: QuizMode;
   extra?: boolean;
@@ -972,17 +998,18 @@ function Summary({
   nextHref?: string;
   backHref?: string;
   bank?: BankContext;
+  headingRef?: Ref<HTMLHeadingElement>;
 }) {
   const right = answers.filter((a) => a.correct).length;
   const sureWrong = [...new Set(answers.filter((a) => !a.correct && a.sure).map((a) => a.title))];
 
-  if (mode === 'bank') return <BankSummary answers={answers} nextHref={nextHref} backHref={backHref} bank={bank} />;
+  if (mode === 'bank') return <BankSummary answers={answers} nextHref={nextHref} backHref={backHref} bank={bank} headingRef={headingRef} />;
 
   if ((mode === 'diagnostic' || mode === 'recheck') && !preview && !diagnostic?.result?.finishedAt) {
     return (
       <div className="student-stack focus-session">
         <FocusHeader label={LABEL[mode]} mode={mode} />
-        <h1 className="student-h1">Your check is still in progress</h1>
+        <h1 className="student-h1" tabIndex={-1} ref={headingRef}>Your check is still in progress</h1>
         <p>There are questions left in your saved set.</p>
         <a className={buttonClassName('primary', 'lg', 'student-cta')} href={mode === 'recheck' ? '/recheck' : '/diagnostic'}>Resume your check</a>
       </div>
@@ -993,7 +1020,7 @@ function Summary({
     return (
       <div className="student-stack focus-session">
         <FocusHeader label={LABEL.daily} mode="daily" />
-        <h1 className="student-h1">You have answered everything available.</h1>
+        <h1 className="student-h1" tabIndex={-1} ref={headingRef}>You have answered everything available.</h1>
         <p className="student-muted">
           New questions appear as they pass review. Questions you missed come back tomorrow; ones you knew come back later.
         </p>
@@ -1019,7 +1046,7 @@ function Summary({
       {shownTotal > 0 ? <ExaminerScoreMark score={shownRight} total={shownTotal} /> : null}
       {mode === 'diagnostic' ? (
         <>
-          <h1 className="student-h1">Your starting line: {shownRight} of {shownTotal} right.</h1>
+          <h1 className="student-h1" tabIndex={-1} ref={headingRef}>Your starting line: {shownRight} of {shownTotal} right.</h1>
           <p className="student-muted">Today’s paper is built from these answers. Recheck opens 30 days from today so you can see what stuck on the same questions.</p>
           {byConf ? (
             <table className="student-table">
@@ -1071,14 +1098,14 @@ function Summary({
         </>
       ) : mode === 'recheck' ? (
         <>
-          <h1 className="student-h1">Recheck done.</h1>
+          <h1 className="student-h1" tabIndex={-1} ref={headingRef}>Recheck done.</h1>
           <p>{shownRight} of {shownTotal} checked answers right across all sittings.</p>
           <PairedRecall comparison={diagnostic?.comparison ?? null} />
         </>
       ) : (
         <>
           {mode === 'daily' && !extra ? <p className="ui-caption student-muted">Today’s paper is done.</p> : null}
-          <h1 className="student-h1">{right} of {answers.length} right.</h1>
+          <h1 className="student-h1" tabIndex={-1} ref={headingRef}>{right} of {answers.length} right.</h1>
           <p className="student-muted">Missed questions come back tomorrow. Ones you knew come back later, further apart.</p>
         </>
       )}
@@ -1120,6 +1147,7 @@ function BankSummary({
   nextHref = '/bank',
   backHref = '/bank',
   bank,
+  headingRef,
 }: {
   answers: Answer[];
   runAnswered?: number;
@@ -1130,6 +1158,7 @@ function BankSummary({
   nextHref?: string;
   backHref?: string;
   bank?: BankContext;
+  headingRef?: Ref<HTMLHeadingElement>;
 }) {
   const right = answers.filter((a) => a.correct).length;
   const filter = bank?.filter ?? 'all';
@@ -1162,7 +1191,7 @@ function BankSummary({
     return (
       <div className="student-stack focus-session">
         <FocusHeader label={LABEL.bank} exitHref={back} mode="bank" />
-        <h1 className="student-h1">{filter === 'wrong' ? 'No mistakes to fix here.' : filter === 'unseen' ? `You have answered every question in ${scope}.` : 'No questions here.'}</h1>
+        <h1 className="student-h1" tabIndex={-1} ref={headingRef}>{filter === 'wrong' ? 'No mistakes to fix here.' : filter === 'unseen' ? `You have answered every question in ${scope}.` : 'No questions here.'}</h1>
         {heldInScope > 0 ? (
           <p className="student-muted">
             {heldInScope === 1 ? '1 question here is' : `${fmt(heldInScope)} questions here are`} in your unfinished baseline or recheck, so {heldInScope === 1 ? 'it is' : 'they are'} held back until you finish it.{' '}
@@ -1180,7 +1209,7 @@ function BankSummary({
     <div className="student-stack focus-session">
       <FocusHeader label={LABEL.bank} exitHref={back} mode="bank" />
       <ExaminerScoreMark score={right} total={answers.length} />
-      <h1 className="student-h1">{right} of {answers.length} right.</h1>
+      <h1 className="student-h1" tabIndex={-1} ref={headingRef}>{right} of {answers.length} right.</h1>
       {runAnswered && runAnswered > answers.length ? (
         <p className="student-muted ui-num">{fmt(runAnswered)} answered in this run.</p>
       ) : null}

@@ -110,6 +110,8 @@ test('baseline check, then daily practice and progress; keys stay on the server'
    await page.getByLabel('Issue category').selectOption('answer_key');
    await page.getByRole('button',{name:'Send report'}).click();
    await expect(page.getByText('Report saved for this question version.')).toBeVisible();
+   await page.getByRole('button',{name:'Close'}).click();
+   await expect(page.getByRole('button',{name:'Report',exact:true})).toBeFocused();
    const exported=await page.request.get('/settings/export');
    expect(exported.ok()).toBe(true);
    const {questionIssues}=await exported.json();

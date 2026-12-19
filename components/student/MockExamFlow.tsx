@@ -17,6 +17,7 @@ import {
   type MockSession,
 } from '../../lib/mock-exam';
 import { CalibrationGauge, ExamStructureDiagram, ProgressRing, TimelineBar } from '../svg/Charts';
+import { useTransitionFocus } from '../ui';
 
 export interface MockExamFlowProps {
   items: MockItem[];
@@ -90,8 +91,22 @@ export function MockExamFlow({
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [remainingMs, setRemainingMs] = useState<number>(0);
   const [confirmSubmit, setConfirmSubmit] = useState<boolean>(false);
+  const [cancelCount, setCancelCount] = useState<number>(0);
 
   const questionEnteredAtRef = useRef<number>(Date.now());
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const stemRef = useRef<HTMLHeadingElement>(null);
+  const confirmActionRef = useRef<HTMLButtonElement>(null);
+  const submitTriggerRef = useRef<HTMLButtonElement>(null);
+
+  useTransitionFocus(headingRef, phase, { enabled: phase === 'pre-start' || phase === 'results' });
+  useTransitionFocus(stemRef, `${phase}:${session?.activeSectionIndex ?? -1}:${currentIndex}`, {
+    enabled: phase === 'active',
+  });
+  useTransitionFocus(confirmActionRef, confirmSubmit, { enabled: phase === 'active' && confirmSubmit });
+  useTransitionFocus(submitTriggerRef, cancelCount, {
+    enabled: phase === 'active' && !confirmSubmit && cancelCount > 0,
+  });
 
   const activeSection = useMemo(() => {
     if (!session || session.completed) return null;
@@ -200,7 +215,7 @@ export function MockExamFlow({
     return (
       <section className="student-stack">
         <header>
-          <h1 className="student-h1">Timed Mock Exam</h1>
+          <h1 className="student-h1" tabIndex={-1} ref={headingRef}>Timed Mock Exam</h1>
           <p className="home-muted" style={{ marginTop: '0.5rem' }}>
             Timed practice simulation with locked section progression. Once you submit a section
             or its timer expires, you cannot reopen it.
@@ -324,7 +339,13 @@ export function MockExamFlow({
         </header>
 
         <div className="home-paper student-stack" style={{ padding: '1.25rem' }}>
-          <p style={{ margin: 0, lineHeight: 1.6, fontSize: '1.02rem' }}>{item.stem}</p>
+          <h2
+            ref={stemRef}
+            tabIndex={-1}
+            style={{ margin: 0, lineHeight: 1.6, fontSize: '1.02rem', fontWeight: 400 }}
+          >
+            {item.stem}
+          </h2>
 
           <div
             role={item.selectionKind === 'multiple' ? 'group' : 'radiogroup'}
@@ -448,6 +469,7 @@ export function MockExamFlow({
           <div className="home-row" style={{ flexWrap: 'wrap', gap: 8 }}>
             {!confirmSubmit ? (
               <button
+                ref={submitTriggerRef}
                 type="button"
                 className="ui-btn ui-btn--primary"
                 onClick={() => setConfirmSubmit(true)}
@@ -460,6 +482,7 @@ export function MockExamFlow({
                   Lock {activeSection.label} permanently?
                 </span>
                 <button
+                  ref={confirmActionRef}
                   type="button"
                   className="ui-btn ui-btn--primary"
                   onClick={handleAdvanceSection}
@@ -469,7 +492,10 @@ export function MockExamFlow({
                 <button
                   type="button"
                   className="ui-btn ui-btn--secondary"
-                  onClick={() => setConfirmSubmit(false)}
+                  onClick={() => {
+                    setConfirmSubmit(false);
+                    setCancelCount((c) => c + 1);
+                  }}
                 >
                   Cancel
                 </button>
@@ -486,7 +512,7 @@ export function MockExamFlow({
       <section className="student-stack">
         <header className="home-row" style={{ flexWrap: 'wrap', gap: 12 }}>
           <div>
-            <h1 className="student-h1">{session.profile.label} Simulation Results</h1>
+            <h1 className="student-h1" tabIndex={-1} ref={headingRef}>{session.profile.label} Simulation Results</h1>
             <p className="home-muted" style={{ marginTop: 4 }}>
               Average time per question: <strong>{formatDuration(score.avgTimeMs)}</strong> · Total
               time: <strong>{formatDuration(score.totalTimeMs)}</strong>

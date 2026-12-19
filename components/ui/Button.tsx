@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import type {ButtonHTMLAttributes, ComponentProps} from 'react';
+import type {ButtonHTMLAttributes, ComponentProps, Ref} from 'react';
 import {cx} from './cx';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger-ghost';
@@ -10,6 +10,7 @@ export function buttonClassName(variant: ButtonVariant = 'primary', size: Button
 }
 
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+  ref?: Ref<HTMLButtonElement>;
   variant?: ButtonVariant;
   size?: ButtonSize;
   loading?: boolean;

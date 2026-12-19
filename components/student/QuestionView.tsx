@@ -1,6 +1,6 @@
 import {Fragment, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode, type Ref} from 'react';
 import {Bookmark, ChevronRight} from 'lucide-react';
-import {ConfidenceStrip, OptionButton, ShareBar} from '../ui';
+import {ConfidenceStrip, OptionButton, ShareBar, useTransitionFocus} from '../ui';
 import type {Confidence, ConfidencePreview, OptionState} from '../ui';
 import type {Graded, StemFinding} from '../../lib/traps';
 import {formatDay} from './format';
@@ -43,10 +43,8 @@ type QuestionViewProps = {
   syncState?: 'saved' | 'local' | null;
   /** Set after the answer is checked. Shows the verdict and the rationales. */
   reveal: GradeFeedback | null;
-  /** When true, QuizFlow renders the sticky-bar Sources / Report controls and toggles open panels via props. */
+  /** When true, QuizFlow renders the sticky-bar Sources / Report controls inside modal Sheets. */
   externalMetaControls?: boolean;
-  sourcesOpen?: boolean;
-  reportOpen?: boolean;
 };
 
 const CONFIDENCE_WORD: Record<Confidence, string> = {sure: 'sure', unsure: 'unsure', guess: 'guessing'};
@@ -105,7 +103,7 @@ function verdictParts(
 
 const letter = (index: number) => String.fromCharCode(65 + index);
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
-const localDate = (date?: string | null) =>
+export const localDate = (date?: string | null) =>
   date && /^\d{4}-\d{2}-\d{2}(?:$|T)/.test(date) ? date.slice(0, 10) : null;
 
 /** Strip repetitive lead-ins like "Correct." or "B is correct." from rationales. */
@@ -189,8 +187,6 @@ export function QuestionView({
   syncState = null,
   reveal,
   externalMetaControls = false,
-  sourcesOpen = false,
-  reportOpen = false,
 }: QuestionViewProps) {
   const promptId = useId();
   const [othersOpen, setOthersOpen] = useState(false);
@@ -221,6 +217,7 @@ export function QuestionView({
   const reviewed = localDate(reviewedAt);
   const shownVersion = reveal?.versionId ?? versionId;
   const confidenceRef = useRef<HTMLDivElement>(null);
+  const verdictRef = useRef<HTMLParagraphElement>(null);
   const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const chosenKey = chosen.join(',');
   const activeRadioIndex = !multiple && chosen.length > 0 ? chosen[0] : 0;
@@ -249,6 +246,19 @@ export function QuestionView({
     }
   }, [confidenceReady, chosenKey]);
 
+  useEffect(() => {
+    if (!reveal) return;
+    const verdict = verdictRef.current;
+    if (!verdict) return;
+    const sticky = document.querySelector('.student-sticky')?.getBoundingClientRect().top ?? window.innerHeight;
+    if (verdict.getBoundingClientRect().bottom > sticky - 24) {
+      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      verdict.scrollIntoView({block: 'start', behavior: smooth ? 'smooth' : 'auto'});
+    }
+  }, [reveal]);
+
+  useTransitionFocus(verdictRef, reveal, {enabled: Boolean(reveal), preventScroll: true});
+
   const verdict = reveal ? verdictParts(reveal.correct, askConfidence, confidence, exam) : null;
   const canReport = Boolean(
     reveal && itemId && versionId && uuid.test(itemId) && uuid.test(versionId) && reveal.versionId === versionId,
@@ -264,6 +274,7 @@ export function QuestionView({
           <div className="q2-verdict-wrap">
             <div className="mp-reveal-head">
               <p
+                ref={verdictRef}
                 className="student-reveal__verdict q2-verdict"
                 data-correct={reveal.correct}
                 data-tone={verdict.tone}
@@ -453,25 +464,7 @@ export function QuestionView({
                   <QuestionIssueForm key={versionId} itemId={itemId} versionId={versionId} />
                 ) : null}
               </>
-            ) : (
-              <>
-                {sourcesOpen ? (
-                  <section className="q2-meta-panel" aria-label="Review and sources">
-                    <SourcesList
-                      reviewBasis={reviewBasis}
-                      reviewed={reviewed}
-                      shownVersion={shownVersion}
-                      sources={sources}
-                    />
-                  </section>
-                ) : null}
-                {reportOpen && canReport && itemId && versionId ? (
-                  <section className="q2-meta-panel" aria-label="Report question issue">
-                    <QuestionIssueForm key={versionId} itemId={itemId} versionId={versionId} inline />
-                  </section>
-                ) : null}
-              </>
-            )}
+            ) : null}
           </div>
         ) : null}
       </div>
@@ -479,7 +472,7 @@ export function QuestionView({
   );
 }
 
-function SourcesList({
+export function SourcesList({
   reviewBasis,
   reviewed,
   shownVersion,
