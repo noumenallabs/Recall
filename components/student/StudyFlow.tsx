@@ -9,6 +9,7 @@ import {QuestionView} from './QuestionView';
 import {FocusHeader} from './FocusHeader';
 import {ReviewProvenance} from './ReviewProvenance';
 import {MissPicker} from './QuizFlow';
+import {useQuestionShortcuts} from './useQuestionShortcuts';
 import {ClearedStamp} from '../svg/BrandMark';
 import {ClearedMark, TrapMarginHook} from '../svg/ExamPrimitives';
 
@@ -87,30 +88,18 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     setPhase('read');
   }
 
-  // Keys: 1 to 4 choose an option, Enter moves on. Native buttons keep their own Enter behaviour.
-  useEffect(() => {
-    if (phase !== 'test' || !card) return;
-    const optionCount = card.options.length;
-    function onKey(event: KeyboardEvent) {
-      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
-      const target = event.target as HTMLElement | null;
-      const tag = target?.tagName ?? '';
-      if (event.key === 'Enter') {
-        // A confidence choice keeps focus after it is picked; Enter there checks the answer.
-        const onConfidence = (event.target as HTMLElement | null)?.getAttribute('role') === 'radio';
-        if (!onConfidence && ['BUTTON', 'INPUT', 'SELECT', 'TEXTAREA', 'A', 'SUMMARY'].includes(tag)) return;
-        event.preventDefault();
-        if (graded) void next();
-        else void check();
-        return;
-      }
-      if (/^[1-9]$/.test(event.key) && !graded && target?.closest('.student-question')) {
-        const index = Number(event.key) - 1;
-        if (index < optionCount && !answerKey.current) setSelected((p) => chooseOption(p, index, card?.selectionKind === 'multiple'));
-      }
-    }
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+  // Keys: 1 to 9 choose an option when focus is inside the question, Enter moves on. Native buttons keep their own Enter behaviour.
+  useQuestionShortcuts({
+    enabled: phase === 'test' && Boolean(card),
+    revealed: Boolean(graded),
+    locked: Boolean(answerKey.current),
+    optionCount: card?.options.length ?? 0,
+    containerSelector: '.q2-question',
+    onSelectOption: (i) => {
+      setSelected((p) => chooseOption(p, i, card?.selectionKind === 'multiple'));
+    },
+    onCheck: () => { void check(); },
+    onAdvance: () => { void next(); },
   });
 
   if (phase === 'done' || !card) {

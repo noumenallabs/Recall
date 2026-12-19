@@ -10,6 +10,7 @@ import {previewActions, realActions} from './actions';
 import {replayOnboardingAction} from '../../app/student-actions';
 import {HOME_TOUR_KEY} from './HomeTour';
 import {clearRecallStorage} from './ProfileScope';
+import {useShortcutsEnabled} from './useQuestionShortcuts';
 import {MAKER_NAME} from '../../lib/brand';
 
 const CONFIRM_WORD = 'DELETE';
@@ -75,6 +76,7 @@ export function SettingsForm({
   const act = preview ? previewActions : realActions;
   const [exam, setExam] = useState<Prefs['exam']>(initial.exam);
   const [showMarks, setShowMarks] = useState(initial.showMarks);
+  const [shortcutsEnabled, setShortcutsEnabled] = useShortcutsEnabled();
   const [reminder, setReminder] = useState(initial.reminder ?? '');
   const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState<{tone: 'ok' | 'error'; text: string} | null>(null);
@@ -224,6 +226,26 @@ export function SettingsForm({
               aria-describedby="marks-hint"
               className={`rd-switch${showMarks ? ' rd-switch--on' : ''}`}
               onClick={handleShowMarks}
+            >
+              <span className="rd-switch__thumb" />
+            </button>
+          </div>
+
+          <div className="rd-set-row rd-set-row--static rd-set-row--rule">
+            <div className="rd-set-row__main">
+              <p className="rd-set-row__title" id="shortcuts-label">Keyboard shortcuts</p>
+              <p className="rd-meta rd-set-row__sub" id="shortcuts-hint">
+                Use 1–9, A–H for answers and S, U, G for confidence. Turn off to disable single-key shortcuts; Enter and arrow keys stay active.
+              </p>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={shortcutsEnabled}
+              aria-labelledby="shortcuts-label"
+              aria-describedby="shortcuts-hint"
+              className={`rd-switch${shortcutsEnabled ? ' rd-switch--on' : ''}`}
+              onClick={() => setShortcutsEnabled(!shortcutsEnabled)}
             >
               <span className="rd-switch__thumb" />
             </button>

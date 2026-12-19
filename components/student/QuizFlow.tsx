@@ -34,6 +34,7 @@ import {PairedRecall} from './PairedRecall';
 import {ExaminerScoreMark} from '../svg/Charts';
 import {MissReasonGlyph} from '../svg/ExamPrimitives';
 import {FirstQuestionNote} from './FirstQuestionNote';
+import {useQuestionShortcuts} from './useQuestionShortcuts';
 
 type QuizMode = 'daily' | 'diagnostic' | 'recheck' | 'blind' | 'bank';
 type Answer = {title: string; correct: boolean; sure: boolean};
@@ -370,53 +371,23 @@ export function QuizFlow({
     return () => {cancelAnimationFrame(paint); cancelAnimationFrame(painted);};
   }, [preview, reveal]);
 
-  // Keyboard shortcuts: A-D / 1-9 for options, S/U/G for confidence, Enter for Check/Next
-  useEffect(() => {
-    if (finished || checkpointOpen) return;
-    function onKey(event: KeyboardEvent) {
-      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
-      const target = event.target instanceof HTMLElement ? event.target : null;
-      const textField = target?.closest('input,select,textarea,[contenteditable=true]');
-      if (textField) return;
-      const interactive = target?.closest('button,a,summary');
-
-      if (event.key === 'Enter') {
-        const onConfidence = target?.getAttribute('role') === 'radio';
-        if (!onConfidence && interactive) return;
-        event.preventDefault();
-        if (reveal) advance();
-        else void check();
-        return;
-      }
-
-      if (reveal || requestKey.current) return;
+  // Keyboard shortcuts: A-H / 1-9 for options, S/U/G for confidence, Enter for Check/Next
+  const shortcutsEnabled = useQuestionShortcuts({
+    enabled: !finished && !checkpointOpen && Boolean(items[index]),
+    revealed: Boolean(reveal),
+    locked: Boolean(requestKey.current),
+    optionCount: items[index]?.options.length ?? 0,
+    allowLetterOptions: true,
+    containerSelector: null,
+    onSelectOption: (i) => {
       const item = items[index];
       if (!item) return;
-
-      const lower = event.key.toLowerCase();
-      if (/^[1-9]$/.test(event.key)) {
-        const i = Number(event.key) - 1;
-        if (i < item.options.length) {
-          event.preventDefault();
-          setSelected((p) => chooseOption(p, i, item.selectionKind === 'multiple'));
-        }
-        return;
-      }
-      if (lower >= 'a' && lower <= 'h') {
-        const i = lower.charCodeAt(0) - 97;
-        if (i < item.options.length) {
-          event.preventDefault();
-          setSelected((p) => chooseOption(p, i, item.selectionKind === 'multiple'));
-        }
-        return;
-      }
-      if (selected.length > 0 && (lower === 's' || lower === 'u' || lower === 'g')) {
-        event.preventDefault();
-        setConfidence(lower === 's' ? 'sure' : lower === 'u' ? 'unsure' : 'guess');
-      }
-    }
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+      setSelected((p) => chooseOption(p, i, item.selectionKind === 'multiple'));
+    },
+    onSelectConfidence: (value) => setConfidence(value),
+    canSelectConfidence: selected.length > 0,
+    onCheck: () => { void check(); },
+    onAdvance: advance,
   });
 
   async function toggleSave(itemId: string) {
@@ -719,7 +690,7 @@ export function QuizFlow({
             setConfidence(value);
           }}
           intervalPreview={intervalPreview}
-          showShortcuts
+          showShortcuts={shortcutsEnabled}
           exam={exam}
           saved={savedIds.has(item.itemId)}
           onToggleSave={preview ? undefined : () => void toggleSave(item.itemId)}

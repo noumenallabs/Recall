@@ -102,3 +102,39 @@ test('the recheck opens when the server says so, to the minute', () => {
   assert.doesNotMatch(today, /progress\.recheckOpensOn <= home\.today/);
   assert.match(src('app/(student)/recheck/page.tsx'), /It opens at \$\{formatOpensAt\(p\.recheckOpensAt\)\}/);
 });
+
+test('keyboard shortcuts can be turned off in Settings and all question flows share useQuestionShortcuts', () => {
+  const hook = src('components/student/useQuestionShortcuts.ts');
+  assert.match(hook, /SHORTCUTS_STORAGE_KEY = 'recall\.shortcuts\.v1'/);
+  assert.match(hook, /DEFAULT_SHORTCUTS_CONTAINER = '\.q2-question'/);
+  assert.match(hook, /window\.addEventListener\('storage'/);
+  assert.match(hook, /SHORTCUTS_CHANGE_EVENT/);
+  assert.match(hook, /useSyncExternalStore/);
+  assert.match(hook, /export function useQuestionShortcuts/);
+  assert.match(hook, /target\?\.closest\('button,a,summary'\)/);
+
+  const settings = src('components/student/SettingsForm.tsx');
+  assert.match(settings, /useShortcutsEnabled/);
+  assert.match(settings, /id="shortcuts-label">Keyboard shortcuts</);
+  assert.match(settings, /aria-labelledby="shortcuts-label"/);
+  assert.match(settings, /aria-describedby="shortcuts-hint"/);
+
+  const quiz = src('components/student/QuizFlow.tsx');
+  assert.match(quiz, /useQuestionShortcuts\(/);
+  assert.match(quiz, /allowLetterOptions: true/);
+  assert.match(quiz, /showShortcuts=\{shortcutsEnabled\}/);
+  assert.doesNotMatch(quiz, /window\.addEventListener\('keydown'/);
+
+  for (const flowPath of ['components/student/StudyFlow.tsx', 'components/student/HuntFlow.tsx']) {
+    const flow = src(flowPath);
+    assert.match(flow, /useQuestionShortcuts\(/, flowPath);
+    assert.match(flow, /containerSelector: '\.q2-question'/, flowPath);
+    assert.doesNotMatch(flow, /\.student-question/, flowPath);
+    assert.doesNotMatch(flow, /window\.addEventListener\('keydown'/, flowPath);
+  }
+
+  // ProfileScope clears every `recall.` key, which includes `recall.shortcuts.v1`.
+  const scope = src('components/student/ProfileScope.tsx');
+  assert.match(scope, /const PREFIX = 'recall\.'/);
+  assert.ok('recall.shortcuts.v1'.startsWith('recall.'));
+});

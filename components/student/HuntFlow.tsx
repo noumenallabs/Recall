@@ -9,6 +9,7 @@ import {QuestionView} from './QuestionView';
 import {FocusHeader} from './FocusHeader';
 import {ReviewProvenance} from './ReviewProvenance';
 import {MissPicker} from './QuizFlow';
+import {useQuestionShortcuts} from './useQuestionShortcuts';
 import {todayLocal} from './format';
 import {ExaminerScoreMark} from '../svg/Charts';
 import {EmptyArtwork} from '../svg/EditorialArt';
@@ -52,28 +53,19 @@ export function HuntFlow({
   const stem = useRef<HTMLHeadingElement>(null);
   useEffect(() => { if (phase === 'asking') stem.current?.focus(); }, [index, phase]);
 
-  useEffect(() => {
-    if (phase !== 'asking') return;
-    function onKey(event: KeyboardEvent) {
-      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
-      const tag = (event.target as HTMLElement | null)?.tagName ?? '';
-      if (event.key === 'Enter') {
-        // A confidence choice keeps focus after it is picked; Enter there checks the answer.
-        const onConfidence = (event.target as HTMLElement | null)?.getAttribute('role') === 'radio';
-        if (!onConfidence && ['BUTTON', 'INPUT', 'SELECT', 'TEXTAREA', 'A', 'SUMMARY'].includes(tag)) return;
-        event.preventDefault();
-        if (reveal) advance();
-        else void check();
-        return;
-      }
-      if (/^[1-9]$/.test(event.key) && !reveal && (event.target as Element | null)?.closest?.('.student-question')) {
-        const i = Number(event.key) - 1;
-        const item = items[index];
-        if (item && i < item.options.length && !answerKey.current) setSelected((p) => chooseOption(p, i, item.selectionKind === 'multiple'));
-      }
-    }
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+  useQuestionShortcuts({
+    enabled: phase === 'asking' && Boolean(items[index]),
+    revealed: Boolean(reveal),
+    locked: Boolean(answerKey.current),
+    optionCount: items[index]?.options.length ?? 0,
+    containerSelector: '.q2-question',
+    onSelectOption: (i) => {
+      const item = items[index];
+      if (!item) return;
+      setSelected((p) => chooseOption(p, i, item.selectionKind === 'multiple'));
+    },
+    onCheck: () => { void check(); },
+    onAdvance: advance,
   });
 
   async function start() {
