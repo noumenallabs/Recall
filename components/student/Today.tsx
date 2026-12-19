@@ -110,7 +110,7 @@ export default function Today({
       ? {
           mark: String(home.blindSpots.count),
           hand: home.blindSpots.count === 1 ? 'Trap to redo: sure, and wrong.' : 'Traps to redo: sure, and wrong.',
-          href: '/blind',
+          href: '/practice?queue=confident_misses',
           action: 'Redo',
           tone: 'pen',
         }
@@ -156,13 +156,6 @@ export default function Today({
       rule: 'Missed on your latest try, in the last 3 days.',
       href: '/practice?queue=recent_mistakes',
     },
-    {
-      key: 'confident_misses',
-      title: 'Confident misses',
-      count: queues.confidentMisses,
-      rule: 'Missed while Sure, and not right since.',
-      href: '/practice?queue=confident_misses',
-    },
   ] : [];
   // Start the largest queue, 10 at a time (what /practice?queue= serves).
   const largestQueue = queueCards.reduce<(typeof queueCards)[number] | null>(
@@ -204,7 +197,7 @@ export default function Today({
             <div className="student-actions-row">
               <LinkButton href="/practice?extra=1" variant="secondary">Extra practice</LinkButton>
               {weakestSubjectRow ? (
-                <LinkButton href={`/bank?subject=${encodeURIComponent(weakestSubjectRow.subject)}`} variant="ghost">
+                <LinkButton href={`/bank/${encodeURIComponent(weakestSubjectRow.subject)}`} variant="ghost">
                   Practise {weakestSubjectRow.subject}
                 </LinkButton>
               ) : null}
@@ -234,7 +227,7 @@ export default function Today({
                 ) : null
               ) : (
                 <p className="h2-primary__sub h2-meta">
-                  <Link href="/hunt" className="h2-link">Practise a subject</Link>
+                  <Link href="/bank" className="h2-link">Browse Question Bank</Link>
                 </p>
               )}
             </div>
