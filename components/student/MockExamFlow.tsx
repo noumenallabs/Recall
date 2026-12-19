@@ -585,5 +585,3 @@ export function MockExamFlow({
 
   return null;
 }
-
-export default MockExamFlow;
