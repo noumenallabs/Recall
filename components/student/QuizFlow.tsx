@@ -1026,7 +1026,7 @@ function Summary({
         </p>
         <div className="student-cta-group">
           <LinkButton href="/" size="lg" className="student-cta">Back to home</LinkButton>
-          <LinkButton href="/hunt" variant="secondary" size="lg" className="student-cta">Practise a subject</LinkButton>
+          <LinkButton href="/bank" variant="secondary" size="lg" className="student-cta">Practise a subject</LinkButton>
         </div>
       </div>
     );
@@ -1130,7 +1130,7 @@ function Summary({
         ) : mode === 'diagnostic' ? (
           <LinkButton href="/progress" variant="secondary" size="lg" className="student-cta">See my mark sheet</LinkButton>
         ) : (
-          <LinkButton href="/hunt" variant="secondary" size="lg" className="student-cta">Practise a subject</LinkButton>
+          <LinkButton href="/bank" variant="secondary" size="lg" className="student-cta">Practise a subject</LinkButton>
         )}
       </div>
     </div>
