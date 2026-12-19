@@ -17,7 +17,7 @@ import {
   type MockSession,
 } from '../../lib/mock-exam';
 import { CalibrationGauge, ExamStructureDiagram, ProgressRing, TimelineBar } from '../svg/Charts';
-import { RadioGroup } from '../ui';
+import { OptionButton, RadioGroup } from '../ui';
 
 export interface MockExamFlowProps {
   items: MockItem[];
@@ -216,11 +216,7 @@ export function MockExamFlow({
             value={selectedProfile}
             onChange={setSelectedProfile}
             aria-label="Exam profile"
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-              gap: '0.75rem',
-            }}
+            className="onboard__choices"
           >
             {({ option: profileId, checked: isSelected, optionProps }) => {
               const profile = MOCK_PROFILES[profileId];
@@ -229,18 +225,11 @@ export function MockExamFlow({
                   key={profile.id}
                   type="button"
                   {...optionProps}
-                  className={isSelected ? 'ui-btn ui-btn--primary' : 'ui-btn ui-btn--secondary'}
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'flex-start',
-                    gap: '0.25rem',
-                    padding: '0.9rem 1rem',
-                    textAlign: 'left',
-                  }}
+                  className="onboard-card"
+                  data-selected={isSelected ? 'true' : undefined}
                 >
-                  <strong>{profile.shortLabel}</strong>
-                  <span style={{ fontSize: '0.85rem', opacity: 0.9 }}>
+                  <span className="onboard-card__title">{profile.shortLabel}</span>
+                  <span className="onboard-card__meta">
                     {profile.sectionCount} locked sections · {profile.sectionDurationMinutes} min /
                     section
                   </span>
@@ -330,28 +319,21 @@ export function MockExamFlow({
             <div
               role="group"
               aria-label="Answer options"
-              style={{ display: 'grid', gap: 10 }}
+              className="student-options"
             >
               {item.options.map((opt, idx) => {
                 const isSelected = selected.includes(idx);
                 return (
-                  <button
+                  <OptionButton
                     key={idx}
-                    type="button"
+                    letter={LETTERS[idx] ?? String(idx + 1)}
+                    state={isSelected ? 'selected' : 'idle'}
                     role="checkbox"
                     aria-checked={isSelected}
                     onClick={() => handleSelectOption(idx)}
-                    className={isSelected ? 'ui-btn ui-btn--primary' : 'ui-btn ui-btn--secondary'}
-                    style={{
-                      justifyContent: 'flex-start',
-                      textAlign: 'left',
-                      padding: '0.75rem 1rem',
-                      gap: 10,
-                    }}
                   >
-                    <strong>{LETTERS[idx] ?? idx + 1}.</strong>
-                    <span>{opt}</span>
-                  </button>
+                    {opt}
+                  </OptionButton>
                 );
               })}
             </div>
@@ -361,24 +343,17 @@ export function MockExamFlow({
               value={selected[0] ?? null}
               onChange={handleSelectOption}
               aria-label="Answer options"
-              style={{ display: 'grid', gap: 10 }}
+              className="student-options"
             >
               {({ option: idx, checked: isSelected, optionProps }) => (
-                <button
+                <OptionButton
                   key={idx}
-                  type="button"
                   {...optionProps}
-                  className={isSelected ? 'ui-btn ui-btn--primary' : 'ui-btn ui-btn--secondary'}
-                  style={{
-                    justifyContent: 'flex-start',
-                    textAlign: 'left',
-                    padding: '0.75rem 1rem',
-                    gap: 10,
-                  }}
+                  letter={LETTERS[idx] ?? String(idx + 1)}
+                  state={isSelected ? 'selected' : 'idle'}
                 >
-                  <strong>{LETTERS[idx] ?? idx + 1}.</strong>
-                  <span>{item.options[idx]}</span>
-                </button>
+                  {item.options[idx]}
+                </OptionButton>
               )}
             </RadioGroup>
           )}
@@ -613,5 +588,3 @@ export function MockExamFlow({
 
   return null;
 }
-
-export default MockExamFlow;
