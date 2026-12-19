@@ -2612,7 +2612,7 @@ body:has(main .msheet) .ui-appbar__inner { padding-inline: calc(max(0px, 50% - 5
    text always in text inks, never in a mark colour. */
 .chart-tip-frame { position: relative; }
 .chart-tip {
-  position: absolute; z-index: 30; transform: translate(-50%, calc(-100% - 10px)); pointer-events: none;
+  position: absolute; z-index: 30; transform: translate(-50%, calc(-100% - 10px)); pointer-events: auto;
   display: grid; gap: 2px; min-width: 96px; max-width: 240px; padding: 6px 10px;
   background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); border-radius: var(--radius-s);
   box-shadow: var(--shadow-1); font-size: 12px; line-height: 16px; white-space: normal;
@@ -2692,6 +2692,7 @@ body:has(main .msheet) .ui-appbar__inner { padding-inline: calc(max(0px, 50% - 5
 .strip__marks { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: var(--space-3); list-style: none; border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--surface); }
 .strip__mark { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 4px; }
 .strip__mark:hover { background: var(--surface-2); }
+.strip__mark:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; background: var(--surface-2); }
 .glyph[data-s="right"] { color: var(--chart-right); }
 .glyph[data-s="wrong"] { color: var(--chart-wrong); }
 .strip__key { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--ink-2); }
