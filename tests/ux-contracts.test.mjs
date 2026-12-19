@@ -229,3 +229,40 @@ test('study modes consolidate onto Question Bank and unified confident-miss queu
   assert.doesNotMatch(src('components/student/TipSlip.tsx'), /Subject practice doesn’t count/);
   assert.match(src('app/(student)/traps/[concept]/page.tsx'), /hunt:\s*'Hunt \(doesn’t count to clear\)'/);
 });
+
+test('BankFilterList surfaces concept index load failures with Retry instead of swallowing errors', () => {
+  const bank = src('components/student/BankFilterList.tsx');
+  assert.match(bank, /'idle' \| 'loading' \| 'ready' \| 'error'/);
+  assert.doesNotMatch(bank, /\.catch\(\(\) => \{\}\)/);
+  assert.match(bank, /role="alert"/);
+  assert.match(bank, /onClick=\{requestConceptIndex\}/);
+  assert.match(bank, />[\s\n]*Retry[\s\n]*</);
+  assert.match(bank, /Searching concepts…/);
+});
+
+test('SetBuilder clears stale counts and shows an inline Retry button on count fetch failure', () => {
+  const builder = src('components/student/SetBuilder.tsx');
+  assert.match(builder, /countsError/);
+  assert.match(builder, /countsRetry/);
+  assert.match(builder, /setCounts\(null\)/);
+  assert.match(builder, /role="alert"/);
+  assert.match(builder, /setCountsRetry\(\(n\) => n \+ 1\)/);
+});
+
+test('SettingsForm shows Saving…, rolls back all preference fields on failed save, and guards replayOnboardingAction', () => {
+  const form = src('components/student/SettingsForm.tsx');
+  assert.match(form, /\{saving \|\| status \?/);
+  assert.match(form, /\{saving \? 'Saving…' : status\?\.text\}/);
+  assert.match(form, /announceAssertive/);
+  assert.match(form, /function restorePrefs\(prev: PrefsSnapshot\)/);
+  for (const field of ['exam', 'showMarks', 'reminder', 'reminderTz', 'reminderEnabled', 'reminderChannel']) {
+    assert.match(form, new RegExp(`prev\\.${field}`), `restorePrefs must restore ${field}`);
+  }
+  assert.match(form, /saveSeqRef/);
+  assert.match(form, /act\.replayOnboardingAction\(\)/);
+  assert.doesNotMatch(form, /import \{replayOnboardingAction\} from '\.\.\/\.\.\/app\/student-actions'/);
+  assert.match(form, /finally \{\s*setReplaying\(false\);/);
+
+  const actions = src('components/student/actions.ts');
+  assert.match(actions, /replayOnboardingAction/);
+});

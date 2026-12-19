@@ -26,7 +26,6 @@ import {PREVIEW_INDEX, previewActions, realActions} from './actions';
 import {BulkImportReview, type RowSaveState} from './BulkImportReview';
 import {loadConceptIndex} from './concept-index';
 import {todayLocal} from './format';
-import {replayOnboardingAction} from '../../app/student-actions';
 import {HOME_TOUR_KEY} from './HomeTour';
 import {clearRecallStorage} from './ProfileScope';
 import {GuestUpgradeForm} from './GuestUpgradeForm';
@@ -150,56 +149,89 @@ export function SettingsForm({
   const [ankiDoneNotice, setAnkiDoneNotice] = useState<string | null>(null);
 
   const [replaying, setReplaying] = useState(false);
-  const [tipsResetNotice, setTipsResetNotice] = useState<string | null>(null);
+  const [tipsResetNotice, setTipsResetNotice] = useState<{tone: 'ok' | 'error'; text: string} | null>(null);
   const [confirm, setConfirm] = useState('');
   const [deleting, setDeleting] = useState(false);
   const [deleted, setDeleted] = useState(false);
+  const saveSeqRef = useRef(0);
 
-  const tzOptions = COMMON_TIMEZONES.includes(reminderTz)
-    ? COMMON_TIMEZONES
-    : [reminderTz, ...COMMON_TIMEZONES];
-
-  async function savePrefs(next: {
+  type PrefsSnapshot = {
     exam: Prefs['exam'];
     showMarks: boolean;
     reminder: string;
     reminderTz: string;
     reminderEnabled: boolean;
     reminderChannel: ReminderChannel;
-  }) {
+  };
+
+  function currentPrefs(): PrefsSnapshot {
+    return {exam, showMarks, reminder, reminderTz, reminderEnabled, reminderChannel};
+  }
+
+  function restorePrefs(prev: PrefsSnapshot) {
+    setExam(prev.exam);
+    setShowMarks(prev.showMarks);
+    setReminder(prev.reminder);
+    setReminderTz(prev.reminderTz);
+    setReminderEnabled(prev.reminderEnabled);
+    setReminderChannel(prev.reminderChannel);
+  }
+
+  const tzOptions = COMMON_TIMEZONES.includes(reminderTz)
+    ? COMMON_TIMEZONES
+    : [reminderTz, ...COMMON_TIMEZONES];
+
+  async function savePrefs(next: PrefsSnapshot, prev: PrefsSnapshot): Promise<boolean> {
+    const seq = ++saveSeqRef.current;
     setSaving(true);
     setStatus(null);
-    const r = await act.setPrefsAction({
-      exam: next.exam,
-      showMarks: next.showMarks,
-      reminder: next.reminder === '' ? null : next.reminder,
-      reminderTz: next.reminderTz,
-      reminderEnabled: next.reminder === '' ? false : next.reminderEnabled,
-      reminderChannel: next.reminderChannel,
-    });
-    setSaving(false);
-    if (r.ok) {
-      setStatus({tone: 'ok', text: 'Saved.'});
-      announcePolite('Saved.');
-    } else {
+    try {
+      const r = await act.setPrefsAction({
+        exam: next.exam,
+        showMarks: next.showMarks,
+        reminder: next.reminder === '' ? null : next.reminder,
+        reminderTz: next.reminderTz,
+        reminderEnabled: next.reminder === '' ? false : next.reminderEnabled,
+        reminderChannel: next.reminderChannel,
+      });
+      if (seq !== saveSeqRef.current) return false;
+      if (r.ok) {
+        setStatus({tone: 'ok', text: 'Saved.'});
+        announcePolite('Saved.');
+        return true;
+      }
+      restorePrefs(prev);
       setStatus({tone: 'error', text: r.message});
       announceAssertive(r.message);
+      return false;
+    } catch {
+      if (seq !== saveSeqRef.current) return false;
+      const msg = 'Could not save settings. Check your connection and try again.';
+      restorePrefs(prev);
+      setStatus({tone: 'error', text: msg});
+      announceAssertive(msg);
+      return false;
+    } finally {
+      if (seq === saveSeqRef.current) setSaving(false);
     }
   }
 
   function handleExam(nextExam: Prefs['exam']) {
     if (nextExam === exam) return;
+    const prev = currentPrefs();
     setExam(nextExam);
-    void savePrefs({exam: nextExam, showMarks, reminder, reminderTz, reminderEnabled, reminderChannel});
+    void savePrefs({...prev, exam: nextExam}, prev);
   }
 
   function handleShowMarks() {
+    const prev = currentPrefs();
     const nextShow = !showMarks;
     setShowMarks(nextShow);
-    void savePrefs({exam, showMarks: nextShow, reminder, reminderTz, reminderEnabled, reminderChannel});
+    void savePrefs({...prev, showMarks: nextShow}, prev);
   }
 
   function handleReminder(nextReminder: string) {
+    const prev = currentPrefs();
     const nextEnabled = nextReminder === '' ? false : reminderEnabled;
     let nextTz = reminderTz;
     if (nextReminder && reminder === '' && typeof Intl !== 'undefined') {
@@ -211,25 +243,31 @@ export function SettingsForm({
     }
     setReminder(nextReminder);
     setReminderEnabled(nextEnabled);
-    void savePrefs({exam, showMarks, reminder: nextReminder, reminderTz: nextTz, reminderEnabled: nextEnabled, reminderChannel});
+    void savePrefs(
+      {...prev, reminder: nextReminder, reminderTz: nextTz, reminderEnabled: nextEnabled},
+      prev,
+    );
   }
 
   function handleReminderTz(nextTz: string) {
+    const prev = currentPrefs();
     setReminderTz(nextTz);
-    void savePrefs({exam, showMarks, reminder, reminderTz: nextTz, reminderEnabled, reminderChannel});
+    void savePrefs({...prev, reminderTz: nextTz}, prev);
   }
 
   function handleReminderEnabled() {
     if (!reminder) return;
+    const prev = currentPrefs();
     const nextEnabled = !reminderEnabled;
     setReminderEnabled(nextEnabled);
-    void savePrefs({exam, showMarks, reminder, reminderTz, reminderEnabled: nextEnabled, reminderChannel});
+    void savePrefs({...prev, reminderEnabled: nextEnabled}, prev);
   }
 
   function handleReminderChannel(nextChannel: ReminderChannel) {
     if (nextChannel === reminderChannel) return;
+    const prev = currentPrefs();
     setReminderChannel(nextChannel);
-    void savePrefs({exam, showMarks, reminder, reminderTz, reminderEnabled, reminderChannel: nextChannel});
+    void savePrefs({...prev, reminderChannel: nextChannel}, prev);
   }
 
   useEffect(() => {
@@ -287,19 +325,20 @@ export function SettingsForm({
         setPushNotice(saved.message);
         return;
       }
+      const prev = currentPrefs();
       setPushSubscribed(true);
       setReminderChannel('push');
       const nextEnabled = Boolean(reminder);
       setReminderEnabled(nextEnabled);
-      await savePrefs({
-        exam,
-        showMarks,
-        reminder,
-        reminderTz,
-        reminderEnabled: nextEnabled,
-        reminderChannel: 'push',
-      });
-      setPushNotice('Browser push reminders enabled on this device.');
+      const prefsSaved = await savePrefs(
+        {...prev, reminderEnabled: nextEnabled, reminderChannel: 'push'},
+        prev,
+      );
+      setPushNotice(
+        prefsSaved
+          ? 'Browser push reminders enabled on this device.'
+          : 'Browser push connected, but reminder preferences could not be saved.',
+      );
     } catch {
       setPushNotice('Could not enable browser push notifications.');
     } finally {
@@ -311,27 +350,33 @@ export function SettingsForm({
     if (replaying) return;
     setReplaying(true);
     setTipsResetNotice(null);
-    if (preview) {
-      const msg = 'Tips will show again on each page’s next visit.';
-      setReplaying(false);
-      setTipsResetNotice(msg);
-      announcePolite(msg);
-      return;
-    }
-    const r = await replayOnboardingAction();
     try {
-      window.localStorage.removeItem(HOME_TOUR_KEY);
+      if (preview) {
+        const msg = 'Tips will show again on each page’s next visit.';
+        setTipsResetNotice({tone: 'ok', text: msg});
+        announcePolite(msg);
+        return;
+      }
+      const r = await act.replayOnboardingAction();
+      if (r.ok) {
+        try {
+          window.localStorage.removeItem(HOME_TOUR_KEY);
+        } catch {
+          // Storage may be unavailable.
+        }
+        const msg = 'Tips will show again on each page’s next visit.';
+        setTipsResetNotice({tone: 'ok', text: msg});
+        announcePolite(msg);
+      } else {
+        setTipsResetNotice({tone: 'error', text: r.message});
+        announceAssertive(r.message);
+      }
     } catch {
-      // Storage may be unavailable.
-    }
-    setReplaying(false);
-    if (r.ok) {
-      const msg = 'Tips will show again on each page’s next visit.';
-      setTipsResetNotice(msg);
-      announcePolite(msg);
-    } else {
-      setTipsResetNotice(r.message);
-      announceAssertive(r.message);
+      const msg = 'Could not reset tips. Check your connection and try again.';
+      setTipsResetNotice({tone: 'error', text: msg});
+      announceAssertive(msg);
+    } finally {
+      setReplaying(false);
     }
   }
 
@@ -617,11 +662,11 @@ export function SettingsForm({
 
   return (
     <div className="rd-set-wrap">
-      {status ? (
+      {saving || status ? (
         <p
-          className={`rd-set-status ${status.tone === 'error' ? 'student-error' : 'rd-meta'}`}
+          className={`rd-set-status ${!saving && status?.tone === 'error' ? 'student-error' : 'rd-meta'}`}
         >
-          {saving ? 'Saving…' : status.text}
+          {saving ? 'Saving…' : status?.text}
         </p>
       ) : null}
 
@@ -1106,8 +1151,11 @@ export function SettingsForm({
                 <Chevron />
               </button>
               {tipsResetNotice ? (
-                <p className="rd-meta rd-set-row__sub" style={{padding: '0 14px 10px'}}>
-                  {tipsResetNotice}
+                <p
+                  className={`rd-set-row__sub ${tipsResetNotice.tone === 'error' ? 'student-error' : 'rd-meta'}`}
+                  style={{padding: '0 14px 10px'}}
+                >
+                  {tipsResetNotice.text}
                 </p>
               ) : null}
             </>

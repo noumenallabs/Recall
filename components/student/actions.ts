@@ -17,6 +17,7 @@ import {
   nextCardAction,
   previewIntervalsAction,
   removeEntryAction,
+  replayOnboardingAction,
   advanceMockSectionAction,
   saveMockAnswerAction,
   saveMockAnswersAction,
@@ -66,6 +67,7 @@ const serverActions = {
   savePushSubscriptionAction,
   deletePushSubscriptionAction,
   deleteMyDataAction,
+  replayOnboardingAction,
   diagnosticSummaryAction,
   tagMissAction,
 };
@@ -345,6 +347,10 @@ export const previewActions: StudentActions = {
     return {ok: true, data: true};
   },
   deleteMyDataAction: async () => {
+    await wait();
+    return {ok: true, data: true};
+  },
+  replayOnboardingAction: async () => {
     await wait();
     return {ok: true, data: true};
   },
