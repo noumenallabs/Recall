@@ -39,3 +39,24 @@ jobs:
       - run: npm run test:draft-native
       - run: npm run test:e2e:draft
       - run: npm run test:restore
+
+  video-checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            video/package-lock.json
+      - run: npm ci
+      - run: npm --prefix video ci
+      - run: npm --prefix video run lint
+      - run: npm --prefix video run build
+      - name: Build help-tour player
+        working-directory: video
+        run: node scripts/build-player.mjs "$RUNNER_TEMP/help-tour-check"
