@@ -1,5 +1,5 @@
 import {notFound} from 'next/navigation';
-import {AppBar, BottomNav, TopNav} from '../../../../components/ui';
+import {AppBar, BottomNav, StudentAppBar} from '../../../../components/ui';
 import Today from '../../../../components/student/Today';
 import {HuntFlow} from '../../../../components/student/HuntFlow';
 import {LogFlow} from '../../../../components/student/LogFlow';
@@ -16,7 +16,7 @@ import {ProgressView} from '../../../../components/student/ProgressView';
 import OnboardingFlow from '../../../../components/student/OnboardingFlow';
 import {GuideView} from '../../../../components/student/GuideView';
 import {examMeta, sittingMonthOptions} from '../../../../lib/onboarding';
-import type {Home, Overview, Progress, QuizItem, Receipt, StudyCard, TodayTrapSummary} from '../../../../lib/traps';
+import type {Home, Overview, Progress, QuizItem, Receipt, RecentMockRow, StudyCard, TodayTrapSummary} from '../../../../lib/traps';
 import {SUBJECTS} from '../../../../lib/traps';
 
 // Visual QA only. Every screen renders fixture data with obviously fake text, and only when LOCAL_KIT=1.
@@ -44,6 +44,34 @@ const TRAP_SUMMARY: TodayTrapSummary = {
 };
 
 const EMPTY_TRAP_SUMMARY: TodayTrapSummary = {studyableTraps: 0, latestGt: null};
+
+const RECENT_MOCKS: RecentMockRow[] = [
+  {
+    sessionId: '00000000-0000-4000-8000-000000000011',
+    profileId: 'neet-pg',
+    startedAt: '2026-12-12T06:00:00Z',
+    submittedAt: '2026-12-12T09:00:00Z',
+    score: 480,
+    maxScore: 720,
+    correct: 128,
+    wrong: 32,
+    skipped: 20,
+    totalItems: 180,
+  },
+  {
+    sessionId: '00000000-0000-4000-8000-000000000012',
+    profileId: 'ini-cet',
+    startedAt: '2026-12-04T06:00:00Z',
+    submittedAt: '2026-12-04T09:00:00Z',
+    score: 129.33,
+    maxScore: 200,
+    correct: 142,
+    wrong: 38,
+    skipped: 20,
+    totalItems: 200,
+  },
+];
+
 
 const PROGRESS: Progress = {
   streak: 4, answered: 86, answeredToday: 7, dailyDoneToday: 7, dueToday: 5, dailySize: 20,
@@ -174,7 +202,7 @@ function screen(name: string, query: Record<string, string | string[] | undefine
     case 'receipt':
       return <ReceiptView receipt={RECEIPT} />;
     case 'traps':
-      return <TrapsView overview={OVERVIEW} tab={parseTab(q('tab'))} />;
+      return <TrapsView overview={OVERVIEW} recentMocks={RECENT_MOCKS} tab={parseTab(q('tab'))} />;
     case 'bank': {
       const emptySaved = q('state') === 'empty';
       const bankSubjects = [
@@ -293,7 +321,11 @@ export default async function PreviewPage({params, searchParams}: {params: Promi
   const focus = ['study', 'hunt', 'practice', 'diagnostic', 'onboarding'].includes(name);
   return (
     <>
-      <AppBar as="p" title="Recall" className="student-bar" right={focus ? null : <TopNav />} />
+      {focus ? (
+        <AppBar as="p" title="Recall" className="student-bar" right={null} />
+      ) : (
+        <StudentAppBar showGuide />
+      )}
       <main className="student-main">{content}</main>
       {focus ? null : <BottomNav />}
     </>

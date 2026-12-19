@@ -47,6 +47,8 @@ test('a visitor starts without an account, studies, and keeps progress across re
 
  // Same browser, fresh load: the progress is still there.
  await page.goto('/traps');
+ await expect(page.getByText('Guest GT 1')).toBeVisible();
+ await page.getByRole('link',{name:/Open/}).click();
  await expect(page.getByText('Wenckebach (Mobitz I)')).toBeVisible();
  await page.goto('/study');
  await expect(page.getByText('Fixture core idea.',{exact:false})).toBeVisible();
