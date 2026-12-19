@@ -673,7 +673,7 @@ main:has(.workspace) {
 
 .ui-nav__list {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   margin: 0;
   padding: 0 var(--space-1);
   list-style: none;
@@ -684,15 +684,15 @@ main:has(.workspace) {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--space-1);
+  gap: 2px;
   min-height: 56px;
-  padding: var(--space-2) 0;
+  padding: var(--space-2) 2px;
   border-radius: var(--radius-s);
   color: var(--ink-2);
-  font-size: 12px;
-  letter-spacing: -0.01em;
+  font-size: 11px;
+  letter-spacing: -0.015em;
   white-space: nowrap;
-  line-height: 20px;
+  line-height: 18px;
   font-weight: 600;
   text-decoration: none;
 }
@@ -735,11 +735,12 @@ main:has(.workspace) {
   align-items: center;
   gap: var(--space-2);
   min-height: 44px;
-  padding: 0 var(--space-3);
+  padding: 0 var(--space-2);
   border-radius: var(--radius-s);
   color: var(--ink-2);
   font-size: 14px;
   font-weight: 600;
+  white-space: nowrap;
   text-decoration: none;
 }
 
@@ -2415,6 +2416,11 @@ textarea[aria-invalid="true"] {
 
 .student-main:has(.focus-session) {
   padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
+}
+
+body:has(.student-main .focus-session) .student-bar,
+body:has(.student-main .focus-session) .ui-nav:not(.ui-nav--inline) {
+  display: none;
 }
 
 .student-main:has(.focus-session) .student-sticky {
@@ -4561,6 +4567,83 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   font-weight: 700;
   letter-spacing: 0.02em;
   text-transform: uppercase;
+}
+.mp-section-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mp-section-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.mp-section-pill[data-state="active"] {
+  border-color: var(--ink);
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+.mp-section-pill[data-state="locked"] {
+  background: var(--surface-2);
+  color: var(--ink-3);
+  opacity: 0.85;
+}
+.mp-confirm-box {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-s);
+  background: var(--surface-2);
+}
+.mp-review-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.mp-review-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.mp-review-card__badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+.mp-review-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink-2);
+}
+.mp-review-badge[data-outcome="wrong"] {
+  border-color: var(--pen);
+  color: var(--pen);
+}
+.mp-review-badge[data-outcome="correct"] {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+.mp-review-badge[data-outcome="marked"] {
+  border-color: var(--ink-2);
+  color: var(--ink);
 }
 
 /* ==========================================================================

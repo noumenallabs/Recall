@@ -36,6 +36,10 @@ function fail(error:unknown):{ok:false;message:string;skippable?:boolean;session
    'mock session not found':'That mock session could not be found.',
    'mock already submitted':'This mock has already been submitted.',
    'mock deadline passed':'The time limit for this mock has passed.',
+   'section is locked':'This section is locked and can no longer be edited.',
+   'section not open yet':'This section is not open yet.',
+   'section deadline passed':'Time for this section has expired.',
+   'no next section':'This is the final section. Submit the mock to finish.',
   };
   return {
    ok:false,
@@ -172,6 +176,11 @@ export async function saveMockAnswerAction(input:{sessionId:string;itemIndex:num
   ||!(input.confidence===null||['sure','unsure','guess'].includes(input.confidence)))
   return {ok:false,message:'Check your mock answer.'} as const;
  return run(()=>traps.saveMockAnswer(input));
+}
+export async function advanceMockSectionAction(sessionId:string,expectedSection:number|null=null){
+ if(!uuid.test(sessionId)||(expectedSection!==null&&(!Number.isInteger(expectedSection)||expectedSection<0)))
+  return {ok:false,message:'Invalid mock session.'} as const;
+ return run(()=>traps.advanceMockSection(sessionId,expectedSection));
 }
 const MAX_MOCK_ANSWER_BATCH=200;
 export async function saveMockAnswersAction(input:{sessionId:string;answers:traps.MockAnswerInput[]}){

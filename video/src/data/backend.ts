@@ -77,7 +77,19 @@ export const MOCK_SESSION: ServerMockSession = {
   deadlineAt: '2026-12-10T07:29:42.000Z',
   serverNow: MOCK_STARTED,
   totalItems: 180,
-  sections: [0, 1, 2, 3, 4].map((s) => ({index: s, label: `Section ${s + 1}`, startIndex: s * 36, endIndex: s * 36 + 35})),
+  activeSectionIndex: 0,
+  lastVisitedIndex: 0,
+  sections: [0, 1, 2, 3, 4].map((s) => ({
+    index: s,
+    label: `Section ${s + 1}`,
+    startIndex: s * 36,
+    endIndex: (s + 1) * 36,
+    durationSeconds: 42 * 60,
+    startedAt: s === 0 ? MOCK_STARTED : null,
+    deadlineAt: s === 0 ? '2026-12-10T04:42:00.000Z' : null,
+    locked: false,
+    lockedAt: null,
+  })),
   items: Array.from({length: 180}, (_, i): ServerMockItem => {
     const q = MOCK_ORDER[i % MOCK_ORDER.length];
     return {itemIndex: i, itemId: q.itemId, versionId: q.versionId, subject: q.subject, selectionKind: 'single', stem: q.stem, options: q.options,
@@ -86,6 +98,7 @@ export const MOCK_SESSION: ServerMockSession = {
 };
 export const startMockAction = async () => ok(MOCK_SESSION);
 export const saveMockAnswerAction = async () => ok({ok: true, savedAt: MOCK_STARTED});
+export const advanceMockSectionAction = async () => ok(MOCK_SESSION);
 export const saveMockAnswersAction = async (input: {answers: unknown[]}) => ok({ok: true, savedCount: input.answers.length, savedAt: MOCK_STARTED});
 
 export const MOCK_RESULT: ServerMockResult = {
