@@ -141,7 +141,7 @@
   min-height: 34px;
   padding: 0 13px;
   border-radius: 17px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--control-border);
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font-ui);
@@ -304,7 +304,7 @@
 .rd-log-platform {
   height: 44px;
   border-radius: 10px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--control-border);
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font-ui);
@@ -331,7 +331,7 @@
   width: 100%;
   height: 50px;
   border-radius: 10px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--control-border);
   background: var(--surface);
   color: var(--ink);
   padding: 0 14px;
@@ -516,7 +516,7 @@
 
 .rd-set-seg__btn--on {
   background: var(--surface);
-  border-color: var(--line);
+  border-color: var(--control-border);
   color: var(--ink);
 }
 
@@ -527,7 +527,7 @@
   border-radius: 14px;
   border: 0;
   padding: 0;
-  background: var(--line-strong);
+  background: var(--control-border);
   position: relative;
   cursor: pointer;
   transition: background-color 0.15s ease;
