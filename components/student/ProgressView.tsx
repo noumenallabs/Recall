@@ -2,7 +2,7 @@ import {ChevronRight} from 'lucide-react';
 import {LinkButton} from '../ui';
 import {CountdownLinkMeta, CountdownPlanner} from './CountdownPlanner';
 import {ProgressTabs} from './ProgressTabs';
-import type {ActivityDay, DiagnosticComparison, DiagnosticResult, Home, MissReason, Progress, SubjectReadinessRow, SubjectScore} from '../../lib/traps';
+import type {ActivityDay, ConceptRow, DiagnosticComparison, DiagnosticResult, Home, MissReason, Progress, SubjectReadinessRow, SubjectScore} from '../../lib/traps';
 import {formatDay, formatOpensAt} from './format';
 import {PairedRecall} from './PairedRecall';
 import {CalibrationCoach} from './CalibrationCoach';
@@ -73,7 +73,7 @@ function Scores({baseline, recheck, comparison, opensAt, open}: {
       </div>
       {done
         ? <PairedRecall comparison={comparison} />
-        : <p className="ms2-meta">After 30 days, recheck the exact baseline versions that are still available.</p>}
+        : <p className="ms2-meta">After 30 days, retake the matching active baseline questions.</p>}
       {open ? <LinkButton href="/recheck" size="lg" className="ms2-cta">Take the recheck</LinkButton> : null}
     </section>
   );
@@ -96,7 +96,7 @@ function SubjectRows({rows, home}: {rows: SubjectScore[]; home: Home}) {
               {p}%
             </span>
             <span className="ms2-subj-row__bar" role="img" aria-label={`${s.subject} ${p}% right`}>
-              <span className="ms2-subj-row__fill" style={{width: `${p}%`}} />
+              <span className="ms2-subj-row__fill" data-low={isLow ? 'true' : 'false'} style={{width: `${p}%`}} />
             </span>
             <span className="ms2-subj-row__due ui-num" data-empty={d === 0 ? 'true' : undefined}>
               {d > 0 ? `${d} due` : '–'}
@@ -142,14 +142,20 @@ export function ProgressView({
   progress,
   home,
   exam = 'neetpg',
+  showMarks = true,
+  targetSitting = null,
   activityDays = null,
   readiness = null,
+  concepts = [],
 }: {
   progress: Progress;
   home: Home;
   exam?: 'neetpg' | 'inicet';
+  showMarks?: boolean;
+  targetSitting?: string | null;
   activityDays?: ActivityDay[] | null;
   readiness?: SubjectReadinessRow[] | null;
+  concepts?: ConceptRow[];
 }) {
   const correct = progress.subjects.reduce((n, s) => n + s.correct, 0);
   const total = pctN(correct, progress.answered);
@@ -185,7 +191,7 @@ export function ProgressView({
           </header>
 
           <div className="ms2-tiles">
-            <div className="ms2-tile" aria-label={total === null ? 'No total yet' : `${total}% right overall`}>
+            <div className="ms2-tile">
               <div className="ms2-tile__oval">
                 <svg width="64" height="38" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true" className="ms2-tile__svg">
                   <path
@@ -197,7 +203,16 @@ export function ProgressView({
                     vectorEffect="non-scaling-stroke"
                   />
                 </svg>
-                <span className="ms2-tile__hand ui-num">{total === null ? '–' : `${total}%`}</span>
+                <span className="ms2-tile__hand ui-num">
+                  {total === null ? (
+                    <>
+                      <span aria-hidden="true">–</span>
+                      <span className="sr-only">No total yet</span>
+                    </>
+                  ) : (
+                    `${total}%`
+                  )}
+                </span>
               </div>
               <p className="ms2-tile__label">right overall</p>
             </div>
@@ -213,7 +228,7 @@ export function ProgressView({
             </div>
           </div>
 
-          {marksLost > 0 ? (
+          {showMarks && marksLost > 0 ? (
             <p className="ms2-meta ms2-cost">
               Sure-and-wrong answers cost you <strong className="ms2-cost__num">{marksText(marksLost)}</strong> against skipping them.
             </p>
@@ -242,7 +257,7 @@ export function ProgressView({
             {home.register.some((r) => r.total > 0) ? (
               <a href="#planner" className="ms2-link-row">
                 <span className="ms2-link-row__title">Exam countdown</span>
-                <CountdownLinkMeta today={home.today} />
+                <CountdownLinkMeta today={home.today} targetSitting={targetSitting} />
                 <ChevronRight size={18} className="ms2-chev" aria-hidden="true" />
               </a>
             ) : null}
@@ -265,10 +280,10 @@ export function ProgressView({
               {pct(progress.retention.correct, progress.retention.answered)}
             </span>
             <p className="ms2-meta">
-              <strong className="ms2-retention__title">Same-version answers after a week.</strong>{' '}
+              <strong className="ms2-retention__title">7-day recall.</strong>{' '}
               {progress.retention.answered > 0
                 ? `${progress.retention.correct} of ${progress.retention.answered} questions answered again 7 or more days later were right.`
-                : 'Answer the same question version again after a week to see how you did.'}
+                : 'Answer a question again after 7 days to see how well it stuck.'}
             </p>
           </div>
         </section>
@@ -279,12 +294,15 @@ export function ProgressView({
             subjects={progress.subjects}
             blindSpots={home.blindSpots}
             totalAnswered={progress.answered}
+            exam={exam}
+            showMarks={showMarks}
+            concepts={concepts}
           />
         </section>
 
         {home.register.some((r) => r.total > 0) ? (
           <div id="planner" className="ms2-section">
-            <CountdownPlanner today={home.today} register={home.register} dueNow={home.dueNow} />
+            <CountdownPlanner today={home.today} register={home.register} dueNow={home.dueNow} targetSitting={targetSitting} />
           </div>
         ) : null}
       </div>

@@ -4,7 +4,7 @@ import {useCallback, useEffect, useRef, useState} from 'react';
 import Link from 'next/link';
 import {Clock, Flag} from 'lucide-react';
 import {Button, LinkButton, buttonClassName} from '../ui';
-import type {Confidence, ConfidencePreview} from '../ui';
+import type {Confidence} from '../ui';
 import type {
   BankDifficulty,
   BankSource,
@@ -24,7 +24,12 @@ import {
   type SetSize,
 } from '../../lib/paged-run';
 import {enqueueOfflineAction, flushOfflineQueue, readOfflineQueue, type OfflineAction} from '../../lib/offline-queue';
-import {chooseOption, newRequestKey, previewActions, realActions} from './actions';
+import {
+  resolveIntervalPreview,
+  shouldFetchIntervalPreview,
+  type FetchedIntervalPreview,
+} from '../../lib/interval-preview';
+import {chooseOption, newRequestKey, previewActions, realActions, replayAnswerAction} from './actions';
 import {QuestionView} from './QuestionView';
 import {report as reportPerf} from '../../lib/perf-client';
 import {FocusHeader} from './FocusHeader';
@@ -153,7 +158,7 @@ export function QuizFlow({
   const [skippable, setSkippable] = useState(false);
   const [sourcesOpen, setSourcesOpen] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
-  const [intervalPreview, setIntervalPreview] = useState<ConfidencePreview | null>(null);
+  const [fetchedIntervalPreview, setFetchedIntervalPreview] = useState<FetchedIntervalPreview | null>(null);
   const [savedIds, setSavedIds] = useState<Set<string>>(() => new Set());
   const [saveBusy, setSaveBusy] = useState(false);
   const [queuedCount, setQueuedCount] = useState(0);
@@ -161,6 +166,7 @@ export function QuizFlow({
   const [sessionExpired, setSessionExpired] = useState(false);
   const [syncState, setSyncState] = useState<'saved' | 'local' | null>(null);
   const [flushing, setFlushing] = useState(false);
+  const flushingRef = useRef(false);
 
   // Paged run state: fetch cursor stays in memory only; resume cursor goes in the URL.
   const [hasMore, setHasMore] = useState<boolean>(() => Boolean(pagedRun?.initialHasMore));
@@ -185,6 +191,11 @@ export function QuizFlow({
   const diagnosticMode = mode === 'diagnostic' || mode === 'recheck';
   const total = answeredBefore + items.length;
   const currentItem = items[index];
+  const intervalPreview = resolveIntervalPreview(
+    currentItem,
+    {preview, finished, checkpointOpen},
+    fetchedIntervalPreview,
+  );
 
   // Put the run seed into the URL on mount (preserving any existing `at` resume position).
   useEffect(() => {
@@ -258,22 +269,24 @@ export function QuizFlow({
     }
   }, [checkpointOpen, fetchingMore, finished, hasMore, index, items.length, pagedRun]);
 
-  // Fetch interval preview whenever the current item changes
+  // Fetch interval preview only as a rolling-deploy fallback when the RPC omitted intervalPreview
   useEffect(() => {
-    if (preview || !currentItem || finished || checkpointOpen) {
-      setIntervalPreview(null);
+    if (!shouldFetchIntervalPreview(currentItem, {preview, finished, checkpointOpen}) || !currentItem) {
       return;
     }
     let alive = true;
-    setIntervalPreview(null);
-    void act.previewIntervalsAction(currentItem.itemId).then((r) => {
+    const itemId = currentItem.itemId;
+    void act.previewIntervalsAction(itemId).then((r) => {
       if (alive && r.ok && r.data) {
-        setIntervalPreview({
-          sure: r.data.sure,
-          unsure: r.data.unsure,
-          guess: r.data.guess,
-          wrong: r.data.wrong,
-          sameDay: r.data.sameDay,
+        setFetchedIntervalPreview({
+          itemId,
+          preview: {
+            sure: r.data.sure,
+            unsure: r.data.unsure,
+            guess: r.data.guess,
+            wrong: r.data.wrong,
+            sameDay: r.data.sameDay,
+          },
         });
       }
     });
@@ -287,6 +300,9 @@ export function QuizFlow({
     const pending = readOfflineQueue(window.localStorage, scope);
     setQueuedCount(pending.length);
     if (pending.length === 0) return;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+    if (flushingRef.current) return;
+    flushingRef.current = true;
     setFlushing(true);
     try {
       const result = await flushOfflineQueue(
@@ -299,7 +315,7 @@ export function QuizFlow({
             mode: string;
             requestKey: string;
           };
-          const r = await realActions.answerAction({
+          const r = await replayAnswerAction({
             itemId: p.itemId,
             versionId: p.versionId,
             selectedIndices: p.selectedIndices,
@@ -311,15 +327,23 @@ export function QuizFlow({
           return {
             ok: false,
             versionChanged: Boolean('versionChanged' in r && r.versionChanged),
+            sessionExpired: Boolean('sessionExpired' in r && r.sessionExpired),
+            transportError: Boolean('transportError' in r && r.transportError),
           };
         },
         window.localStorage,
         scope,
       );
-      setQueuedCount(result.remaining);
+      const liveRemaining = readOfflineQueue(window.localStorage, scope).length;
+      setQueuedCount(liveRemaining);
       if (result.versionChanged.length > 0) setQueuedVersionChanged((n) => n + result.versionChanged.length);
-      if (result.remaining === 0) setSessionExpired(false);
+      if (result.sessionExpired) {
+        setSessionExpired(true);
+      } else if (liveRemaining === 0) {
+        setSessionExpired(false);
+      }
     } finally {
+      flushingRef.current = false;
       setFlushing(false);
     }
   }
@@ -1066,7 +1090,7 @@ function Summary({
           ) : null}
           <p className="student-muted">Your exam sets the marking. <Link href="/settings" className="student-link">Pick NEET-PG or INI-CET in Settings</Link>.</p>
           {diagnostic?.result && diagnostic.result.answered < diagnostic.result.total ? (
-            <p className="student-muted">{diagnostic.result.total - diagnostic.result.answered} questions were not scored because their versions were no longer available.</p>
+            <p className="student-muted">{diagnostic.result.total - diagnostic.result.answered} questions were not scored because they have since been retired.</p>
           ) : null}
         </>
       ) : mode === 'recheck' ? (

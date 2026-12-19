@@ -1,6 +1,7 @@
 import 'server-only';
 import {cache} from 'react';
-import {asVerified,asVerifiedOnce,authConfig,errorCode,type RuntimeTiming} from './session';
+import {asVerifiedOnce,asVerifiedPipelined,authConfig,errorCode,type RuntimeTiming} from './session';
+import type {BankDifficulty,BankSource} from './paged-run';
 
 // Typed wrappers over the traps.* RPCs. Identity always comes from the server
 // session (asVerified sets request.jwt.claims); nothing here trusts the client.
@@ -16,6 +17,8 @@ export type Receipt={gtId:string;name:string;platform:string;takenOn:string;trap
 export type ConceptRow={conceptId:string;title:string;subject:string;timesLogged:number;firstLoggedAt:string;clearedAt:string|null;studyable:boolean;sureCorrect:number};
 export type GtRow={gtId:string;name:string;takenOn:string;traps:number;rate:number|null};
 export type Prefs={exam:'neetpg'|'inicet';showMarks:boolean;reminder:string|null};
+export type LatestGtSummary={gtId:string;name:string;traps:number};
+export type TodayTrapSummary={studyableTraps:number;latestGt:LatestGtSummary|null};
 export type Overview={concepts:ConceptRow[];gts:GtRow[];prefs:Prefs|null};
 export type StudyCard={conceptId:string;title:string;subject:string;card:{core:string;trap:string;itemId?:string;reviewBasis?:'ai'|'clinician'|null};mode:'practice'|'retest';
  itemId:string;versionId:string;selectionKind:'single'|'multiple';reviewedAt:string|null;stem:string;options:string[];askConfidence:boolean;queueRemaining:number;reviewBasis:'ai'|'clinician'|null};
@@ -27,7 +30,7 @@ export type Graded={correct:boolean;versionId:string;answerIndex:number|null;ans
 export type HuntItem={itemId:string;versionId:string;selectionKind:'single'|'multiple';reviewedAt:string|null;conceptId:string;title:string;stem:string;options:string[];reviewBasis:'ai'|'clinician'|null};
 export type Mode='practice'|'retest'|'hunt'|'daily'|'diagnostic'|'recheck';
 /** A question before it is answered: no key, no rationales. */
-export type QuizItem=HuntItem&{subject:string|null};
+export type QuizItem=HuntItem&{subject:string|null;intervalPreview?:IntervalPreview|null};
 export type Daily={items:QuizItem[];due:number;fresh:number;doneToday:number;size:number;extra:boolean};
 export type Diagnostic={kind:'baseline'|'recheck';total:number;answeredBefore:number;items:QuizItem[]};
 export type SubjectScore={subject:string;answered:number;correct:number};
@@ -56,8 +59,7 @@ export type ConceptClearance={conceptId:string;title:string;subject:string;episo
  sureCorrect:{itemId:string;at:string}[];clearedAt:string|null;nextEligibleOn:string|null;
  attempts:{itemId:string;answeredAt:string;confidence:'sure'|'unsure'|'guess'|null;correct:boolean;mode:Mode;missReason:MissReason|null}[];
  missReasons:Partial<Record<MissReason,number>>;answeredToday:boolean};
-export type BankSource='unseen'|'wrong'|'guessed_right'|'confident_miss'|'due_week'|'saved'|'all';
-export type BankDifficulty='any'|'easy'|'medium'|'hard';
+export type {BankSource,BankDifficulty};
 export type BankSourceCounts=Record<BankSource,number>;
 export type PagedQuizItem=QuizItem&{posHash:string};
 export type BankPage={seed:string;items:PagedQuizItem[];remainingFromPosition:number;nextCursor:string|null;hasMore:boolean;heldInScope:number};
@@ -90,19 +92,18 @@ export const configured=()=>Boolean(authConfig());
 
 async function rpc<T>(sql:string,args:unknown[]=[],timing:RuntimeTiming='rpc'):Promise<T|null>{
  if(!args.length){const r=await asVerifiedOnce<{r:T}>(sql,timing);return r&&((r.rows[0]?.r??null) as T);}
- return asVerified(async c=>{
-  const {rows}=await c.query(sql,args);
-  return (rows[0]?.r??null) as T;
- },timing);
+ const r=await asVerifiedPipelined<{r:T}>(sql,args,timing);
+ return r&&((r.rows[0]?.r??null) as T);
 }
 
 async function exec(sql:string,args:unknown[]=[],timing:RuntimeTiming='rpc'):Promise<true|null>{
  if(!args.length)return (await asVerifiedOnce(sql,timing))&&true;
- return asVerified(async c=>{await c.query(sql,args);return true as const;},timing);
+ return (await asVerifiedPipelined(sql,args,timing))&&true;
 }
 async function rpcBox<T>(sql:string,args:unknown[]=[],timing:RuntimeTiming='rpc'):Promise<{value:T|null}|null>{
  if(!args.length){const r=await asVerifiedOnce<{r:T}>(sql,timing);return r&&{value:(r.rows[0]?.r??null) as T|null};}
- return asVerified(async c=>({value:((await c.query(sql,args)).rows[0]?.r??null) as T|null}),timing);
+ const r=await asVerifiedPipelined<{r:T}>(sql,args,timing);
+ return r&&{value:(r.rows[0]?.r??null) as T|null};
 }
 async function optionalRpc<T>(sql:string,args:unknown[]=[],timing:RuntimeTiming='rpc'):Promise<T|null>{
  try{return await rpc<T>(sql,args,timing);}
@@ -114,6 +115,8 @@ export const myRole=cache(async():Promise<Role|undefined>=>{
  return r===null?undefined:((r.rows[0]?.r??null) as Role);
 });
 export const overview=()=>rpc<Overview>('select traps.overview() as r');
+export const studentPrefs=()=>optionalRpc<Prefs>('select traps.student_prefs() as r');
+export const todayTrapSummary=()=>optionalRpc<TodayTrapSummary>('select traps.today_trap_summary() as r');
 export const receipt=(gt:string)=>rpc<Receipt>('select traps.receipt($1::uuid) as r',[gt]);
 export const nextCard=()=>rpcBox<StudyCard>('select traps.next_card() as r');
 export const weakestSubject=()=>rpc<string|null>('select traps.weakest_subject() as r');
@@ -175,6 +178,7 @@ export const contrastCardAfterMisses=(conceptId:string)=>optionalRpc<ContrastCar
 export const contrastSet=(cardId:string,limit=5)=>optionalRpc<QuizItem[]>('select traps.contrast_set($1::uuid,$2) as r',[cardId,limit]);
 
 // Phase 4 RPCs (server-graded timed mock)
+export type MockAnswerInput={itemIndex:number;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;marked:boolean;visited:boolean};
 export const activeMock=()=>optionalRpc<ServerMockSession>('select traps.active_mock() as r');
 export const startMock=(profile:MockProfileId='neet-pg')=>optionalRpc<ServerMockSession>('select traps.start_mock($1) as r',[profile]);
 export const lockMockSection=(sessionId:string,sectionIndex:number)=>
@@ -182,6 +186,9 @@ export const lockMockSection=(sessionId:string,sectionIndex:number)=>
 export const saveMockAnswer=(input:{sessionId:string;itemIndex:number;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;marked:boolean;visited:boolean})=>
  optionalRpc<{ok:boolean;savedAt:string}>('select traps.save_mock_answer($1::uuid,$2,$3::int[],$4,$5,$6) as r',
   [input.sessionId,input.itemIndex,input.selectedIndices,input.confidence,input.marked,input.visited]);
+export const saveMockAnswers=(input:{sessionId:string;answers:MockAnswerInput[]})=>
+ optionalRpc<{ok:boolean;savedCount:number;savedAt:string}>('select traps.save_mock_answers($1::uuid,$2::jsonb) as r',
+  [input.sessionId,JSON.stringify(input.answers)]);
 export const submitMock=(sessionId:string)=>optionalRpc<ServerMockResult>('select traps.submit_mock($1::uuid) as r',[sessionId]);
 export const recentMocks=(limit=10)=>optionalRpc<RecentMockRow[]>('select traps.recent_mocks($1) as r',[limit]);
 export type MockReviewItem={itemIndex:number;itemId:string;title:string;subject:string;stem:string;

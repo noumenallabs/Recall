@@ -72,7 +72,9 @@ export function BottomNav({activePath, inline = false, label = 'Primary', classN
               onPointerDown={() => router.prefetch(href, {kind: 'full'})}
               aria-current={isActivePath(current, href) ? 'page' : undefined}
             >
-              <Icon size={capture ? 22 : 24} aria-hidden="true" focusable="false" />
+              <span className="ui-nav__icon" aria-hidden="true">
+                <Icon size={24} aria-hidden="true" focusable="false" />
+              </span>
               <span>{label}</span>
               <PendingMark />
             </Link>

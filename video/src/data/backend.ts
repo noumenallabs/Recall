@@ -87,6 +87,7 @@ export const MOCK_SESSION: ServerMockSession = {
 export const startMockAction = async () => ok(MOCK_SESSION);
 export const saveMockAnswerAction = async () => ok({ok: true, savedAt: MOCK_STARTED});
 export const lockMockSectionAction = async (_sessionId: string, sectionIndex: number) => ok({ok: true, activeSection: sectionIndex + 1});
+export const saveMockAnswersAction = async (input: {answers: unknown[]}) => ok({ok: true, savedCount: input.answers.length, savedAt: MOCK_STARTED});
 
 export const MOCK_RESULT: ServerMockResult = {
   sessionId: MOCK_SESSION.sessionId, profileId: 'neet-pg', submittedAt: '2026-12-10T07:24:00.000Z', totalItems: 180,
