@@ -1,5 +1,7 @@
+import {Suspense} from 'react';
 import {redirect} from 'next/navigation';
 import Today from '../components/student/Today';
+import {HomeSkeleton} from '../components/student/LoadingSkeletons';
 import Landing from '../components/Landing';
 import {authConfig} from '../lib/session';
 import {homeBundle, myRole} from '../lib/traps';
@@ -9,6 +11,38 @@ import {AccessShell} from './shell';
 
 export const dynamic = 'force-dynamic';
 type Search = Promise<Record<string, string | string[] | undefined>>;
+
+async function StudentHomeContent({obOn}: {obOn: boolean}) {
+ const bundle = await homeBundle(obOn);
+ const trapSummary = bundle?.trapSummary ?? null;
+ const prog = bundle?.progress ?? null;
+ const h = bundle?.home ?? null;
+ const act = bundle?.activity ?? null;
+ const ob = bundle?.onboarding ?? null;
+ const queues = bundle?.queues ?? null;
+ const resolvedIssues = bundle?.resolvedIssues ?? null;
+ if (!prog || !h) {
+  return (
+   <article className="error-view">
+    <p className="eyebrow">RECALL</p>
+    <h1>Today couldn’t load</h1>
+    <p>Refresh to try again.</p>
+   </article>
+  );
+ }
+ const firstWeek = obOn && ob ? {items: ob.firstWeek, dismissed: ob.firstWeekDismissedAt !== null} : null;
+ return (
+  <Today
+   trapSummary={trapSummary}
+   progress={prog}
+   home={h}
+   activityDays={act}
+   firstWeek={firstWeek}
+   queues={queues}
+   resolvedIssues={resolvedIssues ?? 0}
+  />
+ );
+}
 
 export default async function Home({searchParams}: {searchParams: Search}) {
  // Keep reviewer and email sign-in client components outside this route's JS graph.
@@ -25,28 +59,12 @@ export default async function Home({searchParams}: {searchParams: Search}) {
  }
  if (role === 'student') {
   const obOn = onboardingEnabled();
-  const bundle = await homeBundle(obOn);
-  const trapSummary = bundle?.trapSummary ?? null;
-  const prog = bundle?.progress ?? null;
-  const h = bundle?.home ?? null;
-  const act = bundle?.activity ?? null;
-  const ob = bundle?.onboarding ?? null;
-  const queues = bundle?.queues ?? null;
-  const resolvedIssues = bundle?.resolvedIssues ?? null;
-  if (!prog || !h) return <AccessShell title="Today couldn’t load"><p>Refresh to try again.</p></AccessShell>;
-  const firstWeek = obOn && ob ? {items: ob.firstWeek, dismissed: ob.firstWeekDismissedAt !== null} : null;
   return (
    <StudentShell showGuide={obOn}>
     <main id="main-content" tabIndex={-1} className="student-main">
-     <Today
-      trapSummary={trapSummary}
-      progress={prog}
-      home={h}
-      activityDays={act}
-      firstWeek={firstWeek}
-      queues={queues}
-      resolvedIssues={resolvedIssues ?? 0}
-     />
+     <Suspense fallback={<HomeSkeleton />}>
+      <StudentHomeContent obOn={obOn} />
+     </Suspense>
     </main>
    </StudentShell>
   );

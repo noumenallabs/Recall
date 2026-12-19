@@ -1,6 +1,6 @@
 'use client';
 
-import {useEffect, useMemo, useRef, useState} from 'react';
+import {useEffect, useMemo, useRef, useState, useTransition} from 'react';
 import {useRouter} from 'next/navigation';
 import {Button, RadioGroup} from '../ui';
 import type {BankDifficulty, BankSource, BankSourceCounts, BankSubject} from '../../lib/traps';
@@ -60,6 +60,7 @@ export function SetBuilder({
   preview?: boolean;
 }) {
   const router = useRouter();
+  const [isPending, startTransition] = useTransition();
   const sortedSubjects = useMemo(() => {
     return [...subjects].sort((a, b) => {
       const rateA = a.answered > 0 ? a.correct / a.answered : 1;
@@ -170,14 +171,16 @@ export function SetBuilder({
   }
 
   function startSet() {
-    if (selectedSubjects.length === 0) return;
+    if (selectedSubjects.length === 0 || isPending) return;
     const params = new URLSearchParams();
     params.set('custom', '1');
     if (!allSelected) params.set('subjects', selectedSubjects.join(','));
     params.set('sources', sources.join(','));
     params.set('difficulty', difficulty);
     params.set('size', String(checkpointSize));
-    router.push(`/bank/practice?${params.toString()}`);
+    startTransition(() => {
+      router.push(`/bank/practice?${params.toString()}`);
+    });
   }
 
   const noSubjects = selectedSubjects.length === 0;
@@ -329,6 +332,7 @@ export function SetBuilder({
         <Button
           size="lg"
           className="student-cta"
+          loading={isPending}
           disabled={noSubjects || loadingCounts || noneMatch}
           onClick={startSet}
         >

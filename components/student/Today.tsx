@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import {LinkButton} from '../ui';
+import {LinkButton, PendingLink} from '../ui';
 import type {ActivityDay, Home, Progress, QueueCounts, TodayTrapSummary} from '../../lib/traps';
 import {formatDay, plural} from './format';
 import {BlueprintEmptyPreview} from '../svg/EditorialArt';
@@ -227,7 +227,7 @@ export default function Today({
                 ) : null
               ) : (
                 <p className="h2-primary__sub h2-meta">
-                  <Link href="/bank" className="h2-link">Browse Question Bank</Link>
+                  <PendingLink href="/bank" className="h2-link ui-link-inline" compact>Browse Question Bank</PendingLink>
                 </p>
               )}
             </div>

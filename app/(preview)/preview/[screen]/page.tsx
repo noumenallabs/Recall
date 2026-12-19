@@ -18,6 +18,13 @@ import Landing from '../../../../components/Landing';
 import {ProgressView} from '../../../../components/student/ProgressView';
 import OnboardingFlow from '../../../../components/student/OnboardingFlow';
 import {GuideView} from '../../../../components/student/GuideView';
+import {
+  BankSkeleton,
+  HomeSkeleton,
+  PracticeSkeleton,
+  ProgressSkeleton,
+  StudentFallbackSkeleton,
+} from '../../../../components/student/LoadingSkeletons';
 import {SubjectPracticeShell} from '../../../../components/student/SubjectPracticeShell';
 import {FocusHeader} from '../../../../components/student/FocusHeader';
 import {ReviewProvenance} from '../../../../components/student/ReviewProvenance';
@@ -758,6 +765,57 @@ export default async function PreviewPage({params, searchParams}: {params: Promi
   if (process.env.LOCAL_KIT !== '1') notFound();
   const {screen: name} = await params;
   if (name === 'landing') return <Landing failed={false} />;
+  if (name === 'loading-home') {
+    return (
+      <>
+        <StudentAppBar pathnameOverride="/" showGuide />
+        <main className="student-main">
+          <HomeSkeleton />
+        </main>
+        <BottomNav activePath="/" />
+      </>
+    );
+  }
+  if (name === 'loading-progress') {
+    return (
+      <>
+        <StudentAppBar pathnameOverride="/progress" showGuide />
+        <main className="student-main">
+          <ProgressSkeleton />
+        </main>
+        <BottomNav activePath="/progress" />
+      </>
+    );
+  }
+  if (name === 'loading-bank') {
+    return (
+      <>
+        <StudentAppBar pathnameOverride="/bank" showGuide />
+        <main className="student-main rd-bank-page">
+          <BankSkeleton />
+        </main>
+        <BottomNav activePath="/bank" />
+      </>
+    );
+  }
+  if (name === 'loading-practice') {
+    return (
+      <main className="student-main">
+        <PracticeSkeleton />
+      </main>
+    );
+  }
+  if (name === 'loading-student') {
+    return (
+      <>
+        <StudentAppBar pathnameOverride="/traps" showGuide />
+        <main className="student-main">
+          <StudentFallbackSkeleton />
+        </main>
+        <BottomNav activePath="/traps" />
+      </>
+    );
+  }
   const route = PREVIEW_ROUTE_BY_SLUG.get(name);
   const content = screen(name, await searchParams);
   if (!route || !content) notFound();
