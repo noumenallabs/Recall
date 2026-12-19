@@ -140,12 +140,15 @@ export const previewActions: StudentActions = {
   answerAction: async (input) => {
     await wait();
     const correct = input.selectedIndices.length === 1 && input.selectedIndices[0] === PREVIEW_ANSWER_INDEX;
+    const tomorrow = new Date(Date.now() + 86_400_000);
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const dueOn = `${tomorrow.getFullYear()}-${pad(tomorrow.getMonth() + 1)}-${pad(tomorrow.getDate())}`;
     return {
       ok: true,
       data: {
         correct,
         versionId: input.versionId, answerIndex: PREVIEW_ANSWER_INDEX, answerIndices: [PREVIEW_ANSWER_INDEX],
-        dueOn: null, sources: [],
+        dueOn, sources: [],
         cleared: correct,
         conceptId: 'FIX-a',
         options: ['Fixture option one', 'Fixture option two', 'Fixture option three', 'Fixture option four'].map(
