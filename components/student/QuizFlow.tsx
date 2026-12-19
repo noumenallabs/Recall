@@ -4,7 +4,7 @@ import {useCallback, useEffect, useRef, useState} from 'react';
 import Link from 'next/link';
 import {Clock, Flag} from 'lucide-react';
 import {Button, LinkButton, buttonClassName} from '../ui';
-import type {Confidence, ConfidencePreview} from '../ui';
+import type {Confidence} from '../ui';
 import type {
   BankDifficulty,
   BankSource,
@@ -25,6 +25,11 @@ import {
 } from '../../lib/paged-run';
 import {enqueueOfflineAction, flushOfflineQueue, readOfflineQueue, type OfflineAction} from '../../lib/offline-queue';
 import {notifyOfflineStateChange, saveOfflineDailyPack} from '../../lib/offline-pack';
+import {
+  resolveIntervalPreview,
+  shouldFetchIntervalPreview,
+  type FetchedIntervalPreview,
+} from '../../lib/interval-preview';
 import {chooseOption, newRequestKey, previewActions, realActions} from './actions';
 import {QuestionView} from './QuestionView';
 import {report as reportPerf} from '../../lib/perf-client';
@@ -190,7 +195,7 @@ export function QuizFlow({
   const [skippable, setSkippable] = useState(false);
   const [sourcesOpen, setSourcesOpen] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
-  const [intervalPreview, setIntervalPreview] = useState<ConfidencePreview | null>(null);
+  const [fetchedIntervalPreview, setFetchedIntervalPreview] = useState<FetchedIntervalPreview | null>(null);
   const [savedIds, setSavedIds] = useState<Set<string>>(() => new Set());
   const [saveBusy, setSaveBusy] = useState(false);
   const [queuedCount, setQueuedCount] = useState(0);
@@ -229,6 +234,11 @@ export function QuizFlow({
   const diagnosticMode = mode === 'diagnostic' || mode === 'recheck';
   const total = answeredBefore + items.length;
   const currentItem = items[index];
+  const intervalPreview = resolveIntervalPreview(
+    currentItem,
+    {preview, finished, checkpointOpen},
+    fetchedIntervalPreview,
+  );
 
   // Put the run seed into the URL on mount (preserving any existing `at` resume position).
   useEffect(() => {
@@ -302,22 +312,24 @@ export function QuizFlow({
     }
   }, [checkpointOpen, fetchingMore, finished, hasMore, index, items.length, pagedRun]);
 
-  // Fetch interval preview whenever the current item changes
+  // Fetch interval preview only as a rolling-deploy fallback when the RPC omitted intervalPreview
   useEffect(() => {
-    if (preview || !currentItem || finished || checkpointOpen) {
-      setIntervalPreview(null);
+    if (!shouldFetchIntervalPreview(currentItem, {preview, finished, checkpointOpen}) || !currentItem) {
       return;
     }
     let alive = true;
-    setIntervalPreview(null);
-    void act.previewIntervalsAction(currentItem.itemId).then((r) => {
+    const itemId = currentItem.itemId;
+    void act.previewIntervalsAction(itemId).then((r) => {
       if (alive && r.ok && r.data) {
-        setIntervalPreview({
-          sure: r.data.sure,
-          unsure: r.data.unsure,
-          guess: r.data.guess,
-          wrong: r.data.wrong,
-          sameDay: r.data.sameDay,
+        setFetchedIntervalPreview({
+          itemId,
+          preview: {
+            sure: r.data.sure,
+            unsure: r.data.unsure,
+            guess: r.data.guess,
+            wrong: r.data.wrong,
+            sameDay: r.data.sameDay,
+          },
         });
       }
     });
@@ -1374,7 +1386,7 @@ function Summary({
         </p>
         <div className="student-cta-group">
           <LinkButton href="/" size="lg" className="student-cta">Back to home</LinkButton>
-          <LinkButton href="/hunt" variant="secondary" size="lg" className="student-cta">Practise a subject</LinkButton>
+          <LinkButton href="/bank" variant="secondary" size="lg" className="student-cta">Practise a subject</LinkButton>
         </div>
       </div>
     );
@@ -1478,7 +1490,7 @@ function Summary({
         ) : mode === 'diagnostic' ? (
           <LinkButton href="/progress" variant="secondary" size="lg" className="student-cta">See my mark sheet</LinkButton>
         ) : (
-          <LinkButton href="/hunt" variant="secondary" size="lg" className="student-cta">Practise a subject</LinkButton>
+          <LinkButton href="/bank" variant="secondary" size="lg" className="student-cta">Practise a subject</LinkButton>
         )}
       </div>
     </div>
