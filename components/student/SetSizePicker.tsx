@@ -12,10 +12,12 @@ export function SetSizePicker({
   value,
   onChange,
   label = 'Checkpoint every',
+  preview = false,
 }: {
   value: SetSize;
   onChange: (size: SetSize) => void;
   label?: string;
+  preview?: boolean;
 }) {
   const labelId = useId();
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
@@ -23,7 +25,7 @@ export function SetSizePicker({
   function pick(next: SetSize) {
     if (next === value) return;
     onChange(next);
-    void realActions.setSetSizeAction(next);
+    if (!preview) void realActions.setSetSizeAction(next);
   }
 
   // Radio group keyboard model: arrows move and select, one tab stop for the group.

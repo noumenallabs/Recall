@@ -15,11 +15,13 @@ export function SubjectPracticeShell({
   concepts,
   poolCounts,
   initialSetSize,
+  preview = false,
 }: {
   subject: string;
   concepts: BankConcept[];
   poolCounts: BankSourceCounts | null;
   initialSetSize: SetSize;
+  preview?: boolean;
 }) {
   const [setSize, setSetSize] = useState<SetSize>(initialSetSize);
 
@@ -34,7 +36,7 @@ export function SubjectPracticeShell({
   return (
     <>
       <div className="mp-subject-start">
-        <SetSizePicker value={setSize} onChange={setSetSize} />
+        <SetSizePicker value={setSize} onChange={setSetSize} preview={preview} />
         <div className="student-cta-group">
           {unseenCount > 0 ? (
             <LinkButton href={practiceHref({subject}, 'unseen', setSize)} size="lg" className="student-cta">

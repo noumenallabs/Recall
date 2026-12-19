@@ -30,10 +30,12 @@ export function SetBuilder({
   subjects,
   initialCounts,
   initialSetSize = DEFAULT_SET_SIZE,
+  preview = false,
 }: {
   subjects: ReadonlyArray<BankSubject>;
   initialCounts: BankSourceCounts | null;
   initialSetSize?: SetSize;
+  preview?: boolean;
 }) {
   const router = useRouter();
   const sortedSubjects = useMemo(() => {
@@ -54,6 +56,7 @@ export function SetBuilder({
   const allSelected = selectedSubjects.length === sortedSubjects.length;
 
   useEffect(() => {
+    if (preview) return;
     if (selectedSubjects.length === 0) {
       setCounts({
         unseen: 0,
@@ -75,7 +78,7 @@ export function SetBuilder({
       if (r.ok && r.data) setCounts(r.data);
     });
     return () => { alive = false; };
-  }, [allSelected, difficulty, selectedSubjects]);
+  }, [allSelected, difficulty, preview, selectedSubjects]);
 
   function toggleSource(id: BankSource) {
     if (id === 'all') {
@@ -100,7 +103,7 @@ export function SetBuilder({
 
   function pickCheckpointSize(next: SetSize) {
     setCheckpointSize(next);
-    void realActions.setSetSizeAction(next);
+    if (!preview) void realActions.setSetSizeAction(next);
   }
 
   function startSet() {

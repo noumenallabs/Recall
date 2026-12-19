@@ -1,0 +1,502 @@
+'use client';
+
+import Link from 'next/link';
+import {useState} from 'react';
+import {ChevronRight} from 'lucide-react';
+import {
+  AppBar,
+  BottomNav,
+  Button,
+  Card,
+  DateField,
+  EmptyState,
+  LinkButton,
+  NumberField,
+  OptionButton,
+  Palette,
+  Progress,
+  PwaManager,
+  ReviewBadge,
+  SelectField,
+  ShareBar,
+  Stat,
+  StudentAppBar,
+  SubjectMark,
+  Tag,
+  TextField,
+  Timeline,
+  ToastProvider,
+  TopNav,
+} from '../../components/ui';
+import type {PaletteItem, TimelineStep} from '../../components/ui';
+import {KitInteractive} from '../../components/ui/KitInteractive';
+import {ActivityChart} from '../../components/student/charts/ActivityChart';
+import {AnswerStrip} from '../../components/student/charts/AnswerStrip';
+import {BaselineRing} from '../../components/student/charts/BaselineRing';
+import {ChartTip} from '../../components/student/charts/ChartTip';
+import {ConceptExplorer} from '../../components/student/charts/ConceptExplorer';
+import {CoverageBar, CoverageLegend} from '../../components/student/charts/CoverageBar';
+import {SubjectTreemap} from '../../components/student/charts/SubjectTreemap';
+import {TwoWeeks} from '../../components/student/charts/TwoWeeks';
+import {PREVIEW_ROUTES} from '../../lib/preview-routes';
+import type {ActivityDay, BankConcept, RegisterRow} from '../../lib/traps';
+
+type Theme = 'light' | 'dark';
+type Category = 'tokens' | 'primitives' | 'charts' | 'preview';
+
+const CATEGORIES: ReadonlyArray<{id: Category; label: string}> = [
+  {id: 'tokens', label: 'Tokens'},
+  {id: 'primitives', label: 'Primitives'},
+  {id: 'charts', label: 'Charts'},
+  {id: 'preview', label: 'Preview'},
+];
+
+const COLOUR_TOKENS: ReadonlyArray<{token: string; role: string}> = [
+  {token: '--bg', role: 'Page canvas'},
+  {token: '--surface', role: 'Cards & sheets'},
+  {token: '--surface-2', role: 'Subtle bands'},
+  {token: '--ink', role: 'Primary text'},
+  {token: '--ink-2', role: 'Secondary text'},
+  {token: '--ink-3', role: 'Muted text'},
+  {token: '--line', role: 'Card borders'},
+  {token: '--line-strong', role: 'Control outlines'},
+  {token: '--rule', role: 'Row dividers'},
+  {token: '--accent', role: 'Primary action'},
+  {token: '--accent-soft', role: 'Selected fill'},
+  {token: '--trap', role: 'Marks lost / pen'},
+  {token: '--trap-soft', role: 'Trap pill fill'},
+  {token: '--ok', role: 'Right answer'},
+  {token: '--ok-soft', role: 'Right fill'},
+  {token: '--chart-hold', role: 'Due review bars'},
+];
+
+const SPACE_TOKENS: ReadonlyArray<{token: string; px: string}> = [
+  {token: '--space-1', px: '4px'},
+  {token: '--space-2', px: '8px'},
+  {token: '--space-3', px: '12px'},
+  {token: '--space-4', px: '16px'},
+  {token: '--space-5', px: '20px'},
+  {token: '--space-6', px: '24px'},
+  {token: '--space-7', px: '32px'},
+  {token: '--space-8', px: '48px'},
+];
+
+/** All 19 subjects in canonical syllabus order (DESIGN.md). */
+const ALL_SUBJECTS: ReadonlyArray<string> = [
+  'Anatomy',
+  'Physiology',
+  'Biochemistry',
+  'Pathology',
+  'Pharmacology',
+  'Microbiology',
+  'Forensic Medicine',
+  'Community Medicine',
+  'ENT',
+  'Ophthalmology',
+  'Medicine',
+  'Surgery',
+  'Obstetrics & Gynaecology',
+  'Paediatrics',
+  'Orthopaedics',
+  'Dermatology',
+  'Psychiatry',
+  'Anaesthesia',
+  'Radiology',
+];
+
+const PALETTE_ITEMS: ReadonlyArray<PaletteItem> = [
+  {index: 0, answered: true, marked: false},
+  {index: 1, answered: true, marked: true},
+  {index: 2, answered: false, marked: false},
+  {index: 3, answered: false, marked: true},
+  {index: 4, answered: true, marked: false},
+  {index: 5, answered: false, marked: false},
+  {index: 6, answered: true, marked: false},
+  {index: 7, answered: false, marked: false},
+];
+
+const TIMELINE_STEPS: ReadonlyArray<TimelineStep> = [
+  {id: 'received', label: 'Received', timestamp: '10 Dec', state: 'done'},
+  {id: 'review', label: 'With a reviewer', detail: 'Subject reviewer checking this version.', state: 'current'},
+  {id: 'outcome', label: 'Fixed or no change', state: 'pending'},
+];
+
+const ACTIVITY_DAYS: ActivityDay[] = [
+  {day: '2026-11-27', answered: 8, correct: 6},
+  {day: '2026-11-28', answered: 14, correct: 10},
+  {day: '2026-11-29', answered: 0, correct: 0},
+  {day: '2026-11-30', answered: 12, correct: 9},
+  {day: '2026-12-01', answered: 18, correct: 14},
+  {day: '2026-12-02', answered: 10, correct: 7},
+  {day: '2026-12-03', answered: 16, correct: 12},
+  {day: '2026-12-04', answered: 11, correct: 8},
+  {day: '2026-12-05', answered: 19, correct: 15},
+  {day: '2026-12-06', answered: 9, correct: 6},
+  {day: '2026-12-07', answered: 15, correct: 11},
+  {day: '2026-12-08', answered: 20, correct: 16},
+  {day: '2026-12-09', answered: 12, correct: 9},
+  {day: '2026-12-10', answered: 14, correct: 10},
+];
+
+const FORECAST_DAYS = [
+  {day: '2026-12-11', count: 5},
+  {day: '2026-12-12', count: 8},
+  {day: '2026-12-13', count: 4},
+  {day: '2026-12-14', count: 11},
+  {day: '2026-12-15', count: 6},
+  {day: '2026-12-16', count: 9},
+  {day: '2026-12-17', count: 7},
+];
+
+const TREEMAP_ROWS: RegisterRow[] = [
+  {subject: 'Medicine', total: 1171, unseen: 820, slipping: 6, solid: 180, holding: 165},
+  {subject: 'Pathology', total: 593, unseen: 410, slipping: 2, solid: 95, holding: 86},
+  {subject: 'Pharmacology', total: 568, unseen: 390, slipping: 9, solid: 92, holding: 77},
+  {subject: 'Physiology', total: 394, unseen: 260, slipping: 0, solid: 74, holding: 60},
+  {subject: 'Anatomy', total: 223, unseen: 150, slipping: 4, solid: 39, holding: 30},
+  {subject: 'Radiology', total: 110, unseen: 80, slipping: 0, solid: 18, holding: 12},
+];
+
+const ANSWER_STRIP_ITEMS = [
+  {title: 'Fixture concept A', correct: true, sure: true},
+  {title: 'Fixture concept B', correct: false, sure: true},
+  {title: 'Fixture concept C', correct: true, sure: false},
+  {title: 'Fixture concept D', correct: false, sure: false},
+  {title: 'Fixture concept E', correct: true, sure: true},
+  {title: 'Fixture concept F', correct: false, sure: true},
+];
+
+const CONCEPT_EXPLORER_ITEMS: BankConcept[] = [
+  {conceptId: 'FIX-1', title: 'Fixture concept alpha', total: 12, answered: 12, correct: 11, wrong: 0},
+  {conceptId: 'FIX-2', title: 'Fixture concept beta', total: 10, answered: 7, correct: 5, wrong: 2},
+  {conceptId: 'FIX-3', title: 'Fixture concept gamma', total: 8, answered: 6, correct: 3, wrong: 3},
+  {conceptId: 'FIX-4', title: 'Fixture concept delta', total: 9, answered: 0, correct: 0, wrong: 0},
+  {conceptId: 'FIX-5', title: 'Fixture concept epsilon', total: 11, answered: 11, correct: 10, wrong: 0},
+  {conceptId: 'FIX-6', title: 'Fixture concept zeta', total: 7, answered: 4, correct: 3, wrong: 1},
+];
+
+const STUDENT_ROUTE_COUNT = PREVIEW_ROUTES.filter((r) => r.routePattern !== '/').length;
+
+export function KitLab() {
+  const [theme, setTheme] = useState<Theme>('light');
+  const [activeCategory, setActiveCategory] = useState<Category>('primitives');
+  const [paletteIndex, setPaletteIndex] = useState(2);
+
+  return (
+    <ToastProvider>
+      <div className="kit-lab" data-theme={theme}>
+        <main className="kit-theme">
+          <div className="kit-column kit-stack">
+            <header className="kit-header">
+              <h1 className="ui-display">UI kit</h1>
+              <p className="kit-note">
+                Local visual QA only. This page exists only when <code className="kit-code">LOCAL_KIT=1</code>.
+              </p>
+
+              <div className="kit-controls">
+                <div className="kit-theme-switch" role="group" aria-label="Theme mode">
+                  <button
+                    type="button"
+                    className="kit-theme-switch__btn"
+                    aria-pressed={theme === 'light'}
+                    onClick={() => setTheme('light')}
+                  >
+                    Light
+                  </button>
+                  <button
+                    type="button"
+                    className="kit-theme-switch__btn"
+                    aria-pressed={theme === 'dark'}
+                    onClick={() => setTheme('dark')}
+                  >
+                    Dark
+                  </button>
+                </div>
+
+                <a
+                  href="#kit-preview"
+                  className="kit-routes-chip"
+                  onClick={() => setActiveCategory('preview')}
+                >
+                  <span>{STUDENT_ROUTE_COUNT} Preview routes</span>
+                  <ChevronRight size={14} aria-hidden="true" focusable="false" />
+                </a>
+              </div>
+
+              <nav aria-label="Kit categories" className="kit-jump">
+                {CATEGORIES.map((cat) => (
+                  <a
+                    key={cat.id}
+                    href={`#kit-${cat.id}`}
+                    className="kit-jump__pill"
+                    aria-current={activeCategory === cat.id ? 'true' : undefined}
+                    onClick={() => setActiveCategory(cat.id)}
+                  >
+                    {cat.label}
+                  </a>
+                ))}
+              </nav>
+            </header>
+
+            <section id="kit-primitives" className="kit-section kit-stack" aria-labelledby="kit-theme-heading">
+              <h2 id="kit-theme-heading" className="ui-title">
+                {theme === 'light' ? 'Light theme' : 'Dark theme'}
+              </h2>
+
+              <div className="kit-stack">
+                <h3 className="ui-heading">Buttons</h3>
+                <div className="kit-row">
+                  <Button>Primary</Button>
+                  <Button variant="secondary">Secondary</Button>
+                  <Button variant="ghost">Ghost</Button>
+                  <Button variant="danger-ghost">Delete</Button>
+                </div>
+                <div className="kit-stack">
+                  <Button size="lg">Full width, 52 px</Button>
+                  <Button size="lg" loading>Saving</Button>
+                  <Button size="lg" disabled>Disabled</Button>
+                  <LinkButton href="/log" size="lg">Log a miss</LinkButton>
+                </div>
+              </div>
+
+              <div className="kit-section kit-stack">
+                <h3 className="ui-heading">App bar and navigation</h3>
+                <AppBar as="p" title="Recall" backHref="/" right={<Tag>Day 4</Tag>} />
+                <AppBar as="p" title="A longer screen title that wraps onto a second line" backHref="/traps" backLabel="Traps" />
+                <p className="kit-note">StudentAppBar: Home (mobile Settings gear) and Mark sheet (mobile Export).</p>
+                <StudentAppBar pathnameOverride="/" showGuide />
+                <StudentAppBar pathnameOverride="/progress" showGuide />
+                <div className="kit-row">
+                  <TopNav inline activePath="/log" label={`Primary, top bar demo, ${theme}`} />
+                </div>
+                <p className="kit-note">Bottom navigation, shown inline. Log a miss is active.</p>
+                <BottomNav inline activePath="/log" label={`Primary, bottom bar demo, ${theme}`} />
+              </div>
+
+              <div className="kit-section kit-stack">
+                <h3 className="ui-heading">Cards and stats</h3>
+                <Card>
+                  <div className="kit-stack">
+                    <Stat label="Questions this week" value="142" delta="was 119" />
+                    <Stat label="Traps open" value="7" tone="trap" delta="3 due today" />
+                  </div>
+                </Card>
+                <Card as="section" padding="sm"><p className="ui-small">Small padding (12 px).</p></Card>
+                <Card as="article" padding="lg"><p className="ui-small">Large padding (24 px).</p></Card>
+                <Card padding="none"><p className="ui-small" style={{padding: 16}}>No padding on the card itself.</p></Card>
+              </div>
+
+              <div className="kit-section kit-stack">
+                <h3 className="ui-heading">Fields</h3>
+                <TextField label="Invited email" type="email" autoComplete="email" hint="We send a one-time code." />
+                <TextField label="Email code" inputMode="numeric" autoComplete="one-time-code" error="Enter the 6-digit code." defaultValue="12" />
+                <SelectField label="Exam tier" hint="Used to order your queue.">
+                  <option>Tier 1</option>
+                  <option>Tier 2</option>
+                  <option>Tier 3</option>
+                </SelectField>
+                <DateField label="Date of attempt" defaultValue="2026-12-08" />
+                <NumberField label="Questions answered" defaultValue={42} />
+              </div>
+
+              <div className="kit-section kit-stack">
+                <h3 className="ui-heading">Chips, tags and review badge</h3>
+                <div className="kit-row">
+                  <Tag>Gastro</Tag>
+                  <Tag>Week 3</Tag>
+                  <ReviewBadge />
+                </div>
+              </div>
+
+              <div className="kit-section kit-stack">
+                <h3 className="ui-heading">MCQ options</h3>
+                <OptionButton letter="A" state="idle">Idle option</OptionButton>
+                <OptionButton letter="B" state="selected">Selected, awaiting confirmation</OptionButton>
+                <OptionButton letter="C" state="correct">Correct: placeholder option with verified key</OptionButton>
+                <OptionButton letter="D" state="wrong">Wrong: a long placeholder answer that wraps cleanly across lines without breaking letter badge alignment</OptionButton>
+                <OptionButton letter="E" state="dimmed">Dimmed, not chosen</OptionButton>
+                <p className="kit-note">Compact review options (used on mock review).</p>
+                <OptionButton letter="A" state="correct" compact disabled>Compact correct option</OptionButton>
+                <OptionButton letter="B" state="wrong" compact disabled>Compact wrong option</OptionButton>
+              </div>
+
+              <div className="kit-section kit-stack">
+                <h3 className="ui-heading">Confidence, chips, sheet and toast</h3>
+                <KitInteractive />
+              </div>
+
+              <div className="kit-section kit-stack">
+                <h3 className="ui-heading">Question palette, share bar and timeline</h3>
+                <Palette items={PALETTE_ITEMS} currentIndex={paletteIndex} onSelect={setPaletteIndex} />
+                <div className="kit-stack">
+                  <ShareBar percent={64} isCorrect label="64% picked the correct option" />
+                  <ShareBar percent={24} isPicked label="24% picked your option" />
+                  <ShareBar percent={12} label="12% picked this option" />
+                </div>
+                <Timeline steps={TIMELINE_STEPS} label="Fixture report timeline" />
+              </div>
+
+              <div className="kit-section kit-stack">
+                <h3 className="ui-heading">Progress, empty state and PWA banners</h3>
+                <Progress label="Today's questions" value={0} />
+                <Progress label="Today's questions done" value={40} />
+                <Progress label="Week complete" value={100} />
+                <EmptyState
+                  title="No traps yet"
+                  body="Answers you get wrong will collect here."
+                  action={<LinkButton href="/" variant="secondary">Back to today</LinkButton>}
+                />
+                <PwaManager previewState="offline" />
+                <PwaManager previewState="install" />
+              </div>
+            </section>
+
+            <section id="kit-tokens" className="kit-section kit-stack" aria-labelledby="kit-tokens-heading">
+              <h2 id="kit-tokens-heading" className="ui-title">Tokens &amp; subject marks</h2>
+
+              <h3 className="ui-heading">Semantic colours</h3>
+              <div className="kit-swatch-grid">
+                {COLOUR_TOKENS.map(({token, role}) => (
+                  <div key={token} className="kit-swatch">
+                    <span className="kit-swatch__chip" style={{background: `var(${token})`}} aria-hidden="true" />
+                    <span className="kit-swatch__name">{token}</span>
+                    <span className="kit-swatch__role">{role}</span>
+                  </div>
+                ))}
+              </div>
+
+              <h3 className="ui-heading">Typography scale</h3>
+              <div className="kit-type-list">
+                <div className="kit-type-row">
+                  <span className="ui-display">Display · Source Serif 4</span>
+                  <span className="kit-note">--font-display · 700 · -0.015em</span>
+                </div>
+                <div className="kit-type-row">
+                  <span className="ui-title">Section title · Source Serif 4</span>
+                  <span className="kit-note">--font-serif · 700</span>
+                </div>
+                <div className="kit-type-row">
+                  <span className="ui-body">Body copy · System UI sans 16px / 24px</span>
+                  <span className="kit-note">--font-ui · 400</span>
+                </div>
+                <div className="kit-type-row">
+                  <span className="ui-small">Secondary meta · 14px / 20px · <span className="ui-num">142 / 200 (71%)</span></span>
+                  <span className="kit-note">--font-ui · tabular-nums</span>
+                </div>
+                <div className="kit-type-row">
+                  <span className="kit-type-hand">Cleared · 3 traps</span>
+                  <span className="kit-note">--font-hand · Caveat 700 (short examiner marks only)</span>
+                </div>
+              </div>
+
+              <h3 className="ui-heading">Spacing &amp; radii</h3>
+              <div className="kit-space-list">
+                {SPACE_TOKENS.map(({token, px}) => (
+                  <div key={token} className="kit-space-row">
+                    <span className="kit-space-label">{token} ({px})</span>
+                    <span className="kit-space-bar" style={{width: `var(${token})`}} aria-hidden="true" />
+                  </div>
+                ))}
+              </div>
+              <div className="kit-radius-grid">
+                <div className="kit-radius-box" style={{borderRadius: 'var(--radius-s)'}}>--radius-s (8px)</div>
+                <div className="kit-radius-box" style={{borderRadius: 'var(--radius-m)'}}>--radius-m (12px)</div>
+                <div className="kit-radius-box" style={{borderRadius: '999px'}}>Pill (999px)</div>
+                <div className="kit-radius-box" style={{borderRadius: '50%', width: 56, justifySelf: 'center'}}>50%</div>
+              </div>
+
+              <h3 className="ui-heading">All 19 subject marks</h3>
+              <div className="kit-subject-grid">
+                {ALL_SUBJECTS.map((subject) => (
+                  <div key={subject} className="kit-subject-card">
+                    <SubjectMark subject={subject} size={34} />
+                    <span className="kit-subject-card__name">{subject}</span>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section id="kit-charts" className="kit-section kit-stack" aria-labelledby="kit-charts-heading">
+              <h2 id="kit-charts-heading" className="ui-title">Subject marks &amp; charts</h2>
+
+              <div className="kit-pair-card">
+                <div className="kit-baseline-row">
+                  <BaselineRing done={9} total={20} label="Baseline: 9 of 20 logged, 45 percent" />
+                  <div className="kit-stack" style={{gap: 2}}>
+                    <span className="ui-heading">Baseline</span>
+                    <span className="kit-note">45% logged · segmented ring</span>
+                  </div>
+                </div>
+                <TwoWeeks activity={ACTIVITY_DAYS.slice(-7)} forecast={FORECAST_DAYS} today="2026-12-10" />
+              </div>
+
+              <div className="kit-chart-card kit-stack">
+                <h3 className="ui-heading" style={{margin: 0}}>SubjectTreemap</h3>
+                <SubjectTreemap rows={TREEMAP_ROWS} />
+              </div>
+
+              <div className="kit-chart-card kit-stack">
+                <ActivityChart days={ACTIVITY_DAYS} />
+              </div>
+
+              <div className="kit-chart-card kit-stack">
+                <h3 className="ui-heading" style={{margin: 0}}>CoverageBar &amp; ChartTip</h3>
+                <ChartTip>
+                  <div
+                    role="img"
+                    aria-label="Anatomy coverage bar with interactive tooltip: 140 right, 35 wrong, 48 not answered, of 223"
+                    data-tip="140 right · 35 wrong"
+                    data-tip-label="Anatomy (223 questions)"
+                    tabIndex={0}
+                  >
+                    <CoverageBar right={140} wrong={35} total={223} label="Anatomy" />
+                  </div>
+                </ChartTip>
+                <CoverageLegend />
+              </div>
+
+              <div className="kit-chart-card kit-stack">
+                <h3 className="ui-heading" style={{margin: 0}}>AnswerStrip</h3>
+                <div
+                  role="img"
+                  aria-label="Answer strip showing 6 fixture answers: 2 right and sure, 1 right guessed, 2 sure-but-wrong traps, 1 wrong guessed"
+                >
+                  <AnswerStrip answers={ANSWER_STRIP_ITEMS} />
+                </div>
+              </div>
+
+              <div className="kit-chart-card kit-stack">
+                <ConceptExplorer subject="Anatomy" concepts={CONCEPT_EXPLORER_ITEMS} />
+              </div>
+            </section>
+
+            <section id="kit-preview" className="kit-section kit-stack" aria-labelledby="kit-preview-heading">
+              <h2 id="kit-preview-heading" className="ui-title">Preview routes</h2>
+              <p className="kit-note">
+                All {STUDENT_ROUTE_COUNT} student routes plus Home and signed-out Landing rendered with deterministic fixtures and real StudentAppBar chrome.
+              </p>
+              <div className="kit-preview-grid">
+                {PREVIEW_ROUTES.map((route) => (
+                  <Link key={route.slug} href={`/preview/${route.slug}`} className="kit-preview-link">
+                    <span className="kit-preview-link__meta">
+                      <span className="kit-preview-link__label">{route.label}</span>
+                      <span className="kit-preview-link__path">{route.routePattern}</span>
+                    </span>
+                    <Tag>{route.focus ? 'Focus' : route.group}</Tag>
+                  </Link>
+                ))}
+                <Link href="/preview/landing" className="kit-preview-link">
+                  <span className="kit-preview-link__meta">
+                    <span className="kit-preview-link__label">Signed-out landing</span>
+                    <span className="kit-preview-link__path">/ (signed out)</span>
+                  </span>
+                  <Tag>Public</Tag>
+                </Link>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </ToastProvider>
+  );
+}

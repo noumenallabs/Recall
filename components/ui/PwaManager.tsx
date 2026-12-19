@@ -13,16 +13,22 @@ type BeforeInstallPromptEvent = Event & {
   userChoice: Promise<{outcome: 'accepted' | 'dismissed'}>;
 };
 
+export type PwaManagerProps = {
+  /** Renders a deterministic banner state inline for /kit visual QA without side effects. */
+  previewState?: 'offline' | 'install';
+};
+
 /**
  * Registers the Recall service worker, shows a calm offline banner when disconnected,
  * and offers an install prompt after the learner's 3rd session (A16).
  */
-export function PwaManager() {
-  const [offline, setOffline] = useState(false);
+export function PwaManager({previewState}: PwaManagerProps = {}) {
+  const [offline, setOffline] = useState(previewState === 'offline');
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
-  const [showInstall, setShowInstall] = useState(false);
+  const [showInstall, setShowInstall] = useState(previewState === 'install');
 
   useEffect(() => {
+    if (previewState) return;
     if ('serviceWorker' in navigator && process.env.NODE_ENV === 'production') {
       void navigator.serviceWorker.register('/sw.js').catch(() => {});
     }
@@ -55,9 +61,10 @@ export function PwaManager() {
       window.removeEventListener('offline', syncOnline);
       window.removeEventListener('beforeinstallprompt', onInstallPrompt);
     };
-  }, []);
+  }, [previewState]);
 
   async function triggerInstall() {
+    if (previewState) return;
     if (!installPrompt) return;
     await installPrompt.prompt();
     await installPrompt.userChoice;
@@ -66,15 +73,18 @@ export function PwaManager() {
   }
 
   function dismissInstall() {
+    if (previewState) return;
     window.localStorage.setItem(INSTALL_DISMISSED_KEY, '1');
     setShowInstall(false);
   }
 
-  if (!offline && !showInstall) return null;
+  const isOffline = previewState ? previewState === 'offline' : offline;
+  const isInstall = previewState ? previewState === 'install' : showInstall;
+  if (!isOffline && !isInstall) return null;
 
   return (
-    <div className="pwa-banner" role="status" aria-live="polite">
-      {offline ? (
+    <div className={previewState ? 'pwa-banner pwa-banner--inline' : 'pwa-banner'} role="status" aria-live="polite">
+      {isOffline ? (
         <p className="pwa-banner__text" style={{display: 'inline-flex', alignItems: 'center', gap: 8}}>
           <OfflineSyncGlyph mode="offline" size={16} />
           <span>You’re offline. Answers you’ve already checked are saved. Reconnect to check new ones.</span>
