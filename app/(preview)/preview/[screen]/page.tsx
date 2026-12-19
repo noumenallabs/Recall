@@ -7,6 +7,8 @@ import {ReceiptView} from '../../../../components/student/ReceiptView';
 import {SettingsForm} from '../../../../components/student/SettingsForm';
 import {StudyFlow} from '../../../../components/student/StudyFlow';
 import {TrapsView, parseTab} from '../../../../components/student/TrapsView';
+import {BankHub} from '../../../../components/student/BankHub';
+import {parseBankTab} from '../../../../lib/bank-tabs';
 import {QuizFlow} from '../../../../components/student/QuizFlow';
 import {MockExamFlow} from '../../../../components/student/MockExamFlow';
 import Landing from '../../../../components/Landing';
@@ -14,7 +16,7 @@ import {ProgressView} from '../../../../components/student/ProgressView';
 import OnboardingFlow from '../../../../components/student/OnboardingFlow';
 import {GuideView} from '../../../../components/student/GuideView';
 import {examMeta, sittingMonthOptions} from '../../../../lib/onboarding';
-import type {Home, Overview, Progress, QuizItem, Receipt, StudyCard} from '../../../../lib/traps';
+import type {Home, Overview, Progress, QuizItem, Receipt, StudyCard, TodayTrapSummary} from '../../../../lib/traps';
 import {SUBJECTS} from '../../../../lib/traps';
 
 // Visual QA only. Every screen renders fixture data with obviously fake text, and only when LOCAL_KIT=1.
@@ -36,7 +38,12 @@ const OVERVIEW: Overview = {
   prefs: {exam: 'neetpg', showMarks: false, reminder: null},
 };
 
-const EMPTY_OVERVIEW: Overview = {concepts: [], gts: [], prefs: null};
+const TRAP_SUMMARY: TodayTrapSummary = {
+  studyableTraps: 1,
+  latestGt: {gtId: UUID, name: 'Fixture GT 3', traps: 3},
+};
+
+const EMPTY_TRAP_SUMMARY: TodayTrapSummary = {studyableTraps: 0, latestGt: null};
 
 const PROGRESS: Progress = {
   streak: 4, answered: 86, answeredToday: 7, dailyDoneToday: 7, dueToday: 5, dailySize: 20,
@@ -129,10 +136,10 @@ function screen(name: string, query: Record<string, string | string[] | undefine
   switch (name) {
     case 'today':
       return q('state') === 'first' ? (
-        <Today overview={EMPTY_OVERVIEW} progress={FIRST_PROGRESS} home={FIRST_HOME} />
+        <Today trapSummary={EMPTY_TRAP_SUMMARY} progress={FIRST_PROGRESS} home={FIRST_HOME} />
       ) : (
         <Today
-          overview={OVERVIEW}
+          trapSummary={TRAP_SUMMARY}
           progress={PROGRESS}
           home={HOME}
           queues={{slipping: 5, recentMistakes: 8, confidentMisses: 14}}
@@ -142,18 +149,24 @@ function screen(name: string, query: Record<string, string | string[] | undefine
       return <QuizFlow mode="daily" items={QUIZ} answeredBefore={7} preview />;
     case 'diagnostic':
       return <QuizFlow mode="diagnostic" items={QUIZ} preview />;
-    case 'progress':
+    case 'progress': {
+      const previewExam = q('exam') === 'inicet' ? 'inicet' : 'neetpg';
+      const previewShowMarks = q('showMarks') !== '0' && q('showMarks') !== 'false';
+      const previewTargetSitting = q('targetSitting') ?? null;
       return (
         <ProgressView
           progress={q('state') === 'first' ? FIRST_PROGRESS : PROGRESS}
           home={q('state') === 'first' ? FIRST_HOME : HOME}
-          examDate={q('state') === 'first' ? null : '2027-03-10'}
+          exam={previewExam}
+          showMarks={previewShowMarks}
+          examDate={previewTargetSitting ?? (q('state') === 'first' ? null : '2027-03-10')}
           dailyMinutes={60}
           missedDays={q('state') === 'first' ? 0 : 2}
           concepts={q('state') === 'first' ? [] : OVERVIEW.concepts}
           preview
         />
       );
+    }
     case 'log':
       return <LogFlow subjects={SUBJECTS} preview />;
     case 'study':
@@ -162,6 +175,60 @@ function screen(name: string, query: Record<string, string | string[] | undefine
       return <ReceiptView receipt={RECEIPT} />;
     case 'traps':
       return <TrapsView overview={OVERVIEW} tab={parseTab(q('tab'))} />;
+    case 'bank': {
+      const emptySaved = q('state') === 'empty';
+      const bankSubjects = [
+        {subject: 'Medicine', total: 120, answered: 45, correct: 32, wrong: 6, concepts: 40},
+        {subject: 'Pathology', total: 85, answered: 30, correct: 22, wrong: 4, concepts: 28},
+        {subject: 'Pharmacology', total: 64, answered: 12, correct: 9, wrong: 0, concepts: 22},
+        {subject: 'Anatomy', total: 50, answered: 0, correct: 0, wrong: 0, concepts: 18},
+      ];
+      const bankContrasts = [
+        {
+          cardId: '00000000-0000-4000-8000-0000000000c1',
+          versionId: '11111111-0000-4000-8000-0000000000c1',
+          conceptA: 'FIX-a',
+          conceptB: 'FIX-b',
+          titleA: 'Fixture condition A',
+          titleB: 'Fixture condition B',
+          subject: 'Medicine',
+          rows: [{feature: 'Key finding', a: 'Finding A', b: 'Finding B'}],
+          tell: 'Placeholder distinguishing feature separating condition A from condition B.',
+          sources: [],
+          reviewBasis: 'clinician' as const,
+        },
+        {
+          cardId: '00000000-0000-4000-8000-0000000000c2',
+          versionId: '11111111-0000-4000-8000-0000000000c2',
+          conceptA: 'FIX-c',
+          conceptB: 'FIX-d',
+          titleA: 'Fixture syndrome C',
+          titleB: 'Fixture syndrome D',
+          subject: 'Pathology',
+          rows: [{feature: 'Biopsy', a: 'Pattern C', b: 'Pattern D'}],
+          tell: 'Placeholder biopsy hallmark that separates syndrome C from syndrome D.',
+          sources: [],
+          reviewBasis: 'clinician' as const,
+        },
+      ];
+      return (
+        <div className="rd-bank-page">
+          <div className="rd-bank-head">
+            <h1 className="rd-h1">Questions</h1>
+          </div>
+          <BankHub
+            subjects={bankSubjects}
+            total={319}
+            poolCounts={{unseen: 232, wrong: 10, guessed_right: 4, confident_miss: 2, due_week: 8, saved: emptySaved ? 0 : 3, all: 319}}
+            savedSize={20}
+            contrasts={bankContrasts}
+            initialTab={parseBankTab(q('tab'))}
+            savedSeed="00000000000000000000000000000001"
+            preview
+          />
+        </div>
+      );
+    }
     case 'hunt':
       return <HuntFlow subjects={SUBJECTS} defaultSubject="Anatomy" preview />;
     case 'mock':

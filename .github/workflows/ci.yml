@@ -10,7 +10,7 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
-  local-gate:
+  check-and-build:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -30,6 +30,83 @@ jobs:
             ${{ runner.os }}-nextjs-${{ hashFiles('package-lock.json') }}-
             ${{ runner.os }}-nextjs-
       - run: npm run check
+      - name: Upload Next.js build output
+        uses: actions/upload-artifact@v4
+        with:
+          name: next-build
+          path: .next
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+
+  native-pg:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - uses: ./.github/actions/setup-pg17
+      - name: Run native migrations tests
+        id: native-migrations
+        continue-on-error: true
+        run: node --test tests/native-migrations.mjs
+      - name: Run cardiovascular draft native tests
+        id: draft-native
+        continue-on-error: true
+        run: npm run test:draft-native
+      - name: Run native owner restore tests
+        id: restore
+        continue-on-error: true
+        run: npm run test:restore
+      - name: Verify all native PostgreSQL suites passed
+        if: >-
+          steps.native-migrations.outcome != 'success' ||
+          steps.draft-native.outcome != 'success' ||
+          steps.restore.outcome != 'success'
+        env:
+          NATIVE_MIGRATIONS: ${{ steps.native-migrations.outcome }}
+          DRAFT_NATIVE: ${{ steps.draft-native.outcome }}
+          RESTORE: ${{ steps.restore.outcome }}
+        run: |
+          set -euo pipefail
+          echo "native-migrations: $NATIVE_MIGRATIONS"
+          echo "draft-native: $DRAFT_NATIVE"
+          echo "restore: $RESTORE"
+          exit 1
+
+  e2e-fixture:
+    name: e2e-fixture (${{ matrix.suite }})
+    needs: [check-and-build]
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: e2e
+            script: test:e2e
+            results_dir: test-results
+          - suite: lab
+            script: test:e2e:lab
+            results_dir: lab-test-results
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Download Next.js build output
+        uses: actions/download-artifact@v4
+        with:
+          name: next-build
+          path: .next
       - name: Get Playwright version
         id: playwright-version
         run: |
@@ -49,37 +126,114 @@ jobs:
       - name: Install Playwright OS dependencies
         if: steps.playwright-cache.outputs.cache-hit == 'true'
         run: npx playwright install-deps chromium
-      - run: npm run test:e2e
-      - name: Install native PostgreSQL 17 for disposable tests
+      - name: Run ${{ matrix.script }}
+        run: npm run ${{ matrix.script }}
+      - name: Upload Playwright failure artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-fixture-${{ matrix.suite }}
+          path: ${{ matrix.results_dir }}
+          if-no-files-found: warn
+          retention-days: 7
+
+  e2e-pg:
+    name: e2e-pg (${{ matrix.suite }})
+    needs: [check-and-build]
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: staging
+            script: test:e2e:staging
+            results_dir: staging-test-results
+          - suite: traps
+            script: test:e2e:traps
+            results_dir: traps-test-results
+          - suite: guest
+            script: test:e2e:guest
+            results_dir: guest-test-results
+          - suite: paging
+            script: test:e2e:paging
+            results_dir: paging-test-results
+          - suite: draft
+            script: test:e2e:draft
+            results_dir: cardiovascular-test-results
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Download Next.js build output
+        uses: actions/download-artifact@v4
+        with:
+          name: next-build
+          path: .next
+      - name: Get Playwright version
+        id: playwright-version
         run: |
           set -euo pipefail
-          signing_key="$RUNNER_TEMP/recall-pgdg.asc"
-          curl --fail --silent --show-error --location --retry 2 https://www.postgresql.org/media/keys/ACCC4CF8.asc -o "$signing_key"
-          fingerprint=$(gpg --batch --show-keys --with-colons "$signing_key" | awk -F: '$1 == "pub" {primary=1} $1 == "fpr" && primary {print $10; primary=0}')
-          test "$fingerprint" = B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8
-          sudo install -m 0644 "$signing_key" /usr/share/keyrings/recall-pgdg.asc
-          printf '%s\n' 'deb [signed-by=/usr/share/keyrings/recall-pgdg.asc] https://apt.postgresql.org/pub/repos/apt noble-pgdg main' | sudo tee /etc/apt/sources.list.d/recall-pgdg.list >/dev/null
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends postgresql-17 postgresql-client-17
-          echo 'PG_BINDIR=/usr/lib/postgresql/17/bin' >> "$GITHUB_ENV"
-          /usr/lib/postgresql/17/bin/postgres --version
-      - run: node --test tests/native-migrations.mjs
-      - run: npm run test:e2e:staging
-      - run: npm run test:e2e:traps
-      - run: npm run test:e2e:guest
-      - run: npm run test:e2e:paging
-      - run: npm run test:e2e:lab
-      - run: npm run test:draft-native
-      - run: npm run test:e2e:draft
-      - run: npm run test:restore
+          version=$(node -p "require('./node_modules/@playwright/test/package.json').version")
+          test -n "$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ steps.playwright-version.outputs.version }}
+      - name: Install Playwright Chromium
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+      - name: Install Playwright OS dependencies
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+      - uses: ./.github/actions/setup-pg17
+      - name: Run ${{ matrix.script }}
+        run: npm run ${{ matrix.script }}
+      - name: Upload Playwright failure artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-pg-${{ matrix.suite }}
+          path: ${{ matrix.results_dir }}
+          if-no-files-found: warn
+          retention-days: 7
+
+  local-gate:
+    if: always()
+    needs: [check-and-build, native-pg, e2e-fixture, e2e-pg]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Verify all required checks passed
+        env:
+          CHECK_AND_BUILD: ${{ needs.check-and-build.result }}
+          NATIVE_PG: ${{ needs.native-pg.result }}
+          E2E_FIXTURE: ${{ needs.e2e-fixture.result }}
+          E2E_PG: ${{ needs.e2e-pg.result }}
+        run: |
+          set -euo pipefail
+          echo "check-and-build: $CHECK_AND_BUILD"
+          echo "native-pg: $NATIVE_PG"
+          echo "e2e-fixture: $E2E_FIXTURE"
+          echo "e2e-pg: $E2E_PG"
+          if [ "$CHECK_AND_BUILD" != "success" ] || [ "$NATIVE_PG" != "success" ] || [ "$E2E_FIXTURE" != "success" ] || [ "$E2E_PG" != "success" ]; then
+            echo "One or more upstream CI jobs did not succeed." >&2
+            exit 1
+          fi
 
   video-checks:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
@@ -93,3 +247,64 @@ jobs:
       - name: Build help-tour player
         working-directory: video
         run: node scripts/build-player.mjs "$RUNNER_TEMP/help-tour-check"
+
+  medmcqa-checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Detect MedMCQA path changes
+        id: changes
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            CHANGED=$(git diff --name-only "${PR_BASE_SHA}...HEAD")
+          elif [ -n "$PUSH_BEFORE" ] && [ "$PUSH_BEFORE" != "0000000000000000000000000000000000000000" ] && git cat-file -e "${PUSH_BEFORE}^{commit}" 2>/dev/null; then
+            CHANGED=$(git diff --name-only "$PUSH_BEFORE" HEAD)
+          elif git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+            CHANGED=$(git diff --name-only HEAD~1 HEAD)
+          else
+            CHANGED=$(git diff-tree --no-commit-id --name-only -r HEAD)
+          fi
+
+          concepts=false
+          if grep -Eq '^(data/content/medmcqa/|data/content/normalized/concepts\.json$)' <<< "$CHANGED"; then
+            concepts=true
+          fi
+
+          review=false
+          if [ -d reviews/medmcqa-g1 ] && grep -Eq '^(reviews/medmcqa-g1/|scripts/check-medmcqa-review\.mjs$|ops/import-external-review\.mjs$)' <<< "$CHANGED"; then
+            review=true
+          fi
+
+          echo "concepts=$concepts" >> "$GITHUB_OUTPUT"
+          echo "review=$review" >> "$GITHUB_OUTPUT"
+      - name: Check MedMCQA concept decisions
+        if: steps.changes.outputs.concepts == 'true'
+        run: npm run check:medmcqa-concepts
+      - uses: actions/setup-node@v4
+        if: steps.changes.outputs.review == 'true'
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies for MedMCQA review check
+        if: steps.changes.outputs.review == 'true'
+        run: npm ci
+      - name: Check MedMCQA external reviews
+        if: steps.changes.outputs.review == 'true'
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            npm run check:medmcqa-review -- --git-since "$PR_BASE_SHA"
+          else
+            npm run check:medmcqa-review -- --no-git
+          fi

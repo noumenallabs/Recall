@@ -3,7 +3,7 @@
 import {useRef, useState} from 'react';
 import type {ChangeEvent, ReactNode} from 'react';
 import Link from 'next/link';
-import {Button, LinkButton, TextField} from '../ui';
+import {Button, LinkButton, SegmentedTabs, TextField} from '../ui';
 import type {ConceptRow, Prefs, ReminderChannel, Subject} from '../../lib/traps';
 import {examMeta} from '../../lib/onboarding';
 import {COMMON_TIMEZONES, isValidTimeZone} from '../../lib/reminder-schedule';
@@ -118,7 +118,7 @@ export function SettingsForm({
   const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState<{tone: 'ok' | 'error'; text: string} | null>(null);
 
-  const [timeOpen, setTimeOpen] = useState(false);
+  const [timeOpen, setTimeOpen] = useState(Boolean(initial.reminder));
   const [ankiImportOpen, setAnkiImportOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
@@ -597,33 +597,24 @@ export function SettingsForm({
             <div className="rd-set-row__main">
               <p className="rd-set-row__title">Exam</p>
             </div>
-            <div className="rd-set-seg" role="radiogroup" aria-label="Exam">
-              <button
-                type="button"
-                role="radio"
-                aria-checked={exam === 'neetpg'}
-                className={`rd-set-seg__btn${exam === 'neetpg' ? ' rd-set-seg__btn--on' : ''}`}
-                onClick={() => handleExam('neetpg')}
-              >
-                NEET PG
-              </button>
-              <button
-                type="button"
-                role="radio"
-                aria-checked={exam === 'inicet'}
-                className={`rd-set-seg__btn${exam === 'inicet' ? ' rd-set-seg__btn--on' : ''}`}
-                onClick={() => handleExam('inicet')}
-              >
-                INI-CET
-              </button>
-            </div>
+            <SegmentedTabs
+              mode="radiogroup"
+              size="compact"
+              label="Exam"
+              value={exam}
+              onChange={handleExam}
+              items={[
+                {id: 'neetpg', label: 'NEET PG'},
+                {id: 'inicet', label: 'INI-CET'},
+              ]}
+            />
           </div>
 
           <div className="rd-set-row rd-set-row--static rd-set-row--rule">
             <div className="rd-set-row__main">
               <p className="rd-set-row__title" id="marks-label">Show marks lost</p>
               <p className="rd-meta rd-set-row__sub" id="marks-hint">
-                Uses your exam&apos;s marking, {shortMarking(exam)}
+                Shown on your Mark sheet using {shortMarking(exam)} marking.
               </p>
             </div>
             <button
@@ -638,7 +629,6 @@ export function SettingsForm({
               <span className="rd-switch__thumb" />
             </button>
           </div>
-
           <button
             type="button"
             className="rd-set-row rd-set-row--rule"
@@ -749,26 +739,17 @@ export function SettingsForm({
                       <div className="rd-set-row__main">
                         <p className="rd-set-row__title">Delivery channel</p>
                       </div>
-                      <div className="rd-set-seg" role="radiogroup" aria-label="Reminder delivery channel">
-                        <button
-                          type="button"
-                          role="radio"
-                          aria-checked={reminderChannel === 'email'}
-                          className={`rd-set-seg__btn${reminderChannel === 'email' ? ' rd-set-seg__btn--on' : ''}`}
-                          onClick={() => handleReminderChannel('email')}
-                        >
-                          Email
-                        </button>
-                        <button
-                          type="button"
-                          role="radio"
-                          aria-checked={reminderChannel === 'push'}
-                          className={`rd-set-seg__btn${reminderChannel === 'push' ? ' rd-set-seg__btn--on' : ''}`}
-                          onClick={() => handleReminderChannel('push')}
-                        >
-                          Push
-                        </button>
-                      </div>
+                      <SegmentedTabs
+                        mode="radiogroup"
+                        size="compact"
+                        label="Reminder delivery channel"
+                        value={reminderChannel}
+                        onChange={handleReminderChannel}
+                        items={[
+                          {id: 'email', label: 'Email'},
+                          {id: 'push', label: 'Push'},
+                        ]}
+                      />
                     </div>
 
                     {reminderChannel === 'push' ? (
@@ -821,7 +802,7 @@ export function SettingsForm({
             <span className="rd-set-row__main">
               <span className="rd-set-row__title">Download my study history</span>
               <span className="rd-meta rd-set-row__sub">
-                JSON copy of your answers, logs and settings. Not a sign-in or restore code.
+                A backup file of your answers, logs, and settings (JSON format). Not a sign-in or restore code.
               </span>
             </span>
             <DownloadIcon />

@@ -20,7 +20,7 @@ test('the timed mock is graded on the server with no client answer keys', () => 
   assert.match(mockPage, /ServerMockFlow/);
   const mockFlow = src('components/student/ServerMockFlow.tsx');
   assert.match(mockFlow, /startMockAction/);
-  assert.match(mockFlow, /saveMockAnswerAction/);
+  assert.match(mockFlow, /saveMockAnswersAction/);
   assert.match(mockFlow, /submitMockAction/);
   assert.doesNotMatch(mockFlow, /answerKeyByItemId|scoreMockSession/);
 });
@@ -92,7 +92,7 @@ test('browser drafts are scoped to a profile and cleared on sign-out or delete',
   assert.match(src('components/student/SignOutForm.tsx'), /clearRecallStorage\(\)/);
 });
 
-test('settings wording separates preferences, data and access, and is honest about reminders and exports', () => {
+test('settings wording separates preferences, data and access, omits inert study time, and wires preferences to Mark sheet', () => {
   const page = src('app/(student)/settings/page.tsx');
   const form = src('components/student/SettingsForm.tsx');
   assert.match(src('components/student/SignOutForm.tsx'), /Leave this guest profile/);
@@ -104,6 +104,25 @@ test('settings wording separates preferences, data and access, and is honest abo
   assert.match(form, /Preferred study time \(optional\)/);
   assert.doesNotMatch(form, /Saved only\. No reminders yet\./);
   assert.match(form, /Send daily study reminders/);
+  assert.match(form, /Shown on your Mark sheet using \{shortMarking\(exam\)\} marking\./);
+
+  const actions = src('app/student-actions.ts');
+  assert.match(actions, /revalidatePath\('\/settings'\)/);
+  assert.match(actions, /revalidatePath\('\/progress'\)/);
+
+  const progressPage = src('app/(student)/progress/page.tsx');
+  assert.match(progressPage, /showMarks=\{profile\?\.showMarks \?\? ov\?\.prefs\?\.showMarks \?\? false\}/);
+
+  const progressView = src('components/student/ProgressView.tsx');
+  assert.match(progressView, /showMarks && marksLost > 0/);
+  assert.match(progressView, /exam=\{exam\}/);
+  assert.match(progressView, /showMarks=\{showMarks\}/);
+  assert.match(progressView, /<CountdownLinkMeta today=\{home\.today\} examDate=\{examDate\} \/>/);
+
+  const coach = src('components/student/CalibrationCoach.tsx');
+  assert.doesNotMatch(coach, /<h2[^>]*>Calibration coach<\/h2>/);
+  assert.match(coach, /toCalibrationExam\(savedExam\)/);
+  assert.match(coach, /showMarks \? \(/);
 });
 
 test('the recheck opens when the server says so, to the minute', () => {

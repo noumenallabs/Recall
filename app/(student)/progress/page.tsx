@@ -16,7 +16,7 @@ export default async function ProgressPage() {
   const [data, h, ob, ov, act, readiness, profile] = await Promise.all([
     progress(),
     home(),
-    obOn ? onboardingState() : Promise.resolve(null),
+    onboardingState(),
     overview(),
     activity(60),
     subjectReadiness(),
@@ -34,6 +34,7 @@ export default async function ProgressPage() {
         progress={data}
         home={h}
         exam={profile?.exam ?? ov?.prefs?.exam ?? 'neetpg'}
+        showMarks={profile?.showMarks ?? ov?.prefs?.showMarks ?? false}
         examDate={examDate}
         dailyMinutes={dailyMinutes}
         missedDays={missedDays}

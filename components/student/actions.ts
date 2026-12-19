@@ -17,6 +17,7 @@ import {
   previewIntervalsAction,
   removeEntryAction,
   saveMockAnswerAction,
+  saveMockAnswersAction,
   savePlannerAction,
   savePushSubscriptionAction,
   setPrefsAction,
@@ -43,6 +44,7 @@ const serverActions = {
   contrastCardAfterMissesAction,
   startMockAction,
   saveMockAnswerAction,
+  saveMockAnswersAction,
   submitMockAction,
   nextCardAction,
   huntAction,
@@ -77,6 +79,10 @@ function succeeded(result: unknown): boolean {
   return !(result && typeof result === 'object' && 'ok' in result && result.ok === false);
 }
 
+// Batched mock answer saves are managed by the single-flight dirty-map flusher, which
+// retries the newest snapshot on failure and must not blindly replay stale payloads.
+const NO_RETRY = new Set(['saveMockAnswersAction']);
+
 function resilient<A extends unknown[], R>(name: string, action: (...args: A) => Promise<R>): (...args: A) => Promise<R | Failure> {
   return async (...args: A) => {
     for (let attempt = 0; ; attempt++) {
@@ -89,7 +95,7 @@ function resilient<A extends unknown[], R>(name: string, action: (...args: A) =>
         if (/server action/i.test(text)) {
           return {ok: false, message: 'Recall was updated. Reload the page to continue; your answers so far are saved.'};
         }
-        if (attempt >= 1) {
+        if (NO_RETRY.has(name) || attempt >= 1) {
           return {ok: false, message: 'Could not reach Recall. Check your connection and try again.'};
         }
         await new Promise((resolve) => setTimeout(resolve, 800));
@@ -101,6 +107,35 @@ function resilient<A extends unknown[], R>(name: string, action: (...args: A) =>
 export const realActions = Object.fromEntries(
   Object.entries(serverActions).map(([name, action]) => [name, resilient(name, action as (...args: unknown[]) => Promise<unknown>)]),
 ) as unknown as StudentActions;
+
+export type ReplayAnswerResult =
+  | Awaited<ReturnType<typeof answerAction>>
+  | {ok: false; message: string; transportError: true; sessionExpired?: false; versionChanged?: false};
+
+/** Single-attempt answer replay for offline queue flushing: no 800ms retry sleep, classifies transport errors. */
+export async function replayAnswerAction(
+  input: Parameters<typeof answerAction>[0],
+): Promise<ReplayAnswerResult> {
+  try {
+    const result = await answerAction(input);
+    if (succeeded(result)) markDataChanged();
+    return result;
+  } catch (error) {
+    const text = error instanceof Error ? error.message : '';
+    if (/server action/i.test(text)) {
+      return {
+        ok: false,
+        message: 'Recall was updated. Reload the page to continue; your answers so far are saved.',
+        transportError: true,
+      };
+    }
+    return {
+      ok: false,
+      message: 'Could not reach Recall. Check your connection and try again.',
+      transportError: true,
+    };
+  }
+}
 
 const PREVIEW_DELAY_MS = 350;
 const wait = () => new Promise<void>((resolve) => setTimeout(resolve, PREVIEW_DELAY_MS));
@@ -163,11 +198,70 @@ export const previewActions: StudentActions = {
     };
   },
   previewIntervalsAction: async () => ({ok: true, data: {sure: 3, unsure: 2, guess: 1, wrong: 1, sameDay: false}}),
-  toggleSavedItemAction: async () => ({ok: true, data: {saved: true}}),
-  bankPageAction: async (input) => ({
-    ok: true,
-    data: {seed: input.seed, items: [], remainingFromPosition: 0, nextCursor: null, hasMore: false, heldInScope: 0},
-  }),
+  toggleSavedItemAction: async () => ({ok: true, data: {saved: false}}),
+  bankPageAction: async (input) => {
+    if (input.sources?.includes('saved')) {
+      const allSaved = [
+        {
+          itemId: '00000000-0000-4000-8000-0000000000a1',
+          versionId: '11111111-0000-4000-8000-0000000000a1',
+          selectionKind: 'single' as const,
+          reviewedAt: null,
+          conceptId: 'FIX-a',
+          title: 'Fixture concept A',
+          subject: 'Medicine',
+          stem: 'Fixture saved question 1: a placeholder clinical vignette demonstrating how a bookmarked stem appears in the Saved tab without exposing any answer key.',
+          options: ['Option A', 'Option B', 'Option C', 'Option D'],
+          reviewBasis: 'clinician' as const,
+          posHash: '00000000000000000000000000000001',
+        },
+        {
+          itemId: '00000000-0000-4000-8000-0000000000a2',
+          versionId: '11111111-0000-4000-8000-0000000000a2',
+          selectionKind: 'single' as const,
+          reviewedAt: null,
+          conceptId: 'FIX-b',
+          title: 'Fixture concept B',
+          subject: 'Pathology',
+          stem: 'Fixture saved question 2: placeholder stem saved for last-minute exam revision.',
+          options: ['Option A', 'Option B', 'Option C', 'Option D'],
+          reviewBasis: 'ai' as const,
+          posHash: '00000000000000000000000000000002',
+        },
+        {
+          itemId: '00000000-0000-4000-8000-0000000000a3',
+          versionId: '11111111-0000-4000-8000-0000000000a3',
+          selectionKind: 'single' as const,
+          reviewedAt: null,
+          conceptId: 'FIX-c',
+          title: 'Fixture concept C',
+          subject: 'Pharmacology',
+          stem: 'Fixture saved question 3: placeholder stem for quick pre-exam review.',
+          options: ['Option A', 'Option B', 'Option C', 'Option D'],
+          reviewBasis: 'clinician' as const,
+          posHash: '00000000000000000000000000000003',
+        },
+      ];
+      const filtered = input.subjects && input.subjects.length > 0
+        ? allSaved.filter((item) => item.subject && input.subjects!.includes(item.subject))
+        : allSaved;
+      return {
+        ok: true,
+        data: {
+          seed: input.seed,
+          items: filtered,
+          remainingFromPosition: filtered.length,
+          nextCursor: null,
+          hasMore: false,
+          heldInScope: 0,
+        },
+      };
+    }
+    return {
+      ok: true,
+      data: {seed: input.seed, items: [], remainingFromPosition: 0, nextCursor: null, hasMore: false, heldInScope: 0},
+    };
+  },
   bankSourceCountsAction: async () => ({
     ok: true,
     data: {unseen: 12, wrong: 4, guessed_right: 2, confident_miss: 1, due_week: 5, saved: 3, all: 20},
@@ -177,6 +271,7 @@ export const previewActions: StudentActions = {
   contrastCardAfterMissesAction: async () => ({ok: true, data: null}),
   startMockAction: async () => ({ok: false, message: 'Preview mode has no live mock session.'}),
   saveMockAnswerAction: async () => ({ok: true, data: {ok: true, savedAt: new Date().toISOString()}}),
+  saveMockAnswersAction: async (input) => ({ok: true, data: {ok: true, savedCount: input.answers.length, savedAt: new Date().toISOString()}}),
   submitMockAction: async () => ({ok: false, message: 'Preview mode has no live mock session.'}),
   diagnosticSummaryAction: async () => ({ok: true, data: {result: null, comparison: null}}),
   nextCardAction: async () => {
