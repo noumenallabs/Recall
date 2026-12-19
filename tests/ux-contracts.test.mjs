@@ -18,11 +18,16 @@ test('the timed mock is graded on the server with no client answer keys', () => 
   const mockPage = src('app/(student)/mock/page.tsx');
   assert.doesNotMatch(mockPage, /MockExamFlow|bankSet|answerKeyByItemId/);
   assert.match(mockPage, /ServerMockFlow/);
+  assert.match(mockPage, /activeMock/);
   const mockFlow = src('components/student/ServerMockFlow.tsx');
   assert.match(mockFlow, /startMockAction/);
   assert.match(mockFlow, /saveMockAnswersAction/);
+  assert.match(mockFlow, /advanceMockSectionAction/);
   assert.match(mockFlow, /submitMockAction/);
   assert.doesNotMatch(mockFlow, /answerKeyByItemId|scoreMockSession/);
+  const bottomNav = src('components/ui/BottomNav.tsx');
+  assert.match(bottomNav, /href:\s*'\/mock'/);
+  assert.match(bottomNav, /'\/mock\/review'/);
 });
 
 test('MockExamFlow keeps solid primary button for CTA only and tints selected cards/options', () => {
@@ -52,8 +57,9 @@ test('Today has a finish line and no invented forecast', () => {
   const today = src('components/student/Today.tsx');
   assert.doesNotMatch(today, /MemoryMap|CountdownPlanner|no limit, keep going/);
   assert.match(today, /const paperDone = Math\.min\(answeredToday, size\)/);
-  assert.match(src('components/student/ProgressView.tsx'), /<CountdownPlanner today=\{home\.today\} register=\{home\.register\} dueNow=\{home\.dueNow\} targetSitting=\{targetSitting\} \/>/);
-  assert.doesNotMatch(src('components/student/CountdownPlanner.tsx'), /replanAfterMissedDays|Missed a day/);
+  assert.match(src('components/student/ProgressView.tsx'), /<CountdownPlanner[\s\S]*today=\{home\.today\}[\s\S]*register=\{home\.register\}[\s\S]*dueNow=\{home\.dueNow\}[\s\S]*initialExamDate=\{examDate\}/);
+  assert.doesNotMatch(src('components/student/CountdownPlanner.tsx'), /Missed a day/);
+  assert.match(src('components/student/CountdownPlanner.tsx'), /replanAfterMissedDays/);
   const practice = src('app/(student)/practice/page.tsx');
   assert.match(practice, /Today’s paper is done\./);
   assert.match(practice, /dailyExtra\(\)/);
@@ -100,24 +106,23 @@ test('settings wording separates preferences, data and access, omits inert study
   assert.match(form, /aria-labelledby="data-heading"/);
   assert.match(form, /aria-labelledby="access-heading"/);
   assert.match(form, /Not a sign-in or restore code/);
-  assert.match(form, /Shown on your Mark sheet using \{shortMarking\(exam\)\} marking\./);
-  assert.doesNotMatch(form, /Study time/);
-  assert.doesNotMatch(form, /Preferred study time \(optional\)/);
+  assert.match(form, /Preferred study time \(optional\)/);
   assert.doesNotMatch(form, /Saved only\. No reminders yet\./);
+  assert.match(form, /Send daily study reminders/);
+  assert.match(form, /Shown on your Mark sheet using \{shortMarking\(exam\)\} marking\./);
 
   const actions = src('app/student-actions.ts');
   assert.match(actions, /revalidatePath\('\/settings'\)/);
   assert.match(actions, /revalidatePath\('\/progress'\)/);
 
   const progressPage = src('app/(student)/progress/page.tsx');
-  assert.match(progressPage, /showMarks=\{ov\?\.prefs\?\.showMarks \?\? false\}/);
-  assert.match(progressPage, /targetSitting=\{ob\?\.targetSitting \?\? null\}/);
+  assert.match(progressPage, /showMarks=\{profile\?\.showMarks \?\? ov\?\.prefs\?\.showMarks \?\? false\}/);
 
   const progressView = src('components/student/ProgressView.tsx');
   assert.match(progressView, /showMarks && marksLost > 0/);
   assert.match(progressView, /exam=\{exam\}/);
   assert.match(progressView, /showMarks=\{showMarks\}/);
-  assert.match(progressView, /<CountdownLinkMeta today=\{home\.today\} targetSitting=\{targetSitting\} \/>/);
+  assert.match(progressView, /<CountdownLinkMeta today=\{home\.today\} examDate=\{examDate\} \/>/);
 
   const coach = src('components/student/CalibrationCoach.tsx');
   assert.doesNotMatch(coach, /<h2[^>]*>Calibration coach<\/h2>/);
@@ -130,6 +135,55 @@ test('the recheck opens when the server says so, to the minute', () => {
   assert.match(today, /const recheckOpen = progress\.recheckOpen;/);
   assert.doesNotMatch(today, /progress\.recheckOpensOn <= home\.today/);
   assert.match(src('app/(student)/recheck/page.tsx'), /It opens at \$\{formatOpensAt\(p\.recheckOpensAt\)\}/);
+});
+
+test('OptionButton destructures ringedWrong and styles sure-but-wrong options without leaking DOM props', () => {
+  const optionBtn = src('components/ui/OptionButton.tsx');
+  assert.match(optionBtn, /ringedWrong\s*=\s*false/);
+  assert.match(optionBtn, /data-ringed-wrong=\{ringedWrong && state === 'wrong' \? 'true' : undefined\}/);
+  const css = src('app/globals.css');
+  assert.match(css, /\.ui-option\[data-state="wrong"\]\[data-ringed-wrong="true"\]\s*\{[^}]*var\(--(?:pen|ring-pen-wide)\)/);
+});
+
+test('.mp-kbd--btn overrides surface background for legible Enter badge on primary buttons', () => {
+  const css = src('app/globals.css');
+  const match = css.match(/\.mp-kbd--btn\s*\{([^}]+)\}/);
+  assert.ok(match, '.mp-kbd--btn rule exists');
+  assert.match(match[1], /background\s*:\s*(?:transparent|color-mix\()/);
+  assert.doesNotMatch(match[1], /var\(--surface\)/);
+  assert.match(css, /@media\s*\(max-width:\s*959px\)\s*\{\s*\.mp-kbd\s*\{\s*display:\s*none;/);
+});
+
+test('focus-session screens with sticky bars reserve bottom clearance for MissPicker', () => {
+  const css = src('app/globals.css');
+  assert.match(css, /\.student-main:has\(\.focus-session\):has\(\.student-sticky\)\s*>\s*\.student-stack\s*\{[^}]*padding-bottom:/);
+  assert.match(css, /\.miss\s*\{[^}]*scroll-margin-bottom:/);
+  const q2Css = src('app/styles/redesign-question.css');
+  assert.match(q2Css, /\.q2-miss\s*\{[^}]*scroll-margin-bottom:/);
+});
+
+test('My tests defaults to a unified Tests hub with timed mocks and external GTs', () => {
+  const page = src('app/(student)/traps/page.tsx');
+  assert.match(page, /recentMocks\(/);
+  assert.match(page, /recentMocks=\{mocks \?\? \[\]\}/);
+  const view = src('components/student/TrapsView.tsx');
+  assert.match(view, /export function parseTab[\s\S]*?return 'gts';/);
+  assert.match(view, /href="\/mock"/);
+  assert.match(view, /Start timed mock/);
+  assert.match(view, /href=\{`\/mock\/review\/\$\{m\.sessionId\}`\}/);
+  assert.match(view, /href=\{`\/receipt\/\$\{g\.gtId\}`\}/);
+});
+
+test('mobile StudentAppBar persists Guide and Settings and Mark sheet keeps export in header', () => {
+  const appBar = src('components/ui/StudentAppBar.tsx');
+  assert.match(appBar, /if \(isFocusPath\(pathname\)\) return null;/);
+  assert.match(appBar, /href="\/guide"/);
+  assert.match(appBar, /href="\/settings"/);
+  assert.doesNotMatch(appBar, /pathname === '\/'/);
+  assert.doesNotMatch(appBar, /\/settings\/export/);
+  const progressView = src('components/student/ProgressView.tsx');
+  assert.match(progressView, /href="\/settings\/export"/);
+  assert.match(progressView, /Export my study history/);
 });
 
 test('study modes consolidate onto Question Bank and unified confident-miss queue', () => {

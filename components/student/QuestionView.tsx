@@ -1,6 +1,6 @@
 import {Fragment, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode, type Ref} from 'react';
 import {Bookmark, ChevronRight} from 'lucide-react';
-import {ConfidenceStrip, OptionButton, ShareBar} from '../ui';
+import {ConfidenceStrip, OptionButton, ShareBar, useAnnouncer} from '../ui';
 import type {Confidence, ConfidencePreview, OptionState} from '../ui';
 import type {Graded, StemFinding} from '../../lib/traps';
 import {formatDay} from './format';
@@ -193,7 +193,9 @@ export function QuestionView({
   reportOpen = false,
 }: QuestionViewProps) {
   const promptId = useId();
+  const {announcePolite} = useAnnouncer();
   const [othersOpen, setOthersOpen] = useState(false);
+  const announcedRevealRef = useRef<GradeFeedback | null>(null);
 
   // Reset disclosure when question changes
   useEffect(() => {
@@ -250,6 +252,32 @@ export function QuestionView({
   }, [confidenceReady, chosenKey]);
 
   const verdict = reveal ? verdictParts(reveal.correct, askConfidence, confidence, exam) : null;
+  const answerLetters = answer.map(letter).join(', ');
+  const chosenLetters = chosen.length > 0 ? chosen.map(letter).join(', ') : 'none';
+  const verdictAnnouncement =
+    reveal && verdict
+      ? [
+          verdict.heading,
+          verdict.lossNote ? `${verdict.lossNote}.` : '',
+          verdict.meta ?? '',
+          reveal.correct
+            ? `Correct ${answer.length > 1 ? 'answers' : 'answer'}: ${answerLetters}.`
+            : `${multiple ? 'Your choices' : 'Your answer'}: ${chosenLetters}. Correct ${answer.length > 1 ? 'answers' : 'answer'}: ${answerLetters}.`,
+        ]
+          .filter(Boolean)
+          .join(' ')
+      : null;
+
+  useEffect(() => {
+    if (!reveal || !verdictAnnouncement) {
+      announcedRevealRef.current = null;
+      return;
+    }
+    if (announcedRevealRef.current === reveal) return;
+    announcedRevealRef.current = reveal;
+    announcePolite(verdictAnnouncement);
+  }, [reveal, verdictAnnouncement, announcePolite]);
+
   const canReport = Boolean(
     reveal && itemId && versionId && uuid.test(itemId) && uuid.test(versionId) && reveal.versionId === versionId,
   );
@@ -267,8 +295,6 @@ export function QuestionView({
                 className="student-reveal__verdict q2-verdict"
                 data-correct={reveal.correct}
                 data-tone={verdict.tone}
-                role="status"
-                aria-live="polite"
                 tabIndex={-1}
               >
                 {verdict.heading}
@@ -465,9 +491,13 @@ export function QuestionView({
                     />
                   </section>
                 ) : null}
-                {reportOpen && canReport && itemId && versionId ? (
+                {reportOpen ? (
                   <section className="q2-meta-panel" aria-label="Report question issue">
-                    <QuestionIssueForm key={versionId} itemId={itemId} versionId={versionId} inline />
+                    {canReport && itemId && versionId ? (
+                      <QuestionIssueForm key={versionId} itemId={itemId} versionId={versionId} inline />
+                    ) : (
+                      <p className="ui-small student-muted">Question issue reporting is available in live sessions.</p>
+                    )}
                   </section>
                 ) : null}
               </>
@@ -490,6 +520,7 @@ function SourcesList({
   shownVersion?: string;
   sources: ReadonlyArray<{label: string; url: string}>;
 }) {
+  const {announcePolite} = useAnnouncer();
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -513,8 +544,10 @@ function SourcesList({
       if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
       await navigator.clipboard.writeText(shownVersion);
       setCopyState('copied');
+      announcePolite('Copied');
     } catch {
       setCopyState('failed');
+      announcePolite('Could not copy');
     }
     if (timerRef.current) clearTimeout(timerRef.current);
     timerRef.current = setTimeout(() => {
@@ -573,7 +606,7 @@ function SourcesList({
               >
                 Copy reference ID
               </button>
-              <span className="q2-support-details__feedback" role="status" aria-live="polite">
+              <span className="q2-support-details__feedback">
                 {copyState === 'copied'
                   ? 'Copied'
                   : copyState === 'failed'

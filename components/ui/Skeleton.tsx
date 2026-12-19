@@ -16,6 +16,14 @@ export type SkeletonProps = {
  * reads only the enclosing SkeletonContainer status announcement.
  */
 export function Skeleton({width, height, radius = 'sm', className, style}: SkeletonProps) {
+  const inlineStyle: CSSProperties | undefined =
+    width !== undefined || height !== undefined || style
+      ? {
+          ...(width !== undefined ? {width} : null),
+          ...(height !== undefined ? {height} : null),
+          ...style,
+        }
+      : undefined;
   return (
     <span
       aria-hidden="true"
@@ -26,11 +34,7 @@ export function Skeleton({width, height, radius = 'sm', className, style}: Skele
         radius === 'circle' && 'ui-skeleton--circle',
         className,
       )}
-      style={{
-        ...(width !== undefined ? {width} : null),
-        ...(height !== undefined ? {height} : null),
-        ...style,
-      }}
+      style={inlineStyle}
     />
   );
 }

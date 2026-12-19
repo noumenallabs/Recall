@@ -1,11 +1,12 @@
 'use client';
 
-import {useRef, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import type {ChangeEvent, ReactNode} from 'react';
 import Link from 'next/link';
-import {Button, LinkButton, SegmentedTabs, TextField} from '../ui';
-import type {ConceptRow, Prefs, Subject} from '../../lib/traps';
+import {Button, LinkButton, SegmentedTabs, TextField, useAnnouncer} from '../ui';
+import type {ConceptRow, Prefs, ReminderChannel, Subject} from '../../lib/traps';
 import {examMeta} from '../../lib/onboarding';
+import {COMMON_TIMEZONES, isValidTimeZone} from '../../lib/reminder-schedule';
 import {buildAnkiTsv} from '../../lib/calibration';
 import {
   MAX_APKG_BYTES,
@@ -28,6 +29,7 @@ import {todayLocal} from './format';
 import {replayOnboardingAction} from '../../app/student-actions';
 import {HOME_TOUR_KEY} from './HomeTour';
 import {clearRecallStorage} from './ProfileScope';
+import {GuestUpgradeForm} from './GuestUpgradeForm';
 import {MAKER_NAME} from '../../lib/brand';
 import {Chevron} from './Chevron';
 
@@ -59,31 +61,73 @@ function shortMarking(exam: Prefs['exam']): string {
   return examMeta(exam).marksLine.replace(' right', '').replace(' wrong', '');
 }
 
+function urlBase64ToUint8Array(base64String: string): Uint8Array<ArrayBuffer> {
+  const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+  const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+  const rawData = window.atob(base64);
+  const buffer = new ArrayBuffer(rawData.length);
+  const output = new Uint8Array(buffer);
+  for (let i = 0; i < rawData.length; i += 1) {
+    output[i] = rawData.charCodeAt(i);
+  }
+  return output;
+}
+
+function arrayBufferToBase64(buffer: ArrayBuffer | null): string {
+  if (!buffer) return '';
+  const bytes = new Uint8Array(buffer);
+  let binary = '';
+  for (let i = 0; i < bytes.byteLength; i += 1) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  return window.btoa(binary);
+}
+
 export function SettingsForm({
   initial,
+  hasPushSubscription = false,
+  vapidPublicKey = null,
   subjects = [],
   concepts = [],
   preview = false,
   showOnboarding = false,
   guest = false,
+  canUpgradeEmail = false,
+  email = null,
   signOutSlot = null,
 }: {
   initial: Prefs;
+  hasPushSubscription?: boolean;
+  vapidPublicKey?: string | null;
   subjects?: readonly Subject[];
   concepts?: readonly ConceptRow[];
   preview?: boolean;
   showOnboarding?: boolean;
   guest?: boolean;
+  canUpgradeEmail?: boolean;
+  email?: string | null;
   signOutSlot?: ReactNode;
 }) {
   const act = preview ? previewActions : realActions;
+  const {announceAssertive, announcePolite} = useAnnouncer();
   const [exam, setExam] = useState<Prefs['exam']>(initial.exam);
   const [showMarks, setShowMarks] = useState(initial.showMarks);
+  const [reminder, setReminder] = useState(initial.reminder ?? '');
+  const [reminderTz, setReminderTz] = useState(initial.reminderTz ?? 'Asia/Kolkata');
+  const [reminderEnabled, setReminderEnabled] = useState(Boolean(initial.reminder && initial.reminderEnabled));
+  const [reminderChannel, setReminderChannel] = useState<ReminderChannel>(
+    initial.reminderChannel ?? (guest ? 'push' : 'email'),
+  );
+  const [pushSubscribed, setPushSubscribed] = useState(hasPushSubscription);
+  const [pushBusy, setPushBusy] = useState(false);
+  const [pushNotice, setPushNotice] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState<{tone: 'ok' | 'error'; text: string} | null>(null);
 
+  const [timeOpen, setTimeOpen] = useState(Boolean(initial.reminder));
   const [ankiImportOpen, setAnkiImportOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
+  const [upgradeOpen, setUpgradeOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
 
   // Anki export state
@@ -109,28 +153,156 @@ export function SettingsForm({
   const [deleting, setDeleting] = useState(false);
   const [deleted, setDeleted] = useState(false);
 
-  async function savePrefs(next: {exam: Prefs['exam']; showMarks: boolean}) {
+  const tzOptions = COMMON_TIMEZONES.includes(reminderTz)
+    ? COMMON_TIMEZONES
+    : [reminderTz, ...COMMON_TIMEZONES];
+
+  async function savePrefs(next: {
+    exam: Prefs['exam'];
+    showMarks: boolean;
+    reminder: string;
+    reminderTz: string;
+    reminderEnabled: boolean;
+    reminderChannel: ReminderChannel;
+  }) {
     setSaving(true);
     setStatus(null);
     const r = await act.setPrefsAction({
       exam: next.exam,
       showMarks: next.showMarks,
-      reminder: initial.reminder ?? null,
+      reminder: next.reminder === '' ? null : next.reminder,
+      reminderTz: next.reminderTz,
+      reminderEnabled: next.reminder === '' ? false : next.reminderEnabled,
+      reminderChannel: next.reminderChannel,
     });
     setSaving(false);
-    setStatus(r.ok ? {tone: 'ok', text: 'Saved.'} : {tone: 'error', text: r.message});
+    if (r.ok) {
+      setStatus({tone: 'ok', text: 'Saved.'});
+      announcePolite('Saved.');
+    } else {
+      setStatus({tone: 'error', text: r.message});
+      announceAssertive(r.message);
+    }
   }
 
   function handleExam(nextExam: Prefs['exam']) {
     if (nextExam === exam) return;
     setExam(nextExam);
-    void savePrefs({exam: nextExam, showMarks});
+    void savePrefs({exam: nextExam, showMarks, reminder, reminderTz, reminderEnabled, reminderChannel});
   }
 
   function handleShowMarks() {
     const nextShow = !showMarks;
     setShowMarks(nextShow);
-    void savePrefs({exam, showMarks: nextShow});
+    void savePrefs({exam, showMarks: nextShow, reminder, reminderTz, reminderEnabled, reminderChannel});
+  }
+
+  function handleReminder(nextReminder: string) {
+    const nextEnabled = nextReminder === '' ? false : reminderEnabled;
+    let nextTz = reminderTz;
+    if (nextReminder && reminder === '' && typeof Intl !== 'undefined') {
+      const detected = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (detected && isValidTimeZone(detected)) {
+        nextTz = detected;
+        setReminderTz(detected);
+      }
+    }
+    setReminder(nextReminder);
+    setReminderEnabled(nextEnabled);
+    void savePrefs({exam, showMarks, reminder: nextReminder, reminderTz: nextTz, reminderEnabled: nextEnabled, reminderChannel});
+  }
+
+  function handleReminderTz(nextTz: string) {
+    setReminderTz(nextTz);
+    void savePrefs({exam, showMarks, reminder, reminderTz: nextTz, reminderEnabled, reminderChannel});
+  }
+
+  function handleReminderEnabled() {
+    if (!reminder) return;
+    const nextEnabled = !reminderEnabled;
+    setReminderEnabled(nextEnabled);
+    void savePrefs({exam, showMarks, reminder, reminderTz, reminderEnabled: nextEnabled, reminderChannel});
+  }
+
+  function handleReminderChannel(nextChannel: ReminderChannel) {
+    if (nextChannel === reminderChannel) return;
+    setReminderChannel(nextChannel);
+    void savePrefs({exam, showMarks, reminder, reminderTz, reminderEnabled, reminderChannel: nextChannel});
+  }
+
+  useEffect(() => {
+    if (pushNotice) announcePolite(pushNotice);
+  }, [pushNotice, announcePolite]);
+
+  async function enableBrowserPush() {
+    if (pushBusy) return;
+    setPushBusy(true);
+    setPushNotice(null);
+    if (preview) {
+      setPushSubscribed(true);
+      setReminderChannel('push');
+      setReminderEnabled(Boolean(reminder));
+      setPushBusy(false);
+      setPushNotice('Browser push reminders enabled on this device.');
+      return;
+    }
+    if (typeof window === 'undefined' || !('Notification' in window) || !('serviceWorker' in navigator)) {
+      setPushBusy(false);
+      setPushNotice('This browser does not support push notifications.');
+      return;
+    }
+    try {
+      const permission = await Notification.requestPermission();
+      if (permission !== 'granted') {
+        setPushBusy(false);
+        setPushNotice('Notification permission was not granted.');
+        return;
+      }
+      const reg = await navigator.serviceWorker.ready;
+      const existing = await reg.pushManager.getSubscription();
+      const sub =
+        existing ??
+        (vapidPublicKey
+          ? await reg.pushManager.subscribe({
+              userVisibleOnly: true,
+              applicationServerKey: urlBase64ToUint8Array(vapidPublicKey),
+            })
+          : null);
+      if (!sub) {
+        setPushBusy(false);
+        setPushNotice('Browser push is not configured on this server yet.');
+        return;
+      }
+      const p256dh = arrayBufferToBase64(sub.getKey('p256dh'));
+      const auth = arrayBufferToBase64(sub.getKey('auth'));
+      const saved = await act.savePushSubscriptionAction({
+        endpoint: sub.endpoint,
+        p256dh,
+        auth,
+      });
+      if (!saved.ok) {
+        setPushBusy(false);
+        setPushNotice(saved.message);
+        return;
+      }
+      setPushSubscribed(true);
+      setReminderChannel('push');
+      const nextEnabled = Boolean(reminder);
+      setReminderEnabled(nextEnabled);
+      await savePrefs({
+        exam,
+        showMarks,
+        reminder,
+        reminderTz,
+        reminderEnabled: nextEnabled,
+        reminderChannel: 'push',
+      });
+      setPushNotice('Browser push reminders enabled on this device.');
+    } catch {
+      setPushNotice('Could not enable browser push notifications.');
+    } finally {
+      setPushBusy(false);
+    }
   }
 
   async function showTipsAgain() {
@@ -138,8 +310,10 @@ export function SettingsForm({
     setReplaying(true);
     setTipsResetNotice(null);
     if (preview) {
+      const msg = 'Tips will show again on each page’s next visit.';
       setReplaying(false);
-      setTipsResetNotice('Tips will show again on each page’s next visit.');
+      setTipsResetNotice(msg);
+      announcePolite(msg);
       return;
     }
     const r = await replayOnboardingAction();
@@ -149,9 +323,14 @@ export function SettingsForm({
       // Storage may be unavailable.
     }
     setReplaying(false);
-    setTipsResetNotice(
-      r.ok ? 'Tips will show again on each page’s next visit.' : r.message,
-    );
+    if (r.ok) {
+      const msg = 'Tips will show again on each page’s next visit.';
+      setTipsResetNotice(msg);
+      announcePolite(msg);
+    } else {
+      setTipsResetNotice(r.message);
+      announceAssertive(r.message);
+    }
   }
 
   async function deleteAll() {
@@ -162,9 +341,11 @@ export function SettingsForm({
     setDeleting(false);
     if (!r.ok) {
       setStatus({tone: 'error', text: r.message});
+      announceAssertive(r.message);
       return;
     }
     clearRecallStorage();
+    announcePolite('Your study data was deleted.');
     setDeleted(true);
   }
 
@@ -196,11 +377,13 @@ export function SettingsForm({
       }
       const blob = await response.blob();
       downloadBlob(blob, 'recall-traps.apkg');
-      setAnkiExportNotice(
-        `Downloaded recall-traps.apkg (${concepts.length} ${concepts.length === 1 ? 'card' : 'cards'}).`,
-      );
+      const msg = `Downloaded recall-traps.apkg (${concepts.length} ${concepts.length === 1 ? 'card' : 'cards'}).`;
+      setAnkiExportNotice(msg);
+      announcePolite(msg);
     } catch {
-      setAnkiExportNotice('Could not generate the .apkg deck. Try downloading the .tsv option instead.');
+      const msg = 'Could not generate the .apkg deck. Try downloading the .tsv option instead.';
+      setAnkiExportNotice(msg);
+      announceAssertive(msg);
     } finally {
       setAnkiExporting(false);
     }
@@ -208,12 +391,21 @@ export function SettingsForm({
 
   function handleExportTsv() {
     if (concepts.length === 0) {
-      setAnkiExportNotice('Log at least one trap before exporting to Anki.');
+      const msg = 'Log at least one trap before exporting to Anki.';
+      setAnkiExportNotice(msg);
+      announcePolite(msg);
       return;
     }
     const tsv = buildAnkiTsv(concepts);
     downloadBlob(new Blob([tsv], {type: 'text/tab-separated-values;charset=utf-8'}), 'recall-traps-anki.tsv');
-    setAnkiExportNotice(`Downloaded recall-traps-anki.tsv (${concepts.length} ${concepts.length === 1 ? 'card' : 'cards'}).`);
+    const msg = `Downloaded recall-traps-anki.tsv (${concepts.length} ${concepts.length === 1 ? 'card' : 'cards'}).`;
+    setAnkiExportNotice(msg);
+    announcePolite(msg);
+  }
+
+  function reportAnkiError(error: string, recovery: string) {
+    setAnkiError({error, recovery});
+    announceAssertive(`${error} ${recovery}`);
   }
 
   async function matchAnkiCards(cards: ParsedImportRow[], deckName: string, truncatedInfo: {shown: number; total: number} | null) {
@@ -251,26 +443,26 @@ export function SettingsForm({
     const isText = lower.endsWith('.tsv') || lower.endsWith('.txt');
 
     if (!isApkg && !isText) {
-      setAnkiError({
-        error: 'Unsupported file type.',
-        recovery: 'Upload an Anki packaged deck (.apkg) or tab-separated notes file (.tsv or .txt).',
-      });
+      reportAnkiError(
+        'Unsupported file type.',
+        'Upload an Anki packaged deck (.apkg) or tab-separated notes file (.tsv or .txt).',
+      );
       return;
     }
 
     if (isApkg && file.size > MAX_APKG_BYTES) {
-      setAnkiError({
-        error: 'This .apkg file exceeds the 10 MB limit.',
-        recovery: 'Export a smaller deck without media, or export notes as a .tsv text file (up to 1 MB).',
-      });
+      reportAnkiError(
+        'This .apkg file exceeds the 10 MB limit.',
+        'Export a smaller deck without media, or export notes as a .tsv text file (up to 1 MB).',
+      );
       return;
     }
 
     if (isText && file.size > MAX_CSV_TSV_BYTES) {
-      setAnkiError({
-        error: 'This text file exceeds the 1 MB limit.',
-        recovery: 'Split your Anki export into batches of up to 60 cards and try again.',
-      });
+      reportAnkiError(
+        'This text file exceeds the 1 MB limit.',
+        'Split your Anki export into batches of up to 60 cards and try again.',
+      );
       return;
     }
 
@@ -280,7 +472,7 @@ export function SettingsForm({
         const text = await file.text();
         const parsed = parseAnkiTsv(text, MAX_IMPORT_ROWS);
         if (!parsed.ok) {
-          setAnkiError({error: parsed.error, recovery: parsed.recovery});
+          reportAnkiError(parsed.error, parsed.recovery);
           return;
         }
         const deckTitle = file.name.replace(/\.(tsv|txt)$/i, '').trim() || 'Anki import';
@@ -298,12 +490,11 @@ export function SettingsForm({
           | {error?: string; recovery?: string}
           | null;
         if (!res.ok || !data || !('cards' in data)) {
-          setAnkiError({
-            error: (data && 'error' in data && data.error) || 'Could not read this .apkg archive.',
-            recovery:
-              (data && 'recovery' in data && data.recovery) ||
+          reportAnkiError(
+            (data && 'error' in data && data.error) || 'Could not read this .apkg archive.',
+            (data && 'recovery' in data && data.recovery) ||
               'In Anki Desktop, export with "Support older Anki versions" checked, or export as a .tsv text file.',
-          });
+          );
           return;
         }
         await matchAnkiCards(
@@ -313,10 +504,10 @@ export function SettingsForm({
         );
       }
     } catch {
-      setAnkiError({
-        error: 'Could not read the selected Anki file.',
-        recovery: 'Try again or export notes from Anki as a tab-separated .tsv file.',
-      });
+      reportAnkiError(
+        'Could not read the selected Anki file.',
+        'Try again or export notes from Anki as a tab-separated .tsv file.',
+      );
     } finally {
       setAnkiParsing(false);
     }
@@ -361,10 +552,7 @@ export function SettingsForm({
       });
       if (!gtRes.ok) {
         setAnkiSaving(false);
-        setAnkiError({
-          error: gtRes.message,
-          recovery: 'Try again once your session is active.',
-        });
+        reportAnkiError(gtRes.message, 'Try again once your session is active.');
         return;
       }
       gtId = gtRes.data;
@@ -404,14 +592,16 @@ export function SettingsForm({
       setAnkiRows(null);
       setAnkiTruncated(null);
       setAnkiRowStatus({});
-      setAnkiDoneNotice(`Imported ${saved} ${saved === 1 ? 'trap' : 'traps'} from "${ankiDeckName}" into Recall.`);
+      const msg = `Imported ${saved} ${saved === 1 ? 'trap' : 'traps'} from "${ankiDeckName}" into Recall.`;
+      setAnkiDoneNotice(msg);
+      announcePolite(msg);
     }
   }
 
   if (deleted) {
     return (
       <section className="student-section" aria-labelledby="deleted-heading" style={{marginTop: 22}}>
-        <h2 id="deleted-heading" className="ui-heading" role="status">Your study data was deleted.</h2>
+        <h2 id="deleted-heading" className="ui-heading">Your study data was deleted.</h2>
         <p className="ui-small student-muted">
           Removed: your answers, review schedule, baseline and recheck results, logged tests and mistakes, concept
           progress, question reports and settings. Browser drafts on this device were cleared too.
@@ -427,7 +617,6 @@ export function SettingsForm({
     <div className="rd-set-wrap">
       {status ? (
         <p
-          role="status"
           className={`rd-set-status ${status.tone === 'error' ? 'student-error' : 'rd-meta'}`}
         >
           {saving ? 'Saving…' : status.text}
@@ -474,6 +663,163 @@ export function SettingsForm({
               <span className="rd-switch__thumb" />
             </button>
           </div>
+          <button
+            type="button"
+            className="rd-set-row rd-set-row--rule"
+            aria-expanded={timeOpen}
+            onClick={() => setTimeOpen((v) => !v)}
+          >
+            <span className="rd-set-row__main">
+              <span className="rd-set-row__title">Study time &amp; reminders</span>
+              <span className="rd-meta rd-set-row__sub">
+                {reminder && guest && !pushSubscribed
+                  ? 'Link an email or enable push to send reminders'
+                  : reminder && reminderEnabled
+                    ? `Daily ${reminderChannel === 'push' ? 'push' : 'email'} reminder (${reminderTz})`
+                    : reminder
+                      ? 'Reminders paused · tap to enable'
+                      : 'Get a daily nudge when reviews are due.'}
+              </span>
+            </span>
+            <span className="rd-meta rd-set-row__val">{reminder || 'Not set'}</span>
+            <Chevron open={timeOpen} />
+          </button>
+          {timeOpen ? (
+            <div className="rd-set-expand">
+              <div className="rd-set-time-controls" style={{display: 'flex', flexDirection: 'column', gap: 12}}>
+                <TextField
+                  label="Preferred study time (optional)"
+                  type="time"
+                  value={reminder}
+                  onChange={(e) => handleReminder(e.target.value)}
+                  hint="Sent at most once a day when due reviews remain, and skipped if you already met today’s goal."
+                />
+
+                <div>
+                  <label htmlFor="reminder-tz-select" className="ui-label" style={{display: 'block', marginBottom: 4}}>
+                    Timezone
+                  </label>
+                  <select
+                    id="reminder-tz-select"
+                    value={reminderTz}
+                    onChange={(e) => handleReminderTz(e.target.value)}
+                    className="onboard__input"
+                    style={{width: '100%'}}
+                  >
+                    {tzOptions.map((tz) => (
+                      <option key={tz} value={tz}>
+                        {tz}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {reminder && guest ? (
+                  <div
+                    style={{
+                      padding: '10px 12px',
+                      borderRadius: 'var(--radius-s)',
+                      border: '1px solid var(--line)',
+                      background: 'var(--surface)',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: 8,
+                    }}
+                  >
+                    <p className="ui-small" style={{margin: 0}}>
+                      Guest profiles don&apos;t have an email address. Link an email to get reminders across devices, or
+                      enable browser push notifications on this device.
+                    </p>
+                    <div style={{display: 'flex', flexWrap: 'wrap', gap: 8}}>
+                      <LinkButton href="/sign-in" variant="secondary">
+                        Sign in with email
+                      </LinkButton>
+                      <Button
+                        type="button"
+                        variant="secondary"
+                        loading={pushBusy}
+                        onClick={() => void enableBrowserPush()}
+                      >
+                        {pushSubscribed ? 'Push notifications enabled' : 'Enable browser push'}
+                      </Button>
+                    </div>
+                  </div>
+                ) : null}
+
+                {reminder && !guest ? (
+                  <>
+                    <div className="rd-set-row rd-set-row--static" style={{padding: '4px 0'}}>
+                      <div className="rd-set-row__main">
+                        <p className="rd-set-row__title" id="reminder-active-label">Send daily study reminders</p>
+                        <p className="rd-meta rd-set-row__sub" id="reminder-active-hint">
+                          Deliver at {reminder} ({reminderTz}) when questions are due.
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked={reminderEnabled}
+                        aria-labelledby="reminder-active-label"
+                        aria-describedby="reminder-active-hint"
+                        className={`rd-switch${reminderEnabled ? ' rd-switch--on' : ''}`}
+                        onClick={handleReminderEnabled}
+                      >
+                        <span className="rd-switch__thumb" />
+                      </button>
+                    </div>
+
+                    <div className="rd-set-row rd-set-row--static" style={{padding: '4px 0'}}>
+                      <div className="rd-set-row__main">
+                        <p className="rd-set-row__title">Delivery channel</p>
+                      </div>
+                      <SegmentedTabs
+                        mode="radiogroup"
+                        size="compact"
+                        label="Reminder delivery channel"
+                        value={reminderChannel}
+                        onChange={handleReminderChannel}
+                        items={[
+                          {id: 'email', label: 'Email'},
+                          {id: 'push', label: 'Push'},
+                        ]}
+                      />
+                    </div>
+
+                    {reminderChannel === 'push' ? (
+                      <div>
+                        <Button
+                          type="button"
+                          variant="secondary"
+                          loading={pushBusy}
+                          onClick={() => void enableBrowserPush()}
+                        >
+                          {pushSubscribed ? 'Browser push connected' : 'Enable browser push on this device'}
+                        </Button>
+                      </div>
+                    ) : null}
+                  </>
+                ) : null}
+
+                {pushNotice ? (
+                  <p className="rd-meta" style={{margin: 0}}>
+                    {pushNotice}
+                  </p>
+                ) : null}
+
+                {reminder ? (
+                  <div>
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      onClick={() => handleReminder('')}
+                    >
+                      Clear study time
+                    </Button>
+                  </div>
+                ) : null}
+              </div>
+            </div>
+          ) : null}
         </div>
       </section>
 
@@ -502,7 +848,7 @@ export function SettingsForm({
                 Packaged .apkg deck with subject tags and study prompts, or plain .tsv.
               </p>
               {ankiExportNotice ? (
-                <p className="rd-meta rd-set-row__sub" role="status">{ankiExportNotice}</p>
+                <p className="rd-meta rd-set-row__sub">{ankiExportNotice}</p>
               ) : null}
             </div>
             <div className="rd-set-anki-actions">
@@ -567,12 +913,12 @@ export function SettingsForm({
                     </Button>
                   </div>
                   {ankiDoneNotice ? (
-                    <p className="student-notice" role="status">
+                    <p className="student-notice">
                       {ankiDoneNotice} <Link href="/traps">View traps</Link>
                     </p>
                   ) : null}
                   {ankiError ? (
-                    <div className="rd-bulk-review__alert" role="alert">
+                    <div className="rd-bulk-review__alert">
                       <p className="student-error" style={{margin: 0}}>{ankiError.error}</p>
                       <p className="ui-small student-muted" style={{margin: 0}}>{ankiError.recovery}</p>
                     </div>
@@ -642,9 +988,45 @@ export function SettingsForm({
       <section aria-labelledby="access-heading">
         <p id="access-heading" className="rd-caps rd-set-group-label">ACCOUNT</p>
         <div className="rd-card rd-set-card">
+          {guest && canUpgradeEmail ? (
+            <>
+              <button
+                type="button"
+                className="rd-set-row"
+                aria-expanded={upgradeOpen}
+                onClick={() => setUpgradeOpen((v) => !v)}
+              >
+                <span className="rd-set-row__main">
+                  <span className="rd-set-row__title">Save progress with email</span>
+                  <span className="rd-meta rd-set-row__sub">
+                    Link an email code to keep your history across devices.
+                  </span>
+                </span>
+                <Chevron open={upgradeOpen} />
+              </button>
+              {upgradeOpen ? (
+                <div className="rd-set-expand">
+                  <GuestUpgradeForm onDone={() => setUpgradeOpen(false)} />
+                </div>
+              ) : null}
+            </>
+          ) : null}
+
+          {!guest && email ? (
+            <div className="rd-set-row rd-set-row--static">
+              <div className="rd-set-row__main">
+                <p className="rd-set-row__title">Email</p>
+                <p className="rd-meta rd-set-row__sub">
+                  Sign in on any device with a 6-digit code sent to this address.
+                </p>
+              </div>
+              <span className="rd-meta rd-set-row__val">{email}</span>
+            </div>
+          ) : null}
+
           <button
             type="button"
-            className="rd-set-row"
+            className={`rd-set-row${(guest && canUpgradeEmail) || (!guest && email) ? ' rd-set-row--rule' : ''}`}
             aria-expanded={aboutOpen}
             onClick={() => setAboutOpen((v) => !v)}
           >
@@ -698,12 +1080,14 @@ export function SettingsForm({
                   <span className="rd-set-row__title">
                     {replaying ? 'Resetting tips…' : 'Show tips again'}
                   </span>
-                  {tipsResetNotice ? (
-                    <span className="rd-meta rd-set-row__sub" role="status">{tipsResetNotice}</span>
-                  ) : null}
                 </span>
                 <Chevron />
               </button>
+              {tipsResetNotice ? (
+                <p className="rd-meta rd-set-row__sub" style={{padding: '0 14px 10px'}}>
+                  {tipsResetNotice}
+                </p>
+              ) : null}
             </>
           ) : null}
 

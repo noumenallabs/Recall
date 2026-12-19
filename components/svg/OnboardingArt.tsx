@@ -11,7 +11,7 @@ import {
 } from './ExamPrimitives';
 import {ExamStructureDiagram} from './Charts';
 
-const FONT = 'var(--font-sans, system-ui, -apple-system, sans-serif)';
+const FONT = 'var(--font-ui)';
 
 /**
  * Plate 1: Your paper — exam structure, marking scheme, and optional sitting runway.

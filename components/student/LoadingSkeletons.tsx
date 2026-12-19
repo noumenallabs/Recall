@@ -10,9 +10,9 @@ export function HomeSkeleton() {
   return (
     <SkeletonContainer label="Loading home" className="h2-home">
       <div className="h2-home__col">
-        <div className="h2-home__header" style={{gap: 8, paddingBottom: 2}}>
+        <div className="h2-home__header sk-home-header">
           <Skeleton width={140} height={14} radius="pill" />
-          <div style={{display: 'grid', gap: 8, paddingTop: 2}}>
+          <div className="sk-home-title">
             <Skeleton width="72%" height={28} />
             <Skeleton width="56%" height={28} />
           </div>
@@ -26,7 +26,7 @@ export function HomeSkeleton() {
             </div>
             <Skeleton width={76} height={12} radius="pill" />
           </div>
-          <div className="h2-primary__body" style={{gap: 12}}>
+          <div className="h2-primary__body sk-home-body">
             <Skeleton width="100%" height={46} radius="md" />
             <Skeleton width={116} height={14} radius="pill" />
           </div>
@@ -64,32 +64,32 @@ export function HomeSkeleton() {
           <div className="sk-treemap">
             <div className="sk-treemap__col-4">
               <div className="ui-skeleton sk-treemap__tile">
-                <span className="ui-skeleton--inner ui-skeleton--circle" style={{width: 16, height: 16}} />
-                <span className="ui-skeleton--inner" style={{width: 64, height: 14}} />
-                <span className="ui-skeleton--inner ui-skeleton--pill" style={{width: 40, height: 10}} />
+                <span className="ui-skeleton--inner ui-skeleton--circle sk-inner-dot" />
+                <span className="ui-skeleton--inner sk-inner-title--md" />
+                <span className="ui-skeleton--inner ui-skeleton--pill sk-inner-sub--lg" />
               </div>
             </div>
             <div className="sk-treemap__col-5">
               <div className="ui-skeleton sk-treemap__tile sk-treemap__tile--55">
-                <span className="ui-skeleton--inner ui-skeleton--circle" style={{width: 16, height: 16}} />
-                <span className="ui-skeleton--inner" style={{width: 80, height: 14}} />
-                <span className="ui-skeleton--inner ui-skeleton--pill" style={{width: 34, height: 10}} />
+                <span className="ui-skeleton--inner ui-skeleton--circle sk-inner-dot" />
+                <span className="ui-skeleton--inner sk-inner-title--lg" />
+                <span className="ui-skeleton--inner ui-skeleton--pill sk-inner-sub--md" />
               </div>
               <div className="ui-skeleton sk-treemap__tile sk-treemap__tile--45">
-                <span className="ui-skeleton--inner ui-skeleton--circle" style={{width: 16, height: 16}} />
-                <span className="ui-skeleton--inner" style={{width: 96, height: 14}} />
-                <span className="ui-skeleton--inner ui-skeleton--pill" style={{width: 34, height: 10}} />
+                <span className="ui-skeleton--inner ui-skeleton--circle sk-inner-dot" />
+                <span className="ui-skeleton--inner sk-inner-title--xl" />
+                <span className="ui-skeleton--inner ui-skeleton--pill sk-inner-sub--md" />
               </div>
             </div>
             <div className="sk-treemap__col-3">
               <div className="ui-skeleton sk-treemap__tile sk-treemap__tile--68">
-                <span className="ui-skeleton--inner ui-skeleton--circle" style={{width: 16, height: 16}} />
-                <span className="ui-skeleton--inner" style={{width: 48, height: 14}} />
-                <span className="ui-skeleton--inner ui-skeleton--pill" style={{width: 28, height: 10}} />
+                <span className="ui-skeleton--inner ui-skeleton--circle sk-inner-dot" />
+                <span className="ui-skeleton--inner sk-inner-title--sm" />
+                <span className="ui-skeleton--inner ui-skeleton--pill sk-inner-sub--sm" />
               </div>
               <div className="ui-skeleton sk-treemap__tile sk-treemap__tile--32">
-                <span className="ui-skeleton--inner ui-skeleton--circle" style={{width: 14, height: 14}} />
-                <span className="ui-skeleton--inner" style={{width: 48, height: 12}} />
+                <span className="ui-skeleton--inner ui-skeleton--circle sk-inner-dot--sm" />
+                <span className="ui-skeleton--inner sk-inner-title--xs" />
               </div>
             </div>
           </div>
@@ -171,7 +171,7 @@ export function ProgressSkeleton() {
           {[78, 64, 86, 58, 72].map((w, idx) => (
             <div key={idx} className="ms2-subj-row">
               <Skeleton width={`${w * 0.45}%`} height={16} />
-              <Skeleton width={36} height={13} radius="pill" style={{marginLeft: 'auto'}} />
+              <Skeleton width={36} height={13} radius="pill" className="sk-ml-auto" />
               <Skeleton width={34} height={14} radius="pill" />
               <Skeleton width={68} height={8} radius="pill" />
               <Skeleton width={38} height={13} radius="pill" />
@@ -182,7 +182,7 @@ export function ProgressSkeleton() {
 
       <section className="ms2-section" aria-hidden="true">
         <Skeleton width={132} height={18} />
-        <div className="sk-list" style={{marginTop: 6}}>
+        <div className="sk-list sk-list--spaced">
           {[72, 54, 36, 48].map((w, idx) => (
             <div key={idx} className="sk-row">
               <Skeleton width={104} height={14} />
@@ -228,7 +228,7 @@ export function BankSkeleton() {
           ))}
         </div>
 
-        <div className="rd-bank-list" style={{marginTop: 14}}>
+        <div className="rd-bank-list sk-bank-list">
           {[54, 42, 60, 48, 56, 44].map((w, idx) => (
             <div key={idx} className="sk-bank-row">
               <Skeleton width={34} height={34} radius="sm" />
@@ -260,7 +260,7 @@ export function PracticeSkeleton({label = 'Loading practice session'}: {label?: 
         <div className="q2-header__close">
           <Skeleton width={22} height={22} radius="circle" />
         </div>
-        <div className="q2-header__segments" style={{gridTemplateColumns: 'repeat(10, minmax(0, 1fr))'}}>
+        <div className="q2-header__segments sk-practice-segments">
           {Array.from({length: 10}, (_, i) => (
             <Skeleton key={i} height={4} radius="pill" />
           ))}
