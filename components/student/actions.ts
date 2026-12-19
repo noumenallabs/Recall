@@ -216,7 +216,7 @@ export const previewActions: StudentActions = {
       },
     };
   },
-  previewIntervalsAction: async () => ({ok: true, data: {sure: 16, unsure: 3, guess: 1, wrong: 1, sameDay: false}}),
+  previewIntervalsAction: async () => ({ok: true, data: {sure: 3, unsure: 2, guess: 1, wrong: 1, sameDay: false}}),
   undoLastAttemptAction: async (input) => {
     await wait();
     return {

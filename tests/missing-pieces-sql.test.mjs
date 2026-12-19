@@ -2,7 +2,6 @@ import {PGlite} from '@electric-sql/pglite';
 import {readdir, readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {ratingFromAttempt, scheduleFsrs} from '../lib/fsrs.mjs';
 
 const DENIED = {code: '42501'};
 const INVALID = {code: '22023'};
@@ -87,16 +86,10 @@ test('missing-pieces SQL migrations (Phases 1-4)', async (t) => {
   const answer = (who, item, chosen, confidence, mode = 'practice') =>
     call(who, 'traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,$6::uuid)', [item, versionByItem.get(item), [chosen], confidence, mode, null]);
 
-  await t.test('4.4 preview_intervals matches traps.answer across new, same-day, aged, and wrong (FSRS-5)', async () => {
+  await t.test('4.4 preview_intervals matches traps.answer across new, same-day, aged, and wrong', async () => {
     const item = qRows[0].item_id;
     const pNew = await call(s1, 'traps.preview_intervals($1::uuid)', [item]);
-    assert.deepEqual(pNew, {
-      sure: scheduleFsrs(null, ratingFromAttempt(true, 'sure')).intervalDays,
-      unsure: scheduleFsrs(null, ratingFromAttempt(true, 'unsure')).intervalDays,
-      guess: scheduleFsrs(null, ratingFromAttempt(true, 'guess')).intervalDays,
-      wrong: scheduleFsrs(null, ratingFromAttempt(false, 'sure')).intervalDays,
-      sameDay: false,
-    });
+    assert.deepEqual(pNew, {sure: 3, unsure: 2, guess: 1, wrong: 1, sameDay: false});
 
     const g1 = await answer(s1, item, 1, 'sure');
     assert.equal(g1.correct, true);
@@ -108,31 +101,24 @@ test('missing-pieces SQL migrations (Phases 1-4)', async (t) => {
     // Same-day repeat: preview reports sameDay = true and interval does not move on repeat.
     const pSame = await call(s1, 'traps.preview_intervals($1::uuid)', [item]);
     assert.equal(pSame.sameDay, true);
-    assert.equal(pSame.sure, pNew.sure);
+    assert.equal(pSame.sure, 3);
     await answer(s1, item, 1, 'sure');
     const dueSame = (await db.query('select due_on - traps.today() as diff from traps.item_schedule where student_id = $1 and item_id = $2', [s1, item])).rows[0].diff;
-    assert.equal(dueSame, pNew.sure);
+    assert.equal(dueSame, 3);
 
-    // Aged reps=2 with stability=8, difficulty=5, elapsed=2 days: matches scheduleFsrs
-    await db.query("update traps.item_schedule set reps = 2, interval_days = 8, stability = 8, difficulty = 5, last_at = clock_timestamp() - interval '2 days' where student_id = $1 and item_id = $2", [s1, item]);
-    const agedState = {stability: 8, difficulty: 5, reps: 2, lapses: 0};
+    // Aged reps=2 at 8 days: sure = ceil(8 * 2.5) = 20, unsure = ceil(8 * 1.5) = 12
+    await db.query("update traps.item_schedule set reps = 2, interval_days = 8, last_at = clock_timestamp() - interval '2 days' where student_id = $1 and item_id = $2", [s1, item]);
     const pAged = await call(s1, 'traps.preview_intervals($1::uuid)', [item]);
-    assert.deepEqual(pAged, {
-      sure: scheduleFsrs(agedState, ratingFromAttempt(true, 'sure'), 2).intervalDays,
-      unsure: scheduleFsrs(agedState, ratingFromAttempt(true, 'unsure'), 2).intervalDays,
-      guess: scheduleFsrs(agedState, ratingFromAttempt(true, 'guess'), 2).intervalDays,
-      wrong: scheduleFsrs(agedState, ratingFromAttempt(false, 'sure'), 2).intervalDays,
-      sameDay: false,
-    });
+    assert.deepEqual(pAged, {sure: 20, unsure: 12, guess: 1, wrong: 1, sameDay: false});
     await answer(s1, item, 1, 'sure');
     const dueAged = (await db.query('select due_on - traps.today() as diff from traps.item_schedule where student_id = $1 and item_id = $2', [s1, item])).rows[0].diff;
-    assert.equal(dueAged, pAged.sure);
+    assert.equal(dueAged, 20);
 
-    // Wrong answer resets due interval to 1 day and increments lapses
+    // Wrong answer resets to 1 day
     await answer(s1, item, 0, 'sure');
-    const dueWrong = (await db.query('select due_on - traps.today() as diff, lapses from traps.item_schedule where student_id = $1 and item_id = $2', [s1, item])).rows[0];
+    const dueWrong = (await db.query('select due_on - traps.today() as diff, reps from traps.item_schedule where student_id = $1 and item_id = $2', [s1, item])).rows[0];
     assert.equal(dueWrong.diff, 1);
-    assert.equal(dueWrong.lapses, 1);
+    assert.equal(dueWrong.reps, 0);
   });
 
   await t.test('4.4 question_view embeds intervalPreview matching preview_intervals in daily_set and bank_page across new, same-day, aged, and wrong schedules', async () => {
@@ -153,11 +139,11 @@ test('missing-pieces SQL migrations (Phases 1-4)', async (t) => {
       [who, qAged],
     );
     await db.query(
-      "update traps.item_schedule set reps = 2, interval_days = 8, stability = 8, difficulty = 5, due_on = traps.today(), last_at = clock_timestamp() - interval '2 days' where student_id = $1 and item_id = $2",
+      "update traps.item_schedule set reps = 2, interval_days = 8, due_on = traps.today(), last_at = clock_timestamp() - interval '2 days' where student_id = $1 and item_id = $2",
       [who, qAged],
     );
 
-    // Wrong answer (reps=1, lapses=1, interval=1; backdate attempt and due_on so it also appears in daily_set)
+    // Wrong answer (reps=0, interval=1; backdate attempt and due_on so it also appears in daily_set)
     await answer(who, qWrong, 0, 'sure');
     await db.query(
       "update traps.attempts set created_at = created_at - interval '1 day' where student_id = $1 and item_id = $2",
@@ -172,39 +158,10 @@ test('missing-pieces SQL migrations (Phases 1-4)', async (t) => {
     for (const id of [qNew, qSameDay, qAged, qWrong]) {
       expected.set(id, await call(who, 'traps.preview_intervals($1::uuid)', [id]));
     }
-    const newSure = scheduleFsrs(null, ratingFromAttempt(true, 'sure'), 0);
-    assert.deepEqual(expected.get(qNew), {
-      sure: newSure.intervalDays,
-      unsure: scheduleFsrs(null, ratingFromAttempt(true, 'unsure'), 0).intervalDays,
-      guess: scheduleFsrs(null, ratingFromAttempt(true, 'guess'), 0).intervalDays,
-      wrong: scheduleFsrs(null, ratingFromAttempt(false, 'sure'), 0).intervalDays,
-      sameDay: false,
-    });
-    const sameDayState = {stability: newSure.stability, difficulty: newSure.difficulty, reps: 1, lapses: 0};
-    assert.deepEqual(expected.get(qSameDay), {
-      sure: newSure.intervalDays,
-      unsure: newSure.intervalDays,
-      guess: scheduleFsrs(sameDayState, ratingFromAttempt(true, 'guess'), 0).intervalDays,
-      wrong: scheduleFsrs(sameDayState, ratingFromAttempt(false, 'sure'), 0).intervalDays,
-      sameDay: true,
-    });
-    const agedState = {stability: 8, difficulty: 5, reps: 2, lapses: 0};
-    assert.deepEqual(expected.get(qAged), {
-      sure: scheduleFsrs(agedState, ratingFromAttempt(true, 'sure'), 2).intervalDays,
-      unsure: scheduleFsrs(agedState, ratingFromAttempt(true, 'unsure'), 2).intervalDays,
-      guess: scheduleFsrs(agedState, ratingFromAttempt(true, 'guess'), 2).intervalDays,
-      wrong: scheduleFsrs(agedState, ratingFromAttempt(false, 'sure'), 2).intervalDays,
-      sameDay: false,
-    });
-    const wrongAfterFirst = scheduleFsrs(null, ratingFromAttempt(false, 'sure'), 0);
-    const wrongState = {stability: wrongAfterFirst.stability, difficulty: wrongAfterFirst.difficulty, reps: 1, lapses: 1};
-    assert.deepEqual(expected.get(qWrong), {
-      sure: scheduleFsrs(wrongState, ratingFromAttempt(true, 'sure'), 1).intervalDays,
-      unsure: scheduleFsrs(wrongState, ratingFromAttempt(true, 'unsure'), 1).intervalDays,
-      guess: scheduleFsrs(wrongState, ratingFromAttempt(true, 'guess'), 1).intervalDays,
-      wrong: scheduleFsrs(wrongState, ratingFromAttempt(false, 'sure'), 1).intervalDays,
-      sameDay: false,
-    });
+    assert.deepEqual(expected.get(qNew), {sure: 3, unsure: 2, guess: 1, wrong: 1, sameDay: false});
+    assert.deepEqual(expected.get(qSameDay), {sure: 3, unsure: 3, guess: 1, wrong: 1, sameDay: true});
+    assert.deepEqual(expected.get(qAged), {sure: 20, unsure: 12, guess: 1, wrong: 1, sameDay: false});
+    assert.deepEqual(expected.get(qWrong), {sure: 3, unsure: 2, guess: 1, wrong: 1, sameDay: false});
 
     // bank_page covers all 4 schedule states across initial and cursor load-ahead pages
     const bankItems = [];

@@ -2,7 +2,6 @@ import {PGlite} from '@electric-sql/pglite';
 import {readdir, readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {ratingFromAttempt, scheduleFsrs} from '../lib/fsrs.mjs';
 
 // Daily practice, the baseline diagnostic and its day-30 recheck, and progress.
 const DENIED = {code: '42501'};
@@ -124,13 +123,12 @@ test('daily practice, diagnostic, recheck and progress', async t => {
  });
 
  await t.test('answers reschedule: wrong comes back tomorrow, sure stretches the gap', async () => {
-  const rows = (await db.query('select item_id, interval_days, due_on - current_date as days, reps, lapses, stability, difficulty from traps.item_schedule where student_id = $1', [s1])).rows;
+  const rows = (await db.query('select item_id, interval_days, due_on - current_date as days, reps, lapses from traps.item_schedule where student_id = $1', [s1])).rows;
   assert.equal(rows.length, 20);
   const byItem = Object.fromEntries(rows.map(r => [r.item_id, r]));
   const right = byItem[baseline.items[0].itemId], wrong = byItem[baseline.items[1].itemId];
-  const expectedRight = scheduleFsrs(null, ratingFromAttempt(true, 'sure'));
-  assert.equal(right.interval_days, expectedRight.intervalDays); assert.equal(right.reps, 1);
-  assert.equal(wrong.interval_days, 1); assert.equal(wrong.lapses, 1); assert.equal(wrong.reps, 1);
+  assert.equal(right.interval_days, 3); assert.equal(right.reps, 1);
+  assert.equal(wrong.interval_days, 1); assert.equal(wrong.lapses, 1); assert.equal(wrong.reps, 0);
  });
 
  await t.test('daily: nothing is due today, so it serves the 7 unseen questions; due reviews come first', async () => {
@@ -151,11 +149,10 @@ test('daily practice, diagnostic, recheck and progress', async t => {
   d = await call(s1, 'traps.daily()');
   assert.equal(d.due, 2);
   assert.deepEqual(new Set(d.items.slice(0, 2).map(i => i.itemId)), new Set(dueItems));
-  // A sure-correct review of a lapsed question: interval grows from 1 under FSRS-5.
+  // A sure-correct review of a lapsed question: interval grows from 1.
   await answer(s1, dueItems[0], 2, 'sure', 'daily');
   const row = (await db.query('select interval_days, reps from traps.item_schedule where student_id = $1 and item_id = $2', [s1, dueItems[0]])).rows[0];
-  assert.ok(row.interval_days > 1);
-  assert.equal(row.reps, 2);
+  assert.equal(row.interval_days, 3);
   d = await call(s1, 'traps.daily()');
   assert.equal(d.doneToday, 1);
   assert.ok(!d.items.some(i => i.itemId === dueItems[0]));
@@ -285,11 +282,9 @@ test('daily practice, diagnostic, recheck and progress', async t => {
   assert.deepEqual(h.paper.map(p => [p.correct, p.sure, p.missReason, p.chosen, p.key, p.options]), [[false, true, 'mixed_up', 0, 2, 4], [true, true, null, 2, 2, 4], [false, false, null, 1, 2, 4]]);
   assert.equal(h.blindSpots.count, 1);
   assert.deepEqual(h.missReasons, {mixed_up: 1});
-  // Under FSRS-5, the two wrong answers are due tomorrow (inside 7-day forecast / slipping),
-  // while the sure-correct answer is due in 16 days (holding).
-  assert.equal(h.forecast.reduce((n, f) => n + f.count, 0), 2);
-  assert.equal(h.register.reduce((n, r) => n + r.slipping, 0), 2);
-  assert.equal(h.register.reduce((n, r) => n + r.holding, 0), 1);
+  // Wrong answers are due tomorrow, so all three fall inside the forecast or are slipping.
+  assert.equal(h.forecast.reduce((n, f) => n + f.count, 0), 3);
+  assert.equal(h.register.reduce((n, r) => n + r.slipping, 0), 3);
 
   const blind = await call(s4, 'traps.blind_spots($1)', [10]);
   assert.deepEqual(blind.map(i => i.itemId), [a.itemId]);

@@ -1,250 +1,12 @@
 begin;
 
--- Server-backed Undo, Bury, Suspend, and live FSRS-5 scheduling.
--- 1. FSRS-5 state (stability, difficulty) on traps.item_schedule + deterministic SM-2 backfill
--- 2. FSRS-5 next_interval, reschedule, and preview_intervals aligned with lib/fsrs.mjs
--- 3. Single-step server-backed Undo (traps.last_attempt_undo + traps.undo_last_attempt)
--- 4. Bury & Suspend deferrals (traps.item_deferrals + bury_item, suspend_item, unsuspend_item, suspended_items)
--- 5. Queue filtering in daily_set, queue_items, next_card, home, and cleanup in delete_my_data
+-- Server-backed Undo, Bury, and Suspend built on top of the current bounded-lateral
+-- + adaptive-planner traps.daily_set (preserving the existing SM-2 scheduler).
+-- 1. Single-step server-backed Undo (traps.last_attempt_undo + traps.undo_last_attempt)
+-- 2. Bury & Suspend deferrals (traps.item_deferrals + bury_item, suspend_item, unsuspend_item, suspended_items)
+-- 3. Queue filtering in daily_set, queue_items, next_card, home, and cleanup in delete_my_data
 
--- 1. FSRS-5 columns and deterministic backfill on traps.item_schedule ----------------------------
-
-alter table traps.item_schedule drop constraint if exists item_schedule_interval_days_check;
-alter table traps.item_schedule add constraint item_schedule_interval_days_check
- check (interval_days between 1 and 36500);
-
-alter table traps.item_schedule
- add column if not exists stability double precision,
- add column if not exists difficulty double precision;
-
--- Deterministic backfill from existing SM-2 rows without modifying due_on, reps, or lapses.
--- At targetRetention = 0.9, FSRS-5 nextInterval(S, 0.9) = round(S), so stability = interval_days
--- preserves existing scheduling cadence.
-update traps.item_schedule
-set
- stability = greatest(0.01::double precision, interval_days::double precision),
- difficulty = least(10.0::double precision, greatest(1.0::double precision, 5.0 + lapses * 0.7 - least(reps, 10) * 0.2))
-where stability is null or difficulty is null;
-
-alter table traps.item_schedule
- alter column stability set default 1.0,
- alter column stability set not null,
- alter column difficulty set default 5.0,
- alter column difficulty set not null;
-
-alter table traps.item_schedule drop constraint if exists item_schedule_stability_check;
-alter table traps.item_schedule add constraint item_schedule_stability_check check (stability >= 0.01);
-alter table traps.item_schedule drop constraint if exists item_schedule_difficulty_check;
-alter table traps.item_schedule add constraint item_schedule_difficulty_check check (difficulty between 1.0 and 10.0);
-
--- 2. FSRS-5 helper functions matching lib/fsrs.mjs ---------------------------------------------
-
-create or replace function traps.fsrs_rating(p_correct boolean, p_confidence text) returns int
-language sql immutable set search_path=pg_catalog as $$
- select case
-  when not coalesce(p_correct, false) then 1
-  when p_confidence = 'guess' then 2
-  when p_confidence = 'unsure' then 3
-  when p_confidence = 'sure' or p_confidence is null then 4
-  else 3
- end
-$$;
-
-create or replace function traps.fsrs_next_interval(
- p_stability double precision,
- p_target_retention double precision default 0.9
-) returns int
-language plpgsql immutable set search_path=pg_catalog as $$
-declare
- v_factor constant double precision := 19.0 / 81.0;
- v_decay constant double precision := -0.5;
- v_retention double precision;
- v_raw double precision;
-begin
- if p_stability is null or p_stability <= 0 then
-  return 1;
- end if;
- v_retention := least(0.999::double precision, greatest(0.01::double precision, coalesce(p_target_retention, 0.9)));
- v_raw := (p_stability / v_factor) * (power(v_retention, 1.0 / v_decay) - 1.0);
- if v_raw is null or v_raw <= 1.0 then
-  return 1;
- end if;
- return least(36500, greatest(1, floor(v_raw + 0.5)::int));
-end;
-$$;
-
-drop function if exists traps.next_interval(traps.item_schedule, boolean, text, date);
-
-create function traps.next_interval(
- p_row traps.item_schedule,
- p_correct boolean,
- p_confidence text,
- p_today date default traps.today()
-)
-returns table(
- interval_days int,
- due_on date,
- reps int,
- lapses int,
- same_day boolean,
- stability double precision,
- difficulty double precision
-)
-language plpgsql immutable set search_path=pg_catalog,gate,traps as $$
-declare
- -- Standard 19 FSRS-5 default weights (w0..w18 -> 1-based w[1..19]) matching lib/fsrs.mjs.
- w constant double precision[] := array[
-  0.40255, 1.18385, 3.173, 15.69105,
-  7.1949, 0.5345, 1.4604, 0.0046,
-  1.54575, 0.1192, 1.01925, 1.9395,
-  0.11, 0.29605, 2.2698, 0.2315,
-  2.9898, 0.51655, 0.6621
- ];
- v_factor constant double precision := 19.0 / 81.0;
- v_decay constant double precision := -0.5;
- v_min_s constant double precision := 0.01;
- v_rating int;
- v_prev_s double precision;
- v_prev_d double precision;
- v_elapsed int;
- v_r_now double precision;
- v_delta double precision;
- v_damped double precision;
- v_d0_easy double precision;
- v_hard_penalty double precision;
- v_easy_bonus double precision;
- v_growth double precision;
- v_post_lapse double precision;
- v_stability double precision;
- v_difficulty double precision;
- v_interval int;
- v_reps int;
- v_lapses int;
-begin
- if p_row.student_id is not null
-    and p_correct
-    and p_confidence is distinct from 'guess'
-    and (p_row.last_at at time zone 'Asia/Kolkata')::date = p_today then
-  return query select
-   p_row.interval_days,
-   p_row.due_on,
-   p_row.reps,
-   p_row.lapses,
-   true,
-   coalesce(p_row.stability, greatest(v_min_s, p_row.interval_days::double precision)),
-   coalesce(p_row.difficulty, 5.0::double precision);
-  return;
- end if;
-
- v_rating := traps.fsrs_rating(p_correct, p_confidence);
-
- if p_row.student_id is null then
-  v_stability := greatest(v_min_s, w[v_rating]);
-  v_difficulty := least(10.0::double precision, greatest(1.0::double precision, w[5] - exp(w[6] * (v_rating - 1)) + 1.0));
-  v_interval := case when v_rating = 1 then 1 else traps.fsrs_next_interval(v_stability, 0.9) end;
-  v_reps := 1;
-  v_lapses := case when v_rating = 1 then 1 else 0 end;
- else
-  v_prev_s := greatest(v_min_s, coalesce(p_row.stability, greatest(v_min_s, p_row.interval_days::double precision)));
-  v_prev_d := least(10.0::double precision, greatest(1.0::double precision, coalesce(p_row.difficulty, 5.0::double precision)));
-  v_elapsed := greatest(0, p_today - (p_row.last_at at time zone 'Asia/Kolkata')::date);
-
-  if v_elapsed <= 0 then
-   v_r_now := 1.0;
-  else
-   v_r_now := least(1.0::double precision, greatest(0.0::double precision, power(1.0 + (v_factor * v_elapsed) / v_prev_s, v_decay)));
-  end if;
-
-  v_delta := -w[7] * (v_rating - 3);
-  v_damped := v_prev_d + v_delta * ((10.0 - v_prev_d) / 9.0);
-  v_d0_easy := least(10.0::double precision, greatest(1.0::double precision, w[5] - exp(w[6] * 3.0) + 1.0));
-  v_difficulty := least(10.0::double precision, greatest(1.0::double precision, w[8] * v_d0_easy + (1.0 - w[8]) * v_damped));
-
-  if v_elapsed = 0 then
-   v_stability := greatest(v_min_s, v_prev_s * exp(w[18] * (v_rating - 3 + w[19])));
-  elsif v_rating = 1 then
-   v_post_lapse := w[12] * power(v_prev_d, -w[13]) * (power(v_prev_s + 1.0, w[14]) - 1.0) * exp(w[15] * (1.0 - v_r_now));
-   v_stability := greatest(v_min_s, least(v_prev_s, v_post_lapse));
-  else
-   v_hard_penalty := case when v_rating = 2 then w[16] else 1.0 end;
-   v_easy_bonus := case when v_rating = 4 then w[17] else 1.0 end;
-   v_growth := exp(w[9]) * (11.0 - v_prev_d) * power(v_prev_s, -w[10]) * (exp(w[11] * (1.0 - v_r_now)) - 1.0) * v_hard_penalty * v_easy_bonus;
-   v_stability := greatest(v_min_s, v_prev_s * (1.0 + v_growth));
-  end if;
-
-  v_interval := case when v_rating = 1 then 1 else traps.fsrs_next_interval(v_stability, 0.9) end;
-  v_reps := coalesce(p_row.reps, 0) + 1;
-  v_lapses := coalesce(p_row.lapses, 0) + case when v_rating = 1 then 1 else 0 end;
- end if;
-
- v_interval := least(36500, greatest(1, v_interval));
-
- return query select
-  v_interval,
-  (p_today + v_interval)::date,
-  v_reps,
-  v_lapses,
-  false,
-  v_stability,
-  v_difficulty;
-end;
-$$;
-
-create or replace function traps.reschedule(p_student uuid, p_item uuid, p_concept text, p_correct boolean, p_confidence text)
-returns void
-language plpgsql security definer set search_path=pg_catalog,gate,traps as $$
-declare
- v_row traps.item_schedule;
- v_next record;
-begin
- select * into v_row from traps.item_schedule where student_id = p_student and item_id = p_item for update;
- select * into v_next from traps.next_interval(v_row, p_correct, p_confidence, traps.today());
- if v_next.same_day then
-  return;
- end if;
- insert into traps.item_schedule (student_id, item_id, concept_id, interval_days, due_on, reps, lapses, last_at, stability, difficulty)
- values (p_student, p_item, p_concept, v_next.interval_days, v_next.due_on, v_next.reps, v_next.lapses, clock_timestamp(), v_next.stability, v_next.difficulty)
- on conflict (student_id, item_id) do update set
-  interval_days = excluded.interval_days,
-  due_on = excluded.due_on,
-  reps = excluded.reps,
-  lapses = excluded.lapses,
-  last_at = excluded.last_at,
-  stability = excluded.stability,
-  difficulty = excluded.difficulty;
-end;
-$$;
-
-create or replace function traps.preview_intervals(p_item uuid) returns jsonb
-language plpgsql stable security definer set search_path=pg_catalog,gate,traps as $$
-declare
- v_student uuid;
- v_row traps.item_schedule;
- v_today date;
- v_sure record;
- v_unsure record;
- v_guess record;
- v_wrong record;
-begin
- if gate.role_of() is distinct from 'student' then raise exception 'not permitted' using errcode='42501'; end if;
- v_student := gate.actor();
- v_today := traps.today();
- select * into v_row from traps.item_schedule where student_id = v_student and item_id = p_item;
- select * into v_sure from traps.next_interval(v_row, true, 'sure', v_today);
- select * into v_unsure from traps.next_interval(v_row, true, 'unsure', v_today);
- select * into v_guess from traps.next_interval(v_row, true, 'guess', v_today);
- select * into v_wrong from traps.next_interval(v_row, false, 'sure', v_today);
- return jsonb_build_object(
-  'sure', v_sure.interval_days,
-  'unsure', v_unsure.interval_days,
-  'guess', v_guess.interval_days,
-  'wrong', v_wrong.interval_days,
-  'sameDay', v_sure.same_day
- );
-end;
-$$;
-
--- 3. Single-step Undo snapshot table & traps.answer / traps.undo_last_attempt ------------------
+-- 1. Single-step Undo snapshot table & traps.answer / traps.undo_last_attempt ------------------
 
 create table if not exists traps.last_attempt_undo (
  student_id uuid primary key references gate.members(user_id) on delete cascade,
@@ -258,8 +20,6 @@ create table if not exists traps.last_attempt_undo (
  prev_reps int,
  prev_lapses int,
  prev_last_at timestamptz,
- prev_stability double precision,
- prev_difficulty double precision,
  cleared_by_attempt boolean not null default false,
  created_at timestamptz not null default clock_timestamp()
 );
@@ -267,7 +27,7 @@ create table if not exists traps.last_attempt_undo (
 revoke all on traps.last_attempt_undo
  from public, authenticated, anon, recall_web, recall_auth_runtime, recall_agent, recall_lead, recall_student;
 
--- 4. Bury & Suspend deferrals table ------------------------------------------------------------
+-- 2. Bury & Suspend deferrals table ------------------------------------------------------------
 
 create table if not exists traps.item_deferrals (
  student_id uuid not null references gate.members(user_id) on delete cascade,
@@ -395,7 +155,7 @@ begin
   if p_mode in ('daily','practice','retest') then
    insert into traps.last_attempt_undo (
     student_id, attempt_id, item_id, concept_id, mode, had_schedule,
-    prev_interval_days, prev_due_on, prev_reps, prev_lapses, prev_last_at, prev_stability, prev_difficulty,
+    prev_interval_days, prev_due_on, prev_reps, prev_lapses, prev_last_at,
     cleared_by_attempt, created_at
    ) values (
     v_student, v_attempt.id, p_item, v_pub.concept_id, p_mode, v_had_sched,
@@ -404,8 +164,6 @@ begin
     case when v_had_sched then v_prev_sched.reps end,
     case when v_had_sched then v_prev_sched.lapses end,
     case when v_had_sched then v_prev_sched.last_at end,
-    case when v_had_sched then v_prev_sched.stability end,
-    case when v_had_sched then v_prev_sched.difficulty end,
     v_cleared_now, clock_timestamp()
    )
    on conflict (student_id) do update set
@@ -419,8 +177,6 @@ begin
     prev_reps = excluded.prev_reps,
     prev_lapses = excluded.prev_lapses,
     prev_last_at = excluded.prev_last_at,
-    prev_stability = excluded.prev_stability,
-    prev_difficulty = excluded.prev_difficulty,
     cleared_by_attempt = excluded.cleared_by_attempt,
     created_at = excluded.created_at;
   else
@@ -494,20 +250,18 @@ begin
  -- Restore prior item_schedule row or remove it if this was the first scheduled attempt.
  if v_undo.had_schedule then
   insert into traps.item_schedule (
-   student_id, item_id, concept_id, interval_days, due_on, reps, lapses, last_at, stability, difficulty
+   student_id, item_id, concept_id, interval_days, due_on, reps, lapses, last_at
   ) values (
    v_student, v_undo.item_id, v_undo.concept_id,
    v_undo.prev_interval_days, v_undo.prev_due_on, v_undo.prev_reps, v_undo.prev_lapses,
-   v_undo.prev_last_at, v_undo.prev_stability, v_undo.prev_difficulty
+   v_undo.prev_last_at
   )
   on conflict (student_id, item_id) do update set
    interval_days = excluded.interval_days,
    due_on = excluded.due_on,
    reps = excluded.reps,
    lapses = excluded.lapses,
-   last_at = excluded.last_at,
-   stability = excluded.stability,
-   difficulty = excluded.difficulty;
+   last_at = excluded.last_at;
  else
   delete from traps.item_schedule where student_id = v_student and item_id = v_undo.item_id;
  end if;
@@ -551,7 +305,7 @@ begin
 end;
 $$;
 
--- 5. Bury, Suspend, Un-suspend, and Suspended Items RPCs ---------------------------------------
+-- 3. Bury, Suspend, Un-suspend, and Suspended Items RPCs ---------------------------------------
 
 create or replace function traps.bury_item(p_item uuid, p_mode text default 'daily') returns jsonb
 language plpgsql security definer set search_path=pg_catalog,gate,traps as $$
@@ -679,7 +433,7 @@ begin
 end;
 $$;
 
--- 6. Filter buried & suspended items from daily_set, queue_items, next_card, and home ----------
+-- 4. Filter buried & suspended items from daily_set, queue_items, next_card, and home ----------
 
 create or replace function traps.daily_set(p_extra boolean) returns jsonb
 language plpgsql security definer
@@ -1219,12 +973,9 @@ begin
 end;
 $$;
 
--- 7. Permissions -------------------------------------------------------------------------------
+-- 5. Permissions -------------------------------------------------------------------------------
 
 revoke all on function
- traps.fsrs_rating(boolean, text),
- traps.fsrs_next_interval(double precision, double precision),
- traps.next_interval(traps.item_schedule, boolean, text, date),
  traps.undo_last_attempt(uuid, text),
  traps.bury_item(uuid, text),
  traps.suspend_item(uuid, text),

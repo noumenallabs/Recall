@@ -2,7 +2,6 @@ import {PGlite} from '@electric-sql/pglite';
 import {readdir, readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {ratingFromAttempt, scheduleFsrs} from '../lib/fsrs.mjs';
 
 // UX audit containment: same-day repeats, clearing, and blind spots (202612121200_ux_audit_learning.sql).
 const CONCEPTS = [1, 2].map(n => ({conceptId: `MED-fix-${n}`, subject: 'Medicine', title: `Fixture ${n}`, aliases: []}));
@@ -57,7 +56,7 @@ test('learning integrity', async t => {
   const s = await newId('student');
   await answer(s, item, 2, 'sure');
   const first = await schedule(s, item);
-  assert.equal(first.interval_days, scheduleFsrs(null, ratingFromAttempt(true, 'sure')).intervalDays);
+  assert.equal(first.interval_days, 3);
   for (let i = 0; i < 5; i++) await answer(s, item, 2, 'sure');
   assert.deepEqual(await schedule(s, item), first);
   // A miss still brings it forward; a correct repeat the same day does not cancel tomorrow's check.
@@ -68,7 +67,7 @@ test('learning integrity', async t => {
   // The next day it advances normally.
   await ageDays(s, 1);
   await answer(s, item, 2, 'sure');
-  assert.ok((await schedule(s, item)).interval_days > 1);
+  assert.equal((await schedule(s, item)).interval_days, 3);
  });
 
  await t.test('a later unsure miss does not hide an earlier sure miss', async () => {
