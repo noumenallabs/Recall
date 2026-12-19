@@ -6,9 +6,8 @@ import {existsSync, readFileSync} from 'node:fs';
 const file = (rel) => new URL(`../${rel}`, import.meta.url);
 const src = (rel) => readFileSync(file(rel), 'utf8');
 
-test('all required route loading.tsx boundaries exist', () => {
+test('all required route loading.tsx boundaries exist without a root app/loading.tsx', () => {
   const routes = [
-    'app/loading.tsx',
     'app/(student)/loading.tsx',
     'app/(student)/progress/loading.tsx',
     'app/(student)/bank/loading.tsx',
@@ -18,6 +17,10 @@ test('all required route loading.tsx boundaries exist', () => {
   for (const rel of routes) {
     assert.ok(existsSync(file(rel)), `expected ${rel} to exist`);
   }
+  assert.ok(
+    !existsSync(file('app/loading.tsx')),
+    'root app/loading.tsx must not exist because it wraps 404/redirect/no-JS routes in Suspense',
+  );
 });
 
 test('Skeleton primitive announces status on containers and hides shimmer blocks from assistive tech', () => {
@@ -34,11 +37,11 @@ test('focus-mode practice skeletons omit BottomNav and StudentAppBar', () => {
   }
 });
 
-test('Home loading.tsx keeps StudentAppBar and BottomNav intact around HomeSkeleton', () => {
-  const homeLoading = src('app/loading.tsx');
-  assert.match(homeLoading, /<StudentAppBar/);
-  assert.match(homeLoading, /<HomeSkeleton/);
-  assert.match(homeLoading, /<BottomNav/);
+test('Home page streams HomeSkeleton inside Suspense for authenticated students with StudentAppBar and BottomNav intact', () => {
+  const homePage = src('app/page.tsx');
+  assert.match(homePage, /<StudentAppBar/);
+  assert.match(homePage, /<Suspense fallback=\{<HomeSkeleton \/>\}>/);
+  assert.match(homePage, /<BottomNav/);
 });
 
 test('prefers-reduced-motion replaces skeleton shimmer with a calm static fill', () => {

@@ -1,5 +1,7 @@
+import {Suspense} from 'react';
 import {redirect} from 'next/navigation';
 import Today from '../components/student/Today';
+import {HomeSkeleton} from '../components/student/LoadingSkeletons';
 import Landing from '../components/Landing';
 import {authConfig} from '../lib/session';
 import {activity, home, myRole, onboardingState, overview, progress, queueCounts, resolvedIssuesCount} from '../lib/traps';
@@ -9,6 +11,39 @@ import {AccessShell} from './shell';
 
 export const dynamic = 'force-dynamic';
 type Search = Promise<Record<string, string | string[] | undefined>>;
+
+async function StudentHomeContent({obOn}: {obOn: boolean}) {
+ const [data, prog, h, act, ob, queues, resolvedIssues] = await Promise.all([
+  overview(),
+  progress(),
+  home(),
+  activity(7),
+  obOn ? onboardingState() : Promise.resolve(null),
+  queueCounts(),
+  resolvedIssuesCount(),
+ ]);
+ if (!data || !prog || !h) {
+  return (
+   <article className="error-view">
+    <p className="eyebrow">RECALL</p>
+    <h1>Today couldn’t load</h1>
+    <p>Refresh to try again.</p>
+   </article>
+  );
+ }
+ const firstWeek = obOn && ob ? {items: ob.firstWeek, dismissed: ob.firstWeekDismissedAt !== null} : null;
+ return (
+  <Today
+   overview={data}
+   progress={prog}
+   home={h}
+   activityDays={act}
+   firstWeek={firstWeek}
+   queues={queues}
+   resolvedIssues={resolvedIssues ?? 0}
+  />
+ );
+}
 
 export default async function Home({searchParams}: {searchParams: Search}) {
  // Keep reviewer and email sign-in client components outside this route's JS graph.
@@ -25,30 +60,13 @@ export default async function Home({searchParams}: {searchParams: Search}) {
  }
  if (role === 'student') {
   const obOn = onboardingEnabled();
-  const [data, prog, h, act, ob, queues, resolvedIssues] = await Promise.all([
-   overview(),
-   progress(),
-   home(),
-   activity(7),
-   obOn ? onboardingState() : Promise.resolve(null),
-   queueCounts(),
-   resolvedIssuesCount(),
-  ]);
-  if (!data || !prog || !h) return <AccessShell title="Today couldn’t load"><p>Refresh to try again.</p></AccessShell>;
-  const firstWeek = obOn && ob ? {items: ob.firstWeek, dismissed: ob.firstWeekDismissedAt !== null} : null;
   return (
    <>
     <StudentAppBar showGuide={obOn} />
     <main className="student-main">
-     <Today
-      overview={data}
-      progress={prog}
-      home={h}
-      activityDays={act}
-      firstWeek={firstWeek}
-      queues={queues}
-      resolvedIssues={resolvedIssues ?? 0}
-     />
+     <Suspense fallback={<HomeSkeleton />}>
+      <StudentHomeContent obOn={obOn} />
+     </Suspense>
     </main>
     <BottomNav />
    </>
