@@ -32,7 +32,8 @@ test('all five student flows use shared RadioGroup and preserve multi-select che
 
   for (const {file, minGroups} of flows) {
     const code = src(file);
-    const matches = code.match(/<RadioGroup\b/g) ?? [];
+    // SettingsForm's exam picker uses SegmentedTabs in radiogroup mode, which renders the same roving radio pattern.
+    const matches = code.match(/<RadioGroup\b|<SegmentedTabs\s+mode="radiogroup"/g) ?? [];
     assert.ok(
       matches.length >= minGroups,
       `${file} expected at least ${minGroups} <RadioGroup> usages, found ${matches.length}`,

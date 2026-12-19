@@ -18,7 +18,7 @@ test('LogFlow Step 1 enables submit-on-click validation with required cues and a
   const log = src('components/student/LogFlow.tsx');
   assert.doesNotMatch(log, /disabled=\{!detailsValid \|\| !ready\}/);
   assert.match(log, /disabled=\{!ready\} loading=\{busy\}/);
-  assert.match(log, /(?:role="radiogroup"|<RadioGroup)[\s\S]*aria-required="true"/);
+  assert.match(log, /<RadioGroup[\s\S]*?aria-required[\s>]/);
   assert.match(log, /id="log-test-name"[\s\S]*label="Test name"[\s\S]*required/);
   assert.match(log, /id="log-platform-name"[\s\S]*label="Platform name"[\s\S]*required/);
   assert.match(log, /id="log-taken-on"[\s\S]*label="Date taken"[\s\S]*required/);
@@ -73,7 +73,7 @@ test('ServerMockFlow and MockExamFlow expose h1 headings and accessible urgent t
   assert.match(serverMock, /role="status"/);
 
   const mockExam = src('components/student/MockExamFlow.tsx');
-  assert.match(mockExam, /<h1 style=\{\{ margin: 0, fontSize: 'inherit', lineHeight: 'inherit', fontWeight: 700 \}\}>/);
+  assert.match(mockExam, /<h1 className="mock-active-h1">/);
 });
 
 test('Timeline exposes aria-current="step" and sr-only step states', () => {

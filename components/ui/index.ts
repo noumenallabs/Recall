@@ -3,6 +3,9 @@ export type {ButtonProps, ButtonSize, ButtonVariant, LinkButtonProps} from './Bu
 export {AppBar} from './AppBar';
 export type {AppBarProps} from './AppBar';
 export {StudentAppBar} from './StudentAppBar';
+export type {StudentAppBarProps} from './StudentAppBar';
+export {PwaManager} from './PwaManager';
+export type {PwaManagerProps} from './PwaManager';
 export {BottomNav, TopNav} from './BottomNav';
 export type {BottomNavProps} from './BottomNav';
 export {Card} from './Card';
@@ -29,6 +32,8 @@ export type {SheetProps} from './Sheet';
 export {useDialogFocusTrap, restoreDialogFocus} from './useDialogFocusTrap';
 export type {UseDialogFocusTrapOptions} from './useDialogFocusTrap';
 export {ToastProvider, useToast} from './Toast';
+export {LiveRegionProvider, useAnnouncer} from './LiveRegion';
+export type {AnnounceOptions, AnnouncePoliteness, Announcer} from './LiveRegion';
 export {EmptyState} from './EmptyState';
 export type {EmptyStateProps} from './EmptyState';
 export {Progress} from './Progress';
