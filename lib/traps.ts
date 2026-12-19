@@ -1,6 +1,6 @@
 import 'server-only';
 import {cache} from 'react';
-import {asVerified,asVerifiedOnce,authConfig,errorCode,type RuntimeTiming} from './session';
+import {asVerifiedOnce,asVerifiedPipelined,authConfig,errorCode,type RuntimeTiming} from './session';
 
 // Typed wrappers over the traps.* RPCs. Identity always comes from the server
 // session (asVerified sets request.jwt.claims); nothing here trusts the client.
@@ -90,19 +90,18 @@ export const configured=()=>Boolean(authConfig());
 
 async function rpc<T>(sql:string,args:unknown[]=[],timing:RuntimeTiming='rpc'):Promise<T|null>{
  if(!args.length){const r=await asVerifiedOnce<{r:T}>(sql,timing);return r&&((r.rows[0]?.r??null) as T);}
- return asVerified(async c=>{
-  const {rows}=await c.query(sql,args);
-  return (rows[0]?.r??null) as T;
- },timing);
+ const r=await asVerifiedPipelined<{r:T}>(sql,args,timing);
+ return r&&((r.rows[0]?.r??null) as T);
 }
 
 async function exec(sql:string,args:unknown[]=[],timing:RuntimeTiming='rpc'):Promise<true|null>{
  if(!args.length)return (await asVerifiedOnce(sql,timing))&&true;
- return asVerified(async c=>{await c.query(sql,args);return true as const;},timing);
+ return (await asVerifiedPipelined(sql,args,timing))&&true;
 }
 async function rpcBox<T>(sql:string,args:unknown[]=[],timing:RuntimeTiming='rpc'):Promise<{value:T|null}|null>{
  if(!args.length){const r=await asVerifiedOnce<{r:T}>(sql,timing);return r&&{value:(r.rows[0]?.r??null) as T|null};}
- return asVerified(async c=>({value:((await c.query(sql,args)).rows[0]?.r??null) as T|null}),timing);
+ const r=await asVerifiedPipelined<{r:T}>(sql,args,timing);
+ return r&&{value:(r.rows[0]?.r??null) as T|null};
 }
 async function optionalRpc<T>(sql:string,args:unknown[]=[],timing:RuntimeTiming='rpc'):Promise<T|null>{
  try{return await rpc<T>(sql,args,timing);}
