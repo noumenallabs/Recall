@@ -4217,9 +4217,11 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
 /* Key badges are for the keyboard layout only (Phase 1 §4.6). */
 .mp-kbd--btn {
   margin-left: var(--space-2);
+  padding: 0 6px;
+  background: transparent;
   color: inherit;
   border-color: currentColor;
-  opacity: 0.7;
+  opacity: 0.85;
 }
 @media (max-width: 959px) {
   .mp-kbd {

@@ -465,9 +465,13 @@ export function QuestionView({
                     />
                   </section>
                 ) : null}
-                {reportOpen && canReport && itemId && versionId ? (
+                {reportOpen ? (
                   <section className="q2-meta-panel" aria-label="Report question issue">
-                    <QuestionIssueForm key={versionId} itemId={itemId} versionId={versionId} inline />
+                    {canReport && itemId && versionId ? (
+                      <QuestionIssueForm key={versionId} itemId={itemId} versionId={versionId} inline />
+                    ) : (
+                      <p className="ui-small student-muted">Question issue reporting is available in live sessions.</p>
+                    )}
                   </section>
                 ) : null}
               </>
