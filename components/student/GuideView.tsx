@@ -118,5 +118,3 @@ export function GuideView({
     </div>
   );
 }
-
-export default GuideView;
