@@ -383,7 +383,7 @@ export function QuestionView({
 
         {reveal ? (
           <div className="q2-reveal">
-            <div className="q2-why-list" aria-label="Explanation">
+            <section className="q2-why-list" aria-label="Explanation">
               {answer.map((index) => (
                 <section key={`ok-${index}`} className="q2-why q2-why--ok">
                   <p>
@@ -431,7 +431,7 @@ export function QuestionView({
                   ) : null}
                 </div>
               ) : null}
-            </div>
+            </section>
 
             {!externalMetaControls ? (
               <>

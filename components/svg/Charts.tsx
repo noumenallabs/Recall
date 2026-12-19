@@ -481,8 +481,8 @@ export function ExaminerScoreMark({
     <span
       className={className ? `examiner-score-mark ${className}` : 'examiner-score-mark'}
       style={{ width, height }}
-      aria-label={`Score ${score} out of ${total}`}
     >
+      <span className="sr-only">Score {score} out of {total}</span>
       <svg
         width={width}
         height={height}
@@ -499,7 +499,10 @@ export function ExaminerScoreMark({
           strokeLinecap="round"
         />
       </svg>
-      <span style={{ position: 'relative', fontFamily: 'var(--font-serif)', fontWeight: 600, fontSize: '1.25rem', color: 'var(--ink)' }}>
+      <span
+        aria-hidden="true"
+        style={{ position: 'relative', fontFamily: 'var(--font-serif)', fontWeight: 600, fontSize: '1.25rem', color: 'var(--ink)' }}
+      >
         {score}/{total}
       </span>
     </span>

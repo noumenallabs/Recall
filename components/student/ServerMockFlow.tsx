@@ -42,6 +42,7 @@ export function ServerMockFlow({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [confirmSubmit, setConfirmSubmit] = useState(false);
+  const [lowTimeAnnounced, setLowTimeAnnounced] = useState(false);
   const deadlineEpochRef = useRef<number>(0);
 
   async function start() {
@@ -63,6 +64,7 @@ export function ServerMockFlow({
     setRemainingMs(Math.max(0, serverDelta));
     setResult(null);
     setConfirmSubmit(false);
+    setLowTimeAnnounced(false);
   }
 
   async function persistItem(nextItem: ServerMockItem) {
@@ -103,6 +105,13 @@ export function ServerMockFlow({
     }, 1000);
     return () => window.clearInterval(id);
   }, [session]);
+
+  useEffect(() => {
+    if (!session) return;
+    if (remainingMs < 5 * 60 * 1000 && !lowTimeAnnounced) {
+      setLowTimeAnnounced(true);
+    }
+  }, [session, remainingMs, lowTimeAnnounced]);
 
   const paletteItems = useMemo(
     () =>
@@ -265,14 +274,42 @@ export function ServerMockFlow({
     return (
       <div className="student-stack focus-session">
         <header className="mp-mock-bar">
-          <span className="ui-small ui-num">
+          <h1 className="ui-small ui-num mp-mock-bar__title">
             <strong>Q {currentIndex + 1} of {items.length}</strong>
             {item.subject ? ` · ${item.subject}` : ''}
-          </span>
-          <span className="mp-mock-timer ui-num" data-urgent={urgent ? 'true' : undefined}>
-            {formatClock(remainingMs)}
+          </h1>
+          <span
+            className="mp-mock-timer ui-num"
+            role="timer"
+            aria-live="off"
+            data-urgent={urgent ? 'true' : undefined}
+          >
+            <span className="sr-only">Time remaining: </span>
+            {urgent ? (
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className="mp-mock-timer__icon"
+              >
+                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" />
+                <line x1="12" y1="9" x2="12" y2="13" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+            ) : null}
+            <span>{formatClock(remainingMs)}</span>
+            {urgent ? <span className="mp-mock-timer__badge">Low time</span> : null}
           </span>
         </header>
+        <span className="sr-only" role="status">
+          {lowTimeAnnounced ? 'Less than 5 minutes remaining.' : ''}
+        </span>
 
         {error ? <p className="student-error" role="alert">{error}</p> : null}
 

@@ -706,6 +706,16 @@ article {
   font-weight: 600;
 }
 
+.ui-field__req {
+  color: var(--trap);
+  font-weight: 700;
+}
+
+.ui-textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
 .ui-input {
   width: 100%;
   min-width: 0;
@@ -1256,6 +1266,10 @@ legend {
   font-weight: 650;
 }
 
+.rationale-field {
+  margin-top: var(--space-3);
+}
+
 textarea {
   width: 100%;
   min-height: 96px;
@@ -1267,6 +1281,10 @@ textarea {
   font-size: 16px;
   line-height: 24px;
   resize: vertical;
+}
+
+textarea[aria-invalid="true"] {
+  border-color: var(--trap);
 }
 
 .actions {
@@ -4321,7 +4339,14 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   border-radius: var(--radius-s);
   background: var(--surface);
 }
+.mp-mock-bar__title {
+  margin: 0;
+  font-weight: 400;
+}
 .mp-mock-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-family: var(--font-ui);
   font-size: 16px;
   font-weight: 700;
@@ -4329,6 +4354,20 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
 }
 .mp-mock-timer[data-urgent="true"] {
   color: var(--pen);
+  padding: 2px 8px;
+  border: 1.5px solid var(--pen);
+  border-radius: var(--radius-s);
+  background: var(--surface-2);
+}
+.mp-mock-timer__icon {
+  flex: none;
+}
+.mp-mock-timer__badge {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
 }
 
 /* ==========================================================================

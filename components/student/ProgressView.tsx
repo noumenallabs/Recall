@@ -183,7 +183,7 @@ export function ProgressView({
       </header>
 
       <div className="ms2-tiles">
-        <div className="ms2-tile" aria-label={total === null ? 'No total yet' : `${total}% right overall`}>
+        <div className="ms2-tile">
           <div className="ms2-tile__oval">
             <svg width="64" height="38" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true" className="ms2-tile__svg">
               <path
@@ -195,7 +195,16 @@ export function ProgressView({
                 vectorEffect="non-scaling-stroke"
               />
             </svg>
-            <span className="ms2-tile__hand ui-num">{total === null ? '–' : `${total}%`}</span>
+            <span className="ms2-tile__hand ui-num">
+              {total === null ? (
+                <>
+                  <span aria-hidden="true">–</span>
+                  <span className="sr-only">No total yet</span>
+                </>
+              ) : (
+                `${total}%`
+              )}
+            </span>
           </div>
           <p className="ms2-tile__label">right overall</p>
         </div>
