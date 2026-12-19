@@ -1,32 +1,15 @@
 'use client';
 
-import conceptCatalog from '../../lib/concept-catalog-current.json';
-import {useEffect, useMemo, useState} from 'react';
+import {useMemo, useState} from 'react';
 import Link from 'next/link';
-import {searchConcepts} from '../../lib/concept-search';
-import type {ConceptEntry} from '../../lib/concept-search';
 import type {BankSubject} from '../../lib/traps';
 import {practiceHref} from '../../lib/bank-links';
 import {SubjectMark} from '../ui/SubjectMark';
+import {formatPyqTag, useBankSearch} from './useBankSearch';
 
 export type BankChipFilter = 'all' | 'fix' | 'started' | 'new';
 
 const n = (x: number) => x.toLocaleString('en-IN');
-
-let conceptIndexPromise: Promise<ConceptEntry[]> | null = null;
-function loadConceptIndex(): Promise<ConceptEntry[]> {
-  conceptIndexPromise ??= fetch(conceptCatalog.href)
-    .then((res) => {
-      if (!res.ok) throw new Error('concept index');
-      return res.json() as Promise<{concepts: ConceptEntry[]}>;
-    })
-    .then((json) => json.concepts)
-    .catch((err: unknown) => {
-      conceptIndexPromise = null;
-      throw err;
-    });
-  return conceptIndexPromise;
-}
 
 function Chevron() {
   return (
@@ -58,23 +41,11 @@ export function BankFilterList({
 }) {
   const [filter, setFilter] = useState<BankChipFilter>(initialFilter);
   const [query, setQuery] = useState('');
-  const [index, setIndex] = useState<ConceptEntry[] | null>(null);
 
-  const term = query.trim();
-
-  // Lazy-load the concept index on first search interaction.
-  useEffect(() => {
-    if (term.length < 2 || index !== null) return;
-    let cancelled = false;
-    loadConceptIndex()
-      .then((list) => {
-        if (!cancelled) setIndex(list);
-      })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, [term.length, index]);
+  const {term, concepts: conceptMatches, questions: questionMatches, searching, preload} = useBankSearch(query, {
+    enabled: true,
+    limit: 8,
+  });
 
   function selectFilter(next: BankChipFilter) {
     setFilter(next);
@@ -126,17 +97,14 @@ export function BankFilterList({
     return list;
   }, [orderedSubjects, filter, term]);
 
-  const conceptMatches = useMemo(() => {
-    if (term.length < 2 || !index) return [];
-    return searchConcepts(index, term, 8);
-  }, [index, term]);
-
   const chips: {id: BankChipFilter; label: string; count: number}[] = [
     {id: 'all', label: 'All', count: counts.all},
     {id: 'fix', label: 'To fix', count: counts.fix},
     {id: 'started', label: 'Started', count: counts.started},
     {id: 'new', label: 'New', count: counts.new},
   ];
+
+  const hasNonSubjectMatches = conceptMatches.length > 0 || questionMatches.length > 0;
 
   return (
     <div className="rd-bank-wrap">
@@ -161,9 +129,7 @@ export function BankFilterList({
           className="rd-bank-search__input"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          onFocus={() => {
-            if (!index) void loadConceptIndex().then(setIndex).catch(() => {});
-          }}
+          onFocus={preload}
           placeholder={`Search ${n(total)} questions or a concept`}
           aria-label="Search questions or a concept"
           autoComplete="off"
@@ -200,6 +166,35 @@ export function BankFilterList({
         </section>
       ) : null}
 
+      {questionMatches.length > 0 ? (
+        <section className="rd-bank-concepts" aria-label="Matching questions">
+          <p className="rd-caps rd-bank-concepts__label">QUESTIONS</p>
+          <ul className="rd-bank-concepts__list">
+            {questionMatches.map((q) => {
+              const pyqTag = formatPyqTag(q.pyqExam, q.pyqYear);
+              return (
+                <li key={q.itemId}>
+                  <Link
+                    href={practiceHref({subject: q.subject, concept: q.conceptId, item: q.itemId}, 'all')}
+                    className="rd-bank-concept-row rd-bank-question-row"
+                  >
+                    <div className="rd-bank-question-row__body">
+                      <span className="rd-bank-question-row__stem">{q.stemPreview}</span>
+                      <span className="rd-bank-question-row__tags">
+                        <span className="rd-pill">{q.subject}</span>
+                        {pyqTag ? <span className="rd-pill rd-pill--accent">{pyqTag}</span> : null}
+                        {q.highYield ? <span className="rd-pill rd-pill--hy">High-yield</span> : null}
+                      </span>
+                    </div>
+                    <Chevron />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ) : null}
+
       <div className="rd-bank-chips" role="group" aria-label="Filter subjects">
         {chips.map((c) => {
           const active = filter === c.id;
@@ -220,9 +215,11 @@ export function BankFilterList({
       {visibleSubjects.length === 0 ? (
         <p className="rd-meta rd-bank-empty">
           {term
-            ? conceptMatches.length > 0
-              ? 'No subjects match that name. Tap a concept above to practise it.'
-              : `No subjects or concepts match “${term}”.`
+            ? searching
+              ? 'Searching questions and concepts…'
+              : hasNonSubjectMatches
+                ? 'No subjects match that name. Tap a concept or question above to practise it.'
+                : `No subjects, concepts, or questions match “${term}”.`
             : 'No subjects in this filter yet.'}
         </p>
       ) : (

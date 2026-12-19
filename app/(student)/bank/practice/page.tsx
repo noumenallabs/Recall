@@ -2,7 +2,7 @@ import {randomBytes} from 'node:crypto';
 import type {Metadata} from 'next';
 import {redirect} from 'next/navigation';
 import {bankConcepts, bankPage, getSetSize, requireStudent} from '../../../../lib/traps';
-import type {BankDifficulty, BankFilter, BankSource} from '../../../../lib/traps';
+import type {BankDifficulty, BankFilter, BankSource, PyqExam} from '../../../../lib/traps';
 import {byTitle, practiceHref} from '../../../../lib/bank-links';
 import {PAGE_FETCH_SIZE, isValidSeed, parseCursor, parsePassed, parseSetSize} from '../../../../lib/paged-run';
 import {QuizFlow} from '../../../../components/student/QuizFlow';
@@ -14,6 +14,8 @@ export const dynamic = 'force-dynamic';
 const FILTERS: BankFilter[] = ['unseen', 'wrong', 'all'];
 const VALID_SOURCES: BankSource[] = ['unseen', 'wrong', 'guessed_right', 'confident_miss', 'due_week', 'saved', 'all'];
 const VALID_DIFFS: BankDifficulty[] = ['any', 'easy', 'medium', 'hard'];
+const VALID_PYQ: PyqExam[] = ['neet_pg', 'ini_cet', 'fmge'];
+const UUID_RE = /^[a-f\d]{8}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{12}$/i;
 const one = (v: string | string[] | undefined) => (typeof v === 'string' && v.length > 0 && v.length <= 2000 ? v : null);
 const TITLE: Record<BankFilter, string> = {unseen: 'New questions', wrong: 'Fix my mistakes', all: 'Random'};
 
@@ -49,12 +51,20 @@ export default async function BankPracticePage({
     const difficulty: BankDifficulty = (VALID_DIFFS as string[]).includes(rawDiff ?? '')
       ? (rawDiff as BankDifficulty)
       : 'any';
+    const rawPyq = one(q.pyq);
+    const parsedPyq = rawPyq
+      ? rawPyq.split(',').filter((e): e is PyqExam => (VALID_PYQ as string[]).includes(e))
+      : [];
+    const pyqExams: PyqExam[] | null = parsedPyq.length > 0 ? parsedPyq : null;
+    const highYield = one(q.hy) === '1';
 
     const page = await bankPage({
       subjects,
       concept: null,
       sources,
       difficulty,
+      pyqExams,
+      highYield,
       seed,
       afterHash: parsedAt?.hash ?? null,
       afterId: parsedAt?.id ?? null,
@@ -67,6 +77,8 @@ export default async function BankPracticePage({
     if (subjects && subjects.length > 0) replayParams.set('subjects', subjects.join(','));
     replayParams.set('sources', sources.join(','));
     replayParams.set('difficulty', difficulty);
+    if (pyqExams) replayParams.set('pyq', pyqExams.join(','));
+    if (highYield) replayParams.set('hy', '1');
     replayParams.set('size', String(checkpointSize));
 
     const scopeName =
@@ -93,7 +105,7 @@ export default async function BankPracticePage({
             initialHasMore: page.hasMore,
             heldInScope: page.heldInScope ?? 0,
             checkpointSize,
-            scope: {subjects, concept: null, sources, difficulty},
+            scope: {subjects, concept: null, sources, difficulty, pyqExams, highYield},
             scopeName,
             filter: sources.length === 1 && (sources[0] === 'unseen' || sources[0] === 'wrong') ? sources[0] : 'all',
             backHref: '/bank',
@@ -109,6 +121,8 @@ export default async function BankPracticePage({
   const concept = one(q.concept);
   const filter = (FILTERS as string[]).includes(one(q.filter) ?? '') ? (q.filter as BankFilter) : 'unseen';
   const askedSubject = one(q.subject);
+  const rawItem = one(q.item);
+  const focusItem = rawItem && UUID_RE.test(rawItem) ? rawItem.toLowerCase() : null;
   if (!askedSubject && !concept) redirect('/bank');
 
   const subjectsArg = askedSubject ? [askedSubject] : null;
@@ -125,6 +139,15 @@ export default async function BankPracticePage({
   });
   if (!page) redirect('/');
 
+  const orderedItems =
+    focusItem && !parsedAt
+      ? (() => {
+          const idx = page.items.findIndex((it) => it.itemId.toLowerCase() === focusItem);
+          if (idx <= 0) return page.items;
+          return [page.items[idx], ...page.items.slice(0, idx), ...page.items.slice(idx + 1)];
+        })()
+      : page.items;
+
   const subject = askedSubject ?? page.items[0]?.subject ?? null;
   const concepts = subject ? byTitle((await bankConcepts(subject)) ?? []) : [];
   const current = concept ? concepts.find((c) => c.conceptId === concept) ?? null : null;
@@ -140,14 +163,14 @@ export default async function BankPracticePage({
     <main className="student-main">
       <QuizFlow
         mode="bank"
-        items={page.items}
+        items={orderedItems}
         title={`${scopeName} · ${TITLE[filter]}`}
         backHref={subjectHref}
         pagedRun={{
           seed,
           initialResumeCursor: parsedAt ? rawAt : null,
             initialPassed: parsedAt ? parsePassed(one(q.n)) : 0,
-          initialItems: page.items,
+          initialItems: orderedItems,
           initialRemainingFromPosition: page.remainingFromPosition,
           initialNextCursor: page.nextCursor,
           initialHasMore: page.hasMore,

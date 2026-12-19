@@ -12,6 +12,7 @@ import type {
   DiagnosticSummary,
   Graded,
   PagedQuizItem,
+  PyqExam,
   QuizItem,
 } from '../../lib/traps';
 import {
@@ -65,6 +66,8 @@ export type PagedRunConfig = {
     concept: string | null;
     sources: BankSource[];
     difficulty: BankDifficulty;
+    pyqExams?: PyqExam[] | null;
+    highYield?: boolean;
   };
   scopeName: string;
   filter: 'unseen' | 'wrong' | 'all';
@@ -213,6 +216,8 @@ export function QuizFlow({
         concept: pagedRun.scope.concept,
         sources: pagedRun.scope.sources,
         difficulty: pagedRun.scope.difficulty,
+        pyqExams: pagedRun.scope.pyqExams ?? null,
+        highYield: Boolean(pagedRun.scope.highYield),
         seed: pagedRun.seed,
         afterHash: parsed.hash,
         afterId: parsed.id,

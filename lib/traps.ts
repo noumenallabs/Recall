@@ -24,7 +24,10 @@ export type StemFinding={start:number;end:number};
 export type Graded={correct:boolean;versionId:string;answerIndex:number|null;answerIndices:number[];dueOn:string|null;
  options:{text:string;rationale:string}[];cleared:boolean;conceptId:string;sources:{label:string;url:string}[];
  optionShares?:OptionShareData|null;findings?:StemFinding[]};
-export type HuntItem={itemId:string;versionId:string;selectionKind:'single'|'multiple';reviewedAt:string|null;conceptId:string;title:string;stem:string;options:string[];reviewBasis:'ai'|'clinician'|null};
+export type PyqExam='neet_pg'|'ini_cet'|'fmge';
+export const PYQ_EXAMS:readonly PyqExam[]=['neet_pg','ini_cet','fmge'];
+export type AuthorDifficulty='easy'|'medium'|'hard';
+export type HuntItem={itemId:string;versionId:string;selectionKind:'single'|'multiple';reviewedAt:string|null;conceptId:string;title:string;stem:string;options:string[];reviewBasis:'ai'|'clinician'|null;pyqExam?:PyqExam|null;pyqYear?:number|null;highYield?:boolean;authorDifficulty?:AuthorDifficulty|null};
 export type Mode='practice'|'retest'|'hunt'|'daily'|'diagnostic'|'recheck';
 /** A question before it is answered: no key, no rationales. */
 export type QuizItem=HuntItem&{subject:string|null};
@@ -58,7 +61,15 @@ export type ConceptClearance={conceptId:string;title:string;subject:string;episo
  missReasons:Partial<Record<MissReason,number>>;answeredToday:boolean};
 export type BankSource='unseen'|'wrong'|'guessed_right'|'confident_miss'|'due_week'|'saved'|'all';
 export type BankDifficulty='any'|'easy'|'medium'|'hard';
-export type BankSourceCounts=Record<BankSource,number>;
+export type BankSourceCounts=Record<BankSource,number>&{
+ byPyq?:Record<PyqExam,number>;
+ highYield?:number;
+ byDifficulty?:Record<BankDifficulty,number>;
+};
+export type BankSearchSubject={subject:string;total:number};
+export type BankSearchConcept={id:string;t:string;s:string;a:string[]};
+export type BankSearchQuestion={itemId:string;conceptId:string;title:string;subject:string;stemPreview:string;pyqExam:PyqExam|null;pyqYear:number|null;highYield:boolean;authorDifficulty:AuthorDifficulty|null};
+export type BankSearchResult={subjects:BankSearchSubject[];concepts:BankSearchConcept[];questions:BankSearchQuestion[]};
 export type PagedQuizItem=QuizItem&{posHash:string};
 export type BankPage={seed:string;items:PagedQuizItem[];remainingFromPosition:number;nextCursor:string|null;hasMore:boolean;heldInScope:number};
 export type ReadinessBand='ready'|'close'|'weak'|'insufficient';
@@ -155,8 +166,8 @@ export const getSetSize=async():Promise<10|20|50>=>{
  return n===10||n===50?n:20;
 };
 export const setSetSize=(size:10|20|50)=>optionalRpc<number>('select traps.set_set_size($1) as r',[size]);
-export const bankPage=(input:{subjects?:string[]|null;concept?:string|null;sources?:BankSource[];difficulty?:BankDifficulty;seed:string;afterHash?:string|null;afterId?:string|null;limit?:number})=>
- optionalRpc<BankPage>('select traps.bank_page($1::text[],$2,$3::text[],$4,$5,$6,$7::uuid,$8) as r',[
+export const bankPage=(input:{subjects?:string[]|null;concept?:string|null;sources?:BankSource[];difficulty?:BankDifficulty;pyqExams?:PyqExam[]|null;highYield?:boolean;seed:string;afterHash?:string|null;afterId?:string|null;limit?:number})=>
+ optionalRpc<BankPage>('select traps.bank_page($1::text[],$2,$3::text[],$4,$5,$6,$7::uuid,$8,$9::text[],$10) as r',[
   input.subjects??null,
   input.concept??null,
   input.sources&&input.sources.length>0?input.sources:['all'],
@@ -165,11 +176,19 @@ export const bankPage=(input:{subjects?:string[]|null;concept?:string|null;sourc
   input.afterHash??null,
   input.afterId??null,
   input.limit??10,
+  input.pyqExams&&input.pyqExams.length>0?input.pyqExams:null,
+  Boolean(input.highYield),
  ]);
-export const bankPoolSourceCounts=(subjects:string[]|null=null,concept:string|null=null,difficulty:BankDifficulty='any')=>
- optionalRpc<BankSourceCounts>('select traps.bank_pool_source_counts($1::text[],$2,$3) as r',[subjects,concept,difficulty]);
-export const bankPoolCount=(input:{subjects?:string[]|null;concept?:string|null;sources?:BankSource[];difficulty?:BankDifficulty;seed?:string|null;afterHash?:string|null;afterId?:string|null})=>
- optionalRpc<number>('select traps.bank_pool_count($1::text[],$2,$3::text[],$4,$5,$6,$7::uuid) as r',[
+export const bankPoolSourceCounts=(subjects:string[]|null=null,concept:string|null=null,difficulty:BankDifficulty='any',pyqExams:PyqExam[]|null=null,highYield=false)=>
+ optionalRpc<BankSourceCounts>('select traps.bank_pool_source_counts($1::text[],$2,$3,$4::text[],$5) as r',[
+  subjects,
+  concept,
+  difficulty,
+  pyqExams&&pyqExams.length>0?pyqExams:null,
+  Boolean(highYield),
+ ]);
+export const bankPoolCount=(input:{subjects?:string[]|null;concept?:string|null;sources?:BankSource[];difficulty?:BankDifficulty;pyqExams?:PyqExam[]|null;highYield?:boolean;seed?:string|null;afterHash?:string|null;afterId?:string|null})=>
+ optionalRpc<number>('select traps.bank_pool_count($1::text[],$2,$3::text[],$4,$5,$6,$7::uuid,$8::text[],$9) as r',[
   input.subjects??null,
   input.concept??null,
   input.sources&&input.sources.length>0?input.sources:['all'],
@@ -177,7 +196,11 @@ export const bankPoolCount=(input:{subjects?:string[]|null;concept?:string|null;
   input.seed??null,
   input.afterHash??null,
   input.afterId??null,
+  input.pyqExams&&input.pyqExams.length>0?input.pyqExams:null,
+  Boolean(input.highYield),
  ]);
+export const searchBank=(query:string,limit=8)=>
+ optionalRpc<BankSearchResult>('select traps.search_bank($1,$2) as r',[query,limit]);
 export const subjectReadiness=()=>optionalRpc<SubjectReadinessRow[]>('select traps.subject_readiness() as r');
 export const myQuestionIssues=()=>optionalRpc<QuestionIssueRow[]>('select traps.my_question_issues() as r');
 export const resolvedIssuesCount=()=>optionalRpc<number>('select traps.resolved_issues_count() as r');

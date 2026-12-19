@@ -3,7 +3,7 @@
 import {useEffect, useMemo, useState} from 'react';
 import {useRouter} from 'next/navigation';
 import {Button} from '../ui';
-import type {BankDifficulty, BankSource, BankSourceCounts, BankSubject} from '../../lib/traps';
+import type {BankDifficulty, BankSource, BankSourceCounts, BankSubject, PyqExam} from '../../lib/traps';
 import {DEFAULT_SET_SIZE, SET_SIZES, type SetSize} from '../../lib/paged-run';
 import {realActions} from './actions';
 
@@ -17,11 +17,17 @@ const SOURCES: ReadonlyArray<{id: BankSource; label: string}> = [
   {id: 'all', label: 'All'},
 ];
 
+const PYQ_OPTIONS: ReadonlyArray<{id: PyqExam; label: string}> = [
+  {id: 'neet_pg', label: 'NEET PG'},
+  {id: 'ini_cet', label: 'INI-CET'},
+  {id: 'fmge', label: 'FMGE'},
+];
+
 const DIFFICULTIES: ReadonlyArray<{id: BankDifficulty; label: string}> = [
   {id: 'any', label: 'Any'},
-  {id: 'easy', label: 'Easy (>70%)'},
-  {id: 'medium', label: 'Medium (50–70%)'},
-  {id: 'hard', label: 'Hard (<50%)'},
+  {id: 'easy', label: 'Easy'},
+  {id: 'medium', label: 'Medium'},
+  {id: 'hard', label: 'Hard'},
 ];
 
 const fmt = (x: number) => x.toLocaleString('en-IN');
@@ -47,6 +53,8 @@ export function SetBuilder({
   const [selectedSubjects, setSelectedSubjects] = useState<string[]>(() => sortedSubjects.map((s) => s.subject));
   const [sources, setSources] = useState<BankSource[]>(['unseen']);
   const [difficulty, setDifficulty] = useState<BankDifficulty>('any');
+  const [pyqExams, setPyqExams] = useState<PyqExam[]>([]);
+  const [highYieldOnly, setHighYieldOnly] = useState(false);
   const [checkpointSize, setCheckpointSize] = useState<SetSize>(initialSetSize);
   const [counts, setCounts] = useState<BankSourceCounts | null>(initialCounts);
   const [loadingCounts, setLoadingCounts] = useState(false);
@@ -63,19 +71,23 @@ export function SetBuilder({
         due_week: 0,
         saved: 0,
         all: 0,
+        byPyq: {neet_pg: 0, ini_cet: 0, fmge: 0},
+        highYield: 0,
+        byDifficulty: {any: 0, easy: 0, medium: 0, hard: 0},
       });
       return;
     }
     let alive = true;
     setLoadingCounts(true);
     const arg = allSelected ? null : selectedSubjects;
-    void realActions.bankSourceCountsAction(arg, difficulty).then((r) => {
+    const pyqArg = pyqExams.length > 0 ? pyqExams : null;
+    void realActions.bankSourceCountsAction(arg, difficulty, pyqArg, highYieldOnly).then((r) => {
       if (!alive) return;
       setLoadingCounts(false);
       if (r.ok && r.data) setCounts(r.data);
     });
     return () => { alive = false; };
-  }, [allSelected, difficulty, selectedSubjects]);
+  }, [allSelected, difficulty, highYieldOnly, pyqExams, selectedSubjects]);
 
   function toggleSource(id: BankSource) {
     if (id === 'all') {
@@ -90,6 +102,10 @@ export function SetBuilder({
       }
       return [...withoutAll, id];
     });
+  }
+
+  function togglePyq(exam: PyqExam) {
+    setPyqExams((prev) => (prev.includes(exam) ? prev.filter((e) => e !== exam) : [...prev, exam]));
   }
 
   function toggleSubject(subject: string) {
@@ -110,6 +126,8 @@ export function SetBuilder({
     if (!allSelected) params.set('subjects', selectedSubjects.join(','));
     params.set('sources', sources.join(','));
     params.set('difficulty', difficulty);
+    if (pyqExams.length > 0) params.set('pyq', pyqExams.join(','));
+    if (highYieldOnly) params.set('hy', '1');
     params.set('size', String(checkpointSize));
     router.push(`/bank/practice?${params.toString()}`);
   }
@@ -157,24 +175,64 @@ export function SetBuilder({
         </div>
 
         <div className="student-section">
-          <p className="ui-small"><strong>Difficulty</strong></p>
-          <div className="student-chips" role="radiogroup" aria-label="Difficulty">
-            {DIFFICULTIES.map((d) => (
-              <button
-                key={d.id}
-                type="button"
-                role="radio"
-                className="ui-chip"
-                aria-checked={difficulty === d.id}
-                aria-pressed={difficulty === d.id}
-                onClick={() => setDifficulty(d.id)}
-              >
-                {d.label}
-              </button>
-            ))}
+          <p className="ui-small"><strong>PYQ exams &amp; high-yield</strong></p>
+          <div className="student-chips" role="group" aria-label="PYQ exams and high-yield filters">
+            {PYQ_OPTIONS.map((exam) => {
+              const pressed = pyqExams.includes(exam.id);
+              const n = counts?.byPyq ? counts.byPyq[exam.id] : null;
+              return (
+                <button
+                  key={exam.id}
+                  type="button"
+                  className="ui-chip"
+                  aria-pressed={pressed}
+                  onClick={() => togglePyq(exam.id)}
+                >
+                  <span>{exam.label}</span>
+                  {n !== null ? <span className="ui-num">({fmt(n)})</span> : null}
+                </button>
+              );
+            })}
+            <button
+              type="button"
+              className="ui-chip"
+              aria-pressed={highYieldOnly}
+              onClick={() => setHighYieldOnly((prev) => !prev)}
+            >
+              <span>High-yield only</span>
+              {typeof counts?.highYield === 'number' ? (
+                <span className="ui-num">({fmt(counts.highYield)})</span>
+              ) : null}
+            </button>
           </div>
           <p className="ui-small student-muted">
-            Easy &gt;70%, Medium 50–70%, Hard &lt;50% on student first attempts (questions with 50+ attempts).
+            Leave all PYQ exams unselected to include both previous-year and original questions.
+          </p>
+        </div>
+
+        <div className="student-section">
+          <p className="ui-small"><strong>Difficulty</strong></p>
+          <div className="student-chips" role="radiogroup" aria-label="Difficulty">
+            {DIFFICULTIES.map((d) => {
+              const n = counts?.byDifficulty ? counts.byDifficulty[d.id] : null;
+              return (
+                <button
+                  key={d.id}
+                  type="button"
+                  role="radio"
+                  className="ui-chip"
+                  aria-checked={difficulty === d.id}
+                  aria-pressed={difficulty === d.id}
+                  onClick={() => setDifficulty(d.id)}
+                >
+                  <span>{d.label}</span>
+                  {n !== null ? <span className="ui-num">({fmt(n)})</span> : null}
+                </button>
+              );
+            })}
+          </div>
+          <p className="ui-small student-muted">
+            Uses author-assigned difficulty on new questions, switching to student first-attempt accuracy (Easy &gt;70%, Medium 50–70%, Hard &lt;50%) at 50+ attempts. Untagged questions appear in Any.
           </p>
         </div>
 

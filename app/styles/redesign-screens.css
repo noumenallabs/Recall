@@ -124,6 +124,40 @@
   font-weight: 500;
 }
 
+.rd-bank-question-row {
+  align-items: flex-start;
+}
+
+.rd-bank-question-row__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rd-bank-question-row__stem {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.rd-bank-question-row__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rd-pill--accent {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.rd-pill--hy {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
 .rd-bank-chips {
   display: flex;
   gap: 8px;

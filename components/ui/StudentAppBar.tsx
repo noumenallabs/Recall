@@ -5,13 +5,14 @@ import {usePathname} from 'next/navigation';
 import {Download, Settings} from 'lucide-react';
 import {AppBar} from './AppBar';
 import {TopNav, isFocusPath} from './BottomNav';
+import {GlobalSearch} from './GlobalSearch';
 
 /**
  * Student chrome bar:
  * - Hidden completely on focus paths (a paper hides the app).
- * - On mobile (<960px): Recall wordmark left + at most one 44px icon button right
+ * - On mobile (<960px): Recall wordmark left + global search trigger + at most one 44px icon button right
  *   (Settings gear on Home `/`, export download on Mark sheet `/progress`, none elsewhere).
- * - On desktop (>=960px): TopNav.
+ * - On desktop (>=960px): Global search trigger + TopNav.
  */
 export function StudentAppBar({showGuide = false}: {showGuide?: boolean}) {
   const pathname = usePathname() ?? '/';
@@ -44,6 +45,7 @@ export function StudentAppBar({showGuide = false}: {showGuide?: boolean}) {
       className="student-bar"
       right={
         <>
+          <GlobalSearch />
           {mobileAction}
           <TopNav showGuide={showGuide} />
         </>

@@ -90,13 +90,23 @@ export async function toggleSavedItemAction(itemId:string){
  if(!uuid.test(itemId))return {ok:false,message:'Invalid item.'} as const;
  return run(()=>traps.toggleSavedItem(itemId));
 }
-export async function bankSourceCountsAction(subjects:string[]|null,difficulty:traps.BankDifficulty='any'){
+const VALID_PYQ:readonly traps.PyqExam[]=['neet_pg','ini_cet','fmge'];
+export async function bankSourceCountsAction(
+ subjects:string[]|null,
+ difficulty:traps.BankDifficulty='any',
+ pyqExams:traps.PyqExam[]|null=null,
+ highYield=false,
+){
  const clean=Array.isArray(subjects)&&subjects.length>0
   ?subjects.filter(s=>(traps.SUBJECTS as readonly string[]).includes(s))
   :null;
  const diff:traps.BankDifficulty=['any','easy','medium','hard'].includes(difficulty)?difficulty:'any';
+ const cleanPyq=Array.isArray(pyqExams)&&pyqExams.length>0
+  ?pyqExams.filter((e):e is traps.PyqExam=>VALID_PYQ.includes(e))
+  :null;
+ const hy=Boolean(highYield);
  return run(async()=>{
-  const fresh=await traps.bankPoolSourceCounts(clean,null,diff);
+  const fresh=await traps.bankPoolSourceCounts(clean,null,diff,cleanPyq&&cleanPyq.length>0?cleanPyq:null,hy);
   if(fresh!==null)return fresh;
   return traps.bankSourceCounts(clean);
  });
@@ -109,6 +119,8 @@ export async function bankPageAction(input:{
  concept?:string|null;
  sources?:traps.BankSource[];
  difficulty?:traps.BankDifficulty;
+ pyqExams?:traps.PyqExam[]|null;
+ highYield?:boolean;
  seed:string;
  afterHash?:string|null;
  afterId?:string|null;
@@ -133,11 +145,16 @@ export async function bankPageAction(input:{
   ?input.sources.filter((s):s is traps.BankSource=>VALID_SOURCES.includes(s))
   :(['all'] as traps.BankSource[]);
  const cleanDiff:traps.BankDifficulty=input.difficulty&&VALID_DIFFS.includes(input.difficulty)?input.difficulty:'any';
+ const cleanPyq=Array.isArray(input.pyqExams)&&input.pyqExams.length>0
+  ?input.pyqExams.filter((e):e is traps.PyqExam=>VALID_PYQ.includes(e))
+  :null;
  return run(()=>traps.bankPage({
   subjects:cleanSubjects,
   concept:cleanConcept,
   sources:cleanSources.length>0?cleanSources:['all'],
   difficulty:cleanDiff,
+  pyqExams:cleanPyq&&cleanPyq.length>0?cleanPyq:null,
+  highYield:Boolean(input.highYield),
   seed:input.seed,
   afterHash:hasHash?input.afterHash!:null,
   afterId:hasId?input.afterId!:null,

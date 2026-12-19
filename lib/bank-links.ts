@@ -3,13 +3,14 @@ import type {SetSize} from './paged-run';
 
 /** Link to a set of questions in the Questions tab. A concept set also names its subject. */
 export function practiceHref(
-  target: {subject?: string | null; concept?: string | null},
+  target: {subject?: string | null; concept?: string | null; item?: string | null},
   filter: BankFilter,
   size?: SetSize,
 ) {
   const q = new URLSearchParams();
   if (target.subject) q.set('subject', target.subject);
   if (target.concept) q.set('concept', target.concept);
+  if (target.item) q.set('item', target.item);
   q.set('filter', filter);
   if (size) q.set('size', String(size));
   return `/bank/practice?${q}`;
