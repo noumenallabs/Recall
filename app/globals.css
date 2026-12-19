@@ -215,6 +215,8 @@
   --font-ui: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
   --font-display: var(--font-serif-face), Georgia, "Times New Roman", serif;
   --gutter: max(var(--space-4), calc(50% - 280px));
+  --container-narrow: 760px;
+  --container-wide: 1040px;
   --nav-h: 56px;
   --ease-out: cubic-bezier(.2,.7,.2,1);
 }
@@ -597,7 +599,7 @@ main:has(.workspace) {
   text-decoration: none;
 }
 
-@media (max-width: 340px) {
+@media (max-width: 479px) {
   .ui-nav__link {
     font-size: 10.5px;
     letter-spacing: -0.02em;
@@ -1642,7 +1644,7 @@ textarea {
   }
 }
 
-@media (max-width: 430px) {
+@media (max-width: 479px) {
   .queue-controls {
     display: grid;
     grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.35fr) auto;
@@ -1661,9 +1663,7 @@ textarea {
     width: 100%;
     min-width: 0;
   }
-}
 
-@media (max-width: 480px) {
   .review-top .workspace-mode {
     position: absolute;
     width: 1px;
@@ -2474,7 +2474,7 @@ html:has(.student-sticky) { scroll-padding-bottom: 112px; }
 .sheet__b[data-s="done"] { background: var(--ink-blue); border-color: var(--ink-blue); }
 .sheet__mark { font-family: var(--font-hand); font-weight: 700; font-size: 21px; line-height: 1; color: var(--pen); white-space: nowrap; }
 .sheet__sure { font-size: 15px; margin-left: 2px; }
-@media (max-width: 520px) { .sheet { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 479px) { .sheet { grid-template-columns: minmax(0, 1fr); } }
 
 .notes { display: grid; gap: var(--space-4); }
 .note { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--space-3); padding-bottom: var(--space-4); border-bottom: 1px solid var(--line); }
@@ -2535,7 +2535,7 @@ html:has(.student-sticky) { scroll-padding-bottom: 112px; }
 .msheet-reasons__bar { height: 10px; border-radius: 2px; background: var(--rule); overflow: hidden; }
 .msheet-reasons__bar span[style="width:0%"] { display: none; }
 .msheet-reasons__bar span { display: block; height: 100%; background: repeating-linear-gradient(45deg, var(--pen) 0 2px, transparent 2px 5px); border: 1.5px solid var(--pen); border-radius: 2px; }
-@media (max-width: 520px) {
+@media (max-width: 479px) {
   .msheet-total { width: 112px; height: 112px; }
   .msheet-total__n { font-size: 38px; }
   .msheet-acc__bar { width: 60px; }
@@ -2569,7 +2569,7 @@ main.land { --font-hand: "Segoe Print", "Bradley Hand", cursive; max-width: none
 .land-points > div { display: grid; gap: var(--space-2); align-content: start; }
 .land-points p:not(.land-points__mark) { color: var(--ink-2); font-size: 15px; line-height: 1.55; }
 .land-points__mark { font-family: var(--font-hand); font-weight: 700; font-size: 34px; line-height: 1; color: var(--pen); }
-@media (max-width: 560px) {
+@media (max-width: 639px) {
   .land-art { grid-template-columns: minmax(0, 1fr); }
   .land-forecast { display: none; }
   .land-hero { padding-top: var(--space-6); }
@@ -2601,7 +2601,7 @@ body:has(main .home) .ui-appbar__inner { padding-inline: calc(max(0px, 50% - 600
 body:has(main .msheet) .ui-appbar__inner { padding-inline: calc(max(0px, 50% - 550px) + max(var(--space-4), 4vw)); }
 /* Desktop: the bar spans the page on every screen, so the wordmark and five tabs never squeeze into the reading column. */
 @media (min-width: 960px) {
-  .student-bar .ui-appbar__inner { padding-inline: calc(max(0px, 50% - 600px) + max(var(--space-4), 4vw)); }
+  .student-bar .ui-appbar__inner { padding-inline: max(var(--space-4), 4vw, calc(50% - var(--container-wide) / 2)); }
 }
 .student-bar .ui-appbar__title { flex: 0 0 auto; white-space: nowrap; }
 .ui-topnav__link { white-space: nowrap; }
@@ -2883,7 +2883,7 @@ body:has(main .msheet) .ui-appbar__inner { padding-inline: calc(max(0px, 50% - 5
 }
 
 /* A19: Full-width primary CTAs in the thumb zone on narrow mobile screens */
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .home-actions {
     display: grid;
     grid-template-columns: 1fr;
@@ -3514,7 +3514,7 @@ main:has(.guide) {
   grid-template-columns: minmax(0, 1fr);
 }
 
-@media (min-width: 720px) {
+@media (min-width: 640px) {
   .guide__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -3575,14 +3575,14 @@ main:has(.guide) {
   background: var(--surface);
 }
 
-@media (min-width: 720px) {
+@media (min-width: 640px) {
   .guide-tour__frame {
     aspect-ratio: 4 / 3;
     max-height: none;
   }
 }
 
-@media (min-width: 1100px) {
+@media (min-width: 960px) {
   .guide-tour__frame {
     aspect-ratio: 16 / 9;
   }
@@ -4066,16 +4066,17 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   border-color: currentColor;
   opacity: 0.7;
 }
-@media (max-width: 899px) {
+@media (max-width: 959px) {
   .mp-kbd {
     display: none;
   }
 }
 
-/* Tablet 2-column quiz layout >= 900px (Phase 1 §4.6) */
-@media (min-width: 900px) {
+/* Desktop 2-column quiz layout >= 960px (aligned with TopNav) */
+@media (min-width: 960px) {
   main:has(.mp-quiz-split) {
-    max-width: 1040px;
+    max-width: none;
+    padding-inline: max(var(--space-4), 4vw, calc(50% - var(--container-wide) / 2));
   }
   .mp-quiz-split {
     display: grid;
