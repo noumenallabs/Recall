@@ -121,6 +121,95 @@ test('missing-pieces SQL migrations (Phases 1-4)', async (t) => {
     assert.equal(dueWrong.reps, 0);
   });
 
+  await t.test('4.4 question_view embeds intervalPreview matching preview_intervals in daily_set and bank_page across new, same-day, aged, and wrong schedules', async () => {
+    const who = await newId('student');
+    // Pick 4 items from distinct concepts so daily_set includes due + fresh items together
+    const byConcept = new Map();
+    for (const r of qRows) if (!byConcept.has(r.concept_id)) byConcept.set(r.concept_id, r);
+    const [rNew, rSameDay, rAged, rWrong] = [...byConcept.values()].slice(0, 4);
+    const [qNew, qSameDay, qAged, qWrong] = [rNew.item_id, rSameDay.item_id, rAged.item_id, rWrong.item_id];
+
+    // Same-day right answer
+    await answer(who, qSameDay, 1, 'sure');
+
+    // Aged reps=2 at 8 days (due today so it also appears in daily_set)
+    await answer(who, qAged, 1, 'sure');
+    await db.query(
+      "update traps.attempts set created_at = created_at - interval '2 days' where student_id = $1 and item_id = $2",
+      [who, qAged],
+    );
+    await db.query(
+      "update traps.item_schedule set reps = 2, interval_days = 8, due_on = traps.today(), last_at = clock_timestamp() - interval '2 days' where student_id = $1 and item_id = $2",
+      [who, qAged],
+    );
+
+    // Wrong answer (reps=0, interval=1; backdate attempt and due_on so it also appears in daily_set)
+    await answer(who, qWrong, 0, 'sure');
+    await db.query(
+      "update traps.attempts set created_at = created_at - interval '1 day' where student_id = $1 and item_id = $2",
+      [who, qWrong],
+    );
+    await db.query(
+      "update traps.item_schedule set due_on = traps.today(), last_at = clock_timestamp() - interval '1 day' where student_id = $1 and item_id = $2",
+      [who, qWrong],
+    );
+
+    const expected = new Map();
+    for (const id of [qNew, qSameDay, qAged, qWrong]) {
+      expected.set(id, await call(who, 'traps.preview_intervals($1::uuid)', [id]));
+    }
+    assert.deepEqual(expected.get(qNew), {sure: 3, unsure: 2, guess: 1, wrong: 1, sameDay: false});
+    assert.deepEqual(expected.get(qSameDay), {sure: 3, unsure: 3, guess: 1, wrong: 1, sameDay: true});
+    assert.deepEqual(expected.get(qAged), {sure: 20, unsure: 12, guess: 1, wrong: 1, sameDay: false});
+    assert.deepEqual(expected.get(qWrong), {sure: 3, unsure: 2, guess: 1, wrong: 1, sameDay: false});
+
+    // bank_page covers all 4 schedule states across initial and cursor load-ahead pages
+    const bankItems = [];
+    let afterHash = null;
+    let afterId = null;
+    for (let guard = 0; guard < 5; guard++) {
+      const page = await call(
+        who,
+        'traps.bank_page($1::text[], $2::text, $3::text[], $4::text, $5::text, $6::text, $7::uuid, $8::int)',
+        [null, null, ['all'], 'any', '0123456789abcdef0123456789abcdef', afterHash, afterId, 10],
+      );
+      bankItems.push(...page.items);
+      if (!page.hasMore || !page.nextCursor) break;
+      [afterHash, afterId] = page.nextCursor.split('.');
+    }
+    const bankById = new Map(bankItems.map((it) => [it.itemId, it]));
+    for (const id of [qNew, qSameDay, qAged, qWrong]) {
+      assert.ok(bankById.has(id), `bank_page missing ${id}`);
+      assert.deepEqual(bankById.get(id).intervalPreview, expected.get(id), `bank_page intervalPreview mismatch for ${id}`);
+    }
+    assert.ok(!JSON.stringify(bankItems).includes('answerIndex'));
+    assert.ok(!JSON.stringify(bankItems).includes('Rationale'));
+    assert.ok(!JSON.stringify(bankItems).includes('"findings"'));
+
+    // daily_set returns items whose intervalPreview matches preview_intervals exactly
+    const daily = await call(who, 'traps.daily_set(false)');
+    assert.ok(daily.items.length > 0);
+    for (const item of daily.items) {
+      const p = await call(who, 'traps.preview_intervals($1::uuid)', [item.itemId]);
+      assert.deepEqual(item.intervalPreview, p, `daily_set intervalPreview mismatch for ${item.itemId}`);
+    }
+    const dailyById = new Map(daily.items.map((it) => [it.itemId, it]));
+    assert.deepEqual(dailyById.get(qNew)?.intervalPreview, expected.get(qNew));
+    assert.deepEqual(dailyById.get(qAged)?.intervalPreview, expected.get(qAged));
+    assert.deepEqual(dailyById.get(qWrong)?.intervalPreview, expected.get(qWrong));
+    assert.ok(!JSON.stringify(daily.items).includes('answerIndex'));
+    assert.ok(!JSON.stringify(daily.items).includes('Rationale'));
+    assert.ok(!JSON.stringify(daily.items).includes('"findings"'));
+
+    // Without gate.actor(), traps.question_view still works and returns intervalPreview: null
+    const noActor = (await db.query(
+      'select traps.question_view($1::uuid, $2::text, $3::jsonb) as r',
+      [qNew, rNew.concept_id, rNew.body],
+    )).rows[0].r;
+    assert.equal(noActor.itemId, qNew);
+    assert.equal(noActor.intervalPreview, null);
+  });
+
   await t.test('4.1 queue_counts equals queue_set length for all three queues', async () => {
     const who = await newId('student');
     // Seed 2 wrong answers (one sure -> confident miss + recent mistake, one unsure -> recent mistake)
