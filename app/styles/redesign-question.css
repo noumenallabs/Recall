@@ -85,10 +85,10 @@
 .q2-meta-row .trust-strip__summary {
   height: 24px;
   padding: 0 9px;
-  border-radius: 12px;
+  border-radius: 999px;
   background: var(--surface-2);
   border: 1px solid var(--line);
-  font-size: 12px;
+  font-size: var(--text-xs);
   font-weight: 500;
   color: var(--ink-2);
 }
@@ -129,7 +129,7 @@
 .q2-option {
   min-height: 56px;
   padding: 12px 14px;
-  border-radius: 12px;
+  border-radius: var(--radius-m);
   border: 1px solid var(--control-border);
   background: var(--surface);
   gap: 12px;
@@ -182,12 +182,12 @@
 .q2-option--compact {
   min-height: 46px;
   padding: 9px 12px;
-  border-radius: 10px;
+  border-radius: var(--radius-s);
   gap: 10px;
 }
 
 .q2-option--compact .q2-option__text {
-  font-size: 15px;
+  font-size: var(--text-body);
   line-height: 1.3;
 }
 
@@ -264,7 +264,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 4px;
   padding: 4px;
-  border-radius: 12px;
+  border-radius: var(--radius-m);
   background: var(--surface-2);
   border: 0;
 }
@@ -277,7 +277,7 @@
   gap: 5px;
   height: 52px;
   padding: 0 8px;
-  border-radius: 9px;
+  border-radius: var(--radius-s);
   border: 1.5px solid transparent;
   background: transparent;
   color: var(--ink-2);
@@ -329,7 +329,7 @@
 .q2-why {
   padding-left: 12px;
   border-left: 3px solid var(--line-strong);
-  font-size: 14.5px;
+  font-size: var(--text-sm);
   line-height: 1.45;
   color: var(--ink);
   max-width: 65ch;
@@ -396,9 +396,9 @@
 .q2-meta-panel {
   padding: 12px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-s);
   background: var(--surface-2);
-  font-size: 13.5px;
+  font-size: var(--text-meta);
 }
 
 .q2-sources {
@@ -483,6 +483,7 @@
 .q2-miss {
   display: grid;
   gap: 8px;
+  scroll-margin-bottom: 112px;
 }
 
 .q2-miss__title {
@@ -507,7 +508,7 @@
   gap: 7px;
   min-height: 44px;
   padding: 0 12px;
-  border-radius: 10px;
+  border-radius: var(--radius-s);
   border: 1px solid var(--control-border);
   background: var(--surface);
   color: var(--ink);
@@ -587,5 +588,5 @@
 
 .q2-sticky__btn {
   min-height: 50px;
-  border-radius: 10px;
+  border-radius: var(--radius-s);
 }

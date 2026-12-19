@@ -1,12 +1,13 @@
 'use client';
 
 import conceptCatalog from '../../lib/concept-catalog-current.json';
-import {useEffect, useMemo, useState} from 'react';
+import {useEffect, useMemo, useRef, useState} from 'react';
 import Link from 'next/link';
 import {searchConcepts} from '../../lib/concept-search';
 import type {ConceptEntry} from '../../lib/concept-search';
 import type {BankSubject} from '../../lib/traps';
 import {practiceHref} from '../../lib/bank-links';
+import {useAnnouncer} from '../ui';
 import {SubjectMark} from '../ui/SubjectMark';
 import {Chevron} from './Chevron';
 
@@ -38,9 +39,12 @@ export function BankFilterList({
   total: number;
   initialFilter?: BankChipFilter;
 }) {
+  const {announcePolite} = useAnnouncer();
   const [filter, setFilter] = useState<BankChipFilter>(initialFilter);
   const [query, setQuery] = useState('');
   const [index, setIndex] = useState<ConceptEntry[] | null>(null);
+  const hasInteractedRef = useRef(false);
+  const announceModeRef = useRef<'immediate' | 'debounced'>('debounced');
 
   const term = query.trim();
 
@@ -59,6 +63,8 @@ export function BankFilterList({
   }, [term.length, index]);
 
   function selectFilter(next: BankChipFilter) {
+    hasInteractedRef.current = true;
+    announceModeRef.current = 'immediate';
     setFilter(next);
     if (typeof window === 'undefined') return;
     const url = new URL(window.location.href);
@@ -113,6 +119,29 @@ export function BankFilterList({
     return searchConcepts(index, term, 8);
   }, [index, term]);
 
+  useEffect(() => {
+    if (!hasInteractedRef.current) return;
+    const subjectCount = visibleSubjects.length;
+    const conceptCount = conceptMatches.length;
+    let message: string;
+    if (subjectCount === 0) {
+      if (term) {
+        message =
+          conceptCount > 0
+            ? `${conceptCount} matching ${conceptCount === 1 ? 'concept' : 'concepts'}. No subjects match “${term}”.`
+            : `No subjects or concepts match “${term}”.`;
+      } else {
+        message = 'No subjects in this filter yet.';
+      }
+    } else if (term && conceptCount > 0) {
+      message = `${subjectCount} ${subjectCount === 1 ? 'subject' : 'subjects'} and ${conceptCount} ${conceptCount === 1 ? 'concept' : 'concepts'} shown.`;
+    } else {
+      message = `${subjectCount} ${subjectCount === 1 ? 'subject' : 'subjects'} shown.`;
+    }
+    const debounceMs = announceModeRef.current === 'debounced' ? 300 : 0;
+    announcePolite(message, debounceMs);
+  }, [visibleSubjects.length, conceptMatches.length, filter, term, announcePolite]);
+
   const chips: {id: BankChipFilter; label: string; count: number}[] = [
     {id: 'all', label: 'All', count: counts.all},
     {id: 'fix', label: 'To fix', count: counts.fix},
@@ -142,7 +171,11 @@ export function BankFilterList({
           type="search"
           className="rd-bank-search__input"
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(e) => {
+            hasInteractedRef.current = true;
+            announceModeRef.current = 'debounced';
+            setQuery(e.target.value);
+          }}
           onFocus={() => {
             if (!index) void loadConceptIndex().then(setIndex).catch(() => {});
           }}
@@ -154,7 +187,11 @@ export function BankFilterList({
           <button
             type="button"
             className="rd-bank-search__clear"
-            onClick={() => setQuery('')}
+            onClick={() => {
+              hasInteractedRef.current = true;
+              announceModeRef.current = 'immediate';
+              setQuery('');
+            }}
             aria-label="Clear search"
           >
             ×

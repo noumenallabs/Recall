@@ -4,10 +4,10 @@ import { anonymous, emailOTP } from 'better-auth/plugins';
 import { nextCookies } from 'better-auth/next-js';
 import { Pool } from 'pg';
 import { createTransport } from 'nodemailer';
-import { createHmac } from 'node:crypto';
+import { createHmac, randomBytes, randomInt, timingSafeEqual } from 'node:crypto';
 import { headers } from 'next/headers';
 import { cache } from 'react';
-import { INVITED_SESSION_MAX_AGE_SECONDS, invitedSessionIsCurrent } from './session-policy';
+import { INVITED_SESSION_MAX_AGE_SECONDS, invitedSessionIsCurrent, sessionIsCurrentForRole } from './session-policy';
 import { claimsSql, errorCode, runVerifiedPipelined } from './session-pipeline';
 
 const local=(u:URL)=>['localhost','127.0.0.1','[::1]'].includes(u.hostname);
@@ -60,21 +60,38 @@ function build(){
   // Omit defaultValue on disabledAt so Better Auth leaves it out of INSERT/UPDATE under recall_auth_runtime grants.
   user:{additionalFields:{disabledAt:{type:'date',required:false,input:false}}},
   advanced:{database:{generateId:'uuid',joins:true},useSecureCookies:cfg.origin.startsWith('https:')},
-  // Anonymous visitors can return through a renewable session. verifiedUser enforces the
-  // shorter absolute application lifetime for every non-guest in either deployment mode.
+  // Anonymous visitors and upgraded/email students can use renewable sessions when guest mode
+  // is enabled. verifiedUser enforces the 8-hour absolute limit for reviewers, leads, and admins.
   session:cfg.guest?{expiresIn:180*24*60*60,updateAge:24*60*60,cookieCache:{enabled:false}}:{expiresIn:INVITED_SESSION_MAX_AGE_SECONDS,disableSessionRefresh:true,cookieCache:{enabled:false}},
-  plugins:[...(otp?[otp]:[]),...(cfg.guest?[anonymous({emailDomainName:'guest.recall.invalid'})]:[]),nextCookies()]
+  plugins:[...(otp?[otp]:[]),...(cfg.guest?[anonymous({emailDomainName:'guest.recall.invalid',disableDeleteAnonymousUser:true})]:[]),nextCookies()]
  });
- return {cfg,authDb,reviewDb,auth};
+ return {cfg,authDb,reviewDb,auth,mail};
 }
 let runtime:ReturnType<typeof build>|undefined;
 const provider=()=>runtime??=build();
 
+async function roleForUser(userId:string):Promise<string|null>{
+ const c=await provider().reviewDb.connect();
+ try{
+  const results=await c.query(`begin; ${claimsSql(userId)}; select traps.whoami() as r; commit`) as unknown as import('pg').QueryResult[];
+  return (results[2]?.rows[0]?.r as string|null)??null;
+ }catch{
+  try{await c.query('rollback');}catch{}
+  return null;
+ }finally{c.release();}
+}
+
 // Memoised per request: a page and its layout share one session lookup.
 export const verifiedUser=cache(async function verifiedUser(){
- const result=await provider().auth.api.getSession({headers:await headers()});
- const guest=provider().cfg.guest&&(result?.user as {isAnonymous?:boolean}|undefined)?.isAnonymous===true;
- if(!result||result.user.disabledAt!=null||(!guest&&(!result.user.emailVerified||!invitedSessionIsCurrent(result.session.createdAt))))return null;
+ const p=provider();
+ const result=await p.auth.api.getSession({headers:await headers()});
+ const guest=p.cfg.guest&&(result?.user as {isAnonymous?:boolean}|undefined)?.isAnonymous===true;
+ if(!result||result.user.disabledAt!=null||(!guest&&!result.user.emailVerified))return null;
+ if(!guest&&!invitedSessionIsCurrent(result.session.createdAt)){
+  if(!p.cfg.guest)return null;
+  const role=await roleForUser(result.user.id);
+  if(!sessionIsCurrentForRole(role,result.session))return null;
+ }
  return result.user;
 });
 
@@ -146,13 +163,205 @@ export async function otpVerify(email:string,otp:string){
 export async function endSession(){
  await provider().auth.api.signOut({headers:await headers()});
 }
-async function budget(email:string,kind:string,limit:number){
+async function budget(key:string,kind:string,limit:number){
  const p=provider();
- const bucket=createHmac('sha256',p.cfg.secret).update(kind+'\0'+email).digest('hex');
+ const bucket=createHmac('sha256',p.cfg.secret).update(kind+'\0'+key).digest('hex');
  const found=await p.authDb.query(`insert into recall_auth.otp_budget as b(bucket,window_base,used)
   values($1,date_bin(interval '15 minutes',now(),timestamptz '2020-01-01T00:00Z'),1)
   on conflict(bucket,window_base) do update set used=b.used+1 where b.used<$2 returning used`,[bucket,limit]);
  return Boolean(found.rowCount);
+}
+
+const GUEST_UPGRADE_OTP_TTL_SECONDS = 300;
+const GUEST_UPGRADE_MAX_ATTEMPTS = 3;
+const GUEST_CONFLICT_TTL_SECONDS = 600;
+
+function hashSecret(secret:string,scope:string,value:string){
+ return createHmac('sha256',secret).update(scope+'\0'+value).digest('hex');
+}
+function safeEqualHex(a:string,b:string){
+ if(a.length!==b.length)return false;
+ return timingSafeEqual(Buffer.from(a,'utf8'),Buffer.from(b,'utf8'));
+}
+async function activeGuestUser(){
+ const p=provider();
+ if(!p.cfg.guest||!p.cfg.smtp||!p.mail)return null;
+ const user=await verifiedUser();
+ if(!user||(user as {isAnonymous?:boolean}).isAnonymous!==true)return null;
+ return user;
+}
+
+export async function guestUpgradeOtpRequest(rawEmail:string):Promise<boolean>{
+ const guest=await activeGuestUser();
+ if(!guest)return false;
+ const email=rawEmail.trim().toLowerCase();
+ if(!email||email.length>254||email.endsWith('@guest.recall.invalid'))return false;
+ const p=provider();
+ // Enforce both per-guest and per-email rate limits in recall_auth.otp_budget.
+ const guestAllowed=await budget(`guest:${guest.id}`,'upgrade-send',5);
+ if(!guestAllowed)return false;
+ const emailAllowed=await budget(email,'upgrade-send',3);
+ if(!emailAllowed)return false;
+
+ const otp=String(randomInt(0,1_000_000)).padStart(6,'0');
+ const identifier=`guest-upgrade:${guest.id}:${email}`;
+ const value=`${hashSecret(p.cfg.secret,identifier,otp)}:0`;
+ await p.authDb.query('delete from recall_auth.verification where identifier=$1',[identifier]);
+ await p.authDb.query(
+  `insert into recall_auth.verification(id,identifier,value,"expiresAt","createdAt","updatedAt")
+   values(gen_random_uuid(),$1,$2,now()+($3::int * interval '1 second'),now(),now())`,
+  [identifier,value,GUEST_UPGRADE_OTP_TTL_SECONDS]
+ );
+ await p.mail!.sendMail({
+  from:p.cfg.from!,
+  to:email,
+  subject:'Your Recall verification code',
+  text:`Your Recall verification code is ${otp}. It expires in five minutes. If you did not request it, ignore this message.`
+ });
+ return true;
+}
+
+export type GuestUpgradeVerifyResult=
+ | {status:'upgraded';email:string}
+ | {status:'conflict';email:string;conflictToken:string;canMerge:boolean}
+ | {status:'invalid'};
+
+export async function guestUpgradeOtpVerify(rawEmail:string,rawOtp:string):Promise<GuestUpgradeVerifyResult>{
+ const guest=await activeGuestUser();
+ if(!guest)return {status:'invalid'};
+ const email=rawEmail.trim().toLowerCase();
+ const otp=rawOtp.trim();
+ if(!email||email.length>254||email.endsWith('@guest.recall.invalid')||!/^\d{6}$/.test(otp))return {status:'invalid'};
+ const p=provider();
+ // Enforce both per-guest and per-email verification rate limits.
+ const guestAllowed=await budget(`guest:${guest.id}`,'upgrade-verify',9);
+ if(!guestAllowed)return {status:'invalid'};
+ const emailAllowed=await budget(email,'upgrade-verify',9);
+ if(!emailAllowed)return {status:'invalid'};
+
+ const identifier=`guest-upgrade:${guest.id}:${email}`;
+ const found=await p.authDb.query<{id:string;value:string}>(
+  `update recall_auth.verification
+   set value=split_part(value,':',1)||':'||((split_part(value,':',2))::int+1)::text,
+       "updatedAt"=now()
+   where id=(
+    select id from recall_auth.verification
+    where identifier=$1 and "expiresAt">now() and (split_part(value,':',2))::int<$2
+    order by "createdAt" desc limit 1
+   )
+   returning id,value`,
+  [identifier,GUEST_UPGRADE_MAX_ATTEMPTS]
+ );
+ if(!found.rowCount)return {status:'invalid'};
+ const row=found.rows[0];
+ const [storedHash,attemptsStr]=row.value.split(':');
+ const attempts=Number(attemptsStr);
+ const expectedHash=hashSecret(p.cfg.secret,identifier,otp);
+ if(!storedHash||!safeEqualHex(storedHash,expectedHash)){
+  if(attempts>=GUEST_UPGRADE_MAX_ATTEMPTS){
+   await p.authDb.query('delete from recall_auth.verification where id=$1',[row.id]);
+  }
+  return {status:'invalid'};
+ }
+ await p.authDb.query('delete from recall_auth.verification where id=$1',[row.id]);
+
+ const upgraded=await p.authDb.query<{status:string}>('select recall_auth.upgrade_guest($1::uuid,$2::text) as status',[guest.id,email]);
+ if(upgraded.rows[0]?.status==='upgraded'){
+  return {status:'upgraded',email};
+ }
+
+ // Email already belongs to another account: issue a short-lived single-use conflict token.
+ const existing=await p.authDb.query<{id:string;disabledAt:Date|null}>(
+  'select id,"disabledAt" from recall_auth."user" where email=$1',[email]
+ );
+ if(!existing.rowCount||existing.rows[0].disabledAt!==null||existing.rows[0].id===guest.id){
+  return {status:'invalid'};
+ }
+ const targetId=existing.rows[0].id;
+ let canMerge=false;
+ const c=await p.reviewDb.connect();
+ try{
+  await beginAs(c,guest.id);
+  const res=await c.query<{ok:boolean}>('select traps.is_mergeable_student($1::uuid) as ok',[targetId]);
+  await c.query('commit');
+  canMerge=Boolean(res.rows[0]?.ok);
+ }catch{
+  try{await c.query('rollback');}catch{}
+  canMerge=false;
+ }finally{c.release();}
+
+ const conflictToken=randomBytes(24).toString('base64url');
+ const conflictId=`guest-conflict:${guest.id}:${targetId}`;
+ const conflictHash=hashSecret(p.cfg.secret,conflictId,conflictToken);
+ await p.authDb.query('delete from recall_auth.verification where identifier like $1',[`guest-conflict:${guest.id}:%`]);
+ await p.authDb.query(
+  `insert into recall_auth.verification(id,identifier,value,"expiresAt","createdAt","updatedAt")
+   values(gen_random_uuid(),$1,$2,now()+($3::int * interval '1 second'),now(),now())`,
+  [conflictId,`${conflictHash}:${email}`,GUEST_CONFLICT_TTL_SECONDS]
+ );
+ return {status:'conflict',email,conflictToken,canMerge};
+}
+
+export async function guestUpgradeResolveConflict(
+ conflictToken:string,
+ rawEmail:string,
+ mode:'merge'|'switch'
+):Promise<{ok:true}|{ok:false;message:string}>{
+ const guest=await activeGuestUser();
+ if(!guest)return {ok:false,message:'Your guest session ended. Reload and try again.'};
+ const email=rawEmail.trim().toLowerCase();
+ if(!conflictToken||!email)return {ok:false,message:'Your verification expired. Request a new code and try again.'};
+ const p=provider();
+ const existing=await p.authDb.query<{id:string;disabledAt:Date|null}>(
+  'select id,"disabledAt" from recall_auth."user" where email=$1',[email]
+ );
+ if(!existing.rowCount||existing.rows[0].disabledAt!==null||existing.rows[0].id===guest.id){
+  return {ok:false,message:'That account is no longer available. Request a new code and try again.'};
+ }
+ const targetId=existing.rows[0].id;
+ const conflictId=`guest-conflict:${guest.id}:${targetId}`;
+ const found=await p.authDb.query<{id:string;value:string}>(
+  'select id,value from recall_auth.verification where identifier=$1 and "expiresAt">now() order by "createdAt" desc limit 1',
+  [conflictId]
+ );
+ if(!found.rowCount)return {ok:false,message:'Your verification expired. Request a new code and try again.'};
+ const row=found.rows[0];
+ const colonIdx=row.value.indexOf(':');
+ const storedHash=colonIdx>0?row.value.slice(0,colonIdx):'';
+ const storedEmail=colonIdx>0?row.value.slice(colonIdx+1):'';
+ const expectedHash=hashSecret(p.cfg.secret,conflictId,conflictToken);
+ if(storedEmail!==email||!safeEqualHex(storedHash,expectedHash)){
+  return {ok:false,message:'Your verification expired. Request a new code and try again.'};
+ }
+ // Consume single-use conflict token before mutating data.
+ await p.authDb.query('delete from recall_auth.verification where id=$1',[row.id]);
+
+ if(mode==='merge'){
+  const c=await p.reviewDb.connect();
+  try{
+   await beginAs(c,guest.id);
+   await c.query('select traps.merge_guest_into_student($1::uuid)',[targetId]);
+   await c.query('commit');
+  }catch(error){
+   try{await c.query('rollback');}catch{}
+   const code=errorCode(error);
+   return {ok:false,message:code==='42501'?'This account cannot merge guest study history. You can still switch to it without merging.':'Could not merge your guest progress. Try again.'};
+  }finally{c.release();}
+ }
+
+ // Establish a verified session for the existing target account via Better Auth.
+ const oneTimeOtp=await p.auth.api.createVerificationOTP({body:{email,type:'sign-in'}});
+ const signedIn=await p.auth.api.signInEmailOTP({body:{email,otp:oneTimeOtp},headers:await headers()});
+ if(!signedIn?.user?.emailVerified){
+  return {ok:false,message:'Could not sign in to that account. Try again.'};
+ }
+
+ if(mode==='merge'){
+  await p.authDb.query('select recall_auth.disable_merged_guest($1::uuid)',[guest.id]);
+ }else{
+  await p.authDb.query('delete from recall_auth.session where "userId"=$1',[guest.id]);
+ }
+ return {ok:true};
 }
 
 export { errorCode };

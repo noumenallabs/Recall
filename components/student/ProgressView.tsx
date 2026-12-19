@@ -1,4 +1,4 @@
-import {ChevronRight} from 'lucide-react';
+import {ChevronRight, Download} from 'lucide-react';
 import {LinkButton} from '../ui';
 import {CountdownLinkMeta, CountdownPlanner} from './CountdownPlanner';
 import {ProgressTabs} from './ProgressTabs';
@@ -188,12 +188,23 @@ export function ProgressView({
       <div className="ms2-grid">
         <div className="ms2-col ms2-col--primary">
           <header className="ms2-header">
-            <h1 className="ms2-h1">Mark sheet</h1>
-            <p className="ms2-meta">
-              {progress.answered > 0
-                ? `${progress.answered.toLocaleString('en-IN')} answered`
-                : 'Answer some questions and your marks show up here.'}
-            </p>
+            <div className="ms2-header__main">
+              <h1 className="ms2-h1">Mark sheet</h1>
+              <p className="ms2-meta">
+                {progress.answered > 0
+                  ? `${progress.answered.toLocaleString('en-IN')} answered`
+                  : 'Answer some questions and your marks show up here.'}
+              </p>
+            </div>
+            <a
+              href="/settings/export"
+              download
+              className="ms2-export"
+              aria-label="Export my study history"
+            >
+              <Download size={16} aria-hidden="true" focusable="false" />
+              <span>Export</span>
+            </a>
           </header>
 
           <div className="ms2-tiles">

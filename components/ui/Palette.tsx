@@ -2,6 +2,7 @@
 
 import {memo, useState} from 'react';
 import {cx} from './cx';
+import {useAnnouncer} from './LiveRegion';
 
 export type PaletteItemState = 'unanswered' | 'answered' | 'marked' | 'current';
 
@@ -23,11 +24,23 @@ export type PaletteProps = {
 };
 
 export const Palette = memo(function Palette({items, currentIndex, onSelect, showFilters = true, className}: PaletteProps) {
+  const {announcePolite} = useAnnouncer();
   const [filter, setFilter] = useState<PaletteFilter>('all');
 
   const answeredCount = items.filter((item) => item.answered).length;
   const markedCount = items.filter((item) => item.marked).length;
   const unansweredCount = items.length - answeredCount;
+
+  function selectFilter(next: PaletteFilter) {
+    setFilter(next);
+    const count = next === 'all' ? items.length : next === 'marked' ? markedCount : unansweredCount;
+    if (count === 0) {
+      announcePolite('No questions match this filter.');
+    } else {
+      const label = next === 'all' ? 'all' : next === 'marked' ? 'marked' : 'not answered';
+      announcePolite(`Showing ${count} ${count === 1 ? 'question' : 'questions'} (${label}).`);
+    }
+  }
 
   const visible = items.filter((item) => {
     if (filter === 'marked') return item.marked;
@@ -43,7 +56,7 @@ export const Palette = memo(function Palette({items, currentIndex, onSelect, sho
             type="button"
             className="ui-chip"
             aria-pressed={filter === 'all'}
-            onClick={() => setFilter('all')}
+            onClick={() => selectFilter('all')}
           >
             All <span className="ui-num">({items.length})</span>
           </button>
@@ -51,7 +64,7 @@ export const Palette = memo(function Palette({items, currentIndex, onSelect, sho
             type="button"
             className="ui-chip"
             aria-pressed={filter === 'marked'}
-            onClick={() => setFilter('marked')}
+            onClick={() => selectFilter('marked')}
           >
             Marked <span className="ui-num">({markedCount})</span>
           </button>
@@ -59,7 +72,7 @@ export const Palette = memo(function Palette({items, currentIndex, onSelect, sho
             type="button"
             className="ui-chip"
             aria-pressed={filter === 'unanswered'}
-            onClick={() => setFilter('unanswered')}
+            onClick={() => selectFilter('unanswered')}
           >
             Not answered <span className="ui-num">({unansweredCount})</span>
           </button>
