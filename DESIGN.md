@@ -91,11 +91,77 @@ Each subject has one mark: a Lucide glyph in the subject's own colour with a sho
 
 - **Radii:** `--radius-s` 8px (buttons, inputs, compact options), `--radius-m` 12px (cards, search bars, segmented tracks, question options), 999px pill (filter chips and status badges), 50% for round marks. The design check caps other raw radii at today's count; lower the cap in `tests/design-tokens.test.mjs` when you clean one up, never raise it.
 - **Spacing:** `--space-1`…`--space-8` = 4, 8, 12, 16, 20, 24, 32, 48px.
-- **Elevation:** `--shadow-1` (cards that lift), `--shadow-sheet` (bottom sheets), `--shadow-pop` (popovers and the tour card). Nothing else casts a shadow.
+- **Elevation:** `--shadow-1` (cards that lift), `--shadow-sheet` (bottom sheets), `--shadow-pop` (popovers and the tour card), each with dark-mode overrides. Nothing else casts a shadow; inset borders and focus rings use `--ring-*` hairline tokens.
+- **Stacking (`--z-*`):** `--z-base` (1), `--z-sticky` (10), `--z-nav` (20), `--z-popover` (30), `--z-modal` (40), `--z-tour` (80). No raw `z-index` values in student CSS.
 - **Motion:** `--dur-fast` 80ms (tactile press feedback on tabs and options), `--dur-base` 150ms (progress fills, switches, chevrons, sheets, toasts, and rationale reveals), `--dur-slow` 200ms (home tour spotlight movement), paired with `--ease-out` (`cubic-bezier(.2,.7,.2,1)`). Student stylesheets animate only `transform` and `opacity` and resolve immediately under `prefers-reduced-motion: reduce`; `tests/design-tokens.test.mjs` guards both rules.
 - **Mobile app bar:** 52px tall, serif 21px wordmark on the left, at most one 44px icon button on the right (Settings gear on `/`, Export download on `/progress`, none elsewhere). Desktop uses `TopNav`.
 - **Focus header:** 56px tall, 44px close button (`Leave paper`), 4px segmented progress strip, tabular `{n}/{total}` count.
 - **Touch targets:** 44px minimum on interactive controls.
+
+## Desktop layout & breakpoints
+
+- **Single-column reading measure:** `--gutter: max(var(--space-4), calc(50% - 280px))` keeps prose, question stems, and forms in a comfortable 560px reading column on desktop while maintaining 16px side gutters on phones.
+- **Breakpoints:**
+  - `640px`: narrow-mobile CTA stacking switches to inline actions; secondary metadata expands.
+  - `720px`: intermediate layout expansion for multi-column option/stat bands.
+  - `900px`: wide review and table layouts expand horizontally.
+  - `960px`: primary mobile-to-desktop chrome switch — `BottomNav` hides (`display: none`), `TopNav` appears inside `StudentAppBar`, sticky bottom padding clears, and Home switches to a 2-column grid (`grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)`).
+  - `1100px`: wide desktop container ceiling for multi-panel layouts.
+- **Grids:** Home uses `minmax(0, 1fr) minmax(0, 1fr)` at `>=960px`; Progress and Questions stat bands use `repeat(3, minmax(0, 1fr))`; every grid child sets `min-width: 0` so long titles or inline bars never expand a track past the viewport.
+
+## Motion
+
+- **Easing:** `--ease-out: cubic-bezier(.2,.7,.2,1)` for UI transitions and entrances; `cubic-bezier(0.22, 1, 0.36, 1)` for `recall-pen-draw` strokes.
+- **Durations:**
+  - `80ms ease` (`transform`, `opacity`): immediate press/tap feedback on interactive controls.
+  - `120ms ease` (`opacity`): main-content view transitions.
+  - `150ms var(--ease-out)`: `ui-rise` sheet/toast entrance, progress bar width fill, and option/card hover transforms.
+  - `180ms` (`110ms` / `105ms` with `95ms` delay on paired strokes): `recall-pen-draw` examiner check and cross marks.
+  - `200ms ease`: home tour spotlight repositioning.
+  - `800ms linear infinite`: `ui-spin` button loading spinner.
+  - `900ms ease-in-out infinite alternate`: `ui-nav-pending` navigation pending indicator.
+- **Reduced motion:** `@media (prefers-reduced-motion: reduce)` clamps all animations and transitions to `0.01ms` (`animation: none` on pen strokes) so motion is never required to understand state.
+
+## Component specs & states
+
+Live specimens for every primitive and chart live in `/kit`, and all 21 student routes live in `/preview/[screen]` (both gated behind `LOCAL_KIT=1`). `tests/design-tokens.test.mjs` fails the build if any `components/ui/*`, `components/student/charts/*`, or `app/(student)/**/page.tsx` file is unregistered.
+
+### UI primitives (`components/ui/*`)
+
+| Module | Exports | Key props & states |
+|---|---|---|
+| `AppBar` | `AppBar` | `title`, `as`, `backHref`, `backLabel`, `right`; 52px mobile bar. |
+| `StudentAppBar` | `StudentAppBar` | Production chrome bar; hides on all 8 focus paths (`/study`, `/hunt`, `/practice`, `/diagnostic`, `/recheck`, `/blind`, `/bank/practice`, `/onboarding`); shows mobile Settings on `/` and Export on `/progress`; supports `pathnameOverride` and `inline` for QA. |
+| `BottomNav` | `BottomNav`, `TopNav`, `isFocusPath` | 5 tabs (`Home`, `Questions`, `Log a miss`, `Mark sheet`, `My tests`); `TopNav` adds `Settings` (+ optional `Guide`); supports `inline` and `activePath`. |
+| `Button` | `Button`, `LinkButton`, `buttonClassName` | `variant`: `primary`, `secondary`, `ghost`, `danger-ghost`; `size`: `md` (44px), `lg` (52px full-width); `loading`, `disabled`. |
+| `Card` | `Card` | `as` (`div`/`section`/`article`), `padding`: `none`, `sm` (12px), `md` (20px), `lg` (24px). |
+| `Chip` | `Chip`, `Tag` | Interactive filter `Chip` (`selected`, `aria-pressed`, 44px target) and non-interactive pill `Tag`. |
+| `ConfidenceStrip` | `ConfidenceStrip`, `formatIntervalDays` | 3-choice confidence selector (`sure`, `unsure`, `guess`) with optional interval previews; never submits grading. |
+| `EmptyState` | `EmptyState` | `title`, `body`, optional `action` button. |
+| `Field` | `TextField`, `NumberField`, `DateField`, `SelectField` | `label`, `hint`, `error`, native validation and 44px+ input targets. |
+| `OptionButton` | `OptionButton` | `letter`, `state`: `idle`, `selected`, `correct`, `wrong`, `dimmed`; `compact` modifier for dense review lists. |
+| `Palette` | `Palette` | Mock question navigator with `all`/`marked`/`unanswered` filter chips and `unanswered`/`answered`/`marked`/`current` cell states. |
+| `Progress` | `Progress` | Accessible progress bar (`label`, `value` 0–100) with 150ms `--ease-out` width transition. |
+| `PwaManager` | `PwaManager` | Service worker registration, offline banner, and 3rd-session install prompt; supports `previewState` (`offline`/`install`) in `/kit`. |
+| `ReviewBadge` | `ReviewBadge` | Provenance status badge indicating review state. |
+| `ShareBar` | `ShareBar` | Horizontal percentage bar (`percent`, `isCorrect`, `isPicked`) showing peer option distribution. |
+| `Sheet` | `Sheet` | Modal bottom sheet (`open`, `onClose`, `title`) with `--scrim` backdrop and `--shadow-sheet`. |
+| `Stat` | `Stat` | Tabular display numeral (`label`, `value`, `delta`, `tone`: `default`/`trap`). |
+| `SubjectMark` | `SubjectMark`, `hasSubjectMark` | Decorative Lucide glyph + pen stroke in `--subject-*` colour (`size`: 18, 34, 56). |
+| `Timeline` | `Timeline` | Vertical status list (`steps` with `done`, `current`, `pending` states, `timestamp`, `detail`). |
+| `Toast` | `ToastProvider`, `useToast` | Transient polite status toast (`ui-rise` 150ms). |
+
+### Student charts (`components/student/charts/*`)
+
+| Module | Role & accessibility |
+|---|---|
+| `BaselineRing` | 76×76 segmented progress ring (<=40 segments, continuous fallback >40); `role="img"` with natural-language `aria-label`. |
+| `TwoWeeks` | 14-column past/future ledger (7 days done stacked right/wrong hatch + 7 days due on `--surface-2`); `role="img"` SVG. |
+| `SubjectTreemap` | Squarified subject bank treemap with `SubjectMark` glyphs and due-review indicators; container-query responsive labels. |
+| `CoverageBar` | Stacked percentage-width SVG bar (`right`, `wrong` hatch, `unseen`) + `CoverageLegend`; `role="img"` with `aria-label`. |
+| `AnswerStrip` | Answer-order glyph strip pairing shape (check, dashed circle, cross, ringed cross) with colour + `ChartTip`. |
+| `ChartTip` | Shared hover and keyboard-focus tooltip wrapper reading `data-tip` and `data-tip-label`. |
+| `ConceptExplorer` | Filterable single-SVG concept matrix (`role="img"`) with docked inspector strip, search input, and `CoverageBar` list. |
 
 ## Accessibility & craft rules
 
@@ -107,6 +173,7 @@ Each subject has one mark: a Lucide glyph in the subject's own colour with a sho
 
 ## Changelog
 
-- 2026-12-13: v3. Fixed dark values and radii to match the code; added subject marks and `--subject-*` colours, `--pen-ink`, `--scrim`, `--shadow-pop`; `--font-display` now resolves to Source Serif 4 (it pointed at an undefined variable, so big numerals fell back to sans); added the design check in `tests/design-tokens.test.mjs`. The fuller reference, with component previews, is the "Recall Design System" artifact (https://claude.ai/artifact/BQEtn3z7Jma13uMX5hnBKK).
+- 2026-12-19: v4. Upgraded `/kit` and `/preview/[screen]` (`LOCAL_KIT=1`) into a complete in-repo design system lab covering live tokens, all 20 `components/ui/*` primitives, all 7 `components/student/charts/*` modules, and all 21 student routes with `StudentAppBar`; replaced the external artifact reference with in-repo component, motion, and desktop layout rules; extended `tests/design-tokens.test.mjs` with automated parity checks.
+- 2026-12-13: v3. Fixed dark values and radii to match the code; added subject marks and `--subject-*` colours, `--pen-ink`, `--scrim`, `--shadow-pop`; `--font-display` now resolves to Source Serif 4 (it pointed at an undefined variable, so big numerals fell back to sans); added the design check in `tests/design-tokens.test.mjs`.
 - 2026-12-12: v2 (Round 2 "Same Recall, less reading"). Aligned tokens with `app/globals.css` (Source Serif 4 + system UI + Caveat, `--accent` blue, `--ink-3`, `--trap` crimson, `--chart-*`), codified the five rules, mobile app bar, focus paper header, and eight redesigned student screens.
 - 2026-12-09: v1. Initial marked-answer-sheet system.

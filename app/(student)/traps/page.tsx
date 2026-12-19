@@ -1,5 +1,5 @@
 import type {Metadata} from 'next';
-import {onboardingState, overview, requireStudent} from '../../../lib/traps';
+import {onboardingState, overview, recentMocks, requireStudent} from '../../../lib/traps';
 import {onboardingEnabled} from '../../../lib/onboarding';
 import {redirect} from 'next/navigation';
 import {TrapsView, parseTab} from '../../../components/student/TrapsView';
@@ -12,9 +12,10 @@ export const dynamic = 'force-dynamic';
 export default async function TrapsPage({searchParams}: {searchParams: Promise<{tab?: string | string[]}>}) {
   await requireStudent();
   const obOn = onboardingEnabled();
-  const [query, data, ob] = await Promise.all([
+  const [query, data, mocks, ob] = await Promise.all([
     searchParams,
     overview(),
+    recentMocks(10),
     obOn ? onboardingState() : Promise.resolve(null),
   ]);
   if (!data) redirect('/');
@@ -23,7 +24,7 @@ export default async function TrapsPage({searchParams}: {searchParams: Promise<{
   return (
     <main className="student-main">
       {showTip ? <TipSlip tipId="traps" enabled /> : null}
-      <TrapsView overview={data} tab={tab} />
+      <TrapsView overview={data} recentMocks={mocks ?? []} tab={tab} />
     </main>
   );
 }
