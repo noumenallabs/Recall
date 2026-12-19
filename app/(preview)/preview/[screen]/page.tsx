@@ -7,6 +7,7 @@ import {HuntFlow} from '../../../../components/student/HuntFlow';
 import {LogFlow} from '../../../../components/student/LogFlow';
 import {ReceiptView} from '../../../../components/student/ReceiptView';
 import {SettingsForm} from '../../../../components/student/SettingsForm';
+import {SuspendedItemsList} from '../../../../components/student/SuspendedItemsList';
 import {StudyFlow} from '../../../../components/student/StudyFlow';
 import {TrapsView, parseTab} from '../../../../components/student/TrapsView';
 import {BankHub} from '../../../../components/student/BankHub';
@@ -41,6 +42,7 @@ import type {
   Receipt,
   RecentMockRow,
   StudyCard,
+  SuspendedItemRow,
   TodayTrapSummary,
 } from '../../../../lib/traps';
 import {SUBJECTS} from '../../../../lib/traps';
@@ -247,6 +249,25 @@ const MOCK_REVIEW_ITEMS: MockReviewItem[] = [
     confidence: 'sure',
     marked: true,
     outcome: 'wrong',
+  },
+];
+
+const PAUSED_ITEMS: SuspendedItemRow[] = [
+  {
+    itemId: '00000000-0000-4000-8000-0000000000p1',
+    conceptId: 'FIX-a',
+    title: 'Fixture concept A',
+    subject: 'Anatomy',
+    stemPreview: 'Fixture question 1: which option is the placeholder answer?',
+    suspendedAt: '2026-12-09T09:00:00Z',
+  },
+  {
+    itemId: '00000000-0000-4000-8000-0000000000p2',
+    conceptId: 'FIX-b',
+    title: 'Fixture concept B',
+    subject: 'Pathology',
+    stemPreview: 'Fixture question 2: which option is the placeholder answer?',
+    suspendedAt: '2026-12-07T14:30:00Z',
   },
 ];
 
@@ -696,6 +717,19 @@ function screen(name: string, query: Record<string, string | string[] | undefine
         </div>
       );
     }
+    case 'paused':
+      return (
+        <div className="student-stack">
+          <p className="ui-small"><Link href="/settings">Back to Settings</Link></p>
+          <header className="student-section">
+            <h1 className="student-h1">Paused cards</h1>
+            <p className="ui-small student-muted">
+              Suspended questions stay out of your daily practice, review queues, and study cards until you un-suspend them.
+            </p>
+          </header>
+          <SuspendedItemsList initialItems={q('state') === 'empty' ? [] : PAUSED_ITEMS} preview />
+        </div>
+      );
     case 'reports':
       return (
         <div className="student-stack">
