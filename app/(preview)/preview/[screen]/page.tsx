@@ -148,7 +148,13 @@ function screen(name: string, query: Record<string, string | string[] | undefine
     case 'diagnostic':
       return <QuizFlow mode="diagnostic" items={QUIZ} preview />;
     case 'progress':
-      return <ProgressView progress={q('state') === 'first' ? FIRST_PROGRESS : PROGRESS} home={q('state') === 'first' ? FIRST_HOME : HOME} />;
+      return (
+        <ProgressView
+          progress={q('state') === 'first' ? FIRST_PROGRESS : PROGRESS}
+          home={q('state') === 'first' ? FIRST_HOME : HOME}
+          concepts={q('state') === 'first' ? [] : OVERVIEW.concepts}
+        />
+      );
     case 'log':
       return <LogFlow subjects={SUBJECTS} preview />;
     case 'study':
@@ -184,7 +190,13 @@ function screen(name: string, query: Record<string, string | string[] | undefine
       return (
         <div className="student-stack">
           <h1 className="student-h1">Settings</h1>
-          <SettingsForm initial={{exam: 'neetpg', showMarks: false, reminder: null}} showOnboarding preview />
+          <SettingsForm
+            initial={{exam: 'neetpg', showMarks: false, reminder: null}}
+            subjects={SUBJECTS}
+            concepts={OVERVIEW.concepts}
+            showOnboarding
+            preview
+          />
         </div>
       );
     default:
