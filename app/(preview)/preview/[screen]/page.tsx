@@ -147,14 +147,21 @@ function screen(name: string, query: Record<string, string | string[] | undefine
       return <QuizFlow mode="daily" items={QUIZ} answeredBefore={7} preview />;
     case 'diagnostic':
       return <QuizFlow mode="diagnostic" items={QUIZ} preview />;
-    case 'progress':
+    case 'progress': {
+      const previewExam = q('exam') === 'inicet' ? 'inicet' : 'neetpg';
+      const previewShowMarks = q('showMarks') !== '0' && q('showMarks') !== 'false';
+      const previewTargetSitting = q('targetSitting') ?? null;
       return (
         <ProgressView
           progress={q('state') === 'first' ? FIRST_PROGRESS : PROGRESS}
           home={q('state') === 'first' ? FIRST_HOME : HOME}
+          exam={previewExam}
+          showMarks={previewShowMarks}
+          targetSitting={previewTargetSitting}
           concepts={q('state') === 'first' ? [] : OVERVIEW.concepts}
         />
       );
+    }
     case 'log':
       return <LogFlow subjects={SUBJECTS} preview />;
     case 'study':
