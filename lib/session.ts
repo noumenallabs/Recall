@@ -84,15 +84,13 @@ async function beginAs(c:import('pg').PoolClient,id:string){
  await c.query(`begin; ${claimsSql(id)}`);
 }
 // Runs one parameter-free statement for a known user id in a single simple-protocol round trip.
-async function onceAs<T>(id:string, sql:string, hooks?:{onConnected?:()=>void;onSettled?:()=>void}):Promise<{rows:T[]}>{
+async function onceAs<T>(id:string, sql:string):Promise<{rows:T[]}>{
  if(sql.includes(';'))throw new Error('asVerifiedOnce takes a single statement');
  const batch=`begin; ${claimsSql(id)}; ${sql}; commit`;
  const c=await provider().reviewDb.connect();
- hooks?.onConnected?.();
  let broken=false;
  try{
   const results=await c.query(batch) as unknown as import('pg').QueryResult[];
-  hooks?.onSettled?.();
   return {rows:results[2].rows as T[]};
  }catch(error){
   // A failed statement leaves the transaction open and aborted; the commit after it never ran.
@@ -145,10 +143,15 @@ async function budget(email:string,kind:string,limit:number){
 export { errorCode };
 export type RuntimeTiming = 'rpc' | 'answer' | 'home' | 'progress' | 'daily';
 
-export async function asVerified<T>(query:(c:import('pg').PoolClient)=>Promise<T>, timing?: RuntimeTiming){
+async function withVerifiedSession<T>(
+ run:(c:import('pg').PoolClient, userId:string, lap:()=>number)=>Promise<T>,
+ timing:RuntimeTiming|undefined,
+ extraMs:(ms:(n:number)=>number)=>Record<string,number>,
+ meta?:{single?:true}
+):Promise<T|null>{
  const log = Boolean(timing) && process.env.RECALL_PERF_LOGS === '1';
  const start = log ? performance.now() : 0;
- let auth=0, pool=0, claims=0, db=0, commit=0, ok=false;
+ let auth=0, pool=0, ok=false;
  let c: import('pg').PoolClient | undefined;
  let broken=false;
  try{
@@ -156,18 +159,20 @@ export async function asVerified<T>(query:(c:import('pg').PoolClient)=>Promise<T
   if(log) auth=performance.now()-start;
   if(!user)return null;
   let mark=log?performance.now():0;
+  const lap=()=>{
+   if(!log)return 0;
+   const now=performance.now();
+   const elapsed=now-mark;
+   mark=now;
+   return elapsed;
+  };
   c=await provider().reviewDb.connect();
-  if(log) { pool=performance.now()-mark; mark=performance.now(); }
-  // Identity comes from a live server-side session, not a browser field or JWT claim.
-  await beginAs(c,user.id);
-  if(log) { claims=performance.now()-mark; mark=performance.now(); }
-  const result=await query(c);
-  if(log) { db=performance.now()-mark; mark=performance.now(); }
-  await c.query('commit');
-  if(log) commit=performance.now()-mark;
+  pool=lap();
+  const result=await run(c,user.id,lap);
   ok=true;
   return result;
  }catch(error){
+  // A failed statement leaves the transaction open and aborted; the commit after it never ran.
   if(c)try{await c.query('rollback');}catch{broken=true;}
   throw error;
  }finally{
@@ -175,11 +180,29 @@ export async function asVerified<T>(query:(c:import('pg').PoolClient)=>Promise<T
   if(log) {
    const ms=(n:number)=>Math.round(n*10)/10;
    // Static labels and durations only: no URLs, IDs, IPs or request payloads.
-   console.info(JSON.stringify({event:'recall_rpc_timing',op:timing,ok,authMs:ms(auth),poolMs:ms(pool),
-    claimsMs:ms(claims),dbMs:ms(db),commitMs:ms(commit),totalMs:ms(performance.now()-start)}));
+   console.info(JSON.stringify({event:'recall_rpc_timing',op:timing,ok,...meta,authMs:ms(auth),poolMs:ms(pool),
+    ...extraMs(ms),totalMs:ms(performance.now()-start)}));
   }
  }
 }
+export async function asVerified<T>(query:(c:import('pg').PoolClient)=>Promise<T>, timing?: RuntimeTiming){
+ let claims=0, db=0, commit=0;
+ return withVerifiedSession(
+  async (c,userId,lap)=>{
+   // Identity comes from a live server-side session, not a browser field or JWT claim.
+   await beginAs(c,userId);
+   claims=lap();
+   const result=await query(c);
+   db=lap();
+   await c.query('commit');
+   commit=lap();
+   return result;
+  },
+  timing,
+  ms=>({claimsMs:ms(claims),dbMs:ms(db),commitMs:ms(commit)})
+ );
+}
+
 /**
  * Runs one parameter-free statement as the verified user in a single round trip: begin, the
  * identity claim, the statement and commit go to Postgres as one simple-protocol message, where
@@ -188,27 +211,17 @@ export async function asVerified<T>(query:(c:import('pg').PoolClient)=>Promise<T
  */
 export async function asVerifiedOnce<T>(sql:string, timing?: RuntimeTiming):Promise<{rows:T[]}|null>{
  if(sql.includes(';'))throw new Error('asVerifiedOnce takes a single statement');
- const log = Boolean(timing) && process.env.RECALL_PERF_LOGS === '1';
- const start = log ? performance.now() : 0;
- let auth=0, pool=0, db=0, ok=false;
- try{
-  const user=await verifiedUser();
-  if(log) auth=performance.now()-start;
-  if(!user)return null;
-  let mark=log?performance.now():0;
-  const result=await onceAs<T>(user.id,sql,log?{
-   onConnected:()=>{ pool=performance.now()-mark; mark=performance.now(); },
-   onSettled:()=>{ db=performance.now()-mark; },
-  }:undefined);
-  ok=true;
-  return result;
- }finally{
-  if(log) {
-   const ms=(n:number)=>Math.round(n*10)/10;
-   console.info(JSON.stringify({event:'recall_rpc_timing',op:timing,ok,single:true,authMs:ms(auth),poolMs:ms(pool),
-    dbMs:ms(db),totalMs:ms(performance.now()-start)}));
-  }
- }
+ let db=0;
+ return withVerifiedSession(
+  async (c,userId,lap)=>{
+   const results=await c.query(`begin; ${claimsSql(userId)}; ${sql}; commit`) as unknown as import('pg').QueryResult[];
+   db=lap();
+   return {rows:results[2].rows as T[]};
+  },
+  timing,
+  ms=>({dbMs:ms(db)}),
+  {single:true}
+ );
 }
 
 /**
