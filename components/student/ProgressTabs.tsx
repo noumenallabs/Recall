@@ -72,7 +72,6 @@ export function ProgressTabs({
                       <Link
                         href={href}
                         className="student-row student-row--link"
-                        aria-label={`Practise ${row.subject} (${BAND_LABEL[row.band]}${row.dueNow > 0 ? `, ${row.dueNow} due` : ''})`}
                       >
                         <div className="student-row__main">
                           <span className="student-row__title">{row.subject}</span>

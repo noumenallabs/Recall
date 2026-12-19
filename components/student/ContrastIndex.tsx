@@ -79,7 +79,7 @@ export function ContrastIndex({cards}: {cards: ReadonlyArray<ContrastCard>}) {
               <Link
                 href={`/contrast/${card.cardId}`}
                 className="mp-contrast-card__link"
-                aria-label={`Compare ${card.titleA} vs ${card.titleB}`}
+                aria-label={`Compare side by side: ${card.titleA} vs ${card.titleB}`}
               >
                 <span>Compare side by side</span>
                 <ChevronRight size={16} className="ms2-chev" aria-hidden="true" />

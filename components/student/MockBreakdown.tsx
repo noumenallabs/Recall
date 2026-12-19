@@ -92,7 +92,6 @@ export function MockBreakdown({
                 <Link
                   href={practiceHref({subject: it.subject, concept: it.conceptId}, 'all')}
                   className="student-row student-row--link"
-                  aria-label={`Practise ${it.title} (${it.subject})`}
                 >
                   <span className="student-row__title">{it.title}</span>
                   <span className="student-actions-row">
@@ -130,7 +129,6 @@ export function MockBreakdown({
                 <Link
                   href={practiceHref({subject: t.subject, concept: t.conceptId}, 'all')}
                   className="student-row student-row--link"
-                  aria-label={`Practise ${t.title} (${t.subject}, missed in ${t.mocksMissed} mocks)`}
                 >
                   <div className="student-row__main">
                     <span className="student-row__title">{t.title}</span>

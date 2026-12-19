@@ -1154,7 +1154,6 @@ function Summary({
                     <Link
                       href={subjectPracticeHref(s.subject, {hasWrong: s.correct < s.answered})}
                       className="student-row student-row--link"
-                      aria-label={`Practise ${s.subject} (${s.correct} of ${s.answered} right)`}
                     >
                       <span className="student-row__title">{s.subject}</span>
                       <span className="student-actions-row">

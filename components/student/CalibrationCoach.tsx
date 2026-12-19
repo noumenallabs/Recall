@@ -121,7 +121,6 @@ export function CalibrationCoach({
                 <Link
                   href={href}
                   className="student-item student-item--link calib-subject"
-                  aria-label={`Practise ${item.subject} sure-but-wrong questions (${item.sureWrongCount} sure-wrong)`}
                 >
                   <div className="student-item__main">
                     <p className="student-row__title">{item.subject}</p>

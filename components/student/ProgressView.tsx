@@ -96,7 +96,6 @@ function SubjectRows({rows, home}: {rows: SubjectScore[]; home: Home}) {
             <Link
               href={href}
               className="ms2-subj-row__link"
-              aria-label={`Practise ${s.subject} (${s.correct} of ${s.answered} right, ${p}%${d > 0 ? `, ${d} due` : ''})`}
             >
               <span className="ms2-subj-row__name">{s.subject}</span>
               <span className="ms2-subj-row__frac ms2-meta ui-num">{s.correct}/{s.answered}</span>
@@ -158,11 +157,6 @@ function Reasons({home}: {home: Home}) {
               <Link
                 href={missReasonHref(r.key)}
                 className="ms2-reason-row__link"
-                aria-label={
-                  isMixedUp
-                    ? `Mixed it up (${n}) — browse look-alike comparisons`
-                    : `${r.label} (${n}) — practise these mistakes`
-                }
               >
                 {content}
               </Link>
@@ -247,7 +241,6 @@ export function ProgressView({
           <Link
             href="/blind"
             className="ms2-tile ms2-tile--interactive"
-            aria-label={`${blindCount} sure, and wrong — redo misses`}
           >
             <ChevronRight size={15} className="ms2-tile__chev" aria-hidden="true" />
             <p className="ms2-tile__num ms2-tile__num--trap ui-num">{blindCount}</p>
@@ -265,7 +258,6 @@ export function ProgressView({
           <Link
             href="/practice"
             className="ms2-tile ms2-tile--interactive"
-            aria-label={`${progress.dueToday} due today — start due set`}
           >
             <ChevronRight size={15} className="ms2-tile__chev" aria-hidden="true" />
             <p className="ms2-tile__num ui-num">{progress.dueToday}</p>
