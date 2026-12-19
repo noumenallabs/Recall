@@ -17,6 +17,7 @@ import {
   type MockSession,
 } from '../../lib/mock-exam';
 import { CalibrationGauge, ExamStructureDiagram, ProgressRing, TimelineBar } from '../svg/Charts';
+import { OptionButton } from '../ui';
 
 export interface MockExamFlowProps {
   items: MockItem[];
@@ -210,15 +211,7 @@ export function MockExamFlow({
         <div className="home-paper student-stack" style={{ padding: '1.25rem' }}>
           <h2 className="home-h3">Choose exam profile</h2>
 
-          <div
-            role="radiogroup"
-            aria-label="Exam profile"
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-              gap: '0.75rem',
-            }}
-          >
+          <div className="onboard__choices" role="radiogroup" aria-label="Exam profile">
             {PROFILE_ORDER.map((profileId) => {
               const profile = MOCK_PROFILES[profileId];
               const isSelected = selectedProfile === profileId;
@@ -227,20 +220,13 @@ export function MockExamFlow({
                   key={profile.id}
                   type="button"
                   role="radio"
+                  className="onboard-card"
                   aria-checked={isSelected}
+                  data-selected={isSelected ? 'true' : undefined}
                   onClick={() => setSelectedProfile(profile.id)}
-                  className={isSelected ? 'ui-btn ui-btn--primary' : 'ui-btn ui-btn--secondary'}
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'flex-start',
-                    gap: '0.25rem',
-                    padding: '0.9rem 1rem',
-                    textAlign: 'left',
-                  }}
                 >
-                  <strong>{profile.shortLabel}</strong>
-                  <span style={{ fontSize: '0.85rem', opacity: 0.9 }}>
+                  <span className="onboard-card__title">{profile.shortLabel}</span>
+                  <span className="onboard-card__meta">
                     {profile.sectionCount} locked sections · {profile.sectionDurationMinutes} min /
                     section
                   </span>
@@ -329,28 +315,21 @@ export function MockExamFlow({
           <div
             role={item.selectionKind === 'multiple' ? 'group' : 'radiogroup'}
             aria-label="Answer options"
-            style={{ display: 'grid', gap: 10 }}
+            className="student-options"
           >
             {item.options.map((opt, idx) => {
               const isSelected = selected.includes(idx);
               return (
-                <button
+                <OptionButton
                   key={idx}
-                  type="button"
+                  letter={LETTERS[idx] ?? String(idx + 1)}
+                  state={isSelected ? 'selected' : 'idle'}
                   role={item.selectionKind === 'multiple' ? 'checkbox' : 'radio'}
                   aria-checked={isSelected}
                   onClick={() => handleSelectOption(idx)}
-                  className={isSelected ? 'ui-btn ui-btn--primary' : 'ui-btn ui-btn--secondary'}
-                  style={{
-                    justifyContent: 'flex-start',
-                    textAlign: 'left',
-                    padding: '0.75rem 1rem',
-                    gap: 10,
-                  }}
                 >
-                  <strong>{LETTERS[idx] ?? idx + 1}.</strong>
-                  <span>{opt}</span>
-                </button>
+                  {opt}
+                </OptionButton>
               );
             })}
           </div>

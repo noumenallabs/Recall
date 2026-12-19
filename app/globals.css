@@ -2521,7 +2521,8 @@ main:has(.home), main:has(.msheet) { max-width: none; padding-left: 0; padding-r
 /* Landing (signed out, guest mode) */
 main.land { --font-hand: "Segoe Print", "Bradley Hand", cursive; max-width: none; padding: 0 0 var(--space-8); }
 .land-bar { border-bottom: 1px solid var(--line); }
-.land-word { width: min(1120px, 100%); margin: 0 auto; padding: 14px max(var(--space-4), 4vw); font-family: var(--font-serif); font-weight: 700; font-size: 24px; letter-spacing: -0.01em; }
+.land-bar__inner { width: min(1120px, 100%); margin: 0 auto; padding: 14px max(var(--space-4), 4vw); }
+.land-word { font-family: var(--font-serif); font-weight: 700; font-size: 24px; letter-spacing: -0.01em; }
 .land-hero { width: min(1120px, 100%); margin: 0 auto; padding: var(--space-8) max(var(--space-4), 4vw) var(--space-7); display: grid; gap: var(--space-8); grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); align-items: center; }
 .land-pitch { display: grid; gap: var(--space-4); align-content: start; }
 .land-h1 { font-family: var(--font-serif); font-weight: 700; font-size: clamp(36px, 5vw, 58px); line-height: 1.04; letter-spacing: -0.02em; }
