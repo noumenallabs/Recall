@@ -8,6 +8,7 @@ import { createHmac, randomBytes, randomInt, timingSafeEqual } from 'node:crypto
 import { headers } from 'next/headers';
 import { cache } from 'react';
 import { INVITED_SESSION_MAX_AGE_SECONDS, invitedSessionIsCurrent, sessionIsCurrentForRole } from './session-policy';
+import { claimsSql, errorCode, runVerifiedPipelined } from './session-pipeline';
 
 const local=(u:URL)=>['localhost','127.0.0.1','[::1]'].includes(u.hostname);
 const postgres=(raw:string)=>{
@@ -37,8 +38,8 @@ export function authConfig(){
 function build(){
  const cfg=authConfig();
  if(!cfg)throw Error('Private staging is not configured.');
- const authDb=new Pool({connectionString:cfg.authDb,max:4});
- const reviewDb=new Pool({connectionString:cfg.reviewDb,max:4});
+ const authDb=new Pool({connectionString:cfg.authDb,max:4,pipeline:false});
+ const reviewDb=new Pool({connectionString:cfg.reviewDb,max:4,pipeline:true});
  const endpoint=cfg.smtp?new URL(cfg.smtp):null;
  const secure=endpoint?.protocol==='smtps:';
  const mail=endpoint&&createTransport({
@@ -94,15 +95,31 @@ export const verifiedUser=cache(async function verifiedUser(){
  return result.user;
 });
 
-const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 // Opens the transaction and sets the identity claim in one round trip (the database is far
 // from some app regions, so each round trip counts). The id is a validated uuid, so the
 // literal is safe to inline; anything else is refused.
 async function beginAs(c:import('pg').PoolClient,id:string){
  await c.query(`begin; ${claimsSql(id)}`);
 }
+// Runs one parameter-free statement for a known user id in a single simple-protocol round trip.
+async function onceAs<T>(id:string, sql:string):Promise<{rows:T[]}>{
+ if(sql.includes(';'))throw new Error('asVerifiedOnce takes a single statement');
+ const batch=`begin; ${claimsSql(id)}; ${sql}; commit`;
+ const c=await provider().reviewDb.connect();
+ let broken=false;
+ try{
+  const results=await c.query(batch) as unknown as import('pg').QueryResult[];
+  return {rows:results[2].rows as T[]};
+ }catch(error){
+  // A failed statement leaves the transaction open and aborted; the commit after it never ran.
+  try{await c.query('rollback');}catch{broken=true;}
+  throw error;
+ }finally{
+  c.release(broken);
+ }
+}
 // Starts a guest: an anonymous account (session cookie set via nextCookies) that joins as a student.
-export async function startGuest(): Promise<'guest' | 'member' | false>{
+export async function startGuest(): Promise<'guest-onboarding' | 'guest' | 'member' | false>{
  const p=provider();
  if(!p.cfg.guest)return false;
  // Reuse a live session: Better Auth refuses a second anonymous sign-in, so a guest whose first
@@ -112,14 +129,22 @@ export async function startGuest(): Promise<'guest' | 'member' | false>{
  if(existing&&(existing as {isAnonymous?:boolean}).isAnonymous!==true)return 'member';
  const id=existing?.id??(await p.auth.api.signInAnonymous({headers:await headers()}))?.user?.id;
  if(!id)return false;
+ if(process.env.RECALL_ONBOARDING!=='1'){
+  await onceAs(id,'select traps.join_as_guest()');
+  return 'guest';
+ }
  const c=await p.reviewDb.connect();
+ let needsOnboarding=false;
  try{
   await beginAs(c,id);
   await c.query('select traps.join_as_guest()');
+  const ob=await c.query<{r:{completedAt:string|null;skippedAt:string|null;hasActivity:boolean}|null}>('select traps.onboarding_state() as r');
+  const st=ob.rows[0]?.r;
+  needsOnboarding=Boolean(st&&!st.completedAt&&!st.skippedAt&&!st.hasActivity);
   await c.query('commit');
  }catch(error){await c.query('rollback').catch(()=>{});throw error;}
  finally{c.release();}
- return 'guest';
+ return needsOnboarding?'guest-onboarding':'guest';
 }
 export async function otpRequest(email:string){
  const p=provider();
@@ -339,9 +364,7 @@ export async function guestUpgradeResolveConflict(
  return {ok:true};
 }
 
-export function errorCode(error:unknown){
- return typeof error==='object'&&error&&'code' in error&&typeof error.code==='string'?error.code:undefined;
-}
+export { errorCode };
 export type RuntimeTiming = 'rpc' | 'answer' | 'home' | 'progress' | 'daily';
 
 async function withVerifiedSession<T>(
@@ -386,7 +409,6 @@ async function withVerifiedSession<T>(
   }
  }
 }
-
 export async function asVerified<T>(query:(c:import('pg').PoolClient)=>Promise<T>, timing?: RuntimeTiming){
  let claims=0, db=0, commit=0;
  return withVerifiedSession(
@@ -403,11 +425,6 @@ export async function asVerified<T>(query:(c:import('pg').PoolClient)=>Promise<T
   timing,
   ms=>({claimsMs:ms(claims),dbMs:ms(db),commitMs:ms(commit)})
  );
-}
-// Claims for a validated user id, as one SQL literal statement (see beginAs for why inlining is safe).
-function claimsSql(id:string){
- if(!UUID.test(id))throw new Error('invalid user id');
- return `select set_config('request.jwt.claims','{"sub":"${id.toLowerCase()}"}',true)`;
 }
 
 /**
@@ -430,33 +447,71 @@ export async function asVerifiedOnce<T>(sql:string, timing?: RuntimeTiming):Prom
   {single:true}
  );
 }
+
+/**
+ * Runs one parameterized statement as the verified user in a single pipelined round trip:
+ * begin + claims, the parameterized statement, and commit are flushed together on `reviewDb`
+ * (`pipeline: true`). Caller SQL executes verbatim without query rewriting.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export async function asVerifiedPipelined<T = any>(sql:string, args:unknown[], timing?: RuntimeTiming):Promise<{rows:T[]}|null>{
+ const log = Boolean(timing) && process.env.RECALL_PERF_LOGS === '1';
+ const start = log ? performance.now() : 0;
+ let auth=0, pool=0, db=0, ok=false;
+ try{
+  const user=await verifiedUser();
+  if(log) auth=performance.now()-start;
+  if(!user)return null;
+  let mark=log?performance.now():0;
+  const result=await runVerifiedPipelined<T>(
+   ()=>provider().reviewDb.connect(),
+   user.id,
+   sql,
+   args,
+   log?{
+    onConnected:()=>{ pool=performance.now()-mark; mark=performance.now(); },
+    onSettled:()=>{ db=performance.now()-mark; },
+   }:undefined,
+  );
+  ok=true;
+  return result;
+ }finally{
+  if(log) {
+   const ms=(n:number)=>Math.round(n*10)/10;
+   // Static labels and durations only: no URLs, IDs, IPs or request payloads.
+   console.info(JSON.stringify({event:'recall_rpc_timing',op:timing,ok,pipelined:true,authMs:ms(auth),poolMs:ms(pool),
+    dbMs:ms(db),totalMs:ms(performance.now()-start)}));
+  }
+ }
+}
 export async function entries(tier:string|null,unit:string|null,anchor:string|null,back:boolean){
- return asVerified(async c=>{
-  const size=25;
-  const {rows}=await c.query('select * from study_api.review_queue_window($1::int,$2::text,$3::text,$4::uuid,$5::boolean)',[size,tier,unit,anchor,back]);
-  const window=rows.slice(0,size);
-  if(back)window.reverse();
-  const hasEarlier=back?rows.length>size:!!anchor;
-  const hasLater=back?!!anchor:rows.length>size;
-  return {rows:window,before:hasEarlier?window[0]?.version_id??null:null,after:hasLater?window.at(-1)?.version_id??null:null};
- });
+ const size=25;
+ const r=await asVerifiedPipelined('select * from study_api.review_queue_window($1::int,$2::text,$3::text,$4::uuid,$5::boolean)',[size,tier,unit,anchor,back]);
+ if(!r)return null;
+ const {rows}=r;
+ const window=rows.slice(0,size);
+ if(back)window.reverse();
+ const hasEarlier=back?rows.length>size:!!anchor;
+ const hasLater=back?!!anchor:rows.length>size;
+ return {rows:window,before:hasEarlier?window[0]?.version_id??null:null,after:hasLater?window.at(-1)?.version_id??null:null};
 }
 export async function review(input:{versionId:string;decision:'approve'|'reject';rationale:string;checklist:boolean[];seconds:number}){
- return asVerified(async c=>{
-  await c.query('select study_api.submit_review($1::uuid,$2,$3,$4::boolean[],$5::integer)',[input.versionId,input.decision,input.rationale.trim(),input.checklist,input.seconds]);
-  return true;
- });
+ const r=await asVerifiedPipelined('select study_api.submit_review($1::uuid,$2,$3,$4::boolean[],$5::integer)',[input.versionId,input.decision,input.rationale.trim(),input.checklist,input.seconds]);
+ return r&&true;
 }
 
 export type ReleaseReadiness={notes:number;questions:number;in_review:number;rejected:number;approved:number;missing_rights:number;eligible:number;released:number;verified_reviewers:number};
 export async function canViewReadiness(){
- return asVerified(async c=>Boolean((await c.query('select study_api.can_view_readiness() as allowed')).rows[0]?.allowed));
+ const r=await asVerifiedOnce<{allowed?:boolean}>('select study_api.can_view_readiness() as allowed');
+ return r&&Boolean(r.rows[0]?.allowed);
 }
 export async function releaseReadiness(){
- return asVerified(async c=>(await c.query<ReleaseReadiness>('select * from study_api.release_readiness()')).rows[0]);
+ const r=await asVerifiedOnce<ReleaseReadiness>('select * from study_api.release_readiness()');
+ return r&&r.rows[0];
 }
 export type ReadinessDetail={eligibleNotReleased:number;releasedNowBlocked:number;approvedHeld:number;transferProposals:number;
  supersededInRelease:number;holdReasons:{reason:string;count:number}[];byKind:Record<string,{approved:number;released:number}>};
 export async function readinessDetail(){
- return asVerified(async c=>(await c.query<{d:ReadinessDetail}>('select study_api.release_readiness_detail() as d')).rows[0]?.d);
+ const r=await asVerifiedOnce<{d:ReadinessDetail}>('select study_api.release_readiness_detail() as d');
+ return r&&r.rows[0]?.d;
 }

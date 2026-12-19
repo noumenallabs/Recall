@@ -114,6 +114,8 @@ test('traps schema, RPCs and grants', async t => {
    ['traps.remove_entry($1::uuid)', [NIL]],
    ['traps.receipt($1::uuid)', [NIL]],
    ['traps.overview()', []],
+   ['traps.student_prefs()', []],
+   ['traps.today_trap_summary()', []],
    ['traps.next_card()', []],
    ['traps.answer($1::uuid,$1::uuid,array[0],$2,$3,null::uuid)', [NIL, 'sure', 'practice']],
    ['traps.hunt($1, 3)', ['Medicine']],
@@ -371,6 +373,136 @@ test('traps schema, RPCs and grants', async t => {
   const s14 = await newId('student');
   for (let i = 0; i < 20; i++) await logGt(s14, 'NEET PG', `GT ${i}`, today, 100, 0);
   await assert.rejects(logGt(s14, 'NEET PG', 'GT 21', today, 100, 0), WRONG_STATE);
+ });
+
+ await t.test('student_prefs returns defaults for new students, saved values after set_prefs, and denies non-students', async () => {
+  const sNew = await newId('student');
+  assert.deepEqual(await call(sNew, 'traps.student_prefs()'), {exam: 'neetpg', showMarks: false, reminder: null});
+  await call(sNew, 'traps.set_prefs($1, $2, $3)', ['inicet', true, '07:30']);
+  assert.deepEqual(await call(sNew, 'traps.student_prefs()'), {exam: 'inicet', showMarks: true, reminder: '07:30'});
+  await assert.rejects(call(rev1, 'traps.student_prefs()'), DENIED);
+  await assert.rejects(call(agent, 'traps.student_prefs()'), DENIED);
+  await assert.rejects(call(null, 'traps.student_prefs()'), DENIED);
+ });
+
+ await t.test('today_trap_summary matches overview across empty, single-GT, multi-GT and cleared-concept states', async () => {
+  const deriveFromOverview = o => ({
+   studyableTraps: o.concepts.filter(c => c.clearedAt === null && c.studyable).length,
+   latestGt: o.gts.length ? {gtId: o.gts[0].gtId, name: o.gts[0].name, traps: o.gts[0].traps} : null,
+  });
+
+  const sSum = await newId('student');
+  // Empty state
+  assert.deepEqual(await call(sSum, 'traps.today_trap_summary()'), {studyableTraps: 0, latestGt: null});
+  assert.deepEqual(await call(sSum, 'traps.today_trap_summary()'), deriveFromOverview(await call(sSum, 'traps.overview()')));
+
+  // Single-GT state with one studyable concept and one card-only (non-studyable) concept
+  const g1 = await logGt(sSum, 'NEET PG portal', 'GT Single', addDays(today, -3), 100, 0);
+  await addEntry(sSum, g1, 'MED-wenckebach');
+  await addEntry(sSum, g1, 'MED-cardonly');
+  assert.deepEqual(await call(sSum, 'traps.today_trap_summary()'), {
+   studyableTraps: 1,
+   latestGt: {gtId: g1, name: 'GT Single', traps: 2},
+  });
+  assert.deepEqual(await call(sSum, 'traps.today_trap_summary()'), deriveFromOverview(await call(sSum, 'traps.overview()')));
+
+  // Multi-GT state: older GT should not replace latest, newer same-day GTs break ties by created_at desc
+  const gOlder = await logGt(sSum, 'NEET PG portal', 'GT Older', addDays(today, -10), 100, 0);
+  await addEntry(sSum, gOlder, 'SUR-appendicitis');
+  const gNewerA = await logGt(sSum, 'NEET PG portal', 'GT Today A', today, 150, 10);
+  await addEntry(sSum, gNewerA, 'MED-mobitz-ii');
+  const gNewerB = await logGt(sSum, 'NEET PG portal', 'GT Today B', today, 150, 10);
+  await addEntry(sSum, gNewerB, 'MED-wenckebach');
+  await addEntry(sSum, gNewerB, 'MED-mobitz-ii');
+  await addEntry(sSum, gNewerB, null, 'Surgery');
+  assert.deepEqual(await call(sSum, 'traps.today_trap_summary()'), {
+   studyableTraps: 2,
+   latestGt: {gtId: gNewerB, name: 'GT Today B', traps: 3},
+  });
+  assert.deepEqual(await call(sSum, 'traps.today_trap_summary()'), deriveFromOverview(await call(sSum, 'traps.overview()')));
+
+  // Cleared-concept state: clear MED-wenckebach, leaving only MED-mobitz-ii studyable
+  await answer(sSum, 'W5F001', KEYS.W5F001, 'sure');
+  await age(sSum, 'W5F001', 8);
+  assert.equal((await answer(sSum, 'W5F002', KEYS.W5F002, 'sure')).cleared, true);
+  assert.deepEqual(await call(sSum, 'traps.today_trap_summary()'), {
+   studyableTraps: 1,
+   latestGt: {gtId: gNewerB, name: 'GT Today B', traps: 3},
+  });
+  assert.deepEqual(await call(sSum, 'traps.today_trap_summary()'), deriveFromOverview(await call(sSum, 'traps.overview()')));
+ });
+
+ await t.test('benchmark: student_prefs and today_trap_summary beat overview in payload bytes and query time on 50 GTs and 100 concepts', async () => {
+  const sBench = await newId('student');
+  await call(sBench, 'traps.set_prefs($1, $2, $3)', ['inicet', true, '08:15']);
+
+  // Seed 100 concepts (98 synthetic + 2 studyable) and 100 student_concepts rows
+  for (let i = 1; i <= 98; i++) {
+   const cid = `MED-bench-${String(i).padStart(3, '0')}`;
+   await db.query(
+    "insert into traps.concepts (concept_id, subject, title, aliases) values ($1, 'Medicine', $2, '{}') on conflict do nothing",
+    [cid, `Benchmark Concept ${i}`],
+   );
+   await db.query(
+    'insert into traps.student_concepts (student_id, concept_id, times_logged) values ($1, $2, $3)',
+    [sBench, cid, (i % 4) + 1],
+   );
+  }
+  await db.query(
+   'insert into traps.student_concepts (student_id, concept_id, times_logged) values ($1, $2, 2), ($1, $3, 1)',
+   [sBench, 'MED-wenckebach', 'MED-mobitz-ii'],
+  );
+
+  // Seed 50 GT logs with 2 entries each (100 entries total)
+  for (let i = 0; i < 50; i++) {
+   const takenOn = addDays(today, -(50 - i));
+   const {rows: [{id: gtId}]} = await db.query(
+    `insert into traps.gt_logs (student_id, platform, name, taken_on, answered, flagged)
+     values ($1, 'NEET PG portal', $2, $3::date, 200, 10) returning id`,
+    [sBench, `Benchmark GT ${i + 1}`, takenOn],
+   );
+   const cA = `MED-bench-${String((i * 2) % 98 + 1).padStart(3, '0')}`;
+   const cB = `MED-bench-${String((i * 2 + 1) % 98 + 1).padStart(3, '0')}`;
+   await db.query(
+    'insert into traps.entries (gt_id, student_id, concept_id) values ($1, $2, $3), ($1, $2, $4)',
+    [gtId, sBench, cA, cB],
+   );
+  }
+
+  const measure = async expr => {
+   // Warm up once before timing
+   let last = await call(sBench, expr);
+   const runs = 10;
+   const t0 = performance.now();
+   for (let i = 0; i < runs; i++) last = await call(sBench, expr);
+   const ms = (performance.now() - t0) / runs;
+   const bytes = Buffer.byteLength(JSON.stringify(last), 'utf8');
+   return {ms, bytes, last};
+  };
+
+  const ov = await measure('traps.overview()');
+  const pr = await measure('traps.student_prefs()');
+  const sm = await measure('traps.today_trap_summary()');
+
+  t.diagnostic(
+   `benchmark (50 GTs, 100 concepts, 10-run avg): ` +
+   `overview=${ov.bytes}B / ${ov.ms.toFixed(2)}ms | ` +
+   `student_prefs=${pr.bytes}B / ${pr.ms.toFixed(2)}ms | ` +
+   `today_trap_summary=${sm.bytes}B / ${sm.ms.toFixed(2)}ms`,
+  );
+
+  assert.equal(ov.last.gts.length, 50);
+  assert.equal(ov.last.concepts.length, 100);
+  assert.deepEqual(pr.last, ov.last.prefs);
+  assert.deepEqual(sm.last, {
+   studyableTraps: 2,
+   latestGt: {gtId: ov.last.gts[0].gtId, name: 'Benchmark GT 50', traps: 2},
+  });
+
+  assert.ok(pr.bytes < ov.bytes, `expected student_prefs bytes (${pr.bytes}) < overview bytes (${ov.bytes})`);
+  assert.ok(sm.bytes < ov.bytes, `expected today_trap_summary bytes (${sm.bytes}) < overview bytes (${ov.bytes})`);
+  assert.ok(pr.ms < ov.ms, `expected student_prefs ms (${pr.ms.toFixed(2)}) < overview ms (${ov.ms.toFixed(2)})`);
+  assert.ok(sm.ms < ov.ms, `expected today_trap_summary ms (${sm.ms.toFixed(2)}) < overview ms (${ov.ms.toFixed(2)})`);
  });
 
  await t.test('quarantine removes a question from the studyable set at once', async () => {
