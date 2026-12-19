@@ -46,21 +46,17 @@ main:has(.h2-home) {
 
 .h2-h1 {
   font-family: var(--font-serif);
+  font-optical-sizing: auto;
   font-weight: 700;
-  font-size: 26px;
+  font-size: var(--text-h1);
   line-height: 1.15;
   letter-spacing: -0.015em;
   color: var(--ink);
 }
 
-@media (min-width: 960px) {
-  .h2-h1 {
-    font-size: 28px;
-  }
-}
-
 .h2-section-title {
   font-family: var(--font-serif);
+  font-optical-sizing: auto;
   font-weight: 700;
   font-size: 16px;
   line-height: 1.25;
@@ -165,6 +161,7 @@ main:has(.h2-home) {
 
 .h2-ring__value {
   font-family: var(--font-serif);
+  font-optical-sizing: auto;
   font-size: 22px;
   font-weight: 700;
   line-height: 1;
@@ -468,6 +465,7 @@ main:has(.h2-home) {
   line-height: 1;
   color: var(--pen);
   min-width: 18px;
+  font-variant-numeric: tabular-nums;
 }
 
 .h2-examiner__hand {
@@ -582,6 +580,7 @@ main:has(.h2-home) {
 
 .tour__title {
   font-family: var(--font-serif);
+  font-optical-sizing: auto;
   font-size: 18px;
   line-height: 24px;
   font-weight: 600;

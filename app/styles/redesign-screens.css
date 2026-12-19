@@ -1,6 +1,21 @@
 /* Round 2 redesign — Questions (/bank), Log a miss (/log), Settings (/settings).
    All colours use canonical tokens from app/globals.css. Zero hardcoded hex. */
 
+/* Shared typography & numeral utilities */
+.rd-h1 {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-size: var(--text-h1);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.rd-num {
+  font-variant-numeric: tabular-nums;
+}
+
 /* Shared chevron utility */
 .rd-chev {
   color: var(--line-strong);
@@ -421,6 +436,7 @@ main:has(.rd-log-form) {
 .rd-log-row__val {
   color: var(--ink-2);
   font-size: 15px;
+  font-variant-numeric: tabular-nums;
 }
 
 .rd-log-row__body {
