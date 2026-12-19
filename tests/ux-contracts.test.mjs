@@ -18,11 +18,16 @@ test('the timed mock is graded on the server with no client answer keys', () => 
   const mockPage = src('app/(student)/mock/page.tsx');
   assert.doesNotMatch(mockPage, /MockExamFlow|bankSet|answerKeyByItemId/);
   assert.match(mockPage, /ServerMockFlow/);
+  assert.match(mockPage, /activeMock/);
   const mockFlow = src('components/student/ServerMockFlow.tsx');
   assert.match(mockFlow, /startMockAction/);
   assert.match(mockFlow, /saveMockAnswersAction/);
+  assert.match(mockFlow, /advanceMockSectionAction/);
   assert.match(mockFlow, /submitMockAction/);
   assert.doesNotMatch(mockFlow, /answerKeyByItemId|scoreMockSession/);
+  const bottomNav = src('components/ui/BottomNav.tsx');
+  assert.match(bottomNav, /href:\s*'\/mock'/);
+  assert.match(bottomNav, /'\/mock\/review'/);
 });
 
 test('MockExamFlow keeps solid primary button for CTA only and tints selected cards/options', () => {
@@ -52,8 +57,9 @@ test('Today has a finish line and no invented forecast', () => {
   const today = src('components/student/Today.tsx');
   assert.doesNotMatch(today, /MemoryMap|CountdownPlanner|no limit, keep going/);
   assert.match(today, /const paperDone = Math\.min\(answeredToday, size\)/);
-  assert.match(src('components/student/ProgressView.tsx'), /<CountdownPlanner today=\{home\.today\} register=\{home\.register\} dueNow=\{home\.dueNow\} targetSitting=\{targetSitting\} \/>/);
-  assert.doesNotMatch(src('components/student/CountdownPlanner.tsx'), /replanAfterMissedDays|Missed a day/);
+  assert.match(src('components/student/ProgressView.tsx'), /<CountdownPlanner[\s\S]*today=\{home\.today\}[\s\S]*register=\{home\.register\}[\s\S]*dueNow=\{home\.dueNow\}[\s\S]*initialExamDate=\{examDate\}/);
+  assert.doesNotMatch(src('components/student/CountdownPlanner.tsx'), /Missed a day/);
+  assert.match(src('components/student/CountdownPlanner.tsx'), /replanAfterMissedDays/);
   const practice = src('app/(student)/practice/page.tsx');
   assert.match(practice, /Today’s paper is done\./);
   assert.match(practice, /dailyExtra\(\)/);
@@ -100,24 +106,23 @@ test('settings wording separates preferences, data and access, omits inert study
   assert.match(form, /aria-labelledby="data-heading"/);
   assert.match(form, /aria-labelledby="access-heading"/);
   assert.match(form, /Not a sign-in or restore code/);
-  assert.match(form, /Shown on your Mark sheet using \{shortMarking\(exam\)\} marking\./);
-  assert.doesNotMatch(form, /Study time/);
-  assert.doesNotMatch(form, /Preferred study time \(optional\)/);
+  assert.match(form, /Preferred study time \(optional\)/);
   assert.doesNotMatch(form, /Saved only\. No reminders yet\./);
+  assert.match(form, /Send daily study reminders/);
+  assert.match(form, /Shown on your Mark sheet using \{shortMarking\(exam\)\} marking\./);
 
   const actions = src('app/student-actions.ts');
   assert.match(actions, /revalidatePath\('\/settings'\)/);
   assert.match(actions, /revalidatePath\('\/progress'\)/);
 
   const progressPage = src('app/(student)/progress/page.tsx');
-  assert.match(progressPage, /showMarks=\{ov\?\.prefs\?\.showMarks \?\? false\}/);
-  assert.match(progressPage, /targetSitting=\{ob\?\.targetSitting \?\? null\}/);
+  assert.match(progressPage, /showMarks=\{profile\?\.showMarks \?\? ov\?\.prefs\?\.showMarks \?\? false\}/);
 
   const progressView = src('components/student/ProgressView.tsx');
   assert.match(progressView, /showMarks && marksLost > 0/);
   assert.match(progressView, /exam=\{exam\}/);
   assert.match(progressView, /showMarks=\{showMarks\}/);
-  assert.match(progressView, /<CountdownLinkMeta today=\{home\.today\} targetSitting=\{targetSitting\} \/>/);
+  assert.match(progressView, /<CountdownLinkMeta today=\{home\.today\} examDate=\{examDate\} \/>/);
 
   const coach = src('components/student/CalibrationCoach.tsx');
   assert.doesNotMatch(coach, /<h2[^>]*>Calibration coach<\/h2>/);

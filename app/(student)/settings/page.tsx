@@ -1,6 +1,6 @@
 import type {Metadata} from 'next';
 import Link from 'next/link';
-import {requireStudent, overview, resolvedIssuesCount, suspendedItems, SUBJECTS} from '../../../lib/traps';
+import {requireStudent, overview, resolvedIssuesCount, studyProfile, suspendedItems, SUBJECTS} from '../../../lib/traps';
 import {redirect} from 'next/navigation';
 import {SettingsForm} from '../../../components/student/SettingsForm';
 import {onboardingEnabled} from '../../../lib/onboarding';
@@ -14,10 +14,23 @@ export const dynamic = 'force-dynamic';
 
 export default async function SettingsPage() {
   await requireStudent();
-  const [data, user, resolved, paused] = await Promise.all([overview(), verifiedUser(), resolvedIssuesCount(), suspendedItems()]);
+  const [data, profile, user, resolved, paused] = await Promise.all([
+    overview(),
+    studyProfile(),
+    verifiedUser(),
+    resolvedIssuesCount(),
+    suspendedItems(),
+  ]);
   const guest = Boolean((user as {isAnonymous?: boolean} | null)?.isAnonymous);
   if (!data) redirect('/');
-  const prefs = data.prefs ?? {exam: 'neetpg' as const, showMarks: false, reminder: null};
+  const prefs = {
+    exam: profile?.exam ?? data.prefs?.exam ?? ('neetpg' as const),
+    showMarks: profile?.showMarks ?? data.prefs?.showMarks ?? false,
+    reminder: profile?.reminder ?? data.prefs?.reminder ?? null,
+    reminderTz: profile?.reminderTz ?? 'Asia/Kolkata',
+    reminderEnabled: profile?.reminderEnabled ?? false,
+    reminderChannel: profile?.reminderChannel ?? ('email' as const),
+  };
   const pausedCount = paused?.length ?? 0;
   return (
     <main className="student-main rd-settings-page">
@@ -33,6 +46,8 @@ export default async function SettingsPage() {
       </p>
       <SettingsForm
         initial={prefs}
+        hasPushSubscription={profile?.hasPushSubscription ?? false}
+        vapidPublicKey={process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? null}
         subjects={SUBJECTS}
         concepts={data.concepts}
         showOnboarding={onboardingEnabled()}

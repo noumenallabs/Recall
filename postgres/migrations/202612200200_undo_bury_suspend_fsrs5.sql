@@ -695,6 +695,9 @@ declare
   v_s1 bigint;
   v_s2 bigint;
   v_reserved uuid[];
+  v_plan record;
+  v_daily_size int;
+  v_review_cap int;
   v_due_items jsonb := '[]'::jsonb;
   v_due int := 0;
   v_need int;
@@ -704,6 +707,9 @@ declare
   v_stage2_items jsonb := '[]'::jsonb;
   v_stage2_count int := 0;
   v_stage2_need int;
+  v_overflow_need int;
+  v_overflow_items jsonb := '[]'::jsonb;
+  v_overflow_count int := 0;
 begin
   if gate.role_of() is distinct from 'student' then
     raise exception 'not permitted' using errcode = '42501';
@@ -715,16 +721,19 @@ begin
   v_start := v_day::timestamp at time zone 'Asia/Kolkata';
   v_end := (v_day + 1)::timestamp at time zone 'Asia/Kolkata';
 
+  select * into v_plan from traps.adaptive_daily_plan(v_student);
+  v_daily_size := v_plan.daily_target;
+
   select count(*)::int into v_done from traps.attempts a
   where a.student_id = v_student and a.mode = 'daily'
     and a.created_at >= v_start and a.created_at < v_end;
 
   -- Today's paper is the rest of today's daily_size. Once it is done, more questions come
   -- only as an explicit extra set, so the count on Today never grows under the learner.
-  v_left := case when p_extra then traps.daily_size() else greatest(traps.daily_size() - v_done, 0) end;
+  v_left := case when p_extra then traps.daily_size() else greatest(v_daily_size - v_done, 0) end;
   if v_left = 0 then
     return jsonb_build_object('items', '[]'::jsonb, 'due', 0, 'fresh', 0, 'doneToday', v_done,
-      'size', traps.daily_size(), 'extra', p_extra);
+      'size', v_daily_size, 'extra', p_extra);
   end if;
 
   v_s1 := hashtextextended(v_student::text, 1);
@@ -739,36 +748,43 @@ begin
     v_reserved := '{}'::uuid[];
   end if;
 
-  -- Due-only fast path: pick up to v_left eligible due reviews once and reuse them if
+  v_review_cap := case
+    when p_extra or not v_plan.has_plan then v_left
+    else least(v_left, v_plan.review_target)
+  end;
+
+  -- Due-only fast path: pick up to v_review_cap eligible due reviews once and reuse them if
   -- fresh items are also needed. Bodies are joined only for the picked due items.
-  with due_pick as materialized (
-    select p.item_id, p.concept_id, s.due_on::text as k1,
-      uuid_hash_extended(p.item_id, v_s1) as h1,
-      uuid_hash_extended(p.item_id, v_s2) as h2
-    from traps.item_schedule s
-    join traps.published p on p.item_id = s.item_id and p.kind = 'question'
-    join traps.concepts c on c.concept_id = p.concept_id
-    where s.student_id = v_student and s.due_on <= v_day
-      and not exists (select 1 from traps.item_deferrals def
-        where def.student_id = v_student and def.item_id = s.item_id
-          and (def.suspended_at is not null or def.buried_until > v_day))
-      and not exists (select 1 from traps.attempts a
-        where a.student_id = v_student and a.created_at >= v_start and a.created_at < v_end
-          and a.item_id = s.item_id)
-      and not (s.item_id = any(v_reserved))
-    order by k1, h1, h2, p.item_id
-    limit v_left
-  )
-  select
-    coalesce(jsonb_agg(traps.question_view(k.item_id, k.concept_id, p.body) order by k.k1, k.h1, k.h2, k.item_id), '[]'::jsonb),
-    count(*)::int
-  into v_due_items, v_due
-  from due_pick k
-  join traps.published p on p.item_id = k.item_id;
+  if v_review_cap > 0 then
+    with due_pick as materialized (
+      select p.item_id, p.concept_id, s.due_on::text as k1,
+        uuid_hash_extended(p.item_id, v_s1) as h1,
+        uuid_hash_extended(p.item_id, v_s2) as h2
+      from traps.item_schedule s
+      join traps.published p on p.item_id = s.item_id and p.kind = 'question'
+      join traps.concepts c on c.concept_id = p.concept_id
+      where s.student_id = v_student and s.due_on <= v_day
+        and not exists (select 1 from traps.item_deferrals def
+          where def.student_id = v_student and def.item_id = s.item_id
+            and (def.suspended_at is not null or def.buried_until > v_day))
+        and not exists (select 1 from traps.attempts a
+          where a.student_id = v_student and a.created_at >= v_start and a.created_at < v_end
+            and a.item_id = s.item_id)
+        and not (s.item_id = any(v_reserved))
+      order by k1, h1, h2, p.item_id
+      limit v_review_cap
+    )
+    select
+      coalesce(jsonb_agg(traps.question_view(k.item_id, k.concept_id, p.body) order by k.k1, k.h1, k.h2, k.item_id), '[]'::jsonb),
+      count(*)::int
+    into v_due_items, v_due
+    from due_pick k
+    join traps.published p on p.item_id = k.item_id;
+  end if;
 
   if v_due = v_left then
     return jsonb_build_object('items', v_due_items, 'due', v_due, 'fresh', 0, 'doneToday', v_done,
-      'size', traps.daily_size(), 'extra', p_extra);
+      'size', v_daily_size, 'extra', p_extra);
   end if;
 
   v_need := v_left - v_due;
@@ -907,12 +923,43 @@ begin
     join traps.published p on p.item_id = k.item_id;
   end if;
 
+  -- Overflow due reviews: if the adaptive review cap left spare slots that fresh items could not fill,
+  -- backfill with remaining due reviews so the learner still receives a full paper when due items exist.
+  v_overflow_need := v_left - v_due - v_stage1_count - v_stage2_count;
+  if v_overflow_need > 0 and v_review_cap < v_left and v_due = v_review_cap then
+    with due_overflow as materialized (
+      select p.item_id, p.concept_id, s.due_on::text as k1,
+        uuid_hash_extended(p.item_id, v_s1) as h1,
+        uuid_hash_extended(p.item_id, v_s2) as h2
+      from traps.item_schedule s
+      join traps.published p on p.item_id = s.item_id and p.kind = 'question'
+      join traps.concepts c on c.concept_id = p.concept_id
+      where s.student_id = v_student and s.due_on <= v_day
+        and not exists (select 1 from traps.item_deferrals def
+          where def.student_id = v_student and def.item_id = s.item_id
+            and (def.suspended_at is not null or def.buried_until > v_day))
+        and not exists (select 1 from traps.attempts a
+          where a.student_id = v_student and a.created_at >= v_start and a.created_at < v_end
+            and a.item_id = s.item_id)
+        and not (s.item_id = any(v_reserved))
+      order by k1, h1, h2, p.item_id
+      offset v_review_cap
+      limit v_overflow_need
+    )
+    select
+      coalesce(jsonb_agg(traps.question_view(k.item_id, k.concept_id, p.body) order by k.k1, k.h1, k.h2, k.item_id), '[]'::jsonb),
+      count(*)::int
+    into v_overflow_items, v_overflow_count
+    from due_overflow k
+    join traps.published p on p.item_id = k.item_id;
+  end if;
+
   return jsonb_build_object(
-    'items', v_due_items || v_stage1_items || v_stage2_items,
-    'due', v_due,
+    'items', v_due_items || v_overflow_items || v_stage1_items || v_stage2_items,
+    'due', v_due + v_overflow_count,
     'fresh', v_stage1_count + v_stage2_count,
     'doneToday', v_done,
-    'size', traps.daily_size(),
+    'size', v_daily_size,
     'extra', p_extra
   );
 end;
@@ -1159,6 +1206,7 @@ create or replace function traps.delete_my_data() returns void
 language plpgsql security definer set search_path=pg_catalog,gate,traps as $$
 begin
  if gate.role_of() is distinct from 'student' then raise exception 'not permitted' using errcode='42501'; end if;
+ delete from traps.push_subscriptions where student_id = gate.actor();
  delete from traps.last_attempt_undo where student_id = gate.actor();
  delete from traps.item_deferrals where student_id = gate.actor();
  delete from traps.item_schedule where student_id = gate.actor();

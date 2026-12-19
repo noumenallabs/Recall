@@ -563,7 +563,9 @@ test('daily practice, diagnostic, recheck and progress', async t => {
   const compare = async studentId => {
    const optimized = await call(studentId, 'traps.progress()');
    const original = await call(studentId, 'traps.progress_reference()');
-   assert.deepEqual(optimized, original);
+   const {missedDays, ...rest} = optimized;
+   assert.equal(typeof missedDays, 'number');
+   assert.deepEqual(rest, original);
    return optimized;
   };
 
@@ -656,7 +658,9 @@ test('daily practice, diagnostic, recheck and progress', async t => {
 
   const optimized = await call(heavy, 'traps.progress()');
   const original = await call(heavy, 'traps.progress_reference()');
-  assert.deepEqual(optimized, original);
+  const {missedDays, ...rest} = optimized;
+  assert.equal(typeof missedDays, 'number');
+  assert.deepEqual(rest, original);
   assert.equal(optimized.answered, 5000);
   assert.ok(optimized.retention.answered > 4000);
 

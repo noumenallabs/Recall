@@ -1,0 +1,29 @@
+pre-commit:
+  parallel: true
+  commands:
+    design-tokens:
+      glob:
+        - "app/**"
+        - "components/**"
+        - "tests/design-tokens.test.mjs"
+      run: node --test tests/design-tokens.test.mjs
+    ux-contracts:
+      glob:
+        - "app/**"
+        - "components/**"
+        - "lib/**"
+        - "tests/ux-contracts.test.mjs"
+      run: node --test tests/ux-contracts.test.mjs
+    typecheck:
+      glob:
+        - "*.{ts,tsx}"
+        - "**/*.{ts,tsx}"
+      exclude:
+        - "video/**"
+      run: npm run typecheck
+    video-lint:
+      root: "video/"
+      glob:
+        - "video/src/*.{ts,tsx}"
+        - "video/src/**/*.{ts,tsx}"
+      run: if [ -d node_modules ]; then ./node_modules/.bin/eslint {staged_files} && ./node_modules/.bin/prettier --check {staged_files}; fi
