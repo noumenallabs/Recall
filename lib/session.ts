@@ -56,7 +56,9 @@ function build(){
   });
  const auth=betterAuth({
   database:authDb,baseURL:cfg.origin,secret:cfg.secret,trustedOrigins:[cfg.origin],
-  advanced:{database:{generateId:'uuid'},useSecureCookies:cfg.origin.startsWith('https:')},
+  // Omit defaultValue on disabledAt so Better Auth leaves it out of INSERT/UPDATE under recall_auth_runtime grants.
+  user:{additionalFields:{disabledAt:{type:'date',required:false,input:false}}},
+  advanced:{database:{generateId:'uuid',joins:true},useSecureCookies:cfg.origin.startsWith('https:')},
   // Anonymous visitors can return through a renewable session. verifiedUser enforces the
   // shorter absolute application lifetime for every non-guest in either deployment mode.
   session:cfg.guest?{expiresIn:180*24*60*60,updateAge:24*60*60,cookieCache:{enabled:false}}:{expiresIn:INVITED_SESSION_MAX_AGE_SECONDS,disableSessionRefresh:true,cookieCache:{enabled:false}},
@@ -71,9 +73,8 @@ const provider=()=>runtime??=build();
 export const verifiedUser=cache(async function verifiedUser(){
  const result=await provider().auth.api.getSession({headers:await headers()});
  const guest=provider().cfg.guest&&(result?.user as {isAnonymous?:boolean}|undefined)?.isAnonymous===true;
- if(!result||(!guest&&(!result.user.emailVerified||!invitedSessionIsCurrent(result.session.createdAt))))return null;
- const active=await provider().authDb.query('select id from recall_auth."user" where id=$1 and "disabledAt" is null',[result.user.id]);
- return active.rowCount?result.user:null;
+ if(!result||result.user.disabledAt!=null||(!guest&&(!result.user.emailVerified||!invitedSessionIsCurrent(result.session.createdAt))))return null;
+ return result.user;
 });
 
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
