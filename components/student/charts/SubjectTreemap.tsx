@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type {RegisterRow} from '../../../lib/traps';
-import {squarify} from '../../../lib/squarify';
+import {squarifyWithFloor} from '../../../lib/squarify';
 import {SubjectMark} from '../../ui/SubjectMark';
 
 const SHORT_SUBJECT: Record<string, string> = {
@@ -39,6 +39,10 @@ const COMPACT_SUBJECT: Record<string, string> = {
 
 const REF_W = 350;
 const REF_H = 184;
+// Reference-space floor guaranteeing every .h2-treemap__link renders >= 24x24 CSS px
+// even on 360px/375px mobile viewports after accounting for 1px slot padding on each side.
+const MIN_TILE_W = 30;
+const MIN_TILE_H = 28;
 
 function pickLabel(subject: string, tileW: number, tileH: number): {text: string; small: boolean} {
   const candidates = [subject, SHORT_SUBJECT[subject], COMPACT_SUBJECT[subject]].filter(
@@ -64,19 +68,20 @@ function pickLabel(subject: string, tileW: number, tileH: number): {text: string
 
 /**
  * Squarified treemap of the released question bank by subject.
- * Area is proportional to total questions; subjects with a review due in the next 7 days
- * (`slipping` > 0) get --accent-soft fill and a small --pen ring in the bottom-right corner.
- * The count is always rendered; CSS container queries hide it only when the tile as drawn is too
- * small, since the reference layout (350x184) is three times smaller than a desktop tile.
+ * Area is proportional to total questions subject to a minimum 24x24 CSS px target floor;
+ * subjects with a review due in the next 7 days (`slipping` > 0) get --accent-soft fill
+ * and a small --pen ring in the bottom-right corner. Overflow subjects that cannot fit
+ * above the target floor render as compact accessible chip links directly below.
  */
 export function SubjectTreemap({rows}: {rows: RegisterRow[]}) {
   const nonEmpty = rows.filter((r) => r.total > 0);
   if (nonEmpty.length === 0) return null;
 
-  const rects = squarify(
+  const {rects, overflow} = squarifyWithFloor(
     nonEmpty.map((r) => ({id: r.subject, value: r.total, data: r})),
     REF_W,
     REF_H,
+    {minWidth: MIN_TILE_W, minHeight: MIN_TILE_H},
   );
 
   const totalQuestions = nonEmpty.reduce((s, r) => s + r.total, 0);
@@ -84,65 +89,96 @@ export function SubjectTreemap({rows}: {rows: RegisterRow[]}) {
 
   return (
     <div className="h2-treemap-wrap">
-      <div
-        className="h2-treemap"
-        role="list"
-        aria-label={`Question bank by subject: ${totalQuestions.toLocaleString('en-IN')} questions across ${nonEmpty.length} subjects${dueSubjects > 0 ? `, ${dueSubjects} with reviews due this week` : ''}`}
-      >
-        {rects.map((rect) => {
-          const row = rect.data!;
-          const hasDue = row.slipping > 0;
-          const label = pickLabel(row.subject, rect.width, rect.height);
-          // The link's name comes from its own text, so the visible label is always part of it.
-          // Screen readers also hear what the tile is too small to show.
-          const spoken = [
-            label && label.text !== row.subject ? row.subject : null,
-            `${row.total.toLocaleString('en-IN')} questions`,
-            hasDue ? `${row.slipping} due for review this week` : null,
-          ].filter(Boolean).join(', ');
-          const leftPct = (rect.x / REF_W) * 100;
-          const topPct = (rect.y / REF_H) * 100;
-          const widthPct = (rect.width / REF_W) * 100;
-          const heightPct = (rect.height / REF_H) * 100;
+      {rects.length > 0 ? (
+        <div
+          className="h2-treemap"
+          role="list"
+          aria-label={`Question bank by subject: ${totalQuestions.toLocaleString('en-IN')} questions across ${nonEmpty.length} subjects${dueSubjects > 0 ? `, ${dueSubjects} with reviews due this week` : ''}`}
+        >
+          {rects.map((rect) => {
+            const row = rect.data!;
+            const hasDue = row.slipping > 0;
+            const label = pickLabel(row.subject, rect.width, rect.height);
+            // The link's name comes from its own text, so the visible label is always part of it.
+            // Screen readers also hear what the tile is too small to show.
+            const spoken = [
+              label && label.text !== row.subject ? row.subject : null,
+              `${row.total.toLocaleString('en-IN')} questions`,
+              hasDue ? `${row.slipping} due for review this week` : null,
+            ].filter(Boolean).join(', ');
+            const leftPct = (rect.x / REF_W) * 100;
+            const topPct = (rect.y / REF_H) * 100;
+            const widthPct = (rect.width / REF_W) * 100;
+            const heightPct = (rect.height / REF_H) * 100;
 
-          return (
-            <div
-              key={row.subject}
-              role="listitem"
-              className="h2-treemap__slot"
-              style={{
-                left: `${leftPct.toFixed(4)}%`,
-                top: `${topPct.toFixed(4)}%`,
-                width: `${widthPct.toFixed(4)}%`,
-                height: `${heightPct.toFixed(4)}%`,
-              }}
-            >
-            <Link
-              href={`/bank/${encodeURIComponent(row.subject)}`}
-              className="h2-treemap__link"
-              title={`${row.subject}: ${row.total.toLocaleString('en-IN')} questions`}
-            >
-              <span className={`h2-treemap__tile${hasDue ? ' h2-treemap__tile--due' : ''}`}>
-                <SubjectMark subject={row.subject} size={18} className="h2-treemap__mark" />
-                {label ? (
-                  <span className={`h2-treemap__name${label.small ? ' h2-treemap__name--sm' : ''}`}>
-                    {label.text}
+            return (
+              <div
+                key={row.subject}
+                role="listitem"
+                className="h2-treemap__slot"
+                style={{
+                  left: `${leftPct.toFixed(4)}%`,
+                  top: `${topPct.toFixed(4)}%`,
+                  width: `${widthPct.toFixed(4)}%`,
+                  height: `${heightPct.toFixed(4)}%`,
+                }}
+              >
+                <Link
+                  href={`/bank/${encodeURIComponent(row.subject)}`}
+                  className="h2-treemap__link"
+                  title={`${row.subject}: ${row.total.toLocaleString('en-IN')} questions`}
+                >
+                  <span className={`h2-treemap__tile${hasDue ? ' h2-treemap__tile--due' : ''}`}>
+                    <SubjectMark subject={row.subject} size={18} className="h2-treemap__mark" />
+                    {label ? (
+                      <span className={`h2-treemap__name${label.small ? ' h2-treemap__name--sm' : ''}`}>
+                        {label.text}
+                      </span>
+                    ) : null}
+                    {label ? (
+                      <span className="h2-treemap__count ui-num" aria-hidden="true">
+                        {row.total.toLocaleString('en-IN')}
+                      </span>
+                    ) : null}
+                    {hasDue ? <span className="h2-treemap__dot" aria-hidden="true" /> : null}
+                    {label ? null : <span className="sr-only">{row.subject}</span>}
+                    {spoken ? <span className="sr-only">{`, ${spoken}`}</span> : null}
                   </span>
-                ) : null}
-                {label ? (
-                  <span className="h2-treemap__count ui-num" aria-hidden="true">
+                </Link>
+              </div>
+            );
+          })}
+        </div>
+      ) : null}
+      {overflow.length > 0 ? (
+        <ul className="h2-treemap__overflow" aria-label="More subjects">
+          {overflow.map((item) => {
+            const row = item.data!;
+            const hasDue = row.slipping > 0;
+            const spoken = [
+              `${row.total.toLocaleString('en-IN')} questions`,
+              hasDue ? `${row.slipping} due for review this week` : null,
+            ].filter(Boolean).join(', ');
+
+            return (
+              <li key={row.subject}>
+                <Link
+                  href={`/bank/${encodeURIComponent(row.subject)}`}
+                  className={`ui-chip h2-treemap__chip${hasDue ? ' h2-treemap__chip--due' : ''}`}
+                  title={`${row.subject}: ${row.total.toLocaleString('en-IN')} questions`}
+                >
+                  <span>{row.subject}</span>
+                  <span className="h2-treemap__chip-count ui-num" aria-hidden="true">
                     {row.total.toLocaleString('en-IN')}
                   </span>
-                ) : null}
-                {hasDue ? <span className="h2-treemap__dot" aria-hidden="true" /> : null}
-                {label ? null : <span className="sr-only">{row.subject}</span>}
-                {spoken ? <span className="sr-only">{`, ${spoken}`}</span> : null}
-              </span>
-            </Link>
-            </div>
-          );
-        })}
-      </div>
+                  {hasDue ? <span className="h2-treemap__chip-dot" aria-hidden="true" /> : null}
+                  <span className="sr-only">{`, ${spoken}`}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      ) : null}
       <div className="h2-treemap__legend" aria-hidden="true">
         <span className="h2-treemap__legend-item">
           <span className="h2-treemap__legend-dot" />

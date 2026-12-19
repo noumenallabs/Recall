@@ -2,7 +2,7 @@ import {ChevronRight, Download} from 'lucide-react';
 import {LinkButton} from '../ui';
 import {CountdownLinkMeta, CountdownPlanner} from './CountdownPlanner';
 import {ProgressTabs} from './ProgressTabs';
-import type {ActivityDay, DiagnosticComparison, DiagnosticResult, Home, MissReason, Progress, SubjectReadinessRow, SubjectScore} from '../../lib/traps';
+import type {ActivityDay, ConceptRow, DiagnosticComparison, DiagnosticResult, Home, MissReason, Progress, SubjectReadinessRow, SubjectScore} from '../../lib/traps';
 import {formatDay, formatOpensAt} from './format';
 import {PairedRecall} from './PairedRecall';
 import {CalibrationCoach} from './CalibrationCoach';
@@ -144,12 +144,14 @@ export function ProgressView({
   exam = 'neetpg',
   activityDays = null,
   readiness = null,
+  concepts = [],
 }: {
   progress: Progress;
   home: Home;
   exam?: 'neetpg' | 'inicet';
   activityDays?: ActivityDay[] | null;
   readiness?: SubjectReadinessRow[] | null;
+  concepts?: ConceptRow[];
 }) {
   const correct = progress.subjects.reduce((n, s) => n + s.correct, 0);
   const total = pctN(correct, progress.answered);
@@ -290,6 +292,7 @@ export function ProgressView({
             subjects={progress.subjects}
             blindSpots={home.blindSpots}
             totalAnswered={progress.answered}
+            concepts={concepts}
           />
         </section>
 
