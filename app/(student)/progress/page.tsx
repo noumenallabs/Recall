@@ -31,6 +31,7 @@ export default async function ProgressPage() {
         exam={ov?.prefs?.exam ?? 'neetpg'}
         activityDays={act}
         readiness={readiness}
+        concepts={ov?.concepts ?? []}
       />
     </main>
   );
