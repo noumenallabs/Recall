@@ -3,6 +3,7 @@ import {useEffect,useRef,useState} from 'react';
 import Link from 'next/link';
 import {signOut,submitReview} from './actions';
 import type {ReviewEntry} from '../lib/queue';
+import {TextareaField} from '../components/ui/Field';
 
 const fixtures:ReviewEntry[]=[
  {id:'M0-001',versionId:'fixture-1',type:'Question',tier:'B',title:'Worked example: review a single-best-answer item',flag:'Evidence anchor missing',text:'This fictional item exercises the checklist and decision flow. It contains no clinical claim, question, or patient information.',anchors:[]},
@@ -56,21 +57,33 @@ export default function ReviewDesk({items=fixtures,preview=false,showReadiness=f
 }
 type Decide=(entry:ReviewEntry,decision:'approve'|'reject',checks:boolean[],reason:string,seconds:number)=>Promise<{ok:boolean;message:string}>;
 function ReviewItem({item,preview,decide,defer}:{item:ReviewEntry;preview:boolean;decide:Decide;defer?:(entry:ReviewEntry)=>void}){
- const [tick,time]=useState(0),[list,set]=useState<boolean[]>([false,false,false]),[reason,note]=useState(''),[error,msg]=useState(''),[pending,busy]=useState(false);
- const start=useRef(0),locked=useRef(false);
+ const [tick,time]=useState(0),[list,set]=useState<boolean[]>([false,false,false]),[reason,note]=useState(''),[error,msg]=useState(''),[checklistError,setChecklistError]=useState(''),[reasonError,setReasonError]=useState(''),[pending,busy]=useState(false);
+ const start=useRef(0),locked=useRef(false),checkRefs=useRef<Array<HTMLInputElement|null>>([]);
  useEffect(()=>{start.current=Date.now();const id=setInterval(()=>time(Math.floor((Date.now()-start.current)/1000)),1000);return()=>clearInterval(id)},[]);
  // Restore an interrupted draft for this exact version, then keep it saved as the reviewer types.
  const restored=useRef(false);
  useEffect(()=>{let alive=true;void Promise.resolve().then(()=>{if(!alive)return;try{const d=JSON.parse(sessionStorage.getItem(DRAFT+item.versionId)??'null');if(d&&typeof d.reason==='string'&&Array.isArray(d.list)&&d.list.length===3){note(d.reason);set(d.list.map(Boolean));}}catch{}restored.current=true;});return()=>{alive=false;};},[item.versionId]);
  useEffect(()=>{if(!restored.current)return;try{if(reason||list.some(Boolean))sessionStorage.setItem(DRAFT+item.versionId,JSON.stringify({reason,list}));else sessionStorage.removeItem(DRAFT+item.versionId);}catch{}},[item.versionId,reason,list]);
  async function submit(decision:'approve'|'reject'){
-  if(locked.current||!reason.trim()||(decision==='approve'&&!list.every(Boolean)))return;
+  if(locked.current)return;
+  const missingCheckIndex=decision==='approve'?list.findIndex(v=>!v):-1;
+  const nextChecklistError=missingCheckIndex>=0?'Confirm all 3 checklist items before approving.':'';
+  const nextReasonError=!reason.trim()?(decision==='approve'?'Enter a decision rationale before approving.':'Enter a decision rationale explaining what needs to change.'):'';
+  if(nextChecklistError||nextReasonError){
+   setChecklistError(nextChecklistError);
+   setReasonError(nextReasonError);
+   msg(nextChecklistError&&nextReasonError?'Complete all 3 checklist items and enter a decision rationale before approving.':nextChecklistError||nextReasonError);
+   if(missingCheckIndex>=0)checkRefs.current[missingCheckIndex]?.focus();
+   else document.getElementById('reason')?.focus();
+   return;
+  }
+  setChecklistError('');setReasonError('');
   locked.current=true;busy(true);msg('');
   try{const result=await decide(item,decision,list,reason,Math.min(14400,Math.floor((Date.now()-start.current)/1000)));if(!result.ok)msg(result.message);}
   catch{msg('The review could not be saved. Try again.');}
   finally{locked.current=false;busy(false);}
  }
- return <article aria-label="Selected review item"><div className="itemtop"><div><p className="eyebrow">{preview?item.id:'ITEM '+item.id.slice(0,8)} / VERSION {preview?'01':item.versionId.slice(0,8)}</p><p className="badge" data-tier={item.tier}>Risk tier {item.tier} · {item.type}</p><h2>{item.title}</h2></div><span className="timer" aria-label="Elapsed review time">{Math.floor(tick/60)}:{String(tick%60).padStart(2,'0')}</span></div>
+ return <article aria-label="Selected review item"><div className="itemtop"><div><p className="eyebrow">{preview?item.id:'ITEM '+item.id.slice(0,8)} / VERSION {preview?'01':item.versionId.slice(0,8)}</p><p className="badge" data-tier={item.tier}>Risk tier {item.tier} · {item.type}</p><h2>{item.title}</h2></div><span className="timer"><span className="sr-only">Elapsed review time: </span>{Math.floor(tick/60)}:{String(tick%60).padStart(2,'0')}</span></div>
  <div className="fixture"><strong>{item.flag}</strong>{preview&&<p>{item.text}</p>}</div>
  {!preview&&<><section className="reading" aria-label="Item under review">
  {item.blocks?.slice(0,1).map(b=><div key={b.label}><h3>{b.label}</h3><p>{b.text}</p></div>)}
@@ -79,11 +92,14 @@ function ReviewItem({item,preview,decide,defer}:{item:ReviewEntry;preview:boolea
  <details open={!item.blocks?.length}><summary>{item.blocks?.length?'Full version payload':'Item payload (no recognized content fields)'}</summary><pre className="entrybody">{item.text}</pre></details>
  {item.anchors.length>0&&<><h3>Evidence</h3><ul className="anchorlist">{item.anchors.map((a,i)=><li key={i}><a href={a.url} target="_blank" rel="noopener noreferrer">{a.label}</a>{a.locator&&<small> · {a.locator}</small>}</li>)}</ul></>}
  </section></>}
- <form onSubmit={e=>{e.preventDefault();void submit('approve');}} aria-busy={pending}>
- <fieldset disabled={pending}><legend>Review checklist</legend>{checks.map((x,i)=><label className="check" key={x}><input type="checkbox" checked={list[i]} onChange={e=>set(list.map((v,j)=>j===i?e.target.checked:v))}/>{x}</label>)}
- <label className="rationale" htmlFor="reason">Decision rationale</label><textarea id="reason" rows={3} maxLength={4000} value={reason} onChange={e=>note(e.target.value)} placeholder="Describe what you checked or what needs to change."/>
+ <form onSubmit={e=>{e.preventDefault();void submit('approve');}} noValidate aria-busy={pending}>
+ <fieldset disabled={pending} aria-describedby={checklistError?'checklist-hint checklist-error':'checklist-hint'}><legend>Review checklist</legend>
+ <p id="checklist-hint" className="ui-field__hint">Confirm all 3 checks to approve. Decision rationale is required for all decisions.</p>
+ {checks.map((x,i)=><label className="check" key={x}><input ref={el=>{checkRefs.current[i]=el;}} type="checkbox" checked={list[i]} aria-invalid={checklistError&&!list[i]?true:undefined} onChange={e=>{const next=list.map((v,j)=>j===i?e.target.checked:v);set(next);if(checklistError&&next.every(Boolean)){setChecklistError('');if(!reasonError)msg('');}}}/>{x}</label>)}
+ {checklistError&&<p id="checklist-error" className="ui-field__error">{checklistError}</p>}
+ <TextareaField id="reason" className="rationale-field" label="Decision rationale" required rows={3} maxLength={4000} value={reason} onChange={e=>{const val=e.target.value;note(val);if(reasonError&&val.trim()){setReasonError('');if(!checklistError)msg('');}}} placeholder="Describe what you checked or what needs to change." error={reasonError||undefined}/>
  </fieldset>
- <div className="actions">{defer&&<button type="button" onClick={()=>defer(item)} disabled={pending}>Skip for now</button>}<button type="button" onClick={()=>void submit('reject')} disabled={pending||!reason.trim()}>Request changes</button><button className="primary" type="submit" disabled={pending||!reason.trim()||!list.every(Boolean)}>{pending?'Saving…':preview?'Approve fixture':'Approve version'}</button></div>
- {error&&<p className="notice" role="alert">{error}</p>}
+ <div className="actions">{defer&&<button type="button" onClick={()=>defer(item)} disabled={pending}>Skip for now</button>}<button type="button" onClick={()=>void submit('reject')} disabled={pending}>Request changes</button><button className="primary" type="submit" disabled={pending}>{pending?'Saving…':preview?'Approve fixture':'Approve version'}</button></div>
+ {error&&<p className="notice ui-field__error" role="alert">{error}</p>}
  <p className="notice">{preview?'Preview only. Decisions are not stored or published.':'Your decision applies only to this version. It does not publish the item.'}</p></form></article>;
 }

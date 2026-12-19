@@ -380,7 +380,7 @@ export function QuestionView({
 
         {reveal ? (
           <div className="q2-reveal">
-            <div className="q2-why-list" aria-label="Explanation">
+            <section className="q2-why-list" aria-label="Explanation">
               {answer.map((index) => (
                 <section key={`ok-${index}`} className="q2-why q2-why--ok">
                   <p>
@@ -428,7 +428,7 @@ export function QuestionView({
                   ) : null}
                 </div>
               ) : null}
-            </div>
+            </section>
 
             {!externalMetaControls ? (
               <>
@@ -487,46 +487,104 @@ function SourcesList({
   shownVersion?: string;
   sources: ReadonlyArray<{label: string; url: string}>;
 }) {
+  const [copyStatus, setCopyStatus] = useState<{version: string | undefined; state: 'idle' | 'copied' | 'failed'}>({
+    version: shownVersion,
+    state: 'idle',
+  });
+  const copyState = copyStatus.version === shownVersion ? copyStatus.state : 'idle';
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    return () => {
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
+    };
+  }, [shownVersion]);
+
+  async function copyReferenceId() {
+    if (!shownVersion) return;
+    const version = shownVersion;
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(version);
+      setCopyStatus({version, state: 'copied'});
+    } catch {
+      setCopyStatus({version, state: 'failed'});
+    }
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => {
+      setCopyStatus({version, state: 'idle'});
+      timerRef.current = null;
+    }, 2000);
+  }
+
   return (
-    <dl className="q2-sources-dl">
-      <div>
-        <dt>Review</dt>
-        <dd>
-          {reviewBasis === 'ai'
-            ? 'An AI review checked the key and explanations. Clinicians did not sign off.'
-            : reviewBasis === 'clinician'
-              ? 'Checked and signed off by clinicians.'
-              : 'Review details are not shown for this item.'}
-        </dd>
-      </div>
-      {reviewed ? (
+    <div className="q2-sources">
+      <dl className="q2-sources-dl">
         <div>
-          <dt>Reviewed</dt>
-          <dd><time dateTime={reviewed}>{formatDay(reviewed)}</time></dd>
+          <dt>Review</dt>
+          <dd>
+            {reviewBasis === 'ai'
+              ? 'An AI review checked the key and explanations. Clinicians did not sign off.'
+              : reviewBasis === 'clinician'
+                ? 'Checked and signed off by clinicians.'
+                : 'Review details are not shown for this item.'}
+          </dd>
         </div>
-      ) : null}
+        {reviewed ? (
+          <div>
+            <dt>Reviewed</dt>
+            <dd><time dateTime={reviewed}>{formatDay(reviewed)}</time></dd>
+          </div>
+        ) : null}
+        <div>
+          <dt>Public source links</dt>
+          <dd>
+            {sources.length > 0 ? (
+              <ul>
+                {sources.map(({label, url}, index) => (
+                  <li key={index}>
+                    <a href={url} target="_blank" rel="noopener noreferrer">{label}</a>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              'No public source links are available for this question.'
+            )}
+          </dd>
+        </div>
+      </dl>
       {shownVersion ? (
-        <div>
-          <dt>Question version</dt>
-          <dd>{shownVersion}</dd>
-        </div>
+        <details className="q2-support-details">
+          <summary className="q2-support-details__summary">Support details</summary>
+          <div className="q2-support-details__body">
+            <span className="q2-support-details__label">Reference ID</span>
+            <code className="q2-support-details__id">{shownVersion}</code>
+            <div className="q2-support-details__actions">
+              <button
+                type="button"
+                className="q2-support-details__copy"
+                onClick={() => void copyReferenceId()}
+              >
+                Copy reference ID
+              </button>
+              <span className="q2-support-details__feedback" role="status" aria-live="polite">
+                {copyState === 'copied'
+                  ? 'Copied'
+                  : copyState === 'failed'
+                    ? 'Could not copy'
+                    : ''}
+              </span>
+            </div>
+          </div>
+        </details>
       ) : null}
-      <div>
-        <dt>Public source links</dt>
-        <dd>
-          {sources.length > 0 ? (
-            <ul>
-              {sources.map(({label, url}, index) => (
-                <li key={index}>
-                  <a href={url} target="_blank" rel="noopener noreferrer">{label}</a>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            'No public source links are available for this version.'
-          )}
-        </dd>
-      </div>
-    </dl>
+    </div>
   );
 }

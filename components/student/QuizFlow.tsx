@@ -29,7 +29,7 @@ import {
   shouldFetchIntervalPreview,
   type FetchedIntervalPreview,
 } from '../../lib/interval-preview';
-import {chooseOption, newRequestKey, previewActions, realActions} from './actions';
+import {chooseOption, newRequestKey, previewActions, realActions, replayAnswerAction} from './actions';
 import {QuestionView} from './QuestionView';
 import {report as reportPerf} from '../../lib/perf-client';
 import {FocusHeader} from './FocusHeader';
@@ -166,6 +166,7 @@ export function QuizFlow({
   const [sessionExpired, setSessionExpired] = useState(false);
   const [syncState, setSyncState] = useState<'saved' | 'local' | null>(null);
   const [flushing, setFlushing] = useState(false);
+  const flushingRef = useRef(false);
 
   // Paged run state: fetch cursor stays in memory only; resume cursor goes in the URL.
   const [hasMore, setHasMore] = useState<boolean>(() => Boolean(pagedRun?.initialHasMore));
@@ -295,12 +296,15 @@ export function QuizFlow({
   }, [act, checkpointOpen, currentItem, finished, preview]);
 
   // Flush any previously queued offline answers on mount and when back online
-  const flushQueued = useCallback(async () => {
+  async function flushQueued() {
     if (preview || typeof window === 'undefined') return;
     const scope = currentProfileScope();
     const pending = readOfflineQueue(window.localStorage, scope);
     setQueuedCount(pending.length);
     if (pending.length === 0) return;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+    if (flushingRef.current) return;
+    flushingRef.current = true;
     setFlushing(true);
     try {
       const result = await flushOfflineQueue(
@@ -313,7 +317,7 @@ export function QuizFlow({
             mode: string;
             requestKey: string;
           };
-          const r = await realActions.answerAction({
+          const r = await replayAnswerAction({
             itemId: p.itemId,
             versionId: p.versionId,
             selectedIndices: p.selectedIndices,
@@ -325,32 +329,45 @@ export function QuizFlow({
           return {
             ok: false,
             versionChanged: Boolean('versionChanged' in r && r.versionChanged),
+            sessionExpired: Boolean('sessionExpired' in r && r.sessionExpired),
+            transportError: Boolean('transportError' in r && r.transportError),
           };
         },
         window.localStorage,
         scope,
       );
-      setQueuedCount(result.remaining);
+      const liveRemaining = readOfflineQueue(window.localStorage, scope).length;
+      setQueuedCount(liveRemaining);
       if (result.versionChanged.length > 0) setQueuedVersionChanged((n) => n + result.versionChanged.length);
-      if (result.remaining === 0) setSessionExpired(false);
+      if (result.sessionExpired) {
+        setSessionExpired(true);
+      } else if (liveRemaining === 0) {
+        setSessionExpired(false);
+      }
     } finally {
+      flushingRef.current = false;
       setFlushing(false);
     }
-  }, [preview]);
+  }
+
+  const flushQueuedRef = useRef(flushQueued);
+  useEffect(() => {
+    flushQueuedRef.current = flushQueued;
+  });
 
   useEffect(() => {
     if (preview || typeof window === 'undefined') return;
     let alive = true;
     void Promise.resolve().then(() => {
-      if (alive) void flushQueued();
+      if (alive) void flushQueuedRef.current();
     });
-    const onOnline = () => { void flushQueued(); };
+    const onOnline = () => { void flushQueuedRef.current(); };
     window.addEventListener('online', onOnline);
     return () => {
       alive = false;
       window.removeEventListener('online', onOnline);
     };
-  }, [preview, flushQueued]);
+  }, [preview]);
 
   useEffect(() => {
     if (!focusNewQuestion.current || checkpointOpen) return;
@@ -1086,7 +1103,7 @@ function Summary({
           ) : null}
           <p className="student-muted">Your exam sets the marking. <Link href="/settings" className="student-link">Pick NEET-PG or INI-CET in Settings</Link>.</p>
           {diagnostic?.result && diagnostic.result.answered < diagnostic.result.total ? (
-            <p className="student-muted">{diagnostic.result.total - diagnostic.result.answered} questions were not scored because their versions were no longer available.</p>
+            <p className="student-muted">{diagnostic.result.total - diagnostic.result.answered} questions were not scored because they have since been retired.</p>
           ) : null}
         </>
       ) : mode === 'recheck' ? (
