@@ -102,3 +102,28 @@ test('the recheck opens when the server says so, to the minute', () => {
   assert.doesNotMatch(today, /progress\.recheckOpensOn <= home\.today/);
   assert.match(src('app/(student)/recheck/page.tsx'), /It opens at \$\{formatOpensAt\(p\.recheckOpensAt\)\}/);
 });
+
+test('OptionButton destructures ringedWrong and styles sure-but-wrong options without leaking DOM props', () => {
+  const optionBtn = src('components/ui/OptionButton.tsx');
+  assert.match(optionBtn, /ringedWrong\s*=\s*false/);
+  assert.match(optionBtn, /data-ringed-wrong=\{ringedWrong && state === 'wrong' \? 'true' : undefined\}/);
+  const css = src('app/globals.css');
+  assert.match(css, /\.ui-option\[data-state="wrong"\]\[data-ringed-wrong="true"\]\s*\{[^}]*var\(--pen\)/);
+});
+
+test('.mp-kbd--btn overrides surface background for legible Enter badge on primary buttons', () => {
+  const css = src('app/globals.css');
+  const match = css.match(/\.mp-kbd--btn\s*\{([^}]+)\}/);
+  assert.ok(match, '.mp-kbd--btn rule exists');
+  assert.match(match[1], /background\s*:\s*(?:transparent|color-mix\()/);
+  assert.doesNotMatch(match[1], /var\(--surface\)/);
+  assert.match(css, /@media\s*\(max-width:\s*899px\)\s*\{\s*\.mp-kbd\s*\{\s*display:\s*none;/);
+});
+
+test('focus-session screens with sticky bars reserve bottom clearance for MissPicker', () => {
+  const css = src('app/globals.css');
+  assert.match(css, /\.student-main:has\(\.focus-session\):has\(\.student-sticky\)\s*>\s*\.student-stack\s*\{[^}]*padding-bottom:/);
+  assert.match(css, /\.miss\s*\{[^}]*scroll-margin-bottom:/);
+  const q2Css = src('app/styles/redesign-question.css');
+  assert.match(q2Css, /\.q2-miss\s*\{[^}]*scroll-margin-bottom:/);
+});

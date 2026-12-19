@@ -19,7 +19,7 @@ const STATE_LABEL: Partial<Record<OptionState, string>> = {
 };
 
 export const OptionButton = forwardRef<HTMLButtonElement, OptionButtonProps>(function OptionButton(
-  {letter, state = 'idle', compact = false, children, className, role, ...rest},
+  {letter, state = 'idle', ringedWrong = false, compact = false, children, className, role, ...rest},
   ref,
 ) {
   const isCheckableRole = role === 'radio' || role === 'checkbox';
@@ -32,6 +32,7 @@ export const OptionButton = forwardRef<HTMLButtonElement, OptionButtonProps>(fun
       role={role}
       className={cx('ui-option q2-option', compact && 'q2-option--compact', className)}
       data-state={state}
+      data-ringed-wrong={ringedWrong && state === 'wrong' ? 'true' : undefined}
       aria-pressed={pressed}
       {...rest}
     >
