@@ -6,21 +6,23 @@ import {existsSync, readFileSync} from 'node:fs';
 const file = (rel) => new URL(`../${rel}`, import.meta.url);
 const src = (rel) => readFileSync(file(rel), 'utf8');
 
-test('all required route loading.tsx boundaries exist without a root app/loading.tsx', () => {
-  const routes = [
+test('no route-level loading.tsx files exist and /diagnostic stays in app/(student)/', () => {
+  const forbidden = [
+    'app/loading.tsx',
     'app/(student)/loading.tsx',
     'app/(student)/progress/loading.tsx',
     'app/(student)/bank/loading.tsx',
     'app/(student)/practice/loading.tsx',
     'app/(student)/bank/practice/loading.tsx',
+    'app/(student-ssr)',
   ];
-  for (const rel of routes) {
-    assert.ok(existsSync(file(rel)), `expected ${rel} to exist`);
+  for (const rel of forbidden) {
+    assert.ok(
+      !existsSync(file(rel)),
+      `${rel} must not exist so BottomNav pending-tab state, redirects, 404s, and no-JS /diagnostic stay intact`,
+    );
   }
-  assert.ok(
-    !existsSync(file('app/loading.tsx')),
-    'root app/loading.tsx must not exist because it wraps 404/redirect/no-JS routes in Suspense',
-  );
+  assert.ok(existsSync(file('app/(student)/diagnostic/page.tsx')), 'expected /diagnostic inside app/(student)/');
 });
 
 test('Skeleton primitive announces status on containers and hides shimmer blocks from assistive tech', () => {
@@ -30,17 +32,25 @@ test('Skeleton primitive announces status on containers and hides shimmer blocks
   assert.match(sk, /aria-label=\{label\}/);
 });
 
-test('focus-mode practice skeletons omit BottomNav and StudentAppBar', () => {
-  for (const rel of ['app/(student)/practice/loading.tsx', 'app/(student)/bank/practice/loading.tsx']) {
-    const content = src(rel);
-    assert.doesNotMatch(content, /BottomNav|StudentAppBar/, `${rel} must remain focus-mode chrome`);
-  }
+test('all skeleton components render inside the caller main landmark without nesting <main>', () => {
+  const skeletons = src('components/student/LoadingSkeletons.tsx').replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.doesNotMatch(skeletons, /<main\b/, 'LoadingSkeletons must not render a nested <main>');
+  assert.doesNotMatch(skeletons, /<(?:BottomNav|StudentAppBar)\b/, 'LoadingSkeletons must not duplicate navigation chrome');
 });
 
-test('Home page streams HomeSkeleton inside Suspense for authenticated students with StudentAppBar and BottomNav intact', () => {
+test('student routes stream skeletons inside a <main> landmark Suspense boundary', () => {
+  const routes = [
+    {rel: 'app/page.tsx', fallback: /<main[^>]*>[\s\S]*?<Suspense fallback=\{<HomeSkeleton \/>\}>/},
+    {rel: 'app/(student)/progress/page.tsx', fallback: /<main[^>]*>[\s\S]*?<Suspense fallback=\{<ProgressSkeleton \/>\}>/},
+    {rel: 'app/(student)/bank/page.tsx', fallback: /<main[^>]*>[\s\S]*?<Suspense fallback=\{<BankSkeleton \/>\}>/},
+    {rel: 'app/(student)/practice/page.tsx', fallback: /<main[^>]*>[\s\S]*?<Suspense fallback=\{<PracticeSkeleton \/>\}>/},
+    {rel: 'app/(student)/bank/practice/page.tsx', fallback: /<main[^>]*>[\s\S]*?<Suspense fallback=\{<PracticeSkeleton label="Loading practice set" \/>\}>/},
+  ];
+  for (const {rel, fallback} of routes) {
+    assert.match(src(rel), fallback, `expected ${rel} to stream its skeleton inside <main>`);
+  }
   const homePage = src('app/page.tsx');
   assert.match(homePage, /<StudentAppBar/);
-  assert.match(homePage, /<Suspense fallback=\{<HomeSkeleton \/>\}>/);
   assert.match(homePage, /<BottomNav/);
 });
 

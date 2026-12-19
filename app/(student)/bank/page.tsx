@@ -1,4 +1,5 @@
 import {randomBytes} from 'node:crypto';
+import {Suspense} from 'react';
 import type {Metadata} from 'next';
 import Link from 'next/link';
 import {redirect} from 'next/navigation';
@@ -10,9 +11,10 @@ import {
   listReleasedContrasts,
   requireStudent,
 } from '../../../lib/traps';
-import {parseBankTab} from '../../../lib/bank-tabs';
+import {parseBankTab, type BankTab} from '../../../lib/bank-tabs';
 import type {BankChipFilter} from '../../../components/student/BankFilterList';
 import {BankHub} from '../../../components/student/BankHub';
+import {BankSkeleton} from '../../../components/student/LoadingSkeletons';
 
 export const metadata: Metadata = {title: 'Questions'};
 
@@ -26,18 +28,7 @@ function parseFilter(raw: string | string[] | undefined): BankChipFilter {
   return 'all';
 }
 
-/** Questions: every released question, by subject, plus saved bookmarks and look-alike contrast cards. */
-export default async function BankPage({
-  searchParams,
-}: {
-  searchParams?: Promise<{f?: string | string[]; subject?: string | string[]; tab?: string | string[]}>;
-}) {
-  await requireStudent();
-  const params = searchParams ? await searchParams : {};
-  const rawSubject = Array.isArray(params.subject) ? params.subject[0] : params.subject;
-  const requestedSubject = typeof rawSubject === 'string' ? rawSubject.trim() : '';
-  if (requestedSubject) redirect(`/bank/${encodeURIComponent(requestedSubject)}`);
-
+async function BankContent({initialFilter, initialTab}: {initialFilter: BankChipFilter; initialTab: BankTab}) {
   const [subjects, poolCounts, savedSize, contrasts] = await Promise.all([
     bankSubjects(),
     bankPoolSourceCounts(null, null, 'any').then((c) => c ?? bankSourceCounts(null)),
@@ -49,12 +40,10 @@ export default async function BankPage({
   const answered = subjects.reduce((s, x) => s + x.answered, 0);
   const correct = subjects.reduce((s, x) => s + x.correct, 0);
   const pct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
-  const initialFilter = parseFilter(params?.f);
-  const initialTab = parseBankTab(params?.tab);
   const savedSeed = randomBytes(16).toString('hex');
 
   return (
-    <main className="student-main rd-bank-page">
+    <>
       <div className="rd-bank-head">
         <h1 className="rd-h1">Questions</h1>
         <div className="student-actions-row">
@@ -77,6 +66,30 @@ export default async function BankPage({
         initialTab={initialTab}
         savedSeed={savedSeed}
       />
+    </>
+  );
+}
+
+/** Questions: every released question, by subject, plus saved bookmarks and look-alike contrast cards. */
+export default async function BankPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{f?: string | string[]; subject?: string | string[]; tab?: string | string[]}>;
+}) {
+  await requireStudent();
+  const params = searchParams ? await searchParams : {};
+  const rawSubject = Array.isArray(params.subject) ? params.subject[0] : params.subject;
+  const requestedSubject = typeof rawSubject === 'string' ? rawSubject.trim() : '';
+  if (requestedSubject) redirect(`/bank/${encodeURIComponent(requestedSubject)}`);
+
+  const initialFilter = parseFilter(params?.f);
+  const initialTab = parseBankTab(params?.tab);
+
+  return (
+    <main className="student-main rd-bank-page">
+      <Suspense fallback={<BankSkeleton />}>
+        <BankContent initialFilter={initialFilter} initialTab={initialTab} />
+      </Suspense>
     </main>
   );
 }

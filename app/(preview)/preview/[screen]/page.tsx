@@ -293,7 +293,9 @@ export default async function PreviewPage({params, searchParams}: {params: Promi
     return (
       <>
         <AppBar as="p" title="Recall" className="student-bar" right={<TopNav activePath="/progress" />} />
-        <ProgressSkeleton />
+        <main className="student-main">
+          <ProgressSkeleton />
+        </main>
         <BottomNav activePath="/progress" />
       </>
     );
@@ -302,19 +304,27 @@ export default async function PreviewPage({params, searchParams}: {params: Promi
     return (
       <>
         <AppBar as="p" title="Recall" className="student-bar" right={<TopNav activePath="/bank" />} />
-        <BankSkeleton />
+        <main className="student-main rd-bank-page">
+          <BankSkeleton />
+        </main>
         <BottomNav activePath="/bank" />
       </>
     );
   }
   if (name === 'loading-practice') {
-    return <PracticeSkeleton />;
+    return (
+      <main className="student-main">
+        <PracticeSkeleton />
+      </main>
+    );
   }
   if (name === 'loading-student') {
     return (
       <>
         <AppBar as="p" title="Recall" className="student-bar" right={<TopNav activePath="/traps" />} />
-        <StudentFallbackSkeleton />
+        <main className="student-main">
+          <StudentFallbackSkeleton />
+        </main>
         <BottomNav activePath="/traps" />
       </>
     );
