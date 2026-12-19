@@ -120,12 +120,12 @@ export function CountdownPlanner({ today, register, dueNow }: CountdownPlannerPr
       className="home-paper student-stack"
       aria-labelledby="countdown-planner-heading"
     >
-      <div className="home-row" style={{ flexWrap: 'wrap', gap: 10 }}>
+      <div className="home-row planner-row">
         <div>
           <h2 id="countdown-planner-heading" className="home-h2">
             Countdown planner
           </h2>
-          <p className="home-muted" style={{ marginTop: 4 }}>
+          <p className="home-muted planner-sub">
             {!dateSet ? 'Set your exam date to see a daily split.' : daysLabel}
             {!dateSet ? null : plan.daysLeft > plan.bufferDays
               ? ` · ${plan.effectiveStudyDays} study days (${plan.bufferDays}-day review buffer)`
@@ -142,7 +142,7 @@ export function CountdownPlanner({ today, register, dueNow }: CountdownPlannerPr
       </div>
 
       {dateSet && plan.daysLeft > 0 ? (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+        <div className="planner-bars">
           <TimelineBar
             segments={[
               { frac: Math.max(0, plan.effectiveStudyDays), tone: 'blue' },
@@ -164,8 +164,8 @@ export function CountdownPlanner({ today, register, dueNow }: CountdownPlannerPr
         </div>
       ) : null}
 
-      <div className="home-row" style={{ flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
-        <label htmlFor="countdown-exam-date" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+      <div className="home-row planner-controls">
+        <label htmlFor="countdown-exam-date" className="planner-date-label">
           <span className="home-muted">Exam date</span>
           <input
             id="countdown-exam-date"
@@ -173,14 +173,7 @@ export function CountdownPlanner({ today, register, dueNow }: CountdownPlannerPr
             value={dateSet ? examDate : ''}
             min={today}
             onChange={(event) => handleExamDateChange(event.target.value)}
-            style={{
-              padding: '6px 10px',
-              borderRadius: 'var(--radius-sm, 6px)',
-              border: '1px solid var(--line)',
-              background: 'var(--surface)',
-              color: 'var(--ink)',
-              fontSize: '0.9rem',
-            }}
+            className="planner-date-input"
           />
         </label>
 
@@ -204,8 +197,8 @@ export function CountdownPlanner({ today, register, dueNow }: CountdownPlannerPr
       </div>
 
       {dateSet ? <>
-      <div className="home-row" style={{ flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
-        <p className="home-muted" style={{ margin: 0 }}>
+      <div className="home-row planner-row">
+        <p className="home-muted planner-note">
           Today&apos;s split: <strong>{plan.dailyReviewTarget} Review</strong> ·{' '}
           <strong>{plan.dailyNewTarget} New</strong> (budget {plan.dailyQuestionBudget}/day)
         </p>
@@ -213,37 +206,32 @@ export function CountdownPlanner({ today, register, dueNow }: CountdownPlannerPr
       </div>
 
       {plan.replanNote ? (
-        <p role="status" className="home-muted" style={{ margin: 0 }}>
+        <p role="status" className="home-muted planner-note">
           {plan.replanNote}
         </p>
       ) : null}
 
       {!plan.onTrack && plan.neededMinutesPerDay !== null ? (
-        <p role="status" className="home-muted" style={{ margin: 0 }}>
+        <p role="status" className="home-muted planner-note">
           At {plan.dailyMinutes} min/day you&apos;ll keep steady momentum; to cover
           all {plan.totalUnseen} unseen questions before the buffer, aim for{' '}
           <strong>{plan.neededMinutesPerDay} min/day</strong>.
         </p>
       ) : plan.isMaintenanceMode ? (
-        <p className="home-muted" style={{ margin: 0 }}>
+        <p className="home-muted planner-note">
           All {plan.totalBank} bank questions have been seen — you&apos;re in steady
           maintenance mode.
         </p>
       ) : null}
 
       {plan.prioritySubjects.length > 0 ? (
-        <div className="student-stack" style={{ gap: 8 }}>
+        <div className="student-stack planner-priority">
           <h3 className="home-h3">Priority subjects</h3>
-          <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 8 }}>
+          <ul className="planner-priority__list">
             {plan.prioritySubjects.map((item) => (
               <li
                 key={item.subject}
-                className="home-row"
-                style={{
-                  padding: '8px 10px',
-                  borderRadius: 'var(--radius-sm, 6px)',
-                  border: '1px solid var(--line)',
-                }}
+                className="home-row planner-priority__item"
               >
                 <div>
                   <Link href={`/hunt?subject=${encodeURIComponent(item.subject)}`}>
@@ -257,7 +245,7 @@ export function CountdownPlanner({ today, register, dueNow }: CountdownPlannerPr
           </ul>
         </div>
       ) : (
-        <p className="home-muted" style={{ margin: 0 }}>
+        <p className="home-muted planner-note">
           Your register is clear. <Link href="/hunt">Practise a subject</Link>
         </p>
       )}
