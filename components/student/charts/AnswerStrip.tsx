@@ -25,7 +25,14 @@ export function AnswerStrip({answers}: {answers: Answer[]}) {
       <ChartTip>
         <ol className="strip__marks">
           {answers.map((a, i) => (
-            <li key={i} className="strip__mark" data-k={kindOf(a)} data-tip={`Question ${i + 1}: ${KIND[kindOf(a)].toLowerCase()}`} data-tip-label={a.title}>
+            <li
+              key={i}
+              className="strip__mark"
+              tabIndex={0}
+              data-k={kindOf(a)}
+              data-tip={`Question ${i + 1}: ${KIND[kindOf(a)].toLowerCase()}`}
+              data-tip-label={a.title}
+            >
               <Glyph kind={kindOf(a)} />
               <span className="sr-only">Question {i + 1}: {KIND[kindOf(a)]}. {a.title}.</span>
             </li>
