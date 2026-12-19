@@ -108,7 +108,7 @@ test.describe('quiz & study reveal polish regressions (1280x800)', () => {
   });
 });
 
-test('mobile viewport below 900px keeps .mp-kbd hidden', async ({page}) => {
+test('mobile viewport below 960px keeps .mp-kbd hidden', async ({page}) => {
   await page.setViewportSize({width: 390, height: 844});
   await page.goto('/preview/practice');
   await expect(page.locator('.mp-kbd--btn')).toBeHidden();

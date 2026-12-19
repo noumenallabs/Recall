@@ -125,7 +125,7 @@ test('.mp-kbd--btn overrides surface background for legible Enter badge on prima
   assert.ok(match, '.mp-kbd--btn rule exists');
   assert.match(match[1], /background\s*:\s*(?:transparent|color-mix\()/);
   assert.doesNotMatch(match[1], /var\(--surface\)/);
-  assert.match(css, /@media\s*\(max-width:\s*899px\)\s*\{\s*\.mp-kbd\s*\{\s*display:\s*none;/);
+  assert.match(css, /@media\s*\(max-width:\s*959px\)\s*\{\s*\.mp-kbd\s*\{\s*display:\s*none;/);
 });
 
 test('focus-session screens with sticky bars reserve bottom clearance for MissPicker', () => {
