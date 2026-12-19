@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import {Plus} from 'lucide-react';
-import {Tag} from '../ui';
+import {SegmentedTabs, Tag} from '../ui';
 import type {Overview} from '../../lib/traps';
 import {formatDay, percent, plural} from './format';
 import {ClearedMark, RepeatLoopIcon} from '../svg/ExamPrimitives';
@@ -29,19 +29,17 @@ export function TrapsView({overview, tab}: {overview: Overview; tab: TrapTab}) {
     <div className="mt2">
       <h1 className="mt2-h1">My tests</h1>
 
-      <nav aria-label="My tests tabs" className="mt2-tabs">
-        {TRAP_TABS.map((t) => (
-          <Link
-            key={t.id}
-            href={`/traps?tab=${t.id}`}
-            className="mt2-tab"
-            aria-current={tab === t.id ? 'page' : undefined}
-          >
-            <span>{t.label}</span>
-            <span className="mt2-tab__count ui-num">{counts[t.id]}</span>
-          </Link>
-        ))}
-      </nav>
+      <SegmentedTabs
+        mode="nav"
+        label="My tests tabs"
+        value={tab}
+        items={TRAP_TABS.map((t) => ({
+          id: t.id,
+          label: t.label,
+          href: `/traps?tab=${t.id}`,
+          count: counts[t.id],
+        }))}
+      />
 
       {tab === 'open' ? <OpenList open={open} /> : null}
       {tab === 'cleared' ? <ClearedList cleared={cleared} /> : null}
@@ -68,7 +66,7 @@ function HowTrapClears() {
           <span className="mt2-step__num mt2-step__num--accent" aria-hidden="true">2</span>
           <div className="mt2-step__body">
             <p className="mt2-step__title">Right twice, while sure</p>
-            <p className="mt2-meta">on different questions, a week apart. Subject practice doesn’t count.</p>
+            <p className="mt2-meta">on different questions, a week apart.</p>
           </div>
         </li>
         <li className="mt2-step">

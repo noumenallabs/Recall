@@ -58,7 +58,7 @@ const RADIUS_OK = /^(?:0|50%|999px|9999px|var\(--radius-[sm]\)(?: var\(--radius-
 const SIZE_OK = new Set(['39px', '25px', '24px', '20px', '18.5px', '16.5px', '16px', '14px', '13px', '28px', 'inherit', '1em', '100%']);
 // Ratchet: today's counts of off-system values. Lower these when you clean up; never raise them.
 const MAX_RAW_RADIUS = 67;
-const MAX_RAW_FONT_SIZE = 108;
+const MAX_RAW_FONT_SIZE = 100;
 
 function count(prop, ok) {
   let n = 0;
@@ -156,4 +156,96 @@ test('off-token duration values in student stylesheets do not grow', () => {
     `${hits.length} off-token duration values (limit ${MAX_RAW_DURATION}). Use var(--dur-fast), var(--dur-base), or var(--dur-slow):\n` +
       hits.join('\n'),
   );
+});
+
+function parseVars(block) {
+  const vars = {};
+  for (const m of block.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) {
+    vars[m[1]] = m[2].trim();
+  }
+  return vars;
+}
+
+function resolveVar(vars, name, seen = new Set()) {
+  if (seen.has(name)) throw new Error(`Circular CSS variable reference: ${name}`);
+  seen.add(name);
+  const raw = vars[name];
+  assert.ok(raw, `Missing token ${name}`);
+  const ref = raw.match(/^var\((--[\w-]+)\)$/);
+  return ref ? resolveVar(vars, ref[1], seen) : raw;
+}
+
+function relativeLuminance(hex) {
+  const m = hex.match(/^#([0-9a-fA-F]{6})$/);
+  assert.ok(m, `Expected 6-digit hex colour, got ${hex}`);
+  const n = parseInt(m[1], 16);
+  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((c) => {
+    const s = c / 255;
+    return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function contrastRatio(hexA, hexB) {
+  const l1 = relativeLuminance(hexA);
+  const l2 = relativeLuminance(hexB);
+  return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+}
+
+test('control border and chart tokens meet WCAG 2.2 1.4.11 (3:1 non-text contrast)', () => {
+  const globals = readFileSync(join(ROOT, 'app/globals.css'), 'utf8');
+  const tokenBlock = stripComments(globals.slice(0, globals.indexOf('/* ---------- Base ---------- */')));
+
+  const lightMatch = tokenBlock.match(/:root,\s*\[data-theme="light"\]\s*\{([^}]*)\}/);
+  const darkMatch = tokenBlock.match(/\n\[data-theme="dark"\]\s*\{([^}]*)\}/);
+  const sysDarkMatch = tokenBlock.match(/@media\s*\(prefers-color-scheme:\s*dark\)\s*\{\s*:root:not\(\[data-theme="light"\]\)\s*\{([^}]*)\}/);
+  const hcMatch = tokenBlock.match(/@media\s*\(prefers-contrast:\s*more\)\s*\{([\s\S]*?)\n\}/);
+
+  assert.ok(lightMatch, 'Found light theme token block');
+  assert.ok(darkMatch, 'Found explicit dark theme token block');
+  assert.ok(sysDarkMatch, 'Found system dark theme token block');
+  assert.ok(hcMatch, 'Found prefers-contrast: more token block');
+
+  const hcLightMatch = hcMatch[1].match(/:root,\s*\[data-theme="light"\]\s*\{([^}]*)\}/);
+  const hcDarkMatch = hcMatch[1].match(/\[data-theme="dark"\]\s*\{([^}]*)\}/);
+  assert.ok(hcLightMatch, 'Found high-contrast light overrides');
+  assert.ok(hcDarkMatch, 'Found high-contrast dark overrides');
+
+  const light = parseVars(lightMatch[1]);
+  const dark = parseVars(darkMatch[1]);
+  const sysDark = parseVars(sysDarkMatch[1]);
+  const hcLight = {...light, ...parseVars(hcLightMatch[1])};
+  const hcDark = {...dark, ...parseVars(hcDarkMatch[1])};
+
+  const themes = [
+    ['light', light],
+    ['dark', dark],
+    ['system-dark', sysDark],
+    ['high-contrast-light', hcLight],
+    ['high-contrast-dark', hcDark],
+  ];
+
+  const fgTokens = ['--control-border', '--chart-hold', '--chart-unseen'];
+  const bgTokens = ['--bg', '--surface', '--surface-2'];
+
+  for (const [themeName, vars] of themes) {
+    for (const fg of fgTokens) {
+      const fgHex = resolveVar(vars, fg);
+      for (const bg of bgTokens) {
+        const bgHex = resolveVar(vars, bg);
+        const ratio = contrastRatio(fgHex, bgHex);
+        assert.ok(
+          ratio >= 3.0,
+          `${themeName}: ${fg} (${fgHex}) on ${bg} (${bgHex}) has contrast ${ratio.toFixed(2)}:1 (< 3.00:1)`,
+        );
+      }
+    }
+  }
+
+  // Verify .rd-switch off-state track uses --control-border and thumb uses --surface.
+  const screensCss = stripComments(readFileSync(join(ROOT, 'app/styles/redesign-screens.css'), 'utf8'));
+  const switchBlock = screensCss.match(/\.rd-switch\s*\{([^}]*)\}/);
+  const thumbBlock = screensCss.match(/\.rd-switch__thumb\s*\{([^}]*)\}/);
+  assert.ok(switchBlock && /background\s*:\s*var\(--control-border\)/.test(switchBlock[1]), '.rd-switch uses var(--control-border) for off-state track');
+  assert.ok(thumbBlock && /background\s*:\s*var\(--surface\)/.test(thumbBlock[1]), '.rd-switch__thumb uses var(--surface)');
 });

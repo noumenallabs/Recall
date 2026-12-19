@@ -86,6 +86,7 @@ export const MOCK_SESSION: ServerMockSession = {
 };
 export const startMockAction = async () => ok(MOCK_SESSION);
 export const saveMockAnswerAction = async () => ok({ok: true, savedAt: MOCK_STARTED});
+export const saveMockAnswersAction = async (input: {answers: unknown[]}) => ok({ok: true, savedCount: input.answers.length, savedAt: MOCK_STARTED});
 
 export const MOCK_RESULT: ServerMockResult = {
   sessionId: MOCK_SESSION.sessionId, profileId: 'neet-pg', submittedAt: '2026-12-10T07:24:00.000Z', totalItems: 180,
@@ -131,7 +132,6 @@ export const replayOnboardingAction = async () => ok(true);
 export const contrastCardForConceptAction = async () => ok(null);
 export const contrastCardAfterMissesAction = async () => ok(null);
 export const reportQuestionIssue = async () => ({ok: true} as const);
-export const updateQuestionIssueAction = async () => ({ok: true} as const);
 
 // Sets the screens start from.
 export const DAILY_ITEMS: QuizItem[] = [SPHERULES, VANCOMYCIN, PSEUDOMONAS, ORS, HELIUM, GLUT].map(asQuiz);

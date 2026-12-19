@@ -100,11 +100,14 @@
 
 .q2-stem {
   font-family: var(--font-serif);
+  font-optical-sizing: auto;
   font-size: 18.5px;
   line-height: 1.45;
   font-weight: 500;
   letter-spacing: -0.003em;
   color: var(--ink);
+  max-width: 65ch;
+  text-wrap: pretty;
   margin-top: 2px;
 }
 
@@ -122,7 +125,7 @@
   min-height: 56px;
   padding: 12px 14px;
   border-radius: 12px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-border);
   background: var(--surface);
   gap: 12px;
   align-items: center;
@@ -145,7 +148,7 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--control-border);
   background: var(--surface);
   color: var(--ink-2);
   font-family: var(--font-ui);
@@ -166,6 +169,7 @@
 
 .q2-option__text {
   font-family: var(--font-serif);
+  font-optical-sizing: auto;
   font-size: 16.5px;
   line-height: 1.35;
 }
@@ -323,6 +327,8 @@
   font-size: 14.5px;
   line-height: 1.45;
   color: var(--ink);
+  max-width: 65ch;
+  text-wrap: pretty;
   animation: ui-rise var(--dur-base) var(--ease-out) both;
 }
 
@@ -390,6 +396,11 @@
   font-size: 13.5px;
 }
 
+.q2-sources {
+  display: grid;
+  gap: 10px;
+}
+
 .q2-sources-dl {
   display: grid;
   gap: 8px;
@@ -408,6 +419,59 @@
 
 .q2-sources-dl a {
   color: var(--accent);
+}
+
+.q2-support-details {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+
+.q2-support-details__summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.q2-support-details__body {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.q2-support-details__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.q2-support-details__id {
+  font-size: 13px;
+  color: var(--ink-2);
+  word-break: break-all;
+}
+
+.q2-support-details__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.q2-support-details__copy {
+  padding: 4px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.q2-support-details__feedback {
+  font-size: 13px;
+  color: var(--ink-2);
 }
 
 /* 2x2 miss reason grid */
@@ -439,7 +503,7 @@
   min-height: 44px;
   padding: 0 12px;
   border-radius: 10px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--control-border);
   background: var(--surface);
   color: var(--ink);
   font-size: 14px;

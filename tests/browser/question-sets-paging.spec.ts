@@ -7,7 +7,16 @@ async function code(email: string) {
   return ((await r.json()) as {code: string | null}).code;
 }
 
+// Reuse session cookies across tests in this worker so multiple tests for the same user
+// do not exceed lib/session.ts's durable OTP send budget (3 codes per 15-minute window).
+const sessionCookies = new Map<string, Awaited<ReturnType<ReturnType<Page['context']>['cookies']>>>();
+
 async function signIn(page: Page, email: string) {
+  const cached = sessionCookies.get(email);
+  if (cached) {
+    await page.context().addCookies(cached);
+    return;
+  }
   await page.goto('/');
   await expect(page.getByRole('heading', {name: 'Sign in to Recall'})).toBeVisible();
   // Wait for a new code: an earlier test's code for the same address is still in the mailbox.
@@ -21,6 +30,7 @@ async function signIn(page: Page, email: string) {
   await page.getByLabel('Email code').fill((await code(email))!);
   await page.getByRole('button', {name: 'Sign in', exact: true}).click();
   await expect(page.getByRole('heading', {name: 'The bank, by subject', exact: true})).toBeVisible();
+  sessionCookies.set(email, await page.context().cookies());
 }
 
 async function currentStem(page: Page): Promise<string> {
@@ -36,6 +46,57 @@ async function answerCurrentAndAdvance(page: Page, nextButtonPattern: RegExp) {
   await expect(page.getByText('Paging rationale: B is keyed.').first()).toBeVisible();
   await page.getByRole('button', {name: nextButtonPattern}).click();
 }
+
+test('/bank reuses server initialCounts on mount with zero bankSourceCountsAction POST calls', async ({page}) => {
+  await signIn(page, 'student@fixture.invalid');
+
+  let bankPostCalls = 0;
+  page.on('request', (req) => {
+    if (req.method() === 'POST' && new URL(req.url()).pathname === '/bank' && req.headers()['next-action']) {
+      bankPostCalls++;
+    }
+  });
+
+  await page.goto('/bank');
+  await expect(page.getByRole('heading', {name: 'Questions', exact: true})).toBeVisible();
+  const summary = page.getByText('Build a custom set', {exact: true});
+  await expect(summary).toBeVisible();
+  await page.waitForLoadState('networkidle');
+  expect(bankPostCalls, 'initial /bank load should not fire bankSourceCountsAction').toBe(0);
+
+  // Expanding SetBuilder shows server-rendered counts with no extra POST.
+  await summary.click();
+  await expect(page.getByRole('button', {name: 'Start practice (25)'})).toBeEnabled();
+  expect(bankPostCalls).toBe(0);
+
+  // Changing difficulty triggers one POST and updates the CTA label.
+  await page.getByRole('radio', {name: 'Hard (<50%)'}).click();
+  await expect.poll(() => bankPostCalls, {timeout: 10_000}).toBe(1);
+  await expect(page.getByRole('button', {name: 'No questions match'})).toBeDisabled();
+
+  // Returning to default difficulty uses cached initialCounts with no additional POST.
+  await page.getByRole('radio', {name: 'Any', exact: true}).click();
+  await expect(page.getByRole('button', {name: 'Start practice (25)'})).toBeEnabled();
+  expect(bankPostCalls).toBe(1);
+
+  // Clearing all subjects disables the CTA with the empty-subjects label and no POST.
+  await page.getByRole('button', {name: 'Clear all', exact: true}).click();
+  await expect(page.getByRole('button', {name: 'Pick at least one subject'})).toBeDisabled();
+  expect(bankPostCalls).toBe(1);
+
+  // Selecting all subjects restores cached default counts with no POST.
+  await page.getByRole('button', {name: 'Select all', exact: true}).click();
+  await expect(page.getByRole('button', {name: 'Start practice (25)'})).toBeEnabled();
+  expect(bankPostCalls).toBe(1);
+
+  // Toggling the sole subject off and back on also restores cached defaults with no POST.
+  const medicineChip = page.getByRole('group', {name: 'Subjects, weakest first'}).getByRole('button', {name: /Medicine/});
+  await medicineChip.click();
+  await expect(page.getByRole('button', {name: 'Pick at least one subject'})).toBeDisabled();
+  await medicineChip.click();
+  await expect(page.getByRole('button', {name: 'Start practice (25)'})).toBeEnabled();
+  expect(bankPostCalls).toBe(1);
+});
 
 test('pick size 10 on subject page, pass two checkpoints, and see no question twice', async ({page}) => {
   await signIn(page, 'student@fixture.invalid');

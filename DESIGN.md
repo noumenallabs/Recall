@@ -20,7 +20,8 @@ Single source of truth for the student app and the review desk. Matches `app/glo
 
 ## Typography
 
-- **Serif (`--font-serif`, also `--font-display`):** Source Serif 4 (`700` for H1 26–28px `-0.015em`, section headings 17–18px, and big numerals; `400`/`600` for question stems 18.5px/1.45 and options 15–16.5px).
+- **Serif (`--font-serif`, also `--font-display`):** Source Serif 4 variable (`wght` + `opsz`, `font-optical-sizing: auto`; normal face preloaded, true italic face loaded on demand via `--font-serif-italic` with `preload: false` and `display: 'swap'`). `700` for student H1 via `--text-h1` (26px mobile, 28px at `>=960px`, `-0.015em`), section headings 17–18px, and big numerals; `400`/`600` for question stems 18.5px/1.45 and options 15–16.5px. Display exceptions: `.land-h1` (public landing page marketing hero, `clamp(36px, 5vw, 58px)`) and `.intro h1` (review desk heading, `39px`).
+- **Question prose measure:** clinical stems and rationales (`.q2-stem`, `.q2-why`, `.student-stem`, `.student-rationale`) cap line length at `max-width: 65ch` with `text-wrap: pretty`.
 - **UI (`--font-ui`):** platform system UI stack (`-apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, system-ui, sans-serif`) for body 15px, meta 13px `--ink-2`, and caps labels 12px 700 tracking `.06em`.
 - **Examiner pen (`--font-hand`):** Caveat 700, used strictly for short handwritten marks (verdicts, trap counts, circled win marks, "Cleared").
 - Numerals that compare (rates, counts, progress) use `font-variant-numeric: tabular-nums`. Nothing interactive is smaller than 14px. Use these sizes; the design check caps off-scale `font-size` values at today's count.
@@ -36,9 +37,10 @@ All colours come from CSS variables in `app/globals.css`. No hard-coded hex, `rg
 | `--surface-2` | `#F4F6FA` | `#1F232C` | subtle bands, search fields, tracks |
 | `--ink` | `#15171C` | `#ECEEF3` | primary text |
 | `--ink-2` | `#4A5060` | `#A9B0BF` | secondary text and meta |
-| `--ink-3` | `#6B7282` | `#7E8596` | muted text and placeholders (4.4:1 on `--surface-2` in light: keep it off small text there) |
+| `--ink-3` | `#5F6676` | `#8B93A5` | muted text and placeholders (≥4.5:1 across `--bg`, `--surface`, `--surface-2`, `--accent-soft`, `--ok-soft`, and `--trap-soft` in both themes) |
 | `--line` | `#DDE3EE` | `#2A2F3A` | card and chrome borders |
-| `--line-strong` | `#C9D2E3` | `#3A4150` | control outlines and chevrons |
+| `--line-strong` | `#C9D2E3` | `#3A4150` | decorative dividers, card frames, and chevrons |
+| `--control-border` | `#7E8799` | `#6C758A` | interactive control borders and toggle off-state tracks (≥ 3:1 on `--bg`, `--surface`, `--surface-2`) |
 | `--rule` | `#EEF2F8` | `#1C2029` | row dividers and bar tracks |
 | `--accent` / `--ink-blue` | `#2340C8` | `#93A5FF` | one primary action per screen, links, selected states, blue-pen wins |
 | `--accent-ink` | `#FFFFFF` | `#111318` | text on `--accent` |
@@ -49,7 +51,9 @@ All colours come from CSS variables in `app/globals.css`. No hard-coded hex, `rg
 | `--trap-soft` | `#FDECEE` | `#3A1A20` | wrong option / trap pill fill |
 | `--ok` / `--chart-right` | `#1F7A4D` | `#7CD3A4` | right answers (always paired with word or icon) |
 | `--ok-soft` | `#E4F3EA` | `#17301F` | right option fill |
-| `--ink-blue-soft` / `--chart-hold` | `#A9B7E8` | `#3C4A85` | upcoming scheduled review bars, soft blue-pen marks |
+| `--ink-blue-soft` | `#A9B7E8` | `#3C4A85` | soft blue-pen decorative marks |
+| `--chart-hold` | `#5A73CC` | `#6D82D4` | upcoming scheduled review bars (≥ 3:1 on `--bg`, `--surface`, `--surface-2`) |
+| `--chart-unseen` | `var(--control-border)` | `var(--control-border)` | unseen concept matrix cells and legend swatches (≥ 3:1 on `--surface`) |
 | `--scrim` | `rgb(21 23 28 / .5)` | `rgb(0 0 0 / .6)` | behind sheets, dialogs and the home tour spotlight |
 
 High-contrast overrides are defined in `app/globals.css` under `@media (prefers-contrast: more)`.

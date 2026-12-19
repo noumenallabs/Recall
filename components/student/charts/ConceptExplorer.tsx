@@ -19,7 +19,7 @@ const FILL_BY_STATE: Record<ConceptState, string> = {
   done: 'var(--ok)',
   progress: 'var(--ink-blue)',
   weak: 'var(--pen)',
-  unseen: 'var(--line-strong)',
+  unseen: 'var(--chart-unseen)',
 };
 
 const FILTER_GLYPH: Record<ConceptState, 'filter-mastered' | 'filter-all' | 'filter-weak' | 'filter-unseen'> = {
