@@ -96,7 +96,7 @@ function SubjectRows({rows, home}: {rows: SubjectScore[]; home: Home}) {
               {p}%
             </span>
             <span className="ms2-subj-row__bar" role="img" aria-label={`${s.subject} ${p}% right`}>
-              <span className="ms2-subj-row__fill" style={{width: `${p}%`}} />
+              <span className="ms2-subj-row__fill" data-low={isLow ? 'true' : 'false'} style={{width: `${p}%`}} />
             </span>
             <span className="ms2-subj-row__due ui-num" data-empty={d === 0 ? 'true' : undefined}>
               {d > 0 ? `${d} due` : '–'}

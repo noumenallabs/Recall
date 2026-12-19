@@ -490,36 +490,6 @@
   flex: none;
 }
 
-.rd-set-seg {
-  display: flex;
-  padding: 3px;
-  border-radius: 9px;
-  background: var(--surface-2);
-  flex: none;
-}
-
-.rd-set-seg__btn {
-  height: 30px;
-  padding: 0 10px;
-  border-radius: 7px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--ink-2);
-  font-family: var(--font-ui);
-  font-size: 14px;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.rd-set-seg__btn--on {
-  background: var(--surface);
-  border-color: var(--line);
-  color: var(--ink);
-}
-
 .rd-switch {
   width: 46px;
   height: 28px;

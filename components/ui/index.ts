@@ -33,3 +33,10 @@ export {ShareBar} from './ShareBar';
 export type {ShareBarProps} from './ShareBar';
 export {Timeline} from './Timeline';
 export type {TimelineProps, TimelineStep, TimelineStepState} from './Timeline';
+export {SegmentedTabs} from './SegmentedTabs';
+export type {
+  SegmentedTabButtonItem,
+  SegmentedTabLinkItem,
+  SegmentedTabsProps,
+  SegmentedTabsSize,
+} from './SegmentedTabs';

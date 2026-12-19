@@ -118,10 +118,10 @@ export const SETTINGS: AppSceneDef = {
   screen: () => <SettingsPage resolved={1} />,
   states: () => [
     {at: 0, steps: []},
-    {at: 90, steps: [{click: '.rd-set-seg__btn', nth: 1}]},
-    {at: 160, steps: [{click: '.rd-set-seg__btn', nth: 0}]},
+    {at: 90, steps: [{click: '.ui-segmented__item', nth: 1}]},
+    {at: 160, steps: [{click: '.ui-segmented__item', nth: 0}]},
   ],
-  anchors: {ini: '.rd-set-seg__btn@1', neet: '.rd-set-seg__btn@0', seg: '.rd-set-seg', reports: 'text=Your question reports'},
+  anchors: {ini: '.ui-segmented__item@1', neet: '.ui-segmented__item@0', seg: '.ui-segmented', reports: 'text=Your question reports'},
   marks: ({a, scrollY, d}) => (
     <>
       <Tap at={90} anchor={a.ini} scrollY={scrollY} device={d.id} />
