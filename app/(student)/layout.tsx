@@ -24,7 +24,9 @@ export default async function StudentLayout({children}: {children: ReactNode}) {
       {user ? <ProfileScope profile={profileKey(user.id)} /> : null}
       <StudentAppBar showGuide={onboardingEnabled()} />
       <PwaManager />
-      {children}
+      <div id="main-content" tabIndex={-1}>
+        {children}
+      </div>
       <BottomNav />
     </>
   );

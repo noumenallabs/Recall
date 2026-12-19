@@ -45,7 +45,7 @@ export function FirstWeekList({
     {
       key: 'blindSpotRedone',
       label: 'Redo a trap',
-      href: '/blind',
+      href: '/practice?queue=confident_misses',
       done: items.blindSpotRedone,
     },
     {
@@ -193,5 +193,3 @@ export function FirstWeekList({
     </section>
   );
 }
-
-export default FirstWeekList;

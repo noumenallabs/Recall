@@ -12,7 +12,7 @@ export type TipSlipProps = {
 
 const TIP_COPY: Record<TipId, string> = {
   traps:
-    'A trap clears after two sure, correct answers on different questions, at least a week apart. Subject practice doesn’t count.',
+    'A trap clears after two sure, correct answers on different questions, at least a week apart.',
   progress:
     'Sure but wrong counts answers you were sure of and missed. In the exam, each one also costs marks.',
   log: 'Each answer you add becomes a trap, and its questions come first in today’s paper.',
@@ -138,5 +138,3 @@ export function TipSlip({tipId, enabled, preview = false}: TipSlipProps) {
     </aside>
   );
 }
-
-export default TipSlip;

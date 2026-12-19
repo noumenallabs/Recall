@@ -1,11 +1,32 @@
 'use client';
 
-import {useEffect, useMemo, useState} from 'react';
+import {useEffect, useMemo, useRef, useState} from 'react';
 import {useRouter} from 'next/navigation';
 import {Button} from '../ui';
 import type {BankDifficulty, BankSource, BankSourceCounts, BankSubject} from '../../lib/traps';
 import {DEFAULT_SET_SIZE, SET_SIZES, type SetSize} from '../../lib/paged-run';
 import {realActions} from './actions';
+
+const DEFAULT_FILTER_KEY = 'all|any';
+
+const EMPTY_COUNTS: BankSourceCounts = {
+  unseen: 0,
+  wrong: 0,
+  guessed_right: 0,
+  confident_miss: 0,
+  due_week: 0,
+  saved: 0,
+  all: 0,
+};
+
+function makeFilterKey(
+  allSelected: boolean,
+  selectedSubjects: ReadonlyArray<string>,
+  difficulty: BankDifficulty,
+): string {
+  const subjectKey = allSelected ? 'all' : [...selectedSubjects].sort().join(',');
+  return `${subjectKey}|${difficulty}`;
+}
 
 const SOURCES: ReadonlyArray<{id: BankSource; label: string}> = [
   {id: 'unseen', label: 'Unseen'},
@@ -53,30 +74,52 @@ export function SetBuilder({
   const [countsError, setCountsError] = useState<string | null>(null);
   const [countsRetry, setCountsRetry] = useState(0);
 
-  const allSelected = selectedSubjects.length === sortedSubjects.length;
+  const allSelected = sortedSubjects.length > 0 && selectedSubjects.length === sortedSubjects.length;
+  const filterKey = useMemo(
+    () => makeFilterKey(allSelected, selectedSubjects, difficulty),
+    [allSelected, difficulty, selectedSubjects],
+  );
+
+  const countsCacheRef = useRef<Map<string, BankSourceCounts>>(
+    new Map(initialCounts ? [[DEFAULT_FILTER_KEY, initialCounts]] : []),
+  );
+  const activeFilterKeyRef = useRef(filterKey);
+  activeFilterKeyRef.current = filterKey;
 
   useEffect(() => {
+    if (initialCounts) {
+      countsCacheRef.current.set(DEFAULT_FILTER_KEY, initialCounts);
+      if (activeFilterKeyRef.current === DEFAULT_FILTER_KEY) {
+        setCounts(initialCounts);
+        setLoadingCounts(false);
+      }
+    } else {
+      countsCacheRef.current.delete(DEFAULT_FILTER_KEY);
+    }
+  }, [initialCounts]);
+
+  useEffect(() => {
+    setCountsError(null);
     if (selectedSubjects.length === 0) {
-      setCounts({
-        unseen: 0,
-        wrong: 0,
-        guessed_right: 0,
-        confident_miss: 0,
-        due_week: 0,
-        saved: 0,
-        all: 0,
-      });
+      setCounts(EMPTY_COUNTS);
       setLoadingCounts(false);
-      setCountsError(null);
+      return;
+    }
+    const cached = countsCacheRef.current.get(filterKey);
+    if (cached) {
+      setCounts(cached);
+      setLoadingCounts(false);
       return;
     }
     let alive = true;
     setLoadingCounts(true);
-    setCountsError(null);
     const arg = allSelected ? null : selectedSubjects;
     void realActions
       .bankSourceCountsAction(arg, difficulty)
       .then((r) => {
+        if (r.ok && r.data) {
+          countsCacheRef.current.set(filterKey, r.data);
+        }
         if (!alive) return;
         setLoadingCounts(false);
         if (r.ok && r.data) {
@@ -94,7 +137,7 @@ export function SetBuilder({
         setCountsError('Could not load question counts. Check your connection and try again.');
       });
     return () => { alive = false; };
-  }, [allSelected, countsRetry, difficulty, selectedSubjects]);
+  }, [allSelected, countsRetry, difficulty, filterKey, selectedSubjects]);
 
   function toggleSource(id: BankSource) {
     if (id === 'all') {
@@ -150,7 +193,7 @@ export function SetBuilder({
           : `Start practice (up to ${fmt(sourceSum)})`;
 
   return (
-    <details className="student-more" style={{marginTop: 16, marginBottom: 16}}>
+    <details className="student-more rd-bank-builder__details">
       <summary>Build a custom set</summary>
       <div className="student-more__body">
         <div className="student-section">

@@ -2,11 +2,48 @@
 
 /* ---------- Mark sheet (/progress) ---------- */
 
+main:has(.ms2) {
+  max-width: none;
+}
+
 .ms2 {
-  width: min(760px, 100%);
+  width: min(var(--container-narrow), 100%);
   margin: 0 auto;
   display: grid;
   gap: 16px;
+}
+
+.ms2-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.ms2-col {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  min-width: 0;
+}
+
+@media (min-width: 960px) {
+  main:has(.ms2) {
+    padding: 28px max(var(--space-4), 4vw, calc(50% - var(--container-wide) / 2)) var(--space-8);
+  }
+  .ms2 {
+    width: min(var(--container-wide), 100%);
+    gap: 24px;
+  }
+  .ms2-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-8);
+    align-items: start;
+  }
+  .ms2-col--secondary {
+    padding-top: 72px;
+  }
+  .ms2-col--secondary > .ms2-section:first-child {
+    margin-top: 0;
+  }
 }
 
 .ms2-header {
@@ -189,7 +226,7 @@
 }
 
 .ms2-subj-row__due[data-empty="true"] {
-  color: var(--line-strong);
+  color: var(--ink-3);
 }
 
 /* Why you missed rows */
@@ -265,6 +302,10 @@
   text-decoration: none;
 }
 
+.ms2-link-row:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
 .ms2-link-row__title {
   flex: 1;
   font-size: 15px;
@@ -324,6 +365,10 @@
 
 /* ---------- My tests (/traps) ---------- */
 
+main:has(.mt2) {
+  max-width: var(--container-narrow);
+}
+
 .mt2 {
   display: grid;
   gap: 16px;
@@ -377,7 +422,7 @@
 
 .mt2-tab[aria-current="page"] {
   background: var(--surface);
-  border-color: var(--line);
+  border-color: var(--control-border);
   color: var(--ink);
   box-shadow: var(--shadow-1);
 }
@@ -409,7 +454,7 @@
   min-height: 44px;
   padding: 0 16px;
   border-radius: 10px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--control-border);
   background: var(--surface);
   color: var(--ink);
   font-size: 14px;
