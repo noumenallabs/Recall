@@ -27,7 +27,7 @@ export type Graded={correct:boolean;versionId:string;answerIndex:number|null;ans
 export type HuntItem={itemId:string;versionId:string;selectionKind:'single'|'multiple';reviewedAt:string|null;conceptId:string;title:string;stem:string;options:string[];reviewBasis:'ai'|'clinician'|null};
 export type Mode='practice'|'retest'|'hunt'|'daily'|'diagnostic'|'recheck';
 /** A question before it is answered: no key, no rationales. */
-export type QuizItem=HuntItem&{subject:string|null};
+export type QuizItem=HuntItem&{subject:string|null;intervalPreview?:IntervalPreview|null};
 export type Daily={items:QuizItem[];due:number;fresh:number;doneToday:number;size:number;extra:boolean};
 export type Diagnostic={kind:'baseline'|'recheck';total:number;answeredBefore:number;items:QuizItem[]};
 export type SubjectScore={subject:string;answered:number;correct:number};
