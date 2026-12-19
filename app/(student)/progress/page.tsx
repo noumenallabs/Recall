@@ -1,6 +1,6 @@
 import type {Metadata} from 'next';
 import {redirect} from 'next/navigation';
-import {activity, home, onboardingState, overview, progress, requireStudent, subjectReadiness} from '../../../lib/traps';
+import {activity, home, onboardingState, progress, requireStudent, studentPrefs, subjectReadiness} from '../../../lib/traps';
 import {onboardingEnabled} from '../../../lib/onboarding';
 import {ProgressView} from '../../../components/student/ProgressView';
 import {TipSlip} from '../../../components/student/TipSlip';
@@ -12,11 +12,11 @@ export const dynamic = 'force-dynamic';
 export default async function ProgressPage() {
   await requireStudent();
   const obOn = onboardingEnabled();
-  const [data, h, ob, ov, act, readiness] = await Promise.all([
+  const [data, h, ob, prefs, act, readiness] = await Promise.all([
     progress(),
     home(),
     obOn ? onboardingState() : Promise.resolve(null),
-    overview(),
+    studentPrefs(),
     activity(60),
     subjectReadiness(),
   ]);
@@ -28,7 +28,7 @@ export default async function ProgressPage() {
       <ProgressView
         progress={data}
         home={h}
-        exam={ov?.prefs?.exam ?? 'neetpg'}
+        exam={prefs?.exam ?? 'neetpg'}
         activityDays={act}
         readiness={readiness}
       />

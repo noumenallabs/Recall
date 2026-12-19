@@ -14,7 +14,7 @@ import {ProgressView} from '../../../../components/student/ProgressView';
 import OnboardingFlow from '../../../../components/student/OnboardingFlow';
 import {GuideView} from '../../../../components/student/GuideView';
 import {examMeta, sittingMonthOptions} from '../../../../lib/onboarding';
-import type {Home, Overview, Progress, QuizItem, Receipt, StudyCard} from '../../../../lib/traps';
+import type {Home, Overview, Progress, QuizItem, Receipt, StudyCard, TodayTrapSummary} from '../../../../lib/traps';
 import {SUBJECTS} from '../../../../lib/traps';
 
 // Visual QA only. Every screen renders fixture data with obviously fake text, and only when LOCAL_KIT=1.
@@ -36,7 +36,12 @@ const OVERVIEW: Overview = {
   prefs: {exam: 'neetpg', showMarks: false, reminder: null},
 };
 
-const EMPTY_OVERVIEW: Overview = {concepts: [], gts: [], prefs: null};
+const TRAP_SUMMARY: TodayTrapSummary = {
+  studyableTraps: 1,
+  latestGt: {gtId: UUID, name: 'Fixture GT 3', traps: 3},
+};
+
+const EMPTY_TRAP_SUMMARY: TodayTrapSummary = {studyableTraps: 0, latestGt: null};
 
 const PROGRESS: Progress = {
   streak: 4, answered: 86, answeredToday: 7, dailyDoneToday: 7, dueToday: 5, dailySize: 20,
@@ -129,9 +134,9 @@ function screen(name: string, query: Record<string, string | string[] | undefine
   switch (name) {
     case 'today':
       return q('state') === 'first' ? (
-        <Today overview={EMPTY_OVERVIEW} progress={FIRST_PROGRESS} home={FIRST_HOME} />
+        <Today trapSummary={EMPTY_TRAP_SUMMARY} progress={FIRST_PROGRESS} home={FIRST_HOME} />
       ) : (
-        <Today overview={OVERVIEW} progress={PROGRESS} home={HOME} />
+        <Today trapSummary={TRAP_SUMMARY} progress={PROGRESS} home={HOME} />
       );
     case 'practice':
       return <QuizFlow mode="daily" items={QUIZ} answeredBefore={7} preview />;

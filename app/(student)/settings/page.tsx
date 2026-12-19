@@ -1,6 +1,6 @@
 import type {Metadata} from 'next';
 import Link from 'next/link';
-import {requireStudent, overview, resolvedIssuesCount} from '../../../lib/traps';
+import {requireStudent, resolvedIssuesCount, studentPrefs} from '../../../lib/traps';
 import {redirect} from 'next/navigation';
 import {SettingsForm} from '../../../components/student/SettingsForm';
 import {onboardingEnabled} from '../../../lib/onboarding';
@@ -14,10 +14,10 @@ export const dynamic = 'force-dynamic';
 
 export default async function SettingsPage() {
   await requireStudent();
-  const [data, user, resolved] = await Promise.all([overview(), verifiedUser(), resolvedIssuesCount()]);
+  const [savedPrefs, user, resolved] = await Promise.all([studentPrefs(), verifiedUser(), resolvedIssuesCount()]);
   const guest = Boolean((user as {isAnonymous?: boolean} | null)?.isAnonymous);
-  if (!data) redirect('/');
-  const prefs = data.prefs ?? {exam: 'neetpg' as const, showMarks: false, reminder: null};
+  if (!user) redirect('/');
+  const prefs = savedPrefs ?? {exam: 'neetpg' as const, showMarks: false, reminder: null};
   return (
     <main className="student-main rd-settings-page">
       <h1 className="rd-h1">Settings</h1>
