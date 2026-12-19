@@ -39,6 +39,7 @@ export default async function ProgressPage() {
         missedDays={missedDays}
         activityDays={act}
         readiness={readiness}
+        concepts={ov?.concepts ?? []}
       />
     </main>
   );

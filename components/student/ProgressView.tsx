@@ -2,7 +2,7 @@ import {ChevronRight} from 'lucide-react';
 import {LinkButton} from '../ui';
 import {CountdownLinkMeta, CountdownPlanner} from './CountdownPlanner';
 import {ProgressTabs} from './ProgressTabs';
-import type {ActivityDay, DiagnosticComparison, DiagnosticResult, Home, MissReason, Progress, SubjectReadinessRow, SubjectScore} from '../../lib/traps';
+import type {ActivityDay, ConceptRow, DiagnosticComparison, DiagnosticResult, Home, MissReason, Progress, SubjectReadinessRow, SubjectScore} from '../../lib/traps';
 import {formatDay, formatOpensAt} from './format';
 import {PairedRecall} from './PairedRecall';
 import {CalibrationCoach} from './CalibrationCoach';
@@ -148,6 +148,7 @@ export function ProgressView({
   activityDays = null,
   readiness = null,
   preview = false,
+  concepts = [],
 }: {
   progress: Progress;
   home: Home;
@@ -158,6 +159,7 @@ export function ProgressView({
   activityDays?: ActivityDay[] | null;
   readiness?: SubjectReadinessRow[] | null;
   preview?: boolean;
+  concepts?: ConceptRow[];
 }) {
   const correct = progress.subjects.reduce((n, s) => n + s.correct, 0);
   const total = pctN(correct, progress.answered);
@@ -181,75 +183,81 @@ export function ProgressView({
 
   return (
     <div className="ms2">
-      <header className="ms2-header">
-        <h1 className="ms2-h1">Mark sheet</h1>
-        <p className="ms2-meta">
-          {progress.answered > 0
-            ? `${progress.answered.toLocaleString('en-IN')} answered`
-            : 'Answer some questions and your marks show up here.'}
-        </p>
-      </header>
+      <div className="ms2-grid">
+        <div className="ms2-col ms2-col--primary">
+          <header className="ms2-header">
+            <h1 className="ms2-h1">Mark sheet</h1>
+            <p className="ms2-meta">
+              {progress.answered > 0
+                ? `${progress.answered.toLocaleString('en-IN')} answered`
+                : 'Answer some questions and your marks show up here.'}
+            </p>
+          </header>
 
-      <div className="ms2-tiles">
-        <div className="ms2-tile" aria-label={total === null ? 'No total yet' : `${total}% right overall`}>
-          <div className="ms2-tile__oval">
-            <svg width="64" height="38" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true" className="ms2-tile__svg">
-              <path
-                d="M62 6C38 2 8 10 5 30c-3 19 26 27 52 25 26-2 40-12 38-27C93 14 74 6 50 7"
-                fill="none"
-                stroke="var(--ink-blue)"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                vectorEffect="non-scaling-stroke"
-              />
-            </svg>
-            <span className="ms2-tile__hand ui-num">{total === null ? '–' : `${total}%`}</span>
+          <div className="ms2-tiles">
+            <div className="ms2-tile" aria-label={total === null ? 'No total yet' : `${total}% right overall`}>
+              <div className="ms2-tile__oval">
+                <svg width="64" height="38" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true" className="ms2-tile__svg">
+                  <path
+                    d="M62 6C38 2 8 10 5 30c-3 19 26 27 52 25 26-2 40-12 38-27C93 14 74 6 50 7"
+                    fill="none"
+                    stroke="var(--ink-blue)"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                </svg>
+                <span className="ms2-tile__hand ui-num">{total === null ? '–' : `${total}%`}</span>
+              </div>
+              <p className="ms2-tile__label">right overall</p>
+            </div>
+
+            <div className="ms2-tile">
+              <p className="ms2-tile__num ms2-tile__num--trap ui-num">{blindCount}</p>
+              <p className="ms2-tile__label">sure, and wrong</p>
+            </div>
+
+            <div className="ms2-tile">
+              <p className="ms2-tile__num ui-num">{progress.dueToday}</p>
+              <p className="ms2-tile__label">due today</p>
+            </div>
           </div>
-          <p className="ms2-tile__label">right overall</p>
+
+          {marksLost > 0 ? (
+            <p className="ms2-meta ms2-cost">
+              Sure-and-wrong answers cost you <strong className="ms2-cost__num">{marksText(marksLost)}</strong> against skipping them.
+            </p>
+          ) : null}
+
+          <ProgressTabs
+            subjectsSlot={subjectsBlock}
+            readiness={readiness}
+            activityDays={activityDays}
+            today={home.today}
+          />
         </div>
 
-        <div className="ms2-tile">
-          <p className="ms2-tile__num ms2-tile__num--trap ui-num">{blindCount}</p>
-          <p className="ms2-tile__label">sure, and wrong</p>
+        <div className="ms2-col ms2-col--secondary">
+          <section className="ms2-section" aria-labelledby="reasons-h">
+            <h2 id="reasons-h" className="ms2-h2">Why you missed</h2>
+            <Reasons home={home} />
+          </section>
+
+          <div className="ms2-links">
+            <a href="#coach" className="ms2-link-row">
+              <span className="ms2-link-row__title">Sure-but-wrong coach</span>
+              <span className="ms2-meta">{blindCount} open</span>
+              <ChevronRight size={18} className="ms2-chev" aria-hidden="true" />
+            </a>
+            {home.register.some((r) => r.total > 0) ? (
+              <a href="#planner" className="ms2-link-row">
+                <span className="ms2-link-row__title">Exam countdown</span>
+                <CountdownLinkMeta today={home.today} examDate={examDate} />
+                <ChevronRight size={18} className="ms2-chev" aria-hidden="true" />
+              </a>
+            ) : null}
+          </div>
         </div>
-
-        <div className="ms2-tile">
-          <p className="ms2-tile__num ui-num">{progress.dueToday}</p>
-          <p className="ms2-tile__label">due today</p>
-        </div>
-      </div>
-
-      {marksLost > 0 ? (
-        <p className="ms2-meta ms2-cost">
-          Sure-and-wrong answers cost you <strong className="ms2-cost__num">{marksText(marksLost)}</strong> against skipping them.
-        </p>
-      ) : null}
-
-      <ProgressTabs
-        subjectsSlot={subjectsBlock}
-        readiness={readiness}
-        activityDays={activityDays}
-        today={home.today}
-      />
-
-      <section className="ms2-section" aria-labelledby="reasons-h">
-        <h2 id="reasons-h" className="ms2-h2">Why you missed</h2>
-        <Reasons home={home} />
-      </section>
-
-      <div className="ms2-links">
-        <a href="#coach" className="ms2-link-row">
-          <span className="ms2-link-row__title">Sure-but-wrong coach</span>
-          <span className="ms2-meta">{blindCount} open</span>
-          <ChevronRight size={18} className="ms2-chev" aria-hidden="true" />
-        </a>
-        {home.register.some((r) => r.total > 0) ? (
-          <a href="#planner" className="ms2-link-row">
-            <span className="ms2-link-row__title">Exam countdown</span>
-            <CountdownLinkMeta today={home.today} examDate={examDate} />
-            <ChevronRight size={18} className="ms2-chev" aria-hidden="true" />
-          </a>
-        ) : null}
       </div>
 
       <div className="ms2-details">
@@ -281,6 +289,7 @@ export function ProgressView({
             subjects={progress.subjects}
             blindSpots={home.blindSpots}
             totalAnswered={progress.answered}
+            concepts={concepts}
           />
         </section>
 

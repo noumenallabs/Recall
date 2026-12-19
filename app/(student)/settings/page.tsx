@@ -1,6 +1,6 @@
 import type {Metadata} from 'next';
 import Link from 'next/link';
-import {requireStudent, overview, resolvedIssuesCount, studyProfile} from '../../../lib/traps';
+import {requireStudent, overview, resolvedIssuesCount, studyProfile, SUBJECTS} from '../../../lib/traps';
 import {redirect} from 'next/navigation';
 import {SettingsForm} from '../../../components/student/SettingsForm';
 import {onboardingEnabled} from '../../../lib/onboarding';
@@ -43,6 +43,8 @@ export default async function SettingsPage() {
         initial={prefs}
         hasPushSubscription={profile?.hasPushSubscription ?? false}
         vapidPublicKey={process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? null}
+        subjects={SUBJECTS}
+        concepts={data.concepts}
         showOnboarding={onboardingEnabled()}
         guest={guest}
         signOutSlot={<SignOutForm action={signOut} guest={guest} />}

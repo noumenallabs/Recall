@@ -177,22 +177,36 @@ revoke all on function traps.recent_missed_days(uuid), traps.adaptive_daily_plan
   from public, authenticated, anon, recall_web, recall_auth_runtime, recall_agent, recall_lead, recall_student;
 
 -- 5. Update traps.daily_set(p_extra boolean) to honor adaptive daily quota and review/new split
+-- while preserving the bounded per-subject LATERAL top-K optimization from 202612190200_daily_set_bounded_lateral.sql.
 create or replace function traps.daily_set(p_extra boolean) returns jsonb
-language plpgsql security definer set search_path = pg_catalog, gate, traps as $$
+language plpgsql security definer
+  set search_path = pg_catalog, gate, traps
+  set plan_cache_mode = force_custom_plan as $$
 declare
   v_student uuid;
   v_done int;
   v_left int;
-  v_items jsonb;
-  v_due int;
-  v_new int;
   v_day date;
   v_start timestamptz;
   v_end timestamptz;
+  v_s1 bigint;
+  v_s2 bigint;
+  v_reserved uuid[];
   v_plan record;
   v_daily_size int;
   v_review_cap int;
-  v_new_cap int;
+  v_due_items jsonb := '[]'::jsonb;
+  v_due int := 0;
+  v_need int;
+  v_has_open_traps boolean := false;
+  v_stage1_items jsonb := '[]'::jsonb;
+  v_stage1_count int := 0;
+  v_stage2_items jsonb := '[]'::jsonb;
+  v_stage2_count int := 0;
+  v_stage2_need int;
+  v_overflow_need int;
+  v_overflow_items jsonb := '[]'::jsonb;
+  v_overflow_count int := 0;
 begin
   if gate.role_of() is distinct from 'student' then
     raise exception 'not permitted' using errcode = '42501';
@@ -224,10 +238,28 @@ begin
     );
   end if;
 
-  -- When no planner target is set (or during extra practice), preserve the fast due-only path.
-  if p_extra or not v_plan.has_plan then
+  v_s1 := hashtextextended(v_student::text, 1);
+  v_s2 := hashtextextended(v_student::text, 2);
+
+  select d.item_ids into v_reserved
+  from traps.diagnostics d
+  where d.student_id = v_student and d.kind = 'baseline' and d.finished_at is null;
+  if v_reserved is null then
+    v_reserved := '{}'::uuid[];
+  end if;
+
+  v_review_cap := case
+    when p_extra or not v_plan.has_plan then v_left
+    else least(v_left, v_plan.review_target)
+  end;
+
+  -- Due-only fast path: pick up to v_review_cap eligible due reviews once and reuse them if
+  -- fresh items are also needed. Bodies are joined only for the picked due items.
+  if v_review_cap > 0 then
     with due_pick as materialized (
-      select p.item_id, p.concept_id, s.due_on::text as k1, md5(v_student::text || p.item_id::text) as k3
+      select p.item_id, p.concept_id, s.due_on::text as k1,
+        uuid_hash_extended(p.item_id, v_s1) as h1,
+        uuid_hash_extended(p.item_id, v_s2) as h2
       from traps.item_schedule s
       join traps.published p on p.item_id = s.item_id and p.kind = 'question'
       join traps.concepts c on c.concept_id = p.concept_id
@@ -235,124 +267,189 @@ begin
         and not exists (select 1 from traps.attempts a
           where a.student_id = v_student and a.created_at >= v_start and a.created_at < v_end
             and a.item_id = s.item_id)
-        and not exists (select 1 from traps.diagnostics d
-          where d.student_id = v_student and d.kind = 'baseline' and d.finished_at is null
-            and s.item_id = any(d.item_ids))
-      order by k1, k3
-      limit v_left
+        and not (s.item_id = any(v_reserved))
+      order by k1, h1, h2, p.item_id
+      limit v_review_cap
     )
-    select jsonb_agg(traps.question_view(k.item_id, k.concept_id, p.body) order by k.k1, k.k3)
-    into v_items
-    from due_pick k join traps.published p on p.item_id = k.item_id
-    where (select count(*) from due_pick) = v_left;
-
-    if v_items is not null then
-      return jsonb_build_object(
-        'items', v_items,
-        'due', v_left,
-        'fresh', 0,
-        'doneToday', v_done,
-        'size', v_daily_size,
-        'extra', p_extra
-      );
-    end if;
+    select
+      coalesce(jsonb_agg(traps.question_view(k.item_id, k.concept_id, p.body) order by k.k1, k.h1, k.h2, k.item_id), '[]'::jsonb),
+      count(*)::int
+    into v_due_items, v_due
+    from due_pick k
+    join traps.published p on p.item_id = k.item_id;
   end if;
 
-  v_review_cap := case
-    when p_extra or not v_plan.has_plan then v_left
-    else least(v_left, v_plan.review_target)
-  end;
-  v_new_cap := case
-    when p_extra or not v_plan.has_plan then v_left
-    else least(v_left, v_plan.new_target)
-  end;
+  if v_due = v_left then
+    return jsonb_build_object(
+      'items', v_due_items,
+      'due', v_due,
+      'fresh', 0,
+      'doneToday', v_done,
+      'size', v_daily_size,
+      'extra', p_extra
+    );
+  end if;
 
-  with pub as (
-    select p.item_id, p.concept_id
-    from traps.published_items() p
-    join traps.concepts c on c.concept_id = p.concept_id
-    where p.kind = 'question'
-  ),
-  answered_today as (
-    select distinct a.item_id
-    from traps.attempts a
-    where a.student_id = v_student and a.created_at >= v_start and a.created_at < v_end
-  ),
-  due_all as (
-    select p.item_id, p.concept_id, 0 as bucket, s.due_on::text as k1, 0 as k2, md5(v_student::text || p.item_id::text) as k3,
-      row_number() over (order by s.due_on::text, md5(v_student::text || p.item_id::text)) as rn
-    from traps.item_schedule s join pub p on p.item_id = s.item_id
-    where s.student_id = v_student and s.due_on <= v_day
-      and s.item_id not in (select item_id from answered_today)
-      and not exists (select 1 from traps.diagnostics d
-        where d.student_id = v_student and d.kind = 'baseline' and d.finished_at is null
-          and s.item_id = any(d.item_ids))
-  ),
-  subject_rank as (
-    select c.subject,
-      row_number() over (order by
-        coalesce(avg(case when a.correct then 1.0 else 0.0 end), 0.5),
-        count(a.id), c.subject) as r
-    from traps.concepts c
-    left join traps.attempts a on a.student_id = v_student and a.concept_id = c.concept_id
-    group by c.subject
-  ),
-  fresh_all as (
-    select t.item_id, t.concept_id, 1 as bucket, t.k1,
-      row_number() over (partition by t.k1, t.subject order by t.k3)::int * 100 + t.r::int as k2,
-      t.k3
-    from (
-      select p.item_id, p.concept_id, c.subject, sr.r,
-        case when exists (select 1 from traps.student_concepts sc
-          where sc.student_id = v_student and sc.concept_id = p.concept_id and sc.cleared_at is null) then '0' else '1' end as k1,
-        md5(v_student::text || p.item_id::text) as k3
-      from pub p
-      join traps.concepts c on c.concept_id = p.concept_id
+  v_need := v_left - v_due;
+
+  select exists (
+    select 1 from traps.student_concepts sc
+    where sc.student_id = v_student and sc.cleared_at is null
+  ) into v_has_open_traps;
+
+  -- Stage 1: open-trap concepts only, bounded to at most v_need items per subject.
+  if v_has_open_traps then
+    with subject_rank as (
+      select c.subject,
+        row_number() over (order by
+          coalesce(avg(case when a.correct then 1.0 else 0.0 end), 0.5),
+          count(a.id), c.subject) as r
+      from traps.concepts c
+      left join traps.attempts a on a.student_id = v_student and a.concept_id = c.concept_id
+      group by c.subject
+    ),
+    excluded as materialized (
+      select s.item_id from traps.item_schedule s where s.student_id = v_student
+      union
+      select a.item_id from traps.attempts a where a.student_id = v_student
+      union
+      select unnest(v_reserved) as item_id
+    ),
+    trap_subjects as (
+      select distinct sr.subject, sr.r
+      from traps.student_concepts sc
+      join traps.concepts c on c.concept_id = sc.concept_id
       join subject_rank sr on sr.subject = c.subject
-      where not exists (select 1 from traps.item_schedule s where s.student_id = v_student and s.item_id = p.item_id)
-        and not exists (select 1 from traps.attempts a where a.student_id = v_student and a.item_id = p.item_id)
-        and not exists (select 1 from traps.diagnostics d
-          where d.student_id = v_student and d.kind = 'baseline' and d.finished_at is null
-            and p.item_id = any(d.item_ids))
-    ) t
-  ),
-  due_primary as (
-    select item_id, concept_id, bucket, k1, k2, k3
-    from due_all
-    where rn <= v_review_cap
-  ),
-  fresh_primary as (
-    select item_id, concept_id, bucket, k1, k2, k3
-    from fresh_all
-    order by k1, k2, k3
-    limit greatest(v_left - (select count(*)::int from due_primary), v_new_cap)
-  ),
-  due_overflow as (
-    select item_id, concept_id, bucket, k1, k2, k3
-    from due_all
-    where rn > v_review_cap
-  ),
-  pick as (
-    select item_id, concept_id, bucket, k1, k2, k3 from (
-      select 0 as tier, * from due_primary
-      union all
-      select 1 as tier, * from fresh_primary
-      union all
-      select 2 as tier, * from due_overflow
-    ) x
-    order by tier, bucket, k1, k2, k3
-    limit v_left
-  )
-  select coalesce(jsonb_agg(traps.question_view(k.item_id, k.concept_id, p.body) order by k.bucket, k.k1, k.k2, k.k3), '[]'::jsonb),
-    count(*) filter (where k.bucket = 0)::int,
-    count(*) filter (where k.bucket = 1)::int
-  into v_items, v_due, v_new
-  from pick k join traps.published p on p.item_id = k.item_id;
+      where sc.student_id = v_student and sc.cleared_at is null
+    ),
+    bounded as (
+      select t.item_id, t.concept_id, ts.subject, ts.r, t.h1, t.h2
+      from trap_subjects ts
+      cross join lateral (
+        select p.item_id, p.concept_id,
+          uuid_hash_extended(p.item_id, v_s1) as h1,
+          uuid_hash_extended(p.item_id, v_s2) as h2
+        from traps.student_concepts sc
+        join traps.concepts c on c.concept_id = sc.concept_id
+        join traps.published p on p.concept_id = c.concept_id and p.kind = 'question'
+        where sc.student_id = v_student
+          and sc.cleared_at is null
+          and c.subject = ts.subject
+          and not exists (select 1 from excluded ex where ex.item_id = p.item_id)
+        order by h1, h2, p.item_id
+        limit v_need
+      ) t
+    ),
+    ranked as (
+      select b.item_id, b.concept_id,
+        row_number() over (partition by b.subject order by b.h1, b.h2, b.item_id)::int * 100 + b.r::int as k2,
+        b.h1, b.h2
+      from bounded b
+    ),
+    pick as (
+      select r.item_id, r.concept_id, r.k2, r.h1, r.h2
+      from ranked r
+      order by r.k2, r.h1, r.h2, r.item_id
+      limit v_need
+    )
+    select
+      coalesce(jsonb_agg(traps.question_view(k.item_id, k.concept_id, p.body) order by k.k2, k.h1, k.h2, k.item_id), '[]'::jsonb),
+      count(*)::int
+    into v_stage1_items, v_stage1_count
+    from pick k
+    join traps.published p on p.item_id = k.item_id;
+  end if;
+
+  -- Stage 2: non-trap concepts only when Stage 1 yields fewer than v_need items,
+  -- bounded to at most v_stage2_need items per subject in subject_rank order.
+  if v_stage1_count < v_need then
+    v_stage2_need := v_need - v_stage1_count;
+
+    with subject_rank as (
+      select c.subject,
+        row_number() over (order by
+          coalesce(avg(case when a.correct then 1.0 else 0.0 end), 0.5),
+          count(a.id), c.subject) as r
+      from traps.concepts c
+      left join traps.attempts a on a.student_id = v_student and a.concept_id = c.concept_id
+      group by c.subject
+    ),
+    excluded as materialized (
+      select s.item_id from traps.item_schedule s where s.student_id = v_student
+      union
+      select a.item_id from traps.attempts a where a.student_id = v_student
+      union
+      select unnest(v_reserved) as item_id
+    ),
+    bounded as (
+      select t.item_id, t.concept_id, sr.subject, sr.r, t.h1, t.h2
+      from subject_rank sr
+      cross join lateral (
+        select p.item_id, p.concept_id,
+          uuid_hash_extended(p.item_id, v_s1) as h1,
+          uuid_hash_extended(p.item_id, v_s2) as h2
+        from traps.concepts c
+        join traps.published p on p.concept_id = c.concept_id and p.kind = 'question'
+        where c.subject = sr.subject
+          and not exists (select 1 from traps.student_concepts sc
+            where sc.student_id = v_student and sc.concept_id = c.concept_id and sc.cleared_at is null)
+          and not exists (select 1 from excluded ex where ex.item_id = p.item_id)
+        order by h1, h2, p.item_id
+        limit v_stage2_need
+      ) t
+    ),
+    ranked as (
+      select b.item_id, b.concept_id,
+        row_number() over (partition by b.subject order by b.h1, b.h2, b.item_id)::int * 100 + b.r::int as k2,
+        b.h1, b.h2
+      from bounded b
+    ),
+    pick as (
+      select r.item_id, r.concept_id, r.k2, r.h1, r.h2
+      from ranked r
+      order by r.k2, r.h1, r.h2, r.item_id
+      limit v_stage2_need
+    )
+    select
+      coalesce(jsonb_agg(traps.question_view(k.item_id, k.concept_id, p.body) order by k.k2, k.h1, k.h2, k.item_id), '[]'::jsonb),
+      count(*)::int
+    into v_stage2_items, v_stage2_count
+    from pick k
+    join traps.published p on p.item_id = k.item_id;
+  end if;
+
+  -- Overflow due reviews: if the adaptive review cap left spare slots that fresh items could not fill,
+  -- backfill with remaining due reviews so the learner still receives a full paper when due items exist.
+  v_overflow_need := v_left - v_due - v_stage1_count - v_stage2_count;
+  if v_overflow_need > 0 and v_review_cap < v_left and v_due = v_review_cap then
+    with due_overflow as materialized (
+      select p.item_id, p.concept_id, s.due_on::text as k1,
+        uuid_hash_extended(p.item_id, v_s1) as h1,
+        uuid_hash_extended(p.item_id, v_s2) as h2
+      from traps.item_schedule s
+      join traps.published p on p.item_id = s.item_id and p.kind = 'question'
+      join traps.concepts c on c.concept_id = p.concept_id
+      where s.student_id = v_student and s.due_on <= v_day
+        and not exists (select 1 from traps.attempts a
+          where a.student_id = v_student and a.created_at >= v_start and a.created_at < v_end
+            and a.item_id = s.item_id)
+        and not (s.item_id = any(v_reserved))
+      order by k1, h1, h2, p.item_id
+      offset v_review_cap
+      limit v_overflow_need
+    )
+    select
+      coalesce(jsonb_agg(traps.question_view(k.item_id, k.concept_id, p.body) order by k.k1, k.h1, k.h2, k.item_id), '[]'::jsonb),
+      count(*)::int
+    into v_overflow_items, v_overflow_count
+    from due_overflow k
+    join traps.published p on p.item_id = k.item_id;
+  end if;
 
   return jsonb_build_object(
-    'items', v_items,
-    'due', v_due,
-    'fresh', v_new,
+    'items', v_due_items || v_overflow_items || v_stage1_items || v_stage2_items,
+    'due', v_due + v_overflow_count,
+    'fresh', v_stage1_count + v_stage2_count,
     'doneToday', v_done,
     'size', v_daily_size,
     'extra', p_extra
@@ -361,29 +458,81 @@ end;
 $$;
 
 -- 6. Update traps.progress() to report adaptive dailySize and missedDays
+-- while preserving the single-pass materialized CTE optimization from 202612190200_progress_single_pass.sql.
 create or replace function traps.progress() returns jsonb
 language plpgsql security definer set search_path = pg_catalog, gate, traps as $$
 declare
   v_student uuid;
   v_base traps.diagnostics;
   v_re traps.diagnostics;
+  v_today date;
+  v_now timestamptz;
+  v_day_start timestamptz;
+  v_day_end timestamptz;
   v_days date[];
   v_streak int := 0;
   v_day date;
+  v_answered int := 0;
+  v_answered_today int := 0;
+  v_daily_done_today int := 0;
+  v_retention jsonb;
+  v_subjects jsonb;
   v_plan record;
 begin
   if gate.role_of() is distinct from 'student' then
     raise exception 'not permitted' using errcode = '42501';
   end if;
   v_student := gate.actor();
+  v_today := traps.today();
+  v_now := clock_timestamp();
+  v_day_start := v_today::timestamp at time zone 'Asia/Kolkata';
+  v_day_end := (v_today + 1)::timestamp at time zone 'Asia/Kolkata';
+
   select * into v_base from traps.diagnostics d where d.student_id = v_student and d.kind = 'baseline';
   select * into v_re from traps.diagnostics d where d.student_id = v_student and d.kind = 'recheck';
   select * into v_plan from traps.adaptive_daily_plan(v_student);
 
-  select array_agg(distinct (a.created_at at time zone 'Asia/Kolkata')::date) into v_days
-  from traps.attempts a
-  where a.student_id = v_student and a.created_at > clock_timestamp() - interval '400 days';
-  v_day := traps.today();
+  with my_attempts as materialized (
+    select
+      a.concept_id,
+      a.mode,
+      a.correct,
+      a.created_at,
+      a.version_id,
+      min(a.created_at) over (partition by a.item_id, a.version_id) as first_version_at
+    from traps.attempts a
+    where a.student_id = v_student
+  ),
+  summary as (
+    select
+      array_agg(distinct (m.created_at at time zone 'Asia/Kolkata')::date)
+        filter (where m.created_at > v_now - interval '400 days') as days,
+      count(*)::int as answered,
+      count(*) filter (where m.created_at >= v_day_start and m.created_at < v_day_end)::int as answered_today,
+      count(*) filter (where m.mode = 'daily' and m.created_at >= v_day_start and m.created_at < v_day_end)::int as daily_done_today,
+      jsonb_build_object(
+        'answered', count(*) filter (where m.version_id is not null and m.first_version_at <= m.created_at - interval '7 days')::int,
+        'correct', count(*) filter (where m.version_id is not null and m.first_version_at <= m.created_at - interval '7 days' and m.correct)::int
+      ) as retention
+    from my_attempts m
+  ),
+  subjects as (
+    select coalesce(
+      jsonb_agg(jsonb_build_object('subject', x.subject, 'answered', x.n, 'correct', x.ok) order by x.subject),
+      '[]'::jsonb
+    ) as val
+    from (
+      select c.subject, count(*)::int as n, count(*) filter (where m.correct)::int as ok
+      from my_attempts m
+      join traps.concepts c on c.concept_id = m.concept_id
+      group by c.subject
+    ) x
+  )
+  select s.days, s.answered, s.answered_today, s.daily_done_today, s.retention, subj.val
+  into v_days, v_answered, v_answered_today, v_daily_done_today, v_retention, v_subjects
+  from summary s, subjects subj;
+
+  v_day := v_today;
   if v_days is not null and not (v_day = any(v_days)) then v_day := v_day - 1; end if;
   while v_days is not null and v_day = any(v_days) loop
     v_streak := v_streak + 1;
@@ -392,24 +541,15 @@ begin
 
   return jsonb_build_object(
     'streak', v_streak,
-    'answered', (select count(*)::int from traps.attempts a where a.student_id = v_student),
-    'answeredToday', (select count(*)::int from traps.attempts a where a.student_id = v_student
-      and (a.created_at at time zone 'Asia/Kolkata')::date = traps.today()),
-    'dailyDoneToday', (select count(*)::int from traps.attempts a where a.student_id = v_student and a.mode = 'daily'
-      and (a.created_at at time zone 'Asia/Kolkata')::date = traps.today()),
-    'dueToday', (select count(*)::int from traps.item_schedule s where s.student_id = v_student and s.due_on <= traps.today()
+    'answered', v_answered,
+    'answeredToday', v_answered_today,
+    'dailyDoneToday', v_daily_done_today,
+    'dueToday', (select count(*)::int from traps.item_schedule s where s.student_id = v_student and s.due_on <= v_today
       and s.item_id in (select item_id from traps.published_items())),
     'dailySize', v_plan.daily_target,
     'missedDays', v_plan.missed_days,
-    'subjects', coalesce((select jsonb_agg(jsonb_build_object('subject', x.subject, 'answered', x.n, 'correct', x.ok) order by x.subject)
-      from (select c.subject, count(*)::int as n, count(*) filter (where a.correct)::int as ok
-        from traps.attempts a join traps.concepts c on c.concept_id = a.concept_id
-        where a.student_id = v_student group by c.subject) x), '[]'::jsonb),
-    'retention', (select jsonb_build_object('answered', count(*)::int, 'correct', count(*) filter (where a.correct)::int)
-      from traps.attempts a
-      where a.student_id = v_student and exists (select 1 from traps.attempts f
-        where f.student_id = v_student and f.item_id = a.item_id and f.version_id = a.version_id
-          and f.created_at <= a.created_at - interval '7 days')),
+    'subjects', v_subjects,
+    'retention', v_retention,
     'baseline', traps.diagnostic_result(v_student, v_base),
     'recheck', traps.diagnostic_result(v_student, v_re),
     'comparison', traps.diagnostic_comparison(v_base, v_re),
@@ -418,7 +558,7 @@ begin
     'recheckOpensAt', case when v_base.finished_at is null then null
       else v_base.finished_at + interval '30 days' end,
     'recheckOpen', v_base.finished_at is not null
-      and clock_timestamp() >= v_base.finished_at + interval '30 days'
+      and v_now >= v_base.finished_at + interval '30 days'
       and v_re.finished_at is null
   );
 end;

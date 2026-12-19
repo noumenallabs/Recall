@@ -471,3 +471,41 @@ test('new guest sets exam target on onboarding and sees it hydrated and persiste
  await expect(page.getByLabel('Exam date')).toHaveValue(examDate);
  await expect(page.getByRole('button',{name:'45 min'})).toHaveAttribute('aria-pressed','true');
 });
+
+test('landing TrapUnderline aligns with Recall and selected mock cards do not use solid --accent',async({page})=>{
+ for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
+  await page.setViewportSize(viewport);
+  await page.goto('/');
+  const word=page.locator('.land-word');
+  const underline=page.locator('.land-bar svg');
+  const pitch=page.locator('.land-pitch');
+  const [wordBox,underlineBox,pitchBox]=await Promise.all([
+   word.boundingBox(),
+   underline.boundingBox(),
+   pitch.boundingBox(),
+  ]);
+  expect(wordBox).not.toBeNull();
+  expect(underlineBox).not.toBeNull();
+  expect(pitchBox).not.toBeNull();
+  // TrapUnderline sits directly beneath "Recall" and shares the container left edge with .land-hero.
+  expect(Math.abs(underlineBox!.x-wordBox!.x)).toBeLessThanOrEqual(2);
+  expect(Math.abs(wordBox!.x-pitchBox!.x)).toBeLessThanOrEqual(2);
+  expect(underlineBox!.y).toBeGreaterThanOrEqual(wordBox!.y+wordBox!.height-2);
+  expect(underlineBox!.y-(wordBox!.y+wordBox!.height)).toBeLessThanOrEqual(8);
+ }
+
+ // Start a guest session and check that selected mock profile cards use tinted selection, not solid --accent.
+ await page.setViewportSize({width:1280,height:800});
+ await startToBaseline(page);
+ await page.goto('/mock');
+ const selectedCard=page.getByRole('radiogroup',{name:'Exam profile'}).getByRole('radio',{checked:true});
+ const startMockBtn=page.getByRole('button',{name:/Start timed mock/i});
+ await expect(selectedCard).toBeVisible();
+ await expect(startMockBtn).toBeVisible();
+ const [selectedBg,primaryBg]=await Promise.all([
+  selectedCard.evaluate(el=>getComputedStyle(el).backgroundColor),
+  startMockBtn.evaluate(el=>getComputedStyle(el).backgroundColor),
+ ]);
+ expect(selectedBg).not.toBe(primaryBg);
+ expect(selectedBg).not.toBe('rgb(35, 64, 200)');
+});

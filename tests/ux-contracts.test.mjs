@@ -25,6 +25,14 @@ test('the timed mock is graded on the server with no client answer keys', () => 
   assert.doesNotMatch(mockFlow, /answerKeyByItemId|scoreMockSession/);
 });
 
+test('MockExamFlow keeps solid primary button for CTA only and tints selected cards/options', () => {
+  const clientMock = src('components/student/MockExamFlow.tsx');
+  assert.match(clientMock, /className="onboard-card"/);
+  assert.match(clientMock, /data-selected=\{isSelected \? 'true' : undefined\}/);
+  assert.match(clientMock, /<OptionButton/);
+  assert.doesNotMatch(clientMock, /isSelected \? 'ui-btn ui-btn--primary'/);
+});
+
 test('writes without a session report failure, not success', () => {
   const actions = src('app/student-actions.ts');
   assert.doesNotMatch(actions, /await traps\.\w+\([^)]*\);return true;/);
@@ -103,4 +111,46 @@ test('the recheck opens when the server says so, to the minute', () => {
   assert.match(today, /const recheckOpen = progress\.recheckOpen;/);
   assert.doesNotMatch(today, /progress\.recheckOpensOn <= home\.today/);
   assert.match(src('app/(student)/recheck/page.tsx'), /It opens at \$\{formatOpensAt\(p\.recheckOpensAt\)\}/);
+});
+
+test('study modes consolidate onto Question Bank and unified confident-miss queue', () => {
+  // No student-facing links point to legacy /hunt or /blind routes.
+  for (const f of [
+    'components/student/Today.tsx',
+    'components/student/CountdownPlanner.tsx',
+    'components/student/StudyFlow.tsx',
+    'components/student/QuizFlow.tsx',
+    'components/student/FirstWeekList.tsx',
+    'components/student/CalibrationCoach.tsx',
+  ]) {
+    const content = src(f);
+    assert.doesNotMatch(content, /href=\{?['"`]\/hunt\b/, `${f} still links to /hunt`);
+    assert.doesNotMatch(content, /href=\{?['"`]\/blind\b/, `${f} still links to /blind`);
+  }
+
+  // Legacy /hunt and /blind routes redirect to canonical destinations.
+  const huntPage = src('app/(student)/hunt/page.tsx');
+  assert.match(huntPage, /redirect\('\/bank'\)/);
+  assert.match(huntPage, /redirect\(`\/bank\/\$\{encodeURIComponent\(/);
+
+  const blindPage = src('app/(student)/blind/page.tsx');
+  assert.match(blindPage, /redirect\('\/practice\?queue=confident_misses'\)/);
+
+  // Legacy /bank?subject=... redirects to /bank/[subject].
+  const bankPage = src('app/(student)/bank/page.tsx');
+  assert.match(bankPage, /redirect\(`\/bank\/\$\{encodeURIComponent\(/);
+
+  // Home links Browse Question Bank to /bank, caught-up subject to /bank/[subject],
+  // and keeps confident misses only in the examiner strip (not duplicated in Study queues).
+  const today = src('components/student/Today.tsx');
+  assert.match(today, /href="\/bank"[^>]*>Browse Question Bank/);
+  assert.match(today, /href=\{`\/bank\/\$\{encodeURIComponent\(weakestSubjectRow\.subject\)\}`\}/);
+  assert.doesNotMatch(today, /key:\s*'confident_misses'/);
+  assert.match(today, /href:\s*'\/practice\?queue=confident_misses'/);
+
+  // TrapsView and TipSlip no longer warn that subject practice doesn't count,
+  // while historical hunt labels remain in traps/[concept]/page.tsx.
+  assert.doesNotMatch(src('components/student/TrapsView.tsx'), /Subject practice doesn’t count/);
+  assert.doesNotMatch(src('components/student/TipSlip.tsx'), /Subject practice doesn’t count/);
+  assert.match(src('app/(student)/traps/[concept]/page.tsx'), /hunt:\s*'Hunt \(doesn’t count to clear\)'/);
 });
