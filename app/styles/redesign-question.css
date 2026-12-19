@@ -483,6 +483,7 @@
 .q2-miss {
   display: grid;
   gap: 8px;
+  scroll-margin-bottom: 112px;
 }
 
 .q2-miss__title {
