@@ -132,7 +132,6 @@ export const replayOnboardingAction = async () => ok(true);
 export const contrastCardForConceptAction = async () => ok(null);
 export const contrastCardAfterMissesAction = async () => ok(null);
 export const reportQuestionIssue = async () => ({ok: true} as const);
-export const updateQuestionIssueAction = async () => ({ok: true} as const);
 
 // Sets the screens start from.
 export const DAILY_ITEMS: QuizItem[] = [SPHERULES, VANCOMYCIN, PSEUDOMONAS, ORS, HELIUM, GLUT].map(asQuiz);
