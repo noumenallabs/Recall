@@ -1,6 +1,8 @@
 # Reviewing the question bank with an external AI reviewer
 
-The reviewer reads questions straight from this repo and writes review files. Claude submits them with `ops/import-external-review.mjs`.
+The reviewer reads questions straight from this repo and writes review files. Claude submits them with `ops/import-external-review.mjs`. For the MedMCQA questions and cards, see [MEDMCQA-REVIEW.md](MEDMCQA-REVIEW.md) (`--bank medmcqa`).
+
+Files ending in `.answers.jsonl` are blind answers files and are never read as reviews.
 
 - Blind copy, with no key and no explanations: `data/content/blind/<CODE>.jsonl` (`id`, `stem`, `options`). Rebuild it with `node scripts/build-blind-bank.mjs` after the bank changes.
 - Full bank: `data/content/normalized/questions/<CODE>.jsonl` (adds `options[].rationale` and `answerIndex`).

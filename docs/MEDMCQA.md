@@ -93,7 +93,7 @@ update gate.medmcqa_switch set enabled = true,  changed_at = clock_timestamp(), 
 
    It prints the input hash and the plan, checks the login can act as `recall_agent` and that the three migrations are applied, and writes nothing.
 3. Import: the same command with `--confirm "IMPORT 72031"`. The reserve goes first (3,530 rows, owner only), then 6,280 concept upserts and 6,280 draft packets, each in its own transaction. If it stops, re-run the same command: committed packets report as unchanged. Save the printed input hash, the commit and the counts in the private run record.
-4. AI review (`npm run ai:review`, [OPERATOR-RUNBOOK.md](OPERATOR-RUNBOOK.md) section 11), then a lead attests rights and releases (section 6).
+4. Review, then release. Importing stores no reviews, so release takes nothing until one is recorded. Either record a Gemini review ([MEDMCQA-REVIEW.md](MEDMCQA-REVIEW.md)) or run the AI review (`npm run ai:review`, [OPERATOR-RUNBOOK.md](OPERATOR-RUNBOOK.md) section 11). Then a lead attests rights and releases (section 6).
 
 Rehearsed on 2026-12-18 on a fresh PostgreSQL 16 database with every migration applied, through the same `traps.upsert_concepts` and `study_api.import_draft_packet` calls as an agent login: 72,031 questions and 1,872 cards in 6,280 packets (about 9 minutes), reserve 3,530. Every question carried the credit, none had a release blocker, so all of them are ready for AI review. A second run inserted nothing (73,903 unchanged). A released MedMCQA question and card left `traps.published` when the switch went off, the original question stayed, and both came back when it went on.
 
