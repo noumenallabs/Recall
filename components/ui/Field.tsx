@@ -1,7 +1,7 @@
 'use client';
 
 import {useId} from 'react';
-import type {InputHTMLAttributes, ReactNode, SelectHTMLAttributes} from 'react';
+import type {InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes} from 'react';
 import {cx} from './cx';
 
 type SharedFieldProps = {
@@ -9,6 +9,7 @@ type SharedFieldProps = {
   id?: string;
   hint?: ReactNode;
   error?: ReactNode;
+  required?: boolean;
   className?: string;
 };
 
@@ -29,6 +30,15 @@ function useFieldIds(id: string | undefined, hint: ReactNode, error: ReactNode):
   return {id: base, describedBy, invalid: Boolean(error), hintId, errorId};
 }
 
+function FieldLabel({htmlFor, label, required}: {htmlFor: string; label: ReactNode; required?: boolean}) {
+  return (
+    <label className="ui-field__label" htmlFor={htmlFor}>
+      {label}
+      {required ? <span className="ui-field__req" aria-hidden="true"> *</span> : null}
+    </label>
+  );
+}
+
 function FieldMessages({ids, hint, error}: {ids: FieldIds; hint: ReactNode; error: ReactNode}) {
   return (
     <>
@@ -38,17 +48,18 @@ function FieldMessages({ids, hint, error}: {ids: FieldIds; hint: ReactNode; erro
   );
 }
 
-export type TextFieldProps = SharedFieldProps & Omit<InputHTMLAttributes<HTMLInputElement>, 'id' | 'className'>;
+export type TextFieldProps = SharedFieldProps & Omit<InputHTMLAttributes<HTMLInputElement>, 'id' | 'className' | 'required'>;
 
-export function TextField({label, id, hint, error, className, type = 'text', ...rest}: TextFieldProps) {
+export function TextField({label, id, hint, error, required, className, type = 'text', ...rest}: TextFieldProps) {
   const ids = useFieldIds(id, hint, error);
   return (
     <div className={cx('ui-field', className)}>
-      <label className="ui-field__label" htmlFor={ids.id}>{label}</label>
+      <FieldLabel htmlFor={ids.id} label={label} required={required} />
       <input
         id={ids.id}
         type={type}
         className="ui-input"
+        aria-required={required || undefined}
         aria-invalid={ids.invalid || undefined}
         aria-describedby={ids.describedBy}
         {...rest}
@@ -70,22 +81,43 @@ export function DateField(props: DateFieldProps) {
   return <TextField {...props} type="date" />;
 }
 
-export type SelectFieldProps = SharedFieldProps & Omit<SelectHTMLAttributes<HTMLSelectElement>, 'id' | 'className'>;
+export type SelectFieldProps = SharedFieldProps & Omit<SelectHTMLAttributes<HTMLSelectElement>, 'id' | 'className' | 'required'>;
 
-export function SelectField({label, id, hint, error, className, children, ...rest}: SelectFieldProps) {
+export function SelectField({label, id, hint, error, required, className, children, ...rest}: SelectFieldProps) {
   const ids = useFieldIds(id, hint, error);
   return (
     <div className={cx('ui-field', className)}>
-      <label className="ui-field__label" htmlFor={ids.id}>{label}</label>
+      <FieldLabel htmlFor={ids.id} label={label} required={required} />
       <select
         id={ids.id}
         className="ui-input"
+        aria-required={required || undefined}
         aria-invalid={ids.invalid || undefined}
         aria-describedby={ids.describedBy}
         {...rest}
       >
         {children}
       </select>
+      <FieldMessages ids={ids} hint={hint} error={error} />
+    </div>
+  );
+}
+
+export type TextareaFieldProps = SharedFieldProps & Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'id' | 'className' | 'required'>;
+
+export function TextareaField({label, id, hint, error, required, className, ...rest}: TextareaFieldProps) {
+  const ids = useFieldIds(id, hint, error);
+  return (
+    <div className={cx('ui-field', className)}>
+      <FieldLabel htmlFor={ids.id} label={label} required={required} />
+      <textarea
+        id={ids.id}
+        className="ui-input ui-textarea"
+        aria-required={required || undefined}
+        aria-invalid={ids.invalid || undefined}
+        aria-describedby={ids.describedBy}
+        {...rest}
+      />
       <FieldMessages ids={ids} hint={hint} error={error} />
     </div>
   );
