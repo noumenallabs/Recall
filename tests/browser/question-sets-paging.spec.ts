@@ -7,7 +7,16 @@ async function code(email: string) {
   return ((await r.json()) as {code: string | null}).code;
 }
 
+// Reuse session cookies across tests in this worker so multiple tests for the same user
+// do not exceed lib/session.ts's durable OTP send budget (3 codes per 15-minute window).
+const sessionCookies = new Map<string, Awaited<ReturnType<ReturnType<Page['context']>['cookies']>>>();
+
 async function signIn(page: Page, email: string) {
+  const cached = sessionCookies.get(email);
+  if (cached) {
+    await page.context().addCookies(cached);
+    return;
+  }
   await page.goto('/');
   await expect(page.getByRole('heading', {name: 'Sign in to Recall'})).toBeVisible();
   // Wait for a new code: an earlier test's code for the same address is still in the mailbox.
@@ -21,6 +30,7 @@ async function signIn(page: Page, email: string) {
   await page.getByLabel('Email code').fill((await code(email))!);
   await page.getByRole('button', {name: 'Sign in', exact: true}).click();
   await expect(page.getByRole('heading', {name: 'The bank, by subject', exact: true})).toBeVisible();
+  sessionCookies.set(email, await page.context().cookies());
 }
 
 async function currentStem(page: Page): Promise<string> {
