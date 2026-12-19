@@ -39,7 +39,7 @@ export default async function Home({searchParams}: {searchParams: Search}) {
   return (
    <>
     <StudentAppBar showGuide={obOn} />
-    <main className="student-main">
+    <main id="main-content" tabIndex={-1} className="student-main">
      <Today
       overview={data}
       progress={prog}

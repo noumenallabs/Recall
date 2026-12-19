@@ -167,5 +167,3 @@ export function FirstWeekList({
     </section>
   );
 }
-
-export default FirstWeekList;
