@@ -17,6 +17,7 @@ import {
   type MockSession,
 } from '../../lib/mock-exam';
 import { CalibrationGauge, ExamStructureDiagram, ProgressRing, TimelineBar } from '../svg/Charts';
+import { OptionButton } from '../ui';
 
 export interface MockExamFlowProps {
   items: MockItem[];
@@ -210,11 +211,7 @@ export function MockExamFlow({
         <div className="home-paper student-stack mock-card">
           <h2 className="home-h3">Choose exam profile</h2>
 
-          <div
-            role="radiogroup"
-            aria-label="Exam profile"
-            className="mock-profile-grid"
-          >
+          <div className="onboard__choices" role="radiogroup" aria-label="Exam profile">
             {PROFILE_ORDER.map((profileId) => {
               const profile = MOCK_PROFILES[profileId];
               const isSelected = selectedProfile === profileId;
@@ -223,12 +220,13 @@ export function MockExamFlow({
                   key={profile.id}
                   type="button"
                   role="radio"
+                  className="onboard-card"
                   aria-checked={isSelected}
+                  data-selected={isSelected ? 'true' : undefined}
                   onClick={() => setSelectedProfile(profile.id)}
-                  className={isSelected ? 'ui-btn ui-btn--primary mock-profile-btn' : 'ui-btn ui-btn--secondary mock-profile-btn'}
                 >
-                  <strong>{profile.shortLabel}</strong>
-                  <span className="mock-profile-btn__meta">
+                  <span className="onboard-card__title">{profile.shortLabel}</span>
+                  <span className="onboard-card__meta">
                     {profile.sectionCount} locked sections · {profile.sectionDurationMinutes} min /
                     section
                   </span>
@@ -317,22 +315,21 @@ export function MockExamFlow({
           <div
             role={item.selectionKind === 'multiple' ? 'group' : 'radiogroup'}
             aria-label="Answer options"
-            className="mock-options"
+            className="student-options"
           >
             {item.options.map((opt, idx) => {
               const isSelected = selected.includes(idx);
               return (
-                <button
+                <OptionButton
                   key={idx}
-                  type="button"
+                  letter={LETTERS[idx] ?? String(idx + 1)}
+                  state={isSelected ? 'selected' : 'idle'}
                   role={item.selectionKind === 'multiple' ? 'checkbox' : 'radio'}
                   aria-checked={isSelected}
                   onClick={() => handleSelectOption(idx)}
-                  className={isSelected ? 'ui-btn ui-btn--primary mock-option-btn' : 'ui-btn ui-btn--secondary mock-option-btn'}
                 >
-                  <strong>{LETTERS[idx] ?? idx + 1}.</strong>
-                  <span>{opt}</span>
-                </button>
+                  {opt}
+                </OptionButton>
               );
             })}
           </div>
@@ -553,5 +550,3 @@ export function MockExamFlow({
 
   return null;
 }
-
-export default MockExamFlow;

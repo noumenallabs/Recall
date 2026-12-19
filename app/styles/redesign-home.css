@@ -6,7 +6,7 @@ main:has(.h2-home) {
 }
 
 .h2-home {
-  width: min(1040px, 100%);
+  width: min(var(--container-wide), 100%);
   margin: 0 auto;
   display: grid;
   gap: 14px;
@@ -301,7 +301,7 @@ main:has(.h2-home) {
 
 /* On a phone, stretch every tile by the same amount so the larger subjects have room for their
    mark above the name and count; areas stay proportional. */
-@media (max-width: 600px) {
+@media (max-width: 639px) {
   .h2-treemap { aspect-ratio: 350 / 224; }
 }
 
