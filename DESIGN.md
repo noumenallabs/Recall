@@ -36,7 +36,7 @@ All colours come from CSS variables in `app/globals.css`. No hard-coded hex, `rg
 | `--surface-2` | `#F4F6FA` | `#1F232C` | subtle bands, search fields, tracks |
 | `--ink` | `#15171C` | `#ECEEF3` | primary text |
 | `--ink-2` | `#4A5060` | `#A9B0BF` | secondary text and meta |
-| `--ink-3` | `#6B7282` | `#7E8596` | muted text and placeholders (4.4:1 on `--surface-2` in light: keep it off small text there) |
+| `--ink-3` | `#5F6676` | `#8B93A5` | muted text and placeholders (≥4.5:1 across `--bg`, `--surface`, `--surface-2`, `--accent-soft`, `--ok-soft`, and `--trap-soft` in both themes) |
 | `--line` | `#DDE3EE` | `#2A2F3A` | card and chrome borders |
 | `--line-strong` | `#C9D2E3` | `#3A4150` | control outlines and chevrons |
 | `--rule` | `#EEF2F8` | `#1C2029` | row dividers and bar tracks |

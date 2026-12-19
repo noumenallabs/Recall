@@ -25,6 +25,14 @@ test('the timed mock is graded on the server with no client answer keys', () => 
   assert.doesNotMatch(mockFlow, /answerKeyByItemId|scoreMockSession/);
 });
 
+test('MockExamFlow keeps solid primary button for CTA only and tints selected cards/options', () => {
+  const clientMock = src('components/student/MockExamFlow.tsx');
+  assert.match(clientMock, /className="onboard-card"/);
+  assert.match(clientMock, /data-selected=\{isSelected \? 'true' : undefined\}/);
+  assert.match(clientMock, /<OptionButton/);
+  assert.doesNotMatch(clientMock, /isSelected \? 'ui-btn ui-btn--primary'/);
+});
+
 test('writes without a session report failure, not success', () => {
   const actions = src('app/student-actions.ts');
   assert.doesNotMatch(actions, /await traps\.\w+\([^)]*\);return true;/);
