@@ -47,7 +47,6 @@ export async function readRejected(dir) {
   return out;
 }
 
-const sameHeld = (a, b) => sameQuestion(a, b) && JSON.stringify(a.flags ?? []) === JSON.stringify(b.flags ?? []);
 const sameCard = (a, b) => a.core === b.core && a.trap === b.trap;
 
 // The body the item should end with, from the bank text the reviewer saw; null if the fix is unusable.
@@ -101,7 +100,10 @@ export async function run({db = process.env.STAGING_OWNER_DATABASE_URL, reviewer
       where i.purpose = 'normal' and i.quarantined_at is null and i.retired_at is null
         and s.status in ('rejected', 'in_review', 'approved')`);
     const q = new Map(), n = new Map();
-    for (const r of cur) (r.kind === 'question' ? q.set(r.body.itemId, r) : n.set(r.body.conceptId, r));
+    for (const r of cur) {
+      if (r.kind === 'question') q.set(r.body.itemId, r);
+      else n.set(r.body.conceptId, r);
+    }
     const work = [];
     for (const [kind, list] of [['question', rows.question], ['card', rows.card]]) {
       for (const row of list) {

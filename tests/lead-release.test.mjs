@@ -186,7 +186,7 @@ test('lead release tool: a verified admin runs status, attest and release; a stu
    options: [{text: 'A', rationale: 'a'}, {text: 'B', rationale: 'b'}], answerIndex: 1, anchors: []}},
  ])]);
  const versions = (await db.query('select version_id from gate.draft_packet_entries where packet_key = $1 order by record_key', ['admin-release-1'])).rows.map(r => r.version_id);
- const [noteV, questionV] = versions;
+ const [noteV, _questionV] = versions;
  // The question is approved by two distinct AI models; the note by two humans.
  for (const v of versions.slice(1)) await as(aiA, 'recall_ai_reviewer', 'select study_api.submit_ai_review($1, $2, $3, $4)', [v, 'approve', 'Fixture', 1]);
  for (const v of versions.slice(1)) await as(aiB, 'recall_ai_reviewer', 'select study_api.submit_ai_review($1, $2, $3, $4)', [v, 'approve', 'Fixture', 1]);

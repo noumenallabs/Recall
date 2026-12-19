@@ -125,7 +125,7 @@ export async function loadContext(root = ROOT) {
  const existingFor = async subject => {
   if (!cache.has(subject)) {
    let lines = [];
-   try { lines = (await readFile(join(root, 'existing', `${slug(subject)}.txt`), 'utf8')).split('\n').filter(l => l && !l.startsWith('#')); } catch {}
+   try { lines = (await readFile(join(root, 'existing', `${slug(subject)}.txt`), 'utf8')).split('\n').filter(l => l && !l.startsWith('#')); } catch { /* optional file */ }
    cache.set(subject, lines);
   }
   return cache.get(subject);
@@ -135,10 +135,10 @@ export async function loadContext(root = ROOT) {
   if (!received.size) {
    received.set('', []);
    let names = [];
-   try { names = (await readdir(join(root, 'received'))).filter(n => /\.(jsonl|txt)$/.test(n)); } catch {}
+   try { names = (await readdir(join(root, 'received'))).filter(n => /\.(jsonl|txt)$/.test(n)); } catch { /* optional directory */ }
    for (const n of names) {
     for (const line of (await readFile(join(root, 'received', n), 'utf8')).split('\n')) {
-     try { const v = JSON.parse(line); if (v?.concept && v?.subject) { if (!received.has(v.subject)) received.set(v.subject, []); received.get(v.subject).push({file: String(v.file || '').toUpperCase(), concept: v.concept}); } } catch {}
+     try { const v = JSON.parse(line); if (v?.concept && v?.subject) { if (!received.has(v.subject)) received.set(v.subject, []); received.get(v.subject).push({file: String(v.file || '').toUpperCase(), concept: v.concept}); } } catch { /* skip non-JSON lines */ }
     }
    }
   }

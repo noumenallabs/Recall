@@ -49,13 +49,26 @@ export function SetBuilder({
   const [difficulty, setDifficulty] = useState<BankDifficulty>('any');
   const [checkpointSize, setCheckpointSize] = useState<SetSize>(initialSetSize);
   const [counts, setCounts] = useState<BankSourceCounts | null>(initialCounts);
-  const [loadingCounts, setLoadingCounts] = useState(false);
-
   const allSelected = selectedSubjects.length === sortedSubjects.length;
+  const countsKey = `${allSelected ? '*' : selectedSubjects.join(',')}|${difficulty}`;
+  const [loadedKey, setLoadedKey] = useState<string | null>(initialCounts ? '*|any' : null);
 
   useEffect(() => {
     if (selectedSubjects.length === 0) {
-      setCounts({
+      return;
+    }
+    let alive = true;
+    const arg = allSelected ? null : selectedSubjects;
+    void realActions.bankSourceCountsAction(arg, difficulty).then((r) => {
+      if (!alive) return;
+      setLoadedKey(countsKey);
+      if (r.ok && r.data) setCounts(r.data);
+    });
+    return () => { alive = false; };
+  }, [allSelected, countsKey, difficulty, selectedSubjects]);
+
+  const activeCounts: BankSourceCounts | null = selectedSubjects.length === 0
+    ? {
         unseen: 0,
         wrong: 0,
         guessed_right: 0,
@@ -63,19 +76,9 @@ export function SetBuilder({
         due_week: 0,
         saved: 0,
         all: 0,
-      });
-      return;
-    }
-    let alive = true;
-    setLoadingCounts(true);
-    const arg = allSelected ? null : selectedSubjects;
-    void realActions.bankSourceCountsAction(arg, difficulty).then((r) => {
-      if (!alive) return;
-      setLoadingCounts(false);
-      if (r.ok && r.data) setCounts(r.data);
-    });
-    return () => { alive = false; };
-  }, [allSelected, difficulty, selectedSubjects]);
+      }
+    : counts;
+  const loadingCounts = selectedSubjects.length > 0 && loadedKey !== countsKey;
 
   function toggleSource(id: BankSource) {
     if (id === 'all') {
@@ -117,7 +120,7 @@ export function SetBuilder({
   const noSubjects = selectedSubjects.length === 0;
   // Sources overlap (a question can be both wrong and due this week), so with several picked the
   // sum is a ceiling, not an exact count. One source, or All, gives the exact number.
-  const sourceSum = counts ? sources.reduce((n, id) => n + (counts[id] ?? 0), 0) : null;
+  const sourceSum = activeCounts ? sources.reduce((n, id) => n + (activeCounts[id] ?? 0), 0) : null;
   const exact = sources.length === 1;
   const noneMatch = sourceSum === 0;
   const startLabel = noSubjects
@@ -139,7 +142,7 @@ export function SetBuilder({
           <div className="student-chips" role="group" aria-label="Question sources">
             {SOURCES.map((s) => {
               const pressed = sources.includes(s.id);
-              const n = counts ? counts[s.id] : null;
+              const n = activeCounts ? activeCounts[s.id] : null;
               return (
                 <button
                   key={s.id}
@@ -166,7 +169,6 @@ export function SetBuilder({
                 role="radio"
                 className="ui-chip"
                 aria-checked={difficulty === d.id}
-                aria-pressed={difficulty === d.id}
                 onClick={() => setDifficulty(d.id)}
               >
                 {d.label}
@@ -188,7 +190,6 @@ export function SetBuilder({
                 role="radio"
                 className="ui-chip ui-num"
                 aria-checked={checkpointSize === c}
-                aria-pressed={checkpointSize === c}
                 onClick={() => pickCheckpointSize(c)}
               >
                 {c}

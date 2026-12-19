@@ -127,6 +127,6 @@ try{
 }finally{
  server?.close();smtp?.close();
  await db?.end();
- try{await PG('pg_ctl',['-D',data,'-w','-m','immediate','stop']);}catch{}
+ try{await PG('pg_ctl',['-D',data,'-w','-m','immediate','stop']);}catch{/* already stopped */}
  await rm(data,{recursive:true,force:true});
 }

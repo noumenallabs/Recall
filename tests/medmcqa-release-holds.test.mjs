@@ -54,7 +54,7 @@ test('MedMCQA reaches release only when reworded and fully explained', async (t)
   await assert.rejects(as(ai, 'recall_ai_reviewer', "select study_api.submit_ai_review($1,'approve','Fixture review',0)",
     [clean.version_id]), {...denied, message: /unresolved release flags/});
   const corrected = {...complete.body, title: 'Revised fixture'};
-  const {provenance, ...untagged} = corrected;
+  const {provenance: _provenance, ...untagged} = corrected;
   const revise = b => as(lead, 'recall_lead', 'select study_api.revise_in_review($1,$2,$3::jsonb,$4) as v',
     [clean.item_id, clean.version_id, JSON.stringify(b), 'Synthetic correction']);
   await assert.rejects(revise(untagged), {...denied, message: /provenance must be retained/});

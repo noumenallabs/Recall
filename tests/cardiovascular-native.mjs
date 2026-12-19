@@ -135,7 +135,7 @@ test('all web-checked drafts enter local reviewer queue but cannot publish',asyn
  }finally{
   await ingest?.end();
   await db?.end();
-  try{await PG('pg_ctl',['-D',data,'-w','-m','immediate','stop']);}catch{}
+  try{await PG('pg_ctl',['-D',data,'-w','-m','immediate','stop']);}catch{/* already stopped */}
   await rm(dir,{recursive:true,force:true});
  }
 });

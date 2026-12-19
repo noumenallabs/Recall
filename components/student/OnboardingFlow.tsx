@@ -112,15 +112,20 @@ export default function OnboardingFlow({
   const daysLeft = targetSitting ? daysUntilSitting(targetSitting) : null;
 
   useEffect(() => {
-    setHydrated(true);
-    if (preview) return;
-    const draft = readDraft();
-    if (draft) {
-      setExam(draft.exam);
-      if (draft.targetSitting !== null) {
-        setTargetSitting(draft.targetSitting);
+    let alive = true;
+    void Promise.resolve().then(() => {
+      if (!alive) return;
+      setHydrated(true);
+      if (preview) return;
+      const draft = readDraft();
+      if (draft) {
+        setExam(draft.exam);
+        if (draft.targetSitting !== null) {
+          setTargetSitting(draft.targetSitting);
+        }
       }
-    }
+    });
+    return () => { alive = false; };
   }, [preview]);
 
   useEffect(() => {

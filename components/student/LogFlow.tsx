@@ -171,27 +171,32 @@ export function LogFlow({
 
   // Restore an in-progress log from this phone, or start a fresh one.
   useEffect(() => {
-    if (preview) {
-      setIndex(PREVIEW_INDEX);
-      setForm((f) => ({...f, takenOn: todayLocal()}));
+    let alive = true;
+    void Promise.resolve().then(() => {
+      if (!alive) return;
+      if (preview) {
+        setIndex(PREVIEW_INDEX);
+        setForm((f) => ({...f, takenOn: todayLocal()}));
+        setReady(true);
+        return;
+      }
+      const raw = window.localStorage.getItem(DRAFT_KEY);
+      const draft = raw ? parseDraft(raw) : null;
+      if (draft && Date.now() - draft.startedAt < DRAFT_MAX_AGE_MS) {
+        setStep(draft.step);
+        setGtId(draft.gtId);
+        setForm(draft.form);
+        setStartedAt(draft.startedAt);
+        setEntries(draft.entries.map((e) => (e.status === 'saved' ? e : {...e, status: 'failed' as const})));
+        setNotice(`Continuing your GT log from ${formatDraftTime(draft.startedAt)}.`);
+      } else {
+        window.localStorage.removeItem(DRAFT_KEY);
+        const lastPlatform = window.localStorage.getItem(LAST_PLATFORM_KEY) ?? '';
+        setForm((f) => ({...f, platform: lastPlatform, takenOn: todayLocal()}));
+      }
       setReady(true);
-      return;
-    }
-    const raw = window.localStorage.getItem(DRAFT_KEY);
-    const draft = raw ? parseDraft(raw) : null;
-    if (draft && Date.now() - draft.startedAt < DRAFT_MAX_AGE_MS) {
-      setStep(draft.step);
-      setGtId(draft.gtId);
-      setForm(draft.form);
-      setStartedAt(draft.startedAt);
-      setEntries(draft.entries.map((e) => (e.status === 'saved' ? e : {...e, status: 'failed' as const})));
-      setNotice(`Continuing your GT log from ${formatDraftTime(draft.startedAt)}.`);
-    } else {
-      window.localStorage.removeItem(DRAFT_KEY);
-      const lastPlatform = window.localStorage.getItem(LAST_PLATFORM_KEY) ?? '';
-      setForm((f) => ({...f, platform: lastPlatform, takenOn: todayLocal()}));
-    }
-    setReady(true);
+    });
+    return () => { alive = false; };
   }, [preview]);
 
   // Load the concept index once the traps step is shown.

@@ -289,7 +289,13 @@ export function TimelineBar({
   className?: string;
 }) {
   const total = segments.reduce((s, seg) => s + Math.max(0, seg.frac), 0) || 1;
-  let offset = 0;
+  const positionedSegments = segments.reduce<Array<{seg: (typeof segments)[number]; xPct: number; pct: number}>>((acc, seg) => {
+    const pct = (Math.max(0, seg.frac) / total) * 100;
+    const prev = acc[acc.length - 1];
+    const xPct = prev ? prev.xPct + prev.pct : 0;
+    acc.push({seg, xPct, pct});
+    return acc;
+  }, []);
   const fillFor = (tone: (typeof segments)[number]['tone']) => {
     switch (tone) {
       case 'blue': return 'var(--ink-blue)';
@@ -311,10 +317,7 @@ export function TimelineBar({
   return (
     <svg width="100%" height={height} role="img" aria-label={label} className={className} style={{ display: 'block', overflow: 'visible' }}>
       <rect x="0%" y="3" width="100%" height={height - 6} rx="3" fill="var(--surface-2)" />
-      {segments.map((seg, idx) => {
-        const pct = (Math.max(0, seg.frac) / total) * 100;
-        const xPct = offset;
-        offset += pct;
+      {positionedSegments.map(({seg, xPct, pct}, idx) => {
         if (pct <= 0) return null;
         return (
           <rect

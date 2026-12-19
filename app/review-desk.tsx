@@ -61,7 +61,7 @@ function ReviewItem({item,preview,decide,defer}:{item:ReviewEntry;preview:boolea
  useEffect(()=>{start.current=Date.now();const id=setInterval(()=>time(Math.floor((Date.now()-start.current)/1000)),1000);return()=>clearInterval(id)},[]);
  // Restore an interrupted draft for this exact version, then keep it saved as the reviewer types.
  const restored=useRef(false);
- useEffect(()=>{try{const d=JSON.parse(sessionStorage.getItem(DRAFT+item.versionId)??'null');if(d&&typeof d.reason==='string'&&Array.isArray(d.list)&&d.list.length===3){note(d.reason);set(d.list.map(Boolean));}}catch{}restored.current=true;},[item.versionId]);
+ useEffect(()=>{let alive=true;void Promise.resolve().then(()=>{if(!alive)return;try{const d=JSON.parse(sessionStorage.getItem(DRAFT+item.versionId)??'null');if(d&&typeof d.reason==='string'&&Array.isArray(d.list)&&d.list.length===3){note(d.reason);set(d.list.map(Boolean));}}catch{}restored.current=true;});return()=>{alive=false;};},[item.versionId]);
  useEffect(()=>{if(!restored.current)return;try{if(reason||list.some(Boolean))sessionStorage.setItem(DRAFT+item.versionId,JSON.stringify({reason,list}));else sessionStorage.removeItem(DRAFT+item.versionId);}catch{}},[item.versionId,reason,list]);
  async function submit(decision:'approve'|'reject'){
   if(locked.current||!reason.trim()||(decision==='approve'&&!list.every(Boolean)))return;

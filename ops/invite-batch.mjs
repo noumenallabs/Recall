@@ -33,7 +33,13 @@ const MAX_ROWS = 500;
 const MAX_BYTES = 256 * 1024;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const CONTROL_RE = /[\u0000-\u001f\u007f]/;
+function hasControlChar(s) {
+  for (let i = 0; i < s.length; i += 1) {
+    const code = s.charCodeAt(i);
+    if (code <= 0x1f || code === 0x7f) return true;
+  }
+  return false;
+}
 
 function fail(message) {
   const err = new Error(message);
@@ -142,7 +148,7 @@ export function parseInvites(text) {
     if (email.length > 254 || email !== email.toLowerCase() || !EMAIL_RE.test(email)) {
       problems.push('email must be a lowercase address');
     }
-    if (name.length < 1 || name.length > 120 || CONTROL_RE.test(name)) {
+    if (name.length < 1 || name.length > 120 || hasControlChar(name)) {
       problems.push('name must be 1 to 120 characters with no control characters');
     }
     if (!ROLES.includes(role)) {

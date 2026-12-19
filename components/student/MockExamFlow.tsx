@@ -91,7 +91,7 @@ export function MockExamFlow({
   const [remainingMs, setRemainingMs] = useState<number>(0);
   const [confirmSubmit, setConfirmSubmit] = useState<boolean>(false);
 
-  const questionEnteredAtRef = useRef<number>(Date.now());
+  const questionEnteredAtRef = useRef<number>(0);
 
   const activeSection = useMemo(() => {
     if (!session || session.completed) return null;
@@ -176,8 +176,10 @@ export function MockExamFlow({
 
   useEffect(() => {
     if (phase === 'active' && activeSection && remainingMs === 0) {
-      handleAdvanceSection();
+      const id = window.setTimeout(handleAdvanceSection, 0);
+      return () => window.clearTimeout(id);
     }
+    return undefined;
   }, [phase, activeSection, remainingMs, handleAdvanceSection]);
 
   const handleReset = useCallback(() => {

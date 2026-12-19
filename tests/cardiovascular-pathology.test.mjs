@@ -46,5 +46,6 @@ test('pathology packet is independently scoped and preserves clinical review tie
 });
 test('net shunt direction follows independently computed Qp minus Qs in the toy case',()=>{
  const q=records.find(r=>r.body.itemId==='CV30-Q3').body;
- assert.equal(q.options[q.answerIndex].text,8-5>0?'Net left-to-right':'Net right-to-left');
+ const [qp,qs]=[8,5];
+ assert.equal(q.options[q.answerIndex].text,qp-qs>0?'Net left-to-right':'Net right-to-left');
 });

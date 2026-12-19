@@ -193,12 +193,9 @@ export function QuestionView({
   reportOpen = false,
 }: QuestionViewProps) {
   const promptId = useId();
-  const [othersOpen, setOthersOpen] = useState(false);
-
-  // Reset disclosure when question changes
-  useEffect(() => {
-    setOthersOpen(false);
-  }, [stem, reveal === null]);
+  const othersKey = `${stem}:${reveal === null ? '0' : '1'}`;
+  const [othersOpenKey, setOthersOpenKey] = useState<string | null>(null);
+  const othersOpen = othersOpenKey === othersKey;
 
   const chosen = typeof selected === 'number' ? [selected] : selected ?? [];
   const answer = reveal
@@ -408,7 +405,7 @@ export function QuestionView({
                     type="button"
                     className="q2-others__toggle"
                     aria-expanded={othersOpen}
-                    onClick={() => setOthersOpen((v) => !v)}
+                    onClick={() => setOthersOpenKey((v) => (v === othersKey ? null : othersKey))}
                   >
                     <ChevronRight
                       size={15}

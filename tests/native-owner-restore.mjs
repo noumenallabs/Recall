@@ -61,7 +61,7 @@ test('native disposable backup and restore: owner attestations and restricted ru
   await assert.rejects(auth.query('select * from study_api.review_entries()'),denied);
  }finally{
   await Promise.allSettled([original?.end(),restored?.end(),review?.end(),auth?.end()]);
-  try{await PG('pg_ctl',['-D',pgdata,'-w','-m','immediate','stop']);}catch{}
+  try{await PG('pg_ctl',['-D',pgdata,'-w','-m','immediate','stop']);}catch{/* already stopped */}
   await rm(data,{recursive:true,force:true});
  }
 });

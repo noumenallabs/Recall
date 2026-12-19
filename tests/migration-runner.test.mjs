@@ -17,7 +17,7 @@ test('migration envelope respects quoted content, dollar bodies and comments', (
   const sql = `-- release migration
     begin /* one /* nested */ comment */;
     do $body$ begin perform 'commit; begin;'; end; $body$;
-    select 'begin; ''end;''', 'one; two', "COMMIT", E'one\\\'two;three';
+    select 'begin; ''end;''', 'one; two', "COMMIT", E'one\\'two;three';
     commit; -- last
   `;
   const body = migrationBody(sql, 'test.sql');

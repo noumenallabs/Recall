@@ -77,9 +77,12 @@ export function HomeTour({steps, offer}: {steps: TourStep[]; offer: boolean}) {
   }, []);
 
   useEffect(() => {
-    const asked = new URLSearchParams(window.location.search).get('tour') === '1';
-    if (asked) begin();
-    else if (offer && !readSeen()) setPhase('offer');
+    const frame = window.requestAnimationFrame(() => {
+      const asked = new URLSearchParams(window.location.search).get('tour') === '1';
+      if (asked) begin();
+      else if (offer && !readSeen()) setPhase('offer');
+    });
+    return () => window.cancelAnimationFrame(frame);
   }, [offer, begin]);
 
   const step = phase === 'touring' ? live[index] : undefined;
@@ -98,11 +101,12 @@ export function HomeTour({steps, offer}: {steps: TourStep[]; offer: boolean}) {
     if (!el) return;
     const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     el.scrollIntoView({block: 'center', behavior: smooth ? 'smooth' : 'auto'});
-    measure();
+    const initial = window.requestAnimationFrame(measure);
     const settle = window.setTimeout(measure, smooth ? 350 : 0);
     window.addEventListener('resize', measure);
     window.addEventListener('scroll', measure, true);
     return () => {
+      window.cancelAnimationFrame(initial);
       window.clearTimeout(settle);
       window.removeEventListener('resize', measure);
       window.removeEventListener('scroll', measure, true);

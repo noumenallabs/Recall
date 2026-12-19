@@ -3,7 +3,7 @@
 import {useRef, useState} from 'react';
 import type {ReactNode} from 'react';
 
-type Tip = {value: string; label: string; x: number; y: number};
+type Tip = {value: string; label: string; x: number; y: number; edge: 'start' | 'end' | 'middle'};
 
 /**
  * One tooltip for every mark inside it. A mark opts in with `data-tip` (the value, shown strong)
@@ -19,11 +19,14 @@ export function ChartTip({children, className}: {children: ReactNode; className?
     const frame = box.current?.getBoundingClientRect();
     if (!mark || !frame || !box.current?.contains(mark)) return setTip(null);
     const r = mark.getBoundingClientRect();
+    const tipX = (x ?? r.left + r.width / 2) - frame.left;
+    const tipY = (y ?? r.top) - frame.top;
     setTip({
       value: mark.dataset.tip ?? '',
       label: mark.dataset.tipLabel ?? '',
-      x: (x ?? r.left + r.width / 2) - frame.left,
-      y: (y ?? r.top) - frame.top,
+      x: tipX,
+      y: tipY,
+      edge: edge(tipX, box.current.clientWidth),
     });
   }
 
@@ -38,7 +41,7 @@ export function ChartTip({children, className}: {children: ReactNode; className?
     >
       {children}
       {tip ? (
-        <div className="chart-tip" aria-hidden="true" style={{left: tip.x, top: tip.y}} data-edge={edge(tip.x, box.current?.clientWidth ?? 0)}>
+        <div className="chart-tip" aria-hidden="true" style={{left: tip.x, top: tip.y}} data-edge={tip.edge}>
           <strong>{tip.value}</strong>
           {tip.label ? <span>{tip.label}</span> : null}
         </div>

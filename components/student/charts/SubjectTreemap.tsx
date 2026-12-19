@@ -40,7 +40,7 @@ const COMPACT_SUBJECT: Record<string, string> = {
 const REF_W = 350;
 const REF_H = 184;
 
-function pickLabel(subject: string, tileW: number, tileH: number): {text: string; small: boolean} {
+function pickLabel(subject: string, tileW: number, _tileH: number): {text: string; small: boolean} {
   const candidates = [subject, SHORT_SUBJECT[subject], COMPACT_SUBJECT[subject]].filter(
     (v, idx, arr): v is string => Boolean(v) && arr.indexOf(v) === idx,
   );

@@ -38,10 +38,11 @@ Students see only items that passed review (two clinicians, or at least two inde
 
 ```sh
 npm ci
+npm run lint              # eslint . --max-warnings 0 (Next.js, TypeScript, and .mjs scripts)
 npm test                  # node --test tests/*.test.mjs (database checks use PGlite)
 npm run typecheck
 npm run build
-npm run check             # test, build and typecheck together
+npm run check             # lint, test, build and typecheck together
 ```
 
 Browser suites (Playwright, needs Chromium; set `CHROMIUM_PATH` if it is not on the default path):

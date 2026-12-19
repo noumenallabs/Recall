@@ -91,6 +91,11 @@ export function ServerMockFlow({
     setSession(null);
   }
 
+  const finishMockRef = useRef(finishMock);
+  useEffect(() => {
+    finishMockRef.current = finishMock;
+  });
+
   useEffect(() => {
     if (!session) return;
     const id = window.setInterval(() => {
@@ -98,7 +103,7 @@ export function ServerMockFlow({
       setRemainingMs(left);
       if (left === 0) {
         window.clearInterval(id);
-        void finishMock();
+        void finishMockRef.current();
       }
     }, 1000);
     return () => window.clearInterval(id);

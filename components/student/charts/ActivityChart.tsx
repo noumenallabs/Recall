@@ -54,7 +54,6 @@ export function ActivityChart({days}: {days: ActivityDay[]}) {
             >
               <line x1="0" y1={height - bottomPad} x2={width} y2={height - bottomPad} stroke="var(--line-strong)" strokeWidth="1" />
               {days.map((d, i) => {
-                const wrong = Math.max(0, d.answered - d.correct);
                 const x = i * slotW + (slotW - barW) / 2;
                 const totalH = d.answered > 0 ? Math.max(3, (d.answered / max) * plotH) : 0;
                 const rightH = d.answered > 0 ? (d.correct / d.answered) * totalH : 0;

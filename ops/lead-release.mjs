@@ -258,7 +258,7 @@ function printResult(command, result) {
     for (const r of result) console.log(`${r.version_id}: ${r.blockers.join(', ')}${r.active ? ' (active in existing release)' : ''}`);
     return;
   }
-  const {versions, ...shown} = result;
+  const {versions: _versions, ...shown} = result;
   for (const [key, value] of Object.entries(shown)) console.log(`${key}: ${value}`);
   if (command === 'release' && result.confirmPhrase) console.log(`To release, run again with --confirm "${result.confirmPhrase}".`);
 }

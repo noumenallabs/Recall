@@ -22,7 +22,7 @@
 // Logs hold refs, counts and reasons only, never question text.
 import pg from 'pg';
 import {createHash} from 'node:crypto';
-import {mkdir, readFile, readdir, writeFile, access} from 'node:fs/promises';
+import {mkdir, readFile, writeFile, access} from 'node:fs/promises';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {ownerUrl} from './staging-owner.mjs';

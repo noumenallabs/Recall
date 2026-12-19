@@ -19,7 +19,7 @@ const body=(id,c,flags=[],tier='C')=>({kind:'question',tier,body:{...row(id,c,fl
 test('draft planning preserves hold flags and native item meaning; malformed flags fail closed', () => {
  const c=concept('MED-test-flags','Test flags');
  const single=row('TR-1',c,['key_doubtful','chatgpt_clinical_gate']);
- const {answerIndex,...native}=row('TR-2',c,['multi_key']);
+ const {answerIndex:_answerIndex,...native}=row('TR-2',c,['multi_key']);
  native.options.push({text:'Synthetic C',rationale:'Fixture C.'});
  const plan=buildEntries({concepts:[c],questions:[
   single,{...native,formatVersion:1,selectionKind:'multiple',answerIndices:[0,1]},

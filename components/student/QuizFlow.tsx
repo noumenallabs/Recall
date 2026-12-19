@@ -153,7 +153,7 @@ export function QuizFlow({
   const [skippable, setSkippable] = useState(false);
   const [sourcesOpen, setSourcesOpen] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
-  const [intervalPreview, setIntervalPreview] = useState<ConfidencePreview | null>(null);
+  const [intervalPreview, setIntervalPreview] = useState<{itemId: string; preview: ConfidencePreview} | null>(null);
   const [savedIds, setSavedIds] = useState<Set<string>>(() => new Set());
   const [saveBusy, setSaveBusy] = useState(false);
   const [queuedCount, setQueuedCount] = useState(0);
@@ -254,26 +254,30 @@ export function QuizFlow({
   // If the student was waiting for a page and the pool turned out to be empty, close the run cleanly.
   useEffect(() => {
     if (pagedRun && !finished && !checkpointOpen && !hasMore && !fetchingMore && index >= items.length) {
-      setFinished(true);
+      const id = window.setTimeout(() => setFinished(true), 0);
+      return () => window.clearTimeout(id);
     }
+    return undefined;
   }, [checkpointOpen, fetchingMore, finished, hasMore, index, items.length, pagedRun]);
 
   // Fetch interval preview whenever the current item changes
   useEffect(() => {
     if (preview || !currentItem || finished || checkpointOpen) {
-      setIntervalPreview(null);
       return;
     }
     let alive = true;
-    setIntervalPreview(null);
-    void act.previewIntervalsAction(currentItem.itemId).then((r) => {
+    const targetItemId = currentItem.itemId;
+    void act.previewIntervalsAction(targetItemId).then((r) => {
       if (alive && r.ok && r.data) {
         setIntervalPreview({
-          sure: r.data.sure,
-          unsure: r.data.unsure,
-          guess: r.data.guess,
-          wrong: r.data.wrong,
-          sameDay: r.data.sameDay,
+          itemId: targetItemId,
+          preview: {
+            sure: r.data.sure,
+            unsure: r.data.unsure,
+            guess: r.data.guess,
+            wrong: r.data.wrong,
+            sameDay: r.data.sameDay,
+          },
         });
       }
     });
@@ -281,7 +285,7 @@ export function QuizFlow({
   }, [act, checkpointOpen, currentItem, finished, preview]);
 
   // Flush any previously queued offline answers on mount and when back online
-  async function flushQueued() {
+  const flushQueued = useCallback(async () => {
     if (preview || typeof window === 'undefined') return;
     const scope = currentProfileScope();
     const pending = readOfflineQueue(window.localStorage, scope);
@@ -322,15 +326,21 @@ export function QuizFlow({
     } finally {
       setFlushing(false);
     }
-  }
+  }, [preview]);
 
   useEffect(() => {
     if (preview || typeof window === 'undefined') return;
-    void flushQueued();
+    let alive = true;
+    void Promise.resolve().then(() => {
+      if (alive) void flushQueued();
+    });
     const onOnline = () => { void flushQueued(); };
     window.addEventListener('online', onOnline);
-    return () => window.removeEventListener('online', onOnline);
-  }, [preview]);
+    return () => {
+      alive = false;
+      window.removeEventListener('online', onOnline);
+    };
+  }, [preview, flushQueued]);
 
   useEffect(() => {
     if (!focusNewQuestion.current || checkpointOpen) return;
@@ -718,7 +728,7 @@ export function QuizFlow({
             if (requestKey.current) return;
             setConfidence(value);
           }}
-          intervalPreview={intervalPreview}
+          intervalPreview={!preview && currentItem && !finished && !checkpointOpen && intervalPreview?.itemId === currentItem.itemId ? intervalPreview.preview : null}
           showShortcuts
           exam={exam}
           saved={savedIds.has(item.itemId)}

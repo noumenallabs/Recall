@@ -5,7 +5,8 @@ import {pathToFileURL} from 'node:url';
 
 const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
 const roles=new Set(['reviewer','lead_reviewer','student']);
-const clean=(s,max)=>typeof s==='string'&&s===s.trim()&&s.length>0&&s.length<=max&&!/[\u0000-\u001f\u007f]/.test(s);
+const hasControlChar=(s)=>{for(let i=0;i<s.length;i+=1){const c=s.charCodeAt(i);if(c<=0x1f||c===0x7f)return true;}return false;};
+const clean=(s,max)=>typeof s==='string'&&s===s.trim()&&s.length>0&&s.length<=max&&!hasControlChar(s);
 const emailValid=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export function ownerUrl(raw){
  if(!raw)throw Error('Stage owner connection is not configured.');

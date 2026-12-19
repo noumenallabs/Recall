@@ -40,7 +40,7 @@ test('no raw colours outside the token block', () => {
   const hits = [];
   for (const rel of CSS) {
     if (CSS_COLOUR_ALLOW.has(rel)) continue;
-    stripComments(cssBody(rel)).split('\n').forEach((line, i) => {
+    stripComments(cssBody(rel)).split('\n').forEach((line) => {
       if (COLOUR.test(line) && !/^\s*--[\w-]+\s*:/.test(line)) hits.push(`${rel}: ${line.trim()}`);
     });
   }

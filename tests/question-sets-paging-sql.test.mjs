@@ -348,10 +348,7 @@ test('question-sets paging SQL (docs/QUESTION-SETS-PAGING.md)', async (t) => {
     const initial = await drainAll(who, {subjects: ['Pharmacology'], sources: ['all'], seed});
     assert.equal(initial.length, 6);
 
-    // Pick a resume position near the end (index 4 of 6 -> 1 item left)
-    const resumeItem = initial[4];
-
-    // Draft and release a new Pharmacology question, choosing a seed or checking its hash relative to resumeItem.
+    // Draft and release a new Pharmacology question, choosing a seed or checking its hash relative to the resume position.
     // We create enough candidates (up to 10) until one hashes strictly before resumeItem.posHash,
     // or simply test with the one that sorts before resumeItem.posHash.
     const extraEntry = mkQ('PHR-pg-1-midrun', 'PHR-pg-1');

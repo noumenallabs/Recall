@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {
  SYSTEM_BLIND, SYSTEM_VERIFY_QUESTION, SYSTEM_VERIFY_NOTE,
- buildBlindPrompt, buildVerifyPrompt, decide, summarise, parseMessage, evaluate, parseArgs, runReview, SCHEMAS,
+ buildBlindPrompt, buildVerifyPrompt, decide, summarise, parseMessage, parseArgs, runReview, SCHEMAS,
  customIdFor, parseCustomId, reviewerTag, modelMatches, allItemsSkipped, requestsFor, PROMPT_VERSION,
 } from '../ops/ai-review.mjs';
 

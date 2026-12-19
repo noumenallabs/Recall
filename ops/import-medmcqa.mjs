@@ -129,7 +129,7 @@ function gateFlags(r) {
 
 export function hasPastExamMarker(r) {
   const labelled = (s) => {
-    const tail = /[\[({]([^\]})]{1,80})[\]})]\s*[.?!]?\s*$/.exec(s)?.[1].trim();
+    const tail = /[[({]([^\]})]{1,80})[\]})]\s*[.?!]?\s*$/.exec(s)?.[1].trim();
     return (tail && EXAM_LABEL.test(tail)) || SUFFIX_LABEL.test(s);
   };
   return r.flags.some(f => EXAM_FLAGS.has(f)) || labelled(r.stem) || labelled(r.provenance.originalTitle ?? '');

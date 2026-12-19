@@ -61,7 +61,7 @@ test('AI review gate: AI reviewers, admin release and reviewBasis', async t => {
  const agent = await member({role: 'agent_service'});
  const rev1 = await member({role: 'reviewer'});
  const rev2 = await member({role: 'reviewer'});
- const lead = await member({role: 'lead_reviewer'});
+ const _lead = await member({role: 'lead_reviewer'});
  const admin = await member({role: 'admin'});
  const student = await member({role: 'student'});
  const aiA = await member({role: 'ai_reviewer', model: 'claude-opus-5-5'});
@@ -340,7 +340,6 @@ test('AI review hardening: canonical models, family counts, eligibility, role sp
   await db.exec(await readFile(`postgres/migrations/${file}`, 'utf8'));
  }
  const FK = {code: '23503'};
- const UNIQUE = {code: '23505'};
  const as = (who, role, sql, args = []) => db.transaction(async tx => {
   await tx.exec(`set local role ${role}`);
   await tx.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({sub: who})]);

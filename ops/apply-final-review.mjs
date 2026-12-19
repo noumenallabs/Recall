@@ -56,8 +56,6 @@ export function fixedCard(body, fix) {
   return {...body, ...fix};
 }
 
-const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-
 // Decides what to do with one row, given the current in-review version (or none) and the bank entry.
 export function planRow(kind, row, cur, bankEntry) {
   const d = row?.decision;
@@ -166,7 +164,10 @@ export async function run({db = process.env.STAGING_OWNER_DATABASE_URL, reviewer
       from gate.items i join gate.versions v on v.id = i.current_version_id join gate.status s on s.id = i.id
       where s.status = 'in_review' and i.purpose = 'normal' and i.quarantined_at is null and i.retired_at is null`);
     const q = new Map(), n = new Map();
-    for (const r of cur) (r.kind === 'question' ? q.set(r.body.itemId, r) : n.set(r.body.conceptId, r));
+    for (const r of cur) {
+      if (r.kind === 'question') q.set(r.body.itemId, r);
+      else n.set(r.body.conceptId, r);
+    }
     const work = [];
     for (const [kind, list] of [['question', rows.question], ['card', rows.card]]) {
       for (const row of list) {

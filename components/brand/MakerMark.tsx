@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import {MAKER_NAME, NOUMENAL_MARK_SRC} from '../../lib/brand';
 
 /**
@@ -7,7 +8,7 @@ import {MAKER_NAME, NOUMENAL_MARK_SRC} from '../../lib/brand';
 export function MakerMark({className}: {className?: string}) {
   return (
     <span className={className ? `maker-mark ${className}` : 'maker-mark'}>
-      {NOUMENAL_MARK_SRC ? <img src={NOUMENAL_MARK_SRC} alt="" aria-hidden="true" width={14} height={14} className="maker-mark__img" /> : null}
+      {NOUMENAL_MARK_SRC ? <Image src={NOUMENAL_MARK_SRC} alt="" aria-hidden="true" width={14} height={14} className="maker-mark__img" unoptimized /> : null}
       {MAKER_NAME}
     </span>
   );

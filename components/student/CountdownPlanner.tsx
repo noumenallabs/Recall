@@ -74,15 +74,20 @@ export function CountdownPlanner({ today, register, dueNow }: CountdownPlannerPr
   const [dailyMinutes, setDailyMinutes] = useState<number>(DEFAULT_DAILY_MINUTES);
 
   useEffect(() => {
-    const saved = readStoredSettings();
-    if (!saved) return;
-    if (saved.examDate) {
-      setExamDate(saved.examDate);
-      setDateSet(true);
-    }
-    if (saved.dailyMinutes) {
-      setDailyMinutes(saved.dailyMinutes);
-    }
+    let alive = true;
+    void Promise.resolve().then(() => {
+      if (!alive) return;
+      const saved = readStoredSettings();
+      if (!saved) return;
+      if (saved.examDate) {
+        setExamDate(saved.examDate);
+        setDateSet(true);
+      }
+      if (saved.dailyMinutes) {
+        setDailyMinutes(saved.dailyMinutes);
+      }
+    });
+    return () => { alive = false; };
   }, []);
 
   const plan = useMemo(() => {
@@ -270,12 +275,17 @@ export function CountdownPlanner({ today, register, dueNow }: CountdownPlannerPr
 export function CountdownLinkMeta({ today }: { today: string }) {
   const [label, setLabel] = useState('Set a date');
   useEffect(() => {
-    const saved = readStoredSettings();
-    if (!saved?.examDate) return;
-    const days = Math.round(
-      (Date.parse(`${saved.examDate}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86_400_000
-    );
-    setLabel(days > 1 ? `${days} days left` : days === 1 ? '1 day left' : days === 0 ? 'Exam day' : 'Date passed');
+    let alive = true;
+    void Promise.resolve().then(() => {
+      if (!alive) return;
+      const saved = readStoredSettings();
+      if (!saved?.examDate) return;
+      const days = Math.round(
+        (Date.parse(`${saved.examDate}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86_400_000
+      );
+      setLabel(days > 1 ? `${days} days left` : days === 1 ? '1 day left' : days === 0 ? 'Exam day' : 'Date passed');
+    });
+    return () => { alive = false; };
   }, [today]);
   return <span className="ms2-meta">{label}</span>;
 }
