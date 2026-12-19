@@ -36,9 +36,10 @@ All colours come from CSS variables in `app/globals.css`. No hard-coded hex, `rg
 | `--surface-2` | `#F4F6FA` | `#1F232C` | subtle bands, search fields, tracks |
 | `--ink` | `#15171C` | `#ECEEF3` | primary text |
 | `--ink-2` | `#4A5060` | `#A9B0BF` | secondary text and meta |
-| `--ink-3` | `#6B7282` | `#7E8596` | muted text and placeholders (4.4:1 on `--surface-2` in light: keep it off small text there) |
+| `--ink-3` | `#5F6676` | `#8B93A5` | muted text and placeholders (≥4.5:1 across `--bg`, `--surface`, `--surface-2`, `--accent-soft`, `--ok-soft`, and `--trap-soft` in both themes) |
 | `--line` | `#DDE3EE` | `#2A2F3A` | card and chrome borders |
-| `--line-strong` | `#C9D2E3` | `#3A4150` | control outlines and chevrons |
+| `--line-strong` | `#C9D2E3` | `#3A4150` | decorative dividers, card frames, and chevrons |
+| `--control-border` | `#7E8799` | `#6C758A` | interactive control borders and toggle off-state tracks (≥ 3:1 on `--bg`, `--surface`, `--surface-2`) |
 | `--rule` | `#EEF2F8` | `#1C2029` | row dividers and bar tracks |
 | `--accent` / `--ink-blue` | `#2340C8` | `#93A5FF` | one primary action per screen, links, selected states, blue-pen wins |
 | `--accent-ink` | `#FFFFFF` | `#111318` | text on `--accent` |
@@ -49,7 +50,9 @@ All colours come from CSS variables in `app/globals.css`. No hard-coded hex, `rg
 | `--trap-soft` | `#FDECEE` | `#3A1A20` | wrong option / trap pill fill |
 | `--ok` / `--chart-right` | `#1F7A4D` | `#7CD3A4` | right answers (always paired with word or icon) |
 | `--ok-soft` | `#E4F3EA` | `#17301F` | right option fill |
-| `--ink-blue-soft` / `--chart-hold` | `#A9B7E8` | `#3C4A85` | upcoming scheduled review bars, soft blue-pen marks |
+| `--ink-blue-soft` | `#A9B7E8` | `#3C4A85` | soft blue-pen decorative marks |
+| `--chart-hold` | `#5A73CC` | `#6D82D4` | upcoming scheduled review bars (≥ 3:1 on `--bg`, `--surface`, `--surface-2`) |
+| `--chart-unseen` | `var(--control-border)` | `var(--control-border)` | unseen concept matrix cells and legend swatches (≥ 3:1 on `--surface`) |
 | `--scrim` | `rgb(21 23 28 / .5)` | `rgb(0 0 0 / .6)` | behind sheets, dialogs and the home tour spotlight |
 
 High-contrast overrides are defined in `app/globals.css` under `@media (prefers-contrast: more)`.

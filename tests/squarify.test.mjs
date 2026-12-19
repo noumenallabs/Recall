@@ -1,6 +1,6 @@
 import {describe, it} from 'node:test';
 import assert from 'node:assert/strict';
-import {squarify} from '../lib/squarify.ts';
+import {squarify, squarifyWithFloor} from '../lib/squarify.ts';
 
 describe('squarify treemap layout', () => {
   it('returns empty for empty input or non-positive bounds', () => {
@@ -59,6 +59,70 @@ describe('squarify treemap layout', () => {
         const overlapsY = a.y + eps < b.y + b.height && b.y + eps < a.y + a.height;
         assert.equal(overlapsX && overlapsY, false, `${a.id} and ${b.id} must not overlap`);
       }
+    }
+  });
+
+  it('enforces minimum width and height floor on heavily skewed datasets while preserving values', () => {
+    const subjects = [
+      ['Medicine', 1171],
+      ['Pathology', 593],
+      ['Pharmacology', 568],
+      ['Physiology', 394],
+      ['Anatomy', 223],
+      ['Radiology', 11],
+    ].map(([id, value]) => ({id, value, data: {subject: id, total: value}}));
+
+    const W = 350;
+    const H = 184;
+    const minWidth = 30;
+    const minHeight = 28;
+    const {rects, overflow} = squarifyWithFloor(subjects, W, H, {minWidth, minHeight});
+
+    assert.equal(overflow.length, 0);
+    assert.equal(rects.length, subjects.length);
+
+    let sumArea = 0;
+    for (const r of rects) {
+      assert.ok(r.width >= minWidth - 1e-6, `${r.id} width ${r.width} meets floor ${minWidth}`);
+      assert.ok(r.height >= minHeight - 1e-6, `${r.id} height ${r.height} meets floor ${minHeight}`);
+      assert.ok(r.x >= -1e-6 && r.y >= -1e-6);
+      assert.ok(r.x + r.width <= W + 1e-6);
+      assert.ok(r.y + r.height <= H + 1e-6);
+      sumArea += r.width * r.height;
+    }
+    assert.ok(Math.abs(sumArea - W * H) < 1e-3);
+
+    const radio = rects.find((r) => r.id === 'Radiology');
+    assert.ok(radio);
+    assert.equal(radio.value, 11);
+    assert.deepEqual(radio.data, {subject: 'Radiology', total: 11});
+  });
+
+  it('moves excess subjects to overflow when too many items exist to keep every tile above floor', () => {
+    const many = Array.from({length: 60}, (_, i) => ({
+      id: `Subject-${i + 1}`,
+      value: Math.max(5, 1000 - i * 16),
+      data: {rank: i + 1},
+    }));
+
+    const W = 350;
+    const H = 184;
+    const minWidth = 40;
+    const minHeight = 40;
+    const {rects, overflow} = squarifyWithFloor(many, W, H, {minWidth, minHeight});
+
+    assert.ok(rects.length > 0, 'at least one tile fits in the treemap');
+    assert.ok(overflow.length > 0, 'excess subjects spill into overflow');
+    assert.equal(rects.length + overflow.length, many.length, 'no subjects are lost');
+
+    for (const r of rects) {
+      assert.ok(r.width >= minWidth - 1e-6, `${r.id} width ${r.width} meets floor ${minWidth}`);
+      assert.ok(r.height >= minHeight - 1e-6, `${r.id} height ${r.height} meets floor ${minHeight}`);
+    }
+
+    // Overflow items are sorted descending by value
+    for (let i = 1; i < overflow.length; i++) {
+      assert.ok(overflow[i - 1].value >= overflow[i].value);
     }
   });
 });
