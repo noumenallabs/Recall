@@ -19,6 +19,8 @@ export {ConfidenceStrip, formatIntervalDays} from './ConfidenceStrip';
 export type {Confidence, ConfidencePreview, ConfidenceStripProps} from './ConfidenceStrip';
 export {Sheet} from './Sheet';
 export type {SheetProps} from './Sheet';
+export {useDialogFocusTrap, restoreDialogFocus} from './useDialogFocusTrap';
+export type {UseDialogFocusTrapOptions} from './useDialogFocusTrap';
 export {ToastProvider, useToast} from './Toast';
 export {EmptyState} from './EmptyState';
 export type {EmptyStateProps} from './EmptyState';
