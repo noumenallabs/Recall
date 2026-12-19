@@ -27,6 +27,55 @@ function fmtMarks(n: number): string {
   return Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
 }
 
+export function MockCountdownTimer({
+  deadlineEpoch,
+  initialRemainingMs,
+  onExpire,
+}: {
+  deadlineEpoch: number;
+  initialRemainingMs: number;
+  onExpire: () => void;
+}) {
+  const [remainingMs, setRemainingMs] = useState(() => Math.max(0, initialRemainingMs));
+  const onExpireRef = useRef(onExpire);
+  const expiredRef = useRef(false);
+
+  useEffect(() => {
+    onExpireRef.current = onExpire;
+  }, [onExpire]);
+
+  useEffect(() => {
+    const initialLeft = Math.max(0, deadlineEpoch - Date.now());
+    if (initialRemainingMs <= 0 || initialLeft === 0) {
+      setRemainingMs(0);
+      if (!expiredRef.current) {
+        expiredRef.current = true;
+        onExpireRef.current();
+      }
+      return;
+    }
+    const id = window.setInterval(() => {
+      const left = Math.max(0, deadlineEpoch - Date.now());
+      setRemainingMs(left);
+      if (left === 0) {
+        window.clearInterval(id);
+        if (!expiredRef.current) {
+          expiredRef.current = true;
+          onExpireRef.current();
+        }
+      }
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [deadlineEpoch, initialRemainingMs]);
+
+  const urgent = remainingMs < 5 * 60 * 1000;
+  return (
+    <span className="mp-mock-timer ui-num" data-urgent={urgent ? 'true' : undefined}>
+      {formatClock(remainingMs)}
+    </span>
+  );
+}
+
 export function ServerMockFlow({
   defaultProfile = 'neet-pg',
   recent = [],
@@ -38,12 +87,14 @@ export function ServerMockFlow({
   const [session, setSession] = useState<ServerMockSession | null>(null);
   const [items, setItems] = useState<ServerMockItem[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [remainingMs, setRemainingMs] = useState(0);
+  const [timerConfig, setTimerConfig] = useState<{deadlineEpoch: number; initialRemainingMs: number}>({
+    deadlineEpoch: 0,
+    initialRemainingMs: 0,
+  });
   const [result, setResult] = useState<ServerMockResult | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [confirmSubmit, setConfirmSubmit] = useState(false);
-  const deadlineEpochRef = useRef<number>(0);
 
   async function start() {
     if (busy) return;
@@ -57,11 +108,12 @@ export function ServerMockFlow({
     }
     const s = r.data;
     const serverDelta = Date.parse(s.deadlineAt) - Date.parse(s.serverNow);
-    deadlineEpochRef.current = Date.now() + Math.max(0, serverDelta);
+    const initialRemainingMs = Math.max(0, Number.isFinite(serverDelta) ? serverDelta : 0);
+    const deadlineEpoch = Date.now() + initialRemainingMs;
+    setTimerConfig({deadlineEpoch, initialRemainingMs});
     setSession(s);
     setItems(s.items);
     setCurrentIndex(0);
-    setRemainingMs(Math.max(0, serverDelta));
     setResult(null);
     setConfirmSubmit(false);
   }
@@ -92,19 +144,6 @@ export function ServerMockFlow({
     setSession(null);
   }
 
-  useEffect(() => {
-    if (!session) return;
-    const id = window.setInterval(() => {
-      const left = Math.max(0, deadlineEpochRef.current - Date.now());
-      setRemainingMs(left);
-      if (left === 0) {
-        window.clearInterval(id);
-        void finishMock();
-      }
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, [session]);
-
   const paletteItems = useMemo(
     () =>
       items.map((it, idx) => ({
@@ -131,7 +170,6 @@ export function ServerMockFlow({
   // Active exam screen (§7.1)
   if (session && items[currentIndex]) {
     const item = items[currentIndex];
-    const urgent = remainingMs < 5 * 60 * 1000;
 
     function updateCurrent(patch: Partial<ServerMockItem>) {
       const next = {...item, ...patch, visited: true};
@@ -146,9 +184,12 @@ export function ServerMockFlow({
             <strong>Q {currentIndex + 1} of {items.length}</strong>
             {item.subject ? ` · ${item.subject}` : ''}
           </span>
-          <span className="mp-mock-timer ui-num" data-urgent={urgent ? 'true' : undefined}>
-            {formatClock(remainingMs)}
-          </span>
+          <MockCountdownTimer
+            key={session.sessionId}
+            deadlineEpoch={timerConfig.deadlineEpoch}
+            initialRemainingMs={timerConfig.initialRemainingMs}
+            onExpire={() => void finishMock()}
+          />
         </header>
 
         {error ? <p className="student-error" role="alert">{error}</p> : null}
@@ -228,7 +269,7 @@ export function ServerMockFlow({
           <Palette
             items={paletteItems}
             currentIndex={currentIndex}
-            onSelect={(idx) => setCurrentIndex(idx)}
+            onSelect={setCurrentIndex}
           />
           <div className="student-actions-row">
             {!confirmSubmit ? (

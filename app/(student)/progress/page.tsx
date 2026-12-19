@@ -33,6 +33,7 @@ export default async function ProgressPage() {
         activityDays={act}
         readiness={readiness}
         contrastCount={contrasts?.length ?? 0}
+        concepts={ov?.concepts ?? []}
       />
     </main>
   );

@@ -27,7 +27,7 @@ export type Graded={correct:boolean;versionId:string;answerIndex:number|null;ans
 export type HuntItem={itemId:string;versionId:string;selectionKind:'single'|'multiple';reviewedAt:string|null;conceptId:string;title:string;stem:string;options:string[];reviewBasis:'ai'|'clinician'|null};
 export type Mode='practice'|'retest'|'hunt'|'daily'|'diagnostic'|'recheck';
 /** A question before it is answered: no key, no rationales. */
-export type QuizItem=HuntItem&{subject:string|null};
+export type QuizItem=HuntItem&{subject:string|null;intervalPreview?:IntervalPreview|null};
 export type Daily={items:QuizItem[];due:number;fresh:number;doneToday:number;size:number;extra:boolean};
 export type Diagnostic={kind:'baseline'|'recheck';total:number;answeredBefore:number;items:QuizItem[]};
 export type SubjectScore={subject:string;answered:number;correct:number};
@@ -131,12 +131,10 @@ export type BankConcept={conceptId:string;title:string;total:number;answered:num
 export type BankFilter='unseen'|'wrong'|'all';
 export const bankSubjects=()=>rpc<BankSubject[]>('select traps.bank_subjects() as r');
 export const bankConcepts=(subject:string)=>rpc<BankConcept[]>('select traps.bank_concepts($1) as r',[subject]);
-export const bankSet=(subject:string|null,concept:string|null,filter:BankFilter)=>rpc<QuizItem[]>('select traps.bank_set($1,$2,$3) as r',[subject,concept,filter]);
 export type ActivityDay={day:string;answered:number;correct:number};
 export async function activity(days=14):Promise<ActivityDay[]|null>{
  return optionalRpc<ActivityDay[]>('select traps.activity($1) as r',[days]);
 }
-export const exportMyData=()=>rpc<unknown>('select traps.export_my_data() as r');
 
 // Phase 1 RPCs
 export const previewIntervals=(itemId:string)=>optionalRpc<IntervalPreview>('select traps.preview_intervals($1::uuid) as r',[itemId]);
@@ -146,10 +144,7 @@ export const conceptClearance=(conceptId:string)=>optionalRpc<ConceptClearance>(
 
 // Phase 2 RPCs
 export const toggleSavedItem=(itemId:string)=>optionalRpc<{saved:boolean}>('select traps.toggle_saved_item($1::uuid) as r',[itemId]);
-export const savedItemIds=()=>optionalRpc<string[]>('select traps.saved_item_ids() as r');
 export const bankSourceCounts=(subjects:string[]|null=null)=>optionalRpc<BankSourceCounts>('select traps.bank_source_counts($1::text[]) as r',[subjects]);
-export const bankCustomSet=(subjects:string[]|null,sources:BankSource[],difficulty:BankDifficulty='any',limit=20)=>
- optionalRpc<QuizItem[]>('select traps.bank_custom_set($1::text[],$2::text[],$3,$4) as r',[subjects,sources,difficulty,limit]);
 export const getSetSize=async():Promise<10|20|50>=>{
  const n=await optionalRpc<number>('select traps.get_set_size() as r');
  return n===10||n===50?n:20;
@@ -168,16 +163,6 @@ export const bankPage=(input:{subjects?:string[]|null;concept?:string|null;sourc
  ]);
 export const bankPoolSourceCounts=(subjects:string[]|null=null,concept:string|null=null,difficulty:BankDifficulty='any')=>
  optionalRpc<BankSourceCounts>('select traps.bank_pool_source_counts($1::text[],$2,$3) as r',[subjects,concept,difficulty]);
-export const bankPoolCount=(input:{subjects?:string[]|null;concept?:string|null;sources?:BankSource[];difficulty?:BankDifficulty;seed?:string|null;afterHash?:string|null;afterId?:string|null})=>
- optionalRpc<number>('select traps.bank_pool_count($1::text[],$2,$3::text[],$4,$5,$6,$7::uuid) as r',[
-  input.subjects??null,
-  input.concept??null,
-  input.sources&&input.sources.length>0?input.sources:['all'],
-  input.difficulty??'any',
-  input.seed??null,
-  input.afterHash??null,
-  input.afterId??null,
- ]);
 export const subjectReadiness=()=>optionalRpc<SubjectReadinessRow[]>('select traps.subject_readiness() as r');
 export const myQuestionIssues=()=>optionalRpc<QuestionIssueRow[]>('select traps.my_question_issues() as r');
 export const resolvedIssuesCount=()=>optionalRpc<number>('select traps.resolved_issues_count() as r');
