@@ -381,6 +381,50 @@ main:has(.h2-home) {
   background: var(--surface);
 }
 
+.h2-treemap__overflow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.h2-treemap__chip {
+  min-width: 24px;
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.h2-treemap__chip--due {
+  background: var(--accent-soft);
+}
+
+.h2-treemap__chip:hover {
+  border-color: var(--ink-blue);
+}
+
+.h2-treemap__chip:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.h2-treemap__chip-count {
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.h2-treemap__chip-dot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  border: 1.8px solid var(--pen);
+  background: var(--surface);
+}
+
 .h2-treemap__legend {
   display: flex;
   justify-content: flex-end;

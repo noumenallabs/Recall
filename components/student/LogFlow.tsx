@@ -1,14 +1,26 @@
 'use client';
 
-import conceptCatalog from '../../lib/concept-catalog-current.json';
 import {useEffect, useMemo, useRef, useState} from 'react';
-import type {FormEvent, KeyboardEvent, ReactNode} from 'react';
+import type {ChangeEvent, FormEvent, KeyboardEvent, ReactNode} from 'react';
 import {useRouter} from 'next/navigation';
 import {Button, Chip, DateField, NumberField, SelectField, TextField, Tag} from '../ui';
 import {searchConcepts} from '../../lib/concept-search';
 import type {ConceptEntry} from '../../lib/concept-search';
 import type {Subject} from '../../lib/traps';
+import {
+  MAX_CSV_TSV_BYTES,
+  MAX_IMPORT_ROWS,
+  fetchReleasedConceptLabels,
+  matchImportRows,
+  parseGtBulkInput,
+  submitBatchEntries,
+  supplementUnmatchedWithReleased,
+  type BatchEntryInput,
+  type MatchedImportRow,
+} from '../../lib/bulk-import';
 import {PREVIEW_INDEX, previewActions, realActions} from './actions';
+import {BulkImportReview, type RowSaveState} from './BulkImportReview';
+import {loadConceptIndex} from './concept-index';
 import {formatDraftTime, plural, todayLocal} from './format';
 import {EntryStatusGlyph, TrapTallyBadge} from '../svg/ExamPrimitives';
 import {Chevron} from './Chevron';
@@ -37,22 +49,6 @@ type Entry = {
 type Draft = {v: 1; startedAt: number; step: Step; gtId: string | null; form: Form; entries: Entry[]};
 
 const EMPTY_FORM: Form = {platform: '', name: '', takenOn: '', nextOn: '', answered: '', flagged: ''};
-
-// The concept index is fetched once per page load and shared by every visit to this screen.
-let indexRequest: Promise<ConceptEntry[]> | null = null;
-function loadIndex(): Promise<ConceptEntry[]> {
-  indexRequest ??= fetch(conceptCatalog.href)
-    .then((res) => {
-      if (!res.ok) throw new Error('concept index');
-      return res.json() as Promise<{concepts: ConceptEntry[]}>;
-    })
-    .then((json) => json.concepts)
-    .catch((error: unknown) => {
-      indexRequest = null;
-      throw error;
-    });
-  return indexRequest;
-}
 
 // An entry's key doubles as its request key, so retrying a failed save never saves it twice.
 const newKey = () => crypto.randomUUID();
@@ -123,6 +119,17 @@ export function LogFlow({
   const [showNotListed, setShowNotListed] = useState(false);
   const [notListedSubject, setNotListedSubject] = useState('');
 
+  // Bulk import tab state (Step 2)
+  const [inputMode, setInputMode] = useState<'single' | 'bulk'>('single');
+  const [bulkText, setBulkText] = useState('');
+  const [bulkError, setBulkError] = useState<{error: string; recovery: string} | null>(null);
+  const [bulkMatching, setBulkMatching] = useState(false);
+  const [bulkRows, setBulkRows] = useState<MatchedImportRow[] | null>(null);
+  const [bulkTruncated, setBulkTruncated] = useState<{shown: number; total: number} | null>(null);
+  const [bulkSubmitting, setBulkSubmitting] = useState(false);
+  const [bulkRowStatus, setBulkRowStatus] = useState<Record<string, {state: RowSaveState; error?: string | null}>>({});
+  const bulkFileInputRef = useRef<HTMLInputElement | null>(null);
+
   const detailsValid =
     form.platform.trim().length > 0 &&
     form.platform.trim().length <= 40 &&
@@ -179,7 +186,7 @@ export function LogFlow({
   // Load the concept index once the traps step is shown.
   useEffect(() => {
     if (preview || step !== 'traps' || index || indexFailed) return;
-    loadIndex()
+    loadConceptIndex()
       .then(setIndex)
       .catch(() => setIndexFailed(true));
   }, [step, index, indexFailed, preview]);
@@ -327,6 +334,170 @@ export function LogFlow({
   async function retry(entry: Entry) {
     if (!gtId) return;
     await save(entry.key, gtId, entry);
+  }
+
+  const remainingSlots = Math.max(0, MAX_IMPORT_ROWS - entries.length);
+
+  async function matchBulkSource(rawText: string, mode: 'auto' | 'csv' | 'lines') {
+    setBulkError(null);
+    setBulkRowStatus({});
+    if (remainingSlots <= 0) {
+      setBulkError({
+        error: `This test already has the maximum of ${MAX_IMPORT_ROWS} logged traps.`,
+        recovery: 'Remove an existing trap or finish this test and start a new one.',
+      });
+      return;
+    }
+
+    const parsed = parseGtBulkInput(rawText, mode, remainingSlots);
+    if (!parsed.ok) {
+      setBulkError({error: parsed.error, recovery: parsed.recovery});
+      return;
+    }
+
+    setBulkMatching(true);
+    try {
+      let currentIndex = index;
+      if (!currentIndex && !preview) {
+        try {
+          currentIndex = await loadConceptIndex();
+          setIndex(currentIndex);
+        } catch {
+          setIndexFailed(true);
+          currentIndex = [];
+        }
+      }
+      const baseIndex = currentIndex ?? [];
+      let matched = matchImportRows(parsed.rows, baseIndex, subjects, {
+        namespace: gtId ?? 'gt-bulk',
+      });
+      if (!preview) {
+        matched = await supplementUnmatchedWithReleased(matched, fetchReleasedConceptLabels);
+      }
+      setBulkRows(matched);
+      setBulkTruncated(parsed.truncated ? {shown: parsed.rows.length, total: parsed.totalFound} : null);
+    } finally {
+      setBulkMatching(false);
+    }
+  }
+
+  async function handleBulkCsvFile(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    if (file.size > MAX_CSV_TSV_BYTES) {
+      setBulkError({
+        error: 'This CSV file exceeds the 1 MB limit.',
+        recovery: 'Split the file into smaller batches of up to 60 rows, or paste the topics below.',
+      });
+      return;
+    }
+    try {
+      const text = await file.text();
+      setBulkText(text);
+      await matchBulkSource(text, 'csv');
+    } catch {
+      setBulkError({
+        error: 'Could not read that CSV file.',
+        recovery: 'Check that the file is UTF-8 plain text or paste the topics directly.',
+      });
+    }
+  }
+
+  function updateBulkRow(id: string, patch: Partial<MatchedImportRow>) {
+    setBulkRows((prev) => (prev ? prev.map((r) => (r.id === id ? {...r, ...patch} : r)) : prev));
+  }
+
+  function toggleAllBulkRows(selected: boolean) {
+    setBulkRows((prev) =>
+      prev
+        ? prev.map((r) => (bulkRowStatus[r.id]?.state === 'saved' ? r : {...r, selected}))
+        : prev,
+    );
+  }
+
+  async function submitBulkRows(onlyFailed = false) {
+    if (!gtId || !bulkRows || bulkSubmitting) return;
+    const targets = bulkRows.filter((r) => {
+      if (!r.selected) return false;
+      if (r.conceptId === null && !r.notListedSubject) return false;
+      const st = bulkRowStatus[r.id]?.state;
+      if (st === 'saved') return false;
+      return onlyFailed ? st === 'failed' : true;
+    });
+    if (targets.length === 0) return;
+
+    setBulkSubmitting(true);
+    setNotice(null);
+
+    // Prepare saving status and add any new entries to the main entries list.
+    const nextStatus: Record<string, {state: RowSaveState; error?: string | null}> = {...bulkRowStatus};
+    for (const row of targets) {
+      nextStatus[row.id] = {state: 'saving'};
+    }
+    setBulkRowStatus(nextStatus);
+
+    setEntries((prev) => {
+      const byKey = new Map(prev.map((e) => [e.key, e]));
+      for (const row of targets) {
+        const chosen = row.candidates.find((c) => c.id === row.conceptId);
+        const entry: Entry = {
+          key: row.requestKey,
+          serverId: byKey.get(row.requestKey)?.serverId ?? null,
+          conceptId: row.conceptId,
+          notListedSubject: row.conceptId ? null : row.notListedSubject,
+          title: chosen ? chosen.t : row.rawText,
+          subject: chosen ? chosen.s : (row.notListedSubject ?? ''),
+          questionNo: row.questionNo,
+          keyDisputed: row.keyDisputed,
+          status: 'saving',
+        };
+        byKey.set(row.requestKey, entry);
+      }
+      return Array.from(byKey.values());
+    });
+
+    const batchInputs: BatchEntryInput[] = targets.map((row) => ({
+      id: row.id,
+      requestKey: row.requestKey,
+      gtId,
+      conceptId: row.conceptId,
+      notListedSubject: row.conceptId ? null : row.notListedSubject,
+      questionNo: row.questionNo === '' ? null : row.questionNo,
+      keyDisputed: row.keyDisputed,
+    }));
+
+    const settled = await submitBatchEntries(batchInputs, act.addEntryAction, {
+      concurrency: 3,
+      onRowSettled: (res) => {
+        setBulkRowStatus((prev) => ({
+          ...prev,
+          [res.id]: {state: res.ok ? 'saved' : 'failed', error: res.error},
+        }));
+        setEntries((list) =>
+          list.map((e) =>
+            e.key === res.requestKey
+              ? res.ok
+                ? {...e, status: 'saved', serverId: res.serverId}
+                : {...e, status: 'failed'}
+              : e,
+          ),
+        );
+      },
+    });
+
+    setBulkSubmitting(false);
+    const failed = settled.filter((r) => !r.ok).length;
+    const saved = settled.filter((r) => r.ok).length;
+    if (failed === 0) {
+      setBulkRows(null);
+      setBulkText('');
+      setBulkTruncated(null);
+      setBulkRowStatus({});
+      setNotice(`Added ${plural(saved, 'trap', 'traps')} from bulk import.`);
+    } else {
+      setNotice(`Saved ${saved} of ${settled.length}. Retry the ${failed} failed ${failed === 1 ? 'row' : 'rows'} below.`);
+    }
   }
 
   async function remove(entry: Entry) {
@@ -528,108 +699,214 @@ export function LogFlow({
         <p>Add each answer you got wrong without flagging it.</p>
         {notice ? <p className="student-notice" role="status">{notice}</p> : null}
 
-        <TextField
-          id="concept-search"
-          label="Concept"
-          role="combobox"
-          aria-expanded={listOpen}
-          aria-controls={listOpen ? 'concept-results' : undefined}
-          aria-autocomplete="list"
-          aria-activedescendant={activeIndex >= 0 ? `concept-option-${activeIndex}` : undefined}
-          inputMode="search"
-          autoComplete="off"
-          autoFocus
-          value={query}
-          onChange={(e) => {
-            setQuery(e.target.value);
-            setActiveId(null);
-          }}
-          onKeyDown={onSearchKeyDown}
-          hint={
-            indexFailed
-              ? 'The public list did not load. You can still look for released concepts or log by subject.'
-              : lookupReleased && released?.term === term && released.failed
-                ? 'Released-concept lookup is unavailable. You can still use the public list or log by subject.'
-                : 'A listed name does not guarantee practice content.'
-          }
-        />
-
-        <div style={{display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap'}}>
-          {entries.length > 0 ? <TrapTallyBadge count={entries.length} /> : null}
-          <p className="ui-small student-muted student-count" role="status" style={{margin: 0}}>
-            {entries.length === 0
-              ? 'No traps added yet.'
-              : `${plural(entries.length, 'trap added', 'traps added')}${lastEntry ? ` · last: ${lastEntry.title}` : ''}`}
-          </p>
+        <div className="rd-bulk-tabs" role="tablist" aria-label="Entry method">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={inputMode === 'single'}
+            className={`rd-set-seg__btn${inputMode === 'single' ? ' rd-set-seg__btn--on' : ''}`}
+            onClick={() => setInputMode('single')}
+          >
+            One by one
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={inputMode === 'bulk'}
+            className={`rd-set-seg__btn${inputMode === 'bulk' ? ' rd-set-seg__btn--on' : ''}`}
+            onClick={() => setInputMode('bulk')}
+          >
+            Bulk import
+          </button>
         </div>
 
-        {listOpen ? (
-          <ul id="concept-results" role="listbox" aria-label="Search results" className="student-results">
-            {results.map((c, i) => (
-              <li
-                key={c.id}
-                id={`concept-option-${i}`}
-                role="option"
-                aria-selected={i === activeIndex}
-                data-active={i === activeIndex ? 'true' : undefined}
-                className="student-result"
-                onMouseDown={(e) => e.preventDefault()}
-                onClick={() => addConcept(c)}
-              >
-                <span className="student-result__title">{c.t}</span>
-                <Tag>{c.s}</Tag>
-              </li>
-            ))}
-          </ul>
-        ) : null}
-
-        {noMatch ? (
-          <section className="student-notlisted" aria-label="Not listed">
-            {showNotListed ? (
+        {inputMode === 'bulk' ? (
+          <section className="rd-bulk-panel" aria-label="Bulk Grand Test import">
+            {bulkRows === null ? (
               <>
-                <SelectField
-                  label="Subject"
-                  value={notListedSubject}
-                  onChange={(e) => setNotListedSubject(e.target.value)}
+                <p className="ui-small student-muted" style={{margin: 0}}>
+                  Paste one missed topic per line or upload a CSV (optional columns: question no., subject, disputed key).
+                  Up to {remainingSlots} {remainingSlots === 1 ? 'row' : 'rows'} left on this test.
+                </p>
+
+                <div className="rd-bulk-upload-row">
+                  <input
+                    ref={bulkFileInputRef}
+                    type="file"
+                    accept=".csv,text/csv,text/plain"
+                    className="sr-only"
+                    id="gt-bulk-csv"
+                    onChange={(e) => void handleBulkCsvFile(e)}
+                  />
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    disabled={bulkMatching || remainingSlots === 0}
+                    onClick={() => bulkFileInputRef.current?.click()}
+                  >
+                    Upload CSV (max 1 MB)
+                  </Button>
+                </div>
+
+                <label className="rd-bulk-field" htmlFor="gt-bulk-textarea">
+                  <span className="rd-log-label" style={{marginTop: 0}}>Topics or CSV rows</span>
+                  <textarea
+                    id="gt-bulk-textarea"
+                    rows={6}
+                    className="rd-bulk-textarea"
+                    placeholder={'Wenckebach block\nPheochromocytoma, 42, Medicine\nNephrotic syndrome, 88, Pathology, true'}
+                    value={bulkText}
+                    onChange={(e) => {
+                      setBulkText(e.target.value);
+                      if (bulkError) setBulkError(null);
+                    }}
+                  />
+                </label>
+
+                {bulkError ? (
+                  <div className="rd-bulk-review__alert" role="alert">
+                    <p className="student-error" style={{margin: 0}}>{bulkError.error}</p>
+                    <p className="ui-small student-muted" style={{margin: 0}}>{bulkError.recovery}</p>
+                  </div>
+                ) : null}
+
+                <Button
+                  type="button"
+                  size="lg"
+                  className="student-cta"
+                  disabled={!bulkText.trim() || bulkMatching || remainingSlots === 0}
+                  loading={bulkMatching}
+                  onClick={() => void matchBulkSource(bulkText, 'auto')}
                 >
-                  <option value="">Choose a subject</option>
-                  {subjects.map((s) => (
-                    <option key={s} value={s}>{s}</option>
-                  ))}
-                </SelectField>
-                <Button size="lg" className="student-cta" disabled={notListedSubject === ''} onClick={addNotListed}>
-                  Add “{query.trim()}”
+                  Match concepts
                 </Button>
               </>
             ) : (
-              <Button variant="secondary" size="lg" className="student-cta" onClick={() => setShowNotListed(true)}>
-                Not listed? Add by subject
-              </Button>
+              <BulkImportReview
+                rows={bulkRows}
+                subjects={subjects}
+                mode="gt"
+                saving={bulkSubmitting}
+                truncatedInfo={bulkTruncated}
+                rowStatus={bulkRowStatus}
+                onChangeRow={updateBulkRow}
+                onToggleAll={toggleAllBulkRows}
+                onConfirm={() => void submitBulkRows(false)}
+                onRetryFailed={() => void submitBulkRows(true)}
+                onCancel={() => {
+                  setBulkRows(null);
+                  setBulkRowStatus({});
+                  setBulkTruncated(null);
+                }}
+              />
             )}
           </section>
-        ) : null}
-
-        <details className="student-more">
-          <summary>{moreLabel}</summary>
-          <div className="student-more__body">
+        ) : (
+          <>
             <TextField
-              label="Question no."
-              maxLength={12}
+              id="concept-search"
+              label="Concept"
+              role="combobox"
+              aria-expanded={listOpen}
+              aria-controls={listOpen ? 'concept-results' : undefined}
+              aria-autocomplete="list"
+              aria-activedescendant={activeIndex >= 0 ? `concept-option-${activeIndex}` : undefined}
+              inputMode="search"
               autoComplete="off"
-              value={questionNo}
-              onChange={(e) => setQuestionNo(e.target.value)}
-              hint="Applies to the next trap you add."
+              autoFocus
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setActiveId(null);
+              }}
+              onKeyDown={onSearchKeyDown}
+              hint={
+                indexFailed
+                  ? 'The public list did not load. You can still look for released concepts or log by subject.'
+                  : lookupReleased && released?.term === term && released.failed
+                    ? 'Released-concept lookup is unavailable. You can still use the public list or log by subject.'
+                    : 'A listed name does not guarantee practice content.'
+              }
             />
-            <div>
-              <Chip selected={keyDisputed} onClick={() => setKeyDisputed((v) => !v)}>
-                Key looks wrong
-              </Chip>
-              <p className="ui-small student-muted student-more__hint">
-                Kept out of your study queue.
+
+            <div style={{display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap'}}>
+              {entries.length > 0 ? <TrapTallyBadge count={entries.length} /> : null}
+              <p className="ui-small student-muted student-count" role="status" style={{margin: 0}}>
+                {entries.length === 0
+                  ? 'No traps added yet.'
+                  : `${plural(entries.length, 'trap added', 'traps added')}${lastEntry ? ` · last: ${lastEntry.title}` : ''}`}
               </p>
             </div>
-          </div>
-        </details>
+
+            {listOpen ? (
+              <ul id="concept-results" role="listbox" aria-label="Search results" className="student-results">
+                {results.map((c, i) => (
+                  <li
+                    key={c.id}
+                    id={`concept-option-${i}`}
+                    role="option"
+                    aria-selected={i === activeIndex}
+                    data-active={i === activeIndex ? 'true' : undefined}
+                    className="student-result"
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => addConcept(c)}
+                  >
+                    <span className="student-result__title">{c.t}</span>
+                    <Tag>{c.s}</Tag>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+
+            {noMatch ? (
+              <section className="student-notlisted" aria-label="Not listed">
+                {showNotListed ? (
+                  <>
+                    <SelectField
+                      label="Subject"
+                      value={notListedSubject}
+                      onChange={(e) => setNotListedSubject(e.target.value)}
+                    >
+                      <option value="">Choose a subject</option>
+                      {subjects.map((s) => (
+                        <option key={s} value={s}>{s}</option>
+                      ))}
+                    </SelectField>
+                    <Button size="lg" className="student-cta" disabled={notListedSubject === ''} onClick={addNotListed}>
+                      Add “{query.trim()}”
+                    </Button>
+                  </>
+                ) : (
+                  <Button variant="secondary" size="lg" className="student-cta" onClick={() => setShowNotListed(true)}>
+                    Not listed? Add by subject
+                  </Button>
+                )}
+              </section>
+            ) : null}
+
+            <details className="student-more">
+              <summary>{moreLabel}</summary>
+              <div className="student-more__body">
+                <TextField
+                  label="Question no."
+                  maxLength={12}
+                  autoComplete="off"
+                  value={questionNo}
+                  onChange={(e) => setQuestionNo(e.target.value)}
+                  hint="Applies to the next trap you add."
+                />
+                <div>
+                  <Chip selected={keyDisputed} onClick={() => setKeyDisputed((v) => !v)}>
+                    Key looks wrong
+                  </Chip>
+                  <p className="ui-small student-muted student-more__hint">
+                    Kept out of your study queue.
+                  </p>
+                </div>
+              </div>
+            </details>
+          </>
+        )}
 
         <section aria-label="Added traps" className="student-section">
           {entries.length > 0 ? (
@@ -670,12 +947,14 @@ export function LogFlow({
         </section>
       </div>
 
-      <div className="student-sticky">
-        {unsaved > 0 ? <p className="student-error" role="alert">Retry the {unsaved} unsaved {unsaved === 1 ? 'trap' : 'traps'} before you finish.</p> : null}
-        <Button size="lg" className="student-cta" disabled={savingNow || unsaved > 0} onClick={finish}>
-          Done
-        </Button>
-      </div>
+      {!(inputMode === 'bulk' && bulkRows !== null) ? (
+        <div className="student-sticky">
+          {unsaved > 0 ? <p className="student-error" role="alert">Retry the {unsaved} unsaved {unsaved === 1 ? 'trap' : 'traps'} before you finish.</p> : null}
+          <Button size="lg" className="student-cta" disabled={savingNow || unsaved > 0} onClick={finish}>
+            Done
+          </Button>
+        </div>
+      ) : null}
     </>
   );
 }
