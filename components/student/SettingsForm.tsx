@@ -498,7 +498,7 @@ export function SettingsForm({
             <span className="rd-set-row__main">
               <span className="rd-set-row__title">Download my study history</span>
               <span className="rd-meta rd-set-row__sub">
-                JSON copy of your answers, logs and settings. Not a sign-in or restore code.
+                A backup file of your answers, logs, and settings (JSON format). Not a sign-in or restore code.
               </span>
             </span>
             <DownloadIcon />

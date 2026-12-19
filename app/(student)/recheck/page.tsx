@@ -22,7 +22,7 @@ export default async function RecheckPage() {
       ? 'You’ve done your recheck. Your progress page compares it with your baseline.'
       : p.recheckOpensAt
         ? `It opens at ${formatOpensAt(p.recheckOpensAt)}, 30 days after you finished your baseline.`
-        : 'Take the baseline check first. After 30 days, recheck the exact versions still available.';
+        : 'Take the baseline check first. After 30 days, retake the matching active questions.';
     return (
       <EmptyFocusScreen
         label="Day-30 recheck"

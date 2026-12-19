@@ -73,7 +73,7 @@ function Scores({baseline, recheck, comparison, opensAt, open}: {
       </div>
       {done
         ? <PairedRecall comparison={comparison} />
-        : <p className="ms2-meta">After 30 days, recheck the exact baseline versions that are still available.</p>}
+        : <p className="ms2-meta">After 30 days, retake the matching active baseline questions.</p>}
       {open ? <LinkButton href="/recheck" size="lg" className="ms2-cta">Take the recheck</LinkButton> : null}
     </section>
   );
@@ -271,10 +271,10 @@ export function ProgressView({
               {pct(progress.retention.correct, progress.retention.answered)}
             </span>
             <p className="ms2-meta">
-              <strong className="ms2-retention__title">Same-version answers after a week.</strong>{' '}
+              <strong className="ms2-retention__title">7-day recall.</strong>{' '}
               {progress.retention.answered > 0
                 ? `${progress.retention.correct} of ${progress.retention.answered} questions answered again 7 or more days later were right.`
-                : 'Answer the same question version again after a week to see how you did.'}
+                : 'Answer a question again after 7 days to see how well it stuck.'}
             </p>
           </div>
         </section>

@@ -1090,7 +1090,7 @@ function Summary({
           ) : null}
           <p className="student-muted">Your exam sets the marking. <Link href="/settings" className="student-link">Pick NEET-PG or INI-CET in Settings</Link>.</p>
           {diagnostic?.result && diagnostic.result.answered < diagnostic.result.total ? (
-            <p className="student-muted">{diagnostic.result.total - diagnostic.result.answered} questions were not scored because their versions were no longer available.</p>
+            <p className="student-muted">{diagnostic.result.total - diagnostic.result.answered} questions were not scored because they have since been retired.</p>
           ) : null}
         </>
       ) : mode === 'recheck' ? (
