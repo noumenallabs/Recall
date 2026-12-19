@@ -3,7 +3,7 @@
 import {useState} from 'react';
 import type {ReactNode} from 'react';
 import Link from 'next/link';
-import {Button, LinkButton, TextField} from '../ui';
+import {Button, LinkButton, RadioGroup, TextField} from '../ui';
 import type {Prefs} from '../../lib/traps';
 import {examMeta} from '../../lib/onboarding';
 import {previewActions, realActions} from './actions';
@@ -13,6 +13,11 @@ import {clearRecallStorage} from './ProfileScope';
 import {MAKER_NAME} from '../../lib/brand';
 
 const CONFIRM_WORD = 'DELETE';
+const EXAM_OPTIONS: ReadonlyArray<{id: Prefs['exam']; label: string}> = [
+  {id: 'neetpg', label: 'NEET PG'},
+  {id: 'inicet', label: 'INI-CET'},
+];
+const EXAM_IDS: readonly Prefs['exam'][] = EXAM_OPTIONS.map((e) => e.id);
 
 function Chevron({open}: {open?: boolean}) {
   return (
@@ -187,26 +192,27 @@ export function SettingsForm({
             <div className="rd-set-row__main">
               <p className="rd-set-row__title">Exam</p>
             </div>
-            <div className="rd-set-seg" role="radiogroup" aria-label="Exam">
-              <button
-                type="button"
-                role="radio"
-                aria-checked={exam === 'neetpg'}
-                className={`rd-set-seg__btn${exam === 'neetpg' ? ' rd-set-seg__btn--on' : ''}`}
-                onClick={() => handleExam('neetpg')}
-              >
-                NEET PG
-              </button>
-              <button
-                type="button"
-                role="radio"
-                aria-checked={exam === 'inicet'}
-                className={`rd-set-seg__btn${exam === 'inicet' ? ' rd-set-seg__btn--on' : ''}`}
-                onClick={() => handleExam('inicet')}
-              >
-                INI-CET
-              </button>
-            </div>
+            <RadioGroup
+              options={EXAM_IDS}
+              value={exam}
+              onChange={handleExam}
+              className="rd-set-seg"
+              aria-label="Exam"
+            >
+              {({index, checked, optionProps}) => {
+                const opt = EXAM_OPTIONS[index];
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    {...optionProps}
+                    className={`rd-set-seg__btn${checked ? ' rd-set-seg__btn--on' : ''}`}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              }}
+            </RadioGroup>
           </div>
 
           <div className="rd-set-row rd-set-row--static rd-set-row--rule">

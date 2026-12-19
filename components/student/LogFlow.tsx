@@ -4,7 +4,7 @@ import conceptCatalog from '../../lib/concept-catalog-current.json';
 import {useEffect, useMemo, useRef, useState} from 'react';
 import type {FormEvent, KeyboardEvent, ReactNode} from 'react';
 import {useRouter} from 'next/navigation';
-import {Button, Chip, DateField, NumberField, SelectField, TextField, Tag} from '../ui';
+import {Button, Chip, DateField, NumberField, RadioGroup, SelectField, TextField, Tag} from '../ui';
 import {searchConcepts} from '../../lib/concept-search';
 import type {ConceptEntry} from '../../lib/concept-search';
 import type {Subject} from '../../lib/traps';
@@ -136,6 +136,7 @@ export function LogFlow({
   const [query, setQuery] = useState('');
   const [released, setReleased] = useState<{term: string; matches: ConceptEntry[]; failed: boolean} | null>(null);
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [listDismissed, setListDismissed] = useState(false);
   const [questionNo, setQuestionNo] = useState('');
   const [keyDisputed, setKeyDisputed] = useState(false);
   const [showNotListed, setShowNotListed] = useState(false);
@@ -166,7 +167,7 @@ export function LogFlow({
     !searchingReleased &&
     (indexFailed || index !== null || (lookupReleased && released?.term === term)) &&
     results.length === 0;
-  const listOpen = results.length > 0;
+  const listOpen = results.length > 0 && !listDismissed;
   const activeIndex = listOpen ? Math.max(0, results.findIndex((c) => c.id === activeId)) : -1;
 
   // Restore an in-progress log from this phone, or start a fresh one.
@@ -296,6 +297,7 @@ export function LogFlow({
     setNotice(null);
     setQuery('');
     setActiveId(null);
+    setListDismissed(false);
     setQuestionNo('');
     setKeyDisputed(false);
     setShowNotListed(false);
@@ -306,7 +308,21 @@ export function LogFlow({
   }
 
   function onSearchKeyDown(event: KeyboardEvent<HTMLInputElement>) {
-    if (!listOpen) return;
+    if (event.key === 'Escape') {
+      if (!listOpen) return;
+      event.preventDefault();
+      setListDismissed(true);
+      setActiveId(null);
+      return;
+    }
+    if (!listOpen) {
+      if ((event.key === 'ArrowDown' || event.key === 'ArrowUp') && results.length > 0) {
+        event.preventDefault();
+        setListDismissed(false);
+        setActiveId(event.key === 'ArrowUp' ? results[results.length - 1].id : results[0].id);
+      }
+      return;
+    }
     if (event.key === 'ArrowDown') {
       event.preventDefault();
       setActiveId(results[(activeIndex + 1) % results.length].id);
@@ -375,6 +391,11 @@ export function LogFlow({
 
   const isPresetPlatform = (PLATFORMS as readonly string[]).includes(form.platform) && form.platform !== 'Other';
   const showCustomPlatform = otherPlatform || (form.platform !== '' && !isPresetPlatform);
+  const selectedPlatform: (typeof PLATFORMS)[number] | null = showCustomPlatform
+    ? 'Other'
+    : isPresetPlatform
+      ? (form.platform as (typeof PLATFORMS)[number])
+      : null;
   const today = ready ? todayLocal() : '';
   const dateSummary = formatDateSummary(form.takenOn, today);
   const scoreSummary =
@@ -402,29 +423,30 @@ export function LogFlow({
         {tipSlot ? <div className="rd-log-tip">{tipSlot}</div> : null}
 
         <p className="rd-log-label" id="which-test-label">Which test?</p>
-        <div role="radiogroup" aria-labelledby="which-test-label" className="rd-log-platforms">
-          {PLATFORMS.map((p) => {
-            const active = p === 'Other' ? showCustomPlatform : !showCustomPlatform && form.platform === p;
-            return (
-              <button
-                key={p}
-                type="button"
-                role="radio"
-                aria-checked={active}
-                className={`rd-log-platform${active ? ' rd-log-platform--on' : ''}`}
-                onClick={() => {
-                  setOtherPlatform(p === 'Other');
-                  setField('platform', p === 'Other' ? '' : p);
-                  if (!form.name.trim() && p !== 'Other') {
-                    setField('name', `${p} GT`);
-                  }
-                }}
-              >
-                {p}
-              </button>
-            );
-          })}
-        </div>
+        <RadioGroup
+          options={PLATFORMS}
+          value={selectedPlatform}
+          onChange={(p) => {
+            setOtherPlatform(p === 'Other');
+            setField('platform', p === 'Other' ? '' : p);
+            if (!form.name.trim() && p !== 'Other') {
+              setField('name', `${p} GT`);
+            }
+          }}
+          aria-labelledby="which-test-label"
+          className="rd-log-platforms"
+        >
+          {({option: p, checked: active, optionProps}) => (
+            <button
+              key={p}
+              type="button"
+              {...optionProps}
+              className={`rd-log-platform${active ? ' rd-log-platform--on' : ''}`}
+            >
+              {p}
+            </button>
+          )}
+        </RadioGroup>
 
         {showCustomPlatform ? (
           <div className="rd-log-field-wrap">
@@ -561,6 +583,7 @@ export function LogFlow({
           onChange={(e) => {
             setQuery(e.target.value);
             setActiveId(null);
+            setListDismissed(false);
           }}
           onKeyDown={onSearchKeyDown}
           hint={
