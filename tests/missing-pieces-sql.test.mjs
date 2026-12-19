@@ -422,10 +422,16 @@ test('missing-pieces SQL migrations (Phases 1-4)', async (t) => {
     await call(who, 'traps.submit_mock($1::uuid)', [mock.sessionId]);
 
     const review = await call(who, 'traps.mock_review($1::uuid)', [mock.sessionId]);
-    assert.deepEqual(review.map((r) => r.itemIndex), [0, 1]); // Sure-and-wrong first
+    assert.equal(review.length, mock.items.length);
+    assert.deepEqual(review.filter((r) => r.outcome === 'wrong').map((r) => r.itemIndex), [0, 1]); // Sure-and-wrong first
+    assert.equal(review[0].itemIndex, 0);
+    assert.equal(review[0].outcome, 'wrong');
+    assert.equal(review[0].sectionIndex, 0);
     assert.deepEqual(review[0].answerIndices, [1]);
     assert.deepEqual(review[0].selectedIndices, [0]);
     assert.equal(review[0].options[1].rationale, 'Rationale 1');
+    assert.equal(review.find((r) => r.itemIndex === 2).outcome, 'correct');
+    assert.equal(review.find((r) => r.itemIndex === 3).outcome, 'skipped');
 
     const misses = await call(who, 'traps.mock_misses_set($1::uuid, $2)', [mock.sessionId, 20]);
     assert.equal(misses.length, 1);
@@ -434,6 +440,109 @@ test('missing-pieces SQL migrations (Phases 1-4)', async (t) => {
 
     // Another student cannot read this mock's review.
     await assert.rejects(call(s2, 'traps.mock_review($1::uuid)', [mock.sessionId]), WRONG_STATE);
+  });
+
+  await t.test('7.3 server-enforced section timers, section locking, active_mock auto-resume, and zero-wrong review', async () => {
+    const who = await newId('student');
+
+    // No active mock initially; active_mock does not create a session.
+    assert.equal(await call(who, 'traps.active_mock()'), null);
+
+    const mock = await call(who, 'traps.start_mock($1)', ['neet-pg']);
+    assert.equal(mock.activeSectionIndex, 0);
+    assert.equal(mock.lastVisitedIndex, 0);
+    assert.equal(mock.sections.length, 5);
+    assert.ok(mock.sections[0].durationSeconds >= 60);
+    assert.ok(mock.sections[0].startedAt);
+    assert.ok(mock.sections[0].deadlineAt);
+    assert.equal(mock.sections[0].locked, false);
+    assert.equal(mock.sections[1].startedAt, null);
+    assert.equal(mock.sections[1].deadlineAt, null);
+    assert.equal(mock.sections[1].locked, false);
+
+    // Saving in active section succeeds; saving in a future section is rejected and leaves answers unchanged.
+    const sec0End = mock.sections[0].endIndex;
+    await call(who, 'traps.save_mock_answer($1::uuid, $2, $3::int[], $4, $5, $6)', [mock.sessionId, 0, [1], 'sure', true, true]);
+    await call(who, 'traps.save_mock_answer($1::uuid, $2, $3::int[], $4, $5, $6)', [mock.sessionId, 1, [1], 'unsure', false, true]);
+    await assert.rejects(
+      call(who, 'traps.save_mock_answer($1::uuid, $2, $3::int[], $4, $5, $6)', [mock.sessionId, sec0End, [1], 'sure', false, true]),
+      WRONG_STATE,
+    );
+    const futureSaved = (await db.query('select count(*)::int as c from traps.mock_answers where session_id = $1 and item_index = $2', [mock.sessionId, sec0End])).rows[0].c;
+    assert.equal(futureSaved, 0);
+
+    // active_mock resumes the active session with saved answers, marked flag, and lastVisitedIndex.
+    const active = await call(who, 'traps.active_mock()');
+    assert.equal(active.sessionId, mock.sessionId);
+    assert.equal(active.activeSectionIndex, 0);
+    assert.equal(active.lastVisitedIndex, 1);
+    assert.equal(active.items[0].marked, true);
+    assert.deepEqual(active.items[0].selectedIndices, [1]);
+
+    // Advance from Section 0 to Section 1: Section 0 locks permanently, Section 1 opens with a fresh deadline.
+    const afterAdv = await call(who, 'traps.advance_mock_section($1::uuid, $2)', [mock.sessionId, 0]);
+    assert.equal(afterAdv.activeSectionIndex, 1);
+    assert.equal(afterAdv.sections[0].locked, true);
+    assert.ok(afterAdv.sections[0].lockedAt);
+    assert.equal(afterAdv.sections[1].locked, false);
+    assert.ok(afterAdv.sections[1].startedAt);
+    assert.ok(afterAdv.sections[1].deadlineAt);
+
+    // Idempotent duplicate advance with stale expectedSection returns current state without skipping Section 1.
+    const dupAdv = await call(who, 'traps.advance_mock_section($1::uuid, $2)', [mock.sessionId, 0]);
+    assert.equal(dupAdv.activeSectionIndex, 1);
+
+    // Writing to locked Section 0 is rejected and preserves the previously saved answer.
+    await assert.rejects(
+      call(who, 'traps.save_mock_answer($1::uuid, $2, $3::int[], $4, $5, $6)', [mock.sessionId, 0, [0], 'guess', false, true]),
+      WRONG_STATE,
+    );
+    const lockedRow = (await db.query('select selected_indices, confidence, marked from traps.mock_answers where session_id = $1 and item_index = 0', [mock.sessionId])).rows[0];
+    assert.deepEqual(lockedRow.selected_indices, [1]);
+    assert.equal(lockedRow.confidence, 'sure');
+    assert.equal(lockedRow.marked, true);
+
+    // Saving in active Section 1 succeeds.
+    await call(who, 'traps.save_mock_answer($1::uuid, $2, $3::int[], $4, $5, $6)', [mock.sessionId, sec0End, [1], 'sure', false, true]);
+
+    // Expired section deadline beyond grace window rejects save_mock_answer.
+    await db.query(
+      `update traps.mock_sessions
+       set sections = jsonb_set(sections, '{1,deadlineAt}', to_jsonb(clock_timestamp() - interval '30 seconds'))
+       where id = $1`,
+      [mock.sessionId],
+    );
+    await assert.rejects(
+      call(who, 'traps.save_mock_answer($1::uuid, $2, $3::int[], $4, $5, $6)', [mock.sessionId, sec0End, [0], 'guess', false, true]),
+      WRONG_STATE,
+    );
+
+    // active_mock auto-advances an expired section into Section 2.
+    const autoAdv = await call(who, 'traps.active_mock()');
+    assert.equal(autoAdv.activeSectionIndex, 2);
+    assert.equal(autoAdv.sections[1].locked, true);
+    assert.equal(autoAdv.sections[2].locked, false);
+    assert.ok(autoAdv.sections[2].deadlineAt);
+
+    // Expiring all remaining sections causes active_mock to auto-submit the session.
+    await db.query(
+      `update traps.mock_sessions
+       set sections = jsonb_set(sections, '{2,deadlineAt}', to_jsonb(clock_timestamp() - interval '30 minutes'))
+       where id = $1`,
+      [mock.sessionId],
+    );
+    assert.equal(await call(who, 'traps.active_mock()'), null);
+
+    // Auto-submitted mock has zero wrong answers, yet mock_review returns all items with outcome, marked, and sectionIndex.
+    const res = await call(who, 'traps.mock_result($1::uuid)', [mock.sessionId]);
+    assert.equal(res.wrong, 0);
+    assert.equal(res.correct, 3);
+    const fullReview = await call(who, 'traps.mock_review($1::uuid)', [mock.sessionId]);
+    assert.equal(fullReview.length, mock.items.length);
+    assert.equal(fullReview.filter((r) => r.outcome === 'correct').length, 3);
+    assert.equal(fullReview.filter((r) => r.outcome === 'skipped').length, mock.items.length - 3);
+    assert.equal(fullReview.filter((r) => r.marked).length, 1);
+    assert.equal(fullReview.find((r) => r.itemIndex === sec0End).sectionIndex, 1);
   });
 
   await t.test('4.9 recheck_dropped_set serves the Sure-at-baseline items missed on day 30, and only after both finish', async () => {

@@ -70,10 +70,12 @@ export type QuestionIssueRow={id:string;itemId:string;versionId:string;kind:stri
 export type ContrastCard={cardId:string;versionId:string;conceptA:string;conceptB:string;titleA:string;titleB:string;subject:string|null;
  rows:{feature:string;a:string;b:string}[];tell:string;sources:{label:string;url:string}[];reviewBasis:'ai'|'clinician'|null};
 export type MockProfileId='neet-pg'|'ini-cet';
+export type ServerMockSection={index:number;label:string;startIndex:number;endIndex:number;durationSeconds?:number;
+ startedAt?:string|null;deadlineAt?:string|null;locked?:boolean;lockedAt?:string|null};
 export type ServerMockItem={itemIndex:number;itemId:string;versionId:string;subject:string|null;selectionKind:'single'|'multiple';
  stem:string;options:string[];selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;marked:boolean;visited:boolean};
 export type ServerMockSession={sessionId:string;profileId:MockProfileId;startedAt:string;deadlineAt:string;serverNow:string;
- totalItems:number;sections:{index:number;label:string;startIndex:number;endIndex:number}[];items:ServerMockItem[]};
+ totalItems:number;activeSectionIndex:number;lastVisitedIndex?:number;sections:ServerMockSection[];items:ServerMockItem[]};
 export type MockConfidenceStat={right:number;wrong:number;marks:number};
 export type ServerMockResult={sessionId:string;profileId:MockProfileId;submittedAt:string;totalItems:number;answered:number;
  correct:number;wrong:number;skipped:number;score:number;maxScore:number;markCorrect:number;markWrong:number;
@@ -191,15 +193,20 @@ export const contrastSet=(cardId:string,limit=5)=>optionalRpc<QuizItem[]>('selec
 
 // Phase 4 RPCs (server-graded timed mock)
 export const startMock=(profile:MockProfileId='neet-pg')=>optionalRpc<ServerMockSession>('select traps.start_mock($1) as r',[profile]);
+export const activeMock=()=>optionalRpc<ServerMockSession>('select traps.active_mock() as r');
 export const saveMockAnswer=(input:{sessionId:string;itemIndex:number;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;marked:boolean;visited:boolean})=>
  optionalRpc<{ok:boolean;savedAt:string}>('select traps.save_mock_answer($1::uuid,$2,$3::int[],$4,$5,$6) as r',
   [input.sessionId,input.itemIndex,input.selectedIndices,input.confidence,input.marked,input.visited]);
+export const advanceMockSection=(sessionId:string,expectedSection:number|null=null)=>
+ optionalRpc<ServerMockSession>('select traps.advance_mock_section($1::uuid,$2) as r',[sessionId,expectedSection]);
 export const submitMock=(sessionId:string)=>optionalRpc<ServerMockResult>('select traps.submit_mock($1::uuid) as r',[sessionId]);
 export const mockResult=(sessionId:string)=>optionalRpc<ServerMockResult>('select traps.mock_result($1::uuid) as r',[sessionId]);
 export const recentMocks=(limit=10)=>optionalRpc<RecentMockRow[]>('select traps.recent_mocks($1) as r',[limit]);
-export type MockReviewItem={itemIndex:number;itemId:string;title:string;subject:string;stem:string;
- options:{text:string;rationale:string|null}[];selectedIndices:number[];answerIndices:number[];confidence:'sure'|'unsure'|'guess'|null};
-/** Wrong answers in a submitted mock, with keys and rationales. Refused before submission. */
+export type MockReviewOutcome='wrong'|'skipped'|'correct';
+export type MockReviewItem={itemIndex:number;itemId:string;sectionIndex:number;title:string;subject:string;stem:string;
+ options:{text:string;rationale:string|null}[];selectedIndices:number[];answerIndices:number[];confidence:'sure'|'unsure'|'guess'|null;
+ marked:boolean;outcome:MockReviewOutcome};
+/** All items in a submitted mock with outcomes, keys, and rationales. Refused before submission. */
 export const mockReview=(sessionId:string)=>optionalRpc<MockReviewItem[]>('select traps.mock_review($1::uuid) as r',[sessionId]);
 /** The mock's Sure-and-wrong questions as a practice set (no keys). */
 export const mockMissesSet=(sessionId:string,limit=20)=>optionalRpc<QuizItem[]>('select traps.mock_misses_set($1::uuid,$2) as r',[sessionId,limit]);

@@ -2,7 +2,7 @@
 
 import Link, {useLinkStatus} from 'next/link';
 import {usePathname, useRouter} from 'next/navigation';
-import {ClipboardList, FileCheck2, HelpCircle, Home, Library, Plus, Settings, type LucideIcon} from 'lucide-react';
+import {ClipboardList, FileCheck2, HelpCircle, Home, Library, Plus, Settings, Timer, type LucideIcon} from 'lucide-react';
 import {cx} from './cx';
 import {useTabWarmup} from './useTabWarmup';
 
@@ -10,6 +10,7 @@ export const NAV_ITEMS: ReadonlyArray<{href: string; label: string; icon: Lucide
   {href: '/', label: 'Home', icon: Home},
   {href: '/bank', label: 'Questions', icon: Library},
   {href: '/log', label: 'Log a miss', icon: Plus, capture: true},
+  {href: '/mock', label: 'Mock', icon: Timer},
   {href: '/progress', label: 'Mark sheet', icon: FileCheck2},
   {href: '/traps', label: 'My tests', icon: ClipboardList},
 ];
@@ -22,7 +23,7 @@ const TOP_NAV_ITEMS: ReadonlyArray<{href: string; label: string; icon: LucideIco
 ];
 
 /** Question sessions and setup are focus mode: the navigation hides so the session has one job. */
-const FOCUS_PATHS = ['/study', '/hunt', '/practice', '/diagnostic', '/recheck', '/blind', '/bank/practice', '/onboarding'];
+const FOCUS_PATHS = ['/study', '/hunt', '/practice', '/diagnostic', '/recheck', '/blind', '/bank/practice', '/onboarding', '/mock/review'];
 
 /**
  * Lives inside each nav Link: marks the tapped tab as loading the moment it is pressed, so a slow

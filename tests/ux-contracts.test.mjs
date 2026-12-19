@@ -18,11 +18,16 @@ test('the timed mock is graded on the server with no client answer keys', () => 
   const mockPage = src('app/(student)/mock/page.tsx');
   assert.doesNotMatch(mockPage, /MockExamFlow|bankSet|answerKeyByItemId/);
   assert.match(mockPage, /ServerMockFlow/);
+  assert.match(mockPage, /activeMock/);
   const mockFlow = src('components/student/ServerMockFlow.tsx');
   assert.match(mockFlow, /startMockAction/);
   assert.match(mockFlow, /saveMockAnswerAction/);
+  assert.match(mockFlow, /advanceMockSectionAction/);
   assert.match(mockFlow, /submitMockAction/);
   assert.doesNotMatch(mockFlow, /answerKeyByItemId|scoreMockSession/);
+  const bottomNav = src('components/ui/BottomNav.tsx');
+  assert.match(bottomNav, /href:\s*'\/mock'/);
+  assert.match(bottomNav, /'\/mock\/review'/);
 });
 
 test('writes without a session report failure, not success', () => {
