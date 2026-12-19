@@ -2,8 +2,7 @@ import type {Metadata} from 'next';
 import {redirect} from 'next/navigation';
 import {blindSpots, requireStudent} from '../../../lib/traps';
 import {QuizFlow} from '../../../components/student/QuizFlow';
-import {FocusHeader} from '../../../components/student/FocusHeader';
-import {EmptyState, LinkButton} from '../../../components/ui';
+import {EmptyFocusScreen} from '../../../components/student/EmptyFocusScreen';
 
 export const metadata: Metadata = {title: 'Sure but wrong'};
 
@@ -16,17 +15,14 @@ export default async function BlindSpotsPage() {
   if (!items) redirect('/');
   if (items.length === 0) {
     return (
-      <main className="student-main">
-        <div className="student-stack focus-session">
-          <FocusHeader label="Sure but wrong" />
-          <h1 className="student-h1">Nothing sure-but-wrong right now.</h1>
-          <EmptyState
-            title="Nothing you were sure of is wrong."
-            body="When you answer a question sure and get it wrong, it appears here until you get it right."
-            action={<LinkButton href="/" variant="secondary">Back to home</LinkButton>}
-          />
-        </div>
-      </main>
+      <EmptyFocusScreen
+        label="Sure but wrong"
+        heading="Nothing sure-but-wrong right now."
+        title="Nothing you were sure of is wrong."
+        body="When you answer a question sure and get it wrong, it appears here until you get it right."
+        actionHref="/"
+        actionLabel="Back to home"
+      />
     );
   }
   return (
