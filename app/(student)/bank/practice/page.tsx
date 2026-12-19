@@ -1,7 +1,7 @@
 import {randomBytes} from 'node:crypto';
 import type {Metadata} from 'next';
 import {redirect} from 'next/navigation';
-import {bankConcepts, bankPage, getSetSize, requireStudent, savedItemIds} from '../../../../lib/traps';
+import {bankConcepts, bankPage, getSetSize, requireStudent} from '../../../../lib/traps';
 import type {BankDifficulty, BankFilter, BankSource} from '../../../../lib/traps';
 import {byTitle, practiceHref} from '../../../../lib/bank-links';
 import {
@@ -33,12 +33,7 @@ export default async function BankPracticePage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   await requireStudent();
-  const [q, savedSize, saved] = await Promise.all([
-    searchParams,
-    getSetSize(),
-    savedItemIds().catch(() => null),
-  ]);
-  const initialSavedIds = saved ?? [];
+  const [q, savedSize] = await Promise.all([searchParams, getSetSize()]);
 
   const rawSeed = one(q.run);
   const seedValid = isValidSeed(rawSeed);
@@ -154,7 +149,6 @@ export default async function BankPracticePage({
       <QuizFlow
         mode="bank"
         items={page.items}
-        initialSavedIds={initialSavedIds}
         title={title}
         backHref={backHref}
         pagedRun={{

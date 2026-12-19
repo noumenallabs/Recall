@@ -1,9 +1,10 @@
 import type {Metadata} from 'next';
 import {redirect} from 'next/navigation';
-import {daily, dailyExtra, home, mockMissesSet, queueSet, recheckDroppedSet, requireStudent, savedItemIds, type QueueName} from '../../../lib/traps';
+import {daily, dailyExtra, home, mockMissesSet, queueSet, recheckDroppedSet, requireStudent, type QueueName} from '../../../lib/traps';
 import {QuizFlow} from '../../../components/student/QuizFlow';
 import {FocusHeader} from '../../../components/student/FocusHeader';
-import {EmptyState, LinkButton} from '../../../components/ui';
+import {EmptyFocusScreen} from '../../../components/student/EmptyFocusScreen';
+import {LinkButton} from '../../../components/ui';
 import {formatDay, plural} from '../../../components/student/format';
 
 export const metadata: Metadata = {title: 'Today’s paper'};
@@ -26,8 +27,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 /** Today's paper: the rest of today's set, a named queue, a mock's confident misses, or explicit extra practice. */
 export default async function PracticePage({searchParams}: {searchParams: Promise<{extra?: string; queue?: string; mock?: string; recheck?: string}>}) {
   await requireStudent();
-  const [params, saved] = await Promise.all([searchParams, savedItemIds().catch(() => null)]);
-  const initialSavedIds = saved ?? [];
+  const params = await searchParams;
   const queue = parseQueue(params.queue);
 
   const fromMock = params.mock && UUID.test(params.mock) ? params.mock : null;
@@ -40,22 +40,18 @@ export default async function PracticePage({searchParams}: {searchParams: Promis
     const back = fromMock ? {href: '/mock', label: 'Back to Timed mock'} : {href: '/progress', label: 'Back to Mark sheet'};
     if (items.length === 0) {
       return (
-        <main className="student-main">
-          <div className="student-stack focus-session">
-            <FocusHeader label={title} />
-            <h1 className="student-h1">{title}</h1>
-            <EmptyState
-              title="Nothing to practise here."
-              body="Either nothing matched, or those questions have since been revised or withdrawn."
-              action={<LinkButton href={back.href} variant="secondary">{back.label}</LinkButton>}
-            />
-          </div>
-        </main>
+        <EmptyFocusScreen
+          label={title}
+          title="Nothing to practise here."
+          body="Either nothing matched, or those questions have since been revised or withdrawn."
+          actionHref={back.href}
+          actionLabel={back.label}
+        />
       );
     }
     return (
       <main className="student-main">
-        <QuizFlow mode="blind" title={title} items={items} initialSavedIds={initialSavedIds} answeredBefore={0} />
+        <QuizFlow mode="blind" title={title} items={items} answeredBefore={0} />
       </main>
     );
   }
@@ -64,17 +60,13 @@ export default async function PracticePage({searchParams}: {searchParams: Promis
     const items = (await queueSet(queue, 10)) ?? [];
     if (items.length === 0) {
       return (
-        <main className="student-main">
-          <div className="student-stack focus-session">
-            <FocusHeader label={QUEUE_TITLES[queue]} />
-            <h1 className="student-h1">{QUEUE_TITLES[queue]}</h1>
-            <EmptyState
-              title="Nothing in this queue right now."
-              body="Questions enter this queue as you answer them and come due for review."
-              action={<LinkButton href="/" variant="secondary">Back to home</LinkButton>}
-            />
-          </div>
-        </main>
+        <EmptyFocusScreen
+          label={QUEUE_TITLES[queue]}
+          title="Nothing in this queue right now."
+          body="Questions enter this queue as you answer them and come due for review."
+          actionHref="/"
+          actionLabel="Back to home"
+        />
       );
     }
     return (
@@ -83,7 +75,6 @@ export default async function PracticePage({searchParams}: {searchParams: Promis
           mode={queue === 'confident_misses' ? 'blind' : 'daily'}
           title={QUEUE_TITLES[queue]}
           items={items}
-          initialSavedIds={initialSavedIds}
           answeredBefore={0}
         />
       </main>
@@ -129,22 +120,18 @@ export default async function PracticePage({searchParams}: {searchParams: Promis
   }
   if (set.items.length === 0 && (extra || set.doneToday === 0)) {
     return (
-      <main className="student-main">
-        <div className="student-stack focus-session">
-          <FocusHeader label={extra ? 'Extra practice' : 'Today’s paper'} />
-          <h1 className="student-h1">{extra ? 'Extra practice' : 'Today’s paper'}</h1>
-          <EmptyState
-            title="Nothing to practise right now."
-            body="New questions appear once they pass review, and questions you’ve answered come back when they’re due."
-            action={<LinkButton href="/" variant="secondary">Back to home</LinkButton>}
-          />
-        </div>
-      </main>
+      <EmptyFocusScreen
+        label={extra ? 'Extra practice' : 'Today’s paper'}
+        title="Nothing to practise right now."
+        body="New questions appear once they pass review, and questions you’ve answered come back when they’re due."
+        actionHref="/"
+        actionLabel="Back to home"
+      />
     );
   }
   return (
     <main className="student-main">
-      <QuizFlow mode="daily" extra={extra} items={set.items} initialSavedIds={initialSavedIds} answeredBefore={extra ? 0 : set.doneToday} />
+      <QuizFlow mode="daily" extra={extra} items={set.items} answeredBefore={extra ? 0 : set.doneToday} />
     </main>
   );
 }

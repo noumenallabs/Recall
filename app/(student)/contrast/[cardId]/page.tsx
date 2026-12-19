@@ -1,6 +1,6 @@
 import type {Metadata} from 'next';
 import Link from 'next/link';
-import {contrastSet, listReleasedContrasts, requireStudent, savedItemIds} from '../../../../lib/traps';
+import {contrastSet, listReleasedContrasts, requireStudent} from '../../../../lib/traps';
 import {EmptyState, LinkButton, Tag} from '../../../../components/ui';
 import {QuizFlow} from '../../../../components/student/QuizFlow';
 import {ReviewProvenance} from '../../../../components/student/ReviewProvenance';
@@ -25,11 +25,11 @@ export default async function ContrastCardPage({
     return (
       <main className="student-main">
         <div className="student-stack">
-          <p className="ui-small"><Link href="/bank">Back to Questions</Link></p>
+          <p className="ui-small"><Link href="/bank?tab=contrast">Back to Contrast cards</Link></p>
           <EmptyState
             title="Look-alike card not available."
             body="Only clinician-reviewed look-alike comparisons appear here."
-            action={<LinkButton href="/bank" variant="secondary">Back to Questions</LinkButton>}
+            action={<LinkButton href="/bank?tab=contrast" variant="secondary">Back to Contrast cards</LinkButton>}
           />
         </div>
       </main>
@@ -37,11 +37,7 @@ export default async function ContrastCardPage({
   }
 
   if (practice === '1') {
-    const [rawItems, saved] = await Promise.all([
-      contrastSet(card.cardId, 5),
-      savedItemIds().catch(() => null),
-    ]);
-    const items = rawItems ?? [];
+    const items = (await contrastSet(card.cardId, 5)) ?? [];
     if (items.length === 0) {
       return (
         <main className="student-main">
@@ -62,7 +58,6 @@ export default async function ContrastCardPage({
           mode="bank"
           title={`${card.titleA} vs ${card.titleB}`}
           items={items}
-          initialSavedIds={saved ?? []}
           backHref={`/contrast/${card.cardId}`}
         />
       </main>
@@ -72,7 +67,7 @@ export default async function ContrastCardPage({
   return (
     <main className="student-main">
       <div className="student-stack">
-        <p className="ui-small"><Link href="/bank">Back to Questions</Link></p>
+        <p className="ui-small"><Link href="/bank?tab=contrast">Back to Contrast cards</Link></p>
 
         <header className="student-section">
           <div className="student-card-tags">

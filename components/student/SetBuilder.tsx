@@ -71,8 +71,6 @@ export function SetBuilder({
   const [checkpointSize, setCheckpointSize] = useState<SetSize>(initialSetSize);
   const [counts, setCounts] = useState<BankSourceCounts | null>(initialCounts);
   const [loadingCounts, setLoadingCounts] = useState(false);
-  const [countsError, setCountsError] = useState<string | null>(null);
-  const [countsRetry, setCountsRetry] = useState(0);
 
   const allSelected = sortedSubjects.length > 0 && selectedSubjects.length === sortedSubjects.length;
   const filterKey = useMemo(
@@ -99,7 +97,6 @@ export function SetBuilder({
   }, [initialCounts]);
 
   useEffect(() => {
-    setCountsError(null);
     if (selectedSubjects.length === 0) {
       setCounts(EMPTY_COUNTS);
       setLoadingCounts(false);
@@ -114,30 +111,16 @@ export function SetBuilder({
     let alive = true;
     setLoadingCounts(true);
     const arg = allSelected ? null : selectedSubjects;
-    void realActions
-      .bankSourceCountsAction(arg, difficulty)
-      .then((r) => {
-        if (r.ok && r.data) {
-          countsCacheRef.current.set(filterKey, r.data);
-        }
-        if (!alive) return;
-        setLoadingCounts(false);
-        if (r.ok && r.data) {
-          setCounts(r.data);
-          setCountsError(null);
-        } else {
-          setCounts(null);
-          setCountsError(r.ok ? 'Could not load question counts. Try again.' : r.message);
-        }
-      })
-      .catch(() => {
-        if (!alive) return;
-        setLoadingCounts(false);
-        setCounts(null);
-        setCountsError('Could not load question counts. Check your connection and try again.');
-      });
+    void realActions.bankSourceCountsAction(arg, difficulty).then((r) => {
+      if (r.ok && r.data) {
+        countsCacheRef.current.set(filterKey, r.data);
+      }
+      if (!alive) return;
+      setLoadingCounts(false);
+      if (r.ok && r.data) setCounts(r.data);
+    });
     return () => { alive = false; };
-  }, [allSelected, countsRetry, difficulty, filterKey, selectedSubjects]);
+  }, [allSelected, difficulty, filterKey, selectedSubjects]);
 
   function toggleSource(id: BankSource) {
     if (id === 'all') {
@@ -299,19 +282,6 @@ export function SetBuilder({
             ))}
           </div>
         </div>
-
-        {countsError ? (
-          <div className="student-count-row" role="alert" style={{marginBottom: 12}}>
-            <p className="ui-small student-error" style={{margin: 0}}>{countsError}</p>
-            <Button
-              variant="secondary"
-              disabled={loadingCounts}
-              onClick={() => setCountsRetry((n) => n + 1)}
-            >
-              Retry
-            </Button>
-          </div>
-        ) : null}
 
         <Button
           size="lg"

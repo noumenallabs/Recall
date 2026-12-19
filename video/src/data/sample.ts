@@ -1,7 +1,7 @@
 // Sample data for the screens in the video. It follows the shapes Recall's screens take.
 // Concept titles and subjects are Recall's own; every count here is made up for the picture
 // and never appears in a caption.
-import type {Home, Overview, Progress} from '../../../lib/traps';
+import type {Home, Overview, Progress, TodayTrapSummary} from '../../../lib/traps';
 
 export const TODAY = '2026-12-10';
 
@@ -17,6 +17,11 @@ export const OVERVIEW: Overview = {
     {gtId: '00000000-0000-4000-8000-000000000002', name: 'GT 2', takenOn: '2026-11-23', traps: 8, rate: 19},
   ],
   prefs: {exam: 'neetpg', showMarks: false, reminder: null},
+};
+
+export const TRAP_SUMMARY: TodayTrapSummary = {
+  studyableTraps: OVERVIEW.concepts.filter((c) => c.studyable && c.clearedAt === null).length,
+  latestGt: OVERVIEW.gts[0] ? {gtId: OVERVIEW.gts[0].gtId, name: OVERVIEW.gts[0].name, traps: OVERVIEW.gts[0].traps} : null,
 };
 
 export const PROGRESS: Progress = {

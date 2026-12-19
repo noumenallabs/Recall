@@ -2,7 +2,7 @@ import {redirect} from 'next/navigation';
 import Today from '../components/student/Today';
 import Landing from '../components/Landing';
 import {authConfig} from '../lib/session';
-import {activity, home, myRole, onboardingState, overview, progress, queueCounts, resolvedIssuesCount} from '../lib/traps';
+import {activity, home, myRole, onboardingState, progress, queueCounts, resolvedIssuesCount, todayTrapSummary} from '../lib/traps';
 import {onboardingEnabled} from '../lib/onboarding';
 import {BottomNav, StudentAppBar} from '../components/ui';
 import {AccessShell} from './shell';
@@ -15,15 +15,18 @@ export default async function Home({searchParams}: {searchParams: Search}) {
  if (process.env.LOCAL_FIXTURE_PREVIEW === '1') redirect('/review');
  const config = authConfig();
  if (!config) return <AccessShell title="Recall isn’t available here"><p>This deployment has no private configuration, so it shows no content.</p></AccessShell>;
- const role = await myRole();
+ let role;
+ try { role = await myRole(); } catch {
+  return <AccessShell title="Recall couldn’t load"><p>Refresh to try again.</p></AccessShell>;
+ }
  if (role === undefined) {
   if (!config.guest) redirect('/sign-in');
   return <Landing failed={(await searchParams).guest === 'failed'} allowSignIn={Boolean(config.smtp)} />;
  }
  if (role === 'student') {
   const obOn = onboardingEnabled();
-  const [data, prog, h, act, ob, queues, resolvedIssues] = await Promise.all([
-   overview(),
+  const [trapSummary, prog, h, act, ob, queues, resolvedIssues] = await Promise.all([
+   todayTrapSummary(),
    progress(),
    home(),
    activity(7),
@@ -31,16 +34,14 @@ export default async function Home({searchParams}: {searchParams: Search}) {
    queueCounts(),
    resolvedIssuesCount(),
   ]);
-  if (!data || !prog || !h) {
-   throw new Error('Home failed to load student data');
-  }
+  if (!prog || !h) return <AccessShell title="Today couldn’t load"><p>Refresh to try again.</p></AccessShell>;
   const firstWeek = obOn && ob ? {items: ob.firstWeek, dismissed: ob.firstWeekDismissedAt !== null} : null;
   return (
    <>
     <StudentAppBar showGuide={obOn} />
     <main id="main-content" tabIndex={-1} className="student-main">
      <Today
-      overview={data}
+      trapSummary={trapSummary}
       progress={prog}
       home={h}
       activityDays={act}
