@@ -39,6 +39,7 @@ export default async function OnboardingPage({searchParams}: {searchParams: Sear
 
   const initialExam: ExamKey = state?.exam === 'inicet' ? 'inicet' : 'neetpg';
   const initialTargetSitting = state?.targetSitting ?? null;
+  const initialDailyMinutes = state?.dailyMinutes ?? 60;
 
   const sittingOptions = sittingMonthOptions();
   const examMarks = {
@@ -46,8 +47,9 @@ export default async function OnboardingPage({searchParams}: {searchParams: Sear
     inicet: examMeta('inicet').marksLine,
   };
 
-  // One screen, one action: save exam and sitting, mark setup done, then go to the baseline
-  // (or the log, or Home on skip). Opened from Settings with ?next=, it saves and returns there. Works as a plain form post with JavaScript off.
+  // One screen, one action: save exam, target date and daily study budget, mark setup done, then
+  // go to the baseline (or the log, or /diagnostic?from=start on skip). Opened from Settings with
+  // ?next=, it saves and returns there. Works as a plain form post with JavaScript off.
   async function setupAction(
     formData: FormData,
   ): Promise<{ok: false; message: string; field?: 'sitting'} | void> {
@@ -62,10 +64,13 @@ export default async function OnboardingPage({searchParams}: {searchParams: Sear
       const rawSitting = String(formData.get('targetSitting') ?? '').trim();
       const sitting = rawSitting ? rawSitting : null;
       if (sitting && !isValidSittingDate(sitting)) {
-        return {ok: false, field: 'sitting', message: 'Pick a month from now to two years ahead.'};
+        return {ok: false, field: 'sitting', message: 'Pick a date from this month to two years ahead.'};
       }
+      const rawMinutes = Number(formData.get('dailyMinutes'));
+      const dailyMinutes =
+        Number.isInteger(rawMinutes) && rawMinutes >= 15 && rawMinutes <= 360 ? rawMinutes : 60;
       try {
-        if (!(await saveOnboardingPaper(exam, sitting))) return {ok: false, message: saveError};
+        if (!(await saveOnboardingPaper(exam, sitting, dailyMinutes))) return {ok: false, message: saveError};
       } catch {
         return {ok: false, message: saveError};
       }
@@ -73,11 +78,13 @@ export default async function OnboardingPage({searchParams}: {searchParams: Sear
 
     const rawDest = String(formData.get('destination') ?? '');
     const destination =
-      intent === 'skip' || safeNext
-        ? safeNext || '/'
-        : rawDest === '/log'
-          ? '/log'
-          : '/diagnostic?from=onboarding';
+      safeNext
+        ? safeNext
+        : intent === 'skip'
+          ? '/diagnostic?from=start'
+          : rawDest === '/log'
+            ? '/log'
+            : '/diagnostic?from=onboarding';
 
     try {
       if (!(await finishOnboarding(intent))) return {ok: false, message: saveError};
@@ -87,6 +94,7 @@ export default async function OnboardingPage({searchParams}: {searchParams: Sear
 
     revalidatePath('/');
     revalidatePath('/onboarding');
+    revalidatePath('/progress');
     revalidatePath('/settings');
     redirect(destination);
   }
@@ -96,6 +104,7 @@ export default async function OnboardingPage({searchParams}: {searchParams: Sear
       <OnboardingFlow
         initialExam={initialExam}
         initialTargetSitting={initialTargetSitting}
+        initialDailyMinutes={initialDailyMinutes}
         sittingOptions={sittingOptions}
         examMarks={examMarks}
         nextPath={nextPath || null}

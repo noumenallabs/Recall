@@ -536,12 +536,15 @@ main:has(.h2-home) {
 
 .tour__spot {
   position: fixed;
+  top: 0;
+  left: 0;
   border-radius: 12px;
   box-shadow: 0 0 0 9999px var(--scrim);
   outline: 2px solid var(--accent);
   outline-offset: 0;
   pointer-events: none;
-  transition: top 200ms ease, left 200ms ease, width 200ms ease, height 200ms ease;
+  will-change: transform;
+  transition: transform var(--dur-slow) var(--ease-out);
 }
 
 .tour__card {

@@ -220,6 +220,9 @@
   --container-narrow: 760px;
   --container-wide: 1040px;
   --nav-h: 56px;
+  --dur-fast: 80ms;
+  --dur-base: 150ms;
+  --dur-slow: 200ms;
   --ease-out: cubic-bezier(.2,.7,.2,1);
 }
 
@@ -511,7 +514,13 @@ main:has(.workspace) {
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+}
+
+.ui-segmented__item:not(:disabled):active {
+  transform: scale(0.97);
 }
 
 .ui-segmented__item:hover:not([data-active="true"]):not(:disabled) {
@@ -664,7 +673,7 @@ main:has(.workspace) {
 
 .ui-nav__list {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   margin: 0;
   padding: 0 var(--space-1);
   list-style: none;
@@ -675,15 +684,15 @@ main:has(.workspace) {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--space-1);
+  gap: 2px;
   min-height: 56px;
-  padding: var(--space-2) 0;
+  padding: var(--space-2) 2px;
   border-radius: var(--radius-s);
   color: var(--ink-2);
-  font-size: 12px;
-  letter-spacing: -0.01em;
+  font-size: 11px;
+  letter-spacing: -0.015em;
   white-space: nowrap;
-  line-height: 20px;
+  line-height: 18px;
   font-weight: 600;
   text-decoration: none;
 }
@@ -726,11 +735,12 @@ main:has(.workspace) {
   align-items: center;
   gap: var(--space-2);
   min-height: 44px;
-  padding: 0 var(--space-3);
+  padding: 0 var(--space-2);
   border-radius: var(--radius-s);
   color: var(--ink-2);
   font-size: 14px;
   font-weight: 600;
+  white-space: nowrap;
   text-decoration: none;
 }
 
@@ -1098,7 +1108,7 @@ article {
 }
 
 .ui-sheet[open] {
-  animation: ui-rise 150ms var(--ease-out);
+  animation: ui-rise var(--dur-base) var(--ease-out);
 }
 
 .ui-sheet::backdrop {
@@ -1162,7 +1172,7 @@ article {
   font-size: 14px;
   line-height: 20px;
   font-weight: 600;
-  animation: ui-rise 150ms var(--ease-out);
+  animation: ui-rise var(--dur-base) var(--ease-out);
 }
 
 /* ---------- Empty state and progress ---------- */
@@ -1201,10 +1211,12 @@ article {
 }
 
 .ui-progress__bar {
+  width: 100%;
   height: 100%;
   background: var(--accent);
   border-radius: inherit;
-  transition: width 150ms var(--ease-out);
+  transform-origin: left center;
+  transition: transform var(--dur-base) var(--ease-out);
 }
 
 /* ---------- Reviewer-desk classes (kept working with the tokens above) ---------- */
@@ -2336,7 +2348,7 @@ textarea[aria-invalid="true"] {
   background: var(--surface);
   border-radius: 50%;
   box-shadow: var(--shadow-1);
-  transition: transform 150ms var(--ease-out);
+  transition: transform var(--dur-base) var(--ease-out);
 }
 
 .student-switch input:checked {
@@ -2404,6 +2416,11 @@ textarea[aria-invalid="true"] {
 
 .student-main:has(.focus-session) {
   padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
+}
+
+body:has(.student-main .focus-session) .student-bar,
+body:has(.student-main .focus-session) .ui-nav:not(.ui-nav--inline) {
+  display: none;
 }
 
 .student-main:has(.focus-session) .student-sticky {
@@ -2926,6 +2943,9 @@ body:has(main .msheet) .ui-appbar__inner { padding-inline: calc(max(0px, 50% - 5
   gap: var(--space-2);
 }
 .platform-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: 44px;
   padding: 0 var(--space-3);
   border-radius: 999px;
@@ -2937,7 +2957,9 @@ body:has(main .msheet) .ui-appbar__inner { padding-inline: calc(max(0px, 50% - 5
   font-weight: 500;
   cursor: pointer;
 }
-.platform-chip[aria-pressed="true"] {
+.platform-chip[aria-pressed="true"],
+.platform-chip[data-selected="true"],
+.platform-chip:has(input:checked) {
   border-color: var(--accent);
   background: var(--accent-soft);
   color: var(--accent);
@@ -3999,7 +4021,7 @@ main:has(.guide) {
   position: relative;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-  transition: transform 80ms ease, opacity 80ms ease;
+  transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
 }
 .ui-nav__link:active,
 .ui-topnav__link:active { transform: scale(0.96); }
@@ -4026,7 +4048,7 @@ main:has(.guide) {
 }
 
 .student-main,
-main { transition: opacity 120ms ease; }
+main { transition: opacity var(--dur-base) var(--ease-out); }
 /* While a tapped tab's page renders, the current page dims and stops taking taps, so the press is
    visibly received. Pure CSS off the pending mark, so pages work unchanged without JavaScript. */
 body:has(.ui-nav__pending[data-pending="true"]) main {
@@ -4551,6 +4573,83 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   letter-spacing: 0.02em;
   text-transform: uppercase;
 }
+.mp-section-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mp-section-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.mp-section-pill[data-state="active"] {
+  border-color: var(--ink);
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+.mp-section-pill[data-state="locked"] {
+  background: var(--surface-2);
+  color: var(--ink-3);
+  opacity: 0.85;
+}
+.mp-confirm-box {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-s);
+  background: var(--surface-2);
+}
+.mp-review-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.mp-review-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.mp-review-card__badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+.mp-review-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink-2);
+}
+.mp-review-badge[data-outcome="wrong"] {
+  border-color: var(--pen);
+  color: var(--pen);
+}
+.mp-review-badge[data-outcome="correct"] {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+.mp-review-badge[data-outcome="marked"] {
+  border-color: var(--ink-2);
+  color: var(--ink);
+}
 
 /* ==========================================================================
    Question sets paging: size picker & paged run header
@@ -4638,10 +4737,12 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
 
 .q2-header__bar-fill {
   display: block;
+  width: 100%;
   height: 100%;
   background: var(--accent);
   border-radius: inherit;
-  transition: width 150ms var(--ease-out);
+  transform-origin: left center;
+  transition: transform var(--dur-base) var(--ease-out);
 }
 
 

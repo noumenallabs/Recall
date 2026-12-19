@@ -9,14 +9,18 @@ import {
   contrastCardForConceptAction,
   contrastCardAfterMissesAction,
   deleteMyDataAction,
+  deletePushSubscriptionAction,
   diagnosticSummaryAction,
   huntAction,
   logGtAction,
   nextCardAction,
   previewIntervalsAction,
   removeEntryAction,
+  advanceMockSectionAction,
   saveMockAnswerAction,
   saveMockAnswersAction,
+  savePlannerAction,
+  savePushSubscriptionAction,
   setPrefsAction,
   startMockAction,
   submitMockAction,
@@ -41,11 +45,15 @@ const serverActions = {
   contrastCardAfterMissesAction,
   startMockAction,
   saveMockAnswerAction,
+  advanceMockSectionAction,
   saveMockAnswersAction,
   submitMockAction,
   nextCardAction,
   huntAction,
   setPrefsAction,
+  savePlannerAction,
+  savePushSubscriptionAction,
+  deletePushSubscriptionAction,
   deleteMyDataAction,
   diagnosticSummaryAction,
   tagMissAction,
@@ -268,6 +276,7 @@ export const previewActions: StudentActions = {
   contrastCardAfterMissesAction: async () => ({ok: true, data: null}),
   startMockAction: async () => ({ok: false, message: 'Preview mode has no live mock session.'}),
   saveMockAnswerAction: async () => ({ok: true, data: {ok: true, savedAt: new Date().toISOString()}}),
+  advanceMockSectionAction: async () => ({ok: false, message: 'Preview mode has no live mock session.'}),
   saveMockAnswersAction: async (input) => ({ok: true, data: {ok: true, savedCount: input.answers.length, savedAt: new Date().toISOString()}}),
   submitMockAction: async () => ({ok: false, message: 'Preview mode has no live mock session.'}),
   diagnosticSummaryAction: async () => ({ok: true, data: {result: null, comparison: null}}),
@@ -280,6 +289,26 @@ export const previewActions: StudentActions = {
     return {ok: true, data: PREVIEW_HUNT};
   },
   setPrefsAction: async () => {
+    await wait();
+    return {ok: true, data: true};
+  },
+  savePlannerAction: async (input) => {
+    await wait();
+    return {
+      ok: true,
+      data: {
+        targetSitting: input.examDate,
+        dailyMinutes: input.dailyMinutes,
+        dailyTarget: Math.max(5, Math.floor(input.dailyMinutes / 1.5)),
+        missedDays: 0,
+      },
+    };
+  },
+  savePushSubscriptionAction: async () => {
+    await wait();
+    return {ok: true, data: true};
+  },
+  deletePushSubscriptionAction: async () => {
     await wait();
     return {ok: true, data: true};
   },
