@@ -28,8 +28,36 @@
   white-space: nowrap;
 }
 
+.rd-bank-builder__details {
+  margin: 16px 0;
+}
+
 .rd-bank-wrap {
   margin-top: 14px;
+  min-width: 0;
+}
+
+@media (min-width: 960px) {
+  main.rd-bank-page {
+    max-width: none;
+    padding: 28px max(var(--space-4), 4vw, calc(50% - var(--container-wide) / 2)) var(--space-8);
+  }
+  .rd-bank-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-7);
+    align-items: start;
+    margin-top: var(--space-5);
+  }
+  .rd-bank-builder {
+    min-width: 0;
+  }
+  .rd-bank-builder__details {
+    margin: 0;
+  }
+  .rd-bank-grid .rd-bank-wrap {
+    margin-top: 0;
+  }
 }
 
 .rd-bank-search {
@@ -146,7 +174,7 @@
   min-height: 34px;
   padding: 0 13px;
   border-radius: 17px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--control-border);
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font-ui);
@@ -244,6 +272,11 @@
 }
 
 /* ── Log a miss (/log) ─────────────────────────────────────────── */
+main.rd-log-page,
+main:has(.rd-log-form) {
+  max-width: var(--container-narrow);
+}
+
 .rd-log-page {
   padding-top: 18px;
 }
@@ -309,7 +342,7 @@
 .rd-log-platform {
   height: 44px;
   border-radius: 10px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--control-border);
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font-ui);
@@ -336,7 +369,7 @@
   width: 100%;
   height: 50px;
   border-radius: 10px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--control-border);
   background: var(--surface);
   color: var(--ink);
   padding: 0 14px;
@@ -399,7 +432,8 @@
 
 .rd-log-sticky {
   position: sticky;
-  bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px));
+  z-index: 10;
   margin-top: 24px;
   padding: 12px 0;
   background: var(--bg);
@@ -417,6 +451,11 @@
 }
 
 /* ── Settings (/settings) ──────────────────────────────────────── */
+main.rd-settings-page,
+main:has(.rd-set-wrap) {
+  max-width: var(--container-narrow);
+}
+
 .rd-settings-page {
   padding-top: 18px;
 }
@@ -531,7 +570,7 @@
 
 .rd-set-seg__btn--on {
   background: var(--surface);
-  border-color: var(--line);
+  border-color: var(--control-border);
   color: var(--ink);
 }
 
@@ -542,7 +581,7 @@
   border-radius: 14px;
   border: 0;
   padding: 0;
-  background: var(--line-strong);
+  background: var(--control-border);
   position: relative;
   cursor: pointer;
   transition: background-color 0.15s ease;

@@ -39,7 +39,16 @@ function fmtMarks(n: number): string {
 
 function computeInitialRemainingMs(s: ServerMockSession | null): number {
   if (!s) return 0;
-  return Math.max(0, Date.parse(s.deadlineAt) - Date.parse(s.serverNow));
+  const serverDelta = Date.parse(s.deadlineAt) - Date.parse(s.serverNow);
+  return Math.max(0, Number.isFinite(serverDelta) ? serverDelta : 0);
+}
+
+function computeInitialTimerConfig(s: ServerMockSession | null): {deadlineEpoch: number; initialRemainingMs: number} {
+  const initialRemainingMs = computeInitialRemainingMs(s);
+  return {
+    deadlineEpoch: s ? Date.now() + initialRemainingMs : 0,
+    initialRemainingMs,
+  };
 }
 
 export type MockFlowActions = Pick<
@@ -47,6 +56,58 @@ export type MockFlowActions = Pick<
   'startMockAction' | 'saveMockAnswerAction' | 'lockMockSectionAction' | 'submitMockAction'
 >;
 
+export function MockCountdownTimer({
+  deadlineEpoch,
+  initialRemainingMs,
+  onExpire,
+}: {
+  deadlineEpoch: number;
+  initialRemainingMs: number;
+  onExpire: () => void;
+}) {
+  const [remainingMs, setRemainingMs] = useState(() => Math.max(0, initialRemainingMs));
+  const onExpireRef = useRef(onExpire);
+  const expiredRef = useRef(false);
+
+  useEffect(() => {
+    onExpireRef.current = onExpire;
+  }, [onExpire]);
+
+  useEffect(() => {
+    const initialLeft = Math.max(0, deadlineEpoch - Date.now());
+    if (initialRemainingMs <= 0 || initialLeft === 0) {
+      setRemainingMs(0);
+      if (!expiredRef.current) {
+        expiredRef.current = true;
+        onExpireRef.current();
+      }
+      return;
+    }
+    const id = window.setInterval(() => {
+      const left = Math.max(0, deadlineEpoch - Date.now());
+      setRemainingMs(left);
+      if (left === 0) {
+        window.clearInterval(id);
+        if (!expiredRef.current) {
+          expiredRef.current = true;
+          onExpireRef.current();
+        }
+      }
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [deadlineEpoch, initialRemainingMs]);
+
+  const urgent = remainingMs < 5 * 60 * 1000;
+  return (
+    <span
+      className="mp-mock-timer ui-num"
+      data-urgent={urgent ? 'true' : undefined}
+      aria-label="Remaining time"
+    >
+      {formatClock(remainingMs)}
+    </span>
+  );
+}
 export function ServerMockFlow({
   defaultProfile = 'neet-pg',
   recent = [],
@@ -76,7 +137,9 @@ export function ServerMockFlow({
   const [items, setItems] = useState<ServerMockItem[]>(initialSession?.items ?? []);
   const [activeSectionIndex, setActiveSectionIndex] = useState<number>(initialSectionIdx);
   const [currentIndex, setCurrentIndex] = useState<number>(initialResumeIdx);
-  const [remainingMs, setRemainingMs] = useState<number>(() => computeInitialRemainingMs(initialSession));
+  const [timerConfig, setTimerConfig] = useState<{deadlineEpoch: number; initialRemainingMs: number}>(() =>
+    computeInitialTimerConfig(initialSession),
+  );
   const [result, setResult] = useState<ServerMockResult | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -86,16 +149,12 @@ export function ServerMockFlow({
   const [saveStates, setSaveStates] = useState<Record<number, ItemSaveState>>({});
   const [saveErrors, setSaveErrors] = useState<Record<number, string>>({});
 
-  const deadlineEpochRef = useRef<number>(
-    initialSession ? Date.now() + computeInitialRemainingMs(initialSession) : 0,
-  );
   const itemsRef = useRef<ServerMockItem[]>(items);
   itemsRef.current = items;
   const saveStatesRef = useRef<Record<number, ItemSaveState>>(saveStates);
   saveStatesRef.current = saveStates;
   const saveSeqRef = useRef<Map<number, number>>(new Map());
   const inFlightSavesRef = useRef<Map<number, Promise<boolean>>>(new Map());
-  const finishMockRef = useRef<() => Promise<void>>(async () => {});
 
   const sections = useMemo(
     () => (session ? normalizeMockSections(session.sections, items.length) : []),
@@ -107,7 +166,7 @@ export function ServerMockFlow({
   // Restore exact tab-local question position on reload if it falls within the active section.
   useEffect(() => {
     if (!initialSession) return;
-    deadlineEpochRef.current = Date.now() + computeInitialRemainingMs(initialSession);
+    setTimerConfig(computeInitialTimerConfig(initialSession));
     try {
       const raw = window.sessionStorage.getItem(`${POS_STORAGE_PREFIX}${initialSession.sessionId}`);
       if (raw !== null) {
@@ -152,8 +211,7 @@ export function ServerMockFlow({
       return;
     }
     const s = r.data;
-    const serverDelta = computeInitialRemainingMs(s);
-    deadlineEpochRef.current = Date.now() + serverDelta;
+    setTimerConfig(computeInitialTimerConfig(s));
     const nextSections = normalizeMockSections(s.sections, s.items.length);
     const nextSectionIdx = clampActiveSection(s.activeSection, nextSections);
     const resumeIdx = computeResumeIndex(s.items, nextSections[nextSectionIdx]);
@@ -166,7 +224,6 @@ export function ServerMockFlow({
     itemsRef.current = s.items;
     setActiveSectionIndex(nextSectionIdx);
     setCurrentIndex(resumeIdx);
-    setRemainingMs(serverDelta);
     setResult(null);
     setConfirmSubmit(false);
     setConfirmExit(false);
@@ -312,21 +369,6 @@ export function ServerMockFlow({
     setSaveErrors({});
   }
 
-  finishMockRef.current = finishMock;
-
-  useEffect(() => {
-    if (!session) return;
-    const id = window.setInterval(() => {
-      const left = Math.max(0, deadlineEpochRef.current - Date.now());
-      setRemainingMs(left);
-      if (left === 0) {
-        window.clearInterval(id);
-        void finishMockRef.current();
-      }
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, [session]);
-
   const saveSummary = useMemo(() => aggregateSaveStatus(saveStates), [saveStates]);
 
   const sectionItems = useMemo(() => {
@@ -334,7 +376,7 @@ export function ServerMockFlow({
     return items.slice(activeSection.startIndex, activeSection.endIndex);
   }, [items, activeSection]);
 
-  const sectionPaletteItems = useMemo(
+  const paletteItems = useMemo(
     () =>
       sectionItems.map((it, localIdx) => ({
         index: it.itemIndex,
@@ -505,7 +547,6 @@ export function ServerMockFlow({
   // Active exam screen (§7.1 — Focus Mode)
   if (session && activeSection && items[currentIndex]) {
     const item = items[currentIndex];
-    const urgent = remainingMs < 5 * 60 * 1000;
     const profileLabel = session.profileId === 'ini-cet' ? 'INI-CET' : 'NEET-PG';
     const sectionStart = activeSection.startIndex;
     const sectionEnd = activeSection.endIndex;
@@ -570,13 +611,12 @@ export function ServerMockFlow({
               <span className="mp-mock-save__dot" aria-hidden="true" />
               <span>{saveStatusLabel}</span>
             </span>
-            <span
-              className="mp-mock-timer ui-num"
-              data-urgent={urgent ? 'true' : undefined}
-              aria-label="Remaining time"
-            >
-              {formatClock(remainingMs)}
-            </span>
+            <MockCountdownTimer
+              key={session.sessionId}
+              deadlineEpoch={timerConfig.deadlineEpoch}
+              initialRemainingMs={timerConfig.initialRemainingMs}
+              onExpire={() => void finishMock()}
+            />
           </div>
         </header>
 
@@ -717,13 +757,9 @@ export function ServerMockFlow({
 
           <Palette
             key={activeSectionIndex}
-            items={sectionPaletteItems}
+            items={paletteItems}
             currentIndex={currentIndex}
-            onSelect={(idx) => {
-              if (idx >= sectionStart && idx < sectionEnd) {
-                setCurrentIndex(idx);
-              }
-            }}
+            onSelect={setCurrentIndex}
           />
 
           <div className="mp-mock-palette-foot">
