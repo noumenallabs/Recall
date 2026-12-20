@@ -1,6 +1,5 @@
 import {NextResponse, type NextRequest} from 'next/server';
 import {startGuest} from '../../lib/session';
-import {onboardingEnabled} from '../../lib/onboarding';
 
 // Guest start as a plain form POST: the browser follows a normal 303 redirect and stores the
 // session cookie itself, so it works before the page's scripts load and with JavaScript off.
@@ -27,15 +26,10 @@ export async function POST(req: NextRequest) {
     }
     return NextResponse.json({ok: false, message: 'Could not renew guest session.'}, {status: 503, headers: {'Cache-Control': 'no-store'}});
   }
-  // When onboarding is enabled, send new guests to /onboarding (which has a one-click skip);
-  // everyone else goes straight to Today's paper. The baseline is optional and offered on Home.
-  const guestDest = result === 'guest-onboarding' && onboardingEnabled()
-    ? '/onboarding'
-    : '/practice';
-  const location = result === 'guest-onboarding' || result === 'guest'
-    ? guestDest
-    : result === 'member'
-      ? '/'
-      : '/?guest=failed';
+  // No gates: every visitor lands on Home. Setup (exam date, daily minutes) is in Settings, and
+  // the baseline is an optional card on Home.
+  const location = result === 'guest-onboarding' || result === 'guest' || result === 'member'
+    ? '/'
+    : '/?guest=failed';
   return new NextResponse(null, {status: 303, headers: {Location: location}});
 }

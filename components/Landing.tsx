@@ -28,9 +28,9 @@ export default function Landing({failed, allowSignIn = false}: {failed: boolean;
           </p>
           {failed ? <p className="notice" role="alert">Recall couldn’t start. Try again.</p> : null}
           <form method="post" action="/start" className="land-form">
-            <button type="submit" aria-describedby="start-note guest-note" className={buttonClassName('primary', 'lg', 'land-start')}>Start practising</button>
+            <button type="submit" aria-describedby="start-note guest-note" className={buttonClassName('primary', 'lg', 'land-start')}>Get started</button>
             <p className="land-note" id="start-note">
-              Straight into today’s questions. Stop after any answer; it’s kept.
+              No setup and no test first: your home screen and today’s paper are ready.
             </p>
             <p className="land-note" id="guest-note">No email needed. Your answers are saved to a guest profile tied to this browser; clearing its cookies can cut off access.</p>
             {allowSignIn ? <a className="land-sign-in" href="/sign-in">Sign in with an invite</a> : null}

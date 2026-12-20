@@ -51,7 +51,7 @@ export async function POST(req: NextRequest) {
     ? safeNext
     : rawDest === '/log' && intent !== 'skip'
       ? '/log'
-      : '/practice';
+      : '/';
 
   try {
     const finished = await finishOnboarding(intent);

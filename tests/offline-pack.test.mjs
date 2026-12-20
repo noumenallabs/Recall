@@ -212,6 +212,7 @@ test('recovery UIs wire copy-digest/support, targeted report practice, and mock 
   assert.match(mockReviewClient, /<QuestionIssueForm itemId=\{it\.itemId\} versionId=\{it\.versionId\} \/>/);
 
   const startRoute = readFileSync(new URL('../app/start/route.ts', import.meta.url), 'utf8');
-  assert.match(startRoute, /onboardingEnabled\(\)/);
-  assert.match(startRoute, /'\/onboarding'/);
+  // No gates: Start always lands on Home, never on setup or the baseline.
+  assert.doesNotMatch(startRoute, /'\/onboarding'/);
+  assert.doesNotMatch(startRoute, /'\/diagnostic/);
 });
