@@ -10,12 +10,15 @@ export type AppBarProps = {
   backHref?: string;
   backLabel?: string;
   right?: ReactNode;
+  /** Rendered first inside the <header> landmark, before the bar itself (a skip link, say). */
+  lead?: ReactNode;
   className?: string;
 };
 
-export function AppBar({title, as: Title = 'h1', backHref, backLabel = 'Back', right, className}: AppBarProps) {
+export function AppBar({title, as: Title = 'h1', backHref, backLabel = 'Back', right, lead, className}: AppBarProps) {
   return (
     <header className={cx('ui-appbar', className)}>
+      {lead}
       <div className="ui-appbar__inner">
         {backHref ? (
           <Link href={backHref} className="ui-appbar__back">

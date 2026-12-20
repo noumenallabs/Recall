@@ -49,22 +49,25 @@ export function StudentAppBar({showGuide = false, pathnameOverride, inline = fal
     </div>
   );
 
+  // The skip link is the first child of the <header> banner landmark. axe only exempts a skip link
+  // from "region" when it comes before every other page link in the DOM, and Next can keep a
+  // hidden, cached copy of another page earlier in the DOM, so outside a landmark it can fail.
   return (
-    <>
-      <a className="skip" href="#main-content">
-        Skip to main content
-      </a>
-      <AppBar
-        as="p"
-        title="Recall"
-        className="student-bar"
-        right={
-          <>
-            {mobileActions}
-            <TopNav showGuide={showGuide} activePath={pathnameOverride} inline={inline} />
-          </>
-        }
-      />
-    </>
+    <AppBar
+      as="p"
+      title="Recall"
+      className="student-bar"
+      lead={
+        <a className="skip" href="#main-content">
+          Skip to main content
+        </a>
+      }
+      right={
+        <>
+          {mobileActions}
+          <TopNav showGuide={showGuide} activePath={pathnameOverride} inline={inline} />
+        </>
+      }
+    />
   );
 }
