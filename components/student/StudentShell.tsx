@@ -3,7 +3,7 @@ import type {ReactNode} from 'react';
 import {BottomNav} from '../ui';
 import {StudentAppBar} from '../ui/StudentAppBar';
 import {PwaManager} from '../ui/PwaManager';
-import {verifiedUser} from '../../lib/session';
+import {authConfig, verifiedUser} from '../../lib/session';
 import {ProfileScope} from './ProfileScope';
 import {OfflineQueueFlusher} from './OfflineQueueFlusher';
 
@@ -13,9 +13,16 @@ export const profileKey = (userId: string) =>
 
 export async function StudentShell({children, showGuide}: {children: ReactNode; showGuide: boolean}) {
   const user = await verifiedUser();
+  const cfg = authConfig();
   return (
     <>
-      {user ? <ProfileScope profile={profileKey(user.id)} /> : null}
+      {user ? (
+        <ProfileScope
+          profile={profileKey(user.id)}
+          guestMode={Boolean(cfg?.guest)}
+          allowSignIn={Boolean(cfg?.smtp)}
+        />
+      ) : null}
       <StudentAppBar showGuide={showGuide} />
       <PwaManager />
       <OfflineQueueFlusher />

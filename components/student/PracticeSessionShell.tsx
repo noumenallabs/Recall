@@ -153,6 +153,12 @@ export type PracticeSessionShellProps = {
   queuedCount: number;
   queuedVersionChanged: number;
   sessionExpired: boolean;
+  useGuestRenewal?: boolean;
+  renewBusy?: boolean;
+  renewError?: string | null;
+  onRenewGuest?: () => void;
+  syncSummary?: ReactNode;
+  deferredLocal?: boolean;
   syncState: 'saved' | 'local' | null;
   flushing: boolean;
   onFlushQueued: () => void;
@@ -223,6 +229,12 @@ export function PracticeSessionShell({
   queuedCount,
   queuedVersionChanged,
   sessionExpired,
+  useGuestRenewal = false,
+  renewBusy = false,
+  renewError = null,
+  onRenewGuest,
+  syncSummary,
+  deferredLocal = false,
   syncState,
   flushing,
   onFlushQueued,
@@ -278,24 +290,37 @@ export function PracticeSessionShell({
             <div className="mp-offline-banner__row">
               <p className="ui-small">
                 <strong>
-                  {queuedCount} {queuedCount === 1 ? 'answer is' : 'answers are'} not saved yet.
+                  {queuedCount} {queuedCount === 1 ? 'answer is' : 'answers are'} queued locally.
                 </strong>{' '}
-                Kept on this phone for 7 days.
+                Kept on this device for 7 days until synced.
               </p>
               {sessionExpired ? (
-                <LinkButton href="/sign-in" variant="secondary" size="md">
-                  Sign in and save {queuedCount} {queuedCount === 1 ? 'answer' : 'answers'}
-                </LinkButton>
+                useGuestRenewal && onRenewGuest ? (
+                  <Button variant="primary" size="md" loading={renewBusy} onClick={onRenewGuest}>
+                    Renew guest session &amp; save {queuedCount} {queuedCount === 1 ? 'answer' : 'answers'}
+                  </Button>
+                ) : (
+                  <LinkButton href="/sign-in" variant="secondary" size="md">
+                    Sign in and save {queuedCount} {queuedCount === 1 ? 'answer' : 'answers'}
+                  </LinkButton>
+                )
               ) : (
                 <Button variant="secondary" size="md" loading={flushing} onClick={onFlushQueued}>
                   Save {queuedCount} {queuedCount === 1 ? 'answer' : 'answers'} now
                 </Button>
               )}
             </div>
+            {renewError ? (
+              <p className="student-error" role="alert">
+                {renewError}
+              </p>
+            ) : null}
           </div>
         ) : null}
 
-        {queuedVersionChanged > 0 ? (
+        {syncSummary ? (
+          syncSummary
+        ) : queuedVersionChanged > 0 ? (
           <p className="student-notice" role="status">
             {queuedVersionChanged}{' '}
             {queuedVersionChanged === 1 ? 'question changed; answer it again.' : 'questions changed; answer them again.'}
@@ -369,7 +394,19 @@ export function PracticeSessionShell({
         ) : null}
         {skippable && !reveal ? skippableActions : null}
 
-        {reveal ? (
+        {deferredLocal && !reveal ? (
+          <>
+            <p className="ui-small student-muted" role="status" aria-live="polite">
+              Saved on this device · Grading pending until you reconnect.
+            </p>
+            <Button size="lg" className="student-cta q2-sticky__btn" onClick={onNext} aria-keyshortcuts="Enter">
+              {nextLabel}
+              <kbd className="mp-kbd mp-kbd--btn" aria-hidden="true">
+                Enter
+              </kbd>
+            </Button>
+          </>
+        ) : reveal ? (
           <>
             <div className="q2-sticky__meta">
               <span className="q2-sticky__due">
