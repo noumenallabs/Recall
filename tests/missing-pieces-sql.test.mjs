@@ -552,6 +552,13 @@ test('missing-pieces SQL migrations (Phases 1-4)', async (t) => {
     // Saving in active section succeeds; saving in a future section is rejected and leaves answers unchanged.
     const sec0End = mock.sections[0].endIndex;
     await call(who, 'traps.save_mock_answer($1::uuid, $2, $3::int[], $4, $5, $6)', [mock.sessionId, 0, [1], 'sure', true, true]);
+    // lastVisitedIndex is the most recently saved answer. PGlite's clock ticks once per millisecond, so two
+    // back-to-back saves can share a timestamp; wait for the clock to pass the first save before the second.
+    for (let i = 0; i < 100; i++) {
+      const {rows} = await db.query('select clock_timestamp() > max(updated_at) as ticked from traps.mock_answers where session_id = $1', [mock.sessionId]);
+      if (rows[0].ticked) break;
+      await new Promise((resolve) => setTimeout(resolve, 1));
+    }
     await call(who, 'traps.save_mock_answer($1::uuid, $2, $3::int[], $4, $5, $6)', [mock.sessionId, 1, [1], 'unsure', false, true]);
     await assert.rejects(
       call(who, 'traps.save_mock_answer($1::uuid, $2, $3::int[], $4, $5, $6)', [mock.sessionId, sec0End, [1], 'sure', false, true]),
