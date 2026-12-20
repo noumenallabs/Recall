@@ -6,9 +6,9 @@ import {OnboardingPaperPlate} from '../svg/OnboardingArt';
 import type {ExamKey} from '../../lib/onboarding';
 
 /** Where the one setup screen can send a new student. */
-export type OnboardingDestination = '/diagnostic?from=onboarding' | '/log';
+export type OnboardingDestination = '/practice' | '/log';
 
-export const BASELINE_DESTINATION: OnboardingDestination = '/diagnostic?from=onboarding';
+export const PRACTICE_DESTINATION: OnboardingDestination = '/practice';
 export const LOG_DESTINATION: OnboardingDestination = '/log';
 
 export type SetupResult = {ok: false; message: string; field?: 'sitting'} | void;
@@ -112,7 +112,7 @@ export default function OnboardingFlow({
   const [isPending, startTransition] = useTransition();
 
   const lastSubmitRef = useRef<{destination: OnboardingDestination; intent: 'complete' | 'skip'}>({
-    destination: BASELINE_DESTINATION,
+    destination: PRACTICE_DESTINATION,
     intent: 'complete',
   });
 
@@ -201,7 +201,7 @@ export default function OnboardingFlow({
     const destination =
       submitter?.name === 'destination' && submitter.value === LOG_DESTINATION
         ? LOG_DESTINATION
-        : BASELINE_DESTINATION;
+        : PRACTICE_DESTINATION;
     run(destination, intent);
   };
 
@@ -367,12 +367,12 @@ export default function OnboardingFlow({
             <button
               type="submit"
               name="destination"
-              value={BASELINE_DESTINATION}
+              value={PRACTICE_DESTINATION}
               className="onboard__cta"
               aria-describedby={ctaHintId}
               disabled={isPending}
             >
-              {nextPath ? 'Save' : 'Start my baseline'}
+              {nextPath ? 'Save' : 'Start practising'}
             </button>
             {nextPath ? (
               <div className="onboard__secondary">
@@ -381,8 +381,8 @@ export default function OnboardingFlow({
             ) : (
             <>
             <p id={ctaHintId} className="onboard__hint onboard__hint--center">
-              {baselineCount} questions, one per subject. Mark each Sure, Unsure or Guess. Stop after any answer; it’s kept.
-              The same questions come back as a recheck 30 days after you finish.
+              Today’s paper: questions picked for you. Mark each Sure, Unsure or Guess. Stop after any answer; it’s kept.
+              A {baselineCount}-question baseline is optional, on Home.
             </p>
             <div className="onboard__secondary">
               <button

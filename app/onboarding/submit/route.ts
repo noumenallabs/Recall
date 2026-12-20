@@ -49,11 +49,9 @@ export async function POST(req: NextRequest) {
   const rawDest = String(formData.get('destination') ?? '');
   const destination = safeNext
     ? safeNext
-    : intent === 'skip'
-      ? '/diagnostic?from=start'
-      : rawDest === '/log'
-        ? '/log'
-        : '/diagnostic?from=onboarding';
+    : rawDest === '/log' && intent !== 'skip'
+      ? '/log'
+      : '/practice';
 
   try {
     const finished = await finishOnboarding(intent);

@@ -41,7 +41,7 @@ export default function Today({
   const subjectCount = home.register.filter((row) => row.total > 0).length;
   const latestGt = trapSummary?.latestGt ?? null;
   const studyableTraps = trapSummary?.studyableTraps ?? 0;
-  const caughtUp = baselineDone && paperLeft === 0 && home.dueNow === 0;
+  const caughtUp = paperLeft === 0 && home.dueNow === 0;
   const nextThreeDays = home.forecast.filter((f) => f.day > home.today).slice(0, 3);
   const weakestSubjectRow = home.register
     .filter((r) => r.total > 0)
@@ -49,8 +49,8 @@ export default function Today({
     .sort((a, b) => b.slipping - a.slipping || a.solid - b.solid)[0] ?? null;
 
   let headline: string;
-  if (!baselineDone) {
-    headline = progress.baseline ? 'Pick up your baseline.' : 'Start with a short baseline.';
+  if (progress.answered === 0 && paperLeft > 0 && questionCount > 0) {
+    headline = 'Your first paper is ready.';
   } else if (caughtUp) {
     headline = 'Nothing due today.';
   } else if (paperLeft === 0) {
@@ -63,16 +63,8 @@ export default function Today({
     headline = 'No reviews scheduled for the next 7 days.';
   }
 
-  const primary = !baselineDone
-    ? questionCount > 0
-      ? {
-          href: '/diagnostic',
-          label: progress.baseline
-            ? `Resume at question ${Math.min(progress.baseline.answered + 1, progress.baseline.total)}`
-            : 'Start my baseline',
-        }
-      : {href: '/progress', label: 'See my mark sheet'}
-    : paperLeft === 0
+  // The baseline is optional: Home always leads with Today’s paper, and offers the baseline below it.
+  const primary = paperLeft === 0
       ? {href: '/practice?extra=1', label: 'Extra practice'}
       : home.dueNow > 0
         ? {
@@ -90,14 +82,11 @@ export default function Today({
                 : `Continue today’s paper (${paperLeft} left)`,
           };
 
-  const ringDone = !baselineDone ? (progress.baseline?.answered ?? 0) : paperDone;
-  const ringTotal = !baselineDone
-    ? (progress.baseline?.total ?? Math.min(questionCount, 20))
-    : size;
+  const ringDone = paperDone;
+  const ringTotal = size;
 
   const hasPastActivity = (activityDays ?? []).some((d) => d.answered > 0);
-  // Before the baseline is done, Home shows one job: the schedule and its numbers wait until after.
-  const showTwoWeeks = baselineDone && (hasPastActivity || week > 0);
+  const showTwoWeeks = hasPastActivity || week > 0;
 
   const examinerLine: {
     mark: string;
@@ -133,9 +122,7 @@ export default function Today({
           : null;
 
   const tourSteps: TourStep[] = [
-    baselineDone
-      ? {target: 'primary', title: 'Today’s paper', body: 'Start here each day. Questions you miss come back tomorrow; ones you knew come back later, further apart.'}
-      : {target: 'primary', title: 'Your baseline', body: '20 questions, one per subject. Stop after any answer; it’s kept. Today’s paper is built from your answers.'},
+    {target: 'primary', title: 'Today’s paper', body: 'Start here each day. Questions you miss come back tomorrow; ones you knew come back later, further apart.'},
     {target: 'first-week', title: 'Your first week', body: 'Four things worth doing this week, in any order. Each one ticks itself off.'},
     {target: 'examiner', title: 'Traps', body: 'A question you were sure of and got wrong is a trap. Redo it; it clears after two sure, right answers a week apart.'},
     {target: 'bank', title: 'The bank, by subject', body: 'Weakest subjects show first. Tap a subject to practise it on its own.'},
@@ -209,27 +196,17 @@ export default function Today({
               <BaselineRing
                 done={ringDone}
                 total={Math.max(1, ringTotal)}
-                label={`${baselineDone ? 'Today’s paper' : 'Baseline'}: ${ringDone} of ${Math.max(1, ringTotal)} answered`}
+                label={`Today’s paper: ${ringDone} of ${Math.max(1, ringTotal)} answered`}
               />
-              <span className="h2-ring__caption" aria-hidden="true">{baselineDone ? 'Today’s paper' : 'Baseline'}</span>
+              <span className="h2-ring__caption" aria-hidden="true">Today’s paper</span>
             </div>
             <div className="h2-primary__body">
-              <LinkButton
-                href={primary.href}
-                prefetch={primary.href === '/diagnostic' ? false : undefined}
-                className="h2-primary__btn"
-              >
+              <LinkButton href={primary.href} className="h2-primary__btn">
                 {primary.label}
               </LinkButton>
-              {!baselineDone ? (
-                questionCount > 0 ? (
-                  <p className="h2-primary__sub h2-meta">One question per subject. Today’s paper starts after this.</p>
-                ) : null
-              ) : (
-                <p className="h2-primary__sub h2-meta">
-                  <PendingLink href="/bank" className="h2-link ui-link-inline" compact>Browse Question Bank</PendingLink>
-                </p>
-              )}
+              <p className="h2-primary__sub h2-meta">
+                <PendingLink href="/bank" className="h2-link ui-link-inline" compact>Browse Question Bank</PendingLink>
+              </p>
             </div>
           </section>
         )}
@@ -250,7 +227,20 @@ export default function Today({
           </div>
         ) : null}
 
-        {baselineDone && queueCards.some((q) => q.count > 0) ? (
+        {!baselineDone && questionCount > 0 ? (
+          <div className="h2-recheck">
+            <span className="h2-recheck__text">
+              {progress.baseline
+                ? `Baseline: ${progress.baseline.answered} of ${progress.baseline.total} answered.`
+                : 'Optional: a 20-question baseline, one per subject. It comes back on day 30 to show what stuck.'}
+            </span>
+            <Link href="/diagnostic" prefetch={false} className="h2-link">
+              {progress.baseline ? 'Resume baseline' : 'Take the baseline'}
+            </Link>
+          </div>
+        ) : null}
+
+        {queueCards.some((q) => q.count > 0) ? (
           <section className="student-section" aria-label="Focused review sets">
             <h2 className="h2-section-title">Focused review sets</h2>
             <div className="mp-queue-grid">
@@ -279,7 +269,7 @@ export default function Today({
 
         {showTwoWeeks ? (
           <TwoWeeks activity={activityDays} forecast={home.forecast} today={home.today} />
-        ) : baselineDone && progress.answered === 0 && questionCount > 0 ? (
+        ) : progress.answered === 0 && questionCount > 0 ? (
           <section className="h2-card h2-empty-sched">
             <h2 className="h2-section-title">Your review schedule</h2>
             <div className="h2-empty-sched__art">

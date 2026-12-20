@@ -28,9 +28,9 @@ export default function Landing({failed, allowSignIn = false}: {failed: boolean;
           </p>
           {failed ? <p className="notice" role="alert">Recall couldn’t start. Try again.</p> : null}
           <form method="post" action="/start" className="land-form">
-            <button type="submit" aria-describedby="start-note guest-note" className={buttonClassName('primary', 'lg', 'land-start')}>Start my baseline</button>
+            <button type="submit" aria-describedby="start-note guest-note" className={buttonClassName('primary', 'lg', 'land-start')}>Start practising</button>
             <p className="land-note" id="start-note">
-              20 questions, one per subject. Stop after any answer; it’s kept.
+              Straight into today’s questions. Stop after any answer; it’s kept.
             </p>
             <p className="land-note" id="guest-note">No email needed. Your answers are saved to a guest profile tied to this browser; clearing its cookies can cut off access.</p>
             {allowSignIn ? <a className="land-sign-in" href="/sign-in">Sign in with an invite</a> : null}
@@ -55,7 +55,7 @@ export default function Landing({failed, allowSignIn = false}: {failed: boolean;
         <div>
           <StepCircle step={3} />
           <h2 className="home-h3">See what stuck after 30 days</h2>
-          <p>Your 20 baseline questions come back once, a month later. It measures what you remember, not exam readiness.</p>
+          <p>Take the optional 20-question baseline and it comes back once, a month later. It measures what you remember, not exam readiness.</p>
         </div>
       </section>
       <footer className="land-foot">
