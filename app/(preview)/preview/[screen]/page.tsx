@@ -240,6 +240,7 @@ const MOCK_REVIEW_ITEMS: MockReviewItem[] = [
   {
     itemIndex: 3,
     itemId: '00000000-0000-4000-8000-000000000004',
+    versionId: '11111111-0000-4000-8000-000000000004',
     sectionIndex: 0,
     title: 'Fixture concept A',
     subject: 'Anatomy',

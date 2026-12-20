@@ -28,6 +28,13 @@ export function createResilient<A extends unknown[], R>(
 ): (...args: A) => Promise<R | ActionFailure> {
   const {onSuccess, retryDelayMs = 800, noRetry = false} = options;
   return async (...args: A) => {
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      return {
+        ok: false,
+        message: 'Could not reach Recall. Check your connection and try again.',
+        networkError: true,
+      };
+    }
     for (let attempt = 0; ; attempt++) {
       try {
         const result = await action(...args);
@@ -42,7 +49,7 @@ export function createResilient<A extends unknown[], R>(
             versionSkew: true,
           };
         }
-        if (noRetry || attempt >= 1) {
+        if (noRetry || attempt >= 1 || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
           return {
             ok: false,
             message: 'Could not reach Recall. Check your connection and try again.',

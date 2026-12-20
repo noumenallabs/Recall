@@ -2,6 +2,7 @@
 
 import {useEffect} from 'react';
 import {flushOfflineQueue, readOfflineQueue, type OfflineAction} from '../../lib/offline-queue';
+import {notifyOfflineStateChange} from '../../lib/offline-pack';
 import {replayAnswerAction} from './actions';
 import type {OfflineAnswerPayload} from './usePracticeSession';
 
@@ -47,7 +48,9 @@ export function OfflineQueueFlusher() {
         },
         window.localStorage,
         scope,
-      );
+      ).finally(() => {
+        notifyOfflineStateChange();
+      });
     };
     flush();
     window.addEventListener('online', flush);

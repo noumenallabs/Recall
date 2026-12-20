@@ -2,6 +2,7 @@
 
 import {useMemo, useState} from 'react';
 import {LinkButton, OptionButton} from '../ui';
+import {QuestionIssueForm} from './QuestionIssueForm';
 import type {MockReviewItem} from '../../lib/traps';
 
 type ReviewFilter = 'all' | 'wrong' | 'skipped' | 'marked' | 'correct';
@@ -143,6 +144,9 @@ export function MockReviewClient({
                   );
                 })}
               </div>
+              {it.versionId ? (
+                <QuestionIssueForm itemId={it.itemId} versionId={it.versionId} />
+              ) : null}
             </li>
           ))}
         </ol>

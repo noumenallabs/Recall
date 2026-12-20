@@ -1,6 +1,7 @@
 'use client';
 
 import {useLayoutEffect} from 'react';
+import {purgeAllOfflineDailyPacks} from '../../lib/offline-pack';
 
 // Browser drafts and planner settings live in localStorage, which is shared by every profile on a
 // device. Each profile carries an opaque key; when the browser's key differs, the previous
@@ -8,6 +9,7 @@ import {useLayoutEffect} from 'react';
 // the passive effects that read drafts, so the clear always wins the race.
 const PREFIX = 'recall.';
 const PROFILE_KEY = 'recall.profile';
+const AUTH_MODE_KEY = 'recall.authMode';
 const ONBOARDING_DRAFT_KEY = 'recall:onboarding:v1';
 
 function recallKeys(): string[] {
@@ -23,7 +25,7 @@ function recallKeys(): string[] {
   return keys;
 }
 
-/** Removes every `recall.` entry on this browser, including the profile key and onboarding draft. */
+/** Removes every `recall.` entry on this browser, including the profile key, offline packs, and onboarding draft. */
 export function clearRecallStorage(): void {
   if (typeof window === 'undefined') return;
   try {
@@ -32,20 +34,35 @@ export function clearRecallStorage(): void {
   } catch {
     // Storage can be blocked; nothing to clear.
   }
+  void purgeAllOfflineDailyPacks();
 }
 
-export function ProfileScope({profile}: {profile: string}) {
+export function ProfileScope({
+  profile,
+  guestMode = false,
+  allowSignIn = false,
+}: {
+  profile: string;
+  guestMode?: boolean;
+  allowSignIn?: boolean;
+}) {
   useLayoutEffect(() => {
     try {
-      if (window.localStorage.getItem(PROFILE_KEY) === profile) return;
+      const authMode = JSON.stringify({guestMode, allowSignIn});
+      if (window.localStorage.getItem(PROFILE_KEY) === profile) {
+        window.localStorage.setItem(AUTH_MODE_KEY, authMode);
+        return;
+      }
       for (const key of recallKeys()) {
         if (key !== PROFILE_KEY) window.localStorage.removeItem(key);
       }
       window.sessionStorage.removeItem(ONBOARDING_DRAFT_KEY);
       window.localStorage.setItem(PROFILE_KEY, profile);
+      window.localStorage.setItem(AUTH_MODE_KEY, authMode);
+      void purgeAllOfflineDailyPacks();
     } catch {
       // Storage can be blocked; the app then simply has no saved drafts.
     }
-  }, [profile]);
+  }, [allowSignIn, guestMode, profile]);
   return null;
 }
