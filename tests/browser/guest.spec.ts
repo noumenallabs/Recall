@@ -6,7 +6,10 @@ import {Pool} from 'pg';
 // that moment reports a missing title the student never sees. Wait for the title, then scan.
 async function axeViolations(page:Page){
  await expect(page).toHaveTitle(/\S/);
- return (await new AxeBuilder({page}).analyze()).violations.map(v=>v.id);
+ const violations=(await new AxeBuilder({page}).analyze()).violations;
+ // Name the offending elements in the log, so an intermittent failure on CI says what it saw.
+ for(const v of violations) for(const n of v.nodes) console.log(`axe ${v.id}: ${JSON.stringify(n.target)} ${n.html.slice(0,200)}`);
+ return violations.map(v=>v.id);
 }
 
 // Guest mode (RECALL_GUEST_MODE=1): no sign-in. Seeded by native-staging.mjs (RECALL_TEST_TRAPS=1).
