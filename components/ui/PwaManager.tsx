@@ -141,7 +141,11 @@ export function PwaManager({previewState}: PwaManagerProps = {}) {
       : null;
 
   return (
-    <div className={previewState ? 'pwa-banner pwa-banner--inline' : 'pwa-banner'}>
+    <div
+      role="region"
+      aria-label={isOffline || effectivePendingCount > 0 ? 'Offline and sync status' : 'Install Recall'}
+      className={previewState ? 'pwa-banner pwa-banner--inline' : 'pwa-banner'}
+    >
       {isOffline ? (
         <div className="pwa-banner__row">
           <p className="pwa-banner__text pwa-banner__text--icon">

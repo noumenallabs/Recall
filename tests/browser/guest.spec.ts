@@ -633,3 +633,16 @@ test('landing TrapUnderline aligns with Recall and selected mock cards do not us
  expect(selectedBg).not.toBe(primaryBg);
  expect(selectedBg).not.toBe('rgb(35, 64, 200)');
 });
+
+// The offline/sync banner renders outside <main>; it must be its own labelled landmark or axe reports
+// "region" whenever it shows (offline, or answers still waiting to sync).
+test('offline banner is a labelled landmark',async({page,context})=>{
+ await page.goto('/');
+ await startToBaseline(page);
+ await context.setOffline(true);
+ const banner=page.getByRole('region',{name:'Offline and sync status'});
+ await expect(banner).toBeVisible();
+ const violations=(await new AxeBuilder({page}).analyze()).violations.map(v=>v.id);
+ await context.setOffline(false);
+ expect(violations).toEqual([]);
+});
