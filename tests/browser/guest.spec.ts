@@ -10,12 +10,16 @@ async function axeViolations(page:Page){
 }
 
 // Guest mode (RECALL_GUEST_MODE=1): no sign-in. Seeded by native-staging.mjs (RECALL_TEST_TRAPS=1).
-const startName='Start my baseline';
+const startName='Start practising';
 const owner=()=>new Pool({connectionString:'postgres://recall_owner@127.0.0.1:4183/postgres',max:1});
+// Start lands on Today's paper; the baseline is optional and opened from Home.
 async function startToBaseline(page:Page){
  await page.getByRole('button',{name:startName}).click();
  await expect(page).toHaveURL(/\/onboarding$/);
  await page.getByRole('button',{name:'Skip setup'}).click();
+ await expect(page).toHaveURL(/\/practice$/);
+ await page.goto('/');
+ await page.getByRole('link',{name:'Take the baseline',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Baseline check'})).toBeVisible();
 }
 
@@ -69,10 +73,11 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  page.on('response',async r=>{if(r.request().method()==='POST'){try{bodies.push(await r.text());}catch{}}});
  await page.goto('/');
  await startToBaseline(page);
- // A second Start (double tap, back button) keeps this guest and resumes the same baseline.
+ // A second Start (double tap, back button) keeps this guest: it goes to Today's paper, and the
+ // baseline in progress is still there.
  const again=await page.request.post('/start',{headers:{'sec-fetch-site':'same-origin'},maxRedirects:0});
  expect(again.status()).toBe(303);
- expect(new URL(again.headers()['location'],page.url()).pathname).toBe('/diagnostic');
+ expect(new URL(again.headers()['location'],page.url()).pathname).toBe('/practice');
  await page.reload();
  await expect(page.getByRole('heading',{name:'Baseline check'})).toBeVisible();
  expect(await axeViolations(page)).toEqual([]);
@@ -250,8 +255,7 @@ test('Start works before scripts load (JavaScript off), and cross-site posts are
  await page.getByRole('button',{name:startName}).click();
  await expect(page).toHaveURL(/\/onboarding$/);
  await page.getByRole('button',{name:'Skip setup'}).click();
- await expect(page.getByRole('heading',{name:'Baseline check'})).toBeVisible();
- expect(new URL(page.url()).pathname).toBe('/diagnostic');
+ expect(new URL(page.url()).pathname).toBe('/practice');
  expect((await ctx.cookies()).some(c=>c.name.endsWith('session_token')&&c.httpOnly)).toBeTruthy();
  await ctx.close();
  const forged=await request.post('/start',{headers:{origin:'https://evil.example'},maxRedirects:0});
@@ -358,7 +362,7 @@ test('tabs are preloaded, and a preloaded page never keeps counts from before an
  await page.goto('/');
  await startToBaseline(page);
  await page.getByRole('link',{name:'Leave baseline'}).click();
- await expect(page.getByRole('link',{name:'Resume at question 1'})).toBeVisible();
+ await expect(page.getByText(/^Baseline: 0 of \d+ answered\.$/)).toBeVisible();
  const nav=page.getByRole('navigation',{name:'Primary'}).last();
  await nav.getByRole('link',{name:'Questions',exact:true}).click();
  await expect(page).toHaveURL(/\/bank$/);
@@ -369,10 +373,10 @@ test('tabs are preloaded, and a preloaded page never keeps counts from before an
  let homeRequests=0;
  page.on('request',r=>{if(new URL(r.url()).pathname==='/'&&r.headers()['rsc']==='1'&&!r.headers()['next-router-prefetch'])homeRequests++;});
  await nav.getByRole('link',{name:'Home',exact:true}).click();
- await expect(page.getByRole('link',{name:'Resume at question 1'})).toBeVisible();
+ await expect(page.getByText(/^Baseline: 0 of \d+ answered\.$/)).toBeVisible();
  expect(homeRequests).toBe(0);
  // Answer one baseline question; the session page must not redraw, so the server cannot refresh Home.
- await page.getByRole('link',{name:'Resume at question 1'}).click();
+ await page.getByRole('link',{name:'Resume baseline'}).click();
  // Other tests may add questions to the fixture bank, so the total is not fixed here.
  await expect(page.locator('.q2-header__count')).toHaveText(/^1\/\d+$/);
  // The first question may be single- or multiple-answer; any choice will do.
@@ -382,8 +386,8 @@ test('tabs are preloaded, and a preloaded page never keeps counts from before an
  await expect(page.locator('.student-reveal__verdict')).toBeVisible();
  // Back on Home, the preloaded copy (question 1) is replaced by fresh counts.
  await page.getByRole('link',{name:'Leave baseline'}).click();
- await expect(page.getByRole('link',{name:'Resume at question 2'})).toBeVisible();
- await expect(page.getByRole('img',{name:/^Baseline: 1 of \d+ answered$/})).toBeVisible();
+ await expect(page.getByText(/^Baseline: 1 of \d+ answered\.$/)).toBeVisible();
+ await expect(page.getByRole('link',{name:'Resume baseline'})).toBeVisible();
 });
 
 test('unknown links get a Recall 404 with a way back, and pages carry their own titles',async({page})=>{
@@ -459,8 +463,8 @@ test('new guest sets exam target on onboarding and sees it hydrated and persiste
  const examDate=future.toISOString().slice(0,10);
  await page.getByLabel('Target exam date (optional)').fill(examDate);
  await page.getByText('90 min').click();
- await page.getByRole('button',{name:'Start my baseline'}).click();
- await expect(page.getByRole('heading',{name:'Baseline check'})).toBeVisible();
+ await page.getByRole('button',{name:'Start practising'}).click();
+ await expect(page).toHaveURL(/\/practice$/);
 
  await page.goto('/progress');
  await expect(page.getByLabel('Exam date')).toHaveValue(examDate);

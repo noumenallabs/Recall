@@ -48,7 +48,7 @@ export default async function OnboardingPage({searchParams}: {searchParams: Sear
   };
 
   // One screen, one action: save exam, target date and daily study budget, mark setup done, then
-  // go to the baseline (or the log, or /diagnostic?from=start on skip). Opened from Settings with
+  // go to Today’s paper (or the log). Opened from Settings with
   // ?next=, it saves and returns there. Works as a plain form post with JavaScript off.
   async function setupAction(
     formData: FormData,
@@ -80,11 +80,9 @@ export default async function OnboardingPage({searchParams}: {searchParams: Sear
     const destination =
       safeNext
         ? safeNext
-        : intent === 'skip'
-          ? '/diagnostic?from=start'
-          : rawDest === '/log'
-            ? '/log'
-            : '/diagnostic?from=onboarding';
+        : rawDest === '/log' && intent !== 'skip'
+          ? '/log'
+          : '/practice';
 
     try {
       if (!(await finishOnboarding(intent))) return {ok: false, message: saveError};

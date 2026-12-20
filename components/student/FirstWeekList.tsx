@@ -31,7 +31,7 @@ export function FirstWeekList({
   const rows: LedgerRow[] = [
     {
       key: 'baselineDone',
-      label: 'Finish the baseline',
+      label: 'Take the baseline (optional)',
       href: '/diagnostic',
       done: items.baselineDone,
     },

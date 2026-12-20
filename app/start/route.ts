@@ -27,11 +27,11 @@ export async function POST(req: NextRequest) {
     }
     return NextResponse.json({ok: false, message: 'Could not renew guest session.'}, {status: 503, headers: {'Cache-Control': 'no-store'}});
   }
-  // When onboarding is enabled, send new guests to /onboarding (which has a one-click skip to
-  // /diagnostic?from=start); returning guests go straight to their baseline.
+  // When onboarding is enabled, send new guests to /onboarding (which has a one-click skip);
+  // everyone else goes straight to Today's paper. The baseline is optional and offered on Home.
   const guestDest = result === 'guest-onboarding' && onboardingEnabled()
     ? '/onboarding'
-    : '/diagnostic?from=start';
+    : '/practice';
   const location = result === 'guest-onboarding' || result === 'guest'
     ? guestDest
     : result === 'member'
