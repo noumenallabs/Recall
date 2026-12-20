@@ -22,7 +22,7 @@ export default async function GuidePage({searchParams}: {searchParams: Search}) 
   const from = typeof query.from === 'string' ? query.from : null;
 
   return (
-    <main className="student-main">
+    <main id="main-content" tabIndex={-1} className="student-main">
       <GuideView exam={exam} targetSitting={targetSitting} from={from} />
     </main>
   );

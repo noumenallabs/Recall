@@ -770,7 +770,7 @@ export default async function PreviewPage({params, searchParams}: {params: Promi
     return (
       <>
         <StudentAppBar pathnameOverride="/" showGuide />
-        <main className="student-main">
+        <main id="main-content" tabIndex={-1} className="student-main">
           <HomeSkeleton />
         </main>
         <BottomNav activePath="/" />
@@ -781,7 +781,7 @@ export default async function PreviewPage({params, searchParams}: {params: Promi
     return (
       <>
         <StudentAppBar pathnameOverride="/progress" showGuide />
-        <main className="student-main">
+        <main id="main-content" tabIndex={-1} className="student-main">
           <ProgressSkeleton />
         </main>
         <BottomNav activePath="/progress" />
@@ -792,7 +792,7 @@ export default async function PreviewPage({params, searchParams}: {params: Promi
     return (
       <>
         <StudentAppBar pathnameOverride="/bank" showGuide />
-        <main className="student-main rd-bank-page">
+        <main id="main-content" tabIndex={-1} className="student-main rd-bank-page">
           <BankSkeleton />
         </main>
         <BottomNav activePath="/bank" />
@@ -801,7 +801,7 @@ export default async function PreviewPage({params, searchParams}: {params: Promi
   }
   if (name === 'loading-practice') {
     return (
-      <main className="student-main">
+      <main id="main-content" tabIndex={-1} className="student-main">
         <PracticeSkeleton />
       </main>
     );
@@ -810,7 +810,7 @@ export default async function PreviewPage({params, searchParams}: {params: Promi
     return (
       <>
         <StudentAppBar pathnameOverride="/traps" showGuide />
-        <main className="student-main">
+        <main id="main-content" tabIndex={-1} className="student-main">
           <StudentFallbackSkeleton />
         </main>
         <BottomNav activePath="/traps" />
@@ -823,7 +823,7 @@ export default async function PreviewPage({params, searchParams}: {params: Promi
   return (
     <>
       <StudentAppBar pathnameOverride={route.pathname} showGuide />
-      <main className={route.mainClassName ?? 'student-main'}>{content}</main>
+      <main id="main-content" tabIndex={-1} className={route.mainClassName ?? 'student-main'}>{content}</main>
       {route.focus ? null : <BottomNav activePath={route.pathname} />}
     </>
   );

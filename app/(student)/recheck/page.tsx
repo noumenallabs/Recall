@@ -35,7 +35,7 @@ export default async function RecheckPage() {
   }
   if (!set) redirect('/');
   return (
-    <main className="student-main">
+    <main id="main-content" tabIndex={-1} className="student-main">
       <QuizFlow
         mode="recheck"
         items={set.items}

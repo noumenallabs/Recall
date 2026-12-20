@@ -11,7 +11,7 @@ export default async function PausedCardsPage() {
   const items = (await suspendedItems()) ?? [];
 
   return (
-    <main className="student-main">
+    <main id="main-content" tabIndex={-1} className="student-main">
       <div className="student-stack">
         <p className="ui-small"><Link href="/settings">Back to Settings</Link></p>
         <header className="student-section">

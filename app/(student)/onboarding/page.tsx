@@ -98,7 +98,7 @@ export default async function OnboardingPage({searchParams}: {searchParams: Sear
   }
 
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <OnboardingFlow
         initialExam={initialExam}
         initialTargetSitting={initialTargetSitting}

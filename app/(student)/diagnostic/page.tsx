@@ -34,7 +34,7 @@ export default async function DiagnosticPage({searchParams}: {searchParams: Prom
   const answeredBefore = 'answeredBefore' in set && typeof set.answeredBefore === 'number'
     ? set.answeredBefore : set.total - set.items.length;
   return (
-    <main className="student-main">
+    <main id="main-content" tabIndex={-1} className="student-main">
       <QuizFlow
         mode="diagnostic"
         items={set.items}

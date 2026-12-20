@@ -37,5 +37,5 @@ export function EmptyFocusScreen({
     </div>
   );
   if (bare) return inner;
-  return <main className="student-main">{inner}</main>;
+  return <main id="main-content" tabIndex={-1} className="student-main">{inner}</main>;
 }

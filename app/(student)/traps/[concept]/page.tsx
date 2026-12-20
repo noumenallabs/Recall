@@ -35,7 +35,7 @@ export default async function ConceptClearancePage({
 
   if (!data) {
     return (
-      <main className="student-main">
+      <main id="main-content" tabIndex={-1} className="student-main">
         <div className="student-stack">
           <p className="ui-small"><Link href="/traps">Back to My tests</Link></p>
           <EmptyState
@@ -54,7 +54,7 @@ export default async function ConceptClearancePage({
   const doneCount = cleared ? 2 : Math.min(1, data.sureCorrect.length);
 
   return (
-    <main className="student-main">
+    <main id="main-content" tabIndex={-1} className="student-main">
       <div className="student-stack">
         <p className="ui-small"><Link href="/traps">Back to My tests</Link></p>
 

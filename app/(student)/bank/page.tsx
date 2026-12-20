@@ -87,7 +87,7 @@ export default async function BankPage({
   const initialTab = parseBankTab(params?.tab);
 
   return (
-    <main className="student-main rd-bank-page">
+    <main id="main-content" tabIndex={-1} className="student-main rd-bank-page">
       <Suspense fallback={<BankSkeleton />}>
         <BankContent initialFilter={initialFilter} initialTab={initialTab} />
       </Suspense>

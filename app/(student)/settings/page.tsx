@@ -35,7 +35,7 @@ export default async function SettingsPage() {
   };
   const pausedCount = paused?.length ?? 0;
   return (
-    <main className="student-main rd-settings-page">
+    <main id="main-content" tabIndex={-1} className="student-main rd-settings-page">
       <h1 className="rd-h1">Settings</h1>
       <p className="rd-meta rd-settings-sub">Changes save as you make them.</p>
       <p className="ui-small" style={{marginBottom: 16, display: 'flex', gap: 16, flexWrap: 'wrap'}}>

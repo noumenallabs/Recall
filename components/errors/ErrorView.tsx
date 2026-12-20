@@ -50,7 +50,7 @@ export function ErrorView({error, retry, inApp = false}: {error: unknown; retry:
   }
 
   return (
-    <main className={inApp ? 'student-main' : 'accessmain'}>
+    <main id="main-content" tabIndex={-1} className={inApp ? 'student-main' : 'accessmain'}>
       <article className="error-view">
         <p className="eyebrow">RECALL</p>
         <h1>Something went wrong</h1>
