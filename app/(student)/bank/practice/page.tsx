@@ -197,7 +197,7 @@ export default async function BankPracticePage({
   }
 
   return (
-    <main className="student-main">
+    <main id="main-content" tabIndex={-1} className="student-main">
       <Suspense fallback={<PracticeSkeleton label="Loading practice set" />}>
         <BankPracticeContent
           q={q}

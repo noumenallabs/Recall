@@ -62,7 +62,7 @@ export function OfflinePracticeShell() {
     return (
       <>
         <PwaManager />
-        <main className="student-main">
+        <main id="main-content" tabIndex={-1} className="student-main">
           <div className="student-stack focus-session">
             <FocusHeader label="Today’s paper" />
             <h1 className="student-h1">Loading offline paper…</h1>
@@ -77,7 +77,7 @@ export function OfflinePracticeShell() {
     return (
       <>
         <PwaManager />
-        <main className="student-main">
+        <main id="main-content" tabIndex={-1} className="student-main">
           <div className="student-stack focus-session">
             <FocusHeader label="Today’s paper" />
             <h1 className="student-h1">You’re offline.</h1>
@@ -103,7 +103,7 @@ export function OfflinePracticeShell() {
   return (
     <>
       <PwaManager />
-      <main className="student-main">
+      <main id="main-content" tabIndex={-1} className="student-main">
         <QuizFlow
           mode="daily"
           items={pack.items}

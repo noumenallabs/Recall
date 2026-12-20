@@ -176,7 +176,7 @@ export default async function PracticePage({searchParams}: {searchParams: Promis
   await requireStudent();
   const params = await searchParams;
   return (
-    <main className="student-main">
+    <main id="main-content" tabIndex={-1} className="student-main">
       <Suspense fallback={<PracticeSkeleton />}>
         <PracticeContent params={params} />
       </Suspense>

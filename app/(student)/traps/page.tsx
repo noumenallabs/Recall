@@ -22,7 +22,7 @@ export default async function TrapsPage({searchParams}: {searchParams: Promise<{
   const tab = parseTab(typeof query.tab === 'string' ? query.tab : undefined);
   const showTip = Boolean(obOn && ob && !ob.tipsMuted && !ob.seenTips.includes('traps'));
   return (
-    <main className="student-main">
+    <main id="main-content" tabIndex={-1} className="student-main">
       {showTip ? <TipSlip tipId="traps" enabled /> : null}
       <TrapsView overview={data} recentMocks={mocks ?? []} tab={tab} />
     </main>

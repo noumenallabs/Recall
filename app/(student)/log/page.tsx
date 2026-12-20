@@ -14,7 +14,7 @@ export default async function LogPage() {
   const ob = obOn ? await onboardingState() : null;
   const showTip = Boolean(obOn && ob && !ob.tipsMuted && !ob.seenTips.includes('log'));
   return (
-    <main className="student-main rd-log-page">
+    <main id="main-content" tabIndex={-1} className="student-main rd-log-page">
       <LogFlow
         subjects={SUBJECTS}
         tipSlot={showTip ? <TipSlip tipId="log" enabled /> : null}

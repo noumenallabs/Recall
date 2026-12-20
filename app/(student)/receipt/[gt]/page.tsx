@@ -24,7 +24,7 @@ export default async function ReceiptPage({params}: {params: Promise<{gt: string
   }
   if (!r) redirect('/');
   return (
-    <main className="student-main">
+    <main id="main-content" tabIndex={-1} className="student-main">
       <ReceiptView receipt={r} />
     </main>
   );

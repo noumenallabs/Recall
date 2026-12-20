@@ -14,7 +14,7 @@ export default async function MockExamPage() {
   const recent = await recentMocks(5);
   const defaultProfile = prefs?.exam === 'inicet' ? 'ini-cet' : 'neet-pg';
   return (
-    <main className="student-main">
+    <main id="main-content" tabIndex={-1} className="student-main">
       <ServerMockFlow defaultProfile={defaultProfile} initialSession={active} recent={recent ?? []} />
     </main>
   );

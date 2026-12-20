@@ -55,10 +55,11 @@ test('student chrome renders a skip link to a focusable #main-content target on 
   // Skip link is omitted on focus paths because StudentAppBar returns null early.
   assert.match(appBar, /if \(isFocusPath\(pathname\)\) return null;/);
   assert.match(appBar, /<a className="skip" href="#main-content">[\s\S]*?Skip to main content[\s\S]*?<\/a>/);
-  assert.ok(
-    appBar.indexOf('className="skip"') < appBar.indexOf('<AppBar'),
-    'skip link appears before AppBar',
-  );
+  // The skip link is the first child of the <header> banner landmark (AppBar's `lead`), so it is
+  // never content outside a landmark, whatever else Next keeps earlier in the DOM.
+  assert.match(appBar, /lead=\{\s*<a className="skip" href="#main-content">/);
+  const bar = src('components/ui/AppBar.tsx');
+  assert.match(bar, /<header className=\{cx\('ui-appbar', className\)\}>\s*\{lead\}\s*<div className="ui-appbar__inner">/);
 
   assert.match(home, /<main id="main-content" tabIndex=\{-1\} className="student-main">/);
   assert.match(layout, /<div id="main-content" tabIndex=\{-1\}>/);

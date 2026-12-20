@@ -36,7 +36,7 @@ export default async function BankSubjectPage({params}: {params: Promise<{subjec
   const correct = concepts.reduce((s, c) => s + c.correct, 0);
   const wrong = concepts.reduce((s, c) => s + c.wrong, 0);
   return (
-    <main className="student-main">
+    <main id="main-content" tabIndex={-1} className="student-main">
       <div className="student-stack">
         <p className="ui-caption"><Link href="/bank">All questions</Link></p>
         <div className="subject-head">

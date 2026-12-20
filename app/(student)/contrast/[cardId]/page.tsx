@@ -23,7 +23,7 @@ export default async function ContrastCardPage({
 
   if (!card) {
     return (
-      <main className="student-main">
+      <main id="main-content" tabIndex={-1} className="student-main">
         <div className="student-stack">
           <p className="ui-small"><Link href="/bank?tab=contrast">Back to Contrast cards</Link></p>
           <EmptyState
@@ -40,7 +40,7 @@ export default async function ContrastCardPage({
     const items = (await contrastSet(card.cardId, 5)) ?? [];
     if (items.length === 0) {
       return (
-        <main className="student-main">
+        <main id="main-content" tabIndex={-1} className="student-main">
           <div className="student-stack">
             <p className="ui-small"><Link href={`/contrast/${card.cardId}`}>Back to comparison</Link></p>
             <EmptyState
@@ -53,7 +53,7 @@ export default async function ContrastCardPage({
       );
     }
     return (
-      <main className="student-main">
+      <main id="main-content" tabIndex={-1} className="student-main">
         <QuizFlow
           mode="bank"
           title={`${card.titleA} vs ${card.titleB}`}
@@ -65,7 +65,7 @@ export default async function ContrastCardPage({
   }
 
   return (
-    <main className="student-main">
+    <main id="main-content" tabIndex={-1} className="student-main">
       <div className="student-stack">
         <p className="ui-small"><Link href="/bank?tab=contrast">Back to Contrast cards</Link></p>
 

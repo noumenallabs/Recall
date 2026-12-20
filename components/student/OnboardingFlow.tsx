@@ -6,9 +6,9 @@ import {OnboardingPaperPlate} from '../svg/OnboardingArt';
 import type {ExamKey} from '../../lib/onboarding';
 
 /** Where the one setup screen can send a new student. */
-export type OnboardingDestination = '/practice' | '/log';
+export type OnboardingDestination = '/' | '/log';
 
-export const PRACTICE_DESTINATION: OnboardingDestination = '/practice';
+export const PRACTICE_DESTINATION: OnboardingDestination = '/';
 export const LOG_DESTINATION: OnboardingDestination = '/log';
 
 export type SetupResult = {ok: false; message: string; field?: 'sitting'} | void;
@@ -372,7 +372,7 @@ export default function OnboardingFlow({
               aria-describedby={ctaHintId}
               disabled={isPending}
             >
-              {nextPath ? 'Save' : 'Start practising'}
+              {nextPath ? 'Save' : 'Save and continue'}
             </button>
             {nextPath ? (
               <div className="onboard__secondary">
@@ -381,8 +381,7 @@ export default function OnboardingFlow({
             ) : (
             <>
             <p id={ctaHintId} className="onboard__hint onboard__hint--center">
-              Today’s paper: questions picked for you. Mark each Sure, Unsure or Guess. Stop after any answer; it’s kept.
-              A {baselineCount}-question baseline is optional, on Home.
+              Saves your plan. Today’s paper and an optional {baselineCount}-question baseline are on Home.
             </p>
             <div className="onboard__secondary">
               <button

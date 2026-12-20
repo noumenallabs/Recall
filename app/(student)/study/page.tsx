@@ -11,7 +11,7 @@ export default async function StudyPage() {
   await requireStudent();
   const card = (await nextCard())?.value ?? null;
   return (
-    <main className="student-main">
+    <main id="main-content" tabIndex={-1} className="student-main">
       <StudyFlow initial={card} />
     </main>
   );

@@ -6,19 +6,21 @@ import {Pool} from 'pg';
 // that moment reports a missing title the student never sees. Wait for the title, then scan.
 async function axeViolations(page:Page){
  await expect(page).toHaveTitle(/\S/);
- return (await new AxeBuilder({page}).analyze()).violations.map(v=>v.id);
+ const violations=(await new AxeBuilder({page}).analyze()).violations;
+ // Name the offending elements in the log, so an intermittent failure on CI says what it saw.
+ for(const v of violations) for(const n of v.nodes) console.log(`axe ${v.id}: ${JSON.stringify(n.target)} ${n.html.slice(0,200)}`);
+ return violations.map(v=>v.id);
 }
 
 // Guest mode (RECALL_GUEST_MODE=1): no sign-in. Seeded by native-staging.mjs (RECALL_TEST_TRAPS=1).
-const startName='Start practising';
+const startName='Get started';
 const owner=()=>new Pool({connectionString:'postgres://recall_owner@127.0.0.1:4183/postgres',max:1});
-// Start lands on Today's paper; the baseline is optional and opened from Home.
+// No gates: Start lands on Home, where the baseline is an optional card.
 async function startToBaseline(page:Page){
  await page.getByRole('button',{name:startName}).click();
- await expect(page).toHaveURL(/\/onboarding$/);
- await page.getByRole('button',{name:'Skip setup'}).click();
- await expect(page).toHaveURL(/\/practice$/);
- await page.goto('/');
+ await expect(page).toHaveURL(/\/$/);
+ await expect(page.getByRole('heading',{name:'Your first paper is ready.'})).toBeVisible();
+ await expect(page.getByRole('link',{name:'Start today’s paper'})).toBeVisible();
  await page.getByRole('link',{name:'Take the baseline',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Baseline check'})).toBeVisible();
 }
@@ -73,11 +75,11 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  page.on('response',async r=>{if(r.request().method()==='POST'){try{bodies.push(await r.text());}catch{}}});
  await page.goto('/');
  await startToBaseline(page);
- // A second Start (double tap, back button) keeps this guest: it goes to Today's paper, and the
+ // A second Start (double tap, back button) keeps this guest: it goes to Home, and the
  // baseline in progress is still there.
  const again=await page.request.post('/start',{headers:{'sec-fetch-site':'same-origin'},maxRedirects:0});
  expect(again.status()).toBe(303);
- expect(new URL(again.headers()['location'],page.url()).pathname).toBe('/practice');
+ expect(new URL(again.headers()['location'],page.url()).pathname).toBe('/');
  await page.reload();
  await expect(page.getByRole('heading',{name:'Baseline check'})).toBeVisible();
  expect(await axeViolations(page)).toEqual([]);
@@ -253,9 +255,7 @@ test('Start works before scripts load (JavaScript off), and cross-site posts are
  const page=await ctx.newPage();
  await page.goto('/');
  await page.getByRole('button',{name:startName}).click();
- await expect(page).toHaveURL(/\/onboarding$/);
- await page.getByRole('button',{name:'Skip setup'}).click();
- expect(new URL(page.url()).pathname).toBe('/practice');
+ expect(new URL(page.url()).pathname).toBe('/');
  expect((await ctx.cookies()).some(c=>c.name.endsWith('session_token')&&c.httpOnly)).toBeTruthy();
  await ctx.close();
  const forged=await request.post('/start',{headers:{origin:'https://evil.example'},maxRedirects:0});
@@ -453,18 +453,20 @@ test('the guide page plays the three-minute tour in a same-site frame',async({pa
  expect((await request.get('/guide')).headers()['x-frame-options']).toBe('DENY');
 });
 
-test('new guest sets exam target on onboarding and sees it hydrated and persisted in CountdownPlanner',async({page})=>{
+test('new guest sets exam target on the setup screen and sees it hydrated and persisted in CountdownPlanner',async({page})=>{
  await page.goto('/');
  await page.getByRole('button',{name:startName}).click();
- await expect(page).toHaveURL(/\/onboarding$/);
+ await expect(page).toHaveURL(/\/$/);
+ // Setup is never a gate; it is opened on purpose (Settings links here).
+ await page.goto('/onboarding');
  await page.getByRole('button',{name:/INI-CET/}).click();
  const future=new Date();
  future.setUTCDate(future.getUTCDate()+45);
  const examDate=future.toISOString().slice(0,10);
  await page.getByLabel('Target exam date (optional)').fill(examDate);
  await page.getByText('90 min').click();
- await page.getByRole('button',{name:'Start practising'}).click();
- await expect(page).toHaveURL(/\/practice$/);
+ await page.getByRole('button',{name:'Save and continue'}).click();
+ await expect(page).toHaveURL(/\/$/);
 
  await page.goto('/progress');
  await expect(page.getByLabel('Exam date')).toHaveValue(examDate);
