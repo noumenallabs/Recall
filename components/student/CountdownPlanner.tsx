@@ -1,12 +1,14 @@
 'use client';
 
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useMemo, useState } from 'react';
 import {
   addDaysIso,
   buildCountdownPlan,
   replanAfterMissedDays,
 } from '../../lib/countdown-planner';
+import type { ExamKey } from '../../lib/onboarding';
 import type { RegisterRow } from '../../lib/traps';
 import { TimelineBar } from '../svg/Charts';
 import { previewActions, realActions } from './actions';
@@ -21,6 +23,8 @@ export interface CountdownPlannerProps {
   register: RegisterRow[];
   /** Questions due for review today, from the server: the planner's review figure for today. */
   dueNow: number;
+  /** Server-saved target exam track ('neetpg' | 'inicet'). */
+  initialExam?: ExamKey;
   /** Server-saved target exam date (YYYY-MM-DD) or null when not yet picked. */
   initialExamDate?: string | null;
   /** Server-saved daily study minutes (defaults to 60). */
@@ -35,11 +39,13 @@ export function CountdownPlanner({
   today,
   register,
   dueNow,
+  initialExam = 'neetpg',
   initialExamDate = null,
   initialDailyMinutes = DEFAULT_DAILY_MINUTES,
   missedDays = 0,
   preview = false,
 }: CountdownPlannerProps) {
+  const router = useRouter();
   const act = preview ? previewActions : realActions;
   const defaultExamDate = useMemo(
     () => addDaysIso(today, DEFAULT_HORIZON_DAYS),
@@ -47,6 +53,7 @@ export function CountdownPlanner({
   );
 
   const hasInitialDate = Boolean(initialExamDate && ISO_DATE_PATTERN.test(initialExamDate));
+  const [exam, setExam] = useState<ExamKey>(initialExam === 'inicet' ? 'inicet' : 'neetpg');
   const [examDate, setExamDate] = useState<string>(
     hasInitialDate ? initialExamDate! : defaultExamDate
   );
@@ -106,6 +113,25 @@ export function CountdownPlanner({
     void persist(dateSet ? examDate : null, nextMinutes);
   }
 
+  async function handleExamChange(nextExam: ExamKey): Promise<void> {
+    if (nextExam === exam) return;
+    const prevExam = exam;
+    setExam(nextExam);
+    setSaving(true);
+    setSaveStatus(null);
+    const result = await act.setExamTrackAction(nextExam);
+    setSaving(false);
+    if (!result.ok) {
+      setExam(prevExam);
+      setSaveStatus({ tone: 'error', text: result.message });
+      return;
+    }
+    setSaveStatus({ tone: 'ok', text: 'Exam track saved.' });
+    if (!preview) {
+      router.refresh();
+    }
+  }
+
   const daysLabel =
     plan.daysLeft === 0
       ? 'Exam day'
@@ -163,6 +189,32 @@ export function CountdownPlanner({
       ) : null}
 
       <div className="home-row planner-controls">
+        <div className="planner-exam-field">
+          <span id="countdown-exam-label" className="home-muted">Exam</span>
+          <div className="planner-segmented" role="group" aria-labelledby="countdown-exam-label">
+            <button
+              type="button"
+              className="planner-segmented__btn"
+              aria-pressed={exam === 'neetpg'}
+              data-selected={exam === 'neetpg' ? 'true' : 'false'}
+              onClick={() => void handleExamChange('neetpg')}
+              disabled={saving}
+            >
+              NEET-PG
+            </button>
+            <button
+              type="button"
+              className="planner-segmented__btn"
+              aria-pressed={exam === 'inicet'}
+              data-selected={exam === 'inicet' ? 'true' : 'false'}
+              onClick={() => void handleExamChange('inicet')}
+              disabled={saving}
+            >
+              INI-CET
+            </button>
+          </div>
+        </div>
+
         <label htmlFor="countdown-exam-date" className="planner-date-label">
           <span className="home-muted">Exam date</span>
           <input

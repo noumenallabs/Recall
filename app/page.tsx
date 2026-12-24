@@ -21,10 +21,15 @@ async function StudentHomeContent({obOn}: {obOn: boolean}) {
  const ob = bundle?.onboarding ?? null;
  const queues = bundle?.queues ?? null;
  const resolvedIssues = bundle?.resolvedIssues ?? null;
+ const profile = bundle?.profile ?? null;
  if (!prog || !h) {
   throw new Error('Failed to load student home.');
  }
  const firstWeek = obOn && ob ? {items: ob.firstWeek, dismissed: ob.firstWeekDismissedAt !== null} : null;
+ const exam = profile?.exam ?? ob?.exam ?? 'neetpg';
+ const targetSitting = profile?.targetSitting ?? ob?.targetSitting ?? null;
+ const dailyMinutes = profile?.dailyMinutes ?? ob?.dailyMinutes ?? 60;
+ const setupDismissed = Boolean(ob?.completedAt || ob?.skippedAt);
  return (
   <Today
    trapSummary={trapSummary}
@@ -34,6 +39,11 @@ async function StudentHomeContent({obOn}: {obOn: boolean}) {
    firstWeek={firstWeek}
    queues={queues}
    resolvedIssues={resolvedIssues ?? 0}
+   exam={exam}
+   targetSitting={targetSitting}
+   dailyMinutes={dailyMinutes}
+   setupDismissed={setupDismissed}
+   onboardingEnabled={obOn}
   />
  );
 }

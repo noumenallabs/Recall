@@ -323,6 +323,7 @@ export function ProgressView({
               today={home.today}
               register={home.register}
               dueNow={home.dueNow}
+              initialExam={exam}
               initialExamDate={examDate}
               initialDailyMinutes={dailyMinutes}
               missedDays={missedDays}
