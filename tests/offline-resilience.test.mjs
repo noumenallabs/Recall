@@ -311,8 +311,10 @@ test('concurrent OfflineQueueFlusher and usePracticeSession flushes coalesce wit
 test('OfflineQueueFlusher, usePracticeSession, PwaManager, and practice page are wired to persisted sync receipts', () => {
   const flusher = src('components/student/OfflineQueueFlusher.tsx');
   assert.match(flusher, /flushOfflineQueueBatch\(replayQueuedAnswers/);
-  assert.match(flusher, /correct:\s*r\.data\.correct/);
-  assert.match(flusher, /dueOn:\s*r\.data\.dueOn/);
+  const sender = src('components/student/replay-answer.ts');
+  assert.match(sender, /summary:\s*\{/);
+  assert.match(sender, /correct:\s*Boolean\(result\.correct\)/);
+  assert.match(sender, /dueOn:\s*result\.dueOn/);
   assert.match(flusher, /notifyOfflineStateChange\(\)/);
 
   const session = src('components/student/usePracticeSession.ts');

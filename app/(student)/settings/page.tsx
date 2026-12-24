@@ -16,23 +16,23 @@ export default async function SettingsPage() {
     settingsBundle(),
     verifiedUser(),
   ]);
-  const data = bundle?.overview ?? null;
+  const counts = bundle?.counts ?? null;
   const profile = bundle?.profile ?? null;
   const resolved = bundle?.resolvedIssues ?? null;
-  const paused = bundle?.suspended ?? null;
   const guest = Boolean((user as {isAnonymous?: boolean} | null)?.isAnonymous);
   const canUpgradeEmail = guest && Boolean(authConfig()?.smtp);
   const email = !guest && user?.email ? user.email : null;
-  if (!data) throw new Error('Failed to load student settings.');
+  if (!bundle) throw new Error('Failed to load student settings.');
   const prefs = {
-    exam: profile?.exam ?? data.prefs?.exam ?? ('neetpg' as const),
-    showMarks: profile?.showMarks ?? data.prefs?.showMarks ?? false,
-    reminder: profile?.reminder ?? data.prefs?.reminder ?? null,
+    exam: profile?.exam ?? ('neetpg' as const),
+    showMarks: profile?.showMarks ?? false,
+    reminder: profile?.reminder ?? null,
     reminderTz: profile?.reminderTz ?? 'Asia/Kolkata',
     reminderEnabled: profile?.reminderEnabled ?? false,
     reminderChannel: profile?.reminderChannel ?? ('email' as const),
   };
-  const pausedCount = paused?.length ?? 0;
+  const conceptCount = counts?.conceptCount ?? 0;
+  const pausedCount = counts?.pausedCount ?? 0;
   return (
     <main id="main-content" tabIndex={-1} className="student-main rd-settings-page">
       <h1 className="rd-h1">Settings</h1>
@@ -46,7 +46,7 @@ export default async function SettingsPage() {
         resolvedReportsCount={resolved ?? 0}
         hasPushSubscription={profile?.hasPushSubscription ?? false}
         vapidPublicKey={process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? null}
-        concepts={data.concepts}
+        conceptCount={conceptCount}
         showOnboarding={onboardingEnabled()}
         guest={guest}
         canUpgradeEmail={canUpgradeEmail}

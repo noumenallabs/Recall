@@ -118,6 +118,7 @@ test('traps schema, RPCs and grants', async t => {
    ['traps.overview()', []],
    ['traps.student_prefs()', []],
    ['traps.today_trap_summary()', []],
+   ['traps.settings_counts()', []],
    ['traps.next_card()', []],
    ['traps.answer($1::uuid,$1::uuid,array[0],$2,$3,null::uuid)', [NIL, 'sure', 'practice']],
    ['traps.hunt($1, 3)', ['Medicine']],

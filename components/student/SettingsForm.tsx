@@ -102,6 +102,7 @@ export function SettingsForm({
   hasPushSubscription = false,
   vapidPublicKey = null,
   concepts = [],
+  conceptCount,
   preview = false,
   showOnboarding = false,
   guest = false,
@@ -118,6 +119,7 @@ export function SettingsForm({
   hasPushSubscription?: boolean;
   vapidPublicKey?: string | null;
   concepts?: readonly ConceptRow[];
+  conceptCount?: number;
   preview?: boolean;
   showOnboarding?: boolean;
   guest?: boolean;
@@ -126,6 +128,7 @@ export function SettingsForm({
   signOutSlot?: ReactNode;
 }) {
   const act = preview ? previewActions : realActions;
+  const effectiveConceptCount = conceptCount ?? concepts.length;
   const {announceAssertive, announcePolite} = useAnnouncer();
   const [exam, setExam] = useState<Prefs['exam']>(initial.exam);
   const [targetSitting, setTargetSitting] = useState<string>(initialTargetSitting ?? '');
@@ -184,7 +187,7 @@ export function SettingsForm({
 
   // Anki export state
   const [ankiExportNotice, setAnkiExportNotice] = useState<string | null>(null);
-  const [ankiExporting, setAnkiExporting] = useState(false);
+  const [ankiExporting, setAnkiExporting] = useState<'apkg' | 'tsv' | null>(null);
 
   const [replaying, setReplaying] = useState(false);
   const [tipsResetNotice, setTipsResetNotice] = useState<{tone: 'ok' | 'error'; text: string} | null>(null);
@@ -555,10 +558,17 @@ export function SettingsForm({
     URL.revokeObjectURL(url);
   }
 
+  function exportedCardCount(response: Response, fallback: number): number {
+    const raw = response.headers.get('x-recall-card-count');
+    if (raw === null) return fallback;
+    const parsed = Number.parseInt(raw, 10);
+    return Number.isFinite(parsed) && parsed >= 0 ? parsed : fallback;
+  }
+
   async function handleExportApkg() {
     if (ankiExporting) return;
     setAnkiExportNotice(null);
-    setAnkiExporting(true);
+    setAnkiExporting('apkg');
     try {
       const response = preview
         ? await fetch('/api/anki/export', {
@@ -572,7 +582,8 @@ export function SettingsForm({
       }
       const blob = await response.blob();
       downloadBlob(blob, 'recall-traps.apkg');
-      const msg = `Downloaded recall-traps.apkg (${concepts.length} ${concepts.length === 1 ? 'card' : 'cards'}).`;
+      const count = exportedCardCount(response, effectiveConceptCount);
+      const msg = `Downloaded recall-traps.apkg (${count} ${count === 1 ? 'card' : 'cards'}).`;
       setAnkiExportNotice(msg);
       announcePolite(msg);
     } catch {
@@ -580,23 +591,47 @@ export function SettingsForm({
       setAnkiExportNotice(msg);
       announceAssertive(msg);
     } finally {
-      setAnkiExporting(false);
+      setAnkiExporting(null);
     }
   }
 
   async function handleExportTsv() {
-    if (concepts.length === 0) {
+    if (ankiExporting) return;
+    if (effectiveConceptCount === 0) {
       const msg = 'Log at least one trap before exporting to Anki.';
       setAnkiExportNotice(msg);
       announcePolite(msg);
       return;
     }
-    const {buildAnkiTsv} = await import('../../lib/calibration');
-    const tsv = buildAnkiTsv(concepts);
-    downloadBlob(new Blob([tsv], {type: 'text/tab-separated-values;charset=utf-8'}), 'recall-traps-anki.tsv');
-    const msg = `Downloaded recall-traps-anki.tsv (${concepts.length} ${concepts.length === 1 ? 'card' : 'cards'}).`;
-    setAnkiExportNotice(msg);
-    announcePolite(msg);
+    if (preview) {
+      const {buildAnkiTsv} = await import('../../lib/calibration');
+      const tsv = buildAnkiTsv(concepts);
+      downloadBlob(new Blob([tsv], {type: 'text/tab-separated-values;charset=utf-8'}), 'recall-traps-anki.tsv');
+      const msg = `Downloaded recall-traps-anki.tsv (${effectiveConceptCount} ${effectiveConceptCount === 1 ? 'card' : 'cards'}).`;
+      setAnkiExportNotice(msg);
+      announcePolite(msg);
+      return;
+    }
+    setAnkiExportNotice(null);
+    setAnkiExporting('tsv');
+    try {
+      const response = await fetch('/settings/export/anki?format=tsv', {cache: 'no-store'});
+      if (!response.ok) {
+        throw new Error('export failed');
+      }
+      const blob = await response.blob();
+      downloadBlob(blob, 'recall-traps-anki.tsv');
+      const count = exportedCardCount(response, effectiveConceptCount);
+      const msg = `Downloaded recall-traps-anki.tsv (${count} ${count === 1 ? 'card' : 'cards'}).`;
+      setAnkiExportNotice(msg);
+      announcePolite(msg);
+    } catch {
+      const msg = 'Could not generate the .tsv export. Please try again.';
+      setAnkiExportNotice(msg);
+      announceAssertive(msg);
+    } finally {
+      setAnkiExporting(null);
+    }
   }
 
   if (deleted) {
@@ -944,8 +979,8 @@ export function SettingsForm({
               <Button
                 type="button"
                 variant="secondary"
-                disabled={ankiExporting || concepts.length === 0}
-                loading={ankiExporting}
+                disabled={ankiExporting !== null || effectiveConceptCount === 0}
+                loading={ankiExporting === 'apkg'}
                 onClick={() => void handleExportApkg()}
               >
                 .apkg
@@ -953,7 +988,8 @@ export function SettingsForm({
               <Button
                 type="button"
                 variant="ghost"
-                disabled={concepts.length === 0}
+                disabled={ankiExporting !== null || effectiveConceptCount === 0}
+                loading={ankiExporting === 'tsv'}
                 onClick={() => void handleExportTsv()}
               >
                 .tsv
