@@ -1,12 +1,19 @@
 'use client';
 
-import {useEffect, useRef, useState} from 'react';
+import {useRef, useState} from 'react';
 import type {ChangeEvent, ReactNode} from 'react';
 import Link from 'next/link';
 import {Button, LinkButton, SegmentedTabs, TextField, useAnnouncer} from '../ui';
 import type {ConceptRow, Prefs, ReminderChannel, Subject} from '../../lib/traps';
 import {examMeta} from '../../lib/onboarding';
-import {COMMON_TIMEZONES, isValidTimeZone} from '../../lib/reminder-schedule';
+import {
+  COMMON_TIMEZONES,
+  canToggleStudyReminders,
+  computeNextReminderEnabled,
+  executePushDisconnect,
+  getReminderRowSummary,
+  isValidTimeZone,
+} from '../../lib/reminder-schedule';
 import {buildAnkiTsv} from '../../lib/calibration';
 import {
   MAX_APKG_BYTES,
@@ -121,7 +128,7 @@ export function SettingsForm({
   );
   const [pushSubscribed, setPushSubscribed] = useState(hasPushSubscription);
   const [pushBusy, setPushBusy] = useState(false);
-  const [pushNotice, setPushNotice] = useState<string | null>(null);
+  const [pushNotice, setPushNotice] = useState<{tone: 'ok' | 'error'; text: string} | null>(null);
   const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState<{tone: 'ok' | 'error'; text: string} | null>(null);
 
@@ -232,7 +239,13 @@ export function SettingsForm({
 
   function handleReminder(nextReminder: string) {
     const prev = currentPrefs();
-    const nextEnabled = nextReminder === '' ? false : reminderEnabled;
+    const nextEnabled = computeNextReminderEnabled({
+      prevReminder: reminder,
+      nextReminder,
+      reminderEnabled,
+      guest,
+      pushSubscribed,
+    });
     let nextTz = reminderTz;
     if (nextReminder && reminder === '' && typeof Intl !== 'undefined') {
       const detected = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -270,32 +283,48 @@ export function SettingsForm({
     void savePrefs({...prev, reminderChannel: nextChannel}, prev);
   }
 
-  useEffect(() => {
-    if (pushNotice) announcePolite(pushNotice);
-  }, [pushNotice, announcePolite]);
+  function reportPushNotice(tone: 'ok' | 'error', text: string) {
+    setPushNotice({tone, text});
+    if (tone === 'error') {
+      announceAssertive(text);
+    } else {
+      announcePolite(text);
+    }
+  }
 
   async function enableBrowserPush() {
     if (pushBusy) return;
     setPushBusy(true);
     setPushNotice(null);
     if (preview) {
+      const prev = currentPrefs();
+      const nextEnabled = Boolean(reminder);
       setPushSubscribed(true);
       setReminderChannel('push');
-      setReminderEnabled(Boolean(reminder));
+      setReminderEnabled(nextEnabled);
+      const prefsSaved = await savePrefs(
+        {...prev, reminderEnabled: nextEnabled, reminderChannel: 'push'},
+        prev,
+      );
       setPushBusy(false);
-      setPushNotice('Browser push reminders enabled on this device.');
+      if (prefsSaved) {
+        reportPushNotice('ok', 'Browser push reminders enabled on this device.');
+      } else {
+        setPushSubscribed(false);
+        reportPushNotice('error', 'Browser push connected, but reminder preferences could not be saved.');
+      }
       return;
     }
     if (typeof window === 'undefined' || !('Notification' in window) || !('serviceWorker' in navigator)) {
       setPushBusy(false);
-      setPushNotice('This browser does not support push notifications.');
+      reportPushNotice('error', 'This browser does not support push notifications.');
       return;
     }
     try {
       const permission = await Notification.requestPermission();
       if (permission !== 'granted') {
         setPushBusy(false);
-        setPushNotice('Notification permission was not granted.');
+        reportPushNotice('error', 'Notification permission was not granted.');
         return;
       }
       const reg = await navigator.serviceWorker.ready;
@@ -310,7 +339,7 @@ export function SettingsForm({
           : null);
       if (!sub) {
         setPushBusy(false);
-        setPushNotice('Browser push is not configured on this server yet.');
+        reportPushNotice('error', 'Browser push is not configured on this server yet.');
         return;
       }
       const p256dh = arrayBufferToBase64(sub.getKey('p256dh'));
@@ -322,7 +351,7 @@ export function SettingsForm({
       });
       if (!saved.ok) {
         setPushBusy(false);
-        setPushNotice(saved.message);
+        reportPushNotice('error', saved.message);
         return;
       }
       const prev = currentPrefs();
@@ -334,13 +363,52 @@ export function SettingsForm({
         {...prev, reminderEnabled: nextEnabled, reminderChannel: 'push'},
         prev,
       );
-      setPushNotice(
-        prefsSaved
-          ? 'Browser push reminders enabled on this device.'
-          : 'Browser push connected, but reminder preferences could not be saved.',
-      );
+      if (prefsSaved) {
+        reportPushNotice('ok', 'Browser push reminders enabled on this device.');
+      } else {
+        reportPushNotice('error', 'Browser push connected, but reminder preferences could not be saved.');
+      }
     } catch {
-      setPushNotice('Could not enable browser push notifications.');
+      reportPushNotice('error', 'Could not enable browser push notifications.');
+    } finally {
+      setPushBusy(false);
+    }
+  }
+
+  async function disconnectBrowserPush() {
+    if (pushBusy) return;
+    setPushBusy(true);
+    setPushNotice(null);
+    const prevPrefs = currentPrefs();
+    const prevPushSubscribed = pushSubscribed;
+    try {
+      await executePushDisconnect({
+        preview,
+        prevPrefs,
+        prevPushSubscribed,
+        guest,
+        getBrowserSubscription: async () => {
+          if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return null;
+          const reg = await navigator.serviceWorker.ready;
+          return reg.pushManager.getSubscription();
+        },
+        deletePushSubscription: (endpoint) => act.deletePushSubscriptionAction(endpoint),
+        savePrefs,
+        applyState: ({pushSubscribed: nextSubscribed, reminderEnabled: nextEnabled}) => {
+          setPushSubscribed(nextSubscribed);
+          setReminderEnabled(nextEnabled);
+        },
+        restoreState: ({pushSubscribed: restoredSubscribed, prefs: restoredPrefs}) => {
+          setPushSubscribed(restoredSubscribed);
+          restorePrefs(restoredPrefs);
+        },
+        onSuccess: (msg) => {
+          reportPushNotice('ok', msg);
+        },
+        onError: (msg) => {
+          reportPushNotice('error', msg);
+        },
+      });
     } finally {
       setPushBusy(false);
     }
@@ -739,13 +807,14 @@ export function SettingsForm({
             <span className="rd-set-row__main">
               <span className="rd-set-row__title">Study time &amp; reminders</span>
               <span className="rd-meta rd-set-row__sub">
-                {reminder && guest && !pushSubscribed
-                  ? 'Link an email or enable push to send reminders'
-                  : reminder && reminderEnabled
-                    ? `Daily ${reminderChannel === 'push' ? 'push' : 'email'} reminder (${reminderTz})`
-                    : reminder
-                      ? 'Reminders paused · tap to enable'
-                      : 'Get a daily nudge when reviews are due.'}
+                {getReminderRowSummary({
+                  reminder,
+                  reminderTz,
+                  reminderEnabled,
+                  reminderChannel,
+                  guest,
+                  pushSubscribed,
+                })}
               </span>
             </span>
             <span className="rd-meta rd-set-row__val">{reminder || 'Not set'}</span>
@@ -753,7 +822,7 @@ export function SettingsForm({
           </button>
           {timeOpen ? (
             <div className="rd-set-expand">
-              <div className="rd-set-time-controls" style={{display: 'flex', flexDirection: 'column', gap: 12}}>
+              <div className="rd-set-time-controls">
                 <TextField
                   label="Preferred study time (optional)"
                   type="time"
@@ -763,15 +832,14 @@ export function SettingsForm({
                 />
 
                 <div>
-                  <label htmlFor="reminder-tz-select" className="ui-label" style={{display: 'block', marginBottom: 4}}>
+                  <label htmlFor="reminder-tz-select" className="ui-label rd-set-field-label">
                     Timezone
                   </label>
                   <select
                     id="reminder-tz-select"
                     value={reminderTz}
                     onChange={(e) => handleReminderTz(e.target.value)}
-                    className="onboard__input"
-                    style={{width: '100%'}}
+                    className="onboard__input rd-set-tz-select"
                   >
                     {tzOptions.map((tz) => (
                       <option key={tz} value={tz}>
@@ -781,61 +849,65 @@ export function SettingsForm({
                   </select>
                 </div>
 
+                {canToggleStudyReminders({reminder, guest, pushSubscribed}) ? (
+                  <div className="rd-set-row rd-set-row--static rd-set-row--flush">
+                    <div className="rd-set-row__main">
+                      <p className="rd-set-row__title" id="reminder-active-label">Send daily study reminders</p>
+                      <p className="rd-meta rd-set-row__sub" id="reminder-active-hint">
+                        Deliver at {reminder} ({reminderTz}) when questions are due.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={reminderEnabled}
+                      aria-labelledby="reminder-active-label"
+                      aria-describedby="reminder-active-hint"
+                      className={`rd-switch${reminderEnabled ? ' rd-switch--on' : ''}`}
+                      onClick={handleReminderEnabled}
+                    >
+                      <span className="rd-switch__thumb" />
+                    </button>
+                  </div>
+                ) : null}
+
                 {reminder && guest ? (
-                  <div
-                    style={{
-                      padding: '10px 12px',
-                      borderRadius: 'var(--radius-s)',
-                      border: '1px solid var(--line)',
-                      background: 'var(--surface)',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: 8,
-                    }}
-                  >
-                    <p className="ui-small" style={{margin: 0}}>
-                      Guest profiles don&apos;t have an email address. Link an email to get reminders across devices, or
-                      enable browser push notifications on this device.
+                  <div className="rd-set-guest-box">
+                    <p className="ui-small rd-set-guest-box__text">
+                      {pushSubscribed
+                        ? 'Guest profiles don’t have an email address. Link an email for reminders across devices, or manage browser push on this device.'
+                        : 'Guest profiles don’t have an email address. Link an email to get reminders across devices, or enable browser push notifications on this device.'}
                     </p>
-                    <div style={{display: 'flex', flexWrap: 'wrap', gap: 8}}>
+                    <div className="rd-set-guest-actions">
                       <LinkButton href="/sign-in" variant="secondary">
                         Sign in with email
                       </LinkButton>
-                      <Button
-                        type="button"
-                        variant="secondary"
-                        loading={pushBusy}
-                        onClick={() => void enableBrowserPush()}
-                      >
-                        {pushSubscribed ? 'Push notifications enabled' : 'Enable browser push'}
-                      </Button>
+                      {pushSubscribed ? (
+                        <Button
+                          type="button"
+                          variant="secondary"
+                          loading={pushBusy}
+                          onClick={() => void disconnectBrowserPush()}
+                        >
+                          Disconnect browser push
+                        </Button>
+                      ) : (
+                        <Button
+                          type="button"
+                          variant="secondary"
+                          loading={pushBusy}
+                          onClick={() => void enableBrowserPush()}
+                        >
+                          Enable browser push
+                        </Button>
+                      )}
                     </div>
                   </div>
                 ) : null}
 
                 {reminder && !guest ? (
                   <>
-                    <div className="rd-set-row rd-set-row--static" style={{padding: '4px 0'}}>
-                      <div className="rd-set-row__main">
-                        <p className="rd-set-row__title" id="reminder-active-label">Send daily study reminders</p>
-                        <p className="rd-meta rd-set-row__sub" id="reminder-active-hint">
-                          Deliver at {reminder} ({reminderTz}) when questions are due.
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        role="switch"
-                        aria-checked={reminderEnabled}
-                        aria-labelledby="reminder-active-label"
-                        aria-describedby="reminder-active-hint"
-                        className={`rd-switch${reminderEnabled ? ' rd-switch--on' : ''}`}
-                        onClick={handleReminderEnabled}
-                      >
-                        <span className="rd-switch__thumb" />
-                      </button>
-                    </div>
-
-                    <div className="rd-set-row rd-set-row--static" style={{padding: '4px 0'}}>
+                    <div className="rd-set-row rd-set-row--static rd-set-row--flush">
                       <div className="rd-set-row__main">
                         <p className="rd-set-row__title">Delivery channel</p>
                       </div>
@@ -852,32 +924,56 @@ export function SettingsForm({
                       />
                     </div>
 
-                    {reminderChannel === 'push' ? (
-                      <div>
-                        <Button
-                          type="button"
-                          variant="secondary"
-                          loading={pushBusy}
-                          onClick={() => void enableBrowserPush()}
-                        >
-                          {pushSubscribed ? 'Browser push connected' : 'Enable browser push on this device'}
-                        </Button>
+                    {reminderChannel === 'push' || pushSubscribed ? (
+                      <div className="rd-set-push-actions">
+                        {pushSubscribed ? (
+                          <Button
+                            type="button"
+                            variant="secondary"
+                            loading={pushBusy}
+                            onClick={() => void disconnectBrowserPush()}
+                          >
+                            Disconnect browser push
+                          </Button>
+                        ) : (
+                          <Button
+                            type="button"
+                            variant="secondary"
+                            loading={pushBusy}
+                            onClick={() => void enableBrowserPush()}
+                          >
+                            Enable browser push on this device
+                          </Button>
+                        )}
                       </div>
                     ) : null}
                   </>
                 ) : null}
 
+                {!reminder && pushSubscribed ? (
+                  <div className="rd-set-push-actions">
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      loading={pushBusy}
+                      onClick={() => void disconnectBrowserPush()}
+                    >
+                      Disconnect browser push
+                    </Button>
+                  </div>
+                ) : null}
+
                 {pushNotice ? (
-                  <p className="rd-meta" style={{margin: 0}}>
-                    {pushNotice}
+                  <p className={`${pushNotice.tone === 'error' ? 'student-error' : 'rd-meta'} rd-set-push-notice`}>
+                    {pushNotice.text}
                   </p>
                 ) : null}
 
                 {reminder ? (
-                  <div>
+                  <div className="rd-set-clear-time">
                     <Button
                       type="button"
-                      variant="secondary"
+                      variant="ghost"
                       onClick={() => handleReminder('')}
                     >
                       Clear study time
