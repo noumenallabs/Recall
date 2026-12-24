@@ -3,7 +3,7 @@
 import {useActionState, useEffect} from 'react';
 import {useRouter} from 'next/navigation';
 import {upgradeGuestEmail, type GuestUpgradeState} from '../../app/actions';
-import {Button} from '../ui';
+import {Button, TextField} from '../ui';
 import {clearRecallStorage} from './ProfileScope';
 
 const INITIAL: GuestUpgradeState = {step: 'email'};
@@ -34,16 +34,16 @@ export function GuestUpgradeForm({
   }
 
   return (
-    <form className="accessform" action={action}>
+    <form className="rd-account-form" action={action}>
       {redirectTo ? <input type="hidden" name="redirectTo" value={redirectTo} /> : null}
 
       {state.step === 'email' ? (
         <>
-          <label htmlFor="upgrade-email">Email address</label>
-          <input
-            type="email"
+          <TextField
             id="upgrade-email"
             name="email"
+            type="email"
+            label="Email address"
             autoComplete="email"
             maxLength={254}
             required
@@ -60,10 +60,10 @@ export function GuestUpgradeForm({
           <p className="ui-small student-muted">
             Code requested for <strong>{state.email}</strong>
           </p>
-          <label htmlFor="upgrade-token">6-digit code</label>
-          <input
+          <TextField
             id="upgrade-token"
             name="token"
+            label="6-digit code"
             inputMode="numeric"
             autoComplete="one-time-code"
             pattern="[0-9]{6}"
@@ -103,7 +103,7 @@ export function GuestUpgradeForm({
               Guest study history cannot be merged into this account. You can switch to it without merging.
             </p>
           )}
-          <div className="student-cta-group" style={{marginTop: 8}}>
+          <div className="student-cta-group rd-account-form__actions">
             {state.canMerge ? (
               <Button
                 type="submit"

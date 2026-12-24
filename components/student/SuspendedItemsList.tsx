@@ -1,7 +1,7 @@
 'use client';
 
 import {useState} from 'react';
-import {Button, EmptyState, LinkButton, Tag} from '../ui';
+import {Button, Card, EmptyState, LinkButton, Tag} from '../ui';
 import type {SuspendedItemRow} from '../../lib/traps';
 import {previewActions, realActions} from './actions';
 import {formatDay} from './format';
@@ -42,7 +42,7 @@ export function SuspendedItemsList({initialItems, preview = false}: {initialItem
     <div className="student-section">
       {error ? <p className="student-error" role="alert">{error}</p> : null}
       {items.map((item) => (
-        <article key={item.itemId} className="ui-card student-section">
+        <Card as="article" key={item.itemId} className="student-section">
           <div className="student-card-head">
             <div className="student-card-tags">
               {item.subject ? <Tag>{item.subject}</Tag> : null}
@@ -63,7 +63,7 @@ export function SuspendedItemsList({initialItems, preview = false}: {initialItem
               Un-suspend
             </Button>
           </div>
-        </article>
+        </Card>
       ))}
     </div>
   );

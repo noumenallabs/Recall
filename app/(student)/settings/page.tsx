@@ -37,8 +37,8 @@ export default async function SettingsPage() {
   return (
     <main id="main-content" tabIndex={-1} className="student-main rd-settings-page">
       <h1 className="rd-h1">Settings</h1>
-      <p className="rd-meta rd-settings-sub">Changes save as you make them.</p>
-      <p className="ui-small" style={{marginBottom: 16, display: 'flex', gap: 16, flexWrap: 'wrap'}}>
+      <p className="rd-set-meta rd-settings-sub">Changes save as you make them.</p>
+      <p className="ui-small rd-settings-links">
         <Link href="/settings/reports">
           Your question reports{resolved && resolved > 0 ? ` (${resolved} updated)` : ''}
         </Link>

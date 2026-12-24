@@ -681,23 +681,57 @@ main:has(.rd-set-wrap) {
 }
 
 .rd-settings-sub {
-  margin: 4px 0 0;
+  margin: var(--space-1) 0 0;
+}
+
+.rd-settings-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-3) 0 var(--space-4);
+}
+
+.rd-settings-subbar {
+  position: static;
+  background: transparent;
+  border-bottom: 1px solid var(--rule);
+  padding-top: 0;
+}
+
+.rd-settings-subbar .ui-appbar__inner {
+  min-height: 44px;
+  padding: 0;
 }
 
 .rd-set-wrap {
-  padding-bottom: 32px;
+  padding-bottom: var(--space-7);
+}
+
+.rd-set-deleted {
+  margin-top: var(--space-6);
 }
 
 .rd-set-status {
-  margin: 10px 0 0;
+  margin: var(--space-3) 0 0;
 }
 
 .rd-set-group-label {
-  margin: 22px 0 8px;
+  margin: var(--space-6) 0 var(--space-2);
+  font-size: var(--text-xs);
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.rd-set-meta {
+  font-size: var(--text-meta);
+  line-height: 1.4;
+  color: var(--ink-2);
 }
 
 .rd-set-card {
-  padding: 0;
   overflow: hidden;
 }
 
@@ -815,6 +849,56 @@ main:has(.rd-set-wrap) {
 .rd-set-time-controls {
   display: flex;
   flex-direction: column;
+  gap: var(--space-3);
+}
+
+.rd-set-callout {
+  padding: var(--space-3);
+  border-radius: var(--radius-s);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.rd-set-callout__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.rd-set-row--nested {
+  padding: var(--space-1) 0;
+}
+
+.rd-set-note {
+  margin: 0;
+}
+
+.rd-set-expand-cta {
+  margin-top: var(--space-3);
+}
+
+.rd-set-about-p {
+  margin-top: var(--space-3);
+}
+
+.rd-set-row-notice {
+  padding: 0 14px var(--space-3);
+}
+
+.rd-set-cta-group {
+  margin-top: var(--space-3);
+}
+
+.rd-account-form {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.rd-account-form__actions {
+  margin-top: var(--space-2);
 }
 
 /* ── Bulk GT & Anki import/export ─────────────────────────────── */

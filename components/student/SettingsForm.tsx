@@ -3,7 +3,7 @@
 import {useEffect, useRef, useState} from 'react';
 import type {ChangeEvent, ReactNode} from 'react';
 import Link from 'next/link';
-import {Button, LinkButton, SegmentedTabs, TextField, useAnnouncer} from '../ui';
+import {Button, Card, LinkButton, SegmentedTabs, SelectField, TextField, useAnnouncer} from '../ui';
 import type {ConceptRow, Prefs, ReminderChannel, Subject} from '../../lib/traps';
 import {examMeta} from '../../lib/onboarding';
 import {COMMON_TIMEZONES, isValidTimeZone} from '../../lib/reminder-schedule';
@@ -647,7 +647,7 @@ export function SettingsForm({
 
   if (deleted) {
     return (
-      <section className="student-section" aria-labelledby="deleted-heading" style={{marginTop: 22}}>
+      <section className="student-section rd-set-deleted" aria-labelledby="deleted-heading">
         <h2 id="deleted-heading" className="ui-heading">Your study data was deleted.</h2>
         <p className="ui-small student-muted">
           Removed: your answers, review schedule, baseline and recheck results, logged tests and mistakes, concept
@@ -664,7 +664,7 @@ export function SettingsForm({
     <div className="rd-set-wrap">
       {saving || status ? (
         <p
-          className={`rd-set-status ${!saving && status?.tone === 'error' ? 'student-error' : 'rd-meta'}`}
+          className={`rd-set-status ${!saving && status?.tone === 'error' ? 'student-error' : 'rd-set-meta'}`}
         >
           {saving ? 'Saving…' : status?.text}
         </p>
@@ -672,8 +672,8 @@ export function SettingsForm({
 
       {/* STUDY */}
       <section aria-labelledby="prefs-heading">
-        <p id="prefs-heading" className="rd-caps rd-set-group-label">STUDY</p>
-        <div className="rd-card rd-set-card">
+        <p id="prefs-heading" className="rd-set-group-label">STUDY</p>
+        <Card padding="none" className="rd-set-card">
           <div className="rd-set-row rd-set-row--static">
             <div className="rd-set-row__main">
               <p className="rd-set-row__title">Exam</p>
@@ -694,7 +694,7 @@ export function SettingsForm({
           <div className="rd-set-row rd-set-row--static rd-set-row--rule">
             <div className="rd-set-row__main">
               <p className="rd-set-row__title" id="marks-label">Show marks lost</p>
-              <p className="rd-meta rd-set-row__sub" id="marks-hint">
+              <p className="rd-set-meta rd-set-row__sub" id="marks-hint">
                 Shown on your Mark sheet using {shortMarking(exam)} marking.
               </p>
             </div>
@@ -714,7 +714,7 @@ export function SettingsForm({
           <div className="rd-set-row rd-set-row--static rd-set-row--rule">
             <div className="rd-set-row__main">
               <p className="rd-set-row__title" id="shortcuts-label">Keyboard shortcuts</p>
-              <p className="rd-meta rd-set-row__sub" id="shortcuts-hint">
+              <p className="rd-set-meta rd-set-row__sub" id="shortcuts-hint">
                 Single-key shortcuts (1–9, A–H for answers; S, U, G for confidence). Enter and arrow keys stay active.
               </p>
             </div>
@@ -738,7 +738,7 @@ export function SettingsForm({
           >
             <span className="rd-set-row__main">
               <span className="rd-set-row__title">Study time &amp; reminders</span>
-              <span className="rd-meta rd-set-row__sub">
+              <span className="rd-set-meta rd-set-row__sub">
                 {reminder && guest && !pushSubscribed
                   ? 'Link an email or enable push to send reminders'
                   : reminder && reminderEnabled
@@ -748,12 +748,12 @@ export function SettingsForm({
                       : 'Get a daily nudge when reviews are due.'}
               </span>
             </span>
-            <span className="rd-meta rd-set-row__val">{reminder || 'Not set'}</span>
+            <span className="rd-set-meta rd-set-row__val">{reminder || 'Not set'}</span>
             <Chevron open={timeOpen} />
           </button>
           {timeOpen ? (
             <div className="rd-set-expand">
-              <div className="rd-set-time-controls" style={{display: 'flex', flexDirection: 'column', gap: 12}}>
+              <div className="rd-set-time-controls">
                 <TextField
                   label="Preferred study time (optional)"
                   type="time"
@@ -762,42 +762,26 @@ export function SettingsForm({
                   hint="Sent at most once a day when due reviews remain, and skipped if you already met today’s goal."
                 />
 
-                <div>
-                  <label htmlFor="reminder-tz-select" className="ui-label" style={{display: 'block', marginBottom: 4}}>
-                    Timezone
-                  </label>
-                  <select
-                    id="reminder-tz-select"
-                    value={reminderTz}
-                    onChange={(e) => handleReminderTz(e.target.value)}
-                    className="onboard__input"
-                    style={{width: '100%'}}
-                  >
-                    {tzOptions.map((tz) => (
-                      <option key={tz} value={tz}>
-                        {tz}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                <SelectField
+                  id="reminder-tz-select"
+                  label="Timezone"
+                  value={reminderTz}
+                  onChange={(e) => handleReminderTz(e.target.value)}
+                >
+                  {tzOptions.map((tz) => (
+                    <option key={tz} value={tz}>
+                      {tz}
+                    </option>
+                  ))}
+                </SelectField>
 
                 {reminder && guest ? (
-                  <div
-                    style={{
-                      padding: '10px 12px',
-                      borderRadius: 'var(--radius-s)',
-                      border: '1px solid var(--line)',
-                      background: 'var(--surface)',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: 8,
-                    }}
-                  >
-                    <p className="ui-small" style={{margin: 0}}>
+                  <div className="rd-set-callout">
+                    <p className="ui-small rd-set-note">
                       Guest profiles don&apos;t have an email address. Link an email to get reminders across devices, or
                       enable browser push notifications on this device.
                     </p>
-                    <div style={{display: 'flex', flexWrap: 'wrap', gap: 8}}>
+                    <div className="rd-set-callout__actions">
                       <LinkButton href="/sign-in" variant="secondary">
                         Sign in with email
                       </LinkButton>
@@ -815,10 +799,10 @@ export function SettingsForm({
 
                 {reminder && !guest ? (
                   <>
-                    <div className="rd-set-row rd-set-row--static" style={{padding: '4px 0'}}>
+                    <div className="rd-set-row rd-set-row--static rd-set-row--nested">
                       <div className="rd-set-row__main">
                         <p className="rd-set-row__title" id="reminder-active-label">Send daily study reminders</p>
-                        <p className="rd-meta rd-set-row__sub" id="reminder-active-hint">
+                        <p className="rd-set-meta rd-set-row__sub" id="reminder-active-hint">
                           Deliver at {reminder} ({reminderTz}) when questions are due.
                         </p>
                       </div>
@@ -835,7 +819,7 @@ export function SettingsForm({
                       </button>
                     </div>
 
-                    <div className="rd-set-row rd-set-row--static" style={{padding: '4px 0'}}>
+                    <div className="rd-set-row rd-set-row--static rd-set-row--nested">
                       <div className="rd-set-row__main">
                         <p className="rd-set-row__title">Delivery channel</p>
                       </div>
@@ -868,7 +852,7 @@ export function SettingsForm({
                 ) : null}
 
                 {pushNotice ? (
-                  <p className="rd-meta" style={{margin: 0}}>
+                  <p className="rd-set-meta rd-set-note">
                     {pushNotice}
                   </p>
                 ) : null}
@@ -887,13 +871,13 @@ export function SettingsForm({
               </div>
             </div>
           ) : null}
-        </div>
+        </Card>
       </section>
 
       {/* YOUR DATA */}
       <section aria-labelledby="data-heading">
-        <p id="data-heading" className="rd-caps rd-set-group-label">YOUR DATA</p>
-        <div className="rd-card rd-set-card">
+        <p id="data-heading" className="rd-set-group-label">YOUR DATA</p>
+        <Card padding="none" className="rd-set-card">
           <a
             href="/settings/export"
             download
@@ -901,7 +885,7 @@ export function SettingsForm({
           >
             <span className="rd-set-row__main">
               <span className="rd-set-row__title">Download my study history</span>
-              <span className="rd-meta rd-set-row__sub">
+              <span className="rd-set-meta rd-set-row__sub">
                 A backup file of your answers, logs, and settings (JSON format). Not a sign-in or restore code.
               </span>
             </span>
@@ -911,11 +895,11 @@ export function SettingsForm({
           <div className="rd-set-row rd-set-row--static rd-set-row--rule rd-set-anki-export">
             <div className="rd-set-row__main">
               <p className="rd-set-row__title">Export traps to Anki</p>
-              <p className="rd-meta rd-set-row__sub">
+              <p className="rd-set-meta rd-set-row__sub">
                 Packaged .apkg deck with subject tags and study prompts, or plain .tsv.
               </p>
               {ankiExportNotice ? (
-                <p className="rd-meta rd-set-row__sub">{ankiExportNotice}</p>
+                <p className="rd-set-meta rd-set-row__sub">{ankiExportNotice}</p>
               ) : null}
             </div>
             <div className="rd-set-anki-actions">
@@ -947,7 +931,7 @@ export function SettingsForm({
           >
             <span className="rd-set-row__main">
               <span className="rd-set-row__title">Import from Anki (.apkg or .tsv)</span>
-              <span className="rd-meta rd-set-row__sub">
+              <span className="rd-set-meta rd-set-row__sub">
                 Match cards from an Anki deck into your Recall trap log.
               </span>
             </span>
@@ -965,7 +949,7 @@ export function SettingsForm({
               />
               {ankiRows === null ? (
                 <div className="rd-bulk-panel">
-                  <p className="ui-small student-muted" style={{margin: 0}}>
+                  <p className="ui-small student-muted rd-set-note">
                     Upload a legacy Anki deck (.apkg, up to 10 MB) or tab-separated notes (.tsv / .txt, up to 1 MB).
                     HTML is stripped and nothing is saved until you confirm.
                   </p>
@@ -986,8 +970,8 @@ export function SettingsForm({
                   ) : null}
                   {ankiError ? (
                     <div className="rd-bulk-review__alert">
-                      <p className="student-error" style={{margin: 0}}>{ankiError.error}</p>
-                      <p className="ui-small student-muted" style={{margin: 0}}>{ankiError.recovery}</p>
+                      <p className="student-error rd-set-note">{ankiError.error}</p>
+                      <p className="ui-small student-muted rd-set-note">{ankiError.recovery}</p>
                     </div>
                   ) : null}
                 </div>
@@ -1038,23 +1022,22 @@ export function SettingsForm({
               <Button
                 variant="danger-ghost"
                 size="lg"
-                className="student-cta"
+                className="student-cta rd-set-expand-cta"
                 disabled={confirm !== CONFIRM_WORD}
                 loading={deleting}
                 onClick={() => void deleteAll()}
-                style={{marginTop: 12}}
               >
                 Delete everything
               </Button>
             </div>
           ) : null}
-        </div>
+        </Card>
       </section>
 
       {/* ACCOUNT */}
       <section aria-labelledby="access-heading">
-        <p id="access-heading" className="rd-caps rd-set-group-label">ACCOUNT</p>
-        <div className="rd-card rd-set-card">
+        <p id="access-heading" className="rd-set-group-label">ACCOUNT</p>
+        <Card padding="none" className="rd-set-card">
           {guest && canUpgradeEmail ? (
             <>
               <button
@@ -1065,7 +1048,7 @@ export function SettingsForm({
               >
                 <span className="rd-set-row__main">
                   <span className="rd-set-row__title">Save progress with email</span>
-                  <span className="rd-meta rd-set-row__sub">
+                  <span className="rd-set-meta rd-set-row__sub">
                     Link an email code to keep your history across devices.
                   </span>
                 </span>
@@ -1083,11 +1066,11 @@ export function SettingsForm({
             <div className="rd-set-row rd-set-row--static">
               <div className="rd-set-row__main">
                 <p className="rd-set-row__title">Email</p>
-                <p className="rd-meta rd-set-row__sub">
+                <p className="rd-set-meta rd-set-row__sub">
                   Sign in on any device with a 6-digit code sent to this address.
                 </p>
               </div>
-              <span className="rd-meta rd-set-row__val">{email}</span>
+              <span className="rd-set-meta rd-set-row__val">{email}</span>
             </div>
           ) : null}
 
@@ -1111,13 +1094,13 @@ export function SettingsForm({
                 logging and that trap stays out of your queue.
               </p>
               {guest ? (
-                <p className="ui-small student-muted" style={{marginTop: 10}}>
+                <p className="ui-small student-muted rd-set-about-p">
                   Your answers are saved to a guest profile on Recall. Your access to that progress is tied to this
                   browser; clearing cookies can cut off access. To remove saved study data, use Delete everything under
                   Your data.
                 </p>
               ) : null}
-              <p className="ui-small student-muted" style={{marginTop: 10}}>
+              <p className="ui-small student-muted rd-set-about-p">
                 Made by {MAKER_NAME}. © 2026 {MAKER_NAME}.
               </p>
             </div>
@@ -1152,8 +1135,7 @@ export function SettingsForm({
               </button>
               {tipsResetNotice ? (
                 <p
-                  className={`rd-set-row__sub ${tipsResetNotice.tone === 'error' ? 'student-error' : 'rd-meta'}`}
-                  style={{padding: '0 14px 10px'}}
+                  className={`rd-set-row__sub rd-set-row-notice ${tipsResetNotice.tone === 'error' ? 'student-error' : 'rd-set-meta'}`}
                 >
                   {tipsResetNotice.text}
                 </p>
@@ -1162,7 +1144,7 @@ export function SettingsForm({
           ) : null}
 
           {signOutSlot}
-        </div>
+        </Card>
       </section>
     </div>
   );
