@@ -1,7 +1,6 @@
 import type {Metadata} from 'next';
-import Link from 'next/link';
 import {myQuestionIssues, requireStudent, type QuestionIssueRow} from '../../../../lib/traps';
-import {EmptyState, LinkButton, Tag, Timeline, type TimelineStep} from '../../../../components/ui';
+import {AppBar, Card, EmptyState, LinkButton, Tag, Timeline, type TimelineStep} from '../../../../components/ui';
 import {formatDay} from '../../../../components/student/format';
 
 export const metadata: Metadata = {title: 'Your question reports'};
@@ -52,11 +51,17 @@ export default async function ReportsPage() {
   const issues = (await myQuestionIssues()) ?? [];
 
   return (
-    <main id="main-content" tabIndex={-1} className="student-main">
+    <main id="main-content" tabIndex={-1} className="student-main rd-settings-page">
       <div className="student-stack">
-        <p className="ui-small"><Link href="/settings">Back to Settings</Link></p>
+        <AppBar
+          as="p"
+          title=""
+          backHref="/settings"
+          backLabel="Settings"
+          className="rd-settings-subbar"
+        />
         <header className="student-section">
-          <h1 className="student-h1">Your question reports</h1>
+          <h1 className="rd-h1">Your question reports</h1>
           <p className="ui-small student-muted">
             Your earlier answer stays as recorded. When a question is fixed, the corrected version comes back in your queue.
           </p>
@@ -71,7 +76,7 @@ export default async function ReportsPage() {
         ) : (
           <div className="student-section">
             {issues.map((issue) => (
-              <article key={issue.id} className="ui-card student-section">
+              <Card as="article" key={issue.id} className="student-section">
                 <div className="student-card-head">
                   <div className="student-card-tags">
                     <Tag>{KIND_LABEL[issue.kind] ?? issue.kind}</Tag>
@@ -92,7 +97,7 @@ export default async function ReportsPage() {
                     </LinkButton>
                   </div>
                 ) : null}
-              </article>
+              </Card>
             ))}
           </div>
         )}
