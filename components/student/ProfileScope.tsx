@@ -9,6 +9,7 @@ import {
   readGuestRenewalCookie,
   shouldMigrateGuestQueue,
 } from '../../lib/offline-queue';
+import {syncReadingPrefsToDocument, TEXT_SIZE_STORAGE_KEY, THEME_STORAGE_KEY} from '../../lib/reading-prefs';
 
 // Browser drafts and planner settings live in localStorage, which is shared by every profile on a
 // device. Each profile carries an opaque key; when the browser's key differs, the previous
@@ -18,6 +19,7 @@ const PREFIX = 'recall.';
 const PROFILE_KEY = 'recall.profile';
 const AUTH_MODE_KEY = 'recall.authMode';
 const ONBOARDING_DRAFT_KEY = 'recall:onboarding:v1';
+const APPEARANCE_KEYS = new Set([THEME_STORAGE_KEY, TEXT_SIZE_STORAGE_KEY]);
 
 function recallKeys(): string[] {
   const keys: string[] = [];
@@ -74,6 +76,7 @@ export function ProfileScope({
       const authMode = JSON.stringify({guestMode, allowSignIn, isAnonymous});
       if (window.localStorage.getItem(PROFILE_KEY) === profile) {
         window.localStorage.setItem(AUTH_MODE_KEY, authMode);
+        syncReadingPrefsToDocument();
         return;
       }
       const previousProfile = window.localStorage.getItem(PROFILE_KEY);
@@ -90,11 +93,12 @@ export function ProfileScope({
         migrateOfflineQueue(previousProfile, profile, window.localStorage);
       }
       for (const key of recallKeys()) {
-        if (key !== PROFILE_KEY && key !== migratedQueueKey) window.localStorage.removeItem(key);
+        if (key !== PROFILE_KEY && key !== migratedQueueKey && !APPEARANCE_KEYS.has(key)) window.localStorage.removeItem(key);
       }
       window.sessionStorage.removeItem(ONBOARDING_DRAFT_KEY);
       window.localStorage.setItem(PROFILE_KEY, profile);
       window.localStorage.setItem(AUTH_MODE_KEY, authMode);
+      syncReadingPrefsToDocument();
       void purgeAllOfflineDailyPacks();
     } catch {
       // Storage can be blocked; the app then simply has no saved drafts.

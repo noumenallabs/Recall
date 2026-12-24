@@ -1,15 +1,18 @@
 'use server';
+import {cookies} from 'next/headers';
 import {revalidatePath} from 'next/cache';
 import * as traps from '../lib/traps';
 import {isValidTimeZone} from '../lib/reminder-schedule';
 import {isValidSittingDate,type ExamKey} from '../lib/onboarding';
 import {BANK_DIFFICULTIES,BANK_SOURCES} from '../lib/paged-run';
+import {isCustomBlockSize,isValidCustomDuration} from '../lib/custom-block';
+import {isTextSizePref,isThemePref,TEXT_SIZE_COOKIE,THEME_COOKIE,type TextSizePref,type ThemePref} from '../lib/reading-prefs';
 
 // Every server action validates its input shape before any database call.
 // The database re-checks ownership, ranges and rate limits.
 
 // skippable: this question cannot be answered now; the flow may move past it.
-type Result<T>={ok:true;data:T}|{ok:false;message:string;skippable?:boolean;sessionExpired?:boolean;versionChanged?:boolean};
+type Result<T>={ok:true;data:T}|{ok:false;message:string;skippable?:boolean;sessionExpired?:boolean;versionChanged?:boolean;activeMockConflict?:boolean};
 const uuid=/^[a-f\d]{8}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{12}$/i;
 const conceptId=/^[A-Z]{3}-[a-z0-9-]{1,72}$/;
 const date=/^\d{4}-\d{2}-\d{2}$/;
@@ -17,7 +20,7 @@ const text=(v:unknown,max:number)=>typeof v==='string'&&v.trim().length>0&&v.len
 const optKey=(v:unknown):string|null=>typeof v==='string'&&uuid.test(v)?v:null;
 const optInt=(v:unknown,max:number)=>v===null||(Number.isInteger(v)&&(v as number)>=0&&(v as number)<=max);
 
-function fail(error:unknown):{ok:false;message:string;skippable?:boolean;sessionExpired?:boolean;versionChanged?:boolean}{
+function fail(error:unknown):{ok:false;message:string;skippable?:boolean;sessionExpired?:boolean;versionChanged?:boolean;activeMockConflict?:boolean}{
  const code=traps.errorCode(error);
  if(code==='42501')return {ok:false,message:'Your account cannot do that. Sign in again.',sessionExpired:true};
  if(code==='22023')return {ok:false,message:'Check the details and try again.'};
@@ -39,18 +42,22 @@ function fail(error:unknown):{ok:false;message:string;skippable?:boolean;session
    'mock already submitted':'This mock has already been submitted.',
    'mock deadline passed':'The time limit for this mock has passed.',
    'undo not allowed in assessment mode':'Undo is disabled during baseline and recheck assessments.',
-   'not allowed in assessment mode':'Bury and suspend are disabled during baseline and recheck assessments.',
+   'not allowed in assessment mode':'Skipping and pausing cards are disabled during baseline and recheck assessments.',
    'nothing to undo':'There is no recent answer to undo.',
    'section is locked':'This section is locked and can no longer be edited.',
    'section not open yet':'This section is not open yet.',
    'section deadline passed':'Time for this section has expired.',
    'no next section':'This is the final section. Submit the mock to finish.',
+   'active mock in progress':'You already have an active timed mock in progress. Resume or submit it before starting a new block.',
+   'no matching questions':'No questions match those filters. Try widening your sources or subjects.',
+   'custom run not found':'That custom set could not be found.',
   };
   return {
    ok:false,
    message:known[msg]??'That is no longer available. Go back to Today and try again.',
    skippable:['item not available','question version changed','answer already saved'].includes(msg),
    versionChanged:msg==='question version changed',
+   activeMockConflict:msg==='active mock in progress',
   };
  }
  return {ok:false,message:'Something went wrong. Please try again. Answers that were checked and saved are kept.'};
@@ -68,6 +75,29 @@ export async function logGtAction(input:{platform:string;name:string;takenOn:str
   ||!optInt(input.answered,300)||!optInt(input.flagged,300))return {ok:false,message:'Check the GT details.'} as const;
  return run(()=>traps.logGt({...input,platform:input.platform.trim(),name:input.name.trim(),requestKey:optKey(input.requestKey)}));
 }
+export async function updateGtAction(input:{gtId:string;platform:string;name:string;takenOn:string;nextOn:string|null;answered:number|null;flagged:number|null}){
+ if(!input||!uuid.test(input.gtId)||!text(input.platform,40)||!text(input.name,80)||!date.test(input.takenOn)
+  ||(input.nextOn!==null&&!date.test(input.nextOn))||!optInt(input.answered,300)||!optInt(input.flagged,300)
+  ||(input.flagged!==null&&input.answered!==null&&input.flagged>input.answered))
+  return {ok:false,message:'Check the GT details.'} as const;
+ const r=await run(()=>traps.updateGt({...input,platform:input.platform.trim(),name:input.name.trim()}));
+ if(r.ok){
+  revalidatePath('/');
+  revalidatePath('/traps');
+  revalidatePath(`/receipt/${input.gtId}`);
+ }
+ return r;
+}
+export async function deleteGtAction(gtId:string){
+ if(!uuid.test(gtId))return {ok:false,message:'Check the test.'} as const;
+ const r=await run(()=>traps.deleteGt(gtId));
+ if(r.ok){
+  revalidatePath('/');
+  revalidatePath('/traps');
+  revalidatePath(`/receipt/${gtId}`);
+ }
+ return r;
+}
 export async function addEntryAction(input:{gtId:string;conceptId:string|null;notListedSubject:string|null;questionNo:string|null;keyDisputed:boolean;requestKey?:string|null}){
  if(!input||!uuid.test(input.gtId)||typeof input.keyDisputed!=='boolean'
   ||(input.conceptId===null)===(input.notListedSubject===null)
@@ -80,18 +110,67 @@ export async function removeEntryAction(id:string){
  if(!uuid.test(id))return {ok:false,message:'Check the entry.'} as const;
  return run(()=>traps.removeEntry(id));
 }
+const MAX_ELAPSED_MS=600_000;
+const optElapsedMs=(v:unknown):number|null|undefined=>{
+ if(v===undefined||v===null)return null;
+ if(typeof v!=='number'||!Number.isFinite(v)||v<0)return undefined;
+ return Math.min(MAX_ELAPSED_MS,Math.round(v));
+};
 const MODES=['practice','retest','hunt','daily','diagnostic','recheck'];
-export async function answerAction(input:{itemId:string;versionId:string;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;mode:traps.Mode;requestKey?:string|null}){
+const MAX_ANSWER_BATCH=100;
+export type AnswerBatchEntryInput={itemId:string;versionId:string;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;mode:traps.Mode;requestKey?:string|null;elapsedMs?:number|null};
+export type AnswerBatchActionItem=
+ |{ok:true;requestKey?:string|null;correct?:boolean;dueOn?:string|null}
+ |{ok:false;requestKey?:string|null;versionChanged?:boolean;skippable?:boolean;stop?:boolean;error?:string};
+export async function answerAction(input:{itemId:string;versionId:string;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;mode:traps.Mode;requestKey?:string|null;elapsedMs?:number|null}){
+ const elapsedMs=optElapsedMs(input?.elapsedMs);
  if(!input||!uuid.test(input.itemId)||!Array.isArray(input.selectedIndices)||input.selectedIndices.length<1||input.selectedIndices.length>12
   ||Array.from(input.selectedIndices).some(i=>!Number.isInteger(i)||i<0||i>11)
   ||new Set(input.selectedIndices).size!==input.selectedIndices.length
   ||!(input.confidence===null||['sure','unsure','guess'].includes(input.confidence))
-  ||!MODES.includes(input.mode))return {ok:false,message:'Check your answer.'} as const;
+  ||!MODES.includes(input.mode)||elapsedMs===undefined)return {ok:false,message:'Check your answer.'} as const;
  if(typeof input.versionId!=='string'||!uuid.test(input.versionId))
   return {ok:false,message:'Recall was updated. Refresh the page to keep practising.'} as const;
- const r=await run(()=>traps.answer({...input,requestKey:optKey(input.requestKey)}));
+ const r=await run(()=>traps.answer({...input,requestKey:optKey(input.requestKey),elapsedMs}));
  if(r.ok&&!['daily','diagnostic','recheck'].includes(input.mode))revalidatePath('/');
  return r;
+}
+/** Replays queued answers. A malformed entry is refused on its own, so it can never block the rest of the queue. */
+export async function answerBatchAction(input:{answers:AnswerBatchEntryInput[]}):Promise<Result<AnswerBatchActionItem[]>>{
+ if(!input||!Array.isArray(input.answers)||input.answers.length<1||input.answers.length>MAX_ANSWER_BATCH)
+  return {ok:false,message:'Check your answers.'} as const;
+ const seen=new Set<string>();
+ const slots=input.answers.map((a):traps.AnswerBatchInput|null=>{
+  if(!a||!uuid.test(a.itemId)||typeof a.versionId!=='string'||!uuid.test(a.versionId)
+   ||!Array.isArray(a.selectedIndices)||a.selectedIndices.length<1||a.selectedIndices.length>12
+   ||Array.from(a.selectedIndices).some(i=>!Number.isInteger(i)||i<0||i>11)
+   ||new Set(a.selectedIndices).size!==a.selectedIndices.length
+   ||!(a.confidence===null||['sure','unsure','guess'].includes(a.confidence))
+   ||!MODES.includes(a.mode)
+   ||(a.requestKey!==undefined&&a.requestKey!==null&&(typeof a.requestKey!=='string'||!uuid.test(a.requestKey))))return null;
+  const key=optKey(a.requestKey);
+  if(key&&seen.has(key))return null;
+  if(key)seen.add(key);
+  return {itemId:a.itemId,versionId:a.versionId,selectedIndices:a.selectedIndices,confidence:a.confidence,mode:a.mode,requestKey:key,
+   // A bad timing value never blocks the answer itself.
+   elapsedMs:optElapsedMs(a.elapsedMs)??null};
+ });
+ const valid=slots.filter(a=>a!==null);
+ if(!valid.length)return {ok:true,data:slots.map(()=>({ok:false}))};
+ const r=await run(()=>traps.answerBatch(valid));
+ if(!r.ok)return r;
+ if(r.data.some((res,i)=>res.ok&&!['daily','diagnostic','recheck'].includes(valid[i].mode)))revalidatePath('/');
+ const data:AnswerBatchActionItem[]=[];
+ let next=0;
+ for(const slot of slots){
+  if(!slot){data.push({ok:false});continue;}
+  const res=r.data[next++];
+  // The database stops at the first answer that must wait; everything after it stays queued.
+  if(!res)break;
+  data.push(res.ok?{ok:true,correct:res.correct,dueOn:res.dueOn}
+   :{ok:false,...(res.versionChanged?{versionChanged:true}:{}),...(res.skippable?{skippable:true}:{}),...(res.stop?{stop:true}:{})});
+ }
+ return {ok:true,data};
 }
 export async function previewIntervalsAction(itemId:string){
  if(!uuid.test(itemId))return {ok:false,message:'Invalid item.'} as const;
@@ -109,14 +188,20 @@ export async function undoLastAttemptAction(input:{itemId?:string|null;mode?:tra
 }
 export async function buryItemAction(itemId:string,mode:traps.Mode='daily'){
  if(!uuid.test(itemId)||!MODES.includes(mode))return {ok:false,message:'Invalid item.'} as const;
- if(mode==='diagnostic'||mode==='recheck')return {ok:false,message:'Bury and suspend are disabled during baseline and recheck assessments.'} as const;
+ if(mode==='diagnostic'||mode==='recheck')return {ok:false,message:'Skipping and pausing cards are disabled during baseline and recheck assessments.'} as const;
  const r=await run(()=>traps.buryItem(itemId,mode));
+ if(r.ok)revalidatePath('/');
+ return r;
+}
+export async function unburyItemAction(itemId:string){
+ if(!uuid.test(itemId))return {ok:false,message:'Invalid item.'} as const;
+ const r=await run(()=>traps.unburyItem(itemId));
  if(r.ok)revalidatePath('/');
  return r;
 }
 export async function suspendItemAction(itemId:string,mode:traps.Mode='daily'){
  if(!uuid.test(itemId)||!MODES.includes(mode))return {ok:false,message:'Invalid item.'} as const;
- if(mode==='diagnostic'||mode==='recheck')return {ok:false,message:'Bury and suspend are disabled during baseline and recheck assessments.'} as const;
+ if(mode==='diagnostic'||mode==='recheck')return {ok:false,message:'Skipping and pausing cards are disabled during baseline and recheck assessments.'} as const;
  const r=await run(()=>traps.suspendItem(itemId,mode));
  if(r.ok){
   revalidatePath('/');
@@ -139,6 +224,19 @@ export async function suspendedItemsAction(){
 export async function toggleSavedItemAction(itemId:string){
  if(!uuid.test(itemId))return {ok:false,message:'Invalid item.'} as const;
  return run(()=>traps.toggleSavedItem(itemId));
+}
+export async function saveQuestionNoteAction(itemId:string,note:string){
+ if(!uuid.test(itemId)||typeof note!=='string')return {ok:false,message:'Invalid note.'} as const;
+ const trimmed=note.trim();
+ if(trimmed.length>1000)return {ok:false,message:'Keep notes to 1,000 characters or fewer.'} as const;
+ return run(()=>traps.saveQuestionNote(itemId,trimmed));
+}
+export async function getQuestionNotesAction(itemIds:string[]|null=null){
+ if(itemIds!==null){
+  if(!Array.isArray(itemIds)||itemIds.length>200||itemIds.some(id=>typeof id!=='string'||!uuid.test(id)))
+   return {ok:false,message:'Invalid items.'} as const;
+ }
+ return run(()=>traps.getQuestionNotes(itemIds));
 }
 export async function bankSourceCountsAction(subjects:string[]|null,difficulty:traps.BankDifficulty='any'){
  const clean=Array.isArray(subjects)&&subjects.length>0
@@ -196,6 +294,74 @@ export async function setSetSizeAction(size:number){
  if(size!==10&&size!==20&&size!==50)return {ok:false,message:'Choose 10, 20 or 50.'} as const;
  return run(()=>traps.setSetSize(size));
 }
+export async function createCustomRunAction(input:{
+ subjects?:string[]|null;
+ sources?:traps.BankSource[];
+ difficulty?:traps.BankDifficulty;
+ checkpointSize?:10|20|50;
+ seed?:string|null;
+}){
+ if(!input)return {ok:false,message:'Check your custom set filters.'} as const;
+ if(input.seed!==undefined&&input.seed!==null&&(typeof input.seed!=='string'||!hex32.test(input.seed)))
+  return {ok:false,message:'Invalid run seed.'} as const;
+ const cleanSubjects=Array.isArray(input.subjects)&&input.subjects.length>0
+  ?input.subjects.filter(s=>(traps.SUBJECTS as readonly string[]).includes(s))
+  :null;
+ if(Array.isArray(input.subjects)&&input.subjects.length>0&&(!cleanSubjects||cleanSubjects.length===0))
+  return {ok:false,message:'Pick at least one valid subject.'} as const;
+ const cleanSources=Array.isArray(input.sources)&&input.sources.length>0
+  ?input.sources.filter((s):s is traps.BankSource=>BANK_SOURCES.includes(s))
+  :(['all'] as traps.BankSource[]);
+ const cleanDiff:traps.BankDifficulty=input.difficulty&&BANK_DIFFICULTIES.includes(input.difficulty)?input.difficulty:'any';
+ const checkpointSize:10|20|50=input.checkpointSize===10||input.checkpointSize===50?input.checkpointSize:20;
+ const r=await run(()=>traps.createCustomRun({
+  subjects:cleanSubjects,
+  sources:cleanSources.length>0?cleanSources:['all'],
+  difficulty:cleanDiff,
+  checkpointSize,
+  seed:input.seed??null,
+ }));
+ if(r.ok)revalidatePath('/bank');
+ return r;
+}
+export async function updateCustomRunAction(input:{
+ runId:string;
+ resumeHash?:string|null;
+ resumeItemId?:string|null;
+ answeredCount:number;
+ correctCount:number;
+ status?:traps.CustomRunStatus|null;
+}){
+ if(!input||typeof input.runId!=='string'||!uuid.test(input.runId))
+  return {ok:false,message:'Invalid custom set.'} as const;
+ const hasHash=typeof input.resumeHash==='string'&&input.resumeHash.length>0;
+ const hasId=typeof input.resumeItemId==='string'&&input.resumeItemId.length>0;
+ if(hasHash!==hasId)return {ok:false,message:'Invalid run position.'} as const;
+ if(hasHash&&(!hex32.test(input.resumeHash!)||!uuid.test(input.resumeItemId!)))
+  return {ok:false,message:'Invalid run position.'} as const;
+ if(!Number.isInteger(input.answeredCount)||input.answeredCount<0||input.answeredCount>100000
+  ||!Number.isInteger(input.correctCount)||input.correctCount<0||input.correctCount>input.answeredCount)
+  return {ok:false,message:'Invalid run progress.'} as const;
+ if(input.status!==undefined&&input.status!==null&&input.status!=='active'&&input.status!=='completed')
+  return {ok:false,message:'Invalid run status.'} as const;
+ const r=await run(()=>traps.updateCustomRun({
+  runId:input.runId,
+  resumeHash:hasHash?input.resumeHash!:null,
+  resumeItemId:hasId?input.resumeItemId!:null,
+  answeredCount:input.answeredCount,
+  correctCount:input.correctCount,
+  status:input.status??null,
+ }));
+ if(r.ok&&input.status==='completed')revalidatePath('/bank');
+ return r;
+}
+export async function dismissCustomRunAction(runId:string){
+ if(typeof runId!=='string'||!uuid.test(runId))
+  return {ok:false,message:'Invalid custom set.'} as const;
+ const r=await run(()=>traps.dismissCustomRun(runId));
+ if(r.ok)revalidatePath('/bank');
+ return r;
+}
 export async function contrastCardForConceptAction(conceptIdVal:string){
  if(typeof conceptIdVal!=='string'||!conceptIdVal.trim())return {ok:false,message:'Invalid concept.'} as const;
  try{
@@ -214,6 +380,41 @@ export async function startMockAction(profile:traps.MockProfileId){
  if(profile!=='neet-pg'&&profile!=='ini-cet')return {ok:false,message:'Choose an exam profile.'} as const;
  return run(()=>traps.startMock(profile));
 }
+export async function startCustomBlockAction(input:{
+ profile:traps.MockProfileId;
+ subjects:string[]|null;
+ sources:traps.BankSource[];
+ difficulty:traps.BankDifficulty;
+ count:number;
+ durationMinutes:number;
+}){
+ if(!input||(input.profile!=='neet-pg'&&input.profile!=='ini-cet'))
+  return {ok:false,message:'Choose a scoring profile.'} as const;
+ if(!isCustomBlockSize(input.count))
+  return {ok:false,message:'Choose 10, 20, 36, or 50 questions.'} as const;
+ if(!isValidCustomDuration(input.durationMinutes))
+  return {ok:false,message:'Choose a time budget between 1 and 240 minutes.'} as const;
+ let cleanSubjects:string[]|null=null;
+ if(input.subjects!==null){
+  if(!Array.isArray(input.subjects))return {ok:false,message:'Pick at least one subject.'} as const;
+  cleanSubjects=input.subjects.filter(s=>(traps.SUBJECTS as readonly string[]).includes(s));
+  if(cleanSubjects.length===0)return {ok:false,message:'Pick at least one subject.'} as const;
+ }
+ const cleanSources=Array.isArray(input.sources)&&input.sources.length>0
+  ?input.sources.filter((s):s is traps.BankSource=>BANK_SOURCES.includes(s))
+  :(['all'] as traps.BankSource[]);
+ const cleanDiff:traps.BankDifficulty=input.difficulty&&BANK_DIFFICULTIES.includes(input.difficulty)?input.difficulty:'any';
+ const r=await run(()=>traps.startCustomBlock({
+  profile:input.profile,
+  subjects:cleanSubjects,
+  sources:cleanSources.length>0?cleanSources:['all'],
+  difficulty:cleanDiff,
+  count:input.count,
+  durationMinutes:input.durationMinutes,
+ }));
+ if(r.ok)revalidatePath('/mock');
+ return r;
+}
 export async function saveMockAnswerAction(input:{sessionId:string;itemIndex:number;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;marked:boolean;visited:boolean}){
  if(!input||!uuid.test(input.sessionId)||!Number.isInteger(input.itemIndex)||input.itemIndex<0
   ||!Array.isArray(input.selectedIndices)
@@ -231,15 +432,19 @@ export async function saveMockAnswersAction(input:{sessionId:string;answers:trap
  if(!input||!uuid.test(input.sessionId)||!Array.isArray(input.answers)
   ||input.answers.length<1||input.answers.length>MAX_MOCK_ANSWER_BATCH)
   return {ok:false,message:'Check your mock answers.'} as const;
+ const sanitized:traps.MockAnswerInput[]=[];
  for(const a of input.answers){
+  const elapsedMs=a?.elapsedMs===undefined?undefined:optElapsedMs(a.elapsedMs);
   if(!a||!Number.isInteger(a.itemIndex)||a.itemIndex<0||a.itemIndex>=MAX_MOCK_ANSWER_BATCH
    ||!Array.isArray(a.selectedIndices)||a.selectedIndices.length>12
    ||a.selectedIndices.some(i=>!Number.isInteger(i)||i<0||i>11)
    ||!(a.confidence===null||['sure','unsure','guess'].includes(a.confidence))
-   ||typeof a.marked!=='boolean'||typeof a.visited!=='boolean')
+   ||typeof a.marked!=='boolean'||typeof a.visited!=='boolean'
+   ||(a.elapsedMs!==undefined&&elapsedMs===undefined))
    return {ok:false,message:'Check your mock answers.'} as const;
+  sanitized.push(elapsedMs===undefined?a:{...a,elapsedMs});
  }
- return run(()=>traps.saveMockAnswers(input));
+ return run(()=>traps.saveMockAnswers({sessionId:input.sessionId,answers:sanitized}));
 }
 export async function submitMockAction(sessionId:string){
  if(!uuid.test(sessionId))return {ok:false,message:'Invalid mock session.'} as const;
@@ -270,12 +475,44 @@ export async function setPrefsAction(p:traps.Prefs){
   return {ok:false,message:'Check your reminder settings.'} as const;
  if(p.reminderChannel!==undefined&&p.reminderChannel!=='email'&&p.reminderChannel!=='push')
   return {ok:false,message:'Choose email or push reminders.'} as const;
+ if(p.dailyNewCap!==undefined&&p.dailyNewCap!==null&&(!Number.isInteger(p.dailyNewCap)||p.dailyNewCap<0||p.dailyNewCap>200))
+  return {ok:false,message:'New questions per day must be between 0 and 200.'} as const;
+ if(p.dailyReviewCap!==undefined&&p.dailyReviewCap!==null&&(!Number.isInteger(p.dailyReviewCap)||p.dailyReviewCap<1||p.dailyReviewCap>500))
+  return {ok:false,message:'Maximum reviews per day must be between 1 and 500.'} as const;
+ if(p.desiredRetention!==undefined&&(!Number.isInteger(p.desiredRetention)||p.desiredRetention<75||p.desiredRetention>95))
+  return {ok:false,message:'Desired retention must be between 75% and 95%.'} as const;
+ if(p.leechThreshold!==undefined&&(!Number.isInteger(p.leechThreshold)||p.leechThreshold<2||p.leechThreshold>20))
+  return {ok:false,message:'Leech threshold must be between 2 and 20 lapses.'} as const;
+ if(p.leechAction!==undefined&&p.leechAction!=='warn'&&p.leechAction!=='suspend'&&p.leechAction!=='off')
+  return {ok:false,message:'Choose a valid leech action.'} as const;
+ if(p.theme!==undefined&&!isThemePref(p.theme))
+  return {ok:false,message:'Choose System, Light, or Dark theme.'} as const;
+ if(p.textSize!==undefined&&!isTextSizePref(p.textSize))
+  return {ok:false,message:'Choose S, M, or L text size.'} as const;
  const r=await run(()=>traps.setPrefs(p));
  if(r.ok){
+  if(p.theme!==undefined||p.textSize!==undefined){
+   const jar=await cookies();
+   const opts={path:'/',maxAge:60*60*24*365,sameSite:'lax' as const};
+   if(p.theme!==undefined)jar.set(THEME_COOKIE,p.theme,opts);
+   if(p.textSize!==undefined)jar.set(TEXT_SIZE_COOKIE,p.textSize,opts);
+  }
+  revalidatePath('/');
+  revalidatePath('/practice');
   revalidatePath('/settings');
   revalidatePath('/progress');
  }
  return r;
+}
+export async function setReadingPrefsAction(input:{theme?:ThemePref;textSize?:TextSizePref}){
+ if(!input||(input.theme===undefined&&input.textSize===undefined))
+  return {ok:false,message:'Check your reading settings.'} as const;
+ if(input.theme!==undefined&&!isThemePref(input.theme))
+  return {ok:false,message:'Choose System, Light, or Dark theme.'} as const;
+ if(input.textSize!==undefined&&!isTextSizePref(input.textSize))
+  return {ok:false,message:'Choose S, M, or L text size.'} as const;
+ // The browser already wrote the cookies. Setting them here would re-render the page mid-question.
+ return run(()=>traps.setReadingPrefs(input));
 }
 function isValidPlannerDate(iso:string):boolean{
  if(!date.test(iso))return false;

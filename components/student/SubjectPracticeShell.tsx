@@ -157,7 +157,7 @@ export function SubjectPracticeShell({
             <p className="rd-new-pass-panel__title">Start a new pass for {subject}?</p>
             <div className="rd-reset-summary">
               <div className="rd-reset-summary__col">
-                <p className="rd-caps rd-reset-summary__heading">Resets</p>
+                <p className="rd-reset-summary__heading">Resets</p>
                 <ul className="rd-reset-summary__list">
                   <li>Unseen question pool ({fmt(totalCount)} questions)</li>
                   <li>Current pass progress for {subject}</li>
@@ -165,7 +165,7 @@ export function SubjectPracticeShell({
                 </ul>
               </div>
               <div className="rd-reset-summary__col">
-                <p className="rd-caps rd-reset-summary__heading">Stays intact</p>
+                <p className="rd-reset-summary__heading">Stays intact</p>
                 <ul className="rd-reset-summary__list">
                   <li>Saved bookmarks, logged Grand Tests, mistake entries, diagnostics, and settings</li>
                   {keepSchedules ? <li>Spaced-repetition review schedules</li> : null}

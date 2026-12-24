@@ -20,8 +20,8 @@ async function signIn(page:Page,email:string){
  await page.getByRole('button',{name:'Sign in',exact:true}).click();
 }
 // A page redrawn by a server refresh (after an answer or log save, say) has no title for a moment;
-// scanning in that moment reports a missing title the student never sees. Wait for the title, and
-// retry briefly if a refresh swaps <title> mid-scan.
+// scanning while that refresh commits reports a missing title the student never sees. Wait for the
+// title, and if a concurrent refresh detaches <title> mid-scan, wait for it to return and rescan.
 const axe=async(page:Page)=>{
  let v:(Awaited<ReturnType<AxeBuilder['analyze']>>)['violations']=[];
  for(let attempt=0;attempt<3;attempt++){

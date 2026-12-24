@@ -1,9 +1,11 @@
 'use client';
 
-import {useCallback, useEffect, useRef, useState} from 'react';
+import {useCallback, useEffect, useRef, useState, type MouseEvent} from 'react';
 import Link from 'next/link';
+import {useRouter} from 'next/navigation';
 import {Button, LinkButton, buttonClassName} from '../ui/Button';
 import type {Confidence} from '../ui/ConfidenceStrip';
+import {useAnnouncer} from '../ui/LiveRegion';
 import type {
   BankDifficulty,
   BankSource,
@@ -34,6 +36,7 @@ import {
   type SessionSecondaryAction,
 } from '../../lib/practice-session';
 import {applyOptionElimination, applyOptionSelection, type TextRange} from '../../lib/question-tools';
+import {clampElapsedMs, createActiveQuestionTimer, type ActiveQuestionTimer} from '../../lib/pacing';
 import {newRequestKey, previewActions, realActions} from './actions';
 import {useReviewShortcuts} from './useReviewShortcuts';
 import {report as reportPerf} from '../../lib/perf-client';
@@ -45,6 +48,7 @@ import {PairedRecall} from './PairedRecall';
 import {ExaminerScoreMark} from '../svg/Charts';
 import {FirstQuestionNote} from './FirstQuestionNote';
 import {MissPicker, PracticeSessionShell, PracticeSessionSummary} from './PracticeSessionShell';
+import {SessionActionBanner, type SessionActionBannerData} from './SessionActionBanner';
 import {usePracticeSession, type SyncedAnswerSummary, type SyncedVersionNotice} from './usePracticeSession';
 
 export {MissPicker};
@@ -64,10 +68,14 @@ export type BankContext = {
 };
 
 export type PagedRunConfig = {
+  /** Server-backed custom run ID when launched from SetBuilder or Recent custom sets. */
+  runId?: string;
   seed: string;
   initialResumeCursor: string | null;
-  /** Questions this run had already moved past when the page loaded (from the URL); display only. */
+  /** Questions this run had already moved past when the page loaded (from server run or URL). */
   initialPassed?: number;
+  /** Correct answers already recorded in this server-backed custom run. */
+  initialCorrect?: number;
   initialItems: PagedQuizItem[];
   initialRemainingFromPosition: number;
   initialNextCursor: string | null;
@@ -159,6 +167,8 @@ export function QuizFlow({
   /** True when mounted from the cached offline daily pack shell. */
   fromOfflineCache?: boolean;
 }) {
+  const {announcePolite} = useAnnouncer();
+  const router = useRouter();
   const act = preview ? previewActions : realActions;
   const [items, setItems] = useState<QuizItem[]>(() => (pagedRun ? pagedRun.initialItems : initialItems));
   const [answeredBefore] = useState(initialAnsweredBefore);
@@ -180,10 +190,21 @@ export function QuizFlow({
   const [fetchedIntervalPreview, setFetchedIntervalPreview] = useState<FetchedIntervalPreview | null>(null);
   const [canUndo, setCanUndo] = useState(false);
   const [actionBusy, setActionBusy] = useState<'undo' | 'bury' | 'suspend' | null>(null);
-  const [actionNotice, setActionNotice] = useState<string | null>(null);
+  const [actionBanner, setActionBanner] = useState<SessionActionBannerData | null>(null);
+  const [deferredCard, setDeferredCard] = useState<{
+    kind: 'skipped' | 'paused';
+    item: QuizItem;
+    index: number;
+    selected: number[];
+    confidence: Confidence | null;
+    reveal: Graded | null;
+    prevResumeCursor: string | null;
+  } | null>(null);
   const [previewReload, setPreviewReload] = useState(0);
+  const [exitNotice, setExitNotice] = useState<string | null>(null);
+  const [finishingSet, setFinishingSet] = useState(false);
 
-  // Paged run state: fetch cursor stays in memory only; resume cursor goes in the URL.
+  // Paged run state: fetch cursor stays in memory only; resume cursor goes in the URL and server run.
   const [hasMore, setHasMore] = useState<boolean>(() => Boolean(pagedRun?.initialHasMore));
   const [remainingAfterLoaded, setRemainingAfterLoaded] = useState<number>(() =>
     pagedRun ? Math.max(0, pagedRun.initialRemainingFromPosition - pagedRun.initialItems.length) : 0,
@@ -193,12 +214,64 @@ export function QuizFlow({
   const fetchCursorRef = useRef<string | null>(pagedRun?.initialNextCursor ?? null);
   const resumeCursorRef = useRef<string | null>(pagedRun?.initialResumeCursor ?? null);
   const fetchingRef = useRef(false);
+  const runAnsweredRef = useRef<number>(pagedRun?.initialPassed ?? 0);
+  const runCorrectRef = useRef<number>(pagedRun?.initialCorrect ?? 0);
+  const lastAnswerCorrectRef = useRef<boolean>(false);
+  const pendingRunUpdateRef = useRef<Promise<unknown> | null>(null);
+  const runCompletedRef = useRef<boolean>(false);
+
+  const persistCustomRun = useCallback(
+    (opts: {cursor: string | null; answered: number; correct: number; status?: 'active' | 'completed'}) => {
+      if (!pagedRun?.runId || preview) return Promise.resolve();
+      const parsed = parseCursor(opts.cursor);
+      if (opts.status === 'completed') runCompletedRef.current = true;
+      const promise = act
+        .updateCustomRunAction({
+          runId: pagedRun.runId,
+          resumeHash: parsed?.hash ?? null,
+          resumeItemId: parsed?.id ?? null,
+          answeredCount: opts.answered,
+          correctCount: opts.correct,
+          status: opts.status ?? null,
+        })
+        .catch(() => undefined);
+      pendingRunUpdateRef.current = promise;
+      return promise;
+    },
+    [act, pagedRun?.runId, preview],
+  );
+
+  const handleCustomExit = useCallback(
+    (e: MouseEvent<HTMLAnchorElement>) => {
+      if (!pagedRun?.runId || finished || preview) return;
+      e.preventDefault();
+      setExitNotice('Progress saved — resume anytime from Questions.');
+      const pending = pendingRunUpdateRef.current;
+      void Promise.all([
+        pending ? Promise.race([pending, new Promise((resolve) => setTimeout(resolve, 400))]) : Promise.resolve(),
+        new Promise((resolve) => setTimeout(resolve, 250)),
+      ]).then(() => {
+        router.push(pagedRun.backHref);
+      });
+    },
+    [finished, pagedRun?.backHref, pagedRun?.runId, preview, router],
+  );
 
   const requestKey = useRef<string | null>(null);
   const sending = useRef(false);
   const stem = useRef<HTMLHeadingElement>(null);
   const focusNewQuestion = useRef(false);
   const checkStartedAt = useRef<number | null>(null);
+  const questionTimerRef = useRef<ActiveQuestionTimer | null>(null);
+  const questionElapsedMsRef = useRef(0);
+  const questionActive = !finished && !checkpointOpen && !reveal && Boolean(items[index]);
+
+  const getQuestionTimer = useCallback((): ActiveQuestionTimer => {
+    if (!questionTimerRef.current) {
+      questionTimerRef.current = createActiveQuestionTimer();
+    }
+    return questionTimerRef.current;
+  }, []);
   const [diagnostic, setDiagnostic] = useState<DiagnosticSummary | null>(null);
   const [summaryError, setSummaryError] = useState<string | null>(null);
   const [summaryRetry, setSummaryRetry] = useState(0);
@@ -280,9 +353,17 @@ export function QuizFlow({
   // If the student was waiting for a page and the pool turned out to be empty, close the run cleanly.
   useEffect(() => {
     if (pagedRun && !finished && !checkpointOpen && !hasMore && !fetchingMore && index >= items.length) {
+      if (pagedRun.runId && !runCompletedRef.current) {
+        void persistCustomRun({
+          cursor: resumeCursorRef.current,
+          answered: runAnsweredRef.current,
+          correct: runCorrectRef.current,
+          status: 'completed',
+        });
+      }
       setFinished(true);
     }
-  }, [checkpointOpen, fetchingMore, finished, hasMore, index, items.length, pagedRun]);
+  }, [checkpointOpen, fetchingMore, finished, hasMore, index, items.length, pagedRun, persistCustomRun]);
 
   // Cache Today's paper (stems, options, itemIds, versionIds — never keys/rationales) in IndexedDB when loaded online.
   useEffect(() => {
@@ -319,6 +400,37 @@ export function QuizFlow({
     return () => { alive = false; };
   }, [act, checkpointOpen, currentItem, finished, preview, previewReload]);
 
+  // Reset active think-time whenever a new question is displayed.
+  useEffect(() => {
+    questionElapsedMsRef.current = 0;
+    const activeNow = !finished && !checkpointOpen && !reveal && Boolean(currentItem);
+    const visible = typeof document === 'undefined' || document.visibilityState !== 'hidden';
+    getQuestionTimer().reset(activeNow && visible);
+    return () => {
+      questionTimerRef.current?.pause();
+    };
+  }, [checkpointOpen, currentItem?.itemId, finished, getQuestionTimer, index]);
+
+  // Pause question think-time when the tab is hidden or once the answer is revealed.
+  useEffect(() => {
+    if (!questionActive) {
+      questionElapsedMsRef.current += getQuestionTimer().pause();
+      return;
+    }
+    if (typeof document === 'undefined' || document.visibilityState !== 'hidden') {
+      getQuestionTimer().start();
+    }
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+        questionElapsedMsRef.current += getQuestionTimer().pause();
+      } else {
+        getQuestionTimer().start();
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => document.removeEventListener('visibilitychange', onVisibilityChange);
+  }, [getQuestionTimer, questionActive]);
+
   useEffect(() => {
     if (!focusNewQuestion.current || checkpointOpen) return;
     focusNewQuestion.current = false;
@@ -352,7 +464,8 @@ export function QuizFlow({
     sending.current = true;
     setActionBusy('undo');
     setError(null);
-    setActionNotice(null);
+    setActionBanner(null);
+    setDeferredCard(null);
     try {
       const r = await act.undoLastAttemptAction({itemId: currentItem.itemId, mode: ANSWER_MODE[mode]});
       if (!r.ok) {
@@ -360,16 +473,81 @@ export function QuizFlow({
         return;
       }
       requestKey.current = null;
+      questionElapsedMsRef.current = 0;
+      getQuestionTimer().reset(typeof document === 'undefined' || document.visibilityState !== 'hidden');
       setReveal(null);
       setCanUndo(false);
       session.resetForNextQuestion();
       setAnswers((list) => list.slice(0, -1));
       if (pagedRun) {
         setStretchAnswers((list) => list.slice(0, -1));
-        setRunAnswered((n) => Math.max(0, n - 1));
+        runAnsweredRef.current = Math.max(0, runAnsweredRef.current - 1);
+        if (lastAnswerCorrectRef.current) {
+          runCorrectRef.current = Math.max(0, runCorrectRef.current - 1);
+        }
+        lastAnswerCorrectRef.current = false;
+        setRunAnswered(runAnsweredRef.current);
+        if (pagedRun.runId) {
+          void persistCustomRun({
+            cursor: resumeCursorRef.current,
+            answered: runAnsweredRef.current,
+            correct: runCorrectRef.current,
+          });
+        }
       }
       setPreviewReload((n) => n + 1);
-      setActionNotice('Last answer undone. Choose again.');
+      const msg = 'Last answer undone. Choose again.';
+      setActionBanner({kind: 'notice', message: msg});
+      announcePolite(msg);
+    } finally {
+      sending.current = false;
+      setActionBusy(null);
+    }
+  }
+
+  async function undoDeferred() {
+    if (!allowDeferAndUndo || !deferredCard || sending.current || actionBusy) return;
+    sending.current = true;
+    setActionBusy('undo');
+    setError(null);
+    try {
+      const r = deferredCard.kind === 'paused'
+        ? await act.unsuspendItemAction(deferredCard.item.itemId)
+        : await act.unburyItemAction(deferredCard.item.itemId);
+      if (!r.ok) {
+        setError(r.message);
+        return;
+      }
+      requestKey.current = null;
+      setFinished(false);
+      setCheckpointOpen(false);
+      setSkippable(false);
+      session.resetForNextQuestion();
+      setIndex(deferredCard.index);
+      setSelected(deferredCard.selected);
+      setConfidence(deferredCard.confidence);
+      setReveal(deferredCard.reveal);
+      setCanUndo(Boolean(deferredCard.reveal));
+      if (pagedRun && typeof window !== 'undefined') {
+        resumeCursorRef.current = deferredCard.prevResumeCursor;
+        window.history.replaceState(
+          null,
+          '',
+          buildRunUrl(window.location.href, pagedRun.seed, deferredCard.prevResumeCursor, runOffset + deferredCard.index),
+        );
+      }
+      focusNewQuestion.current = true;
+      if (pagedRun?.runId) {
+        void persistCustomRun({
+          cursor: deferredCard.prevResumeCursor,
+          answered: runAnsweredRef.current,
+          correct: runCorrectRef.current,
+        });
+      }
+      setDeferredCard(null);
+      const msg = 'Card restored.';
+      setActionBanner({kind: 'notice', message: msg});
+      announcePolite(msg);
     } finally {
       sending.current = false;
       setActionBusy(null);
@@ -381,14 +559,29 @@ export function QuizFlow({
     sending.current = true;
     setActionBusy('bury');
     setError(null);
-    setActionNotice(null);
     try {
       const r = await act.buryItemAction(currentItem.itemId, ANSWER_MODE[mode]);
       if (!r.ok) {
         setError(r.message);
         return;
       }
-      advanceStep('bury');
+      const msg = 'Skipped until tomorrow.';
+      const nextBanner: SessionActionBannerData = {
+        kind: 'skipped',
+        message: msg,
+        canUndo: true,
+      };
+      setDeferredCard({
+        kind: 'skipped',
+        item: currentItem,
+        index,
+        selected,
+        confidence,
+        reveal,
+        prevResumeCursor: resumeCursorRef.current,
+      });
+      advanceStep('bury', nextBanner);
+      announcePolite(msg);
     } finally {
       sending.current = false;
       setActionBusy(null);
@@ -400,14 +593,30 @@ export function QuizFlow({
     sending.current = true;
     setActionBusy('suspend');
     setError(null);
-    setActionNotice(null);
     try {
       const r = await act.suspendItemAction(currentItem.itemId, ANSWER_MODE[mode]);
       if (!r.ok) {
         setError(r.message);
         return;
       }
-      advanceStep('suspend');
+      const msg = 'Card paused. It will stay out of practice until you resume it.';
+      const nextBanner: SessionActionBannerData = {
+        kind: 'paused',
+        message: msg,
+        canUndo: true,
+        showPausedLink: true,
+      };
+      setDeferredCard({
+        kind: 'paused',
+        item: currentItem,
+        index,
+        selected,
+        confidence,
+        reveal,
+        prevResumeCursor: resumeCursorRef.current,
+      });
+      advanceStep('suspend', nextBanner);
+      announcePolite(msg);
     } finally {
       sending.current = false;
       setActionBusy(null);
@@ -419,6 +628,8 @@ export function QuizFlow({
     const effectiveConfidence = overrideConfidence ?? confidence;
     if (!item || selected.length === 0 || effectiveConfidence === null || skippable || session.deferredLocal || sending.current) return;
     sending.current = true;
+    questionElapsedMsRef.current += getQuestionTimer().pause();
+    const elapsedMs = clampElapsedMs(questionElapsedMsRef.current);
     const checkStart = performance.now();
     checkStartedAt.current = checkStart;
     setBusy(true);
@@ -431,6 +642,7 @@ export function QuizFlow({
       confidence: effectiveConfidence,
       mode: ANSWER_MODE[mode],
       requestKey: requestKey.current,
+      elapsedMs,
     };
 
     const r = await act.answerAction(payload);
@@ -445,18 +657,34 @@ export function QuizFlow({
     }
     requestKey.current = null;
     session.setSyncState('saved');
+    session.hydrateRevealMeta(item.itemId, {saved: r.data.saved, note: r.data.note});
     setReveal(r.data);
     setCanUndo(allowDeferAndUndo);
-    setActionNotice(null);
+    setActionBanner(null);
+    setDeferredCard(null);
     const ans: Answer = {title: item.title, correct: r.data.correct, sure: effectiveConfidence === 'sure'};
     setAnswers((list) => [...list, ans]);
     if (pagedRun) {
       setStretchAnswers((list) => [...list, ans]);
-      setRunAnswered((n) => n + 1);
+      runAnsweredRef.current += 1;
+      if (r.data.correct) runCorrectRef.current += 1;
+      lastAnswerCorrectRef.current = r.data.correct;
+      setRunAnswered(runAnsweredRef.current);
+      if (pagedRun.runId) {
+        const currentPaged = item as PagedQuizItem;
+        const nextCursor = currentPaged.posHash
+          ? formatCursor(currentPaged.posHash, currentPaged.itemId)
+          : resumeCursorRef.current;
+        void persistCustomRun({
+          cursor: nextCursor,
+          answered: runAnsweredRef.current,
+          correct: runCorrectRef.current,
+        });
+      }
     }
   }
 
-  function advanceStep(reason?: 'bury' | 'suspend') {
+  function advanceStep(reason?: 'bury' | 'suspend', preservedBanner?: SessionActionBannerData) {
     const leavingItem = items[index];
     const wasAnsweredOnline = Boolean(reveal);
     const willFinish = !pagedRun && index + 1 >= items.length;
@@ -475,12 +703,18 @@ export function QuizFlow({
 
     requestKey.current = null;
     setError(null);
-    setActionNotice(null);
+    if (preservedBanner) {
+      setActionBanner(preservedBanner);
+    } else {
+      setActionBanner(null);
+      setDeferredCard(null);
+    }
     setCanUndo(false);
     setSkippable(false);
     session.resetForNextQuestion();
 
     if (pagedRun) {
+      const wasRevealed = Boolean(reveal);
       const currentPaged = items[index] as PagedQuizItem | undefined;
       if (currentPaged?.posHash && typeof window !== 'undefined') {
         const cursor = formatCursor(currentPaged.posHash, currentPaged.itemId);
@@ -495,8 +729,24 @@ export function QuizFlow({
       setReveal(null);
 
       if (!moreAhead) {
+        if (pagedRun.runId && !runCompletedRef.current) {
+          void persistCustomRun({
+            cursor: resumeCursorRef.current,
+            answered: runAnsweredRef.current,
+            correct: runCorrectRef.current,
+            status: 'completed',
+          });
+        }
         setFinished(true);
         return;
+      }
+
+      if (pagedRun.runId && !wasRevealed) {
+        void persistCustomRun({
+          cursor: resumeCursorRef.current,
+          answered: runAnsweredRef.current,
+          correct: runCorrectRef.current,
+        });
       }
 
       const nextIndex = index + 1;
@@ -566,7 +816,7 @@ export function QuizFlow({
     onCheck: () => {
       void check();
     },
-    onAdvance: advance,
+    onAdvance: () => advance(),
     disableIntervalPreviewFetch: true,
     disableShortcuts: true,
     onRevealPainted,
@@ -600,7 +850,7 @@ export function QuizFlow({
       setConfidence(value);
     },
     onSubmit: () => { void check(); },
-    onNext: advance,
+    onNext: () => advance(),
     onUndo: () => { void undo(); },
     onBury: () => { void bury(); },
     onSuspend: () => { void suspend(); },
@@ -610,6 +860,18 @@ export function QuizFlow({
     setStretchAnswers([]);
     setCheckpointOpen(false);
     focusNewQuestion.current = true;
+  }
+
+  async function finishCustomSet() {
+    if (!pagedRun?.runId || finishingSet) return;
+    setFinishingSet(true);
+    await persistCustomRun({
+      cursor: resumeCursorRef.current,
+      answered: runAnsweredRef.current,
+      correct: runCorrectRef.current,
+      status: 'completed',
+    });
+    router.push(pagedRun.backHref);
   }
 
   // Paged run checkpoint summary (every N questions, while more remain)
@@ -623,6 +885,10 @@ export function QuizFlow({
         scopeName={pagedRun.scopeName}
         backHref={pagedRun.backHref}
         onKeepGoing={keepGoing}
+        onFinishSet={pagedRun.runId ? () => void finishCustomSet() : undefined}
+        finishingSet={finishingSet}
+        onExitClick={pagedRun.runId ? handleCustomExit : undefined}
+        exitNotice={exitNotice}
       />
     );
   }
@@ -680,31 +946,46 @@ export function QuizFlow({
       );
     }
     return (
-      <Summary
-        mode={mode}
-        extra={extra}
-        answers={answers}
-        diagnostic={diagnostic}
-        preview={preview}
-        nextHref={nextHref}
-        backHref={backHref}
-        bank={bank}
-        deferredCount={session.deferredCount}
-        queuedCount={session.queuedCount}
-        sessionExpired={session.sessionExpired}
-        useGuestRenewal={session.canRenewGuest || !session.canEmailSignIn}
-        flushing={session.flushing}
-        renewBusy={session.renewBusy}
-        renewError={session.renewError}
-        onFlush={() => void session.flushQueued()}
-        onRenewGuest={() => {
-          setError(null);
-          void session.renewGuestAndFlush();
-        }}
-        syncedResults={session.syncedResults}
-        syncedVersionChanged={session.syncedVersionChanged}
-        onDismissSyncSummary={session.dismissSyncSummary}
-      />
+      <>
+        {actionBanner && deferredCard ? (
+          <div className="student-stack focus-session">
+            <SessionActionBanner
+              banner={actionBanner}
+              busy={actionBusy === 'undo'}
+              onUndo={() => void undoDeferred()}
+              onDismiss={() => {
+                setActionBanner(null);
+                setDeferredCard(null);
+              }}
+            />
+          </div>
+        ) : null}
+        <Summary
+          mode={mode}
+          extra={extra}
+          answers={answers}
+          diagnostic={diagnostic}
+          preview={preview}
+          nextHref={nextHref}
+          backHref={backHref}
+          bank={bank}
+          deferredCount={session.deferredCount}
+          queuedCount={session.queuedCount}
+          sessionExpired={session.sessionExpired}
+          useGuestRenewal={session.canRenewGuest || !session.canEmailSignIn}
+          flushing={session.flushing}
+          renewBusy={session.renewBusy}
+          renewError={session.renewError}
+          onFlush={() => void session.flushQueued()}
+          onRenewGuest={() => {
+            setError(null);
+            void session.renewGuestAndFlush();
+          }}
+          syncedResults={session.syncedResults}
+          syncedVersionChanged={session.syncedVersionChanged}
+          onDismissSyncSummary={session.dismissSyncSummary}
+        />
+      </>
     );
   }
 
@@ -772,6 +1053,8 @@ export function QuizFlow({
       current={Math.max(0, pagedStretchCurrent)}
       total={pagedStretchTotal}
       exitHref={exitHref}
+      onExitClick={pagedRun?.runId ? handleCustomExit : undefined}
+      exitNotice={exitNotice}
       mode={mode}
       runStatus={pagedStatus}
       srHeading={title ?? (extra ? EXTRA_LABEL : LABEL[mode])}
@@ -838,8 +1121,14 @@ export function QuizFlow({
       onFlushQueued={() => void session.flushQueued()}
       sourcesOpen={session.sourcesOpen}
       reportOpen={session.reportOpen}
+      noteOpen={session.noteOpen}
+      note={session.notesByItemId[item.itemId] ?? reveal?.note ?? null}
+      noteBusy={session.noteBusy}
+      noteError={session.noteError}
       onToggleSources={session.toggleSources}
       onToggleReport={session.toggleReport}
+      onToggleNote={session.toggleNote}
+      onSaveNote={(text) => session.saveNote(item.itemId, text)}
       afterQuestion={
         <>
           {showFirstNote && mode === 'diagnostic' && position === 0 ? (
@@ -851,6 +1140,21 @@ export function QuizFlow({
             />
           ) : null}
 
+          {reveal?.leech ? (
+            <div className="q2-leech-notice" role="status">
+              {reveal.leech.status === 'suspended' ? (
+                <>
+                  <strong>Leech paused</strong> after {reveal.leech.lapses} review lapses — hidden from future sets.{' '}
+                  <Link href="/settings/paused">Manage in Paused cards</Link>.
+                </>
+              ) : (
+                <>
+                  <strong>Leech warning:</strong> {reveal.leech.lapses} review lapses on this question. Consider revisiting the core concept before the next review.
+                </>
+              )}
+            </div>
+          ) : null}
+
           {reveal && mode === 'diagnostic' && !preview && position === 2 && total > 3 ? (
             <div className="q2-pause-row">
               <span className="ui-small student-muted">Three done. Stop after any answer; it’s kept.</span>
@@ -860,7 +1164,12 @@ export function QuizFlow({
         </>
       }
       error={error}
-      actionNotice={actionNotice}
+      actionBanner={actionBanner}
+      onUndoBanner={deferredCard ? () => void undoDeferred() : undefined}
+      onDismissBanner={() => {
+        setActionBanner(null);
+        setDeferredCard(null);
+      }}
       canUndo={allowDeferAndUndo && canUndo}
       canBury={allowDeferAndUndo}
       canSuspend={allowDeferAndUndo}
@@ -871,7 +1180,7 @@ export function QuizFlow({
       skippable={Boolean(error && skippable)}
       skippableActions={
         <div className="student-cta-group">
-          <Button variant="secondary" size="lg" className="student-cta" onClick={advance}>
+          <Button variant="secondary" size="lg" className="student-cta" onClick={() => advance()}>
             Skip this question
           </Button>
           <Button variant="ghost" onClick={() => window.location.reload()}>
@@ -895,6 +1204,10 @@ function PagedCheckpointSummary({
   scopeName,
   backHref,
   onKeepGoing,
+  onFinishSet,
+  finishingSet = false,
+  onExitClick,
+  exitNotice,
 }: {
   answers: Answer[];
   runAnswered: number;
@@ -902,6 +1215,10 @@ function PagedCheckpointSummary({
   scopeName: string;
   backHref: string;
   onKeepGoing: () => void;
+  onFinishSet?: () => void;
+  finishingSet?: boolean;
+  onExitClick?: (e: MouseEvent<HTMLAnchorElement>) => void;
+  exitNotice?: string | null;
 }) {
   const right = answers.filter((a) => a.correct).length;
   const sureWrong = [...new Set(answers.filter((a) => !a.correct && a.sure).map((a) => a.title))];
@@ -910,6 +1227,8 @@ function PagedCheckpointSummary({
     <PracticeSessionSummary
       headerLabel={`${scopeName} checkpoint`}
       exitHref={backHref}
+      onExitClick={onExitClick}
+      exitNotice={exitNotice}
       mode="bank"
       mark={<ExaminerScoreMark score={right} total={answers.length} />}
       heading={
@@ -922,9 +1241,21 @@ function PagedCheckpointSummary({
           <Button size="lg" className="student-cta" onClick={onKeepGoing}>
             Keep going
           </Button>
-          <LinkButton href={backHref} variant="secondary" size="lg" className="student-cta">
-            Stop here
-          </LinkButton>
+          {onFinishSet ? (
+            <Button
+              variant="secondary"
+              size="lg"
+              className="student-cta"
+              loading={finishingSet}
+              onClick={onFinishSet}
+            >
+              Finish set
+            </Button>
+          ) : (
+            <LinkButton href={backHref} variant="secondary" size="lg" className="student-cta">
+              Stop here
+            </LinkButton>
+          )}
         </>
       }
     >
