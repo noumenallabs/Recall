@@ -343,7 +343,7 @@ describe('SQL traps.reminder_candidates and traps.mark_reminded_batch', () => {
       return {db, students};
     };
 
-    const baseline = await setupDb('202612200220_reminder_candidates_fast_path.sql');
+    const baseline = await setupDb('202612200222_reminder_candidates_fast_path.sql');
     t.after(() => baseline.db.close());
     const updated = await setupDb();
     t.after(() => updated.db.close());

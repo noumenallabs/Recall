@@ -3,7 +3,7 @@ import {readdir, readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 
-const TARGET_MIGRATION = '202612200220_question_view_sql_plan_cache.sql';
+const TARGET_MIGRATION = '202612200221_question_view_sql_plan_cache.sql';
 
 const CONCEPTS = [
   {conceptId: 'MED-qv-1', subject: 'Medicine', title: 'Medicine QV 1', aliases: []},
