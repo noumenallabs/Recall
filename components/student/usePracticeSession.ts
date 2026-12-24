@@ -3,8 +3,15 @@
 import {useCallback, useEffect, useRef, useState, useSyncExternalStore} from 'react';
 import type {Confidence, ConfidencePreview} from '../ui';
 import type {Mode} from '../../lib/traps';
-import {enqueueOfflineAction, flushOfflineQueue, readOfflineQueue, type OfflineAction} from '../../lib/offline-queue';
-import {notifyOfflineStateChange} from '../../lib/offline-pack';
+import {
+  clearOfflineSyncReceipt,
+  enqueueOfflineAction,
+  flushOfflineQueue,
+  readOfflineQueue,
+  readOfflineSyncReceipt,
+  type OfflineAction,
+} from '../../lib/offline-queue';
+import {OFFLINE_STATE_EVENT, notifyOfflineStateChange} from '../../lib/offline-pack';
 import {resolvePracticeShortcut, shouldEnqueueAnswerFailure} from '../../lib/practice-session';
 import {replayAnswerAction, type ActionFailure, type StudentActions} from './actions';
 
@@ -258,7 +265,6 @@ export function usePracticeSession({
     if (flushingRef.current) return;
     flushingRef.current = true;
     setFlushing(true);
-    const newlyGraded: SyncedAnswerSummary[] = [];
     try {
       const result = await flushOfflineQueue(
         async (entry: OfflineAction) => {
@@ -272,14 +278,16 @@ export function usePracticeSession({
             requestKey: p.requestKey,
           });
           if (r.ok) {
-            newlyGraded.push({
-              itemId: p.itemId,
-              title: p.title || 'Question',
-              correct: r.data.correct,
-              confidence: p.confidence,
-              dueOn: r.data.dueOn,
-            });
-            return {ok: true};
+            return {
+              ok: true,
+              summary: {
+                itemId: p.itemId,
+                title: p.title || 'Question',
+                correct: r.data.correct,
+                confidence: p.confidence,
+                dueOn: r.data.dueOn,
+              },
+            };
           }
           return {
             ok: false,
@@ -293,21 +301,12 @@ export function usePracticeSession({
       );
       const liveRemaining = readOfflineQueue(window.localStorage, scope).length;
       setQueuedCount(liveRemaining);
+      const receipt = readOfflineSyncReceipt(window.localStorage, scope);
+      setSyncedResults(receipt.syncedResults);
+      setSyncedVersionChanged(receipt.versionChanged);
       notifyOfflineStateChange();
-      if (newlyGraded.length > 0) {
-        setSyncedResults((prev) => [...prev, ...newlyGraded]);
-      }
       if (result.versionChanged.length > 0) {
         setQueuedVersionChanged((n) => n + result.versionChanged.length);
-        const notices = result.versionChanged.map((entry) => {
-          const p = (entry.payload ?? entry) as {itemId?: string; title?: string; versionId?: string};
-          return {
-            itemId: typeof p.itemId === 'string' ? p.itemId : '',
-            title: typeof p.title === 'string' && p.title ? p.title : 'Question',
-            versionId: typeof p.versionId === 'string' ? p.versionId : '',
-          };
-        });
-        setSyncedVersionChanged((prev) => [...prev, ...notices]);
       }
       if (result.sessionExpired) {
         setSessionExpired(true);
@@ -349,18 +348,36 @@ export function usePracticeSession({
   }, [flushQueued, renewBusy]);
 
   const dismissSyncSummary = useCallback(() => {
+    if (!preview && typeof window !== 'undefined') {
+      clearOfflineSyncReceipt(window.localStorage, currentProfileScope());
+      notifyOfflineStateChange();
+    }
     setSyncedResults([]);
     setSyncedVersionChanged([]);
-  }, []);
+  }, [preview]);
 
   useEffect(() => {
     if (preview || typeof window === 'undefined') return;
+    const syncOfflineState = () => {
+      const scope = currentProfileScope();
+      setQueuedCount(readOfflineQueue(window.localStorage, scope).length);
+      const receipt = readOfflineSyncReceipt(window.localStorage, scope);
+      setSyncedResults(receipt.syncedResults);
+      setSyncedVersionChanged(receipt.versionChanged);
+    };
+    syncOfflineState();
     void flushQueued();
     const onOnline = () => {
       void flushQueued();
     };
     window.addEventListener('online', onOnline);
-    return () => window.removeEventListener('online', onOnline);
+    window.addEventListener(OFFLINE_STATE_EVENT, syncOfflineState);
+    window.addEventListener('storage', syncOfflineState);
+    return () => {
+      window.removeEventListener('online', onOnline);
+      window.removeEventListener(OFFLINE_STATE_EVENT, syncOfflineState);
+      window.removeEventListener('storage', syncOfflineState);
+    };
   }, [flushQueued, preview]);
 
   // Scroll & focus the verdict on reveal so keyboard and screen-reader users land on feedback.

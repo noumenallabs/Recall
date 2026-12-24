@@ -3,6 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createResilient} from '../lib/resilient-action.ts';
 import {shouldEnqueueAnswerFailure} from '../lib/practice-session.mjs';
+import {
+  clearOfflineSyncReceipt,
+  enqueueOfflineAction,
+  flushOfflineQueue,
+  getOfflineSyncReceiptCount,
+  readOfflineSyncReceipt,
+  syncReceiptStorageKey,
+} from '../lib/offline-queue.mjs';
 
 const src = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 
@@ -139,4 +147,153 @@ test('StudentShell mounts ProfileScope before PwaManager and OfflineQueueFlusher
   assert.match(home, /<Landing /);
   assert.match(home, /redirect\(query\.size \? `\/review\?\$\{query\}` : '\/review'\)/);
   assert.match(src('app/(student)/layout.tsx'), /<StudentShell showGuide=\{onboardingEnabled\(\)\}>/);
+});
+
+test('concurrent OfflineQueueFlusher and usePracticeSession flushes coalesce without dropping synced results or version notices', async () => {
+  const map = new Map();
+  const storage = {
+    getItem: (k) => (map.has(k) ? map.get(k) : null),
+    setItem: (k, v) => { map.set(k, String(v)); },
+    removeItem: (k) => { map.delete(k); },
+    get length() { return map.size; },
+    key: (i) => Array.from(map.keys())[i] ?? null,
+  };
+  const scope = 'student-profile-abc';
+
+  enqueueOfflineAction(
+    {
+      idempotencyKey: 'ans-1',
+      type: 'answer',
+      payload: {itemId: 'item-1', versionId: 'v1', title: 'Heart failure', confidence: 'sure'},
+    },
+    storage,
+    scope,
+  );
+  enqueueOfflineAction(
+    {
+      idempotencyKey: 'ans-2',
+      type: 'answer',
+      payload: {itemId: 'item-2', versionId: 'v1', title: 'Renal tubular acidosis', confidence: 'unsure'},
+    },
+    storage,
+    scope,
+  );
+  enqueueOfflineAction(
+    {
+      idempotencyKey: 'ans-3',
+      type: 'answer',
+      payload: {itemId: 'item-3', versionId: 'v1', title: 'Updated vignette', confidence: 'guess'},
+    },
+    storage,
+    scope,
+  );
+
+  let releaseFlusher;
+  const gate = new Promise((resolve) => { releaseFlusher = resolve; });
+  let flusherCalls = 0;
+  let practiceSessionCalls = 0;
+
+  // OfflineQueueFlusher acquires the single-flight lock first (as in StudentShell)
+  const flusherPromise = flushOfflineQueue(
+    async (entry) => {
+      flusherCalls += 1;
+      if (entry.idempotencyKey === 'ans-1') {
+        await gate;
+        return {
+          ok: true,
+          summary: {
+            itemId: entry.payload.itemId,
+            title: entry.payload.title,
+            correct: true,
+            confidence: entry.payload.confidence,
+            dueOn: '2026-12-28',
+          },
+        };
+      }
+      if (entry.idempotencyKey === 'ans-2') {
+        return {
+          ok: true,
+          summary: {
+            itemId: entry.payload.itemId,
+            title: entry.payload.title,
+            correct: false,
+            confidence: entry.payload.confidence,
+            dueOn: '2026-12-24',
+          },
+        };
+      }
+      return {ok: false, versionChanged: true};
+    },
+    storage,
+    scope,
+  );
+
+  // usePracticeSession triggers flushOfflineQueue concurrently while flusherPromise is in flight
+  const practiceSessionPromise = flushOfflineQueue(
+    async () => {
+      practiceSessionCalls += 1;
+      return {ok: true};
+    },
+    storage,
+    scope,
+  );
+
+  assert.strictEqual(flusherPromise, practiceSessionPromise, 'concurrent flushes for the same scope must coalesce');
+
+  releaseFlusher();
+  const [flusherResult, practiceResult] = await Promise.all([flusherPromise, practiceSessionPromise]);
+
+  assert.equal(flusherCalls, 3);
+  assert.equal(practiceSessionCalls, 0, 'coalesced caller sender is skipped, so results must come from persisted receipt');
+  assert.equal(flusherResult.sent, 2);
+  assert.equal(flusherResult.versionChanged.length, 1);
+  assert.equal(practiceResult.sent, 2);
+
+  // Both usePracticeSession and StoredReconnectSyncSummary read the persisted receipt and see all verdicts
+  const receipt = readOfflineSyncReceipt(storage, scope);
+  assert.equal(receipt.syncedResults.length, 2);
+  assert.deepEqual(
+    receipt.syncedResults.map((r) => ({itemId: r.itemId, correct: r.correct, dueOn: r.dueOn})),
+    [
+      {itemId: 'item-1', correct: true, dueOn: '2026-12-28'},
+      {itemId: 'item-2', correct: false, dueOn: '2026-12-24'},
+    ],
+  );
+  assert.equal(receipt.versionChanged.length, 1);
+  assert.equal(receipt.versionChanged[0].itemId, 'item-3');
+  assert.equal(getOfflineSyncReceiptCount(storage, scope), 3);
+
+  // ProfileScope / clearRecallStorage clears all `recall.` keys including sync receipts
+  const receiptKey = syncReceiptStorageKey(scope);
+  assert.ok(receiptKey.startsWith('recall.'), 'sync receipt key must use recall. prefix for ProfileScope cleanup');
+  for (let i = storage.length - 1; i >= 0; i--) {
+    const k = storage.key(i);
+    if (k && k.startsWith('recall.')) storage.removeItem(k);
+  }
+  assert.equal(getOfflineSyncReceiptCount(storage, scope), 0);
+
+  // Dismissal helper clears persisted receipt
+  clearOfflineSyncReceipt(storage, scope);
+  assert.equal(readOfflineSyncReceipt(storage, scope).syncedResults.length, 0);
+});
+
+test('OfflineQueueFlusher, usePracticeSession, PwaManager, and practice page are wired to persisted sync receipts', () => {
+  const flusher = src('components/student/OfflineQueueFlusher.tsx');
+  assert.match(flusher, /summary:\s*\{/);
+  assert.match(flusher, /correct:\s*r\.data\.correct/);
+  assert.match(flusher, /dueOn:\s*r\.data\.dueOn/);
+  assert.match(flusher, /notifyOfflineStateChange\(\)/);
+
+  const session = src('components/student/usePracticeSession.ts');
+  assert.match(session, /readOfflineSyncReceipt\(/);
+  assert.match(session, /clearOfflineSyncReceipt\(/);
+  assert.match(session, /addEventListener\(OFFLINE_STATE_EVENT/);
+  assert.match(session, /addEventListener\('storage'/);
+
+  const practicePage = src('app/(student)/practice/page.tsx');
+  assert.match(practicePage, /StoredReconnectSyncSummary/);
+
+  const pwa = src('components/ui/PwaManager.tsx');
+  assert.match(pwa, /getOfflineSyncReceiptCount\(/);
+  assert.match(pwa, /Open Today’s paper/);
 });

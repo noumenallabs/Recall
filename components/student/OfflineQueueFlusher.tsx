@@ -38,7 +38,18 @@ export function OfflineQueueFlusher() {
             mode: p.mode,
             requestKey: p.requestKey,
           });
-          if (r.ok) return {ok: true};
+          if (r.ok) {
+            return {
+              ok: true,
+              summary: {
+                itemId: p.itemId,
+                title: p.title || 'Question',
+                correct: r.data.correct,
+                confidence: p.confidence,
+                dueOn: r.data.dueOn,
+              },
+            };
+          }
           return {
             ok: false,
             versionChanged: Boolean('versionChanged' in r && r.versionChanged),
