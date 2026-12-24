@@ -21,6 +21,7 @@ import {
   Card,
   DateField,
   EmptyState,
+  FileUploadButton,
   LinkButton,
   NumberField,
   OptionButton,
@@ -269,6 +270,9 @@ export function KitLab() {
                   <Button variant="secondary">Secondary</Button>
                   <Button variant="ghost">Ghost</Button>
                   <Button variant="danger-ghost">Delete</Button>
+                  <FileUploadButton variant="secondary" accept=".csv" onFileSelect={() => {}}>
+                    Upload CSV
+                  </FileUploadButton>
                 </div>
                 <div className="kit-stack">
                   <Button size="lg">Full width, 52 px</Button>

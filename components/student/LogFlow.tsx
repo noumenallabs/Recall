@@ -1,9 +1,9 @@
 'use client';
 
 import {useEffect, useMemo, useRef, useState} from 'react';
-import type {ChangeEvent, FormEvent, KeyboardEvent, ReactNode} from 'react';
+import type {FormEvent, KeyboardEvent, ReactNode} from 'react';
 import {useRouter} from 'next/navigation';
-import {Button, Chip, DateField, NumberField, RadioGroup, SelectField, TextField, Tag, useAnnouncer} from '../ui';
+import {Button, Chip, DateField, FileUploadButton, NumberField, RadioGroup, SelectField, TextField, Tag, useAnnouncer} from '../ui';
 import {searchConcepts} from '../../lib/concept-search';
 import type {ConceptEntry} from '../../lib/concept-search';
 import type {Subject} from '../../lib/traps';
@@ -134,7 +134,6 @@ export function LogFlow({
   const [bulkTruncated, setBulkTruncated] = useState<{shown: number; total: number} | null>(null);
   const [bulkSubmitting, setBulkSubmitting] = useState(false);
   const [bulkRowStatus, setBulkRowStatus] = useState<Record<string, {state: RowSaveState; error?: string | null}>>({});
-  const bulkFileInputRef = useRef<HTMLInputElement | null>(null);
   const term = query.trim();
   const lookupReleased = !preview && step === 'traps' && term.length >= 2 && term.length <= 80;
   const searchingReleased = lookupReleased && released?.term !== term;
@@ -471,10 +470,7 @@ export function LogFlow({
     }
   }
 
-  async function handleBulkCsvFile(event: ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0];
-    event.target.value = '';
-    if (!file) return;
+  async function handleBulkCsvFile(file: File) {
     if (file.size > MAX_CSV_TSV_BYTES) {
       setBulkError({
         error: 'This CSV file exceeds the 1 MB limit.',
@@ -844,22 +840,15 @@ export function LogFlow({
                 </p>
 
                 <div className="rd-bulk-upload-row">
-                  <input
-                    ref={bulkFileInputRef}
-                    type="file"
+                  <FileUploadButton
+                    inputId="gt-bulk-csv"
                     accept=".csv,text/csv,text/plain"
-                    className="sr-only"
-                    id="gt-bulk-csv"
-                    onChange={(e) => void handleBulkCsvFile(e)}
-                  />
-                  <Button
-                    type="button"
                     variant="secondary"
                     disabled={bulkMatching || remainingSlots === 0}
-                    onClick={() => bulkFileInputRef.current?.click()}
+                    onFileSelect={handleBulkCsvFile}
                   >
                     Upload CSV (max 1 MB)
-                  </Button>
+                  </FileUploadButton>
                 </div>
 
                 <label className="rd-bulk-field" htmlFor="gt-bulk-textarea">
