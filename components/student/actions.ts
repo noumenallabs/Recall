@@ -12,6 +12,7 @@ import {
   deleteMyDataAction,
   deletePushSubscriptionAction,
   diagnosticSummaryAction,
+  dismissExamSetupAction,
   huntAction,
   logGtAction,
   nextCardAction,
@@ -19,10 +20,12 @@ import {
   removeEntryAction,
   replayOnboardingAction,
   advanceMockSectionAction,
+  saveExamSetupAction,
   saveMockAnswerAction,
   saveMockAnswersAction,
   savePlannerAction,
   savePushSubscriptionAction,
+  setExamTrackAction,
   setPrefsAction,
   startMockAction,
   submitMockAction,
@@ -63,7 +66,10 @@ const serverActions = {
   nextCardAction,
   huntAction,
   setPrefsAction,
+  setExamTrackAction,
   savePlannerAction,
+  saveExamSetupAction,
+  dismissExamSetupAction,
   savePushSubscriptionAction,
   deletePushSubscriptionAction,
   deleteMyDataAction,
@@ -97,6 +103,9 @@ const CHANGES_DATA = new Set([
   'buryItemAction',
   'suspendItemAction',
   'unsuspendItemAction',
+  'saveExamSetupAction',
+  'dismissExamSetupAction',
+  'setExamTrackAction',
 ]);
 
 function succeeded(result: unknown): boolean {
@@ -325,6 +334,52 @@ export const previewActions: StudentActions = {
   setPrefsAction: async () => {
     await wait();
     return {ok: true, data: true};
+  },
+  setExamTrackAction: async (exam) => {
+    await wait();
+    return {ok: true, data: exam};
+  },
+  saveExamSetupAction: async (input) => {
+    await wait();
+    return {
+      ok: true,
+      data: {
+        exam: input.exam,
+        targetSitting: input.targetSitting,
+        dailyMinutes: input.dailyMinutes,
+        step: 2 as const,
+        version: 1,
+        startedAt: new Date().toISOString(),
+        completedAt: new Date().toISOString(),
+        skippedAt: null,
+        seenTips: [],
+        tipsMuted: false,
+        firstWeekDismissedAt: null,
+        hasActivity: false,
+        firstWeek: {baselineDone: false, dailyDone: false, blindSpotRedone: false, gtLogged: false},
+      },
+    };
+  },
+  dismissExamSetupAction: async () => {
+    await wait();
+    return {
+      ok: true,
+      data: {
+        exam: 'neetpg' as const,
+        targetSitting: null,
+        dailyMinutes: 60,
+        step: 1 as const,
+        version: 1,
+        startedAt: null,
+        completedAt: null,
+        skippedAt: new Date().toISOString(),
+        seenTips: [],
+        tipsMuted: false,
+        firstWeekDismissedAt: null,
+        hasActivity: false,
+        firstWeek: {baselineDone: false, dailyDone: false, blindSpotRedone: false, gtLogged: false},
+      },
+    };
   },
   savePlannerAction: async (input) => {
     await wait();

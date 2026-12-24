@@ -3897,6 +3897,47 @@ body:has(main .msheet) .ui-appbar__inner { padding-inline: calc(max(0px, 50% - 5
   gap: var(--space-2);
 }
 
+.planner-exam-field {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.planner-segmented {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--surface-2);
+  gap: 2px;
+}
+
+.planner-segmented__btn {
+  border: 1px solid transparent;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--ink-2);
+  min-height: 36px;
+  padding: 4px 10px;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.planner-segmented__btn:hover:not(:disabled) {
+  color: var(--ink);
+}
+
+.planner-segmented__btn[data-selected="true"] {
+  background: var(--accent-soft);
+  border-color: var(--ink-blue-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
 .planner-date-input {
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-s);

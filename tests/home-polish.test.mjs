@@ -141,3 +141,51 @@ describe('BottomNav mobile spacing and uniform icon alignment', () => {
     assert.match(css, /\.ui-nav__icon\s*\{[^}]*width:\s*24px;[^}]*height:\s*24px;/);
   });
 });
+
+describe('HomeExamSetup inline card and FirstWeekList five-item checklist', () => {
+  it('loads study_profile in homeBundle and passes exam setup props from app/page.tsx to Today', () => {
+    const traps = src('lib/traps.ts');
+    assert.match(traps, /export type HomeBundle=\{[\s\S]*profile:StudyProfile\|null;/);
+    assert.match(traps, /select traps\.study_profile\(\) as r/);
+
+    const homePage = src('app/page.tsx');
+    assert.match(homePage, /const setupDismissed = Boolean\(ob\?\.completedAt \|\| ob\?\.skippedAt\);/);
+    assert.match(homePage, /exam=\{exam\}/);
+    assert.match(homePage, /targetSitting=\{targetSitting\}/);
+    assert.match(homePage, /dailyMinutes=\{dailyMinutes\}/);
+    assert.match(homePage, /setupDismissed=\{setupDismissed\}/);
+    assert.match(homePage, /onboardingEnabled=\{obOn\}/);
+  });
+
+  it('renders HomeExamSetup directly below Today’s paper only when targetSitting is null and setupDismissed is false', () => {
+    const today = src('components/student/Today.tsx');
+    const primaryIdx = today.indexOf('data-tour="primary"');
+    const setupIdx = today.indexOf('<HomeExamSetup');
+    assert.ok(primaryIdx > 0, 'Today’s paper primary card exists');
+    assert.ok(setupIdx > primaryIdx, 'HomeExamSetup renders after Today’s paper primary card');
+    assert.match(today, /\{!targetSitting && !setupDismissed \? \(\s*<HomeExamSetup/);
+  });
+
+  it('HomeExamSetup provides NEET-PG/INI-CET toggle, sittingMonthOptions select, 30-120 min chips, Save plan, and Dismiss', () => {
+    const setup = src('components/student/HomeExamSetup.tsx');
+    assert.match(setup, /sittingMonthOptions/);
+    assert.match(setup, /\[30,\s*45,\s*60,\s*90,\s*120\]/);
+    assert.match(setup, /NEET-PG/);
+    assert.match(setup, /INI-CET/);
+    assert.match(setup, /Save plan/);
+    assert.match(setup, /Dismiss/);
+    assert.match(setup, /saveExamSetupAction/);
+    assert.match(setup, /dismissExamSetupAction/);
+  });
+
+  it('FirstWeekList includes five items with exam setup linked to /onboarding?next=/ or /progress#planner and counts from rows.length', () => {
+    const list = src('components/student/FirstWeekList.tsx');
+    assert.match(list, /key:\s*'examSetup'/);
+    assert.match(list, /label:\s*'Set exam and sitting date'/);
+    assert.match(list, /href:\s*onboardingEnabled \? '\/onboarding\?next=\/' : '\/progress#planner'/);
+    assert.match(list, /done:\s*Boolean\(targetSitting\)/);
+    assert.match(list, /const allDone = done === rows\.length;/);
+    assert.match(list, /\{done\} of \{rows\.length\} done/);
+    assert.doesNotMatch(list, /done === 4|of 4 done|All four done/);
+  });
+});

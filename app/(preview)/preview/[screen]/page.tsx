@@ -389,13 +389,23 @@ function screen(name: string, query: Record<string, string | string[] | undefine
   switch (name) {
     case 'today':
       return q('state') === 'first' ? (
-        <Today trapSummary={EMPTY_TRAP_SUMMARY} progress={FIRST_PROGRESS} home={FIRST_HOME} />
+        <Today
+          trapSummary={EMPTY_TRAP_SUMMARY}
+          progress={FIRST_PROGRESS}
+          home={FIRST_HOME}
+          setupDismissed={false}
+          onboardingEnabled
+          preview
+        />
       ) : (
         <Today
           trapSummary={TRAP_SUMMARY}
           progress={PROGRESS}
           home={HOME}
           queues={{slipping: 5, recentMistakes: 8, confidentMisses: 14}}
+          setupDismissed={false}
+          onboardingEnabled
+          preview
         />
       );
     case 'bank': {

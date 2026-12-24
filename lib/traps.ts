@@ -269,18 +269,20 @@ export type HomeBundle={
  onboarding:import('./onboarding').OnboardingState|null;
  queues:QueueCounts|null;
  resolvedIssues:number|null;
+ profile:StudyProfile|null;
 };
 
 /** Loads all Student Home datasets in one reviewDb checkout and round trip, falling back on 42883. */
-export async function homeBundle(includeOnboarding:boolean):Promise<HomeBundle|null>{
+export async function homeBundle(_includeOnboarding=true):Promise<HomeBundle|null>{
  const sqls=[
   'select traps.today_trap_summary() as r',
   'select traps.progress() as r',
   'select traps.home() as r',
   'select traps.activity(7) as r',
-  ...(includeOnboarding?['select traps.onboarding_state() as r']:[]),
+  'select traps.onboarding_state() as r',
   'select traps.queue_counts() as r',
   'select traps.resolved_issues_count() as r',
+  'select traps.study_profile() as r',
  ];
  try{
   const res=await asVerifiedOnceBatch(sqls,'home');
@@ -290,22 +292,24 @@ export async function homeBundle(includeOnboarding:boolean):Promise<HomeBundle|n
   const prog=unwrapRow<Progress>(res[i++]);
   const h=unwrapRow<Home>(res[i++]);
   const act=unwrapRow<ActivityDay[]>(res[i++]);
-  const ob=includeOnboarding?unwrapRow<import('./onboarding').OnboardingState>(res[i++]):null;
+  const ob=unwrapRow<import('./onboarding').OnboardingState>(res[i++]);
   const queues=unwrapRow<QueueCounts>(res[i++]);
   const resolvedIssues=unwrapRow<number>(res[i++]);
-  return {trapSummary,progress:prog,home:h,activity:act,onboarding:ob,queues,resolvedIssues};
+  const profile=unwrapRow<StudyProfile>(res[i++]);
+  return {trapSummary,progress:prog,home:h,activity:act,onboarding:ob,queues,resolvedIssues,profile};
  }catch(e){
   if(errorCode(e)!=='42883')throw e;
-  const [trapSummary,prog,h,act,ob,queues,resolvedIssues]=await Promise.all([
+  const [trapSummary,prog,h,act,ob,queues,resolvedIssues,profile]=await Promise.all([
    todayTrapSummary(),
    progress(),
    home(),
    activity(7),
-   includeOnboarding?onboardingState():Promise.resolve(null),
+   onboardingState(),
    queueCounts(),
    resolvedIssuesCount(),
+   studyProfile(),
   ]);
-  return {trapSummary,progress:prog,home:h,activity:act,onboarding:ob,queues,resolvedIssues};
+  return {trapSummary,progress:prog,home:h,activity:act,onboarding:ob,queues,resolvedIssues,profile};
  }
 }
 
