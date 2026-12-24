@@ -306,7 +306,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scrollbar-gutter: stable;
+  overflow-y: scroll;
   scroll-padding-top: calc(var(--nav-h) + var(--space-4) + env(safe-area-inset-top));
   scroll-padding-bottom: calc(var(--nav-h) + var(--space-4) + env(safe-area-inset-bottom));
 }
