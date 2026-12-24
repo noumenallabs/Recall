@@ -5637,6 +5637,12 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   border-color: var(--ink-2);
   color: var(--ink);
 }
+.mp-review-badge[data-pace="slow"],
+.mp-review-badge[data-pace="rushed"] {
+  border-color: var(--trap);
+  background: var(--trap-soft);
+  color: var(--trap);
+}
 
 /* ==========================================================================
    Question sets paging: size picker & paged run header

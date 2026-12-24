@@ -110,20 +110,38 @@ const RECENT_MOCKS: RecentMockRow[] = [
 ];
 
 const PROGRESS: Progress = {
-  streak: 4, answered: 86, answeredToday: 7, dailyDoneToday: 7, dueToday: 5, dailySize: 20,
+  streak: 4, answered: 1240, answeredToday: 7, dailyDoneToday: 7, dueToday: 5, dailySize: 20,
   subjects: [
     {subject: 'Anatomy', answered: 30, correct: 21},
     {subject: 'Physiology', answered: 28, correct: 13},
     {subject: 'Pathology', answered: 28, correct: 19},
   ],
   retention: {answered: 24, correct: 17},
+  pacing: {
+    targetSec: 63,
+    measuredCount: 1240,
+    avgSecPerQuestion: 58,
+    buckets: {
+      rushed: {count: 19, correct: 6, wrong: 13},
+      onPace: {count: 892, correct: 678, wrong: 214},
+      overtime: {count: 329, correct: 178, wrong: 151},
+    },
+    bySubject: [
+      {subject: 'Pharmacology', measuredCount: 180, avgSec: 79, overtimeCount: 18, rushedWrongCount: 2},
+      {subject: 'Medicine', measuredCount: 240, avgSec: 72, overtimeCount: 14, rushedWrongCount: 3},
+      {subject: 'Pathology', measuredCount: 210, avgSec: 65, overtimeCount: 9, rushedWrongCount: 1},
+      {subject: 'Surgery', measuredCount: 200, avgSec: 61, overtimeCount: 5, rushedWrongCount: 4},
+      {subject: 'Microbiology', measuredCount: 210, avgSec: 52, overtimeCount: 2, rushedWrongCount: 2},
+      {subject: 'Anatomy', measuredCount: 200, avgSec: 46, overtimeCount: 1, rushedWrongCount: 1},
+    ],
+  },
   baseline: {startedAt: '2026-11-20T00:00:00Z', finishedAt: '2026-11-20T00:00:00Z', total: 20, answered: 20, correct: 9,
     bySubject: [{subject: 'Anatomy', answered: 7, correct: 3}]},
   recheck: null, comparison: null,
   recheckOpensOn: '2026-12-20', recheckOpensAt: '2026-12-20T10:12:00+05:30', recheckOpen: false,
 };
 const FIRST_PROGRESS: Progress = {...PROGRESS, streak: 0, answered: 0, answeredToday: 0, dailyDoneToday: 0, dueToday: 0,
-  subjects: [], retention: {answered: 0, correct: 0}, baseline: null, recheckOpensOn: null, recheckOpensAt: null, recheckOpen: false};
+  subjects: [], retention: {answered: 0, correct: 0}, pacing: null, baseline: null, recheckOpensOn: null, recheckOpensAt: null, recheckOpen: false};
 
 const REGISTER_SIZES: [string, number][] = [['Anatomy', 223], ['Medicine', 1171], ['Pathology', 593], ['Pharmacology', 568], ['Physiology', 394], ['Radiology', 11]];
 const HOME: Home = {

@@ -2,7 +2,8 @@ import {ChevronRight, Download} from 'lucide-react';
 import {LinkButton} from '../ui/Button';
 import {CountdownLinkMeta, CountdownPlanner} from './CountdownPlanner';
 import {ProgressTabs} from './ProgressTabs';
-import type {ActivityDay, ConceptRow, DiagnosticComparison, DiagnosticResult, Home, MissReason, Progress, SubjectReadinessRow, SubjectScore} from '../../lib/traps';
+import type {ActivityDay, ConceptRow, DiagnosticComparison, DiagnosticResult, Home, MissReason, Progress, ProgressPacing, SubjectPacingRow, SubjectReadinessRow, SubjectScore} from '../../lib/traps';
+import {getTargetSeconds} from '../../lib/pacing';
 import {formatDay, formatOpensAt} from './format';
 import {PairedRecall} from './PairedRecall';
 import {CalibrationCoach} from './CalibrationCoach';
@@ -133,6 +134,129 @@ function Reasons({home}: {home: Home}) {
   );
 }
 
+function PaceBySubject({rows, targetSec}: {rows: SubjectPacingRow[]; targetSec: number}) {
+  const sorted = [...rows].sort((a, b) => b.avgSec - a.avgSec || a.subject.localeCompare(b.subject));
+  const maxScale = Math.max(100, Math.ceil(Math.max(targetSec, ...sorted.map((r) => r.avgSec)) / 10) * 10);
+  const targetX = Math.max(4, Math.min(96, (targetSec / maxScale) * 100));
+
+  return (
+    <ul className="ms2-pace-list" aria-label="Pace by subject, slowest first">
+      {sorted.map((row) => {
+        const rounded = Math.round(row.avgSec);
+        const isOver = row.avgSec > targetSec;
+        const fillW = Math.max(2, Math.min(100, (row.avgSec / maxScale) * 100));
+        const statusParts: string[] = [];
+        if (row.overtimeCount > 0) statusParts.push(`${row.overtimeCount} overtime`);
+        if (row.rushedWrongCount > 0) statusParts.push(`${row.rushedWrongCount} rushed wrong`);
+        const statusText = statusParts.length > 0 ? statusParts.join(' · ') : isOver ? 'Over target' : 'On pace';
+        return (
+          <li key={row.subject} className="ms2-pace-row">
+            <span className="ms2-pace-row__name">{row.subject}</span>
+            <span className="ms2-pace-row__avg ui-num">{rounded}s avg</span>
+            <span className="ms2-pace-row__bar">
+              <svg
+                width="100%"
+                height="14"
+                viewBox="0 0 100 14"
+                preserveAspectRatio="none"
+                role="img"
+                aria-label={`${row.subject}: ${rounded} seconds average against ${targetSec} second target, ${isOver ? 'over target' : 'on pace'}`}
+                className="ms2-pace-row__svg"
+              >
+                <rect x="0" y="4" width="100" height="6" rx="3" className="ms2-pace-track" />
+                <rect
+                  x="0"
+                  y="4"
+                  width={fillW}
+                  height="6"
+                  rx="3"
+                  className={isOver ? 'ms2-pace-fill ms2-pace-fill--over' : 'ms2-pace-fill'}
+                />
+                <line x1={targetX} y1="0" x2={targetX} y2="14" className="ms2-pace-tick" />
+              </svg>
+            </span>
+            <span className="ms2-pace-row__meta ui-num" data-over={isOver ? 'true' : 'false'}>
+              {statusText}
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function WhereTimeGoes({pacing, targetSec}: {pacing: ProgressPacing | null | undefined; targetSec: number}) {
+  if (!pacing || pacing.measuredCount === 0) {
+    return (
+      <section className="ms2-card ms2-time-card" aria-labelledby="where-time-h">
+        <div className="ms2-time-card__head">
+          <h2 id="where-time-h" className="ms2-h2">Where time goes</h2>
+        </div>
+        <p className="ms2-meta ms2-time-card__empty">
+          No timed answers yet. Timing starts automatically on your next practice set or timed mock.
+        </p>
+      </section>
+    );
+  }
+
+  const rows = [
+    {
+      key: 'rushed',
+      title: 'Rushed (<20s)',
+      count: pacing.buckets.rushed.count,
+      wrong: pacing.buckets.rushed.wrong,
+      acc: pctN(pacing.buckets.rushed.correct, pacing.buckets.rushed.count),
+      tone: 'trap' as const,
+      sub:
+        pacing.buckets.rushed.wrong > 0
+          ? `${pacing.buckets.rushed.count} questions · ${pacing.buckets.rushed.wrong} wrong`
+          : `${pacing.buckets.rushed.count} ${pacing.buckets.rushed.count === 1 ? 'question' : 'questions'}`,
+    },
+    {
+      key: 'onPace',
+      title: `On pace (20–${targetSec}s)`,
+      count: pacing.buckets.onPace.count,
+      wrong: pacing.buckets.onPace.wrong,
+      acc: pctN(pacing.buckets.onPace.correct, pacing.buckets.onPace.count),
+      tone: 'ok' as const,
+      sub: `${pacing.buckets.onPace.count} ${pacing.buckets.onPace.count === 1 ? 'question' : 'questions'}`,
+    },
+    {
+      key: 'overtime',
+      title: `Overtime (>${targetSec}s)`,
+      count: pacing.buckets.overtime.count,
+      wrong: pacing.buckets.overtime.wrong,
+      acc: pctN(pacing.buckets.overtime.correct, pacing.buckets.overtime.count),
+      tone: 'trap' as const,
+      sub: `${pacing.buckets.overtime.count} ${pacing.buckets.overtime.count === 1 ? 'question' : 'questions'}`,
+    },
+  ];
+
+  return (
+    <section className="ms2-card ms2-time-card" aria-labelledby="where-time-h">
+      <div className="ms2-time-card__head">
+        <h2 id="where-time-h" className="ms2-h2">Where time goes</h2>
+      </div>
+      <ul className="ms2-time-rows">
+        {rows.map((r) => (
+          <li key={r.key} className="ms2-time-row">
+            <div className="ms2-time-row__main">
+              <span className="ms2-time-row__title">{r.title}</span>
+              <span className="ms2-meta ui-num">{r.sub}</span>
+            </div>
+            <span
+              className="ms2-time-row__acc ui-num"
+              data-tone={r.acc === null ? 'muted' : r.tone}
+            >
+              {r.acc === null ? '–' : `${r.acc}% accuracy`}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function marksText(n: number): string {
   const shown = Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
   return `${shown} ${n === 1 ? 'mark' : 'marks'}`;
@@ -172,6 +296,12 @@ export function ProgressView({
   const blindCount = home.blindSpots.count;
   // Same negative-marking rules CalibrationCoach uses: NEET PG -1, INI-CET -1/3 per wrong answer.
   const marksLost = simulateNegativeMarking(blindCount, exam === 'inicet' ? 'ini-cet' : 'neet-pg').marksLostVsSkip;
+  const pacing = progress.pacing ?? null;
+  const targetSec = pacing?.targetSec ?? getTargetSeconds(exam);
+  const examLabel = exam === 'inicet' ? 'INI-CET' : 'NEET-PG';
+  const avgSec = pacing && pacing.measuredCount > 0 && pacing.avgSecPerQuestion !== null
+    ? Math.round(pacing.avgSecPerQuestion)
+    : null;
 
   const subjectsBlock = (
     <section className="ms2-section" aria-labelledby="subjects-h">
@@ -187,6 +317,20 @@ export function ProgressView({
     </section>
   );
 
+  const pacingBlock = (
+    <section className="ms2-section" aria-labelledby="pace-h">
+      <div className="ms2-section__head">
+        <h2 id="pace-h" className="ms2-h2">Pace by subject</h2>
+        <span className="ms2-meta">slowest first · mocks and practice</span>
+      </div>
+      {pacing && pacing.bySubject.length > 0 ? (
+        <PaceBySubject rows={pacing.bySubject} targetSec={targetSec} />
+      ) : (
+        <p className="ms2-meta">Finish a practice set or timed mock to see your pace by subject.</p>
+      )}
+    </section>
+  );
+
   return (
     <div className="ms2">
       <div className="ms2-grid">
@@ -194,9 +338,9 @@ export function ProgressView({
           <header className="ms2-header">
             <div className="ms2-header__main">
               <h1 className="ms2-h1">Mark sheet</h1>
-              <p className="ms2-meta">
+              <p className="ms2-meta ui-num">
                 {progress.answered > 0
-                  ? `${progress.answered.toLocaleString('en-IN')} answered`
+                  ? `${progress.answered.toLocaleString('en-IN')} answered · ${targetSec}s ${examLabel} target`
                   : 'Answer some questions and your marks show up here.'}
               </p>
             </div>
@@ -244,8 +388,17 @@ export function ProgressView({
             </div>
 
             <div className="ms2-tile">
-              <p className="ms2-tile__num ui-num">{progress.dueToday}</p>
-              <p className="ms2-tile__label">due today</p>
+              <p className="ms2-tile__num ui-num">
+                {avgSec === null ? (
+                  <>
+                    <span aria-hidden="true">–</span>
+                    <span className="sr-only">No timing data yet</span>
+                  </>
+                ) : (
+                  `${avgSec}s`
+                )}
+              </p>
+              <p className="ms2-tile__label">avg per question</p>
             </div>
           </div>
 
@@ -257,6 +410,7 @@ export function ProgressView({
 
           <ProgressTabs
             subjectsSlot={subjectsBlock}
+            pacingSlot={pacingBlock}
             readiness={readiness}
             activityDays={activityDays}
             today={home.today}
@@ -264,6 +418,8 @@ export function ProgressView({
         </div>
 
         <div className="ms2-col ms2-col--secondary">
+          <WhereTimeGoes pacing={pacing} targetSec={targetSec} />
+
           <section className="ms2-section" aria-labelledby="reasons-h">
             <h2 id="reasons-h" className="ms2-h2">Why you missed</h2>
             <Reasons home={home} />

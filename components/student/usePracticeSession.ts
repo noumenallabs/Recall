@@ -41,6 +41,7 @@ export type OfflineAnswerPayload = {
   confidence: Confidence | null;
   mode: Mode;
   requestKey: string;
+  elapsedMs?: number | null;
 };
 
 export type SyncedAnswerSummary = {

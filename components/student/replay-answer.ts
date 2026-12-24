@@ -78,6 +78,7 @@ export async function replayQueuedAnswers(entries: OfflineAction[]): Promise<Flu
       confidence: p.confidence,
       mode: p.mode,
       requestKey: p.requestKey,
+      elapsedMs: p.elapsedMs ?? null,
     })),
   });
   if (!r.ok) {
