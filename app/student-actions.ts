@@ -1,8 +1,10 @@
 'use server';
+import {cookies} from 'next/headers';
 import {revalidatePath} from 'next/cache';
 import * as traps from '../lib/traps';
 import {isValidTimeZone} from '../lib/reminder-schedule';
 import {BANK_DIFFICULTIES,BANK_SOURCES} from '../lib/paged-run';
+import {isTextSizePref,isThemePref,TEXT_SIZE_COOKIE,THEME_COOKIE,type TextSizePref,type ThemePref} from '../lib/reading-prefs';
 
 // Every server action validates its input shape before any database call.
 // The database re-checks ownership, ranges and rate limits.
@@ -269,12 +271,35 @@ export async function setPrefsAction(p:traps.Prefs){
   return {ok:false,message:'Check your reminder settings.'} as const;
  if(p.reminderChannel!==undefined&&p.reminderChannel!=='email'&&p.reminderChannel!=='push')
   return {ok:false,message:'Choose email or push reminders.'} as const;
+ if(p.theme!==undefined&&!isThemePref(p.theme))
+  return {ok:false,message:'Choose System, Light, or Dark theme.'} as const;
+ if(p.textSize!==undefined&&!isTextSizePref(p.textSize))
+  return {ok:false,message:'Choose S, M, or L text size.'} as const;
  const r=await run(()=>traps.setPrefs(p));
  if(r.ok){
+  if(p.theme!==undefined||p.textSize!==undefined){
+   const jar=await cookies();
+   const opts={path:'/',maxAge:60*60*24*365,sameSite:'lax' as const};
+   if(p.theme!==undefined)jar.set(THEME_COOKIE,p.theme,opts);
+   if(p.textSize!==undefined)jar.set(TEXT_SIZE_COOKIE,p.textSize,opts);
+  }
   revalidatePath('/settings');
   revalidatePath('/progress');
  }
  return r;
+}
+export async function setReadingPrefsAction(input:{theme?:ThemePref;textSize?:TextSizePref}){
+ if(!input||(input.theme===undefined&&input.textSize===undefined))
+  return {ok:false,message:'Check your reading settings.'} as const;
+ if(input.theme!==undefined&&!isThemePref(input.theme))
+  return {ok:false,message:'Choose System, Light, or Dark theme.'} as const;
+ if(input.textSize!==undefined&&!isTextSizePref(input.textSize))
+  return {ok:false,message:'Choose S, M, or L text size.'} as const;
+ const jar=await cookies();
+ const opts={path:'/',maxAge:60*60*24*365,sameSite:'lax' as const};
+ if(input.theme!==undefined)jar.set(THEME_COOKIE,input.theme,opts);
+ if(input.textSize!==undefined)jar.set(TEXT_SIZE_COOKIE,input.textSize,opts);
+ return run(()=>traps.setReadingPrefs(input));
 }
 function isValidPlannerDate(iso:string):boolean{
  if(!date.test(iso))return false;

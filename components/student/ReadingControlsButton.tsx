@@ -1,0 +1,141 @@
+'use client';
+
+import {useEffect, useId, useRef, useState, useSyncExternalStore} from 'react';
+import {SegmentedTabs} from '../ui';
+import {
+  readTextSizePref,
+  readThemePref,
+  subscribeReadingPrefs,
+  writeTextSizePref,
+  writeThemePref,
+  type TextSizePref,
+  type ThemePref,
+} from '../../lib/reading-prefs';
+import {realActions} from './actions';
+
+const THEME_ITEMS: ReadonlyArray<{id: ThemePref; label: string}> = [
+  {id: 'system', label: 'System'},
+  {id: 'light', label: 'Light'},
+  {id: 'dark', label: 'Dark'},
+];
+
+const TEXT_SIZE_ITEMS: ReadonlyArray<{id: TextSizePref; label: string}> = [
+  {id: 's', label: 'S'},
+  {id: 'm', label: 'M'},
+  {id: 'l', label: 'L'},
+];
+
+const getServerTheme = (): ThemePref => 'system';
+const getServerTextSize = (): TextSizePref => 'm';
+
+/**
+ * Compact 44px touch-target "Aa" trigger opening an anchored popover with
+ * System/Light/Dark theme and S/M/L text size controls. Updates DOM, cookies,
+ * and localStorage immediately and persists to the server without resetting
+ * active practice or mock session state.
+ */
+export function ReadingControlsButton({preview = false}: {preview?: boolean}) {
+  const [open, setOpen] = useState(false);
+  const popoverId = useId();
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+
+  const theme = useSyncExternalStore(subscribeReadingPrefs, readThemePref, getServerTheme);
+  const textSize = useSyncExternalStore(subscribeReadingPrefs, readTextSizePref, getServerTextSize);
+
+  useEffect(() => {
+    if (!open) return;
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopPropagation();
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
+    }
+
+    function onPointerDown(event: PointerEvent) {
+      const target = event.target as Node | null;
+      if (target && wrapRef.current && !wrapRef.current.contains(target)) {
+        setOpen(false);
+      }
+    }
+
+    document.addEventListener('keydown', onKeyDown, true);
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown, true);
+      document.removeEventListener('pointerdown', onPointerDown);
+    };
+  }, [open]);
+
+  function handleThemeChange(next: ThemePref) {
+    if (next === theme) return;
+    writeThemePref(next);
+    if (!preview) {
+      void realActions.setReadingPrefsAction({theme: next}).catch(() => {});
+    }
+  }
+
+  function handleTextSizeChange(next: TextSizePref) {
+    if (next === textSize) return;
+    writeTextSizePref(next);
+    if (!preview) {
+      void realActions.setReadingPrefsAction({textSize: next}).catch(() => {});
+    }
+  }
+
+  return (
+    <div className="q2-reading" ref={wrapRef}>
+      <button
+        ref={triggerRef}
+        type="button"
+        className="q2-reading__trigger"
+        aria-label="Reading controls"
+        aria-expanded={open}
+        aria-haspopup="dialog"
+        aria-controls={popoverId}
+        onClick={() => setOpen((v) => !v)}
+      >
+        <span className="q2-reading__badge" aria-hidden="true">
+          Aa
+        </span>
+      </button>
+      {open ? (
+        <div
+          id={popoverId}
+          role="dialog"
+          aria-label="Reading controls"
+          data-reading-popover="true"
+          className="q2-reading__popover"
+        >
+          <div className="q2-reading__group">
+            <p className="q2-reading__label">Theme</p>
+            <SegmentedTabs
+              mode="radiogroup"
+              size="compact"
+              label="Theme"
+              className="q2-reading__segmented"
+              value={theme}
+              onChange={handleThemeChange}
+              items={THEME_ITEMS}
+            />
+          </div>
+          <div className="q2-reading__group">
+            <p className="q2-reading__label">Text size</p>
+            <SegmentedTabs
+              mode="radiogroup"
+              size="compact"
+              label="Text size"
+              className="q2-reading__segmented"
+              value={textSize}
+              onChange={handleTextSizeChange}
+              items={TEXT_SIZE_ITEMS}
+            />
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}

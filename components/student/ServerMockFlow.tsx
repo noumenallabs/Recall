@@ -7,6 +7,7 @@ import type {MockProfileId, RecentMockRow, ServerMockItem, ServerMockResult, Ser
 import {createMockAnswerFlusher, type MockAnswerFlusher} from '../../lib/mock-answer-flusher';
 import {chooseOption, realActions} from './actions';
 import {formatDay} from './format';
+import {ReadingControlsButton} from './ReadingControlsButton';
 
 const PROFILES: ReadonlyArray<{id: MockProfileId; title: string; meta: string}> = [
   {id: 'neet-pg', title: 'NEET-PG', meta: 'Up to 180 questions · 5 sections · +4 / −1 · break-even 20%'},
@@ -547,12 +548,15 @@ export function ServerMockFlow({
             <strong>{activeSection.label} of {session.sections.length}</strong> · Q {posInSection} of {sectionSize} (Paper Q{currentIndex + 1}/{items.length})
             {item.subject ? ` · ${item.subject}` : ''}
           </h1>
-          <MockCountdownTimer
-            key={session.sessionId}
-            deadlineEpoch={timerConfig.deadlineEpoch}
-            initialRemainingMs={timerConfig.initialRemainingMs}
-            onExpire={handleTimerExpire}
-          />
+          <div className="mp-mock-bar__actions">
+            <MockCountdownTimer
+              key={session.sessionId}
+              deadlineEpoch={timerConfig.deadlineEpoch}
+              initialRemainingMs={timerConfig.initialRemainingMs}
+              onExpire={handleTimerExpire}
+            />
+            <ReadingControlsButton />
+          </div>
         </header>
 
         {session.sections.length > 1 ? (

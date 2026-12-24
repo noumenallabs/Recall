@@ -1,10 +1,12 @@
 import localFont from 'next/font/local';
+import {cookies} from 'next/headers';
 import type {Metadata,Viewport} from 'next';
 import type {ReactNode} from 'react';
 import {Analytics} from '@vercel/analytics/next';
 import {SvgDefs} from '../components/svg/ExamPrimitives';
 import {PerfNavTimer} from '../components/PerfNavTimer';
 import {FreshAfterChange} from '../components/FreshAfterChange';
+import {parseTextSizePref,parseThemePref,TEXT_SIZE_COOKIE,THEME_COOKIE} from '../lib/reading-prefs';
 import './globals.css';
 import './styles/redesign-home.css';
 import './styles/redesign-question.css';
@@ -49,8 +51,11 @@ export const metadata:Metadata={
 };
 export const viewport:Viewport={width:'device-width',initialScale:1,themeColor:[{media:'(prefers-color-scheme: light)',color:'#FFFFFF'},{media:'(prefers-color-scheme: dark)',color:'#111318'}]};
 
-export default function RootLayout({children}:{children:ReactNode}){
+export default async function RootLayout({children}:{children:ReactNode}){
  // Real-phone timing (lib/perf-client) is sent only when the server's perf logs are on.
  const perf = process.env.RECALL_PERF_LOGS === '1';
- return <html lang="en-IN" className={`${serifFace.variable} ${serifItalicFace.variable} ${handFace.variable}`} data-perf={perf ? '1' : undefined}><body><SvgDefs />{children}<FreshAfterChange />{perf ? <PerfNavTimer /> : null}<Analytics /></body></html>;
+ const jar = await cookies();
+ const theme = parseThemePref(jar.get(THEME_COOKIE)?.value);
+ const textSize = parseTextSizePref(jar.get(TEXT_SIZE_COOKIE)?.value);
+ return <html lang="en-IN" className={`${serifFace.variable} ${serifItalicFace.variable} ${handFace.variable}`} data-theme={theme === 'system' ? undefined : theme} data-text-size={textSize} data-perf={perf ? '1' : undefined}><body><SvgDefs />{children}<FreshAfterChange />{perf ? <PerfNavTimer /> : null}<Analytics /></body></html>;
 }

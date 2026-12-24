@@ -32,6 +32,8 @@ export default async function SettingsPage() {
     reminderTz: profile?.reminderTz ?? 'Asia/Kolkata',
     reminderEnabled: profile?.reminderEnabled ?? false,
     reminderChannel: profile?.reminderChannel ?? ('email' as const),
+    theme: profile?.theme ?? data.prefs?.theme ?? ('system' as const),
+    textSize: profile?.textSize ?? data.prefs?.textSize ?? ('m' as const),
   };
   const pausedCount = paused?.length ?? 0;
   return (

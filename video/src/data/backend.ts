@@ -143,6 +143,7 @@ export const addEntryAction = async () => ok(`8d2f3b01-4c5e-4a7f-9b2c-${String(+
 export const removeEntryAction = async () => ok(true);
 export const tagMissAction = async () => ok(true);
 export const setPrefsAction = async () => ok(true);
+export const setReadingPrefsAction = async () => ok(true);
 export const savePlannerAction = async (input: {examDate: string | null; dailyMinutes: number}) =>
   ok({targetSitting: input.examDate, dailyMinutes: input.dailyMinutes, dailySize: 20, missedDays: 0});
 export const savePushSubscriptionAction = async () => ok(true);

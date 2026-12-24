@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import {X} from 'lucide-react';
 import type {SessionMode} from '../svg/ExamPrimitives';
+import {ReadingControlsButton} from './ReadingControlsButton';
 
 /**
  * Round 2 paper header (56px):
@@ -101,6 +102,7 @@ export function FocusHeader({
           </span>
         </>
       ) : null}
+      <ReadingControlsButton />
     </header>
   );
 }

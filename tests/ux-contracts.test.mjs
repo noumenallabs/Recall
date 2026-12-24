@@ -255,7 +255,7 @@ test('SettingsForm shows Saving…, rolls back all preference fields on failed s
   assert.match(form, /\{saving \? 'Saving…' : status\?\.text\}/);
   assert.match(form, /announceAssertive/);
   assert.match(form, /function restorePrefs\(prev: PrefsSnapshot\)/);
-  for (const field of ['exam', 'showMarks', 'reminder', 'reminderTz', 'reminderEnabled', 'reminderChannel']) {
+  for (const field of ['exam', 'showMarks', 'reminder', 'reminderTz', 'reminderEnabled', 'reminderChannel', 'theme', 'textSize']) {
     assert.match(form, new RegExp(`prev\\.${field}`), `restorePrefs must restore ${field}`);
   }
   assert.match(form, /saveSeqRef/);
@@ -265,4 +265,29 @@ test('SettingsForm shows Saving…, rolls back all preference fields on failed s
 
   const actions = src('components/student/actions.ts');
   assert.match(actions, /replayOnboardingAction/);
+});
+
+test('RootLayout hydrates theme and text-size cookies without FOUC and practice/mock headers expose ReadingControlsButton', () => {
+  const layout = src('app/layout.tsx');
+  assert.match(layout, /THEME_COOKIE/);
+  assert.match(layout, /TEXT_SIZE_COOKIE/);
+  assert.match(layout, /data-theme=\{theme === 'system' \? undefined : theme\}/);
+  assert.match(layout, /data-text-size=\{textSize\}/);
+
+  const globals = src('app/globals.css');
+  assert.match(globals, /--reading-scale:\s*1;/);
+  assert.match(globals, /\[data-text-size="s"\]\s*\{\s*--reading-scale:\s*0\.9;/);
+  assert.match(globals, /\[data-text-size="l"\]\s*\{\s*--reading-scale:\s*1\.15;/);
+  assert.match(globals, /\.student-stem\s*\{[^}]*font-size:\s*var\(--text-stem-scaled\)/);
+  assert.match(globals, /\.ui-option\s*\{[^}]*font-size:\s*var\(--text-option-scaled\)/);
+
+  const qCss = src('app/styles/redesign-question.css');
+  assert.match(qCss, /\.q2-stem\s*\{[^}]*font-size:\s*var\(--text-stem-scaled\)/);
+  assert.match(qCss, /\.q2-option__text\s*\{[^}]*font-size:\s*var\(--text-option-scaled\)/);
+
+  assert.match(src('components/student/FocusHeader.tsx'), /<ReadingControlsButton/);
+  assert.match(src('components/student/ServerMockFlow.tsx'), /<ReadingControlsButton/);
+  assert.match(src('components/student/ProfileScope.tsx'), /APPEARANCE_KEYS/);
+  assert.match(src('components/student/usePracticeSession.ts'), /data-reading-popover="true"/);
+  assert.match(src('components/student/useReviewShortcuts.ts'), /data-reading-popover="true"/);
 });

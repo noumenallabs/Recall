@@ -38,6 +38,7 @@ export function useReviewShortcuts(options: ReviewShortcutOptions) {
     if (!options.enabled) return;
 
     function onKeyDown(event: KeyboardEvent) {
+      if (document.querySelector('[data-reading-popover="true"]')) return;
       const target = event.target instanceof HTMLElement ? event.target : null;
       const intent = resolveReviewShortcut(
         {

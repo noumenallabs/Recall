@@ -24,6 +24,7 @@ import {
   savePlannerAction,
   savePushSubscriptionAction,
   setPrefsAction,
+  setReadingPrefsAction,
   startMockAction,
   submitMockAction,
   suspendItemAction,
@@ -63,6 +64,7 @@ const serverActions = {
   nextCardAction,
   huntAction,
   setPrefsAction,
+  setReadingPrefsAction,
   savePlannerAction,
   savePushSubscriptionAction,
   deletePushSubscriptionAction,
@@ -323,6 +325,10 @@ export const previewActions: StudentActions = {
     return {ok: true, data: PREVIEW_HUNT};
   },
   setPrefsAction: async () => {
+    await wait();
+    return {ok: true, data: true};
+  },
+  setReadingPrefsAction: async () => {
     await wait();
     return {ok: true, data: true};
   },

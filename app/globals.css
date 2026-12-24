@@ -70,13 +70,17 @@
   --text-xs: 12px;
   --text-meta: 13px;
   --text-sm: 14px;
-  --text-body: 15px;
-  --text-base: 16px;
-  --text-option: 16.5px;
+  --text-body: 0.9375rem;
+  --text-base: 1rem;
+  --text-option: 1.03125rem;
   --text-section: 18px;
-  --text-stem: 18.5px;
+  --text-stem: 1.15625rem;
   --text-h1: 26px;
   --text-h1-lg: 28px;
+  --reading-scale: 1;
+  --text-stem-scaled: calc(var(--text-stem) * var(--reading-scale, 1));
+  --text-option-scaled: calc(var(--text-option) * var(--reading-scale, 1));
+  --text-body-scaled: calc(var(--text-body) * var(--reading-scale, 1));
   /* Shape & spacing */
   --radius-s: 8px;
   --radius-m: 12px;
@@ -270,6 +274,18 @@
       --skeleton-inner: #4A5264;
     }
   }
+}
+
+[data-text-size="s"] {
+  --reading-scale: 0.9;
+}
+
+[data-text-size="m"] {
+  --reading-scale: 1;
+}
+
+[data-text-size="l"] {
+  --reading-scale: 1.15;
 }
 
 :root {
@@ -2973,7 +2989,7 @@ h1, .student-h1 { letter-spacing: -0.015em; }
 .ui-nav__link[aria-current="page"] { color: var(--ink-blue); }
 
 /* Questions read like a printed paper. */
-.student-stem { font-family: var(--font-serif); font-optical-sizing: auto; font-weight: 500; font-size: 19px; line-height: 30px; }
+.student-stem { font-family: var(--font-serif); font-optical-sizing: auto; font-weight: 500; font-size: var(--text-stem-scaled); line-height: 1.55; overflow-wrap: break-word; }
 .student-reveal__verdict { font-family: var(--font-hand); font-weight: 700; font-size: 28px; line-height: 32px; color: var(--pen); }
 .student-reveal__verdict[data-correct="true"] { color: var(--ok); }
 .student-rationale { background: none; border-left: 2px solid var(--pen); border-radius: 0; padding: var(--space-1) 0 var(--space-1) var(--space-4); }
@@ -2981,7 +2997,7 @@ h1, .student-h1 { letter-spacing: -0.015em; }
 /* Options: answer-sheet bubbles. Your choice is filled in blue ink.
    After the check, colour has one meaning each: green with a tick is the correct answer,
    red pen with a cross and a strike-through is your wrong pick. Never colour alone. */
-.ui-option { border-color: var(--control-border); border-radius: var(--radius-s); font-family: var(--font-serif); font-optical-sizing: auto; font-size: 17px; line-height: 25px; align-items: center; scroll-margin-bottom: 112px; }
+.ui-option { border-color: var(--control-border); border-radius: var(--radius-s); font-family: var(--font-serif); font-optical-sizing: auto; font-size: var(--text-option-scaled); line-height: 1.45; align-items: center; scroll-margin-bottom: 112px; overflow-wrap: break-word; }
 .ui-option[data-state="idle"]:hover { border-color: var(--ink-blue-soft); }
 .ui-option__letter { border-radius: 50%; width: 28px; height: 28px; background: var(--surface); border: 1.5px solid var(--control-border); color: var(--ink-2); font-family: var(--font-ui); font-size: 13px; }
 .ui-option[data-state="selected"] { background: var(--accent-soft); border-color: var(--ink-blue); box-shadow: none; }
@@ -5245,6 +5261,7 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
 
 /* Mock exam header bar (Phase 4 §7.1) */
 .mp-mock-bar {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -5258,6 +5275,12 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
 .mp-mock-bar__title {
   margin: 0;
   font-weight: 400;
+}
+.mp-mock-bar__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: none;
 }
 .mp-mock-timer {
   display: inline-flex;
