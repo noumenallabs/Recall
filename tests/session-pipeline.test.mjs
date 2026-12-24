@@ -332,6 +332,9 @@ test('pool configuration and single-statement caller routing contracts', () => {
     assert.match(fnMatch[0], /\basVerifiedPipelinedBatch\(/, `${fnName} must use asVerifiedPipelinedBatch`);
     assert.doesNotMatch(fnMatch[0], /\basVerifiedOnceBatch\(/, `${fnName} must not use asVerifiedOnceBatch`);
   }
+  assert.match(trapsSrc, /select traps\.home_bundle\(/);
+  assert.match(trapsSrc, /select traps\.progress_bundle\(\)/);
+  assert.match(trapsSrc, /errorCode\(e\)!=='42883'/);
 });
 
 test('runVerifiedOnceBatch sends begin, claims, all statements, and commit in one query on one checkout', async () => {
