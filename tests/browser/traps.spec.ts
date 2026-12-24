@@ -19,9 +19,19 @@ async function signIn(page:Page,email:string){
  await page.getByLabel('Email code').fill((await code(email))!);
  await page.getByRole('button',{name:'Sign in',exact:true}).click();
 }
-// A page redrawn by a server refresh (after an answer, say) has no title for a moment; scanning in
-// that moment reports a missing title the student never sees. Wait for the title, then scan.
-const axe=async(page:Page)=>{await expect(page).toHaveTitle(/\S/);const v=(await new AxeBuilder({page}).analyze()).violations;for(const x of v)console.log('AXE',x.id,JSON.stringify(x.nodes.map(n=>[n.target,n.any[0]?.message])));expect(v.map(x=>x.id)).toEqual([]);};
+// A page redrawn by a server refresh (after an answer or log save, say) has no title for a moment;
+// scanning while that refresh commits reports a missing title the student never sees. Wait for the
+// title, and if a concurrent refresh detaches <title> mid-scan, wait for it to return and rescan.
+const axe=async(page:Page)=>{
+ let v:(Awaited<ReturnType<AxeBuilder['analyze']>>)['violations']=[];
+ for(let attempt=0;attempt<3;attempt++){
+  await expect(page).toHaveTitle(/\S/);
+  v=(await new AxeBuilder({page}).analyze()).violations;
+  if(!(v.length===1&&v[0].id==='document-title'))break;
+ }
+ for(const x of v)console.log('AXE',x.id,JSON.stringify(x.nodes.map(n=>[n.target,n.any[0]?.message])));
+ expect(v.map(x=>x.id)).toEqual([]);
+};
 
 test('student: log a GT, read the receipt, study a released card, keys stay on the server',async({page})=>{
  const bodies:string[]=[];
