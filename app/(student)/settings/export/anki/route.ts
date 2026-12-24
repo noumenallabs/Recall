@@ -32,7 +32,7 @@ export async function GET(request?: Request) {
     });
   }
 
-  const apkg = buildApkgBuffer(data.concepts, {deckName: 'Recall Traps'});
+  const apkg = await buildApkgBuffer(data.concepts, {deckName: 'Recall Traps'});
   return new Response(new Uint8Array(apkg), {
     headers: {
       'content-type': 'application/octet-stream',

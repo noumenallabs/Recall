@@ -133,13 +133,20 @@ test('/settings/export/anki route serves TSV and APKG with auth guards and x-rec
   });
 });
 
-test('static contract: /settings page uses settingsCounts() and never calls overview() or suspendedItems()', () => {
+test('static contract: /settings page uses settingsBundle() backed by settings_counts() and never calls overview() or suspendedItems()', () => {
   const pageSrc = readFileSync(new URL('../app/(student)/settings/page.tsx', import.meta.url), 'utf8');
   assert.doesNotMatch(pageSrc, /\boverview\s*\(/);
   assert.doesNotMatch(pageSrc, /\bsuspendedItems\s*\(/);
-  assert.match(pageSrc, /\bsettingsCounts\s*\(/);
+  assert.match(pageSrc, /\bsettingsBundle\s*\(/);
   assert.match(pageSrc, /\bconceptCount=\{conceptCount\}/);
   assert.doesNotMatch(pageSrc, /\bconcepts=\{/);
+
+  const trapsSrc = readFileSync(new URL('../lib/traps.ts', import.meta.url), 'utf8');
+  const bundleMatch = trapsSrc.match(/export async function settingsBundle\([\s\S]*?\n\}/);
+  assert.ok(bundleMatch, 'settingsBundle should exist in lib/traps.ts');
+  assert.match(bundleMatch[0], /traps\.settings_counts\(\)/);
+  assert.doesNotMatch(bundleMatch[0], /traps\.overview\(\)/);
+  assert.doesNotMatch(bundleMatch[0], /traps\.suspended_items\(\)/);
 
   const formSrc = readFileSync(new URL('../components/student/SettingsForm.tsx', import.meta.url), 'utf8');
   assert.match(formSrc, /\/settings\/export\/anki\?format=tsv/);

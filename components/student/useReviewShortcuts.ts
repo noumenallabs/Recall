@@ -1,8 +1,9 @@
 'use client';
 
 import {useEffect} from 'react';
-import type {Confidence} from '../ui';
+import type {Confidence} from '../ui/ConfidenceStrip';
 import {resolveReviewShortcut} from '../../lib/review-shortcuts.mjs';
+import {useShortcutsEnabled} from './usePracticeSession';
 
 export type ReviewShortcutOptions = {
   enabled: boolean;
@@ -16,6 +17,7 @@ export type ReviewShortcutOptions = {
   canSuspend?: boolean;
   onStartTest?: () => void;
   onSelectOption?: (index: number) => void;
+  onEliminateOption?: (index: number) => void;
   onSelectConfidence?: (value: Confidence) => void;
   onSubmit?: () => void;
   onNext?: () => void;
@@ -30,10 +32,18 @@ function isEditableElement(target: HTMLElement | null): boolean {
   return Boolean(target.closest('input,select,textarea,[contenteditable=true],[contenteditable=""]'));
 }
 
+function isExamToolFocused(target: HTMLElement | null): boolean {
+  const active = target ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+  if (!active) return false;
+  return Boolean(active.closest('[data-exam-tool="calculator"],[data-exam-tool="labs-search"]'));
+}
+
 /**
  * Unified keyboard-shortcut hook shared by QuizFlow and StudyFlow across read, test, and reveal phases.
  */
 export function useReviewShortcuts(options: ReviewShortcutOptions) {
+  const [shortcutsEnabled] = useShortcutsEnabled();
+
   useEffect(() => {
     if (!options.enabled) return;
 
@@ -42,12 +52,14 @@ export function useReviewShortcuts(options: ReviewShortcutOptions) {
       const intent = resolveReviewShortcut(
         {
           key: event.key,
+          code: event.code,
           defaultPrevented: event.defaultPrevented,
           metaKey: event.metaKey,
           ctrlKey: event.ctrlKey,
           altKey: event.altKey,
           shiftKey: event.shiftKey,
           isEditableTarget: isEditableElement(target),
+          isToolFocused: isExamToolFocused(target),
           isInteractiveTarget: Boolean(target?.closest('button,a,summary')),
           isConfidenceRadio: target?.getAttribute('role') === 'radio',
         },
@@ -60,6 +72,7 @@ export function useReviewShortcuts(options: ReviewShortcutOptions) {
           canUndo: options.canUndo,
           canBury: options.canBury,
           canSuspend: options.canSuspend,
+          shortcutsEnabled,
         },
       );
 
@@ -72,6 +85,9 @@ export function useReviewShortcuts(options: ReviewShortcutOptions) {
           break;
         case 'option':
           options.onSelectOption?.(intent.index);
+          break;
+        case 'eliminate_option':
+          options.onEliminateOption?.(intent.index);
           break;
         case 'confidence':
           options.onSelectConfidence?.(intent.value);

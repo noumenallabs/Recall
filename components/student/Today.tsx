@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import {LinkButton, PendingLink} from '../ui';
+import {LinkButton} from '../ui/Button';
+import {PendingLink} from '../ui/PendingLink';
 import type {ActivityDay, Home, Progress, QueueCounts, TodayTrapSummary} from '../../lib/traps';
 import {formatDay, plural} from './format';
 import {BlueprintEmptyPreview} from '../svg/EditorialArt';
@@ -7,8 +8,9 @@ import {BaselineRing} from './charts/BaselineRing';
 import {TwoWeeks} from './charts/TwoWeeks';
 import {SubjectTreemap} from './charts/SubjectTreemap';
 import {FirstWeekList} from './FirstWeekList';
+import {HomeExamSetup} from './HomeExamSetup';
 import {HomeTour, type TourStep} from './HomeTour';
-import type {FirstWeekProgress} from '../../lib/onboarding';
+import type {ExamKey, FirstWeekProgress} from '../../lib/onboarding';
 
 /** Round 2 Home: same Recall, less reading. One screen above the nav on mobile. */
 export default function Today({
@@ -19,6 +21,12 @@ export default function Today({
   firstWeek = null,
   queues = null,
   resolvedIssues = 0,
+  exam = 'neetpg',
+  targetSitting = null,
+  dailyMinutes = 60,
+  setupDismissed = true,
+  onboardingEnabled = false,
+  preview = false,
 }: {
   trapSummary?: TodayTrapSummary | null;
   progress: Progress;
@@ -27,6 +35,12 @@ export default function Today({
   firstWeek?: {items: FirstWeekProgress; dismissed: boolean} | null;
   queues?: QueueCounts | null;
   resolvedIssues?: number;
+  exam?: ExamKey;
+  targetSitting?: string | null;
+  dailyMinutes?: number;
+  setupDismissed?: boolean;
+  onboardingEnabled?: boolean;
+  preview?: boolean;
 }) {
   const size = progress.dailySize;
   const answeredToday = home.paper.length;
@@ -123,7 +137,7 @@ export default function Today({
 
   const tourSteps: TourStep[] = [
     {target: 'primary', title: 'Today’s paper', body: 'Start here each day. Questions you miss come back tomorrow; ones you knew come back later, further apart.'},
-    {target: 'first-week', title: 'Your first week', body: 'Four things worth doing this week, in any order. Each one ticks itself off.'},
+    {target: 'first-week', title: 'Your first week', body: 'Five things worth doing this week, in any order. Each one ticks itself off.'},
     {target: 'examiner', title: 'Traps', body: 'A question you were sure of and got wrong is a trap. Redo it; it clears after two sure, right answers a week apart.'},
     {target: 'bank', title: 'The bank, by subject', body: 'Weakest subjects show first. Tap a subject to practise it on its own.'},
   ];
@@ -211,6 +225,16 @@ export default function Today({
           </section>
         )}
 
+        {!targetSitting && !setupDismissed ? (
+          <HomeExamSetup
+            today={home.today}
+            initialExam={exam}
+            initialTargetSitting={targetSitting}
+            initialDailyMinutes={dailyMinutes}
+            preview={preview}
+          />
+        ) : null}
+
         {resolvedIssues > 0 ? (
           <div className="student-notice" role="status">
             {plural(resolvedIssues, 'question report has', 'question reports have')} an update.{' '}
@@ -282,7 +306,13 @@ export default function Today({
         ) : null}
 
         {firstWeek ? (
-          <FirstWeekList items={firstWeek.items} dismissed={firstWeek.dismissed} />
+          <FirstWeekList
+            items={firstWeek.items}
+            dismissed={firstWeek.dismissed}
+            targetSitting={targetSitting}
+            onboardingEnabled={onboardingEnabled}
+            preview={preview}
+          />
         ) : null}
       </div>
 

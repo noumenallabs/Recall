@@ -1,37 +1,36 @@
 'use client';
 
-import {useEffect, useRef, useState} from 'react';
-import type {ChangeEvent, ReactNode} from 'react';
+import {useEffect, useMemo, useRef, useState} from 'react';
+import type {ReactNode} from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import {Button, LinkButton, SegmentedTabs, TextField, useAnnouncer} from '../ui';
-import type {ConceptRow, Prefs, ReminderChannel, Subject} from '../../lib/traps';
-import {examMeta} from '../../lib/onboarding';
-import {COMMON_TIMEZONES, isValidTimeZone} from '../../lib/reminder-schedule';
-import {buildAnkiTsv} from '../../lib/calibration';
+import {Button, LinkButton} from '../ui/Button';
+import {Card} from '../ui/Card';
+import {SegmentedTabs} from '../ui/SegmentedTabs';
+import {SelectField, TextField} from '../ui/Field';
+import {useAnnouncer} from '../ui/LiveRegion';
+import type {ConceptRow, Prefs, ReminderChannel} from '../../lib/traps';
+import {examMeta, sittingMonthOptions, type SittingMonthOption} from '../../lib/onboarding';
 import {
-  MAX_APKG_BYTES,
-  MAX_CSV_TSV_BYTES,
-  MAX_IMPORT_ROWS,
-  deterministicRequestKey,
-  fetchReleasedConceptLabels,
-  matchImportRows,
-  parseAnkiTsv,
-  submitBatchEntries,
-  supplementUnmatchedWithReleased,
-  type BatchEntryInput,
-  type MatchedImportRow,
-  type ParsedImportRow,
-} from '../../lib/bulk-import';
-import {PREVIEW_INDEX, previewActions, realActions} from './actions';
-import {BulkImportReview, type RowSaveState} from './BulkImportReview';
-import {loadConceptIndex} from './concept-index';
-import {todayLocal} from './format';
-import {HOME_TOUR_KEY} from './HomeTour';
+  COMMON_TIMEZONES,
+  canToggleStudyReminders,
+  computeNextReminderEnabled,
+  executePushDisconnect,
+  getReminderRowSummary,
+  isValidTimeZone,
+} from '../../lib/reminder-schedule';
+import {previewActions, realActions} from './actions';
+import {HOME_TOUR_KEY} from './home-tour-key';
 import {clearRecallStorage} from './ProfileScope';
-import {GuestUpgradeForm} from './GuestUpgradeForm';
-import {useShortcutsEnabled} from './usePracticeSession';
+import {clearOfflineDailyPack} from '../../lib/offline-pack';
+import {useShortcutsEnabled} from './shortcuts-pref';
 import {MAKER_NAME} from '../../lib/brand';
 import {Chevron} from './Chevron';
+
+const GuestUpgradeForm = dynamic(
+  () => import('./GuestUpgradeForm').then((mod) => mod.GuestUpgradeForm),
+  {ssr: false},
+);
 
 const CONFIRM_WORD = 'DELETE';
 
@@ -83,11 +82,25 @@ function arrayBufferToBase64(buffer: ArrayBuffer | null): string {
   return window.btoa(binary);
 }
 
+function formatSittingFallback(iso: string): string {
+  const [y, m, d] = iso.split('-').map(Number);
+  if (!y || !m || !d) return iso;
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
 export function SettingsForm({
   initial,
+  initialTargetSitting = null,
+  dailyMinutes = 60,
+  sittingOptions,
+  pausedCount = 0,
+  resolvedReportsCount = 0,
   hasPushSubscription = false,
   vapidPublicKey = null,
-  subjects = [],
   concepts = [],
   conceptCount,
   preview = false,
@@ -98,9 +111,13 @@ export function SettingsForm({
   signOutSlot = null,
 }: {
   initial: Prefs;
+  initialTargetSitting?: string | null;
+  dailyMinutes?: number;
+  sittingOptions?: readonly SittingMonthOption[];
+  pausedCount?: number;
+  resolvedReportsCount?: number;
   hasPushSubscription?: boolean;
   vapidPublicKey?: string | null;
-  subjects?: readonly Subject[];
   concepts?: readonly ConceptRow[];
   conceptCount?: number;
   preview?: boolean;
@@ -114,6 +131,7 @@ export function SettingsForm({
   const effectiveConceptCount = conceptCount ?? concepts.length;
   const {announceAssertive, announcePolite} = useAnnouncer();
   const [exam, setExam] = useState<Prefs['exam']>(initial.exam);
+  const [targetSitting, setTargetSitting] = useState<string>(initialTargetSitting ?? '');
   const [showMarks, setShowMarks] = useState(initial.showMarks);
   const [shortcutsEnabled, setShortcutsEnabled] = useShortcutsEnabled();
   const [reminder, setReminder] = useState(initial.reminder ?? '');
@@ -124,32 +142,52 @@ export function SettingsForm({
   );
   const [pushSubscribed, setPushSubscribed] = useState(hasPushSubscription);
   const [pushBusy, setPushBusy] = useState(false);
-  const [pushNotice, setPushNotice] = useState<string | null>(null);
+  const [pushNotice, setPushNotice] = useState<{tone: 'ok' | 'error'; text: string} | null>(null);
   const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState<{tone: 'ok' | 'error'; text: string} | null>(null);
 
-  const [timeOpen, setTimeOpen] = useState(Boolean(initial.reminder));
-  const [ankiImportOpen, setAnkiImportOpen] = useState(false);
+  const [timeOpen, setTimeOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [upgradeOpen, setUpgradeOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
+  const accountSectionRef = useRef<HTMLElement | null>(null);
+  const pendingFocusUpgradeRef = useRef(false);
+
+  function focusAccountUpgrade() {
+    pendingFocusUpgradeRef.current = false;
+    const section = accountSectionRef.current;
+    if (section && typeof section.scrollIntoView === 'function') {
+      const reduced =
+        typeof window !== 'undefined' &&
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      section.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block: 'start'});
+    }
+    const target =
+      document.getElementById('upgrade-email') ??
+      document.getElementById('upgrade-token') ??
+      section?.querySelector<HTMLElement>('input, button');
+    target?.focus({preventScroll: true});
+  }
+
+  function jumpToAccountUpgrade() {
+    pendingFocusUpgradeRef.current = true;
+    if (!upgradeOpen) {
+      setUpgradeOpen(true);
+    } else {
+      focusAccountUpgrade();
+    }
+  }
+
+  useEffect(() => {
+    if (upgradeOpen && pendingFocusUpgradeRef.current) {
+      focusAccountUpgrade();
+    }
+  }, [upgradeOpen]);
 
   // Anki export state
   const [ankiExportNotice, setAnkiExportNotice] = useState<string | null>(null);
   const [ankiExporting, setAnkiExporting] = useState<'apkg' | 'tsv' | null>(null);
-
-  // Anki import state
-  const ankiFileRef = useRef<HTMLInputElement | null>(null);
-  const [ankiParsing, setAnkiParsing] = useState(false);
-  const [ankiError, setAnkiError] = useState<{error: string; recovery: string} | null>(null);
-  const [ankiDeckName, setAnkiDeckName] = useState('Anki import');
-  const [ankiBatchKey, setAnkiBatchKey] = useState<string | null>(null);
-  const [ankiGtId, setAnkiGtId] = useState<string | null>(null);
-  const [ankiRows, setAnkiRows] = useState<MatchedImportRow[] | null>(null);
-  const [ankiTruncated, setAnkiTruncated] = useState<{shown: number; total: number} | null>(null);
-  const [ankiSaving, setAnkiSaving] = useState(false);
-  const [ankiRowStatus, setAnkiRowStatus] = useState<Record<string, {state: RowSaveState; error?: string | null}>>({});
-  const [ankiDoneNotice, setAnkiDoneNotice] = useState<string | null>(null);
 
   const [replaying, setReplaying] = useState(false);
   const [tipsResetNotice, setTipsResetNotice] = useState<{tone: 'ok' | 'error'; text: string} | null>(null);
@@ -157,6 +195,14 @@ export function SettingsForm({
   const [deleting, setDeleting] = useState(false);
   const [deleted, setDeleted] = useState(false);
   const saveSeqRef = useRef(0);
+
+  const availableSittingOptions = useMemo(() => {
+    const base = sittingOptions ?? sittingMonthOptions();
+    if (!targetSitting || base.some((opt) => opt.value === targetSitting)) {
+      return base;
+    }
+    return [{value: targetSitting, label: formatSittingFallback(targetSitting)}, ...base];
+  }, [sittingOptions, targetSitting]);
 
   type PrefsSnapshot = {
     exam: Prefs['exam'];
@@ -223,7 +269,48 @@ export function SettingsForm({
     if (nextExam === exam) return;
     const prev = currentPrefs();
     setExam(nextExam);
-    void savePrefs({...prev, exam: nextExam}, prev);
+    void savePrefs({...prev, exam: nextExam}, prev).then((ok) => {
+      if (!ok || preview || typeof window === 'undefined') return;
+      let scope = 'default';
+      try {
+        scope = window.localStorage.getItem('recall.profile') || 'default';
+      } catch {
+        scope = 'default';
+      }
+      void clearOfflineDailyPack({scopeKey: scope});
+    });
+  }
+
+  async function handleTargetSitting(nextSitting: string) {
+    if (nextSitting === targetSitting) return;
+    const prevSitting = targetSitting;
+    const seq = ++saveSeqRef.current;
+    setTargetSitting(nextSitting);
+    setSaving(true);
+    setStatus(null);
+    try {
+      const r = await act.savePlannerAction({
+        examDate: nextSitting === '' ? null : nextSitting,
+        dailyMinutes,
+      });
+      if (seq !== saveSeqRef.current) return;
+      if (r.ok) {
+        setStatus({tone: 'ok', text: 'Saved.'});
+        announcePolite('Saved.');
+        return;
+      }
+      setTargetSitting(prevSitting);
+      setStatus({tone: 'error', text: r.message});
+      announceAssertive(r.message);
+    } catch {
+      if (seq !== saveSeqRef.current) return;
+      const msg = 'Could not save sitting month. Check your connection and try again.';
+      setTargetSitting(prevSitting);
+      setStatus({tone: 'error', text: msg});
+      announceAssertive(msg);
+    } finally {
+      if (seq === saveSeqRef.current) setSaving(false);
+    }
   }
 
   function handleShowMarks() {
@@ -235,7 +322,13 @@ export function SettingsForm({
 
   function handleReminder(nextReminder: string) {
     const prev = currentPrefs();
-    const nextEnabled = nextReminder === '' ? false : reminderEnabled;
+    const nextEnabled = computeNextReminderEnabled({
+      prevReminder: reminder,
+      nextReminder,
+      reminderEnabled,
+      guest,
+      pushSubscribed,
+    });
     let nextTz = reminderTz;
     if (nextReminder && reminder === '' && typeof Intl !== 'undefined') {
       const detected = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -273,32 +366,48 @@ export function SettingsForm({
     void savePrefs({...prev, reminderChannel: nextChannel}, prev);
   }
 
-  useEffect(() => {
-    if (pushNotice) announcePolite(pushNotice);
-  }, [pushNotice, announcePolite]);
+  function reportPushNotice(tone: 'ok' | 'error', text: string) {
+    setPushNotice({tone, text});
+    if (tone === 'error') {
+      announceAssertive(text);
+    } else {
+      announcePolite(text);
+    }
+  }
 
   async function enableBrowserPush() {
     if (pushBusy) return;
     setPushBusy(true);
     setPushNotice(null);
     if (preview) {
+      const prev = currentPrefs();
+      const nextEnabled = Boolean(reminder);
       setPushSubscribed(true);
       setReminderChannel('push');
-      setReminderEnabled(Boolean(reminder));
+      setReminderEnabled(nextEnabled);
+      const prefsSaved = await savePrefs(
+        {...prev, reminderEnabled: nextEnabled, reminderChannel: 'push'},
+        prev,
+      );
       setPushBusy(false);
-      setPushNotice('Browser push reminders enabled on this device.');
+      if (prefsSaved) {
+        reportPushNotice('ok', 'Browser push reminders enabled on this device.');
+      } else {
+        setPushSubscribed(false);
+        reportPushNotice('error', 'Browser push connected, but reminder preferences could not be saved.');
+      }
       return;
     }
     if (typeof window === 'undefined' || !('Notification' in window) || !('serviceWorker' in navigator)) {
       setPushBusy(false);
-      setPushNotice('This browser does not support push notifications.');
+      reportPushNotice('error', 'This browser does not support push notifications.');
       return;
     }
     try {
       const permission = await Notification.requestPermission();
       if (permission !== 'granted') {
         setPushBusy(false);
-        setPushNotice('Notification permission was not granted.');
+        reportPushNotice('error', 'Notification permission was not granted.');
         return;
       }
       const reg = await navigator.serviceWorker.ready;
@@ -313,7 +422,7 @@ export function SettingsForm({
           : null);
       if (!sub) {
         setPushBusy(false);
-        setPushNotice('Browser push is not configured on this server yet.');
+        reportPushNotice('error', 'Browser push is not configured on this server yet.');
         return;
       }
       const p256dh = arrayBufferToBase64(sub.getKey('p256dh'));
@@ -325,7 +434,7 @@ export function SettingsForm({
       });
       if (!saved.ok) {
         setPushBusy(false);
-        setPushNotice(saved.message);
+        reportPushNotice('error', saved.message);
         return;
       }
       const prev = currentPrefs();
@@ -337,13 +446,52 @@ export function SettingsForm({
         {...prev, reminderEnabled: nextEnabled, reminderChannel: 'push'},
         prev,
       );
-      setPushNotice(
-        prefsSaved
-          ? 'Browser push reminders enabled on this device.'
-          : 'Browser push connected, but reminder preferences could not be saved.',
-      );
+      if (prefsSaved) {
+        reportPushNotice('ok', 'Browser push reminders enabled on this device.');
+      } else {
+        reportPushNotice('error', 'Browser push connected, but reminder preferences could not be saved.');
+      }
     } catch {
-      setPushNotice('Could not enable browser push notifications.');
+      reportPushNotice('error', 'Could not enable browser push notifications.');
+    } finally {
+      setPushBusy(false);
+    }
+  }
+
+  async function disconnectBrowserPush() {
+    if (pushBusy) return;
+    setPushBusy(true);
+    setPushNotice(null);
+    const prevPrefs = currentPrefs();
+    const prevPushSubscribed = pushSubscribed;
+    try {
+      await executePushDisconnect({
+        preview,
+        prevPrefs,
+        prevPushSubscribed,
+        guest,
+        getBrowserSubscription: async () => {
+          if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return null;
+          const reg = await navigator.serviceWorker.ready;
+          return reg.pushManager.getSubscription();
+        },
+        deletePushSubscription: (endpoint) => act.deletePushSubscriptionAction(endpoint),
+        savePrefs,
+        applyState: ({pushSubscribed: nextSubscribed, reminderEnabled: nextEnabled}) => {
+          setPushSubscribed(nextSubscribed);
+          setReminderEnabled(nextEnabled);
+        },
+        restoreState: ({pushSubscribed: restoredSubscribed, prefs: restoredPrefs}) => {
+          setPushSubscribed(restoredSubscribed);
+          restorePrefs(restoredPrefs);
+        },
+        onSuccess: (msg) => {
+          reportPushNotice('ok', msg);
+        },
+        onError: (msg) => {
+          reportPushNotice('error', msg);
+        },
+      });
     } finally {
       setPushBusy(false);
     }
@@ -456,6 +604,7 @@ export function SettingsForm({
       return;
     }
     if (preview) {
+      const {buildAnkiTsv} = await import('../../lib/calibration');
       const tsv = buildAnkiTsv(concepts);
       downloadBlob(new Blob([tsv], {type: 'text/tab-separated-values;charset=utf-8'}), 'recall-traps-anki.tsv');
       const msg = `Downloaded recall-traps-anki.tsv (${effectiveConceptCount} ${effectiveConceptCount === 1 ? 'card' : 'cards'}).`;
@@ -485,204 +634,9 @@ export function SettingsForm({
     }
   }
 
-  function reportAnkiError(error: string, recovery: string) {
-    setAnkiError({error, recovery});
-    announceAssertive(`${error} ${recovery}`);
-  }
-
-  async function matchAnkiCards(cards: ParsedImportRow[], deckName: string, truncatedInfo: {shown: number; total: number} | null) {
-    let index = preview ? PREVIEW_INDEX : null;
-    if (!index) {
-      try {
-        index = await loadConceptIndex();
-      } catch {
-        index = [];
-      }
-    }
-    const batchNs = `anki-${deckName}-${todayLocal()}`;
-    let matched = matchImportRows(cards, index, subjects, {namespace: batchNs});
-    if (!preview) {
-      matched = await supplementUnmatchedWithReleased(matched, fetchReleasedConceptLabels);
-    }
-    setAnkiDeckName(deckName.slice(0, 60) || 'Anki import');
-    setAnkiBatchKey(deterministicRequestKey(batchNs, `${cards.length}:${cards[0]?.rawText ?? ''}`));
-    setAnkiGtId(null);
-    setAnkiRows(matched);
-    setAnkiTruncated(truncatedInfo);
-    setAnkiRowStatus({});
-    setAnkiDoneNotice(null);
-  }
-
-  async function handleAnkiFile(event: ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0];
-    event.target.value = '';
-    if (!file) return;
-
-    setAnkiError(null);
-    setAnkiDoneNotice(null);
-    const lower = file.name.toLowerCase();
-    const isApkg = lower.endsWith('.apkg');
-    const isText = lower.endsWith('.tsv') || lower.endsWith('.txt');
-
-    if (!isApkg && !isText) {
-      reportAnkiError(
-        'Unsupported file type.',
-        'Upload an Anki packaged deck (.apkg) or tab-separated notes file (.tsv or .txt).',
-      );
-      return;
-    }
-
-    if (isApkg && file.size > MAX_APKG_BYTES) {
-      reportAnkiError(
-        'This .apkg file exceeds the 10 MB limit.',
-        'Export a smaller deck without media, or export notes as a .tsv text file (up to 1 MB).',
-      );
-      return;
-    }
-
-    if (isText && file.size > MAX_CSV_TSV_BYTES) {
-      reportAnkiError(
-        'This text file exceeds the 1 MB limit.',
-        'Split your Anki export into batches of up to 60 cards and try again.',
-      );
-      return;
-    }
-
-    setAnkiParsing(true);
-    try {
-      if (isText) {
-        const text = await file.text();
-        const parsed = parseAnkiTsv(text, MAX_IMPORT_ROWS);
-        if (!parsed.ok) {
-          reportAnkiError(parsed.error, parsed.recovery);
-          return;
-        }
-        const deckTitle = file.name.replace(/\.(tsv|txt)$/i, '').trim() || 'Anki import';
-        await matchAnkiCards(
-          parsed.rows,
-          deckTitle,
-          parsed.truncated ? {shown: parsed.rows.length, total: parsed.totalFound} : null,
-        );
-      } else {
-        const form = new FormData();
-        form.append('file', file);
-        const res = await fetch('/api/anki/parse', {method: 'POST', body: form});
-        const data = (await res.json().catch(() => null)) as
-          | {deckName: string; cards: ParsedImportRow[]; totalFound: number; truncated: boolean}
-          | {error?: string; recovery?: string}
-          | null;
-        if (!res.ok || !data || !('cards' in data)) {
-          reportAnkiError(
-            (data && 'error' in data && data.error) || 'Could not read this .apkg archive.',
-            (data && 'recovery' in data && data.recovery) ||
-              'In Anki Desktop, export with "Support older Anki versions" checked, or export as a .tsv text file.',
-          );
-          return;
-        }
-        await matchAnkiCards(
-          data.cards,
-          data.deckName || 'Anki import',
-          data.truncated ? {shown: data.cards.length, total: data.totalFound} : null,
-        );
-      }
-    } catch {
-      reportAnkiError(
-        'Could not read the selected Anki file.',
-        'Try again or export notes from Anki as a tab-separated .tsv file.',
-      );
-    } finally {
-      setAnkiParsing(false);
-    }
-  }
-
-  function updateAnkiRow(id: string, patch: Partial<MatchedImportRow>) {
-    setAnkiRows((prev) => (prev ? prev.map((r) => (r.id === id ? {...r, ...patch} : r)) : prev));
-  }
-
-  function toggleAllAnkiRows(selected: boolean) {
-    setAnkiRows((prev) =>
-      prev
-        ? prev.map((r) => (ankiRowStatus[r.id]?.state === 'saved' ? r : {...r, selected}))
-        : prev,
-    );
-  }
-
-  async function submitAnkiImport(onlyFailed = false) {
-    if (!ankiRows || ankiSaving) return;
-    const targets = ankiRows.filter((r) => {
-      if (!r.selected) return false;
-      if (r.conceptId === null && !r.notListedSubject) return false;
-      const st = ankiRowStatus[r.id]?.state;
-      if (st === 'saved') return false;
-      return onlyFailed ? st === 'failed' : true;
-    });
-    if (targets.length === 0) return;
-
-    setAnkiSaving(true);
-    setAnkiError(null);
-
-    let gtId = ankiGtId;
-    if (!gtId) {
-      const gtRes = await act.logGtAction({
-        platform: 'Anki',
-        name: ankiDeckName.slice(0, 80) || 'Anki import',
-        takenOn: todayLocal(),
-        nextOn: null,
-        answered: null,
-        flagged: null,
-        requestKey: ankiBatchKey,
-      });
-      if (!gtRes.ok) {
-        setAnkiSaving(false);
-        reportAnkiError(gtRes.message, 'Try again once your session is active.');
-        return;
-      }
-      gtId = gtRes.data;
-      setAnkiGtId(gtId);
-    }
-
-    const nextStatus: Record<string, {state: RowSaveState; error?: string | null}> = {...ankiRowStatus};
-    for (const row of targets) {
-      nextStatus[row.id] = {state: 'saving'};
-    }
-    setAnkiRowStatus(nextStatus);
-
-    const batchInputs: BatchEntryInput[] = targets.map((row) => ({
-      id: row.id,
-      requestKey: row.requestKey,
-      gtId,
-      conceptId: row.conceptId,
-      notListedSubject: row.conceptId ? null : row.notListedSubject,
-      questionNo: null,
-      keyDisputed: false,
-    }));
-
-    const settled = await submitBatchEntries(batchInputs, act.addEntryAction, {
-      concurrency: 3,
-      onRowSettled: (res) => {
-        setAnkiRowStatus((prev) => ({
-          ...prev,
-          [res.id]: {state: res.ok ? 'saved' : 'failed', error: res.error},
-        }));
-      },
-    });
-
-    setAnkiSaving(false);
-    const failed = settled.filter((r) => !r.ok).length;
-    const saved = settled.filter((r) => r.ok).length;
-    if (failed === 0) {
-      setAnkiRows(null);
-      setAnkiTruncated(null);
-      setAnkiRowStatus({});
-      const msg = `Imported ${saved} ${saved === 1 ? 'trap' : 'traps'} from "${ankiDeckName}" into Recall.`;
-      setAnkiDoneNotice(msg);
-      announcePolite(msg);
-    }
-  }
-
   if (deleted) {
     return (
-      <section className="student-section" aria-labelledby="deleted-heading" style={{marginTop: 22}}>
+      <section className="student-section rd-set-deleted" aria-labelledby="deleted-heading">
         <h2 id="deleted-heading" className="ui-heading">Your study data was deleted.</h2>
         <p className="ui-small student-muted">
           Removed: your answers, review schedule, baseline and recheck results, logged tests and mistakes, concept
@@ -699,7 +653,7 @@ export function SettingsForm({
     <div className="rd-set-wrap">
       {saving || status ? (
         <p
-          className={`rd-set-status ${!saving && status?.tone === 'error' ? 'student-error' : 'rd-meta'}`}
+          className={`rd-set-status ${!saving && status?.tone === 'error' ? 'student-error' : 'rd-set-meta'}`}
         >
           {saving ? 'Saving…' : status?.text}
         </p>
@@ -707,8 +661,8 @@ export function SettingsForm({
 
       {/* STUDY */}
       <section aria-labelledby="prefs-heading">
-        <p id="prefs-heading" className="rd-caps rd-set-group-label">STUDY</p>
-        <div className="rd-card rd-set-card">
+        <p id="prefs-heading" className="rd-set-group-label">STUDY</p>
+        <Card padding="none" className="rd-set-card">
           <div className="rd-set-row rd-set-row--static">
             <div className="rd-set-row__main">
               <p className="rd-set-row__title">Exam</p>
@@ -728,8 +682,29 @@ export function SettingsForm({
 
           <div className="rd-set-row rd-set-row--static rd-set-row--rule">
             <div className="rd-set-row__main">
+              <label htmlFor="settings-target-sitting" className="rd-set-row__title">
+                Target sitting
+              </label>
+            </div>
+            <select
+              id="settings-target-sitting"
+              className="rd-set-select"
+              value={targetSitting}
+              onChange={(e) => void handleTargetSitting(e.target.value)}
+            >
+              <option value="">Not set</option>
+              {availableSittingOptions.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="rd-set-row rd-set-row--static rd-set-row--rule">
+            <div className="rd-set-row__main">
               <p className="rd-set-row__title" id="marks-label">Show marks lost</p>
-              <p className="rd-meta rd-set-row__sub" id="marks-hint">
+              <p className="rd-set-meta rd-set-row__sub" id="marks-hint">
                 Shown on your Mark sheet using {shortMarking(exam)} marking.
               </p>
             </div>
@@ -749,8 +724,8 @@ export function SettingsForm({
           <div className="rd-set-row rd-set-row--static rd-set-row--rule">
             <div className="rd-set-row__main">
               <p className="rd-set-row__title" id="shortcuts-label">Keyboard shortcuts</p>
-              <p className="rd-meta rd-set-row__sub" id="shortcuts-hint">
-                Single-key shortcuts (1–9, A–H for answers; S, U, G for confidence). Enter and arrow keys stay active.
+              <p className="rd-set-meta rd-set-row__sub" id="shortcuts-hint">
+                Single-key shortcuts (1–9, A–H for answers; S, U, G for confidence; Z, B, Shift+B, Shift+S for review actions). Enter and arrow keys stay active.
               </p>
             </div>
             <button
@@ -773,22 +748,23 @@ export function SettingsForm({
           >
             <span className="rd-set-row__main">
               <span className="rd-set-row__title">Study time &amp; reminders</span>
-              <span className="rd-meta rd-set-row__sub">
-                {reminder && guest && !pushSubscribed
-                  ? 'Link an email or enable push to send reminders'
-                  : reminder && reminderEnabled
-                    ? `Daily ${reminderChannel === 'push' ? 'push' : 'email'} reminder (${reminderTz})`
-                    : reminder
-                      ? 'Reminders paused · tap to enable'
-                      : 'Get a daily nudge when reviews are due.'}
+              <span className="rd-set-meta rd-set-row__sub">
+                {getReminderRowSummary({
+                  reminder,
+                  reminderTz,
+                  reminderEnabled,
+                  reminderChannel,
+                  guest,
+                  pushSubscribed,
+                })}
               </span>
             </span>
-            <span className="rd-meta rd-set-row__val">{reminder || 'Not set'}</span>
+            <span className="rd-set-meta rd-set-row__val">{reminder || 'Not set'}</span>
             <Chevron open={timeOpen} />
           </button>
           {timeOpen ? (
             <div className="rd-set-expand">
-              <div className="rd-set-time-controls" style={{display: 'flex', flexDirection: 'column', gap: 12}}>
+              <div className="rd-set-time-controls">
                 <TextField
                   label="Preferred study time (optional)"
                   type="time"
@@ -797,80 +773,84 @@ export function SettingsForm({
                   hint="Sent at most once a day when due reviews remain, and skipped if you already met today’s goal."
                 />
 
-                <div>
-                  <label htmlFor="reminder-tz-select" className="ui-label" style={{display: 'block', marginBottom: 4}}>
-                    Timezone
-                  </label>
-                  <select
-                    id="reminder-tz-select"
-                    value={reminderTz}
-                    onChange={(e) => handleReminderTz(e.target.value)}
-                    className="onboard__input"
-                    style={{width: '100%'}}
-                  >
-                    {tzOptions.map((tz) => (
-                      <option key={tz} value={tz}>
-                        {tz}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                <SelectField
+                  id="reminder-tz-select"
+                  label="Timezone"
+                  value={reminderTz}
+                  onChange={(e) => handleReminderTz(e.target.value)}
+                >
+                  {tzOptions.map((tz) => (
+                    <option key={tz} value={tz}>
+                      {tz}
+                    </option>
+                  ))}
+                </SelectField>
+
+                {canToggleStudyReminders({reminder, guest, pushSubscribed}) ? (
+                  <div className="rd-set-row rd-set-row--static rd-set-row--nested">
+                    <div className="rd-set-row__main">
+                      <p className="rd-set-row__title" id="reminder-active-label">Send daily study reminders</p>
+                      <p className="rd-set-meta rd-set-row__sub" id="reminder-active-hint">
+                        Deliver at {reminder} ({reminderTz}) when questions are due.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={reminderEnabled}
+                      aria-labelledby="reminder-active-label"
+                      aria-describedby="reminder-active-hint"
+                      className={`rd-switch${reminderEnabled ? ' rd-switch--on' : ''}`}
+                      onClick={handleReminderEnabled}
+                    >
+                      <span className="rd-switch__thumb" />
+                    </button>
+                  </div>
+                ) : null}
 
                 {reminder && guest ? (
-                  <div
-                    style={{
-                      padding: '10px 12px',
-                      borderRadius: 'var(--radius-s)',
-                      border: '1px solid var(--line)',
-                      background: 'var(--surface)',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: 8,
-                    }}
-                  >
-                    <p className="ui-small" style={{margin: 0}}>
-                      Guest profiles don&apos;t have an email address. Link an email to get reminders across devices, or
-                      enable browser push notifications on this device.
+                  <div className="rd-set-callout">
+                    <p className="ui-small rd-set-note">
+                      {pushSubscribed
+                        ? 'Guest profiles don’t have an email address. Link an email for reminders across devices, or manage browser push on this device.'
+                        : 'Guest profiles don’t have an email address. Link an email to get reminders across devices, or enable browser push notifications on this device.'}
                     </p>
-                    <div style={{display: 'flex', flexWrap: 'wrap', gap: 8}}>
-                      <LinkButton href="/sign-in" variant="secondary">
-                        Sign in with email
-                      </LinkButton>
-                      <Button
-                        type="button"
-                        variant="secondary"
-                        loading={pushBusy}
-                        onClick={() => void enableBrowserPush()}
-                      >
-                        {pushSubscribed ? 'Push notifications enabled' : 'Enable browser push'}
-                      </Button>
+                    <div className="rd-set-callout__actions">
+                      {canUpgradeEmail ? (
+                        <Button
+                          type="button"
+                          variant="secondary"
+                          onClick={jumpToAccountUpgrade}
+                        >
+                          Link email in Account
+                        </Button>
+                      ) : null}
+                      {pushSubscribed ? (
+                        <Button
+                          type="button"
+                          variant="secondary"
+                          loading={pushBusy}
+                          onClick={() => void disconnectBrowserPush()}
+                        >
+                          Disconnect browser push
+                        </Button>
+                      ) : (
+                        <Button
+                          type="button"
+                          variant="secondary"
+                          loading={pushBusy}
+                          onClick={() => void enableBrowserPush()}
+                        >
+                          Enable browser push
+                        </Button>
+                      )}
                     </div>
                   </div>
                 ) : null}
 
                 {reminder && !guest ? (
                   <>
-                    <div className="rd-set-row rd-set-row--static" style={{padding: '4px 0'}}>
-                      <div className="rd-set-row__main">
-                        <p className="rd-set-row__title" id="reminder-active-label">Send daily study reminders</p>
-                        <p className="rd-meta rd-set-row__sub" id="reminder-active-hint">
-                          Deliver at {reminder} ({reminderTz}) when questions are due.
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        role="switch"
-                        aria-checked={reminderEnabled}
-                        aria-labelledby="reminder-active-label"
-                        aria-describedby="reminder-active-hint"
-                        className={`rd-switch${reminderEnabled ? ' rd-switch--on' : ''}`}
-                        onClick={handleReminderEnabled}
-                      >
-                        <span className="rd-switch__thumb" />
-                      </button>
-                    </div>
-
-                    <div className="rd-set-row rd-set-row--static" style={{padding: '4px 0'}}>
+                    <div className="rd-set-row rd-set-row--static rd-set-row--nested">
                       <div className="rd-set-row__main">
                         <p className="rd-set-row__title">Delivery channel</p>
                       </div>
@@ -887,32 +867,56 @@ export function SettingsForm({
                       />
                     </div>
 
-                    {reminderChannel === 'push' ? (
-                      <div>
-                        <Button
-                          type="button"
-                          variant="secondary"
-                          loading={pushBusy}
-                          onClick={() => void enableBrowserPush()}
-                        >
-                          {pushSubscribed ? 'Browser push connected' : 'Enable browser push on this device'}
-                        </Button>
+                    {reminderChannel === 'push' || pushSubscribed ? (
+                      <div className="rd-set-push-actions">
+                        {pushSubscribed ? (
+                          <Button
+                            type="button"
+                            variant="secondary"
+                            loading={pushBusy}
+                            onClick={() => void disconnectBrowserPush()}
+                          >
+                            Disconnect browser push
+                          </Button>
+                        ) : (
+                          <Button
+                            type="button"
+                            variant="secondary"
+                            loading={pushBusy}
+                            onClick={() => void enableBrowserPush()}
+                          >
+                            Enable browser push on this device
+                          </Button>
+                        )}
                       </div>
                     ) : null}
                   </>
                 ) : null}
 
+                {!reminder && pushSubscribed ? (
+                  <div className="rd-set-push-actions">
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      loading={pushBusy}
+                      onClick={() => void disconnectBrowserPush()}
+                    >
+                      Disconnect browser push
+                    </Button>
+                  </div>
+                ) : null}
+
                 {pushNotice ? (
-                  <p className="rd-meta" style={{margin: 0}}>
-                    {pushNotice}
+                  <p className={`${pushNotice.tone === 'error' ? 'student-error' : 'rd-set-meta'} rd-set-note`}>
+                    {pushNotice.text}
                   </p>
                 ) : null}
 
                 {reminder ? (
-                  <div>
+                  <div className="rd-set-clear-time">
                     <Button
                       type="button"
-                      variant="secondary"
+                      variant="ghost"
                       onClick={() => handleReminder('')}
                     >
                       Clear study time
@@ -922,13 +926,31 @@ export function SettingsForm({
               </div>
             </div>
           ) : null}
-        </div>
+
+          <Link href="/settings/paused" className="rd-set-row rd-set-row--rule">
+            <span className="rd-set-row__main">
+              <span className="rd-set-row__title">Paused cards</span>
+            </span>
+            {pausedCount > 0 ? <span className="rd-set-meta rd-set-row__val ui-num">{pausedCount}</span> : null}
+            <Chevron />
+          </Link>
+
+          <Link href="/settings/reports" className="rd-set-row rd-set-row--rule">
+            <span className="rd-set-row__main">
+              <span className="rd-set-row__title">Your question reports</span>
+            </span>
+            {resolvedReportsCount > 0 ? (
+              <span className="rd-set-meta rd-set-row__val ui-num">{resolvedReportsCount} updated</span>
+            ) : null}
+            <Chevron />
+          </Link>
+        </Card>
       </section>
 
       {/* YOUR DATA */}
       <section aria-labelledby="data-heading">
-        <p id="data-heading" className="rd-caps rd-set-group-label">YOUR DATA</p>
-        <div className="rd-card rd-set-card">
+        <p id="data-heading" className="rd-set-group-label">YOUR DATA</p>
+        <Card padding="none" className="rd-set-card">
           <a
             href="/settings/export"
             download
@@ -936,7 +958,7 @@ export function SettingsForm({
           >
             <span className="rd-set-row__main">
               <span className="rd-set-row__title">Download my study history</span>
-              <span className="rd-meta rd-set-row__sub">
+              <span className="rd-set-meta rd-set-row__sub">
                 A backup file of your answers, logs, and settings (JSON format). Not a sign-in or restore code.
               </span>
             </span>
@@ -946,11 +968,11 @@ export function SettingsForm({
           <div className="rd-set-row rd-set-row--static rd-set-row--rule rd-set-anki-export">
             <div className="rd-set-row__main">
               <p className="rd-set-row__title">Export traps to Anki</p>
-              <p className="rd-meta rd-set-row__sub">
+              <p className="rd-set-meta rd-set-row__sub">
                 Packaged .apkg deck with subject tags and study prompts, or plain .tsv.
               </p>
               {ankiExportNotice ? (
-                <p className="rd-meta rd-set-row__sub">{ankiExportNotice}</p>
+                <p className="rd-set-meta rd-set-row__sub">{ankiExportNotice}</p>
               ) : null}
             </div>
             <div className="rd-set-anki-actions">
@@ -978,82 +1000,6 @@ export function SettingsForm({
           <button
             type="button"
             className="rd-set-row rd-set-row--rule"
-            aria-expanded={ankiImportOpen}
-            onClick={() => setAnkiImportOpen((v) => !v)}
-          >
-            <span className="rd-set-row__main">
-              <span className="rd-set-row__title">Import from Anki (.apkg or .tsv)</span>
-              <span className="rd-meta rd-set-row__sub">
-                Match cards from an Anki deck into your Recall trap log.
-              </span>
-            </span>
-            <Chevron open={ankiImportOpen} />
-          </button>
-          {ankiImportOpen ? (
-            <div className="rd-set-expand">
-              <input
-                ref={ankiFileRef}
-                type="file"
-                accept=".apkg,.tsv,.txt,text/tab-separated-values,text/plain"
-                className="sr-only"
-                id="anki-import-file"
-                onChange={(e) => void handleAnkiFile(e)}
-              />
-              {ankiRows === null ? (
-                <div className="rd-bulk-panel">
-                  <p className="ui-small student-muted" style={{margin: 0}}>
-                    Upload a legacy Anki deck (.apkg, up to 10 MB) or tab-separated notes (.tsv / .txt, up to 1 MB).
-                    HTML is stripped and nothing is saved until you confirm.
-                  </p>
-                  <div>
-                    <Button
-                      type="button"
-                      variant="secondary"
-                      loading={ankiParsing}
-                      onClick={() => ankiFileRef.current?.click()}
-                    >
-                      {ankiParsing ? 'Reading Anki deck…' : 'Choose .apkg or .tsv file'}
-                    </Button>
-                  </div>
-                  {ankiDoneNotice ? (
-                    <p className="student-notice">
-                      {ankiDoneNotice} <Link href="/traps">View traps</Link>
-                    </p>
-                  ) : null}
-                  {ankiError ? (
-                    <div className="rd-bulk-review__alert">
-                      <p className="student-error" style={{margin: 0}}>{ankiError.error}</p>
-                      <p className="ui-small student-muted" style={{margin: 0}}>{ankiError.recovery}</p>
-                    </div>
-                  ) : null}
-                </div>
-              ) : (
-                <BulkImportReview
-                  rows={ankiRows}
-                  subjects={subjects}
-                  mode="anki"
-                  saving={ankiSaving}
-                  truncatedInfo={ankiTruncated}
-                  rowStatus={ankiRowStatus}
-                  confirmLabel={`Import ${ankiRows.filter((r) => r.selected && (r.conceptId !== null || r.notListedSubject !== null)).length} traps`}
-                  onChangeRow={updateAnkiRow}
-                  onToggleAll={toggleAllAnkiRows}
-                  onConfirm={() => void submitAnkiImport(false)}
-                  onRetryFailed={() => void submitAnkiImport(true)}
-                  onCancel={() => {
-                    setAnkiRows(null);
-                    setAnkiRowStatus({});
-                    setAnkiTruncated(null);
-                    setAnkiGtId(null);
-                  }}
-                />
-              )}
-            </div>
-          ) : null}
-
-          <button
-            type="button"
-            className="rd-set-row rd-set-row--rule"
             aria-expanded={deleteOpen}
             onClick={() => setDeleteOpen((v) => !v)}
           >
@@ -1074,23 +1020,22 @@ export function SettingsForm({
               <Button
                 variant="danger-ghost"
                 size="lg"
-                className="student-cta"
+                className="student-cta rd-set-expand-cta"
                 disabled={confirm !== CONFIRM_WORD}
                 loading={deleting}
                 onClick={() => void deleteAll()}
-                style={{marginTop: 12}}
               >
                 Delete everything
               </Button>
             </div>
           ) : null}
-        </div>
+        </Card>
       </section>
 
       {/* ACCOUNT */}
-      <section aria-labelledby="access-heading">
-        <p id="access-heading" className="rd-caps rd-set-group-label">ACCOUNT</p>
-        <div className="rd-card rd-set-card">
+      <section ref={accountSectionRef} aria-labelledby="access-heading">
+        <p id="access-heading" className="rd-set-group-label">ACCOUNT</p>
+        <Card padding="none" className="rd-set-card">
           {guest && canUpgradeEmail ? (
             <>
               <button
@@ -1101,7 +1046,7 @@ export function SettingsForm({
               >
                 <span className="rd-set-row__main">
                   <span className="rd-set-row__title">Save progress with email</span>
-                  <span className="rd-meta rd-set-row__sub">
+                  <span className="rd-set-meta rd-set-row__sub">
                     Link an email code to keep your history across devices.
                   </span>
                 </span>
@@ -1119,11 +1064,11 @@ export function SettingsForm({
             <div className="rd-set-row rd-set-row--static">
               <div className="rd-set-row__main">
                 <p className="rd-set-row__title">Email</p>
-                <p className="rd-meta rd-set-row__sub">
+                <p className="rd-set-meta rd-set-row__sub">
                   Sign in on any device with a 6-digit code sent to this address.
                 </p>
               </div>
-              <span className="rd-meta rd-set-row__val">{email}</span>
+              <span className="rd-set-meta rd-set-row__val">{email}</span>
             </div>
           ) : null}
 
@@ -1147,13 +1092,13 @@ export function SettingsForm({
                 logging and that trap stays out of your queue.
               </p>
               {guest ? (
-                <p className="ui-small student-muted" style={{marginTop: 10}}>
+                <p className="ui-small student-muted rd-set-about-p">
                   Your answers are saved to a guest profile on Recall. Your access to that progress is tied to this
                   browser; clearing cookies can cut off access. To remove saved study data, use Delete everything under
                   Your data.
                 </p>
               ) : null}
-              <p className="ui-small student-muted" style={{marginTop: 10}}>
+              <p className="ui-small student-muted rd-set-about-p">
                 Made by {MAKER_NAME}. © 2026 {MAKER_NAME}.
               </p>
             </div>
@@ -1164,12 +1109,6 @@ export function SettingsForm({
               <Link href="/guide" className="rd-set-row rd-set-row--rule">
                 <span className="rd-set-row__main">
                   <span className="rd-set-row__title">How Recall works</span>
-                </span>
-                <Chevron />
-              </Link>
-              <Link href="/onboarding?next=/settings" className="rd-set-row rd-set-row--rule">
-                <span className="rd-set-row__main">
-                  <span className="rd-set-row__title">Change exam and sitting month</span>
                 </span>
                 <Chevron />
               </Link>
@@ -1188,8 +1127,7 @@ export function SettingsForm({
               </button>
               {tipsResetNotice ? (
                 <p
-                  className={`rd-set-row__sub ${tipsResetNotice.tone === 'error' ? 'student-error' : 'rd-meta'}`}
-                  style={{padding: '0 14px 10px'}}
+                  className={`rd-set-row__sub rd-set-row-notice ${tipsResetNotice.tone === 'error' ? 'student-error' : 'rd-set-meta'}`}
                 >
                   {tipsResetNotice.text}
                 </p>
@@ -1198,7 +1136,7 @@ export function SettingsForm({
           ) : null}
 
           {signOutSlot}
-        </div>
+        </Card>
       </section>
     </div>
   );
