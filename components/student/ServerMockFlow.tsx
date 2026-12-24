@@ -333,7 +333,7 @@ export function ServerMockFlow({
     }
     if (prevIndexRef.current !== null && prevIndexRef.current !== currentIndex) {
       const target = itemsRef.current[currentIndex];
-      if (target) {
+      if (target && !target.visited) {
         const visitedTarget = {...target, visited: true};
         const updated = itemsRef.current.map((it, idx) => (idx === currentIndex ? visitedTarget : it));
         itemsRef.current = updated;
