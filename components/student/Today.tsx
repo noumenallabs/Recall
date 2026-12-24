@@ -25,7 +25,7 @@ export default function Today({
   targetSitting = null,
   dailyMinutes = 60,
   setupDismissed = true,
-  onboardingEnabled = false,
+  mockActive = false,
   preview = false,
 }: {
   trapSummary?: TodayTrapSummary | null;
@@ -39,7 +39,8 @@ export default function Today({
   targetSitting?: string | null;
   dailyMinutes?: number;
   setupDismissed?: boolean;
-  onboardingEnabled?: boolean;
+  /** True while a timed mock or timed block is open and its clock is running. */
+  mockActive?: boolean;
   preview?: boolean;
 }) {
   const size = progress.dailySize;
@@ -137,7 +138,7 @@ export default function Today({
 
   const tourSteps: TourStep[] = [
     {target: 'primary', title: 'Today’s paper', body: 'Start here each day. Questions you miss come back tomorrow; ones you knew come back later, further apart.'},
-    {target: 'first-week', title: 'Your first week', body: 'Five things worth doing this week, in any order. Each one ticks itself off.'},
+    {target: 'first-week', title: 'Your first week', body: 'Three things worth doing this week, in any order. Each one ticks itself off.'},
     {target: 'examiner', title: 'Traps', body: 'A question you were sure of and got wrong is a trap. Redo it; it clears after two sure, right answers a week apart.'},
     {target: 'bank', title: 'The bank, by subject', body: 'Weakest subjects show first. Tap a subject to practise it on its own.'},
   ];
@@ -172,7 +173,12 @@ export default function Today({
           <h1 id="home-h1" className="h2-h1">{headline}</h1>
         </header>
 
-        {firstWeek ? <HomeTour steps={tourSteps} offer={!firstWeek.dismissed} /> : null}
+        {mockActive ? (
+          <div className="h2-recheck" role="status">
+            <span className="h2-recheck__text">You have a timed test in progress. Its clock is still running.</span>
+            <Link href="/mock" prefetch={false} className="h2-link">Resume test</Link>
+          </div>
+        ) : null}
 
         {caughtUp ? (
           <section className="h2-card student-section" aria-label="All caught up" data-tour="primary">
@@ -224,6 +230,8 @@ export default function Today({
             </div>
           </section>
         )}
+
+        {firstWeek ? <HomeTour steps={tourSteps} offer={!firstWeek.dismissed} /> : null}
 
         {!targetSitting && !setupDismissed ? (
           <HomeExamSetup
@@ -309,8 +317,6 @@ export default function Today({
           <FirstWeekList
             items={firstWeek.items}
             dismissed={firstWeek.dismissed}
-            targetSitting={targetSitting}
-            onboardingEnabled={onboardingEnabled}
             preview={preview}
           />
         ) : null}

@@ -185,3 +185,8 @@ export function isValidSittingDate(iso: string, now: Date = new Date()): boolean
   const maxDate = new Date(Date.UTC(now.getUTCFullYear() + 2, now.getUTCMonth(), 1));
   return parsed.getTime() >= minDate.getTime() && parsed.getTime() <= maxDate.getTime();
 }
+
+/** Most questions a day the planner sets for this much study time (same rule as traps.adaptive_plan_core). */
+export function dailyQuestionBudget(dailyMinutes: number): number {
+  return Math.max(5, Math.min(100, Math.floor(dailyMinutes / 1.5)));
+}

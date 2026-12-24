@@ -420,7 +420,6 @@ function screen(name: string, query: Record<string, string | string[] | undefine
           progress={FIRST_PROGRESS}
           home={FIRST_HOME}
           setupDismissed={false}
-          onboardingEnabled
           preview
         />
       ) : (
@@ -430,7 +429,6 @@ function screen(name: string, query: Record<string, string | string[] | undefine
           home={HOME}
           queues={{slipping: 5, recentMistakes: 8, confidentMisses: 14}}
           setupDismissed={false}
-          onboardingEnabled
           preview
         />
       );
@@ -548,7 +546,7 @@ function screen(name: string, query: Record<string, string | string[] | undefine
       const wrong = displayConcepts.reduce((s, c) => s + c.wrong, 0);
       return (
         <div className="student-stack">
-          <p className="ui-caption"><Link href="/bank">All questions</Link></p>
+          <p className="ui-caption"><Link className="student-back" href="/bank">All questions</Link></p>
           <div className="subject-head">
             <SubjectMark subject={subject} size={56} />
             <h1 className="student-h1">{subject}</h1>
@@ -577,7 +575,7 @@ function screen(name: string, query: Record<string, string | string[] | undefine
     case 'contrast':
       return (
         <div className="student-stack">
-          <p className="ui-small"><Link href="/bank">Back to Questions</Link></p>
+          <p className="ui-small"><Link className="student-back" href="/bank">Back to Questions</Link></p>
           <header className="student-section">
             <div className="student-card-tags">
               {CONTRAST_CARD.subject ? <Tag>{CONTRAST_CARD.subject}</Tag> : null}
@@ -652,7 +650,7 @@ function screen(name: string, query: Record<string, string | string[] | undefine
       const doneCount = Math.min(1, CONCEPT_CLEARANCE.sureCorrect.length);
       return (
         <div className="student-stack">
-          <p className="ui-small"><Link href="/traps">Back to My tests</Link></p>
+          <p className="ui-small"><Link className="student-back" href="/traps">Back to My tests</Link></p>
           <header className="student-section">
             <p className="ui-small student-muted">{CONCEPT_CLEARANCE.subject}</p>
             <h1 className="student-h1">{CONCEPT_CLEARANCE.title}</h1>

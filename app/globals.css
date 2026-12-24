@@ -2891,6 +2891,13 @@ textarea[aria-invalid="true"] {
   gap: var(--space-2);
 }
 
+/* The way back at the top of a page: a full-height tap target. */
+.student-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 .student-switch {
   display: flex;
   align-items: flex-start;
@@ -3324,6 +3331,12 @@ html:has(.student-sticky) { scroll-padding-bottom: var(--sticky-footer-h, 132px)
 .msheet-table thead th { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); border-bottom: 1.5px solid var(--ink); }
 .msheet-table tbody th { font-weight: 600; }
 .msheet-table .msheet-num { text-align: right; }
+@media (max-width: 479px) {
+  .msheet-table { font-size: 14px; }
+  .msheet-table th, .msheet-table td { padding-right: var(--space-2); }
+  .msheet-table thead th { letter-spacing: 0; text-transform: none; }
+}
+.msheet-table-wrap:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .msheet-acc { display: inline-flex; align-items: center; gap: var(--space-2); }
 .msheet-acc__n { width: 3.2em; font-weight: 600; }
 .msheet-acc__n[data-low="true"] { color: var(--pen); }
@@ -4665,6 +4678,7 @@ main:has(.guide) {
 
 .tip-slip {
   display: grid;
+  margin-bottom: var(--space-4);
   gap: var(--space-3);
   padding: var(--space-4);
   background: var(--surface);
@@ -4835,6 +4849,9 @@ main:has(.guide) {
 }
 
 .first-week__guide {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   justify-self: start;
   font-size: 14px;
   line-height: 20px;

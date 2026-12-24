@@ -27,8 +27,9 @@ export default async function ContrastCardPage({
     return (
       <main id="main-content" tabIndex={-1} className="student-main">
         <div className="student-stack">
-          <p className="ui-small"><Link href="/bank?tab=contrast">Back to Contrast cards</Link></p>
+          <p className="ui-small"><Link className="student-back" href="/bank?tab=contrast">Back to Contrast cards</Link></p>
           <EmptyState
+            headingLevel={1}
             title="Look-alike card not available."
             body="Only clinician-reviewed look-alike comparisons appear here."
             action={<LinkButton href="/bank?tab=contrast" variant="secondary">Back to Contrast cards</LinkButton>}
@@ -44,8 +45,9 @@ export default async function ContrastCardPage({
       return (
         <main id="main-content" tabIndex={-1} className="student-main">
           <div className="student-stack">
-            <p className="ui-small"><Link href={`/contrast/${card.cardId}`}>Back to comparison</Link></p>
+            <p className="ui-small"><Link className="student-back" href={`/contrast/${card.cardId}`}>Back to comparison</Link></p>
             <EmptyState
+              headingLevel={1}
               title="No practice questions available for this pair yet."
               body="Questions appear once both concepts have released items."
               action={<LinkButton href={`/contrast/${card.cardId}`} variant="secondary">Back to comparison</LinkButton>}
@@ -74,7 +76,7 @@ export default async function ContrastCardPage({
   return (
     <main id="main-content" tabIndex={-1} className="student-main">
       <div className="student-stack">
-        <p className="ui-small"><Link href="/bank?tab=contrast">Back to Contrast cards</Link></p>
+        <p className="ui-small"><Link className="student-back" href="/bank?tab=contrast">Back to Contrast cards</Link></p>
 
         <header className="student-section">
           <div className="student-card-tags">

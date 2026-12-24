@@ -6,12 +6,15 @@ export type EmptyStateProps = {
   body?: ReactNode;
   action?: ReactNode;
   className?: string;
+  /** Use 1 when this is the only heading on the page. */
+  headingLevel?: 1 | 2;
 };
 
-export function EmptyState({title, body, action, className}: EmptyStateProps) {
+export function EmptyState({title, body, action, className, headingLevel = 2}: EmptyStateProps) {
+  const Heading = headingLevel === 1 ? 'h1' : 'h2';
   return (
     <section className={cx('ui-empty', className)}>
-      <h2 className="ui-empty__title">{title}</h2>
+      <Heading className="ui-empty__title">{title}</Heading>
       {body ? <p className="ui-empty__body">{body}</p> : null}
       {action ? <div className="ui-empty__action">{action}</div> : null}
     </section>

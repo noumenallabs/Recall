@@ -189,7 +189,7 @@ export function ConceptExplorer({subject, concepts, setSize}: {subject: string; 
           ref={matrixRef}
           className="concepts__matrix"
           role="group"
-          aria-label={`${subject} concept matrix, ${rows.length} concepts`}
+          aria-label={`${subject} concept matrix, ${rows.length} ${rows.length === 1 ? 'concept' : 'concepts'}`}
         >
           {map.map((c, idx) => {
             const isDim = !shown(c);
@@ -243,7 +243,7 @@ export function ConceptExplorer({subject, concepts, setSize}: {subject: string; 
         <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="e.g. amyloidosis" autoComplete="off" />
       </label>
       <p className="ui-caption student-muted" aria-live="polite">
-        {list.length === rows.length ? `${n(rows.length)} concepts` : `${n(list.length)} of ${n(rows.length)} concepts`}
+        {list.length === rows.length ? `${n(rows.length)} ${rows.length === 1 ? 'concept' : 'concepts'}` : `${n(list.length)} of ${n(rows.length)} ${rows.length === 1 ? 'concept' : 'concepts'}`}
       </p>
 
       {list.length === 0 ? (

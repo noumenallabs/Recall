@@ -39,7 +39,7 @@ export default async function ConceptClearancePage({
     return (
       <main id="main-content" tabIndex={-1} className="student-main">
         <div className="student-stack">
-          <p className="ui-small"><Link href="/traps">Back to My tests</Link></p>
+          <p className="ui-small"><Link className="student-back" href="/traps">Back to My tests</Link></p>
           <EmptyState
             title="Concept not found."
             body="This concept is not in your review history yet."
@@ -58,7 +58,7 @@ export default async function ConceptClearancePage({
   return (
     <main id="main-content" tabIndex={-1} className="student-main">
       <div className="student-stack">
-        <p className="ui-small"><Link href="/traps">Back to My tests</Link></p>
+        <p className="ui-small"><Link className="student-back" href="/traps">Back to My tests</Link></p>
 
         <header className="student-section">
           <p className="ui-small student-muted">{data.subject}</p>

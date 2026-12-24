@@ -33,9 +33,42 @@
 
 .rd-bank-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
+  gap: 0 12px;
+}
+
+.rd-bank-head__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
+}
+
+.rd-bank-head__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+@media (max-width: 479px) {
+  /* The three tab names differ in length: size each to its text so counts aren't cut off. */
+  .rd-bank-hub > .ui-segmented {
+    grid-auto-columns: auto;
+  }
+
+  .rd-bank-hub > .ui-segmented > .ui-segmented__item {
+    padding: 0 6px;
+  }
+}
+
+@media (max-width: 339px) {
+  .rd-bank-hub > .ui-segmented > .ui-segmented__item {
+    gap: 3px;
+    padding: 0 3px;
+    font-size: 13px;
+  }
 }
 
 .rd-bank-head__stat {
@@ -206,14 +239,21 @@
   outline: none;
 }
 
+/* The app draws its own clear button. */
+.rd-bank-search__input::-webkit-search-cancel-button {
+  appearance: none;
+  -webkit-appearance: none;
+}
+
 .rd-bank-search__input::placeholder {
   color: var(--ink-3);
   font-size: var(--text-body);
 }
 
 .rd-bank-search__clear {
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
+  margin-right: -12px;
   display: inline-flex;
   align-items: center;
   justify-content: center;

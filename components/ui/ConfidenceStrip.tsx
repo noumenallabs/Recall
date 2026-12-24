@@ -12,7 +12,7 @@ export type ConfidencePreview = {
   unsure: number;
   guess: number;
   wrong?: number;
-  /** True when this question was already answered right today: a right answer now leaves its date as it is. */
+  /** True when this question was already answered today: a Sure or Unsure right answer now leaves its date as it is. */
   sameDay?: boolean;
 };
 
@@ -87,7 +87,7 @@ export function ConfidenceStrip({
       >
         {OPTIONS.map((option, index) => {
           const checked = option.value === value;
-          // A right Sure or Unsure answer on a question already answered right today leaves its date alone.
+          // A right Sure or Unsure answer on a question already answered today leaves its date alone.
           const previewText = !preview ? null
             : preview.sameDay && option.value !== 'guess' ? 'Date stays the same'
             : formatIntervalDays(preview[option.value]);
@@ -127,7 +127,7 @@ export function ConfidenceStrip({
       {preview ? (
         <p className="mp-confidence__rule ui-small student-muted">
           {preview.sameDay
-            ? 'You already answered this right today, so a right answer now won’t move its date. If wrong: back tomorrow.'
+            ? 'You already answered this today, so a right answer now won’t move its date. If wrong: back tomorrow.'
             : 'If wrong: back tomorrow, whatever you chose.'}
         </p>
       ) : null}

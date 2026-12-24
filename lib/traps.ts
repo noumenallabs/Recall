@@ -373,14 +373,19 @@ export type HomeBundle={
  queues:QueueCounts|null;
  resolvedIssues:number|null;
  profile:StudyProfile|null;
+ /** A timed mock or block is open. Reading it also submits one whose time has run out. */
+ mockActive:boolean;
 };
+
+const MOCK_ACTIVE_SQL='select (traps.active_mock() is not null) as r';
 
 /** Loads all Student Home datasets in one reviewDb checkout and round trip, sharing one adaptive plan and falling back on 42883. */
 export async function homeBundle(_includeOnboarding=true):Promise<HomeBundle|null>{
  try{
-  const res=await asVerifiedOnce<{r:HomeBundle}>('select traps.home_bundle(true) as r','home');
+  const res=await asVerifiedOnceBatch([MOCK_ACTIVE_SQL,'select traps.home_bundle(true) as r'],'home');
   if(!res)return null;
-  return (res.rows[0]?.r??null) as HomeBundle|null;
+  const bundle=unwrapRow<Omit<HomeBundle,'mockActive'>>(res[1]);
+  return bundle&&{...bundle,mockActive:unwrapRow<boolean>(res[0])??false};
  }catch(e){
   if(errorCode(e)!=='42883')throw e;
  }
@@ -393,6 +398,7 @@ export async function homeBundle(_includeOnboarding=true):Promise<HomeBundle|nul
   'select traps.queue_counts() as r',
   'select traps.resolved_issues_count() as r',
   'select traps.study_profile() as r',
+  MOCK_ACTIVE_SQL,
  ];
  try{
   const res=await asVerifiedOnceBatch(sqls,'home');
@@ -406,10 +412,11 @@ export async function homeBundle(_includeOnboarding=true):Promise<HomeBundle|nul
   const queues=unwrapRow<QueueCounts>(res[i++]);
   const resolvedIssues=unwrapRow<number>(res[i++]);
   const profile=unwrapRow<StudyProfile>(res[i++]);
-  return {trapSummary,progress:prog,home:h,activity:act,onboarding:ob,queues,resolvedIssues,profile};
+  const mockActive=unwrapRow<boolean>(res[i++])??false;
+  return {trapSummary,progress:prog,home:h,activity:act,onboarding:ob,queues,resolvedIssues,profile,mockActive};
  }catch(e){
   if(errorCode(e)!=='42883')throw e;
-  const [trapSummary,prog,h,act,ob,queues,resolvedIssues,profile]=await Promise.all([
+  const [trapSummary,prog,h,act,ob,queues,resolvedIssues,profile,mock]=await Promise.all([
    todayTrapSummary(),
    progress(),
    home(),
@@ -418,8 +425,9 @@ export async function homeBundle(_includeOnboarding=true):Promise<HomeBundle|nul
    queueCounts(),
    resolvedIssuesCount(),
    studyProfile(),
+   activeMock(),
   ]);
-  return {trapSummary,progress:prog,home:h,activity:act,onboarding:ob,queues,resolvedIssues,profile};
+  return {trapSummary,progress:prog,home:h,activity:act,onboarding:ob,queues,resolvedIssues,profile,mockActive:mock!==null};
  }
 }
 

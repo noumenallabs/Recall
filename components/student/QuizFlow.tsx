@@ -28,6 +28,7 @@ import {
   shouldFetchIntervalPreview,
   type FetchedIntervalPreview,
 } from '../../lib/interval-preview';
+import {readOfflineSyncReceipt} from '../../lib/offline-queue';
 import {clearOfflineDailyPack, pruneOfflineDailyPackItem, saveOfflineDailyPack} from '../../lib/offline-pack';
 import {
   resolveBankSummaryNextBatch,
@@ -122,6 +123,32 @@ function currentProfileScope(): string {
   }
 }
 
+const DRAFT_STORAGE_KEY = 'recall.answerDraft';
+type AnswerDraft = {key: string; selected: number[]; eliminated: number[]; confidence: Confidence | null};
+
+function readAnswerDraft(key: string, optionCount: number): AnswerDraft | null {
+  try {
+    const draft = JSON.parse(window.sessionStorage.getItem(DRAFT_STORAGE_KEY) ?? 'null') as AnswerDraft | null;
+    if (!draft || draft.key !== key) return null;
+    const valid = (list: unknown): list is number[] =>
+      Array.isArray(list) && list.every((i) => Number.isInteger(i) && i >= 0 && i < optionCount);
+    if (!valid(draft.selected) || !valid(draft.eliminated)) return null;
+    const confidence = draft.confidence === 'sure' || draft.confidence === 'unsure' || draft.confidence === 'guess' ? draft.confidence : null;
+    return {key, selected: draft.selected, eliminated: draft.eliminated, confidence};
+  } catch {
+    return null;
+  }
+}
+
+function writeAnswerDraft(draft: AnswerDraft | null): void {
+  try {
+    if (draft) window.sessionStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draft));
+    else window.sessionStorage.removeItem(DRAFT_STORAGE_KEY);
+  } catch {
+    // Storage can be blocked; the choice then lasts only as long as the page.
+  }
+}
+
 export function QuizFlow({
   mode,
   items: initialItems,
@@ -171,7 +198,7 @@ export function QuizFlow({
   const router = useRouter();
   const act = preview ? previewActions : realActions;
   const [items, setItems] = useState<QuizItem[]>(() => (pagedRun ? pagedRun.initialItems : initialItems));
-  const [answeredBefore] = useState(initialAnsweredBefore);
+  const [answeredBefore, setAnsweredBefore] = useState(initialAnsweredBefore);
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<number[]>([]);
   const [eliminated, setEliminated] = useState<number[]>([]);
@@ -783,6 +810,53 @@ export function QuizFlow({
     requestKey.current = null;
   }, []);
 
+  /**
+   * The page can load before answers saved offline reach the server, so the set may still hold
+   * questions those answers settled. Take out the ones not reached yet; never ask them twice.
+   * A set the student opened on purpose (a report, mock misses, a review queue) keeps its questions.
+   */
+  function dropSettledItems(itemIds: string[]) {
+    if (pagedRun || finished || (mode !== 'diagnostic' && mode !== 'recheck' && (mode !== 'daily' || title))) return;
+    const settled = new Set(itemIds);
+    const currentHandled = Boolean(reveal) || session.deferredLocal || Boolean(sending.current);
+    const keep = (item: QuizItem, i: number) => i < index || (i === index && currentHandled) || !settled.has(item.itemId);
+    const next = items.filter(keep);
+    const removed = items.length - next.length;
+    if (removed === 0) return;
+    if (isDailyPackSession) {
+      const scope = currentProfileScope();
+      for (const item of items) {
+        if (settled.has(item.itemId)) void pruneOfflineDailyPackItem(item.itemId, {answered: true, scopeKey: scope});
+      }
+    }
+    const currentRemoved = next[index]?.itemId !== items[index]?.itemId;
+    setItems(next);
+    setAnsweredBefore((n) => n + removed);
+    if (!currentRemoved) return;
+    requestKey.current = null;
+    setSelected([]);
+    setEliminated([]);
+    setHighlights([]);
+    setConfidence(null);
+    setError(null);
+    setSkippable(false);
+    if (index >= next.length) setFinished(true);
+  }
+
+  // The app-wide sync can finish before this screen starts on a slow connection. The receipt then
+  // holds what it settled since this page was requested. An open app can span days, and yesterday's
+  // question may be due again, so only today's study day (India time) counts.
+  const receiptChecked = useRef(false);
+  useEffect(() => {
+    if (receiptChecked.current || !isDailyPackSession || fromOfflineCache) return;
+    receiptChecked.current = true;
+    const studyDay = (at: number) => new Date(at).toLocaleDateString('en-CA', {timeZone: 'Asia/Kolkata'});
+    const today = studyDay(Date.now());
+    const settled = readOfflineSyncReceipt(window.localStorage, currentProfileScope())
+      .syncedResults.filter((entry) => entry.syncedAt >= performance.timeOrigin && studyDay(entry.syncedAt) === today);
+    if (settled.length > 0) dropSettledItems(settled.map((entry) => entry.itemId));
+  });
+
   function selectOption(i: number) {
     if (!currentItem || reveal || sending.current) return;
     const next = applyOptionSelection(selected, eliminated, i, currentItem.selectionKind === 'multiple');
@@ -824,8 +898,28 @@ export function QuizFlow({
     allowSignIn,
     deferOnNetworkError: true,
     onAnswerQueued: clearRequestKeyOnQueued,
+    onQueuedAnswersSettled: dropSettledItems,
     pruneDailyPackOnQueue: isDailyPackSession,
   });
+
+  // Keep an unchecked choice through a reload (this tab only), while the question is unchanged.
+  const draftKey = currentItem ? `${currentProfileScope()}:${ANSWER_MODE[mode]}:${currentItem.itemId}:${currentItem.versionId}` : null;
+  const draftRestored = useRef(false);
+  useEffect(() => {
+    if (preview || !draftKey) return;
+    if (!draftRestored.current) {
+      draftRestored.current = true;
+      const draft = readAnswerDraft(draftKey, currentItem?.options.length ?? 0);
+      if (draft) {
+        setSelected(draft.selected);
+        setEliminated(draft.eliminated);
+        setConfidence(draft.confidence);
+        return;
+      }
+    }
+    const empty = selected.length === 0 && eliminated.length === 0;
+    writeAnswerDraft(reveal || session.deferredLocal || empty ? null : {key: draftKey, selected, eliminated, confidence});
+  }, [confidence, currentItem?.options.length, draftKey, eliminated, preview, reveal, selected, session.deferredLocal]);
 
   useReviewShortcuts({
     enabled: !finished && !checkpointOpen && Boolean(currentItem),
@@ -1688,7 +1782,7 @@ function BankSummary({
           </p>
         ) : (
           <p className="student-muted">
-            {filter === 'all' ? 'Nothing matches this choice. Pick a different subject or concept.' : 'Pick what to do next.'}
+            {filter === 'all' ? 'No question on this has been released yet. Pick a different subject or concept.' : 'Pick what to do next.'}
           </p>
         )}
       </PracticeSessionSummary>

@@ -9,13 +9,11 @@ import type {FirstWeekProgress} from '../../lib/onboarding';
 export type FirstWeekListProps = {
   items: FirstWeekProgress;
   dismissed: boolean;
-  targetSitting?: string | null;
-  onboardingEnabled?: boolean;
   preview?: boolean;
 };
 
 type LedgerRow = {
-  key: keyof FirstWeekProgress | 'examSetup';
+  key: Exclude<keyof FirstWeekProgress, 'baselineDone'>;
   label: string;
   href: string;
   done: boolean;
@@ -24,27 +22,14 @@ type LedgerRow = {
 export function FirstWeekList({
   items,
   dismissed,
-  targetSitting = null,
-  onboardingEnabled = false,
   preview = false,
 }: FirstWeekListProps) {
   const [hidden, setHidden] = useState(false);
   const autoDismissedRef = useRef(false);
   const [, startTransition] = useTransition();
 
+  // Exam setup and the baseline have their own cards on Home, so they aren't repeated here.
   const rows: LedgerRow[] = [
-    {
-      key: 'examSetup',
-      label: 'Set exam and sitting date',
-      href: onboardingEnabled ? '/onboarding?next=/' : '/progress#planner',
-      done: Boolean(targetSitting),
-    },
-    {
-      key: 'baselineDone',
-      label: 'Take the baseline (optional)',
-      href: '/diagnostic',
-      done: items.baselineDone,
-    },
     {
       key: 'dailyDone',
       label: 'Finish today’s paper',

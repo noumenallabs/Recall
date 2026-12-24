@@ -66,7 +66,6 @@ export function OnboardingPaperPlate({
       <svg
         viewBox="0 0 360 92"
         width="100%"
-        height="auto"
         fill="none"
         aria-hidden="true"
         focusable="false"
@@ -106,7 +105,6 @@ export function CertaintyPlate() {
     <svg
       viewBox="0 0 360 156"
       width="100%"
-      height="auto"
       fill="none"
       role="img"
       aria-label="Example answer with Sure, Unsure, and Guess certainty choices. Sure but wrong makes a trap."
@@ -175,7 +173,6 @@ export function ReviewGapsPlate() {
     <svg
       viewBox="0 0 360 156"
       width="100%"
-      height="auto"
       fill="none"
       role="img"
       aria-label={`Review intervals: Wrong or guess returns in ${wrongLabel}; unsure returns at ${unsureLabel}; sure returns at ${sureLabel}.`}
@@ -236,7 +233,6 @@ export function TrapLifecyclePlate() {
     <svg
       viewBox="0 0 360 156"
       width="100%"
-      height="auto"
       fill="none"
       role="img"
       aria-label="Trap clearance rule: a question you were sure of and got wrong, or missed in a grand test, becomes a trap. It clears after two sure correct answers on different questions at least 7 days apart."
@@ -410,7 +406,7 @@ export function MockPalettePlate() {
       role="img"
       aria-label="Example mock palette showing answered, marked, current, and unvisited question tiles alongside a section timer."
     >
-      <svg viewBox="0 0 248 112" width="100%" height="auto" fill="none" aria-hidden="true" focusable="false">
+      <svg viewBox="0 0 248 112" width="100%" fill="none" aria-hidden="true" focusable="false">
         <text x="0" y="18" fill="var(--ink-2)" fontSize="14" fontFamily={FONT}>
           Example · Section 1
         </text>
@@ -446,7 +442,6 @@ export function ConceptMatrixPlate() {
     <svg
       viewBox="0 0 360 156"
       width="100%"
-      height="auto"
       fill="none"
       role="img"
       aria-label="Example subject concept matrix sorted weakest first"

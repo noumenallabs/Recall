@@ -524,7 +524,7 @@ export function ServerMockFlow({
               <strong className={timing.rushedWrongCount > 0 ? 'msheet-pen' : undefined}>{timing.rushedWrongCount}</strong> rushed wrong (&lt;20s).
             </p>
             {timing.bySection.length > 0 ? (
-              <div className="msheet-table-wrap">
+              <div className="msheet-table-wrap" role="group" tabIndex={0} aria-label="Pacing by section, scrollable table">
               <table className="msheet-table">
                 <thead>
                   <tr>
@@ -554,7 +554,7 @@ export function ServerMockFlow({
 
         <section className="ui-card student-section" aria-label="Marks by confidence">
           <h2 className="ui-heading">By confidence</h2>
-          <div className="msheet-table-wrap">
+          <div className="msheet-table-wrap" role="group" tabIndex={0} aria-label="Marks by confidence, scrollable table">
             <table className="msheet-table">
               <thead>
                 <tr>
@@ -637,7 +637,7 @@ export function ServerMockFlow({
         {result.bySubject.length > 0 ? (
           <section className="ui-card student-section" aria-label="Per-subject breakdown">
             <h2 className="ui-heading">By subject</h2>
-            <div className="msheet-table-wrap">
+            <div className="msheet-table-wrap" role="group" tabIndex={0} aria-label="Marks by subject, scrollable table">
               <table className="msheet-table">
                 <thead>
                   <tr>
@@ -685,6 +685,13 @@ export function ServerMockFlow({
     const hasNextSection = session.activeSectionIndex < session.sections.length - 1;
     const nextSection = hasNextSection ? session.sections[session.activeSectionIndex + 1] : null;
     const unansweredInSection = paletteItems.filter((p) => !p.answered).length;
+    const unansweredInPaper = items.filter((it) => it.selectedIndices.length === 0).length;
+    const unopenedSections = isCustomBlock ? 0 : Math.max(0, session.sections.length - 1 - session.activeSectionIndex);
+    const submitWarning = [
+      isCustomBlock ? 'Submit the block now? You can’t change answers after this.' : 'Submit the whole paper now? You can’t change answers after this.',
+      unansweredInPaper > 0 ? `${unansweredInPaper} of ${items.length} questions ${unansweredInPaper === 1 ? 'is' : 'are'} unanswered.` : null,
+      unopenedSections > 0 ? `${unopenedSections} ${unopenedSections === 1 ? 'section hasn’t' : 'sections haven’t'} been opened.` : null,
+    ].filter(Boolean).join(' ');
 
     function goToQuestion(nextIdx: number) {
       if (!activeSection) return;
@@ -957,6 +964,7 @@ export function ServerMockFlow({
                 </Button>
               ) : (
                 <div className="mp-confirm-box" role="alert">
+                  <p className="ui-small">{submitWarning}</p>
                   <div className="student-actions-row">
                     <Button size="lg" loading={busy} onClick={() => void finishMock('manual')}>
                       {isCustomBlock ? 'Yes, grade my block' : 'Yes, grade my paper'}

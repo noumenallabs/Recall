@@ -2,7 +2,7 @@
 
 import {useId, useMemo, useState} from 'react';
 import {useRouter} from 'next/navigation';
-import {sittingMonthOptions, type ExamKey} from '../../lib/onboarding';
+import {dailyQuestionBudget, sittingMonthOptions, type ExamKey} from '../../lib/onboarding';
 import {previewActions, realActions} from './actions';
 
 const MINUTE_OPTIONS: readonly number[] = [30, 45, 60, 90, 120];
@@ -29,6 +29,7 @@ export function HomeExamSetup({
   const headingId = useId();
   const examGroupLabelId = useId();
   const sittingSelectId = useId();
+  const formId = useId();
 
   const sittingOptions = useMemo(() => {
     const anchor = /^\d{4}-\d{2}-\d{2}$/.test(today)
@@ -50,6 +51,7 @@ export function HomeExamSetup({
       ? Math.round(initialDailyMinutes)
       : DEFAULT_DAILY_MINUTES,
   );
+  const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -104,16 +106,28 @@ export function HomeExamSetup({
             Sets negative marking and scales your daily paper to your exam date.
           </p>
         </div>
-        <button
-          type="button"
-          className="h2-exam-setup__dismiss"
-          onClick={() => void handleDismiss()}
-          disabled={saving}
-        >
-          Dismiss
-        </button>
+        <div className="h2-exam-setup__head-actions">
+          <button
+            type="button"
+            className="ui-btn ui-btn--secondary"
+            aria-expanded={open}
+            aria-controls={formId}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? 'Close' : 'Set up'}
+          </button>
+          <button
+            type="button"
+            className="h2-exam-setup__dismiss"
+            onClick={() => void handleDismiss()}
+            disabled={saving}
+          >
+            Dismiss
+          </button>
+        </div>
       </div>
 
+      <div id={formId} className="h2-exam-setup__form" hidden={!open}>
       <div className="h2-exam-setup__row">
         <div className="h2-exam-setup__field">
           <span id={examGroupLabelId} className="h2-exam-setup__label">
@@ -200,6 +214,11 @@ export function HomeExamSetup({
         >
           {saving ? 'Saving…' : 'Save plan'}
         </button>
+      </div>
+
+      <p className="h2-meta" aria-live="polite">
+        Today’s paper can grow to {dailyQuestionBudget(dailyMinutes)} questions a day at {dailyMinutes} minutes. Change it any time in Settings.
+      </p>
       </div>
 
       {error ? (
