@@ -8,7 +8,7 @@ import { createHmac, randomBytes, randomInt, timingSafeEqual } from 'node:crypto
 import { headers } from 'next/headers';
 import { cache } from 'react';
 import { INVITED_SESSION_MAX_AGE_SECONDS, invitedSessionIsCurrent, sessionIsCurrentForRole } from './session-policy';
-import { claimsSql, errorCode, runVerifiedOnceBatch, runVerifiedPipelined } from './session-pipeline';
+import { claimsSql, errorCode, runVerifiedOnceBatch, runVerifiedPipelined, runVerifiedPipelinedBatch, type PipelinedStatement } from './session-pipeline';
 
 const local=(u:URL)=>['localhost','127.0.0.1','[::1]'].includes(u.hostname);
 const postgres=(raw:string)=>{
@@ -72,13 +72,14 @@ const provider=()=>runtime??=build();
 
 async function roleForUser(userId:string):Promise<string|null>{
  const c=await provider().reviewDb.connect();
+ let broken=false;
  try{
   const results=await c.query(`begin; ${claimsSql(userId)}; select traps.whoami() as r; commit`) as unknown as import('pg').QueryResult[];
   return (results[2]?.rows[0]?.r as string|null)??null;
- }catch{
-  try{await c.query('rollback');}catch{}
-  return null;
- }finally{c.release();}
+ }catch(error){
+  try{await c.query('rollback');}catch{broken=true;}
+  throw error;
+ }finally{c.release(broken);}
 }
 
 // Memoised per request: a page and its layout share one session lookup.
@@ -118,20 +119,26 @@ async function onceAs<T>(id:string, sql:string):Promise<{rows:T[]}>{
   c.release(broken);
  }
 }
+export type StartGuestResult =
+ | {status: 'guest-onboarding' | 'guest'; userId: string; renewed: boolean}
+ | {status: 'member'; userId: string; renewed: false}
+ | {status: false};
+
 // Starts a guest: an anonymous account (session cookie set via nextCookies) that joins as a student.
-export async function startGuest(): Promise<'guest-onboarding' | 'guest' | 'member' | false>{
+export async function startGuestSession(): Promise<StartGuestResult>{
  const p=provider();
- if(!p.cfg.guest)return false;
+ if(!p.cfg.guest)return {status:false};
  // Reuse a live session: Better Auth refuses a second anonymous sign-in, so a guest whose first
  // Start stopped after sign-in (or a second tap) would otherwise fail every time. Joining is
  // idempotent. A signed-in account simply goes on to Today.
  const existing=await verifiedUser();
- if(existing&&(existing as {isAnonymous?:boolean}).isAnonymous!==true)return 'member';
+ if(existing&&(existing as {isAnonymous?:boolean}).isAnonymous!==true)return {status:'member',userId:existing.id,renewed:false};
+ const renewed=!existing;
  const id=existing?.id??(await p.auth.api.signInAnonymous({headers:await headers()}))?.user?.id;
- if(!id)return false;
+ if(!id)return {status:false};
  if(process.env.RECALL_ONBOARDING!=='1'){
   await onceAs(id,'select traps.join_as_guest()');
-  return 'guest';
+  return {status:'guest',userId:id,renewed};
  }
  const c=await p.reviewDb.connect();
  let needsOnboarding=false;
@@ -144,7 +151,10 @@ export async function startGuest(): Promise<'guest-onboarding' | 'guest' | 'memb
   await c.query('commit');
  }catch(error){await c.query('rollback').catch(()=>{});throw error;}
  finally{c.release();}
- return needsOnboarding?'guest-onboarding':'guest';
+ return {status:needsOnboarding?'guest-onboarding':'guest',userId:id,renewed};
+}
+export async function startGuest(): Promise<'guest-onboarding' | 'guest' | 'member' | false>{
+ return (await startGuestSession()).status;
 }
 export async function otpRequest(email:string){
  const p=provider();
@@ -365,7 +375,7 @@ export async function guestUpgradeResolveConflict(
 }
 
 export { errorCode };
-export type RuntimeTiming = 'rpc' | 'answer' | 'home' | 'progress' | 'daily';
+export type RuntimeTiming = 'rpc' | 'answer' | 'home' | 'progress' | 'daily' | 'settings' | 'traps' | 'mock' | 'bank-subject' | 'bank-practice';
 
 async function withVerifiedSession<T>(
  run:(c:import('pg').PoolClient, userId:string, lap:()=>number)=>Promise<T>,
@@ -480,6 +490,43 @@ export async function asVerifiedPipelined<T = any>(sql:string, args:unknown[], t
    const ms=(n:number)=>Math.round(n*10)/10;
    // Static labels and durations only: no URLs, IDs, IPs or request payloads.
    console.info(JSON.stringify({event:'recall_rpc_timing',op:timing,ok,pipelined:true,authMs:ms(auth),poolMs:ms(pool),
+    dbMs:ms(db),totalMs:ms(performance.now()-start)}));
+  }
+ }
+}
+
+/**
+ * Runs multiple parameterized statements as the verified user in a single pipelined
+ * round trip on one `reviewDb` checkout (`begin; claims`, stmt1, stmt2, ..., `commit`).
+ */
+export async function asVerifiedPipelinedBatch(
+ statements: readonly PipelinedStatement[],
+ timing?: RuntimeTiming
+): Promise<{ rows: unknown[] }[] | null> {
+ const log = Boolean(timing) && process.env.RECALL_PERF_LOGS === '1';
+ const start = log ? performance.now() : 0;
+ let auth=0, pool=0, db=0, ok=false;
+ try{
+  const user=await verifiedUser();
+  if(log) auth=performance.now()-start;
+  if(!user)return null;
+  let mark=log?performance.now():0;
+  const result=await runVerifiedPipelinedBatch(
+   ()=>provider().reviewDb.connect(),
+   user.id,
+   statements,
+   log?{
+    onConnected:()=>{ pool=performance.now()-mark; mark=performance.now(); },
+    onSettled:()=>{ db=performance.now()-mark; },
+   }:undefined,
+  );
+  ok=true;
+  return result;
+ }finally{
+  if(log) {
+   const ms=(n:number)=>Math.round(n*10)/10;
+   // Static labels and durations only: no URLs, IDs, IPs or request payloads.
+   console.info(JSON.stringify({event:'recall_rpc_timing',op:timing,ok,pipelined:true,batch:true,authMs:ms(auth),poolMs:ms(pool),
     dbMs:ms(db),totalMs:ms(performance.now()-start)}));
   }
  }

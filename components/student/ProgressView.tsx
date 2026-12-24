@@ -1,5 +1,5 @@
 import {ChevronRight, Download} from 'lucide-react';
-import {LinkButton} from '../ui';
+import {LinkButton} from '../ui/Button';
 import {CountdownLinkMeta, CountdownPlanner} from './CountdownPlanner';
 import {ProgressTabs} from './ProgressTabs';
 import type {ActivityDay, ConceptRow, DiagnosticComparison, DiagnosticResult, Home, MissReason, Progress, ProgressPacing, SubjectPacingRow, SubjectReadinessRow, SubjectScore} from '../../lib/traps';
@@ -479,6 +479,7 @@ export function ProgressView({
               today={home.today}
               register={home.register}
               dueNow={home.dueNow}
+              initialExam={exam}
               initialExamDate={examDate}
               initialDailyMinutes={dailyMinutes}
               missedDays={missedDays}

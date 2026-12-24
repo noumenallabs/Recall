@@ -1,4 +1,4 @@
-import {LinkButton} from '../ui';
+import {LinkButton} from '../ui/Button';
 import type {DiagnosticComparison} from '../../lib/traps';
 import {PairedComparisonBar} from '../svg/Charts';
 
