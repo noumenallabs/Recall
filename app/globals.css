@@ -1627,6 +1627,17 @@ textarea[aria-invalid="true"] {
   font-size: 16px;
 }
 
+.accessform input[aria-invalid="true"] {
+  border-color: var(--trap);
+}
+
+.accessform__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
 .accessform button:not(.ui-btn),
 .accessmain button:not(.ui-btn),
 .signout button {

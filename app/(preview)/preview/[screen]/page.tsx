@@ -701,6 +701,7 @@ function screen(name: string, query: Record<string, string | string[] | undefine
             subjects={SUBJECTS}
             concepts={OVERVIEW.concepts}
             guest={isGuest}
+            canUpgradeEmail={isGuest && q('upgrade') !== '0'}
             showOnboarding
             preview
           />

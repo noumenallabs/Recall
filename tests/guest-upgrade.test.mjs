@@ -292,13 +292,33 @@ test('UI contracts for guest email upgrade in Settings, SignOutForm, and /sign-i
   const settingsForm = src('components/student/SettingsForm.tsx');
   const signOutForm = src('components/student/SignOutForm.tsx');
   const signInPage = src('app/sign-in/page.tsx');
+  const upgradeForm = src('components/student/GuestUpgradeForm.tsx');
+  const actions = src('app/actions.ts');
 
   assert.match(settingsForm, /Save progress with email/);
   assert.match(settingsForm, /guest && canUpgradeEmail/);
   assert.match(settingsForm, /!guest && email/);
+  assert.match(settingsForm, /Link email in Account/);
+  assert.doesNotMatch(settingsForm, /href="\/sign-in"/);
+  assert.match(settingsForm, /getElementById\('upgrade-email'\)/);
+  assert.match(settingsForm, /scrollIntoView/);
   assert.match(signOutForm, /canUpgradeEmail/);
   assert.match(signOutForm, /Save progress with email/);
   assert.match(signInPage, /isGuest/);
   assert.match(signInPage, /GuestUpgradeForm/);
   assert.doesNotMatch(signInPage, /if \(await myRole\(\) !== undefined\) redirect\('\/'\)/);
+
+  // Storage is never cleared on click before server confirmation; only after confirmed conflict resolution.
+  assert.doesNotMatch(upgradeForm, /onClick=\{\(\) => clearRecallStorage\(\)\}/);
+  assert.match(upgradeForm, /if \(state\.clearStorage\)\s*\{\s*clearRecallStorage\(\);/);
+  assert.match(actions, /clearStorage:false/);
+  assert.match(actions, /clearStorage:true/);
+
+  // Code step offers cooldown-guarded Resend code without requiring token validation, and errors use role="alert".
+  assert.match(upgradeForm, /RESEND_COOLDOWN_SECONDS = 30/);
+  assert.match(upgradeForm, /name="resend"/);
+  assert.match(upgradeForm, /formNoValidate/);
+  assert.match(upgradeForm, /Resend code/);
+  assert.match(upgradeForm, /role=\{hasError \? 'alert' : 'status'\}/);
+  assert.match(actions, /if\(form\.get\('resend'\)==='1'\)/);
 });
