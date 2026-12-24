@@ -118,20 +118,26 @@ async function onceAs<T>(id:string, sql:string):Promise<{rows:T[]}>{
   c.release(broken);
  }
 }
+export type StartGuestResult =
+ | {status: 'guest-onboarding' | 'guest'; userId: string; renewed: boolean}
+ | {status: 'member'; userId: string; renewed: false}
+ | {status: false};
+
 // Starts a guest: an anonymous account (session cookie set via nextCookies) that joins as a student.
-export async function startGuest(): Promise<'guest-onboarding' | 'guest' | 'member' | false>{
+export async function startGuestSession(): Promise<StartGuestResult>{
  const p=provider();
- if(!p.cfg.guest)return false;
+ if(!p.cfg.guest)return {status:false};
  // Reuse a live session: Better Auth refuses a second anonymous sign-in, so a guest whose first
  // Start stopped after sign-in (or a second tap) would otherwise fail every time. Joining is
  // idempotent. A signed-in account simply goes on to Today.
  const existing=await verifiedUser();
- if(existing&&(existing as {isAnonymous?:boolean}).isAnonymous!==true)return 'member';
+ if(existing&&(existing as {isAnonymous?:boolean}).isAnonymous!==true)return {status:'member',userId:existing.id,renewed:false};
+ const renewed=!existing;
  const id=existing?.id??(await p.auth.api.signInAnonymous({headers:await headers()}))?.user?.id;
- if(!id)return false;
+ if(!id)return {status:false};
  if(process.env.RECALL_ONBOARDING!=='1'){
   await onceAs(id,'select traps.join_as_guest()');
-  return 'guest';
+  return {status:'guest',userId:id,renewed};
  }
  const c=await p.reviewDb.connect();
  let needsOnboarding=false;
@@ -144,7 +150,10 @@ export async function startGuest(): Promise<'guest-onboarding' | 'guest' | 'memb
   await c.query('commit');
  }catch(error){await c.query('rollback').catch(()=>{});throw error;}
  finally{c.release();}
- return needsOnboarding?'guest-onboarding':'guest';
+ return {status:needsOnboarding?'guest-onboarding':'guest',userId:id,renewed};
+}
+export async function startGuest(): Promise<'guest-onboarding' | 'guest' | 'member' | false>{
+ return (await startGuestSession()).status;
 }
 export async function otpRequest(email:string){
  const p=provider();

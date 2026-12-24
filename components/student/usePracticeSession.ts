@@ -3,7 +3,14 @@
 import {useCallback, useEffect, useRef, useState, useSyncExternalStore} from 'react';
 import {useAnnouncer, type Confidence, type ConfidencePreview} from '../ui';
 import type {Mode} from '../../lib/traps';
-import {enqueueOfflineAction, flushOfflineQueue, readOfflineQueue, type OfflineAction} from '../../lib/offline-queue';
+import {
+  clearGuestRenewalCookie,
+  enqueueOfflineAction,
+  flushOfflineQueue,
+  migrateOfflineQueue,
+  readOfflineQueue,
+  type OfflineAction,
+} from '../../lib/offline-queue';
 import {notifyOfflineStateChange} from '../../lib/offline-pack';
 import {formatReconnectSyncAnnouncement, resolvePracticeShortcut, shouldEnqueueAnswerFailure} from '../../lib/practice-session';
 import {replayAnswerAction, type ActionFailure, type StudentActions} from './actions';
@@ -116,18 +123,19 @@ function currentProfileScope(): string {
   }
 }
 
-function readStoredAuthMode(): {guestMode: boolean; allowSignIn: boolean} {
-  if (typeof window === 'undefined') return {guestMode: false, allowSignIn: true};
+function readStoredAuthMode(): {guestMode: boolean; allowSignIn: boolean; isAnonymous: boolean} {
+  if (typeof window === 'undefined') return {guestMode: false, allowSignIn: true, isAnonymous: false};
   try {
     const raw = window.localStorage.getItem('recall.authMode');
-    if (!raw) return {guestMode: false, allowSignIn: true};
-    const parsed = JSON.parse(raw) as {guestMode?: boolean; allowSignIn?: boolean};
+    if (!raw) return {guestMode: false, allowSignIn: true, isAnonymous: false};
+    const parsed = JSON.parse(raw) as {guestMode?: boolean; allowSignIn?: boolean; isAnonymous?: boolean};
     return {
       guestMode: Boolean(parsed.guestMode),
       allowSignIn: Boolean(parsed.allowSignIn),
+      isAnonymous: parsed.isAnonymous === true,
     };
   } catch {
-    return {guestMode: false, allowSignIn: true};
+    return {guestMode: false, allowSignIn: true, isAnonymous: false};
   }
 }
 
@@ -345,10 +353,25 @@ export function usePracticeSession({
         setRenewError('Could not renew your guest session. Try again.');
         return;
       }
-      const data = (await res.json().catch(() => null)) as {ok?: boolean} | null;
+      const data = (await res.json().catch(() => null)) as {ok?: boolean; role?: string; profileKey?: string} | null;
       if (!data?.ok) {
         setRenewError('Could not renew your guest session. Try again.');
         return;
+      }
+      if (typeof window !== 'undefined' && data.role === 'guest' && typeof data.profileKey === 'string' && data.profileKey.trim()) {
+        const nextProfile = data.profileKey.trim();
+        const prevProfile = currentProfileScope();
+        if (prevProfile !== nextProfile) {
+          if (readStoredAuthMode().isAnonymous) {
+            migrateOfflineQueue(prevProfile, nextProfile, window.localStorage);
+          }
+          try {
+            window.localStorage.setItem('recall.profile', nextProfile);
+          } catch {
+            // Storage can be blocked; flushQueued will still attempt with current scope.
+          }
+        }
+        clearGuestRenewalCookie();
       }
       setSessionExpired(false);
       await flushQueued();

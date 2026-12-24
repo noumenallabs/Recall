@@ -375,6 +375,13 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
       queuedCount={session.queuedCount}
       queuedVersionChanged={session.queuedVersionChanged}
       sessionExpired={session.sessionExpired}
+      useGuestRenewal={session.canRenewGuest || !session.canEmailSignIn}
+      renewBusy={session.renewBusy}
+      renewError={session.renewError}
+      onRenewGuest={() => {
+        setError(null);
+        void session.renewGuestAndFlush();
+      }}
       syncState={session.syncState}
       flushing={session.flushing}
       onFlushQueued={() => void session.flushQueued()}

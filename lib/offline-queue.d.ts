@@ -1,5 +1,6 @@
 export const OFFLINE_QUEUE_KEY: string;
 export const OFFLINE_QUEUE_TTL_MS: number;
+export const GUEST_RENEWAL_COOKIE: string;
 
 export interface OfflineAction {
   idempotencyKey: string;
@@ -35,6 +36,21 @@ export interface FlushResult {
 }
 
 export function queueStorageKey(scopeKey?: string | null): string;
+export function readGuestRenewalCookie(cookieString?: string): string | null;
+export function clearGuestRenewalCookie(): void;
+export function shouldMigrateGuestQueue(options: {
+  previousProfile: string | null | undefined;
+  nextProfile: string | null | undefined;
+  previousIsAnonymous: boolean;
+  nextIsAnonymous: boolean;
+  renewalToken: string | null | undefined;
+}): boolean;
+export function migrateOfflineQueue(
+  fromScopeKey: string | null | undefined,
+  toScopeKey: string | null | undefined,
+  storage?: StorageLike | null,
+  now?: number,
+): OfflineAction[];
 export function readOfflineQueue(storage?: StorageLike | null, scopeKey?: string | null, now?: number): OfflineAction[];
 export function enqueueOfflineAction(action: OfflineAction, storage?: StorageLike | null, scopeKey?: string | null): OfflineAction[];
 export function removeOfflineAction(idempotencyKey: string, storage?: StorageLike | null, scopeKey?: string | null): OfflineAction[];

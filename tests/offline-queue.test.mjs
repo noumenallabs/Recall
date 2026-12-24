@@ -2,11 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {
+  GUEST_RENEWAL_COOKIE,
+  OFFLINE_QUEUE_TTL_MS,
   enqueueOfflineAction,
   flushOfflineQueue,
   getOfflineQueueCount,
+  migrateOfflineQueue,
+  queueStorageKey,
+  readGuestRenewalCookie,
   readOfflineQueue,
   removeOfflineAction,
+  shouldMigrateGuestQueue,
 } from '../lib/offline-queue.mjs';
 
 function memoryStorage() {
@@ -213,4 +219,162 @@ test('usePracticeSession (used by QuizFlow) gates offline flush on navigator.onL
   assert.match(replayBody, /markDataChanged\(\)/);
   assert.match(replayBody, /transportError:\s*true/);
   assert.doesNotMatch(replayBody, /setTimeout/);
+});
+
+test('migrateOfflineQueue moves unexpired items, deduplicates by idempotencyKey, and clears old scope', () => {
+  const store = memoryStorage();
+  const now = Date.now();
+  const expiredAt = now - OFFLINE_QUEUE_TTL_MS - 1_000;
+
+  store.setItem(
+    queueStorageKey('guest-old'),
+    JSON.stringify([
+      {idempotencyKey: 'expired-1', queuedAt: expiredAt, type: 'answer', payload: {a: 0}},
+      {idempotencyKey: 'k1', queuedAt: now - 5_000, type: 'answer', payload: {a: 1}},
+      {idempotencyKey: 'k2', queuedAt: now - 4_000, type: 'answer', payload: {a: 2}},
+    ]),
+  );
+  enqueueOfflineAction({idempotencyKey: 'k2', queuedAt: now - 3_000, type: 'answer', payload: {a: 2}}, store, 'guest-new');
+  enqueueOfflineAction({idempotencyKey: 'k3', queuedAt: now - 2_000, type: 'answer', payload: {a: 3}}, store, 'guest-new');
+
+  const migrated = migrateOfflineQueue('guest-old', 'guest-new', store, now);
+  assert.deepEqual(migrated.map((x) => x.idempotencyKey), ['k1', 'k2', 'k3']);
+  assert.equal(store.getItem(queueStorageKey('guest-old')), null, 'old profile queue key should be removed');
+  assert.deepEqual(
+    readOfflineQueue(store, 'guest-new', now).map((x) => x.idempotencyKey),
+    ['k1', 'k2', 'k3'],
+  );
+
+  // Same-scope migration is a no-op that preserves items
+  const same = migrateOfflineQueue('guest-new', 'guest-new', store, now);
+  assert.deepEqual(same.map((x) => x.idempotencyKey), ['k1', 'k2', 'k3']);
+});
+
+test('shouldMigrateGuestQueue and readGuestRenewalCookie allow only verified guest-to-guest renewals', () => {
+  assert.equal(readGuestRenewalCookie(`foo=bar; ${GUEST_RENEWAL_COOKIE}=guest-new; baz=1`), 'guest-new');
+  assert.equal(readGuestRenewalCookie('foo=bar; baz=1'), null);
+  assert.equal(readGuestRenewalCookie(''), null);
+
+  // Valid guest-to-guest renewal with matching handoff token
+  assert.equal(
+    shouldMigrateGuestQueue({
+      previousProfile: 'guest-old',
+      nextProfile: 'guest-new',
+      previousIsAnonymous: true,
+      nextIsAnonymous: true,
+      renewalToken: 'guest-new',
+    }),
+    true,
+  );
+
+  // Refuses when transitioning from an email-verified account to a guest
+  assert.equal(
+    shouldMigrateGuestQueue({
+      previousProfile: 'member-1',
+      nextProfile: 'guest-new',
+      previousIsAnonymous: false,
+      nextIsAnonymous: true,
+      renewalToken: 'guest-new',
+    }),
+    false,
+  );
+
+  // Refuses when transitioning from a guest to an email-verified account
+  assert.equal(
+    shouldMigrateGuestQueue({
+      previousProfile: 'guest-old',
+      nextProfile: 'member-1',
+      previousIsAnonymous: true,
+      nextIsAnonymous: false,
+      renewalToken: 'member-1',
+    }),
+    false,
+  );
+
+  // Refuses when transitioning between email-verified accounts
+  assert.equal(
+    shouldMigrateGuestQueue({
+      previousProfile: 'member-1',
+      nextProfile: 'member-2',
+      previousIsAnonymous: false,
+      nextIsAnonymous: false,
+      renewalToken: 'member-2',
+    }),
+    false,
+  );
+
+  // Refuses when handoff signal is missing or belongs to another profile
+  assert.equal(
+    shouldMigrateGuestQueue({
+      previousProfile: 'guest-old',
+      nextProfile: 'guest-new',
+      previousIsAnonymous: true,
+      nextIsAnonymous: true,
+      renewalToken: null,
+    }),
+    false,
+  );
+  assert.equal(
+    shouldMigrateGuestQueue({
+      previousProfile: 'guest-old',
+      nextProfile: 'guest-new',
+      previousIsAnonymous: true,
+      nextIsAnonymous: true,
+      renewalToken: 'other-guest',
+    }),
+    false,
+  );
+
+  // Refuses after clearRecallStorage() (no previous profile)
+  assert.equal(
+    shouldMigrateGuestQueue({
+      previousProfile: null,
+      nextProfile: 'guest-new',
+      previousIsAnonymous: false,
+      nextIsAnonymous: true,
+      renewalToken: 'guest-new',
+    }),
+    false,
+  );
+});
+
+test('guest renewal handoff and inline renewal are wired across /start, ProfileScope, usePracticeSession, StudyFlow, and HuntFlow', () => {
+  const startRoute = readFileSync(new URL('../app/start/route.ts', import.meta.url), 'utf8');
+  assert.match(startRoute, /startGuestSession\(\)/);
+  assert.match(startRoute, /profileKey:\s*nextProfileKey/);
+  assert.match(startRoute, /res\.cookies\.set\(GUEST_RENEWAL_COOKIE,\s*nextProfileKey/);
+  assert.match(startRoute, /status:\s*303,\s*headers:\s*\{Location:\s*location\}/);
+
+  const shell = readFileSync(new URL('../components/student/StudentShell.tsx', import.meta.url), 'utf8');
+  assert.match(shell, /isAnonymous=\{isAnonymous\}/);
+
+  const profileScope = readFileSync(new URL('../components/student/ProfileScope.tsx', import.meta.url), 'utf8');
+  assert.match(profileScope, /const renewalToken = readGuestRenewalCookie\(\)/);
+  assert.match(profileScope, /if \(renewalToken\) clearGuestRenewalCookie\(\)/);
+  assert.match(profileScope, /JSON\.stringify\(\{guestMode,\s*allowSignIn,\s*isAnonymous\}\)/);
+  const effectIdx = profileScope.indexOf('useLayoutEffect(');
+  const migrateIdx = profileScope.indexOf('migrateOfflineQueue(previousProfile, profile, window.localStorage)', effectIdx);
+  const wipeIdx = profileScope.indexOf('for (const key of recallKeys())', effectIdx);
+  assert.ok(effectIdx >= 0 && migrateIdx > effectIdx && wipeIdx > migrateIdx, 'ProfileScope migrates queue before wiping recall.* keys');
+  assert.match(profileScope, /key !== PROFILE_KEY && key !== migratedQueueKey/);
+
+  const practiceSession = readFileSync(new URL('../components/student/usePracticeSession.ts', import.meta.url), 'utf8');
+  const renewMatch = practiceSession.match(/const renewGuestAndFlush = useCallback\(async \(\) => \{[\s\S]*?\n  \}, \[flushQueued, renewBusy\]\);/);
+  assert.ok(renewMatch, 'renewGuestAndFlush should exist in usePracticeSession.ts');
+  const renewBody = renewMatch[0];
+  const renewMigrateIdx = renewBody.indexOf('migrateOfflineQueue(prevProfile, nextProfile, window.localStorage)');
+  const renewProfileIdx = renewBody.indexOf("window.localStorage.setItem('recall.profile', nextProfile)");
+  const renewFlushIdx = renewBody.indexOf('await flushQueued()');
+  assert.ok(
+    renewMigrateIdx >= 0 && renewProfileIdx > renewMigrateIdx && renewFlushIdx > renewProfileIdx,
+    'renewGuestAndFlush migrates queue and updates recall.profile before calling flushQueued()',
+  );
+
+  for (const file of ['components/student/StudyFlow.tsx', 'components/student/HuntFlow.tsx']) {
+    const content = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
+    assert.match(content, /useGuestRenewal=\{session\.canRenewGuest \|\| !session\.canEmailSignIn\}/, `${file} should wire useGuestRenewal`);
+    assert.match(content, /renewBusy=\{session\.renewBusy\}/, `${file} should wire renewBusy`);
+    assert.match(content, /renewError=\{session\.renewError\}/, `${file} should wire renewError`);
+    assert.match(content, /onRenewGuest=\{\(\) => \{[\s\S]*?session\.renewGuestAndFlush\(\);[\s\S]*?\}\}/, `${file} should wire onRenewGuest`);
+  }
 });
