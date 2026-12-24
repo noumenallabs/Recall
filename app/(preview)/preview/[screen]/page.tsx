@@ -265,9 +265,11 @@ const PAUSED_ITEMS: SuspendedItemRow[] = [
     itemId: '00000000-0000-4000-8000-0000000000p1',
     conceptId: 'FIX-a',
     title: 'Fixture concept A',
-    subject: 'Anatomy',
+    subject: 'Pharmacology',
     stemPreview: 'Fixture question 1: which option is the placeholder answer?',
     suspendedAt: '2026-12-09T09:00:00Z',
+    suspendReason: 'leech',
+    lapses: 8,
   },
   {
     itemId: '00000000-0000-4000-8000-0000000000p2',
@@ -276,6 +278,8 @@ const PAUSED_ITEMS: SuspendedItemRow[] = [
     subject: 'Pathology',
     stemPreview: 'Fixture question 2: which option is the placeholder answer?',
     suspendedAt: '2026-12-07T14:30:00Z',
+    suspendReason: 'manual',
+    lapses: 2,
   },
 ];
 
@@ -767,6 +771,11 @@ function screen(name: string, query: Record<string, string | string[] | undefine
               reminderTz: 'Asia/Kolkata',
               reminderEnabled: !isGuest || hasPush,
               reminderChannel: hasPush ? 'push' : 'email',
+              dailyNewCap: 15,
+              dailyReviewCap: 60,
+              desiredRetention: 90,
+              leechThreshold: 8,
+              leechAction: 'suspend',
             }}
             hasPushSubscription={hasPush}
             initialTargetSitting="2027-05-01"

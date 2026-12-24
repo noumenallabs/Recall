@@ -146,6 +146,8 @@ export function ProgressView({
   examDate = null,
   dailyMinutes = 60,
   missedDays = 0,
+  dailyNewCap = null,
+  dailyReviewCap = null,
   activityDays = null,
   readiness = null,
   preview = false,
@@ -158,6 +160,8 @@ export function ProgressView({
   examDate?: string | null;
   dailyMinutes?: number;
   missedDays?: number;
+  dailyNewCap?: number | null;
+  dailyReviewCap?: number | null;
   activityDays?: ActivityDay[] | null;
   readiness?: SubjectReadinessRow[] | null;
   preview?: boolean;
@@ -327,6 +331,8 @@ export function ProgressView({
               initialExamDate={examDate}
               initialDailyMinutes={dailyMinutes}
               missedDays={missedDays}
+              dailyNewCap={dailyNewCap}
+              dailyReviewCap={dailyReviewCap}
               preview={preview}
             />
           </div>

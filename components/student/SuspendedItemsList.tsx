@@ -84,6 +84,10 @@ export function SuspendedItemsList({initialItems, preview = false}: {initialItem
           <div className="student-card-head">
             <div className="student-card-tags">
               {item.subject ? <Tag>{item.subject}</Tag> : null}
+              {item.suspendReason === 'leech' ? <Tag className="rd-tag-leech">Leech</Tag> : null}
+              {item.suspendReason === 'leech' && (item.lapses ?? 0) > 0 ? (
+                <Tag>{item.lapses} {item.lapses === 1 ? 'lapse' : 'lapses'}</Tag>
+              ) : null}
             </div>
             <span className="ui-small student-muted">
               Paused {formatDay(item.suspendedAt.slice(0, 10))}
