@@ -268,6 +268,8 @@
       --skeleton-base: #2A2F3A;
       --skeleton-shine: #3A4150;
       --skeleton-inner: #4A5264;
+      --control-border: #ECEEF3;
+      --chart-hold: #93A5FF;
     }
   }
 }
@@ -4429,6 +4431,7 @@ main:has(.guide) {
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-m);
   background: var(--surface);
+  color-scheme: light dark;
 }
 
 @media (min-width: 640px) {
