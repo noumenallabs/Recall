@@ -2,7 +2,7 @@
 
 import {useId} from 'react';
 import {SET_SIZES, type SetSize} from '../../lib/paged-run';
-import {SegmentedTabs} from '../ui';
+import {SegmentedTabs} from '../ui/SegmentedTabs';
 import {realActions} from './actions';
 
 /**

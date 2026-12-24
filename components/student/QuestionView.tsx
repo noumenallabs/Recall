@@ -1,7 +1,11 @@
 import {Fragment, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode, type Ref} from 'react';
 import {Bookmark, ChevronRight} from 'lucide-react';
-import {ConfidenceStrip, OptionButton, ShareBar, useAnnouncer} from '../ui';
-import type {Confidence, ConfidencePreview, OptionState} from '../ui';
+import {ConfidenceStrip} from '../ui/ConfidenceStrip';
+import {OptionButton} from '../ui/OptionButton';
+import {ShareBar} from '../ui/ShareBar';
+import {useAnnouncer} from '../ui/LiveRegion';
+import type {Confidence, ConfidencePreview} from '../ui/ConfidenceStrip';
+import type {OptionState} from '../ui/OptionButton';
 import type {Graded, StemFinding} from '../../lib/traps';
 import {formatDay} from './format';
 import {QuestionIssueForm} from './QuestionIssueForm';

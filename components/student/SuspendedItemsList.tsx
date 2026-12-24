@@ -1,7 +1,11 @@
 'use client';
 
 import {useEffect, useRef, useState} from 'react';
-import {Button, Card, EmptyState, LinkButton, Tag, useAnnouncer} from '../ui';
+import {Button, LinkButton} from '../ui/Button';
+import {Card} from '../ui/Card';
+import {EmptyState} from '../ui/EmptyState';
+import {Tag} from '../ui/Chip';
+import {useAnnouncer} from '../ui/LiveRegion';
 import type {SuspendedItemRow} from '../../lib/traps';
 import {previewActions, realActions} from './actions';
 import {formatDay} from './format';

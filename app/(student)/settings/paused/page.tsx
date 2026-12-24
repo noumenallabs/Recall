@@ -1,6 +1,6 @@
 import type {Metadata} from 'next';
 import {requireStudent, suspendedItems} from '../../../../lib/traps';
-import {AppBar} from '../../../../components/ui';
+import {AppBar} from '../../../../components/ui/AppBar';
 import {SuspendedItemsList} from '../../../../components/student/SuspendedItemsList';
 
 export const metadata: Metadata = {title: 'Paused cards'};

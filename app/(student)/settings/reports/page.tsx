@@ -1,6 +1,11 @@
 import type {Metadata} from 'next';
 import {myQuestionIssues, requireStudent, type QuestionIssueRow} from '../../../../lib/traps';
-import {AppBar, Card, EmptyState, LinkButton, Tag, Timeline, type TimelineStep} from '../../../../components/ui';
+import {AppBar} from '../../../../components/ui/AppBar';
+import {Card} from '../../../../components/ui/Card';
+import {EmptyState} from '../../../../components/ui/EmptyState';
+import {LinkButton} from '../../../../components/ui/Button';
+import {Tag} from '../../../../components/ui/Chip';
+import {Timeline, type TimelineStep} from '../../../../components/ui/Timeline';
 import {formatDay} from '../../../../components/student/format';
 
 export const metadata: Metadata = {title: 'Your question reports'};

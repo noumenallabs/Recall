@@ -1,6 +1,6 @@
 import {createHash} from 'node:crypto';
 import type {ReactNode} from 'react';
-import {BottomNav} from '../ui';
+import {BottomNav} from '../ui/BottomNav';
 import {StudentAppBar} from '../ui/StudentAppBar';
 import {PwaManager} from '../ui/PwaManager';
 import {authConfig, verifiedUser} from '../../lib/session';

@@ -2,7 +2,8 @@
 
 import {useEffect, useRef, useState, type ReactNode} from 'react';
 import {BookOpen, Clock, EyeOff, Flag, MoreHorizontal, PauseCircle, RotateCcw} from 'lucide-react';
-import {Button, Sheet} from '../ui';
+import {Button} from '../ui/Button';
+import {Sheet} from '../ui/Sheet';
 import {getFooterShortcuts} from '../../lib/review-shortcuts.mjs';
 
 export type PracticeStickyFooterPhase = 'read' | 'test' | 'reveal' | 'deferred';

@@ -2,8 +2,9 @@
 
 import {useEffect, useState, type ReactNode, type Ref, type RefObject} from 'react';
 import Link from 'next/link';
-import {Button, LinkButton, useAnnouncer} from '../ui';
-import type {Confidence, ConfidencePreview} from '../ui';
+import {Button, LinkButton} from '../ui/Button';
+import {useAnnouncer} from '../ui/LiveRegion';
+import type {Confidence, ConfidencePreview} from '../ui/ConfidenceStrip';
 import type {ContrastCard, Graded} from '../../lib/traps';
 import type {SessionMode} from '../svg/ExamPrimitives';
 import {MissReasonGlyph} from '../svg/ExamPrimitives';
@@ -12,7 +13,7 @@ import {todayLocal} from './format';
 import {FocusHeader} from './FocusHeader';
 import {PracticeStickyFooter} from './PracticeStickyFooter';
 import {QuestionView} from './QuestionView';
-import {useShortcutsEnabled} from './usePracticeSession';
+import {useShortcutsEnabled} from './shortcuts-pref';
 import type {StudentActions} from './actions';
 
 const REASONS = [

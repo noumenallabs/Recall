@@ -1,4 +1,4 @@
-import {Skeleton, SkeletonContainer} from '../ui';
+import {Skeleton, SkeletonContainer} from '../ui/Skeleton';
 
 const WEEK_BAR_HEIGHTS = ['22%', '36%', '28%', '78%', '44%', '56%', '64%'] as const;
 

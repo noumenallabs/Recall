@@ -2,8 +2,13 @@
 
 import {useEffect, useMemo, useRef, useState} from 'react';
 import type {ReactNode} from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import {Button, Card, LinkButton, SegmentedTabs, SelectField, TextField, useAnnouncer} from '../ui';
+import {Button, LinkButton} from '../ui/Button';
+import {Card} from '../ui/Card';
+import {SegmentedTabs} from '../ui/SegmentedTabs';
+import {SelectField, TextField} from '../ui/Field';
+import {useAnnouncer} from '../ui/LiveRegion';
 import type {ConceptRow, Prefs, ReminderChannel} from '../../lib/traps';
 import {examMeta, sittingMonthOptions, type SittingMonthOption} from '../../lib/onboarding';
 import {
@@ -14,15 +19,18 @@ import {
   getReminderRowSummary,
   isValidTimeZone,
 } from '../../lib/reminder-schedule';
-import {buildAnkiTsv} from '../../lib/calibration';
 import {previewActions, realActions} from './actions';
-import {HOME_TOUR_KEY} from './HomeTour';
+import {HOME_TOUR_KEY} from './home-tour-key';
 import {clearRecallStorage} from './ProfileScope';
 import {clearOfflineDailyPack} from '../../lib/offline-pack';
-import {GuestUpgradeForm} from './GuestUpgradeForm';
-import {useShortcutsEnabled} from './usePracticeSession';
+import {useShortcutsEnabled} from './shortcuts-pref';
 import {MAKER_NAME} from '../../lib/brand';
 import {Chevron} from './Chevron';
+
+const GuestUpgradeForm = dynamic(
+  () => import('./GuestUpgradeForm').then((mod) => mod.GuestUpgradeForm),
+  {ssr: false},
+);
 
 const CONFIRM_WORD = 'DELETE';
 
@@ -576,13 +584,14 @@ export function SettingsForm({
     }
   }
 
-  function handleExportTsv() {
+  async function handleExportTsv() {
     if (concepts.length === 0) {
       const msg = 'Log at least one trap before exporting to Anki.';
       setAnkiExportNotice(msg);
       announcePolite(msg);
       return;
     }
+    const {buildAnkiTsv} = await import('../../lib/calibration');
     const tsv = buildAnkiTsv(concepts);
     downloadBlob(new Blob([tsv], {type: 'text/tab-separated-values;charset=utf-8'}), 'recall-traps-anki.tsv');
     const msg = `Downloaded recall-traps-anki.tsv (${concepts.length} ${concepts.length === 1 ? 'card' : 'cards'}).`;
@@ -945,7 +954,7 @@ export function SettingsForm({
                 type="button"
                 variant="ghost"
                 disabled={concepts.length === 0}
-                onClick={handleExportTsv}
+                onClick={() => void handleExportTsv()}
               >
                 .tsv
               </Button>

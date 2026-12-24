@@ -1,7 +1,7 @@
 'use client';
 
 import {useState} from 'react';
-import {Button, LinkButton} from '../ui';
+import {Button, LinkButton} from '../ui/Button';
 import {clearRecallStorage} from './ProfileScope';
 import {Chevron} from './Chevron';
 

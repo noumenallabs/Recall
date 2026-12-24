@@ -1,7 +1,10 @@
 'use client';
 
 import {useEffect, useMemo, useRef, useState} from 'react';
-import {Chip, LinkButton, OptionButton, useAnnouncer} from '../ui';
+import {Chip} from '../ui/Chip';
+import {LinkButton} from '../ui/Button';
+import {OptionButton} from '../ui/OptionButton';
+import {useAnnouncer} from '../ui/LiveRegion';
 import {QuestionIssueForm} from './QuestionIssueForm';
 import type {MockReviewItem} from '../../lib/traps';
 

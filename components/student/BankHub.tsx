@@ -2,7 +2,11 @@
 
 import {useEffect, useMemo, useRef, useState} from 'react';
 import Link from 'next/link';
-import {Button, Chip, EmptyState, LinkButton, SegmentedTabs, useAnnouncer} from '../ui';
+import {Button, LinkButton} from '../ui/Button';
+import {Chip} from '../ui/Chip';
+import {EmptyState} from '../ui/EmptyState';
+import {SegmentedTabs} from '../ui/SegmentedTabs';
+import {useAnnouncer} from '../ui/LiveRegion';
 import type {BankSourceCounts, BankSubject, ContrastCard, PagedQuizItem} from '../../lib/traps';
 import {PAGE_FETCH_SIZE, parseCursor, type SetSize} from '../../lib/paged-run';
 import {

@@ -3,7 +3,9 @@
 import {useActionState, useEffect, useState} from 'react';
 import {useRouter} from 'next/navigation';
 import {upgradeGuestEmail, type GuestUpgradeState} from '../../app/actions';
-import {Button, TextField, useAnnouncer} from '../ui';
+import {Button} from '../ui/Button';
+import {TextField} from '../ui/Field';
+import {useAnnouncer} from '../ui/LiveRegion';
 import {clearRecallStorage} from './ProfileScope';
 
 const INITIAL: GuestUpgradeState = {step: 'email'};

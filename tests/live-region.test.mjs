@@ -118,7 +118,7 @@ test('ReconnectSyncSummary preserves region landmark, wires aria-controls, and u
   assert.match(syncSummary, /<ul id=\{listId\} className="mp-sync-summary__list">/);
 
   const sessionHook = src('components/student/usePracticeSession.ts');
-  assert.match(sessionHook, /import \{[^}]*\buseAnnouncer\b[^}]*\} from '\.\.\/ui'/);
+  assert.match(sessionHook, /import \{[^}]*\buseAnnouncer\b[^}]*\} from '\.\.\/ui\/LiveRegion'/);
   assert.match(sessionHook, /const \{announcePolite\} = useAnnouncer\(\);/);
   assert.match(sessionHook, /formatReconnectSyncAnnouncement/);
   assert.match(sessionHook, /announcePolite\(announcement\)/);

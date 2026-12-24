@@ -7,7 +7,7 @@ import type {SetSize} from '../../../lib/paged-run';
 import {conceptState, practiceHref} from '../../../lib/bank-links';
 import type {ConceptState} from '../../../lib/bank-links';
 import {UtilityGlyph} from '../../svg/ExamPrimitives';
-import {Chip} from '../../ui';
+import {Chip} from '../../ui/Chip';
 import {ChartTip} from './ChartTip';
 import {CoverageBar} from './CoverageBar';
 

@@ -25,23 +25,24 @@ test('FileUploadButton primitive is exported and encapsulates hidden file input 
 
 test('LogFlow uses FileUploadButton with no raw or .sr-only file inputs', () => {
   const log = src('components/student/LogFlow.tsx');
-  assert.match(log, /import \{[^}]*\bFileUploadButton\b[^}]*\} from '\.\.\/ui'/);
+  assert.match(log, /import \{[^}]*\bFileUploadButton\b[^}]*\} from '\.\.\/ui\/FileUploadButton'/);
   assert.match(log, /<FileUploadButton[\s\S]*inputId="gt-bulk-csv"/);
   assert.doesNotMatch(log, /type="file"/);
   assert.doesNotMatch(log, /bulkFileInputRef/);
 });
 
-test('SettingsForm uses FileUploadButton only inside the ankiRows === null branch', () => {
-  const settings = src('components/student/SettingsForm.tsx');
-  assert.match(settings, /import \{[^}]*\bFileUploadButton\b[^}]*\} from '\.\.\/ui'/);
-  assert.match(settings, /<FileUploadButton[\s\S]*inputId="anki-import-file"/);
-  assert.doesNotMatch(settings, /type="file"/);
-  assert.doesNotMatch(settings, /ankiFileRef/);
+test('LogFlow offers the Anki FileUploadButton only inside the ankiRows === null branch', () => {
+  const log = src('components/student/LogFlow.tsx');
+  assert.match(log, /<FileUploadButton[\s\S]*inputId="anki-import-file"/);
+  assert.doesNotMatch(log, /ankiFileRef/);
 
-  const expandIdx = settings.indexOf('ankiImportOpen ?');
-  const nullBranchIdx = settings.indexOf('ankiRows === null ?', expandIdx);
-  const uploadIdx = settings.indexOf('<FileUploadButton', expandIdx);
-  const reviewIdx = settings.indexOf('<BulkImportReview', expandIdx);
-  assert.ok(expandIdx > 0 && nullBranchIdx > expandIdx, 'expected ankiRows === null branch inside ankiImportOpen');
-  assert.ok(uploadIdx > nullBranchIdx && uploadIdx < reviewIdx, 'FileUploadButton must render inside ankiRows === null branch before BulkImportReview');
+  const nullBranchIdx = log.indexOf('ankiRows === null ?');
+  const uploadIdx = log.indexOf('<FileUploadButton', nullBranchIdx);
+  const reviewIdx = log.indexOf('<BulkImportReview', nullBranchIdx);
+  assert.ok(nullBranchIdx > 0, 'expected an ankiRows === null branch');
+  assert.ok(uploadIdx > nullBranchIdx && uploadIdx < reviewIdx, 'FileUploadButton must render before BulkImportReview');
+
+  // Anki import moved out of Settings, so Settings has no file input at all.
+  const settings = src('components/student/SettingsForm.tsx');
+  assert.doesNotMatch(settings, /type="file"|FileUploadButton/);
 });

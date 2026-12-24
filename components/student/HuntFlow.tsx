@@ -1,8 +1,11 @@
 'use client';
 
 import {useEffect, useRef, useState} from 'react';
-import {Button, Chip, EmptyState, LinkButton, SelectField} from '../ui';
-import type {Confidence} from '../ui';
+import {Button, LinkButton} from '../ui/Button';
+import {Chip} from '../ui/Chip';
+import {EmptyState} from '../ui/EmptyState';
+import {SelectField} from '../ui/Field';
+import type {Confidence} from '../ui/ConfidenceStrip';
 import type {Graded, HuntItem, Subject} from '../../lib/traps';
 import {chooseOption, newRequestKey, previewActions, realActions} from './actions';
 import {FocusHeader} from './FocusHeader';

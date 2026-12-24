@@ -3,7 +3,8 @@
 import React, {useCallback, useEffect, useId, useRef, useState, useTransition} from 'react';
 import Link from 'next/link';
 import {OnboardingPaperPlate} from '../svg/OnboardingArt';
-import {Chip, RadioGroup} from '../ui';
+import {Chip} from '../ui/Chip';
+import {RadioGroup} from '../ui/RadioGroup';
 import type {ExamKey} from '../../lib/onboarding';
 
 /** Where the one setup screen can send a new student. */

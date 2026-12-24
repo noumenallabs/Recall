@@ -2,7 +2,7 @@
 
 import {useMemo, useState} from 'react';
 import type {ActivityDay} from '../../lib/traps';
-import {Chip} from '../ui';
+import {Chip} from '../ui/Chip';
 
 const DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 

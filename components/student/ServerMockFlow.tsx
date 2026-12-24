@@ -2,7 +2,12 @@
 
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {Lock} from 'lucide-react';
-import {Button, ConfidenceStrip, LinkButton, OptionButton, Palette, RadioGroup, useAnnouncer, type Confidence} from '../ui';
+import {Button, LinkButton} from '../ui/Button';
+import {ConfidenceStrip, type Confidence} from '../ui/ConfidenceStrip';
+import {OptionButton} from '../ui/OptionButton';
+import {Palette} from '../ui/Palette';
+import {RadioGroup} from '../ui/RadioGroup';
+import {useAnnouncer} from '../ui/LiveRegion';
 import type {MockProfileId, RecentMockRow, ServerMockItem, ServerMockResult, ServerMockSection, ServerMockSession} from '../../lib/traps';
 import {createMockAnswerFlusher, type MockAnswerFlusher} from '../../lib/mock-answer-flusher';
 import {chooseOption, realActions} from './actions';

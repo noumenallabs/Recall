@@ -17,7 +17,9 @@ import {
   type MockSession,
 } from '../../lib/mock-exam';
 import { CalibrationGauge, ExamStructureDiagram, ProgressRing, TimelineBar } from '../svg/Charts';
-import { OptionButton, RadioGroup, useAnnouncer } from '../ui';
+import {OptionButton} from '../ui/OptionButton';
+import {RadioGroup} from '../ui/RadioGroup';
+import {useAnnouncer} from '../ui/LiveRegion';
 import { ExamTools } from './ExamTools';
 
 export interface MockExamFlowProps {

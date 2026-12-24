@@ -1,7 +1,10 @@
 'use client';
 
 import {useEffect, useRef} from 'react';
-import {Button, SelectField, Tag, useAnnouncer} from '../ui';
+import {Button} from '../ui/Button';
+import {SelectField} from '../ui/Field';
+import {Tag} from '../ui/Chip';
+import {useAnnouncer} from '../ui/LiveRegion';
 import type {MatchedImportRow} from '../../lib/bulk-import';
 import type {Subject} from '../../lib/traps';
 

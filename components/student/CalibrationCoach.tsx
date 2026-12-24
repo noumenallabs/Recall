@@ -10,7 +10,7 @@ import {
   type ExamType,
 } from '../../lib/calibration';
 import { CalibrationGauge, SubjectBulletBar } from '../svg/Charts';
-import { Chip } from '../ui';
+import {Chip} from '../ui/Chip';
 
 export interface CalibrationCoachProps {
   subjects: SubjectScore[];

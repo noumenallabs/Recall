@@ -2,8 +2,8 @@
 
 import {useCallback, useEffect, useId, useRef, useState} from 'react';
 import Link from 'next/link';
-import {Button, LinkButton, buttonClassName} from '../ui';
-import type {Confidence} from '../ui';
+import {Button, LinkButton, buttonClassName} from '../ui/Button';
+import type {Confidence} from '../ui/ConfidenceStrip';
 import type {
   BankDifficulty,
   BankSource,

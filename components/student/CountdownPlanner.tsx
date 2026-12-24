@@ -11,7 +11,8 @@ import {
 import type { ExamKey } from '../../lib/onboarding';
 import type { RegisterRow } from '../../lib/traps';
 import { TimelineBar } from '../svg/Charts';
-import { Chip, DateField } from '../ui';
+import {Chip} from '../ui/Chip';
+import {DateField} from '../ui/Field';
 import { previewActions, realActions } from './actions';
 
 const DEFAULT_HORIZON_DAYS = 90;

@@ -1,4 +1,5 @@
-import {EmptyState, LinkButton} from '../ui';
+import {EmptyState} from '../ui/EmptyState';
+import {LinkButton} from '../ui/Button';
 import type {SessionMode} from '../svg/ExamPrimitives';
 import {FocusHeader} from './FocusHeader';
 
