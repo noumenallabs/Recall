@@ -157,8 +157,12 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  await page.reload();
  await expect(examDate).toHaveValue('');
  await expect(countdownRow).toContainText('Set a date');
- await examDate.fill('2099-01-01');
- await expect(page.getByRole('img',{name:/^Exam runway/})).toHaveCount(1);
+ // A fill that lands before hydration is dropped by the controlled input, so retry until it sticks.
+ await expect(async()=>{
+  await examDate.fill('');
+  await examDate.fill('2099-01-01');
+  await expect(page.getByRole('img',{name:/^Exam runway/})).toHaveCount(1,{timeout:1000});
+ }).toPass();
  await expect(page.getByText('Plan saved across devices.')).toBeVisible();
  await page.reload();
  await expect(countdownRow).toContainText(/\d+ days left/);

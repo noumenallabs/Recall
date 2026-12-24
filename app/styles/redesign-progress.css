@@ -703,6 +703,190 @@ main:has(.ms2) {
   color: var(--trap);
 }
 
+/* Countdown planner card */
+.ms2-planner {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.ms2-planner__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--rule);
+}
+
+.ms2-planner__title-group {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.ms2-planner__sub {
+  margin: 0;
+}
+
+.ms2-planner__readout {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  text-align: right;
+  flex: none;
+}
+
+.ms2-planner__target {
+  font-size: var(--text-section);
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ms2-planner__budget {
+  font-size: var(--text-xs);
+  line-height: 1.3;
+}
+
+.ms2-planner__charts {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.ms2-planner__chart {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.ms2-planner__chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  line-height: 1.35;
+}
+
+.ms2-planner__chart-title {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ms2-planner__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--ink-2);
+}
+
+.ms2-planner__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ms2-planner__swatch {
+  display: block;
+  flex: none;
+}
+
+.ms2-planner__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.ms2-planner__date {
+  flex: 0 1 184px;
+  min-width: 168px;
+}
+
+.ms2-planner__date .ui-field__label {
+  font-size: var(--text-xs);
+  line-height: 1.35;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.ms2-planner__date .ui-input {
+  font-variant-numeric: tabular-nums;
+}
+
+.ms2-planner__note,
+.ms2-planner__status {
+  margin: 0;
+}
+
+.ms2-planner__priority {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.ms2-planner__priority-h {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-size: var(--text-body);
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.ms2-planner__priority-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ms2-planner__priority-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--rule);
+}
+
+.ms2-planner__priority-main {
+  min-width: 0;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.ms2-planner__subject-link {
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.ms2-planner__subject-link:hover {
+  text-decoration: underline;
+}
+
+.ms2-planner__share {
+  flex: none;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+@media (max-width: 639px) {
+  .ms2-planner__readout {
+    justify-items: start;
+    text-align: left;
+  }
+  .ms2-planner__date {
+    flex: 1 1 100%;
+  }
+}
+
 /* ---------- My tests (/traps) ---------- */
 
 main:has(.mt2) {

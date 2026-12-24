@@ -11,6 +11,7 @@ import {
 import type { ExamKey } from '../../lib/onboarding';
 import type { RegisterRow } from '../../lib/traps';
 import { TimelineBar } from '../svg/Charts';
+import { DateField } from '../ui/Field';
 import { previewActions, realActions } from './actions';
 
 const DEFAULT_HORIZON_DAYS = 90;
@@ -132,65 +133,188 @@ export function CountdownPlanner({
     }
   }
 
-  const daysLabel =
-    plan.daysLeft === 0
-      ? 'Exam day'
-      : plan.daysLeft === 1
-        ? '1 day remaining'
-        : `${plan.daysLeft} days remaining`;
+  const bufferDisplay = Math.min(plan.daysLeft, plan.bufferDays);
 
   return (
     <section
-      className="home-paper student-stack"
+      className="ms2-card ms2-planner"
       aria-labelledby="countdown-planner-heading"
     >
-      <div className="home-row planner-row">
-        <div>
-          <h2 id="countdown-planner-heading" className="home-h2">
+      <div className="ms2-planner__head">
+        <div className="ms2-planner__title-group">
+          <h2 id="countdown-planner-heading" className="ms2-h2">
             Countdown planner
           </h2>
-          <p className="home-muted planner-sub">
-            {!dateSet ? 'Set your exam date to see a daily split.' : daysLabel}
-            {!dateSet ? null : plan.daysLeft > plan.bufferDays
-              ? ` · ${plan.effectiveStudyDays} study days (${plan.bufferDays}-day review buffer)`
-              : plan.daysLeft > 0
-                ? ' · Final review window'
-                : ' · Focus on calm recall'}
+          <p className="ms2-meta ms2-planner__sub">
+            {!dateSet ? (
+              'Set your exam date to see a daily split.'
+            ) : (
+              <>
+                {plan.daysLeft === 0 ? (
+                  'Exam day'
+                ) : plan.daysLeft === 1 ? (
+                  <>
+                    <span className="ui-num">1</span> day remaining
+                  </>
+                ) : (
+                  <>
+                    <span className="ui-num">{plan.daysLeft}</span> days remaining
+                  </>
+                )}
+                {plan.daysLeft > plan.bufferDays ? (
+                  <>
+                    {' '}· <span className="ui-num">{plan.effectiveStudyDays}</span> study days (
+                    <span className="ui-num">{plan.bufferDays}</span>-day review buffer)
+                  </>
+                ) : plan.daysLeft > 0 ? (
+                  ' · Final review window'
+                ) : (
+                  ' · Focus on calm recall'
+                )}
+              </>
+            )}
           </p>
         </div>
-        {dateSet ? <div className="goal-ring-row">
-          <span className="goal-ring-row__pill">
-            <strong>{plan.dailyTotalTarget} q/day</strong> ({plan.dailyReviewTarget} review / {plan.dailyNewTarget} new)
-          </span>
-        </div> : null}
+        {dateSet ? (
+          <div className="ms2-planner__readout">
+            <strong className="ms2-planner__target ui-num">
+              {plan.dailyTotalTarget} q/day
+            </strong>
+            <span className="ms2-meta ms2-planner__budget ui-num">
+              of {plan.dailyQuestionBudget}/day budget
+            </span>
+          </div>
+        ) : null}
       </div>
 
       {dateSet && plan.daysLeft > 0 ? (
-        <div className="planner-bars">
-          <TimelineBar
-            segments={[
-              { frac: Math.max(0, plan.effectiveStudyDays), tone: 'blue' },
-              { frac: Math.min(plan.daysLeft, plan.bufferDays), tone: 'ink-hatch' },
-            ]}
-            markerFrac={plan.daysLeft > 0 ? Math.min(0.95, 1 / Math.max(1, plan.daysLeft)) : 0}
-            markerDanger={!plan.onTrack}
-            height={18}
-            label={`Exam runway: ${plan.effectiveStudyDays} active study days and ${plan.bufferDays}-day review buffer`}
-          />
-          <TimelineBar
-            segments={[
-              { frac: Math.max(0, plan.dailyReviewTarget), tone: 'blue' },
-              { frac: Math.max(0, plan.dailyNewTarget), tone: 'blue-soft' },
-            ]}
-            height={12}
-            label={`Daily split: ${plan.dailyReviewTarget} review and ${plan.dailyNewTarget} new questions`}
-          />
+        <div className="ms2-planner__charts">
+          <div className="ms2-planner__chart">
+            <div className="ms2-planner__chart-head">
+              <span className="ms2-planner__chart-title">Exam runway</span>
+              <div className="ms2-planner__legend">
+                <span className="ms2-planner__legend-item">
+                  <svg
+                    className="ms2-planner__swatch"
+                    width="10"
+                    height="10"
+                    viewBox="0 0 10 10"
+                    aria-hidden="true"
+                  >
+                    <rect x="0" y="0" width="10" height="10" rx="2" fill="var(--ink-blue)" />
+                  </svg>
+                  <span className="ui-num">{plan.effectiveStudyDays} study days</span>
+                </span>
+                <span className="ms2-planner__legend-item">
+                  <svg
+                    className="ms2-planner__swatch"
+                    width="10"
+                    height="10"
+                    viewBox="0 0 10 10"
+                    aria-hidden="true"
+                  >
+                    <rect x="0.5" y="0.5" width="9" height="9" rx="1.5" fill="var(--surface-2)" />
+                    <rect
+                      x="0.5"
+                      y="0.5"
+                      width="9"
+                      height="9"
+                      rx="1.5"
+                      fill="url(#recall-hatch-ink)"
+                      stroke="var(--ink-2)"
+                      strokeWidth="1"
+                    />
+                  </svg>
+                  <span className="ui-num">{bufferDisplay}-day buffer</span>
+                </span>
+                <span className="ms2-planner__legend-item">
+                  <svg
+                    className="ms2-planner__swatch"
+                    width="4"
+                    height="12"
+                    viewBox="0 0 4 12"
+                    aria-hidden="true"
+                  >
+                    <line
+                      x1="2"
+                      y1="0"
+                      x2="2"
+                      y2="12"
+                      stroke="var(--ink)"
+                      strokeWidth="2"
+                      strokeDasharray={!plan.onTrack ? '3 2' : undefined}
+                    />
+                  </svg>
+                  <span>Today</span>
+                </span>
+              </div>
+            </div>
+            <TimelineBar
+              segments={[
+                { frac: Math.max(0, plan.effectiveStudyDays), tone: 'blue' },
+                { frac: bufferDisplay, tone: 'ink-hatch' },
+              ]}
+              markerFrac={plan.daysLeft > 0 ? Math.min(0.95, 1 / Math.max(1, plan.daysLeft)) : 0}
+              markerDanger={!plan.onTrack}
+              height={18}
+              label={`Exam runway: ${plan.effectiveStudyDays} active study days and ${plan.bufferDays}-day review buffer`}
+            />
+          </div>
+
+          <div className="ms2-planner__chart">
+            <div className="ms2-planner__chart-head">
+              <span className="ms2-planner__chart-title">Today&apos;s split</span>
+              <div className="ms2-planner__legend">
+                <span className="ms2-planner__legend-item">
+                  <svg
+                    className="ms2-planner__swatch"
+                    width="10"
+                    height="10"
+                    viewBox="0 0 10 10"
+                    aria-hidden="true"
+                  >
+                    <rect x="0" y="0" width="10" height="10" rx="2" fill="var(--ink-blue)" />
+                  </svg>
+                  <span className="ui-num">{plan.dailyReviewTarget} review</span>
+                </span>
+                <span className="ms2-planner__legend-item">
+                  <svg
+                    className="ms2-planner__swatch"
+                    width="10"
+                    height="10"
+                    viewBox="0 0 10 10"
+                    aria-hidden="true"
+                  >
+                    <rect
+                      x="0.5"
+                      y="0.5"
+                      width="9"
+                      height="9"
+                      rx="1.5"
+                      fill="var(--ink-blue-soft)"
+                      stroke="var(--ink-blue)"
+                      strokeWidth="1"
+                    />
+                  </svg>
+                  <span className="ui-num">{plan.dailyNewTarget} new</span>
+                </span>
+              </div>
+            </div>
+            <TimelineBar
+              segments={[
+                { frac: Math.max(0, plan.dailyReviewTarget), tone: 'blue' },
+                { frac: Math.max(0, plan.dailyNewTarget), tone: 'blue-soft' },
+              ]}
+              height={12}
+              label={`Daily split: ${plan.dailyReviewTarget} review and ${plan.dailyNewTarget} new questions`}
+            />
+          </div>
         </div>
       ) : null}
 
-      <div className="home-row planner-controls">
+      <div className="ms2-planner__controls">
         <div className="planner-exam-field">
-          <span id="countdown-exam-label" className="home-muted">Exam</span>
+          <span id="countdown-exam-label" className="ms2-meta">Exam</span>
           <div className="planner-segmented" role="group" aria-labelledby="countdown-exam-label">
             <button
               type="button"
@@ -215,17 +339,14 @@ export function CountdownPlanner({
           </div>
         </div>
 
-        <label htmlFor="countdown-exam-date" className="planner-date-label">
-          <span className="home-muted">Exam date</span>
-          <input
-            id="countdown-exam-date"
-            type="date"
-            value={dateSet ? examDate : ''}
-            min={today}
-            onChange={(event) => handleExamDateChange(event.target.value)}
-            className="planner-date-input"
-          />
-        </label>
+        <DateField
+          id="countdown-exam-date"
+          label="Exam date"
+          value={dateSet ? examDate : ''}
+          min={today}
+          onChange={(event) => handleExamDateChange(event.target.value)}
+          className="ms2-planner__date"
+        />
 
         <div className="platform-chips" role="group" aria-label="Daily study minutes">
           {MINUTE_OPTIONS.map((minutes) => {
@@ -234,7 +355,7 @@ export function CountdownPlanner({
               <button
                 key={minutes}
                 type="button"
-                className="platform-chip"
+                className="platform-chip ui-num"
                 aria-pressed={isSelected}
                 data-selected={isSelected ? 'true' : 'false'}
                 onClick={() => handleDailyMinutesChange(minutes)}
@@ -249,65 +370,61 @@ export function CountdownPlanner({
       {saving || saveStatus ? (
         <p
           role="status"
-          className={`${saveStatus?.tone === 'error' ? 'student-error' : 'home-muted'} planner-save-status`}
+          className={`${saveStatus?.tone === 'error' ? 'student-error' : 'ms2-meta'} ms2-planner__status`}
         >
           {saving ? 'Saving plan…' : saveStatus?.text}
         </p>
       ) : null}
 
-      {dateSet ? <>
-      <div className="home-row planner-row">
-        <p className="home-muted planner-note">
-          Today&apos;s split: <strong>{plan.dailyReviewTarget} Review</strong> ·{' '}
-          <strong>{plan.dailyNewTarget} New</strong> (budget {plan.dailyQuestionBudget}/day)
-        </p>
-      </div>
+      {dateSet ? (
+        <>
+          {plan.replanNote ? (
+            <p role="status" className="ms2-meta ms2-planner__note ui-num">
+              {plan.replanNote}
+            </p>
+          ) : null}
 
-      {plan.replanNote ? (
-        <p role="status" className="home-muted planner-note">
-          {plan.replanNote}
-        </p>
+          {!plan.onTrack && plan.neededMinutesPerDay !== null ? (
+            <p role="status" className="ms2-meta ms2-planner__note">
+              At <span className="ui-num">{plan.dailyMinutes}</span> min/day you&apos;ll keep steady
+              momentum; to cover all <span className="ui-num">{plan.totalUnseen}</span> unseen
+              questions before the buffer, aim for{' '}
+              <strong className="ui-num">{plan.neededMinutesPerDay} min/day</strong>.
+            </p>
+          ) : plan.isMaintenanceMode ? (
+            <p className="ms2-meta ms2-planner__note">
+              All <span className="ui-num">{plan.totalBank}</span> bank questions have been seen —
+              you&apos;re in steady maintenance mode.
+            </p>
+          ) : null}
+
+          {plan.prioritySubjects.length > 0 ? (
+            <div className="ms2-planner__priority">
+              <h3 className="ms2-planner__priority-h">Priority subjects</h3>
+              <ul className="ms2-planner__priority-list">
+                {plan.prioritySubjects.map((item) => (
+                  <li key={item.subject} className="ms2-planner__priority-row">
+                    <div className="ms2-planner__priority-main">
+                      <Link
+                        href={`/bank/${encodeURIComponent(item.subject)}`}
+                        className="ms2-planner__subject-link"
+                      >
+                        {item.subject}
+                      </Link>
+                      <span className="ms2-meta ui-num"> · {item.reason}</span>
+                    </div>
+                    <span className="ms2-planner__share ui-num">{item.dailyShare} q/day</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : (
+            <p className="ms2-meta ms2-planner__note">
+              Your register is clear. <Link href="/bank">Practise a subject</Link>
+            </p>
+          )}
+        </>
       ) : null}
-
-      {!plan.onTrack && plan.neededMinutesPerDay !== null ? (
-        <p role="status" className="home-muted planner-note">
-          At {plan.dailyMinutes} min/day you&apos;ll keep steady momentum; to cover
-          all {plan.totalUnseen} unseen questions before the buffer, aim for{' '}
-          <strong>{plan.neededMinutesPerDay} min/day</strong>.
-        </p>
-      ) : plan.isMaintenanceMode ? (
-        <p className="home-muted planner-note">
-          All {plan.totalBank} bank questions have been seen — you&apos;re in steady
-          maintenance mode.
-        </p>
-      ) : null}
-
-      {plan.prioritySubjects.length > 0 ? (
-        <div className="student-stack planner-priority">
-          <h3 className="home-h3">Priority subjects</h3>
-          <ul className="planner-priority__list">
-            {plan.prioritySubjects.map((item) => (
-              <li
-                key={item.subject}
-                className="home-row planner-priority__item"
-              >
-                <div>
-                  <Link href={`/bank/${encodeURIComponent(item.subject)}`}>
-                    <strong>{item.subject}</strong>
-                  </Link>
-                  <span className="home-muted"> · {item.reason}</span>
-                </div>
-                <span className="ui-num home-muted">{item.dailyShare} q/day</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : (
-        <p className="home-muted planner-note">
-          Your register is clear. <Link href="/bank">Practise a subject</Link>
-        </p>
-      )}
-      </> : null}
     </section>
   );
 }
@@ -334,5 +451,5 @@ export function CountdownLinkMeta({
             ? 'Exam day'
             : 'Date passed';
   }
-  return <span className="ms2-meta">{label}</span>;
+  return <span className="ms2-meta ui-num">{label}</span>;
 }
