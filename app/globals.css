@@ -5732,7 +5732,35 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   gap: 8px;
 }
 
+.sk-ms-export {
+  pointer-events: none;
+  min-width: 84px;
+}
+
+.sk-ms-reason-track {
+  flex: 1;
+  min-width: 0;
+}
+
+.sk-ms-link-row {
+  pointer-events: none;
+}
+
+.sk-no-shrink {
+  flex: none;
+}
+
 /* Bank skeleton */
+.sk-bank-tab {
+  cursor: default;
+  pointer-events: none;
+}
+
+.sk-bank-tab--active {
+  background: var(--surface);
+  box-shadow: var(--ring-line);
+}
+
 .sk-bank-builder {
   margin: 16px 0;
   height: 48px;
@@ -5743,6 +5771,12 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+
+@media (min-width: 960px) {
+  .rd-bank-grid .sk-bank-builder {
+    margin: 0;
+  }
 }
 
 .sk-bank-row {
@@ -5776,10 +5810,6 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   border-radius: var(--radius-m);
   border: 1px solid var(--line);
   background: var(--surface);
-}
-
-.sk-practice-footer {
-  margin-top: var(--space-3);
 }
 
 .sk-home-header {

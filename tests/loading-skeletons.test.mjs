@@ -81,3 +81,50 @@ test('SetBuilder wraps startSet() with useTransition() and passes loading state 
   assert.match(sb, /startTransition\(\(\) => \{\s*router\.push\(/);
   assert.match(sb, /loading=\{isPending\}/);
 });
+
+test('ProgressSkeleton matches live Mark sheet two-column desktop grid, header, and link rows', () => {
+  const skeletons = src('components/student/LoadingSkeletons.tsx');
+  const start = skeletons.indexOf('export function ProgressSkeleton');
+  const end = skeletons.indexOf('export function BankSkeleton');
+  assert.ok(start !== -1 && end > start, 'expected ProgressSkeleton block');
+  const block = skeletons.slice(start, end);
+
+  assert.match(block, /className="ms2-grid"/);
+  assert.match(block, /className="ms2-col ms2-col--primary"/);
+  assert.match(block, /className="ms2-col ms2-col--secondary"/);
+  assert.match(block, /className="ms2-header__main"/);
+  assert.match(block, /className="ms2-export\b/);
+  assert.match(block, /className="ms2-links"/);
+  assert.match(block, /className="ms2-link-row\b/);
+});
+
+test('BankSkeleton matches live Questions tab bar and two-column desktop grid', () => {
+  const skeletons = src('components/student/LoadingSkeletons.tsx');
+  const start = skeletons.indexOf('export function BankSkeleton');
+  const end = skeletons.indexOf('export function PracticeSkeleton');
+  assert.ok(start !== -1 && end > start, 'expected BankSkeleton block');
+  const block = skeletons.slice(start, end);
+
+  assert.match(block, /className="rd-bank-hub"/);
+  assert.match(block, /className="student-tabs rd-bank-tabs"/);
+  assert.match(block, /className="rd-bank-grid"/);
+  assert.match(block, /className="rd-bank-builder"/);
+  assert.match(block, /className="rd-bank-wrap"/);
+});
+
+test('PracticeSkeleton renders sibling sticky footer and OfflinePracticeShell reuses PracticeSkeleton', () => {
+  const skeletons = src('components/student/LoadingSkeletons.tsx');
+  const start = skeletons.indexOf('export function PracticeSkeleton');
+  assert.ok(start !== -1, 'expected PracticeSkeleton block');
+  const block = skeletons.slice(start);
+
+  assert.match(block, /<\/SkeletonContainer>\s*<div className="student-sticky q2-sticky" aria-hidden="true">/);
+  assert.doesNotMatch(block, /sk-practice-footer/);
+
+  const css = src('app/globals.css');
+  assert.doesNotMatch(css, /\.sk-practice-footer\b/, 'unused .sk-practice-footer rule should be removed');
+
+  const offline = src('components/student/OfflinePracticeShell.tsx');
+  assert.match(offline, /<main[^>]*>[\s\S]*?<PracticeSkeleton label="Loading offline paper" \/>[\s\S]*?<\/main>/);
+  assert.doesNotMatch(offline, /Loading offline paper…/);
+});
