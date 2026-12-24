@@ -136,6 +136,69 @@ test('shared keyboard shortcut resolver across read, test, and reveal phases', (
     resolveReviewShortcut({key: 'a', altKey: true}, {phase: 'test', optionCount: 4, hasSelection: false}),
     null,
   );
+
+  // When shortcutsEnabled is false, only Enter remains active across read, test, and reveal phases
+  assert.deepEqual(
+    resolveReviewShortcut({key: 'Enter'}, {phase: 'read', optionCount: 4, hasSelection: false, shortcutsEnabled: false}),
+    {type: 'start_test'},
+  );
+  assert.equal(
+    resolveReviewShortcut({key: ' '}, {phase: 'read', optionCount: 4, hasSelection: false, shortcutsEnabled: false}),
+    null,
+  );
+  assert.equal(
+    resolveReviewShortcut({key: 'b'}, {phase: 'read', optionCount: 4, hasSelection: false, canBury: true, shortcutsEnabled: false}),
+    null,
+  );
+  assert.equal(
+    resolveReviewShortcut({key: 'S', shiftKey: true}, {phase: 'read', optionCount: 4, hasSelection: false, canSuspend: true, shortcutsEnabled: false}),
+    null,
+  );
+
+  assert.deepEqual(
+    resolveReviewShortcut({key: 'Enter'}, {phase: 'test', optionCount: 4, hasSelection: true, shortcutsEnabled: false}),
+    {type: 'submit'},
+  );
+  for (const ev of [
+    {key: '1'},
+    {key: 'a'},
+    {key: 's'},
+    {key: 'u'},
+    {key: 'g'},
+    {key: 'B', shiftKey: true},
+    {key: 'S', shiftKey: true},
+  ]) {
+    assert.equal(
+      resolveReviewShortcut(ev, {
+        phase: 'test',
+        optionCount: 4,
+        hasSelection: true,
+        canBury: true,
+        canSuspend: true,
+        shortcutsEnabled: false,
+      }),
+      null,
+    );
+  }
+
+  assert.deepEqual(
+    resolveReviewShortcut({key: 'Enter'}, {phase: 'reveal', optionCount: 4, hasSelection: true, shortcutsEnabled: false}),
+    {type: 'next'},
+  );
+  for (const ev of [{key: 'z'}, {key: 'b'}, {key: 'S', shiftKey: true}]) {
+    assert.equal(
+      resolveReviewShortcut(ev, {
+        phase: 'reveal',
+        optionCount: 4,
+        hasSelection: true,
+        canUndo: true,
+        canBury: true,
+        canSuspend: true,
+        shortcutsEnabled: false,
+      }),
+      null,
+    );
+  }
 });
 
 test('SQL: Undo, Bury, Suspend, daily_set planner compatibility, and assessment guards', async (t) => {

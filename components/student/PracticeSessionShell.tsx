@@ -423,12 +423,12 @@ export function PracticeSessionShell({
                     type="button"
                     className="q2-sticky__link"
                     disabled={Boolean(actionBusy)}
-                    aria-keyshortcuts="z"
+                    aria-keyshortcuts={effectiveShowShortcuts ? 'z' : undefined}
                     onClick={onUndo}
                   >
                     <RotateCcw size={14} strokeWidth={1.7} aria-hidden="true" />
                     <span>{actionBusy === 'undo' ? 'Undoing…' : 'Undo'}</span>
-                    <kbd className="mp-kbd" aria-hidden="true">Z</kbd>
+                    {effectiveShowShortcuts ? <kbd className="mp-kbd" aria-hidden="true">Z</kbd> : null}
                   </button>
                 ) : null}
                 {canBury && onBury ? (
@@ -436,12 +436,12 @@ export function PracticeSessionShell({
                     type="button"
                     className="q2-sticky__link"
                     disabled={Boolean(actionBusy)}
-                    aria-keyshortcuts="b"
+                    aria-keyshortcuts={effectiveShowShortcuts ? 'b' : undefined}
                     onClick={onBury}
                   >
                     <EyeOff size={14} strokeWidth={1.7} aria-hidden="true" />
                     <span>{actionBusy === 'bury' ? 'Burying…' : 'Bury'}</span>
-                    <kbd className="mp-kbd" aria-hidden="true">B</kbd>
+                    {effectiveShowShortcuts ? <kbd className="mp-kbd" aria-hidden="true">B</kbd> : null}
                   </button>
                 ) : null}
                 {canSuspend && onSuspend ? (
@@ -449,7 +449,7 @@ export function PracticeSessionShell({
                     type="button"
                     className="q2-sticky__link"
                     disabled={Boolean(actionBusy)}
-                    aria-keyshortcuts="Shift+S"
+                    aria-keyshortcuts={effectiveShowShortcuts ? 'Shift+S' : undefined}
                     onClick={onSuspend}
                   >
                     <PauseCircle size={14} strokeWidth={1.7} aria-hidden="true" />
@@ -501,7 +501,7 @@ export function PracticeSessionShell({
                       type="button"
                       className="q2-sticky__link"
                       disabled={Boolean(actionBusy)}
-                      aria-keyshortcuts="Shift+B"
+                      aria-keyshortcuts={effectiveShowShortcuts ? 'Shift+B' : undefined}
                       onClick={onBury}
                     >
                       <EyeOff size={14} strokeWidth={1.7} aria-hidden="true" />
@@ -513,7 +513,7 @@ export function PracticeSessionShell({
                       type="button"
                       className="q2-sticky__link"
                       disabled={Boolean(actionBusy)}
-                      aria-keyshortcuts="Shift+S"
+                      aria-keyshortcuts={effectiveShowShortcuts ? 'Shift+S' : undefined}
                       onClick={onSuspend}
                     >
                       <PauseCircle size={14} strokeWidth={1.7} aria-hidden="true" />
