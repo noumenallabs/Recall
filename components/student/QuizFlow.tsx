@@ -27,7 +27,13 @@ import {
   type FetchedIntervalPreview,
 } from '../../lib/interval-preview';
 import {clearOfflineDailyPack, pruneOfflineDailyPackItem, saveOfflineDailyPack} from '../../lib/offline-pack';
-import {formatReviewDue} from '../../lib/practice-session';
+import {
+  formatReviewDue,
+  resolveBankSummaryNextBatch,
+  resolveSessionExitHref,
+  type SessionOrigin,
+  type SessionSecondaryAction,
+} from '../../lib/practice-session';
 import {chooseOption, newRequestKey, previewActions, realActions} from './actions';
 import {useReviewShortcuts} from './useReviewShortcuts';
 import {report as reportPerf} from '../../lib/perf-client';
@@ -42,6 +48,7 @@ import {MissPicker, PracticeSessionShell, PracticeSessionSummary} from './Practi
 import {usePracticeSession, type SyncedAnswerSummary, type SyncedVersionNotice} from './usePracticeSession';
 
 export {MissPicker};
+export type {SessionOrigin, SessionSecondaryAction};
 
 type QuizMode = 'daily' | 'diagnostic' | 'recheck' | 'blind' | 'bank';
 type Answer = {title: string; correct: boolean; sure: boolean};
@@ -115,6 +122,8 @@ export function QuizFlow({
   title,
   nextHref,
   backHref,
+  origin,
+  secondaryAction,
   bank,
   pagedRun,
   extra = false,
@@ -131,6 +140,10 @@ export function QuizFlow({
   title?: string;
   nextHref?: string;
   backHref?: string;
+  /** Explicit origin destination for targeted study sessions (close button + summary primary return). */
+  origin?: SessionOrigin;
+  /** Optional secondary completion action for targeted sessions (e.g. repeating a contrast pair test). */
+  secondaryAction?: SessionSecondaryAction;
   bank?: BankContext;
   /** Paged bank run configuration (docs/QUESTION-SETS-PAGING.md). */
   pagedRun?: PagedRunConfig;
@@ -634,6 +647,17 @@ export function QuizFlow({
         />
       );
     }
+    if (origin && !diagnosticMode) {
+      return (
+        <TargetedSummary
+          mode={mode}
+          title={title}
+          answers={answers}
+          origin={origin}
+          secondaryAction={secondaryAction}
+        />
+      );
+    }
     return (
       <Summary
         mode={mode}
@@ -712,14 +736,21 @@ export function QuizFlow({
       ? 'Next question'
       : 'See result';
 
+  const exitHref = resolveSessionExitHref({
+    originHref: origin?.href,
+    pagedBackHref: pagedRun?.backHref,
+    bankBackHref: bank?.backHref,
+    backHref,
+  });
+
   return (
     <PracticeSessionShell
       questionRoot={session.questionRoot}
-      headerLabel={`${pagedRun ? pagedRun.scopeName : (extra ? EXTRA_LABEL : LABEL[mode])} progress`}
+      headerLabel={`${pagedRun ? pagedRun.scopeName : (origin && title ? title : (extra ? EXTRA_LABEL : LABEL[mode]))} progress`}
       done={pagedStretchDone}
       current={Math.max(0, pagedStretchCurrent)}
       total={pagedStretchTotal}
-      exitHref={pagedRun?.backHref ?? bank?.backHref}
+      exitHref={exitHref}
       mode={mode}
       runStatus={pagedStatus}
       srHeading={title ?? (extra ? EXTRA_LABEL : LABEL[mode])}
@@ -982,7 +1013,7 @@ function Summary({
   answers,
   diagnostic,
   preview,
-  nextHref = '/bank',
+  nextHref,
   backHref = '/bank',
   bank,
   extra = false,
@@ -1241,6 +1272,74 @@ function Summary({
   );
 }
 
+function TargetedSummary({
+  mode,
+  title,
+  answers,
+  origin,
+  secondaryAction,
+}: {
+  mode: QuizMode;
+  title?: string;
+  answers: Answer[];
+  origin: SessionOrigin;
+  secondaryAction?: SessionSecondaryAction;
+}) {
+  const right = answers.filter((a) => a.correct).length;
+  const sureWrong = [...new Set(answers.filter((a) => !a.correct && a.sure).map((a) => a.title))];
+  const sessionTitle = title ?? LABEL[mode];
+
+  return (
+    <PracticeSessionSummary
+      headerLabel={sessionTitle}
+      exitHref={origin.href}
+      mode={mode}
+      mark={answers.length > 0 ? <ExaminerScoreMark score={right} total={answers.length} /> : null}
+      eyebrow={title ? <p className="ui-caption student-muted">{title}</p> : null}
+      heading={
+        answers.length > 0 ? (
+          <>
+            {right} of {answers.length} right.
+          </>
+        ) : (
+          'Session finished.'
+        )
+      }
+      actions={
+        <>
+          <LinkButton href={origin.href} size="lg" className="student-cta">
+            {origin.label}
+          </LinkButton>
+          {secondaryAction ? (
+            secondaryAction.reload ? (
+              <a href={secondaryAction.href} className={buttonClassName('secondary', 'lg', 'student-cta')}>
+                {secondaryAction.label}
+              </a>
+            ) : (
+              <LinkButton href={secondaryAction.href} variant="secondary" size="lg" className="student-cta">
+                {secondaryAction.label}
+              </LinkButton>
+            )
+          ) : null}
+        </>
+      }
+    >
+      {answers.length > 0 ? (
+        <>
+          <p className="student-muted">Missed questions come back tomorrow. Ones you knew come back later, further apart.</p>
+          <AnswerStrip answers={answers} />
+          {sureWrong.length > 0 ? (
+            <p>
+              {sureWrong.length === 1 ? '1 trap' : `${sureWrong.length} traps`}: you were sure but wrong on {sureWrong.join(', ')}.{' '}
+              {sureWrong.length === 1 ? 'It comes' : 'They come'} back tomorrow.
+            </p>
+          ) : null}
+        </>
+      ) : null}
+    </PracticeSessionSummary>
+  );
+}
+
 const fmt = (x: number) => x.toLocaleString('en-IN');
 
 function BankSummary({
@@ -1248,7 +1347,7 @@ function BankSummary({
   runAnswered,
   runWrong,
   heldInScope = 0,
-  nextHref = '/bank',
+  nextHref,
   backHref = '/bank',
   bank,
 }: {
@@ -1264,19 +1363,25 @@ function BankSummary({
 }) {
   const right = answers.filter((a) => a.correct).length;
   const filter = bank?.filter ?? 'all';
-  const startLeft = bank?.left ?? null;
-  const left = startLeft === null ? Infinity : Math.max(0, startLeft - (filter === 'wrong' ? right : answers.length));
+  const {left, showNextBatch, nextCount} = resolveBankSummaryNextBatch({
+    nextHref,
+    startLeft: bank?.left ?? null,
+    answeredCount: answers.length,
+    rightCount: right,
+    filter,
+  });
   const back = bank?.backHref ?? backHref;
   const backLabel = bank?.backLabel ?? 'Back';
   const scope = bank?.scopeName ?? 'this set';
   const nextConcept = bank?.nextConcept ?? null;
   const again = bank?.againHref ?? null;
+  const hasPrimaryAction = showNextBatch || (left === 0 && Boolean(nextConcept || again));
 
   const actions = (
     <>
-      {left > 0 ? (
+      {showNextBatch && nextHref ? (
         <a href={nextHref} className={buttonClassName('primary', 'lg', 'student-cta')}>
-          {left === Infinity ? 'Next 20 questions' : `Next ${fmt(Math.min(20, left))} ${Math.min(20, left) === 1 ? 'question' : 'questions'}`}
+          {`Next ${fmt(nextCount)} ${nextCount === 1 ? 'question' : 'questions'}`}
         </a>
       ) : null}
       {left === 0 && nextConcept ? (
@@ -1289,7 +1394,9 @@ function BankSummary({
           Practise {scope} again
         </a>
       ) : null}
-      <LinkButton href={back} variant="secondary" size="lg" className="student-cta">{backLabel}</LinkButton>
+      <LinkButton href={back} variant={hasPrimaryAction ? 'secondary' : 'primary'} size="lg" className="student-cta">
+        {backLabel}
+      </LinkButton>
     </>
   );
 
@@ -1347,7 +1454,7 @@ function BankSummary({
               ? `You have been through every mistake in ${scope}. ${fmt(runWrong)} ${runWrong === 1 ? 'is' : 'are'} still wrong and ${runWrong === 1 ? 'comes' : 'come'} back in today’s paper.`
               : `That clears the mistakes in ${scope}.`
             : `You have answered every question in ${scope}.`
-          : left === Infinity
+          : left === null
             ? 'Missed questions also come back in today’s paper.'
             : `${fmt(left)} ${filter === 'wrong' ? 'to fix' : 'new'} left in ${scope}. Missed questions also come back in today’s paper.`}
       </p>

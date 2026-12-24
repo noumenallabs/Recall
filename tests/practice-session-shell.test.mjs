@@ -1,7 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {formatReviewDue, getSubmitButtonLabel, resolvePracticeShortcut} from '../lib/practice-session.mjs';
+import {
+  formatReviewDue,
+  getSubmitButtonLabel,
+  resolveBankSummaryNextBatch,
+  resolvePracticeShortcut,
+  resolveSessionExitHref,
+} from '../lib/practice-session.mjs';
 import {resolveReviewShortcut} from '../lib/review-shortcuts.mjs';
 
 const src = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
@@ -135,4 +141,67 @@ test('all three practice modes share PracticeSessionShell and usePracticeSession
     assert.match(content, /usePracticeSession/, `${f} must use usePracticeSession`);
     assert.doesNotMatch(content, /\.student-question/, `${f} must not gate shortcuts on missing .student-question class`);
   }
+});
+
+test('resolveSessionExitHref prioritizes explicit origin over pagedRun, bank, and legacy backHref, falling back to undefined', () => {
+  assert.equal(
+    resolveSessionExitHref({
+      originHref: '/contrast/card-1',
+      pagedBackHref: '/bank/Anatomy',
+      bankBackHref: '/bank',
+      backHref: '/legacy',
+    }),
+    '/contrast/card-1',
+  );
+  assert.equal(
+    resolveSessionExitHref({
+      pagedBackHref: '/bank/Anatomy',
+      bankBackHref: '/bank',
+      backHref: '/legacy',
+    }),
+    '/bank/Anatomy',
+  );
+  assert.equal(
+    resolveSessionExitHref({
+      bankBackHref: '/bank/Medicine',
+      backHref: '/legacy',
+    }),
+    '/bank/Medicine',
+  );
+  assert.equal(
+    resolveSessionExitHref({backHref: '/settings/reports'}),
+    '/settings/reports',
+  );
+  assert.equal(resolveSessionExitHref({}), undefined);
+  assert.equal(resolveSessionExitHref({originHref: '   ', backHref: ''}), undefined);
+});
+
+test('resolveBankSummaryNextBatch requires both an explicit nextHref and a positive numeric remaining count', () => {
+  // Missing bank context (startLeft null/undefined) never produces Next 20 questions
+  assert.deepEqual(
+    resolveBankSummaryNextBatch({nextHref: '/bank', startLeft: null, answeredCount: 5, rightCount: 4, filter: 'all'}),
+    {left: null, showNextBatch: false, nextCount: 0},
+  );
+  assert.deepEqual(
+    resolveBankSummaryNextBatch({nextHref: undefined, startLeft: 30, answeredCount: 5, rightCount: 4, filter: 'unseen'}),
+    {left: 25, showNextBatch: false, nextCount: 0},
+  );
+  assert.deepEqual(
+    resolveBankSummaryNextBatch({nextHref: '', startLeft: 30, answeredCount: 5, rightCount: 4, filter: 'unseen'}),
+    {left: 25, showNextBatch: false, nextCount: 0},
+  );
+  // Zero remaining count disables Next batch even when nextHref is present
+  assert.deepEqual(
+    resolveBankSummaryNextBatch({nextHref: '/bank/practice?subject=Anatomy', startLeft: 5, answeredCount: 5, rightCount: 3, filter: 'unseen'}),
+    {left: 0, showNextBatch: false, nextCount: 0},
+  );
+  // Valid explicit nextHref + positive remaining count caps nextCount at 20
+  assert.deepEqual(
+    resolveBankSummaryNextBatch({nextHref: '/bank/practice?subject=Anatomy', startLeft: 30, answeredCount: 5, rightCount: 3, filter: 'unseen'}),
+    {left: 25, showNextBatch: true, nextCount: 20},
+  );
+  assert.deepEqual(
+    resolveBankSummaryNextBatch({nextHref: '/bank/practice?subject=Anatomy&filter=wrong', startLeft: 10, answeredCount: 5, rightCount: 3, filter: 'wrong'}),
+    {left: 7, showNextBatch: true, nextCount: 7},
+  );
 });

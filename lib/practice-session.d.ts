@@ -42,3 +42,29 @@ export function formatReconnectSyncAnnouncement(counts: {
   wrongCount: number;
   versionChangedCount: number;
 }): string | null;
+export type SessionOrigin = {
+  href: string;
+  label: string;
+};
+
+export type SessionSecondaryAction = {
+  href: string;
+  label: string;
+  /** When true, uses a native anchor so repeating the same URL reloads a fresh set. */
+  reload?: boolean;
+};
+
+export function resolveSessionExitHref(input: {
+  originHref?: string | null;
+  pagedBackHref?: string | null;
+  bankBackHref?: string | null;
+  backHref?: string | null;
+}): string | undefined;
+
+export function resolveBankSummaryNextBatch(input: {
+  nextHref?: string | null;
+  startLeft?: number | null;
+  answeredCount: number;
+  rightCount: number;
+  filter: 'unseen' | 'wrong' | 'all';
+}): {left: number | null; showNextBatch: boolean; nextCount: number};
