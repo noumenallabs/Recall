@@ -1,6 +1,5 @@
 import {Suspense} from 'react';
 import type {Metadata} from 'next';
-import {redirect} from 'next/navigation';
 import {daily, dailyExtra, home, mockMissesSet, practiceItem, queueSet, recheckDroppedSet, requireStudent, type QueueName} from '../../../lib/traps';
 import {authConfig} from '../../../lib/session';
 import {QuizFlow} from '../../../components/student/QuizFlow';
@@ -114,7 +113,7 @@ async function PracticeContent({params}: {params: PracticeParams}) {
 
   const extra = params.extra === '1';
   const set = extra ? await dailyExtra() : await daily();
-  if (!set) redirect('/');
+  if (!set) throw new Error('Failed to load practice set.');
   if (set.items.length === 0 && !extra && set.doneToday >= set.size) {
     const h = await home();
     const nextDays = (h?.forecast ?? []).filter((f) => f.day > (h?.today ?? '')).slice(0, 3);

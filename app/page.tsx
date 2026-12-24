@@ -22,13 +22,7 @@ async function StudentHomeContent({obOn}: {obOn: boolean}) {
  const queues = bundle?.queues ?? null;
  const resolvedIssues = bundle?.resolvedIssues ?? null;
  if (!prog || !h) {
-  return (
-   <article className="error-view">
-    <p className="eyebrow">RECALL</p>
-    <h1>Today couldn’t load</h1>
-    <p>Refresh to try again.</p>
-   </article>
-  );
+  throw new Error('Failed to load student home.');
  }
  const firstWeek = obOn && ob ? {items: ob.firstWeek, dismissed: ob.firstWeekDismissedAt !== null} : null;
  return (
@@ -49,10 +43,7 @@ export default async function Home({searchParams}: {searchParams: Search}) {
  if (process.env.LOCAL_FIXTURE_PREVIEW === '1') redirect('/review');
  const config = authConfig();
  if (!config) return <AccessShell title="Recall isn’t available here"><p>This deployment has no private configuration, so it shows no content.</p></AccessShell>;
- let role;
- try { role = await myRole(); } catch {
-  return <AccessShell title="Recall couldn’t load"><p>Refresh to try again.</p></AccessShell>;
- }
+ const role = await myRole();
  if (role === undefined) {
   if (!config.guest) redirect('/sign-in');
   return <Landing failed={(await searchParams).guest === 'failed'} allowSignIn={Boolean(config.smtp)} />;

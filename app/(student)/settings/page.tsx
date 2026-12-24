@@ -1,7 +1,6 @@
 import type {Metadata} from 'next';
 import Link from 'next/link';
 import {requireStudent, overview, resolvedIssuesCount, studyProfile, suspendedItems, SUBJECTS} from '../../../lib/traps';
-import {redirect} from 'next/navigation';
 import {SettingsForm} from '../../../components/student/SettingsForm';
 import {onboardingEnabled} from '../../../lib/onboarding';
 import {signOut} from '../../actions';
@@ -24,7 +23,7 @@ export default async function SettingsPage() {
   const guest = Boolean((user as {isAnonymous?: boolean} | null)?.isAnonymous);
   const canUpgradeEmail = guest && Boolean(authConfig()?.smtp);
   const email = !guest && user?.email ? user.email : null;
-  if (!data) redirect('/');
+  if (!data) throw new Error('Failed to load student settings.');
   const prefs = {
     exam: profile?.exam ?? data.prefs?.exam ?? ('neetpg' as const),
     showMarks: profile?.showMarks ?? data.prefs?.showMarks ?? false,

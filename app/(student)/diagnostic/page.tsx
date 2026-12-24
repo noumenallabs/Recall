@@ -30,7 +30,7 @@ export default async function DiagnosticPage({searchParams}: {searchParams: Prom
       />
     );
   }
-  if (!set) redirect('/');
+  if (!set) throw new Error('Failed to load baseline diagnostic.');
   const answeredBefore = 'answeredBefore' in set && typeof set.answeredBefore === 'number'
     ? set.answeredBefore : set.total - set.items.length;
   return (

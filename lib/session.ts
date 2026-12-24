@@ -72,13 +72,14 @@ const provider=()=>runtime??=build();
 
 async function roleForUser(userId:string):Promise<string|null>{
  const c=await provider().reviewDb.connect();
+ let broken=false;
  try{
   const results=await c.query(`begin; ${claimsSql(userId)}; select traps.whoami() as r; commit`) as unknown as import('pg').QueryResult[];
   return (results[2]?.rows[0]?.r as string|null)??null;
- }catch{
-  try{await c.query('rollback');}catch{}
-  return null;
- }finally{c.release();}
+ }catch(error){
+  try{await c.query('rollback');}catch{broken=true;}
+  throw error;
+ }finally{c.release(broken);}
 }
 
 // Memoised per request: a page and its layout share one session lookup.
