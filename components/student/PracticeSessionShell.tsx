@@ -2,7 +2,6 @@
 
 import {useEffect, useState, type ReactNode, type Ref, type RefObject} from 'react';
 import Link from 'next/link';
-import {Clock, EyeOff, Flag, PauseCircle, RotateCcw} from 'lucide-react';
 import {Button, LinkButton, useAnnouncer} from '../ui';
 import type {Confidence, ConfidencePreview} from '../ui';
 import type {ContrastCard, Graded} from '../../lib/traps';
@@ -11,6 +10,7 @@ import {MissReasonGlyph} from '../svg/ExamPrimitives';
 import {formatReviewDue, getSubmitButtonLabel} from '../../lib/practice-session';
 import {todayLocal} from './format';
 import {FocusHeader} from './FocusHeader';
+import {PracticeStickyFooter} from './PracticeStickyFooter';
 import {QuestionView} from './QuestionView';
 import {useShortcutsEnabled} from './usePracticeSession';
 import type {StudentActions} from './actions';
@@ -381,164 +381,31 @@ export function PracticeSessionShell({
         ) : null}
       </div>
 
-      <div className="student-sticky q2-sticky">
-        {error ? (
-          <p className="student-error" role="alert">
-            {error}
-          </p>
-        ) : null}
-        {actionNotice ? (
-          <p className="student-notice" role="status">
-            {actionNotice}
-          </p>
-        ) : null}
-        {skippable && !reveal ? skippableActions : null}
-
-        {deferredLocal && !reveal ? (
-          <>
-            <p className="ui-small student-muted" role="status" aria-live="polite">
-              Saved on this device · Grading pending until you reconnect.
-            </p>
-            <Button size="lg" className="student-cta q2-sticky__btn" onClick={onNext} aria-keyshortcuts="Enter">
-              {nextLabel}
-              <kbd className="mp-kbd mp-kbd--btn" aria-hidden="true">
-                Enter
-              </kbd>
-            </Button>
-          </>
-        ) : reveal ? (
-          <>
-            <div className="q2-sticky__meta">
-              <span className="q2-sticky__due">
-                {dueText ? (
-                  <>
-                    <Clock size={15} strokeWidth={1.7} aria-hidden="true" />
-                    <span>Review again {dueText}</span>
-                  </>
-                ) : null}
-              </span>
-              <span className="q2-sticky__actions">
-                {canUndo && onUndo ? (
-                  <button
-                    type="button"
-                    className="q2-sticky__link"
-                    disabled={Boolean(actionBusy)}
-                    aria-keyshortcuts="z"
-                    onClick={onUndo}
-                  >
-                    <RotateCcw size={14} strokeWidth={1.7} aria-hidden="true" />
-                    <span>{actionBusy === 'undo' ? 'Undoing…' : 'Undo'}</span>
-                    <kbd className="mp-kbd" aria-hidden="true">Z</kbd>
-                  </button>
-                ) : null}
-                {canBury && onBury ? (
-                  <button
-                    type="button"
-                    className="q2-sticky__link"
-                    disabled={Boolean(actionBusy)}
-                    aria-keyshortcuts="b"
-                    onClick={onBury}
-                  >
-                    <EyeOff size={14} strokeWidth={1.7} aria-hidden="true" />
-                    <span>{actionBusy === 'bury' ? 'Burying…' : 'Bury'}</span>
-                    <kbd className="mp-kbd" aria-hidden="true">B</kbd>
-                  </button>
-                ) : null}
-                {canSuspend && onSuspend ? (
-                  <button
-                    type="button"
-                    className="q2-sticky__link"
-                    disabled={Boolean(actionBusy)}
-                    aria-keyshortcuts="Shift+S"
-                    onClick={onSuspend}
-                  >
-                    <PauseCircle size={14} strokeWidth={1.7} aria-hidden="true" />
-                    <span>{actionBusy === 'suspend' ? 'Suspending…' : 'Suspend'}</span>
-                  </button>
-                ) : null}
-                <button
-                  type="button"
-                  className="q2-sticky__link"
-                  aria-expanded={sourcesOpen}
-                  onClick={onToggleSources}
-                >
-                  Sources
-                </button>
-                {!preview ? (
-                  <button
-                    type="button"
-                    className="q2-sticky__link"
-                    aria-expanded={reportOpen}
-                    onClick={onToggleReport}
-                  >
-                    <Flag size={14} strokeWidth={1.7} aria-hidden="true" />
-                    <span>Report</span>
-                  </button>
-                ) : null}
-              </span>
-            </div>
-            <Button
-              size="lg"
-              className="student-cta q2-sticky__btn"
-              loading={busy}
-              onClick={onNext}
-              aria-keyshortcuts="Enter"
-            >
-              {nextLabel}
-              <kbd className="mp-kbd mp-kbd--btn" aria-hidden="true">
-                Enter
-              </kbd>
-            </Button>
-          </>
-        ) : (
-          <>
-            {(canBury && onBury) || (canSuspend && onSuspend) ? (
-              <div className="q2-sticky__meta">
-                <span className="q2-sticky__due" />
-                <span className="q2-sticky__actions">
-                  {canBury && onBury ? (
-                    <button
-                      type="button"
-                      className="q2-sticky__link"
-                      disabled={Boolean(actionBusy)}
-                      aria-keyshortcuts="Shift+B"
-                      onClick={onBury}
-                    >
-                      <EyeOff size={14} strokeWidth={1.7} aria-hidden="true" />
-                      <span>{actionBusy === 'bury' ? 'Burying…' : 'Bury'}</span>
-                    </button>
-                  ) : null}
-                  {canSuspend && onSuspend ? (
-                    <button
-                      type="button"
-                      className="q2-sticky__link"
-                      disabled={Boolean(actionBusy)}
-                      aria-keyshortcuts="Shift+S"
-                      onClick={onSuspend}
-                    >
-                      <PauseCircle size={14} strokeWidth={1.7} aria-hidden="true" />
-                      <span>{actionBusy === 'suspend' ? 'Suspending…' : 'Suspend'}</span>
-                    </button>
-                  ) : null}
-                </span>
-              </div>
-            ) : null}
-            <Button
-              size="lg"
-              className="student-cta q2-sticky__btn"
-              disabled={!canSubmit}
-              loading={busy}
-              onClick={onCheck}
-              aria-keyshortcuts="Enter"
-            >
-              {submitLabel}
-              <kbd className="mp-kbd mp-kbd--btn" aria-hidden="true">
-                Enter
-              </kbd>
-            </Button>
-          </>
-        )}
-      </div>
+      <PracticeStickyFooter
+        phase={deferredLocal && !reveal ? 'deferred' : reveal ? 'reveal' : 'test'}
+        showShortcuts={effectiveShowShortcuts}
+        dueText={reveal ? dueText : null}
+        statusNote={deferredLocal && !reveal ? 'Saved on this device · Grading pending until you reconnect.' : null}
+        error={error}
+        actionNotice={actionNotice}
+        beforePrimary={skippable && !reveal ? skippableActions : null}
+        canUndo={canUndo}
+        canBury={canBury}
+        canSuspend={canSuspend}
+        actionBusy={actionBusy}
+        onUndo={onUndo}
+        onBury={onBury}
+        onSuspend={onSuspend}
+        sourcesOpen={sourcesOpen}
+        reportOpen={reportOpen}
+        onToggleSources={onToggleSources}
+        onToggleReport={onToggleReport}
+        preview={preview}
+        primaryLabel={deferredLocal && !reveal ? nextLabel : reveal ? nextLabel : submitLabel}
+        primaryDisabled={!deferredLocal && !reveal && !canSubmit}
+        primaryLoading={deferredLocal && !reveal ? false : busy}
+        onPrimary={deferredLocal && !reveal ? onNext : reveal ? onNext : onCheck}
+      />
     </>
   );
 }

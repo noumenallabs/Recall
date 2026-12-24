@@ -115,3 +115,111 @@ test('mobile viewport below 960px keeps .mp-kbd hidden', async ({page}) => {
   await page.goto('/preview/practice');
   await expect(page.locator('.mp-kbd--btn')).toBeHidden();
 });
+
+test.describe('unified sticky footer and overflow sheet', () => {
+  for (const width of [360, 390]) {
+    test(`mobile ${width}px post-reveal: single-row metadata, 44px controls, grouped More sheet, and MissPicker clearance`, async ({page}) => {
+      await page.setViewportSize({width, height: 844});
+      await page.goto('/preview/study');
+      await page.getByRole('button', {name: /Test me/}).click();
+      await page.getByRole('radio', {name: /Fixture option one/}).click();
+      await page.getByRole('radio', {name: /Sure/}).click();
+      await page.getByRole('button', {name: 'Check answer'}).click();
+
+      const meta = page.locator('.q2-sticky__meta');
+      await expect(meta).toBeVisible();
+      const metaBox = await meta.boundingBox();
+      expect(metaBox).not.toBeNull();
+      // Single unwrapped 44px row (allow slight subpixel rounding, never 2-row wrapped >= 72px).
+      expect(metaBox!.height).toBeLessThanOrEqual(52);
+
+      const undoBtn = page.getByRole('button', {name: 'Undo'});
+      const moreBtn = page.getByRole('button', {name: 'More options'});
+      await expect(undoBtn).toBeVisible();
+      await expect(moreBtn).toBeVisible();
+
+      const undoBox = await undoBtn.boundingBox();
+      const moreBox = await moreBtn.boundingBox();
+      expect(undoBox!.height).toBeGreaterThanOrEqual(44);
+      expect(moreBox!.height).toBeGreaterThanOrEqual(44);
+      // Undo and More sit on the same horizontal row.
+      expect(Math.abs(undoBox!.y - moreBox!.y)).toBeLessThanOrEqual(2);
+
+      // ResizeObserver publishes --sticky-footer-h on the session container.
+      const measuredVar = await page.evaluate(() =>
+        getComputedStyle(document.querySelector('.student-main') ?? document.documentElement)
+          .getPropertyValue('--sticky-footer-h')
+          .trim(),
+      );
+      expect(measuredVar).toMatch(/^\d+px$/);
+
+      // MissPicker clears the sticky footer without overlap when scrolled to bottom.
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      const missBox = await page.locator('.q2-miss').boundingBox();
+      const stickyBox = await page.locator('.student-sticky').boundingBox();
+      expect(missBox).not.toBeNull();
+      expect(stickyBox).not.toBeNull();
+      expect(missBox!.y + missBox!.height).toBeLessThanOrEqual(stickyBox!.y);
+
+      // Open More sheet: verify two groups and >= 44px row heights.
+      await moreBtn.click();
+      const dialog = page.getByRole('dialog', {name: 'More options'});
+      await expect(dialog).toBeVisible();
+      await expect(dialog.getByRole('heading', {name: 'Card info'})).toBeVisible();
+      await expect(dialog.getByRole('heading', {name: 'Queue actions'})).toBeVisible();
+
+      for (const row of await dialog.locator('.q2-more-sheet__row').all()) {
+        const box = await row.boundingBox();
+        expect(box).not.toBeNull();
+        expect(box!.height).toBeGreaterThanOrEqual(44);
+      }
+
+      // Escape closes sheet and restores focus to More button.
+      await page.keyboard.press('Escape');
+      await expect(dialog).toBeHidden();
+      await expect(moreBtn).toBeFocused();
+    });
+  }
+
+  test('desktop 1280px renders accurate kbd badges across read, pre-reveal, and post-reveal states', async ({page}) => {
+    await page.setViewportSize({width: 1280, height: 800});
+    await page.goto('/preview/study');
+
+    // Study read phase: Space on primary, B on Bury, Shift+S on Suspend inside More sheet.
+    await expect(page.locator('.q2-sticky__btn .mp-kbd--btn')).toHaveText('Space');
+    await page.getByRole('button', {name: 'More options'}).click();
+    let dialog = page.getByRole('dialog', {name: 'More options'});
+    await expect(dialog.locator('.q2-more-sheet__row', {hasText: 'Bury'}).locator('.mp-kbd')).toHaveText('B');
+    await expect(dialog.locator('.q2-more-sheet__row', {hasText: 'Suspend'}).locator('.mp-kbd')).toHaveText('Shift+S');
+    await page.keyboard.press('Escape');
+
+    // Study test (pre-reveal) phase: Enter on primary, Shift+B on Bury, Shift+S on Suspend.
+    await page.getByRole('button', {name: /Test me/}).click();
+    await expect(page.locator('.q2-sticky__btn .mp-kbd--btn')).toHaveText('Enter');
+    await page.getByRole('button', {name: 'More options'}).click();
+    dialog = page.getByRole('dialog', {name: 'More options'});
+    await expect(dialog.locator('.q2-more-sheet__row', {hasText: 'Bury'}).locator('.mp-kbd')).toHaveText('Shift+B');
+    await expect(dialog.locator('.q2-more-sheet__row', {hasText: 'Suspend'}).locator('.mp-kbd')).toHaveText('Shift+S');
+    await page.keyboard.press('Escape');
+
+    // Study post-reveal phase: Z on Undo, Enter on primary, B on Bury, Shift+S on Suspend.
+    await page.getByRole('radio', {name: /Fixture option one/}).click();
+    await page.getByRole('radio', {name: /Sure/}).click();
+    await page.getByRole('button', {name: 'Check answer'}).click();
+
+    await expect(page.locator('.q2-sticky__link', {hasText: 'Undo'}).locator('.mp-kbd')).toHaveText('Z');
+    await expect(page.locator('.q2-sticky__btn .mp-kbd--btn')).toHaveText('Enter');
+    await page.getByRole('button', {name: 'More options'}).click();
+    dialog = page.getByRole('dialog', {name: 'More options'});
+    await expect(dialog.locator('.q2-more-sheet__row', {hasText: 'Bury'}).locator('.mp-kbd')).toHaveText('B');
+    await expect(dialog.locator('.q2-more-sheet__row', {hasText: 'Suspend'}).locator('.mp-kbd')).toHaveText('Shift+S');
+  });
+
+  test('dark mode renders var(--surface) (#171A21) on .student-sticky', async ({page}) => {
+    await page.setViewportSize({width: 390, height: 844});
+    await page.goto('/preview/study');
+    await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
+    const bg = await page.locator('.student-sticky').evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(bg).toBe('rgb(23, 26, 33)');
+  });
+});

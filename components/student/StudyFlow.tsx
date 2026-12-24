@@ -1,7 +1,6 @@
 'use client';
 
 import {useEffect, useRef, useState} from 'react';
-import {EyeOff, PauseCircle} from 'lucide-react';
 import {Button, LinkButton, Tag} from '../ui';
 import type {Confidence} from '../ui';
 import type {Graded, StudyCard} from '../../lib/traps';
@@ -10,6 +9,7 @@ import {useReviewShortcuts} from './useReviewShortcuts';
 import {FocusHeader} from './FocusHeader';
 import {ReviewProvenance} from './ReviewProvenance';
 import {PracticeSessionShell, PracticeSessionSummary} from './PracticeSessionShell';
+import {PracticeStickyFooter} from './PracticeStickyFooter';
 import {usePracticeSession} from './usePracticeSession';
 import {ClearedStamp} from '../svg/BrandMark';
 import {ClearedMark, TrapMarginHook} from '../svg/ExamPrimitives';
@@ -279,48 +279,19 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
             </section>
           </div>
         </div>
-        <div className="student-sticky q2-sticky">
-          {error ? (
-            <p className="student-error" role="alert">
-              {error}
-            </p>
-          ) : null}
-          {actionNotice ? (
-            <p className="student-notice" role="status">
-              {actionNotice}
-            </p>
-          ) : null}
-          <div className="q2-sticky__meta">
-            <span className="q2-sticky__due" />
-            <span className="q2-sticky__actions">
-              <button
-                type="button"
-                className="q2-sticky__link"
-                disabled={Boolean(actionBusy)}
-                aria-keyshortcuts="b"
-                onClick={() => void bury()}
-              >
-                <EyeOff size={14} strokeWidth={1.7} aria-hidden="true" />
-                <span>{actionBusy === 'bury' ? 'Burying…' : 'Bury'}</span>
-                <kbd className="mp-kbd" aria-hidden="true">B</kbd>
-              </button>
-              <button
-                type="button"
-                className="q2-sticky__link"
-                disabled={Boolean(actionBusy)}
-                aria-keyshortcuts="Shift+S"
-                onClick={() => void suspend()}
-              >
-                <PauseCircle size={14} strokeWidth={1.7} aria-hidden="true" />
-                <span>{actionBusy === 'suspend' ? 'Suspending…' : 'Suspend'}</span>
-              </button>
-            </span>
-          </div>
-          <Button size="lg" className="student-cta q2-sticky__btn" onClick={() => setPhase('test')} aria-keyshortcuts="Space Enter">
-            I’ve read it. Test me
-            <kbd className="mp-kbd mp-kbd--btn" aria-hidden="true">Space</kbd>
-          </Button>
-        </div>
+        <PracticeStickyFooter
+          phase="read"
+          showShortcuts={session.shortcutsEnabled}
+          error={error}
+          actionNotice={actionNotice}
+          canBury
+          canSuspend
+          actionBusy={actionBusy}
+          onBury={() => void bury()}
+          onSuspend={() => void suspend()}
+          primaryLabel="I’ve read it. Test me"
+          onPrimary={() => setPhase('test')}
+        />
       </>
     );
   }

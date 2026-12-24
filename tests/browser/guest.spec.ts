@@ -119,6 +119,7 @@ test('baseline check, then daily practice and progress; keys stay on the server'
   await expect(page.locator('.q2-header__count')).toHaveText(`${i+1}/3`);
   if(i===0){
    expect(await axeViolations(page)).toEqual([]);
+   await page.getByRole('button',{name:'More options',exact:true}).click();
    await page.getByRole('button',{name:'Report',exact:true}).click();
    await page.getByLabel('Issue category').selectOption('answer_key');
    await page.getByRole('button',{name:'Send report'}).click();
