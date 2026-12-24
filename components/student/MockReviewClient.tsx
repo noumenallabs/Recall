@@ -99,9 +99,9 @@ export function MockReviewClient({
           <p className="ui-small student-muted">No questions match this filter.</p>
         </section>
       ) : (
-        <ol className="student-list" aria-label="Mock review questions">
+        <ol className="mp-review-list" aria-label="Mock review questions">
           {visible.map((it) => (
-            <li key={it.itemIndex} className="ui-card student-section">
+            <li key={it.itemIndex} className="ui-card student-section mp-review-card">
               <div className="mp-review-card__meta">
                 <p className="ui-small student-muted ui-num">
                   Q{it.itemIndex + 1} · Section {it.sectionIndex + 1} · {it.subject} · {it.title}
@@ -119,7 +119,7 @@ export function MockReviewClient({
                 </div>
               </div>
               <p className="q2-stem">{it.stem}</p>
-              <div className="student-stack" role="list">
+              <div className="q2-options q2-options--compact" role="list">
                 {it.options.map((o, i) => {
                   const isKey = it.answerIndices.includes(i);
                   const picked = it.selectedIndices.includes(i);

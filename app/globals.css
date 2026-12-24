@@ -5316,8 +5316,11 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   font-weight: 600;
 }
 
-/* Mock exam header bar (Phase 4 §7.1) */
+/* Mock exam header bar & responsive shell (Phase 4 §7.1) */
 .mp-mock-bar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -5326,11 +5329,56 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-s);
-  background: var(--surface);
+  background: var(--surface-2);
+  box-shadow: var(--shadow-1);
 }
 .mp-mock-bar__title {
   margin: 0;
-  font-weight: 400;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.mp-mock-shell {
+  display: grid;
+  gap: var(--space-5);
+  align-items: start;
+}
+.mp-mock-shell__main {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  min-width: 0;
+}
+.mp-mock-shell__rail {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  min-width: 0;
+}
+.mp-mock-rail__actions {
+  display: grid;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+.focus-session[data-mock-active="true"] :is(button, a, input, select, textarea, [tabindex], .q2-stem) {
+  scroll-margin-top: calc(var(--nav-h) + var(--space-5));
+}
+@media (min-width: 960px) {
+  main:has(.mp-mock-shell) {
+    max-width: none;
+    padding-inline: max(var(--space-4), 4vw, calc(50% - var(--container-wide) / 2));
+  }
+  .mp-mock-shell {
+    grid-template-columns: minmax(0, 1fr) clamp(280px, 32vw, 340px);
+    gap: var(--space-6);
+  }
+  .mp-mock-shell__rail {
+    position: sticky;
+    top: calc(var(--nav-h) + var(--space-3));
+    max-height: calc(100vh - var(--nav-h) - var(--space-5));
+    overflow-y: auto;
+  }
 }
 .mp-mock-timer {
   display: inline-flex;
@@ -5397,9 +5445,33 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   background: var(--surface-2);
 }
 .mp-review-filters {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
+  padding: var(--space-2) 0 var(--space-3);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.mp-review-list {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mp-review-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
+  scroll-margin-top: calc(var(--nav-h) + var(--space-5));
+}
+.mp-review-list :is(button, a, input, select, textarea, summary, [tabindex]) {
+  scroll-margin-top: calc(var(--nav-h) + var(--space-5));
+}
+.mp-review-card .q2-options--compact [role="listitem"] .q2-why {
+  margin-top: var(--space-2);
 }
 .mp-review-card__meta {
   display: flex;

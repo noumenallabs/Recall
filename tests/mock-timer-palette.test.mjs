@@ -40,3 +40,36 @@ test('ServerMockFlow passes a stable onSelect callback to a memoized Palette', (
   const uiIndex = src('components/ui/index.ts');
   assert.match(uiIndex, /export \{Palette\} from '\.\/Palette'/);
 });
+
+test('ServerMockFlow uses sticky telemetry bar, .q2-stem, sticky desktop palette rail, and .msheet-table results', () => {
+  const flow = src('components/student/ServerMockFlow.tsx');
+  assert.match(flow, /<h2 className="q2-stem">\{item\.stem\}<\/h2>/);
+  assert.doesNotMatch(flow, /className="student-stem"/);
+  assert.match(flow, /className="mp-mock-shell"/);
+  assert.match(flow, /className="mp-mock-shell__main"/);
+  assert.match(flow, /className="ui-card student-section mp-mock-shell__rail"/);
+  assert.doesNotMatch(flow, /className="student-table"/);
+  assert.equal((flow.match(/className="msheet-table-wrap"/g) ?? []).length, 2);
+  assert.equal((flow.match(/className="msheet-table"/g) ?? []).length, 2);
+  assert.match(flow, /className="msheet-num"/);
+
+  const css = src('app/globals.css');
+  assert.match(css, /\.mp-mock-bar\s*\{[^}]*position:\s*sticky;[^}]*top:\s*0;[^}]*z-index:\s*var\(--z-sticky\);/);
+  assert.match(css, /\.mp-mock-bar__title\s*\{[^}]*font-family:\s*var\(--font-ui\);[^}]*letter-spacing:\s*0;/);
+  assert.match(css, /@media\s*\(min-width:\s*960px\)\s*\{[\s\S]*?\.mp-mock-shell__rail\s*\{[^}]*position:\s*sticky;/);
+  assert.match(css, /\.focus-session\[data-mock-active="true"\][^{]*\{[^}]*scroll-margin-top:/);
+});
+
+test('MockReviewClient pins filter bar, separates cards with content-visibility, and uses compact 6px option gaps', () => {
+  const review = src('components/student/MockReviewClient.tsx');
+  assert.match(review, /<ol className="mp-review-list" aria-label="Mock review questions">/);
+  assert.match(review, /className="ui-card student-section mp-review-card"/);
+  assert.match(review, /<div className="q2-options q2-options--compact" role="list">/);
+  assert.doesNotMatch(review, /<div className="student-stack" role="list">/);
+
+  const css = src('app/globals.css');
+  assert.match(css, /\.mp-review-filters\s*\{[^}]*position:\s*sticky;[^}]*top:\s*0;[^}]*z-index:\s*var\(--z-sticky\);[^}]*background:\s*var\(--bg\);[^}]*border-bottom:\s*1px solid var\(--line\);/);
+  assert.match(css, /\.mp-review-list\s*\{[^}]*display:\s*grid;[^}]*gap:\s*var\(--space-4\);/);
+  assert.match(css, /\.mp-review-card\s*\{[^}]*content-visibility:\s*auto;[^}]*contain-intrinsic-size:/);
+});
+
