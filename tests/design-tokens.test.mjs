@@ -68,6 +68,7 @@ const ZERO_INLINE_STYLE_FILES = [
   'components/student/MockExamFlow.tsx',
   'components/student/CountdownPlanner.tsx',
   'components/ui/PwaManager.tsx',
+  'components/student/CalibrationCoach.tsx',
 ];
 
 function tokenBlock() {
