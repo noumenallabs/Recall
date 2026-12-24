@@ -1,9 +1,9 @@
 'use client';
 
 import {useEffect} from 'react';
-import {flushOfflineQueue, readOfflineQueue, type OfflineAction} from '../../lib/offline-queue';
+import {flushOfflineQueueBatch, readOfflineQueue, type OfflineAction} from '../../lib/offline-queue';
 import {notifyOfflineStateChange} from '../../lib/offline-pack';
-import {replayAnswerAction} from './actions';
+import {replayAnswersBatchAction} from './actions';
 import type {OfflineAnswerPayload} from './usePracticeSession';
 
 function currentProfileScope(): string {
@@ -18,7 +18,7 @@ function currentProfileScope(): string {
 /**
  * Mounts in StudentShell so queued offline answers flush automatically on mount and on
  * reconnect across every student route, including Home (`/`). Concurrent triggers with
- * `usePracticeSession` coalesce via `flushOfflineQueue`'s per-scope single-flight lock.
+ * `usePracticeSession` coalesce via `flushOfflineQueueBatch`'s per-scope single-flight lock.
  */
 export function OfflineQueueFlusher() {
   useEffect(() => {
@@ -27,24 +27,28 @@ export function OfflineQueueFlusher() {
       if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
       const scope = currentProfileScope();
       if (readOfflineQueue(window.localStorage, scope).length === 0) return;
-      void flushOfflineQueue(
-        async (entry: OfflineAction) => {
-          const p = (entry.payload ?? entry) as OfflineAnswerPayload;
-          const r = await replayAnswerAction({
-            itemId: p.itemId,
-            versionId: p.versionId,
-            selectedIndices: p.selectedIndices,
-            confidence: p.confidence,
-            mode: p.mode,
-            requestKey: p.requestKey,
+      void flushOfflineQueueBatch(
+        async (entries: OfflineAction[]) => {
+          const answers = entries.map((entry) => {
+            const p = (entry.payload ?? entry) as OfflineAnswerPayload;
+            return {
+              itemId: p.itemId,
+              versionId: p.versionId,
+              selectedIndices: p.selectedIndices,
+              confidence: p.confidence,
+              mode: p.mode,
+              requestKey: p.requestKey,
+            };
           });
-          if (r.ok) return {ok: true};
-          return {
-            ok: false,
-            versionChanged: Boolean('versionChanged' in r && r.versionChanged),
-            sessionExpired: Boolean('sessionExpired' in r && r.sessionExpired),
-            transportError: Boolean('transportError' in r && r.transportError),
-          };
+          const r = await replayAnswersBatchAction({answers, compact: true});
+          if (!r.ok) {
+            return {
+              ok: false,
+              sessionExpired: Boolean('sessionExpired' in r && r.sessionExpired),
+              transportError: Boolean('transportError' in r && r.transportError),
+            };
+          }
+          return r.data;
         },
         window.localStorage,
         scope,

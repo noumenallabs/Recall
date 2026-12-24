@@ -3,10 +3,10 @@
 import {useCallback, useEffect, useRef, useState, useSyncExternalStore} from 'react';
 import type {Confidence, ConfidencePreview} from '../ui';
 import type {Mode} from '../../lib/traps';
-import {enqueueOfflineAction, flushOfflineQueue, readOfflineQueue, type OfflineAction} from '../../lib/offline-queue';
+import {enqueueOfflineAction, flushOfflineQueueBatch, readOfflineQueue, type OfflineAction} from '../../lib/offline-queue';
 import {notifyOfflineStateChange} from '../../lib/offline-pack';
 import {resolvePracticeShortcut, shouldEnqueueAnswerFailure} from '../../lib/practice-session';
-import {replayAnswerAction, type ActionFailure, type StudentActions} from './actions';
+import {replayAnswersBatchAction, type ActionFailure, type StudentActions} from './actions';
 
 export type OfflineAnswerPayload = {
   itemId: string;
@@ -260,33 +260,40 @@ export function usePracticeSession({
     setFlushing(true);
     const newlyGraded: SyncedAnswerSummary[] = [];
     try {
-      const result = await flushOfflineQueue(
-        async (entry: OfflineAction) => {
-          const p = (entry.payload ?? entry) as OfflineAnswerPayload;
-          const r = await replayAnswerAction({
-            itemId: p.itemId,
-            versionId: p.versionId,
-            selectedIndices: p.selectedIndices,
-            confidence: p.confidence,
-            mode: p.mode,
-            requestKey: p.requestKey,
-          });
-          if (r.ok) {
-            newlyGraded.push({
+      const result = await flushOfflineQueueBatch(
+        async (entries: OfflineAction[]) => {
+          const payloads = entries.map((entry) => (entry.payload ?? entry) as OfflineAnswerPayload);
+          const r = await replayAnswersBatchAction({
+            answers: payloads.map((p) => ({
               itemId: p.itemId,
-              title: p.title || 'Question',
-              correct: r.data.correct,
+              versionId: p.versionId,
+              selectedIndices: p.selectedIndices,
               confidence: p.confidence,
-              dueOn: r.data.dueOn,
-            });
-            return {ok: true};
+              mode: p.mode,
+              requestKey: p.requestKey,
+            })),
+          });
+          if (!r.ok) {
+            return {
+              ok: false,
+              sessionExpired: Boolean('sessionExpired' in r && r.sessionExpired),
+              transportError: Boolean('transportError' in r && r.transportError),
+            };
           }
-          return {
-            ok: false,
-            versionChanged: Boolean('versionChanged' in r && r.versionChanged),
-            sessionExpired: Boolean('sessionExpired' in r && r.sessionExpired),
-            transportError: Boolean('transportError' in r && r.transportError),
-          };
+          for (let i = 0; i < r.data.length && i < payloads.length; i++) {
+            const itemResult = r.data[i];
+            const p = payloads[i];
+            if (itemResult.ok) {
+              newlyGraded.push({
+                itemId: p.itemId,
+                title: p.title || 'Question',
+                correct: Boolean(itemResult.correct),
+                confidence: p.confidence,
+                dueOn: itemResult.dueOn ?? null,
+              });
+            }
+          }
+          return r.data;
         },
         window.localStorage,
         scope,

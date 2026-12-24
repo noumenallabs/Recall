@@ -80,6 +80,11 @@ export async function removeEntryAction(id:string){
  return run(()=>traps.removeEntry(id));
 }
 const MODES=['practice','retest','hunt','daily','diagnostic','recheck'];
+const MAX_ANSWER_BATCH=100;
+export type AnswerBatchEntryInput={itemId:string;versionId:string;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;mode:traps.Mode;requestKey?:string|null};
+export type AnswerBatchActionItem=
+ |{ok:true;requestKey?:string|null;correct?:boolean;dueOn?:string|null}
+ |{ok:false;requestKey?:string|null;versionChanged?:boolean;skippable?:boolean;stop?:boolean;error?:string};
 export async function answerAction(input:{itemId:string;versionId:string;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;mode:traps.Mode;requestKey?:string|null}){
  if(!input||!uuid.test(input.itemId)||!Array.isArray(input.selectedIndices)||input.selectedIndices.length<1||input.selectedIndices.length>12
   ||Array.from(input.selectedIndices).some(i=>!Number.isInteger(i)||i<0||i>11)
@@ -90,6 +95,66 @@ export async function answerAction(input:{itemId:string;versionId:string;selecte
   return {ok:false,message:'Recall was updated. Refresh the page to keep practising.'} as const;
  const r=await run(()=>traps.answer({...input,requestKey:optKey(input.requestKey)}));
  if(r.ok&&!['daily','diagnostic','recheck'].includes(input.mode))revalidatePath('/');
+ return r;
+}
+export async function answerBatchAction(input:{answers:AnswerBatchEntryInput[];compact?:boolean}):Promise<Result<AnswerBatchActionItem[]>>{
+ if(!input||!Array.isArray(input.answers)||input.answers.length<1||input.answers.length>MAX_ANSWER_BATCH)
+  return {ok:false,message:'Check your answers.'} as const;
+ const seenKeys=new Set<string>();
+ const normalized:traps.AnswerBatchInput[]=[];
+ for(const a of input.answers){
+  if(!a||!uuid.test(a.itemId)||!Array.isArray(a.selectedIndices)||a.selectedIndices.length<1||a.selectedIndices.length>12
+   ||Array.from(a.selectedIndices).some(i=>!Number.isInteger(i)||i<0||i>11)
+   ||new Set(a.selectedIndices).size!==a.selectedIndices.length
+   ||!(a.confidence===null||['sure','unsure','guess'].includes(a.confidence))
+   ||!MODES.includes(a.mode))return {ok:false,message:'Check your answers.'} as const;
+  if(typeof a.versionId!=='string'||!uuid.test(a.versionId))
+   return {ok:false,message:'Recall was updated. Refresh the page to keep practising.'} as const;
+  if(a.requestKey!==undefined&&a.requestKey!==null&&(typeof a.requestKey!=='string'||!uuid.test(a.requestKey)))
+   return {ok:false,message:'Check your answers.'} as const;
+  const key=optKey(a.requestKey);
+  if(key){
+   if(seenKeys.has(key))return {ok:false,message:'Check your answers.'} as const;
+   seenKeys.add(key);
+  }
+  normalized.push({
+   itemId:a.itemId,
+   versionId:a.versionId,
+   selectedIndices:a.selectedIndices,
+   confidence:a.confidence,
+   mode:a.mode,
+   requestKey:key,
+  });
+ }
+ const r=await run(()=>traps.answerBatch(normalized));
+ if(r.ok){
+  const shouldRevalidate=r.data.some((res,idx)=>res.ok&&!['daily','diagnostic','recheck'].includes(normalized[idx].mode));
+  if(shouldRevalidate)revalidatePath('/');
+  if(input.compact){
+   return {
+    ok:true,
+    data:r.data.map((res):AnswerBatchActionItem=>res.ok
+     ?{ok:true}
+     :{
+      ok:false,
+      ...(res.versionChanged?{versionChanged:true}:{}),
+      ...(res.skippable?{skippable:true}:{}),
+      ...(res.stop?{stop:true}:{}),
+     }),
+   };
+  }
+  return {
+   ok:true,
+   data:r.data.map((res):AnswerBatchActionItem=>res.ok
+    ?{ok:true,correct:res.correct,dueOn:res.dueOn}
+    :{
+     ok:false,
+     ...(res.versionChanged?{versionChanged:true}:{}),
+     ...(res.skippable?{skippable:true}:{}),
+     ...(res.stop?{stop:true}:{}),
+    }),
+  };
+ }
  return r;
 }
 export async function previewIntervalsAction(itemId:string){

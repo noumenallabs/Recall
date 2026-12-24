@@ -1,5 +1,6 @@
 export const OFFLINE_QUEUE_KEY: string;
 export const OFFLINE_QUEUE_TTL_MS: number;
+export const MAX_QUEUE_ITEMS: number;
 
 export interface OfflineAction {
   idempotencyKey: string;
@@ -26,6 +27,17 @@ export type FlushSenderOutcome =
       error?: string;
     };
 
+export type FlushBatchSenderOutcome =
+  | FlushSenderOutcome[]
+  | {
+      ok?: boolean;
+      results?: FlushSenderOutcome[];
+      sessionExpired?: boolean;
+      transportError?: boolean;
+      stop?: boolean;
+      error?: string;
+    };
+
 export interface FlushResult {
   sent: number;
   failed: number;
@@ -42,6 +54,11 @@ export function clearOfflineQueue(storage?: StorageLike | null, scopeKey?: strin
 export function getOfflineQueueCount(storage?: StorageLike | null, scopeKey?: string | null): number;
 export function flushOfflineQueue(
   sender: (item: OfflineAction) => Promise<FlushSenderOutcome>,
+  storage?: StorageLike | null,
+  scopeKey?: string | null,
+): Promise<FlushResult>;
+export function flushOfflineQueueBatch(
+  batchSender: (items: OfflineAction[]) => Promise<FlushBatchSenderOutcome>,
   storage?: StorageLike | null,
   scopeKey?: string | null,
 ): Promise<FlushResult>;

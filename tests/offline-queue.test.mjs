@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {
   enqueueOfflineAction,
   flushOfflineQueue,
+  flushOfflineQueueBatch,
   getOfflineQueueCount,
   readOfflineQueue,
   removeOfflineAction,
@@ -175,7 +176,125 @@ test('flushOfflineQueue stops immediately on transportError, thrown error, or se
   assert.deepEqual(readOfflineQueue(store3, 'ff-session').map((x) => x.idempotencyKey), ['s2', 's3']);
 });
 
-test('usePracticeSession (used by QuizFlow) gates offline flush on navigator.onLine, uses single-attempt replay, and handles sessionExpired', () => {
+test('flushOfflineQueueBatch flushes 20 queued answers in one batch call, preserves mid-flush enqueues, removes settled and versionChanged items, and stops cleanly on sessionExpired or transportError', async () => {
+  const store = memoryStorage();
+  for (let i = 1; i <= 20; i++) {
+    enqueueOfflineAction(
+      {idempotencyKey: `b-${i}`, type: 'answer', payload: {itemId: `item-${i}`, requestKey: `b-${i}`}},
+      store,
+      'batch-20',
+    );
+  }
+  assert.equal(getOfflineQueueCount(store, 'batch-20'), 20);
+
+  const batchCalls = [];
+  const res = await flushOfflineQueueBatch(
+    async (items) => {
+      batchCalls.push(items.map((x) => x.idempotencyKey));
+      // Enqueue a new item mid-flush to verify atomic remove-by-id merge
+      enqueueOfflineAction(
+        {idempotencyKey: 'mid-batch-1', type: 'answer', payload: {itemId: 'item-mid', requestKey: 'mid-batch-1'}},
+        store,
+        'batch-20',
+      );
+      return items.map((item, idx) => {
+        if (idx === 5) return {ok: false, versionChanged: true};
+        return {ok: true};
+      });
+    },
+    store,
+    'batch-20',
+  );
+
+  assert.equal(batchCalls.length, 1, 'should invoke batchSender exactly once for 20 items');
+  assert.equal(batchCalls[0].length, 20);
+  assert.equal(res.sent, 19);
+  assert.equal(res.failed, 0);
+  assert.equal(res.versionChanged.length, 1);
+  assert.equal(res.versionChanged[0].idempotencyKey, 'b-6');
+  assert.equal(res.remaining, 1);
+  assert.deepEqual(
+    readOfflineQueue(store, 'batch-20').map((x) => x.idempotencyKey),
+    ['mid-batch-1'],
+  );
+
+  // Batch-level sessionExpired retains all items and sets sessionExpired: true
+  const storeSess = memoryStorage();
+  for (let i = 1; i <= 5; i++) {
+    enqueueOfflineAction({idempotencyKey: `bs-${i}`, type: 'answer', payload: {i}}, storeSess, 'batch-sess');
+  }
+  let sessCalls = 0;
+  const rSess = await flushOfflineQueueBatch(
+    async () => {
+      sessCalls += 1;
+      return {ok: false, sessionExpired: true};
+    },
+    storeSess,
+    'batch-sess',
+  );
+  assert.equal(sessCalls, 1);
+  assert.deepEqual(rSess, {sent: 0, failed: 1, remaining: 5, versionChanged: [], sessionExpired: true});
+  assert.equal(getOfflineQueueCount(storeSess, 'batch-sess'), 5);
+
+  // Batch-level transportError retains all items
+  const storeNet = memoryStorage();
+  for (let i = 1; i <= 5; i++) {
+    enqueueOfflineAction({idempotencyKey: `bn-${i}`, type: 'answer', payload: {i}}, storeNet, 'batch-net');
+  }
+  let netCalls = 0;
+  const rNet = await flushOfflineQueueBatch(
+    async () => {
+      netCalls += 1;
+      return {ok: false, transportError: true};
+    },
+    storeNet,
+    'batch-net',
+  );
+  assert.equal(netCalls, 1);
+  assert.deepEqual(rNet, {sent: 0, failed: 1, remaining: 5, versionChanged: []});
+  assert.equal(getOfflineQueueCount(storeNet, 'batch-net'), 5);
+
+  // Per-item stop (e.g. daily limit) settles earlier items and leaves remaining items queued
+  const storeStop = memoryStorage();
+  for (let i = 1; i <= 4; i++) {
+    enqueueOfflineAction({idempotencyKey: `bl-${i}`, type: 'answer', payload: {i}}, storeStop, 'batch-stop');
+  }
+  const rStop = await flushOfflineQueueBatch(
+    async () => [{ok: true}, {ok: false, stop: true, error: 'too many attempts today'}],
+    storeStop,
+    'batch-stop',
+  );
+  assert.deepEqual(rStop, {sent: 1, failed: 1, remaining: 3, versionChanged: []});
+  assert.deepEqual(
+    readOfflineQueue(storeStop, 'batch-stop').map((x) => x.idempotencyKey),
+    ['bl-2', 'bl-3', 'bl-4'],
+  );
+
+  // Single-flight lock coalesces concurrent flushOfflineQueueBatch and flushOfflineQueue for the same scope
+  const storeSf = memoryStorage();
+  enqueueOfflineAction({idempotencyKey: 'sf-1', type: 'answer', payload: {i: 1}}, storeSf, 'batch-sf');
+  let release;
+  const gate = new Promise((resolve) => { release = resolve; });
+  let sfCalls = 0;
+  const pBatch = flushOfflineQueueBatch(
+    async (items) => {
+      sfCalls += 1;
+      await gate;
+      return items.map(() => ({ok: true}));
+    },
+    storeSf,
+    'batch-sf',
+  );
+  const pSingle = flushOfflineQueue(async () => ({ok: true}), storeSf, 'batch-sf');
+  assert.strictEqual(pBatch, pSingle);
+  release();
+  const [rb, rs] = await Promise.all([pBatch, pSingle]);
+  assert.equal(sfCalls, 1);
+  assert.deepEqual(rb, {sent: 1, failed: 0, remaining: 0, versionChanged: []});
+  assert.deepEqual(rs, rb);
+});
+
+test('usePracticeSession and OfflineQueueFlusher use batched replay and never revert to per-item replayAnswerAction loops', () => {
   const quizFlow = readFileSync(new URL('../components/student/QuizFlow.tsx', import.meta.url), 'utf8');
   assert.match(quizFlow, /usePracticeSession\(/, 'QuizFlow should delegate offline flush to usePracticeSession');
   const practiceSession = readFileSync(new URL('../components/student/usePracticeSession.ts', import.meta.url), 'utf8');
@@ -187,30 +306,46 @@ test('usePracticeSession (used by QuizFlow) gates offline flush on navigator.onL
   const readIdx = flushBody.indexOf('readOfflineQueue(window.localStorage, scope)');
   const setCountIdx = flushBody.indexOf('setQueuedCount(pending.length)');
   const onlineGateIdx = flushBody.indexOf('navigator.onLine === false');
-  const flushCallIdx = flushBody.indexOf('flushOfflineQueue(');
+  const flushCallIdx = flushBody.indexOf('flushOfflineQueueBatch(');
   assert.ok(readIdx >= 0 && setCountIdx > readIdx, 'reads and sets queuedCount before online gate');
-  assert.ok(onlineGateIdx > setCountIdx && onlineGateIdx < flushCallIdx, 'gates flushOfflineQueue on navigator.onLine');
+  assert.ok(onlineGateIdx > setCountIdx && onlineGateIdx < flushCallIdx, 'gates flushOfflineQueueBatch on navigator.onLine');
 
-  // Uses single-attempt replayAnswerAction instead of realActions.answerAction in flushQueued
-  assert.match(flushBody, /replayAnswerAction\(/);
+  // Uses batched replayAnswersBatchAction instead of per-item replayAnswerAction or realActions.answerAction
+  assert.match(flushBody, /replayAnswersBatchAction\(/);
+  assert.doesNotMatch(practiceSession, /replayAnswerAction\(/, 'usePracticeSession.ts must not revert to per-item replayAnswerAction');
   assert.doesNotMatch(flushBody, /realActions\.answerAction\(/);
 
-  // Propagates sessionExpired and transportError to flushOfflineQueue and updates sessionExpired state
+  // Propagates sessionExpired and transportError to flushOfflineQueueBatch and updates sessionExpired state
   assert.match(flushBody, /sessionExpired:/);
   assert.match(flushBody, /transportError:/);
   assert.match(flushBody, /if \(result\.sessionExpired\)\s*\{\s*setSessionExpired\(true\);/);
   assert.match(flushBody, /const liveRemaining = readOfflineQueue\(window\.localStorage, scope\)\.length;/);
 
+  // OfflineQueueFlusher also uses flushOfflineQueueBatch + replayAnswersBatchAction (compact) and never per-item replayAnswerAction
+  const flusher = readFileSync(new URL('../components/student/OfflineQueueFlusher.tsx', import.meta.url), 'utf8');
+  assert.match(flusher, /flushOfflineQueueBatch\(/);
+  assert.match(flusher, /replayAnswersBatchAction\(\{answers,\s*compact:\s*true\}\)/);
+  assert.doesNotMatch(flusher, /replayAnswerAction\(/, 'OfflineQueueFlusher.tsx must not revert to per-item replayAnswerAction');
+  assert.doesNotMatch(flusher, /flushOfflineQueue\(/, 'OfflineQueueFlusher.tsx must use flushOfflineQueueBatch');
+
   // Interactive check() still uses act.answerAction (realActions.answerAction with resilient retry)
   assert.match(quizFlow, /const r = await act\.answerAction\(payload\);/);
 
-  // actions.ts exports replayAnswerAction without resilient() 800ms sleep
+  // actions.ts exports both replayAnswerAction (compat) and replayAnswersBatchAction without resilient() sleep
   const actions = readFileSync(new URL('../components/student/actions.ts', import.meta.url), 'utf8');
   const replayMatch = actions.match(/export async function replayAnswerAction[\s\S]*?\n\}/);
-  assert.ok(replayMatch, 'replayAnswerAction should be exported from actions.ts');
+  assert.ok(replayMatch, 'replayAnswerAction should remain exported from actions.ts');
   const replayBody = replayMatch[0];
   assert.match(replayBody, /await answerAction\(input\)/);
   assert.match(replayBody, /markDataChanged\(\)/);
   assert.match(replayBody, /transportError:\s*true/);
   assert.doesNotMatch(replayBody, /setTimeout/);
+
+  const batchReplayMatch = actions.match(/export async function replayAnswersBatchAction[\s\S]*?\n\}/);
+  assert.ok(batchReplayMatch, 'replayAnswersBatchAction should be exported from actions.ts');
+  const batchReplayBody = batchReplayMatch[0];
+  assert.match(batchReplayBody, /await answerBatchAction\(input\)/);
+  assert.match(batchReplayBody, /markDataChanged\(\)/);
+  assert.match(batchReplayBody, /transportError:\s*true/);
+  assert.doesNotMatch(batchReplayBody, /setTimeout/);
 });
