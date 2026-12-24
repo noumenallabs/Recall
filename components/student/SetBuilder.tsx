@@ -5,6 +5,7 @@ import {useRouter} from 'next/navigation';
 import {Button, RadioGroup} from '../ui';
 import type {BankDifficulty, BankSource, BankSourceCounts, BankSubject} from '../../lib/traps';
 import {DEFAULT_SET_SIZE, SET_SIZES, type SetSize} from '../../lib/paged-run';
+import {customRunHref} from '../../lib/custom-runs';
 import {realActions} from './actions';
 
 const DEFAULT_FILTER_KEY = 'all|any';
@@ -77,6 +78,7 @@ export function SetBuilder({
   const [loadingCounts, setLoadingCounts] = useState(false);
   const [countsError, setCountsError] = useState<string | null>(null);
   const [countsRetry, setCountsRetry] = useState(0);
+  const [startError, setStartError] = useState<string | null>(null);
 
   const allSelected = sortedSubjects.length > 0 && selectedSubjects.length === sortedSubjects.length;
   const filterKey = useMemo(
@@ -172,14 +174,32 @@ export function SetBuilder({
 
   function startSet() {
     if (selectedSubjects.length === 0 || isPending) return;
-    const params = new URLSearchParams();
-    params.set('custom', '1');
-    if (!allSelected) params.set('subjects', selectedSubjects.join(','));
-    params.set('sources', sources.join(','));
-    params.set('difficulty', difficulty);
-    params.set('size', String(checkpointSize));
-    startTransition(() => {
-      router.push(`/bank/practice?${params.toString()}`);
+    setStartError(null);
+    if (preview) {
+      const params = new URLSearchParams();
+      params.set('custom', '1');
+      if (!allSelected) params.set('subjects', selectedSubjects.join(','));
+      params.set('sources', sources.join(','));
+      params.set('difficulty', difficulty);
+      params.set('size', String(checkpointSize));
+      startTransition(() => {
+        router.push(`/bank/practice?${params.toString()}`);
+      });
+      return;
+    }
+
+    startTransition(async () => {
+      const res = await realActions.createCustomRunAction({
+        subjects: allSelected ? null : selectedSubjects,
+        sources,
+        difficulty,
+        checkpointSize,
+      });
+      if (!res.ok) {
+        setStartError(res.message);
+        return;
+      }
+      router.push(customRunHref(res.data.runId));
     });
   }
 
@@ -327,6 +347,12 @@ export function SetBuilder({
               Retry
             </Button>
           </div>
+        ) : null}
+
+        {startError ? (
+          <p className="ui-small student-error" role="alert">
+            {startError}
+          </p>
         ) : null}
 
         <Button

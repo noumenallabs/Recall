@@ -1,0 +1,91 @@
+// Pure types and formatting helpers for server-backed custom QBank runs.
+import type {BankDifficulty, BankSource, SetSize} from './paged-run.ts';
+
+export type CustomRunStatus = 'active' | 'completed';
+
+export type CustomRun = {
+  runId: string;
+  seed: string;
+  subjects: string[] | null;
+  sources: BankSource[];
+  difficulty: BankDifficulty;
+  checkpointSize: SetSize;
+  resumeHash: string | null;
+  resumeItemId: string | null;
+  answeredCount: number;
+  correctCount: number;
+  status: CustomRunStatus;
+  createdAt: string;
+  updatedAt: string;
+  completedAt: string | null;
+};
+
+const SOURCE_LABELS: Record<BankSource, string> = {
+  unseen: 'Unseen',
+  wrong: 'Wrong',
+  guessed_right: 'Guessed right',
+  confident_miss: 'Sure but wrong',
+  due_week: 'Due this week',
+  saved: 'Saved',
+  all: 'All',
+};
+
+const DIFFICULTY_LABELS: Record<BankDifficulty, string> = {
+  any: '',
+  easy: 'Easy',
+  medium: 'Medium',
+  hard: 'Hard',
+};
+
+export function customRunHref(runId: string): string {
+  return `/bank/practice?custom=1&runId=${encodeURIComponent(runId)}`;
+}
+
+/** Concise scope title for a custom run row, e.g. "Medicine, Pharmacology · Unseen" or "All subjects · Hard". */
+export function formatCustomRunTitle(
+  run: Pick<CustomRun, 'subjects' | 'sources' | 'difficulty'>,
+): string {
+  const subjectsPart =
+    !run.subjects || run.subjects.length === 0
+      ? 'All subjects'
+      : run.subjects.length <= 2
+        ? run.subjects.join(', ')
+        : `${run.subjects.slice(0, 2).join(', ')} +${run.subjects.length - 2} more`;
+
+  const nonAllSources = run.sources.filter((s) => s !== 'all');
+  const sourcePart =
+    nonAllSources.length === 0
+      ? ''
+      : nonAllSources.length <= 2
+        ? nonAllSources.map((s) => SOURCE_LABELS[s] ?? s).join(', ')
+        : `${SOURCE_LABELS[nonAllSources[0]] ?? nonAllSources[0]} +${nonAllSources.length - 1}`;
+
+  const diffPart = DIFFICULTY_LABELS[run.difficulty] ?? '';
+
+  const parts = [subjectsPart];
+  if (sourcePart) parts.push(sourcePart);
+  if (diffPart) parts.push(diffPart);
+  if (!sourcePart && !diffPart) parts.push('All questions');
+  return parts.join(' · ');
+}
+
+/** Concise relative time string for Recent custom sets rows. */
+export function formatRelativeTime(iso: string, nowMs = Date.now()): string {
+  const ts = Date.parse(iso);
+  if (Number.isNaN(ts)) return '';
+  const diffSec = Math.max(0, Math.floor((nowMs - ts) / 1000));
+  if (diffSec < 60) return 'just now';
+  const diffMin = Math.floor(diffSec / 60);
+  if (diffMin < 60) return `${diffMin} min ago`;
+  const diffHr = Math.floor(diffMin / 60);
+  if (diffHr < 24) return `${diffHr} hr ago`;
+  const diffDays = Math.floor(diffHr / 24);
+  if (diffDays === 1) return 'Yesterday';
+  if (diffDays < 30) return `${diffDays} days ago`;
+  return new Date(ts).toLocaleDateString('en-IN', {day: 'numeric', month: 'short'});
+}
+
+export function customRunAccuracyPct(answeredCount: number, correctCount: number): number | null {
+  if (answeredCount <= 0) return null;
+  return Math.round((correctCount / answeredCount) * 100);
+}

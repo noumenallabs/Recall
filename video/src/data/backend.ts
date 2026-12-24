@@ -39,6 +39,39 @@ export const unsuspendItemAction = async (itemId: string) => ok({itemId, suspend
 export const suspendedItemsAction = async () => ok([]);
 export const toggleSavedItemAction = async () => ok({saved: true});
 export const setSetSizeAction = async (size: number) => ok(size);
+export const createCustomRunAction = async () => ok({
+  runId: '00000000-0000-4000-8000-0000000000c1',
+  seed: '0'.repeat(32),
+  subjects: null,
+  sources: ['unseen' as const],
+  difficulty: 'any' as const,
+  checkpointSize: 20 as const,
+  resumeHash: null,
+  resumeItemId: null,
+  answeredCount: 0,
+  correctCount: 0,
+  status: 'active' as const,
+  createdAt: `${TODAY}T00:00:00Z`,
+  updatedAt: `${TODAY}T00:00:00Z`,
+  completedAt: null,
+});
+export const updateCustomRunAction = async () => ok({
+  runId: '00000000-0000-4000-8000-0000000000c1',
+  seed: '0'.repeat(32),
+  subjects: null,
+  sources: ['unseen' as const],
+  difficulty: 'any' as const,
+  checkpointSize: 20 as const,
+  resumeHash: null,
+  resumeItemId: null,
+  answeredCount: 0,
+  correctCount: 0,
+  status: 'active' as const,
+  createdAt: `${TODAY}T00:00:00Z`,
+  updatedAt: `${TODAY}T00:00:00Z`,
+  completedAt: null,
+});
+export const dismissCustomRunAction = async () => ok(true);
 
 export const SOURCE_COUNTS: BankSourceCounts = {unseen: 2214, wrong: 41, guessed_right: 17, confident_miss: 9, due_week: 63, saved: 6, all: 2412};
 export const bankSourceCountsAction = async () => ok(SOURCE_COUNTS);

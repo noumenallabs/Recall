@@ -44,6 +44,7 @@ function fail(error:unknown):{ok:false;message:string;skippable?:boolean;session
    'section not open yet':'This section is not open yet.',
    'section deadline passed':'Time for this section has expired.',
    'no next section':'This is the final section. Submit the mock to finish.',
+   'custom run not found':'That custom set could not be found.',
   };
   return {
    ok:false,
@@ -194,6 +195,74 @@ export async function bankPageAction(input:{
 export async function setSetSizeAction(size:number){
  if(size!==10&&size!==20&&size!==50)return {ok:false,message:'Choose 10, 20 or 50.'} as const;
  return run(()=>traps.setSetSize(size));
+}
+export async function createCustomRunAction(input:{
+ subjects?:string[]|null;
+ sources?:traps.BankSource[];
+ difficulty?:traps.BankDifficulty;
+ checkpointSize?:10|20|50;
+ seed?:string|null;
+}){
+ if(!input)return {ok:false,message:'Check your custom set filters.'} as const;
+ if(input.seed!==undefined&&input.seed!==null&&(typeof input.seed!=='string'||!hex32.test(input.seed)))
+  return {ok:false,message:'Invalid run seed.'} as const;
+ const cleanSubjects=Array.isArray(input.subjects)&&input.subjects.length>0
+  ?input.subjects.filter(s=>(traps.SUBJECTS as readonly string[]).includes(s))
+  :null;
+ if(Array.isArray(input.subjects)&&input.subjects.length>0&&(!cleanSubjects||cleanSubjects.length===0))
+  return {ok:false,message:'Pick at least one valid subject.'} as const;
+ const cleanSources=Array.isArray(input.sources)&&input.sources.length>0
+  ?input.sources.filter((s):s is traps.BankSource=>BANK_SOURCES.includes(s))
+  :(['all'] as traps.BankSource[]);
+ const cleanDiff:traps.BankDifficulty=input.difficulty&&BANK_DIFFICULTIES.includes(input.difficulty)?input.difficulty:'any';
+ const checkpointSize:10|20|50=input.checkpointSize===10||input.checkpointSize===50?input.checkpointSize:20;
+ const r=await run(()=>traps.createCustomRun({
+  subjects:cleanSubjects,
+  sources:cleanSources.length>0?cleanSources:['all'],
+  difficulty:cleanDiff,
+  checkpointSize,
+  seed:input.seed??null,
+ }));
+ if(r.ok)revalidatePath('/bank');
+ return r;
+}
+export async function updateCustomRunAction(input:{
+ runId:string;
+ resumeHash?:string|null;
+ resumeItemId?:string|null;
+ answeredCount:number;
+ correctCount:number;
+ status?:traps.CustomRunStatus|null;
+}){
+ if(!input||typeof input.runId!=='string'||!uuid.test(input.runId))
+  return {ok:false,message:'Invalid custom set.'} as const;
+ const hasHash=typeof input.resumeHash==='string'&&input.resumeHash.length>0;
+ const hasId=typeof input.resumeItemId==='string'&&input.resumeItemId.length>0;
+ if(hasHash!==hasId)return {ok:false,message:'Invalid run position.'} as const;
+ if(hasHash&&(!hex32.test(input.resumeHash!)||!uuid.test(input.resumeItemId!)))
+  return {ok:false,message:'Invalid run position.'} as const;
+ if(!Number.isInteger(input.answeredCount)||input.answeredCount<0||input.answeredCount>100000
+  ||!Number.isInteger(input.correctCount)||input.correctCount<0||input.correctCount>input.answeredCount)
+  return {ok:false,message:'Invalid run progress.'} as const;
+ if(input.status!==undefined&&input.status!==null&&input.status!=='active'&&input.status!=='completed')
+  return {ok:false,message:'Invalid run status.'} as const;
+ const r=await run(()=>traps.updateCustomRun({
+  runId:input.runId,
+  resumeHash:hasHash?input.resumeHash!:null,
+  resumeItemId:hasId?input.resumeItemId!:null,
+  answeredCount:input.answeredCount,
+  correctCount:input.correctCount,
+  status:input.status??null,
+ }));
+ if(r.ok&&input.status==='completed')revalidatePath('/bank');
+ return r;
+}
+export async function dismissCustomRunAction(runId:string){
+ if(typeof runId!=='string'||!uuid.test(runId))
+  return {ok:false,message:'Invalid custom set.'} as const;
+ const r=await run(()=>traps.dismissCustomRun(runId));
+ if(r.ok)revalidatePath('/bank');
+ return r;
 }
 export async function contrastCardForConceptAction(conceptIdVal:string){
  if(typeof conceptIdVal!=='string'||!conceptIdVal.trim())return {ok:false,message:'Invalid concept.'} as const;

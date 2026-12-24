@@ -3,7 +3,7 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
 import Link from 'next/link';
 import {Button, EmptyState, LinkButton} from '../ui';
-import type {BankSourceCounts, BankSubject, ContrastCard, PagedQuizItem} from '../../lib/traps';
+import type {BankSourceCounts, BankSubject, ContrastCard, CustomRun, PagedQuizItem} from '../../lib/traps';
 import {PAGE_FETCH_SIZE, parseCursor, type SetSize} from '../../lib/paged-run';
 import {
   contrastSubjects,
@@ -14,12 +14,16 @@ import {
 } from '../../lib/bank-tabs';
 import {previewActions, realActions, type StudentActions} from './actions';
 import {BankFilterList, type BankChipFilter} from './BankFilterList';
+import {RecentCustomSets} from './RecentCustomSets';
 import {ReviewProvenance} from './ReviewProvenance';
 import {SetBuilder} from './SetBuilder';
 
 const n = (x: number) => x.toLocaleString('en-IN');
 
-export type BankHubActions = Pick<StudentActions, 'bankPageAction' | 'toggleSavedItemAction'>;
+export type BankHubActions = Pick<
+  StudentActions,
+  'bankPageAction' | 'toggleSavedItemAction' | 'createCustomRunAction' | 'dismissCustomRunAction'
+>;
 
 export function BankHub({
   subjects,
@@ -27,6 +31,8 @@ export function BankHub({
   poolCounts,
   savedSize,
   contrasts,
+  recentRuns = [],
+  nowMs,
   initialFilter = 'all',
   initialTab = 'subjects',
   savedSeed,
@@ -38,6 +44,8 @@ export function BankHub({
   poolCounts: BankSourceCounts | null;
   savedSize: SetSize;
   contrasts: ContrastCard[];
+  recentRuns?: CustomRun[];
+  nowMs?: number;
   initialFilter?: BankChipFilter;
   initialTab?: BankTab;
   savedSeed: string;
@@ -243,7 +251,8 @@ export function BankHub({
           ) : (
             <div className="rd-bank-grid">
               <div className="rd-bank-builder">
-                <SetBuilder subjects={subjects} initialCounts={poolCounts} initialSetSize={savedSize} />
+                <SetBuilder subjects={subjects} initialCounts={poolCounts} initialSetSize={savedSize} preview={preview} />
+                <RecentCustomSets initialRuns={recentRuns} nowMs={nowMs} preview={preview} actions={act} />
               </div>
               <BankFilterList subjects={subjects} total={total} initialFilter={initialFilter} />
             </div>

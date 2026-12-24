@@ -1,7 +1,8 @@
 'use client';
 
-import {useCallback, useEffect, useRef, useState} from 'react';
+import {useCallback, useEffect, useRef, useState, type MouseEvent} from 'react';
 import Link from 'next/link';
+import {useRouter} from 'next/navigation';
 import {Button, LinkButton, buttonClassName} from '../ui';
 import type {Confidence} from '../ui';
 import type {
@@ -57,10 +58,14 @@ export type BankContext = {
 };
 
 export type PagedRunConfig = {
+  /** Server-backed custom run ID when launched from SetBuilder or Recent custom sets. */
+  runId?: string;
   seed: string;
   initialResumeCursor: string | null;
-  /** Questions this run had already moved past when the page loaded (from the URL); display only. */
+  /** Questions this run had already moved past when the page loaded (from server run or URL). */
   initialPassed?: number;
+  /** Correct answers already recorded in this server-backed custom run. */
+  initialCorrect?: number;
   initialItems: PagedQuizItem[];
   initialRemainingFromPosition: number;
   initialNextCursor: string | null;
@@ -146,6 +151,7 @@ export function QuizFlow({
   /** True when mounted from the cached offline daily pack shell. */
   fromOfflineCache?: boolean;
 }) {
+  const router = useRouter();
   const act = preview ? previewActions : realActions;
   const [items, setItems] = useState<QuizItem[]>(() => (pagedRun ? pagedRun.initialItems : initialItems));
   const [answeredBefore] = useState(initialAnsweredBefore);
@@ -167,8 +173,10 @@ export function QuizFlow({
   const [actionBusy, setActionBusy] = useState<'undo' | 'bury' | 'suspend' | null>(null);
   const [actionNotice, setActionNotice] = useState<string | null>(null);
   const [previewReload, setPreviewReload] = useState(0);
+  const [exitNotice, setExitNotice] = useState<string | null>(null);
+  const [finishingSet, setFinishingSet] = useState(false);
 
-  // Paged run state: fetch cursor stays in memory only; resume cursor goes in the URL.
+  // Paged run state: fetch cursor stays in memory only; resume cursor goes in the URL and server run.
   const [hasMore, setHasMore] = useState<boolean>(() => Boolean(pagedRun?.initialHasMore));
   const [remainingAfterLoaded, setRemainingAfterLoaded] = useState<number>(() =>
     pagedRun ? Math.max(0, pagedRun.initialRemainingFromPosition - pagedRun.initialItems.length) : 0,
@@ -178,6 +186,48 @@ export function QuizFlow({
   const fetchCursorRef = useRef<string | null>(pagedRun?.initialNextCursor ?? null);
   const resumeCursorRef = useRef<string | null>(pagedRun?.initialResumeCursor ?? null);
   const fetchingRef = useRef(false);
+  const runAnsweredRef = useRef<number>(pagedRun?.initialPassed ?? 0);
+  const runCorrectRef = useRef<number>(pagedRun?.initialCorrect ?? 0);
+  const lastAnswerCorrectRef = useRef<boolean>(false);
+  const pendingRunUpdateRef = useRef<Promise<unknown> | null>(null);
+  const runCompletedRef = useRef<boolean>(false);
+
+  const persistCustomRun = useCallback(
+    (opts: {cursor: string | null; answered: number; correct: number; status?: 'active' | 'completed'}) => {
+      if (!pagedRun?.runId || preview) return Promise.resolve();
+      const parsed = parseCursor(opts.cursor);
+      if (opts.status === 'completed') runCompletedRef.current = true;
+      const promise = act
+        .updateCustomRunAction({
+          runId: pagedRun.runId,
+          resumeHash: parsed?.hash ?? null,
+          resumeItemId: parsed?.id ?? null,
+          answeredCount: opts.answered,
+          correctCount: opts.correct,
+          status: opts.status ?? null,
+        })
+        .catch(() => undefined);
+      pendingRunUpdateRef.current = promise;
+      return promise;
+    },
+    [act, pagedRun?.runId, preview],
+  );
+
+  const handleCustomExit = useCallback(
+    (e: MouseEvent<HTMLAnchorElement>) => {
+      if (!pagedRun?.runId || finished || preview) return;
+      e.preventDefault();
+      setExitNotice('Progress saved — resume anytime from Questions.');
+      const pending = pendingRunUpdateRef.current;
+      void Promise.all([
+        pending ? Promise.race([pending, new Promise((resolve) => setTimeout(resolve, 400))]) : Promise.resolve(),
+        new Promise((resolve) => setTimeout(resolve, 250)),
+      ]).then(() => {
+        router.push(pagedRun.backHref);
+      });
+    },
+    [finished, pagedRun?.backHref, pagedRun?.runId, preview, router],
+  );
 
   const requestKey = useRef<string | null>(null);
   const sending = useRef(false);
@@ -264,9 +314,17 @@ export function QuizFlow({
   // If the student was waiting for a page and the pool turned out to be empty, close the run cleanly.
   useEffect(() => {
     if (pagedRun && !finished && !checkpointOpen && !hasMore && !fetchingMore && index >= items.length) {
+      if (pagedRun.runId && !runCompletedRef.current) {
+        void persistCustomRun({
+          cursor: resumeCursorRef.current,
+          answered: runAnsweredRef.current,
+          correct: runCorrectRef.current,
+          status: 'completed',
+        });
+      }
       setFinished(true);
     }
-  }, [checkpointOpen, fetchingMore, finished, hasMore, index, items.length, pagedRun]);
+  }, [checkpointOpen, fetchingMore, finished, hasMore, index, items.length, pagedRun, persistCustomRun]);
 
   // Cache Today's paper (stems, options, itemIds, versionIds — never keys/rationales) in IndexedDB when loaded online.
   useEffect(() => {
@@ -350,7 +408,19 @@ export function QuizFlow({
       setAnswers((list) => list.slice(0, -1));
       if (pagedRun) {
         setStretchAnswers((list) => list.slice(0, -1));
-        setRunAnswered((n) => Math.max(0, n - 1));
+        runAnsweredRef.current = Math.max(0, runAnsweredRef.current - 1);
+        if (lastAnswerCorrectRef.current) {
+          runCorrectRef.current = Math.max(0, runCorrectRef.current - 1);
+        }
+        lastAnswerCorrectRef.current = false;
+        setRunAnswered(runAnsweredRef.current);
+        if (pagedRun.runId) {
+          void persistCustomRun({
+            cursor: resumeCursorRef.current,
+            answered: runAnsweredRef.current,
+            correct: runCorrectRef.current,
+          });
+        }
       }
       setPreviewReload((n) => n + 1);
       setActionNotice('Last answer undone. Choose again.');
@@ -436,7 +506,21 @@ export function QuizFlow({
     setAnswers((list) => [...list, ans]);
     if (pagedRun) {
       setStretchAnswers((list) => [...list, ans]);
-      setRunAnswered((n) => n + 1);
+      runAnsweredRef.current += 1;
+      if (r.data.correct) runCorrectRef.current += 1;
+      lastAnswerCorrectRef.current = r.data.correct;
+      setRunAnswered(runAnsweredRef.current);
+      if (pagedRun.runId) {
+        const currentPaged = item as PagedQuizItem;
+        const nextCursor = currentPaged.posHash
+          ? formatCursor(currentPaged.posHash, currentPaged.itemId)
+          : resumeCursorRef.current;
+        void persistCustomRun({
+          cursor: nextCursor,
+          answered: runAnsweredRef.current,
+          correct: runCorrectRef.current,
+        });
+      }
     }
   }
 
@@ -449,6 +533,7 @@ export function QuizFlow({
     session.resetForNextQuestion();
 
     if (pagedRun) {
+      const wasRevealed = Boolean(reveal);
       const currentPaged = items[index] as PagedQuizItem | undefined;
       if (currentPaged?.posHash && typeof window !== 'undefined') {
         const cursor = formatCursor(currentPaged.posHash, currentPaged.itemId);
@@ -461,8 +546,24 @@ export function QuizFlow({
       setReveal(null);
 
       if (!moreAhead) {
+        if (pagedRun.runId && !runCompletedRef.current) {
+          void persistCustomRun({
+            cursor: resumeCursorRef.current,
+            answered: runAnsweredRef.current,
+            correct: runCorrectRef.current,
+            status: 'completed',
+          });
+        }
         setFinished(true);
         return;
+      }
+
+      if (pagedRun.runId && !wasRevealed) {
+        void persistCustomRun({
+          cursor: resumeCursorRef.current,
+          answered: runAnsweredRef.current,
+          correct: runCorrectRef.current,
+        });
       }
 
       const nextIndex = index + 1;
@@ -556,6 +657,18 @@ export function QuizFlow({
     focusNewQuestion.current = true;
   }
 
+  async function finishCustomSet() {
+    if (!pagedRun?.runId || finishingSet) return;
+    setFinishingSet(true);
+    await persistCustomRun({
+      cursor: resumeCursorRef.current,
+      answered: runAnsweredRef.current,
+      correct: runCorrectRef.current,
+      status: 'completed',
+    });
+    router.push(pagedRun.backHref);
+  }
+
   // Paged run checkpoint summary (every N questions, while more remain)
   if (pagedRun && checkpointOpen) {
     const leftAtCheckpoint = Math.max(0, items.length - index) + Math.max(0, remainingAfterLoaded);
@@ -567,6 +680,10 @@ export function QuizFlow({
         scopeName={pagedRun.scopeName}
         backHref={pagedRun.backHref}
         onKeepGoing={keepGoing}
+        onFinishSet={pagedRun.runId ? () => void finishCustomSet() : undefined}
+        finishingSet={finishingSet}
+        onExitClick={pagedRun.runId ? handleCustomExit : undefined}
+        exitNotice={exitNotice}
       />
     );
   }
@@ -698,6 +815,8 @@ export function QuizFlow({
       current={Math.max(0, pagedStretchCurrent)}
       total={pagedStretchTotal}
       exitHref={pagedRun?.backHref ?? bank?.backHref}
+      onExitClick={pagedRun?.runId ? handleCustomExit : undefined}
+      exitNotice={exitNotice}
       mode={mode}
       runStatus={pagedStatus}
       srHeading={title ?? (extra ? EXTRA_LABEL : LABEL[mode])}
@@ -813,6 +932,10 @@ function PagedCheckpointSummary({
   scopeName,
   backHref,
   onKeepGoing,
+  onFinishSet,
+  finishingSet = false,
+  onExitClick,
+  exitNotice,
 }: {
   answers: Answer[];
   runAnswered: number;
@@ -820,6 +943,10 @@ function PagedCheckpointSummary({
   scopeName: string;
   backHref: string;
   onKeepGoing: () => void;
+  onFinishSet?: () => void;
+  finishingSet?: boolean;
+  onExitClick?: (e: MouseEvent<HTMLAnchorElement>) => void;
+  exitNotice?: string | null;
 }) {
   const right = answers.filter((a) => a.correct).length;
   const sureWrong = [...new Set(answers.filter((a) => !a.correct && a.sure).map((a) => a.title))];
@@ -828,6 +955,8 @@ function PagedCheckpointSummary({
     <PracticeSessionSummary
       headerLabel={`${scopeName} checkpoint`}
       exitHref={backHref}
+      onExitClick={onExitClick}
+      exitNotice={exitNotice}
       mode="bank"
       mark={<ExaminerScoreMark score={right} total={answers.length} />}
       heading={
@@ -840,9 +969,21 @@ function PagedCheckpointSummary({
           <Button size="lg" className="student-cta" onClick={onKeepGoing}>
             Keep going
           </Button>
-          <LinkButton href={backHref} variant="secondary" size="lg" className="student-cta">
-            Stop here
-          </LinkButton>
+          {onFinishSet ? (
+            <Button
+              variant="secondary"
+              size="lg"
+              className="student-cta"
+              loading={finishingSet}
+              onClick={onFinishSet}
+            >
+              Finish set
+            </Button>
+          ) : (
+            <LinkButton href={backHref} variant="secondary" size="lg" className="student-cta">
+              Stop here
+            </LinkButton>
+          )}
         </>
       }
     >

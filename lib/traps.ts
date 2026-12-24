@@ -1,7 +1,8 @@
 import 'server-only';
 import {cache} from 'react';
 import {asVerifiedOnce,asVerifiedOnceBatch,asVerifiedPipelined,authConfig,errorCode,type RuntimeTiming} from './session';
-import type {BankDifficulty,BankSource} from './paged-run';
+import type {BankDifficulty,BankSource,SetSize} from './paged-run';
+import type {CustomRun,CustomRunStatus} from './custom-runs';
 
 // Typed wrappers over the traps.* RPCs. Identity always comes from the server
 // session (asVerified sets request.jwt.claims); nothing here trusts the client.
@@ -66,7 +67,7 @@ export type ConceptClearance={conceptId:string;title:string;subject:string;episo
  sureCorrect:{itemId:string;at:string}[];clearedAt:string|null;nextEligibleOn:string|null;
  attempts:{itemId:string;answeredAt:string;confidence:'sure'|'unsure'|'guess'|null;correct:boolean;mode:Mode;missReason:MissReason|null}[];
  missReasons:Partial<Record<MissReason,number>>;answeredToday:boolean};
-export type {BankSource,BankDifficulty};
+export type {BankSource,BankDifficulty,SetSize,CustomRun,CustomRunStatus};
 export type BankSourceCounts=Record<BankSource,number>;
 export type PagedQuizItem=QuizItem&{posHash:string};
 export type BankPage={seed:string;items:PagedQuizItem[];remainingFromPosition:number;nextCursor:string|null;hasMore:boolean;heldInScope:number};
@@ -184,6 +185,29 @@ export const bankPage=(input:{subjects?:string[]|null;concept?:string|null;sourc
  ]);
 export const bankPoolSourceCounts=(subjects:string[]|null=null,concept:string|null=null,difficulty:BankDifficulty='any')=>
  optionalRpc<BankSourceCounts>('select traps.bank_pool_source_counts($1::text[],$2,$3) as r',[subjects,concept,difficulty]);
+export const createCustomRun=(input:{subjects?:string[]|null;sources?:BankSource[];difficulty?:BankDifficulty;checkpointSize?:SetSize;seed?:string|null})=>
+ optionalRpc<CustomRun>('select traps.create_custom_run($1::text[],$2::text[],$3,$4,$5) as r',[
+  input.subjects&&input.subjects.length>0?input.subjects:null,
+  input.sources&&input.sources.length>0?input.sources:['all'],
+  input.difficulty??'any',
+  input.checkpointSize??20,
+  input.seed??null,
+ ]);
+export const getCustomRun=(runId:string)=>
+ optionalRpc<CustomRun>('select traps.get_custom_run($1::uuid) as r',[runId]);
+export const recentCustomRuns=(limit=5)=>
+ optionalRpc<CustomRun[]>('select traps.recent_custom_runs($1) as r',[limit]);
+export const updateCustomRun=(input:{runId:string;resumeHash?:string|null;resumeItemId?:string|null;answeredCount:number;correctCount:number;status?:CustomRunStatus|null})=>
+ optionalRpc<CustomRun>('select traps.update_custom_run($1::uuid,$2,$3::uuid,$4,$5,$6) as r',[
+  input.runId,
+  input.resumeHash??null,
+  input.resumeItemId??null,
+  input.answeredCount,
+  input.correctCount,
+  input.status??null,
+ ]);
+export const dismissCustomRun=(runId:string)=>
+ optionalRpc<boolean>('select traps.dismiss_custom_run($1::uuid) as r',[runId]);
 export const subjectReadiness=()=>optionalRpc<SubjectReadinessRow[]>('select traps.subject_readiness() as r');
 export const myQuestionIssues=()=>optionalRpc<QuestionIssueRow[]>('select traps.my_question_issues() as r');
 export const resolvedIssuesCount=()=>optionalRpc<number>('select traps.resolved_issues_count() as r');
