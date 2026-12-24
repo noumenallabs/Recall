@@ -501,14 +501,25 @@ test('control border and chart tokens meet WCAG 2.2 1.4.11 (3:1 non-text contras
 
   const hcLightMatch = hcMatch[1].match(/:root,\s*\[data-theme="light"\]\s*\{([^}]*)\}/);
   const hcDarkMatch = hcMatch[1].match(/\[data-theme="dark"\]\s*\{([^}]*)\}/);
+  const hcSysDarkMatch = hcMatch[1].match(/@media\s*\(prefers-color-scheme:\s*dark\)\s*\{\s*:root:not\(\[data-theme="light"\]\)\s*\{([^}]*)\}/);
   assert.ok(hcLightMatch, 'Found high-contrast light overrides');
   assert.ok(hcDarkMatch, 'Found high-contrast dark overrides');
+  assert.ok(hcSysDarkMatch, 'Found high-contrast system dark overrides');
+
+  const hcDarkOverrides = parseVars(hcDarkMatch[1]);
+  const hcSysDarkOverrides = parseVars(hcSysDarkMatch[1]);
+  assert.deepEqual(
+    hcSysDarkOverrides,
+    hcDarkOverrides,
+    'High-contrast OS dark (:root:not([data-theme="light"])) tokens must exactly match [data-theme="dark"] high-contrast tokens',
+  );
 
   const light = parseVars(lightMatch[1]);
   const dark = parseVars(darkMatch[1]);
   const sysDark = parseVars(sysDarkMatch[1]);
   const hcLight = {...light, ...parseVars(hcLightMatch[1])};
-  const hcDark = {...dark, ...parseVars(hcDarkMatch[1])};
+  const hcDark = {...dark, ...hcDarkOverrides};
+  const hcSysDark = {...sysDark, ...hcSysDarkOverrides};
 
   const themes = [
     ['light', light],
@@ -516,6 +527,7 @@ test('control border and chart tokens meet WCAG 2.2 1.4.11 (3:1 non-text contras
     ['system-dark', sysDark],
     ['high-contrast-light', hcLight],
     ['high-contrast-dark', hcDark],
+    ['high-contrast-system-dark', hcSysDark],
   ];
 
   const fgTokens = ['--control-border', '--chart-hold', '--chart-unseen'];
@@ -670,4 +682,13 @@ test('CSS contrast and focus-outline guards reject regression fixtures', () => {
   `;
   const outlineHits = findUnguardedOutlineNone(outlineFixture, 'fixture.css');
   assert.equal(outlineHits.length, 2, `Expected 2 outline violations, got: ${outlineHits.join(', ')}`);
+});
+test('public/help-tour/index.html declares color-scheme and dark-mode background', () => {
+  const html = readFileSync(join(ROOT, 'public/help-tour/index.html'), 'utf8');
+  assert.match(html, /color-scheme\s*:\s*light\s+dark\s*;/, 'public/help-tour/index.html must declare color-scheme: light dark');
+  assert.match(
+    html,
+    /@media\s*\(\s*prefers-color-scheme\s*:\s*dark\s*\)\s*\{[\s\S]*?background\s*:/,
+    'public/help-tour/index.html must define a prefers-color-scheme: dark background rule',
+  );
 });
