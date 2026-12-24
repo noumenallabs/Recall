@@ -3,6 +3,7 @@
 import {useEffect, useState} from 'react';
 import {QuizFlow} from './QuizFlow';
 import {FocusHeader} from './FocusHeader';
+import {PracticeSkeleton} from './LoadingSkeletons';
 import {Button, EmptyState} from '../ui';
 import {PwaManager} from '../ui/PwaManager';
 import {readOfflineDailyPack, type OfflineDailyPackRecord} from '../../lib/offline-pack';
@@ -63,11 +64,7 @@ export function OfflinePracticeShell() {
       <>
         <PwaManager />
         <main id="main-content" tabIndex={-1} className="student-main">
-          <div className="student-stack focus-session">
-            <FocusHeader label="Today’s paper" />
-            <h1 className="student-h1">Loading offline paper…</h1>
-            <p className="student-muted" role="status">Checking your cached daily questions on this device.</p>
-          </div>
+          <PracticeSkeleton label="Loading offline paper" />
         </main>
       </>
     );
