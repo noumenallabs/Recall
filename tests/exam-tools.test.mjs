@@ -1,0 +1,205 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {LAB_PANELS, LAB_VALUES, filterLabValues, groupLabValuesByPanel} from '../lib/lab-values.mjs';
+import {
+  allClear,
+  applyMemory,
+  applyPercent,
+  applySqrt,
+  clearEntry,
+  createCalculatorState,
+  evaluateEquals,
+  inputBackspace,
+  inputDecimal,
+  inputDigit,
+  inputOperator,
+  toggleSign,
+} from '../lib/calculator.mjs';
+import {resolveReviewShortcut} from '../lib/review-shortcuts.mjs';
+import {resolvePracticeShortcut} from '../lib/practice-session.mjs';
+
+const src = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
+
+test('lab values dataset covers all 6 required panels with Conventional and SI units', () => {
+  const panelIds = LAB_PANELS.map((p) => p.id);
+  assert.deepEqual(panelIds, [
+    'electrolytes-abg',
+    'serum-chemistry',
+    'hematology',
+    'coagulation',
+    'urine',
+    'csf',
+  ]);
+
+  const grouped = groupLabValuesByPanel(LAB_VALUES);
+  assert.equal(grouped.length, 6);
+  for (const group of grouped) {
+    assert.ok(group.items.length >= 4, `Panel ${group.id} has at least 4 entries`);
+    for (const item of group.items) {
+      assert.ok(item.name.length > 0);
+      assert.ok(item.conventional.range.length > 0);
+      assert.ok(item.si.range.length > 0);
+    }
+  }
+});
+
+test('filterLabValues searches names and common abbreviations case-insensitively in under 50ms', () => {
+  const start = performance.now();
+  const hco3 = filterLabValues('HCO3');
+  const hco3Minus = filterLabValues('hco3-');
+  const albumin = filterLabValues('albumin');
+  const hb = filterLabValues('Hb');
+  const na = filterLabValues('Na+');
+  const ca = filterLabValues('Ca2+');
+  const pth = filterLabValues('PTH');
+  const cr = filterLabValues('Cr');
+  const elapsed = performance.now() - start;
+
+  assert.ok(elapsed < 50, `Expected search under 50ms, took ${elapsed.toFixed(2)}ms`);
+  assert.ok(hco3.some((v) => v.id === 'bicarbonate'));
+  assert.ok(hco3Minus.some((v) => v.id === 'bicarbonate'));
+  assert.ok(albumin.some((v) => v.id === 'albumin'));
+  assert.ok(hb.some((v) => v.id === 'hemoglobin'));
+  assert.ok(na.some((v) => v.id === 'sodium'));
+  assert.ok(ca.some((v) => v.id === 'calcium-total'));
+  assert.ok(pth.some((v) => v.id === 'pth'));
+  assert.ok(cr.some((v) => v.id === 'creatinine'));
+
+  const alb = albumin.find((v) => v.id === 'albumin');
+  assert.deepEqual(alb?.conventional, {range: '3.5–5.0', unit: 'g/dL'});
+  assert.deepEqual(alb?.si, {range: '35–50', unit: 'g/L'});
+
+  assert.equal(filterLabValues('nonexistent-xyz-lab').length, 0);
+});
+
+test('calculator computes four-function arithmetic, albumin-corrected anion gap, unary ops, and memory', () => {
+  // Albumin-corrected anion gap: Na 136 - Cl 108 - HCO3 16 = 12
+  let s = createCalculatorState();
+  for (const d of '136') s = inputDigit(s, d);
+  s = inputOperator(s, '-');
+  for (const d of '108') s = inputDigit(s, d);
+  s = inputOperator(s, '-');
+  for (const d of '16') s = inputDigit(s, d);
+  s = evaluateEquals(s);
+  assert.equal(s.display, '12');
+
+  // Store 12 in memory, compute 2.5 * (4 - 1.6) = 6, add memory -> 18
+  s = applyMemory(s, 'M+');
+  assert.equal(s.memory, 12);
+
+  s = inputDigit(s, '4');
+  s = inputOperator(s, '-');
+  s = inputDigit(s, '1');
+  s = inputDecimal(s);
+  s = inputDigit(s, '6');
+  s = evaluateEquals(s);
+  assert.equal(s.display, '2.4');
+
+  s = inputOperator(s, '*');
+  s = inputDigit(s, '2');
+  s = inputDecimal(s);
+  s = inputDigit(s, '5');
+  s = evaluateEquals(s);
+  assert.equal(s.display, '6');
+
+  s = applyMemory(s, 'M+');
+  assert.equal(s.memory, 18);
+
+  s = applyMemory(s, 'MR');
+  assert.equal(s.display, '18');
+
+  s = applyMemory(s, 'M-');
+  assert.equal(s.memory, 0);
+
+  s = applyMemory(s, 'M+');
+  s = applyMemory(s, 'MC');
+  assert.equal(s.memory, 0);
+
+  // Square root, sign toggle, percent, backspace, clearEntry, allClear
+  s = allClear(s);
+  s = inputDigit(s, '8');
+  s = inputDigit(s, '1');
+  s = applySqrt(s);
+  assert.equal(s.display, '9');
+
+  s = toggleSign(s);
+  assert.equal(s.display, '-9');
+  s = applySqrt(s);
+  assert.equal(s.display, 'Error');
+  assert.equal(s.error, true);
+
+  // Division by zero -> Error, cleared by digit or AC
+  s = allClear(s);
+  s = inputDigit(s, '5');
+  s = inputOperator(s, '/');
+  s = inputDigit(s, '0');
+  s = evaluateEquals(s);
+  assert.equal(s.display, 'Error');
+  assert.equal(s.error, true);
+
+  s = inputDigit(s, '2');
+  s = inputDigit(s, '5');
+  s = inputDigit(s, '0');
+  s = inputBackspace(s);
+  assert.equal(s.display, '25');
+  s = applyPercent(s);
+  assert.equal(s.display, '0.25');
+
+  // Clear entry preserves pending operator & accumulator
+  s = allClear(s);
+  s = inputDigit(s, '1');
+  s = inputDigit(s, '0');
+  s = inputOperator(s, '+');
+  s = inputDigit(s, '9');
+  s = clearEntry(s);
+  assert.equal(s.display, '0');
+  s = inputDigit(s, '5');
+  s = evaluateEquals(s);
+  assert.equal(s.display, '15');
+});
+
+test('review and practice shortcuts pause when calculator or lab search has focus', () => {
+  for (const key of ['1', '4', 'a', 'd', 's', 'u', 'g', 'Enter', ' ']) {
+    assert.equal(
+      resolveReviewShortcut(
+        {key, isToolFocused: true},
+        {phase: 'test', optionCount: 4, hasSelection: true, canBury: true, canSuspend: true},
+      ),
+      null,
+      `resolveReviewShortcut should ignore ${key} when isToolFocused is true`,
+    );
+    assert.equal(
+      resolvePracticeShortcut({
+        key,
+        isToolFocused: true,
+        revealed: false,
+        locked: false,
+        optionCount: 4,
+        askConfidence: true,
+        selectedCount: 1,
+      }),
+      null,
+      `resolvePracticeShortcut should ignore ${key} when isToolFocused is true`,
+    );
+  }
+});
+
+test('FocusHeader, ServerMockFlow, and MockExamFlow render ExamTools without breaking offline client-side rules', () => {
+  assert.match(src('components/student/FocusHeader.tsx'), /<ExamTools\s*\/>/);
+  assert.match(src('components/student/ServerMockFlow.tsx'), /<ExamTools\s*\/>/);
+  assert.match(src('components/student/MockExamFlow.tsx'), /<ExamTools\s*\/>/);
+
+  const examToolsSrc = src('components/student/ExamTools.tsx');
+  assert.match(examToolsSrc, /aria-keyshortcuts="Shift\+L"/);
+  assert.match(examToolsSrc, /aria-keyshortcuts="Shift\+C"/);
+  assert.match(examToolsSrc, /\(min-width:\s*960px\)/);
+
+  const labPanelSrc = src('components/student/LabReferencePanel.tsx');
+  assert.match(labPanelSrc, /<Sheet\b/);
+  assert.doesNotMatch(labPanelSrc, /fetch\(/);
+
+  const calcSrc = src('components/student/BasicCalculator.tsx');
+  assert.match(calcSrc, /<Sheet\b/);
+  assert.doesNotMatch(calcSrc, /fetch\(/);
+});

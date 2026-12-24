@@ -20,6 +20,7 @@ export function resolvePracticeShortcut(input: {
   altKey?: boolean;
   defaultPrevented?: boolean;
   isTextField?: boolean;
+  isToolFocused?: boolean;
   isInteractive?: boolean;
   isRadio?: boolean;
   revealed: boolean;

@@ -18,6 +18,7 @@ import {
 } from '../../lib/mock-exam';
 import { CalibrationGauge, ExamStructureDiagram, ProgressRing, TimelineBar } from '../svg/Charts';
 import { OptionButton, RadioGroup, useAnnouncer } from '../ui';
+import { ExamTools } from './ExamTools';
 
 export interface MockExamFlowProps {
   items: MockItem[];
@@ -336,21 +337,24 @@ export function MockExamFlow({
               {item.subject ? ` · ${item.subject}` : ''}
             </span>
           </div>
-          <div className="mock-timer">
-            <ProgressRing
-              value={remainingMs}
-              max={Math.max(1, activeSection.durationMs)}
-              size={32}
-              strokeWidth={3}
-              tone="blue"
-              label={`Section time remaining ${formatCountdown(remainingMs)}`}
-            />
-            <div
-              className={lowTime ? 'ui-num mock-timer__val mock-timer__val--low' : 'ui-num mock-timer__val'}
-              aria-live="off"
-            >
-              {formatCountdown(remainingMs)}
+          <div className="et-mock-controls">
+            <div className="mock-timer">
+              <ProgressRing
+                value={remainingMs}
+                max={Math.max(1, activeSection.durationMs)}
+                size={32}
+                strokeWidth={3}
+                tone="blue"
+                label={`Section time remaining ${formatCountdown(remainingMs)}`}
+              />
+              <div
+                className={lowTime ? 'ui-num mock-timer__val mock-timer__val--low' : 'ui-num mock-timer__val'}
+                aria-live="off"
+              >
+                {formatCountdown(remainingMs)}
+              </div>
             </div>
+            <ExamTools />
           </div>
         </header>
 
