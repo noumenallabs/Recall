@@ -18,9 +18,7 @@ export default async function StudentLayout({children}: {children: ReactNode}) {
   return (
     <LiveRegionProvider>
       <StudentShell showGuide={onboardingEnabled()}>
-        <div id="main-content" tabIndex={-1}>
-          {children}
-        </div>
+        {children}
       </StudentShell>
     </LiveRegionProvider>
   );
