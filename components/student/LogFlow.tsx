@@ -584,7 +584,9 @@ export function LogFlow({
       setBulkText('');
       setBulkTruncated(null);
       setBulkRowStatus({});
-      setNotice(`Added ${plural(saved, 'trap', 'traps')} from bulk import.`);
+      const doneNotice = `Added ${plural(saved, 'trap', 'traps')} from bulk import.`;
+      setNotice(doneNotice);
+      announcePolite(doneNotice);
     } else {
       setNotice(`Saved ${saved} of ${settled.length}. Retry the ${failed} failed ${failed === 1 ? 'row' : 'rows'} below.`);
     }

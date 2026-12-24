@@ -3,7 +3,7 @@
 import {useActionState, useEffect} from 'react';
 import {useRouter} from 'next/navigation';
 import {upgradeGuestEmail, type GuestUpgradeState} from '../../app/actions';
-import {Button} from '../ui';
+import {Button, TextField, useAnnouncer} from '../ui';
 import {clearRecallStorage} from './ProfileScope';
 
 const INITIAL: GuestUpgradeState = {step: 'email'};
@@ -16,6 +16,7 @@ export function GuestUpgradeForm({
   onDone?: (email?: string) => void;
 }) {
   const router = useRouter();
+  const {announceAssertive, announcePolite} = useAnnouncer();
   const [state, action, pending] = useActionState(upgradeGuestEmail, INITIAL);
 
   useEffect(() => {
@@ -25,28 +26,47 @@ export function GuestUpgradeForm({
     }
   }, [state.step, state.email, redirectTo, onDone, router]);
 
+  useEffect(() => {
+    if (state.step === 'done') {
+      announcePolite(state.message ?? `Progress saved to ${state.email}.`);
+      return;
+    }
+    if (!state.message) return;
+    if (state.tone === 'error') {
+      announceAssertive(state.message);
+    } else {
+      announcePolite(state.message);
+    }
+  }, [state, announceAssertive, announcePolite]);
+
   if (state.step === 'done') {
     return (
-      <p className="ui-small" role="status">
+      <p className="ui-small">
         {state.message ?? `Progress saved to ${state.email}.`}
       </p>
     );
   }
 
+  const emailError = state.step === 'email' && state.tone === 'error' ? state.message : undefined;
+  const tokenError = state.step === 'code' && state.tone === 'error' ? state.message : undefined;
+  const hasFieldError = Boolean(emailError || tokenError);
+
   return (
-    <form className="accessform" action={action}>
+    <form className="accessform" action={action} noValidate>
       {redirectTo ? <input type="hidden" name="redirectTo" value={redirectTo} /> : null}
 
       {state.step === 'email' ? (
         <>
-          <label htmlFor="upgrade-email">Email address</label>
-          <input
-            type="email"
+          <TextField
             id="upgrade-email"
             name="email"
+            type="email"
+            label="Email address"
             autoComplete="email"
             maxLength={254}
             required
+            error={emailError}
+            className="accessform__field"
           />
           <Button type="submit" variant="primary" size="lg" loading={pending}>
             {pending ? 'Sending code…' : 'Send verification code'}
@@ -60,15 +80,17 @@ export function GuestUpgradeForm({
           <p className="ui-small student-muted">
             Code requested for <strong>{state.email}</strong>
           </p>
-          <label htmlFor="upgrade-token">6-digit code</label>
-          <input
+          <TextField
             id="upgrade-token"
             name="token"
+            label="6-digit code"
             inputMode="numeric"
             autoComplete="one-time-code"
             pattern="[0-9]{6}"
             maxLength={6}
             required
+            error={tokenError}
+            className="accessform__field"
           />
           <Button type="submit" variant="primary" size="lg" loading={pending}>
             {pending ? 'Verifying…' : 'Verify and save progress'}
@@ -146,11 +168,8 @@ export function GuestUpgradeForm({
         </>
       ) : null}
 
-      {state.message && state.step !== 'conflict' ? (
-        <p
-          className={`ui-small ${state.tone === 'error' ? 'student-error' : 'student-muted'}`}
-          role="status"
-        >
+      {state.message && state.step !== 'conflict' && !hasFieldError ? (
+        <p className={`ui-small ${state.tone === 'error' ? 'student-error' : 'student-muted'}`}>
           {state.message}
         </p>
       ) : null}
