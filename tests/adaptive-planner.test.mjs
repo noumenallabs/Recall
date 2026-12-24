@@ -265,6 +265,30 @@ test('server study_profile, save_planner, adaptive daily quota, push subscriptio
   assert.equal(profile3.reminderChannel, 'push');
   assert.equal(profile3.hasPushSubscription, true);
 
+  // Switching exam via traps.set_prefs preserves showMarks/reminders and works with exam dates > 2 years ahead
+  const targetFar = addDaysIso(today, 900);
+  const farSaved = (await as(student, 'traps.save_planner($1::date, $2)', [targetFar, 90])).rows[0].res;
+  assert.equal(farSaved.targetSitting, targetFar);
+  await as(student, 'traps.set_prefs($1, $2, $3, $4, $5, $6)', [
+    'neetpg',
+    profile3.showMarks,
+    profile3.reminder,
+    profile3.reminderTz,
+    profile3.reminderEnabled,
+    profile3.reminderChannel,
+  ]);
+  const profileAfterSwitch = (await as(student, 'traps.study_profile()')).rows[0].res;
+  assert.equal(profileAfterSwitch.exam, 'neetpg');
+  assert.equal(profileAfterSwitch.showMarks, true);
+  assert.equal(profileAfterSwitch.reminder, '08:30');
+  assert.equal(profileAfterSwitch.reminderTz, 'America/New_York');
+  assert.equal(profileAfterSwitch.reminderEnabled, true);
+  assert.equal(profileAfterSwitch.reminderChannel, 'push');
+  assert.equal(profileAfterSwitch.targetSitting, targetFar);
+
+  // Restore target37 for reminder candidates check below
+  await as(student, 'traps.save_planner($1::date, $2)', [target37, 90]);
+
   // Reminder candidates returns this student with due count and push subscriptions
   const candidates = (await asCron('traps.reminder_candidates()')).rows[0].res;
   assert.equal(candidates.length, 1);
@@ -410,8 +434,8 @@ test('inverted planner queries, composite bundles, EXPLAIN plans, and bounded bu
       as(student, 'traps.study_profile()').then((r) => r.rows[0].res),
     ]);
 
-    assert.deepEqual(homeTrue, {trapSummary, progress: prog, home, activity: act7, onboarding: ob, queues, resolvedIssues}, `${label}: home_bundle(true) mismatch`);
-    assert.deepEqual(homeFalse, {trapSummary, progress: prog, home, activity: act7, onboarding: null, queues, resolvedIssues}, `${label}: home_bundle(false) mismatch`);
+    assert.deepEqual(homeTrue, {trapSummary, progress: prog, home, activity: act7, onboarding: ob, queues, resolvedIssues, profile}, `${label}: home_bundle(true) mismatch`);
+    assert.deepEqual(homeFalse, {trapSummary, progress: prog, home, activity: act7, onboarding: null, queues, resolvedIssues, profile}, `${label}: home_bundle(false) mismatch`);
     assert.deepEqual(progBundle, {progress: prog, home, onboarding: ob, overview, activity: act60, readiness, profile}, `${label}: progress_bundle() mismatch`);
   };
 
@@ -535,4 +559,34 @@ test('inverted planner queries, composite bundles, EXPLAIN plans, and bounded bu
   } catch (err) {
     if (!(err instanceof RollbackSentinel)) throw err;
   }
+});
+
+describe('CountdownPlanner exam toggle and server action validation contracts', () => {
+  it('ProgressView passes initialExam={exam} into CountdownPlanner with inline NEET-PG/INI-CET toggle', async () => {
+    const progressView = await readFile('components/student/ProgressView.tsx', 'utf8');
+    assert.match(progressView, /<CountdownPlanner[\s\S]*initialExam=\{exam\}/);
+
+    const planner = await readFile('components/student/CountdownPlanner.tsx', 'utf8');
+    assert.match(planner, /initialExam\?: ExamKey/);
+    assert.match(planner, /act\.setExamTrackAction\(nextExam\)/);
+    assert.match(planner, />NEET-PG<\/button>|NEET-PG/);
+    assert.match(planner, />INI-CET<\/button>|INI-CET/);
+  });
+
+  it('student-actions validates exam setup inputs and preserves prefs in setExamTrackAction', async () => {
+    const actions = await readFile('app/student-actions.ts', 'utf8');
+    assert.match(actions, /export async function saveExamSetupAction/);
+    assert.match(actions, /!isValidSittingDate\(input\.targetSitting\)/);
+    assert.match(actions, /input\.dailyMinutes<15\|\|input\.dailyMinutes>360/);
+    assert.match(actions, /traps\.saveOnboardingPaper\(input\.exam,input\.targetSitting,input\.dailyMinutes\)/);
+    assert.match(actions, /traps\.finishOnboarding\('complete'\)/);
+
+    assert.match(actions, /export async function dismissExamSetupAction/);
+    assert.match(actions, /traps\.finishOnboarding\('skip'\)/);
+
+    assert.match(actions, /export async function setExamTrackAction/);
+    assert.match(actions, /traps\.studyProfile\(\)\)\?\?\(await traps\.studentPrefs\(\)\)/);
+    assert.match(actions, /showMarks:current\?\.showMarks\?\?false/);
+    assert.match(actions, /reminder:current\?\.reminder\?\?null/);
+  });
 });

@@ -40,6 +40,7 @@ test('a visitor starts without an account, studies, and keeps progress across re
  await page.goto('/');
  await expect(page.getByRole('heading',{name:'The bank, by subject',exact:true})).toBeVisible();
 
+ await page.getByRole('link',{name:'My tests'}).first().click();
  await page.getByRole('link',{name:'Log a miss'}).first().click();
  await page.getByRole('radio', {name: 'Other'}).click();
  await page.getByLabel('Platform name').fill('Fixture platform');
@@ -119,6 +120,7 @@ test('baseline check, then daily practice and progress; keys stay on the server'
   await expect(page.locator('.q2-header__count')).toHaveText(`${i+1}/3`);
   if(i===0){
    expect(await axeViolations(page)).toEqual([]);
+   await page.getByRole('button',{name:'More options',exact:true}).click();
    await page.getByRole('button',{name:'Report',exact:true}).click();
    await page.getByLabel('Issue category').selectOption('answer_key');
    await page.getByRole('button',{name:'Send report'}).click();
@@ -157,8 +159,12 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  await page.reload();
  await expect(examDate).toHaveValue('');
  await expect(countdownRow).toContainText('Set a date');
- await examDate.fill('2099-01-01');
- await expect(page.getByRole('img',{name:/^Exam runway/})).toHaveCount(1);
+ // A fill that lands before hydration is dropped by the controlled input, so retry until it sticks.
+ await expect(async()=>{
+  await examDate.fill('');
+  await examDate.fill('2099-01-01');
+  await expect(page.getByRole('img',{name:/^Exam runway/})).toHaveCount(1,{timeout:1000});
+ }).toPass();
  await expect(page.getByText('Plan saved across devices.')).toBeVisible();
  await page.reload();
  await expect(countdownRow).toContainText(/\d+ days left/);
@@ -651,4 +657,80 @@ test('offline banner is a labelled landmark',async({page,context})=>{
  const violations=(await new AxeBuilder({page}).analyze()).violations.map(v=>v.id);
  await context.setOffline(false);
  expect(violations).toEqual([]);
+});
+
+test('reconnect sync announces via polite live region, keeps region landmark, and toggles aria-controls silently',async({page})=>{
+ await page.goto('/');
+ await startToBaseline(page);
+
+ // Force the first Check answer submission to fail at the network layer so the answer is queued locally.
+ let failNext=true;
+ await page.route(url=>url.pathname==='/diagnostic',async route=>{
+  if(failNext&&route.request().method()==='POST'&&route.request().headers()['next-action']){
+   await route.abort('connectionreset');
+   return;
+  }
+  await route.fallback();
+ });
+
+ // The order is per student, and an earlier test releases a select-all question, so answer whichever comes first correctly.
+ await expect(page.getByRole('radio',{name:/Fixture option B/}).or(page.getByRole('checkbox',{name:'Alpha'}))).toBeVisible();
+ if(await page.getByRole('checkbox',{name:'Alpha'}).isVisible()){
+  await page.getByRole('checkbox',{name:'Alpha'}).click();
+  await page.getByRole('checkbox',{name:'Gamma'}).click();
+ }else await page.getByRole('radio',{name:/Fixture option B/}).click();
+ await page.getByRole('radio',{name:'Sure',exact:true}).click();
+ await page.getByRole('button',{name:'Check answer'}).click();
+
+ const saveNowBtn=page.getByRole('button',{name:/Save 1 answer now/});
+ await expect(saveNowBtn).toBeVisible();
+
+ // Restore connectivity and flush the queued answer.
+ failNext=false;
+ await page.unrouteAll();
+ await saveNowBtn.click();
+
+ const summaryRegion=page.getByRole('region',{name:'Reconnect sync summary'});
+ await expect(summaryRegion).toBeVisible();
+ await expect(summaryRegion).not.toHaveAttribute('role','status');
+ await expect(summaryRegion).not.toHaveAttribute('aria-live',/.*/);
+
+ const politeRegion=page.locator('[data-live-region="polite"]');
+ await expect(politeRegion).toHaveText('Synced 1 queued answer: 1 right, 0 wrong.');
+
+ const toggleBtn=summaryRegion.getByRole('button',{name:'Review synced items'});
+ await expect(toggleBtn).toHaveAttribute('aria-expanded','false');
+ const controlsId=await toggleBtn.getAttribute('aria-controls');
+ expect(controlsId).toBeTruthy();
+
+ // Observe the polite live region while toggling details; disclosure changes must not re-announce.
+ await page.evaluate(()=>{
+  const node=document.querySelector('[data-live-region="polite"]');
+  (window as unknown as {__politeMutations:number}).__politeMutations=0;
+  if(!node)return;
+  const observer=new MutationObserver(()=>{
+   (window as unknown as {__politeMutations:number}).__politeMutations+=1;
+  });
+  observer.observe(node,{childList:true,characterData:true,subtree:true});
+  (window as unknown as {__politeObserver?:MutationObserver}).__politeObserver=observer;
+ });
+
+ await toggleBtn.click();
+ const hideBtn=summaryRegion.getByRole('button',{name:'Hide details'});
+ await expect(hideBtn).toHaveAttribute('aria-expanded','true');
+ const list=summaryRegion.locator('ul.mp-sync-summary__list');
+ await expect(list).toBeVisible();
+ await expect(list).toHaveAttribute('id',controlsId!);
+ expect(await axeViolations(page)).toEqual([]);
+
+ await hideBtn.click();
+ await expect(summaryRegion.getByRole('button',{name:'Review synced items'})).toHaveAttribute('aria-expanded','false');
+ await expect(list).toHaveCount(0);
+
+ const mutations=await page.evaluate(()=>{
+  const w=window as unknown as {__politeMutations:number;__politeObserver?:MutationObserver};
+  w.__politeObserver?.disconnect();
+  return w.__politeMutations;
+ });
+ expect(mutations).toBe(0);
 });

@@ -467,6 +467,7 @@ declare
   v_onboarding jsonb := null;
   v_queues jsonb;
   v_resolved_issues int;
+  v_profile jsonb;
 begin
   if gate.role_of() is distinct from 'student' then
     raise exception 'not permitted' using errcode = '42501';
@@ -484,6 +485,13 @@ begin
   end if;
   v_queues := traps.queue_counts();
   v_resolved_issues := traps.resolved_issues_count();
+  v_profile := traps.study_profile_with_plan(
+    v_student,
+    v_plan.daily_target,
+    v_plan.review_target,
+    v_plan.new_target,
+    v_plan.missed_days
+  );
 
   return jsonb_build_object(
     'trapSummary', v_trap_summary,
@@ -492,7 +500,8 @@ begin
     'activity', v_activity,
     'onboarding', v_onboarding,
     'queues', v_queues,
-    'resolvedIssues', v_resolved_issues
+    'resolvedIssues', v_resolved_issues,
+    'profile', v_profile
   );
 end;
 $$;

@@ -93,7 +93,7 @@ Each subject has one mark: a Lucide glyph in the subject's own colour with a sho
 - **Spacing:** `--space-1`…`--space-8` = 4, 8, 12, 16, 20, 24, 32, 48px.
 - **Elevation:** `--shadow-1` (cards that lift), `--shadow-sheet` (bottom sheets), `--shadow-pop` (popovers and the tour card), each with dark-mode overrides. Nothing else casts a shadow; inset borders and focus rings use `--ring-*` hairline tokens.
 - **Stacking (`--z-*`):** `--z-base` (1), `--z-sticky` (10), `--z-nav` (20), `--z-popover` (30), `--z-modal` (40), `--z-tour` (80). No raw `z-index` values in student CSS.
-- **Motion:** `--dur-fast` 80ms (tactile press feedback on tabs and options), `--dur-base` 150ms (progress fills, switches, chevrons, sheets, toasts, and rationale reveals), `--dur-slow` 200ms (home tour spotlight movement), paired with `--ease-out` (`cubic-bezier(.2,.7,.2,1)`). Student stylesheets animate only `transform` and `opacity` and resolve immediately under `prefers-reduced-motion: reduce`; `tests/design-tokens.test.mjs` guards both rules.
+- **Motion:** `--dur-fast` 80ms (tactile press feedback on tabs and options), `--dur-base` 150ms (progress fills, switches, chevrons, sheets, toasts, disclosures, and rationale reveals), `--dur-slow` 200ms (home tour spotlight movement), paired with `--ease-out` (`cubic-bezier(.2,.7,.2,1)`). Student stylesheets animate only `transform` and `opacity` — with narrowly scoped exceptions for discrete top-layer dialog properties (`display`, `overlay`) on `.ui-sheet` / `.ui-sheet::backdrop` and feature-gated disclosure sizing (`block-size`, `content-visibility`) on `::details-content` — and resolve immediately under `prefers-reduced-motion: reduce`; `tests/design-tokens.test.mjs` guards both rules.
 - **Mobile app bar:** 52px tall, serif 21px wordmark on the left, at most one 44px icon button on the right (Settings gear on `/`, Export download on `/progress`, none elsewhere). Desktop uses `TopNav`.
 - **Focus header:** 56px tall, 44px close button (`Leave paper`), 4px segmented progress strip, tabular `{n}/{total}` count.
 - **Touch targets:** 44px minimum on interactive controls.
@@ -115,12 +115,12 @@ Each subject has one mark: a Lucide glyph in the subject's own colour with a sho
 - **Durations:**
   - `80ms ease` (`transform`, `opacity`): immediate press/tap feedback on interactive controls.
   - `120ms ease` (`opacity`): main-content view transitions.
-  - `150ms var(--ease-out)`: `ui-rise` sheet/toast entrance, progress bar width fill, and option/card hover transforms.
+  - `150ms var(--ease-out)`: symmetric `.ui-sheet` / `.ui-sheet::backdrop` top-layer transitions (`@starting-style` + `transition-behavior: allow-discrete`), feature-gated `<details>::details-content` expand/collapse (`interpolate-size: allow-keywords`), `ui-rise` toast/rationale entrance, progress bar width fill, and option/card hover transforms.
   - `180ms` (`110ms` / `105ms` with `95ms` delay on paired strokes): `recall-pen-draw` examiner check and cross marks.
   - `200ms ease`: home tour spotlight repositioning.
   - `800ms linear infinite`: `ui-spin` button loading spinner.
   - `900ms ease-in-out infinite alternate`: `ui-nav-pending` navigation pending indicator.
-- **Reduced motion:** `@media (prefers-reduced-motion: reduce)` clamps all animations and transitions to `0.01ms` (`animation: none` on pen strokes) so motion is never required to understand state.
+- **Reduced motion:** `@media (prefers-reduced-motion: reduce)` clamps all animations and transitions — including `.ui-sheet::backdrop` and `details::details-content` — to `0.01ms` (`animation: none` on pen strokes) so motion is never required to understand state.
 
 ## Component specs & states
 

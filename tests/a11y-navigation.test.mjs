@@ -25,8 +25,8 @@ test('globals.css defines token-based global scroll-padding and preserves studen
   );
   assert.match(
     css,
-    /html:has\(\.student-sticky\)\s*\{\s*scroll-padding-bottom:\s*112px;\s*\}/,
-    'focus-mode sticky bar preserves 112px scroll-padding-bottom',
+    /html:has\(\.student-sticky\)\s*\{\s*scroll-padding-bottom:\s*var\(--sticky-footer-h,\s*132px\);\s*\}/,
+    'focus-mode sticky bar uses dynamic --sticky-footer-h with 132px fallback for scroll-padding-bottom',
   );
 });
 
@@ -62,5 +62,5 @@ test('student chrome renders a skip link to a focusable #main-content target on 
   assert.match(bar, /<header className=\{cx\('ui-appbar', className\)\}>\s*\{lead\}\s*<div className="ui-appbar__inner">/);
 
   assert.match(home, /<main id="main-content" tabIndex=\{-1\} className="student-main">/);
-  assert.match(layout, /<div id="main-content" tabIndex=\{-1\}>/);
+  assert.doesNotMatch(layout, /id="main-content"/);
 });

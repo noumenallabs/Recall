@@ -1,6 +1,6 @@
 import type {Metadata} from 'next';
 import {requireStudent} from '../../../../lib/traps';
-import {notFound, redirect} from 'next/navigation';
+import {notFound} from 'next/navigation';
 import {ReceiptView} from '../../../../components/student/ReceiptView';
 import {errorCode, receipt} from '../../../../lib/traps';
 import type {Receipt} from '../../../../lib/traps';
@@ -22,7 +22,7 @@ export default async function ReceiptPage({params}: {params: Promise<{gt: string
     if (errorCode(error) === '42501') notFound();
     throw error;
   }
-  if (!r) redirect('/');
+  if (!r) throw new Error('Failed to load test receipt.');
   return (
     <main id="main-content" tabIndex={-1} className="student-main">
       <ReceiptView receipt={r} />

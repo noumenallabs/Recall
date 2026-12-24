@@ -2,22 +2,20 @@
 
 import Link, {useLinkStatus} from 'next/link';
 import {usePathname, useRouter} from 'next/navigation';
-import {ClipboardList, FileCheck2, HelpCircle, Home, Library, Plus, Settings, Timer, type LucideIcon} from 'lucide-react';
+import {ClipboardList, FileCheck2, HelpCircle, Home, Library, Settings, type LucideIcon} from 'lucide-react';
 import {cx} from './cx';
 import {useTabWarmup} from './useTabWarmup';
 
-export const NAV_ITEMS: ReadonlyArray<{href: string; label: string; icon: LucideIcon; capture?: boolean}> = [
+export const NAV_ITEMS: ReadonlyArray<{href: string; label: string; icon: LucideIcon}> = [
   {href: '/', label: 'Home', icon: Home},
   {href: '/bank', label: 'Questions', icon: Library},
-  {href: '/log', label: 'Log a miss', icon: Plus, capture: true},
-  {href: '/mock', label: 'Mock', icon: Timer},
-  {href: '/progress', label: 'Mark sheet', icon: FileCheck2},
   {href: '/traps', label: 'My tests', icon: ClipboardList},
+  {href: '/progress', label: 'Mark sheet', icon: FileCheck2},
 ];
 
 const NAV_HREFS = NAV_ITEMS.map((item) => item.href);
 
-const TOP_NAV_ITEMS: ReadonlyArray<{href: string; label: string; icon: LucideIcon; capture?: boolean}> = [
+const TOP_NAV_ITEMS: ReadonlyArray<{href: string; label: string; icon: LucideIcon}> = [
   ...NAV_ITEMS,
   {href: '/settings', label: 'Settings', icon: Settings},
 ];
@@ -64,11 +62,11 @@ export function BottomNav({activePath, inline = false, label = 'Primary', classN
   return (
     <nav aria-label={label} className={cx('ui-nav', inline && 'ui-nav--inline', className)}>
       <ul className="ui-nav__list">
-        {NAV_ITEMS.map(({href, label, icon: Icon, capture}) => (
+        {NAV_ITEMS.map(({href, label, icon: Icon}) => (
           <li key={href}>
             <Link
               href={href}
-              className={cx('ui-nav__link', capture && 'nav-capture-btn')}
+              className="ui-nav__link"
               // Start the request when the finger lands, not when it lifts.
               onPointerDown={() => router.prefetch(href, {kind: 'full'})}
               aria-current={isActivePath(current, href) ? 'page' : undefined}
@@ -105,11 +103,11 @@ export function TopNav({
   if (activePath === undefined && isFocusPath(current)) return null;
   return (
     <nav aria-label={label} className={cx('ui-topnav', inline && 'ui-topnav--inline', className)}>
-      {TOP_NAV_ITEMS.map(({href, label, icon: Icon, capture}) => (
+      {TOP_NAV_ITEMS.map(({href, label, icon: Icon}) => (
         <Link
           key={href}
           href={href}
-          className={cx('ui-topnav__link', capture && 'nav-capture-btn')}
+          className="ui-topnav__link"
           onPointerDown={() => router.prefetch(href, {kind: 'full'})}
           aria-current={isActivePath(current, href) ? 'page' : undefined}
         >

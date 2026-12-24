@@ -7,6 +7,7 @@ export type TabItem<T extends string = string> = {
   id: T;
   label: ReactNode;
   content: ReactNode;
+  count?: ReactNode;
   disabled?: boolean;
 };
 
@@ -16,6 +17,7 @@ export type TabsProps<T extends string = string> = {
   value?: T;
   defaultValue?: T;
   onValueChange?: (id: T) => void;
+  size?: 'default' | 'compact';
   className?: string;
   listClassName?: string;
   tabClassName?: string;
@@ -29,6 +31,7 @@ export function Tabs<T extends string = string>({
   value,
   defaultValue,
   onValueChange,
+  size = 'default',
   className,
   listClassName,
   tabClassName,
@@ -85,7 +88,11 @@ export function Tabs<T extends string = string>({
 
   return (
     <div className={className}>
-      <div className={cx('student-tabs', listClassName)} role="tablist" aria-label={label}>
+      <div
+        className={cx('ui-segmented', size === 'compact' && 'ui-segmented--compact', listClassName)}
+        role="tablist"
+        aria-label={label}
+      >
         {items.map((item, index) => {
           const isSelected = item.id === activeId;
           const tabId = `${baseId}-tab-${item.id}`;
@@ -103,11 +110,15 @@ export function Tabs<T extends string = string>({
               aria-controls={panelId}
               tabIndex={isSelected ? 0 : -1}
               disabled={item.disabled}
-              className={cx('student-tab', tabClassName)}
+              data-active={isSelected ? 'true' : undefined}
+              className={cx('ui-segmented__item', tabClassName)}
               onClick={() => selectTab(item.id)}
               onKeyDown={(e) => handleKeyDown(e, index)}
             >
-              {item.label}
+              <span>{item.label}</span>
+              {item.count !== undefined ? (
+                <span className="ui-segmented__count ui-num">{item.count}</span>
+              ) : null}
             </button>
           );
         })}

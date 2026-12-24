@@ -1,13 +1,14 @@
 import {Suspense} from 'react';
 import type {Metadata} from 'next';
-import {redirect} from 'next/navigation';
 import {daily, dailyExtra, home, mockMissesSet, practiceItem, queueSet, recheckDroppedSet, requireStudent, type QueueName} from '../../../lib/traps';
 import {authConfig} from '../../../lib/session';
 import {QuizFlow} from '../../../components/student/QuizFlow';
+import {ClearOfflineDailyPack} from '../../../components/student/ClearOfflineDailyPack';
 import {FocusHeader} from '../../../components/student/FocusHeader';
 import {EmptyFocusScreen} from '../../../components/student/EmptyFocusScreen';
+import {StoredReconnectSyncSummary} from '../../../components/student/ReconnectSyncSummary';
 import {PracticeSkeleton} from '../../../components/student/LoadingSkeletons';
-import {LinkButton} from '../../../components/ui';
+import {LinkButton} from '../../../components/ui/Button';
 import {formatDay, plural} from '../../../components/student/format';
 
 export const metadata: Metadata = {title: 'Today’s paper'};
@@ -56,7 +57,7 @@ async function PracticeContent({params}: {params: PracticeParams}) {
         title="Updated question"
         items={[item]}
         answeredBefore={0}
-        backHref="/settings/reports"
+        origin={{href: '/settings/reports', label: 'Back to your reports'}}
         guestMode={guestMode}
         allowSignIn={allowSignIn}
       />
@@ -83,7 +84,17 @@ async function PracticeContent({params}: {params: PracticeParams}) {
         />
       );
     }
-    return <QuizFlow mode="blind" title={title} items={items} answeredBefore={0} guestMode={guestMode} allowSignIn={allowSignIn} />;
+    return (
+      <QuizFlow
+        mode="blind"
+        title={title}
+        items={items}
+        answeredBefore={0}
+        origin={back}
+        guestMode={guestMode}
+        allowSignIn={allowSignIn}
+      />
+    );
   }
 
   if (queue) {
@@ -114,14 +125,16 @@ async function PracticeContent({params}: {params: PracticeParams}) {
 
   const extra = params.extra === '1';
   const set = extra ? await dailyExtra() : await daily();
-  if (!set) redirect('/');
+  if (!set) throw new Error('Failed to load practice set.');
   if (set.items.length === 0 && !extra && set.doneToday >= set.size) {
     const h = await home();
     const nextDays = (h?.forecast ?? []).filter((f) => f.day > (h?.today ?? '')).slice(0, 3);
     const next = nextDays.find((f) => f.count > 0) ?? null;
     return (
       <div className="student-stack focus-session">
+        <ClearOfflineDailyPack />
         <FocusHeader label="Today’s paper" />
+        <StoredReconnectSyncSummary />
         <h1 className="student-h1">Today’s paper is done.</h1>
         <p>{plural(set.doneToday, 'question', 'questions')} checked today.</p>
         <p className="student-muted">
@@ -149,14 +162,19 @@ async function PracticeContent({params}: {params: PracticeParams}) {
   }
   if (set.items.length === 0 && (extra || set.doneToday === 0)) {
     return (
-      <EmptyFocusScreen
-        bare
-        label={extra ? 'Extra practice' : 'Today’s paper'}
-        title="Nothing to practise right now."
-        body="New questions appear once they pass review, and questions you’ve answered come back when they’re due."
-        actionHref="/"
-        actionLabel="Back to home"
-      />
+      <>
+        {!extra ? <ClearOfflineDailyPack /> : null}
+        <EmptyFocusScreen
+          bare
+          label={extra ? 'Extra practice' : 'Today’s paper'}
+          title="Nothing to practise right now."
+          body="New questions appear once they pass review, and questions you’ve answered come back when they’re due."
+          actionHref="/"
+          actionLabel="Back to home"
+        >
+          <StoredReconnectSyncSummary />
+        </EmptyFocusScreen>
+      </>
     );
   }
   return (

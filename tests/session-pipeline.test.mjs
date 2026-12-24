@@ -9,6 +9,7 @@ import {
   isConnectionOrProtocolError,
   runVerifiedOnceBatch,
   runVerifiedPipelined,
+  runVerifiedPipelinedBatch,
 } from '../lib/session-pipeline.ts';
 
 const USER_ID = '11111111-2222-3333-4444-555555555555';
@@ -299,6 +300,42 @@ test('pool configuration and single-statement caller routing contracts', () => {
   assert.match(trapsSrc, /select traps\.home_bundle\(/);
   assert.match(trapsSrc, /select traps\.progress_bundle\(\)/);
   assert.match(trapsSrc, /errorCode\(e\)!=='42883'/);
+
+  const settingsSrc = readFileSync('app/(student)/settings/page.tsx', 'utf8');
+  assert.match(settingsSrc, /\bsettingsBundle\(/);
+  assert.doesNotMatch(settingsSrc, /\b(overview|studyProfile|resolvedIssuesCount|suspendedItems)\s*\(/);
+
+  const trapsPageSrc = readFileSync('app/(student)/traps/page.tsx', 'utf8');
+  assert.match(trapsPageSrc, /\btrapsBundle\(/);
+  assert.doesNotMatch(trapsPageSrc, /\b(overview|recentMocks|onboardingState)\s*\(/);
+
+  const mockSrc = readFileSync('app/(student)/mock/page.tsx', 'utf8');
+  assert.match(mockSrc, /\bmockBundle\(/);
+  assert.doesNotMatch(mockSrc, /\b(studentPrefs|activeMock|recentMocks)\s*\(/);
+
+  const bankSubjectSrc = readFileSync('app/(student)/bank/[subject]/page.tsx', 'utf8');
+  assert.match(bankSubjectSrc, /\bbankSubjectBundle\(/);
+  assert.doesNotMatch(bankSubjectSrc, /\b(bankConcepts|bankPoolSourceCounts|getSetSize)\s*\(/);
+
+  const bankPracticeSrc = readFileSync('app/(student)/bank/practice/page.tsx', 'utf8');
+  assert.match(bankPracticeSrc, /\bbankPracticeBundle\(/);
+  assert.doesNotMatch(bankPracticeSrc, /\b(getSetSize|bankPage)\s*\(/);
+
+  // Verify mockBundle runs active_mock before recent_mocks(5) inside one transaction.
+  const mockBundleMatch = trapsSrc.match(/export async function mockBundle\([\s\S]*?\n\}/);
+  assert.ok(mockBundleMatch, 'mockBundle should exist in lib/traps.ts');
+  const activeIdx = mockBundleMatch[0].indexOf('traps.active_mock()');
+  const recentIdx = mockBundleMatch[0].indexOf('traps.recent_mocks(5)');
+  assert.ok(activeIdx > 0 && recentIdx > activeIdx, 'mockBundle must run active_mock before recent_mocks(5)');
+
+  // Parameterized bundles must use asVerifiedPipelinedBatch (never asVerifiedOnceBatch).
+  assert.match(trapsSrc, /\basVerifiedPipelinedBatch\b/);
+  for (const fnName of ['bankSubjectBundle', 'bankPracticeBundle']) {
+    const fnMatch = trapsSrc.match(new RegExp(`export async function ${fnName}\\([\\s\\S]*?\\n\\}`));
+    assert.ok(fnMatch, `${fnName} should exist in lib/traps.ts`);
+    assert.match(fnMatch[0], /\basVerifiedPipelinedBatch\(/, `${fnName} must use asVerifiedPipelinedBatch`);
+    assert.doesNotMatch(fnMatch[0], /\basVerifiedOnceBatch\(/, `${fnName} must not use asVerifiedOnceBatch`);
+  }
 });
 
 test('runVerifiedOnceBatch sends begin, claims, all statements, and commit in one query on one checkout', async () => {
@@ -500,4 +537,360 @@ test('runVerifiedOnceBatch runs Home and Mark sheet bundles in 1 checkout agains
     ['select traps.home() as r'],
   );
   assert.equal(typeof afterError[0].rows[0]?.r?.today, 'string');
+});
+
+test('runVerifiedPipelinedBatch dispatches begin, all parameterized statements, and commit synchronously before awaiting', async () => {
+  const calls = [];
+  const gates = [deferred(), deferred(), deferred(), deferred(), deferred()];
+  const released = [];
+  const hooks = [];
+
+  const client = {
+    _queryable: true,
+    _txStatus: 'I',
+    query(text, values) {
+      const idx = calls.length;
+      calls.push({text, values});
+      return gates[idx].promise;
+    },
+    release(err) {
+      released.push(err);
+    },
+  };
+
+  const pending = runVerifiedPipelinedBatch(
+    async () => client,
+    USER_ID,
+    [
+      {sql: 'select traps.bank_concepts($1) as r', args: ['Anatomy']},
+      {sql: 'select traps.bank_pool_source_counts($1::text[],$2,$3) as r', args: [['Anatomy'], null, 'any']},
+      {sql: 'select traps.get_set_size() as r'},
+    ],
+    {
+      onConnected: () => hooks.push('connected'),
+      onSettled: () => hooks.push('settled'),
+    },
+  );
+
+  // Yield one microtask so `await connect()` finishes; all 5 queries must be queued immediately.
+  await Promise.resolve();
+  assert.equal(calls.length, 5, 'begin, 3 statements, and commit should be dispatched synchronously');
+  assert.equal(calls[0].text, `begin; ${claimsSql(USER_ID)}`);
+  assert.equal(calls[0].values, undefined);
+  assert.equal(calls[1].text, 'select traps.bank_concepts($1) as r');
+  assert.deepEqual(calls[1].values, ['Anatomy']);
+  assert.equal(calls[2].text, 'select traps.bank_pool_source_counts($1::text[],$2,$3) as r');
+  assert.deepEqual(calls[2].values, [['Anatomy'], null, 'any']);
+  assert.equal(calls[3].text, 'select traps.get_set_size() as r');
+  assert.equal(calls[3].values, undefined);
+  assert.equal(calls[4].text, 'commit');
+  assert.equal(calls[4].values, undefined);
+  assert.deepEqual(hooks, ['connected']);
+  assert.deepEqual(released, []);
+
+  gates[0].resolve({rows: []});
+  gates[1].resolve({rows: [{r: [{conceptId: 'c1'}]}]});
+  gates[2].resolve({rows: [{r: {all: 12}}]});
+  gates[3].resolve({rows: [{r: 20}]});
+  gates[4].resolve({rows: [], command: 'COMMIT'});
+
+  const results = await pending;
+  assert.deepEqual(results, [
+    {rows: [{r: [{conceptId: 'c1'}]}]},
+    {rows: [{r: {all: 12}}]},
+    {rows: [{r: 20}]},
+  ]);
+  assert.deepEqual(hooks, ['connected', 'settled']);
+  assert.deepEqual(released, [false]);
+});
+
+test('runVerifiedPipelinedBatch validates inputs before connecting', async () => {
+  let connected = false;
+  const connect = async () => {
+    connected = true;
+    throw new Error('should not connect');
+  };
+
+  await assert.rejects(() => runVerifiedPipelinedBatch(connect, USER_ID, []), /at least one statement/);
+  await assert.rejects(
+    () => runVerifiedPipelinedBatch(connect, 'not-a-uuid', [{sql: 'select $1', args: [1]}]),
+    /invalid user id/,
+  );
+  assert.equal(connected, false);
+});
+
+test('runVerifiedPipelinedBatch rethrows first SQL error without rollback when commit resolves as rollback', async () => {
+  const calls = [];
+  const released = [];
+  const missingErr = pgError('function does not exist', '42883');
+  const abortedErr = pgError('current transaction is aborted', '25P02');
+
+  const client = {
+    _queryable: true,
+    _txStatus: 'I',
+    query(text, values) {
+      calls.push({text, values});
+      if (calls.length === 1) return Promise.resolve({rows: []});
+      if (calls.length === 2) return Promise.reject(missingErr);
+      if (calls.length === 3) return Promise.reject(abortedErr);
+      return Promise.resolve({rows: [], command: 'ROLLBACK'});
+    },
+    release(err) {
+      released.push(err);
+    },
+  };
+
+  await assert.rejects(
+    () =>
+      runVerifiedPipelinedBatch(async () => client, USER_ID, [
+        {sql: 'select traps.missing($1)', args: ['x']},
+        {sql: 'select traps.get_set_size()'},
+      ]),
+    err => err === missingErr && errorCode(err) === '42883',
+  );
+  assert.equal(calls.length, 4, 'should not issue an extra rollback when commit resolved as ROLLBACK');
+  assert.deepEqual(released, [false]);
+});
+
+test('runVerifiedPipelinedBatch rolls back open aborted tx on commit SQL error and evicts on rollback or connection errors', async () => {
+  // Open aborted tx: rollback succeeds -> healthy release.
+  const rbCalls = [];
+  const rbReleased = [];
+  const stmtErr = pgError('permission denied', '42501');
+  const commitErr = pgError('tx aborted', '25P02');
+  const rbClient = {
+    _queryable: true,
+    _txStatus: 'E',
+    query(text) {
+      rbCalls.push(text);
+      if (rbCalls.length === 1) return Promise.resolve({rows: []});
+      if (rbCalls.length === 2) return Promise.reject(stmtErr);
+      if (rbCalls.length === 3) return Promise.reject(commitErr);
+      return Promise.resolve({rows: [], command: 'ROLLBACK'});
+    },
+    release(err) {
+      rbReleased.push(err);
+    },
+  };
+  await assert.rejects(
+    () => runVerifiedPipelinedBatch(async () => rbClient, USER_ID, [{sql: 'select $1', args: [1]}]),
+    err => err === stmtErr,
+  );
+  assert.equal(rbCalls[3], 'rollback');
+  assert.deepEqual(rbReleased, [false]);
+
+  // Connection error (08006 / 57P01): skips rollback, keeps error listener, and evicts client.
+  for (const connErr of [
+    pgError('connection failure', '08006'),
+    pgError('admin shutdown', '57P01'),
+  ]) {
+    const calls = [];
+    const released = [];
+    const listeners = new Set();
+    const brokenClient = {
+      _queryable: false,
+      on(event, fn) { if (event === 'error') listeners.add(fn); },
+      removeListener(event, fn) { if (event === 'error') listeners.delete(fn); },
+      query(text) {
+        calls.push(text);
+        if (calls.length === 1) return Promise.resolve({rows: []});
+        return Promise.reject(connErr);
+      },
+      release(err) {
+        released.push(err);
+      },
+    };
+
+    await assert.rejects(
+      () => runVerifiedPipelinedBatch(async () => brokenClient, USER_ID, [{sql: 'select $1', args: [1]}]),
+      err => err === connErr,
+    );
+    assert.equal(calls.length, 3, 'should not attempt rollback on a broken connection');
+    assert.equal(listeners.size, 1, 'error listener stays attached on evicted client');
+    assert.deepEqual(released, [true]);
+  }
+});
+
+test('runVerifiedPipelinedBatch marks broken = true if client.query throws synchronously during dispatch', async () => {
+  const released = [];
+  const syncErr = new TypeError('sync dispatch failure');
+  const client = {
+    _queryable: true,
+    query(text) {
+      if (text.startsWith('begin;')) return Promise.reject(new Error('later rejection'));
+      throw syncErr;
+    },
+    release(err) {
+      released.push(err);
+    },
+  };
+
+  await assert.rejects(
+    () =>
+      runVerifiedPipelinedBatch(async () => client, USER_ID, [
+        {sql: 'select $1', args: [1]},
+        {sql: 'select $1', args: [2]},
+      ]),
+    err => err === syncErr,
+  );
+  assert.deepEqual(released, [true]);
+});
+
+test('new student route bundles run in 1 checkout against real Recall migrations', async (t) => {
+  const db = new PGlite();
+  t.after(async () => {
+    await db.close();
+  });
+
+  await db.exec(await readFile('postgres/bootstrap-roles.sql', 'utf8'));
+  for (const file of (await readdir('postgres/migrations')).filter(f => f.endsWith('.sql')).sort()) {
+    await db.exec(await readFile(`postgres/migrations/${file}`, 'utf8'));
+  }
+
+  const studentId = crypto.randomUUID();
+  await db.query(
+    'insert into gate.members (user_id, role, credential_verified_at) values ($1, $2, now())',
+    [studentId, 'student'],
+  );
+
+  // Emulate pg PoolClient over PGlite (serializing pipelined statements in dispatch order).
+  let queue = Promise.resolve();
+  const createClient = () => ({
+    _queryable: true,
+    query(sql, values) {
+      const run = async () => {
+        if (values !== undefined) return db.query(sql, values);
+        if (sql.includes(';')) return db.exec(sql);
+        return db.query(sql);
+      };
+      const next = queue.then(run, run);
+      queue = next.catch(() => {});
+      return next;
+    },
+    release() {},
+  });
+
+  // 1. settingsBundle (1 checkout via runVerifiedOnceBatch)
+  let settingsConnects = 0;
+  const settingsRes = await runVerifiedOnceBatch(
+    async () => {
+      settingsConnects += 1;
+      return createClient();
+    },
+    studentId,
+    [
+      'select traps.overview() as r',
+      'select traps.study_profile() as r',
+      'select traps.resolved_issues_count() as r',
+      'select traps.suspended_items() as r',
+    ],
+  );
+  assert.equal(settingsConnects, 1);
+  assert.equal(settingsRes.length, 4);
+  assert.ok(Array.isArray(settingsRes[0].rows[0]?.r?.concepts));
+  assert.equal(typeof settingsRes[1].rows[0]?.r?.exam, 'string');
+  assert.equal(settingsRes[2].rows[0]?.r, 0);
+  assert.ok(Array.isArray(settingsRes[3].rows[0]?.r));
+
+  // 2. trapsBundle (1 checkout via runVerifiedOnceBatch)
+  let trapsConnects = 0;
+  const trapsRes = await runVerifiedOnceBatch(
+    async () => {
+      trapsConnects += 1;
+      return createClient();
+    },
+    studentId,
+    [
+      'select traps.overview() as r',
+      'select traps.recent_mocks(10) as r',
+      'select traps.onboarding_state() as r',
+    ],
+  );
+  assert.equal(trapsConnects, 1);
+  assert.equal(trapsRes.length, 3);
+  assert.ok(Array.isArray(trapsRes[0].rows[0]?.r?.concepts));
+  assert.ok(Array.isArray(trapsRes[1].rows[0]?.r));
+  assert.equal(typeof trapsRes[2].rows[0]?.r?.exam, 'string');
+
+  // 3. mockBundle (1 checkout via runVerifiedOnceBatch, active_mock before recent_mocks(5))
+  let mockConnects = 0;
+  const mockRes = await runVerifiedOnceBatch(
+    async () => {
+      mockConnects += 1;
+      return createClient();
+    },
+    studentId,
+    [
+      'select traps.student_prefs() as r',
+      'select traps.active_mock() as r',
+      'select traps.recent_mocks(5) as r',
+    ],
+  );
+  assert.equal(mockConnects, 1);
+  assert.equal(mockRes.length, 3);
+  assert.equal(mockRes[1].rows[0]?.r ?? null, null);
+  assert.ok(Array.isArray(mockRes[2].rows[0]?.r));
+
+  // 4. bankSubjectBundle (1 checkout via runVerifiedPipelinedBatch)
+  let bankSubjectConnects = 0;
+  const bankSubjectRes = await runVerifiedPipelinedBatch(
+    async () => {
+      bankSubjectConnects += 1;
+      return createClient();
+    },
+    studentId,
+    [
+      {sql: 'select traps.bank_concepts($1) as r', args: ['Anatomy']},
+      {sql: 'select traps.bank_pool_source_counts($1::text[],$2,$3) as r', args: [['Anatomy'], null, 'any']},
+      {sql: 'select traps.get_set_size() as r'},
+    ],
+  );
+  assert.equal(bankSubjectConnects, 1);
+  assert.equal(bankSubjectRes.length, 3);
+  assert.ok(Array.isArray(bankSubjectRes[0].rows[0]?.r));
+  assert.equal(typeof bankSubjectRes[1].rows[0]?.r?.all, 'number');
+  assert.equal(typeof bankSubjectRes[2].rows[0]?.r, 'number');
+
+  // 5. bankPracticeBundle (1 checkout via runVerifiedPipelinedBatch)
+  let bankPracticeConnects = 0;
+  const bankPracticeRes = await runVerifiedPipelinedBatch(
+    async () => {
+      bankPracticeConnects += 1;
+      return createClient();
+    },
+    studentId,
+    [
+      {sql: 'select traps.get_set_size() as r'},
+      {
+        sql: 'select traps.bank_page($1::text[],$2,$3::text[],$4,$5,$6,$7::uuid,$8) as r',
+        args: [['Anatomy'], null, ['unseen'], 'any', '0123456789abcdef0123456789abcdef', null, null, 10],
+      },
+      {sql: 'select traps.bank_concepts($1) as r', args: ['Anatomy']},
+    ],
+  );
+  assert.equal(bankPracticeConnects, 1);
+  assert.equal(bankPracticeRes.length, 3);
+  assert.equal(typeof bankPracticeRes[0].rows[0]?.r, 'number');
+  assert.ok(Array.isArray(bankPracticeRes[1].rows[0]?.r?.items));
+  assert.ok(Array.isArray(bankPracticeRes[2].rows[0]?.r));
+
+  // Missing optional RPC in runVerifiedPipelinedBatch triggers 42883 and leaves subsequent queries healthy.
+  await assert.rejects(
+    () =>
+      runVerifiedPipelinedBatch(
+        async () => createClient(),
+        studentId,
+        [
+          {sql: 'select traps.get_set_size() as r'},
+          {sql: 'select traps.nonexistent_optional_fn($1) as r', args: ['Anatomy']},
+        ],
+      ),
+    {code: '42883'},
+  );
+  const afterPipelinedErr = await runVerifiedPipelinedBatch(
+    async () => createClient(),
+    studentId,
+    [{sql: 'select traps.get_set_size() as r'}],
+  );
+  assert.equal(typeof afterPipelinedErr[0].rows[0]?.r, 'number');
 });
