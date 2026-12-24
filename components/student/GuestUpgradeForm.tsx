@@ -1,12 +1,13 @@
 'use client';
 
-import {useActionState, useEffect} from 'react';
+import {useActionState, useEffect, useState} from 'react';
 import {useRouter} from 'next/navigation';
 import {upgradeGuestEmail, type GuestUpgradeState} from '../../app/actions';
 import {Button} from '../ui';
 import {clearRecallStorage} from './ProfileScope';
 
 const INITIAL: GuestUpgradeState = {step: 'email'};
+const RESEND_COOLDOWN_SECONDS = 30;
 
 export function GuestUpgradeForm({
   redirectTo = null,
@@ -17,13 +18,40 @@ export function GuestUpgradeForm({
 }) {
   const router = useRouter();
   const [state, action, pending] = useActionState(upgradeGuestEmail, INITIAL);
+  const [cooldown, setCooldown] = useState(0);
+  const [submitting, setSubmitting] = useState<'send' | 'verify' | 'resend' | 'merge' | 'switch' | null>(null);
 
   useEffect(() => {
-    if (state.step === 'done' && !redirectTo) {
-      onDone?.(state.email);
-      router.refresh();
+    if (!pending) setSubmitting(null);
+  }, [pending]);
+
+  useEffect(() => {
+    if (state.step === 'code' && state.sentAt) {
+      setCooldown(RESEND_COOLDOWN_SECONDS);
+    } else if (state.step !== 'code') {
+      setCooldown(0);
     }
-  }, [state.step, state.email, redirectTo, onDone, router]);
+  }, [state.step, state.sentAt]);
+
+  useEffect(() => {
+    if (cooldown <= 0) return;
+    const timer = window.setInterval(() => {
+      setCooldown((prev) => (prev <= 1 ? 0 : prev - 1));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [cooldown > 0]);
+
+  useEffect(() => {
+    if (state.step === 'done') {
+      if (state.clearStorage) {
+        clearRecallStorage();
+      }
+      if (!redirectTo) {
+        onDone?.(state.email);
+        router.refresh();
+      }
+    }
+  }, [state.step, state.email, state.clearStorage, redirectTo, onDone, router]);
 
   if (state.step === 'done') {
     return (
@@ -32,6 +60,18 @@ export function GuestUpgradeForm({
       </p>
     );
   }
+
+  const hasError = state.tone === 'error';
+  const feedback =
+    state.message && state.step !== 'conflict' ? (
+      <p
+        id="upgrade-feedback"
+        className={`ui-small ${hasError ? 'student-error' : 'student-muted'}`}
+        role={hasError ? 'alert' : 'status'}
+      >
+        {state.message}
+      </p>
+    ) : null;
 
   return (
     <form className="accessform" action={action}>
@@ -46,9 +86,18 @@ export function GuestUpgradeForm({
             name="email"
             autoComplete="email"
             maxLength={254}
+            aria-invalid={hasError ? true : undefined}
+            aria-describedby={feedback ? 'upgrade-feedback' : undefined}
             required
           />
-          <Button type="submit" variant="primary" size="lg" loading={pending}>
+          {feedback}
+          <Button
+            type="submit"
+            variant="primary"
+            size="lg"
+            loading={pending}
+            onClick={() => setSubmitting('send')}
+          >
             {pending ? 'Sending code…' : 'Send verification code'}
           </Button>
         </>
@@ -62,28 +111,55 @@ export function GuestUpgradeForm({
           </p>
           <label htmlFor="upgrade-token">6-digit code</label>
           <input
+            key={state.sentAt ?? 'code'}
             id="upgrade-token"
             name="token"
             inputMode="numeric"
             autoComplete="one-time-code"
             pattern="[0-9]{6}"
             maxLength={6}
+            aria-invalid={hasError ? true : undefined}
+            aria-describedby={feedback ? 'upgrade-feedback' : undefined}
             required
           />
-          <Button type="submit" variant="primary" size="lg" loading={pending}>
-            {pending ? 'Verifying…' : 'Verify and save progress'}
-          </Button>
-          <Button
-            type="submit"
-            name="different"
-            value="1"
-            formNoValidate
-            variant="secondary"
-            size="lg"
-            disabled={pending}
-          >
-            Use a different email
-          </Button>
+          {feedback}
+          <div className="accessform__actions">
+            <Button
+              type="submit"
+              variant="primary"
+              loading={pending && submitting !== 'resend'}
+              disabled={pending}
+              onClick={() => setSubmitting('verify')}
+            >
+              {pending && submitting !== 'resend' ? 'Verifying…' : 'Verify and save progress'}
+            </Button>
+            <Button
+              type="submit"
+              name="resend"
+              value="1"
+              formNoValidate
+              variant="secondary"
+              loading={pending && submitting === 'resend'}
+              disabled={pending || cooldown > 0}
+              onClick={() => setSubmitting('resend')}
+            >
+              {pending && submitting === 'resend'
+                ? 'Sending…'
+                : cooldown > 0
+                  ? `Resend code (${cooldown}s)`
+                  : 'Resend code'}
+            </Button>
+            <Button
+              type="submit"
+              name="different"
+              value="1"
+              formNoValidate
+              variant="secondary"
+              disabled={pending}
+            >
+              Use a different email
+            </Button>
+          </div>
         </>
       ) : null}
 
@@ -112,10 +188,11 @@ export function GuestUpgradeForm({
                 variant="primary"
                 size="lg"
                 className="student-cta"
+                loading={pending && submitting === 'merge'}
                 disabled={pending}
-                onClick={() => clearRecallStorage()}
+                onClick={() => setSubmitting('merge')}
               >
-                {pending ? 'Merging…' : 'Merge guest progress into this account'}
+                {pending && submitting === 'merge' ? 'Merging…' : 'Merge guest progress into this account'}
               </Button>
             ) : null}
             <Button
@@ -125,10 +202,11 @@ export function GuestUpgradeForm({
               variant={state.canMerge ? 'secondary' : 'primary'}
               size="lg"
               className="student-cta"
+              loading={pending && submitting === 'switch'}
               disabled={pending}
-              onClick={() => clearRecallStorage()}
+              onClick={() => setSubmitting('switch')}
             >
-              {pending ? 'Switching…' : 'Switch without merging'}
+              {pending && submitting === 'switch' ? 'Switching…' : 'Switch without merging'}
             </Button>
             <Button
               type="submit"
@@ -144,15 +222,6 @@ export function GuestUpgradeForm({
             </Button>
           </div>
         </>
-      ) : null}
-
-      {state.message && state.step !== 'conflict' ? (
-        <p
-          className={`ui-small ${state.tone === 'error' ? 'student-error' : 'student-muted'}`}
-          role="status"
-        >
-          {state.message}
-        </p>
       ) : null}
     </form>
   );

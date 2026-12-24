@@ -130,6 +130,40 @@ export function SettingsForm({
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [upgradeOpen, setUpgradeOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
+  const accountSectionRef = useRef<HTMLElement | null>(null);
+  const pendingFocusUpgradeRef = useRef(false);
+
+  function focusAccountUpgrade() {
+    pendingFocusUpgradeRef.current = false;
+    const section = accountSectionRef.current;
+    if (section && typeof section.scrollIntoView === 'function') {
+      const reduced =
+        typeof window !== 'undefined' &&
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      section.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block: 'start'});
+    }
+    const target =
+      document.getElementById('upgrade-email') ??
+      document.getElementById('upgrade-token') ??
+      section?.querySelector<HTMLElement>('input, button');
+    target?.focus({preventScroll: true});
+  }
+
+  function jumpToAccountUpgrade() {
+    pendingFocusUpgradeRef.current = true;
+    if (!upgradeOpen) {
+      setUpgradeOpen(true);
+    } else {
+      focusAccountUpgrade();
+    }
+  }
+
+  useEffect(() => {
+    if (upgradeOpen && pendingFocusUpgradeRef.current) {
+      focusAccountUpgrade();
+    }
+  }, [upgradeOpen]);
 
   // Anki export state
   const [ankiExportNotice, setAnkiExportNotice] = useState<string | null>(null);
@@ -793,9 +827,15 @@ export function SettingsForm({
                       enable browser push notifications on this device.
                     </p>
                     <div style={{display: 'flex', flexWrap: 'wrap', gap: 8}}>
-                      <LinkButton href="/sign-in" variant="secondary">
-                        Sign in with email
-                      </LinkButton>
+                      {canUpgradeEmail ? (
+                        <Button
+                          type="button"
+                          variant="secondary"
+                          onClick={jumpToAccountUpgrade}
+                        >
+                          Link email in Account
+                        </Button>
+                      ) : null}
                       <Button
                         type="button"
                         variant="secondary"
@@ -1040,7 +1080,7 @@ export function SettingsForm({
       </section>
 
       {/* ACCOUNT */}
-      <section aria-labelledby="access-heading">
+      <section ref={accountSectionRef} aria-labelledby="access-heading">
         <p id="access-heading" className="rd-caps rd-set-group-label">ACCOUNT</p>
         <div className="rd-card rd-set-card">
           {guest && canUpgradeEmail ? (
