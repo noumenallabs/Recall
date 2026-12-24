@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createResilient} from '../lib/resilient-action.ts';
-import {shouldEnqueueAnswerFailure} from '../lib/practice-session.mjs';
+import {formatReconnectSyncAnnouncement, shouldEnqueueAnswerFailure} from '../lib/practice-session.mjs';
 
 const src = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 
@@ -139,4 +139,35 @@ test('StudentShell mounts ProfileScope before PwaManager and OfflineQueueFlusher
   assert.match(home, /<Landing /);
   assert.match(home, /redirect\(query\.size \? `\/review\?\$\{query\}` : '\/review'\)/);
   assert.match(src('app/(student)/layout.tsx'), /<StudentShell showGuide=\{onboardingEnabled\(\)\}>/);
+});
+
+test('formatReconnectSyncAnnouncement formats singular, plural, version-changed, combined, and empty sync outcomes', () => {
+  assert.equal(
+    formatReconnectSyncAnnouncement({rightCount: 1, wrongCount: 0, versionChangedCount: 0}),
+    'Synced 1 queued answer: 1 right, 0 wrong.',
+  );
+  assert.equal(
+    formatReconnectSyncAnnouncement({rightCount: 0, wrongCount: 1, versionChangedCount: 0}),
+    'Synced 1 queued answer: 0 right, 1 wrong.',
+  );
+  assert.equal(
+    formatReconnectSyncAnnouncement({rightCount: 2, wrongCount: 1, versionChangedCount: 0}),
+    'Synced 3 queued answers: 2 right, 1 wrong.',
+  );
+  assert.equal(
+    formatReconnectSyncAnnouncement({rightCount: 0, wrongCount: 0, versionChangedCount: 1}),
+    '1 question was updated while you were offline.',
+  );
+  assert.equal(
+    formatReconnectSyncAnnouncement({rightCount: 0, wrongCount: 0, versionChangedCount: 2}),
+    '2 questions were updated while you were offline.',
+  );
+  assert.equal(
+    formatReconnectSyncAnnouncement({rightCount: 1, wrongCount: 1, versionChangedCount: 1}),
+    'Synced 2 queued answers: 1 right, 1 wrong. 1 question was updated while you were offline.',
+  );
+  assert.equal(
+    formatReconnectSyncAnnouncement({rightCount: 0, wrongCount: 0, versionChangedCount: 0}),
+    null,
+  );
 });

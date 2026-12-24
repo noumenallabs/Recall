@@ -35,3 +35,9 @@ export function formatReviewDue(iso?: string | null, todayIso?: string | null): 
 export function shouldEnqueueAnswerFailure(
   result?: {ok?: boolean; networkError?: boolean; sessionExpired?: boolean; versionSkew?: boolean} | null,
 ): {enqueue: boolean; sessionExpired: boolean; networkError: boolean};
+
+export function formatReconnectSyncAnnouncement(counts: {
+  rightCount: number;
+  wrongCount: number;
+  versionChangedCount: number;
+}): string | null;

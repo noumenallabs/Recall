@@ -1,6 +1,6 @@
 'use client';
 
-import {useCallback, useEffect, useRef, useState} from 'react';
+import {useCallback, useEffect, useId, useRef, useState} from 'react';
 import Link from 'next/link';
 import {Button, LinkButton, buttonClassName} from '../ui';
 import type {Confidence} from '../ui';
@@ -870,12 +870,13 @@ function ReconnectSyncSummary({
   onDismiss: () => void;
 }) {
   const [expanded, setExpanded] = useState(false);
+  const listId = useId();
   const rightCount = syncedResults.filter((r) => r.correct).length;
   const wrongCount = syncedResults.length - rightCount;
   const today = typeof window !== 'undefined' ? todayLocal() : null;
 
   return (
-    <section className="mp-sync-summary" role="status" aria-live="polite" aria-label="Reconnect sync summary">
+    <section className="mp-sync-summary" aria-label="Reconnect sync summary">
       <div className="mp-offline-banner__row">
         <div>
           {syncedResults.length > 0 ? (
@@ -901,6 +902,7 @@ function ReconnectSyncSummary({
               variant="secondary"
               size="md"
               aria-expanded={expanded}
+              aria-controls={listId}
               onClick={() => setExpanded((v) => !v)}
             >
               {expanded ? 'Hide details' : 'Review synced items'}
@@ -913,7 +915,7 @@ function ReconnectSyncSummary({
       </div>
 
       {expanded ? (
-        <ul className="mp-sync-summary__list">
+        <ul id={listId} className="mp-sync-summary__list">
           {syncedResults.map((res, idx) => {
             const due = formatReviewDue(res.dueOn, today);
             return (

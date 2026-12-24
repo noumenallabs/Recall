@@ -179,7 +179,7 @@ test('usePracticeSession (used by QuizFlow) gates offline flush on navigator.onL
   const quizFlow = readFileSync(new URL('../components/student/QuizFlow.tsx', import.meta.url), 'utf8');
   assert.match(quizFlow, /usePracticeSession\(/, 'QuizFlow should delegate offline flush to usePracticeSession');
   const practiceSession = readFileSync(new URL('../components/student/usePracticeSession.ts', import.meta.url), 'utf8');
-  const flushMatch = practiceSession.match(/const flushQueued = useCallback\(async \(\) => \{[\s\S]*?\n  \}, \[preview\]\);/);
+  const flushMatch = practiceSession.match(/const flushQueued = useCallback\(async \(\) => \{[\s\S]*?\n  \}, \[[^\]]*preview[^\]]*\]\);/);
   assert.ok(flushMatch, 'flushQueued callback should exist in usePracticeSession.ts');
   const flushBody = flushMatch[0];
 

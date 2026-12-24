@@ -97,3 +97,27 @@ test('BankFilterList and Palette announce updated filter counts and empty states
   assert.match(palette, /announcePolite\('No questions match this filter\.'\)/);
   assert.match(palette, /announcePolite\(`Showing \$\{count\}/);
 });
+
+test('ReconnectSyncSummary preserves region landmark, wires aria-controls, and usePracticeSession announces sync outcomes via useAnnouncer', () => {
+  const quizFlow = src('components/student/QuizFlow.tsx');
+  assert.match(quizFlow, /import \{[^}]*\buseId\b[^}]*\} from 'react'/);
+  const startIdx = quizFlow.indexOf('function ReconnectSyncSummary');
+  const endIdx = quizFlow.indexOf('function Summary', startIdx);
+  assert.ok(startIdx >= 0 && endIdx > startIdx, 'ReconnectSyncSummary should exist in QuizFlow.tsx');
+  const syncSummary = quizFlow.slice(startIdx, endIdx);
+
+  assert.match(syncSummary, /<section className="mp-sync-summary" aria-label="Reconnect sync summary">/);
+  assert.doesNotMatch(syncSummary, /role="status"/);
+  assert.doesNotMatch(syncSummary, /aria-live=/);
+  assert.match(syncSummary, /const listId = useId\(\);/);
+  assert.match(syncSummary, /aria-expanded=\{expanded\}/);
+  assert.match(syncSummary, /aria-controls=\{listId\}/);
+  assert.match(syncSummary, /<ul id=\{listId\} className="mp-sync-summary__list">/);
+
+  const sessionHook = src('components/student/usePracticeSession.ts');
+  assert.match(sessionHook, /import \{[^}]*\buseAnnouncer\b[^}]*\} from '\.\.\/ui'/);
+  assert.match(sessionHook, /const \{announcePolite\} = useAnnouncer\(\);/);
+  assert.match(sessionHook, /formatReconnectSyncAnnouncement/);
+  assert.match(sessionHook, /announcePolite\(announcement\)/);
+  assert.match(sessionHook, /\}, \[announcePolite, preview\]\);/);
+});
