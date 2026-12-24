@@ -696,6 +696,7 @@ function screen(name: string, query: Record<string, string | string[] | undefine
       return <GuideView exam="neetpg" targetSitting="2027-05-01" from={q('from') ?? null} />;
     case 'settings': {
       const isGuest = q('guest') === '1';
+      const hasPush = q('push') === '1';
       return (
         <div className="rd-settings-page">
           <h1 className="rd-h1">Settings</h1>
@@ -710,9 +711,10 @@ function screen(name: string, query: Record<string, string | string[] | undefine
               showMarks: false,
               reminder: '08:30',
               reminderTz: 'Asia/Kolkata',
-              reminderEnabled: !isGuest,
-              reminderChannel: 'email',
+              reminderEnabled: !isGuest || hasPush,
+              reminderChannel: hasPush ? 'push' : 'email',
             }}
+            hasPushSubscription={hasPush}
             subjects={SUBJECTS}
             concepts={OVERVIEW.concepts}
             guest={isGuest}
