@@ -119,9 +119,9 @@ export function ConceptExplorer({subject, concepts, setSize}: {subject: string; 
 
   const getColumnCount = () => {
     const el = matrixRef.current;
-    if (!el || typeof window === 'undefined') return 18;
+    if (!el || typeof window === 'undefined') return 13;
     const cols = window.getComputedStyle(el).gridTemplateColumns.split(' ').filter(Boolean).length;
-    return cols > 0 ? cols : 18;
+    return cols > 0 ? cols : 13;
   };
 
   const handleCellKeyDown = (e: KeyboardEvent<HTMLButtonElement>, idx: number) => {
