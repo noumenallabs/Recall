@@ -2286,11 +2286,6 @@ textarea[aria-invalid="true"] {
   border-radius: var(--radius-m);
 }
 
-.kit-lab .pwa-banner__btn,
-.kit-lab .pwa-banner__dismiss {
-  min-height: 44px;
-}
-
 /* === student pages === */
 
 .student-main {
@@ -3454,7 +3449,7 @@ body:has(main .msheet) .ui-appbar__inner { padding-inline: calc(max(0px, 50% - 5
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  max-width: 960px;
+  max-width: var(--container-wide);
   margin: 0 auto;
 }
 .pwa-banner__text { margin: 0; }
@@ -3465,7 +3460,9 @@ body:has(main .msheet) .ui-appbar__inner { padding-inline: calc(max(0px, 50% - 5
 }
 .pwa-banner__actions { display: inline-flex; gap: var(--space-2); }
 .pwa-banner__btn {
-  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: 0 14px;
   border: 0;
   border-radius: var(--radius-s);
@@ -3473,12 +3470,13 @@ body:has(main .msheet) .ui-appbar__inner { padding-inline: calc(max(0px, 50% - 5
   color: var(--accent-ink);
   font: inherit;
   font-weight: 600;
+  text-decoration: none;
   cursor: pointer;
 }
 .pwa-banner__dismiss {
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 10px;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-s);
