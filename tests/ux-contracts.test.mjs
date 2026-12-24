@@ -266,3 +266,25 @@ test('SettingsForm shows Saving…, rolls back all preference fields on failed s
   const actions = src('components/student/actions.ts');
   assert.match(actions, /replayOnboardingAction/);
 });
+
+test('CountdownPlanner uses Mark sheet card classes, DateField, swatch legends, and ui-num without legacy home/planner classes', () => {
+  const planner = src('components/student/CountdownPlanner.tsx');
+  assert.doesNotMatch(planner, /\bhome-(?:paper|h2|h3|row|muted)\b/);
+  assert.doesNotMatch(planner, /\bplanner-(?:row|controls|sub|bars|date-label|date-input|note|priority|save-status)\b/);
+  assert.doesNotMatch(planner, /goal-ring-row__pill/);
+  assert.doesNotMatch(planner, /Today&apos;s split:/);
+  assert.match(planner, /className="ms2-card ms2-planner"/);
+  assert.match(planner, /className="ms2-h2"/);
+  assert.match(planner, /<DateField[\s\S]*id="countdown-exam-date"[\s\S]*label="Exam date"/);
+  assert.match(planner, /Exam runway/);
+  assert.match(planner, /Today&apos;s split/);
+  assert.match(planner, /of \{plan\.dailyQuestionBudget\}\/day budget/);
+  assert.match(planner, /<span className="ms2-meta ui-num">\{label\}<\/span>/);
+
+  const globals = src('app/globals.css');
+  assert.doesNotMatch(globals, /\.planner-(?:row|controls|sub|bars|date-label|date-input|note|priority|save-status)\b/);
+
+  const progressCss = src('app/styles/redesign-progress.css');
+  assert.match(progressCss, /\.ms2-planner\b/);
+  assert.match(progressCss, /\.ms2-planner__priority-row\s*\{[^}]*border-top:\s*1px solid var\(--rule\)/);
+});
