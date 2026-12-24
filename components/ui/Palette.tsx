@@ -1,6 +1,7 @@
 'use client';
 
 import {memo, useState} from 'react';
+import {Chip} from './Chip';
 import {cx} from './cx';
 import {useAnnouncer} from './LiveRegion';
 
@@ -52,30 +53,30 @@ export const Palette = memo(function Palette({items, currentIndex, onSelect, sho
     <section aria-label="Question palette" className={cx('mp-palette', className)}>
       {showFilters ? (
         <div className="mp-palette__filters" role="group" aria-label="Filter questions">
-          <button
-            type="button"
-            className="ui-chip"
-            aria-pressed={filter === 'all'}
+          <Chip
+            selected={filter === 'all'}
+            showCheck={false}
+            count={`(${items.length})`}
             onClick={() => selectFilter('all')}
           >
-            All <span className="ui-num">({items.length})</span>
-          </button>
-          <button
-            type="button"
-            className="ui-chip"
-            aria-pressed={filter === 'marked'}
+            All
+          </Chip>
+          <Chip
+            selected={filter === 'marked'}
+            showCheck={false}
+            count={`(${markedCount})`}
             onClick={() => selectFilter('marked')}
           >
-            Marked <span className="ui-num">({markedCount})</span>
-          </button>
-          <button
-            type="button"
-            className="ui-chip"
-            aria-pressed={filter === 'unanswered'}
+            Marked
+          </Chip>
+          <Chip
+            selected={filter === 'unanswered'}
+            showCheck={false}
+            count={`(${unansweredCount})`}
             onClick={() => selectFilter('unanswered')}
           >
-            Not answered <span className="ui-num">({unansweredCount})</span>
-          </button>
+            Not answered
+          </Chip>
         </div>
       ) : null}
 

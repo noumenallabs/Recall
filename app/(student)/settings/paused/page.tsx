@@ -1,6 +1,6 @@
 import type {Metadata} from 'next';
-import Link from 'next/link';
 import {requireStudent, suspendedItems} from '../../../../lib/traps';
+import {AppBar} from '../../../../components/ui/AppBar';
 import {SuspendedItemsList} from '../../../../components/student/SuspendedItemsList';
 
 export const metadata: Metadata = {title: 'Paused cards'};
@@ -11,11 +11,17 @@ export default async function PausedCardsPage() {
   const items = (await suspendedItems()) ?? [];
 
   return (
-    <main id="main-content" tabIndex={-1} className="student-main">
+    <main id="main-content" tabIndex={-1} className="student-main rd-settings-page">
       <div className="student-stack">
-        <p className="ui-small"><Link href="/settings">Back to Settings</Link></p>
+        <AppBar
+          as="p"
+          title=""
+          backHref="/settings"
+          backLabel="Settings"
+          className="rd-settings-subbar"
+        />
         <header className="student-section">
-          <h1 className="student-h1">Paused cards</h1>
+          <h1 className="rd-h1">Paused cards</h1>
           <p className="ui-small student-muted">
             Paused cards stay out of your daily practice, review queues, and study cards until you resume them.
           </p>

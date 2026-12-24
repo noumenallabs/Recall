@@ -2,8 +2,9 @@
 
 import {useCallback, useEffect, useRef, useState} from 'react';
 import Link from 'next/link';
-import {Button, LinkButton, buttonClassName, useAnnouncer} from '../ui';
-import type {Confidence} from '../ui';
+import {Button, LinkButton, buttonClassName} from '../ui/Button';
+import {useAnnouncer} from '../ui/LiveRegion';
+import type {Confidence} from '../ui/ConfidenceStrip';
 import type {
   BankDifficulty,
   BankSource,
@@ -26,13 +27,19 @@ import {
   shouldFetchIntervalPreview,
   type FetchedIntervalPreview,
 } from '../../lib/interval-preview';
-import {saveOfflineDailyPack} from '../../lib/offline-pack';
-import {formatReviewDue} from '../../lib/practice-session';
-import {chooseOption, newRequestKey, previewActions, realActions} from './actions';
+import {clearOfflineDailyPack, pruneOfflineDailyPackItem, saveOfflineDailyPack} from '../../lib/offline-pack';
+import {
+  resolveBankSummaryNextBatch,
+  resolveSessionExitHref,
+  type SessionOrigin,
+  type SessionSecondaryAction,
+} from '../../lib/practice-session';
+import {applyOptionElimination, applyOptionSelection, type TextRange} from '../../lib/question-tools';
+import {newRequestKey, previewActions, realActions} from './actions';
 import {useReviewShortcuts} from './useReviewShortcuts';
 import {report as reportPerf} from '../../lib/perf-client';
-import {todayLocal} from './format';
 import {FocusHeader} from './FocusHeader';
+import {ReconnectSyncSummary} from './ReconnectSyncSummary';
 import {ReviewProvenance} from './ReviewProvenance';
 import {AnswerStrip} from './charts/AnswerStrip';
 import {PairedRecall} from './PairedRecall';
@@ -43,6 +50,7 @@ import {SessionActionBanner, type SessionActionBannerData} from './SessionAction
 import {usePracticeSession, type SyncedAnswerSummary, type SyncedVersionNotice} from './usePracticeSession';
 
 export {MissPicker};
+export type {SessionOrigin, SessionSecondaryAction};
 
 type QuizMode = 'daily' | 'diagnostic' | 'recheck' | 'blind' | 'bank';
 type Answer = {title: string; correct: boolean; sure: boolean};
@@ -116,6 +124,8 @@ export function QuizFlow({
   title,
   nextHref,
   backHref,
+  origin,
+  secondaryAction,
   bank,
   pagedRun,
   extra = false,
@@ -132,6 +142,10 @@ export function QuizFlow({
   title?: string;
   nextHref?: string;
   backHref?: string;
+  /** Explicit origin destination for targeted study sessions (close button + summary primary return). */
+  origin?: SessionOrigin;
+  /** Optional secondary completion action for targeted sessions (e.g. repeating a contrast pair test). */
+  secondaryAction?: SessionSecondaryAction;
   bank?: BankContext;
   /** Paged bank run configuration (docs/QUESTION-SETS-PAGING.md). */
   pagedRun?: PagedRunConfig;
@@ -153,6 +167,8 @@ export function QuizFlow({
   const [answeredBefore] = useState(initialAnsweredBefore);
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<number[]>([]);
+  const [eliminated, setEliminated] = useState<number[]>([]);
+  const [highlights, setHighlights] = useState<TextRange[]>([]);
   const [confidence, setConfidence] = useState<Confidence | null>(null);
   const [reveal, setReveal] = useState<Graded | null>(null);
   const [answers, setAnswers] = useState<Answer[]>([]);
@@ -199,6 +215,7 @@ export function QuizFlow({
   const [summaryError, setSummaryError] = useState<string | null>(null);
   const [summaryRetry, setSummaryRetry] = useState(0);
   const diagnosticMode = mode === 'diagnostic' || mode === 'recheck';
+  const isDailyPackSession = !preview && mode === 'daily' && !extra && !title && !pagedRun;
   const total = answeredBefore + items.length;
   const currentItem = items[index];
   const intervalPreview = resolveIntervalPreview(
@@ -281,14 +298,14 @@ export function QuizFlow({
 
   // Cache Today's paper (stems, options, itemIds, versionIds — never keys/rationales) in IndexedDB when loaded online.
   useEffect(() => {
-    if (preview || fromOfflineCache || mode !== 'daily' || extra || initialItems.length === 0) return;
+    if (!isDailyPackSession || fromOfflineCache || initialItems.length === 0) return;
     if (typeof window === 'undefined') return;
     const scope = currentProfileScope();
     void saveOfflineDailyPack(
       {items: initialItems, answeredBefore: initialAnsweredBefore},
       {scopeKey: scope},
     );
-  }, [extra, fromOfflineCache, initialAnsweredBefore, initialItems, mode, preview]);
+  }, [fromOfflineCache, initialAnsweredBefore, initialItems, isDailyPackSession]);
 
   // Fetch interval preview only as a rolling-deploy fallback when the RPC omitted intervalPreview
   useEffect(() => {
@@ -442,7 +459,7 @@ export function QuizFlow({
         reveal,
         prevResumeCursor: resumeCursorRef.current,
       });
-      advance(nextBanner);
+      advanceStep('bury', nextBanner);
       announcePolite(msg);
     } finally {
       sending.current = false;
@@ -477,7 +494,7 @@ export function QuizFlow({
         reveal,
         prevResumeCursor: resumeCursorRef.current,
       });
-      advance(nextBanner);
+      advanceStep('suspend', nextBanner);
       announcePolite(msg);
     } finally {
       sending.current = false;
@@ -528,7 +545,22 @@ export function QuizFlow({
     }
   }
 
-  function advance(preservedBanner?: SessionActionBannerData) {
+  function advanceStep(reason?: 'bury' | 'suspend', preservedBanner?: SessionActionBannerData) {
+    const leavingItem = items[index];
+    const wasAnsweredOnline = Boolean(reveal);
+    const willFinish = !pagedRun && index + 1 >= items.length;
+    if (isDailyPackSession && typeof window !== 'undefined') {
+      const scope = currentProfileScope();
+      if (willFinish) {
+        void clearOfflineDailyPack({scopeKey: scope});
+      } else if (leavingItem) {
+        if (reason === 'bury' || reason === 'suspend') {
+          void pruneOfflineDailyPackItem(leavingItem.itemId, {answered: false, scopeKey: scope});
+        } else if (wasAnsweredOnline) {
+          void pruneOfflineDailyPackItem(leavingItem.itemId, {answered: true, scopeKey: scope});
+        }
+      }
+    }
     requestKey.current = null;
     setError(null);
     if (preservedBanner) {
@@ -550,6 +582,8 @@ export function QuizFlow({
       }
       const moreAhead = index + 1 < items.length || hasMore;
       setSelected([]);
+      setEliminated([]);
+      setHighlights([]);
       setConfidence(null);
       setReveal(null);
 
@@ -574,6 +608,8 @@ export function QuizFlow({
       focusNewQuestion.current = true;
       setIndex(index + 1);
       setSelected([]);
+      setEliminated([]);
+      setHighlights([]);
       setConfidence(null);
       setReveal(null);
     } else {
@@ -581,10 +617,28 @@ export function QuizFlow({
     }
   }
 
+  function advance() {
+    advanceStep();
+  }
+
   const clearRequestKeyOnQueued = useCallback(() => {
     // Clear requestKey only after the answer is safely queued so duplicate submissions stay idempotent.
     requestKey.current = null;
   }, []);
+
+  function selectOption(i: number) {
+    if (!currentItem || reveal || sending.current) return;
+    const next = applyOptionSelection(selected, eliminated, i, currentItem.selectionKind === 'multiple');
+    setSelected(next.selected);
+    setEliminated(next.eliminated);
+  }
+
+  function toggleEliminate(i: number) {
+    if (!currentItem || reveal || sending.current) return;
+    const next = applyOptionElimination(selected, eliminated, i);
+    setSelected(next.selected);
+    setEliminated(next.eliminated);
+  }
 
   const session = usePracticeSession({
     act,
@@ -597,11 +651,8 @@ export function QuizFlow({
     selectedCount: selected.length,
     revealed: Boolean(reveal),
     locked: Boolean(sending.current),
-    onSelectOption: (i) => {
-      if (currentItem && !reveal && !sending.current) {
-        setSelected((p) => chooseOption(p, i, currentItem.selectionKind === 'multiple'));
-      }
-    },
+    onSelectOption: selectOption,
+    onEliminateOption: toggleEliminate,
     onSelectConfidence: (value) => {
       if (!reveal && !sending.current) setConfidence(value);
     },
@@ -616,6 +667,7 @@ export function QuizFlow({
     allowSignIn,
     deferOnNetworkError: true,
     onAnswerQueued: clearRequestKeyOnQueued,
+    pruneDailyPackOnQueue: isDailyPackSession,
   });
 
   useReviewShortcuts({
@@ -629,8 +681,12 @@ export function QuizFlow({
     canBury: allowDeferAndUndo && !session.deferredLocal && !actionBusy,
     canSuspend: allowDeferAndUndo && !session.deferredLocal && !actionBusy,
     onSelectOption: (i) => {
-      if (!currentItem || reveal || session.deferredLocal || requestKey.current) return;
-      setSelected((p) => chooseOption(p, i, currentItem.selectionKind === 'multiple'));
+      if (session.deferredLocal || requestKey.current) return;
+      selectOption(i);
+    },
+    onEliminateOption: (i) => {
+      if (session.deferredLocal || requestKey.current) return;
+      toggleEliminate(i);
     },
     onSelectConfidence: (value) => {
       if (reveal || session.deferredLocal || requestKey.current) return;
@@ -702,6 +758,17 @@ export function QuizFlow({
             nextConcept: pagedRun.nextConcept,
             againHref: pagedRun.againHref,
           }}
+        />
+      );
+    }
+    if (origin && !diagnosticMode) {
+      return (
+        <TargetedSummary
+          mode={mode}
+          title={title}
+          answers={answers}
+          origin={origin}
+          secondaryAction={secondaryAction}
         />
       );
     }
@@ -798,14 +865,21 @@ export function QuizFlow({
       ? 'Next question'
       : 'See result';
 
+  const exitHref = resolveSessionExitHref({
+    originHref: origin?.href,
+    pagedBackHref: pagedRun?.backHref,
+    bankBackHref: bank?.backHref,
+    backHref,
+  });
+
   return (
     <PracticeSessionShell
       questionRoot={session.questionRoot}
-      headerLabel={`${pagedRun ? pagedRun.scopeName : (extra ? EXTRA_LABEL : LABEL[mode])} progress`}
+      headerLabel={`${pagedRun ? pagedRun.scopeName : (origin && title ? title : (extra ? EXTRA_LABEL : LABEL[mode]))} progress`}
       done={pagedStretchDone}
       current={Math.max(0, pagedStretchCurrent)}
       total={pagedStretchTotal}
-      exitHref={pagedRun?.backHref ?? bank?.backHref}
+      exitHref={exitHref}
       mode={mode}
       runStatus={pagedStatus}
       srHeading={title ?? (extra ? EXTRA_LABEL : LABEL[mode])}
@@ -817,6 +891,8 @@ export function QuizFlow({
       stem={item.stem}
       options={item.options}
       selected={selected}
+      eliminated={eliminated}
+      highlights={highlights}
       multiple={item.selectionKind === 'multiple'}
       stemRef={stem}
       stemLabel={pagedRun ? `Question ${runOffset + index + 1}` : `Question ${position + 1} of ${total}`}
@@ -825,7 +901,13 @@ export function QuizFlow({
       askConfidence
       confidence={confidence}
       onSelect={(i) => {
-        if (!reveal && !session.deferredLocal && !sending.current) setSelected((p) => chooseOption(p, i, item.selectionKind === 'multiple'));
+        if (!session.deferredLocal) selectOption(i);
+      }}
+      onToggleEliminate={(i) => {
+        if (!session.deferredLocal && !requestKey.current) toggleEliminate(i);
+      }}
+      onChangeHighlights={(next) => {
+        if (!reveal && !session.deferredLocal) setHighlights(next);
       }}
       onConfidence={(value) => {
         if (reveal || session.deferredLocal || sending.current) return;
@@ -973,105 +1055,12 @@ function PagedCheckpointSummary({
   );
 }
 
-function ReconnectSyncSummary({
-  syncedResults,
-  versionChanged,
-  onDismiss,
-}: {
-  syncedResults: SyncedAnswerSummary[];
-  versionChanged: SyncedVersionNotice[];
-  onDismiss: () => void;
-}) {
-  const [expanded, setExpanded] = useState(false);
-  const rightCount = syncedResults.filter((r) => r.correct).length;
-  const wrongCount = syncedResults.length - rightCount;
-  const today = typeof window !== 'undefined' ? todayLocal() : null;
-
-  return (
-    <section className="mp-sync-summary" role="status" aria-live="polite" aria-label="Reconnect sync summary">
-      <div className="mp-offline-banner__row">
-        <div>
-          {syncedResults.length > 0 ? (
-            <p className="ui-small">
-              <strong>
-                Synced {syncedResults.length} queued {syncedResults.length === 1 ? 'answer' : 'answers'}:
-              </strong>{' '}
-              {rightCount} right, {wrongCount} wrong.
-            </p>
-          ) : null}
-          {versionChanged.length > 0 ? (
-            <p className="ui-small">
-              <strong>
-                {versionChanged.length} {versionChanged.length === 1 ? 'question was updated' : 'questions were updated'} while you were offline.
-              </strong>{' '}
-              Answer {versionChanged.length === 1 ? 'the new version' : 'the new versions'} again.
-            </p>
-          ) : null}
-        </div>
-        <div className="student-actions-row">
-          {syncedResults.length > 0 || versionChanged.length > 0 ? (
-            <Button
-              variant="secondary"
-              size="md"
-              aria-expanded={expanded}
-              onClick={() => setExpanded((v) => !v)}
-            >
-              {expanded ? 'Hide details' : 'Review synced items'}
-            </Button>
-          ) : null}
-          <Button variant="ghost" size="md" onClick={onDismiss}>
-            Dismiss
-          </Button>
-        </div>
-      </div>
-
-      {expanded ? (
-        <ul className="mp-sync-summary__list">
-          {syncedResults.map((res, idx) => {
-            const due = formatReviewDue(res.dueOn, today);
-            return (
-              <li key={`${res.itemId}-${idx}`} className="mp-sync-summary__item">
-                <div>
-                  <p className="ui-small">
-                    <strong>{res.correct ? 'Right' : 'Wrong'}</strong> · {res.title}
-                  </p>
-                  {due ? (
-                    <p className="ui-small student-muted">Review again {due}</p>
-                  ) : null}
-                </div>
-                <Link href={`/practice?item=${res.itemId}`} className="ui-small">
-                  Practise again
-                </Link>
-              </li>
-            );
-          })}
-          {versionChanged.map((vc, idx) => (
-            <li key={`vc-${vc.itemId}-${idx}`} className="mp-sync-summary__item">
-              <div>
-                <p className="ui-small">
-                  <strong>Version changed</strong> · {vc.title}
-                </p>
-                <p className="ui-small student-muted">Previous version was not graded.</p>
-              </div>
-              {vc.itemId ? (
-                <Link href={`/practice?item=${vc.itemId}`} className="ui-small">
-                  Answer updated question
-                </Link>
-              ) : null}
-            </li>
-          ))}
-        </ul>
-      ) : null}
-    </section>
-  );
-}
-
 function Summary({
   mode,
   answers,
   diagnostic,
   preview,
-  nextHref = '/bank',
+  nextHref,
   backHref = '/bank',
   bank,
   extra = false,
@@ -1330,6 +1319,74 @@ function Summary({
   );
 }
 
+function TargetedSummary({
+  mode,
+  title,
+  answers,
+  origin,
+  secondaryAction,
+}: {
+  mode: QuizMode;
+  title?: string;
+  answers: Answer[];
+  origin: SessionOrigin;
+  secondaryAction?: SessionSecondaryAction;
+}) {
+  const right = answers.filter((a) => a.correct).length;
+  const sureWrong = [...new Set(answers.filter((a) => !a.correct && a.sure).map((a) => a.title))];
+  const sessionTitle = title ?? LABEL[mode];
+
+  return (
+    <PracticeSessionSummary
+      headerLabel={sessionTitle}
+      exitHref={origin.href}
+      mode={mode}
+      mark={answers.length > 0 ? <ExaminerScoreMark score={right} total={answers.length} /> : null}
+      eyebrow={title ? <p className="ui-caption student-muted">{title}</p> : null}
+      heading={
+        answers.length > 0 ? (
+          <>
+            {right} of {answers.length} right.
+          </>
+        ) : (
+          'Session finished.'
+        )
+      }
+      actions={
+        <>
+          <LinkButton href={origin.href} size="lg" className="student-cta">
+            {origin.label}
+          </LinkButton>
+          {secondaryAction ? (
+            secondaryAction.reload ? (
+              <a href={secondaryAction.href} className={buttonClassName('secondary', 'lg', 'student-cta')}>
+                {secondaryAction.label}
+              </a>
+            ) : (
+              <LinkButton href={secondaryAction.href} variant="secondary" size="lg" className="student-cta">
+                {secondaryAction.label}
+              </LinkButton>
+            )
+          ) : null}
+        </>
+      }
+    >
+      {answers.length > 0 ? (
+        <>
+          <p className="student-muted">Missed questions come back tomorrow. Ones you knew come back later, further apart.</p>
+          <AnswerStrip answers={answers} />
+          {sureWrong.length > 0 ? (
+            <p>
+              {sureWrong.length === 1 ? '1 trap' : `${sureWrong.length} traps`}: you were sure but wrong on {sureWrong.join(', ')}.{' '}
+              {sureWrong.length === 1 ? 'It comes' : 'They come'} back tomorrow.
+            </p>
+          ) : null}
+        </>
+      ) : null}
+    </PracticeSessionSummary>
+  );
+}
+
 const fmt = (x: number) => x.toLocaleString('en-IN');
 
 function BankSummary({
@@ -1337,7 +1394,7 @@ function BankSummary({
   runAnswered,
   runWrong,
   heldInScope = 0,
-  nextHref = '/bank',
+  nextHref,
   backHref = '/bank',
   bank,
 }: {
@@ -1353,19 +1410,25 @@ function BankSummary({
 }) {
   const right = answers.filter((a) => a.correct).length;
   const filter = bank?.filter ?? 'all';
-  const startLeft = bank?.left ?? null;
-  const left = startLeft === null ? Infinity : Math.max(0, startLeft - (filter === 'wrong' ? right : answers.length));
+  const {left, showNextBatch, nextCount} = resolveBankSummaryNextBatch({
+    nextHref,
+    startLeft: bank?.left ?? null,
+    answeredCount: answers.length,
+    rightCount: right,
+    filter,
+  });
   const back = bank?.backHref ?? backHref;
   const backLabel = bank?.backLabel ?? 'Back';
   const scope = bank?.scopeName ?? 'this set';
   const nextConcept = bank?.nextConcept ?? null;
   const again = bank?.againHref ?? null;
+  const hasPrimaryAction = showNextBatch || (left === 0 && Boolean(nextConcept || again));
 
   const actions = (
     <>
-      {left > 0 ? (
+      {showNextBatch && nextHref ? (
         <a href={nextHref} className={buttonClassName('primary', 'lg', 'student-cta')}>
-          {left === Infinity ? 'Next 20 questions' : `Next ${fmt(Math.min(20, left))} ${Math.min(20, left) === 1 ? 'question' : 'questions'}`}
+          {`Next ${fmt(nextCount)} ${nextCount === 1 ? 'question' : 'questions'}`}
         </a>
       ) : null}
       {left === 0 && nextConcept ? (
@@ -1378,7 +1441,9 @@ function BankSummary({
           Practise {scope} again
         </a>
       ) : null}
-      <LinkButton href={back} variant="secondary" size="lg" className="student-cta">{backLabel}</LinkButton>
+      <LinkButton href={back} variant={hasPrimaryAction ? 'secondary' : 'primary'} size="lg" className="student-cta">
+        {backLabel}
+      </LinkButton>
     </>
   );
 
@@ -1436,7 +1501,7 @@ function BankSummary({
               ? `You have been through every mistake in ${scope}. ${fmt(runWrong)} ${runWrong === 1 ? 'is' : 'are'} still wrong and ${runWrong === 1 ? 'comes' : 'come'} back in today’s paper.`
               : `That clears the mistakes in ${scope}.`
             : `You have answered every question in ${scope}.`
-          : left === Infinity
+          : left === null
             ? 'Missed questions also come back in today’s paper.'
             : `${fmt(left)} ${filter === 'wrong' ? 'to fix' : 'new'} left in ${scope}. Missed questions also come back in today’s paper.`}
       </p>

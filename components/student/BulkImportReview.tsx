@@ -1,6 +1,10 @@
 'use client';
 
-import {Button, Tag} from '../ui';
+import {useEffect, useRef} from 'react';
+import {Button} from '../ui/Button';
+import {SelectField} from '../ui/Field';
+import {Tag} from '../ui/Chip';
+import {useAnnouncer} from '../ui/LiveRegion';
 import type {MatchedImportRow} from '../../lib/bulk-import';
 import type {Subject} from '../../lib/traps';
 
@@ -44,6 +48,7 @@ export function BulkImportReview({
   onRetryFailed,
   onCancel,
 }: BulkImportReviewProps) {
+  const {announceAssertive, announcePolite} = useAnnouncer();
   const selectedRows = rows.filter((r) => r.selected);
   const readyRows = selectedRows.filter((r) => r.conceptId !== null || r.notListedSubject !== null);
   const unresolvedSelected = selectedRows.length - readyRows.length;
@@ -51,6 +56,32 @@ export function BulkImportReview({
   const failedCount = rows.filter((r) => rowStatus[r.id]?.state === 'failed').length;
   const savedCount = rows.filter((r) => rowStatus[r.id]?.state === 'saved').length;
   const allSelected = rows.length > 0 && selectedRows.length === rows.length;
+
+  const prevSavingRef = useRef(saving);
+
+  useEffect(() => {
+    if (unresolvedSelected <= 0) return;
+    announceAssertive(
+      `Pick a concept or subject for the ${unresolvedSelected} ${
+        unresolvedSelected === 1 ? 'unmatched selected row' : 'unmatched selected rows'
+      }, or deselect ${unresolvedSelected === 1 ? 'it' : 'them'}.`,
+    );
+  }, [unresolvedSelected, announceAssertive]);
+
+  useEffect(() => {
+    const wasSaving = prevSavingRef.current;
+    prevSavingRef.current = saving;
+    if (!wasSaving && saving) {
+      announcePolite(`Saving ${readyRows.length} ${readyRows.length === 1 ? 'trap' : 'traps'}…`);
+      return;
+    }
+    if (wasSaving && !saving) {
+      // When failedCount > 0, the visible role="alert" summary banner announces the failure.
+      if (failedCount === 0 && savedCount > 0) {
+        announcePolite(`Saved ${savedCount} ${savedCount === 1 ? 'trap' : 'traps'}.`);
+      }
+    }
+  }, [saving, readyRows.length, savedCount, failedCount, announcePolite]);
 
   const ctaText =
     confirmLabel ??
@@ -179,24 +210,25 @@ export function BulkImportReview({
                 </label>
 
                 {row.conceptId === null ? (
-                  <label className="rd-bulk-field">
-                    <span className="ui-small student-muted">Subject</span>
-                    <select
-                      className="rd-bulk-select"
-                      value={row.notListedSubject ?? ''}
-                      disabled={saving || isSaved || !row.selected}
-                      onChange={(e) =>
-                        onChangeRow(row.id, {notListedSubject: e.target.value || null})
-                      }
-                    >
-                      <option value="">Choose a subject</option>
-                      {subjects.map((s) => (
-                        <option key={s} value={s}>
-                          {s}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
+                  <SelectField
+                    id={`bulk-subject-${row.id}`}
+                    label="Subject"
+                    className="rd-bulk-field rd-bulk-field--select"
+                    value={row.notListedSubject ?? ''}
+                    disabled={saving || isSaved || !row.selected}
+                    required={row.selected}
+                    error={needsSubject ? 'Choose a subject or deselect this row.' : undefined}
+                    onChange={(e) =>
+                      onChangeRow(row.id, {notListedSubject: e.target.value || null})
+                    }
+                  >
+                    <option value="">Choose a subject</option>
+                    {subjects.map((s) => (
+                      <option key={s} value={s}>
+                        {s}
+                      </option>
+                    ))}
+                  </SelectField>
                 ) : null}
               </div>
 
@@ -214,7 +246,7 @@ export function BulkImportReview({
 
       <div className="rd-bulk-review__footer">
         {unresolvedSelected > 0 ? (
-          <p className="ui-small student-error" role="status" style={{margin: 0}}>
+          <p className="ui-small student-error" style={{margin: 0}}>
             Pick a concept or subject for the {unresolvedSelected}{' '}
             {unresolvedSelected === 1 ? 'unmatched selected row' : 'unmatched selected rows'}, or deselect{' '}
             {unresolvedSelected === 1 ? 'it' : 'them'}.

@@ -136,6 +136,31 @@ test('shared keyboard shortcut resolver across read, test, and reveal phases', (
     resolveReviewShortcut({key: 'a', altKey: true}, {phase: 'test', optionCount: 4, hasSelection: false}),
     null,
   );
+
+  // When shortcutsEnabled is false, all single-character keys (including Shift+B, Shift+S, Space) are blocked across all phases while Enter stays active
+  const disabledRead = {phase: 'read', optionCount: 4, hasSelection: false, canBury: true, canSuspend: true, shortcutsEnabled: false};
+  assert.equal(resolveReviewShortcut({key: ' '}, disabledRead), null);
+  assert.equal(resolveReviewShortcut({key: 'b'}, disabledRead), null);
+  assert.equal(resolveReviewShortcut({key: 'B', shiftKey: true}, disabledRead), null);
+  assert.equal(resolveReviewShortcut({key: 'S', shiftKey: true}, disabledRead), null);
+  assert.deepEqual(resolveReviewShortcut({key: 'Enter'}, disabledRead), {type: 'start_test'});
+
+  const disabledTest = {phase: 'test', optionCount: 4, hasSelection: true, canAskConfidence: true, canBury: true, canSuspend: true, shortcutsEnabled: false};
+  for (const key of ['1', '2', '3', '4', '9', 'a', 'b', 'c', 'd', 'h', 's', 'u', 'g', 'z', ' ']) {
+    assert.equal(resolveReviewShortcut({key}, disabledTest), null, `expected ${key} blocked in test phase`);
+  }
+  assert.equal(resolveReviewShortcut({key: 'B', shiftKey: true}, disabledTest), null);
+  assert.equal(resolveReviewShortcut({key: 'S', shiftKey: true}, disabledTest), null);
+  assert.deepEqual(resolveReviewShortcut({key: 'Enter'}, disabledTest), {type: 'submit'});
+  assert.deepEqual(resolveReviewShortcut({key: 'Enter', isInteractiveTarget: true, isConfidenceRadio: true}, disabledTest), {type: 'submit'});
+
+  const disabledReveal = {phase: 'reveal', optionCount: 4, hasSelection: true, canUndo: true, canBury: true, canSuspend: true, shortcutsEnabled: false};
+  for (const key of ['1', 'a', 's', 'u', 'g', 'z', 'b', ' ']) {
+    assert.equal(resolveReviewShortcut({key}, disabledReveal), null, `expected ${key} blocked in reveal phase`);
+  }
+  assert.equal(resolveReviewShortcut({key: 'B', shiftKey: true}, disabledReveal), null);
+  assert.equal(resolveReviewShortcut({key: 'S', shiftKey: true}, disabledReveal), null);
+  assert.deepEqual(resolveReviewShortcut({key: 'Enter'}, disabledReveal), {type: 'next'});
 });
 
 test('SQL: Undo, Bury, Suspend, daily_set planner compatibility, and assessment guards', async (t) => {

@@ -49,7 +49,7 @@ export async function POST(request: Request) {
 
   try {
     const buffer = Buffer.from(await file.arrayBuffer());
-    const parsed = parseApkgBuffer(buffer, MAX_IMPORT_ROWS);
+    const parsed = await parseApkgBuffer(buffer, MAX_IMPORT_ROWS);
     return Response.json(parsed, {headers});
   } catch (err) {
     if (err instanceof ApkgError) {

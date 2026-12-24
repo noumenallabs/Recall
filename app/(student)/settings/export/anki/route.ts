@@ -12,7 +12,7 @@ export async function GET() {
     return new Response('Not found', {status: 404, headers: {'cache-control': 'no-store'}});
   }
 
-  const apkg = buildApkgBuffer(data.concepts, {deckName: 'Recall Traps'});
+  const apkg = await buildApkgBuffer(data.concepts, {deckName: 'Recall Traps'});
   return new Response(new Uint8Array(apkg), {
     headers: {
       'content-type': 'application/octet-stream',

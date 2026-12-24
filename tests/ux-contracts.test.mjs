@@ -26,7 +26,8 @@ test('the timed mock is graded on the server with no client answer keys', () => 
   assert.match(mockFlow, /submitMockAction/);
   assert.doesNotMatch(mockFlow, /answerKeyByItemId|scoreMockSession/);
   const bottomNav = src('components/ui/BottomNav.tsx');
-  assert.match(bottomNav, /href:\s*'\/mock'/);
+  assert.doesNotMatch(bottomNav, /href:\s*'\/mock'/);
+  assert.doesNotMatch(bottomNav, /href:\s*'\/log'/);
   assert.match(bottomNav, /'\/mock\/review'/);
 });
 
@@ -166,7 +167,7 @@ test('focus-session screens with sticky bars reserve bottom clearance for MissPi
 
 test('My tests defaults to a unified Tests hub with timed mocks and external GTs', () => {
   const page = src('app/(student)/traps/page.tsx');
-  assert.match(page, /recentMocks\(/);
+  assert.match(page, /trapsBundle\(/);
   assert.match(page, /recentMocks=\{mocks \?\? \[\]\}/);
   const view = src('components/student/TrapsView.tsx');
   assert.match(view, /export function parseTab[\s\S]*?return 'gts';/);
@@ -230,6 +231,17 @@ test('study modes consolidate onto Question Bank and unified confident-miss queu
   assert.match(src('app/(student)/traps/[concept]/page.tsx'), /hunt:\s*'Hunt \(doesn’t count to clear\)'/);
 });
 
+test('TipSlip renders immediately without a reveal delay timer and collapses its /log wrapper when dismissed', () => {
+  const tipSlip = src('components/student/TipSlip.tsx');
+  assert.doesNotMatch(tipSlip, /REVEAL_DELAY_MS/);
+  assert.doesNotMatch(tipSlip, /delayElapsed/);
+  assert.doesNotMatch(tipSlip, /\bsetTimeout\b/);
+  assert.match(tipSlip, /const visible = active && !modalOpen;/);
+
+  const redesignCss = src('app/styles/redesign-screens.css');
+  assert.match(redesignCss, /\.rd-log-tip:empty\s*\{\s*display:\s*none;\s*\}/);
+});
+
 test('BankFilterList surfaces concept index load failures with Retry instead of swallowing errors', () => {
   const bank = src('components/student/BankFilterList.tsx');
   assert.match(bank, /'idle' \| 'loading' \| 'ready' \| 'error'/);
@@ -268,16 +280,13 @@ test('SettingsForm shows Saving…, rolls back all preference fields on failed s
 });
 
 test('practice, study, and paused-cards screens use plain-language Skip today / Pause card / Resume labels and inline undo banner', () => {
-  const shell = src('components/student/PracticeSessionShell.tsx');
-  assert.match(shell, /Skip today/);
-  assert.match(shell, /Pause card/);
-  assert.doesNotMatch(shell, />Bury</);
-  assert.doesNotMatch(shell, />Suspend</);
-  assert.doesNotMatch(shell, /Burying…|Suspending…/);
+  const footer = src('components/student/PracticeStickyFooter.tsx');
+  assert.match(footer, /Skip today/);
+  assert.match(footer, /Pause card/);
+  assert.match(footer, /<SessionActionBanner\b/);
+  assert.doesNotMatch(footer, /'Bury'|'Suspend'|Burying…|Suspending…/);
 
   const study = src('components/student/StudyFlow.tsx');
-  assert.match(study, /Skip today/);
-  assert.match(study, /Pause card/);
   assert.doesNotMatch(study, /'Bury'|'Suspend'|Burying…|Suspending…/);
   assert.match(study, /Skipped until tomorrow\./);
   assert.match(study, /Card paused\./);
@@ -300,4 +309,129 @@ test('practice, study, and paused-cards screens use plain-language Skip today / 
   const pausedPage = src('app/(student)/settings/paused/page.tsx');
   assert.match(pausedPage, /Paused cards/);
   assert.doesNotMatch(pausedPage, /Suspended questions|un-suspend/i);
+});
+
+test('PWA banner controls use 44px production touch targets, container-wide alignment, primary recovery CTA, and /kit parity', () => {
+  const css = src('app/globals.css');
+  assert.doesNotMatch(css, /\.kit-lab\s+\.pwa-banner__(?:btn|dismiss)/);
+
+  const rowRule = css.match(/\.pwa-banner__row\s*\{([^}]+)\}/);
+  assert.ok(rowRule, '.pwa-banner__row rule exists');
+  assert.match(rowRule[1], /max-width:\s*var\(--container-wide\)/);
+
+  const btnRule = css.match(/\.pwa-banner__btn\s*\{([^}]+)\}/);
+  assert.ok(btnRule, '.pwa-banner__btn rule exists');
+  assert.match(btnRule[1], /min-height:\s*44px/);
+  assert.match(btnRule[1], /display:\s*inline-flex/);
+  assert.match(btnRule[1], /align-items:\s*center/);
+  assert.match(btnRule[1], /text-decoration:\s*none/);
+
+  const dismissRule = css.match(/\.pwa-banner__dismiss\s*\{([^}]+)\}/);
+  assert.ok(dismissRule, '.pwa-banner__dismiss rule exists');
+  assert.match(dismissRule[1], /min-height:\s*44px/);
+
+  const pwa = src('components/ui/PwaManager.tsx');
+  assert.match(pwa, /previewState\?:\s*'offline' \| 'pending' \| 'install'/);
+  const openPaperLinks = [...pwa.matchAll(/<Link\s+href="\/practice"\s+className="([^"]+)">\s*Open Today’s paper\s*<\/Link>/g)];
+  assert.equal(openPaperLinks.length, 3, 'Offline, pending and synced banners all render the Open Today’s paper link');
+  for (const [, cls] of openPaperLinks) {
+    assert.equal(cls, 'pwa-banner__btn', 'Open Today’s paper link must use primary .pwa-banner__btn styling');
+  }
+  assert.doesNotMatch(pwa, /!onPracticeRoute\s*&&\s*!previewState/);
+  assert.match(pwa, /!onPracticeRoute/);
+
+  const kit = src('app/kit/KitLab.tsx');
+  assert.match(kit, /<PwaManager\s+previewState="offline"\s*\/>/);
+  assert.match(kit, /<PwaManager\s+previewState="pending"\s*\/>/);
+  assert.match(kit, /<PwaManager\s+previewState="install"\s*\/>/);
+});
+
+test('targeted QuizFlow callers supply explicit origin metadata and BankSummary never falls back to Next 20 questions without bank context', () => {
+  const contrastPage = src('app/(student)/contrast/[cardId]/page.tsx');
+  assert.match(
+    contrastPage,
+    /<QuizFlow[\s\S]*mode="bank"[\s\S]*title=\{`\$\{card\.titleA\} vs \$\{card\.titleB\}`\}[\s\S]*origin=\{\{href:\s*`\/contrast\/\$\{card\.cardId\}`\s*,\s*label:\s*'Back to comparison'\}\}[\s\S]*secondaryAction=\{\{[\s\S]*href:\s*`\/contrast\/\$\{card\.cardId\}\?practice=1`[\s\S]*label:\s*'Test this pair again'[\s\S]*reload:\s*true/,
+    'Contrast pair practice must pass explicit origin and repeat secondaryAction to QuizFlow',
+  );
+
+  const practicePage = src('app/(student)/practice/page.tsx');
+  assert.match(
+    practicePage,
+    /if \(singleItemId\)[\s\S]*<QuizFlow[\s\S]*origin=\{\{href:\s*'\/settings\/reports'\s*,\s*label:\s*'Back to your reports'\}\}/,
+    'Updated reported question (?item=<id>) must pass origin to /settings/reports',
+  );
+  assert.match(
+    practicePage,
+    /const back = fromMock \? \{href: '\/mock', label: 'Back to Timed mock'\} : \{href: '\/progress', label: 'Back to Mark sheet'\};[\s\S]*<QuizFlow[\s\S]*origin=\{back\}/,
+    'Mock confident misses (?mock=<id>) and day-30 recheck drops (?recheck=dropped) must pass origin={back}',
+  );
+
+  const quizFlow = src('components/student/QuizFlow.tsx');
+  assert.match(quizFlow, /resolveSessionExitHref\(\{[\s\S]*originHref:\s*origin\?\.href[\s\S]*pagedBackHref:\s*pagedRun\?\.backHref[\s\S]*bankBackHref:\s*bank\?\.backHref[\s\S]*backHref/);
+  assert.match(quizFlow, /<PracticeSessionShell[\s\S]*exitHref=\{exitHref\}/);
+  assert.match(quizFlow, /if \(origin && !diagnosticMode\)\s*\{\s*return \(\s*<TargetedSummary/);
+  assert.match(
+    quizFlow,
+    /function TargetedSummary\([\s\S]*<PracticeSessionSummary[\s\S]*headerLabel=\{sessionTitle\}[\s\S]*exitHref=\{origin\.href\}[\s\S]*<LinkButton href=\{origin\.href\}[^>]*>[\s\S]*\{origin\.label\}[\s\S]*<\/LinkButton>/,
+  );
+  // BankSummary must not default nextHref to '/bank' or compute left = Infinity
+  assert.doesNotMatch(quizFlow, /nextHref\s*=\s*'\/bank'/);
+  assert.doesNotMatch(quizFlow, /Infinity/);
+  assert.match(quizFlow, /resolveBankSummaryNextBatch\(\{/);
+});
+
+test('CountdownPlanner uses Mark sheet card classes, DateField, swatch legends, and ui-num without legacy home/planner classes', () => {
+  const planner = src('components/student/CountdownPlanner.tsx');
+  assert.doesNotMatch(planner, /\bhome-(?:paper|h2|h3|row|muted)\b/);
+  assert.doesNotMatch(planner, /\bplanner-(?:row|controls|sub|bars|date-label|date-input|note|priority|save-status)\b/);
+  assert.doesNotMatch(planner, /goal-ring-row__pill/);
+  assert.doesNotMatch(planner, /Today&apos;s split:/);
+  assert.match(planner, /className="ms2-card ms2-planner"/);
+  assert.match(planner, /className="ms2-h2"/);
+  assert.match(planner, /<DateField[\s\S]*id="countdown-exam-date"[\s\S]*label="Exam date"/);
+  assert.match(planner, /Exam runway/);
+  assert.match(planner, /Today&apos;s split/);
+  assert.match(planner, /of \{plan\.dailyQuestionBudget\}\/day budget/);
+  assert.match(planner, /<span className="ms2-meta ui-num">\{label\}<\/span>/);
+
+  const globals = src('app/globals.css');
+  assert.doesNotMatch(globals, /\.planner-(?:row|controls|sub|bars|date-label|date-input|note|priority|save-status)\b/);
+
+  const progressCss = src('app/styles/redesign-progress.css');
+  assert.match(progressCss, /\.ms2-planner\b/);
+  assert.match(progressCss, /\.ms2-planner__priority-row\s*\{[^}]*border-top:\s*1px solid var\(--rule\)/);
+});
+
+test('primary nav consolidates to four tabs, LogFlow owns Anki import, and Settings streamlines sub-pages and sitting selector', () => {
+  const nav = src('components/ui/BottomNav.tsx');
+  const navMatch = nav.match(/export const NAV_ITEMS[\s\S]*?=\s*\[([\s\S]*?)\];/);
+  assert.ok(navMatch, 'NAV_ITEMS array exists');
+  const navHrefs = [...navMatch[1].matchAll(/href:\s*'([^']+)'/g)].map((m) => m[1]);
+  assert.deepEqual(navHrefs, ['/', '/bank', '/traps', '/progress']);
+
+  const globals = src('app/globals.css');
+  assert.match(globals, /\.ui-nav__list\s*\{[^}]*grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\)/);
+
+  const logFlow = src('components/student/LogFlow.tsx');
+  assert.match(logFlow, /parseAnkiTsv/);
+  assert.match(logFlow, /\/api\/anki\/parse/);
+  assert.match(logFlow, /MAX_APKG_BYTES/);
+  assert.match(logFlow, /mode="anki"/);
+  assert.match(logFlow, /Anki deck/);
+
+  const settingsPage = src('app/(student)/settings/page.tsx');
+  assert.doesNotMatch(settingsPage, /href="\/settings\/reports"/);
+  assert.doesNotMatch(settingsPage, /href="\/settings\/paused"/);
+  assert.match(settingsPage, /pausedCount=\{pausedCount\}/);
+  assert.match(settingsPage, /resolvedReportsCount=\{resolved \?\? 0\}/);
+  assert.match(settingsPage, /initialTargetSitting=\{profile\?\.targetSitting \?\? null\}/);
+
+  const settingsForm = src('components/student/SettingsForm.tsx');
+  assert.doesNotMatch(settingsForm, /Import from Anki/);
+  assert.doesNotMatch(settingsForm, /BulkImportReview/);
+  assert.doesNotMatch(settingsForm, /Change exam and sitting month/);
+  assert.match(settingsForm, /id="settings-target-sitting"/);
+  assert.match(settingsForm, /savePlannerAction/);
+  assert.match(settingsForm, /href="\/settings\/paused"/);
+  assert.match(settingsForm, /href="\/settings\/reports"/);
 });
