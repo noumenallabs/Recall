@@ -86,15 +86,19 @@ export type ServerMockItem={itemIndex:number;itemId:string;versionId:string;subj
 export type ServerMockSession={sessionId:string;profileId:MockProfileId;startedAt:string;deadlineAt:string;serverNow:string;
  totalItems:number;activeSectionIndex:number;lastVisitedIndex?:number;sections:ServerMockSection[];items:ServerMockItem[]};
 export type MockConfidenceStat={right:number;wrong:number;marks:number};
+export type MockStanding={isFullLength:boolean;normalizedPct:number;calibratedPercentile:number|null;
+ estimatedRankLow:number|null;estimatedRankHigh:number|null;calibrationLabel:string|null;
+ cohortSize:number|null;cohortPercentile:number|null;cohortMedianScore:number|null;cohortTop10Score:number|null};
 export type ServerMockResult={sessionId:string;profileId:MockProfileId;submittedAt:string;totalItems:number;answered:number;
  correct:number;wrong:number;skipped:number;score:number;maxScore:number;markCorrect:number;markWrong:number;
+ standing?:MockStanding|null;
  byConfidence:{sure:MockConfidenceStat;unsure:MockConfidenceStat;guess:MockConfidenceStat;unmarked:MockConfidenceStat};
  confidentMisses:{count:number;marksLost:number;items:{itemId:string;conceptId:string;title:string;subject:string}[]};
  guessAccuracy:{answered:number;correct:number;rate:number|null;breakEvenRate:number};
  recurringTopics:{conceptId:string;title:string;subject:string;mocksMissed:number}[];
  bySubject:{subject:string;total:number;correct:number;wrong:number;skipped:number}[]};
 export type RecentMockRow={sessionId:string;profileId:MockProfileId;startedAt:string;submittedAt:string;
- score:number;maxScore:number;correct:number;wrong:number;skipped:number;totalItems:number};
+ score:number;maxScore:number;correct:number;wrong:number;skipped:number;totalItems:number;standing?:MockStanding|null};
 
 /** Whether private runtime configuration exists at all. */
 export const configured=()=>Boolean(authConfig());
@@ -317,6 +321,7 @@ export type ProgressBundle={
  activity:ActivityDay[]|null;
  readiness:SubjectReadinessRow[]|null;
  profile:StudyProfile|null;
+ recentMocks:RecentMockRow[]|null;
 };
 
 /** Loads all Mark sheet datasets in one reviewDb checkout and round trip, falling back on 42883. */
@@ -329,6 +334,7 @@ export async function progressBundle():Promise<ProgressBundle|null>{
   'select traps.activity(60) as r',
   'select traps.subject_readiness() as r',
   'select traps.study_profile() as r',
+  'select traps.recent_mocks(6) as r',
  ];
  try{
   const res=await asVerifiedOnceBatch(sqls,'progress');
@@ -341,10 +347,11 @@ export async function progressBundle():Promise<ProgressBundle|null>{
    activity:unwrapRow<ActivityDay[]>(res[4]),
    readiness:unwrapRow<SubjectReadinessRow[]>(res[5]),
    profile:unwrapRow<StudyProfile>(res[6]),
+   recentMocks:unwrapRow<RecentMockRow[]>(res[7]),
   };
  }catch(e){
   if(errorCode(e)!=='42883')throw e;
-  const [prog,h,ob,ov,act,readiness,profile]=await Promise.all([
+  const [prog,h,ob,ov,act,readiness,profile,mocks]=await Promise.all([
    progress(),
    home(),
    onboardingState(),
@@ -352,8 +359,9 @@ export async function progressBundle():Promise<ProgressBundle|null>{
    activity(60),
    subjectReadiness(),
    studyProfile(),
+   recentMocks(6),
   ]);
-  return {progress:prog,home:h,onboarding:ob,overview:ov,activity:act,readiness,profile};
+  return {progress:prog,home:h,onboarding:ob,overview:ov,activity:act,readiness,profile,recentMocks:mocks};
  }
 }
 export const saveOnboardingPaper=(exam:'neetpg'|'inicet',targetSitting:string|null,dailyMinutes:number|null=null)=>

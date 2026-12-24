@@ -2,7 +2,17 @@ import {ChevronRight, Download} from 'lucide-react';
 import {LinkButton} from '../ui';
 import {CountdownLinkMeta, CountdownPlanner} from './CountdownPlanner';
 import {ProgressTabs} from './ProgressTabs';
-import type {ActivityDay, ConceptRow, DiagnosticComparison, DiagnosticResult, Home, MissReason, Progress, SubjectReadinessRow, SubjectScore} from '../../lib/traps';
+import type {ActivityDay, ConceptRow, DiagnosticComparison, DiagnosticResult, Home, MissReason, Progress, RecentMockRow, SubjectReadinessRow, SubjectScore} from '../../lib/traps';
+import {
+  buildMockTrendPoints,
+  computeStandingDelta,
+  displayPercentile,
+  formatOrdinalPercentile,
+  formatRankBand,
+  formatScoreShort,
+  hasLiveCohort,
+  mockProfileLabel,
+} from '../../lib/mock-standing';
 import {formatDay, formatOpensAt} from './format';
 import {PairedRecall} from './PairedRecall';
 import {CalibrationCoach} from './CalibrationCoach';
@@ -138,6 +148,76 @@ function marksText(n: number): string {
   return `${shown} ${n === 1 ? 'mark' : 'marks'}`;
 }
 
+function MockStandingCard({recentMocks}: {recentMocks: ReadonlyArray<RecentMockRow>}) {
+  if (recentMocks.length === 0) return null;
+  const points = buildMockTrendPoints(recentMocks, 6);
+  const latestPoint = points[points.length - 1];
+  const prevPoint = points.length >= 2 ? points[points.length - 2] : null;
+  const latest = recentMocks.find((m) => m.sessionId === latestPoint.sessionId) ?? recentMocks[0];
+  const standing = latest.standing ?? null;
+  const liveCohort = hasLiveCohort(standing);
+  const pctile = displayPercentile(standing);
+  const delta = computeStandingDelta(latestPoint, prevPoint);
+
+  return (
+    <section className="ms2-card ms2-mock-standing" aria-labelledby="mock-standing-ms-h">
+      <div className="ms2-section__head">
+        <h2 id="mock-standing-ms-h" className="ms2-h2">Mock standing</h2>
+        <span className="ms2-meta ui-num">
+          {mockProfileLabel(latest.profileId)} · {formatDay(latest.submittedAt.slice(0, 10))}
+        </span>
+      </div>
+
+      <div className="ms2-mock-standing__row">
+        <div className="ms2-mock-standing__primary">
+          <span className="ms2-mock-standing__pct ui-num">
+            {pctile !== null ? formatOrdinalPercentile(pctile) : `${formatScoreShort(latestPoint.normalizedPct)}%`}
+          </span>
+          <span className="ms2-meta">
+            {pctile !== null
+              ? liveCohort
+                ? `Live cohort (N = ${standing.cohortSize.toLocaleString('en-US')})`
+                : 'Estimated percentile'
+              : 'Normalized score'}
+          </span>
+        </div>
+
+        <div className="ms2-mock-standing__detail">
+          {standing?.isFullLength && standing.estimatedRankLow !== null && standing.estimatedRankHigh !== null ? (
+            <p className="ms2-mock-standing__rank ui-num">
+              {formatRankBand(standing.estimatedRankLow, standing.estimatedRankHigh)}
+            </p>
+          ) : (
+            <p className="ms2-meta">Full-length mocks unlock rank estimation.</p>
+          )}
+          <p className="ms2-meta ui-num">
+            <strong>{formatScoreShort(latest.score)} / {formatScoreShort(latest.maxScore)}</strong>
+            {delta ? (
+              <>
+                {' · '}
+                <span
+                  className="mp-trend__delta"
+                  data-tone={delta.neutral ? 'neutral' : delta.positive ? 'positive' : 'negative'}
+                >
+                  {delta.label}
+                </span>
+              </>
+            ) : null}
+          </p>
+        </div>
+      </div>
+
+      {standing?.calibrationLabel ? (
+        <p className="ms2-meta">{standing.calibrationLabel}</p>
+      ) : null}
+
+      <LinkButton href="/mock" variant="secondary" className="ms2-cta">
+        View mock trend
+      </LinkButton>
+    </section>
+  );
+}
+
 export function ProgressView({
   progress,
   home,
@@ -150,6 +230,7 @@ export function ProgressView({
   readiness = null,
   preview = false,
   concepts = [],
+  recentMocks = [],
 }: {
   progress: Progress;
   home: Home;
@@ -162,6 +243,7 @@ export function ProgressView({
   readiness?: SubjectReadinessRow[] | null;
   preview?: boolean;
   concepts?: ConceptRow[];
+  recentMocks?: ReadonlyArray<RecentMockRow>;
 }) {
   const correct = progress.subjects.reduce((n, s) => n + s.correct, 0);
   const total = pctN(correct, progress.answered);
@@ -283,6 +365,8 @@ export function ProgressView({
       </div>
 
       <div className="ms2-details">
+        <MockStandingCard recentMocks={recentMocks} />
+
         <Scores
           baseline={progress.baseline}
           recheck={progress.recheck}

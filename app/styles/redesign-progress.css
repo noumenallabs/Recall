@@ -374,6 +374,45 @@ main:has(.ms2) {
   gap: 10px;
 }
 
+.ms2-mock-standing {
+  display: grid;
+  gap: 12px;
+}
+
+.ms2-mock-standing__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 16px 24px;
+}
+
+.ms2-mock-standing__primary {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ms2-mock-standing__pct {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1.1;
+  font-weight: 600;
+  color: var(--ink-blue);
+}
+
+.ms2-mock-standing__detail {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ms2-mock-standing__rank {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--ink);
+}
+
 .ms2-cta {
   width: auto;
   justify-self: start;

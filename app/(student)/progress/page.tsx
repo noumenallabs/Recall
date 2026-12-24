@@ -22,6 +22,7 @@ async function ProgressContent() {
   const act = bundle?.activity ?? null;
   const readiness = bundle?.readiness ?? null;
   const profile = bundle?.profile ?? null;
+  const mocks = bundle?.recentMocks ?? [];
   if (!data || !h) redirect('/');
   const showTip = Boolean(obOn && ob && !ob.tipsMuted && !ob.seenTips.includes('progress'));
   const examDate = profile?.targetSitting ?? ob?.targetSitting ?? null;
@@ -41,6 +42,7 @@ async function ProgressContent() {
         activityDays={act}
         readiness={readiness}
         concepts={ov?.concepts ?? []}
+        recentMocks={mocks}
       />
     </>
   );

@@ -3,6 +3,81 @@
 import Link from 'next/link';
 import {useState} from 'react';
 
+const KIT_MOCK_TREND: RecentMockRow[] = [
+  {
+    sessionId: 'kit-mock-1',
+    profileId: 'neet-pg',
+    startedAt: '2026-11-12T06:00:00Z',
+    submittedAt: '2026-11-12T09:00:00Z',
+    score: 440,
+    maxScore: 720,
+    correct: 120,
+    wrong: 40,
+    skipped: 20,
+    totalItems: 180,
+    standing: {
+      isFullLength: true,
+      normalizedPct: 61.1,
+      calibratedPercentile: 73.2,
+      estimatedRankLow: 52000,
+      estimatedRankHigh: 64000,
+      calibrationLabel: 'Estimated from NEET-PG 2025 score curve',
+      cohortSize: null,
+      cohortPercentile: null,
+      cohortMedianScore: null,
+      cohortTop10Score: null,
+    },
+  },
+  {
+    sessionId: 'kit-mock-2',
+    profileId: 'neet-pg',
+    startedAt: '2026-11-26T06:00:00Z',
+    submittedAt: '2026-11-26T09:00:00Z',
+    score: 492,
+    maxScore: 720,
+    correct: 132,
+    wrong: 36,
+    skipped: 12,
+    totalItems: 180,
+    standing: {
+      isFullLength: true,
+      normalizedPct: 68.3,
+      calibratedPercentile: 83.4,
+      estimatedRankLow: 30000,
+      estimatedRankHigh: 39000,
+      calibrationLabel: 'Estimated from NEET-PG 2025 score curve',
+      cohortSize: null,
+      cohortPercentile: null,
+      cohortMedianScore: null,
+      cohortTop10Score: null,
+    },
+  },
+  {
+    sessionId: 'kit-mock-3',
+    profileId: 'neet-pg',
+    startedAt: '2026-12-10T06:00:00Z',
+    submittedAt: '2026-12-10T09:00:00Z',
+    score: 548,
+    maxScore: 720,
+    correct: 146,
+    wrong: 36,
+    skipped: 18,
+    totalItems: 180,
+    standing: {
+      isFullLength: true,
+      normalizedPct: 76.1,
+      calibratedPercentile: 89.4,
+      estimatedRankLow: 16500,
+      estimatedRankHigh: 21000,
+      calibrationLabel: 'Estimated from NEET-PG 2025 score curve',
+      cohortSize: null,
+      cohortPercentile: null,
+      cohortMedianScore: null,
+      cohortTop10Score: null,
+    },
+  },
+];
+
 const KIT_RADIO_OPTIONS = ['NEET PG', 'INI-CET'] as const;
 
 function LiveRegionSpecimen() {
@@ -55,8 +130,9 @@ import {ConceptExplorer} from '../../components/student/charts/ConceptExplorer';
 import {CoverageBar, CoverageLegend} from '../../components/student/charts/CoverageBar';
 import {SubjectTreemap} from '../../components/student/charts/SubjectTreemap';
 import {TwoWeeks} from '../../components/student/charts/TwoWeeks';
+import {MockTrendChart} from '../../components/student/charts/MockTrendChart';
 import {PREVIEW_ROUTES} from '../../lib/preview-routes';
-import type {ActivityDay, BankConcept, RegisterRow} from '../../lib/traps';
+import type {ActivityDay, BankConcept, RecentMockRow, RegisterRow} from '../../lib/traps';
 
 type Theme = 'light' | 'dark';
 type Category = 'tokens' | 'primitives' | 'charts' | 'preview';
@@ -539,6 +615,10 @@ export function KitLab() {
 
               <div className="kit-chart-card kit-stack">
                 <ConceptExplorer subject="Anatomy" concepts={CONCEPT_EXPLORER_ITEMS} />
+              </div>
+
+              <div className="kit-chart-card kit-stack">
+                <MockTrendChart mocks={KIT_MOCK_TREND} variant="full" heading="MockTrendChart" />
               </div>
             </section>
 

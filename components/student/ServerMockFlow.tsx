@@ -5,6 +5,14 @@ import {Lock} from 'lucide-react';
 import {Button, ConfidenceStrip, LinkButton, OptionButton, Palette, RadioGroup, useAnnouncer, type Confidence} from '../ui';
 import type {MockProfileId, RecentMockRow, ServerMockItem, ServerMockResult, ServerMockSection, ServerMockSession} from '../../lib/traps';
 import {createMockAnswerFlusher, type MockAnswerFlusher} from '../../lib/mock-answer-flusher';
+import {
+  displayPercentile,
+  formatOrdinalPercentile,
+  formatRankBand,
+  hasLiveCohort,
+  mockProfileLabel,
+} from '../../lib/mock-standing';
+import {MockTrendChart} from './charts/MockTrendChart';
 import {chooseOption, realActions} from './actions';
 import {formatDay} from './format';
 
@@ -184,10 +192,12 @@ export function MockCountdownTimer({
 export function ServerMockFlow({
   defaultProfile = 'neet-pg',
   initialSession = null,
+  initialResult = null,
   recent = [],
 }: {
   defaultProfile?: MockProfileId;
   initialSession?: ServerMockSession | null;
+  initialResult?: ServerMockResult | null;
   recent?: ReadonlyArray<RecentMockRow>;
 }) {
   const {announceAssertive} = useAnnouncer();
@@ -200,7 +210,8 @@ export function ServerMockFlow({
     const left = computeSectionRemainingMs(initialSession);
     return {deadlineEpoch: Date.now() + left, initialRemainingMs: left};
   });
-  const [result, setResult] = useState<ServerMockResult | null>(null);
+  const [result, setResult] = useState<ServerMockResult | null>(initialResult);
+  const [recentList, setRecentList] = useState<RecentMockRow[]>(() => [...recent]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [confirmAdvance, setConfirmAdvance] = useState(false);
@@ -285,6 +296,20 @@ export function ServerMockFlow({
     }
     flusherRef.current?.dispose();
     flusherRef.current = null;
+    const submittedRow: RecentMockRow = {
+      sessionId: r.data.sessionId,
+      profileId: r.data.profileId,
+      startedAt: session.startedAt,
+      submittedAt: r.data.submittedAt,
+      score: r.data.score,
+      maxScore: r.data.maxScore,
+      correct: r.data.correct,
+      wrong: r.data.wrong,
+      skipped: r.data.skipped,
+      totalItems: r.data.totalItems,
+      standing: r.data.standing ?? null,
+    };
+    setRecentList((prev) => [submittedRow, ...prev.filter((m) => m.sessionId !== submittedRow.sessionId)].slice(0, 12));
     setResult(r.data);
     setSession(null);
     setConfirmAdvance(false);
@@ -384,16 +409,107 @@ export function ServerMockFlow({
     ].filter((r) => r.stat.right + r.stat.wrong > 0);
     const guessRatePct = result.guessAccuracy.rate !== null ? Math.round(result.guessAccuracy.rate * 100) : null;
     const breakEvenPct = Math.round(result.guessAccuracy.breakEvenRate * 100);
+    const standing = result.standing ?? null;
+    const liveCohort = hasLiveCohort(standing);
+    const resultRow: RecentMockRow = {
+      sessionId: result.sessionId,
+      profileId: result.profileId,
+      startedAt: result.submittedAt,
+      submittedAt: result.submittedAt,
+      score: result.score,
+      maxScore: result.maxScore,
+      correct: result.correct,
+      wrong: result.wrong,
+      skipped: result.skipped,
+      totalItems: result.totalItems,
+      standing,
+    };
+    const trendMocks = [resultRow, ...recentList.filter((m) => m.sessionId !== result.sessionId)];
+    const fallbackPct = result.maxScore > 0 ? Math.max(0, Math.min(100, Math.round((result.score / result.maxScore) * 1000) / 10)) : 0;
 
     return (
       <div className="student-stack">
         <header className="student-section">
-          <p className="ui-small student-muted">{result.profileId === 'ini-cet' ? 'INI-CET' : 'NEET-PG'} · Server-graded</p>
+          <p className="ui-small student-muted">{mockProfileLabel(result.profileId)} · Server-graded</p>
           <h1 className="student-h1">Where the marks went</h1>
           <p className="ui-num">
             <strong>{fmtMarks(result.score)} / {fmtMarks(result.maxScore)}</strong> · {result.correct} right, {result.wrong} wrong, {result.skipped} skipped.
           </p>
         </header>
+
+        <section className="mp-standing-card" aria-labelledby="mock-standing-heading">
+          <div className="mp-standing-card__head">
+            <h2 id="mock-standing-heading" className="ui-heading">Mock standing</h2>
+          </div>
+          <div className="mp-standing-card__grid">
+            <div className="mp-standing-card__col">
+              {standing?.isFullLength && standing.calibratedPercentile !== null ? (
+                <>
+                  <div className="mp-standing-metrics">
+                    <div className="mp-standing-metric">
+                      <span className="mp-standing-metric__hero ui-num">
+                        {formatOrdinalPercentile(liveCohort ? standing.cohortPercentile : standing.calibratedPercentile)}
+                      </span>
+                      <span className="ui-small student-muted">
+                        {liveCohort ? `Live Recall cohort (N = ${standing.cohortSize.toLocaleString('en-US')})` : 'Estimated percentile'}
+                      </span>
+                    </div>
+                    {standing.estimatedRankLow !== null && standing.estimatedRankHigh !== null ? (
+                      <div className="mp-standing-metric">
+                        <span className="mp-standing-metric__rank ui-num">
+                          {formatRankBand(standing.estimatedRankLow, standing.estimatedRankHigh)}
+                        </span>
+                        <span className="ui-small student-muted">
+                          {mockProfileLabel(result.profileId)} rank band
+                        </span>
+                      </div>
+                    ) : null}
+                  </div>
+                  {liveCohort ? (
+                    <div className="mp-standing-cohort ui-small ui-num">
+                      <span>Cohort median <strong>{fmtMarks(standing.cohortMedianScore)}</strong></span>
+                      <span>Top 10% <strong>{fmtMarks(standing.cohortTop10Score)}</strong></span>
+                      <span>Calibrated <strong>{formatOrdinalPercentile(standing.calibratedPercentile)}</strong></span>
+                    </div>
+                  ) : null}
+                  <p className="ui-small student-muted mp-standing-note">
+                    {standing.calibrationLabel ?? `Estimated from ${mockProfileLabel(result.profileId)} score curve`}
+                    {liveCohort
+                      ? ` · Rolling 90-day Recall cohort (${standing.cohortSize.toLocaleString('en-US')} submissions).`
+                      : ' · Live cohort unlocks at 50 submissions.'}
+                  </p>
+                </>
+              ) : (
+                <>
+                  <div className="mp-standing-metrics">
+                    <div className="mp-standing-metric">
+                      <span className="mp-standing-metric__hero ui-num">
+                        {standing?.normalizedPct ?? fallbackPct}%
+                      </span>
+                      <span className="ui-small student-muted">Normalized score</span>
+                    </div>
+                  </div>
+                  <p className="ui-small student-muted mp-standing-note">
+                    Full-length mocks (at least 50% of exam items) unlock estimated percentile and rank band.
+                  </p>
+                </>
+              )}
+            </div>
+
+            <div className="mp-standing-card__col">
+              {trendMocks.length >= 2 ? (
+                <MockTrendChart mocks={trendMocks} variant="compact" limit={5} heading="Recent mock trend" />
+              ) : (
+                <div className="mp-standing-empty-trend">
+                  <h3 className="mp-trend__title">Recent mock trend</h3>
+                  <p className="ui-small student-muted">
+                    First timed mock recorded. Complete another timed mock to track your score and percentile trend.
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
 
         <section className="ui-card student-section" aria-label="Marks by confidence">
           <h2 className="ui-heading">By confidence</h2>
@@ -785,28 +901,38 @@ export function ServerMockFlow({
         </Button>
       </section>
 
-      {recent.length > 0 ? (
+      {recentList.length >= 2 ? (
+        <section className="ui-card student-section" aria-label="Mock score and percentile trend">
+          <MockTrendChart mocks={recentList} variant="full" limit={12} heading="Score and percentile trend" />
+        </section>
+      ) : null}
+
+      {recentList.length > 0 ? (
         <section className="student-section" aria-label="Recent mocks">
           <h2 className="ui-heading">Recent mocks</h2>
           <ul className="student-list">
-            {recent.map((m) => (
-              <li key={m.sessionId} className="student-row">
-                <div className="student-row__main">
-                  <span className="student-row__title">
-                    {m.profileId === 'ini-cet' ? 'INI-CET' : 'NEET-PG'} · {formatDay(m.submittedAt.slice(0, 10))}
+            {recentList.map((m) => {
+              const pctile = displayPercentile(m.standing);
+              return (
+                <li key={m.sessionId} className="student-row">
+                  <div className="student-row__main">
+                    <span className="student-row__title">
+                      {mockProfileLabel(m.profileId)} · {formatDay(m.submittedAt.slice(0, 10))}
+                    </span>
+                    <span className="ui-small student-muted ui-num">
+                      {m.correct} right, {m.wrong} wrong, {m.skipped} skipped
+                      {pctile !== null ? ` · ${formatOrdinalPercentile(pctile)} percentile` : ''}
+                    </span>
+                  </div>
+                  <span className="ui-num">
+                    <strong>{fmtMarks(m.score)}</strong> / {fmtMarks(m.maxScore)}
                   </span>
-                  <span className="ui-small student-muted ui-num">
-                    {m.correct} right, {m.wrong} wrong, {m.skipped} skipped
-                  </span>
-                </div>
-                <span className="ui-num">
-                  <strong>{fmtMarks(m.score)}</strong> / {fmtMarks(m.maxScore)}
-                </span>
-                <LinkButton href={`/mock/review/${m.sessionId}`} variant="ghost">
-                  Review
-                </LinkButton>
-              </li>
-            ))}
+                  <LinkButton href={`/mock/review/${m.sessionId}`} variant="ghost">
+                    Review
+                  </LinkButton>
+                </li>
+              );
+            })}
           </ul>
         </section>
       ) : null}

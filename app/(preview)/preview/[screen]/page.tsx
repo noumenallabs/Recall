@@ -14,6 +14,7 @@ import {BankHub} from '../../../../components/student/BankHub';
 import {parseBankTab} from '../../../../lib/bank-tabs';
 import {QuizFlow} from '../../../../components/student/QuizFlow';
 import {MockExamFlow} from '../../../../components/student/MockExamFlow';
+import {ServerMockFlow} from '../../../../components/student/ServerMockFlow';
 import Landing from '../../../../components/Landing';
 import {ProgressView} from '../../../../components/student/ProgressView';
 import OnboardingFlow from '../../../../components/student/OnboardingFlow';
@@ -47,6 +48,7 @@ import type {
   QuizItem,
   Receipt,
   RecentMockRow,
+  ServerMockResult,
   StudyCard,
   SuspendedItemRow,
   TodayTrapSummary,
@@ -83,30 +85,163 @@ const EMPTY_TRAP_SUMMARY: TodayTrapSummary = {studyableTraps: 0, latestGt: null}
 
 const RECENT_MOCKS: RecentMockRow[] = [
   {
-    sessionId: '00000000-0000-4000-8000-000000000011',
+    sessionId: '00000000-0000-4000-8000-000000000015',
+    profileId: 'neet-pg',
+    startedAt: '2026-12-18T06:00:00Z',
+    submittedAt: '2026-12-18T09:00:00Z',
+    score: 548,
+    maxScore: 720,
+    correct: 146,
+    wrong: 36,
+    skipped: 18,
+    totalItems: 180,
+    standing: {
+      isFullLength: true,
+      normalizedPct: 76.1,
+      calibratedPercentile: 89.4,
+      estimatedRankLow: 16500,
+      estimatedRankHigh: 21000,
+      calibrationLabel: 'Estimated from NEET-PG 2025 score curve',
+      cohortSize: null,
+      cohortPercentile: null,
+      cohortMedianScore: null,
+      cohortTop10Score: null,
+    },
+  },
+  {
+    sessionId: '00000000-0000-4000-8000-000000000014',
     profileId: 'neet-pg',
     startedAt: '2026-12-12T06:00:00Z',
     submittedAt: '2026-12-12T09:00:00Z',
-    score: 480,
+    score: 514,
     maxScore: 720,
-    correct: 128,
-    wrong: 32,
-    skipped: 20,
+    correct: 138,
+    wrong: 38,
+    skipped: 4,
     totalItems: 180,
+    standing: {
+      isFullLength: true,
+      normalizedPct: 71.4,
+      calibratedPercentile: 87.1,
+      estimatedRankLow: 20500,
+      estimatedRankHigh: 27000,
+      calibrationLabel: 'Estimated from NEET-PG 2025 score curve',
+      cohortSize: null,
+      cohortPercentile: null,
+      cohortMedianScore: null,
+      cohortTop10Score: null,
+    },
+  },
+  {
+    sessionId: '00000000-0000-4000-8000-000000000013',
+    profileId: 'neet-pg',
+    startedAt: '2026-12-06T06:00:00Z',
+    submittedAt: '2026-12-06T09:00:00Z',
+    score: 492,
+    maxScore: 720,
+    correct: 132,
+    wrong: 36,
+    skipped: 12,
+    totalItems: 180,
+    standing: {
+      isFullLength: true,
+      normalizedPct: 68.3,
+      calibratedPercentile: 83.4,
+      estimatedRankLow: 30000,
+      estimatedRankHigh: 39000,
+      calibrationLabel: 'Estimated from NEET-PG 2025 score curve',
+      cohortSize: null,
+      cohortPercentile: null,
+      cohortMedianScore: null,
+      cohortTop10Score: null,
+    },
   },
   {
     sessionId: '00000000-0000-4000-8000-000000000012',
-    profileId: 'ini-cet',
-    startedAt: '2026-12-04T06:00:00Z',
-    submittedAt: '2026-12-04T09:00:00Z',
-    score: 129.33,
-    maxScore: 200,
-    correct: 142,
-    wrong: 38,
+    profileId: 'neet-pg',
+    startedAt: '2026-11-30T06:00:00Z',
+    submittedAt: '2026-11-30T09:00:00Z',
+    score: 468,
+    maxScore: 720,
+    correct: 126,
+    wrong: 36,
+    skipped: 18,
+    totalItems: 180,
+    standing: {
+      isFullLength: true,
+      normalizedPct: 65.0,
+      calibratedPercentile: 78.9,
+      estimatedRankLow: 41000,
+      estimatedRankHigh: 52000,
+      calibrationLabel: 'Estimated from NEET-PG 2025 score curve',
+      cohortSize: null,
+      cohortPercentile: null,
+      cohortMedianScore: null,
+      cohortTop10Score: null,
+    },
+  },
+  {
+    sessionId: '00000000-0000-4000-8000-000000000011',
+    profileId: 'neet-pg',
+    startedAt: '2026-11-22T06:00:00Z',
+    submittedAt: '2026-11-22T09:00:00Z',
+    score: 440,
+    maxScore: 720,
+    correct: 120,
+    wrong: 40,
     skipped: 20,
-    totalItems: 200,
+    totalItems: 180,
+    standing: {
+      isFullLength: true,
+      normalizedPct: 61.1,
+      calibratedPercentile: 73.2,
+      estimatedRankLow: 52000,
+      estimatedRankHigh: 64000,
+      calibrationLabel: 'Estimated from NEET-PG 2025 score curve',
+      cohortSize: null,
+      cohortPercentile: null,
+      cohortMedianScore: null,
+      cohortTop10Score: null,
+    },
   },
 ];
+
+const PREVIEW_MOCK_RESULT: ServerMockResult = {
+  sessionId: '00000000-0000-4000-8000-000000000015',
+  profileId: 'neet-pg',
+  submittedAt: '2026-12-18T09:00:00Z',
+  totalItems: 180,
+  answered: 162,
+  correct: 146,
+  wrong: 36,
+  skipped: 18,
+  score: 548,
+  maxScore: 720,
+  markCorrect: 4,
+  markWrong: -1,
+  standing: RECENT_MOCKS[0].standing,
+  byConfidence: {
+    sure: {right: 112, wrong: 14, marks: 434},
+    unsure: {right: 28, wrong: 16, marks: 96},
+    guess: {right: 6, wrong: 6, marks: 18},
+    unmarked: {right: 0, wrong: 0, marks: 0},
+  },
+  confidentMisses: {
+    count: 14,
+    marksLost: 14,
+    items: [
+      {itemId: '00000000-0000-4000-8000-000000000101', conceptId: 'PAT-01', title: 'Primary vs secondary amyloidosis staining', subject: 'Pathology'},
+      {itemId: '00000000-0000-4000-8000-000000000102', conceptId: 'PHR-02', title: 'Loop diuretic ototoxicity mechanism', subject: 'Pharmacology'},
+    ],
+  },
+  guessAccuracy: {answered: 12, correct: 6, rate: 0.5, breakEvenRate: 0.2},
+  recurringTopics: [],
+  bySubject: [
+    {subject: 'Anatomy', total: 30, correct: 24, wrong: 4, skipped: 2},
+    {subject: 'Pathology', total: 35, correct: 28, wrong: 5, skipped: 2},
+    {subject: 'Medicine', total: 40, correct: 32, wrong: 6, skipped: 2},
+  ],
+};
 
 const PROGRESS: Progress = {
   streak: 4, answered: 86, answeredToday: 7, dailyDoneToday: 7, dueToday: 5, dailySize: 20,
@@ -543,6 +678,7 @@ function screen(name: string, query: Record<string, string | string[] | undefine
           dailyMinutes={60}
           missedDays={q('state') === 'first' ? 0 : 2}
           concepts={q('state') === 'first' ? [] : OVERVIEW.concepts}
+          recentMocks={q('state') === 'first' ? [] : RECENT_MOCKS}
           preview
         />
       );
@@ -613,6 +749,12 @@ function screen(name: string, query: Record<string, string | string[] | undefine
     case 'hunt':
       return <HuntFlow subjects={SUBJECTS} defaultSubject="Anatomy" preview />;
     case 'mock':
+      if (q('view') === 'result') {
+        return <ServerMockFlow defaultProfile="neet-pg" initialResult={PREVIEW_MOCK_RESULT} recent={RECENT_MOCKS} />;
+      }
+      if (q('view') === 'landing') {
+        return <ServerMockFlow defaultProfile="neet-pg" recent={RECENT_MOCKS} />;
+      }
       return (
         <MockExamFlow
           items={QUIZ.map((item, idx) => ({...item, subject: ['Anatomy', 'Pathology', 'Medicine'][idx % 3], answerIndices: [idx % 4]}))}

@@ -11,7 +11,7 @@ export default async function MockExamPage() {
   await requireStudent();
   // Resolve activeMock first so any expired session auto-submits before recentMocks is read.
   const [prefs, active] = await Promise.all([studentPrefs(), activeMock()]);
-  const recent = await recentMocks(5);
+  const recent = await recentMocks(12);
   const defaultProfile = prefs?.exam === 'inicet' ? 'ini-cet' : 'neet-pg';
   return (
     <main id="main-content" tabIndex={-1} className="student-main">
