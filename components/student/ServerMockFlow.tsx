@@ -201,6 +201,7 @@ export function ServerMockFlow({
     return {deadlineEpoch: Date.now() + left, initialRemainingMs: left};
   });
   const [result, setResult] = useState<ServerMockResult | null>(null);
+  const [recentList, setRecentList] = useState<RecentMockRow[]>(() => [...recent]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [confirmAdvance, setConfirmAdvance] = useState(false);
@@ -285,11 +286,28 @@ export function ServerMockFlow({
     }
     flusherRef.current?.dispose();
     flusherRef.current = null;
-    setResult(r.data);
+    const submitted = r.data;
+    setResult(submitted);
+    setRecentList((prev) => {
+      const nextRow: RecentMockRow = {
+        sessionId: submitted.sessionId,
+        profileId: submitted.profileId,
+        customBlock: submitted.customBlock ?? session.customBlock ?? null,
+        startedAt: session.startedAt,
+        submittedAt: submitted.submittedAt,
+        score: submitted.score,
+        maxScore: submitted.maxScore,
+        correct: submitted.correct,
+        wrong: submitted.wrong,
+        skipped: submitted.skipped,
+        totalItems: submitted.totalItems,
+      };
+      return [nextRow, ...prev.filter((row) => row.sessionId !== submitted.sessionId)];
+    });
     setSession(null);
     setConfirmAdvance(false);
     setConfirmSubmit(false);
-  }, [session]);
+  }, [session, announceAssertive]);
 
   const advanceSection = useCallback(async (reason: 'manual' | 'timer' = 'manual') => {
     if (!session || transitionInFlightRef.current) return;
@@ -388,7 +406,11 @@ export function ServerMockFlow({
     return (
       <div className="student-stack">
         <header className="student-section">
-          <p className="ui-small student-muted">{result.profileId === 'ini-cet' ? 'INI-CET' : 'NEET-PG'} · Server-graded</p>
+          <p className="ui-small student-muted">
+            {result.customBlock ? 'Custom block · ' : ''}
+            {result.profileId === 'ini-cet' ? 'INI-CET' : 'NEET-PG'} · Server-graded
+            {result.customBlock?.subjectSummary ? ` · ${result.customBlock.subjectSummary}` : ''}
+          </p>
           <h1 className="student-h1">Where the marks went</h1>
           <p className="ui-num">
             <strong>{fmtMarks(result.score)} / {fmtMarks(result.maxScore)}</strong> · {result.correct} right, {result.wrong} wrong, {result.skipped} skipped.
@@ -512,6 +534,7 @@ export function ServerMockFlow({
   // Active exam screen (§7.1)
   if (session && activeSection && items[currentIndex]) {
     const item = items[currentIndex];
+    const isCustomBlock = Boolean(session.customBlock);
     const sectionSize = activeSection.endIndex - activeSection.startIndex;
     const posInSection = currentIndex - activeSection.startIndex + 1;
     const hasNextSection = session.activeSectionIndex < session.sections.length - 1;
@@ -544,7 +567,15 @@ export function ServerMockFlow({
       <div className="student-stack focus-session" data-mock-active="true">
         <header className="mp-mock-bar">
           <h1 className="ui-small ui-num mp-mock-bar__title">
-            <strong>{activeSection.label} of {session.sections.length}</strong> · Q {posInSection} of {sectionSize} (Paper Q{currentIndex + 1}/{items.length})
+            {isCustomBlock ? (
+              <>
+                <strong>Custom block</strong> · Q {posInSection} of {sectionSize}
+              </>
+            ) : (
+              <>
+                <strong>{activeSection.label} of {session.sections.length}</strong> · Q {posInSection} of {sectionSize} (Paper Q{currentIndex + 1}/{items.length})
+              </>
+            )}
             {item.subject ? ` · ${item.subject}` : ''}
           </h1>
           <MockCountdownTimer
@@ -677,7 +708,15 @@ export function ServerMockFlow({
 
         <section className="ui-card student-section" aria-label={`${activeSection.label} navigation`}>
           <p className="ui-small student-muted">
-            <strong>{activeSection.label} palette</strong> · Closed sections stay locked.
+            {isCustomBlock ? (
+              <>
+                <strong>Question palette</strong> · Server-graded on submit.
+              </>
+            ) : (
+              <>
+                <strong>{activeSection.label} palette</strong> · Closed sections stay locked.
+              </>
+            )}
           </p>
           <Palette
             items={paletteItems}
@@ -725,12 +764,12 @@ export function ServerMockFlow({
                   setConfirmAdvance(false);
                 }}
               >
-                Submit mock
+                {isCustomBlock ? 'Submit block' : 'Submit mock'}
               </Button>
             ) : (
               <>
                 <Button size="lg" loading={busy} onClick={() => void finishMock('manual')}>
-                  Yes, grade my paper
+                  {isCustomBlock ? 'Yes, grade my block' : 'Yes, grade my paper'}
                 </Button>
                 <Button variant="secondary" onClick={() => setConfirmSubmit(false)}>
                   Keep working
@@ -785,17 +824,19 @@ export function ServerMockFlow({
         </Button>
       </section>
 
-      {recent.length > 0 ? (
+      {recentList.length > 0 ? (
         <section className="student-section" aria-label="Recent mocks">
           <h2 className="ui-heading">Recent mocks</h2>
           <ul className="student-list">
-            {recent.map((m) => (
+            {recentList.map((m) => (
               <li key={m.sessionId} className="student-row">
                 <div className="student-row__main">
                   <span className="student-row__title">
+                    {m.customBlock ? 'Custom block · ' : ''}
                     {m.profileId === 'ini-cet' ? 'INI-CET' : 'NEET-PG'} · {formatDay(m.submittedAt.slice(0, 10))}
                   </span>
                   <span className="ui-small student-muted ui-num">
+                    {m.customBlock?.subjectSummary ? `${m.customBlock.subjectSummary} · ${m.totalItems} Q · ` : ''}
                     {m.correct} right, {m.wrong} wrong, {m.skipped} skipped
                   </span>
                 </div>

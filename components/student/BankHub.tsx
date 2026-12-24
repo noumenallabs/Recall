@@ -3,7 +3,7 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
 import Link from 'next/link';
 import {Button, EmptyState, LinkButton} from '../ui';
-import type {BankSourceCounts, BankSubject, ContrastCard, PagedQuizItem} from '../../lib/traps';
+import type {BankSourceCounts, BankSubject, ContrastCard, MockProfileId, PagedQuizItem} from '../../lib/traps';
 import {PAGE_FETCH_SIZE, parseCursor, type SetSize} from '../../lib/paged-run';
 import {
   contrastSubjects,
@@ -30,6 +30,7 @@ export function BankHub({
   initialFilter = 'all',
   initialTab = 'subjects',
   savedSeed,
+  defaultProfile = 'neet-pg',
   preview = false,
   actions,
 }: {
@@ -41,6 +42,7 @@ export function BankHub({
   initialFilter?: BankChipFilter;
   initialTab?: BankTab;
   savedSeed: string;
+  defaultProfile?: MockProfileId;
   preview?: boolean;
   actions?: BankHubActions;
 }) {
@@ -243,7 +245,7 @@ export function BankHub({
           ) : (
             <div className="rd-bank-grid">
               <div className="rd-bank-builder">
-                <SetBuilder subjects={subjects} initialCounts={poolCounts} initialSetSize={savedSize} />
+                <SetBuilder subjects={subjects} initialCounts={poolCounts} initialSetSize={savedSize} defaultProfile={defaultProfile} preview={preview} />
               </div>
               <BankFilterList subjects={subjects} total={total} initialFilter={initialFilter} />
             </div>

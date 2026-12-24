@@ -10,6 +10,7 @@ import {
   getSetSize,
   listReleasedContrasts,
   requireStudent,
+  studentPrefs,
 } from '../../../lib/traps';
 import {parseBankTab, type BankTab} from '../../../lib/bank-tabs';
 import type {BankChipFilter} from '../../../components/student/BankFilterList';
@@ -29,13 +30,15 @@ function parseFilter(raw: string | string[] | undefined): BankChipFilter {
 }
 
 async function BankContent({initialFilter, initialTab}: {initialFilter: BankChipFilter; initialTab: BankTab}) {
-  const [subjects, poolCounts, savedSize, contrasts] = await Promise.all([
+  const [subjects, poolCounts, savedSize, contrasts, prefs] = await Promise.all([
     bankSubjects(),
     bankPoolSourceCounts(null, null, 'any').then((c) => c ?? bankSourceCounts(null)),
     getSetSize(),
     listReleasedContrasts(),
+    studentPrefs(),
   ]);
   if (!subjects) redirect('/');
+  const defaultProfile = prefs?.exam === 'inicet' ? 'ini-cet' : 'neet-pg';
   const total = subjects.reduce((s, x) => s + x.total, 0);
   const answered = subjects.reduce((s, x) => s + x.answered, 0);
   const correct = subjects.reduce((s, x) => s + x.correct, 0);
@@ -66,6 +69,7 @@ async function BankContent({initialFilter, initialTab}: {initialFilter: BankChip
         initialFilter={initialFilter}
         initialTab={initialTab}
         savedSeed={savedSeed}
+        defaultProfile={defaultProfile}
       />
     </>
   );
