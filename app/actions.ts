@@ -18,10 +18,15 @@ export type GuestUpgradeState={
  email?:string;
  conflictToken?:string;
  canMerge?:boolean;
+ clearStorage?:boolean;
+ sentAt?:number;
  message?:string;
  tone?:'ok'|'error';
 };
 const emailValid=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+function nextSentAt(prev?:number){
+ return Math.max(Date.now(),(prev??0)+1);
+}
 export async function signIn(state:SignInState,form:FormData):Promise<SignInState>{
  const step=state.step==='code'?'code':'email';
  if(form.get('different')==='1')return {step:'email'};
@@ -50,17 +55,40 @@ export async function upgradeGuestEmail(state:GuestUpgradeState,form:FormData):P
  if(step==='email'){
   // Generic response avoids leaking whether an email is already registered or rate-limited.
   try{await guestUpgradeOtpRequest(email);}catch{/* Do not expose mail or provider internals. */}
-  return {step:'code',email,message:'If this email can receive a code, a 6-digit code will arrive shortly.'};
+  return {
+   step:'code',
+   email,
+   tone:'ok',
+   sentAt:nextSentAt(state.sentAt),
+   message:'If this email can receive a code, a 6-digit code will arrive shortly.',
+  };
  }
  if(step==='code'){
+  if(form.get('resend')==='1'){
+   // Generic response avoids leaking whether an email is already registered or rate-limited.
+   try{await guestUpgradeOtpRequest(email);}catch{/* Do not expose mail or provider internals. */}
+   return {
+    step:'code',
+    email,
+    tone:'ok',
+    sentAt:nextSentAt(state.sentAt),
+    message:'If this email can receive a code, a new 6-digit code will arrive shortly.',
+   };
+  }
   const token=String(form.get('token')??'').trim();
   if(!/^\d{6}$/.test(token)){
-   return {step:'code',email,tone:'error',message:'Enter the 6-digit code from your email.'};
+   return {step:'code',email,sentAt:state.sentAt,tone:'error',message:'Enter the 6-digit code from your email.'};
   }
   let result:Awaited<ReturnType<typeof guestUpgradeOtpVerify>>={status:'invalid'};
   try{result=await guestUpgradeOtpVerify(email,token);}catch{/* Show only generic failure. */}
   if(result.status==='invalid'){
-   return {step:'code',email,tone:'error',message:'That code is invalid or expired. Try again or request a new code.'};
+   return {
+    step:'code',
+    email,
+    sentAt:state.sentAt,
+    tone:'error',
+    message:'That code is invalid or expired. Try again or request a new code.',
+   };
   }
   if(result.status==='conflict'){
    return {
@@ -77,6 +105,7 @@ export async function upgradeGuestEmail(state:GuestUpgradeState,form:FormData):P
   return {
    step:'done',
    email:result.email,
+   clearStorage:false,
    tone:'ok',
    message:`Progress saved to ${result.email}. You can now sign in on any device.`,
   };
@@ -101,6 +130,7 @@ export async function upgradeGuestEmail(state:GuestUpgradeState,form:FormData):P
  return {
   step:'done',
   email,
+  clearStorage:true,
   tone:'ok',
   message:mode==='merge'
    ?`Guest progress merged into ${email}.`

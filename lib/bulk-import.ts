@@ -2,7 +2,7 @@
 // deterministic requestKey generation, and idempotent batch submission.
 // Pure TypeScript only: no React, no Node-only APIs.
 
-import {normalise, searchConceptsWithScores} from './concept-search.ts';
+import {getEmbeddedConceptPhrases, normalise, searchConceptsWithScores} from './concept-search.ts';
 import type {ConceptEntry, ScoredConceptMatch} from './concept-search.ts';
 
 export const MAX_CSV_TSV_BYTES = 1 * 1024 * 1024; // 1 MB
@@ -612,22 +612,22 @@ export function classifyConfidence(matches: ScoredConceptMatch[]): MatchConfiden
  */
 function findEmbeddedConceptMatches(
   rawText: string,
-  index: readonly ConceptEntry[],
+  index: ConceptEntry[],
   limit: number,
 ): ScoredConceptMatch[] {
+  if (index.length === 0 || limit <= 0) return [];
   const haystack = ` ${normalise(rawText)} `;
   if (haystack.length < 6) return [];
+  const embedded = getEmbeddedConceptPhrases(index);
   const hits: ScoredConceptMatch[] = [];
-  for (const entry of index) {
-    const titleNorm = normalise(entry.t);
-    if (titleNorm.length >= 4 && haystack.includes(` ${titleNorm} `)) {
-      hits.push({entry, score: 65});
+  for (const item of embedded) {
+    if (item.title !== null && haystack.includes(item.title)) {
+      hits.push({entry: item.entry, score: 65});
       continue;
     }
-    for (const alias of entry.a) {
-      const aliasNorm = normalise(alias);
-      if (aliasNorm.length >= 4 && haystack.includes(` ${aliasNorm} `)) {
-        hits.push({entry, score: 55});
+    for (const alias of item.aliases) {
+      if (haystack.includes(alias)) {
+        hits.push({entry: item.entry, score: 55});
         break;
       }
     }

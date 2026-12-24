@@ -62,11 +62,17 @@ const MAX_RAW_FONT_SIZE = 100;
 
 const Z_INDEX_OK = /^(?:0|auto|var\(--z-[a-z0-9-]+\))$/;
 const SHADOW_OK = /^(?:none(?:\s*!important)?|var\(--(?:shadow|ring)-[a-z0-9-]+\))$/;
-const MAX_INLINE_STYLES = 112;
+const MAX_INLINE_STYLES = 92;
 const INLINE_STYLE_ALLOW = new Set(['app/opengraph-image.tsx']);
 const ZERO_INLINE_STYLE_FILES = [
   'components/student/MockExamFlow.tsx',
   'components/student/CountdownPlanner.tsx',
+  'components/ui/PwaManager.tsx',
+  'components/student/CalibrationCoach.tsx',
+  'components/student/SettingsForm.tsx',
+  'components/student/GuestUpgradeForm.tsx',
+  'components/student/SignOutForm.tsx',
+  'app/(student)/settings/page.tsx',
 ];
 
 function tokenBlock() {
@@ -198,6 +204,8 @@ test('DESIGN.md stays in-repo with no external Claude artifact links', () => {
 });
 
 const COMPOSITED_PROPS = new Set(['transform', 'opacity', 'none']);
+const SHEET_DISCRETE_PROPS = new Set(['display', 'overlay']);
+const DETAILS_CONTENT_PROPS = new Set(['block-size', 'content-visibility']);
 // Ratchet: remaining raw duration literals (infinite loading indicators ui-spin and ui-nav-pending).
 // Never raise this; use var(--dur-fast), var(--dur-base), or var(--dur-slow) for UI motion.
 const MAX_RAW_DURATION = 2;
@@ -219,6 +227,48 @@ function splitTopLevel(value) {
   return parts.filter(Boolean);
 }
 
+function allowedTransitionProps(selectorList, supportsStack) {
+  const selectors = splitTopLevel(selectorList);
+  if (selectors.length === 0) return COMPOSITED_PROPS;
+  const allSheet = selectors.every((s) => /^\.ui-sheet(?:::backdrop)?$/.test(s));
+  if (allSheet) return new Set([...COMPOSITED_PROPS, ...SHEET_DISCRETE_PROPS]);
+  const hasDetailsSupports = supportsStack.some(
+    (cond) => /interpolate-size\s*:\s*allow-keywords/.test(cond) && /selector\(\s*::details-content\s*\)/.test(cond),
+  );
+  const allDetailsContent = selectors.every((s) => /(?:^|[\s>+~])(?:[a-zA-Z0-9_.*#[\]="':-]+)?::details-content$/.test(s));
+  if (hasDetailsSupports && allDetailsContent) {
+    return new Set([...COMPOSITED_PROPS, ...DETAILS_CONTENT_PROPS]);
+  }
+  return COMPOSITED_PROPS;
+}
+
+function findDisallowedTransitions(css, rel = '<inline>', supportsStack = []) {
+  const hits = [];
+  const transRe = /(?:^|[;{\s])(transition(?:-property)?)\s*:\s*([^;}]+)/g;
+  for (const {prelude, body} of parseTopLevelBlocks(css)) {
+    const trimmed = prelude.replace(/^[\s;]+/, '').trim();
+    if (trimmed.startsWith('@keyframes') || trimmed.startsWith('@-webkit-keyframes')) continue;
+    if (trimmed.startsWith('@')) {
+      const nextSupports = trimmed.startsWith('@supports') ? [...supportsStack, trimmed] : supportsStack;
+      hits.push(...findDisallowedTransitions(body, rel, nextSupports));
+      continue;
+    }
+    const allowed = allowedTransitionProps(trimmed, supportsStack);
+    for (const m of body.matchAll(transRe)) {
+      const prop = m[1];
+      const val = m[2].trim();
+      for (const item of splitTopLevel(val)) {
+        const target = item.split(/\s+/)[0];
+        if (!allowed.has(target)) {
+          hits.push(`${rel} (${trimmed}): ${prop}: ${val}`);
+          break;
+        }
+      }
+    }
+  }
+  return hits;
+}
+
 test('motion duration and easing tokens are defined in globals.css', () => {
   const globals = readFileSync(join(ROOT, 'app/globals.css'), 'utf8');
   const at = globals.indexOf('/* ---------- Base ---------- */');
@@ -228,28 +278,40 @@ test('motion duration and easing tokens are defined in globals.css', () => {
   }
 });
 
-test('student transitions animate only composited properties (transform, opacity)', () => {
+test('student transitions animate only composited properties (transform, opacity) with scoped top-layer and disclosure exceptions', () => {
   const hits = [];
-  const re = /(?:^|[;{\s])(transition(?:-property)?)\s*:\s*([^;}]+)/g;
   for (const rel of CSS) {
     if (CSS_COLOUR_ALLOW.has(rel)) continue;
     const body = stripComments(cssBody(rel));
-    for (const m of body.matchAll(re)) {
-      const prop = m[1];
-      const val = m[2].trim();
-      for (const item of splitTopLevel(val)) {
-        const target = item.split(/\s+/)[0];
-        if (!COMPOSITED_PROPS.has(target)) {
-          hits.push(`${rel}: ${prop}: ${val}`);
-          break;
-        }
-      }
-    }
+    hits.push(...findDisallowedTransitions(body, rel));
   }
   assert.deepEqual(
     hits,
     [],
-    'Student transitions must animate only transform or opacity (DESIGN.md):\n' + hits.join('\n'),
+    'Student transitions must animate only transform or opacity (DESIGN.md), except discrete display/overlay on .ui-sheet(::backdrop) and feature-gated block-size/content-visibility on ::details-content:\n' +
+      hits.join('\n'),
+  );
+
+  // Verify the narrowly scoped allowlist rejects arbitrary non-composited transitions.
+  assert.equal(
+    findDisallowedTransitions('.student-card { transition: display var(--dur-base) var(--ease-out); }').length,
+    1,
+    'Rejects display transition on arbitrary student selector',
+  );
+  assert.equal(
+    findDisallowedTransitions('.student-card { transition: block-size var(--dur-base) var(--ease-out); }').length,
+    1,
+    'Rejects block-size transition on arbitrary student selector',
+  );
+  assert.equal(
+    findDisallowedTransitions('details::details-content { transition: block-size var(--dur-base) var(--ease-out); }').length,
+    1,
+    'Rejects un-gated ::details-content block-size transition outside @supports',
+  );
+  assert.equal(
+    findDisallowedTransitions('.ui-sheet { transition: width var(--dur-base) var(--ease-out); }').length,
+    1,
+    'Rejects arbitrary non-composited property on .ui-sheet',
   );
 });
 
@@ -439,14 +501,25 @@ test('control border and chart tokens meet WCAG 2.2 1.4.11 (3:1 non-text contras
 
   const hcLightMatch = hcMatch[1].match(/:root,\s*\[data-theme="light"\]\s*\{([^}]*)\}/);
   const hcDarkMatch = hcMatch[1].match(/\[data-theme="dark"\]\s*\{([^}]*)\}/);
+  const hcSysDarkMatch = hcMatch[1].match(/@media\s*\(prefers-color-scheme:\s*dark\)\s*\{\s*:root:not\(\[data-theme="light"\]\)\s*\{([^}]*)\}/);
   assert.ok(hcLightMatch, 'Found high-contrast light overrides');
   assert.ok(hcDarkMatch, 'Found high-contrast dark overrides');
+  assert.ok(hcSysDarkMatch, 'Found high-contrast system dark overrides');
+
+  const hcDarkOverrides = parseVars(hcDarkMatch[1]);
+  const hcSysDarkOverrides = parseVars(hcSysDarkMatch[1]);
+  assert.deepEqual(
+    hcSysDarkOverrides,
+    hcDarkOverrides,
+    'High-contrast OS dark (:root:not([data-theme="light"])) tokens must exactly match [data-theme="dark"] high-contrast tokens',
+  );
 
   const light = parseVars(lightMatch[1]);
   const dark = parseVars(darkMatch[1]);
   const sysDark = parseVars(sysDarkMatch[1]);
   const hcLight = {...light, ...parseVars(hcLightMatch[1])};
-  const hcDark = {...dark, ...parseVars(hcDarkMatch[1])};
+  const hcDark = {...dark, ...hcDarkOverrides};
+  const hcSysDark = {...sysDark, ...hcSysDarkOverrides};
 
   const themes = [
     ['light', light],
@@ -454,6 +527,7 @@ test('control border and chart tokens meet WCAG 2.2 1.4.11 (3:1 non-text contras
     ['system-dark', sysDark],
     ['high-contrast-light', hcLight],
     ['high-contrast-dark', hcDark],
+    ['high-contrast-system-dark', hcSysDark],
   ];
 
   const fgTokens = ['--control-border', '--chart-hold', '--chart-unseen'];
@@ -478,4 +552,143 @@ test('control border and chart tokens meet WCAG 2.2 1.4.11 (3:1 non-text contras
   const thumbBlock = screensCss.match(/\.rd-switch__thumb\s*\{([^}]*)\}/);
   assert.ok(switchBlock && /background\s*:\s*var\(--control-border\)/.test(switchBlock[1]), '.rd-switch uses var(--control-border) for off-state track');
   assert.ok(thumbBlock && /background\s*:\s*var\(--surface\)/.test(thumbBlock[1]), '.rd-switch__thumb uses var(--surface)');
+});
+
+// Recursively extract selector rules (descending into @media / @supports / @layer blocks).
+function extractCssRules(css, out = []) {
+  for (const {prelude, body} of parseTopLevelBlocks(css)) {
+    if (/^@(?:media|supports|layer|container)\b/i.test(prelude)) {
+      extractCssRules(body, out);
+    } else if (!prelude.startsWith('@')) {
+      const selectors = splitTopLevel(prelude.replace(/\s+/g, ' '));
+      out.push({selectors, body});
+    }
+  }
+  return out;
+}
+
+const FORM_CONTROL_SELECTOR =
+  /(?:^|[\s>+~,(])(?:input|select|textarea)(?=$|[\s>+~,.#:\[])|(?:^|[._-])(?:input|select|textarea|search)(?=$|[\s>+~,.#:\[_-])/i;
+const LOW_CONTRAST_BORDER =
+  /border(?:-(?:color|top|right|bottom|left))?\s*:[^;]*\bvar\(\s*--line(?:-strong)?\s*\)/i;
+const OUTLINE_NONE = /(?:^|[;\s])outline\s*:\s*(?:none|0(?:px)?)\b/i;
+const VISIBLE_OUTLINE = /(?:^|[;\s])outline\s*:\s*(?!(?:none|0(?:px)?)\b)[^;]+/i;
+
+// Composite-wrapper inputs whose outer container renders :focus-within { outline: 2px solid var(--focus) }.
+const OUTLINE_NONE_COMPOSITE_ALLOW = new Set(['.rd-bank-search__input']);
+
+function findLowContrastControlBorders(css, rel) {
+  const hits = [];
+  for (const {selectors, body} of extractCssRules(stripComments(css))) {
+    if (!LOW_CONTRAST_BORDER.test(body)) continue;
+    for (const sel of selectors) {
+      if (FORM_CONTROL_SELECTOR.test(sel)) {
+        const decl = body.match(LOW_CONTRAST_BORDER)?.[0]?.trim() ?? '';
+        hits.push(`${rel}: ${sel} { ${decl} }`);
+      }
+    }
+  }
+  return hits;
+}
+
+function findUnguardedOutlineNone(css, rel) {
+  const rules = extractCssRules(stripComments(css));
+  // Collect base selectors that have an explicit :focus-visible rule restoring a visible outline.
+  const restoredFocusVisible = new Set();
+  for (const {selectors, body} of rules) {
+    if (!VISIBLE_OUTLINE.test(body)) continue;
+    for (const sel of selectors) {
+      if (/:focus-visible\b/.test(sel)) {
+        restoredFocusVisible.add(sel.replace(/:focus-visible\b/, ''));
+      }
+    }
+  }
+
+  const hits = [];
+  for (const {selectors, body} of rules) {
+    if (!OUTLINE_NONE.test(body)) continue;
+    for (const sel of selectors) {
+      if (/:focus-visible\b/.test(sel)) {
+        hits.push(`${rel}: ${sel} suppresses :focus-visible outline`);
+      } else if (/:focus\b/.test(sel)) {
+        const base = sel.replace(/:focus\b/, '');
+        if (!restoredFocusVisible.has(base) && !OUTLINE_NONE_COMPOSITE_ALLOW.has(base)) {
+          hits.push(`${rel}: ${sel} sets outline: none/0 without a paired :focus-visible outline`);
+        }
+      } else if (!OUTLINE_NONE_COMPOSITE_ALLOW.has(sel)) {
+        hits.push(`${rel}: ${sel} sets outline: none/0 outside composite-wrapper allowlist`);
+      }
+    }
+  }
+  return hits;
+}
+
+test('form controls use --control-border instead of low-contrast --line tokens', () => {
+  const hits = [];
+  for (const rel of CSS) {
+    if (CSS_COLOUR_ALLOW.has(rel)) continue;
+    hits.push(...findLowContrastControlBorders(cssBody(rel), rel));
+  }
+  assert.deepEqual(
+    hits,
+    [],
+    'Form-control borders must use var(--control-border) (>= 3:1 contrast) instead of var(--line) or var(--line-strong):\n' +
+      hits.join('\n'),
+  );
+
+  // Verify composite search container declares --control-border and preserves its :focus-within outline.
+  const screensCss = stripComments(readFileSync(join(ROOT, 'app/styles/redesign-screens.css'), 'utf8'));
+  const searchBlock = screensCss.match(/\.rd-bank-search\s*\{([^}]*)\}/);
+  const searchFocusBlock = screensCss.match(/\.rd-bank-search:focus-within\s*\{([^}]*)\}/);
+  assert.ok(
+    searchBlock && /border\s*:\s*1px solid var\(--control-border\)/.test(searchBlock[1]),
+    '.rd-bank-search declares border: 1px solid var(--control-border)',
+  );
+  assert.ok(
+    searchFocusBlock && /outline\s*:\s*2px solid var\(--focus\)/.test(searchFocusBlock[1]),
+    '.rd-bank-search:focus-within declares outline: 2px solid var(--focus)',
+  );
+});
+
+test('focus rules do not suppress keyboard outlines with unguarded outline: none/0', () => {
+  const hits = [];
+  for (const rel of CSS) {
+    if (CSS_COLOUR_ALLOW.has(rel)) continue;
+    hits.push(...findUnguardedOutlineNone(cssBody(rel), rel));
+  }
+  assert.deepEqual(
+    hits,
+    [],
+    'Do not use outline: none or outline: 0 on focus rules without a paired :focus-visible outline or composite-wrapper allowlist:\n' +
+      hits.join('\n'),
+  );
+});
+
+test('CSS contrast and focus-outline guards reject regression fixtures', () => {
+  const lowContrastFixture = `
+    .custom-input { border: 1px solid var(--line-strong); }
+    .filter-box select { border: 1px solid var(--line); }
+    .safe-input { border: 1px solid var(--control-border); }
+  `;
+  const borderHits = findLowContrastControlBorders(lowContrastFixture, 'fixture.css');
+  assert.equal(borderHits.length, 2, `Expected 2 border violations, got: ${borderHits.join(', ')}`);
+
+  const outlineFixture = `
+    .custom-input:focus { outline: none; border-color: var(--accent); }
+    .custom-btn:focus-visible { outline: 0; }
+    .paired-heading:focus { outline: none; }
+    .paired-heading:focus-visible { outline: 2px solid var(--focus); }
+    .rd-bank-search__input { outline: none; }
+  `;
+  const outlineHits = findUnguardedOutlineNone(outlineFixture, 'fixture.css');
+  assert.equal(outlineHits.length, 2, `Expected 2 outline violations, got: ${outlineHits.join(', ')}`);
+});
+test('public/help-tour/index.html declares color-scheme and dark-mode background', () => {
+  const html = readFileSync(join(ROOT, 'public/help-tour/index.html'), 'utf8');
+  assert.match(html, /color-scheme\s*:\s*light\s+dark\s*;/, 'public/help-tour/index.html must declare color-scheme: light dark');
+  assert.match(
+    html,
+    /@media\s*\(\s*prefers-color-scheme\s*:\s*dark\s*\)\s*\{[\s\S]*?background\s*:/,
+    'public/help-tour/index.html must define a prefers-color-scheme: dark background rule',
+  );
 });

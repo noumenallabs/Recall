@@ -2,7 +2,7 @@ import {randomBytes} from 'node:crypto';
 import {Suspense} from 'react';
 import type {Metadata} from 'next';
 import {redirect} from 'next/navigation';
-import {bankConcepts, bankPage, getCustomRun, getSetSize, requireStudent} from '../../../../lib/traps';
+import {bankConcepts, bankPracticeBundle, getCustomRun, requireStudent} from '../../../../lib/traps';
 import type {BankDifficulty, BankFilter, BankSource} from '../../../../lib/traps';
 import {byTitle, practiceHref} from '../../../../lib/bank-links';
 import {
@@ -47,8 +47,6 @@ async function BankPracticeContent({
   askedSubject: string | null;
   subjectFilter: BankFilter;
 }) {
-  const savedSize = await getSetSize();
-
   const rawRunId = isCustom ? one(q.runId) : null;
   const savedRun = rawRunId && UUID_RE.test(rawRunId) ? await getCustomRun(rawRunId) : null;
 
@@ -92,18 +90,21 @@ async function BankPracticeContent({
   }
 
   const parsedAt = parseCursor(effectiveRawAt);
-  const checkpointSize = savedRun
-    ? parseSetSize(savedRun.checkpointSize, savedSize)
-    : parseSetSize(one(q.size) ?? one(q.limit), savedSize);
 
-  const page = await bankPage({
+  const bundle = await bankPracticeBundle({
     ...effectiveScope,
     seed,
     afterHash: parsedAt?.hash ?? null,
     afterId: parsedAt?.id ?? null,
     limit: PAGE_FETCH_SIZE,
+    conceptsSubject: isCustom ? null : askedSubject,
   });
-  if (!page) redirect('/');
+  const savedSize = bundle?.savedSize ?? 20;
+  const checkpointSize = savedRun
+    ? parseSetSize(savedRun.checkpointSize, savedSize)
+    : parseSetSize(one(q.size) ?? one(q.limit), savedSize);
+  const page = bundle?.page ?? null;
+  if (!page) throw new Error('Failed to load practice page.');
 
   let title: string;
   let backHref: string;
@@ -142,7 +143,12 @@ async function BankPracticeContent({
   } else {
     const {concept} = scope;
     const subject = askedSubject ?? page.items[0]?.subject ?? null;
-    const concepts = subject ? byTitle((await bankConcepts(subject)) ?? []) : [];
+    const rawConcepts = askedSubject
+      ? (bundle?.concepts ?? null)
+      : subject
+        ? await bankConcepts(subject)
+        : null;
+    const concepts = byTitle(rawConcepts ?? []);
     const current = concept ? concepts.find((c) => c.conceptId === concept) ?? null : null;
     const at = current ? concepts.indexOf(current) : -1;
     const next = current

@@ -37,7 +37,7 @@ async function BankContent({initialFilter, initialTab}: {initialFilter: BankChip
     listReleasedContrasts(),
     recentCustomRuns(5),
   ]);
-  if (!subjects) redirect('/');
+  if (!subjects) throw new Error('Failed to load question bank subjects.');
   const total = subjects.reduce((s, x) => s + x.total, 0);
   const answered = subjects.reduce((s, x) => s + x.answered, 0);
   const correct = subjects.reduce((s, x) => s + x.correct, 0);
