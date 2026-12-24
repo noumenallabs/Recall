@@ -687,8 +687,9 @@ function screen(name: string, query: Record<string, string | string[] | undefine
     case 'settings': {
       const isGuest = q('guest') === '1';
       return (
-        <div className="student-stack">
-          <h1 className="student-h1">Settings</h1>
+        <div className="rd-settings-page">
+          <h1 className="rd-h1">Settings</h1>
+          <p className="rd-meta rd-settings-sub">Changes save as you make them.</p>
           <SettingsForm
             initial={{
               exam: 'neetpg',
@@ -698,7 +699,10 @@ function screen(name: string, query: Record<string, string | string[] | undefine
               reminderEnabled: !isGuest,
               reminderChannel: 'email',
             }}
-            subjects={SUBJECTS}
+            initialTargetSitting="2027-05-01"
+            sittingOptions={sittingMonthOptions()}
+            pausedCount={3}
+            resolvedReportsCount={1}
             concepts={OVERVIEW.concepts}
             guest={isGuest}
             showOnboarding

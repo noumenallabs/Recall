@@ -121,14 +121,16 @@ describe('SubjectTreemap responsive labels and sliver overflow grouping', () => 
 });
 
 describe('BottomNav mobile spacing and uniform icon alignment', () => {
-  it('uses a uniform 24px icon box and keeps all five DESIGN.md tab labels', () => {
+  it('uses a uniform 24px icon box and keeps all four consolidated primary tab labels', () => {
     const nav = src('components/ui/BottomNav.tsx');
     assert.match(nav, /<span className="ui-nav__icon" aria-hidden="true">/);
     assert.match(nav, /<Icon size=\{24\}/);
     assert.doesNotMatch(nav, /size=\{capture \? 22 : 24\}/);
-    for (const label of ['Home', 'Questions', 'Log a miss', 'Mark sheet', 'My tests']) {
+    for (const label of ['Home', 'Questions', 'My tests', 'Mark sheet']) {
       assert.match(nav, new RegExp(`label:\\s*'${label}'`), label);
     }
+    assert.doesNotMatch(nav, /href:\s*'\/log'/);
+    assert.doesNotMatch(nav, /href:\s*'\/mock'/);
   });
 
   it('applies 11px compact nav styling up to 479px width with 2px horizontal padding', () => {

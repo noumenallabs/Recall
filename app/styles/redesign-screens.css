@@ -759,6 +759,23 @@ main:has(.rd-set-wrap) {
   white-space: nowrap;
 }
 
+.rd-set-select {
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  cursor: pointer;
+}
+
+.rd-set-select:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
 .rd-set-download-icon {
   color: var(--accent);
   flex: none;
@@ -831,6 +848,18 @@ main:has(.rd-set-wrap) {
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+.rd-log-source-tabs {
+  margin-top: 14px;
+}
+
+.rd-log-anki-panel {
+  margin-top: 16px;
+}
+
+.rd-bulk-copy {
+  margin: 0;
 }
 
 .rd-bulk-upload-row {

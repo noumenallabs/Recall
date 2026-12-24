@@ -40,6 +40,7 @@ test('a visitor starts without an account, studies, and keeps progress across re
  await page.goto('/');
  await expect(page.getByRole('heading',{name:'The bank, by subject',exact:true})).toBeVisible();
 
+ await page.getByRole('link',{name:'My tests'}).first().click();
  await page.getByRole('link',{name:'Log a miss'}).first().click();
  await page.getByRole('radio', {name: 'Other'}).click();
  await page.getByLabel('Platform name').fill('Fixture platform');

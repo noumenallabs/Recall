@@ -1,9 +1,8 @@
 import type {Metadata} from 'next';
-import Link from 'next/link';
-import {requireStudent, overview, resolvedIssuesCount, studyProfile, suspendedItems, SUBJECTS} from '../../../lib/traps';
+import {requireStudent, overview, resolvedIssuesCount, studyProfile, suspendedItems} from '../../../lib/traps';
 import {redirect} from 'next/navigation';
 import {SettingsForm} from '../../../components/student/SettingsForm';
-import {onboardingEnabled} from '../../../lib/onboarding';
+import {onboardingEnabled, sittingMonthOptions} from '../../../lib/onboarding';
 import {signOut} from '../../actions';
 import {SignOutForm} from '../../../components/student/SignOutForm';
 import {authConfig, verifiedUser} from '../../../lib/session';
@@ -38,19 +37,15 @@ export default async function SettingsPage() {
     <main id="main-content" tabIndex={-1} className="student-main rd-settings-page">
       <h1 className="rd-h1">Settings</h1>
       <p className="rd-meta rd-settings-sub">Changes save as you make them.</p>
-      <p className="ui-small" style={{marginBottom: 16, display: 'flex', gap: 16, flexWrap: 'wrap'}}>
-        <Link href="/settings/reports">
-          Your question reports{resolved && resolved > 0 ? ` (${resolved} updated)` : ''}
-        </Link>
-        <Link href="/settings/paused">
-          Paused cards{pausedCount > 0 ? ` (${pausedCount})` : ''}
-        </Link>
-      </p>
       <SettingsForm
         initial={prefs}
+        initialTargetSitting={profile?.targetSitting ?? null}
+        dailyMinutes={profile?.dailyMinutes ?? 60}
+        sittingOptions={sittingMonthOptions()}
+        pausedCount={pausedCount}
+        resolvedReportsCount={resolved ?? 0}
         hasPushSubscription={profile?.hasPushSubscription ?? false}
         vapidPublicKey={process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? null}
-        subjects={SUBJECTS}
         concepts={data.concepts}
         showOnboarding={onboardingEnabled()}
         guest={guest}
