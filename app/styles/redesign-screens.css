@@ -81,6 +81,7 @@
   gap: 10px;
   height: 46px;
   padding: 0 14px;
+  border: 1px solid var(--control-border);
   border-radius: var(--radius-m);
   background: var(--surface-2);
   color: var(--ink-3);
@@ -596,8 +597,7 @@ main:has(.rd-log-form) {
   font-size: 16px;
 }
 
-.rd-log-input:focus {
-  outline: none;
+.rd-log-input:focus-visible {
   border: 1.5px solid var(--accent);
   box-shadow: var(--ring-accent-soft);
 }
@@ -845,7 +845,7 @@ main:has(.rd-set-wrap) {
   min-height: 132px;
   padding: 12px;
   border-radius: var(--radius-m);
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--control-border);
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font-ui);
@@ -854,8 +854,7 @@ main:has(.rd-set-wrap) {
   resize: vertical;
 }
 
-.rd-bulk-textarea:focus {
-  outline: none;
+.rd-bulk-textarea:focus-visible {
   border-color: var(--accent);
   box-shadow: var(--ring-accent-soft);
 }
@@ -1013,7 +1012,7 @@ main:has(.rd-set-wrap) {
   height: 38px;
   padding: 0 10px;
   border-radius: var(--radius-s);
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--control-border);
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font-ui);
