@@ -14,6 +14,7 @@ export const profileKey = (userId: string) =>
 export async function StudentShell({children, showGuide}: {children: ReactNode; showGuide: boolean}) {
   const user = await verifiedUser();
   const cfg = authConfig();
+  const isAnonymous = Boolean(cfg?.guest && (user as {isAnonymous?: boolean} | null)?.isAnonymous === true);
   return (
     <>
       {user ? (
@@ -21,6 +22,7 @@ export async function StudentShell({children, showGuide}: {children: ReactNode; 
           profile={profileKey(user.id)}
           guestMode={Boolean(cfg?.guest)}
           allowSignIn={Boolean(cfg?.smtp)}
+          isAnonymous={isAnonymous}
         />
       ) : null}
       <StudentAppBar showGuide={showGuide} />
