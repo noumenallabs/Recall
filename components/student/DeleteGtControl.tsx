@@ -55,42 +55,53 @@ export function DeleteGtControl({
         variant="danger-ghost"
         size={compact ? 'md' : 'lg'}
         className={compact ? 'mt2-row-delete' : undefined}
+        aria-label={compact ? `Delete test ${gtName}` : undefined}
         onClick={() => {
           setError(null);
           setOpen(true);
         }}
       >
-        Delete test{compact ? <span className="sr-only"> {gtName}</span> : null}
+        Delete test
       </Button>
 
-      <Sheet
-        open={open}
-        onClose={() => {
-          if (!busy) setOpen(false);
-        }}
-        title={`Delete ${gtName}?`}
-      >
-        <div className="rd-confirm-body">
-          <p className="ui-small student-muted">
-            {traps === 0
-              ? 'This removes the empty test from your history.'
-              : `This permanently deletes this test and its ${plural(traps, 'logged trap', 'logged traps')}, and updates your trap counts.`}
-          </p>
-          {error ? (
-            <p className="student-error" role="alert">
-              {error}
+      {open ? (
+        <Sheet
+          open
+          onClose={() => {
+            if (!busy) setOpen(false);
+          }}
+          title={`Delete ${gtName}?`}
+        >
+          <div className="rd-confirm-body">
+            <p className="ui-small student-muted">
+              {traps === 0
+                ? 'This removes the empty test from your history.'
+                : `This permanently deletes this test and its ${plural(traps, 'logged trap', 'logged traps')}, and updates your trap counts.`}
             </p>
-          ) : null}
-          <div className="rd-confirm-actions">
-            <Button variant="secondary" disabled={busy} onClick={() => setOpen(false)}>
-              Cancel
-            </Button>
-            <Button variant="danger-ghost" loading={busy} onClick={() => void confirmDelete()}>
-              Delete test
-            </Button>
+            {error ? (
+              <p className="student-error" role="alert">
+                {error}
+              </p>
+            ) : null}
+            <div className="rd-confirm-actions">
+              <Button
+                variant="secondary"
+                disabled={busy}
+                onClick={(e) => {
+                  const dialog = e.currentTarget.closest('dialog');
+                  if (dialog?.open) dialog.close();
+                  else setOpen(false);
+                }}
+              >
+                Cancel
+              </Button>
+              <Button variant="danger-ghost" loading={busy} onClick={() => void confirmDelete()}>
+                Delete test
+              </Button>
+            </div>
           </div>
-        </div>
-      </Sheet>
+        </Sheet>
+      ) : null}
     </>
   );
 }

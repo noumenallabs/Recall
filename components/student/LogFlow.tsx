@@ -694,9 +694,9 @@ export function LogFlow({
     announcePolite('Draft discarded.');
   }
 
-  const discardSheet = (
+  const discardSheet = confirmDiscardOpen ? (
     <Sheet
-      open={confirmDiscardOpen}
+      open
       onClose={() => {
         if (!discarding) setConfirmDiscardOpen(false);
       }}
@@ -710,7 +710,15 @@ export function LogFlow({
           <p className="student-error" role="alert">{discardError}</p>
         ) : null}
         <div className="rd-confirm-actions">
-          <Button variant="secondary" disabled={discarding} onClick={() => setConfirmDiscardOpen(false)}>
+          <Button
+            variant="secondary"
+            disabled={discarding}
+            onClick={(e) => {
+              const dialog = e.currentTarget.closest('dialog');
+              if (dialog?.open) dialog.close();
+              else setConfirmDiscardOpen(false);
+            }}
+          >
             Keep draft
           </Button>
           <Button variant="danger-ghost" loading={discarding} onClick={() => void executeDiscard()}>
@@ -719,7 +727,7 @@ export function LogFlow({
         </div>
       </div>
     </Sheet>
-  );
+  ) : null;
   const lastEntry = entries[entries.length - 1];
   const moreSummary = [questionNo.trim() ? `question ${questionNo.trim()}` : null, keyDisputed ? 'key looks wrong' : null]
     .filter(Boolean)
