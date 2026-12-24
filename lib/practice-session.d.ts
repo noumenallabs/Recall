@@ -4,6 +4,7 @@ export type PracticeShortcutAction =
   | {type: 'advance'}
   | {type: 'check'}
   | {type: 'select_option'; index: number}
+  | {type: 'eliminate_option'; index: number}
   | {type: 'set_confidence'; confidence: Confidence};
 
 export function getSubmitButtonLabel(state: {
@@ -15,9 +16,11 @@ export function getSubmitButtonLabel(state: {
 
 export function resolvePracticeShortcut(input: {
   key: string;
+  code?: string;
   metaKey?: boolean;
   ctrlKey?: boolean;
   altKey?: boolean;
+  shiftKey?: boolean;
   defaultPrevented?: boolean;
   isTextField?: boolean;
   isInteractive?: boolean;

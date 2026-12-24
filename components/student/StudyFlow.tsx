@@ -5,7 +5,8 @@ import {EyeOff, PauseCircle} from 'lucide-react';
 import {Button, LinkButton, Tag} from '../ui';
 import type {Confidence} from '../ui';
 import type {Graded, StudyCard} from '../../lib/traps';
-import {chooseOption, newRequestKey, previewActions, realActions} from './actions';
+import {applyOptionElimination, applyOptionSelection, type TextRange} from '../../lib/question-tools';
+import {newRequestKey, previewActions, realActions} from './actions';
 import {useReviewShortcuts} from './useReviewShortcuts';
 import {FocusHeader} from './FocusHeader';
 import {ReviewProvenance} from './ReviewProvenance';
@@ -22,6 +23,8 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
   const [position, setPosition] = useState(1);
   const [phase, setPhase] = useState<Phase>(initial ? 'read' : 'done');
   const [selected, setSelected] = useState<number[]>([]);
+  const [eliminated, setEliminated] = useState<number[]>([]);
+  const [highlights, setHighlights] = useState<TextRange[]>([]);
   const [confidence, setConfidence] = useState<Confidence | null>(null);
   const [graded, setGraded] = useState<Graded | null>(null);
   const [busy, setBusy] = useState(false);
@@ -85,6 +88,8 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     answerKey.current = null;
     session.resetForNextQuestion();
     setSelected([]);
+    setEliminated([]);
+    setHighlights([]);
     setSkippable(false);
     setConfidence(null);
     setGraded(null);
@@ -167,6 +172,20 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     }
   }
 
+  function selectOption(index: number) {
+    if (!card || graded || answerKey.current) return;
+    const next = applyOptionSelection(selected, eliminated, index, card.selectionKind === 'multiple');
+    setSelected(next.selected);
+    setEliminated(next.eliminated);
+  }
+
+  function toggleEliminate(index: number) {
+    if (!card || graded || answerKey.current) return;
+    const next = applyOptionElimination(selected, eliminated, index);
+    setSelected(next.selected);
+    setEliminated(next.eliminated);
+  }
+
   const session = usePracticeSession({
     act,
     preview,
@@ -177,11 +196,8 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     selectedCount: selected.length,
     revealed: Boolean(graded),
     locked: Boolean(answerKey.current),
-    onSelectOption: (index) => {
-      if (card && !graded && !answerKey.current) {
-        setSelected((p) => chooseOption(p, index, card.selectionKind === 'multiple'));
-      }
-    },
+    onSelectOption: selectOption,
+    onEliminateOption: toggleEliminate,
     onSelectConfidence: (value) => {
       if (!answerKey.current) setConfidence(value);
     },
@@ -206,10 +222,8 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     canBury: !actionBusy,
     canSuspend: !actionBusy,
     onStartTest: () => setPhase('test'),
-    onSelectOption: (index) => {
-      if (!card || graded || answerKey.current) return;
-      setSelected((p) => chooseOption(p, index, card.selectionKind === 'multiple'));
-    },
+    onSelectOption: selectOption,
+    onEliminateOption: toggleEliminate,
     onSelectConfidence: (value) => {
       if (graded || answerKey.current) return;
       setConfidence(value);
@@ -343,6 +357,8 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
       stem={card.stem}
       options={card.options}
       selected={selected}
+      eliminated={eliminated}
+      highlights={highlights}
       multiple={card.selectionKind === 'multiple'}
       stemRef={stem}
       stemLabel={'Card ' + position}
@@ -350,8 +366,10 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
       reviewedAt={card.reviewedAt}
       askConfidence={card.askConfidence}
       confidence={confidence}
-      onSelect={(index) => {
-        if (!graded && !answerKey.current) setSelected((p) => chooseOption(p, index, card.selectionKind === 'multiple'));
+      onSelect={selectOption}
+      onToggleEliminate={toggleEliminate}
+      onChangeHighlights={(next) => {
+        if (!graded) setHighlights(next);
       }}
       onConfidence={(value) => {
         if (answerKey.current) return;

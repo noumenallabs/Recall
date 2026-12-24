@@ -28,7 +28,8 @@ import {
 } from '../../lib/interval-preview';
 import {saveOfflineDailyPack} from '../../lib/offline-pack';
 import {formatReviewDue} from '../../lib/practice-session';
-import {chooseOption, newRequestKey, previewActions, realActions} from './actions';
+import {applyOptionElimination, applyOptionSelection, type TextRange} from '../../lib/question-tools';
+import {newRequestKey, previewActions, realActions} from './actions';
 import {useReviewShortcuts} from './useReviewShortcuts';
 import {report as reportPerf} from '../../lib/perf-client';
 import {todayLocal} from './format';
@@ -151,6 +152,8 @@ export function QuizFlow({
   const [answeredBefore] = useState(initialAnsweredBefore);
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<number[]>([]);
+  const [eliminated, setEliminated] = useState<number[]>([]);
+  const [highlights, setHighlights] = useState<TextRange[]>([]);
   const [confidence, setConfidence] = useState<Confidence | null>(null);
   const [reveal, setReveal] = useState<Graded | null>(null);
   const [answers, setAnswers] = useState<Answer[]>([]);
@@ -457,6 +460,8 @@ export function QuizFlow({
       }
       const moreAhead = index + 1 < items.length || hasMore;
       setSelected([]);
+      setEliminated([]);
+      setHighlights([]);
       setConfidence(null);
       setReveal(null);
 
@@ -481,6 +486,8 @@ export function QuizFlow({
       focusNewQuestion.current = true;
       setIndex(index + 1);
       setSelected([]);
+      setEliminated([]);
+      setHighlights([]);
       setConfidence(null);
       setReveal(null);
     } else {
@@ -493,6 +500,20 @@ export function QuizFlow({
     requestKey.current = null;
   }, []);
 
+  function selectOption(i: number) {
+    if (!currentItem || reveal || sending.current) return;
+    const next = applyOptionSelection(selected, eliminated, i, currentItem.selectionKind === 'multiple');
+    setSelected(next.selected);
+    setEliminated(next.eliminated);
+  }
+
+  function toggleEliminate(i: number) {
+    if (!currentItem || reveal || sending.current) return;
+    const next = applyOptionElimination(selected, eliminated, i);
+    setSelected(next.selected);
+    setEliminated(next.eliminated);
+  }
+
   const session = usePracticeSession({
     act,
     preview,
@@ -504,11 +525,8 @@ export function QuizFlow({
     selectedCount: selected.length,
     revealed: Boolean(reveal),
     locked: Boolean(sending.current),
-    onSelectOption: (i) => {
-      if (currentItem && !reveal && !sending.current) {
-        setSelected((p) => chooseOption(p, i, currentItem.selectionKind === 'multiple'));
-      }
-    },
+    onSelectOption: selectOption,
+    onEliminateOption: toggleEliminate,
     onSelectConfidence: (value) => {
       if (!reveal && !sending.current) setConfidence(value);
     },
@@ -536,8 +554,12 @@ export function QuizFlow({
     canBury: allowDeferAndUndo && !session.deferredLocal && !actionBusy,
     canSuspend: allowDeferAndUndo && !session.deferredLocal && !actionBusy,
     onSelectOption: (i) => {
-      if (!currentItem || reveal || session.deferredLocal || requestKey.current) return;
-      setSelected((p) => chooseOption(p, i, currentItem.selectionKind === 'multiple'));
+      if (session.deferredLocal || requestKey.current) return;
+      selectOption(i);
+    },
+    onEliminateOption: (i) => {
+      if (session.deferredLocal || requestKey.current) return;
+      toggleEliminate(i);
     },
     onSelectConfidence: (value) => {
       if (reveal || session.deferredLocal || requestKey.current) return;
@@ -709,6 +731,8 @@ export function QuizFlow({
       stem={item.stem}
       options={item.options}
       selected={selected}
+      eliminated={eliminated}
+      highlights={highlights}
       multiple={item.selectionKind === 'multiple'}
       stemRef={stem}
       stemLabel={pagedRun ? `Question ${runOffset + index + 1}` : `Question ${position + 1} of ${total}`}
@@ -717,7 +741,13 @@ export function QuizFlow({
       askConfidence
       confidence={confidence}
       onSelect={(i) => {
-        if (!reveal && !session.deferredLocal && !sending.current) setSelected((p) => chooseOption(p, i, item.selectionKind === 'multiple'));
+        if (!session.deferredLocal) selectOption(i);
+      }}
+      onToggleEliminate={(i) => {
+        if (!session.deferredLocal && !requestKey.current) toggleEliminate(i);
+      }}
+      onChangeHighlights={(next) => {
+        if (!reveal && !session.deferredLocal) setHighlights(next);
       }}
       onConfidence={(value) => {
         if (reveal || session.deferredLocal || sending.current) return;

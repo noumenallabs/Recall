@@ -374,9 +374,10 @@ export function KitLab() {
                 <h3 className="ui-heading">MCQ options</h3>
                 <OptionButton letter="A" state="idle">Idle option</OptionButton>
                 <OptionButton letter="B" state="selected">Selected, awaiting confirmation</OptionButton>
-                <OptionButton letter="C" state="correct">Correct: placeholder option with verified key</OptionButton>
-                <OptionButton letter="D" state="wrong">Wrong: a long placeholder answer that wraps cleanly across lines without breaking letter badge alignment</OptionButton>
-                <OptionButton letter="E" state="dimmed">Dimmed, not chosen</OptionButton>
+                <OptionButton letter="C" state="eliminated">Eliminated, crossed out by student</OptionButton>
+                <OptionButton letter="D" state="correct">Correct: placeholder option with verified key</OptionButton>
+                <OptionButton letter="E" state="wrong">Wrong: a long placeholder answer that wraps cleanly across lines without breaking letter badge alignment</OptionButton>
+                <OptionButton letter="F" state="dimmed">Dimmed, not chosen</OptionButton>
                 <p className="kit-note">Compact review options (used on mock review).</p>
                 <OptionButton letter="A" state="correct" compact disabled>Compact correct option</OptionButton>
                 <OptionButton letter="B" state="wrong" compact disabled>Compact wrong option</OptionButton>

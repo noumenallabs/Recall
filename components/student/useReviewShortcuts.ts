@@ -16,6 +16,7 @@ export type ReviewShortcutOptions = {
   canSuspend?: boolean;
   onStartTest?: () => void;
   onSelectOption?: (index: number) => void;
+  onEliminateOption?: (index: number) => void;
   onSelectConfidence?: (value: Confidence) => void;
   onSubmit?: () => void;
   onNext?: () => void;
@@ -42,6 +43,7 @@ export function useReviewShortcuts(options: ReviewShortcutOptions) {
       const intent = resolveReviewShortcut(
         {
           key: event.key,
+          code: event.code,
           defaultPrevented: event.defaultPrevented,
           metaKey: event.metaKey,
           ctrlKey: event.ctrlKey,
@@ -72,6 +74,9 @@ export function useReviewShortcuts(options: ReviewShortcutOptions) {
           break;
         case 'option':
           options.onSelectOption?.(intent.index);
+          break;
+        case 'eliminate_option':
+          options.onEliminateOption?.(intent.index);
           break;
         case 'confidence':
           options.onSelectConfidence?.(intent.value);

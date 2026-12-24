@@ -149,6 +149,28 @@
   background: var(--accent-soft);
 }
 
+.q2-option[data-state="eliminated"] {
+  border-color: var(--line);
+  background: var(--surface);
+}
+
+.q2-option[data-state="eliminated"] .q2-option__letter {
+  border-color: var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-3);
+}
+
+.q2-option[data-state="eliminated"] .q2-option__text {
+  color: var(--ink-3);
+  text-decoration: line-through;
+  text-decoration-color: var(--ink-3);
+  text-decoration-thickness: 1.5px;
+}
+
+.q2-option.ui-option--eliminable {
+  padding-right: 52px;
+}
+
 .q2-option__letter {
   width: 26px;
   height: 26px;
