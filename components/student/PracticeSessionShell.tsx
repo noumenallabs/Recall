@@ -15,6 +15,7 @@ import {FocusHeader} from './FocusHeader';
 import {PracticeStickyFooter} from './PracticeStickyFooter';
 import {QuestionView} from './QuestionView';
 import {useShortcutsEnabled} from './shortcuts-pref';
+import {SessionActionBanner, type SessionActionBannerData} from './SessionActionBanner';
 import type {StudentActions} from './actions';
 
 const REASONS = [
@@ -179,6 +180,9 @@ export type PracticeSessionShellProps = {
   /** Sticky footer controls */
   error: string | null;
   actionNotice?: string | null;
+  actionBanner?: SessionActionBannerData | null;
+  onUndoBanner?: () => void;
+  onDismissBanner?: () => void;
   canUndo?: boolean;
   canBury?: boolean;
   canSuspend?: boolean;
@@ -255,6 +259,9 @@ export function PracticeSessionShell({
   afterQuestion,
   error,
   actionNotice,
+  actionBanner,
+  onUndoBanner,
+  onDismissBanner,
   canUndo = false,
   canBury = false,
   canSuspend = false,
@@ -401,7 +408,17 @@ export function PracticeSessionShell({
         dueText={reveal ? dueText : null}
         statusNote={deferredLocal && !reveal ? 'Saved on this device · Grading pending until you reconnect.' : null}
         error={error}
-        actionNotice={actionNotice}
+        actionNotice={actionBanner ? null : actionNotice}
+        actionBanner={
+          actionBanner ? (
+            <SessionActionBanner
+              banner={actionBanner}
+              busy={actionBusy === 'undo'}
+              onUndo={onUndoBanner}
+              onDismiss={onDismissBanner}
+            />
+          ) : null
+        }
         beforePrimary={skippable && !reveal ? skippableActions : null}
         canUndo={canUndo}
         canBury={canBury}

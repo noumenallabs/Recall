@@ -3,11 +3,11 @@ import AxeBuilder from '@axe-core/playwright';
 
 const STORAGE_KEY = 'recall.shortcuts.v1';
 
-/** Bury and Suspend live in the footer's More sheet. Checks their hints, then closes the sheet and drops focus. */
+/** Skip today and Pause card live in the footer's More sheet. Checks their hints, then closes the sheet and drops focus. */
 async function expectQueueHints(page: Page, bury: string | null, suspend: string | null) {
   await page.getByRole('button', {name: /^More/}).click();
   const sheet = page.getByRole('dialog');
-  for (const [name, hint] of [[/Bury/, bury], [/Suspend/, suspend]] as const) {
+  for (const [name, hint] of [[/Skip today/, bury], [/Pause card/, suspend]] as const) {
     const button = sheet.getByRole('button', {name});
     await expect(button).toBeVisible();
     if (hint === null) {

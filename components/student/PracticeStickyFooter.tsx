@@ -15,6 +15,8 @@ export type PracticeStickyFooterProps = {
   statusNote?: string | null;
   error?: string | null;
   actionNotice?: string | null;
+  /** Inline skip/pause banner with its own undo control. */
+  actionBanner?: ReactNode;
   beforePrimary?: ReactNode;
 
   canUndo?: boolean;
@@ -49,6 +51,7 @@ export function PracticeStickyFooter({
   statusNote = null,
   error = null,
   actionNotice = null,
+  actionBanner = null,
   beforePrimary = null,
   canUndo = false,
   canBury = false,
@@ -138,6 +141,7 @@ export function PracticeStickyFooter({
             {actionNotice}
           </p>
         ) : null}
+        {actionBanner}
         {beforePrimary}
         {statusNote ? (
           <p className="ui-small student-muted" role="status" aria-live="polite">
@@ -260,7 +264,7 @@ export function PracticeStickyFooter({
                     >
                       <span className="q2-more-sheet__row-main">
                         <EyeOff size={16} strokeWidth={1.7} aria-hidden="true" />
-                        <span>{actionBusy === 'bury' ? 'Burying…' : 'Bury'}</span>
+                        <span>{actionBusy === 'bury' ? 'Skipping…' : 'Skip today'}</span>
                       </span>
                       {showShortcuts && shortcuts.bury ? (
                         <kbd className="mp-kbd" aria-hidden="true">
@@ -279,7 +283,7 @@ export function PracticeStickyFooter({
                     >
                       <span className="q2-more-sheet__row-main">
                         <PauseCircle size={16} strokeWidth={1.7} aria-hidden="true" />
-                        <span>{actionBusy === 'suspend' ? 'Suspending…' : 'Suspend'}</span>
+                        <span>{actionBusy === 'suspend' ? 'Pausing…' : 'Pause card'}</span>
                       </span>
                       {showShortcuts && shortcuts.suspend ? (
                         <kbd className="mp-kbd" aria-hidden="true">

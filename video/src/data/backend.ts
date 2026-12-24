@@ -34,6 +34,7 @@ export const previewIntervalsAction = async () => ok(INTERVALS);
 export const undoLastAttemptAction = async (input?: {itemId?: string; mode?: string}) =>
   ok({undone: true, itemId: input?.itemId ?? THORACIC_DUCT.itemId, conceptId: THORACIC_DUCT.conceptId, mode: input?.mode ?? 'daily'});
 export const buryItemAction = async (itemId: string) => ok({itemId, buriedUntil: addDays(1)});
+export const unburyItemAction = async (itemId: string) => ok({itemId, buriedUntil: null});
 export const suspendItemAction = async (itemId: string) => ok({itemId, suspended: true});
 export const unsuspendItemAction = async (itemId: string) => ok({itemId, suspended: false});
 export const suspendedItemsAction = async () => ok([]);

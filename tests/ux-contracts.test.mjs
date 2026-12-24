@@ -403,3 +403,38 @@ test('primary nav consolidates to four tabs, LogFlow owns Anki import, and Setti
   assert.match(settingsForm, /href="\/settings\/paused"/);
   assert.match(settingsForm, /href="\/settings\/reports"/);
 });
+
+test('practice, study, and paused-cards screens use plain-language Skip today / Pause card / Resume labels and inline undo banner', () => {
+  const shell = src('components/student/PracticeSessionShell.tsx');
+  const footer = src('components/student/PracticeStickyFooter.tsx');
+  assert.match(footer, /Skip today/);
+  assert.match(footer, /Pause card/);
+  assert.doesNotMatch(footer, /'Bury'|'Suspend'|Burying…|Suspending…/);
+  assert.doesNotMatch(shell, />Bury</);
+  assert.doesNotMatch(shell, />Suspend</);
+  assert.doesNotMatch(shell, /Burying…|Suspending…/);
+
+  const study = src('components/student/StudyFlow.tsx');
+  assert.doesNotMatch(study, /'Bury'|'Suspend'|Burying…|Suspending…/);
+  assert.match(study, /Skipped until tomorrow\./);
+  assert.match(study, /Card paused\./);
+  assert.match(study, /announcePolite/);
+
+  const quiz = src('components/student/QuizFlow.tsx');
+  assert.match(quiz, /Skipped until tomorrow\./);
+  assert.match(quiz, /Card paused\./);
+  assert.match(quiz, /announcePolite/);
+
+  const banner = src('components/student/SessionActionBanner.tsx');
+  assert.match(banner, /href="\/settings\/paused"/);
+  assert.match(banner, /Paused cards/);
+  assert.match(banner, /aria-label="Dismiss notification"/);
+
+  const pausedList = src('components/student/SuspendedItemsList.tsx');
+  assert.match(pausedList, />\s*Resume\s*</);
+  assert.doesNotMatch(pausedList, /Un-suspend|suspend a question/i);
+
+  const pausedPage = src('app/(student)/settings/paused/page.tsx');
+  assert.match(pausedPage, /Paused cards/);
+  assert.doesNotMatch(pausedPage, /Suspended questions|un-suspend/i);
+});

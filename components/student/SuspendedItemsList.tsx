@@ -69,7 +69,7 @@ export function SuspendedItemsList({initialItems, preview = false}: {initialItem
       <div ref={containerRef}>
         <EmptyState
           title="No paused cards."
-          body="When you suspend a question during daily practice or study, it stays here until you restore it."
+          body="When you pause a card during daily practice or study, it stays here until you resume it."
           action={<LinkButton href="/practice" variant="secondary">Back to practice</LinkButton>}
         />
       </div>
@@ -96,11 +96,11 @@ export function SuspendedItemsList({initialItems, preview = false}: {initialItem
               variant="secondary"
               size="md"
               loading={busyId === item.itemId}
-              aria-label={`Un-suspend ${item.title}`}
+              aria-label={`Resume ${item.title}`}
               data-unsuspend-id={item.itemId}
               onClick={() => void restore(item.itemId)}
             >
-              Un-suspend
+              Resume
             </Button>
           </div>
         </Card>

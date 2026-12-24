@@ -39,7 +39,7 @@ function fail(error:unknown):{ok:false;message:string;skippable?:boolean;session
    'mock already submitted':'This mock has already been submitted.',
    'mock deadline passed':'The time limit for this mock has passed.',
    'undo not allowed in assessment mode':'Undo is disabled during baseline and recheck assessments.',
-   'not allowed in assessment mode':'Bury and suspend are disabled during baseline and recheck assessments.',
+   'not allowed in assessment mode':'Skipping and pausing cards are disabled during baseline and recheck assessments.',
    'nothing to undo':'There is no recent answer to undo.',
    'section is locked':'This section is locked and can no longer be edited.',
    'section not open yet':'This section is not open yet.',
@@ -132,14 +132,20 @@ export async function undoLastAttemptAction(input:{itemId?:string|null;mode?:tra
 }
 export async function buryItemAction(itemId:string,mode:traps.Mode='daily'){
  if(!uuid.test(itemId)||!MODES.includes(mode))return {ok:false,message:'Invalid item.'} as const;
- if(mode==='diagnostic'||mode==='recheck')return {ok:false,message:'Bury and suspend are disabled during baseline and recheck assessments.'} as const;
+ if(mode==='diagnostic'||mode==='recheck')return {ok:false,message:'Skipping and pausing cards are disabled during baseline and recheck assessments.'} as const;
  const r=await run(()=>traps.buryItem(itemId,mode));
+ if(r.ok)revalidatePath('/');
+ return r;
+}
+export async function unburyItemAction(itemId:string){
+ if(!uuid.test(itemId))return {ok:false,message:'Invalid item.'} as const;
+ const r=await run(()=>traps.unburyItem(itemId));
  if(r.ok)revalidatePath('/');
  return r;
 }
 export async function suspendItemAction(itemId:string,mode:traps.Mode='daily'){
  if(!uuid.test(itemId)||!MODES.includes(mode))return {ok:false,message:'Invalid item.'} as const;
- if(mode==='diagnostic'||mode==='recheck')return {ok:false,message:'Bury and suspend are disabled during baseline and recheck assessments.'} as const;
+ if(mode==='diagnostic'||mode==='recheck')return {ok:false,message:'Skipping and pausing cards are disabled during baseline and recheck assessments.'} as const;
  const r=await run(()=>traps.suspendItem(itemId,mode));
  if(r.ok){
   revalidatePath('/');
