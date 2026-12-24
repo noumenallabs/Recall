@@ -1291,21 +1291,21 @@ export function SettingsForm({
 
       {/* SPACED REPETITION */}
       <section aria-labelledby="spaced-repetition-heading">
-        <p id="spaced-repetition-heading" className="rd-caps rd-set-group-label">SPACED REPETITION</p>
-        <div className="rd-card rd-set-card">
+        <p id="spaced-repetition-heading" className="rd-set-group-label">SPACED REPETITION</p>
+        <Card padding="none" className="rd-set-card">
           <button
             type="button"
-            className="rd-set-row"
+            className="rd-set-row rd-set-sr-summary-row"
             aria-expanded={srOpen}
             onClick={() => setSrOpen((v) => !v)}
           >
             <span className="rd-set-row__main">
               <span className="rd-set-row__title">Daily caps, retention &amp; leeches</span>
-              <span className="rd-meta rd-set-row__sub">
+              <span className="rd-set-meta rd-set-row__sub">
                 Control daily review pacing, target retention, and repeatedly missed questions.
               </span>
             </span>
-            <span className="rd-meta rd-set-row__val">{srSummary}</span>
+            <span className="rd-set-meta rd-set-row__val">{srSummary}</span>
             <Chevron open={srOpen} />
           </button>
 
@@ -1346,7 +1346,7 @@ export function SettingsForm({
                     />
                   </div>
                 </div>
-                <p className="rd-meta rd-set-row__sub">
+                <p className="rd-set-meta rd-set-row__sub">
                   Leave blank to follow your countdown plan.
                 </p>
                 {srError ? (
@@ -1359,7 +1359,7 @@ export function SettingsForm({
               <div className="rd-set-row rd-set-row--static rd-set-row--rule rd-set-sr-row-wrap">
                 <div className="rd-set-row__main">
                   <p className="rd-set-row__title">Desired retention</p>
-                  <p className="rd-meta rd-set-row__sub">
+                  <p className="rd-set-meta rd-set-row__sub">
                     Higher retention shortens intervals and adds daily reviews.
                   </p>
                 </div>
@@ -1378,7 +1378,7 @@ export function SettingsForm({
                   <label htmlFor="leech-threshold" className="rd-set-row__title">
                     Leech threshold
                   </label>
-                  <p className="rd-meta rd-set-row__sub">
+                  <p className="rd-set-meta rd-set-row__sub">
                     Flag or pause a question after repeated review lapses.
                   </p>
                 </div>
@@ -1393,7 +1393,7 @@ export function SettingsForm({
                     onChange={(e) => handleLeechThresholdChange(e.target.value)}
                     className="rd-set-sr-input rd-set-sr-input--compact"
                   />
-                  <span className="rd-meta">lapses</span>
+                  <span className="rd-set-meta">lapses</span>
                 </div>
               </div>
 
@@ -1419,7 +1419,7 @@ export function SettingsForm({
               </div>
             </>
           ) : null}
-        </div>
+        </Card>
       </section>
 
       {/* YOUR DATA */}
@@ -1503,7 +1503,7 @@ export function SettingsForm({
                     id: 'all',
                     label:
                       totalBankQuestions > 0
-                        ? `Full QBank (${fmtCount(totalBankQuestions)} questions)`
+                        ? `Full QBank (${fmtCount(totalBankQuestions)})`
                         : 'Full QBank',
                   },
                   {id: 'subjects', label: 'Specific subjects'},
@@ -1549,7 +1549,7 @@ export function SettingsForm({
 
               <div className="rd-reset-summary">
                 <div className="rd-reset-summary__col">
-                  <p className="rd-caps rd-reset-summary__heading">Resets</p>
+                  <p className="rd-reset-summary__heading">Resets</p>
                   <ul className="rd-reset-summary__list">
                     <li>
                       Unseen question pool for{' '}
@@ -1565,7 +1565,7 @@ export function SettingsForm({
                   </ul>
                 </div>
                 <div className="rd-reset-summary__col">
-                  <p className="rd-caps rd-reset-summary__heading">Stays intact</p>
+                  <p className="rd-reset-summary__heading">Stays intact</p>
                   <ul className="rd-reset-summary__list">
                     <li>
                       Saved bookmarks, logged Grand Tests, mistake entries, diagnostics, question

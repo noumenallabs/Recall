@@ -1,6 +1,6 @@
 'use client';
 
-import {useEffect, useId, useRef, useState, useSyncExternalStore} from 'react';
+import {useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore} from 'react';
 import {SegmentedTabs} from '../ui/SegmentedTabs';
 import {
   readTextSizePref,
@@ -38,6 +38,7 @@ export function ReadingControlsButton({preview = false}: {preview?: boolean}) {
   const [open, setOpen] = useState(false);
   const popoverId = useId();
   const wrapRef = useRef<HTMLDivElement | null>(null);
+  const popoverRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
 
   const theme = useSyncExternalStore(subscribeReadingPrefs, readThemePref, getServerTheme);
@@ -86,6 +87,23 @@ export function ReadingControlsButton({preview = false}: {preview?: boolean}) {
     }
   }
 
+  // The trigger sits anywhere from the left to the right edge of the bar, so slide the panel
+  // back inside the screen when it would be cut off.
+  useLayoutEffect(() => {
+    const panel = popoverRef.current;
+    if (!open || !panel) return;
+    const place = () => {
+      panel.style.translate = 'none';
+      const box = panel.getBoundingClientRect();
+      const width = document.documentElement.clientWidth;
+      const shift = box.left < 16 ? 16 - box.left : Math.min(0, width - 16 - box.right);
+      panel.style.translate = `${shift}px 0`;
+    };
+    place();
+    window.addEventListener('resize', place);
+    return () => window.removeEventListener('resize', place);
+  }, [open]);
+
   return (
     <div className="q2-reading" ref={wrapRef}>
       <button
@@ -108,6 +126,7 @@ export function ReadingControlsButton({preview = false}: {preview?: boolean}) {
           role="dialog"
           aria-label="Reading controls"
           data-reading-popover="true"
+          ref={popoverRef}
           className="q2-reading__popover"
         >
           <div className="q2-reading__group">
