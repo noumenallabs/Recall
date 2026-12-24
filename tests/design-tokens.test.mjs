@@ -199,6 +199,8 @@ test('DESIGN.md stays in-repo with no external Claude artifact links', () => {
 });
 
 const COMPOSITED_PROPS = new Set(['transform', 'opacity', 'none']);
+const SHEET_DISCRETE_PROPS = new Set(['display', 'overlay']);
+const DETAILS_CONTENT_PROPS = new Set(['block-size', 'content-visibility']);
 // Ratchet: remaining raw duration literals (infinite loading indicators ui-spin and ui-nav-pending).
 // Never raise this; use var(--dur-fast), var(--dur-base), or var(--dur-slow) for UI motion.
 const MAX_RAW_DURATION = 2;
@@ -220,6 +222,48 @@ function splitTopLevel(value) {
   return parts.filter(Boolean);
 }
 
+function allowedTransitionProps(selectorList, supportsStack) {
+  const selectors = splitTopLevel(selectorList);
+  if (selectors.length === 0) return COMPOSITED_PROPS;
+  const allSheet = selectors.every((s) => /^\.ui-sheet(?:::backdrop)?$/.test(s));
+  if (allSheet) return new Set([...COMPOSITED_PROPS, ...SHEET_DISCRETE_PROPS]);
+  const hasDetailsSupports = supportsStack.some(
+    (cond) => /interpolate-size\s*:\s*allow-keywords/.test(cond) && /selector\(\s*::details-content\s*\)/.test(cond),
+  );
+  const allDetailsContent = selectors.every((s) => /(?:^|[\s>+~])(?:[a-zA-Z0-9_.*#[\]="':-]+)?::details-content$/.test(s));
+  if (hasDetailsSupports && allDetailsContent) {
+    return new Set([...COMPOSITED_PROPS, ...DETAILS_CONTENT_PROPS]);
+  }
+  return COMPOSITED_PROPS;
+}
+
+function findDisallowedTransitions(css, rel = '<inline>', supportsStack = []) {
+  const hits = [];
+  const transRe = /(?:^|[;{\s])(transition(?:-property)?)\s*:\s*([^;}]+)/g;
+  for (const {prelude, body} of parseTopLevelBlocks(css)) {
+    const trimmed = prelude.replace(/^[\s;]+/, '').trim();
+    if (trimmed.startsWith('@keyframes') || trimmed.startsWith('@-webkit-keyframes')) continue;
+    if (trimmed.startsWith('@')) {
+      const nextSupports = trimmed.startsWith('@supports') ? [...supportsStack, trimmed] : supportsStack;
+      hits.push(...findDisallowedTransitions(body, rel, nextSupports));
+      continue;
+    }
+    const allowed = allowedTransitionProps(trimmed, supportsStack);
+    for (const m of body.matchAll(transRe)) {
+      const prop = m[1];
+      const val = m[2].trim();
+      for (const item of splitTopLevel(val)) {
+        const target = item.split(/\s+/)[0];
+        if (!allowed.has(target)) {
+          hits.push(`${rel} (${trimmed}): ${prop}: ${val}`);
+          break;
+        }
+      }
+    }
+  }
+  return hits;
+}
+
 test('motion duration and easing tokens are defined in globals.css', () => {
   const globals = readFileSync(join(ROOT, 'app/globals.css'), 'utf8');
   const at = globals.indexOf('/* ---------- Base ---------- */');
@@ -229,28 +273,40 @@ test('motion duration and easing tokens are defined in globals.css', () => {
   }
 });
 
-test('student transitions animate only composited properties (transform, opacity)', () => {
+test('student transitions animate only composited properties (transform, opacity) with scoped top-layer and disclosure exceptions', () => {
   const hits = [];
-  const re = /(?:^|[;{\s])(transition(?:-property)?)\s*:\s*([^;}]+)/g;
   for (const rel of CSS) {
     if (CSS_COLOUR_ALLOW.has(rel)) continue;
     const body = stripComments(cssBody(rel));
-    for (const m of body.matchAll(re)) {
-      const prop = m[1];
-      const val = m[2].trim();
-      for (const item of splitTopLevel(val)) {
-        const target = item.split(/\s+/)[0];
-        if (!COMPOSITED_PROPS.has(target)) {
-          hits.push(`${rel}: ${prop}: ${val}`);
-          break;
-        }
-      }
-    }
+    hits.push(...findDisallowedTransitions(body, rel));
   }
   assert.deepEqual(
     hits,
     [],
-    'Student transitions must animate only transform or opacity (DESIGN.md):\n' + hits.join('\n'),
+    'Student transitions must animate only transform or opacity (DESIGN.md), except discrete display/overlay on .ui-sheet(::backdrop) and feature-gated block-size/content-visibility on ::details-content:\n' +
+      hits.join('\n'),
+  );
+
+  // Verify the narrowly scoped allowlist rejects arbitrary non-composited transitions.
+  assert.equal(
+    findDisallowedTransitions('.student-card { transition: display var(--dur-base) var(--ease-out); }').length,
+    1,
+    'Rejects display transition on arbitrary student selector',
+  );
+  assert.equal(
+    findDisallowedTransitions('.student-card { transition: block-size var(--dur-base) var(--ease-out); }').length,
+    1,
+    'Rejects block-size transition on arbitrary student selector',
+  );
+  assert.equal(
+    findDisallowedTransitions('details::details-content { transition: block-size var(--dur-base) var(--ease-out); }').length,
+    1,
+    'Rejects un-gated ::details-content block-size transition outside @supports',
+  );
+  assert.equal(
+    findDisallowedTransitions('.ui-sheet { transition: width var(--dur-base) var(--ease-out); }').length,
+    1,
+    'Rejects arbitrary non-composited property on .ui-sheet',
   );
 });
 
