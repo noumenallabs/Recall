@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {formatReviewDue, getSubmitButtonLabel, resolvePracticeShortcut} from '../lib/practice-session.mjs';
+import {resolveReviewShortcut} from '../lib/review-shortcuts.mjs';
 
 const src = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 
@@ -74,15 +75,51 @@ test('Keyboard shortcuts toggle in Settings wires through usePracticeSession and
   const shell = src('components/student/PracticeSessionShell.tsx');
   assert.match(shell, /useShortcutsEnabled/);
   assert.match(shell, /showShortcuts=\{effectiveShowShortcuts\}/);
+  assert.match(shell, /aria-keyshortcuts=\{effectiveShowShortcuts \? 'z' : undefined\}/);
+  assert.match(shell, /aria-keyshortcuts=\{effectiveShowShortcuts \? 'b' : undefined\}/);
+  assert.match(shell, /aria-keyshortcuts=\{effectiveShowShortcuts \? 'Shift\+B' : undefined\}/);
+  assert.match(shell, /aria-keyshortcuts=\{effectiveShowShortcuts \? 'Shift\+S' : undefined\}/);
+  assert.match(shell, /\{effectiveShowShortcuts \? <kbd className="mp-kbd" aria-hidden="true">Z<\/kbd> : null\}/);
+  assert.match(shell, /\{effectiveShowShortcuts \? <kbd className="mp-kbd" aria-hidden="true">B<\/kbd> : null\}/);
+
+  const reviewHook = src('components/student/useReviewShortcuts.ts');
+  assert.match(reviewHook, /useShortcutsEnabled/);
+  assert.match(reviewHook, /shortcutsEnabled,/);
+
+  const studyFlow = src('components/student/StudyFlow.tsx');
+  assert.match(studyFlow, /useShortcutsEnabled/);
+  assert.match(studyFlow, /aria-keyshortcuts=\{shortcutsEnabled \? 'b' : undefined\}/);
+  assert.match(studyFlow, /aria-keyshortcuts=\{shortcutsEnabled \? 'Shift\+S' : undefined\}/);
+  assert.match(studyFlow, /aria-keyshortcuts=\{shortcutsEnabled \? 'Space Enter' : 'Enter'\}/);
 
   const settings = src('components/student/SettingsForm.tsx');
   assert.match(settings, /useShortcutsEnabled/);
   assert.match(settings, /id="shortcuts-label">Keyboard shortcuts</);
   assert.match(settings, /aria-labelledby="shortcuts-label"/);
   assert.match(settings, /aria-describedby="shortcuts-hint"/);
+  assert.match(settings, /Z, B, Shift\+B, Shift\+S/);
 
   const profileScope = src('components/student/ProfileScope.tsx');
   assert.match(profileScope, /const PREFIX = 'recall\.'/);
+});
+
+test('resolveReviewShortcut blocks single-character keys and Space when shortcutsEnabled is false while keeping Enter active', () => {
+  assert.equal(resolveReviewShortcut({key: ' '}, {phase: 'read', optionCount: 4, hasSelection: false, shortcutsEnabled: false}), null);
+  assert.equal(resolveReviewShortcut({key: 'b'}, {phase: 'read', optionCount: 4, hasSelection: false, canBury: true, shortcutsEnabled: false}), null);
+  assert.equal(resolveReviewShortcut({key: 'S', shiftKey: true}, {phase: 'read', optionCount: 4, hasSelection: false, canSuspend: true, shortcutsEnabled: false}), null);
+  assert.deepEqual(resolveReviewShortcut({key: 'Enter'}, {phase: 'read', optionCount: 4, hasSelection: false, shortcutsEnabled: false}), {type: 'start_test'});
+
+  assert.equal(resolveReviewShortcut({key: '1'}, {phase: 'test', optionCount: 4, hasSelection: false, shortcutsEnabled: false}), null);
+  assert.equal(resolveReviewShortcut({key: 'a'}, {phase: 'test', optionCount: 4, hasSelection: false, shortcutsEnabled: false}), null);
+  assert.equal(resolveReviewShortcut({key: 's'}, {phase: 'test', optionCount: 4, hasSelection: true, canAskConfidence: true, shortcutsEnabled: false}), null);
+  assert.equal(resolveReviewShortcut({key: 'B', shiftKey: true}, {phase: 'test', optionCount: 4, hasSelection: false, canBury: true, shortcutsEnabled: false}), null);
+  assert.equal(resolveReviewShortcut({key: 'S', shiftKey: true}, {phase: 'test', optionCount: 4, hasSelection: false, canSuspend: true, shortcutsEnabled: false}), null);
+  assert.deepEqual(resolveReviewShortcut({key: 'Enter'}, {phase: 'test', optionCount: 4, hasSelection: true, shortcutsEnabled: false}), {type: 'submit'});
+
+  assert.equal(resolveReviewShortcut({key: 'z'}, {phase: 'reveal', optionCount: 4, hasSelection: true, canUndo: true, shortcutsEnabled: false}), null);
+  assert.equal(resolveReviewShortcut({key: 'b'}, {phase: 'reveal', optionCount: 4, hasSelection: true, canBury: true, shortcutsEnabled: false}), null);
+  assert.equal(resolveReviewShortcut({key: 'S', shiftKey: true}, {phase: 'reveal', optionCount: 4, hasSelection: true, canSuspend: true, shortcutsEnabled: false}), null);
+  assert.deepEqual(resolveReviewShortcut({key: 'Enter'}, {phase: 'reveal', optionCount: 4, hasSelection: true, shortcutsEnabled: false}), {type: 'next'});
 });
 
 test('formatReviewDue renders tomorrow when 1 day away and short date otherwise', () => {

@@ -715,7 +715,7 @@ export function SettingsForm({
             <div className="rd-set-row__main">
               <p className="rd-set-row__title" id="shortcuts-label">Keyboard shortcuts</p>
               <p className="rd-meta rd-set-row__sub" id="shortcuts-hint">
-                Single-key shortcuts (1–9, A–H for answers; S, U, G for confidence). Enter and arrow keys stay active.
+                Single-key shortcuts (1–9, A–H for answers; S, U, G for confidence; Z, B, Shift+B, Shift+S for review actions). Enter and arrow keys stay active.
               </p>
             </div>
             <button
