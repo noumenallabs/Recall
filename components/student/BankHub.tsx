@@ -339,15 +339,16 @@ export function BankHub({
                             {item.subject ? <span className="rd-pill">{item.subject}</span> : null}
                             <span className="rd-saved-row__concept">{item.title}</span>
                           </div>
-                          <button
-                            type="button"
-                            className="rd-saved-unsave"
-                            disabled={busy}
+                          <Button
+                            variant="danger-ghost"
+                            size="md"
+                            loading={busy}
+                            className="rd-saved-row__unsave"
                             onClick={() => void handleUnsave(item.itemId)}
                             aria-label={`Unsave ${item.title}`}
                           >
                             {busy ? 'Removing…' : 'Unsave'}
-                          </button>
+                          </Button>
                         </div>
                         <p className="rd-saved-row__stem">{formatStemPreview(item.stem)}</p>
                       </li>
@@ -489,9 +490,6 @@ export function BankHub({
                       </h2>
                       <p className="rd-contrast-card__tell">{card.tell}</p>
                       <div className="rd-contrast-card__actions">
-                        <LinkButton href={`/contrast/${card.cardId}`} variant="secondary" size="md">
-                          Compare
-                        </LinkButton>
                         <LinkButton href={`/contrast/${card.cardId}?practice=1`} variant="ghost" size="md">
                           Test pair
                         </LinkButton>
