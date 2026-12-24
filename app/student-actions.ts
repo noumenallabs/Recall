@@ -104,6 +104,11 @@ export async function removeEntryAction(id:string){
  return run(()=>traps.removeEntry(id));
 }
 const MODES=['practice','retest','hunt','daily','diagnostic','recheck'];
+const MAX_ANSWER_BATCH=100;
+export type AnswerBatchEntryInput={itemId:string;versionId:string;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;mode:traps.Mode;requestKey?:string|null};
+export type AnswerBatchActionItem=
+ |{ok:true;requestKey?:string|null;correct?:boolean;dueOn?:string|null}
+ |{ok:false;requestKey?:string|null;versionChanged?:boolean;skippable?:boolean;stop?:boolean;error?:string};
 export async function answerAction(input:{itemId:string;versionId:string;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;mode:traps.Mode;requestKey?:string|null}){
  if(!input||!uuid.test(input.itemId)||!Array.isArray(input.selectedIndices)||input.selectedIndices.length<1||input.selectedIndices.length>12
   ||Array.from(input.selectedIndices).some(i=>!Number.isInteger(i)||i<0||i>11)
@@ -115,6 +120,41 @@ export async function answerAction(input:{itemId:string;versionId:string;selecte
  const r=await run(()=>traps.answer({...input,requestKey:optKey(input.requestKey)}));
  if(r.ok&&!['daily','diagnostic','recheck'].includes(input.mode))revalidatePath('/');
  return r;
+}
+/** Replays queued answers. A malformed entry is refused on its own, so it can never block the rest of the queue. */
+export async function answerBatchAction(input:{answers:AnswerBatchEntryInput[]}):Promise<Result<AnswerBatchActionItem[]>>{
+ if(!input||!Array.isArray(input.answers)||input.answers.length<1||input.answers.length>MAX_ANSWER_BATCH)
+  return {ok:false,message:'Check your answers.'} as const;
+ const seen=new Set<string>();
+ const slots=input.answers.map((a):traps.AnswerBatchInput|null=>{
+  if(!a||!uuid.test(a.itemId)||typeof a.versionId!=='string'||!uuid.test(a.versionId)
+   ||!Array.isArray(a.selectedIndices)||a.selectedIndices.length<1||a.selectedIndices.length>12
+   ||Array.from(a.selectedIndices).some(i=>!Number.isInteger(i)||i<0||i>11)
+   ||new Set(a.selectedIndices).size!==a.selectedIndices.length
+   ||!(a.confidence===null||['sure','unsure','guess'].includes(a.confidence))
+   ||!MODES.includes(a.mode)
+   ||(a.requestKey!==undefined&&a.requestKey!==null&&(typeof a.requestKey!=='string'||!uuid.test(a.requestKey))))return null;
+  const key=optKey(a.requestKey);
+  if(key&&seen.has(key))return null;
+  if(key)seen.add(key);
+  return {itemId:a.itemId,versionId:a.versionId,selectedIndices:a.selectedIndices,confidence:a.confidence,mode:a.mode,requestKey:key};
+ });
+ const valid=slots.filter(a=>a!==null);
+ if(!valid.length)return {ok:true,data:slots.map(()=>({ok:false}))};
+ const r=await run(()=>traps.answerBatch(valid));
+ if(!r.ok)return r;
+ if(r.data.some((res,i)=>res.ok&&!['daily','diagnostic','recheck'].includes(valid[i].mode)))revalidatePath('/');
+ const data:AnswerBatchActionItem[]=[];
+ let next=0;
+ for(const slot of slots){
+  if(!slot){data.push({ok:false});continue;}
+  const res=r.data[next++];
+  // The database stops at the first answer that must wait; everything after it stays queued.
+  if(!res)break;
+  data.push(res.ok?{ok:true,correct:res.correct,dueOn:res.dueOn}
+   :{ok:false,...(res.versionChanged?{versionChanged:true}:{}),...(res.skippable?{skippable:true}:{}),...(res.stop?{stop:true}:{})});
+ }
+ return {ok:true,data};
 }
 export async function previewIntervalsAction(itemId:string){
  if(!uuid.test(itemId))return {ok:false,message:'Invalid item.'} as const;

@@ -132,7 +132,7 @@ export const realActions = Object.fromEntries(
   Object.entries(serverActions).map(([name, action]) => [name, resilient(name, action as (...args: unknown[]) => Promise<unknown>)]),
 ) as unknown as StudentActions;
 
-export {replayAnswerAction, type ReplayAnswerResult} from './replay-answer';
+export {replayAnswerAction, replayAnswersBatchAction, type ReplayAnswerResult} from './replay-answer';
 
 const PREVIEW_DELAY_MS = 350;
 const wait = () => new Promise<void>((resolve) => setTimeout(resolve, PREVIEW_DELAY_MS));

@@ -8,16 +8,15 @@ import {
   clearGuestRenewalCookie,
   clearOfflineSyncReceipt,
   enqueueOfflineAction,
-  flushOfflineQueue,
+  flushOfflineQueueBatch,
   migrateOfflineQueue,
   readOfflineQueue,
   readOfflineSyncReceipt,
-  type OfflineAction,
 } from '../../lib/offline-queue';
 import {OFFLINE_STATE_EVENT, notifyOfflineStateChange, pruneOfflineDailyPackItem} from '../../lib/offline-pack';
 import {formatReconnectSyncAnnouncement, resolvePracticeShortcut, shouldEnqueueAnswerFailure} from '../../lib/practice-session';
 import type {ActionFailure, StudentActions} from './actions';
-import {replayAnswerAction} from './replay-answer';
+import {replayQueuedAnswers} from './replay-answer';
 import {
   SHORTCUTS_STORAGE_KEY,
   SHORTCUTS_CHANGE_EVENT,
@@ -217,39 +216,7 @@ export function usePracticeSession({
     flushingRef.current = true;
     setFlushing(true);
     try {
-      const result = await flushOfflineQueue(
-        async (entry: OfflineAction) => {
-          const p = (entry.payload ?? entry) as OfflineAnswerPayload;
-          const r = await replayAnswerAction({
-            itemId: p.itemId,
-            versionId: p.versionId,
-            selectedIndices: p.selectedIndices,
-            confidence: p.confidence,
-            mode: p.mode,
-            requestKey: p.requestKey,
-          });
-          if (r.ok) {
-            return {
-              ok: true,
-              summary: {
-                itemId: p.itemId,
-                title: p.title || 'Question',
-                correct: r.data.correct,
-                confidence: p.confidence,
-                dueOn: r.data.dueOn,
-              },
-            };
-          }
-          return {
-            ok: false,
-            versionChanged: Boolean('versionChanged' in r && r.versionChanged),
-            sessionExpired: Boolean('sessionExpired' in r && r.sessionExpired),
-            transportError: Boolean('transportError' in r && r.transportError),
-          };
-        },
-        window.localStorage,
-        scope,
-      );
+      const result = await flushOfflineQueueBatch(replayQueuedAnswers, window.localStorage, scope);
       const liveRemaining = readOfflineQueue(window.localStorage, scope).length;
       setQueuedCount(liveRemaining);
       const receipt = readOfflineSyncReceipt(window.localStorage, scope);

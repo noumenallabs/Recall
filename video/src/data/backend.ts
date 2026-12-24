@@ -30,6 +30,20 @@ export async function answerAction(input: {itemId: string; selectedIndices: numb
   return ok(grade(q, input.selectedIndices, cleared, counts ? addDays(days) : null));
 }
 
+export async function answerBatchAction(input: {
+  answers: Array<{itemId: string; selectedIndices: number[]; confidence: 'sure' | 'unsure' | 'guess' | null; mode: string}>;
+}) {
+  return ok(
+    input.answers.map((a) => {
+      const q = find(a.itemId);
+      const correct = a.selectedIndices.length === 1 && a.selectedIndices[0] === q.answerIndex;
+      const days = !correct || a.confidence === 'guess' ? 1 : a.confidence === 'sure' ? 3 : 2;
+      const counts = ['daily', 'practice', 'retest', 'diagnostic', 'recheck'].includes(a.mode);
+      return {ok: true as const, correct, dueOn: counts ? addDays(days) : null};
+    }),
+  );
+}
+
 export const previewIntervalsAction = async () => ok(INTERVALS);
 export const undoLastAttemptAction = async (input?: {itemId?: string; mode?: string}) =>
   ok({undone: true, itemId: input?.itemId ?? THORACIC_DUCT.itemId, conceptId: THORACIC_DUCT.conceptId, mode: input?.mode ?? 'daily'});
