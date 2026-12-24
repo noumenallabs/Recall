@@ -357,6 +357,7 @@ export function usePracticeSession({
   useEffect(() => {
     if (!active || disableShortcuts) return;
     function onKey(event: KeyboardEvent) {
+      if (document.querySelector('[data-reading-popover="true"]')) return;
       const target = event.target instanceof HTMLElement ? event.target : null;
       const isTextField = Boolean(target?.closest('input,select,textarea,[contenteditable=true]'));
       const isToolFocused = Boolean(target?.closest('[data-exam-tool="calculator"],[data-exam-tool="labs-search"]'));

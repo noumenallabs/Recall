@@ -27,7 +27,8 @@ test('all five student flows use shared RadioGroup and preserve multi-select che
     {file: 'components/student/ServerMockFlow.tsx', minGroups: 2},
     {file: 'components/student/LogFlow.tsx', minGroups: 1},
     {file: 'components/student/SetBuilder.tsx', minGroups: 2},
-    {file: 'components/student/SettingsForm.tsx', minGroups: 1},
+    {file: 'components/student/SettingsForm.tsx', minGroups: 3},
+    {file: 'components/student/ReadingControlsButton.tsx', minGroups: 2},
   ];
 
   for (const {file, minGroups} of flows) {

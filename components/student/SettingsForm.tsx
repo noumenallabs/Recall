@@ -10,8 +10,9 @@ import {Card} from '../ui/Card';
 import {SegmentedTabs} from '../ui/SegmentedTabs';
 import {SelectField, TextField} from '../ui/Field';
 import {useAnnouncer} from '../ui/LiveRegion';
-import type {BankSubject, ConceptRow, Prefs, ReminderChannel, Subject} from '../../lib/traps';
+import type {BankSubject, ConceptRow, Prefs, ReminderChannel, Subject, TextSizePref, ThemePref} from '../../lib/traps';
 import {examMeta, sittingMonthOptions, type SittingMonthOption} from '../../lib/onboarding';
+import {readTextSizePref, readThemePref, writeTextSizePref, writeThemePref} from '../../lib/reading-prefs';
 import {
   COMMON_TIMEZONES,
   canToggleStudyReminders,
@@ -161,6 +162,8 @@ export function SettingsForm({
   const [exam, setExam] = useState<Prefs['exam']>(initial.exam);
   const [targetSitting, setTargetSitting] = useState<string>(initialTargetSitting ?? '');
   const [showMarks, setShowMarks] = useState(initial.showMarks);
+  const [theme, setTheme] = useState<ThemePref>(initial.theme ?? 'system');
+  const [textSize, setTextSize] = useState<TextSizePref>(initial.textSize ?? 'm');
   const [shortcutsEnabled, setShortcutsEnabled] = useShortcutsEnabled();
   const [reminder, setReminder] = useState(initial.reminder ?? '');
   const [reminderTz, setReminderTz] = useState(initial.reminderTz ?? 'Asia/Kolkata');
@@ -258,10 +261,19 @@ export function SettingsForm({
     reminderTz: string;
     reminderEnabled: boolean;
     reminderChannel: ReminderChannel;
+    theme: ThemePref;
+    textSize: TextSizePref;
   };
 
+  useEffect(() => {
+    if (preview) {
+      setTheme(readThemePref());
+      setTextSize(readTextSizePref());
+    }
+  }, [preview]);
+
   function currentPrefs(): PrefsSnapshot {
-    return {exam, showMarks, reminder, reminderTz, reminderEnabled, reminderChannel};
+    return {exam, showMarks, reminder, reminderTz, reminderEnabled, reminderChannel, theme, textSize};
   }
 
   function restorePrefs(prev: PrefsSnapshot) {
@@ -271,6 +283,10 @@ export function SettingsForm({
     setReminderTz(prev.reminderTz);
     setReminderEnabled(prev.reminderEnabled);
     setReminderChannel(prev.reminderChannel);
+    setTheme(prev.theme);
+    setTextSize(prev.textSize);
+    writeThemePref(prev.theme);
+    writeTextSizePref(prev.textSize);
   }
 
   const tzOptions = COMMON_TIMEZONES.includes(reminderTz)
@@ -289,6 +305,8 @@ export function SettingsForm({
         reminderTz: next.reminderTz,
         reminderEnabled: next.reminder === '' ? false : next.reminderEnabled,
         reminderChannel: next.reminderChannel,
+        theme: next.theme,
+        textSize: next.textSize,
       });
       if (seq !== saveSeqRef.current) return false;
       if (r.ok) {
@@ -358,6 +376,22 @@ export function SettingsForm({
     } finally {
       if (seq === saveSeqRef.current) setSaving(false);
     }
+  }
+
+  function handleTheme(nextTheme: ThemePref) {
+    if (nextTheme === theme) return;
+    const prev = currentPrefs();
+    setTheme(nextTheme);
+    writeThemePref(nextTheme);
+    void savePrefs({...prev, theme: nextTheme}, prev);
+  }
+
+  function handleTextSize(nextSize: TextSizePref) {
+    if (nextSize === textSize) return;
+    const prev = currentPrefs();
+    setTextSize(nextSize);
+    writeTextSizePref(nextSize);
+    void savePrefs({...prev, textSize: nextSize}, prev);
   }
 
   function handleShowMarks() {
@@ -812,6 +846,42 @@ export function SettingsForm({
                 </option>
               ))}
             </select>
+          </div>
+
+          <div className="rd-set-row rd-set-row--static rd-set-row--rule">
+            <div className="rd-set-row__main">
+              <p className="rd-set-row__title">Theme</p>
+            </div>
+            <SegmentedTabs
+              mode="radiogroup"
+              size="compact"
+              label="Theme"
+              value={theme}
+              onChange={handleTheme}
+              items={[
+                {id: 'system', label: 'System'},
+                {id: 'light', label: 'Light'},
+                {id: 'dark', label: 'Dark'},
+              ]}
+            />
+          </div>
+
+          <div className="rd-set-row rd-set-row--static rd-set-row--rule">
+            <div className="rd-set-row__main">
+              <p className="rd-set-row__title">Text size</p>
+            </div>
+            <SegmentedTabs
+              mode="radiogroup"
+              size="compact"
+              label="Text size"
+              value={textSize}
+              onChange={handleTextSize}
+              items={[
+                {id: 's', label: 'S'},
+                {id: 'm', label: 'M'},
+                {id: 'l', label: 'L'},
+              ]}
+            />
           </div>
 
           <div className="rd-set-row rd-set-row--static rd-set-row--rule">

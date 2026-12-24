@@ -2,6 +2,7 @@ import Link from 'next/link';
 import {X} from 'lucide-react';
 import type {SessionMode} from '../svg/ExamPrimitives';
 import {ExamTools} from './ExamTools';
+import {ReadingControlsButton} from './ReadingControlsButton';
 
 /**
  * Round 2 paper header (56px):
@@ -106,6 +107,7 @@ export function FocusHeader({
           </span>
         </>
       ) : null}
+      <ReadingControlsButton />
       {toolsVisible ? <ExamTools /> : null}
     </header>
   );

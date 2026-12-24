@@ -436,12 +436,27 @@ test('traps schema, RPCs and grants', async t => {
 
  await t.test('student_prefs returns defaults for new students, saved values after set_prefs, and denies non-students', async () => {
   const sNew = await newId('student');
-  assert.deepEqual(await call(sNew, 'traps.student_prefs()'), {exam: 'neetpg', showMarks: false, reminder: null});
+  assert.deepEqual(await call(sNew, 'traps.student_prefs()'), {
+   exam: 'neetpg', showMarks: false, reminder: null, theme: 'system', textSize: 'm',
+  });
   await call(sNew, 'traps.set_prefs($1, $2, $3)', ['inicet', true, '07:30']);
-  assert.deepEqual(await call(sNew, 'traps.student_prefs()'), {exam: 'inicet', showMarks: true, reminder: '07:30'});
+  assert.deepEqual(await call(sNew, 'traps.student_prefs()'), {
+   exam: 'inicet', showMarks: true, reminder: '07:30', theme: 'system', textSize: 'm',
+  });
+  await call(sNew, 'traps.set_prefs($1, $2, $3, $4, $5, $6, $7, $8)', ['inicet', true, '07:30', null, null, null, 'dark', 'l']);
+  assert.deepEqual(await call(sNew, 'traps.student_prefs()'), {
+   exam: 'inicet', showMarks: true, reminder: '07:30', theme: 'dark', textSize: 'l',
+  });
+  await call(sNew, 'traps.set_reading_prefs($1, $2)', ['light', 's']);
+  assert.deepEqual(await call(sNew, 'traps.student_prefs()'), {
+   exam: 'inicet', showMarks: true, reminder: '07:30', theme: 'light', textSize: 's',
+  });
+  await assert.rejects(call(sNew, 'traps.set_reading_prefs($1, $2)', ['sepia', 'm']), INVALID);
+  await assert.rejects(call(sNew, 'traps.set_reading_prefs($1, $2)', ['dark', 'xl']), INVALID);
   await assert.rejects(call(rev1, 'traps.student_prefs()'), DENIED);
   await assert.rejects(call(agent, 'traps.student_prefs()'), DENIED);
   await assert.rejects(call(null, 'traps.student_prefs()'), DENIED);
+  await assert.rejects(call(rev1, 'traps.set_reading_prefs($1, $2)', ['dark', 'l']), DENIED);
  });
 
  await t.test('today_trap_summary matches overview across empty, single-GT, multi-GT and cleared-concept states', async () => {
@@ -552,7 +567,7 @@ test('traps schema, RPCs and grants', async t => {
 
   assert.equal(ov.last.gts.length, 50);
   assert.equal(ov.last.concepts.length, 100);
-  assert.deepEqual(pr.last, ov.last.prefs);
+  assert.deepEqual(pr.last, {...ov.last.prefs, theme: 'system', textSize: 'm'});
   assert.deepEqual(sm.last, {
    studyableTraps: 2,
    latestGt: {gtId: ov.last.gts[0].gtId, name: 'Benchmark GT 50', traps: 2},

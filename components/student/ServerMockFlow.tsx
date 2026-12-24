@@ -22,6 +22,7 @@ import {realActions} from './actions';
 import {formatDay} from './format';
 import {ExamTools} from './ExamTools';
 import {HighlightableStem} from './HighlightableStem';
+import {ReadingControlsButton} from './ReadingControlsButton';
 
 const PROFILES: ReadonlyArray<{id: MockProfileId; title: string; meta: string}> = [
   {id: 'neet-pg', title: 'NEET-PG', meta: 'Up to 180 questions · 5 sections · +4 / −1 · break-even 20%'},
@@ -643,6 +644,7 @@ export function ServerMockFlow({
               initialRemainingMs={timerConfig.initialRemainingMs}
               onExpire={handleTimerExpire}
             />
+            <ReadingControlsButton />
             <ExamTools />
           </div>
         </header>

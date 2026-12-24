@@ -2,6 +2,9 @@ import 'server-only';
 import {cache} from 'react';
 import {asVerifiedOnce,asVerifiedOnceBatch,asVerifiedPipelined,asVerifiedPipelinedBatch,authConfig,errorCode,type RuntimeTiming} from './session';
 import type {BankDifficulty,BankSource} from './paged-run';
+import type {TextSizePref,ThemePref} from './reading-prefs';
+
+export type {TextSizePref,ThemePref};
 
 // Typed wrappers over the traps.* RPCs. Identity always comes from the server
 // session (asVerified sets request.jwt.claims); nothing here trusts the client.
@@ -17,8 +20,8 @@ export type Receipt={gtId:string;name:string;platform:string;takenOn:string;trap
 export type ConceptRow={conceptId:string;title:string;subject:string;timesLogged:number;firstLoggedAt:string;clearedAt:string|null;studyable:boolean;sureCorrect:number};
 export type GtRow={gtId:string;name:string;takenOn:string;traps:number;rate:number|null};
 export type ReminderChannel='email'|'push';
-export type Prefs={exam:'neetpg'|'inicet';showMarks:boolean;reminder:string|null;reminderTz?:string;reminderEnabled?:boolean;reminderChannel?:ReminderChannel};
-export type StudyProfile={exam:'neetpg'|'inicet';showMarks:boolean;reminder:string|null;targetSitting:string|null;dailyMinutes:number;reminderTz:string;reminderEnabled:boolean;reminderChannel:ReminderChannel;hasPushSubscription:boolean;dailyTarget:number;reviewTarget:number;newTarget:number;missedDays:number};
+export type Prefs={exam:'neetpg'|'inicet';showMarks:boolean;reminder:string|null;reminderTz?:string;reminderEnabled?:boolean;reminderChannel?:ReminderChannel;theme?:ThemePref;textSize?:TextSizePref};
+export type StudyProfile={exam:'neetpg'|'inicet';showMarks:boolean;reminder:string|null;theme?:ThemePref;textSize?:TextSizePref;targetSitting:string|null;dailyMinutes:number;reminderTz:string;reminderEnabled:boolean;reminderChannel:ReminderChannel;hasPushSubscription:boolean;dailyTarget:number;reviewTarget:number;newTarget:number;missedDays:number};
 export type SavedPlanner={targetSitting:string|null;dailyMinutes:number;dailyTarget:number;missedDays:number};
 export type LatestGtSummary={gtId:string;name:string;traps:number};
 export type TodayTrapSummary={studyableTraps:number;latestGt:LatestGtSummary|null};
@@ -276,7 +279,8 @@ export async function answer(input:{itemId:string;versionId:string;selectedIndic
 export async function answerBatch(answers:AnswerBatchInput[]):Promise<AnswerBatchItemResult[]|null>{
  return rpc<AnswerBatchItemResult[]>('select traps.answer_batch($1::jsonb) as r',[JSON.stringify(answers)],'answer');
 }
-export const setPrefs=(p:Prefs)=>exec('select traps.set_prefs($1,$2,$3,$4,$5,$6) as r',[p.exam,p.showMarks,p.reminder,p.reminderTz??null,p.reminderEnabled??null,p.reminderChannel??null]);
+export const setPrefs=(p:Prefs)=>exec('select traps.set_prefs($1,$2,$3,$4,$5,$6,$7,$8) as r',[p.exam,p.showMarks,p.reminder,p.reminderTz??null,p.reminderEnabled??null,p.reminderChannel??null,p.theme??null,p.textSize??null]);
+export const setReadingPrefs=(input:{theme?:ThemePref|null;textSize?:TextSizePref|null})=>exec('select traps.set_reading_prefs($1,$2) as r',[input.theme??null,input.textSize??null]);
 export const studyProfile=()=>optionalRpc<StudyProfile>('select traps.study_profile() as r');
 export const savePlanner=(targetSitting:string|null,dailyMinutes:number)=>
  rpc<SavedPlanner>('select traps.save_planner($1::date,$2) as r',[targetSitting,dailyMinutes]);

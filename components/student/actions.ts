@@ -31,6 +31,7 @@ import {
   setExamTrackAction,
   setPrefsAction,
   startCustomBlockAction,
+  setReadingPrefsAction,
   startMockAction,
   submitMockAction,
   suspendItemAction,
@@ -76,6 +77,7 @@ const serverActions = {
   huntAction,
   setPrefsAction,
   setExamTrackAction,
+  setReadingPrefsAction,
   savePlannerAction,
   saveExamSetupAction,
   dismissExamSetupAction,
@@ -397,6 +399,10 @@ export const previewActions: StudentActions = {
         firstWeek: {baselineDone: false, dailyDone: false, blindSpotRedone: false, gtLogged: false},
       },
     };
+  },
+  setReadingPrefsAction: async () => {
+    await wait();
+    return {ok: true, data: true};
   },
   savePlannerAction: async (input) => {
     await wait();
