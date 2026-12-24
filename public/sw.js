@@ -1,9 +1,11 @@
 // Recall service worker (A16): precaches static shell assets and the offline practice shell,
 // serves cached offline practice on /practice navigation failures, and strictly bypasses
 // caching for personalized/API/auth endpoints.
-const CACHE_NAME = 'recall-static-v2';
+const CACHE_NAME = 'recall-static-v3';
 const OFFLINE_PRACTICE_URL = '/offline-practice';
-const PRECACHE = ['/icon.svg', '/manifest.json', OFFLINE_PRACTICE_URL];
+const PRECACHE = ['/icon.svg', '/manifest.json'];
+const SHELL_REFRESH_MS = 10 * 60 * 1000;
+let shellRefreshedAt = 0;
 const NETWORK_ONLY_PREFIXES = ['/api/', '/start', '/sign-in', '/settings/export', '/build-info', '/onboarding', '/guide'];
 
 const OFFLINE_HTML = `<!doctype html>
@@ -33,10 +35,25 @@ const OFFLINE_HTML = `<!doctype html>
 </body>
 </html>`;
 
+// The offline page only starts if every script and stylesheet it names is cached too. Fetch those
+// first and store the page last, so a cached page is always one that can open without a network.
+async function cacheOfflineShell(response) {
+  const res = response || (await fetch(OFFLINE_PRACTICE_URL, {cache: 'no-cache'}));
+  if (!res.ok || res.type !== 'basic') throw new Error('offline shell unavailable');
+  const html = await res.clone().text();
+  const assets = [...new Set(html.match(/\/_next\/static\/[^"'\\\s<>)]+/g) || [])].map((path) => path.replaceAll('&amp;', '&'));
+  const cache = await caches.open(CACHE_NAME);
+  await Promise.all(assets.map(async (path) => {
+    if (!(await cache.match(path))) await cache.add(path);
+  }));
+  await cache.put(OFFLINE_PRACTICE_URL, res);
+  shellRefreshedAt = Date.now();
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => Promise.allSettled(PRECACHE.map((url) => cache.add(url))))
+      .then((cache) => Promise.allSettled([...PRECACHE.map((url) => cache.add(url)), cacheOfflineShell()]))
       .then(() => self.skipWaiting()),
   );
 });
@@ -77,8 +94,7 @@ self.addEventListener('fetch', (event) => {
       fetch(req)
         .then((res) => {
           if (res.ok && res.type === 'basic') {
-            const copy = res.clone();
-            void caches.open(CACHE_NAME).then((cache) => cache.put(OFFLINE_PRACTICE_URL, copy));
+            event.waitUntil(cacheOfflineShell(res.clone()).catch(() => {}));
           }
           return res;
         })
@@ -94,7 +110,14 @@ self.addEventListener('fetch', (event) => {
   // When /practice fails offline, serve the cached offline practice shell if available.
   if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(req).catch(async () => {
+      fetch(req).then((res) => {
+        // Opening Today's paper online keeps its offline copy in step with the latest release.
+        if (url.pathname === '/practice' && res.ok && Date.now() - shellRefreshedAt > SHELL_REFRESH_MS) {
+          shellRefreshedAt = Date.now();
+          event.waitUntil(cacheOfflineShell().catch(() => { shellRefreshedAt = 0; }));
+        }
+        return res;
+      }).catch(async () => {
         if (url.pathname === '/practice' || url.pathname.startsWith('/practice/')) {
           const shell = await caches.match(OFFLINE_PRACTICE_URL);
           if (shell) return shell;

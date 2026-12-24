@@ -82,6 +82,9 @@ main:has(.h2-home) {
   font-weight: 600;
   font-size: 14px;
   text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .h2-link:hover {
@@ -646,6 +649,7 @@ main:has(.h2-home) {
 
 .h2-exam-setup__head {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
@@ -655,11 +659,28 @@ main:has(.h2-home) {
   margin-top: 2px;
 }
 
+.h2-exam-setup__head-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+.h2-exam-setup__form {
+  display: grid;
+  gap: 12px;
+}
+
+.h2-exam-setup__form[hidden] {
+  display: none;
+}
+
 .h2-exam-setup__dismiss {
   flex: none;
+  min-height: 44px;
   border: 0;
   background: transparent;
-  padding: 2px 4px;
+  padding: 0 8px;
   color: var(--ink-3);
   font-family: var(--font-ui);
   font-size: var(--text-xs);
@@ -707,6 +728,7 @@ main:has(.h2-home) {
   border-radius: var(--radius-s);
   background: transparent;
   color: var(--ink-2);
+  min-height: 44px;
   padding: 6px 10px;
   font-family: var(--font-ui);
   font-size: var(--text-xs);
@@ -732,6 +754,7 @@ main:has(.h2-home) {
   border-radius: var(--radius-s);
   background: var(--surface);
   color: var(--ink);
+  min-height: 44px;
   padding: 6px 10px;
   font-family: var(--font-ui);
   font-size: var(--text-meta);
@@ -760,7 +783,8 @@ main:has(.h2-home) {
   border-radius: 999px;
   background: var(--surface);
   color: var(--ink-2);
-  padding: 5px 10px;
+  min-height: 44px;
+  padding: 5px 14px;
   font-family: var(--font-ui);
   font-size: var(--text-xs);
   font-weight: 500;
@@ -781,7 +805,7 @@ main:has(.h2-home) {
 }
 
 .h2-exam-setup__save {
-  min-height: 36px;
+  min-height: 44px;
   padding: 6px 14px;
   font-size: var(--text-meta);
   border-radius: var(--radius-s);

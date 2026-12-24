@@ -144,7 +144,7 @@ describe('BottomNav mobile spacing and uniform icon alignment', () => {
   });
 });
 
-describe('HomeExamSetup inline card and FirstWeekList five-item checklist', () => {
+describe('HomeExamSetup inline card and FirstWeekList checklist', () => {
   it('loads study_profile in homeBundle and passes exam setup props from app/page.tsx to Today', () => {
     const traps = src('lib/traps.ts');
     assert.match(traps, /export type HomeBundle=\{[\s\S]*profile:StudyProfile\|null;/);
@@ -156,7 +156,7 @@ describe('HomeExamSetup inline card and FirstWeekList five-item checklist', () =
     assert.match(homePage, /targetSitting=\{targetSitting\}/);
     assert.match(homePage, /dailyMinutes=\{dailyMinutes\}/);
     assert.match(homePage, /setupDismissed=\{setupDismissed\}/);
-    assert.match(homePage, /onboardingEnabled=\{obOn\}/);
+    assert.match(homePage, /mockActive=\{bundle\?\.mockActive \?\? false\}/);
   });
 
   it('renders HomeExamSetup directly below Today’s paper only when targetSitting is null and setupDismissed is false', () => {
@@ -180,14 +180,24 @@ describe('HomeExamSetup inline card and FirstWeekList five-item checklist', () =
     assert.match(setup, /dismissExamSetupAction/);
   });
 
-  it('FirstWeekList includes five items with exam setup linked to /onboarding?next=/ or /progress#planner and counts from rows.length', () => {
+  it('HomeExamSetup starts closed, says how large the paper can get, and keeps 44px targets', () => {
+    const setup = src('components/student/HomeExamSetup.tsx');
+    assert.match(setup, /const \[open, setOpen\] = useState\(false\);/);
+    assert.match(setup, /aria-expanded=\{open\}/);
+    assert.match(setup, /dailyQuestionBudget\(dailyMinutes\)/);
+    const css = src('app/styles/redesign-home.css');
+    for (const cls of ['h2-link', 'h2-exam-setup__dismiss', 'h2-exam-setup__seg-btn', 'h2-exam-setup__select', 'h2-exam-setup__chip', 'h2-exam-setup__save']) {
+      assert.match(css, new RegExp(`\\.${cls} \\{[^}]*min-height: 44px;`), `${cls} is at least 44px tall`);
+    }
+  });
+
+  it('FirstWeekList leaves out exam setup and the baseline, which have their own cards on Home', () => {
     const list = src('components/student/FirstWeekList.tsx');
-    assert.match(list, /key:\s*'examSetup'/);
-    assert.match(list, /label:\s*'Set exam and sitting date'/);
-    assert.match(list, /href:\s*onboardingEnabled \? '\/onboarding\?next=\/' : '\/progress#planner'/);
-    assert.match(list, /done:\s*Boolean\(targetSitting\)/);
+    assert.doesNotMatch(list, /examSetup|'\/diagnostic'/);
+    for (const key of ['dailyDone', 'blindSpotRedone', 'gtLogged']) assert.match(list, new RegExp(`key: '${key}'`));
     assert.match(list, /const allDone = done === rows\.length;/);
     assert.match(list, /\{done\} of \{rows\.length\} done/);
-    assert.doesNotMatch(list, /done === 4|of 4 done|All four done/);
+    const today = src('components/student/Today.tsx');
+    assert.ok(today.indexOf('<HomeTour') > today.indexOf('aria-label="Today’s primary action"'), 'the tour offer sits below Today’s paper');
   });
 });

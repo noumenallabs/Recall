@@ -734,3 +734,152 @@ test('reconnect sync announces via polite live region, keeps region landmark, an
  });
  expect(mutations).toBe(0);
 });
+
+const stemText=(page:Page)=>page.locator('main h2').filter({hasText:/fictional/}).first().innerText();
+// Choose the first option, whichever kind of question the guest's order puts first.
+async function chooseFirst(page:Page){
+ const option=page.getByRole('radio',{name:/Fixture option A/}).or(page.getByRole('checkbox',{name:'Alpha'}));
+ await expect(option).toBeVisible();
+ await option.click();
+ return option;
+}
+
+test('Today’s paper reopens with no network, and an answer saved there is not asked again',async({page,context})=>{
+ await page.goto('/');
+ await page.getByRole('button',{name:startName}).click();
+ await expect(page).toHaveURL(/\/$/);
+ await page.goto('/practice');
+ await expect(page.getByRole('button',{name:'Choose an answer'})).toBeVisible();
+ // The student never opens /offline-practice; the service worker must have stored it, with its scripts.
+ await expect.poll(()=>page.evaluate(async()=>{
+  const pack=await indexedDB.databases();
+  return Boolean(navigator.serviceWorker.controller)&&Boolean(await caches.match('/offline-practice'))&&pack.length>0;
+ })).toBe(true);
+
+ await context.setOffline(true);
+ await page.goto('/practice');
+ await expect(page.getByText('Something went wrong')).toHaveCount(0);
+ await expect(page.getByRole('button',{name:'Choose an answer'})).toBeVisible();
+ const count=page.locator('.q2-header__count');
+ await expect(count).toHaveText(/^1\//);
+ await chooseFirst(page);
+ await page.getByRole('radio',{name:'Sure',exact:true}).click();
+ const answered=await stemText(page);
+ await page.getByRole('button',{name:'Check answer'}).click();
+ await expect(page.getByText(/Saved on this device/)).toBeVisible();
+
+ // Let the page load before the answer reaches the server: the set it is given still holds that question.
+ let hold=true;
+ await page.route('**/*',route=>hold&&route.request().method()==='POST'?route.abort():route.fallback());
+ await context.setOffline(false);
+ await page.goto('/practice');
+ await expect(count).toHaveText(/^1\//);
+ expect(await stemText(page)).toBe(answered);
+ hold=false;
+ await page.evaluate(()=>window.dispatchEvent(new Event('online')));
+ await expect(page.getByRole('region',{name:'Reconnect sync summary'})).toBeVisible();
+ await expect(count).toHaveText(/^2\//);
+ expect(await stemText(page)).not.toBe(answered);
+});
+
+test('an unchecked choice survives a reload',async({page})=>{
+ await page.goto('/');
+ await page.getByRole('button',{name:startName}).click();
+ await expect(page).toHaveURL(/\/$/);
+ await page.goto('/practice');
+ const option=await chooseFirst(page);
+ await page.getByRole('radio',{name:'Unsure',exact:true}).click();
+ await page.reload();
+ await expect(option).toBeChecked();
+ await expect(page.getByRole('radio',{name:'Unsure',exact:true})).toBeChecked();
+ await expect(page.getByRole('button',{name:'Check answer'})).toBeEnabled();
+ // The three review dates fit inside their buttons on a phone.
+ const spill=await page.locator('.q2-confidence__option').evaluateAll(els=>els.map(e=>e.scrollHeight-e.clientHeight));
+ expect(Math.max(...spill)).toBeLessThanOrEqual(0);
+});
+
+test('Home points back to an open mock, and submitting one says what is left',async({page})=>{
+ await page.goto('/');
+ await page.getByRole('button',{name:startName}).click();
+ await expect(page).toHaveURL(/\/$/);
+ await expect(page.getByText(/timed test in progress/)).toHaveCount(0);
+ await page.goto('/mock');
+ await page.getByRole('button',{name:'Start timed mock'}).click();
+ await expect(page.getByRole('button',{name:'Submit mock'})).toBeVisible();
+ await page.goto('/');
+ await expect(page.getByText('You have a timed test in progress. Its clock is still running.')).toBeVisible();
+ expect(await axeViolations(page)).toEqual([]);
+ await page.getByRole('link',{name:'Resume test'}).click();
+ await page.getByRole('button',{name:'Submit mock'}).click();
+ await expect(page.getByText(/^Submit the whole paper now\? .*(\d+) of \1 questions (is|are) unanswered\. \d+ sections? ha(sn|ven)’t been opened\.$/)).toBeVisible();
+ await page.getByRole('button',{name:'Yes, grade my paper'}).click();
+ await expect(page.getByRole('heading',{name:'Where the marks went'})).toBeVisible();
+ // Submitting also refreshes the page behind the result; scan once that redraw is done.
+ await page.waitForLoadState('networkidle');
+ expect(await axeViolations(page)).toEqual([]);
+});
+
+for(const [name,dayOffset] of [['today',0],['another study day',1]] as const)test(`an answer synced ${name} before Today’s paper starts is ${dayOffset?'still asked when due':'not asked again'}`,async({page,context})=>{
+ await page.goto('/');
+ await page.getByRole('button',{name:startName}).click();
+ await expect(page).toHaveURL(/\/$/);
+ await page.goto('/practice');
+ await chooseFirst(page);
+ await page.getByRole('radio',{name:'Sure',exact:true}).click();
+ const answered=await stemText(page);
+ await context.setOffline(true);
+ await page.getByRole('button',{name:'Check answer'}).click();
+ await expect(page.getByText(/Saved on this device/)).toBeVisible();
+ // Hold back the real sync so only the stand-in below settles the answer.
+ await page.route('**/*',route=>route.request().method()==='POST'?route.abort():route.fallback());
+ // Stand in for an app-wide sync that settles the answer just before the practice screen starts:
+ // the queue is already empty and the receipt is newer than the page request.
+ await page.addInitScript(offset=>{
+  for(const key of Object.keys(localStorage)){
+   if(!key.startsWith('recall.offlineQueue.v1'))continue;
+   const entries=JSON.parse(localStorage.getItem(key)??'[]') as {idempotencyKey:string;payload:{itemId:string}}[];
+   if(entries.length===0)continue;
+   const now=Date.now()+offset*86_400_000;
+   const syncedResults=entries.map(e=>({idempotencyKey:e.idempotencyKey,itemId:e.payload.itemId,title:'Question',correct:true,confidence:'sure',dueOn:null,syncedAt:now}));
+   localStorage.setItem(key.replace('offlineQueue','offlineSyncReceipt'),JSON.stringify({syncedResults,versionChanged:[],updatedAt:now}));
+   localStorage.removeItem(key);
+  }
+ },dayOffset);
+ await context.setOffline(false);
+ await page.goto('/practice');
+ if(dayOffset){
+  await expect(page.getByRole('button',{name:'Choose an answer'})).toBeVisible();
+  await expect(page.locator('.q2-header__count')).toHaveText(/^1\//);
+  expect(await stemText(page)).toBe(answered);
+  return;
+ }
+ await expect(page.locator('.q2-header__count')).toHaveText(/^2\//);
+ await expect(page.getByRole('radio',{checked:true})).toHaveCount(0);
+ expect(await stemText(page)).not.toBe(answered);
+});
+
+test('a question opened on purpose stays open while its offline answer syncs',async({page,context})=>{
+ await page.goto('/');
+ await page.getByRole('button',{name:startName}).click();
+ await expect(page).toHaveURL(/\/$/);
+ await page.goto('/practice');
+ await chooseFirst(page);
+ await page.getByRole('radio',{name:'Sure',exact:true}).click();
+ await context.setOffline(true);
+ await page.getByRole('button',{name:'Check answer'}).click();
+ await expect(page.getByText(/Saved on this device/)).toBeVisible();
+ const itemId=await page.evaluate(()=>{
+  const key=Object.keys(localStorage).find(k=>k.startsWith('recall.offlineQueue.v1'));
+  return (JSON.parse(localStorage.getItem(key!)!) as {payload:{itemId:string}}[])[0].payload.itemId;
+ });
+ // Sync only once the new page is up, so the answer settles while its question is on screen.
+ let hold=true;
+ await page.route('**/*',route=>hold&&route.request().method()==='POST'?route.abort():route.fallback());
+ await context.setOffline(false);
+ await page.goto(`/practice?item=${itemId}`);
+ await expect(page.getByRole('button',{name:'Choose an answer'})).toBeVisible();
+ hold=false;
+ await page.evaluate(()=>window.dispatchEvent(new Event('online')));
+ await expect(page.locator('[data-live-region="polite"]')).toHaveText(/Synced 1 queued answer/);
+ await expect(page.getByRole('button',{name:'Choose an answer'})).toBeVisible();
+});

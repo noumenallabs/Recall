@@ -116,6 +116,8 @@ export type UsePracticeSessionOptions = {
   deferOnNetworkError?: boolean;
   /** Invoked synchronously right after handleAnswerFailure enqueues an answer locally. */
   onAnswerQueued?: (info: {networkError: boolean; sessionExpired: boolean}) => void;
+  /** Item ids of answers saved on this device that the server has now graded. */
+  onQueuedAnswersSettled?: (itemIds: string[]) => void;
   /** When true, immediately prunes the queued item from the cached IndexedDB daily pack. */
   pruneDailyPackOnQueue?: boolean;
 };
@@ -144,6 +146,7 @@ export function usePracticeSession({
   itemTitle,
   deferOnNetworkError = false,
   onAnswerQueued,
+  onQueuedAnswersSettled,
   pruneDailyPackOnQueue = false,
 }: UsePracticeSessionOptions) {
   const [intervalPreview, setIntervalPreview] = useState<ConfidencePreview | null>(null);
@@ -209,6 +212,9 @@ export function usePracticeSession({
     };
   }, [act, active, askConfidence, disableIntervalPreviewFetch, intervalPreviewReload, itemId]);
 
+  const onQueuedAnswersSettledRef = useRef(onQueuedAnswersSettled);
+  onQueuedAnswersSettledRef.current = onQueuedAnswersSettled;
+
   // Flush any previously queued offline answers on mount and when reconnecting.
   const flushQueued = useCallback(async () => {
     if (preview || typeof window === 'undefined') return;
@@ -234,6 +240,7 @@ export function usePracticeSession({
       // Announce only what this flush settled, including when another flusher sent it.
       const pendingKeys = new Set(pending.map((entry) => entry.idempotencyKey));
       const newlyGraded = receipt.syncedResults.filter((r) => pendingKeys.has(r.idempotencyKey));
+      if (newlyGraded.length > 0) onQueuedAnswersSettledRef.current?.(newlyGraded.map((r) => r.itemId));
       if (newlyGraded.length > 0 || result.versionChanged.length > 0) {
         const rightCount = newlyGraded.filter((r) => r.correct).length;
         const wrongCount = newlyGraded.length - rightCount;

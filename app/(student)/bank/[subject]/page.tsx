@@ -37,7 +37,7 @@ export default async function BankSubjectPage({params}: {params: Promise<{subjec
   return (
     <main id="main-content" tabIndex={-1} className="student-main">
       <div className="student-stack">
-        <p className="ui-caption"><Link href="/bank">All questions</Link></p>
+        <p className="ui-caption"><Link className="student-back" href="/bank">All questions</Link></p>
         <div className="subject-head">
           <SubjectMark subject={subject} size={56} />
           <h1 className="student-h1">{subject}</h1>

@@ -43,7 +43,7 @@ async function StudentHomeContent({obOn}: {obOn: boolean}) {
    targetSitting={targetSitting}
    dailyMinutes={dailyMinutes}
    setupDismissed={setupDismissed}
-   onboardingEnabled={obOn}
+   mockActive={bundle?.mockActive ?? false}
   />
  );
 }

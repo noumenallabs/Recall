@@ -416,8 +416,8 @@
   align-items: center;
   justify-content: center;
   gap: 5px;
-  height: 52px;
-  padding: 0 8px;
+  min-height: 52px;
+  padding: 6px 8px;
   border-radius: var(--radius-s);
   border: 1.5px solid transparent;
   background: transparent;
@@ -459,6 +459,7 @@
 /* Why blocks */
 .q2-reveal {
   display: grid;
+  margin-top: 12px;
   gap: 12px;
 }
 

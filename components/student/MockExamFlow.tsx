@@ -672,7 +672,7 @@ export function MockExamFlow({
             label={`Score breakdown: ${score.correct} right, ${score.incorrect} wrong, ${score.unanswered} skipped`}
           />
           <h2 className="home-h2 mock-breakdown-title">Per-subject breakdown</h2>
-          <div className="msheet-table-wrap">
+          <div className="msheet-table-wrap" role="group" tabIndex={0} aria-label="Results, scrollable table">
             <table className="msheet-table">
               <thead>
                 <tr>

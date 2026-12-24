@@ -1054,13 +1054,8 @@ export function LogFlow({
             {renderAnkiImportPanel()}
           </div>
         ) : (
-          <form
-            id="log-source-panel"
-            role="tabpanel"
-            aria-labelledby="log-source-tab-gt"
-            onSubmit={(e) => void startLogging(e)}
-            noValidate
-          >
+          <div id="log-source-panel" role="tabpanel" aria-labelledby="log-source-tab-gt">
+          <form onSubmit={(e) => void startLogging(e)} noValidate>
             {tipSlot ? <div className="rd-log-tip">{tipSlot}</div> : null}
 
             {restoredFromDraft ? (
@@ -1231,6 +1226,7 @@ export function LogFlow({
               </Button>
             </div>
           </form>
+          </div>
         )}
         {discardSheet}
       </div>

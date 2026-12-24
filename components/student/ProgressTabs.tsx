@@ -6,8 +6,8 @@ import {Tabs, type TabItem} from '../ui/Tabs';
 import {ActivityCalendar} from './ActivityCalendar';
 
 const BAND_LABEL: Record<ReadinessBand, string> = {
-  ready: 'Ready',
-  close: 'Close',
+  ready: 'Strong',
+  close: 'Fair',
   weak: 'Weak',
   insufficient: 'Not enough answers yet',
 };
@@ -34,7 +34,7 @@ export function ProgressTabs({
           {readiness && readiness.length > 0 ? (
             <div className="student-section">
               <div className="ms2-section__head">
-                <h2 id="readiness-h" className="ms2-h2">Exam-day readiness</h2>
+                <h2 id="readiness-h" className="ms2-h2">Projected recall</h2>
                 <span className="ms2-meta">weakest first · min 10 studied</span>
               </div>
               <ul className="student-list" aria-labelledby="readiness-h">
@@ -59,7 +59,7 @@ export function ProgressTabs({
                 ))}
               </ul>
               <p className="ui-small student-muted">
-                Ready ≥ 80%, Close 60–79%, Weak &lt; 60%, projected to your exam sitting from your recent recall history.
+                Strong ≥ 80%, Fair 60–79%, Weak &lt; 60%. An estimate of what you’ll still remember at your exam sitting, from your own answers here. Not a measure of exam readiness.
               </p>
             </div>
           ) : null}

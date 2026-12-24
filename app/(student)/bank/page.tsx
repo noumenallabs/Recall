@@ -53,7 +53,7 @@ async function BankContent({initialFilter, initialTab}: {initialFilter: BankChip
     <>
       <div className="rd-bank-head">
         <h1 className="rd-h1">Questions</h1>
-        <div className="student-actions-row">
+        <div className="rd-bank-head__links">
           <Link href="/mock" className="rd-link">Timed mock</Link>
           <Link href="/settings/paused" className="rd-link">Paused cards</Link>
           {subjects.length > 0 ? (
