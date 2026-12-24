@@ -10,16 +10,19 @@ main:has(.ms2) {
   width: min(var(--container-narrow), 100%);
   margin: 0 auto;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
 
 .ms2-grid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
 
 .ms2-col {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   align-content: start;
   min-width: 0;
@@ -173,8 +176,10 @@ main:has(.ms2) {
 
 .ms2-section {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 6px;
   margin-top: 6px;
+  min-width: 0;
 }
 
 .ms2-section__head {
@@ -263,6 +268,54 @@ main:has(.ms2) {
 
 .ms2-subj-row__due[data-empty="true"] {
   color: var(--ink-3);
+}
+
+@media (max-width: 399px) {
+  .ms2-subj-row:has(.ms2-subj-row__name) {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    gap: 6px 10px;
+    padding: 10px 0;
+  }
+
+  .ms2-subj-row:has(.ms2-subj-row__name) .ms2-subj-row__name {
+    grid-column: 1 / 4;
+    grid-row: 1;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+  }
+
+  .ms2-subj-row:has(.ms2-subj-row__name) .ms2-subj-row__due {
+    grid-column: 4;
+    grid-row: 1;
+    justify-self: end;
+    width: auto;
+    white-space: nowrap;
+  }
+
+  .ms2-subj-row:has(.ms2-subj-row__name) .ms2-subj-row__frac {
+    grid-column: 1;
+    grid-row: 2;
+    width: auto;
+    text-align: left;
+  }
+
+  .ms2-subj-row:has(.ms2-subj-row__name) .ms2-subj-row__pct {
+    grid-column: 2;
+    grid-row: 2;
+    width: auto;
+    text-align: left;
+  }
+
+  .ms2-subj-row:has(.ms2-subj-row__name) .ms2-subj-row__bar {
+    grid-column: 3 / 5;
+    grid-row: 2;
+    width: 100%;
+  }
 }
 
 /* Why you missed rows */
