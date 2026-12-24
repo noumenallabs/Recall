@@ -1,12 +1,22 @@
 'use client';
 
-import {useEffect, useMemo, useRef, useState, useTransition} from 'react';
+import {useEffect, useMemo, useRef, useState, useSyncExternalStore, useTransition} from 'react';
 import {useRouter} from 'next/navigation';
-import {Button} from '../ui/Button';
+import {Button, LinkButton} from '../ui/Button';
 import {Chip} from '../ui/Chip';
 import {RadioGroup} from '../ui/RadioGroup';
-import type {BankDifficulty, BankSource, BankSourceCounts, BankSubject} from '../../lib/traps';
+import type {BankDifficulty, BankSource, BankSourceCounts, BankSubject, MockProfileId} from '../../lib/traps';
+import {refreshEpoch, subscribeFreshness} from '../../lib/data-freshness';
 import {DEFAULT_SET_SIZE, SET_SIZES, type SetSize} from '../../lib/paged-run';
+import {
+  CUSTOM_BLOCK_SIZES,
+  DEFAULT_CUSTOM_BLOCK_SIZE,
+  DEFAULT_TIME_BY_SIZE,
+  TIME_PRESETS_BY_SIZE,
+  formatPacePerQuestion,
+  type CustomBlockSize,
+} from '../../lib/custom-block';
+import {customRunHref} from '../../lib/custom-runs';
 import {realActions} from './actions';
 
 const DEFAULT_FILTER_KEY = 'all|any';
@@ -29,6 +39,20 @@ function makeFilterKey(
   const subjectKey = allSelected ? 'all' : [...selectedSubjects].sort().join(',');
   return `${subjectKey}|${difficulty}`;
 }
+
+type BuilderMode = 'practice' | 'timed';
+
+const MODES: ReadonlyArray<{id: BuilderMode; label: string}> = [
+  {id: 'practice', label: 'Practice (untimed)'},
+  {id: 'timed', label: 'Timed exam'},
+];
+const MODE_IDS: readonly BuilderMode[] = MODES.map((m) => m.id);
+
+const SCORING_PROFILES: ReadonlyArray<{id: MockProfileId; label: string}> = [
+  {id: 'neet-pg', label: 'NEET-PG (+4 / −1)'},
+  {id: 'ini-cet', label: 'INI-CET (+1 / −⅓)'},
+];
+const SCORING_PROFILE_IDS: readonly MockProfileId[] = SCORING_PROFILES.map((p) => p.id);
 
 const SOURCES: ReadonlyArray<{id: BankSource; label: string}> = [
   {id: 'unseen', label: 'Unseen'},
@@ -54,11 +78,13 @@ export function SetBuilder({
   subjects,
   initialCounts,
   initialSetSize = DEFAULT_SET_SIZE,
+  defaultProfile = 'neet-pg',
   preview = false,
 }: {
   subjects: ReadonlyArray<BankSubject>;
   initialCounts: BankSourceCounts | null;
   initialSetSize?: SetSize;
+  defaultProfile?: MockProfileId;
   preview?: boolean;
 }) {
   const router = useRouter();
@@ -71,14 +97,20 @@ export function SetBuilder({
     });
   }, [subjects]);
 
+  const [mode, setMode] = useState<BuilderMode>('practice');
   const [selectedSubjects, setSelectedSubjects] = useState<string[]>(() => sortedSubjects.map((s) => s.subject));
   const [sources, setSources] = useState<BankSource[]>(['unseen']);
   const [difficulty, setDifficulty] = useState<BankDifficulty>('any');
   const [checkpointSize, setCheckpointSize] = useState<SetSize>(initialSetSize);
+  const [blockSize, setBlockSize] = useState<CustomBlockSize>(DEFAULT_CUSTOM_BLOCK_SIZE);
+  const [timeBudget, setTimeBudget] = useState<number>(DEFAULT_TIME_BY_SIZE[DEFAULT_CUSTOM_BLOCK_SIZE]);
+  const [scoringProfile, setScoringProfile] = useState<MockProfileId>(defaultProfile);
   const [counts, setCounts] = useState<BankSourceCounts | null>(initialCounts);
   const [loadingCounts, setLoadingCounts] = useState(false);
   const [countsError, setCountsError] = useState<string | null>(null);
   const [countsRetry, setCountsRetry] = useState(0);
+  const [startError, setStartError] = useState<string | null>(null);
+  const [activeMockConflict, setActiveMockConflict] = useState(false);
 
   const allSelected = sortedSubjects.length > 0 && selectedSubjects.length === sortedSubjects.length;
   const filterKey = useMemo(
@@ -86,6 +118,7 @@ export function SetBuilder({
     [allSelected, difficulty, selectedSubjects],
   );
 
+  const freshnessEpoch = useSyncExternalStore(subscribeFreshness, refreshEpoch, () => 0);
   const countsCacheRef = useRef<Map<string, BankSourceCounts>>(
     new Map(initialCounts ? [[DEFAULT_FILTER_KEY, initialCounts]] : []),
   );
@@ -93,16 +126,15 @@ export function SetBuilder({
   activeFilterKeyRef.current = filterKey;
 
   useEffect(() => {
+    countsCacheRef.current.clear();
     if (initialCounts) {
       countsCacheRef.current.set(DEFAULT_FILTER_KEY, initialCounts);
       if (activeFilterKeyRef.current === DEFAULT_FILTER_KEY) {
         setCounts(initialCounts);
         setLoadingCounts(false);
       }
-    } else {
-      countsCacheRef.current.delete(DEFAULT_FILTER_KEY);
     }
-  }, [initialCounts]);
+  }, [initialCounts, freshnessEpoch]);
 
   useEffect(() => {
     setCountsError(null);
@@ -144,9 +176,11 @@ export function SetBuilder({
         setCountsError('Could not load question counts. Check your connection and try again.');
       });
     return () => { alive = false; };
-  }, [allSelected, countsRetry, difficulty, filterKey, preview, selectedSubjects]);
+  }, [allSelected, countsRetry, difficulty, filterKey, freshnessEpoch, preview, selectedSubjects]);
 
   function toggleSource(id: BankSource) {
+    setStartError(null);
+    setActiveMockConflict(false);
     if (id === 'all') {
       setSources(['all']);
       return;
@@ -162,6 +196,8 @@ export function SetBuilder({
   }
 
   function toggleSubject(subject: string) {
+    setStartError(null);
+    setActiveMockConflict(false);
     setSelectedSubjects((prev) =>
       prev.includes(subject) ? prev.filter((s) => s !== subject) : [...prev, subject],
     );
@@ -172,16 +208,74 @@ export function SetBuilder({
     if (!preview) void realActions.setSetSizeAction(next);
   }
 
+  function pickBlockSize(next: CustomBlockSize) {
+    setBlockSize(next);
+    setTimeBudget(DEFAULT_TIME_BY_SIZE[next]);
+    setStartError(null);
+    setActiveMockConflict(false);
+  }
+
+  function pickMode(next: BuilderMode) {
+    setMode(next);
+    setStartError(null);
+    setActiveMockConflict(false);
+  }
+
   function startSet() {
     if (selectedSubjects.length === 0 || isPending) return;
-    const params = new URLSearchParams();
-    params.set('custom', '1');
-    if (!allSelected) params.set('subjects', selectedSubjects.join(','));
-    params.set('sources', sources.join(','));
-    params.set('difficulty', difficulty);
-    params.set('size', String(checkpointSize));
-    startTransition(() => {
-      router.push(`/bank/practice?${params.toString()}`);
+    setStartError(null);
+    setActiveMockConflict(false);
+
+    if (mode === 'timed') {
+      if (preview) {
+        setStartError('Preview mode has no live mock session.');
+        return;
+      }
+      startTransition(async () => {
+        const res = await realActions.startCustomBlockAction({
+          profile: scoringProfile,
+          subjects: allSelected ? null : selectedSubjects,
+          sources,
+          difficulty,
+          count: blockSize,
+          durationMinutes: timeBudget,
+        });
+        if (!res.ok || !res.data) {
+          const isConflict = !res.ok && 'activeMockConflict' in res && Boolean(res.activeMockConflict);
+          setActiveMockConflict(isConflict);
+          setStartError(res.ok ? 'Could not start timed block. Try again.' : res.message);
+          return;
+        }
+        router.push('/mock');
+      });
+      return;
+    }
+
+    if (preview) {
+      const params = new URLSearchParams();
+      params.set('custom', '1');
+      if (!allSelected) params.set('subjects', selectedSubjects.join(','));
+      params.set('sources', sources.join(','));
+      params.set('difficulty', difficulty);
+      params.set('size', String(checkpointSize));
+      startTransition(() => {
+        router.push(`/bank/practice?${params.toString()}`);
+      });
+      return;
+    }
+
+    startTransition(async () => {
+      const res = await realActions.createCustomRunAction({
+        subjects: allSelected ? null : selectedSubjects,
+        sources,
+        difficulty,
+        checkpointSize,
+      });
+      if (!res.ok) {
+        setStartError(res.message);
+        return;
+      }
+      router.push(customRunHref(res.data.runId));
     });
   }
 
@@ -191,20 +285,58 @@ export function SetBuilder({
   const sourceSum = counts ? sources.reduce((n, id) => n + (counts[id] ?? 0), 0) : null;
   const exact = sources.length === 1;
   const noneMatch = sourceSum === 0;
+  const effectiveTimedCount =
+    exact && sourceSum !== null && sourceSum > 0 ? Math.min(blockSize, sourceSum) : blockSize;
+
   const startLabel = noSubjects
     ? 'Pick at least one subject'
-    : sourceSum === null
-      ? 'Start practice'
-      : noneMatch
-        ? 'No questions match'
-        : exact
-          ? `Start practice (${fmt(sourceSum)})`
-          : `Start practice (up to ${fmt(sourceSum)})`;
+    : noneMatch
+      ? 'No questions match'
+      : mode === 'timed'
+        ? `Start timed block (${effectiveTimedCount} Q · ${timeBudget} min)`
+        : sourceSum === null
+          ? 'Start practice'
+          : exact
+            ? `Start practice (${fmt(sourceSum)})`
+            : `Start practice (up to ${fmt(sourceSum)})`;
+
+  const timePresets = TIME_PRESETS_BY_SIZE[blockSize];
+  const isDefaultPace = timeBudget === DEFAULT_TIME_BY_SIZE[blockSize];
 
   return (
     <details className="student-more rd-bank-builder__details">
       <summary>Build a custom set</summary>
       <div className="student-more__body">
+        <div className="student-section">
+          <p className="ui-small"><strong>Mode</strong></p>
+          <RadioGroup
+            options={MODE_IDS}
+            value={mode}
+            onChange={pickMode}
+            className="rd-builder-grid rd-builder-grid--2"
+            aria-label="Mode"
+          >
+            {({index, optionProps}) => {
+              const m = MODES[index];
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  {...optionProps}
+                  className="ui-chip rd-builder-tile"
+                >
+                  {m.label}
+                </button>
+              );
+            }}
+          </RadioGroup>
+          <p className="ui-small student-muted">
+            {mode === 'timed'
+              ? 'Server-graded on submit. Keys stay locked until time ends.'
+              : 'Immediate answer key and explanation after each question.'}
+          </p>
+        </div>
+
         <div className="student-section">
           <p className="ui-small"><strong>Sources</strong></p>
           <div className="student-chips" role="group" aria-label="Question sources">
@@ -254,31 +386,113 @@ export function SetBuilder({
           </p>
         </div>
 
-        <div className="student-section">
-          <p className="ui-small"><strong>Checkpoint every</strong></p>
-          <RadioGroup
-            options={SET_SIZES}
-            value={checkpointSize}
-            onChange={pickCheckpointSize}
-            className="student-chips"
-            aria-label="Questions before checkpoint"
-          >
-            {({option: c, checked, optionProps}) => (
-              <Chip
-                key={c}
-                {...optionProps}
-                selected={checked}
-                showCheck={false}
-                className="ui-num"
+        {mode === 'timed' ? (
+          <>
+            <div className="student-section">
+              <p className="ui-small"><strong>Block size</strong></p>
+              <RadioGroup
+                options={CUSTOM_BLOCK_SIZES}
+                value={blockSize}
+                onChange={pickBlockSize}
+                className="rd-builder-grid rd-builder-grid--4"
+                aria-label="Block size"
               >
-                {c}
-              </Chip>
-            )}
-          </RadioGroup>
-          <p className="ui-small student-muted">
-            Summary appears every {checkpointSize} questions; keep going until the pool runs out.
-          </p>
-        </div>
+                {({option: size, optionProps}) => (
+                  <button
+                    key={size}
+                    type="button"
+                    {...optionProps}
+                    className="ui-chip ui-num rd-builder-tile"
+                  >
+                    {size}
+                  </button>
+                )}
+              </RadioGroup>
+            </div>
+
+            <div className="student-section">
+              <div className="student-count-row">
+                <p className="ui-small"><strong>Time budget</strong></p>
+                <span className="ui-small ui-num rd-builder-time-readout">{timeBudget} min</span>
+              </div>
+              <RadioGroup
+                options={timePresets}
+                value={timeBudget}
+                onChange={setTimeBudget}
+                className="rd-builder-grid rd-builder-grid--3"
+                aria-label="Time budget"
+              >
+                {({option: minutes, optionProps}) => (
+                  <button
+                    key={minutes}
+                    type="button"
+                    {...optionProps}
+                    className="ui-chip ui-num rd-builder-tile"
+                  >
+                    {minutes} min
+                  </button>
+                )}
+              </RadioGroup>
+              <p className="ui-small student-muted">
+                {isDefaultPace
+                  ? 'Matches NEET-PG section pace (1.17 min per question).'
+                  : `Custom pace (${formatPacePerQuestion(timeBudget, blockSize)} min per question).`}
+              </p>
+            </div>
+
+            <div className="student-section">
+              <p className="ui-small"><strong>Scoring</strong></p>
+              <RadioGroup
+                options={SCORING_PROFILE_IDS}
+                value={scoringProfile}
+                onChange={setScoringProfile}
+                className="rd-builder-grid rd-builder-grid--2"
+                aria-label="Scoring profile"
+              >
+                {({index, checked, optionProps}) => {
+                  const p = SCORING_PROFILES[index];
+                  return (
+                    <button
+                      key={p.id}
+                      type="button"
+                      {...optionProps}
+                      className="ui-chip ui-num rd-builder-tile rd-builder-scoring"
+                    >
+                      <span className="rd-builder-radio-dot" data-checked={checked ? 'true' : undefined} aria-hidden="true" />
+                      <span>{p.label}</span>
+                    </button>
+                  );
+                }}
+              </RadioGroup>
+            </div>
+          </>
+        ) : (
+          <div className="student-section">
+            <p className="ui-small"><strong>Checkpoint every</strong></p>
+            <RadioGroup
+              options={SET_SIZES}
+              value={checkpointSize}
+              onChange={pickCheckpointSize}
+              className="student-chips"
+              aria-label="Questions before checkpoint"
+            >
+              {({option: c, checked, optionProps}) => (
+                <Chip
+                  key={c}
+                  {...optionProps}
+                  selected={checked}
+                  showCheck={false}
+                  className="ui-num"
+                >
+                  {c}
+                </Chip>
+              )}
+            </RadioGroup>
+            <p className="ui-small student-muted">
+              Summary appears every {checkpointSize} questions; keep going until the pool runs out.
+            </p>
+          </div>
+        )}
 
         <div className="student-section">
           <div className="student-count-row">
@@ -327,6 +541,17 @@ export function SetBuilder({
             >
               Retry
             </Button>
+          </div>
+        ) : null}
+
+        {startError ? (
+          <div className="rd-builder-conflict" role="alert">
+            <p className="ui-small student-error">{startError}</p>
+            {activeMockConflict ? (
+              <LinkButton href="/mock" variant="secondary">
+                Resume active mock
+              </LinkButton>
+            ) : null}
           </div>
         ) : null}
 

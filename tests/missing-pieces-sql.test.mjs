@@ -675,3 +675,273 @@ test('missing-pieces SQL migrations (Phases 1-4)', async (t) => {
     if (cmp?.comparison?.sureDropped) assert.deepEqual(cmp.comparison.sureDropped.map((d) => d.itemId), [ids[0]]);
   });
 });
+
+test('start_mock uses bounded per-subject lateral selection with covering index, held baseline exclusion, sparse fallback, and zero disk spill', async (t) => {
+  const db = new PGlite();
+  t.after(async () => { await db.close(); });
+  await db.exec(await readFile('postgres/bootstrap-roles.sql', 'utf8'));
+  for (const file of (await readdir('postgres/migrations')).filter((f) => f.endsWith('.sql')).sort()) {
+    await db.exec(await readFile(`postgres/migrations/${file}`, 'utf8'));
+  }
+
+  // Verify function configuration and absence of MD5 full-bank sort / correlated NOT EXISTS.
+  const proc = (await db.query(
+    `select proconfig, pg_get_functiondef(oid) as def
+     from pg_proc
+     where oid = 'traps.start_mock(text,jsonb)'::regprocedure`,
+  )).rows[0];
+  assert.ok(proc.proconfig?.includes('plan_cache_mode=force_custom_plan'), 'start_mock must set plan_cache_mode=force_custom_plan');
+  assert.match(proc.def, /uuid_hash_extended/i, 'start_mock must use uuid_hash_extended');
+  assert.match(proc.def, /lateral/i, 'start_mock must use bounded lateral selection');
+  assert.doesNotMatch(proc.def, /\bmd5\s*\(/i, 'start_mock must not revert to full-bank md5() hashing');
+  assert.doesNotMatch(proc.def, /not\s+exists\s*\(\s*select\s+1\s+from\s+traps\.diagnostics/i, 'start_mock must preload reserved diagnostic IDs instead of correlated NOT EXISTS');
+
+  const studentId = crypto.randomUUID();
+  await db.query('insert into gate.members (user_id, role, credential_verified_at) values ($1, $2, now())', [studentId, 'student']);
+  const runAs = (who, sql, args = []) => db.transaction(async (tx) => {
+    await tx.exec('set local role recall_web');
+    await tx.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({sub: who})]);
+    return (await tx.query(sql, args)).rows[0].r;
+  });
+
+  // Empty bank must still raise SQLSTATE 55000.
+  await assert.rejects(runAs(studentId, 'select traps.start_mock($1) as r', ['neet-pg']), WRONG_STATE);
+
+  // Seed 2,000 synthetic published questions across 19 subjects and 190 concepts.
+  const subjects = Array.from({length: 19}, (_, i) => `Subject-${String(i + 1).padStart(2, '0')}`);
+  const concepts = [];
+  for (let s = 0; s < 19; s++) {
+    const code = String.fromCharCode(65 + Math.floor(s / 26)) + String.fromCharCode(65 + (s % 26)) + 'M';
+    for (let c = 1; c <= 10; c++) {
+      concepts.push({concept_id: `${code}-mock-${c}`, subject: subjects[s], title: `${subjects[s]} Concept ${c}`});
+    }
+  }
+  await db.query(
+    `insert into traps.concepts (concept_id, subject, title)
+     select x.concept_id, x.subject, x.title
+     from jsonb_to_recordset($1::jsonb) as x(concept_id text, subject text, title text)`,
+    [JSON.stringify(concepts)],
+  );
+  await db.query(`
+    with seed as (
+      select gen_random_uuid() as item_id, gen_random_uuid() as version_id, c.concept_id,
+       jsonb_build_object(
+        'itemId', 'M-' || g, 'conceptId', c.concept_id, 'title', 'Mock Q ' || g,
+        'stem', repeat('Clinical vignette text. ', 15) || g,
+        'options', jsonb_build_array(
+         jsonb_build_object('text', 'A', 'rationale', 'RA'),
+         jsonb_build_object('text', 'B', 'rationale', 'RB'),
+         jsonb_build_object('text', 'C', 'rationale', 'RC'),
+         jsonb_build_object('text', 'D', 'rationale', 'RD')
+        ),
+        'answerIndex', 2, 'anchors', '[]'::jsonb
+       ) as body
+      from generate_series(1, 2000) as g
+      join lateral (select concept_id from traps.concepts offset ((g - 1) % 190) limit 1) c on true
+    ),
+    ins_items as (
+      insert into gate.items (id, kind, tier, purpose)
+      select item_id, 'question', 'C', 'normal' from seed
+    )
+    insert into gate.versions (id, item_id, body, body_hash)
+    select version_id, item_id, body, '' from seed
+  `);
+  await db.query(`
+    insert into traps.published (item_id, kind, concept_id, body, version_id)
+    select item_id, 'question', body->>'conceptId', body, id from gate.versions
+  `);
+  for (const tbl of ['traps.published', 'traps.concepts', 'traps.diagnostics', 'traps.mock_sessions', 'gate.versions']) {
+    await db.query(`vacuum analyze ${tbl}`);
+  }
+
+  // Open a baseline diagnostic so its 20 items are reserved and must be excluded from mocks.
+  const base = await runAs(studentId, 'select traps.start_diagnostic($1) as r', ['baseline']);
+  const heldIds = base.items.map((i) => i.itemId);
+  const heldSet = new Set(heldIds);
+  assert.equal(heldSet.size, 20);
+
+  // Verify round-robin subject coverage and held baseline exclusion for both NEET PG (180) and INI-CET (200).
+  const neet = await runAs(studentId, 'select traps.start_mock($1) as r', ['neet-pg']);
+  assert.equal(neet.items.length, 180);
+  assert.equal(new Set(neet.items.map((i) => i.itemId)).size, 180);
+  assert.equal(new Set(neet.items.slice(0, 19).map((i) => i.subject)).size, 19, 'first 19 NEET PG items must cover all 19 subjects');
+  assert.ok(neet.items.every((i) => !heldSet.has(i.itemId)), 'NEET PG mock must exclude open baseline items');
+  assert.ok(!JSON.stringify(neet).includes('answerIndex') && !JSON.stringify(neet).includes('Rationale'));
+
+  // Only one mock can be open at a time.
+  await db.query('delete from traps.mock_sessions where student_id = $1', [studentId]);
+  const inicet = await runAs(studentId, 'select traps.start_mock($1) as r', ['ini-cet']);
+  assert.equal(inicet.items.length, 200);
+  assert.equal(new Set(inicet.items.map((i) => i.itemId)).size, 200);
+  assert.equal(new Set(inicet.items.slice(0, 19).map((i) => i.subject)).size, 19, 'first 19 INI-CET items must cover all 19 subjects');
+  assert.ok(inicet.items.every((i) => !heldSet.has(i.itemId)), 'INI-CET mock must exclude open baseline items');
+
+  // Verify EXPLAIN (ANALYZE, BUFFERS) uses Index Only Scan, zero temp spills, no Seq Scan on published, and bounded WindowAgg.
+  const planJson = (await db.query(
+    `explain (analyze, buffers, format json)
+     with subjects as (
+      select distinct c.subject from traps.concepts c
+     ),
+     bounded as (
+      select t.item_id, s.subject, t.h1, t.h2
+      from subjects s
+      cross join lateral (
+       select p.item_id,
+        uuid_hash_extended(p.item_id, hashtextextended($1::text, 1)) as h1,
+        uuid_hash_extended(p.item_id, hashtextextended($1::text, 2)) as h2
+       from traps.concepts c
+       join traps.published p on p.concept_id = c.concept_id and p.kind = 'question'
+       where c.subject = s.subject
+        and not (p.item_id = any($2::uuid[]))
+       order by h1, h2, p.item_id
+       limit 10
+      ) t
+     ),
+     ranked as (
+      select b.item_id, b.h1, b.h2,
+       row_number() over (partition by b.subject order by b.h1, b.h2, b.item_id) as round
+      from bounded b
+     ),
+     pick as (
+      select r.item_id, r.round, r.h1, r.h2
+      from ranked r
+      order by r.round, r.h1, r.h2, r.item_id
+      limit 180
+     )
+     select array_agg(k.item_id order by k.round, k.h1, k.h2, k.item_id),
+            array_agg(p.version_id order by k.round, k.h1, k.h2, k.item_id)
+     from pick k
+     join traps.published p on p.item_id = k.item_id and p.kind = 'question'`,
+    [studentId, heldIds],
+  )).rows[0]['QUERY PLAN'][0];
+
+  const nodes = [];
+  const walk = (node) => {
+    nodes.push(node);
+    for (const child of node.Plans ?? []) walk(child);
+  };
+  walk(planJson.Plan);
+
+  assert.ok(
+    nodes.every((n) => (n['Temp Read Blocks'] ?? 0) === 0 && (n['Temp Written Blocks'] ?? 0) === 0),
+    'mock selection must not spill temporary buffers to disk',
+  );
+  assert.ok(
+    nodes.some((n) => n['Node Type'] === 'Index Only Scan' && n['Index Name'] === 'published_question_concept_item_idx'),
+    'mock selection must use Index Only Scan on published_question_concept_item_idx',
+  );
+  assert.ok(
+    nodes.some((n) => n['Node Type'] === 'Index Only Scan' && n['Index Name'] === 'published_question_pool_idx'),
+    'mock version_id lookup must use Index Only Scan on published_question_pool_idx',
+  );
+  assert.ok(
+    !nodes.some((n) => n['Node Type'] === 'Seq Scan' && n['Relation Name'] === 'published'),
+    'mock selection must not Seq Scan traps.published',
+  );
+  assert.ok(
+    nodes.filter((n) => n['Node Type'] === 'WindowAgg').every((n) => (n['Actual Rows'] ?? 0) <= 250),
+    'mock WindowAgg must remain bounded to per-subject top-K candidates, not the full bank',
+  );
+
+  // Before-vs-after RPC latency regression check against the pre-migration full-bank MD5 + NOT EXISTS query.
+  await db.exec(`
+    create or replace function traps.start_mock_legacy(p_profile text default 'neet-pg') returns jsonb
+    language plpgsql security definer set search_path=pg_catalog,gate,traps as $$
+    declare
+     v_student uuid := gate.actor();
+     v_target_total int := case when p_profile = 'neet-pg' then 180 else 200 end;
+     v_ids uuid[]; v_versions uuid[]; v_now timestamptz := clock_timestamp();
+     v_session traps.mock_sessions;
+    begin
+     perform traps.lock_student(v_student);
+     select array_agg(x.item_id order by x.round, x.h, x.item_id),
+            array_agg(x.version_id order by x.round, x.h, x.item_id)
+     into v_ids, v_versions
+     from (
+      select p.item_id, p.version_id,
+       md5(v_student::text || p.item_id::text || clock_timestamp()::text) as h,
+       row_number() over (partition by c.subject order by md5(v_student::text || p.item_id::text || clock_timestamp()::text), p.item_id) as round
+      from traps.published p
+      join traps.concepts c on c.concept_id = p.concept_id
+      where p.kind = 'question'
+       and not exists (
+        select 1 from traps.diagnostics d
+        where d.student_id = v_student and d.finished_at is null and p.item_id = any(d.item_ids)
+       )
+      order by round, h, p.item_id
+      limit v_target_total
+     ) x;
+     insert into traps.mock_sessions(student_id, profile_id, started_at, deadline_at, item_ids, version_ids, sections, active_section_index)
+     values (v_student, p_profile, v_now, v_now + interval '3 hours', v_ids, v_versions, '[]'::jsonb, 0)
+     returning * into v_session;
+     return traps.mock_session_payload(v_session);
+    end;
+    $$;
+    grant execute on function traps.start_mock_legacy(text) to recall_web;
+  `);
+
+  // Compare best times: a busy machine only ever adds time to a run.
+  const best = (arr) => Math.min(...arr);
+  for (const profile of ['neet-pg', 'ini-cet']) {
+    const beforeTimes = [];
+    const afterTimes = [];
+    for (let i = 0; i < 9; i++) {
+      await db.query('delete from traps.mock_sessions where student_id = $1', [studentId]);
+      let t0 = performance.now();
+      await runAs(studentId, 'select traps.start_mock_legacy($1) as r', [profile]);
+      const beforeDt = performance.now() - t0;
+
+      await db.query('delete from traps.mock_sessions where student_id = $1', [studentId]);
+      t0 = performance.now();
+      await runAs(studentId, 'select traps.start_mock($1) as r', [profile]);
+      const afterDt = performance.now() - t0;
+
+      if (i >= 2) {
+        beforeTimes.push(beforeDt);
+        afterTimes.push(afterDt);
+      }
+    }
+    const beforeMs = best(beforeTimes);
+    const afterMs = best(afterTimes);
+    assert.ok(
+      afterMs < beforeMs,
+      `expected bounded lateral start_mock(${profile}) (${afterMs.toFixed(2)}ms) to beat full-bank md5 (${beforeMs.toFixed(2)}ms)`,
+    );
+  }
+
+  // Sparse / skewed subject bank fallback: 15 subjects have only 2 questions each, 4 subjects have 60 each (total 270).
+  // Initial ceil(target/19) = 10 or 11 yields only 70 or 74 items; fallback to v_target_total must still fill 180 and 200.
+  await db.query('delete from traps.diagnostics where student_id = $1', [studentId]);
+  await db.query('delete from traps.mock_sessions where student_id = $1', [studentId]);
+  await db.query(`
+    with ranked as (
+      select p.item_id, c.subject,
+       row_number() over (partition by c.subject order by p.item_id) as rn
+      from traps.published p
+      join traps.concepts c on c.concept_id = p.concept_id
+      where p.kind = 'question'
+    )
+    delete from traps.published p
+    using ranked r
+    where p.item_id = r.item_id
+      and ((r.subject <= 'Subject-15' and r.rn > 2) or (r.subject > 'Subject-15' and r.rn > 60))
+  `);
+  const skewedNeet = await runAs(studentId, 'select traps.start_mock($1) as r', ['neet-pg']);
+  assert.equal(skewedNeet.items.length, 180, 'skewed bank fallback must still fill 180 NEET PG items');
+  assert.equal(new Set(skewedNeet.items.slice(0, 19).map((i) => i.subject)).size, 19);
+
+  // Only one mock can be open at a time.
+  await db.query('delete from traps.mock_sessions where student_id = $1', [studentId]);
+  const skewedInicet = await runAs(studentId, 'select traps.start_mock($1) as r', ['ini-cet']);
+  assert.equal(skewedInicet.items.length, 200, 'skewed bank fallback must still fill 200 INI-CET items');
+  assert.equal(new Set(skewedInicet.items.slice(0, 19).map((i) => i.subject)).size, 19);
+
+  // When every remaining published question is reserved by an open diagnostic, start_mock must raise SQLSTATE 55000.
+  await db.query('delete from traps.mock_sessions where student_id = $1', [studentId]);
+  await db.query(`
+    delete from traps.published
+    where item_id not in (select item_id from traps.published where kind = 'question' order by item_id limit 20)
+  `);
+  await runAs(studentId, 'select traps.start_diagnostic($1) as r', ['baseline']);
+  await assert.rejects(runAs(studentId, 'select traps.start_mock($1) as r', ['neet-pg']), WRONG_STATE);
+});

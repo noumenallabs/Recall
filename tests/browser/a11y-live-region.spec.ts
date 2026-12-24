@@ -11,19 +11,19 @@ test.describe('WCAG 2.2 live-region, Field validation, and focus handoff', () =>
     await expect(page.locator('[data-live-region="assertive"]')).toHaveAttribute('role', 'alert');
   });
 
-  test('SuspendedItemsList names each Un-suspend button, announces restore politely, and hands off focus', async ({page}) => {
+  test('SuspendedItemsList names each Resume button, announces restore politely, and hands off focus', async ({page}) => {
     await page.goto('/preview/paused');
 
     const buttons = page.locator('button[data-unsuspend-id]');
     const initialCount = await buttons.count();
     expect(initialCount).toBeGreaterThanOrEqual(2);
 
-    // Every Un-suspend button must expose a concept-specific accessible name.
+    // Every Resume button must expose a concept-specific accessible name.
     const names: string[] = [];
     for (let i = 0; i < initialCount; i += 1) {
       const ariaLabel = await buttons.nth(i).getAttribute('aria-label');
       expect(ariaLabel).toBeTruthy();
-      expect(ariaLabel).toMatch(/^Un-suspend .+/);
+      expect(ariaLabel).toMatch(/^Resume .+/);
       names.push(ariaLabel!);
     }
     expect(new Set(names).size).toBe(initialCount);

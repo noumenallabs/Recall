@@ -2,13 +2,14 @@ import {randomBytes} from 'node:crypto';
 import {Suspense} from 'react';
 import type {Metadata} from 'next';
 import {redirect} from 'next/navigation';
-import {bankConcepts, bankPracticeBundle, requireStudent} from '../../../../lib/traps';
+import {bankConcepts, bankPracticeBundle, getCustomRun, requireStudent} from '../../../../lib/traps';
 import type {BankDifficulty, BankFilter, BankSource} from '../../../../lib/traps';
 import {byTitle, practiceHref} from '../../../../lib/bank-links';
 import {
   BANK_DIFFICULTIES,
   BANK_SOURCES,
   PAGE_FETCH_SIZE,
+  formatCursor,
   isValidSeed,
   parseCursor,
   parsePassed,
@@ -22,6 +23,7 @@ export const metadata: Metadata = {title: 'Subject practice'};
 export const dynamic = 'force-dynamic';
 
 const FILTERS: BankFilter[] = ['unseen', 'wrong', 'all'];
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const one = (v: string | string[] | undefined) => (typeof v === 'string' && v.length > 0 && v.length <= 2000 ? v : null);
 const TITLE: Record<BankFilter, string> = {unseen: 'New questions', wrong: 'Fix my mistakes', all: 'Random'};
 
@@ -45,15 +47,51 @@ async function BankPracticeContent({
   askedSubject: string | null;
   subjectFilter: BankFilter;
 }) {
+  const rawRunId = isCustom ? one(q.runId) : null;
+  const savedRun = rawRunId && UUID_RE.test(rawRunId) ? await getCustomRun(rawRunId) : null;
+
+  const effectiveScope: BankPracticeScope = savedRun
+    ? {
+        subjects: savedRun.subjects,
+        concept: null,
+        sources: savedRun.sources.length > 0 ? savedRun.sources : ['all'],
+        difficulty: savedRun.difficulty,
+      }
+    : scope;
+
   const rawSeed = one(q.run);
   const seedValid = isValidSeed(rawSeed);
-  const seed = seedValid ? rawSeed : randomBytes(16).toString('hex');
-  // Only honor `at` when paired with a valid run seed; a fresh seed starts at the beginning.
-  const rawAt = seedValid ? one(q.at) : null;
-  const parsedAt = parseCursor(rawAt);
+  const seed = savedRun ? savedRun.seed : seedValid ? rawSeed : randomBytes(16).toString('hex');
 
+  const savedCursor =
+    savedRun && savedRun.resumeHash && savedRun.resumeItemId
+      ? formatCursor(savedRun.resumeHash, savedRun.resumeItemId)
+      : null;
+  const urlAt = seedValid ? one(q.at) : null;
+  const urlParsedAt = parseCursor(urlAt);
+  const urlPassed = urlParsedAt ? parsePassed(one(q.n)) : 0;
+
+  let effectiveRawAt: string | null;
+  let initialPassed: number;
+  if (savedRun) {
+    // Prefer the server run cursor; on an immediate same-tab reload where an async update was still
+    // in flight, allow a matching-seed URL cursor that is strictly ahead of the saved count.
+    if (seedValid && rawSeed === savedRun.seed && urlParsedAt && urlPassed > savedRun.answeredCount) {
+      effectiveRawAt = urlAt;
+      initialPassed = urlPassed;
+    } else {
+      effectiveRawAt = savedCursor;
+      initialPassed = savedRun.answeredCount;
+    }
+  } else {
+    // Only honor `at` when paired with a valid run seed; a fresh seed starts at the beginning.
+    effectiveRawAt = urlParsedAt ? urlAt : null;
+    initialPassed = urlPassed;
+  }
+
+  const parsedAt = parseCursor(effectiveRawAt);
   const bundle = await bankPracticeBundle({
-    ...scope,
+    ...effectiveScope,
     seed,
     afterHash: parsedAt?.hash ?? null,
     afterId: parsedAt?.id ?? null,
@@ -61,7 +99,9 @@ async function BankPracticeContent({
     conceptsSubject: isCustom ? null : askedSubject,
   });
   const savedSize = bundle?.savedSize ?? 20;
-  const checkpointSize = parseSetSize(one(q.size) ?? one(q.limit), savedSize);
+  const checkpointSize = savedRun
+    ? parseSetSize(savedRun.checkpointSize, savedSize)
+    : parseSetSize(one(q.size) ?? one(q.limit), savedSize);
   const page = bundle?.page ?? null;
   if (!page) throw new Error('Failed to load practice page.');
 
@@ -76,23 +116,26 @@ async function BankPracticeContent({
   if (isCustom) {
     const replayParams = new URLSearchParams();
     replayParams.set('custom', '1');
-    if (scope.subjects && scope.subjects.length > 0) replayParams.set('subjects', scope.subjects.join(','));
-    replayParams.set('sources', scope.sources.join(','));
-    replayParams.set('difficulty', scope.difficulty);
+    if (effectiveScope.subjects && effectiveScope.subjects.length > 0) {
+      replayParams.set('subjects', effectiveScope.subjects.join(','));
+    }
+    replayParams.set('sources', effectiveScope.sources.join(','));
+    replayParams.set('difficulty', effectiveScope.difficulty);
     replayParams.set('size', String(checkpointSize));
 
     scopeName =
-      scope.subjects && scope.subjects.length === 1
-        ? scope.subjects[0]
-        : scope.subjects && scope.subjects.length > 1
-          ? `${scope.subjects.length} subjects`
+      effectiveScope.subjects && effectiveScope.subjects.length === 1
+        ? effectiveScope.subjects[0]
+        : effectiveScope.subjects && effectiveScope.subjects.length > 1
+          ? `${effectiveScope.subjects.length} subjects`
           : 'custom set';
     title = 'Custom set';
     backHref = '/bank';
     backLabel = 'Back to Questions';
     filter =
-      scope.sources.length === 1 && (scope.sources[0] === 'unseen' || scope.sources[0] === 'wrong')
-        ? scope.sources[0]
+      effectiveScope.sources.length === 1 &&
+      (effectiveScope.sources[0] === 'unseen' || effectiveScope.sources[0] === 'wrong')
+        ? effectiveScope.sources[0]
         : 'all';
     nextConcept = null;
     againHref = `/bank/practice?${replayParams.toString()}`;
@@ -137,16 +180,18 @@ async function BankPracticeContent({
       title={title}
       backHref={backHref}
       pagedRun={{
+        runId: savedRun?.runId,
         seed,
-        initialResumeCursor: parsedAt ? rawAt : null,
-        initialPassed: parsedAt ? parsePassed(one(q.n)) : 0,
+        initialResumeCursor: parsedAt ? effectiveRawAt : null,
+        initialPassed,
+        initialCorrect: savedRun?.correctCount ?? 0,
         initialItems: page.items,
         initialRemainingFromPosition: page.remainingFromPosition,
         initialNextCursor: page.nextCursor,
         initialHasMore: page.hasMore,
         heldInScope: page.heldInScope ?? 0,
         checkpointSize,
-        scope,
+        scope: effectiveScope,
         scopeName,
         filter,
         backHref,

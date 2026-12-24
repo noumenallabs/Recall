@@ -1,7 +1,7 @@
 'use client';
 
 import {useEffect, useRef, useState, type ReactNode} from 'react';
-import {BookOpen, Clock, EyeOff, Flag, MoreHorizontal, PauseCircle, RotateCcw} from 'lucide-react';
+import {BookOpen, Clock, EyeOff, Flag, MoreHorizontal, PauseCircle, RotateCcw, StickyNote} from 'lucide-react';
 import {Button} from '../ui/Button';
 import {Sheet} from '../ui/Sheet';
 import {getFooterShortcuts} from '../../lib/review-shortcuts.mjs';
@@ -15,6 +15,8 @@ export type PracticeStickyFooterProps = {
   statusNote?: string | null;
   error?: string | null;
   actionNotice?: string | null;
+  /** Inline skip/pause banner with its own undo control. */
+  actionBanner?: ReactNode;
   beforePrimary?: ReactNode;
 
   canUndo?: boolean;
@@ -29,6 +31,9 @@ export type PracticeStickyFooterProps = {
   reportOpen?: boolean;
   onToggleSources?: () => void;
   onToggleReport?: () => void;
+  noteOpen?: boolean;
+  hasNote?: boolean;
+  onToggleNote?: () => void;
   preview?: boolean;
 
   primaryLabel: string;
@@ -49,6 +54,7 @@ export function PracticeStickyFooter({
   statusNote = null,
   error = null,
   actionNotice = null,
+  actionBanner = null,
   beforePrimary = null,
   canUndo = false,
   canBury = false,
@@ -61,6 +67,9 @@ export function PracticeStickyFooter({
   reportOpen = false,
   onToggleSources,
   onToggleReport,
+  noteOpen = false,
+  hasNote = false,
+  onToggleNote,
   preview = false,
   primaryLabel,
   primaryDisabled = false,
@@ -76,10 +85,11 @@ export function PracticeStickyFooter({
   const showUndo = phase === 'reveal' && canUndo && Boolean(onUndo);
   const showSources = phase === 'reveal' && Boolean(onToggleSources);
   const showReport = phase === 'reveal' && !preview && Boolean(onToggleReport);
+  const showNote = phase === 'reveal' && Boolean(onToggleNote);
   const showBury = phase !== 'deferred' && canBury && Boolean(onBury);
   const showSuspend = phase !== 'deferred' && canSuspend && Boolean(onSuspend);
 
-  const hasCardInfo = showSources || showReport;
+  const hasCardInfo = showNote || showSources || showReport;
   const hasQueueActions = showBury || showSuspend;
   const hasMoreActions = hasCardInfo || hasQueueActions;
   const showMetaRow = phase !== 'deferred' && (Boolean(dueText) || showUndo || hasMoreActions);
@@ -138,6 +148,7 @@ export function PracticeStickyFooter({
             {actionNotice}
           </p>
         ) : null}
+        {actionBanner}
         {beforePrimary}
         {statusNote ? (
           <p className="ui-small student-muted" role="status" aria-live="polite">
@@ -214,6 +225,19 @@ export function PracticeStickyFooter({
                   Card info
                 </h3>
                 <div className="q2-more-sheet__list">
+                  {showNote ? (
+                    <button
+                      type="button"
+                      className="q2-more-sheet__row"
+                      aria-expanded={noteOpen}
+                      onClick={() => runAndClose(onToggleNote)}
+                    >
+                      <span className="q2-more-sheet__row-main">
+                        <StickyNote size={16} strokeWidth={1.7} aria-hidden="true" />
+                        <span>{hasNote ? 'Edit note' : 'Add note'}</span>
+                      </span>
+                    </button>
+                  ) : null}
                   {showSources ? (
                     <button
                       type="button"
@@ -260,7 +284,7 @@ export function PracticeStickyFooter({
                     >
                       <span className="q2-more-sheet__row-main">
                         <EyeOff size={16} strokeWidth={1.7} aria-hidden="true" />
-                        <span>{actionBusy === 'bury' ? 'Burying…' : 'Bury'}</span>
+                        <span>{actionBusy === 'bury' ? 'Skipping…' : 'Skip today'}</span>
                       </span>
                       {showShortcuts && shortcuts.bury ? (
                         <kbd className="mp-kbd" aria-hidden="true">
@@ -279,7 +303,7 @@ export function PracticeStickyFooter({
                     >
                       <span className="q2-more-sheet__row-main">
                         <PauseCircle size={16} strokeWidth={1.7} aria-hidden="true" />
-                        <span>{actionBusy === 'suspend' ? 'Suspending…' : 'Suspend'}</span>
+                        <span>{actionBusy === 'suspend' ? 'Pausing…' : 'Pause card'}</span>
                       </span>
                       {showShortcuts && shortcuts.suspend ? (
                         <kbd className="mp-kbd" aria-hidden="true">

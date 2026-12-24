@@ -110,12 +110,15 @@ test('traps schema, RPCs and grants', async t => {
  await t.test('non-students are denied every student function; tables stay private', async () => {
   const calls = [
    ['traps.log_gt($1, $2, $3::date, null, 10, 0)', ['NEET PG', 'GT', today]],
+   ['traps.update_gt($1::uuid, $2, $3, $4::date, null, 10, 0)', [NIL, 'NEET PG', 'GT', today]],
+   ['traps.delete_gt($1::uuid)', [NIL]],
    ['traps.add_entry($1::uuid, $2, null, null, false)', [NIL, 'MED-wenckebach']],
    ['traps.remove_entry($1::uuid)', [NIL]],
    ['traps.receipt($1::uuid)', [NIL]],
    ['traps.overview()', []],
    ['traps.student_prefs()', []],
    ['traps.today_trap_summary()', []],
+   ['traps.settings_counts()', []],
    ['traps.next_card()', []],
    ['traps.answer($1::uuid,$1::uuid,array[0],$2,$3,null::uuid)', [NIL, 'sure', 'practice']],
    ['traps.hunt($1, 3)', ['Medicine']],
@@ -192,8 +195,10 @@ test('traps schema, RPCs and grants', async t => {
   assert.equal((await call(who, 'traps.receipt($1::uuid)', [other])).readyNow, 1);
  });
 
- await t.test('another student cannot read or add to someone else\'s GT or entries', async () => {
+ await t.test('another student cannot read, update, delete, or add to someone else\'s GT or entries', async () => {
   await assert.rejects(call(s2, 'traps.receipt($1::uuid)', [gt1]), DENIED);
+  await assert.rejects(call(s2, 'traps.update_gt($1::uuid, $2, $3, $4::date, null, 100, 10)', [gt1, 'Marrow', 'Hijacked', today]), DENIED);
+  await assert.rejects(call(s2, 'traps.delete_gt($1::uuid)', [gt1]), DENIED);
   await assert.rejects(addEntry(s2, gt1, 'MED-mobitz-ii'), DENIED);
   const [{id}] = (await db.query('select id from traps.entries where gt_id = $1 limit 1', [gt1])).rows;
   await assert.rejects(call(s2, 'traps.remove_entry($1::uuid)', [id]), DENIED);
@@ -222,6 +227,60 @@ test('traps schema, RPCs and grants', async t => {
   assert.equal((await call(s4, 'traps.overview()')).concepts[0].timesLogged, 1);
   await call(s4, 'traps.remove_entry($1::uuid)', [b]);
   assert.deepEqual((await call(s4, 'traps.overview()')).concepts, []);
+ });
+
+ await t.test('update_gt validates fields and updates metadata while preserving entries', async () => {
+  const s5 = await newId('student');
+  const gt = await logGt(s5, 'Marrow', 'GT 14', today, 180, 20);
+  await addEntry(s5, gt, 'MED-wenckebach', null, 'Q12', false);
+
+  await assert.rejects(call(s5, 'traps.update_gt($1::uuid, $2, $3, $4::date, null, 180, 20)', [gt, 'Marrow', 'GT 14', addDays(today, 2)]), INVALID);
+  await assert.rejects(call(s5, 'traps.update_gt($1::uuid, $2, $3, $4::date, null, 180, 20)', [gt, 'Marrow', 'GT 14', addDays(today, -401)]), INVALID);
+  await assert.rejects(call(s5, 'traps.update_gt($1::uuid, $2, $3, $4::date, null, 180, 20)', [gt, '   ', 'GT 14', today]), INVALID);
+  await assert.rejects(call(s5, 'traps.update_gt($1::uuid, $2, $3, $4::date, null, 180, 20)', [gt, 'Marrow', '   ', today]), INVALID);
+  await assert.rejects(call(s5, 'traps.update_gt($1::uuid, $2, $3, $4::date, null, 10, 11)', [gt, 'Marrow', 'GT 14', today]), INVALID);
+  await assert.rejects(call(s5, 'traps.update_gt($1::uuid, $2, $3, $4::date, null, 301, 0)', [gt, 'Marrow', 'GT 14', today]), INVALID);
+
+  const yesterday = addDays(today, -1);
+  const nextWeek = addDays(today, 7);
+  await call(s5, 'traps.update_gt($1::uuid, $2, $3, $4::date, $5::date, 200, 10)', [gt, ' PrepLadder ', ' GT 15 ', yesterday, nextWeek]);
+  const r = await call(s5, 'traps.receipt($1::uuid)', [gt]);
+  assert.equal(r.platform, 'PrepLadder');
+  assert.equal(r.name, 'GT 15');
+  assert.equal(r.takenOn, yesterday);
+  assert.equal(r.traps, 1);
+  assert.equal(r.rate, 0.5);
+ });
+
+ await t.test('delete_gt cascades entries and reconciles student_concepts counts', async () => {
+  const s6 = await newId('student');
+  const gtA = await logGt(s6, 'Marrow', 'GT A', addDays(today, -2), 100, 0);
+  await addEntry(s6, gtA, 'MED-wenckebach');
+  await addEntry(s6, gtA, 'MED-wenckebach');
+  await addEntry(s6, gtA, 'MED-mobitz-ii');
+  await addEntry(s6, gtA, null, 'Surgery', null, false);
+
+  const gtB = await logGt(s6, 'Marrow', 'GT B', addDays(today, -1), 100, 0);
+  await addEntry(s6, gtB, 'MED-wenckebach');
+
+  const gtEmpty = await logGt(s6, 'Marrow', 'Empty GT', today, null, null);
+
+  // Delete empty GT cleanly.
+  await call(s6, 'traps.delete_gt($1::uuid)', [gtEmpty]);
+  assert.deepEqual((await call(s6, 'traps.overview()')).gts.map(g => g.gtId), [gtB, gtA]);
+
+  // Delete gtA: MED-mobitz-ii drops to 0 and is removed; MED-wenckebach drops from 3 to 1.
+  await call(s6, 'traps.delete_gt($1::uuid)', [gtA]);
+  const ov = await call(s6, 'traps.overview()');
+  assert.deepEqual(ov.gts.map(g => g.gtId), [gtB]);
+  assert.deepEqual(ov.concepts.map(c => [c.conceptId, c.timesLogged]), [['MED-wenckebach', 1]]);
+  await assert.rejects(call(s6, 'traps.receipt($1::uuid)', [gtA]), DENIED);
+
+  // Delete gtB: MED-wenckebach drops to 0 and is removed.
+  await call(s6, 'traps.delete_gt($1::uuid)', [gtB]);
+  const ov2 = await call(s6, 'traps.overview()');
+  assert.deepEqual(ov2.gts, []);
+  assert.deepEqual(ov2.concepts, []);
  });
 
  await t.test('next_card never reveals the key or rationales, and holds back after a sure-correct answer', async () => {
@@ -377,12 +436,27 @@ test('traps schema, RPCs and grants', async t => {
 
  await t.test('student_prefs returns defaults for new students, saved values after set_prefs, and denies non-students', async () => {
   const sNew = await newId('student');
-  assert.deepEqual(await call(sNew, 'traps.student_prefs()'), {exam: 'neetpg', showMarks: false, reminder: null});
+  assert.deepEqual(await call(sNew, 'traps.student_prefs()'), {
+   exam: 'neetpg', showMarks: false, reminder: null, theme: 'system', textSize: 'm',
+  });
   await call(sNew, 'traps.set_prefs($1, $2, $3)', ['inicet', true, '07:30']);
-  assert.deepEqual(await call(sNew, 'traps.student_prefs()'), {exam: 'inicet', showMarks: true, reminder: '07:30'});
+  assert.deepEqual(await call(sNew, 'traps.student_prefs()'), {
+   exam: 'inicet', showMarks: true, reminder: '07:30', theme: 'system', textSize: 'm',
+  });
+  await call(sNew, 'traps.set_prefs($1, $2, $3, $4, $5, $6, p_theme => $7, p_text_size => $8)', ['inicet', true, '07:30', null, null, null, 'dark', 'l']);
+  assert.deepEqual(await call(sNew, 'traps.student_prefs()'), {
+   exam: 'inicet', showMarks: true, reminder: '07:30', theme: 'dark', textSize: 'l',
+  });
+  await call(sNew, 'traps.set_reading_prefs($1, $2)', ['light', 's']);
+  assert.deepEqual(await call(sNew, 'traps.student_prefs()'), {
+   exam: 'inicet', showMarks: true, reminder: '07:30', theme: 'light', textSize: 's',
+  });
+  await assert.rejects(call(sNew, 'traps.set_reading_prefs($1, $2)', ['sepia', 'm']), INVALID);
+  await assert.rejects(call(sNew, 'traps.set_reading_prefs($1, $2)', ['dark', 'xl']), INVALID);
   await assert.rejects(call(rev1, 'traps.student_prefs()'), DENIED);
   await assert.rejects(call(agent, 'traps.student_prefs()'), DENIED);
   await assert.rejects(call(null, 'traps.student_prefs()'), DENIED);
+  await assert.rejects(call(rev1, 'traps.set_reading_prefs($1, $2)', ['dark', 'l']), DENIED);
  });
 
  await t.test('today_trap_summary matches overview across empty, single-GT, multi-GT and cleared-concept states', async () => {
@@ -493,7 +567,7 @@ test('traps schema, RPCs and grants', async t => {
 
   assert.equal(ov.last.gts.length, 50);
   assert.equal(ov.last.concepts.length, 100);
-  assert.deepEqual(pr.last, ov.last.prefs);
+  assert.deepEqual(pr.last, {...ov.last.prefs, theme: 'system', textSize: 'm'});
   assert.deepEqual(sm.last, {
    studyableTraps: 2,
    latestGt: {gtId: ov.last.gts[0].gtId, name: 'Benchmark GT 50', traps: 2},

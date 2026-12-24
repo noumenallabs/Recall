@@ -1,4 +1,4 @@
-import {test, expect} from '@playwright/test';
+import {test, expect, type Page} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 test.describe('quiz & study reveal polish regressions (1280x800)', () => {
@@ -284,28 +284,49 @@ test.describe('unified sticky footer and overflow sheet', () => {
     });
   }
 
+  test('Undo and More stay on screen on a 320px phone with a wide system font', async ({page}) => {
+    await page.setViewportSize({width: 320, height: 844});
+    await page.goto('/preview/study');
+    // The app uses the device font; extra spacing stands in for the widest ones.
+    await page.addStyleTag({content: '.q2-sticky__meta {letter-spacing: 0.06em}'});
+    await page.getByRole('button', {name: /Test me/}).click();
+    await page.getByRole('radio', {name: /Fixture option one/}).click();
+    await page.getByRole('radio', {name: /Sure/}).click();
+    await page.getByRole('button', {name: 'Check answer'}).click();
+    await expect(page.locator('.q2-sticky__due-text')).toBeVisible();
+
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+    const more = page.getByRole('button', {name: 'More options'});
+    const box = await more.boundingBox();
+    expect(box!.x + box!.width).toBeLessThanOrEqual(320);
+    expect((await page.locator('.q2-sticky__meta').boundingBox())!.height).toBeLessThanOrEqual(52);
+    await more.click();
+    await expect(page.getByRole('dialog', {name: 'More options'})).toBeVisible();
+  });
+
   test('desktop 1280px renders accurate kbd badges across read, pre-reveal, and post-reveal states', async ({page}) => {
     await page.setViewportSize({width: 1280, height: 800});
     await page.goto('/preview/study');
 
-    // Study read phase: Space on primary, B on Bury, Shift+S on Suspend inside More sheet.
+    // Study read phase: Space on primary, B on Skip today, Shift+S on Pause card inside More sheet.
     await expect(page.locator('.q2-sticky__btn .mp-kbd--btn')).toHaveText('Space');
     await page.getByRole('button', {name: 'More options'}).click();
     let dialog = page.getByRole('dialog', {name: 'More options'});
-    await expect(dialog.locator('.q2-more-sheet__row', {hasText: 'Bury'}).locator('.mp-kbd')).toHaveText('B');
-    await expect(dialog.locator('.q2-more-sheet__row', {hasText: 'Suspend'}).locator('.mp-kbd')).toHaveText('Shift+S');
+    await expect(dialog.locator('.q2-more-sheet__row', {hasText: 'Skip today'}).locator('.mp-kbd')).toHaveText('B');
+    await expect(dialog.locator('.q2-more-sheet__row', {hasText: 'Pause card'}).locator('.mp-kbd')).toHaveText('Shift+S');
     await page.keyboard.press('Escape');
 
-    // Study test (pre-reveal) phase: Enter on primary, Shift+B on Bury, Shift+S on Suspend.
+    // Study test (pre-reveal) phase: Enter on primary, Shift+B on Skip today, Shift+S on Pause card.
     await page.getByRole('button', {name: /Test me/}).click();
     await expect(page.locator('.q2-sticky__btn .mp-kbd--btn')).toHaveText('Enter');
     await page.getByRole('button', {name: 'More options'}).click();
     dialog = page.getByRole('dialog', {name: 'More options'});
-    await expect(dialog.locator('.q2-more-sheet__row', {hasText: 'Bury'}).locator('.mp-kbd')).toHaveText('Shift+B');
-    await expect(dialog.locator('.q2-more-sheet__row', {hasText: 'Suspend'}).locator('.mp-kbd')).toHaveText('Shift+S');
+    await expect(dialog.locator('.q2-more-sheet__row', {hasText: 'Skip today'}).locator('.mp-kbd')).toHaveText('Shift+B');
+    await expect(dialog.locator('.q2-more-sheet__row', {hasText: 'Pause card'}).locator('.mp-kbd')).toHaveText('Shift+S');
     await page.keyboard.press('Escape');
 
-    // Study post-reveal phase: Z on Undo, Enter on primary, B on Bury, Shift+S on Suspend.
+    // Study post-reveal phase: Z on Undo, Enter on primary, B on Skip today, Shift+S on Pause card.
     await page.getByRole('radio', {name: /Fixture option one/}).click();
     await page.getByRole('radio', {name: /Sure/}).click();
     await page.getByRole('button', {name: 'Check answer'}).click();
@@ -314,8 +335,8 @@ test.describe('unified sticky footer and overflow sheet', () => {
     await expect(page.locator('.q2-sticky__btn .mp-kbd--btn')).toHaveText('Enter');
     await page.getByRole('button', {name: 'More options'}).click();
     dialog = page.getByRole('dialog', {name: 'More options'});
-    await expect(dialog.locator('.q2-more-sheet__row', {hasText: 'Bury'}).locator('.mp-kbd')).toHaveText('B');
-    await expect(dialog.locator('.q2-more-sheet__row', {hasText: 'Suspend'}).locator('.mp-kbd')).toHaveText('Shift+S');
+    await expect(dialog.locator('.q2-more-sheet__row', {hasText: 'Skip today'}).locator('.mp-kbd')).toHaveText('B');
+    await expect(dialog.locator('.q2-more-sheet__row', {hasText: 'Pause card'}).locator('.mp-kbd')).toHaveText('Shift+S');
   });
 
   test('dark mode renders var(--surface) (#171A21) on .student-sticky', async ({page}) => {
@@ -324,5 +345,106 @@ test.describe('unified sticky footer and overflow sheet', () => {
     await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
     const bg = await page.locator('.student-sticky').evaluate((el) => getComputedStyle(el).backgroundColor);
     expect(bg).toBe('rgb(23, 26, 33)');
+  });
+});
+
+/** Skip and pause live in the footer's More options sheet. */
+async function queueAction(page: Page, label: 'Skip today' | 'Pause card') {
+  await page.getByRole('button', {name: 'More options'}).click();
+  await page.getByRole('dialog', {name: 'More options'}).getByRole('button', {name: new RegExp(label)}).click();
+}
+
+async function expectQueueLabels(page: Page) {
+  await page.getByRole('button', {name: 'More options'}).click();
+  const dialog = page.getByRole('dialog', {name: 'More options'});
+  await expect(dialog.getByRole('button', {name: /Skip today/})).toBeVisible();
+  await expect(dialog.getByRole('button', {name: /Pause card/})).toBeVisible();
+  await expect(dialog.getByText(/^(Bury|Suspend)$/)).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+}
+
+test.describe('plain-language skip/pause labels and inline undo banner', () => {
+  test.use({viewport: {width: 1280, height: 800}});
+
+  test('practice: Skip today and Pause card show inline undo banner, restore on Undo, and auto-clear on submit or dismiss', async ({page}) => {
+    await page.goto('/preview/practice');
+
+    await expectQueueLabels(page);
+
+    // 1. Skip today advances to Question 2 and shows inline banner with Undo.
+    await expect(page.getByText('Fixture question 1:')).toBeVisible();
+    await queueAction(page, 'Skip today');
+    await expect(page.getByText('Fixture question 2:')).toBeVisible();
+    const banner = page.locator('.q2-action-banner');
+    await expect(banner).toBeVisible();
+    await expect(banner).toContainText('Skipped until tomorrow.');
+    await expect(banner.getByRole('button', {name: 'Undo'})).toBeVisible();
+
+    // Clicking Undo restores Question 1.
+    await banner.getByRole('button', {name: 'Undo'}).click();
+    await expect(page.getByText('Fixture question 1:')).toBeVisible();
+    await expect(banner).toContainText('Card restored.');
+
+    // Dismissing clears the banner.
+    await banner.getByRole('button', {name: 'Dismiss notification'}).click();
+    await expect(banner).toHaveCount(0);
+
+    // 2. Shift+S Pause card advances to Question 2 and shows Card paused. + Undo + Paused cards link.
+    await page.keyboard.press('Shift+S');
+    await expect(page.getByText('Fixture question 2:')).toBeVisible();
+    await expect(banner).toBeVisible();
+    await expect(banner).toContainText('Card paused.');
+    await expect(banner.getByRole('link', {name: 'Paused cards'})).toHaveAttribute('href', '/settings/paused');
+
+    // Clicking Undo restores Question 1.
+    await banner.getByRole('button', {name: 'Undo'}).click();
+    await expect(page.getByText('Fixture question 1:')).toBeVisible();
+
+    // 3. Banner auto-clears once the student submits an answer on the next card.
+    await queueAction(page, 'Skip today');
+    await expect(page.getByText('Fixture question 2:')).toBeVisible();
+    await expect(banner).toBeVisible();
+    await page.getByRole('radio', {name: /Fixture option two/}).click();
+    await page.getByRole('radio', {name: /Sure/}).click();
+    await page.getByRole('button', {name: /Check answer/}).click();
+    await expect(page.locator('.student-reveal__verdict')).toBeVisible();
+    await expect(banner).toHaveCount(0);
+  });
+
+  test('study: Skip today and Pause card show inline undo banner and restore cleanly', async ({page}) => {
+    await page.goto('/preview/study');
+
+    await expectQueueLabels(page);
+
+    // Skip today from read mode advances to next study card with inline banner.
+    await queueAction(page, 'Skip today');
+    await expect(page.getByRole('heading', {name: 'Fixture concept B'})).toBeVisible();
+    const banner = page.locator('.q2-action-banner');
+    await expect(banner).toBeVisible();
+    await expect(banner).toContainText('Skipped until tomorrow.');
+
+    // Undo restores the first study card.
+    await banner.getByRole('button', {name: 'Undo'}).click();
+    await expect(page.getByRole('heading', {name: 'Fixture concept B'})).toHaveCount(0);
+    await expect(banner).toContainText('Card restored.');
+
+    // Pause card advances and includes Paused cards link.
+    await queueAction(page, 'Pause card');
+    await expect(page.getByRole('heading', {name: 'Fixture concept B'})).toBeVisible();
+    await expect(banner).toContainText('Card paused.');
+    await expect(banner.getByRole('link', {name: 'Paused cards'})).toHaveAttribute('href', '/settings/paused');
+
+    // Undo restores cleanly.
+    await banner.getByRole('button', {name: 'Undo'}).click();
+    await expect(page.getByRole('heading', {name: 'Fixture concept B'})).toHaveCount(0);
+  });
+
+  test('paused cards screen uses consistent Paused cards and Resume copy', async ({page}) => {
+    await page.goto('/preview/paused');
+    await expect(page.getByRole('heading', {name: 'Paused cards'})).toBeVisible();
+    await expect(page.getByRole('button', {name: 'Resume'}).first()).toBeVisible();
+    await expect(page.getByText(/Un-suspend/i)).toHaveCount(0);
+    await expect(page.getByText(/Suspended questions/i)).toHaveCount(0);
   });
 });

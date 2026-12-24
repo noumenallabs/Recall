@@ -211,3 +211,141 @@ test('onboarding RPCs enforce roles, validate inputs, are idempotent, support re
   const afterDelete = (await as(s1, 'traps.export_my_data()')).rows[0].res;
   assert.equal(afterDelete.prefs, null);
 });
+
+test('onboarding_state() computes firstWeek.dailyDone accurately and keeps buffer hits bounded across study days', async (t) => {
+  const db = new PGlite();
+  t.after(() => db.close());
+  await loadMigrations(db);
+
+  const mkStudent = async () => {
+    const id = crypto.randomUUID();
+    await db.query(
+      "insert into gate.members(user_id, role, credential_verified_at) values($1, 'student', now())",
+      [id],
+    );
+    return id;
+  };
+
+  const as = async (user, expression, args = [], role = 'recall_web') =>
+    db.transaction(async (tx) => {
+      await tx.exec(`set local role ${role}`);
+      await tx.query("select set_config('request.jwt.claims', $1, true)", [
+        JSON.stringify({sub: user}),
+      ]);
+      return tx.query(`select ${expression} as res`, args);
+    });
+
+  // Seed a concept, attemptable item/version, and a 500-question published bank
+  const item = crypto.randomUUID();
+  const version = crypto.randomUUID();
+  await db.query("insert into gate.items(id, kind, tier, purpose) values($1, 'question', 'C', 'normal')", [item]);
+  await db.query("insert into gate.versions(id, item_id, body) values($1, $2, '{}')", [version, item]);
+  await db.exec("insert into traps.concepts(concept_id, subject, title) values('MED-daily-test', 'Medicine', 'Daily quota test concept')");
+  await db.query(
+    `insert into traps.published (item_id, kind, concept_id, body, version_id)
+     select gen_random_uuid(), 'question', 'MED-daily-test',
+       jsonb_build_object(
+         'itemId', 'OB-' || g,
+         'conceptId', 'MED-daily-test',
+         'title', 'Onboarding Q ' || g,
+         'stem', repeat('Clinical vignette text. ', 12) || g,
+         'options', jsonb_build_array(
+           jsonb_build_object('text', 'A', 'rationale', 'RA'),
+           jsonb_build_object('text', 'B', 'rationale', 'RB'),
+           jsonb_build_object('text', 'C', 'rationale', 'RC'),
+           jsonb_build_object('text', 'D', 'rationale', 'RD')
+         ),
+         'answerIndex', 0,
+         'anchors', '[]'::jsonb
+       ),
+       gen_random_uuid()
+     from generate_series(1, 500) as g`,
+  );
+  for (const tbl of ['traps.published', 'traps.concepts', 'traps.item_schedule', 'traps.attempts']) {
+    await db.query(`vacuum analyze ${tbl}`);
+  }
+
+  const insertAttempts = async (studentId, count, mode, daysAgo) => {
+    await db.query(
+      `insert into traps.attempts(
+         student_id, concept_id, item_id, version_id, chosen, choice_indices,
+         correct, confidence, mode, result_cleared, created_at
+       )
+       select
+         $1, 'MED-daily-test', $2, $3, 0, array[0],
+         true, 'sure', $4, false,
+         (date_trunc('day', now() at time zone 'Asia/Kolkata') - ($5::int * interval '1 day') + interval '10 hours' + (g * interval '1 second'))
+           at time zone 'Asia/Kolkata'
+       from generate_series(1, $6::int) as g`,
+      [studentId, item, version, mode, daysAgo, count],
+    );
+  };
+
+  // 1. Adaptive-plan student: verify zero daily attempts, multi-day below quota, and quota met
+  const sAdaptive = await mkStudent();
+  const sitting = new Date();
+  sitting.setUTCDate(sitting.getUTCDate() + 90);
+  const validSitting = sitting.toISOString().slice(0, 10);
+  await as(sAdaptive, 'traps.save_onboarding_paper($1, $2::date, $3::int)', ['neetpg', validSitting, 15]);
+
+  const adaptiveQuota = (await db.query('select traps.student_daily_size($1) as q', [sAdaptive])).rows[0].q;
+  assert.ok(adaptiveQuota >= 2 && adaptiveQuota < 20, `expected adaptive quota in [2, 19], got ${adaptiveQuota}`);
+
+  // Practice attempts alone must not satisfy dailyDone
+  await insertAttempts(sAdaptive, adaptiveQuota, 'practice', 1);
+  assert.equal((await as(sAdaptive, 'traps.onboarding_state()')).rows[0].res.firstWeek.dailyDone, false);
+
+  // Multi-day daily attempts below quota each day (total > quota) must stay false
+  await insertAttempts(sAdaptive, adaptiveQuota - 1, 'daily', 3);
+  await insertAttempts(sAdaptive, adaptiveQuota - 1, 'daily', 2);
+  assert.equal((await as(sAdaptive, 'traps.onboarding_state()')).rows[0].res.firstWeek.dailyDone, false);
+
+  // Reaching quota on a single study day flips dailyDone to true
+  await insertAttempts(sAdaptive, 1, 'daily', 2);
+  assert.equal((await as(sAdaptive, 'traps.onboarding_state()')).rows[0].res.firstWeek.dailyDone, true);
+
+  // 2. Fallback student (no target_sitting): uses traps.daily_size() = 20
+  const sFallback = await mkStudent();
+  await insertAttempts(sFallback, 19, 'daily', 1);
+  assert.equal((await as(sFallback, 'traps.onboarding_state()')).rows[0].res.firstWeek.dailyDone, false);
+  await insertAttempts(sFallback, 1, 'daily', 1);
+  assert.equal((await as(sFallback, 'traps.onboarding_state()')).rows[0].res.firstWeek.dailyDone, true);
+
+  // 3. Scaling check: buffer hits stay bounded as study days grow (and zero daily attempts skips bank scan)
+  const sScale = await mkStudent();
+  await as(sScale, 'traps.save_onboarding_paper($1, $2::date, $3::int)', ['neetpg', validSitting, 60]);
+  await as(sScale, 'traps.onboarding_state()'); // warm up prefs row
+
+  const measureBuffers = async (user) =>
+    db.transaction(async (tx) => {
+      await tx.exec('set local role recall_web');
+      await tx.query("select set_config('request.jwt.claims', $1, true)", [
+        JSON.stringify({sub: user}),
+      ]);
+      const plan = (await tx.query('explain (analyze, buffers, format json) select traps.onboarding_state()')).rows[0]['QUERY PLAN'][0];
+      const top = plan.Plan;
+      return (top['Shared Hit Blocks'] ?? 0) + (top['Shared Read Blocks'] ?? 0);
+    });
+
+  const zeroDayBuffers = await measureBuffers(sScale);
+
+  await insertAttempts(sScale, 1, 'daily', 1);
+  const oneDayBuffers = await measureBuffers(sScale);
+
+  for (let d = 2; d <= 15; d++) {
+    await insertAttempts(sScale, 1, 'daily', d);
+  }
+  const fifteenDayBuffers = await measureBuffers(sScale);
+
+  assert.equal((await as(sScale, 'traps.onboarding_state()')).rows[0].res.firstWeek.dailyDone, false);
+
+  const singleScanDelta = oneDayBuffers - zeroDayBuffers;
+  assert.ok(
+    singleScanDelta > 0,
+    `expected zero daily attempts (${zeroDayBuffers}) to skip the bank scan done on 1 day (${oneDayBuffers})`,
+  );
+  assert.ok(
+    fifteenDayBuffers < zeroDayBuffers + singleScanDelta * 2,
+    `expected 15-day buffer hits (${fifteenDayBuffers}) to stay bounded near 1-day (${oneDayBuffers}, zero-day=${zeroDayBuffers})`,
+  );
+});

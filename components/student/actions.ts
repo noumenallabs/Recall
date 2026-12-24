@@ -6,19 +6,26 @@ import {
   bankPageAction,
   bankSourceCountsAction,
   buryItemAction,
+  unburyItemAction,
+  createCustomRunAction,
+  dismissCustomRunAction,
   setSetSizeAction,
+  updateCustomRunAction,
   contrastCardForConceptAction,
   contrastCardAfterMissesAction,
+  deleteGtAction,
   deleteMyDataAction,
   deletePushSubscriptionAction,
   diagnosticSummaryAction,
   dismissExamSetupAction,
+  getQuestionNotesAction,
   huntAction,
   logGtAction,
   nextCardAction,
   previewIntervalsAction,
   removeEntryAction,
   replayOnboardingAction,
+  resetQbankProgressAction,
   advanceMockSectionAction,
   saveExamSetupAction,
   saveMockAnswerAction,
@@ -26,7 +33,10 @@ import {
   savePlannerAction,
   savePushSubscriptionAction,
   setExamTrackAction,
+  saveQuestionNoteAction,
   setPrefsAction,
+  startCustomBlockAction,
+  setReadingPrefsAction,
   startMockAction,
   submitMockAction,
   suspendItemAction,
@@ -35,29 +45,39 @@ import {
   toggleSavedItemAction,
   undoLastAttemptAction,
   unsuspendItemAction,
+  updateGtAction,
 } from '../../app/student-actions';
 import type {ConceptEntry} from '../../lib/concept-search';
 import {markDataChanged} from '../../lib/data-freshness';
 import {createResilient, type ActionFailure} from '../../lib/resilient-action';
-import type {HuntItem} from '../../lib/traps';
+import type {HuntItem, StudyCard} from '../../lib/traps';
 
 const serverActions = {
   logGtAction,
+  updateGtAction,
+  deleteGtAction,
   addEntryAction,
   removeEntryAction,
   answerAction,
   previewIntervalsAction,
   undoLastAttemptAction,
   buryItemAction,
+  unburyItemAction,
   suspendItemAction,
   unsuspendItemAction,
   suspendedItemsAction,
   toggleSavedItemAction,
+  saveQuestionNoteAction,
+  getQuestionNotesAction,
   bankPageAction,
   bankSourceCountsAction,
+  createCustomRunAction,
+  updateCustomRunAction,
+  dismissCustomRunAction,
   setSetSizeAction,
   contrastCardForConceptAction,
   contrastCardAfterMissesAction,
+  startCustomBlockAction,
   startMockAction,
   saveMockAnswerAction,
   advanceMockSectionAction,
@@ -67,12 +87,14 @@ const serverActions = {
   huntAction,
   setPrefsAction,
   setExamTrackAction,
+  setReadingPrefsAction,
   savePlannerAction,
   saveExamSetupAction,
   dismissExamSetupAction,
   savePushSubscriptionAction,
   deletePushSubscriptionAction,
   deleteMyDataAction,
+  resetQbankProgressAction,
   replayOnboardingAction,
   diagnosticSummaryAction,
   tagMissAction,
@@ -91,6 +113,8 @@ export const newRequestKey = (): string => crypto.randomUUID();
 
 const CHANGES_DATA = new Set([
   'logGtAction',
+  'updateGtAction',
+  'deleteGtAction',
   'addEntryAction',
   'removeEntryAction',
   'answerAction',
@@ -98,14 +122,17 @@ const CHANGES_DATA = new Set([
   'tagMissAction',
   'nextCardAction',
   'toggleSavedItemAction',
+  'saveQuestionNoteAction',
   'submitMockAction',
   'undoLastAttemptAction',
   'buryItemAction',
+  'unburyItemAction',
   'suspendItemAction',
   'unsuspendItemAction',
   'saveExamSetupAction',
   'dismissExamSetupAction',
   'setExamTrackAction',
+  'resetQbankProgressAction',
 ]);
 
 // Batched mock answer saves are managed by the single-flight dirty-map flusher, which
@@ -115,7 +142,7 @@ const NO_RETRY = new Set(['saveMockAnswersAction']);
 function resilient<A extends unknown[], R>(name: string, action: (...args: A) => Promise<R>): (...args: A) => Promise<R | ActionFailure> {
   return createResilient(action, {
     onSuccess: CHANGES_DATA.has(name) ? markDataChanged : undefined,
-    noRetry: NO_RETRY.has(name),
+    noRetry: NO_RETRY.has(name) || name === 'updateCustomRunAction',
   });
 }
 
@@ -123,7 +150,7 @@ export const realActions = Object.fromEntries(
   Object.entries(serverActions).map(([name, action]) => [name, resilient(name, action as (...args: unknown[]) => Promise<unknown>)]),
 ) as unknown as StudentActions;
 
-export {replayAnswerAction, type ReplayAnswerResult} from './replay-answer';
+export {replayAnswerAction, replayAnswersBatchAction, type ReplayAnswerResult} from './replay-answer';
 
 const PREVIEW_DELAY_MS = 350;
 const wait = () => new Promise<void>((resolve) => setTimeout(resolve, PREVIEW_DELAY_MS));
@@ -157,6 +184,14 @@ export const previewActions: StudentActions = {
   logGtAction: async () => {
     await wait();
     return {ok: true, data: '00000000-0000-4000-8000-0000000000aa'};
+  },
+  updateGtAction: async () => {
+    await wait();
+    return {ok: true, data: true};
+  },
+  deleteGtAction: async () => {
+    await wait();
+    return {ok: true, data: true};
   },
   addEntryAction: async () => {
     await wait();
@@ -206,6 +241,10 @@ export const previewActions: StudentActions = {
     const tomorrow = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
     return {ok: true, data: {itemId, buriedUntil: tomorrow}};
   },
+  unburyItemAction: async (itemId) => {
+    await wait();
+    return {ok: true, data: {itemId, buriedUntil: null}};
+  },
   suspendItemAction: async (itemId) => {
     await wait();
     return {ok: true, data: {itemId, suspended: true}};
@@ -216,6 +255,25 @@ export const previewActions: StudentActions = {
   },
   suspendedItemsAction: async () => ({ok: true, data: []}),
   toggleSavedItemAction: async () => ({ok: true, data: {saved: false}}),
+  saveQuestionNoteAction: async (itemId, note) => ({
+    ok: true,
+    data: {itemId, note: note.trim() ? note.trim() : null, updatedAt: note.trim() ? new Date().toISOString() : null},
+  }),
+  getQuestionNotesAction: async () => ({
+    ok: true,
+    data: {
+      '00000000-0000-4000-8000-0000000000a1': {
+        note: 'Remember: check potassium before starting insulin; correct hypokalaemia first.',
+        createdAt: '2026-12-18T08:00:00Z',
+        updatedAt: '2026-12-18T08:00:00Z',
+      },
+      '00000000-0000-4000-8000-0000000000a3': {
+        note: 'High-yield pearl: drug of choice in pregnancy differs from non-pregnant adults.',
+        createdAt: '2026-12-19T10:30:00Z',
+        updatedAt: '2026-12-19T10:30:00Z',
+      },
+    },
+  }),
   bankPageAction: async (input) => {
     if (input.sources?.includes('saved')) {
       const allSaved = [
@@ -283,9 +341,49 @@ export const previewActions: StudentActions = {
     ok: true,
     data: {unseen: 12, wrong: 4, guessed_right: 2, confident_miss: 1, due_week: 5, saved: 3, all: 20},
   }),
+  createCustomRunAction: async (input) => ({
+    ok: true,
+    data: {
+      runId: '00000000-0000-4000-8000-0000000000c1',
+      seed: input.seed ?? '00000000000000000000000000000001',
+      subjects: input.subjects ?? null,
+      sources: input.sources ?? ['all'],
+      difficulty: input.difficulty ?? 'any',
+      checkpointSize: input.checkpointSize ?? 20,
+      resumeHash: null,
+      resumeItemId: null,
+      answeredCount: 0,
+      correctCount: 0,
+      status: 'active' as const,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+      completedAt: null,
+    },
+  }),
+  updateCustomRunAction: async (input) => ({
+    ok: true,
+    data: {
+      runId: input.runId,
+      seed: '00000000000000000000000000000001',
+      subjects: null,
+      sources: ['all'],
+      difficulty: 'any',
+      checkpointSize: 20,
+      resumeHash: input.resumeHash ?? null,
+      resumeItemId: input.resumeItemId ?? null,
+      answeredCount: input.answeredCount,
+      correctCount: input.correctCount,
+      status: input.status ?? 'active',
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+      completedAt: input.status === 'completed' ? new Date().toISOString() : null,
+    },
+  }),
+  dismissCustomRunAction: async () => ({ok: true, data: true}),
   setSetSizeAction: async (size) => ({ok: true, data: size}),
   contrastCardForConceptAction: async () => ({ok: true, data: null}),
   contrastCardAfterMissesAction: async () => ({ok: true, data: null}),
+  startCustomBlockAction: async () => ({ok: false, message: 'Preview mode has no live mock session.'}),
   startMockAction: async () => ({ok: false, message: 'Preview mode has no live mock session.'}),
   saveMockAnswerAction: async () => ({ok: true, data: {ok: true, savedAt: new Date().toISOString()}}),
   advanceMockSectionAction: async () => ({ok: false, message: 'Preview mode has no live mock session.'}),
@@ -294,7 +392,28 @@ export const previewActions: StudentActions = {
   diagnosticSummaryAction: async () => ({ok: true, data: {result: null, comparison: null}}),
   nextCardAction: async () => {
     await wait();
-    return {ok: true, data: {card: null}};
+    const nextCard: StudyCard = {
+      conceptId: 'FIX-b',
+      title: 'Fixture concept B',
+      subject: 'Physiology',
+      card: {
+        core: 'Fixture core note for concept B. Placeholder text only.',
+        trap: 'Fixture trap for concept B. Placeholder text only.',
+        itemId: '00000000-0000-4000-8000-000000000002',
+        reviewBasis: 'ai',
+      },
+      mode: 'retest',
+      itemId: '00000000-0000-4000-8000-000000000002',
+      versionId: '11111111-0000-4000-8000-000000000002',
+      selectionKind: 'single',
+      reviewedAt: null,
+      stem: 'Fixture question 2: which option is the placeholder answer?',
+      options: ['Fixture option one', 'Fixture option two', 'Fixture option three', 'Fixture option four'],
+      askConfidence: true,
+      queueRemaining: 2,
+      reviewBasis: 'ai',
+    };
+    return {ok: true, data: {card: nextCard}};
   },
   huntAction: async () => {
     await wait();
@@ -350,6 +469,10 @@ export const previewActions: StudentActions = {
       },
     };
   },
+  setReadingPrefsAction: async () => {
+    await wait();
+    return {ok: true, data: true};
+  },
   savePlannerAction: async (input) => {
     await wait();
     return {
@@ -373,6 +496,19 @@ export const previewActions: StudentActions = {
   deleteMyDataAction: async () => {
     await wait();
     return {ok: true, data: true};
+  },
+  resetQbankProgressAction: async (input) => {
+    await wait();
+    return {
+      ok: true,
+      data: {
+        scope: input.subjects && input.subjects.length > 0 ? 'subjects' : 'all',
+        subjects: input.subjects ?? [],
+        resetAt: new Date().toISOString(),
+        keptSchedules: input.keepSchedules,
+        schedulesCleared: 0,
+      },
+    };
   },
   replayOnboardingAction: async () => {
     await wait();

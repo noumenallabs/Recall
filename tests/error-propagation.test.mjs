@@ -275,7 +275,7 @@ test('student layout, home page, and ten student pages propagate backend failure
     {rel: 'app/(student)/bank/page.tsx', check: /if \(!subjects\) throw new Error\(/},
     {rel: 'app/(student)/bank/[subject]/page.tsx', check: /if \(!found\) throw new Error\(/},
     {rel: 'app/(student)/bank/practice/page.tsx', check: /if \(!page\) throw new Error\(/},
-    {rel: 'app/(student)/settings/page.tsx', check: /if \(!data\) throw new Error\(/},
+    {rel: 'app/(student)/settings/page.tsx', check: /if \(!bundle\?\.profile\) throw new Error\(/},
     {rel: 'app/(student)/diagnostic/page.tsx', check: /if \(!set\) throw new Error\(/},
     {rel: 'app/(student)/recheck/page.tsx', check: /if \(!p\) throw new Error\([\s\S]*if \(!set\) throw new Error\(/},
     {rel: 'app/(student)/traps/page.tsx', check: /if \(!data\) throw new Error\(/},

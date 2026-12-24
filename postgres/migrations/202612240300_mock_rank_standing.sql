@@ -102,7 +102,7 @@ $$;
 revoke all on function traps.mock_standing(text, numeric, numeric, int, uuid)
  from public, authenticated, anon;
 
--- Extend traps.submit_mock (preserving all behavior from 202612190205_mock_section_timers.sql)
+-- Extend traps.submit_mock (preserving all behavior from 202612240200_reconcile_overlapping_functions.sql)
 -- to compute and store standing inside traps.mock_sessions.result.
 create or replace function traps.submit_mock(p_session_id uuid) returns jsonb
 language plpgsql security definer set search_path=pg_catalog,gate,traps as $$
@@ -112,6 +112,9 @@ declare
  v_mark_right numeric;
  v_mark_wrong numeric;
  v_break_even numeric;
+ v_target_sec int;
+ v_target_ms int;
+ v_rushed_ms constant int := 20000;
  v_result jsonb;
  v_now timestamptz := clock_timestamp();
  v_locked_sections jsonb;
@@ -125,21 +128,38 @@ begin
  end if;
 
  if v_session.profile_id = 'neet-pg' then
-  v_mark_right := 4; v_mark_wrong := -1; v_break_even := 20.0;
+  v_mark_right := 4; v_mark_wrong := -1; v_break_even := 20.0; v_target_sec := 63;
  else
-  v_mark_right := 1; v_mark_wrong := -1.0 / 3.0; v_break_even := 25.0;
+  v_mark_right := 1; v_mark_wrong := -1.0 / 3.0; v_break_even := 25.0; v_target_sec := 54;
  end if;
+ v_target_ms := v_target_sec * 1000;
 
- with graded as (
+ with sections_meta as (
+  select
+   (sec->>'index')::int as sec_index,
+   coalesce(sec->>'label', 'Section ' || (((sec->>'index')::int) + 1)) as sec_label,
+   (sec->>'startIndex')::int as start_index,
+   (sec->>'endIndex')::int as end_index,
+   (sec->>'durationSeconds')::int as allotted_seconds
+  from jsonb_array_elements(coalesce(v_session.sections, '[]'::jsonb)) as sec
+ ),
+ graded as (
   select
    (u.ord - 1)::int as item_index,
    u.item_id,
    u.version_id,
+   coalesce((
+    select sm.sec_index
+    from sections_meta sm
+    where (u.ord - 1)::int >= sm.start_index and (u.ord - 1)::int < sm.end_index
+    limit 1
+   ), 0) as section_index,
    v.body->>'conceptId' as concept_id,
    coalesce(c.title, v.body->>'title', v.body->>'conceptId') as title,
    coalesce(c.subject, 'General') as subject,
    coalesce(ma.selected_indices, '{}'::int[]) as selected_indices,
    ma.confidence,
+   ma.elapsed_ms,
    traps.question_answer_indices(v.body) as key_indices,
    cardinality(coalesce(ma.selected_indices, '{}'::int[])) > 0 as is_answered,
    (cardinality(coalesce(ma.selected_indices, '{}'::int[])) > 0
@@ -155,7 +175,11 @@ begin
    count(*) filter (where is_answered)::int as answered,
    count(*) filter (where is_correct)::int as correct,
    count(*) filter (where is_answered and not is_correct)::int as wrong,
-   count(*) filter (where not is_answered)::int as skipped
+   count(*) filter (where not is_answered)::int as skipped,
+   count(*) filter (where elapsed_ms is not null)::int as measured_count,
+   sum(elapsed_ms)::bigint as total_elapsed_ms,
+   count(*) filter (where elapsed_ms is not null and elapsed_ms > v_target_ms)::int as overtime_count,
+   count(*) filter (where elapsed_ms is not null and elapsed_ms < v_rushed_ms and is_answered and not is_correct)::int as rushed_wrong_count
   from graded
  ),
  conf_rows as (
@@ -166,6 +190,22 @@ begin
   from graded
   where is_answered
   group by coalesce(confidence, 'unmarked')
+ ),
+ section_timing as (
+  select
+   sm.sec_index,
+   sm.sec_label,
+   sm.allotted_seconds,
+   count(g.item_index)::int as total_items,
+   count(g.item_index) filter (where g.is_answered)::int as answered,
+   count(g.item_index) filter (where g.elapsed_ms is not null)::int as measured_count,
+   sum(g.elapsed_ms)::bigint as elapsed_ms,
+   count(g.item_index) filter (where g.elapsed_ms is not null and g.elapsed_ms > v_target_ms)::int as overtime_count,
+   count(g.item_index) filter (where g.elapsed_ms is not null and g.elapsed_ms < v_rushed_ms and g.is_answered and not g.is_correct)::int as rushed_wrong_count
+  from sections_meta sm
+  left join graded g on g.section_index = sm.sec_index
+  group by sm.sec_index, sm.sec_label, sm.allotted_seconds
+  order by sm.sec_index
  ),
  past_misses as (
   select ms.id as sid, (elem->>'conceptId') as concept_id, (elem->>'title') as title, (elem->>'subject') as subject
@@ -187,6 +227,7 @@ begin
  select jsonb_build_object(
   'sessionId', v_session.id,
   'profileId', v_session.profile_id,
+  'customBlock', v_session.custom_config,
   'submittedAt', v_now,
   'totalItems', t.total_items,
   'answered', t.answered,
@@ -203,6 +244,29 @@ begin
    round((t.total_items * v_mark_right)::numeric, 2),
    t.total_items,
    v_session.id
+  ),
+  'timing', jsonb_build_object(
+   'measuredCount', t.measured_count,
+   'totalElapsedMs', case when t.measured_count > 0 then t.total_elapsed_ms else null end,
+   'avgSecPerQuestion', case when t.measured_count > 0 then round((t.total_elapsed_ms::numeric / t.measured_count::numeric) / 1000.0, 1) else null end,
+   'targetSecPerQuestion', v_target_sec,
+   'overtimeCount', t.overtime_count,
+   'rushedWrongCount', t.rushed_wrong_count,
+   'bySection', coalesce((
+    select jsonb_agg(jsonb_build_object(
+     'index', st.sec_index,
+     'label', st.sec_label,
+     'totalItems', st.total_items,
+     'answered', st.answered,
+     'measuredCount', st.measured_count,
+     'elapsedMs', case when st.measured_count > 0 then st.elapsed_ms else null end,
+     'allottedSeconds', st.allotted_seconds,
+     'avgSecPerQuestion', case when st.measured_count > 0 then round((st.elapsed_ms::numeric / st.measured_count::numeric) / 1000.0, 1) else null end,
+     'overtimeCount', st.overtime_count,
+     'rushedWrongCount', st.rushed_wrong_count
+    ) order by st.sec_index)
+    from section_timing st
+   ), '[]'::jsonb)
   ),
   'byConfidence', jsonb_build_object(
    'sure', coalesce((select jsonb_build_object('right', r_cnt, 'wrong', w_cnt, 'marks', round((r_cnt * v_mark_right + w_cnt * v_mark_wrong)::numeric, 2)) from conf_rows where conf = 'sure'), jsonb_build_object('right', 0, 'wrong', 0, 'marks', 0)),
@@ -228,11 +292,24 @@ begin
   'recurringTopics', coalesce((select jsonb_agg(jsonb_build_object('conceptId', concept_id, 'title', title, 'subject', subject, 'mocksMissed', mocks_missed)) from recurring), '[]'::jsonb),
   'missedConcepts', coalesce((select jsonb_agg(distinct jsonb_build_object('conceptId', concept_id, 'title', title, 'subject', subject)) from graded where is_answered and not is_correct and concept_id is not null), '[]'::jsonb),
   'bySubject', coalesce((select jsonb_agg(jsonb_build_object(
-   'subject', s.subject, 'total', s.total, 'correct', s.correct, 'wrong', s.wrong, 'skipped', s.skipped
+   'subject', s.subject,
+   'total', s.total,
+   'correct', s.correct,
+   'wrong', s.wrong,
+   'skipped', s.skipped,
+   'measuredCount', s.measured_count,
+   'avgSecPerQuestion', case when s.measured_count > 0 then round((s.total_elapsed_ms::numeric / s.measured_count::numeric) / 1000.0, 1) else null end,
+   'overtimeCount', s.overtime_count
   ) order by s.subject) from (
-   select subject, count(*)::int as total, count(*) filter (where is_correct)::int as correct,
+   select
+    subject,
+    count(*)::int as total,
+    count(*) filter (where is_correct)::int as correct,
     count(*) filter (where is_answered and not is_correct)::int as wrong,
-    count(*) filter (where not is_answered)::int as skipped
+    count(*) filter (where not is_answered)::int as skipped,
+    count(*) filter (where elapsed_ms is not null)::int as measured_count,
+    sum(elapsed_ms)::bigint as total_elapsed_ms,
+    count(*) filter (where elapsed_ms is not null and elapsed_ms > v_target_ms)::int as overtime_count
    from graded group by subject
   ) s), '[]'::jsonb)
  )
@@ -256,7 +333,8 @@ begin
 end;
 $$;
 
--- Extend traps.recent_mocks to include stored standing metadata.
+-- Extend traps.recent_mocks (preserving customBlock from 202612210102_custom_timed_blocks.sql)
+-- to include stored standing metadata.
 create or replace function traps.recent_mocks(p_limit int default 10) returns jsonb
 language plpgsql stable security definer set search_path=pg_catalog,gate,traps as $$
 begin
@@ -265,6 +343,7 @@ begin
   select jsonb_agg(jsonb_build_object(
    'sessionId', ms.id,
    'profileId', ms.profile_id,
+   'customBlock', ms.custom_config,
    'startedAt', ms.started_at,
    'submittedAt', ms.submitted_at,
    'score', ms.result->'score',

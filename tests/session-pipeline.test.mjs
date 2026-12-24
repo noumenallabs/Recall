@@ -332,6 +332,9 @@ test('pool configuration and single-statement caller routing contracts', () => {
     assert.match(fnMatch[0], /\basVerifiedPipelinedBatch\(/, `${fnName} must use asVerifiedPipelinedBatch`);
     assert.doesNotMatch(fnMatch[0], /\basVerifiedOnceBatch\(/, `${fnName} must not use asVerifiedOnceBatch`);
   }
+  assert.match(trapsSrc, /select traps\.home_bundle\(/);
+  assert.match(trapsSrc, /select traps\.progress_bundle\(\)/);
+  assert.match(trapsSrc, /errorCode\(e\)!=='42883'/);
 });
 
 test('runVerifiedOnceBatch sends begin, claims, all statements, and commit in one query on one checkout', async () => {
@@ -775,18 +778,18 @@ test('new student route bundles run in 1 checkout against real Recall migrations
     },
     studentId,
     [
-      'select traps.overview() as r',
+      'select traps.settings_counts() as r',
       'select traps.study_profile() as r',
       'select traps.resolved_issues_count() as r',
-      'select traps.suspended_items() as r',
+      'select traps.bank_subjects() as r',
     ],
   );
   assert.equal(settingsConnects, 1);
   assert.equal(settingsRes.length, 4);
-  assert.ok(Array.isArray(settingsRes[0].rows[0]?.r?.concepts));
+  assert.ok(Array.isArray(settingsRes[3].rows[0]?.r));
+  assert.equal(typeof settingsRes[0].rows[0]?.r?.conceptCount, 'number');
   assert.equal(typeof settingsRes[1].rows[0]?.r?.exam, 'string');
   assert.equal(settingsRes[2].rows[0]?.r, 0);
-  assert.ok(Array.isArray(settingsRes[3].rows[0]?.r));
 
   // 2. trapsBundle (1 checkout via runVerifiedOnceBatch)
   let trapsConnects = 0;

@@ -15,6 +15,7 @@ import {parseBankTab} from '../../../../lib/bank-tabs';
 import {QuizFlow} from '../../../../components/student/QuizFlow';
 import {MockExamFlow} from '../../../../components/student/MockExamFlow';
 import {ServerMockFlow} from '../../../../components/student/ServerMockFlow';
+import {MockReviewClient} from '../../../../components/student/MockReviewClient';
 import Landing from '../../../../components/Landing';
 import {ProgressView} from '../../../../components/student/ProgressView';
 import OnboardingFlow from '../../../../components/student/OnboardingFlow';
@@ -40,6 +41,7 @@ import type {
   BankSubject,
   ConceptClearance,
   ContrastCard,
+  CustomRun,
   Home,
   MockReviewItem,
   Overview,
@@ -224,20 +226,38 @@ const PREVIEW_MOCK_RESULT: ServerMockResult = {
 };
 
 const PROGRESS: Progress = {
-  streak: 4, answered: 86, answeredToday: 7, dailyDoneToday: 7, dueToday: 5, dailySize: 20,
+  streak: 4, answered: 1240, answeredToday: 7, dailyDoneToday: 7, dueToday: 5, dailySize: 20,
   subjects: [
     {subject: 'Anatomy', answered: 30, correct: 21},
     {subject: 'Physiology', answered: 28, correct: 13},
     {subject: 'Pathology', answered: 28, correct: 19},
   ],
   retention: {answered: 24, correct: 17},
+  pacing: {
+    targetSec: 63,
+    measuredCount: 1240,
+    avgSecPerQuestion: 58,
+    buckets: {
+      rushed: {count: 19, correct: 6, wrong: 13},
+      onPace: {count: 892, correct: 678, wrong: 214},
+      overtime: {count: 329, correct: 178, wrong: 151},
+    },
+    bySubject: [
+      {subject: 'Pharmacology', measuredCount: 180, avgSec: 79, overtimeCount: 18, rushedWrongCount: 2},
+      {subject: 'Medicine', measuredCount: 240, avgSec: 72, overtimeCount: 14, rushedWrongCount: 3},
+      {subject: 'Pathology', measuredCount: 210, avgSec: 65, overtimeCount: 9, rushedWrongCount: 1},
+      {subject: 'Surgery', measuredCount: 200, avgSec: 61, overtimeCount: 5, rushedWrongCount: 4},
+      {subject: 'Microbiology', measuredCount: 210, avgSec: 52, overtimeCount: 2, rushedWrongCount: 2},
+      {subject: 'Anatomy', measuredCount: 200, avgSec: 46, overtimeCount: 1, rushedWrongCount: 1},
+    ],
+  },
   baseline: {startedAt: '2026-11-20T00:00:00Z', finishedAt: '2026-11-20T00:00:00Z', total: 20, answered: 20, correct: 9,
     bySubject: [{subject: 'Anatomy', answered: 7, correct: 3}]},
   recheck: null, comparison: null,
   recheckOpensOn: '2026-12-20', recheckOpensAt: '2026-12-20T10:12:00+05:30', recheckOpen: false,
 };
 const FIRST_PROGRESS: Progress = {...PROGRESS, streak: 0, answered: 0, answeredToday: 0, dailyDoneToday: 0, dueToday: 0,
-  subjects: [], retention: {answered: 0, correct: 0}, baseline: null, recheckOpensOn: null, recheckOpensAt: null, recheckOpen: false};
+  subjects: [], retention: {answered: 0, correct: 0}, pacing: null, baseline: null, recheckOpensOn: null, recheckOpensAt: null, recheckOpen: false};
 
 const REGISTER_SIZES: [string, number][] = [['Anatomy', 223], ['Medicine', 1171], ['Pathology', 593], ['Pharmacology', 568], ['Physiology', 394], ['Radiology', 11]];
 const HOME: Home = {
@@ -371,6 +391,8 @@ const MOCK_REVIEW_ITEMS: MockReviewItem[] = [
     confidence: 'sure',
     marked: true,
     outcome: 'wrong',
+    saved: true,
+    note: "Remember: option A is the primary branch; do not confuse with option B's proximal course.",
   },
 ];
 
@@ -379,9 +401,11 @@ const PAUSED_ITEMS: SuspendedItemRow[] = [
     itemId: '00000000-0000-4000-8000-0000000000p1',
     conceptId: 'FIX-a',
     title: 'Fixture concept A',
-    subject: 'Anatomy',
+    subject: 'Pharmacology',
     stemPreview: 'Fixture question 1: which option is the placeholder answer?',
     suspendedAt: '2026-12-09T09:00:00Z',
+    suspendReason: 'leech',
+    lapses: 8,
   },
   {
     itemId: '00000000-0000-4000-8000-0000000000p2',
@@ -390,6 +414,8 @@ const PAUSED_ITEMS: SuspendedItemRow[] = [
     subject: 'Pathology',
     stemPreview: 'Fixture question 2: which option is the placeholder answer?',
     suspendedAt: '2026-12-07T14:30:00Z',
+    suspendReason: 'manual',
+    lapses: 2,
   },
 ];
 
@@ -554,6 +580,57 @@ function screen(name: string, query: Record<string, string | string[] | undefine
           reviewBasis: 'clinician' as const,
         },
       ];
+      const previewNowMs = Date.parse('2026-12-12T12:00:00Z');
+      const bankRecentRuns: CustomRun[] = [
+        {
+          runId: '00000000-0000-4000-8000-0000000000d1',
+          seed: '000000000000000000000000000000a1',
+          subjects: ['Medicine', 'Pharmacology'],
+          sources: ['unseen'],
+          difficulty: 'any',
+          checkpointSize: 20,
+          resumeHash: '000000000000000000000000000000b1',
+          resumeItemId: '00000000-0000-4000-8000-0000000000e1',
+          answeredCount: 7,
+          correctCount: 5,
+          status: 'active',
+          createdAt: '2026-12-12T11:30:00Z',
+          updatedAt: '2026-12-12T11:48:00Z',
+          completedAt: null,
+        },
+        {
+          runId: '00000000-0000-4000-8000-0000000000d2',
+          seed: '000000000000000000000000000000a2',
+          subjects: ['Pathology'],
+          sources: ['wrong'],
+          difficulty: 'any',
+          checkpointSize: 20,
+          resumeHash: '000000000000000000000000000000b2',
+          resumeItemId: '00000000-0000-4000-8000-0000000000e2',
+          answeredCount: 20,
+          correctCount: 15,
+          status: 'completed',
+          createdAt: '2026-12-11T09:00:00Z',
+          updatedAt: '2026-12-11T10:00:00Z',
+          completedAt: '2026-12-11T10:00:00Z',
+        },
+        {
+          runId: '00000000-0000-4000-8000-0000000000d3',
+          seed: '000000000000000000000000000000a3',
+          subjects: null,
+          sources: ['all'],
+          difficulty: 'hard',
+          checkpointSize: 10,
+          resumeHash: '000000000000000000000000000000b3',
+          resumeItemId: '00000000-0000-4000-8000-0000000000e3',
+          answeredCount: 10,
+          correctCount: 8,
+          status: 'completed',
+          createdAt: '2026-12-09T09:00:00Z',
+          updatedAt: '2026-12-09T10:00:00Z',
+          completedAt: '2026-12-09T10:00:00Z',
+        },
+      ];
       return (
         <div className="rd-bank-page">
           <div className="rd-bank-head">
@@ -565,6 +642,8 @@ function screen(name: string, query: Record<string, string | string[] | undefine
             poolCounts={{...BANK_POOL_COUNTS, saved: emptySaved ? 0 : 3}}
             savedSize={20}
             contrasts={bankContrasts}
+            recentRuns={bankRecentRuns}
+            nowMs={previewNowMs}
             initialTab={parseBankTab(q('tab'))}
             savedSeed="00000000000000000000000000000001"
             preview
@@ -574,10 +653,14 @@ function screen(name: string, query: Record<string, string | string[] | undefine
     }
     case 'bank-subject': {
       const subject = 'Anatomy';
-      const total = BANK_CONCEPTS.reduce((s, c) => s + c.total, 0);
-      const answered = BANK_CONCEPTS.reduce((s, c) => s + c.answered, 0);
-      const correct = BANK_CONCEPTS.reduce((s, c) => s + c.correct, 0);
-      const wrong = BANK_CONCEPTS.reduce((s, c) => s + c.wrong, 0);
+      const isDone = q('state') === 'done';
+      const displayConcepts = isDone
+        ? BANK_CONCEPTS.map((c) => ({...c, answered: c.total, correct: c.total - c.wrong}))
+        : BANK_CONCEPTS;
+      const total = displayConcepts.reduce((s, c) => s + c.total, 0);
+      const answered = displayConcepts.reduce((s, c) => s + c.answered, 0);
+      const correct = displayConcepts.reduce((s, c) => s + c.correct, 0);
+      const wrong = displayConcepts.reduce((s, c) => s + c.wrong, 0);
       return (
         <div className="student-stack">
           <p className="ui-caption"><Link href="/bank">All questions</Link></p>
@@ -586,7 +669,7 @@ function screen(name: string, query: Record<string, string | string[] | undefine
             <h1 className="student-h1">{subject}</h1>
           </div>
           <p className="student-muted">
-            {n(total)} questions in {n(BANK_CONCEPTS.length)} concepts. {n(answered)} answered, {n(wrong)} to fix.
+            {n(total)} questions in {n(displayConcepts.length)} concepts. {n(answered)} answered, {n(wrong)} to fix.
           </p>
           <ChartTip>
             <CoverageBar right={correct} wrong={wrong} total={total} label={subject} />
@@ -594,8 +677,8 @@ function screen(name: string, query: Record<string, string | string[] | undefine
           <CoverageLegend />
           <SubjectPracticeShell
             subject={subject}
-            concepts={BANK_CONCEPTS}
-            poolCounts={{unseen: 14, wrong: 5, guessed_right: 3, confident_miss: 2, due_week: 4, saved: 1, all: total}}
+            concepts={displayConcepts}
+            poolCounts={{unseen: isDone ? 0 : 14, wrong: 5, guessed_right: 3, confident_miss: 2, due_week: 4, saved: 1, all: total}}
             initialSetSize={20}
             preview
           />
@@ -678,9 +761,9 @@ function screen(name: string, query: Record<string, string | string[] | undefine
     case 'study':
       return <StudyFlow initial={CARD} preview />;
     case 'receipt':
-      return <ReceiptView receipt={RECEIPT} />;
+      return <ReceiptView receipt={RECEIPT} preview />;
     case 'traps':
-      return <TrapsView overview={OVERVIEW} recentMocks={RECENT_MOCKS} tab={parseTab(q('tab'))} />;
+      return <TrapsView overview={OVERVIEW} recentMocks={RECENT_MOCKS} tab={parseTab(q('tab'))} preview />;
     case 'trap-concept': {
       const doneCount = Math.min(1, CONCEPT_CLEARANCE.sureCorrect.length);
       return (
@@ -754,48 +837,12 @@ function screen(name: string, query: Record<string, string | string[] | undefine
       return (
         <div className="student-stack focus-session">
           <FocusHeader label="Mock review" exitHref="/mock" />
-          <h1 className="student-h1">Wrong answers</h1>
-          <p className="ui-small student-muted ui-num">1 question, 1 marked Sure (shown first).</p>
-          <LinkButton href="/preview/practice" size="lg" className="student-cta">
-            Practise the Sure misses
-          </LinkButton>
-          <ol className="student-list" aria-label="Wrong answers">
-            {MOCK_REVIEW_ITEMS.map((it) => (
-              <li key={it.itemIndex} className="ui-card student-section">
-                <p className="ui-small student-muted ui-num">
-                  Q{it.itemIndex + 1} · {it.subject} · {it.title}
-                  {it.confidence ? ` · You chose ${CONFIDENCE_LABEL[it.confidence]}` : ''}
-                </p>
-                <p className="q2-stem">{it.stem}</p>
-                <div className="student-stack" role="list">
-                  {it.options.map((o, i) => {
-                    const isKey = it.answerIndices.includes(i);
-                    const picked = it.selectedIndices.includes(i);
-                    return (
-                      <div role="listitem" key={i}>
-                        <OptionButton
-                          letter={letter(i)}
-                          state={isKey ? 'correct' : picked ? 'wrong' : 'dimmed'}
-                          disabled
-                          compact
-                        >
-                          {o.text}
-                        </OptionButton>
-                        {o.rationale && (isKey || picked) ? (
-                          <section className={isKey ? 'q2-why q2-why--ok' : 'q2-why q2-why--wrong'}>
-                            <p>
-                              <strong>{isKey ? `Why ${letter(i)}.` : `Why not ${letter(i)}.`}</strong> {o.rationale}
-                            </p>
-                          </section>
-                        ) : null}
-                      </div>
-                    );
-                  })}
-                </div>
-              </li>
-            ))}
-          </ol>
-          <LinkButton href="/preview/mock" variant="secondary">Back to Timed mock</LinkButton>
+          <h1 className="student-h1">Mock review</h1>
+          <MockReviewClient
+            sessionId="00000000-0000-4000-8000-000000000001"
+            items={MOCK_REVIEW_ITEMS}
+            preview
+          />
         </div>
       );
     case 'onboarding': {
@@ -831,12 +878,23 @@ function screen(name: string, query: Record<string, string | string[] | undefine
               reminderTz: 'Asia/Kolkata',
               reminderEnabled: !isGuest || hasPush,
               reminderChannel: hasPush ? 'push' : 'email',
+              dailyNewCap: 15,
+              dailyReviewCap: 60,
+              desiredRetention: 90,
+              leechThreshold: 8,
+              leechAction: 'suspend',
             }}
             hasPushSubscription={hasPush}
             initialTargetSitting="2027-05-01"
             sittingOptions={sittingMonthOptions()}
             pausedCount={3}
             resolvedReportsCount={1}
+            bankSubjects={[
+              {subject: 'Pharmacology', total: 420, answered: 420, correct: 360, wrong: 60, concepts: 42},
+              {subject: 'Pathology', total: 510, answered: 510, correct: 430, wrong: 80, concepts: 51},
+              {subject: 'Anatomy', total: 480, answered: 310, correct: 250, wrong: 60, concepts: 48},
+              {subject: 'Medicine', total: 620, answered: 290, correct: 210, wrong: 80, concepts: 62},
+            ]}
             concepts={OVERVIEW.concepts}
             guest={isGuest}
             canUpgradeEmail={isGuest && q('upgrade') !== '0'}
@@ -859,7 +917,7 @@ function screen(name: string, query: Record<string, string | string[] | undefine
           <header className="student-section">
             <h1 className="rd-h1">Paused cards</h1>
             <p className="ui-small student-muted">
-              Suspended questions stay out of your daily practice, review queues, and study cards until you un-suspend them.
+              Paused cards stay out of your daily practice, review queues, and study cards until you resume them.
             </p>
           </header>
           <SuspendedItemsList initialItems={q('state') === 'empty' ? [] : PAUSED_ITEMS} preview />

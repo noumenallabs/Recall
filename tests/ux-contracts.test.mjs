@@ -43,8 +43,8 @@ test('writes without a session report failure, not success', () => {
   const actions = src('app/student-actions.ts');
   assert.doesNotMatch(actions, /await traps\.\w+\([^)]*\);return true;/);
   const lib = src('lib/traps.ts');
-  for (const name of ['tagMiss', 'removeEntry', 'setPrefs', 'deleteMyData']) {
-    assert.match(lib, new RegExp(`export const ${name}=\\([^)]*\\)=>exec\\(`), name);
+  for (const name of ['tagMiss', 'removeEntry', 'updateGt', 'deleteGt', 'setPrefs', 'deleteMyData']) {
+    assert.match(lib, new RegExp(`export const ${name}=\\([^)]*\\)=>\\s*exec\\(`), name);
   }
   assert.match(lib, /export const nextCard=\(\)=>rpcBox</);
 });
@@ -267,7 +267,7 @@ test('SettingsForm shows Saving…, rolls back all preference fields on failed s
   assert.match(form, /\{saving \? 'Saving…' : status\?\.text\}/);
   assert.match(form, /announceAssertive/);
   assert.match(form, /function restorePrefs\(prev: PrefsSnapshot\)/);
-  for (const field of ['exam', 'showMarks', 'reminder', 'reminderTz', 'reminderEnabled', 'reminderChannel']) {
+  for (const field of ['exam', 'showMarks', 'reminder', 'reminderTz', 'reminderEnabled', 'reminderChannel', 'theme', 'textSize']) {
     assert.match(form, new RegExp(`prev\\.${field}`), `restorePrefs must restore ${field}`);
   }
   assert.match(form, /saveSeqRef/);
@@ -402,4 +402,64 @@ test('primary nav consolidates to four tabs, LogFlow owns Anki import, and Setti
   assert.match(settingsForm, /savePlannerAction/);
   assert.match(settingsForm, /href="\/settings\/paused"/);
   assert.match(settingsForm, /href="\/settings\/reports"/);
+});
+
+test('practice, study, and paused-cards screens use plain-language Skip today / Pause card / Resume labels and inline undo banner', () => {
+  const shell = src('components/student/PracticeSessionShell.tsx');
+  const footer = src('components/student/PracticeStickyFooter.tsx');
+  assert.match(footer, /Skip today/);
+  assert.match(footer, /Pause card/);
+  assert.doesNotMatch(footer, /'Bury'|'Suspend'|Burying…|Suspending…/);
+  assert.doesNotMatch(shell, />Bury</);
+  assert.doesNotMatch(shell, />Suspend</);
+  assert.doesNotMatch(shell, /Burying…|Suspending…/);
+
+  const study = src('components/student/StudyFlow.tsx');
+  assert.doesNotMatch(study, /'Bury'|'Suspend'|Burying…|Suspending…/);
+  assert.match(study, /Skipped until tomorrow\./);
+  assert.match(study, /Card paused\./);
+  assert.match(study, /announcePolite/);
+
+  const quiz = src('components/student/QuizFlow.tsx');
+  assert.match(quiz, /Skipped until tomorrow\./);
+  assert.match(quiz, /Card paused\./);
+  assert.match(quiz, /announcePolite/);
+
+  const banner = src('components/student/SessionActionBanner.tsx');
+  assert.match(banner, /href="\/settings\/paused"/);
+  assert.match(banner, /Paused cards/);
+  assert.match(banner, /aria-label="Dismiss notification"/);
+
+  const pausedList = src('components/student/SuspendedItemsList.tsx');
+  assert.match(pausedList, />\s*Resume\s*</);
+  assert.doesNotMatch(pausedList, /Un-suspend|suspend a question/i);
+
+  const pausedPage = src('app/(student)/settings/paused/page.tsx');
+  assert.match(pausedPage, /Paused cards/);
+  assert.doesNotMatch(pausedPage, /Suspended questions|un-suspend/i);
+});
+
+test('RootLayout hydrates theme and text-size cookies without FOUC and practice/mock headers expose ReadingControlsButton', () => {
+  const layout = src('app/layout.tsx');
+  assert.match(layout, /THEME_COOKIE/);
+  assert.match(layout, /TEXT_SIZE_COOKIE/);
+  assert.match(layout, /data-theme=\{theme === 'system' \? undefined : theme\}/);
+  assert.match(layout, /data-text-size=\{textSize\}/);
+
+  const globals = src('app/globals.css');
+  assert.match(globals, /--reading-scale:\s*1;/);
+  assert.match(globals, /\[data-text-size="s"\]\s*\{\s*--reading-scale:\s*0\.9;/);
+  assert.match(globals, /\[data-text-size="l"\]\s*\{\s*--reading-scale:\s*1\.15;/);
+  assert.match(globals, /\.student-stem\s*\{[^}]*font-size:\s*var\(--text-stem-scaled\)/);
+  assert.match(globals, /\.ui-option\s*\{[^}]*font-size:\s*var\(--text-option-scaled\)/);
+
+  const qCss = src('app/styles/redesign-question.css');
+  assert.match(qCss, /\.q2-stem\s*\{[^}]*font-size:\s*var\(--text-stem-scaled\)/);
+  assert.match(qCss, /\.q2-option__text\s*\{[^}]*font-size:\s*var\(--text-option-scaled\)/);
+
+  assert.match(src('components/student/FocusHeader.tsx'), /<ReadingControlsButton/);
+  assert.match(src('components/student/ServerMockFlow.tsx'), /<ReadingControlsButton/);
+  assert.match(src('components/student/ProfileScope.tsx'), /APPEARANCE_KEYS/);
+  assert.match(src('components/student/usePracticeSession.ts'), /data-reading-popover="true"/);
+  assert.match(src('components/student/useReviewShortcuts.ts'), /data-reading-popover="true"/);
 });

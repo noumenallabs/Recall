@@ -4,6 +4,7 @@ import {useEffect, useRef, useState} from 'react';
 import {Button, LinkButton} from '../ui/Button';
 import {Tag} from '../ui/Chip';
 import type {Confidence} from '../ui/ConfidenceStrip';
+import {useAnnouncer} from '../ui/LiveRegion';
 import type {Graded, StudyCard} from '../../lib/traps';
 import {applyOptionElimination, applyOptionSelection, type TextRange} from '../../lib/question-tools';
 import {newRequestKey, previewActions, realActions} from './actions';
@@ -12,6 +13,7 @@ import {FocusHeader} from './FocusHeader';
 import {ReviewProvenance} from './ReviewProvenance';
 import {PracticeSessionShell, PracticeSessionSummary} from './PracticeSessionShell';
 import {PracticeStickyFooter} from './PracticeStickyFooter';
+import {SessionActionBanner, type SessionActionBannerData} from './SessionActionBanner';
 import {usePracticeSession, useShortcutsEnabled} from './usePracticeSession';
 import {ClearedStamp} from '../svg/BrandMark';
 import {ClearedMark, TrapMarginHook} from '../svg/ExamPrimitives';
@@ -19,6 +21,7 @@ import {ClearedMark, TrapMarginHook} from '../svg/ExamPrimitives';
 type Phase = 'read' | 'test' | 'done';
 
 export function StudyFlow({initial, preview = false}: {initial: StudyCard | null; preview?: boolean}) {
+  const {announcePolite} = useAnnouncer();
   const act = preview ? previewActions : realActions;
   const [shortcutsEnabled] = useShortcutsEnabled();
   const [card, setCard] = useState<StudyCard | null>(initial);
@@ -34,7 +37,13 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
   const [skippable, setSkippable] = useState(false);
   const [canUndo, setCanUndo] = useState(false);
   const [actionBusy, setActionBusy] = useState<'undo' | 'bury' | 'suspend' | null>(null);
-  const [actionNotice, setActionNotice] = useState<string | null>(null);
+  const [actionBanner, setActionBanner] = useState<SessionActionBannerData | null>(null);
+  const [deferredCard, setDeferredCard] = useState<{
+    kind: 'skipped' | 'paused';
+    card: StudyCard;
+    position: number;
+    phase: 'read' | 'test';
+  } | null>(null);
   const [previewReload, setPreviewReload] = useState(0);
   const stem = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
@@ -51,7 +60,8 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     sending.current = true;
     setBusy(true);
     setError(null);
-    setActionNotice(null);
+    setActionBanner(null);
+    setDeferredCard(null);
     answerKey.current ??= newRequestKey();
     const payload = {
       requestKey: answerKey.current,
@@ -70,16 +80,20 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
       return;
     }
     session.setSyncState('saved');
+    session.hydrateRevealMeta(card.itemId, {saved: r.data.saved, note: r.data.note});
     setGraded(r.data);
     setCanUndo(true);
   }
 
-  async function next() {
+  async function next(preservedBanner?: SessionActionBannerData) {
     if (sending.current) return;
     sending.current = true;
     setBusy(true);
     setError(null);
-    setActionNotice(null);
+    if (!preservedBanner) {
+      setActionBanner(null);
+      setDeferredCard(null);
+    }
     const r = await act.nextCardAction();
     sending.current = false;
     setBusy(false);
@@ -96,6 +110,9 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     setConfidence(null);
     setGraded(null);
     setCanUndo(false);
+    if (preservedBanner) {
+      setActionBanner(preservedBanner);
+    }
     if (!r.data.card) {
       setCard(null);
       setPhase('done');
@@ -111,7 +128,8 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     sending.current = true;
     setActionBusy('undo');
     setError(null);
-    setActionNotice(null);
+    setActionBanner(null);
+    setDeferredCard(null);
     try {
       const r = await act.undoLastAttemptAction({itemId: card.itemId, mode: card.mode});
       if (!r.ok) {
@@ -123,7 +141,42 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
       setGraded(null);
       setCanUndo(false);
       setPreviewReload((n) => n + 1);
-      setActionNotice('Last answer undone. Choose again.');
+      const msg = 'Last answer undone. Choose again.';
+      setActionBanner({kind: 'notice', message: msg});
+      announcePolite(msg);
+    } finally {
+      sending.current = false;
+      setActionBusy(null);
+    }
+  }
+
+  async function undoDeferred() {
+    if (!deferredCard || sending.current || actionBusy) return;
+    sending.current = true;
+    setActionBusy('undo');
+    setError(null);
+    try {
+      const r = deferredCard.kind === 'paused'
+        ? await act.unsuspendItemAction(deferredCard.card.itemId)
+        : await act.unburyItemAction(deferredCard.card.itemId);
+      if (!r.ok) {
+        setError(r.message);
+        return;
+      }
+      answerKey.current = null;
+      session.resetForNextQuestion();
+      setCard(deferredCard.card);
+      setPosition(deferredCard.position);
+      setPhase(deferredCard.phase);
+      setSelected([]);
+      setConfidence(null);
+      setGraded(null);
+      setCanUndo(false);
+      setSkippable(false);
+      setDeferredCard(null);
+      const msg = 'Card restored.';
+      setActionBanner({kind: 'notice', message: msg});
+      announcePolite(msg);
     } finally {
       sending.current = false;
       setActionBusy(null);
@@ -135,16 +188,29 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     sending.current = true;
     setActionBusy('bury');
     setError(null);
-    setActionNotice(null);
     try {
       const r = await act.buryItemAction(card.itemId, card.mode);
       if (!r.ok) {
         setError(r.message);
         return;
       }
+      const msg = 'Skipped until tomorrow.';
+      const nextBanner: SessionActionBannerData = {
+        kind: 'skipped',
+        message: msg,
+        canUndo: true,
+      };
+      setDeferredCard({
+        kind: 'skipped',
+        card,
+        position,
+        phase: phase === 'test' ? 'test' : 'read',
+      });
+      setActionBanner(nextBanner);
+      announcePolite(msg);
       sending.current = false;
       setActionBusy(null);
-      await next();
+      await next(nextBanner);
       return;
     } finally {
       sending.current = false;
@@ -157,16 +223,30 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     sending.current = true;
     setActionBusy('suspend');
     setError(null);
-    setActionNotice(null);
     try {
       const r = await act.suspendItemAction(card.itemId, card.mode);
       if (!r.ok) {
         setError(r.message);
         return;
       }
+      const msg = 'Card paused. It will stay out of practice until you resume it.';
+      const nextBanner: SessionActionBannerData = {
+        kind: 'paused',
+        message: msg,
+        canUndo: true,
+        showPausedLink: true,
+      };
+      setDeferredCard({
+        kind: 'paused',
+        card,
+        position,
+        phase: phase === 'test' ? 'test' : 'read',
+      });
+      setActionBanner(nextBanner);
+      announcePolite(msg);
       sending.current = false;
       setActionBusy(null);
-      await next();
+      await next(nextBanner);
       return;
     } finally {
       sending.current = false;
@@ -258,7 +338,19 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
             </LinkButton>
           </>
         }
-      />
+      >
+        {actionBanner ? (
+          <SessionActionBanner
+            banner={actionBanner}
+            busy={actionBusy === 'undo'}
+            onUndo={deferredCard ? () => void undoDeferred() : undefined}
+            onDismiss={() => {
+              setActionBanner(null);
+              setDeferredCard(null);
+            }}
+          />
+        ) : null}
+      </PracticeSessionSummary>
     );
   }
 
@@ -299,7 +391,19 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
           phase="read"
           showShortcuts={shortcutsEnabled}
           error={error}
-          actionNotice={actionNotice}
+          actionBanner={
+            actionBanner ? (
+              <SessionActionBanner
+                banner={actionBanner}
+                busy={actionBusy === 'undo'}
+                onUndo={deferredCard ? () => void undoDeferred() : undefined}
+                onDismiss={() => {
+                  setActionBanner(null);
+                  setDeferredCard(null);
+                }}
+              />
+            ) : null
+          }
           canBury
           canSuspend
           actionBusy={actionBusy}
@@ -370,8 +474,14 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
       onFlushQueued={() => void session.flushQueued()}
       sourcesOpen={session.sourcesOpen}
       reportOpen={session.reportOpen}
+      noteOpen={session.noteOpen}
+      note={session.notesByItemId[card.itemId] ?? graded?.note ?? null}
+      noteBusy={session.noteBusy}
+      noteError={session.noteError}
       onToggleSources={session.toggleSources}
       onToggleReport={session.toggleReport}
+      onToggleNote={session.toggleNote}
+      onSaveNote={(text) => session.saveNote(card.itemId, text)}
       afterQuestion={
         graded?.cleared ? (
           <p className="student-cleared" style={{display: 'inline-flex', alignItems: 'center', gap: 8}}>
@@ -381,7 +491,12 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
         ) : null
       }
       error={error}
-      actionNotice={actionNotice}
+      actionBanner={actionBanner}
+      onUndoBanner={deferredCard ? () => void undoDeferred() : undefined}
+      onDismissBanner={() => {
+        setActionBanner(null);
+        setDeferredCard(null);
+      }}
       canUndo={Boolean(graded) && canUndo}
       canBury
       canSuspend

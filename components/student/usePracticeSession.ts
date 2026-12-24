@@ -8,16 +8,15 @@ import {
   clearGuestRenewalCookie,
   clearOfflineSyncReceipt,
   enqueueOfflineAction,
-  flushOfflineQueue,
+  flushOfflineQueueBatch,
   migrateOfflineQueue,
   readOfflineQueue,
   readOfflineSyncReceipt,
-  type OfflineAction,
 } from '../../lib/offline-queue';
 import {OFFLINE_STATE_EVENT, notifyOfflineStateChange, pruneOfflineDailyPackItem} from '../../lib/offline-pack';
 import {formatReconnectSyncAnnouncement, resolvePracticeShortcut, shouldEnqueueAnswerFailure} from '../../lib/practice-session';
 import type {ActionFailure, StudentActions} from './actions';
-import {replayAnswerAction} from './replay-answer';
+import {replayQueuedAnswers} from './replay-answer';
 import {
   SHORTCUTS_STORAGE_KEY,
   SHORTCUTS_CHANGE_EVENT,
@@ -42,6 +41,7 @@ export type OfflineAnswerPayload = {
   confidence: Confidence | null;
   mode: Mode;
   requestKey: string;
+  elapsedMs?: number | null;
 };
 
 export type SyncedAnswerSummary = {
@@ -149,6 +149,10 @@ export function usePracticeSession({
   const [intervalPreview, setIntervalPreview] = useState<ConfidencePreview | null>(null);
   const [savedIds, setSavedIds] = useState<Set<string>>(() => new Set());
   const [saveBusy, setSaveBusy] = useState(false);
+  const [notesByItemId, setNotesByItemId] = useState<Record<string, string | null>>({});
+  const [noteBusy, setNoteBusy] = useState(false);
+  const [noteError, setNoteError] = useState<string | null>(null);
+  const [noteOpen, setNoteOpen] = useState(false);
   const [queuedCount, setQueuedCount] = useState(0);
   const [queuedVersionChanged, setQueuedVersionChanged] = useState(0);
   const [syncedResults, setSyncedResults] = useState<SyncedAnswerSummary[]>([]);
@@ -217,39 +221,7 @@ export function usePracticeSession({
     flushingRef.current = true;
     setFlushing(true);
     try {
-      const result = await flushOfflineQueue(
-        async (entry: OfflineAction) => {
-          const p = (entry.payload ?? entry) as OfflineAnswerPayload;
-          const r = await replayAnswerAction({
-            itemId: p.itemId,
-            versionId: p.versionId,
-            selectedIndices: p.selectedIndices,
-            confidence: p.confidence,
-            mode: p.mode,
-            requestKey: p.requestKey,
-          });
-          if (r.ok) {
-            return {
-              ok: true,
-              summary: {
-                itemId: p.itemId,
-                title: p.title || 'Question',
-                correct: r.data.correct,
-                confidence: p.confidence,
-                dueOn: r.data.dueOn,
-              },
-            };
-          }
-          return {
-            ok: false,
-            versionChanged: Boolean('versionChanged' in r && r.versionChanged),
-            sessionExpired: Boolean('sessionExpired' in r && r.sessionExpired),
-            transportError: Boolean('transportError' in r && r.transportError),
-          };
-        },
-        window.localStorage,
-        scope,
-      );
+      const result = await flushOfflineQueueBatch(replayQueuedAnswers, window.localStorage, scope);
       const liveRemaining = readOfflineQueue(window.localStorage, scope).length;
       setQueuedCount(liveRemaining);
       const receipt = readOfflineSyncReceipt(window.localStorage, scope);
@@ -390,6 +362,7 @@ export function usePracticeSession({
   useEffect(() => {
     if (!active || disableShortcuts) return;
     function onKey(event: KeyboardEvent) {
+      if (document.querySelector('[data-reading-popover="true"]')) return;
       const target = event.target instanceof HTMLElement ? event.target : null;
       const isTextField = Boolean(target?.closest('input,select,textarea,[contenteditable=true]'));
       const isToolFocused = Boolean(target?.closest('[data-exam-tool="calculator"],[data-exam-tool="labs-search"]'));
@@ -514,19 +487,69 @@ export function usePracticeSession({
     [deferOnNetworkError, enqueueOfflineAnswer, itemTitle, onAnswerQueued],
   );
 
+  const saveNote = useCallback(
+    async (targetItemId: string, text: string): Promise<boolean> => {
+      if (noteBusy) return false;
+      const trimmed = text.trim();
+      setNoteError(null);
+      if (preview) {
+        setNotesByItemId((prev) => ({...prev, [targetItemId]: trimmed || null}));
+        return true;
+      }
+      setNoteBusy(true);
+      try {
+        const r = await act.saveQuestionNoteAction(targetItemId, trimmed);
+        if (!r.ok) {
+          setNoteError(r.message);
+          return false;
+        }
+        setNotesByItemId((prev) => ({...prev, [targetItemId]: r.data.note}));
+        return true;
+      } finally {
+        setNoteBusy(false);
+      }
+    },
+    [act, noteBusy, preview],
+  );
+
+  const hydrateRevealMeta = useCallback((targetItemId: string, meta: {saved?: boolean; note?: string | null}) => {
+    if (typeof meta.saved === 'boolean') {
+      setSavedIds((prev) => {
+        const next = new Set(prev);
+        if (meta.saved) next.add(targetItemId);
+        else next.delete(targetItemId);
+        return next;
+      });
+    }
+    if (meta.note !== undefined) {
+      setNotesByItemId((prev) => ({...prev, [targetItemId]: meta.note ?? null}));
+    }
+  }, []);
+
   const toggleSources = useCallback(() => {
     setSourcesOpen((v) => !v);
     setReportOpen(false);
+    setNoteOpen(false);
   }, []);
 
   const toggleReport = useCallback(() => {
     setReportOpen((v) => !v);
     setSourcesOpen(false);
+    setNoteOpen(false);
+  }, []);
+
+  const toggleNote = useCallback(() => {
+    setNoteOpen((v) => !v);
+    setSourcesOpen(false);
+    setReportOpen(false);
+    setNoteError(null);
   }, []);
 
   const resetForNextQuestion = useCallback(() => {
     setSourcesOpen(false);
     setReportOpen(false);
+    setNoteOpen(false);
+    setNoteError(null);
     setSyncState(null);
     setDeferredLocal(false);
   }, []);
@@ -538,6 +561,13 @@ export function usePracticeSession({
     savedIds,
     saveBusy,
     toggleSave,
+    notesByItemId,
+    noteBusy,
+    noteError,
+    noteOpen,
+    toggleNote,
+    saveNote,
+    hydrateRevealMeta,
     queuedCount,
     queuedVersionChanged,
     syncedResults,

@@ -21,7 +21,7 @@ const find = (itemId: string): SampleQuestion => ALL_QUESTIONS.find((q) => q.ite
 // Recall's spacing: a miss or a guess comes back tomorrow, Unsure-right in 2 days, Sure-right in 3.
 export const INTERVALS: IntervalPreview = {sure: 3, unsure: 2, guess: 1, wrong: 1, sameDay: false};
 
-export async function answerAction(input: {itemId: string; selectedIndices: number[]; confidence: 'sure' | 'unsure' | 'guess' | null; mode: string}) {
+export async function answerAction(input: {itemId: string; selectedIndices: number[]; confidence: 'sure' | 'unsure' | 'guess' | null; mode: string; elapsedMs?: number | null}) {
   const q = find(input.itemId);
   const correct = input.selectedIndices.length === 1 && input.selectedIndices[0] === q.answerIndex;
   const days = !correct || input.confidence === 'guess' ? 1 : input.confidence === 'sure' ? 3 : 2;
@@ -30,15 +30,66 @@ export async function answerAction(input: {itemId: string; selectedIndices: numb
   return ok(grade(q, input.selectedIndices, cleared, counts ? addDays(days) : null));
 }
 
+export async function answerBatchAction(input: {
+  answers: Array<{itemId: string; selectedIndices: number[]; confidence: 'sure' | 'unsure' | 'guess' | null; mode: string}>;
+}) {
+  return ok(
+    input.answers.map((a) => {
+      const q = find(a.itemId);
+      const correct = a.selectedIndices.length === 1 && a.selectedIndices[0] === q.answerIndex;
+      const days = !correct || a.confidence === 'guess' ? 1 : a.confidence === 'sure' ? 3 : 2;
+      const counts = ['daily', 'practice', 'retest', 'diagnostic', 'recheck'].includes(a.mode);
+      return {ok: true as const, correct, dueOn: counts ? addDays(days) : null};
+    }),
+  );
+}
+
 export const previewIntervalsAction = async () => ok(INTERVALS);
 export const undoLastAttemptAction = async (input?: {itemId?: string; mode?: string}) =>
   ok({undone: true, itemId: input?.itemId ?? THORACIC_DUCT.itemId, conceptId: THORACIC_DUCT.conceptId, mode: input?.mode ?? 'daily'});
 export const buryItemAction = async (itemId: string) => ok({itemId, buriedUntil: addDays(1)});
+export const unburyItemAction = async (itemId: string) => ok({itemId, buriedUntil: null});
 export const suspendItemAction = async (itemId: string) => ok({itemId, suspended: true});
 export const unsuspendItemAction = async (itemId: string) => ok({itemId, suspended: false});
 export const suspendedItemsAction = async () => ok([]);
 export const toggleSavedItemAction = async () => ok({saved: true});
+export const saveQuestionNoteAction = async (itemId: string, note: string) =>
+  ok({itemId, note: note.trim() ? note.trim() : null, updatedAt: note.trim() ? '2026-12-10T07:30:00.000Z' : null});
+export const getQuestionNotesAction = async () => ok({});
 export const setSetSizeAction = async (size: number) => ok(size);
+export const createCustomRunAction = async () => ok({
+  runId: '00000000-0000-4000-8000-0000000000c1',
+  seed: '0'.repeat(32),
+  subjects: null,
+  sources: ['unseen' as const],
+  difficulty: 'any' as const,
+  checkpointSize: 20 as const,
+  resumeHash: null,
+  resumeItemId: null,
+  answeredCount: 0,
+  correctCount: 0,
+  status: 'active' as const,
+  createdAt: `${TODAY}T00:00:00Z`,
+  updatedAt: `${TODAY}T00:00:00Z`,
+  completedAt: null,
+});
+export const updateCustomRunAction = async () => ok({
+  runId: '00000000-0000-4000-8000-0000000000c1',
+  seed: '0'.repeat(32),
+  subjects: null,
+  sources: ['unseen' as const],
+  difficulty: 'any' as const,
+  checkpointSize: 20 as const,
+  resumeHash: null,
+  resumeItemId: null,
+  answeredCount: 0,
+  correctCount: 0,
+  status: 'active' as const,
+  createdAt: `${TODAY}T00:00:00Z`,
+  updatedAt: `${TODAY}T00:00:00Z`,
+  completedAt: null,
+});
+export const dismissCustomRunAction = async () => ok(true);
 
 export const SOURCE_COUNTS: BankSourceCounts = {unseen: 2214, wrong: 41, guessed_right: 17, confident_miss: 9, due_week: 63, saved: 6, all: 2412};
 export const bankSourceCountsAction = async () => ok(SOURCE_COUNTS);
@@ -103,6 +154,7 @@ export const MOCK_SESSION: ServerMockSession = {
   }),
 };
 export const startMockAction = async () => ok(MOCK_SESSION);
+export const startCustomBlockAction = async () => ok(MOCK_SESSION);
 export const saveMockAnswerAction = async () => ok({ok: true, savedAt: MOCK_STARTED});
 export const advanceMockSectionAction = async () => ok(MOCK_SESSION);
 export const saveMockAnswersAction = async (input: {answers: unknown[]}) => ok({ok: true, savedCount: input.answers.length, savedAt: MOCK_STARTED});
@@ -138,6 +190,8 @@ export const DIAGNOSTIC_SUMMARY: DiagnosticSummary = {
 export const diagnosticSummaryAction = async () => ok(DIAGNOSTIC_SUMMARY);
 
 export const logGtAction = async () => ok('7c1e2a90-3b4d-4f6e-8a1b-9c0d2e3f4a5b');
+export const updateGtAction = async () => ok(true);
+export const deleteGtAction = async () => ok(true);
 let entry = 0;
 export const addEntryAction = async () => ok(`8d2f3b01-4c5e-4a7f-9b2c-${String(++entry).padStart(12, '0')}`);
 export const removeEntryAction = async () => ok(true);
@@ -176,11 +230,20 @@ export const dismissExamSetupAction = async () =>
     hasActivity: true,
     firstWeek: {baselineDone: false, dailyDone: false, blindSpotRedone: false, gtLogged: false},
   });
+export const setReadingPrefsAction = async () => ok(true);
 export const savePlannerAction = async (input: {examDate: string | null; dailyMinutes: number}) =>
   ok({targetSitting: input.examDate, dailyMinutes: input.dailyMinutes, dailySize: 20, missedDays: 0});
 export const savePushSubscriptionAction = async () => ok(true);
 export const deletePushSubscriptionAction = async () => ok(true);
 export const deleteMyDataAction = async () => ok(true);
+export const resetQbankProgressAction = async (input: {subjects: string[] | null; keepSchedules: boolean}) =>
+  ok({
+    scope: input.subjects && input.subjects.length > 0 ? ('subjects' as const) : ('all' as const),
+    subjects: input.subjects ?? [],
+    resetAt: `${TODAY}T00:00:00.000Z`,
+    keptSchedules: input.keepSchedules,
+    schedulesCleared: 0,
+  });
 export const markTipSeenAction = async () => ok(true);
 export const muteTipsAction = async () => ok(true);
 export const dismissFirstWeekAction = async () => ok(true);
