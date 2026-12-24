@@ -43,7 +43,7 @@ test('ServerMockFlow passes a stable onSelect callback to a memoized Palette', (
 
 test('ServerMockFlow uses sticky telemetry bar, .q2-stem, sticky desktop palette rail, and .msheet-table results', () => {
   const flow = src('components/student/ServerMockFlow.tsx');
-  assert.match(flow, /<h2 className="q2-stem">\{item\.stem\}<\/h2>/);
+  assert.match(flow, /<h2 className="q2-stem">\s*<HighlightableStem\s+stem=\{item\.stem\}/);
   assert.doesNotMatch(flow, /className="student-stem"/);
   assert.match(flow, /className="mp-mock-shell"/);
   assert.match(flow, /className="mp-mock-shell__main"/);

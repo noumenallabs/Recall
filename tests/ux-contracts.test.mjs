@@ -301,7 +301,7 @@ test('PWA banner controls use 44px production touch targets, container-wide alig
   const pwa = src('components/ui/PwaManager.tsx');
   assert.match(pwa, /previewState\?:\s*'offline' \| 'pending' \| 'install'/);
   const openPaperLinks = [...pwa.matchAll(/<Link\s+href="\/practice"\s+className="([^"]+)">\s*Open Today’s paper\s*<\/Link>/g)];
-  assert.equal(openPaperLinks.length, 2, 'Both offline and pending banners render the Open Today’s paper link');
+  assert.equal(openPaperLinks.length, 3, 'Offline, pending and synced banners all render the Open Today’s paper link');
   for (const [, cls] of openPaperLinks) {
     assert.equal(cls, 'pwa-banner__btn', 'Open Today’s paper link must use primary .pwa-banner__btn styling');
   }

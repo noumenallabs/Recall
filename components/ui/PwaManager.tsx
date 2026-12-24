@@ -5,7 +5,7 @@ import Link from 'next/link';
 import {usePathname} from 'next/navigation';
 import {BrandMark} from '../svg/BrandMark';
 import {OfflineSyncGlyph} from '../svg/ExamPrimitives';
-import {getOfflineQueueCount} from '../../lib/offline-queue';
+import {getOfflineQueueCount, getOfflineSyncReceiptCount} from '../../lib/offline-queue';
 import {OFFLINE_STATE_EVENT, readOfflinePackMeta} from '../../lib/offline-pack';
 import {useAnnouncer} from './LiveRegion';
 
@@ -41,6 +41,7 @@ export function PwaManager({previewState}: PwaManagerProps = {}) {
   const [offline, setOffline] = useState(previewState === 'offline');
   const [cachedPackCount, setCachedPackCount] = useState(0);
   const [pendingCount, setPendingCount] = useState(0);
+  const [syncedCount, setSyncedCount] = useState(0);
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [showInstall, setShowInstall] = useState(previewState === 'install');
   const {announceAssertive, announcePolite} = useAnnouncer();
@@ -59,6 +60,7 @@ export function PwaManager({previewState}: PwaManagerProps = {}) {
       const meta = readOfflinePackMeta(window.localStorage, scope);
       setCachedPackCount(meta?.count ?? 0);
       setPendingCount(getOfflineQueueCount(window.localStorage, scope));
+      setSyncedCount(getOfflineSyncReceiptCount(window.localStorage, scope));
     };
     syncOfflineState();
     window.addEventListener('online', syncOfflineState);
@@ -134,7 +136,9 @@ export function PwaManager({previewState}: PwaManagerProps = {}) {
   const isInstall = previewState ? previewState === 'install' : showInstall;
   const effectiveCachedPackCount = previewState === 'offline' ? 5 : cachedPackCount;
   const effectivePendingCount = previewState ? (previewState === 'pending' ? 2 : 0) : pendingCount;
-  if (!isOffline && effectivePendingCount === 0 && !isInstall) return null;
+  const effectiveSyncedCount = previewState ? 0 : syncedCount;
+  const showSyncedBanner = !isOffline && effectivePendingCount === 0 && effectiveSyncedCount > 0 && !onPracticeRoute;
+  if (!isOffline && effectivePendingCount === 0 && !showSyncedBanner && !isInstall) return null;
 
   const pendingLabel =
     effectivePendingCount > 0
@@ -144,7 +148,7 @@ export function PwaManager({previewState}: PwaManagerProps = {}) {
   return (
     <div
       role="region"
-      aria-label={isOffline || effectivePendingCount > 0 ? 'Offline and sync status' : 'Install Recall'}
+      aria-label={isOffline || effectivePendingCount > 0 || showSyncedBanner ? 'Offline and sync status' : 'Install Recall'}
       className={previewState ? 'pwa-banner pwa-banner--inline' : 'pwa-banner'}
     >
       {isOffline ? (
@@ -184,6 +188,21 @@ export function PwaManager({previewState}: PwaManagerProps = {}) {
               Open Today’s paper
             </Link>
           ) : null}
+        </div>
+      ) : showSyncedBanner ? (
+        <div className="pwa-banner__row">
+          <p className="pwa-banner__text pwa-banner__text--icon">
+            <OfflineSyncGlyph mode="syncing" size={16} />
+            <span>
+              <strong>
+                Synced {effectiveSyncedCount} offline {effectiveSyncedCount === 1 ? 'answer' : 'answers'}.
+              </strong>{' '}
+              Open Today’s paper to review results.
+            </span>
+          </p>
+          <Link href="/practice" className="pwa-banner__btn">
+            Open Today’s paper
+          </Link>
         </div>
       ) : (
         <div className="pwa-banner__row">

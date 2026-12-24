@@ -1,6 +1,8 @@
 export const OFFLINE_QUEUE_KEY: string;
 export const OFFLINE_QUEUE_TTL_MS: number;
 export const GUEST_RENEWAL_COOKIE: string;
+export const OFFLINE_SYNC_RECEIPT_KEY: string;
+export const OFFLINE_SYNC_RECEIPT_TTL_MS: number;
 
 export interface OfflineAction {
   idempotencyKey: string;
@@ -16,10 +18,53 @@ export interface StorageLike {
   removeItem(key: string): void;
 }
 
+export interface OfflineSyncResultInput {
+  idempotencyKey?: string;
+  itemId: string;
+  title?: string;
+  correct: boolean;
+  confidence: 'sure' | 'unsure' | 'guess' | null;
+  dueOn: string | null;
+  syncedAt?: number;
+}
+
+export interface OfflineSyncResultEntry {
+  idempotencyKey: string;
+  itemId: string;
+  title: string;
+  correct: boolean;
+  confidence: 'sure' | 'unsure' | 'guess' | null;
+  dueOn: string | null;
+  syncedAt: number;
+}
+
+export interface OfflineSyncVersionNoticeInput {
+  idempotencyKey: string;
+  itemId?: string;
+  title?: string;
+  versionId?: string;
+  syncedAt?: number;
+}
+
+export interface OfflineSyncVersionNoticeEntry {
+  idempotencyKey: string;
+  itemId: string;
+  title: string;
+  versionId: string;
+  syncedAt: number;
+}
+
+export interface OfflineSyncReceipt {
+  syncedResults: OfflineSyncResultEntry[];
+  versionChanged: OfflineSyncVersionNoticeEntry[];
+  updatedAt: number | null;
+}
+
 export type FlushSenderOutcome =
   | boolean
   | {
       ok: boolean;
+      summary?: OfflineSyncResultInput;
       versionChanged?: boolean;
       sessionExpired?: boolean;
       transportError?: boolean;
@@ -51,11 +96,32 @@ export function migrateOfflineQueue(
   storage?: StorageLike | null,
   now?: number,
 ): OfflineAction[];
+export function syncReceiptStorageKey(scopeKey?: string | null): string;
 export function readOfflineQueue(storage?: StorageLike | null, scopeKey?: string | null, now?: number): OfflineAction[];
 export function enqueueOfflineAction(action: OfflineAction, storage?: StorageLike | null, scopeKey?: string | null): OfflineAction[];
 export function removeOfflineAction(idempotencyKey: string, storage?: StorageLike | null, scopeKey?: string | null): OfflineAction[];
 export function clearOfflineQueue(storage?: StorageLike | null, scopeKey?: string | null): void;
 export function getOfflineQueueCount(storage?: StorageLike | null, scopeKey?: string | null): number;
+export function readOfflineSyncReceipt(
+  storage?: StorageLike | null,
+  scopeKey?: string | null,
+  now?: number,
+): OfflineSyncReceipt;
+export function appendOfflineSyncReceipt(
+  entries: {
+    syncedResults?: OfflineSyncResultInput[];
+    versionChanged?: OfflineSyncVersionNoticeInput[];
+  },
+  storage?: StorageLike | null,
+  scopeKey?: string | null,
+  now?: number,
+): OfflineSyncReceipt;
+export function clearOfflineSyncReceipt(storage?: StorageLike | null, scopeKey?: string | null): void;
+export function getOfflineSyncReceiptCount(
+  storage?: StorageLike | null,
+  scopeKey?: string | null,
+  now?: number,
+): number;
 export function flushOfflineQueue(
   sender: (item: OfflineAction) => Promise<FlushSenderOutcome>,
   storage?: StorageLike | null,

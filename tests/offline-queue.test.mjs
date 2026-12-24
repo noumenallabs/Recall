@@ -4,15 +4,22 @@ import {readFileSync} from 'node:fs';
 import {
   GUEST_RENEWAL_COOKIE,
   OFFLINE_QUEUE_TTL_MS,
+  OFFLINE_SYNC_RECEIPT_KEY,
+  OFFLINE_SYNC_RECEIPT_TTL_MS,
+  appendOfflineSyncReceipt,
+  clearOfflineSyncReceipt,
   enqueueOfflineAction,
   flushOfflineQueue,
   getOfflineQueueCount,
+  getOfflineSyncReceiptCount,
   migrateOfflineQueue,
   queueStorageKey,
   readGuestRenewalCookie,
   readOfflineQueue,
+  readOfflineSyncReceipt,
   removeOfflineAction,
   shouldMigrateGuestQueue,
+  syncReceiptStorageKey,
 } from '../lib/offline-queue.mjs';
 
 function memoryStorage() {
@@ -423,4 +430,218 @@ test('guest renewal handoff and inline renewal are wired across /start, ProfileS
     assert.match(content, /renewError=\{session\.renewError\}/, `${file} should wire renewError`);
     assert.match(content, /onRenewGuest=\{\(\) => \{[\s\S]*?session\.renewGuestAndFlush\(\);[\s\S]*?\}\}/, `${file} should wire onRenewGuest`);
   }
+});
+
+test('sync receipt uses recall. profile-scoped key, whitelists fields, deduplicates by idempotencyKey, expires after 24h, and clears on dismiss', () => {
+  const store = memoryStorage();
+  const t0 = Date.UTC(2026, 11, 10, 12, 0, 0);
+
+  assert.equal(OFFLINE_SYNC_RECEIPT_KEY.startsWith('recall.'), true);
+  assert.equal(syncReceiptStorageKey('profile-a'), `${OFFLINE_SYNC_RECEIPT_KEY}.profile-a`);
+  assert.equal(syncReceiptStorageKey(null), OFFLINE_SYNC_RECEIPT_KEY);
+  assert.equal(getOfflineSyncReceiptCount(store, 'profile-a', t0), 0);
+
+  appendOfflineSyncReceipt(
+    {
+      syncedResults: [
+        {
+          idempotencyKey: 'rk-1',
+          itemId: 'item-1',
+          title: 'Mitral stenosis',
+          correct: true,
+          confidence: 'sure',
+          dueOn: '2026-12-15',
+          // Sensitive / extraneous fields must be stripped before persistence.
+          answerKey: [1],
+          rationale: 'Should never be stored',
+          userId: 'raw-user-id-123',
+        },
+        {
+          idempotencyKey: 'rk-1',
+          itemId: 'item-1',
+          title: 'Duplicate ignored',
+          correct: false,
+          confidence: 'guess',
+          dueOn: '2026-12-11',
+        },
+      ],
+      versionChanged: [
+        {
+          idempotencyKey: 'rk-vc-1',
+          itemId: 'item-2',
+          title: 'Updated ECG stem',
+          versionId: 'v2',
+          rationale: 'Also stripped',
+        },
+        {
+          idempotencyKey: 'rk-vc-1',
+          itemId: 'item-2',
+          title: 'Duplicate version notice',
+          versionId: 'v3',
+        },
+      ],
+    },
+    store,
+    'profile-a',
+    t0,
+  );
+
+  // Scoped isolation: profile-b sees nothing
+  assert.equal(getOfflineSyncReceiptCount(store, 'profile-b', t0), 0);
+  assert.equal(getOfflineSyncReceiptCount(store, 'profile-a', t0), 2);
+
+  // Raw stored JSON must never contain sensitive fields
+  const rawStored = store.getItem(syncReceiptStorageKey('profile-a'));
+  assert.ok(rawStored);
+  assert.doesNotMatch(rawStored, /answerKey|rationale|raw-user-id-123/);
+
+  const receipt = readOfflineSyncReceipt(store, 'profile-a', t0 + 1000);
+  assert.equal(receipt.syncedResults.length, 1);
+  assert.deepEqual(receipt.syncedResults[0], {
+    idempotencyKey: 'rk-1',
+    itemId: 'item-1',
+    title: 'Mitral stenosis',
+    correct: true,
+    confidence: 'sure',
+    dueOn: '2026-12-15',
+    syncedAt: t0,
+  });
+  assert.equal(receipt.versionChanged.length, 1);
+  assert.deepEqual(receipt.versionChanged[0], {
+    idempotencyKey: 'rk-vc-1',
+    itemId: 'item-2',
+    title: 'Updated ECG stem',
+    versionId: 'v2',
+    syncedAt: t0,
+  });
+
+  // Appending another entry deduplicates existing keys and adds new ones
+  appendOfflineSyncReceipt(
+    {
+      syncedResults: [
+        {idempotencyKey: 'rk-1', itemId: 'item-1', title: 'Dup again', correct: false, confidence: null, dueOn: null},
+        {idempotencyKey: 'rk-2', itemId: 'item-3', title: 'Aortic stenosis', correct: false, confidence: 'unsure', dueOn: '2026-12-11'},
+      ],
+    },
+    store,
+    'profile-a',
+    t0 + 60_000,
+  );
+  assert.equal(getOfflineSyncReceiptCount(store, 'profile-a', t0 + 60_000), 3);
+
+  // Entries older than 24h are pruned on read while fresher entries remain
+  const justAfterFirstExpires = t0 + OFFLINE_SYNC_RECEIPT_TTL_MS + 1000;
+  const partiallyExpired = readOfflineSyncReceipt(store, 'profile-a', justAfterFirstExpires);
+  assert.deepEqual(partiallyExpired.syncedResults.map((r) => r.idempotencyKey), ['rk-2']);
+  assert.equal(partiallyExpired.versionChanged.length, 0);
+
+  // Once all entries expire, storage key is cleaned up
+  const allExpired = readOfflineSyncReceipt(store, 'profile-a', t0 + OFFLINE_SYNC_RECEIPT_TTL_MS + 120_000);
+  assert.equal(allExpired.syncedResults.length, 0);
+  assert.equal(allExpired.versionChanged.length, 0);
+  assert.equal(store.getItem(syncReceiptStorageKey('profile-a')), null);
+
+  // Dismissal clears only the target profile scope
+  appendOfflineSyncReceipt(
+    {syncedResults: [{idempotencyKey: 'rk-3', itemId: 'item-4', title: 'PDA', correct: true, confidence: 'sure', dueOn: null}]},
+    store,
+    'profile-a',
+    t0,
+  );
+  appendOfflineSyncReceipt(
+    {syncedResults: [{idempotencyKey: 'rk-4', itemId: 'item-5', title: 'VSD', correct: true, confidence: 'sure', dueOn: null}]},
+    store,
+    'profile-b',
+    t0,
+  );
+  clearOfflineSyncReceipt(store, 'profile-a');
+  assert.equal(getOfflineSyncReceiptCount(store, 'profile-a', t0), 0);
+  assert.equal(getOfflineSyncReceiptCount(store, 'profile-b', t0), 1);
+});
+
+test('flushOfflineQueue persists settled summary and versionChanged receipt before removing items from queue and degrades gracefully on storage errors', async () => {
+  const map = new Map();
+  const writeOrder = [];
+  const spyStorage = {
+    getItem: (k) => (map.has(k) ? map.get(k) : null),
+    setItem: (k, v) => {
+      writeOrder.push(k);
+      map.set(k, String(v));
+    },
+    removeItem: (k) => { map.delete(k); },
+  };
+
+  const scope = 'order-scope';
+  enqueueOfflineAction(
+    {idempotencyKey: 'o1', type: 'answer', payload: {itemId: 'i1', title: 'Item 1', versionId: 'v1', confidence: 'sure'}},
+    spyStorage,
+    scope,
+  );
+  enqueueOfflineAction(
+    {idempotencyKey: 'o2', type: 'answer', payload: {itemId: 'i2', title: 'Item 2', versionId: 'v2', confidence: 'guess'}},
+    spyStorage,
+    scope,
+  );
+  writeOrder.length = 0;
+
+  const result = await flushOfflineQueue(
+    async (entry) => {
+      if (entry.idempotencyKey === 'o1') {
+        return {
+          ok: true,
+          summary: {
+            itemId: 'i1',
+            title: 'Item 1',
+            correct: true,
+            confidence: 'sure',
+            dueOn: '2026-12-20',
+          },
+        };
+      }
+      return {ok: false, versionChanged: true};
+    },
+    spyStorage,
+    scope,
+  );
+
+  assert.equal(result.sent, 1);
+  assert.equal(result.versionChanged.length, 1);
+  assert.equal(result.remaining, 0);
+
+  // Receipt MUST be written before settled items are removed from the queue
+  const receiptIdx = writeOrder.indexOf(syncReceiptStorageKey(scope));
+  const queueIdx = writeOrder.indexOf(queueStorageKey(scope));
+  assert.ok(receiptIdx >= 0 && queueIdx > receiptIdx, 'sync receipt should be written before queue removal');
+
+  const receipt = readOfflineSyncReceipt(spyStorage, scope);
+  assert.equal(receipt.syncedResults.length, 1);
+  assert.equal(receipt.syncedResults[0].itemId, 'i1');
+  assert.equal(receipt.syncedResults[0].correct, true);
+  assert.equal(receipt.versionChanged.length, 1);
+  assert.equal(receipt.versionChanged[0].itemId, 'i2');
+
+  // Quota error while writing receipt must not block answer replay or throw uncaught errors
+  const quotaMap = new Map();
+  const quotaStorage = {
+    getItem: (k) => (quotaMap.has(k) ? quotaMap.get(k) : null),
+    setItem: (k, v) => {
+      if (k.startsWith(OFFLINE_SYNC_RECEIPT_KEY)) {
+        throw new Error('QuotaExceededError');
+      }
+      quotaMap.set(k, String(v));
+    },
+    removeItem: (k) => { quotaMap.delete(k); },
+  };
+  enqueueOfflineAction({idempotencyKey: 'q1', type: 'answer', payload: {itemId: 'i9'}}, quotaStorage, 'quota-scope');
+  const quotaRes = await flushOfflineQueue(
+    async () => ({
+      ok: true,
+      summary: {itemId: 'i9', title: 'Quota test', correct: false, confidence: null, dueOn: null},
+    }),
+    quotaStorage,
+    'quota-scope',
+  );
+  assert.equal(quotaRes.sent, 1);
+  assert.equal(quotaRes.remaining, 0);
+  assert.equal(getOfflineQueueCount(quotaStorage, 'quota-scope'), 0);
 });

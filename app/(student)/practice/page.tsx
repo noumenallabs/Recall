@@ -6,6 +6,7 @@ import {QuizFlow} from '../../../components/student/QuizFlow';
 import {ClearOfflineDailyPack} from '../../../components/student/ClearOfflineDailyPack';
 import {FocusHeader} from '../../../components/student/FocusHeader';
 import {EmptyFocusScreen} from '../../../components/student/EmptyFocusScreen';
+import {StoredReconnectSyncSummary} from '../../../components/student/ReconnectSyncSummary';
 import {PracticeSkeleton} from '../../../components/student/LoadingSkeletons';
 import {LinkButton} from '../../../components/ui/Button';
 import {formatDay, plural} from '../../../components/student/format';
@@ -133,6 +134,7 @@ async function PracticeContent({params}: {params: PracticeParams}) {
       <div className="student-stack focus-session">
         <ClearOfflineDailyPack />
         <FocusHeader label="Today’s paper" />
+        <StoredReconnectSyncSummary />
         <h1 className="student-h1">Today’s paper is done.</h1>
         <p>{plural(set.doneToday, 'question', 'questions')} checked today.</p>
         <p className="student-muted">
@@ -169,7 +171,9 @@ async function PracticeContent({params}: {params: PracticeParams}) {
           body="New questions appear once they pass review, and questions you’ve answered come back when they’re due."
           actionHref="/"
           actionLabel="Back to home"
-        />
+        >
+          <StoredReconnectSyncSummary />
+        </EmptyFocusScreen>
       </>
     );
   }

@@ -102,12 +102,8 @@ test('BankFilterList and Palette announce updated filter counts and empty states
 });
 
 test('ReconnectSyncSummary preserves region landmark, wires aria-controls, and usePracticeSession announces sync outcomes via useAnnouncer', () => {
-  const quizFlow = src('components/student/QuizFlow.tsx');
-  assert.match(quizFlow, /import \{[^}]*\buseId\b[^}]*\} from 'react'/);
-  const startIdx = quizFlow.indexOf('function ReconnectSyncSummary');
-  const endIdx = quizFlow.indexOf('function Summary', startIdx);
-  assert.ok(startIdx >= 0 && endIdx > startIdx, 'ReconnectSyncSummary should exist in QuizFlow.tsx');
-  const syncSummary = quizFlow.slice(startIdx, endIdx);
+  const syncSummary = src('components/student/ReconnectSyncSummary.tsx');
+  assert.match(syncSummary, /import \{[^}]*\buseId\b[^}]*\} from 'react'/);
 
   assert.match(syncSummary, /<section className="mp-sync-summary" aria-label="Reconnect sync summary">/);
   assert.doesNotMatch(syncSummary, /role="status"/);
