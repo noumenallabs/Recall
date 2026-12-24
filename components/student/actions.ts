@@ -9,6 +9,7 @@ import {
   setSetSizeAction,
   contrastCardForConceptAction,
   contrastCardAfterMissesAction,
+  deleteGtAction,
   deleteMyDataAction,
   deletePushSubscriptionAction,
   diagnosticSummaryAction,
@@ -32,6 +33,7 @@ import {
   toggleSavedItemAction,
   undoLastAttemptAction,
   unsuspendItemAction,
+  updateGtAction,
 } from '../../app/student-actions';
 import type {ConceptEntry} from '../../lib/concept-search';
 import {markDataChanged} from '../../lib/data-freshness';
@@ -40,6 +42,8 @@ import type {HuntItem} from '../../lib/traps';
 
 const serverActions = {
   logGtAction,
+  updateGtAction,
+  deleteGtAction,
   addEntryAction,
   removeEntryAction,
   answerAction,
@@ -85,6 +89,8 @@ export const newRequestKey = (): string => crypto.randomUUID();
 
 const CHANGES_DATA = new Set([
   'logGtAction',
+  'updateGtAction',
+  'deleteGtAction',
   'addEntryAction',
   'removeEntryAction',
   'answerAction',
@@ -179,6 +185,14 @@ export const previewActions: StudentActions = {
   logGtAction: async () => {
     await wait();
     return {ok: true, data: '00000000-0000-4000-8000-0000000000aa'};
+  },
+  updateGtAction: async () => {
+    await wait();
+    return {ok: true, data: true};
+  },
+  deleteGtAction: async () => {
+    await wait();
+    return {ok: true, data: true};
   },
   addEntryAction: async () => {
     await wait();

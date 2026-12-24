@@ -2,6 +2,7 @@ import Link from 'next/link';
 import {Plus} from 'lucide-react';
 import {LinkButton, SegmentedTabs, Tag} from '../ui';
 import type {Overview, RecentMockRow} from '../../lib/traps';
+import {DeleteGtControl} from './DeleteGtControl';
 import {formatDay, percent, plural} from './format';
 import {ClearedMark, RepeatLoopIcon} from '../svg/ExamPrimitives';
 
@@ -26,10 +27,12 @@ export function TrapsView({
   overview,
   recentMocks = [],
   tab,
+  preview = false,
 }: {
   overview: Overview;
   recentMocks?: ReadonlyArray<RecentMockRow>;
   tab: TrapTab;
+  preview?: boolean;
 }) {
   const open = overview.concepts.filter((c) => c.clearedAt === null);
   const cleared = overview.concepts.filter((c) => c.clearedAt !== null);
@@ -66,7 +69,7 @@ export function TrapsView({
         }))}
       />
 
-      {tab === 'gts' ? <TestsList recentMocks={recentMocks} gts={overview.gts} /> : null}
+      {tab === 'gts' ? <TestsList recentMocks={recentMocks} gts={overview.gts} preview={preview} /> : null}
       {tab === 'open' ? <OpenList open={open} /> : null}
       {tab === 'cleared' ? <ClearedList cleared={cleared} /> : null}
     </div>
@@ -197,9 +200,11 @@ function ClearedList({cleared}: {cleared: Overview['concepts']}) {
 function TestsList({
   recentMocks,
   gts,
+  preview,
 }: {
   recentMocks: ReadonlyArray<RecentMockRow>;
   gts: Overview['gts'];
+  preview: boolean;
 }) {
   if (recentMocks.length === 0 && gts.length === 0) {
     return (
@@ -246,8 +251,8 @@ function TestsList({
           <h2 id="logged-gts-h" className="mt2-section-kicker">Logged grand tests</h2>
           <ul className="mt2-list">
             {gts.map((g) => (
-              <li key={g.gtId}>
-                <Link href={`/receipt/${g.gtId}`} className="mt2-row mt2-row--link">
+              <li key={g.gtId} className="mt2-row-wrap">
+                <Link href={`/receipt/${g.gtId}`} className="mt2-row mt2-row--link mt2-row--flex">
                   <span className="mt2-row__main">
                     <span className="mt2-row__title">{g.name}</span>
                     <span className="mt2-meta">
@@ -256,6 +261,13 @@ function TestsList({
                   </span>
                   <span className="mt2-meta ui-num">{plural(g.traps, 'trap', 'traps')}</span>
                 </Link>
+                <DeleteGtControl
+                  gtId={g.gtId}
+                  gtName={g.name}
+                  traps={g.traps}
+                  preview={preview}
+                  compact
+                />
               </li>
             ))}
           </ul>

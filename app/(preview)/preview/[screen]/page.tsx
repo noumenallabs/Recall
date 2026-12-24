@@ -552,9 +552,9 @@ function screen(name: string, query: Record<string, string | string[] | undefine
     case 'study':
       return <StudyFlow initial={CARD} preview />;
     case 'receipt':
-      return <ReceiptView receipt={RECEIPT} />;
+      return <ReceiptView receipt={RECEIPT} preview />;
     case 'traps':
-      return <TrapsView overview={OVERVIEW} recentMocks={RECENT_MOCKS} tab={parseTab(q('tab'))} />;
+      return <TrapsView overview={OVERVIEW} recentMocks={RECENT_MOCKS} tab={parseTab(q('tab'))} preview />;
     case 'trap-concept': {
       const doneCount = Math.min(1, CONCEPT_CLEARANCE.sureCorrect.length);
       return (

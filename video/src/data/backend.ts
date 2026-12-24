@@ -138,6 +138,8 @@ export const DIAGNOSTIC_SUMMARY: DiagnosticSummary = {
 export const diagnosticSummaryAction = async () => ok(DIAGNOSTIC_SUMMARY);
 
 export const logGtAction = async () => ok('7c1e2a90-3b4d-4f6e-8a1b-9c0d2e3f4a5b');
+export const updateGtAction = async () => ok(true);
+export const deleteGtAction = async () => ok(true);
 let entry = 0;
 export const addEntryAction = async () => ok(`8d2f3b01-4c5e-4a7f-9b2c-${String(++entry).padStart(12, '0')}`);
 export const removeEntryAction = async () => ok(true);

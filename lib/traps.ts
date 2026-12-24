@@ -225,6 +225,9 @@ export const practiceItem=(itemId:string)=>optionalRpc<QuizItem>('select traps.p
 export async function logGt(input:{platform:string;name:string;takenOn:string;nextOn:string|null;answered:number|null;flagged:number|null;requestKey:string|null}){
  return rpc<string>('select traps.log_gt($1,$2,$3::date,$4::date,$5,$6,$7::uuid) as r',[input.platform,input.name,input.takenOn,input.nextOn,input.answered,input.flagged,input.requestKey]);
 }
+export const updateGt=(input:{gtId:string;platform:string;name:string;takenOn:string;nextOn:string|null;answered:number|null;flagged:number|null})=>
+ exec('select traps.update_gt($1::uuid,$2,$3,$4::date,$5::date,$6,$7) as r',[input.gtId,input.platform,input.name,input.takenOn,input.nextOn,input.answered,input.flagged]);
+export const deleteGt=(gtId:string)=>exec('select traps.delete_gt($1::uuid) as r',[gtId]);
 export async function addEntry(input:{gtId:string;conceptId:string|null;notListedSubject:string|null;questionNo:string|null;keyDisputed:boolean;requestKey:string|null}){
  return rpc<string>('select traps.add_entry($1::uuid,$2,$3,$4,$5,$6::uuid) as r',[input.gtId,input.conceptId,input.notListedSubject,input.questionNo,input.keyDisputed,input.requestKey]);
 }
