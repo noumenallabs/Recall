@@ -225,6 +225,19 @@ export async function toggleSavedItemAction(itemId:string){
  if(!uuid.test(itemId))return {ok:false,message:'Invalid item.'} as const;
  return run(()=>traps.toggleSavedItem(itemId));
 }
+export async function saveQuestionNoteAction(itemId:string,note:string){
+ if(!uuid.test(itemId)||typeof note!=='string')return {ok:false,message:'Invalid note.'} as const;
+ const trimmed=note.trim();
+ if(trimmed.length>1000)return {ok:false,message:'Keep notes to 1,000 characters or fewer.'} as const;
+ return run(()=>traps.saveQuestionNote(itemId,trimmed));
+}
+export async function getQuestionNotesAction(itemIds:string[]|null=null){
+ if(itemIds!==null){
+  if(!Array.isArray(itemIds)||itemIds.length>200||itemIds.some(id=>typeof id!=='string'||!uuid.test(id)))
+   return {ok:false,message:'Invalid items.'} as const;
+ }
+ return run(()=>traps.getQuestionNotes(itemIds));
+}
 export async function bankSourceCountsAction(subjects:string[]|null,difficulty:traps.BankDifficulty='any'){
  const clean=Array.isArray(subjects)&&subjects.length>0
   ?subjects.filter(s=>(traps.SUBJECTS as readonly string[]).includes(s))

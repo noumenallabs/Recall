@@ -5,11 +5,15 @@ import {Chip} from '../ui/Chip';
 import {LinkButton} from '../ui/Button';
 import {OptionButton} from '../ui/OptionButton';
 import {useAnnouncer} from '../ui/LiveRegion';
+import {Bookmark, StickyNote} from 'lucide-react';
+import {previewActions, realActions, type StudentActions} from './actions';
 import {QuestionIssueForm} from './QuestionIssueForm';
+import {QuestionNoteEditor, QuestionNotePreview} from './QuestionNoteEditor';
 import type {MockReviewItem} from '../../lib/traps';
 import {NEET_PG_TARGET_SEC, classifyPace, formatQuestionDuration} from '../../lib/pacing';
 
 type ReviewFilter = 'all' | 'wrong' | 'skipped' | 'marked' | 'correct' | 'slow' | 'rushed_wrong';
+type MockReviewActions = Pick<StudentActions, 'toggleSavedItemAction' | 'saveQuestionNoteAction'>;
 
 const letter = (i: number) => String.fromCharCode(65 + i);
 const CONFIDENCE: Record<'sure' | 'unsure' | 'guess', string> = {sure: 'Sure', unsure: 'Unsure', guess: 'Guess'};
@@ -26,13 +30,35 @@ function itemPace(it: MockReviewItem) {
 export function MockReviewClient({
   sessionId,
   items,
+  preview = false,
+  actions,
 }: {
   sessionId: string;
   items: ReadonlyArray<MockReviewItem>;
+  preview?: boolean;
+  actions?: MockReviewActions;
 }) {
-  const {announcePolite} = useAnnouncer();
+  const act: MockReviewActions = actions ?? (preview ? previewActions : realActions);
+  const {announceAssertive, announcePolite} = useAnnouncer();
   const [filter, setFilter] = useState<ReviewFilter>('all');
   const hasInteractedRef = useRef(false);
+
+  const [savedByItemId, setSavedByItemId] = useState<Record<string, boolean>>(() => {
+    const map: Record<string, boolean> = {};
+    for (const it of items) map[it.itemId] = Boolean(it.saved);
+    return map;
+  });
+  const [saveBusyByItemId, setSaveBusyByItemId] = useState<Record<string, boolean>>({});
+  const [saveErrorByItemId, setSaveErrorByItemId] = useState<Record<string, string | null>>({});
+
+  const [notesByItemId, setNotesByItemId] = useState<Record<string, string | null>>(() => {
+    const map: Record<string, string | null> = {};
+    for (const it of items) map[it.itemId] = it.note ?? null;
+    return map;
+  });
+  const [noteOpenByItemId, setNoteOpenByItemId] = useState<Record<string, boolean>>({});
+  const [noteBusyByItemId, setNoteBusyByItemId] = useState<Record<string, boolean>>({});
+  const [noteErrorByItemId, setNoteErrorByItemId] = useState<Record<string, string | null>>({});
 
   const counts = useMemo(() => {
     let wrong = 0;
@@ -86,6 +112,58 @@ export function MockReviewClient({
       announcePolite(`Showing ${visible.length} ${visible.length === 1 ? 'question' : 'questions'}.`);
     }
   }, [filter, visible.length, announcePolite]);
+  async function handleToggleSave(itemId: string) {
+    if (saveBusyByItemId[itemId]) return;
+    setSaveErrorByItemId((prev) => ({...prev, [itemId]: null}));
+    if (preview) {
+      setSavedByItemId((prev) => {
+        const next = !prev[itemId];
+        announcePolite(next ? 'Question saved.' : 'Removed from saved.');
+        return {...prev, [itemId]: next};
+      });
+      return;
+    }
+    setSaveBusyByItemId((prev) => ({...prev, [itemId]: true}));
+    try {
+      const r = await act.toggleSavedItemAction(itemId);
+      if (!r.ok) {
+        setSaveErrorByItemId((prev) => ({...prev, [itemId]: r.message}));
+        announceAssertive(r.message);
+        return;
+      }
+      setSavedByItemId((prev) => ({...prev, [itemId]: r.data.saved}));
+      announcePolite(r.data.saved ? 'Question saved.' : 'Removed from saved.');
+    } finally {
+      setSaveBusyByItemId((prev) => ({...prev, [itemId]: false}));
+    }
+  }
+
+  function handleToggleNote(itemId: string) {
+    setNoteOpenByItemId((prev) => ({...prev, [itemId]: !prev[itemId]}));
+    setNoteErrorByItemId((prev) => ({...prev, [itemId]: null}));
+  }
+
+  async function handleSaveNote(itemId: string, text: string): Promise<boolean> {
+    if (noteBusyByItemId[itemId]) return false;
+    const trimmed = text.trim();
+    setNoteErrorByItemId((prev) => ({...prev, [itemId]: null}));
+    if (preview) {
+      setNotesByItemId((prev) => ({...prev, [itemId]: trimmed || null}));
+      return true;
+    }
+    setNoteBusyByItemId((prev) => ({...prev, [itemId]: true}));
+    try {
+      const r = await act.saveQuestionNoteAction(itemId, trimmed);
+      if (!r.ok) {
+        setNoteErrorByItemId((prev) => ({...prev, [itemId]: r.message}));
+        return false;
+      }
+      setNotesByItemId((prev) => ({...prev, [itemId]: r.data.note}));
+      return true;
+    } finally {
+      setNoteBusyByItemId((prev) => ({...prev, [itemId]: false}));
+    }
+  }
 
   const filters: ReadonlyArray<{id: ReviewFilter; label: string; count: number}> = [
     {id: 'all', label: 'All', count: counts.all},
@@ -139,6 +217,13 @@ export function MockReviewClient({
             const durationText = hasTime ? formatQuestionDuration(it.elapsedMs) : null;
             const paceSuffix =
               pace === 'overtime' ? ' · Slow' : pace === 'rushed_wrong' ? ' · Rushed' : '';
+            const isSaved = Boolean(savedByItemId[it.itemId]);
+            const saveBusy = Boolean(saveBusyByItemId[it.itemId]);
+            const saveError = saveErrorByItemId[it.itemId] ?? null;
+            const noteText = notesByItemId[it.itemId] ?? null;
+            const isNoteOpen = Boolean(noteOpenByItemId[it.itemId]);
+            const noteBusy = Boolean(noteBusyByItemId[it.itemId]);
+            const noteError = noteErrorByItemId[it.itemId] ?? null;
             return (
               <li key={it.itemIndex} className="ui-card student-section mp-review-card">
                 <div className="mp-review-card__meta">
@@ -165,36 +250,78 @@ export function MockReviewClient({
                     ) : null}
                   </div>
                 </div>
-              <p className="q2-stem">{it.stem}</p>
-              <div className="q2-options q2-options--compact" role="list">
-                {it.options.map((o, i) => {
-                  const isKey = it.answerIndices.includes(i);
-                  const picked = it.selectedIndices.includes(i);
-                  return (
-                    <div role="listitem" key={i}>
-                      <OptionButton
-                        letter={letter(i)}
-                        state={isKey ? 'correct' : picked ? 'wrong' : 'dimmed'}
-                        disabled
-                        compact
-                      >
-                        {o.text}
-                      </OptionButton>
-                      {o.rationale && (isKey || picked) ? (
-                        <section className={isKey ? 'q2-why q2-why--ok' : 'q2-why q2-why--wrong'}>
-                          <p>
-                            <strong>{isKey ? `Why ${letter(i)}.` : `Why not ${letter(i)}.`}</strong> {o.rationale}
-                          </p>
-                        </section>
-                      ) : null}
+                <p className="q2-stem">{it.stem}</p>
+                <div className="q2-options q2-options--compact" role="list">
+                  {it.options.map((o, i) => {
+                    const isKey = it.answerIndices.includes(i);
+                    const picked = it.selectedIndices.includes(i);
+                    return (
+                      <div role="listitem" key={i}>
+                        <OptionButton
+                          letter={letter(i)}
+                          state={isKey ? 'correct' : picked ? 'wrong' : 'dimmed'}
+                          disabled
+                          compact
+                        >
+                          {o.text}
+                        </OptionButton>
+                        {o.rationale && (isKey || picked) ? (
+                          <section className={isKey ? 'q2-why q2-why--ok' : 'q2-why q2-why--wrong'}>
+                            <p>
+                              <strong>{isKey ? `Why ${letter(i)}.` : `Why not ${letter(i)}.`}</strong> {o.rationale}
+                            </p>
+                          </section>
+                        ) : null}
+                      </div>
+                    );
+                  })}
+                </div>
+                <hr className="mp-review-card__rule" />
+                <div className="mp-review-card__actions">
+                  <div className="mp-review-card__primary-actions">
+                    <button
+                      type="button"
+                      className="mp-save-btn"
+                      aria-pressed={isSaved}
+                      disabled={saveBusy}
+                      onClick={() => void handleToggleSave(it.itemId)}
+                    >
+                      <Bookmark size={16} strokeWidth={1.8} fill={isSaved ? 'currentColor' : 'none'} aria-hidden="true" />
+                      <span>{isSaved ? 'Saved' : 'Save'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="mp-note-btn"
+                      aria-expanded={isNoteOpen}
+                      onClick={() => handleToggleNote(it.itemId)}
+                    >
+                      <StickyNote size={16} strokeWidth={1.7} aria-hidden="true" />
+                      <span>Note</span>
+                    </button>
+                  </div>
+                  {it.versionId ? (
+                    <div className="mp-review-card__report">
+                      <QuestionIssueForm itemId={it.itemId} versionId={it.versionId} />
                     </div>
-                  );
-                })}
-              </div>
-              {it.versionId ? (
-                <QuestionIssueForm itemId={it.itemId} versionId={it.versionId} />
-              ) : null}
-            </li>
+                  ) : null}
+                </div>
+                {saveError ? (
+                  <p className="mp-note-panel__error ui-small" role="alert">
+                    {saveError}
+                  </p>
+                ) : null}
+                {isNoteOpen ? (
+                  <QuestionNoteEditor
+                    note={noteText}
+                    busy={noteBusy}
+                    error={noteError}
+                    onSave={(text) => handleSaveNote(it.itemId, text)}
+                    onClose={() => handleToggleNote(it.itemId)}
+                  />
+                ) : noteText ? (
+                  <QuestionNotePreview note={noteText} onEdit={() => handleToggleNote(it.itemId)} />
+                ) : null}
+              </li>
             );
           })}
         </ol>

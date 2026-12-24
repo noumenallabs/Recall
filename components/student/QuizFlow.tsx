@@ -661,6 +661,7 @@ export function QuizFlow({
     }
     requestKey.current = null;
     session.setSyncState('saved');
+    session.hydrateRevealMeta(item.itemId, {saved: r.data.saved, note: r.data.note});
     setReveal(r.data);
     setCanUndo(allowDeferAndUndo);
     setActionBanner(null);
@@ -1124,8 +1125,14 @@ export function QuizFlow({
       onFlushQueued={() => void session.flushQueued()}
       sourcesOpen={session.sourcesOpen}
       reportOpen={session.reportOpen}
+      noteOpen={session.noteOpen}
+      note={session.notesByItemId[item.itemId] ?? reveal?.note ?? null}
+      noteBusy={session.noteBusy}
+      noteError={session.noteError}
       onToggleSources={session.toggleSources}
       onToggleReport={session.toggleReport}
+      onToggleNote={session.toggleNote}
+      onSaveNote={(text) => session.saveNote(item.itemId, text)}
       afterQuestion={
         <>
           {showFirstNote && mode === 'diagnostic' && position === 0 ? (

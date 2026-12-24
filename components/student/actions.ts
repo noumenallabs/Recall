@@ -18,6 +18,7 @@ import {
   deletePushSubscriptionAction,
   diagnosticSummaryAction,
   dismissExamSetupAction,
+  getQuestionNotesAction,
   huntAction,
   logGtAction,
   nextCardAction,
@@ -32,6 +33,7 @@ import {
   savePlannerAction,
   savePushSubscriptionAction,
   setExamTrackAction,
+  saveQuestionNoteAction,
   setPrefsAction,
   startCustomBlockAction,
   setReadingPrefsAction,
@@ -65,6 +67,8 @@ const serverActions = {
   unsuspendItemAction,
   suspendedItemsAction,
   toggleSavedItemAction,
+  saveQuestionNoteAction,
+  getQuestionNotesAction,
   bankPageAction,
   bankSourceCountsAction,
   createCustomRunAction,
@@ -118,6 +122,7 @@ const CHANGES_DATA = new Set([
   'tagMissAction',
   'nextCardAction',
   'toggleSavedItemAction',
+  'saveQuestionNoteAction',
   'submitMockAction',
   'undoLastAttemptAction',
   'buryItemAction',
@@ -250,6 +255,25 @@ export const previewActions: StudentActions = {
   },
   suspendedItemsAction: async () => ({ok: true, data: []}),
   toggleSavedItemAction: async () => ({ok: true, data: {saved: false}}),
+  saveQuestionNoteAction: async (itemId, note) => ({
+    ok: true,
+    data: {itemId, note: note.trim() ? note.trim() : null, updatedAt: note.trim() ? new Date().toISOString() : null},
+  }),
+  getQuestionNotesAction: async () => ({
+    ok: true,
+    data: {
+      '00000000-0000-4000-8000-0000000000a1': {
+        note: 'Remember: check potassium before starting insulin; correct hypokalaemia first.',
+        createdAt: '2026-12-18T08:00:00Z',
+        updatedAt: '2026-12-18T08:00:00Z',
+      },
+      '00000000-0000-4000-8000-0000000000a3': {
+        note: 'High-yield pearl: drug of choice in pregnancy differs from non-pregnant adults.',
+        createdAt: '2026-12-19T10:30:00Z',
+        updatedAt: '2026-12-19T10:30:00Z',
+      },
+    },
+  }),
   bankPageAction: async (input) => {
     if (input.sources?.includes('saved')) {
       const allSaved = [

@@ -19,6 +19,7 @@ import {
 import {previewActions, realActions, type StudentActions} from './actions';
 import {BankFilterList, type BankChipFilter} from './BankFilterList';
 import {RecentCustomSets} from './RecentCustomSets';
+import {QuestionNoteEditor, QuestionNotePreview} from './QuestionNoteEditor';
 import {ReviewProvenance} from './ReviewProvenance';
 import {SetBuilder} from './SetBuilder';
 
@@ -27,7 +28,8 @@ const n = (x: number) => x.toLocaleString('en-IN');
 export type BankHubActions = Pick<
   StudentActions,
   'bankPageAction' | 'toggleSavedItemAction' | 'createCustomRunAction' | 'dismissCustomRunAction'
->;
+> &
+  Partial<Pick<StudentActions, 'getQuestionNotesAction' | 'saveQuestionNoteAction'>>;
 
 export function BankHub({
   subjects,
@@ -73,6 +75,12 @@ export function BankHub({
   const [savedLoadingMore, setSavedLoadingMore] = useState(false);
   const [savedError, setSavedError] = useState<string | null>(null);
   const [unsavingIds, setUnsavingIds] = useState<Record<string, boolean>>({});
+  const [hasNoteOnly, setHasNoteOnly] = useState(false);
+  const [notesByItemId, setNotesByItemId] = useState<Record<string, string | null>>({});
+  const [notesLoaded, setNotesLoaded] = useState(false);
+  const [editingNoteId, setEditingNoteId] = useState<string | null>(null);
+  const [noteBusyId, setNoteBusyId] = useState<string | null>(null);
+  const [noteErrorByItemId, setNoteErrorByItemId] = useState<Record<string, string | null>>({});
   const savedRequestRef = useRef(0);
   const savedItemsRef = useRef<PagedQuizItem[]>(savedItems);
   savedItemsRef.current = savedItems;
@@ -174,6 +182,27 @@ export function BankHub({
     fallback?.focus();
   }, [savedItems, savedCount, savedSubject, savedHasMore]);
 
+  // Load personal notes once when the Saved tab is active.
+  useEffect(() => {
+    if (tab !== 'saved' || notesLoaded || savedCount === 0) return;
+    const fetchNotes = act.getQuestionNotesAction ?? (preview ? previewActions.getQuestionNotesAction : realActions.getQuestionNotesAction);
+    let alive = true;
+    void fetchNotes(null).then((res) => {
+      if (!alive) return;
+      setNotesLoaded(true);
+      if (res.ok && res.data) {
+        const next: Record<string, string | null> = {};
+        for (const [id, entry] of Object.entries(res.data)) {
+          next[id] = entry.note;
+        }
+        setNotesByItemId((prev) => ({...next, ...prev}));
+      }
+    });
+    return () => {
+      alive = false;
+    };
+  }, [tab, notesLoaded, savedCount, act, preview]);
+
   async function loadMoreSaved() {
     if (!savedHasMore || !savedNextCursor || savedLoadingMore) return;
     const cursor = parseCursor(savedNextCursor);
@@ -254,6 +283,39 @@ export function BankHub({
       );
     }
   }
+
+  async function handleSaveNote(itemId: string, text: string): Promise<boolean> {
+    if (noteBusyId === itemId) return false;
+    const trimmed = text.trim();
+    setNoteErrorByItemId((prev) => ({...prev, [itemId]: null}));
+    if (preview) {
+      setNotesByItemId((prev) => ({...prev, [itemId]: trimmed || null}));
+      return true;
+    }
+    const saveNote = act.saveQuestionNoteAction ?? realActions.saveQuestionNoteAction;
+    setNoteBusyId(itemId);
+    try {
+      const res = await saveNote(itemId, trimmed);
+      if (!res.ok) {
+        setNoteErrorByItemId((prev) => ({...prev, [itemId]: res.message}));
+        return false;
+      }
+      setNotesByItemId((prev) => ({...prev, [itemId]: res.data.note}));
+      return true;
+    } finally {
+      setNoteBusyId(null);
+    }
+  }
+
+  const visibleSavedItems = useMemo(() => {
+    if (!hasNoteOnly) return savedItems;
+    return savedItems.filter((item) => Boolean(notesByItemId[item.itemId]?.trim()));
+  }, [hasNoteOnly, notesByItemId, savedItems]);
+
+  const notedCount = useMemo(
+    () => savedItems.filter((item) => Boolean(notesByItemId[item.itemId]?.trim())).length,
+    [notesByItemId, savedItems],
+  );
 
   const contrastSubjectList = useMemo(() => contrastSubjects(contrasts), [contrasts]);
   const visibleContrasts = useMemo(
@@ -360,27 +422,37 @@ export function BankHub({
                 <LinkButton href={savedPracticeHref} variant="primary" size="md">
                   {savedSubject ? `Practise saved in ${savedSubject}` : `Practise saved (${n(savedCount)})`}
                 </LinkButton>
-                {subjects.length > 1 ? (
-                  <label className="rd-saved-filter">
-                    <span className="sr-only">Filter saved questions by subject</span>
-                    <select
-                      className="rd-saved-filter__select"
-                      value={savedSubject}
-                      onChange={(e) => {
-                        setSavedSubject(e.target.value);
-                        setSavedLoadedScope(null);
-                      }}
-                      aria-label="Filter saved questions by subject"
-                    >
-                      <option value="">All subjects</option>
-                      {subjects.map((s) => (
-                        <option key={s.subject} value={s.subject}>
-                          {s.subject}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                ) : null}
+                <div className="rd-saved-toolbar__filters">
+                  <button
+                    type="button"
+                    className="ui-chip"
+                    aria-pressed={hasNoteOnly}
+                    onClick={() => setHasNoteOnly((v) => !v)}
+                  >
+                    Has note{notedCount > 0 ? <span className="ui-num"> ({n(notedCount)})</span> : null}
+                  </button>
+                  {subjects.length > 1 ? (
+                    <label className="rd-saved-filter">
+                      <span className="sr-only">Filter saved questions by subject</span>
+                      <select
+                        className="rd-saved-filter__select"
+                        value={savedSubject}
+                        onChange={(e) => {
+                          setSavedSubject(e.target.value);
+                          setSavedLoadedScope(null);
+                        }}
+                        aria-label="Filter saved questions by subject"
+                      >
+                        <option value="">All subjects</option>
+                        {subjects.map((s) => (
+                          <option key={s.subject} value={s.subject}>
+                            {s.subject}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  ) : null}
+                </div>
               </div>
 
               {savedError ? (
@@ -391,16 +463,22 @@ export function BankHub({
 
               {savedLoading && savedItems.length === 0 ? (
                 <p className="rd-meta rd-bank-empty">Loading saved questions…</p>
-              ) : savedItems.length === 0 ? (
+              ) : visibleSavedItems.length === 0 ? (
                 <div className="rd-bank-empty">
                   <p className="rd-meta">
-                    {savedSubject
-                      ? `No saved questions in ${savedSubject}.`
-                      : savedHasMore
-                        ? 'All items on this page were removed.'
-                        : 'No saved questions found.'}
+                    {hasNoteOnly
+                      ? 'No saved questions with a personal note in this view.'
+                      : savedSubject
+                        ? `No saved questions in ${savedSubject}.`
+                        : savedHasMore
+                          ? 'All items on this page were removed.'
+                          : 'No saved questions found.'}
                   </p>
-                  {savedSubject ? (
+                  {hasNoteOnly ? (
+                    <Button variant="ghost" onClick={() => setHasNoteOnly(false)}>
+                      Show all saved
+                    </Button>
+                  ) : savedSubject ? (
                     <Button
                       variant="ghost"
                       onClick={() => {
@@ -414,8 +492,10 @@ export function BankHub({
                 </div>
               ) : (
                 <ul className="rd-saved-list" aria-label="Saved questions">
-                  {savedItems.map((item) => {
+                  {visibleSavedItems.map((item) => {
                     const busy = Boolean(unsavingIds[item.itemId]);
+                    const noteText = notesByItemId[item.itemId] ?? null;
+                    const isEditing = editingNoteId === item.itemId;
                     return (
                       <li key={item.itemId} className="rd-saved-row">
                         <div className="rd-saved-row__head">
@@ -423,22 +503,49 @@ export function BankHub({
                             {item.subject ? <span className="rd-pill">{item.subject}</span> : null}
                             <span className="rd-saved-row__concept">{item.title}</span>
                           </div>
-                          <Button
-                            ref={(el) => {
-                              if (el) savedItemBtnRefs.current.set(item.itemId, el);
-                              else savedItemBtnRefs.current.delete(item.itemId);
-                            }}
-                            variant="danger-ghost"
-                            size="md"
-                            loading={busy}
-                            className="rd-saved-row__unsave"
-                            onClick={() => void handleUnsave(item.itemId)}
-                            aria-label={`Unsave ${item.title}`}
-                          >
-                            {busy ? 'Removing…' : 'Unsave'}
-                          </Button>
+                          <div className="rd-saved-row__actions">
+                            <button
+                              type="button"
+                              className="rd-saved-note-toggle"
+                              aria-expanded={isEditing}
+                              onClick={() => {
+                                setEditingNoteId(isEditing ? null : item.itemId);
+                                setNoteErrorByItemId((prev) => ({...prev, [item.itemId]: null}));
+                              }}
+                            >
+                              {noteText ? 'Edit note' : 'Add note'}
+                            </button>
+                            <Button
+                              ref={(el) => {
+                                if (el) savedItemBtnRefs.current.set(item.itemId, el);
+                                else savedItemBtnRefs.current.delete(item.itemId);
+                              }}
+                              variant="danger-ghost"
+                              size="md"
+                              loading={busy}
+                              className="rd-saved-row__unsave"
+                              onClick={() => void handleUnsave(item.itemId)}
+                              aria-label={`Unsave ${item.title}`}
+                            >
+                              {busy ? 'Removing…' : 'Unsave'}
+                            </Button>
+                          </div>
                         </div>
                         <p className="rd-saved-row__stem">{formatStemPreview(item.stem)}</p>
+                        {isEditing ? (
+                          <QuestionNoteEditor
+                            note={noteText}
+                            busy={noteBusyId === item.itemId}
+                            error={noteErrorByItemId[item.itemId] ?? null}
+                            onSave={(text) => handleSaveNote(item.itemId, text)}
+                            onClose={() => setEditingNoteId(null)}
+                          />
+                        ) : noteText ? (
+                          <QuestionNotePreview
+                            note={noteText}
+                            onEdit={() => setEditingNoteId(item.itemId)}
+                          />
+                        ) : null}
                       </li>
                     );
                   })}

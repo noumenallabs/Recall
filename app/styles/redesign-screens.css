@@ -473,6 +473,13 @@
   gap: 10px;
 }
 
+.rd-saved-toolbar__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
 .rd-saved-filter__select {
   min-height: 44px;
   padding: 0 12px;
@@ -527,6 +534,60 @@
 .rd-saved-row__unsave {
   flex: none;
   white-space: nowrap;
+}
+
+.rd-saved-row__actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.rd-saved-note-toggle {
+  flex: none;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--control-border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rd-saved-note-toggle:hover,
+.rd-saved-note-toggle[aria-expanded="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.rd-saved-unsave {
+  flex: none;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--control-border);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rd-saved-unsave:hover:not(:disabled) {
+  border-color: var(--trap);
+  color: var(--trap);
+  background: var(--trap-soft);
+}
+
+.rd-saved-unsave:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 
 .rd-saved-row__stem {

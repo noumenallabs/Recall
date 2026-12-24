@@ -173,8 +173,14 @@ export type PracticeSessionShellProps = {
   onFlushQueued: () => void;
   sourcesOpen: boolean;
   reportOpen: boolean;
+  noteOpen?: boolean;
+  note?: string | null;
+  noteBusy?: boolean;
+  noteError?: string | null;
   onToggleSources: () => void;
   onToggleReport: () => void;
+  onToggleNote?: () => void;
+  onSaveNote?: (text: string) => Promise<boolean> | boolean;
 
   /** Mode-specific content rendered below QuestionView and above MissPicker. */
   afterQuestion?: ReactNode;
@@ -258,8 +264,14 @@ export function PracticeSessionShell({
   onFlushQueued,
   sourcesOpen,
   reportOpen,
+  noteOpen = false,
+  note = null,
+  noteBusy = false,
+  noteError = null,
   onToggleSources,
   onToggleReport,
+  onToggleNote,
+  onSaveNote,
   afterQuestion,
   error,
   actionNotice,
@@ -397,6 +409,12 @@ export function PracticeSessionShell({
           externalMetaControls
           sourcesOpen={sourcesOpen}
           reportOpen={reportOpen}
+          noteOpen={noteOpen}
+          note={note}
+          noteBusy={noteBusy}
+          noteError={noteError}
+          onToggleNote={onToggleNote}
+          onSaveNote={onSaveNote}
         />
 
         {afterQuestion}
@@ -439,8 +457,11 @@ export function PracticeSessionShell({
         onSuspend={onSuspend}
         sourcesOpen={sourcesOpen}
         reportOpen={reportOpen}
+        noteOpen={noteOpen}
+        hasNote={Boolean(note)}
         onToggleSources={onToggleSources}
         onToggleReport={onToggleReport}
+        onToggleNote={onToggleNote}
         preview={preview}
         primaryLabel={deferredLocal && !reveal ? nextLabel : reveal ? nextLabel : submitLabel}
         primaryDisabled={!deferredLocal && !reveal && !canSubmit}

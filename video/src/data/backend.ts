@@ -53,6 +53,9 @@ export const suspendItemAction = async (itemId: string) => ok({itemId, suspended
 export const unsuspendItemAction = async (itemId: string) => ok({itemId, suspended: false});
 export const suspendedItemsAction = async () => ok([]);
 export const toggleSavedItemAction = async () => ok({saved: true});
+export const saveQuestionNoteAction = async (itemId: string, note: string) =>
+  ok({itemId, note: note.trim() ? note.trim() : null, updatedAt: note.trim() ? '2026-12-10T07:30:00.000Z' : null});
+export const getQuestionNotesAction = async () => ok({});
 export const setSetSizeAction = async (size: number) => ok(size);
 export const createCustomRunAction = async () => ok({
   runId: '00000000-0000-4000-8000-0000000000c1',
