@@ -28,7 +28,7 @@ test('invited reviewer signs in, submits a checked decision and signs out',async
  const reviewerCode=(await code('reviewer@fixture.invalid'))!;
  await page.getByLabel('Email code').fill(reviewerCode==='111111'?'222222':'111111');
  await page.getByRole('button',{name:'Sign in',exact:true}).click();
- await expect(page.getByRole('status')).toContainText('invalid or expired');
+ await expect(page.locator('[role="status"]:not([data-live-region])')).toContainText('invalid or expired');
  await page.getByLabel('Email code').fill(reviewerCode);
  await page.getByRole('button',{name:'Sign in',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Synthetic staging item'})).toBeVisible();
@@ -40,7 +40,7 @@ test('invited reviewer signs in, submits a checked decision and signs out',async
  for(const x of await page.getByRole('checkbox').all())await x.check();
  await page.getByLabel('Decision rationale').fill('Verified the scenario in the local wire simulation.');
  await page.getByRole('button',{name:'Approve version'}).click();
- await expect(page.getByRole('status')).toContainText('Approval recorded for this version');
+ await expect(page.locator('[role="status"]:not([data-live-region])')).toContainText('Approval recorded for this version');
  await expect(page.getByRole('heading',{name:'You’re caught up'})).toBeVisible();
  await page.reload();
  await expect(page.getByRole('heading',{name:'You’re caught up'})).toBeVisible();
@@ -52,17 +52,17 @@ test('an uninvited address receives no email or access',async({page})=>{
  await page.goto('/');
  await page.getByLabel('Invited email').fill('uninvited@fixture.invalid');
  await page.getByRole('button',{name:'Send sign-in code'}).click();
- await expect(page.getByRole('status')).toContainText('If this address is invited');
+ await expect(page.locator('[role="status"]:not([data-live-region])')).toContainText('If this address is invited');
  expect(await code('uninvited@fixture.invalid')).toBeNull();
  await page.getByLabel('Email code').fill('111111');
  await page.getByRole('button',{name:'Sign in',exact:true}).click();
- await expect(page.getByRole('status')).toContainText('invalid or expired');
+ await expect(page.locator('[role="status"]:not([data-live-region])')).toContainText('invalid or expired');
 });
 test('a revoked invite cannot receive a new sign-in code',async({page})=>{
  await page.goto('/');
  await page.getByLabel('Invited email').fill('revoked@fixture.invalid');
  await page.getByRole('button',{name:'Send sign-in code'}).click();
- await expect(page.getByRole('status')).toContainText('If this address is invited');
+ await expect(page.locator('[role="status"]:not([data-live-region])')).toContainText('If this address is invited');
  expect(await code('revoked@fixture.invalid')).toBeNull();
 });
 

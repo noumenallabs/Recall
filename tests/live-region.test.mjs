@@ -23,9 +23,12 @@ test('LiveRegion exports LiveRegionProvider and useAnnouncer with polite and ass
   const uiIndex = src('components/ui/index.ts');
   assert.match(uiIndex, /export \{LiveRegionProvider, useAnnouncer\} from '\.\/LiveRegion'/);
 
-  const layout = src('app/(student)/layout.tsx');
-  assert.match(layout, /LiveRegionProvider/);
-  assert.match(layout, /<LiveRegionProvider>[\s\S]*<\/LiveRegionProvider>/);
+  const rootLayout = src('app/layout.tsx');
+  assert.match(rootLayout, /LiveRegionProvider/);
+  assert.match(rootLayout, /<LiveRegionProvider>[\s\S]*\{children\}[\s\S]*<\/LiveRegionProvider>/);
+
+  const studentLayout = src('app/(student)/layout.tsx');
+  assert.doesNotMatch(studentLayout, /LiveRegionProvider/);
 });
 
 test('PwaManager never wraps interactive buttons inside role="status" and uses useAnnouncer', () => {

@@ -23,7 +23,7 @@ test('review fixture: checklist, scoped decision, queue and accessibility',async
  for(const checkbox of await page.getByRole('checkbox').all())await checkbox.check();
  await page.getByRole('textbox',{name:'Decision rationale'}).fill('Fictional workflow fixture.');
  await page.getByRole('button',{name:'Approve fixture'}).click();
- await expect(page.getByRole('status')).toHaveText(/^Approval recorded for this fixture only\. Nothing was published\. \(Approved: item M0-001, version fixture-\.\)$/);
+ await expect(page.locator('[role="status"]:not([data-live-region])')).toHaveText(/^Approval recorded for this fixture only\. Nothing was published\. \(Approved: item M0-001, version fixture-\.\)$/);
  await expect(page.getByText('1 open')).toBeVisible();
  await expect(page.getByRole('heading',{name:/Worked example: check a concept note/})).toBeVisible();
  await page.getByRole('textbox',{name:'Decision rationale'}).fill('Missing anchor in fictional fixture.');
@@ -43,7 +43,7 @@ test('review fixture: a draft survives a reload, and Skip for now records nothin
  await expect(page.getByRole('textbox',{name:'Decision rationale'})).toHaveValue('Half-written note.');
  await expect(page.getByRole('checkbox').first()).toBeChecked();
  await page.getByRole('button',{name:'Skip for now'}).click();
- await expect(page.getByRole('status')).toHaveText(/Skipped item M0-001 for now\. Nothing was recorded/);
+ await expect(page.locator('[role="status"]:not([data-live-region])')).toHaveText(/Skipped item M0-001 for now\. Nothing was recorded/);
  await expect(page.getByRole('heading',{name:/Worked example: check a concept note/})).toBeVisible();
  await expect(page.getByText('2 open')).toBeVisible();
 });

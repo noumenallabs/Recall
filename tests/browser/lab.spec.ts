@@ -24,7 +24,7 @@ test('local synthetic learner reaches delayed results and can export and reset',
  await page.getByRole('button',{name:'Enable expansion fixtures'}).click();
  await page.getByLabel('Fixture concept').selectOption('ratios');
  await page.getByRole('button',{name:'Add to review'}).click();
- await expect(page.getByRole('status')).toContainText('added to today');
+ await expect(page.locator('[role="status"]:not([data-live-region])')).toContainText('added to today');
  await page.getByRole('link',{name:'Practice'}).first().click();
  await expect(page.getByText('Practice variation 1:',{exact:false})).toBeVisible();
  await page.getByRole('radio').first().check();
