@@ -72,6 +72,12 @@ npm run test:e2e:draft
 npm run test:restore
 ```
 
+Failed Playwright runs inherit `trace: 'retain-on-failure'` and `screenshot: 'only-on-failure'` from `playwright.base.ts`, writing `trace.zip` and a failure PNG into each suite's configured output directory (`test-results/`, `lab-test-results/`, `staging-test-results/`, `cardiovascular-test-results/`, `traps-test-results/`, `guest-test-results/`, `paging-test-results/`, or `shortcuts-test-results/`). Inspect a saved trace locally (or from a downloaded CI failure artifact) with:
+
+```sh
+npx playwright show-trace <output-dir>/<test-run>/trace.zip
+```
+
 ### `video/` and help-tour player checks
 
 Root `tsconfig.json` excludes `video/`, so root `npm run check` does not verify `video/`. The `video-checks` CI job is required by `local-gate`; whenever you change shared components, types, stylesheets, or files under `video/`, run the same checks locally.
