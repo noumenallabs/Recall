@@ -2,11 +2,26 @@
 
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {Lock} from 'lucide-react';
-import {Button, ConfidenceStrip, LinkButton, OptionButton, Palette, RadioGroup, useAnnouncer, type Confidence} from '../ui';
+import {Button, LinkButton} from '../ui/Button';
+import {ConfidenceStrip, type Confidence} from '../ui/ConfidenceStrip';
+import {OptionButton} from '../ui/OptionButton';
+import {Palette} from '../ui/Palette';
+import {RadioGroup} from '../ui/RadioGroup';
+import {useAnnouncer} from '../ui/LiveRegion';
 import type {MockProfileId, RecentMockRow, ServerMockItem, ServerMockResult, ServerMockSection, ServerMockSession} from '../../lib/traps';
 import {createMockAnswerFlusher, type MockAnswerFlusher} from '../../lib/mock-answer-flusher';
-import {chooseOption, realActions} from './actions';
+import {
+  applyOptionElimination,
+  applyOptionSelection,
+  clearMockSessionAnnotations,
+  readMockAnnotations,
+  writeMockAnnotations,
+  type MockItemAnnotations,
+} from '../../lib/question-tools';
+import {realActions} from './actions';
 import {formatDay} from './format';
+import {ExamTools} from './ExamTools';
+import {HighlightableStem} from './HighlightableStem';
 
 const PROFILES: ReadonlyArray<{id: MockProfileId; title: string; meta: string}> = [
   {id: 'neet-pg', title: 'NEET-PG', meta: 'Up to 180 questions · 5 sections · +4 / −1 · break-even 20%'},
@@ -206,6 +221,7 @@ export function ServerMockFlow({
   const [error, setError] = useState<string | null>(null);
   const [confirmAdvance, setConfirmAdvance] = useState(false);
   const [confirmSubmit, setConfirmSubmit] = useState(false);
+  const [annotations, setAnnotations] = useState<MockItemAnnotations>({eliminated: [], highlights: []});
   const itemsRef = useRef<ServerMockItem[]>(initialSession?.items ?? []);
   const flusherRef = useRef<MockAnswerFlusher | null>(null);
   const transitionInFlightRef = useRef(false);
@@ -286,6 +302,10 @@ export function ServerMockFlow({
     }
     flusherRef.current?.dispose();
     flusherRef.current = null;
+    if (typeof window !== 'undefined') {
+      clearMockSessionAnnotations(window.sessionStorage, session.sessionId);
+    }
+    setAnnotations({eliminated: [], highlights: []});
     const submitted = r.data;
     setResult(submitted);
     setRecentList((prev) => {
@@ -334,6 +354,17 @@ export function ServerMockFlow({
   }, [applySession, session]);
 
   const activeSection = useMemo(() => (session ? getActiveSection(session) : null), [session]);
+  const activeItem = session ? (items[currentIndex] ?? null) : null;
+
+  useEffect(() => {
+    if (!session || !activeItem || typeof window === 'undefined') {
+      setAnnotations({eliminated: [], highlights: []});
+      return;
+    }
+    setAnnotations(
+      readMockAnnotations(window.sessionStorage, session.sessionId, activeItem.itemId, activeItem.stem.length),
+    );
+  }, [session?.sessionId, activeItem?.itemId, activeItem?.stem.length]);
 
   const handleTimerExpire = useCallback(() => {
     if (!session) return;
@@ -351,7 +382,7 @@ export function ServerMockFlow({
     }
     if (prevIndexRef.current !== null && prevIndexRef.current !== currentIndex) {
       const target = itemsRef.current[currentIndex];
-      if (target) {
+      if (target && !target.visited) {
         const visitedTarget = {...target, visited: true};
         const updated = itemsRef.current.map((it, idx) => (idx === currentIndex ? visitedTarget : it));
         itemsRef.current = updated;
@@ -419,28 +450,30 @@ export function ServerMockFlow({
 
         <section className="ui-card student-section" aria-label="Marks by confidence">
           <h2 className="ui-heading">By confidence</h2>
-          <table className="student-table">
-            <thead>
-              <tr>
-                <th scope="col">Confidence</th>
-                <th scope="col">Right</th>
-                <th scope="col">Wrong</th>
-                <th scope="col">Net marks</th>
-              </tr>
-            </thead>
-            <tbody>
-              {confRows.map((row) => (
-                <tr key={row.label}>
-                  <th scope="row">{row.label}</th>
-                  <td className="ui-num">{row.stat.right}</td>
-                  <td className={`ui-num${row.label === 'Sure' && row.stat.wrong > 0 ? ' msheet-pen' : ''}`}>
-                    {row.stat.wrong}
-                  </td>
-                  <td className="ui-num">{row.stat.marks >= 0 ? `+${fmtMarks(row.stat.marks)}` : fmtMarks(row.stat.marks)}</td>
+          <div className="msheet-table-wrap">
+            <table className="msheet-table">
+              <thead>
+                <tr>
+                  <th scope="col">Confidence</th>
+                  <th scope="col" className="msheet-num">Right</th>
+                  <th scope="col" className="msheet-num">Wrong</th>
+                  <th scope="col" className="msheet-num">Net marks</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {confRows.map((row) => (
+                  <tr key={row.label}>
+                    <th scope="row">{row.label}</th>
+                    <td className="msheet-num ui-num">{row.stat.right}</td>
+                    <td className={`msheet-num ui-num${row.label === 'Sure' && row.stat.wrong > 0 ? ' msheet-pen' : ''}`}>
+                      {row.stat.wrong}
+                    </td>
+                    <td className="msheet-num ui-num">{row.stat.marks >= 0 ? `+${fmtMarks(row.stat.marks)}` : fmtMarks(row.stat.marks)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </section>
 
         <LinkButton href={`/mock/review/${result.sessionId}`} variant="secondary">
@@ -500,26 +533,28 @@ export function ServerMockFlow({
         {result.bySubject.length > 0 ? (
           <section className="ui-card student-section" aria-label="Per-subject breakdown">
             <h2 className="ui-heading">By subject</h2>
-            <table className="student-table">
-              <thead>
-                <tr>
-                  <th scope="col">Subject</th>
-                  <th scope="col">Right</th>
-                  <th scope="col">Wrong</th>
-                  <th scope="col">Skipped</th>
-                </tr>
-              </thead>
-              <tbody>
-                {result.bySubject.map((s) => (
-                  <tr key={s.subject}>
-                    <th scope="row">{s.subject}</th>
-                    <td className="ui-num">{s.correct}</td>
-                    <td className="ui-num">{s.wrong}</td>
-                    <td className="ui-num">{s.skipped}</td>
+            <div className="msheet-table-wrap">
+              <table className="msheet-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Subject</th>
+                    <th scope="col" className="msheet-num">Right</th>
+                    <th scope="col" className="msheet-num">Wrong</th>
+                    <th scope="col" className="msheet-num">Skipped</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {result.bySubject.map((s) => (
+                    <tr key={s.subject}>
+                      <th scope="row">{s.subject}</th>
+                      <td className="msheet-num ui-num">{s.correct}</td>
+                      <td className="msheet-num ui-num">{s.wrong}</td>
+                      <td className="msheet-num ui-num">{s.skipped}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </section>
         ) : null}
 
@@ -563,6 +598,29 @@ export function ServerMockFlow({
       });
     }
 
+    function updateAnnotations(next: MockItemAnnotations) {
+      setAnnotations(next);
+      if (session && typeof window !== 'undefined') {
+        writeMockAnnotations(window.sessionStorage, session.sessionId, item.itemId, next);
+      }
+    }
+
+    function handleSelectOption(idx: number, multiple: boolean) {
+      const next = applyOptionSelection(item.selectedIndices, annotations.eliminated, idx, multiple);
+      updateCurrent({selectedIndices: next.selected});
+      if (next.eliminated.length !== annotations.eliminated.length) {
+        updateAnnotations({...annotations, eliminated: next.eliminated});
+      }
+    }
+
+    function handleToggleEliminate(idx: number) {
+      const next = applyOptionElimination(item.selectedIndices, annotations.eliminated, idx);
+      updateAnnotations({...annotations, eliminated: next.eliminated});
+      if (next.selected.length !== item.selectedIndices.length) {
+        updateCurrent({selectedIndices: next.selected});
+      }
+    }
+
     return (
       <div className="student-stack focus-session" data-mock-active="true">
         <header className="mp-mock-bar">
@@ -578,12 +636,15 @@ export function ServerMockFlow({
             )}
             {item.subject ? ` · ${item.subject}` : ''}
           </h1>
-          <MockCountdownTimer
-            key={session.sessionId}
-            deadlineEpoch={timerConfig.deadlineEpoch}
-            initialRemainingMs={timerConfig.initialRemainingMs}
-            onExpire={handleTimerExpire}
-          />
+          <div className="et-mock-controls">
+            <MockCountdownTimer
+              key={session.sessionId}
+              deadlineEpoch={timerConfig.deadlineEpoch}
+              initialRemainingMs={timerConfig.initialRemainingMs}
+              onExpire={handleTimerExpire}
+            />
+            <ExamTools />
+          </div>
         </header>
 
         {session.sections.length > 1 ? (
@@ -610,56 +671,62 @@ export function ServerMockFlow({
 
         {error ? <p className="student-error" role="alert">{error}</p> : null}
 
-        <div className="mp-quiz-split">
-          <div className="mp-quiz-split__left">
-            <h2 className="student-stem">{item.stem}</h2>
-          </div>
-          <div className="mp-quiz-split__right">
+        <div className="mp-mock-shell">
+          <div className="mp-mock-shell__main">
+            <h2 className="q2-stem">
+              <HighlightableStem
+                stem={item.stem}
+                highlights={annotations.highlights}
+                onChangeHighlights={(next) => updateAnnotations({...annotations, highlights: next})}
+              />
+            </h2>
+
             {item.selectionKind === 'multiple' ? (
               <div
                 role="group"
                 aria-label="Options"
                 className="student-options"
               >
-                {item.options.map((opt, idx) => (
-                  <OptionButton
-                    key={idx}
-                    letter={letter(idx)}
-                    state={item.selectedIndices.includes(idx) ? 'selected' : 'idle'}
-                    role="checkbox"
-                    aria-checked={item.selectedIndices.includes(idx)}
-                    onClick={() =>
-                      updateCurrent({
-                        selectedIndices: chooseOption(item.selectedIndices, idx, true),
-                      })
-                    }
-                  >
-                    {opt}
-                  </OptionButton>
-                ))}
+                {item.options.map((opt, idx) => {
+                  const isSelected = item.selectedIndices.includes(idx);
+                  const isEliminated = annotations.eliminated.includes(idx);
+                  return (
+                    <OptionButton
+                      key={idx}
+                      letter={letter(idx)}
+                      state={isSelected ? 'selected' : isEliminated ? 'eliminated' : 'idle'}
+                      role="checkbox"
+                      aria-checked={isSelected}
+                      onClick={() => handleSelectOption(idx, true)}
+                      onToggleEliminate={() => handleToggleEliminate(idx)}
+                    >
+                      {opt}
+                    </OptionButton>
+                  );
+                })}
               </div>
             ) : (
               <RadioGroup
                 options={item.options.map((_, idx) => idx)}
                 value={item.selectedIndices[0] ?? null}
-                onChange={(idx) =>
-                  updateCurrent({
-                    selectedIndices: chooseOption(item.selectedIndices, idx, false),
-                  })
-                }
+                onChange={(idx) => handleSelectOption(idx, false)}
                 aria-label="Options"
                 className="student-options"
               >
-                {({option: idx, checked, optionProps}) => (
-                  <OptionButton
-                    key={idx}
-                    {...optionProps}
-                    letter={letter(idx)}
-                    state={checked ? 'selected' : 'idle'}
-                  >
-                    {item.options[idx]}
-                  </OptionButton>
-                )}
+                {({option: idx, checked, optionProps}) => {
+                  const isEliminated = annotations.eliminated.includes(idx);
+                  return (
+                    <OptionButton
+                      key={idx}
+                      {...optionProps}
+                      letter={letter(idx)}
+                      state={checked ? 'selected' : isEliminated ? 'eliminated' : 'idle'}
+                      onToggleEliminate={() => handleToggleEliminate(idx)}
+                    >
+                      {item.options[idx]}
+                    </OptionButton>
+                  );
+                }}
               </RadioGroup>
             )}
 
@@ -704,80 +771,82 @@ export function ServerMockFlow({
               </Button>
             </div>
           </div>
-        </div>
 
-        <section className="ui-card student-section" aria-label={`${activeSection.label} navigation`}>
-          <p className="ui-small student-muted">
-            {isCustomBlock ? (
-              <>
-                <strong>Question palette</strong> · Server-graded on submit.
-              </>
-            ) : (
-              <>
-                <strong>{activeSection.label} palette</strong> · Closed sections stay locked.
-              </>
-            )}
-          </p>
-          <Palette
-            items={paletteItems}
-            currentIndex={currentIndex}
-            onSelect={setCurrentIndex}
-          />
-          <div className="student-actions-row">
-            {hasNextSection && nextSection ? (
-              !confirmAdvance ? (
+          <aside className="ui-card student-section mp-mock-shell__rail" aria-label={`${activeSection.label} navigation`}>
+            <p className="ui-small student-muted">
+              {isCustomBlock ? (
+                <>
+                  <strong>Question palette</strong> · Server-graded on submit.
+                </>
+              ) : (
+                <>
+                  <strong>{activeSection.label} palette</strong> · Closed sections stay locked.
+                </>
+              )}
+            </p>
+            <Palette
+              items={paletteItems}
+              currentIndex={currentIndex}
+              onSelect={setCurrentIndex}
+            />
+            <div className="mp-mock-rail__actions">
+              {hasNextSection && nextSection ? (
+                !confirmAdvance ? (
+                  <Button
+                    size="lg"
+                    className="student-cta"
+                    onClick={() => {
+                      setConfirmAdvance(true);
+                      setConfirmSubmit(false);
+                    }}
+                  >
+                    Lock &amp; go to {nextSection.label}
+                  </Button>
+                ) : (
+                  <div className="mp-confirm-box" role="alert">
+                    <p className="ui-small">
+                      Lock {activeSection.label} permanently? You won’t be able to return to its questions
+                      {unansweredInSection > 0 ? ` (${unansweredInSection} unanswered)` : ''}.
+                    </p>
+                    <div className="student-actions-row">
+                      <Button size="lg" loading={busy} onClick={() => void advanceSection()}>
+                        Yes, lock {activeSection.label}
+                      </Button>
+                      <Button variant="secondary" onClick={() => setConfirmAdvance(false)}>
+                        Keep working
+                      </Button>
+                    </div>
+                  </div>
+                )
+              ) : null}
+
+              {!confirmSubmit ? (
                 <Button
-                  size="lg"
-                  className="student-cta"
+                  size={hasNextSection ? 'md' : 'lg'}
+                  variant={hasNextSection ? 'secondary' : 'primary'}
+                  className={hasNextSection ? undefined : 'student-cta'}
                   onClick={() => {
-                    setConfirmAdvance(true);
-                    setConfirmSubmit(false);
+                    setConfirmSubmit(true);
+                    setConfirmAdvance(false);
                   }}
                 >
-                  Lock &amp; go to {nextSection.label}
+                  {isCustomBlock ? 'Submit block' : 'Submit mock'}
                 </Button>
               ) : (
                 <div className="mp-confirm-box" role="alert">
-                  <p className="ui-small">
-                    Lock {activeSection.label} permanently? You won’t be able to return to its questions
-                    {unansweredInSection > 0 ? ` (${unansweredInSection} unanswered)` : ''}.
-                  </p>
                   <div className="student-actions-row">
-                    <Button size="lg" loading={busy} onClick={() => void advanceSection()}>
-                      Yes, lock {activeSection.label}
+                    <Button size="lg" loading={busy} onClick={() => void finishMock('manual')}>
+                      {isCustomBlock ? 'Yes, grade my block' : 'Yes, grade my paper'}
                     </Button>
-                    <Button variant="secondary" onClick={() => setConfirmAdvance(false)}>
+                    <Button variant="secondary" onClick={() => setConfirmSubmit(false)}>
                       Keep working
                     </Button>
                   </div>
                 </div>
-              )
-            ) : null}
-
-            {!confirmSubmit ? (
-              <Button
-                size={hasNextSection ? 'md' : 'lg'}
-                variant={hasNextSection ? 'secondary' : 'primary'}
-                className={hasNextSection ? undefined : 'student-cta'}
-                onClick={() => {
-                  setConfirmSubmit(true);
-                  setConfirmAdvance(false);
-                }}
-              >
-                {isCustomBlock ? 'Submit block' : 'Submit mock'}
-              </Button>
-            ) : (
-              <>
-                <Button size="lg" loading={busy} onClick={() => void finishMock('manual')}>
-                  {isCustomBlock ? 'Yes, grade my block' : 'Yes, grade my paper'}
-                </Button>
-                <Button variant="secondary" onClick={() => setConfirmSubmit(false)}>
-                  Keep working
-                </Button>
-              </>
-            )}
-          </div>
-        </section>
+              )}
+            </div>
+          </aside>
+        </div>
       </div>
     );
   }

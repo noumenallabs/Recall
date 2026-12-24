@@ -1,7 +1,7 @@
 'use client';
 
 import {useState} from 'react';
-import type {Confidence} from '../ui';
+import type {Confidence} from '../ui/ConfidenceStrip';
 
 export type FirstQuestionNoteProps = {
   /** An answer is picked, so the next step is saying how sure. */

@@ -7,6 +7,11 @@ export interface PipelineClient {
   _txStatus?: string | null;
 }
 
+export interface PipelinedStatement {
+  sql: string;
+  args?: unknown[];
+}
+
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const PG_SQLSTATE = /^[0-9A-Z]{5}$/;
 
@@ -93,6 +98,87 @@ export async function runVerifiedPipelined<T>(
     if (!settled) {
       pBegin?.catch(() => {});
       pQuery?.catch(() => {});
+      broken = true;
+    }
+    throw error;
+  } finally {
+    if (!broken) c.removeListener?.('error', onError);
+    c.release(broken);
+  }
+}
+
+/**
+ * Runs multiple parameterized statements as the verified user in a single pipelined TCP
+ * exchange: `begin; set_config(...)`, each statement with its arguments, and `commit` are
+ * dispatched synchronously on a `pipeline: true` PoolClient before awaiting settlement.
+ */
+export async function runVerifiedPipelinedBatch(
+  connect: () => Promise<PipelineClient>,
+  userId: string,
+  statements: readonly PipelinedStatement[],
+  hooks?: {
+    onConnected?: () => void;
+    onSettled?: () => void;
+  },
+): Promise<{ rows: unknown[] }[]> {
+  if (statements.length === 0) throw new Error('asVerifiedPipelinedBatch requires at least one statement');
+  const beginSql = `begin; ${claimsSql(userId)}`;
+  const c = await connect();
+  hooks?.onConnected?.();
+  let broken = false;
+  let settled = false;
+  const onError = () => {
+    broken = true;
+  };
+  c.on?.('error', onError);
+  const pending: Promise<{ rows: unknown[]; command?: string }>[] = [];
+  try {
+    const pBegin = c.query(beginSql);
+    pending.push(pBegin);
+    for (const stmt of statements) {
+      const pStmt = stmt.args === undefined ? c.query(stmt.sql) : c.query(stmt.sql, stmt.args);
+      pending.push(pStmt);
+    }
+    const pCommit = c.query('commit');
+    pending.push(pCommit);
+
+    const settledAll = await Promise.allSettled(pending);
+    settled = true;
+    hooks?.onSettled?.();
+
+    const beginRes = settledAll[0];
+    const stmtRes = settledAll.slice(1, 1 + statements.length);
+    const commitRes = settledAll[1 + statements.length];
+    const rejected = settledAll.filter(
+      (r): r is PromiseRejectedResult => r.status === 'rejected',
+    );
+
+    if (rejected.length === 0) {
+      if (c._queryable === false) broken = true;
+      return stmtRes.map(r => ({
+        rows: (r as PromiseFulfilledResult<{ rows: unknown[] }>).value.rows,
+      }));
+    }
+
+    if (c._queryable === false || rejected.some(r => isConnectionOrProtocolError(r.reason))) {
+      broken = true;
+    }
+
+    // Issue rollback only if the transaction may remain open and un-committed on a healthy client.
+    // When a statement fails with a SQL error in PostgreSQL, the pipelined `commit` resolves as
+    // a rollback of the aborted transaction (`commitRes.status === 'fulfilled'`).
+    if (!broken && beginRes.status === 'fulfilled' && commitRes.status === 'rejected' && c._txStatus !== 'I') {
+      try {
+        await c.query('rollback');
+      } catch {
+        broken = true;
+      }
+    }
+
+    throw rejected[0].reason;
+  } catch (error) {
+    if (!settled) {
+      for (const p of pending) p.catch(() => {});
       broken = true;
     }
     throw error;

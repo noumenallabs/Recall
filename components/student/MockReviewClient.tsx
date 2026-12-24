@@ -1,7 +1,10 @@
 'use client';
 
-import {useMemo, useState} from 'react';
-import {LinkButton, OptionButton} from '../ui';
+import {useEffect, useMemo, useRef, useState} from 'react';
+import {Chip} from '../ui/Chip';
+import {LinkButton} from '../ui/Button';
+import {OptionButton} from '../ui/OptionButton';
+import {useAnnouncer} from '../ui/LiveRegion';
 import {QuestionIssueForm} from './QuestionIssueForm';
 import type {MockReviewItem} from '../../lib/traps';
 
@@ -22,7 +25,9 @@ export function MockReviewClient({
   sessionId: string;
   items: ReadonlyArray<MockReviewItem>;
 }) {
+  const {announcePolite} = useAnnouncer();
   const [filter, setFilter] = useState<ReviewFilter>('all');
+  const hasInteractedRef = useRef(false);
 
   const counts = useMemo(() => {
     let wrong = 0;
@@ -59,6 +64,15 @@ export function MockReviewClient({
     }
   }, [filter, items]);
 
+  useEffect(() => {
+    if (!hasInteractedRef.current) return;
+    if (visible.length === 0) {
+      announcePolite('No questions match this filter.');
+    } else {
+      announcePolite(`Showing ${visible.length} ${visible.length === 1 ? 'question' : 'questions'}.`);
+    }
+  }, [filter, visible.length, announcePolite]);
+
   const filters: ReadonlyArray<{id: ReviewFilter; label: string; count: number}> = [
     {id: 'all', label: 'All', count: counts.all},
     {id: 'wrong', label: 'Wrong', count: counts.wrong},
@@ -76,15 +90,18 @@ export function MockReviewClient({
 
       <div className="mp-review-filters" role="group" aria-label="Filter review questions">
         {filters.map((f) => (
-          <button
+          <Chip
             key={f.id}
-            type="button"
-            className="ui-chip"
-            aria-pressed={filter === f.id}
-            onClick={() => setFilter(f.id)}
+            selected={filter === f.id}
+            showCheck={false}
+            count={`(${f.count})`}
+            onClick={() => {
+              hasInteractedRef.current = true;
+              setFilter(f.id);
+            }}
           >
-            {f.label} <span className="ui-num">({f.count})</span>
-          </button>
+            {f.label}
+          </Chip>
         ))}
       </div>
 
@@ -99,9 +116,9 @@ export function MockReviewClient({
           <p className="ui-small student-muted">No questions match this filter.</p>
         </section>
       ) : (
-        <ol className="student-list" aria-label="Mock review questions">
+        <ol className="mp-review-list" aria-label="Mock review questions">
           {visible.map((it) => (
-            <li key={it.itemIndex} className="ui-card student-section">
+            <li key={it.itemIndex} className="ui-card student-section mp-review-card">
               <div className="mp-review-card__meta">
                 <p className="ui-small student-muted ui-num">
                   Q{it.itemIndex + 1} · Section {it.sectionIndex + 1} · {it.subject} · {it.title}
@@ -119,7 +136,7 @@ export function MockReviewClient({
                 </div>
               </div>
               <p className="q2-stem">{it.stem}</p>
-              <div className="student-stack" role="list">
+              <div className="q2-options q2-options--compact" role="list">
                 {it.options.map((o, i) => {
                   const isKey = it.answerIndices.includes(i);
                   const picked = it.selectedIndices.includes(i);

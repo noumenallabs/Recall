@@ -56,6 +56,12 @@ export function ProgressRing({
   );
 }
 
+function formatGaugeMark(value: number): string {
+  return Number.isInteger(value)
+    ? String(value)
+    : value.toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
+}
+
 export function CalibrationGauge({
   gainMarks,
   penaltyMarks,
@@ -73,48 +79,153 @@ export function CalibrationGauge({
 }) {
   const safeGain = Math.max(0, gainMarks);
   const safePenalty = Math.max(0, penaltyMarks);
-  const maxMag = Math.max(safeGain, safePenalty, 1);
-  const mid = width / 2;
-  const halfSpan = mid - (compact ? 6 : 12);
-  const leftW = (safePenalty / maxMag) * halfSpan;
-  const rightW = (safeGain / maxMag) * halfSpan;
   const net = safeGain - safePenalty;
-  const netX = mid + (Math.max(-maxMag, Math.min(maxMag, net)) / maxMag) * halfSpan;
-  const barY = compact ? 4 : 9;
-  const barH = compact ? 10 : 14;
+  const ariaLabel = `Marks gained plus ${formatGaugeMark(safeGain)}, marks lost minus ${formatGaugeMark(safePenalty)}, net ${net >= 0 ? '+' : ''}${formatGaugeMark(net)}`;
+
+  if (compact) {
+    const maxMag = Math.max(safeGain, safePenalty, 1);
+    const mid = width / 2;
+    const halfSpan = mid - 6;
+    const leftW = (safePenalty / maxMag) * halfSpan;
+    const rightW = (safeGain / maxMag) * halfSpan;
+    const barY = 4;
+    const barH = 10;
+
+    return (
+      <svg
+        width={width}
+        height={height}
+        viewBox={`0 0 ${width} ${height}`}
+        role="img"
+        aria-label={ariaLabel}
+        className={className}
+      >
+        {leftW > 0 && (
+          <rect
+            x={mid - leftW}
+            y={barY}
+            width={leftW}
+            height={barH}
+            rx={2}
+            fill="url(#recall-hatch-pen)"
+            stroke="var(--pen)"
+            strokeWidth="1.2"
+          />
+        )}
+        {rightW > 0 && (
+          <rect x={mid} y={barY} width={rightW} height={barH} rx={2} fill="var(--ok)" />
+        )}
+        <line x1={mid} y1={barY - 4} x2={mid} y2={barY + barH + 4} stroke="var(--ink)" strokeWidth="1.5" />
+      </svg>
+    );
+  }
+
+  const total = safeGain + safePenalty;
+  const zeroPct = total > 0 ? (safePenalty / total) * 100 : 50;
+  const gainPct = total > 0 ? (safeGain / total) * 100 : 0;
+  const netPct =
+    total === 0
+      ? 50
+      : net >= 0
+        ? safeGain > 0
+          ? zeroPct + (net / safeGain) * gainPct
+          : zeroPct
+        : safePenalty > 0
+          ? zeroPct - (Math.abs(net) / safePenalty) * zeroPct
+          : zeroPct;
+  const zeroLabelPct = Math.min(96, Math.max(4, zeroPct));
+  const clampedNetPct = Math.min(98, Math.max(2, netPct));
+  const netLabel = net > 0 ? `+${formatGaugeMark(net)}` : formatGaugeMark(net);
 
   return (
-    <svg
-      width={width}
-      height={height}
-      viewBox={`0 0 ${width} ${height}`}
-      role="img"
-      aria-label={`Marks gained plus ${safeGain.toFixed(1)}, marks lost minus ${safePenalty.toFixed(1)}, net ${net >= 0 ? '+' : ''}${net.toFixed(1)}`}
-      className={className}
-    >
-      {leftW > 0 && (
-        <rect
-          x={mid - leftW}
-          y={barY}
-          width={leftW}
-          height={barH}
-          rx={2}
-          fill="url(#recall-hatch-pen)"
-          stroke="var(--pen)"
-          strokeWidth="1.2"
+    <div className={className ? `ms2-coach-gauge ${className}` : 'ms2-coach-gauge'}>
+      <div className="ms2-coach-gauge__axis ui-num">
+        <span className="ms2-coach-gauge__loss">
+          {safePenalty > 0 ? `-${formatGaugeMark(safePenalty)}` : '0'} marks lost
+        </span>
+        <span className="ms2-coach-gauge__gain">
+          {safeGain > 0 ? `+${formatGaugeMark(safeGain)}` : '0'} marks gained
+        </span>
+      </div>
+      <svg
+        width="100%"
+        height={44}
+        role="img"
+        aria-label={ariaLabel}
+        className="ms2-coach-gauge__svg"
+      >
+        <text
+          x={`${zeroLabelPct.toFixed(2)}%`}
+          y="10"
+          textAnchor="middle"
+          className="ms2-coach-gauge__zero ui-num"
+        >
+          0
+        </text>
+        <rect x="0%" y="16" width="100%" height="14" rx="3" fill="var(--surface-2)" />
+        {safePenalty > 0 && (
+          <rect
+            x="0%"
+            y="16"
+            width={`${zeroPct.toFixed(2)}%`}
+            height="14"
+            rx="2"
+            fill="url(#recall-hatch-pen)"
+            stroke="var(--pen)"
+            strokeWidth="1.2"
+          />
+        )}
+        {safeGain > 0 && (
+          <rect
+            x={`${zeroPct.toFixed(2)}%`}
+            y="16"
+            width={`${gainPct.toFixed(2)}%`}
+            height="14"
+            rx="2"
+            fill="var(--ok)"
+          />
+        )}
+        <line
+          x1={`${zeroPct.toFixed(2)}%`}
+          y1="13"
+          x2={`${zeroPct.toFixed(2)}%`}
+          y2="33"
+          stroke="var(--ink)"
+          strokeWidth="1.75"
         />
-      )}
-      {rightW > 0 && (
-        <rect x={mid} y={barY} width={rightW} height={barH} rx={2} fill="var(--ok)" />
-      )}
-      <line x1={mid} y1={barY - 4} x2={mid} y2={barY + barH + 4} stroke="var(--ink)" strokeWidth="1.5" />
-      {!compact && (
-        <path
-          d={`M ${netX} ${barY + barH + 2} L ${netX + 4} ${barY + barH + 7} L ${netX} ${barY + barH + 11} L ${netX - 4} ${barY + barH + 7} Z`}
-          fill={net >= 0 ? 'var(--ink-blue)' : 'var(--pen)'}
-        />
-      )}
-    </svg>
+        <svg
+          x={`${clampedNetPct.toFixed(2)}%`}
+          y="33"
+          width="10"
+          height="10"
+          overflow="visible"
+          aria-hidden="true"
+        >
+          <polygon
+            points="0,0 5,5 0,10 -5,5"
+            fill={net >= 0 ? 'var(--ink-blue)' : 'var(--pen)'}
+          />
+        </svg>
+      </svg>
+      <p className="chart-legend ms2-coach-gauge__legend">
+        <span>
+          <i className="key" data-s="wrong" aria-hidden="true" />
+          Marks lost
+        </span>
+        <span>
+          <i className="key" data-s="right" aria-hidden="true" />
+          Marks gained
+        </span>
+        <span className="ui-num">
+          <i
+            className="ms2-coach-gauge__diamond"
+            data-neg={net < 0 ? 'true' : undefined}
+            aria-hidden="true"
+          />
+          Net swing ({netLabel})
+        </span>
+      </p>
+    </div>
   );
 }
 
@@ -123,7 +234,7 @@ export function SubjectBulletBar({
   max = 100,
   marker,
   tone = 'blue',
-  width = 120,
+  width = '100%',
   height = 14,
   label,
   className,
@@ -132,22 +243,36 @@ export function SubjectBulletBar({
   max?: number;
   marker?: number;
   tone?: 'blue' | 'pen' | 'ok';
-  width?: number;
+  width?: number | string;
   height?: number;
   label: string;
   className?: string;
 }) {
   const frac = max > 0 ? Math.min(1, Math.max(0, value / max)) : 0;
-  const fillW = frac * width;
-  const markerX = marker !== undefined && max > 0 ? Math.min(1, Math.max(0, marker / max)) * width : undefined;
+  const fillPct = frac * 100;
+  const markerPct = marker !== undefined && max > 0 ? Math.min(1, Math.max(0, marker / max)) * 100 : undefined;
   const fill = tone === 'pen' ? 'var(--pen)' : tone === 'ok' ? 'var(--ok)' : 'var(--ink-blue)';
 
   return (
-    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label} className={className}>
-      <rect x="0" y={height / 2 - 3} width={width} height="6" rx="3" fill="var(--surface-2)" stroke="var(--line)" strokeWidth="1" />
-      {fillW > 0 && <rect x="0" y={height / 2 - 3} width={fillW} height="6" rx="3" fill={fill} />}
-      {markerX !== undefined && (
-        <line x1={markerX} y1="1" x2={markerX} y2={height - 1} stroke="var(--ink-2)" strokeWidth="1.4" strokeDasharray="2 1.5" />
+    <svg
+      width={width}
+      height={height}
+      role="img"
+      aria-label={label}
+      className={className ? `ms2-bullet-svg ${className}` : 'ms2-bullet-svg'}
+    >
+      <rect x="0%" y={height / 2 - 4} width="100%" height="8" rx="4" fill="var(--surface-2)" stroke="var(--line)" strokeWidth="1" />
+      {fillPct > 0 && <rect x="0%" y={height / 2 - 4} width={`${fillPct.toFixed(2)}%`} height="8" rx="4" fill={fill} />}
+      {markerPct !== undefined && (
+        <line
+          x1={`${markerPct.toFixed(2)}%`}
+          y1="1"
+          x2={`${markerPct.toFixed(2)}%`}
+          y2={height - 1}
+          stroke="var(--ink-2)"
+          strokeWidth="1.5"
+          strokeDasharray="2 1.5"
+        />
       )}
     </svg>
   );

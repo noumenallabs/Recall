@@ -16,8 +16,20 @@ import {
   type MockProfileId,
   type MockSession,
 } from '../../lib/mock-exam';
+import {
+  applyOptionElimination,
+  clearMockSessionAnnotations,
+  readMockAnnotations,
+  writeMockAnnotations,
+  type MockItemAnnotations,
+  type TextRange,
+} from '../../lib/question-tools';
 import { CalibrationGauge, ExamStructureDiagram, ProgressRing, TimelineBar } from '../svg/Charts';
-import { OptionButton, RadioGroup, useAnnouncer } from '../ui';
+import {OptionButton} from '../ui/OptionButton';
+import {RadioGroup} from '../ui/RadioGroup';
+import {useAnnouncer} from '../ui/LiveRegion';
+import { ExamTools } from './ExamTools';
+import { HighlightableStem } from './HighlightableStem';
 
 export interface MockExamFlowProps {
   items: MockItem[];
@@ -91,6 +103,8 @@ export function MockExamFlow({
   const [selectedProfile, setSelectedProfile] = useState<MockProfileId>(defaultProfile);
   const [phase, setPhase] = useState<FlowPhase>('pre-start');
   const [session, setSession] = useState<MockSession | null>(null);
+  const [sessionId, setSessionId] = useState<string>('');
+  const [annotations, setAnnotations] = useState<MockItemAnnotations>({ eliminated: [], highlights: [] });
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [remainingMs, setRemainingMs] = useState<number>(0);
   const [confirmSubmit, setConfirmSubmit] = useState<boolean>(false);
@@ -117,7 +131,13 @@ export function MockExamFlow({
   const handleStartMock = useCallback(() => {
     if (items.length === 0) return;
     const nextSession = createMockSession(selectedProfile, items);
+    const nextSessionId =
+      typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+        ? crypto.randomUUID()
+        : `mock-${Date.now()}`;
     const firstSection = nextSession.sections[0];
+    setSessionId(nextSessionId);
+    setAnnotations({ eliminated: [], highlights: [] });
     setSession(nextSession);
     setCurrentIndex(firstSection ? firstSection.startIndex : 0);
     setRemainingMs(firstSection ? firstSection.durationMs : 0);
@@ -139,11 +159,65 @@ export function MockExamFlow({
     [currentIndex, flushCurrentQuestionTime]
   );
 
+  const activeItem = session ? (session.items[currentIndex] ?? null) : null;
+
+  useEffect(() => {
+    if (phase !== 'active' || !sessionId || !activeItem || typeof window === 'undefined') {
+      setAnnotations({ eliminated: [], highlights: [] });
+      return;
+    }
+    setAnnotations(
+      readMockAnnotations(window.sessionStorage, sessionId, activeItem.itemId, activeItem.stem.length),
+    );
+  }, [phase, sessionId, activeItem?.itemId, activeItem?.stem.length]);
+
+  const persistAnnotations = useCallback(
+    (next: MockItemAnnotations) => {
+      setAnnotations(next);
+      if (sessionId && activeItem && typeof window !== 'undefined') {
+        writeMockAnnotations(window.sessionStorage, sessionId, activeItem.itemId, next);
+      }
+    },
+    [activeItem, sessionId]
+  );
+
   const handleSelectOption = useCallback(
     (optionIndex: number) => {
       setSession((prev) => (prev ? selectMockAnswer(prev, currentIndex, optionIndex) : prev));
+      if (annotations.eliminated.includes(optionIndex)) {
+        persistAnnotations({
+          ...annotations,
+          eliminated: annotations.eliminated.filter((idx) => idx !== optionIndex),
+        });
+      }
     },
-    [currentIndex]
+    [annotations, currentIndex, persistAnnotations]
+  );
+
+  const handleToggleEliminate = useCallback(
+    (optionIndex: number) => {
+      const currentSelected = session?.responses[currentIndex] ?? [];
+      const next = applyOptionElimination(currentSelected, annotations.eliminated, optionIndex);
+      persistAnnotations({ ...annotations, eliminated: next.eliminated });
+      if (next.selected.length !== currentSelected.length) {
+        setSession((prev) => {
+          if (!prev) return prev;
+          const item = prev.items[currentIndex];
+          if (item?.selectionKind === 'multiple') {
+            return selectMockAnswer(prev, currentIndex, optionIndex);
+          }
+          return clearMockAnswer(prev, currentIndex);
+        });
+      }
+    },
+    [annotations, currentIndex, persistAnnotations, session]
+  );
+
+  const handleChangeHighlights = useCallback(
+    (nextHighlights: TextRange[]) => {
+      persistAnnotations({ ...annotations, highlights: nextHighlights });
+    },
+    [annotations, persistAnnotations]
   );
 
   const handleClearResponse = useCallback(() => {
@@ -160,6 +234,10 @@ export function MockExamFlow({
       const withTime = flushCurrentQuestionTime(prev, currentIndex);
       const advanced = advanceSection(withTime);
       if (advanced.completed) {
+        if (sessionId && typeof window !== 'undefined') {
+          clearMockSessionAnnotations(window.sessionStorage, sessionId);
+        }
+        setAnnotations({ eliminated: [], highlights: [] });
         setPhase('results');
         setRemainingMs(0);
       } else {
@@ -224,12 +302,17 @@ export function MockExamFlow({
   }, [phase, session, activeSection, remainingMs, handleAdvanceSection, announceAssertive]);
 
   const handleReset = useCallback(() => {
+    if (sessionId && typeof window !== 'undefined') {
+      clearMockSessionAnnotations(window.sessionStorage, sessionId);
+    }
+    setSessionId('');
+    setAnnotations({ eliminated: [], highlights: [] });
     setSession(null);
     setCurrentIndex(0);
     setRemainingMs(0);
     setConfirmSubmit(false);
     setPhase('pre-start');
-  }, []);
+  }, [sessionId]);
 
   const score = useMemo(() => {
     if (phase !== 'results' || !session) return null;
@@ -336,26 +419,35 @@ export function MockExamFlow({
               {item.subject ? ` · ${item.subject}` : ''}
             </span>
           </div>
-          <div className="mock-timer">
-            <ProgressRing
-              value={remainingMs}
-              max={Math.max(1, activeSection.durationMs)}
-              size={32}
-              strokeWidth={3}
-              tone="blue"
-              label={`Section time remaining ${formatCountdown(remainingMs)}`}
-            />
-            <div
-              className={lowTime ? 'ui-num mock-timer__val mock-timer__val--low' : 'ui-num mock-timer__val'}
-              aria-live="off"
-            >
-              {formatCountdown(remainingMs)}
+          <div className="et-mock-controls">
+            <div className="mock-timer">
+              <ProgressRing
+                value={remainingMs}
+                max={Math.max(1, activeSection.durationMs)}
+                size={32}
+                strokeWidth={3}
+                tone="blue"
+                label={`Section time remaining ${formatCountdown(remainingMs)}`}
+              />
+              <div
+                className={lowTime ? 'ui-num mock-timer__val mock-timer__val--low' : 'ui-num mock-timer__val'}
+                aria-live="off"
+              >
+                {formatCountdown(remainingMs)}
+              </div>
             </div>
+            <ExamTools />
           </div>
         </header>
 
         <div className="home-paper student-stack mock-card">
-          <p className="mock-stem">{item.stem}</p>
+          <p className="mock-stem">
+            <HighlightableStem
+              stem={item.stem}
+              highlights={annotations.highlights}
+              onChangeHighlights={handleChangeHighlights}
+            />
+          </p>
 
           {item.selectionKind === 'multiple' ? (
             <div
@@ -365,14 +457,16 @@ export function MockExamFlow({
             >
               {item.options.map((opt, idx) => {
                 const isSelected = selected.includes(idx);
+                const isEliminated = annotations.eliminated.includes(idx);
                 return (
                   <OptionButton
                     key={idx}
                     letter={LETTERS[idx] ?? String(idx + 1)}
-                    state={isSelected ? 'selected' : 'idle'}
+                    state={isSelected ? 'selected' : isEliminated ? 'eliminated' : 'idle'}
                     role="checkbox"
                     aria-checked={isSelected}
                     onClick={() => handleSelectOption(idx)}
+                    onToggleEliminate={() => handleToggleEliminate(idx)}
                   >
                     {opt}
                   </OptionButton>
@@ -387,16 +481,20 @@ export function MockExamFlow({
               aria-label="Answer options"
               className="student-options"
             >
-              {({ option: idx, checked: isSelected, optionProps }) => (
-                <OptionButton
-                  key={idx}
-                  {...optionProps}
-                  letter={LETTERS[idx] ?? String(idx + 1)}
-                  state={isSelected ? 'selected' : 'idle'}
-                >
-                  {item.options[idx]}
-                </OptionButton>
-              )}
+              {({ option: idx, checked: isSelected, optionProps }) => {
+                const isEliminated = annotations.eliminated.includes(idx);
+                return (
+                  <OptionButton
+                    key={idx}
+                    {...optionProps}
+                    letter={LETTERS[idx] ?? String(idx + 1)}
+                    state={isSelected ? 'selected' : isEliminated ? 'eliminated' : 'idle'}
+                    onToggleEliminate={() => handleToggleEliminate(idx)}
+                  >
+                    {item.options[idx]}
+                  </OptionButton>
+                );
+              }}
             </RadioGroup>
           )}
 
