@@ -2,7 +2,7 @@ import {randomBytes} from 'node:crypto';
 import {Suspense} from 'react';
 import type {Metadata} from 'next';
 import {redirect} from 'next/navigation';
-import {bankConcepts, bankPage, getSetSize, requireStudent} from '../../../../lib/traps';
+import {bankConcepts, bankPracticeBundle, requireStudent} from '../../../../lib/traps';
 import type {BankDifficulty, BankFilter, BankSource} from '../../../../lib/traps';
 import {byTitle, practiceHref} from '../../../../lib/bank-links';
 import {
@@ -45,24 +45,25 @@ async function BankPracticeContent({
   askedSubject: string | null;
   subjectFilter: BankFilter;
 }) {
-  const savedSize = await getSetSize();
-
   const rawSeed = one(q.run);
   const seedValid = isValidSeed(rawSeed);
   const seed = seedValid ? rawSeed : randomBytes(16).toString('hex');
   // Only honor `at` when paired with a valid run seed; a fresh seed starts at the beginning.
   const rawAt = seedValid ? one(q.at) : null;
   const parsedAt = parseCursor(rawAt);
-  const checkpointSize = parseSetSize(one(q.size) ?? one(q.limit), savedSize);
 
-  const page = await bankPage({
+  const bundle = await bankPracticeBundle({
     ...scope,
     seed,
     afterHash: parsedAt?.hash ?? null,
     afterId: parsedAt?.id ?? null,
     limit: PAGE_FETCH_SIZE,
+    conceptsSubject: isCustom ? null : askedSubject,
   });
-  if (!page) redirect('/');
+  const savedSize = bundle?.savedSize ?? 20;
+  const checkpointSize = parseSetSize(one(q.size) ?? one(q.limit), savedSize);
+  const page = bundle?.page ?? null;
+  if (!page) throw new Error('Failed to load practice page.');
 
   let title: string;
   let backHref: string;
@@ -98,7 +99,12 @@ async function BankPracticeContent({
   } else {
     const {concept} = scope;
     const subject = askedSubject ?? page.items[0]?.subject ?? null;
-    const concepts = subject ? byTitle((await bankConcepts(subject)) ?? []) : [];
+    const rawConcepts = askedSubject
+      ? (bundle?.concepts ?? null)
+      : subject
+        ? await bankConcepts(subject)
+        : null;
+    const concepts = byTitle(rawConcepts ?? []);
     const current = concept ? concepts.find((c) => c.conceptId === concept) ?? null : null;
     const at = current ? concepts.indexOf(current) : -1;
     const next = current

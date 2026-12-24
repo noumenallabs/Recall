@@ -18,7 +18,6 @@ const TIP_COPY: Record<TipId, string> = {
   log: 'Each answer you add becomes a trap, and its questions come first in today’s paper.',
 };
 
-const REVEAL_DELAY_MS = 3000;
 const MODAL_SELECTOR = 'dialog[open], [aria-modal="true"]';
 
 function hasOpenModal(): boolean {
@@ -27,20 +26,11 @@ function hasOpenModal(): boolean {
 }
 
 export function TipSlip({tipId, enabled, preview = false}: TipSlipProps) {
-  const [delayElapsed, setDelayElapsed] = useState(preview);
   const [modalOpen, setModalOpen] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [, startTransition] = useTransition();
 
   const active = (enabled || preview) && !dismissed;
-
-  useEffect(() => {
-    if (!active || preview || delayElapsed) return;
-    const timer = window.setTimeout(() => {
-      setDelayElapsed(true);
-    }, REVEAL_DELAY_MS);
-    return () => window.clearTimeout(timer);
-  }, [active, preview, delayElapsed]);
 
   useEffect(() => {
     if (!active) return;
@@ -69,7 +59,7 @@ export function TipSlip({tipId, enabled, preview = false}: TipSlipProps) {
     };
   }, [active]);
 
-  const visible = active && delayElapsed && !modalOpen;
+  const visible = active && !modalOpen;
 
   useEffect(() => {
     if (!visible) return;

@@ -3,7 +3,8 @@ import {notFound} from 'next/navigation';
 import {mockReview, requireStudent} from '../../../../../lib/traps';
 import {FocusHeader} from '../../../../../components/student/FocusHeader';
 import {MockReviewClient} from '../../../../../components/student/MockReviewClient';
-import {EmptyState, LinkButton} from '../../../../../components/ui';
+import {EmptyState} from '../../../../../components/ui/EmptyState';
+import {LinkButton} from '../../../../../components/ui/Button';
 
 export const metadata: Metadata = {title: 'Mock review'};
 

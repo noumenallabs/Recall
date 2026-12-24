@@ -143,6 +143,39 @@ export const addEntryAction = async () => ok(`8d2f3b01-4c5e-4a7f-9b2c-${String(+
 export const removeEntryAction = async () => ok(true);
 export const tagMissAction = async () => ok(true);
 export const setPrefsAction = async () => ok(true);
+export const setExamTrackAction = async (exam: 'neetpg' | 'inicet') => ok(exam);
+export const saveExamSetupAction = async (input: {exam: 'neetpg' | 'inicet'; targetSitting: string | null; dailyMinutes: number}) =>
+  ok({
+    exam: input.exam,
+    targetSitting: input.targetSitting,
+    dailyMinutes: input.dailyMinutes,
+    step: 2 as const,
+    version: 1,
+    startedAt: MOCK_STARTED,
+    completedAt: MOCK_STARTED,
+    skippedAt: null,
+    seenTips: [],
+    tipsMuted: false,
+    firstWeekDismissedAt: null,
+    hasActivity: true,
+    firstWeek: {baselineDone: false, dailyDone: false, blindSpotRedone: false, gtLogged: false},
+  });
+export const dismissExamSetupAction = async () =>
+  ok({
+    exam: 'neetpg' as const,
+    targetSitting: null,
+    dailyMinutes: 60,
+    step: 1 as const,
+    version: 1,
+    startedAt: null,
+    completedAt: null,
+    skippedAt: MOCK_STARTED,
+    seenTips: [],
+    tipsMuted: false,
+    firstWeekDismissedAt: null,
+    hasActivity: true,
+    firstWeek: {baselineDone: false, dailyDone: false, blindSpotRedone: false, gtLogged: false},
+  });
 export const savePlannerAction = async (input: {examDate: string | null; dailyMinutes: number}) =>
   ok({targetSitting: input.examDate, dailyMinutes: input.dailyMinutes, dailySize: 20, missedDays: 0});
 export const savePushSubscriptionAction = async () => ok(true);

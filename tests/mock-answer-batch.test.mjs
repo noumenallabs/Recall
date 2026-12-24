@@ -222,12 +222,92 @@ test('submit barrier drains pending edits before submit and aborts manual submit
   ]);
 });
 
-test('source-level regression guards: submit flush barrier, visibility flush, and no blind retry', () => {
+test('navigating to already-visited items without pending edits emits zero saveBatch calls', async () => {
+  const clock = makeFakeClock();
+  const calls = [];
+  const flusher = createMockAnswerFlusher({
+    debounceMs: 500,
+    setTimer: clock.setTimer,
+    clearTimer: clock.clearTimer,
+    saveBatch: async (answers) => {
+      calls.push(answers);
+      return {ok: true};
+    },
+  });
+
+  const items = Array.from({length: 5}, (_, itemIndex) => ({
+    itemIndex,
+    selectedIndices: [],
+    confidence: null,
+    marked: false,
+    visited: true,
+  }));
+
+  // Simulate navigating across already-visited items with no edits pending.
+  for (const targetIndex of [1, 2, 3, 4, 0, 2]) {
+    const target = items[targetIndex];
+    if (target && !target.visited) {
+      flusher.markDirty({...target, visited: true});
+    }
+    const res = await flusher.flushNow();
+    assert.equal(res.ok, true);
+  }
+
+  assert.equal(calls.length, 0);
+  assert.equal(clock.pendingCount(), 0);
+  assert.equal(flusher.dirtySize(), 0);
+});
+
+test('editing a question and navigating to an already-visited question flushes the pending edit immediately', async () => {
+  const clock = makeFakeClock();
+  const calls = [];
+  const flusher = createMockAnswerFlusher({
+    debounceMs: 500,
+    setTimer: clock.setTimer,
+    clearTimer: clock.clearTimer,
+    saveBatch: async (answers) => {
+      calls.push(answers);
+      return {ok: true};
+    },
+  });
+
+  const items = [
+    {itemIndex: 0, selectedIndices: [1], confidence: 'sure', marked: false, visited: true},
+    {itemIndex: 1, selectedIndices: [], confidence: null, marked: false, visited: true},
+  ];
+
+  // Edit question 1 (queued under debounce, not yet flushed).
+  flusher.markDirty({itemIndex: 1, selectedIndices: [2], confidence: 'unsure', marked: false, visited: true});
+  assert.equal(calls.length, 0);
+  assert.equal(clock.pendingCount(), 1);
+
+  // Navigate to already-visited question 0: do not mark question 0 dirty, but still flushNow().
+  const target = items[0];
+  if (target && !target.visited) {
+    flusher.markDirty({...target, visited: true});
+  }
+  const res = await flusher.flushNow();
+
+  assert.equal(res.ok, true);
+  assert.equal(clock.pendingCount(), 0);
+  assert.equal(flusher.dirtySize(), 0);
+  assert.equal(calls.length, 1);
+  assert.deepEqual(calls[0], [
+    {itemIndex: 1, selectedIndices: [2], confidence: 'unsure', marked: false, visited: true},
+  ]);
+});
+
+test('source-level regression guards: submit flush barrier, visibility flush, unvisited nav guard, and no blind retry', () => {
   const flow = readFileSync(new URL('../components/student/ServerMockFlow.tsx', import.meta.url), 'utf8');
   assert.match(flow, /createMockAnswerFlusher/);
   assert.match(flow, /flusherRef\.current\?\.drain\(\)/);
   assert.match(flow, /visibilitychange/);
   assert.match(flow, /goToQuestion/);
+  assert.match(
+    flow,
+    /const target = itemsRef\.current\[currentIndex\];\s*if \(target && !target\.visited\) \{[\s\S]*?flusherRef\.current\?\.markDirty\(\{[\s\S]*?\}\);\s*\}\s*void flusherRef\.current\?\.flushNow\(\);/,
+    'navigation effect must gate state clone and markDirty on !target.visited while keeping flushNow() outside the guard',
+  );
   const drainPos = flow.indexOf('flusherRef.current?.drain()');
   const submitPos = flow.indexOf('realActions.submitMockAction');
   assert.ok(drainPos > 0 && submitPos > drainPos, 'drain() must execute before submitMockAction');
