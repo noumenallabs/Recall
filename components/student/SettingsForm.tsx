@@ -28,6 +28,7 @@ import {loadConceptIndex} from './concept-index';
 import {todayLocal} from './format';
 import {HOME_TOUR_KEY} from './HomeTour';
 import {clearRecallStorage} from './ProfileScope';
+import {clearOfflineDailyPack} from '../../lib/offline-pack';
 import {GuestUpgradeForm} from './GuestUpgradeForm';
 import {useShortcutsEnabled} from './usePracticeSession';
 import {MAKER_NAME} from '../../lib/brand';
@@ -253,7 +254,16 @@ export function SettingsForm({
     if (nextExam === exam) return;
     const prev = currentPrefs();
     setExam(nextExam);
-    void savePrefs({...prev, exam: nextExam}, prev);
+    void savePrefs({...prev, exam: nextExam}, prev).then((ok) => {
+      if (!ok || preview || typeof window === 'undefined') return;
+      let scope = 'default';
+      try {
+        scope = window.localStorage.getItem('recall.profile') || 'default';
+      } catch {
+        scope = 'default';
+      }
+      void clearOfflineDailyPack({scopeKey: scope});
+    });
   }
 
   function handleShowMarks() {

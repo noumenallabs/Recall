@@ -39,6 +39,49 @@ test('offline queue enqueues, deduplicates by idempotencyKey, and removes items'
   assert.deepEqual(readOfflineQueue(store).map((x) => x.idempotencyKey), ['k2']);
 });
 
+test('enqueueOfflineAction deduplicates answer actions by payload.itemId within a profile scope even when idempotencyKey differs', () => {
+  const store = memoryStorage();
+
+  enqueueOfflineAction(
+    {idempotencyKey: 'req-1', type: 'answer', payload: {itemId: 'item-1', selectedIndices: [0]}},
+    store,
+    'profile-a',
+  );
+  // Different idempotencyKey for the same itemId in the same scope must not enqueue a second answer.
+  enqueueOfflineAction(
+    {idempotencyKey: 'req-2', type: 'answer', payload: {itemId: 'item-1', selectedIndices: [2]}},
+    store,
+    'profile-a',
+  );
+  // Different itemId in the same scope is allowed.
+  enqueueOfflineAction(
+    {idempotencyKey: 'req-3', type: 'answer', payload: {itemId: 'item-2', selectedIndices: [1]}},
+    store,
+    'profile-a',
+  );
+  // Non-answer action referencing the same itemId is allowed.
+  enqueueOfflineAction(
+    {idempotencyKey: 'req-4', type: 'report', payload: {itemId: 'item-1', reason: 'typo'}},
+    store,
+    'profile-a',
+  );
+  // Same itemId in a different profile scope is allowed.
+  enqueueOfflineAction(
+    {idempotencyKey: 'req-5', type: 'answer', payload: {itemId: 'item-1', selectedIndices: [3]}},
+    store,
+    'profile-b',
+  );
+
+  const queueA = readOfflineQueue(store, 'profile-a');
+  assert.equal(queueA.length, 3);
+  assert.deepEqual(queueA.map((x) => x.idempotencyKey), ['req-1', 'req-3', 'req-4']);
+  assert.deepEqual(queueA[0].payload.selectedIndices, [0]);
+
+  const queueB = readOfflineQueue(store, 'profile-b');
+  assert.equal(queueB.length, 1);
+  assert.equal(queueB[0].idempotencyKey, 'req-5');
+});
+
 test('flushOfflineQueue retains failed items and clears succeeded ones', async () => {
   const store = memoryStorage();
   enqueueOfflineAction({idempotencyKey: 'ok-1', kind: 'answer', payload: {a: 1}}, store);

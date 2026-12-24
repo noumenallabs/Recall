@@ -26,7 +26,7 @@ import {
   shouldFetchIntervalPreview,
   type FetchedIntervalPreview,
 } from '../../lib/interval-preview';
-import {saveOfflineDailyPack} from '../../lib/offline-pack';
+import {clearOfflineDailyPack, pruneOfflineDailyPackItem, saveOfflineDailyPack} from '../../lib/offline-pack';
 import {formatReviewDue} from '../../lib/practice-session';
 import {chooseOption, newRequestKey, previewActions, realActions} from './actions';
 import {useReviewShortcuts} from './useReviewShortcuts';
@@ -188,6 +188,7 @@ export function QuizFlow({
   const [summaryError, setSummaryError] = useState<string | null>(null);
   const [summaryRetry, setSummaryRetry] = useState(0);
   const diagnosticMode = mode === 'diagnostic' || mode === 'recheck';
+  const isDailyPackSession = !preview && mode === 'daily' && !extra && !title && !pagedRun;
   const total = answeredBefore + items.length;
   const currentItem = items[index];
   const intervalPreview = resolveIntervalPreview(
@@ -270,14 +271,14 @@ export function QuizFlow({
 
   // Cache Today's paper (stems, options, itemIds, versionIds — never keys/rationales) in IndexedDB when loaded online.
   useEffect(() => {
-    if (preview || fromOfflineCache || mode !== 'daily' || extra || initialItems.length === 0) return;
+    if (!isDailyPackSession || fromOfflineCache || initialItems.length === 0) return;
     if (typeof window === 'undefined') return;
     const scope = currentProfileScope();
     void saveOfflineDailyPack(
       {items: initialItems, answeredBefore: initialAnsweredBefore},
       {scopeKey: scope},
     );
-  }, [extra, fromOfflineCache, initialAnsweredBefore, initialItems, mode, preview]);
+  }, [fromOfflineCache, initialAnsweredBefore, initialItems, isDailyPackSession]);
 
   // Fetch interval preview only as a rolling-deploy fallback when the RPC omitted intervalPreview
   useEffect(() => {
@@ -372,7 +373,7 @@ export function QuizFlow({
         setError(r.message);
         return;
       }
-      advance();
+      advanceStep('bury');
     } finally {
       sending.current = false;
       setActionBusy(null);
@@ -391,7 +392,7 @@ export function QuizFlow({
         setError(r.message);
         return;
       }
-      advance();
+      advanceStep('suspend');
     } finally {
       sending.current = false;
       setActionBusy(null);
@@ -440,7 +441,23 @@ export function QuizFlow({
     }
   }
 
-  function advance() {
+  function advanceStep(reason?: 'bury' | 'suspend') {
+    const leavingItem = items[index];
+    const wasAnsweredOnline = Boolean(reveal);
+    const willFinish = !pagedRun && index + 1 >= items.length;
+    if (isDailyPackSession && typeof window !== 'undefined') {
+      const scope = currentProfileScope();
+      if (willFinish) {
+        void clearOfflineDailyPack({scopeKey: scope});
+      } else if (leavingItem) {
+        if (reason === 'bury' || reason === 'suspend') {
+          void pruneOfflineDailyPackItem(leavingItem.itemId, {answered: false, scopeKey: scope});
+        } else if (wasAnsweredOnline) {
+          void pruneOfflineDailyPackItem(leavingItem.itemId, {answered: true, scopeKey: scope});
+        }
+      }
+    }
+
     requestKey.current = null;
     setError(null);
     setActionNotice(null);
@@ -488,6 +505,10 @@ export function QuizFlow({
     }
   }
 
+  function advance() {
+    advanceStep();
+  }
+
   const clearRequestKeyOnQueued = useCallback(() => {
     // Clear requestKey only after the answer is safely queued so duplicate submissions stay idempotent.
     requestKey.current = null;
@@ -523,6 +544,7 @@ export function QuizFlow({
     allowSignIn,
     deferOnNetworkError: true,
     onAnswerQueued: clearRequestKeyOnQueued,
+    pruneDailyPackOnQueue: isDailyPackSession,
   });
 
   useReviewShortcuts({

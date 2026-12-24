@@ -11,7 +11,7 @@ import {
   readOfflineQueue,
   type OfflineAction,
 } from '../../lib/offline-queue';
-import {notifyOfflineStateChange} from '../../lib/offline-pack';
+import {notifyOfflineStateChange, pruneOfflineDailyPackItem} from '../../lib/offline-pack';
 import {formatReconnectSyncAnnouncement, resolvePracticeShortcut, shouldEnqueueAnswerFailure} from '../../lib/practice-session';
 import {replayAnswerAction, type ActionFailure, type StudentActions} from './actions';
 
@@ -171,6 +171,8 @@ export type UsePracticeSessionOptions = {
   deferOnNetworkError?: boolean;
   /** Invoked synchronously right after handleAnswerFailure enqueues an answer locally. */
   onAnswerQueued?: (info: {networkError: boolean; sessionExpired: boolean}) => void;
+  /** When true, immediately prunes the queued item from the cached IndexedDB daily pack. */
+  pruneDailyPackOnQueue?: boolean;
 };
 
 export function usePracticeSession({
@@ -196,6 +198,7 @@ export function usePracticeSession({
   itemTitle,
   deferOnNetworkError = false,
   onAnswerQueued,
+  pruneDailyPackOnQueue = false,
 }: UsePracticeSessionOptions) {
   const [intervalPreview, setIntervalPreview] = useState<ConfidencePreview | null>(null);
   const [savedIds, setSavedIds] = useState<Set<string>>(() => new Set());
@@ -508,12 +511,15 @@ export function usePracticeSession({
         scope,
       );
       setQueuedCount(list.length);
+      if (pruneDailyPackOnQueue) {
+        void pruneOfflineDailyPackItem(payload.itemId, {answered: true, scopeKey: scope});
+      }
       notifyOfflineStateChange();
       if (options?.sessionExpired) setSessionExpired(true);
       setSyncState('local');
       return true;
     },
-    [preview],
+    [preview, pruneDailyPackOnQueue],
   );
 
   const handleAnswerFailure = useCallback(
