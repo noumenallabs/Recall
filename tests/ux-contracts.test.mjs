@@ -166,7 +166,7 @@ test('focus-session screens with sticky bars reserve bottom clearance for MissPi
 
 test('My tests defaults to a unified Tests hub with timed mocks and external GTs', () => {
   const page = src('app/(student)/traps/page.tsx');
-  assert.match(page, /recentMocks\(/);
+  assert.match(page, /trapsBundle\(/);
   assert.match(page, /recentMocks=\{mocks \?\? \[\]\}/);
   const view = src('components/student/TrapsView.tsx');
   assert.match(view, /export function parseTab[\s\S]*?return 'gts';/);

@@ -887,7 +887,7 @@ export function SettingsForm({
                   <div className="rd-set-row rd-set-row--static rd-set-row--nested">
                     <div className="rd-set-row__main">
                       <p className="rd-set-row__title" id="reminder-active-label">Send daily study reminders</p>
-                      <p className="rd-meta rd-set-row__sub" id="reminder-active-hint">
+                      <p className="rd-set-meta rd-set-row__sub" id="reminder-active-hint">
                         Deliver at {reminder} ({reminderTz}) when questions are due.
                       </p>
                     </div>
