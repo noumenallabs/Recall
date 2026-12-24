@@ -1,0 +1,383 @@
+import {PGlite} from '@electric-sql/pglite';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {readdir, readFile} from 'node:fs/promises';
+import {registerHooks} from 'node:module';
+import {test} from 'node:test';
+import {buildAnkiTsv} from '../lib/calibration.mjs';
+
+const DENIED = {code: '42501'};
+
+const routeMockState = {
+  role: 'student',
+  overviewData: null,
+  roleThrows: false,
+};
+
+globalThis.__RECALL_ANKI_ROUTE_TEST__ = {
+  myRole: async () => {
+    if (routeMockState.roleThrows) throw new Error('auth error');
+    return routeMockState.role;
+  },
+  overview: async () => routeMockState.overviewData,
+};
+
+const VIRTUAL_MODULES = {
+  'virtual:anki-route-traps': 'export const {myRole, overview} = globalThis.__RECALL_ANKI_ROUTE_TEST__;',
+};
+
+registerHooks({
+  resolve(specifier, context, nextResolve) {
+    if (context.parentURL?.endsWith('/app/(student)/settings/export/anki/route.ts')) {
+      if (specifier === '../../../../../lib/traps') {
+        return {url: 'virtual:anki-route-traps', shortCircuit: true};
+      }
+      if (specifier === '../../../../../lib/anki-apkg') {
+        return nextResolve(`${specifier}.ts`, context);
+      }
+      if (specifier === '../../../../../lib/calibration') {
+        return nextResolve(`${specifier}.mjs`, context);
+      }
+    }
+    if (context.parentURL?.endsWith('/lib/anki-apkg.ts') && specifier === './bulk-import') {
+      return nextResolve(`${specifier}.ts`, context);
+    }
+    return nextResolve(specifier, context);
+  },
+  load(url, context, nextLoad) {
+    if (url in VIRTUAL_MODULES) {
+      return {format: 'module', source: VIRTUAL_MODULES[url], shortCircuit: true};
+    }
+    return nextLoad(url, context);
+  },
+});
+
+const {GET: getAnkiExport} = await import('../app/(student)/settings/export/anki/route.ts');
+
+const SAMPLE_CONCEPTS = [
+  {
+    conceptId: 'MED-pheochromocytoma',
+    title: 'Pheochromocytoma',
+    subject: 'Medicine',
+    timesLogged: 3,
+    firstLoggedAt: '2026-12-01T00:00:00Z',
+    clearedAt: null,
+    studyable: true,
+    sureCorrect: 1,
+  },
+  {
+    conceptId: 'OBG-preeclampsia',
+    title: 'Preeclampsia',
+    subject: 'Obstetrics & Gynaecology',
+    timesLogged: 2,
+    firstLoggedAt: '2026-12-02T00:00:00Z',
+    clearedAt: '2026-12-10T00:00:00Z',
+    studyable: true,
+    sureCorrect: 2,
+  },
+];
+
+test('/settings/export/anki route serves TSV and APKG with auth guards and x-recall-card-count', async (t) => {
+  t.beforeEach(() => {
+    routeMockState.role = 'student';
+    routeMockState.roleThrows = false;
+    routeMockState.overviewData = {concepts: SAMPLE_CONCEPTS, gts: [], prefs: null};
+  });
+
+  await t.test('returns TSV with headers, card count, and exact buildAnkiTsv output for format=tsv', async () => {
+    const res = await getAnkiExport(new Request('http://localhost/settings/export/anki?format=tsv'));
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get('content-type'), 'text/tab-separated-values; charset=utf-8');
+    assert.equal(res.headers.get('content-disposition'), 'attachment; filename="recall-traps-anki.tsv"');
+    assert.equal(res.headers.get('x-recall-card-count'), '2');
+    assert.equal(res.headers.get('cache-control'), 'no-store');
+    assert.equal(await res.text(), buildAnkiTsv(SAMPLE_CONCEPTS));
+  });
+
+  await t.test('returns APKG by default with x-recall-card-count header', async () => {
+    const res = await getAnkiExport(new Request('http://localhost/settings/export/anki'));
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get('content-type'), 'application/octet-stream');
+    assert.equal(res.headers.get('content-disposition'), 'attachment; filename="recall-traps.apkg"');
+    assert.equal(res.headers.get('x-recall-card-count'), '2');
+    assert.equal(res.headers.get('cache-control'), 'no-store');
+    const buf = Buffer.from(await res.arrayBuffer());
+    assert.equal(buf.readUInt32LE(0), 0x04034b50);
+  });
+
+  await t.test('rejects unsupported formats with 400', async () => {
+    const res = await getAnkiExport(new Request('http://localhost/settings/export/anki?format=xml'));
+    assert.equal(res.status, 400);
+    assert.equal(res.headers.get('cache-control'), 'no-store');
+  });
+
+  await t.test('returns 404 for non-students, auth errors, or missing overview data', async () => {
+    routeMockState.role = 'reviewer';
+    const rRev = await getAnkiExport(new Request('http://localhost/settings/export/anki?format=tsv'));
+    assert.equal(rRev.status, 404);
+    assert.equal(rRev.headers.get('cache-control'), 'no-store');
+
+    routeMockState.role = null;
+    const rAnon = await getAnkiExport(new Request('http://localhost/settings/export/anki?format=tsv'));
+    assert.equal(rAnon.status, 404);
+
+    routeMockState.role = 'student';
+    routeMockState.roleThrows = true;
+    const rErr = await getAnkiExport(new Request('http://localhost/settings/export/anki?format=tsv'));
+    assert.equal(rErr.status, 404);
+
+    routeMockState.roleThrows = false;
+    routeMockState.overviewData = null;
+    const rNull = await getAnkiExport(new Request('http://localhost/settings/export/anki?format=tsv'));
+    assert.equal(rNull.status, 404);
+  });
+});
+
+test('static contract: /settings page uses settingsCounts() and never calls overview() or suspendedItems()', () => {
+  const pageSrc = readFileSync(new URL('../app/(student)/settings/page.tsx', import.meta.url), 'utf8');
+  assert.doesNotMatch(pageSrc, /\boverview\s*\(/);
+  assert.doesNotMatch(pageSrc, /\bsuspendedItems\s*\(/);
+  assert.match(pageSrc, /\bsettingsCounts\s*\(/);
+  assert.match(pageSrc, /\bconceptCount=\{conceptCount\}/);
+  assert.doesNotMatch(pageSrc, /\bconcepts=\{/);
+
+  const formSrc = readFileSync(new URL('../components/student/SettingsForm.tsx', import.meta.url), 'utf8');
+  assert.match(formSrc, /\/settings\/export\/anki\?format=tsv/);
+  assert.match(formSrc, /x-recall-card-count/);
+  assert.match(formSrc, /conceptCount\?: number/);
+});
+
+test('traps.settings_counts() parity, role guards, and PGlite payload/latency benchmark', async (t) => {
+  const db = new PGlite();
+  t.after(async () => {
+    await db.close();
+  });
+
+  await db.exec(await readFile(new URL('../postgres/bootstrap-roles.sql', import.meta.url), 'utf8'));
+  const migDir = new URL('../postgres/migrations/', import.meta.url);
+  for (const name of (await readdir(migDir)).filter((n) => n.endsWith('.sql')).sort()) {
+    await db.exec(await readFile(new URL(name, migDir), 'utf8'));
+  }
+
+  const newId = async (role) => {
+    const id = crypto.randomUUID();
+    if (role) {
+      await db.query('insert into gate.members (user_id, role, credential_verified_at) values ($1, $2, now())', [id, role]);
+    }
+    return id;
+  };
+  const as = (sub, pgRole, sql, args = []) => db.transaction(async (tx) => {
+    await tx.exec(`set local role ${pgRole}`);
+    await tx.query("select set_config('request.jwt.claims', $1, true)", [sub ? JSON.stringify({sub}) : '']);
+    return tx.query(sql, args);
+  });
+  const call = async (sub, expr, args = [], pgRole = 'recall_web') =>
+    (await as(sub, pgRole, `select ${expr} as r`, args)).rows[0].r;
+
+  const [agent, rev1, rev2, lead, student] = await Promise.all([
+    newId('agent_service'),
+    newId('reviewer'),
+    newId('reviewer'),
+    newId('lead_reviewer'),
+    newId('student'),
+  ]);
+
+  const CONCEPTS = [
+    {conceptId: 'MED-sc-1', subject: 'Medicine', title: 'Settings Count Concept 1', aliases: []},
+    {conceptId: 'MED-sc-2', subject: 'Medicine', title: 'Settings Count Concept 2', aliases: []},
+    {conceptId: 'SUR-sc-1', subject: 'Surgery', title: 'Settings Count Concept 3', aliases: []},
+  ];
+  assert.equal(
+    await call(agent, 'traps.upsert_concepts($1::jsonb)', [JSON.stringify(CONCEPTS)], 'recall_agent'),
+    3,
+  );
+
+  const mkQ = (itemId, conceptId) => ({
+    kind: 'question',
+    tier: 'C',
+    body: {
+      itemId,
+      conceptId,
+      title: `Q ${itemId}`,
+      stem: `Clinical vignette for ${itemId}. ${'Detail sentence. '.repeat(12)}`,
+      options: [0, 1, 2, 3].map((i) => ({text: `Option ${i} for ${itemId}`, rationale: `Rationale ${i}`})),
+      answerIndex: 1,
+      anchors: [],
+    },
+  });
+
+  const ENTRIES = [
+    ...CONCEPTS.map((c) => ({
+      kind: 'note',
+      tier: 'C',
+      body: {itemId: `N-${c.conceptId}`, conceptId: c.conceptId, title: c.title, core: 'Core.', trap: 'Trap.', anchors: []},
+    })),
+    mkQ('SC-Q1', 'MED-sc-1'),
+    mkQ('SC-Q2', 'MED-sc-1'),
+    mkQ('SC-Q3', 'SUR-sc-1'),
+  ];
+  await as(agent, 'recall_agent', 'select * from study_api.import_draft_packet($1, $2::jsonb)', ['settings-counts-v1', JSON.stringify(ENTRIES)]);
+  const entries = (await db.query('select item_id, version_id from gate.draft_packet_entries')).rows;
+  const versions = entries.map((r) => r.version_id);
+  for (const v of versions) {
+    for (const r of [rev1, rev2]) {
+      await as(r, 'recall_web', 'select study_api.submit_review($1, $2, $3, array[true,true,true], 14)', [v, 'approve', 'Reviewed']);
+    }
+    await as(lead, 'recall_lead', 'select study_api.attest_rights($1, $2)', [v, 'Rights verified']);
+  }
+  await as(lead, 'recall_lead', 'select study_api.release($1::uuid[])', [versions]);
+
+  const qRows = (await db.query("select item_id, body->>'itemId' as ext from traps.published where kind = 'question'")).rows;
+  const itemIds = Object.fromEntries(qRows.map((r) => [r.ext, r.item_id]));
+
+  await t.test('matches overview().concepts.length and suspended_items().length across states', async () => {
+    const assertParity = async (who, expected) => {
+      const counts = await call(who, 'traps.settings_counts()');
+      const ov = await call(who, 'traps.overview()');
+      const paused = await call(who, 'traps.suspended_items()');
+      assert.deepEqual(counts, expected);
+      assert.equal(counts.conceptCount, ov.concepts.length);
+      assert.equal(counts.pausedCount, paused.length);
+    };
+
+    // Empty state
+    await assertParity(student, {conceptCount: 0, pausedCount: 0});
+
+    // Log 2 concepts
+    const today = (await db.query('select traps.today()::text as d')).rows[0].d;
+    const gtId = await call(
+      student,
+      'traps.log_gt($1, $2, $3::date, null, 100, 5)',
+      ['NEET PG', 'GT 1', today],
+    );
+    await call(student, 'traps.add_entry($1::uuid, $2, null, null, false)', [gtId, 'MED-sc-1']);
+    await call(student, 'traps.add_entry($1::uuid, $2, null, null, false)', [gtId, 'MED-sc-2']);
+    await assertParity(student, {conceptCount: 2, pausedCount: 0});
+
+    // Buried item must NOT count as paused
+    await call(student, 'traps.bury_item($1::uuid, $2)', [itemIds['SC-Q1'], 'daily']);
+    await assertParity(student, {conceptCount: 2, pausedCount: 0});
+
+    // Suspending two questions increments pausedCount to 2
+    await call(student, 'traps.suspend_item($1::uuid, $2)', [itemIds['SC-Q2'], 'daily']);
+    await call(student, 'traps.suspend_item($1::uuid, $2)', [itemIds['SC-Q3'], 'daily']);
+    await assertParity(student, {conceptCount: 2, pausedCount: 2});
+
+    // Unsuspending one decrements pausedCount to 1
+    await call(student, 'traps.unsuspend_item($1::uuid)', [itemIds['SC-Q2']]);
+    await assertParity(student, {conceptCount: 2, pausedCount: 1});
+
+    // Non-students and wrong pg role are denied
+    for (const who of [agent, rev1, lead, null]) {
+      await assert.rejects(call(who, 'traps.settings_counts()'), DENIED);
+    }
+    await assert.rejects(call(student, 'traps.settings_counts()', [], 'recall_agent'), DENIED);
+  });
+
+  await t.test('benchmark: settings_counts beats overview + suspended_items on 200 concepts, 20 GTs, 40 paused cards', async () => {
+    const sBench = await newId('student');
+    const today = (await db.query('select traps.today()::text as d')).rows[0].d;
+
+    for (let i = 1; i <= 200; i++) {
+      const cid = `MED-sbench-${String(i).padStart(3, '0')}`;
+      await db.query(
+        "insert into traps.concepts (concept_id, subject, title, aliases) values ($1, 'Medicine', $2, '{}') on conflict do nothing",
+        [cid, `Settings Bench Concept ${i}`],
+      );
+      await db.query(
+        'insert into traps.student_concepts (student_id, concept_id, times_logged) values ($1, $2, $3)',
+        [sBench, cid, (i % 4) + 1],
+      );
+    }
+
+    for (let i = 0; i < 20; i++) {
+      const {rows: [{id: gtId}]} = await db.query(
+        `insert into traps.gt_logs (student_id, platform, name, taken_on, answered, flagged)
+         values ($1, 'NEET PG portal', $2, ($3::date - ($4 || ' days')::interval)::date, 200, 10) returning id`,
+        [sBench, `Settings Bench GT ${i + 1}`, today, String(20 - i)],
+      );
+      const cA = `MED-sbench-${String((i * 2) % 200 + 1).padStart(3, '0')}`;
+      const cB = `MED-sbench-${String((i * 2 + 1) % 200 + 1).padStart(3, '0')}`;
+      await db.query(
+        'insert into traps.entries (gt_id, student_id, concept_id) values ($1, $2, $3), ($1, $2, $4)',
+        [gtId, sBench, cA, cB],
+      );
+    }
+
+    // Seed 40 published questions and suspend them for sBench
+    for (let i = 1; i <= 40; i++) {
+      const cid = `MED-sbench-${String(i).padStart(3, '0')}`;
+      const qId = (await db.query('select gen_random_uuid() as id')).rows[0].id;
+      const vId = (await db.query('select gen_random_uuid() as id')).rows[0].id;
+      const body = {
+        itemId: `SB-Q${i}`,
+        conceptId: cid,
+        title: `Settings Bench Question ${i}`,
+        stem: `Long clinical stem for paused question ${i}. ${'Extra clinical vignette text. '.repeat(8)}`,
+        options: ['A', 'B', 'C', 'D'].map((o) => ({text: `Opt ${o}`, rationale: `Why ${o}`})),
+        answerIndex: 0,
+      };
+      await db.query(
+        "insert into gate.items (id, kind, tier, purpose) values ($1::uuid, 'question', 'C', 'normal')",
+        [qId],
+      );
+      await db.query(
+        `insert into traps.published (item_id, version_id, kind, concept_id, body)
+         values ($1::uuid, $2::uuid, 'question', $3, $4::jsonb)`,
+        [qId, vId, cid, JSON.stringify(body)],
+      );
+      await db.query(
+        `insert into traps.item_deferrals (student_id, item_id, suspended_at)
+         values ($1::uuid, $2::uuid, now())`,
+        [sBench, qId],
+      );
+    }
+
+    const measureBoth = async () => {
+      await call(sBench, 'traps.overview()');
+      await call(sBench, 'traps.suspended_items()');
+      const runs = 10;
+      let ov = null;
+      let paused = null;
+      const t0 = performance.now();
+      for (let i = 0; i < runs; i++) {
+        ov = await call(sBench, 'traps.overview()');
+        paused = await call(sBench, 'traps.suspended_items()');
+      }
+      const ms = (performance.now() - t0) / runs;
+      const bytes =
+        Buffer.byteLength(JSON.stringify(ov), 'utf8') +
+        Buffer.byteLength(JSON.stringify(paused), 'utf8');
+      return {ms, bytes, ov, paused};
+    };
+
+    const measureNarrow = async () => {
+      await call(sBench, 'traps.settings_counts()');
+      const runs = 10;
+      let res = null;
+      const t0 = performance.now();
+      for (let i = 0; i < runs; i++) {
+        res = await call(sBench, 'traps.settings_counts()');
+      }
+      const ms = (performance.now() - t0) / runs;
+      const bytes = Buffer.byteLength(JSON.stringify(res), 'utf8');
+      return {ms, bytes, res};
+    };
+
+    const before = await measureBoth();
+    const after = await measureNarrow();
+
+    t.diagnostic(
+      `benchmark (200 concepts, 20 GTs, 40 paused, 10-run avg): ` +
+      `overview+suspended_items=${before.bytes}B / ${before.ms.toFixed(2)}ms | ` +
+      `settings_counts=${after.bytes}B / ${after.ms.toFixed(2)}ms ` +
+      `(${(before.bytes / after.bytes).toFixed(1)}x smaller, ${(before.ms / after.ms).toFixed(1)}x faster)`,
+    );
+
+    assert.deepEqual(after.res, {conceptCount: 200, pausedCount: 40});
+    assert.equal(before.ov.concepts.length, 200);
+    assert.equal(before.paused.length, 40);
+    assert.ok(after.bytes < before.bytes, `expected settings_counts bytes (${after.bytes}) < before (${before.bytes})`);
+    assert.ok(after.ms < before.ms, `expected settings_counts ms (${after.ms.toFixed(2)}) < before (${before.ms.toFixed(2)})`);
+  });
+});

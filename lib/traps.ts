@@ -22,6 +22,7 @@ export type StudyProfile={exam:'neetpg'|'inicet';showMarks:boolean;reminder:stri
 export type SavedPlanner={targetSitting:string|null;dailyMinutes:number;dailyTarget:number;missedDays:number};
 export type LatestGtSummary={gtId:string;name:string;traps:number};
 export type TodayTrapSummary={studyableTraps:number;latestGt:LatestGtSummary|null};
+export type SettingsCounts={conceptCount:number;pausedCount:number};
 export type Overview={concepts:ConceptRow[];gts:GtRow[];prefs:Prefs|null};
 export type StudyCard={conceptId:string;title:string;subject:string;card:{core:string;trap:string;itemId?:string;reviewBasis?:'ai'|'clinician'|null};mode:'practice'|'retest';
  itemId:string;versionId:string;selectionKind:'single'|'multiple';reviewedAt:string|null;stem:string;options:string[];askConfidence:boolean;queueRemaining:number;reviewBasis:'ai'|'clinician'|null};
@@ -126,6 +127,7 @@ export const myRole=cache(async():Promise<Role|undefined>=>{
 export const overview=()=>rpc<Overview>('select traps.overview() as r');
 export const studentPrefs=()=>optionalRpc<Prefs>('select traps.student_prefs() as r');
 export const todayTrapSummary=()=>optionalRpc<TodayTrapSummary>('select traps.today_trap_summary() as r');
+export const settingsCounts=()=>optionalRpc<SettingsCounts>('select traps.settings_counts() as r');
 export const receipt=(gt:string)=>rpc<Receipt>('select traps.receipt($1::uuid) as r',[gt]);
 export const nextCard=()=>rpcBox<StudyCard>('select traps.next_card() as r');
 export const weakestSubject=()=>rpc<string|null>('select traps.weakest_subject() as r');
