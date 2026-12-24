@@ -230,6 +230,17 @@ test('study modes consolidate onto Question Bank and unified confident-miss queu
   assert.match(src('app/(student)/traps/[concept]/page.tsx'), /hunt:\s*'Hunt \(doesn’t count to clear\)'/);
 });
 
+test('TipSlip renders immediately without a reveal delay timer and collapses its /log wrapper when dismissed', () => {
+  const tipSlip = src('components/student/TipSlip.tsx');
+  assert.doesNotMatch(tipSlip, /REVEAL_DELAY_MS/);
+  assert.doesNotMatch(tipSlip, /delayElapsed/);
+  assert.doesNotMatch(tipSlip, /\bsetTimeout\b/);
+  assert.match(tipSlip, /const visible = active && !modalOpen;/);
+
+  const redesignCss = src('app/styles/redesign-screens.css');
+  assert.match(redesignCss, /\.rd-log-tip:empty\s*\{\s*display:\s*none;\s*\}/);
+});
+
 test('BankFilterList surfaces concept index load failures with Retry instead of swallowing errors', () => {
   const bank = src('components/student/BankFilterList.tsx');
   assert.match(bank, /'idle' \| 'loading' \| 'ready' \| 'error'/);

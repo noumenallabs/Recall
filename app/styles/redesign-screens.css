@@ -539,6 +539,10 @@ main:has(.rd-log-form) {
   margin-top: 14px;
 }
 
+.rd-log-tip:empty {
+  display: none;
+}
+
 .rd-log-label {
   display: block;
   font-size: 13px;
