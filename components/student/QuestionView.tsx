@@ -5,6 +5,7 @@ import type {Confidence, ConfidencePreview, OptionState} from '../ui';
 import type {Graded, StemFinding} from '../../lib/traps';
 import {formatDay} from './format';
 import {QuestionIssueForm} from './QuestionIssueForm';
+import {QuestionNoteEditor, QuestionNotePreview} from './QuestionNoteEditor';
 
 type GradeFeedback = Graded & {
   versionId?: string;
@@ -47,6 +48,12 @@ type QuestionViewProps = {
   externalMetaControls?: boolean;
   sourcesOpen?: boolean;
   reportOpen?: boolean;
+  noteOpen?: boolean;
+  note?: string | null;
+  noteBusy?: boolean;
+  noteError?: string | null;
+  onToggleNote?: () => void;
+  onSaveNote?: (text: string) => Promise<boolean> | boolean;
 };
 
 const CONFIDENCE_WORD: Record<Confidence, string> = {sure: 'sure', unsure: 'unsure', guess: 'guessing'};
@@ -191,6 +198,12 @@ export function QuestionView({
   externalMetaControls = false,
   sourcesOpen = false,
   reportOpen = false,
+  noteOpen = false,
+  note = null,
+  noteBusy = false,
+  noteError = null,
+  onToggleNote,
+  onSaveNote,
 }: QuestionViewProps) {
   const promptId = useId();
   const {announcePolite} = useAnnouncer();
@@ -458,6 +471,19 @@ export function QuestionView({
                 </div>
               ) : null}
             </section>
+
+            {noteOpen && onSaveNote ? (
+              <QuestionNoteEditor
+                key={itemId ?? stem}
+                note={note}
+                busy={noteBusy}
+                error={noteError}
+                onSave={onSaveNote}
+                onClose={onToggleNote}
+              />
+            ) : note ? (
+              <QuestionNotePreview note={note} onEdit={onToggleNote} />
+            ) : null}
 
             {!externalMetaControls ? (
               <>

@@ -14,6 +14,7 @@ import {BankHub} from '../../../../components/student/BankHub';
 import {parseBankTab} from '../../../../lib/bank-tabs';
 import {QuizFlow} from '../../../../components/student/QuizFlow';
 import {MockExamFlow} from '../../../../components/student/MockExamFlow';
+import {MockReviewClient} from '../../../../components/student/MockReviewClient';
 import Landing from '../../../../components/Landing';
 import {ProgressView} from '../../../../components/student/ProgressView';
 import OnboardingFlow from '../../../../components/student/OnboardingFlow';
@@ -256,6 +257,8 @@ const MOCK_REVIEW_ITEMS: MockReviewItem[] = [
     confidence: 'sure',
     marked: true,
     outcome: 'wrong',
+    saved: true,
+    note: "Remember: option A is the primary branch; do not confuse with option B's proximal course.",
   },
 ];
 
@@ -622,48 +625,12 @@ function screen(name: string, query: Record<string, string | string[] | undefine
       return (
         <div className="student-stack focus-session">
           <FocusHeader label="Mock review" exitHref="/mock" />
-          <h1 className="student-h1">Wrong answers</h1>
-          <p className="ui-small student-muted ui-num">1 question, 1 marked Sure (shown first).</p>
-          <LinkButton href="/preview/practice" size="lg" className="student-cta">
-            Practise the Sure misses
-          </LinkButton>
-          <ol className="student-list" aria-label="Wrong answers">
-            {MOCK_REVIEW_ITEMS.map((it) => (
-              <li key={it.itemIndex} className="ui-card student-section">
-                <p className="ui-small student-muted ui-num">
-                  Q{it.itemIndex + 1} · {it.subject} · {it.title}
-                  {it.confidence ? ` · You chose ${CONFIDENCE_LABEL[it.confidence]}` : ''}
-                </p>
-                <p className="q2-stem">{it.stem}</p>
-                <div className="student-stack" role="list">
-                  {it.options.map((o, i) => {
-                    const isKey = it.answerIndices.includes(i);
-                    const picked = it.selectedIndices.includes(i);
-                    return (
-                      <div role="listitem" key={i}>
-                        <OptionButton
-                          letter={letter(i)}
-                          state={isKey ? 'correct' : picked ? 'wrong' : 'dimmed'}
-                          disabled
-                          compact
-                        >
-                          {o.text}
-                        </OptionButton>
-                        {o.rationale && (isKey || picked) ? (
-                          <section className={isKey ? 'q2-why q2-why--ok' : 'q2-why q2-why--wrong'}>
-                            <p>
-                              <strong>{isKey ? `Why ${letter(i)}.` : `Why not ${letter(i)}.`}</strong> {o.rationale}
-                            </p>
-                          </section>
-                        ) : null}
-                      </div>
-                    );
-                  })}
-                </div>
-              </li>
-            ))}
-          </ol>
-          <LinkButton href="/preview/mock" variant="secondary">Back to Timed mock</LinkButton>
+          <h1 className="student-h1">Mock review</h1>
+          <MockReviewClient
+            sessionId="00000000-0000-4000-8000-000000000001"
+            items={MOCK_REVIEW_ITEMS}
+            preview
+          />
         </div>
       );
     case 'onboarding': {

@@ -118,6 +118,7 @@ export function HuntFlow({
       return;
     }
     session.setSyncState('saved');
+    session.hydrateRevealMeta(item.itemId, {saved: r.data.saved, note: r.data.note});
     setReveal(r.data);
     setAnswers((list) => [
       ...list,
@@ -385,8 +386,14 @@ export function HuntFlow({
       onFlushQueued={() => void session.flushQueued()}
       sourcesOpen={session.sourcesOpen}
       reportOpen={session.reportOpen}
+      noteOpen={session.noteOpen}
+      note={session.notesByItemId[item.itemId] ?? reveal?.note ?? null}
+      noteBusy={session.noteBusy}
+      noteError={session.noteError}
       onToggleSources={session.toggleSources}
       onToggleReport={session.toggleReport}
+      onToggleNote={session.toggleNote}
+      onSaveNote={(text) => session.saveNote(item.itemId, text)}
       afterQuestion={reveal ? <p className="ui-small student-muted">This question is about {item.title}.</p> : null}
       error={error}
       skippable={skippable}

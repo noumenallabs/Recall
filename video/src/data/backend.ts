@@ -38,6 +38,9 @@ export const suspendItemAction = async (itemId: string) => ok({itemId, suspended
 export const unsuspendItemAction = async (itemId: string) => ok({itemId, suspended: false});
 export const suspendedItemsAction = async () => ok([]);
 export const toggleSavedItemAction = async () => ok({saved: true});
+export const saveQuestionNoteAction = async (itemId: string, note: string) =>
+  ok({itemId, note: note.trim() ? note.trim() : null, updatedAt: note.trim() ? '2026-12-10T07:30:00.000Z' : null});
+export const getQuestionNotesAction = async () => ok({});
 export const setSetSizeAction = async (size: number) => ok(size);
 
 export const SOURCE_COUNTS: BankSourceCounts = {unseen: 2214, wrong: 41, guessed_right: 17, confident_miss: 9, due_week: 63, saved: 6, all: 2412};

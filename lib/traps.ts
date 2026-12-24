@@ -29,7 +29,7 @@ export type OptionShareData={attempts:number;correctPct:number;shares:{optionInd
 export type StemFinding={start:number;end:number};
 export type Graded={correct:boolean;versionId:string;answerIndex:number|null;answerIndices:number[];dueOn:string|null;
  options:{text:string;rationale:string}[];cleared:boolean;conceptId:string;sources:{label:string;url:string}[];
- optionShares?:OptionShareData|null;findings?:StemFinding[]};
+ optionShares?:OptionShareData|null;findings?:StemFinding[];saved?:boolean;note?:string|null};
 export type HuntItem={itemId:string;versionId:string;selectionKind:'single'|'multiple';reviewedAt:string|null;conceptId:string;title:string;stem:string;options:string[];reviewBasis:'ai'|'clinician'|null};
 export type Mode='practice'|'retest'|'hunt'|'daily'|'diagnostic'|'recheck';
 /** A question before it is answered: no key, no rationales. */
@@ -165,6 +165,12 @@ export const conceptClearance=(conceptId:string)=>optionalRpc<ConceptClearance>(
 
 // Phase 2 RPCs
 export const toggleSavedItem=(itemId:string)=>optionalRpc<{saved:boolean}>('select traps.toggle_saved_item($1::uuid) as r',[itemId]);
+export type QuestionNoteEntry={note:string;createdAt:string;updatedAt:string};
+export type SaveQuestionNoteResult={itemId:string;note:string|null;updatedAt:string|null};
+export const saveQuestionNote=(itemId:string,note:string)=>
+ optionalRpc<SaveQuestionNoteResult>('select traps.save_question_note($1::uuid,$2) as r',[itemId,note]);
+export const getQuestionNotes=(itemIds:string[]|null=null)=>
+ optionalRpc<Record<string,QuestionNoteEntry>>('select traps.get_question_notes($1::uuid[]) as r',[itemIds]);
 export const bankSourceCounts=(subjects:string[]|null=null)=>optionalRpc<BankSourceCounts>('select traps.bank_source_counts($1::text[]) as r',[subjects]);
 export const getSetSize=async():Promise<10|20|50>=>{
  const n=await optionalRpc<number>('select traps.get_set_size() as r');
@@ -212,7 +218,7 @@ export const recentMocks=(limit=10)=>optionalRpc<RecentMockRow[]>('select traps.
 export type MockReviewOutcome='wrong'|'skipped'|'correct';
 export type MockReviewItem={itemIndex:number;itemId:string;versionId:string;sectionIndex:number;title:string;subject:string;stem:string;
  options:{text:string;rationale:string|null}[];selectedIndices:number[];answerIndices:number[];confidence:'sure'|'unsure'|'guess'|null;
- marked:boolean;outcome:MockReviewOutcome};
+ marked:boolean;outcome:MockReviewOutcome;saved?:boolean;note?:string|null};
 /** All items in a submitted mock with outcomes, keys, and rationales. Refused before submission. */
 export const mockReview=(sessionId:string)=>optionalRpc<MockReviewItem[]>('select traps.mock_review($1::uuid) as r',[sessionId]);
 /** The mock's Sure-and-wrong questions as a practice set (no keys). */

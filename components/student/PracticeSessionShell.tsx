@@ -2,7 +2,7 @@
 
 import {useEffect, useState, type ReactNode, type Ref, type RefObject} from 'react';
 import Link from 'next/link';
-import {Clock, EyeOff, Flag, PauseCircle, RotateCcw} from 'lucide-react';
+import {Clock, EyeOff, Flag, PauseCircle, RotateCcw, StickyNote} from 'lucide-react';
 import {Button, LinkButton, useAnnouncer} from '../ui';
 import type {Confidence, ConfidencePreview} from '../ui';
 import type {ContrastCard, Graded} from '../../lib/traps';
@@ -164,8 +164,14 @@ export type PracticeSessionShellProps = {
   onFlushQueued: () => void;
   sourcesOpen: boolean;
   reportOpen: boolean;
+  noteOpen?: boolean;
+  note?: string | null;
+  noteBusy?: boolean;
+  noteError?: string | null;
   onToggleSources: () => void;
   onToggleReport: () => void;
+  onToggleNote?: () => void;
+  onSaveNote?: (text: string) => Promise<boolean> | boolean;
 
   /** Mode-specific content rendered below QuestionView and above MissPicker. */
   afterQuestion?: ReactNode;
@@ -240,8 +246,14 @@ export function PracticeSessionShell({
   onFlushQueued,
   sourcesOpen,
   reportOpen,
+  noteOpen = false,
+  note = null,
+  noteBusy = false,
+  noteError = null,
   onToggleSources,
   onToggleReport,
+  onToggleNote,
+  onSaveNote,
   afterQuestion,
   error,
   actionNotice,
@@ -366,6 +378,12 @@ export function PracticeSessionShell({
           externalMetaControls
           sourcesOpen={sourcesOpen}
           reportOpen={reportOpen}
+          noteOpen={noteOpen}
+          note={note}
+          noteBusy={noteBusy}
+          noteError={noteError}
+          onToggleNote={onToggleNote}
+          onSaveNote={onSaveNote}
         />
 
         {afterQuestion}
@@ -454,6 +472,17 @@ export function PracticeSessionShell({
                   >
                     <PauseCircle size={14} strokeWidth={1.7} aria-hidden="true" />
                     <span>{actionBusy === 'suspend' ? 'Suspending…' : 'Suspend'}</span>
+                  </button>
+                ) : null}
+                {onToggleNote ? (
+                  <button
+                    type="button"
+                    className="q2-sticky__link"
+                    aria-expanded={noteOpen}
+                    onClick={onToggleNote}
+                  >
+                    <StickyNote size={14} strokeWidth={1.7} aria-hidden="true" />
+                    <span>Note</span>
                   </button>
                 ) : null}
                 <button

@@ -65,6 +65,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
       return;
     }
     session.setSyncState('saved');
+    session.hydrateRevealMeta(card.itemId, {saved: r.data.saved, note: r.data.note});
     setGraded(r.data);
     setCanUndo(true);
   }
@@ -372,8 +373,14 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
       onFlushQueued={() => void session.flushQueued()}
       sourcesOpen={session.sourcesOpen}
       reportOpen={session.reportOpen}
+      noteOpen={session.noteOpen}
+      note={session.notesByItemId[card.itemId] ?? graded?.note ?? null}
+      noteBusy={session.noteBusy}
+      noteError={session.noteError}
       onToggleSources={session.toggleSources}
       onToggleReport={session.toggleReport}
+      onToggleNote={session.toggleNote}
+      onSaveNote={(text) => session.saveNote(card.itemId, text)}
       afterQuestion={
         graded?.cleared ? (
           <p className="student-cleared" style={{display: 'inline-flex', alignItems: 'center', gap: 8}}>
