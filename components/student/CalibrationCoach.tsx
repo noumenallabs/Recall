@@ -107,15 +107,13 @@ export function CalibrationCoach({
   }
 
   return (
-    <div className="home-paper student-stack">
-      <div className="home-row">
-        <div>
-          <p className="home-muted">
-            {showMarks
-              ? 'Track sure-but-wrong answers and their negative-marking cost.'
-              : 'Track sure-but-wrong answers across subjects.'}
-          </p>
-        </div>
+    <div className="ms2-card ms2-coach">
+      <div className="ms2-coach-head">
+        <p className="ms2-meta">
+          {showMarks
+            ? 'Track sure-but-wrong answers and their negative-marking cost.'
+            : 'Track sure-but-wrong answers across subjects.'}
+        </p>
         <div className="platform-chips" role="group" aria-label="Exam marking scheme">
           {EXAM_OPTIONS.map((option) => (
             <button
@@ -131,75 +129,98 @@ export function CalibrationCoach({
         </div>
       </div>
 
-      <p role="status" className={analysis.hasAlert ? 'student-error' : 'home-muted'}>
-        <strong>{analysis.calibrationSummary}</strong>
+      <p
+        role="status"
+        className="ms2-coach-status"
+        data-alert={analysis.hasAlert ? 'true' : undefined}
+      >
+        {analysis.calibrationSummary}
       </p>
 
-      {showMarks ? (
-        <div style={{ margin: '4px 0' }}>
-          <CalibrationGauge
-            gainMarks={Math.max(0, simulation.potentialSwingVsRight - simulation.marksLostVsSkip)}
-            penaltyMarks={simulation.marksLostVsSkip}
-            width={280}
-            height={38}
-          />
+      <div className="ms2-coach-stats" data-single={!showMarks ? 'true' : undefined}>
+        <div className="ms2-coach-stat">
+          <p className="ms2-coach-stat__val ui-num">{simulation.wrongCount}</p>
+          <p className="ms2-coach-stat__label">
+            Confident errors (<span className="ui-num">{analysis.overallOverconfidencePct}%</span>)
+          </p>
         </div>
-      ) : null}
-
-      <div className="goal-ring-row">
-        <span className="goal-ring-row__pill">
-          Confident errors: <strong>{simulation.wrongCount}</strong> ({analysis.overallOverconfidencePct}%)
-        </span>
         {showMarks ? (
           <>
-            <span className="goal-ring-row__pill">
-              Marks lost vs. skipping: <strong>{simulation.marksLostVsSkip > 0 ? `-${simulation.marksLostVsSkip}` : '0'}</strong>
-            </span>
-            <span className="goal-ring-row__pill">
-              Swing vs. right: <strong>{simulation.potentialSwingVsRight}</strong>
-            </span>
+            <div className="ms2-coach-stat">
+              <p
+                className={
+                  simulation.marksLostVsSkip > 0
+                    ? 'ms2-coach-stat__val ms2-coach-stat__val--trap ui-num'
+                    : 'ms2-coach-stat__val ui-num'
+                }
+              >
+                {simulation.marksLostVsSkip > 0 ? `-${simulation.marksLostVsSkip}` : '0'}
+              </p>
+              <p className="ms2-coach-stat__label">Marks lost vs. skipping</p>
+            </div>
+            <div className="ms2-coach-stat">
+              <p className="ms2-coach-stat__val ui-num">
+                {simulation.potentialSwingVsRight > 0 ? `+${simulation.potentialSwingVsRight}` : '0'}
+              </p>
+              <p className="ms2-coach-stat__label">Swing vs. right</p>
+            </div>
           </>
         ) : null}
       </div>
 
-      {topSubjects.length > 0 ? (
-        <ul className="student-list">
-          {topSubjects.map((item) => {
-            // A rate needs answers to divide by: a subject known only from logged traps gets the count alone.
-            const overPct = item.answered > 0 ? Math.round((item.sureWrongCount / item.answered) * 100) : null;
-            return (
-              <li key={item.subject} className="student-item calib-subject">
-                <div className="student-item__main">
-                  <p className="student-row__title">{item.subject}</p>
-                  <p className="ui-small student-muted">
-                    {item.answered > 0
-                      ? `${item.answered} answered · ${item.accuracyPct}% accuracy`
-                      : 'From logged traps only'}
-                  </p>
-                </div>
-                <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
-                  {overPct !== null ? (
-                    <SubjectBulletBar
-                      value={overPct}
-                      max={100}
-                      marker={10}
-                      tone={overPct >= 10 ? 'pen' : 'blue'}
-                      width={100}
-                      height={14}
-                      label={`${item.subject} confident error rate ${overPct}% (10% alert threshold)`}
-                    />
-                  ) : null}
-                  <span className="msheet-pen">
-                    {item.sureWrongCount} sure-wrong
-                  </span>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
+      {showMarks ? (
+        <CalibrationGauge
+          gainMarks={Math.max(0, simulation.potentialSwingVsRight - simulation.marksLostVsSkip)}
+          penaltyMarks={simulation.marksLostVsSkip}
+        />
       ) : null}
 
-      <div className="home-actions">
+      {topSubjects.length > 0 ? (
+        <div className="ms2-coach-subjects-wrap">
+          <div className="ms2-coach-subj-head">
+            <span className="ms2-coach-subj-head__title">By subject</span>
+            <span className="ms2-coach-subj-head__key">Dashed line = 10% alert threshold</span>
+          </div>
+          <ul className="ms2-coach-subjects">
+            {topSubjects.map((item) => {
+              // A rate needs answers to divide by: a subject known only from logged traps gets the count alone.
+              const overPct = item.answered > 0 ? Math.round((item.sureWrongCount / item.answered) * 100) : null;
+              return (
+                <li key={item.subject} className="ms2-coach-subj">
+                  <div className="ms2-coach-subj__main">
+                    <span className="ms2-coach-subj__name">{item.subject}</span>
+                    <span className="ms2-meta ms2-coach-subj__meta ui-num">
+                      {item.answered > 0
+                        ? `· ${item.answered} answered · ${item.accuracyPct}% accuracy`
+                        : '· From logged traps only'}
+                    </span>
+                  </div>
+                  {overPct !== null ? (
+                    <div className="ms2-coach-subj__meter">
+                      <span className="ms2-coach-subj__bar">
+                        <SubjectBulletBar
+                          value={overPct}
+                          max={100}
+                          marker={10}
+                          tone={overPct >= 10 ? 'pen' : 'blue'}
+                          height={14}
+                          label={`${item.subject} confident error rate ${overPct}% (10% alert threshold)`}
+                        />
+                      </span>
+                      <span className="ms2-coach-subj__pct ui-num">{overPct}%</span>
+                    </div>
+                  ) : null}
+                  <span className="ms2-coach-subj__count ui-num">
+                    {item.sureWrongCount} sure-wrong
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ) : null}
+
+      <div className="ms2-coach-actions">
         <Link href="/practice?queue=confident_misses" className="ui-btn ui-btn--secondary">
           Redo sure-but-wrong
         </Link>
@@ -218,8 +239,8 @@ export function CalibrationCoach({
             </button>
           </>
         ) : null}
-        {exportNotice ? <span role="status" className="ui-small home-muted">{exportNotice}</span> : null}
-        {exportError ? <span role="alert" className="ui-small student-error">{exportError}</span> : null}
+        {exportNotice ? <span role="status" className="ms2-meta">{exportNotice}</span> : null}
+        {exportError ? <span role="alert" className="ms2-coach-error">{exportError}</span> : null}
       </div>
     </div>
   );
