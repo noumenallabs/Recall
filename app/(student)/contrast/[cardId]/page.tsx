@@ -1,7 +1,9 @@
 import type {Metadata} from 'next';
 import Link from 'next/link';
 import {contrastSet, listReleasedContrasts, requireStudent} from '../../../../lib/traps';
-import {EmptyState, LinkButton, Tag} from '../../../../components/ui';
+import {EmptyState} from '../../../../components/ui/EmptyState';
+import {LinkButton} from '../../../../components/ui/Button';
+import {Tag} from '../../../../components/ui/Chip';
 import {QuizFlow} from '../../../../components/student/QuizFlow';
 import {ReviewProvenance} from '../../../../components/student/ReviewProvenance';
 
@@ -58,7 +60,12 @@ export default async function ContrastCardPage({
           mode="bank"
           title={`${card.titleA} vs ${card.titleB}`}
           items={items}
-          backHref={`/contrast/${card.cardId}`}
+          origin={{href: `/contrast/${card.cardId}`, label: 'Back to comparison'}}
+          secondaryAction={{
+            href: `/contrast/${card.cardId}?practice=1`,
+            label: 'Test this pair again',
+            reload: true,
+          }}
         />
       </main>
     );

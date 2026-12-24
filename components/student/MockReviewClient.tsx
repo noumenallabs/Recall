@@ -1,8 +1,11 @@
 'use client';
 
-import {useMemo, useState} from 'react';
+import {useEffect, useMemo, useRef, useState} from 'react';
 import {Bookmark, StickyNote} from 'lucide-react';
-import {LinkButton, OptionButton, useAnnouncer} from '../ui';
+import {Chip} from '../ui/Chip';
+import {LinkButton} from '../ui/Button';
+import {OptionButton} from '../ui/OptionButton';
+import {useAnnouncer} from '../ui/LiveRegion';
 import {previewActions, realActions, type StudentActions} from './actions';
 import {QuestionIssueForm} from './QuestionIssueForm';
 import {QuestionNoteEditor, QuestionNotePreview} from './QuestionNoteEditor';
@@ -33,6 +36,7 @@ export function MockReviewClient({
   const act: MockReviewActions = actions ?? (preview ? previewActions : realActions);
   const {announceAssertive, announcePolite} = useAnnouncer();
   const [filter, setFilter] = useState<ReviewFilter>('all');
+  const hasInteractedRef = useRef(false);
 
   const [savedByItemId, setSavedByItemId] = useState<Record<string, boolean>>(() => {
     const map: Record<string, boolean> = {};
@@ -85,6 +89,15 @@ export function MockReviewClient({
         return items;
     }
   }, [filter, items]);
+
+  useEffect(() => {
+    if (!hasInteractedRef.current) return;
+    if (visible.length === 0) {
+      announcePolite('No questions match this filter.');
+    } else {
+      announcePolite(`Showing ${visible.length} ${visible.length === 1 ? 'question' : 'questions'}.`);
+    }
+  }, [filter, visible.length, announcePolite]);
 
   async function handleToggleSave(itemId: string) {
     if (saveBusyByItemId[itemId]) return;
@@ -156,15 +169,18 @@ export function MockReviewClient({
 
       <div className="mp-review-filters" role="group" aria-label="Filter review questions">
         {filters.map((f) => (
-          <button
+          <Chip
             key={f.id}
-            type="button"
-            className="ui-chip"
-            aria-pressed={filter === f.id}
-            onClick={() => setFilter(f.id)}
+            selected={filter === f.id}
+            showCheck={false}
+            count={`(${f.count})`}
+            onClick={() => {
+              hasInteractedRef.current = true;
+              setFilter(f.id);
+            }}
           >
-            {f.label} <span className="ui-num">({f.count})</span>
-          </button>
+            {f.label}
+          </Chip>
         ))}
       </div>
 
@@ -179,7 +195,7 @@ export function MockReviewClient({
           <p className="ui-small student-muted">No questions match this filter.</p>
         </section>
       ) : (
-        <ol className="student-list" aria-label="Mock review questions">
+        <ol className="mp-review-list" aria-label="Mock review questions">
           {visible.map((it) => {
             const isSaved = Boolean(savedByItemId[it.itemId]);
             const saveBusy = Boolean(saveBusyByItemId[it.itemId]);
@@ -189,7 +205,7 @@ export function MockReviewClient({
             const noteBusy = Boolean(noteBusyByItemId[it.itemId]);
             const noteError = noteErrorByItemId[it.itemId] ?? null;
             return (
-              <li key={it.itemIndex} className="ui-card student-section">
+              <li key={it.itemIndex} className="ui-card student-section mp-review-card">
                 <div className="mp-review-card__meta">
                   <p className="ui-small student-muted ui-num">
                     Q{it.itemIndex + 1} · Section {it.sectionIndex + 1} · {it.subject} · {it.title}
@@ -207,7 +223,7 @@ export function MockReviewClient({
                   </div>
                 </div>
                 <p className="q2-stem">{it.stem}</p>
-                <div className="student-stack" role="list">
+                <div className="q2-options q2-options--compact" role="list">
                   {it.options.map((o, i) => {
                     const isKey = it.answerIndices.includes(i);
                     const picked = it.selectedIndices.includes(i);

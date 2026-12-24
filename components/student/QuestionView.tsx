@@ -1,9 +1,15 @@
 import {Fragment, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode, type Ref} from 'react';
 import {Bookmark, ChevronRight} from 'lucide-react';
-import {ConfidenceStrip, OptionButton, ShareBar, useAnnouncer} from '../ui';
-import type {Confidence, ConfidencePreview, OptionState} from '../ui';
+import {ConfidenceStrip} from '../ui/ConfidenceStrip';
+import {OptionButton} from '../ui/OptionButton';
+import {ShareBar} from '../ui/ShareBar';
+import {useAnnouncer} from '../ui/LiveRegion';
+import type {Confidence, ConfidencePreview} from '../ui/ConfidenceStrip';
+import type {OptionState} from '../ui/OptionButton';
 import type {Graded, StemFinding} from '../../lib/traps';
+import {segmentStemText, type TextRange} from '../../lib/question-tools';
 import {formatDay} from './format';
+import {HighlightableStem} from './HighlightableStem';
 import {QuestionIssueForm} from './QuestionIssueForm';
 import {QuestionNoteEditor, QuestionNotePreview} from './QuestionNoteEditor';
 
@@ -20,6 +26,10 @@ type QuestionViewProps = {
   /** Number/null remains supported for legacy single-answer callers. */
   selected: number | readonly number[] | null;
   onSelect: (index: number) => void;
+  eliminated?: readonly number[];
+  onToggleEliminate?: (index: number) => void;
+  highlights?: readonly TextRange[];
+  onChangeHighlights?: (next: TextRange[]) => void;
   multiple?: boolean;
   stemRef?: Ref<HTMLHeadingElement>;
   stemLabel?: string;
@@ -127,37 +137,60 @@ function joinLetters(indices: number[]): string {
   return `${letters.slice(0, -1).join(', ')} and ${letters[letters.length - 1]}`;
 }
 
-function optionState(index: number, selected: readonly number[], answer: readonly number[], revealed: boolean): OptionState {
+function optionState(
+  index: number,
+  selected: readonly number[],
+  eliminated: readonly number[],
+  answer: readonly number[],
+  revealed: boolean,
+): OptionState {
   if (revealed) {
     if (answer.includes(index)) return 'correct';
     if (selected.includes(index)) return 'wrong';
     return 'dimmed';
   }
-  return selected.includes(index) ? 'selected' : 'idle';
+  if (selected.includes(index)) return 'selected';
+  if (eliminated.includes(index)) return 'eliminated';
+  return 'idle';
 }
 
-export function renderStemWithFindings(stem: string, findings?: readonly StemFinding[] | null): ReactNode {
-  if (!findings || findings.length === 0) return stem;
-  const valid = findings
-    .filter((f) => Number.isInteger(f.start) && Number.isInteger(f.end) && f.start >= 0 && f.end > f.start && f.end <= stem.length)
-    .sort((a, b) => a.start - b.start);
-  if (valid.length === 0) return stem;
-
-  const nodes: ReactNode[] = [];
-  let cursor = 0;
-  for (let i = 0; i < valid.length; i++) {
-    const f = valid[i];
-    if (f.start < cursor) continue;
-    if (f.start > cursor) nodes.push(<Fragment key={`t-${i}`}>{stem.slice(cursor, f.start)}</Fragment>);
-    nodes.push(
-      <mark key={`m-${i}`} className="mp-finding">
-        {stem.slice(f.start, f.end)}
-      </mark>,
-    );
-    cursor = f.end;
+export function renderStemWithFindings(
+  stem: string,
+  findings?: readonly StemFinding[] | null,
+  userHighlights?: readonly TextRange[] | null,
+): ReactNode {
+  const hasFindings = Boolean(findings && findings.length > 0);
+  const hasHighlights = Boolean(userHighlights && userHighlights.length > 0);
+  if (!hasFindings && !hasHighlights) return stem;
+  const segments = segmentStemText(stem, userHighlights, findings);
+  if (segments.length === 1 && !segments[0].isFinding && segments[0].userHighlightIndex === null) {
+    return stem;
   }
-  if (cursor < stem.length) nodes.push(<Fragment key="t-end">{stem.slice(cursor)}</Fragment>);
-  return nodes;
+
+  return segments.map((seg, i) => {
+    if (seg.isFinding && seg.userHighlightIndex !== null) {
+      return (
+        <mark key={`fm-${i}`} className="mp-finding mp-stem-highlight--revealed">
+          {seg.text}
+        </mark>
+      );
+    }
+    if (seg.isFinding) {
+      return (
+        <mark key={`m-${i}`} className="mp-finding">
+          {seg.text}
+        </mark>
+      );
+    }
+    if (seg.userHighlightIndex !== null) {
+      return (
+        <mark key={`h-${i}`} className="mp-stem-highlight mp-stem-highlight--revealed">
+          {seg.text}
+        </mark>
+      );
+    }
+    return <Fragment key={`t-${i}`}>{seg.text}</Fragment>;
+  });
 }
 
 export function reviewSources(raw?: GradeFeedback['sources']) {
@@ -177,6 +210,10 @@ export function QuestionView({
   options,
   selected,
   onSelect,
+  eliminated = [],
+  onToggleEliminate,
+  highlights = [],
+  onChangeHighlights,
   multiple = false,
   stemRef,
   stemLabel,
@@ -346,7 +383,16 @@ export function QuestionView({
 
         <h2 className="student-stem q2-stem" tabIndex={-1} ref={stemRef}>
           {stemLabel ? <span className="sr-only">{stemLabel}{'. '}</span> : null}
-          {findings ? renderStemWithFindings(stem, findings) : stem}
+          {reveal ? (
+            renderStemWithFindings(stem, findings, highlights)
+          ) : (
+            <HighlightableStem
+              stem={stem}
+              highlights={highlights}
+              onChangeHighlights={onChangeHighlights}
+              interactive={Boolean(onChangeHighlights)}
+            />
+          )}
         </h2>
         {findings ? (
           <p className="ui-small student-muted">Underlined: the findings that decide it.</p>
@@ -370,7 +416,8 @@ export function QuestionView({
                 <OptionButton
                   ref={(node) => { optionRefs.current[index] = node; }}
                   letter={letter(index)}
-                  state={optionState(index, chosen, answer, reveal !== null)}
+                  state={optionState(index, chosen, eliminated, answer, reveal !== null)}
+                  onToggleEliminate={reveal === null && onToggleEliminate ? () => onToggleEliminate(index) : undefined}
                   ringedWrong={reveal !== null && !reveal.correct && confidence === 'sure'}
                   compact={reveal !== null}
                   disabled={reveal !== null}

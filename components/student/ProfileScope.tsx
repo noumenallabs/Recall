@@ -2,6 +2,13 @@
 
 import {useLayoutEffect} from 'react';
 import {purgeAllOfflineDailyPacks} from '../../lib/offline-pack';
+import {
+  clearGuestRenewalCookie,
+  migrateOfflineQueue,
+  queueStorageKey,
+  readGuestRenewalCookie,
+  shouldMigrateGuestQueue,
+} from '../../lib/offline-queue';
 
 // Browser drafts and planner settings live in localStorage, which is shared by every profile on a
 // device. Each profile carries an opaque key; when the browser's key differs, the previous
@@ -25,9 +32,21 @@ function recallKeys(): string[] {
   return keys;
 }
 
+function readPreviousIsAnonymous(): boolean {
+  try {
+    const raw = window.localStorage.getItem(AUTH_MODE_KEY);
+    if (!raw) return false;
+    const parsed = JSON.parse(raw) as {isAnonymous?: boolean};
+    return parsed.isAnonymous === true;
+  } catch {
+    return false;
+  }
+}
+
 /** Removes every `recall.` entry on this browser, including the profile key, offline packs, and onboarding draft. */
 export function clearRecallStorage(): void {
   if (typeof window === 'undefined') return;
+  clearGuestRenewalCookie();
   try {
     for (const key of recallKeys()) window.localStorage.removeItem(key);
     window.sessionStorage.removeItem(ONBOARDING_DRAFT_KEY);
@@ -41,20 +60,37 @@ export function ProfileScope({
   profile,
   guestMode = false,
   allowSignIn = false,
+  isAnonymous = false,
 }: {
   profile: string;
   guestMode?: boolean;
   allowSignIn?: boolean;
+  isAnonymous?: boolean;
 }) {
   useLayoutEffect(() => {
     try {
-      const authMode = JSON.stringify({guestMode, allowSignIn});
+      const renewalToken = readGuestRenewalCookie();
+      if (renewalToken) clearGuestRenewalCookie();
+      const authMode = JSON.stringify({guestMode, allowSignIn, isAnonymous});
       if (window.localStorage.getItem(PROFILE_KEY) === profile) {
         window.localStorage.setItem(AUTH_MODE_KEY, authMode);
         return;
       }
+      const previousProfile = window.localStorage.getItem(PROFILE_KEY);
+      const previousIsAnonymous = readPreviousIsAnonymous();
+      const shouldMigrate = shouldMigrateGuestQueue({
+        previousProfile,
+        nextProfile: profile,
+        previousIsAnonymous,
+        nextIsAnonymous: isAnonymous,
+        renewalToken,
+      });
+      const migratedQueueKey = shouldMigrate ? queueStorageKey(profile) : null;
+      if (shouldMigrate && previousProfile) {
+        migrateOfflineQueue(previousProfile, profile, window.localStorage);
+      }
       for (const key of recallKeys()) {
-        if (key !== PROFILE_KEY) window.localStorage.removeItem(key);
+        if (key !== PROFILE_KEY && key !== migratedQueueKey) window.localStorage.removeItem(key);
       }
       window.sessionStorage.removeItem(ONBOARDING_DRAFT_KEY);
       window.localStorage.setItem(PROFILE_KEY, profile);
@@ -63,6 +99,6 @@ export function ProfileScope({
     } catch {
       // Storage can be blocked; the app then simply has no saved drafts.
     }
-  }, [allowSignIn, guestMode, profile]);
+  }, [allowSignIn, guestMode, isAnonymous, profile]);
   return null;
 }
