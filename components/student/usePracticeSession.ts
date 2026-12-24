@@ -16,6 +16,7 @@ export type OfflineAnswerPayload = {
   confidence: Confidence | null;
   mode: Mode;
   requestKey: string;
+  elapsedMs?: number | null;
 };
 
 export type SyncedAnswerSummary = {
@@ -270,6 +271,7 @@ export function usePracticeSession({
             confidence: p.confidence,
             mode: p.mode,
             requestKey: p.requestKey,
+            elapsedMs: p.elapsedMs ?? null,
           });
           if (r.ok) {
             newlyGraded.push({

@@ -79,16 +79,23 @@ export async function removeEntryAction(id:string){
  if(!uuid.test(id))return {ok:false,message:'Check the entry.'} as const;
  return run(()=>traps.removeEntry(id));
 }
+const MAX_ELAPSED_MS=600_000;
+const optElapsedMs=(v:unknown):number|null|undefined=>{
+ if(v===undefined||v===null)return null;
+ if(typeof v!=='number'||!Number.isFinite(v)||v<0)return undefined;
+ return Math.min(MAX_ELAPSED_MS,Math.round(v));
+};
 const MODES=['practice','retest','hunt','daily','diagnostic','recheck'];
-export async function answerAction(input:{itemId:string;versionId:string;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;mode:traps.Mode;requestKey?:string|null}){
+export async function answerAction(input:{itemId:string;versionId:string;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;mode:traps.Mode;requestKey?:string|null;elapsedMs?:number|null}){
+ const elapsedMs=optElapsedMs(input?.elapsedMs);
  if(!input||!uuid.test(input.itemId)||!Array.isArray(input.selectedIndices)||input.selectedIndices.length<1||input.selectedIndices.length>12
   ||Array.from(input.selectedIndices).some(i=>!Number.isInteger(i)||i<0||i>11)
   ||new Set(input.selectedIndices).size!==input.selectedIndices.length
   ||!(input.confidence===null||['sure','unsure','guess'].includes(input.confidence))
-  ||!MODES.includes(input.mode))return {ok:false,message:'Check your answer.'} as const;
+  ||!MODES.includes(input.mode)||elapsedMs===undefined)return {ok:false,message:'Check your answer.'} as const;
  if(typeof input.versionId!=='string'||!uuid.test(input.versionId))
   return {ok:false,message:'Recall was updated. Refresh the page to keep practising.'} as const;
- const r=await run(()=>traps.answer({...input,requestKey:optKey(input.requestKey)}));
+ const r=await run(()=>traps.answer({...input,requestKey:optKey(input.requestKey),elapsedMs}));
  if(r.ok&&!['daily','diagnostic','recheck'].includes(input.mode))revalidatePath('/');
  return r;
 }
@@ -230,15 +237,19 @@ export async function saveMockAnswersAction(input:{sessionId:string;answers:trap
  if(!input||!uuid.test(input.sessionId)||!Array.isArray(input.answers)
   ||input.answers.length<1||input.answers.length>MAX_MOCK_ANSWER_BATCH)
   return {ok:false,message:'Check your mock answers.'} as const;
+ const sanitized:traps.MockAnswerInput[]=[];
  for(const a of input.answers){
+  const elapsedMs=a?.elapsedMs===undefined?undefined:optElapsedMs(a.elapsedMs);
   if(!a||!Number.isInteger(a.itemIndex)||a.itemIndex<0||a.itemIndex>=MAX_MOCK_ANSWER_BATCH
    ||!Array.isArray(a.selectedIndices)||a.selectedIndices.length>12
    ||a.selectedIndices.some(i=>!Number.isInteger(i)||i<0||i>11)
    ||!(a.confidence===null||['sure','unsure','guess'].includes(a.confidence))
-   ||typeof a.marked!=='boolean'||typeof a.visited!=='boolean')
+   ||typeof a.marked!=='boolean'||typeof a.visited!=='boolean'
+   ||(a.elapsedMs!==undefined&&elapsedMs===undefined))
    return {ok:false,message:'Check your mock answers.'} as const;
+  sanitized.push(elapsedMs===undefined?a:{...a,elapsedMs});
  }
- return run(()=>traps.saveMockAnswers(input));
+ return run(()=>traps.saveMockAnswers({sessionId:input.sessionId,answers:sanitized}));
 }
 export async function submitMockAction(sessionId:string){
  if(!uuid.test(sessionId))return {ok:false,message:'Invalid mock session.'} as const;

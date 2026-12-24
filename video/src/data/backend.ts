@@ -21,7 +21,7 @@ const find = (itemId: string): SampleQuestion => ALL_QUESTIONS.find((q) => q.ite
 // Recall's spacing: a miss or a guess comes back tomorrow, Unsure-right in 2 days, Sure-right in 3.
 export const INTERVALS: IntervalPreview = {sure: 3, unsure: 2, guess: 1, wrong: 1, sameDay: false};
 
-export async function answerAction(input: {itemId: string; selectedIndices: number[]; confidence: 'sure' | 'unsure' | 'guess' | null; mode: string}) {
+export async function answerAction(input: {itemId: string; selectedIndices: number[]; confidence: 'sure' | 'unsure' | 'guess' | null; mode: string; elapsedMs?: number | null}) {
   const q = find(input.itemId);
   const correct = input.selectedIndices.length === 1 && input.selectedIndices[0] === q.answerIndex;
   const days = !correct || input.confidence === 'guess' ? 1 : input.confidence === 'sure' ? 3 : 2;

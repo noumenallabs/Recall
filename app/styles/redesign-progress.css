@@ -265,6 +265,168 @@ main:has(.ms2) {
   color: var(--ink-3);
 }
 
+/* Pace by subject rows */
+.ms2-pace-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.ms2-pace-row {
+  display: grid;
+  grid-template-columns: minmax(112px, 1.5fr) 56px minmax(80px, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 14px;
+}
+
+.ms2-pace-row + .ms2-pace-row {
+  border-top: 1px solid var(--rule);
+}
+
+.ms2-pace-row__name {
+  min-width: 0;
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ms2-pace-row__avg {
+  font-size: 14px;
+  color: var(--ink);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ms2-pace-row__bar {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.ms2-pace-row__svg {
+  display: block;
+  width: 100%;
+  height: 14px;
+}
+
+.ms2-pace-track {
+  fill: var(--surface-2);
+}
+
+.ms2-pace-fill {
+  fill: var(--accent);
+}
+
+.ms2-pace-fill--over {
+  fill: var(--trap);
+}
+
+.ms2-pace-tick {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.ms2-pace-row__meta {
+  font-size: 13px;
+  color: var(--ink-2);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ms2-pace-row__meta[data-over="true"] {
+  color: var(--trap);
+  font-weight: 600;
+}
+
+@media (max-width: 639px) {
+  .ms2-pace-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 10px;
+    padding: 10px 12px;
+  }
+  .ms2-pace-row__bar {
+    grid-column: 1 / -1;
+  }
+  .ms2-pace-row__meta {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+}
+
+/* Where time goes card */
+.ms2-time-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.ms2-time-card__head {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ms2-time-card__empty {
+  padding: 14px 16px;
+}
+
+.ms2-time-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ms2-time-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+}
+
+.ms2-time-row + .ms2-time-row {
+  border-top: 1px solid var(--rule);
+}
+
+.ms2-time-row__main {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ms2-time-row__title {
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ms2-time-row__acc {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex: none;
+}
+
+.ms2-time-row__acc[data-tone="ok"] {
+  color: var(--ok);
+}
+
+.ms2-time-row__acc[data-tone="trap"] {
+  color: var(--trap);
+}
+
+.ms2-time-row__acc[data-tone="muted"] {
+  color: var(--ink-3);
+}
+
 /* Why you missed rows */
 .ms2-reasons {
   list-style: none;

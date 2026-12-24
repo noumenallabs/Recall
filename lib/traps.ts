@@ -45,8 +45,13 @@ export type DiagnosticComparison={matched:number;baselineCorrect:number;recheckC
  byConfidence?:{sure:ComparisonConfidencePair;unsure:ComparisonConfidencePair;guess:ComparisonConfidencePair};
  sureDropped?:{itemId:string;conceptId:string;title:string}[]};
 export type DiagnosticSummary={result:DiagnosticResult|null;comparison:DiagnosticComparison|null};
+export type PacingBucket={count:number;correct:number;wrong:number};
+export type SubjectPacingRow={subject:string;measuredCount:number;avgSec:number;overtimeCount:number;rushedWrongCount:number};
+export type ProgressPacing={targetSec:number;measuredCount:number;avgSecPerQuestion:number|null;
+ buckets:{rushed:PacingBucket;onPace:PacingBucket;overtime:PacingBucket};
+ bySubject:SubjectPacingRow[]};
 export type Progress={streak:number;answered:number;answeredToday:number;dailyDoneToday:number;dueToday:number;dailySize:number;missedDays?:number;
- subjects:SubjectScore[];retention:{answered:number;correct:number};baseline:DiagnosticResult|null;recheck:DiagnosticResult|null;comparison:DiagnosticComparison|null;recheckOpensOn:string|null;recheckOpensAt:string|null;recheckOpen:boolean};
+ subjects:SubjectScore[];retention:{answered:number;correct:number};pacing?:ProgressPacing|null;baseline:DiagnosticResult|null;recheck:DiagnosticResult|null;comparison:DiagnosticComparison|null;recheckOpensOn:string|null;recheckOpensAt:string|null;recheckOpen:boolean};
 
 export type MissReason='didnt_know'|'mixed_up'|'misread'|'trap';
 export type RegisterRow={subject:string;total:number;unseen:number;slipping:number;solid:number;holding:number};
@@ -82,17 +87,22 @@ export type MockProfileId='neet-pg'|'ini-cet';
 export type ServerMockSection={index:number;label:string;startIndex:number;endIndex:number;durationSeconds?:number;
  startedAt?:string|null;deadlineAt?:string|null;locked?:boolean;lockedAt?:string|null};
 export type ServerMockItem={itemIndex:number;itemId:string;versionId:string;subject:string|null;selectionKind:'single'|'multiple';
- stem:string;options:string[];selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;marked:boolean;visited:boolean};
+ stem:string;options:string[];selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;marked:boolean;visited:boolean;elapsedMs?:number|null};
 export type ServerMockSession={sessionId:string;profileId:MockProfileId;startedAt:string;deadlineAt:string;serverNow:string;
  totalItems:number;activeSectionIndex:number;lastVisitedIndex?:number;sections:ServerMockSection[];items:ServerMockItem[]};
 export type MockConfidenceStat={right:number;wrong:number;marks:number};
+export type MockSectionTiming={index:number;label:string;totalItems:number;answered:number;measuredCount:number;
+ elapsedMs:number|null;allottedSeconds:number|null;avgSecPerQuestion:number|null;overtimeCount:number;rushedWrongCount:number};
+export type MockTimingSummary={measuredCount:number;totalElapsedMs:number|null;avgSecPerQuestion:number|null;
+ targetSecPerQuestion:number;overtimeCount:number;rushedWrongCount:number;bySection:MockSectionTiming[]};
 export type ServerMockResult={sessionId:string;profileId:MockProfileId;submittedAt:string;totalItems:number;answered:number;
  correct:number;wrong:number;skipped:number;score:number;maxScore:number;markCorrect:number;markWrong:number;
+ timing?:MockTimingSummary|null;
  byConfidence:{sure:MockConfidenceStat;unsure:MockConfidenceStat;guess:MockConfidenceStat;unmarked:MockConfidenceStat};
  confidentMisses:{count:number;marksLost:number;items:{itemId:string;conceptId:string;title:string;subject:string}[]};
  guessAccuracy:{answered:number;correct:number;rate:number|null;breakEvenRate:number};
  recurringTopics:{conceptId:string;title:string;subject:string;mocksMissed:number}[];
- bySubject:{subject:string;total:number;correct:number;wrong:number;skipped:number}[]};
+ bySubject:{subject:string;total:number;correct:number;wrong:number;skipped:number;measuredCount?:number;avgSecPerQuestion?:number|null;overtimeCount?:number}[]};
 export type RecentMockRow={sessionId:string;profileId:MockProfileId;startedAt:string;submittedAt:string;
  score:number;maxScore:number;correct:number;wrong:number;skipped:number;totalItems:number};
 
@@ -196,7 +206,7 @@ export const contrastCardAfterMisses=(conceptId:string)=>optionalRpc<ContrastCar
 export const contrastSet=(cardId:string,limit=5)=>optionalRpc<QuizItem[]>('select traps.contrast_set($1::uuid,$2) as r',[cardId,limit]);
 
 // Phase 4 RPCs (server-graded timed mock)
-export type MockAnswerInput={itemIndex:number;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;marked:boolean;visited:boolean};
+export type MockAnswerInput={itemIndex:number;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;marked:boolean;visited:boolean;elapsedMs?:number|null};
 export const startMock=(profile:MockProfileId='neet-pg')=>optionalRpc<ServerMockSession>('select traps.start_mock($1) as r',[profile]);
 export const activeMock=()=>optionalRpc<ServerMockSession>('select traps.active_mock() as r');
 export const saveMockAnswer=(input:{sessionId:string;itemIndex:number;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;marked:boolean;visited:boolean})=>
@@ -212,7 +222,7 @@ export const recentMocks=(limit=10)=>optionalRpc<RecentMockRow[]>('select traps.
 export type MockReviewOutcome='wrong'|'skipped'|'correct';
 export type MockReviewItem={itemIndex:number;itemId:string;versionId:string;sectionIndex:number;title:string;subject:string;stem:string;
  options:{text:string;rationale:string|null}[];selectedIndices:number[];answerIndices:number[];confidence:'sure'|'unsure'|'guess'|null;
- marked:boolean;outcome:MockReviewOutcome};
+ marked:boolean;outcome:MockReviewOutcome;elapsedMs?:number|null;targetSeconds?:number};
 /** All items in a submitted mock with outcomes, keys, and rationales. Refused before submission. */
 export const mockReview=(sessionId:string)=>optionalRpc<MockReviewItem[]>('select traps.mock_review($1::uuid) as r',[sessionId]);
 /** The mock's Sure-and-wrong questions as a practice set (no keys). */
@@ -229,9 +239,10 @@ export async function addEntry(input:{gtId:string;conceptId:string|null;notListe
  return rpc<string>('select traps.add_entry($1::uuid,$2,$3,$4,$5,$6::uuid) as r',[input.gtId,input.conceptId,input.notListedSubject,input.questionNo,input.keyDisputed,input.requestKey]);
 }
 export const removeEntry=(id:string)=>exec('select traps.remove_entry($1::uuid) as r',[id]);
-export async function answer(input:{itemId:string;versionId:string;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;mode:Mode;requestKey:string|null}){
- const graded=await rpc<Graded>('select traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,$6::uuid) as r',
-  [input.itemId,input.versionId,input.selectedIndices,input.confidence,input.mode,input.requestKey],'answer');
+export async function answer(input:{itemId:string;versionId:string;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;mode:Mode;requestKey:string|null;elapsedMs?:number|null}){
+ const elapsedMs=typeof input.elapsedMs==='number'&&Number.isFinite(input.elapsedMs)?Math.min(600_000,Math.max(0,Math.round(input.elapsedMs))):null;
+ const graded=await rpc<Graded>('select traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,$6::uuid,$7::int) as r',
+  [input.itemId,input.versionId,input.selectedIndices,input.confidence,input.mode,input.requestKey,elapsedMs],'answer');
  if(!graded)return null;
  const sources=graded.sources.flatMap(s=>{
   try{

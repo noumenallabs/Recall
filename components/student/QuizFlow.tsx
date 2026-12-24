@@ -28,6 +28,7 @@ import {
 } from '../../lib/interval-preview';
 import {saveOfflineDailyPack} from '../../lib/offline-pack';
 import {formatReviewDue} from '../../lib/practice-session';
+import {clampElapsedMs, createActiveQuestionTimer, type ActiveQuestionTimer} from '../../lib/pacing';
 import {chooseOption, newRequestKey, previewActions, realActions} from './actions';
 import {useReviewShortcuts} from './useReviewShortcuts';
 import {report as reportPerf} from '../../lib/perf-client';
@@ -184,6 +185,16 @@ export function QuizFlow({
   const stem = useRef<HTMLHeadingElement>(null);
   const focusNewQuestion = useRef(false);
   const checkStartedAt = useRef<number | null>(null);
+  const questionTimerRef = useRef<ActiveQuestionTimer | null>(null);
+  const questionElapsedMsRef = useRef(0);
+  const questionActive = !finished && !checkpointOpen && !reveal && Boolean(items[index]);
+
+  const getQuestionTimer = useCallback((): ActiveQuestionTimer => {
+    if (!questionTimerRef.current) {
+      questionTimerRef.current = createActiveQuestionTimer();
+    }
+    return questionTimerRef.current;
+  }, []);
   const [diagnostic, setDiagnostic] = useState<DiagnosticSummary | null>(null);
   const [summaryError, setSummaryError] = useState<string | null>(null);
   const [summaryRetry, setSummaryRetry] = useState(0);
@@ -303,6 +314,37 @@ export function QuizFlow({
     return () => { alive = false; };
   }, [act, checkpointOpen, currentItem, finished, preview, previewReload]);
 
+  // Reset active think-time whenever a new question is displayed.
+  useEffect(() => {
+    questionElapsedMsRef.current = 0;
+    const activeNow = !finished && !checkpointOpen && !reveal && Boolean(currentItem);
+    const visible = typeof document === 'undefined' || document.visibilityState !== 'hidden';
+    getQuestionTimer().reset(activeNow && visible);
+    return () => {
+      questionTimerRef.current?.pause();
+    };
+  }, [checkpointOpen, currentItem?.itemId, finished, getQuestionTimer, index]);
+
+  // Pause question think-time when the tab is hidden or once the answer is revealed.
+  useEffect(() => {
+    if (!questionActive) {
+      questionElapsedMsRef.current += getQuestionTimer().pause();
+      return;
+    }
+    if (typeof document === 'undefined' || document.visibilityState !== 'hidden') {
+      getQuestionTimer().start();
+    }
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+        questionElapsedMsRef.current += getQuestionTimer().pause();
+      } else {
+        getQuestionTimer().start();
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => document.removeEventListener('visibilitychange', onVisibilityChange);
+  }, [getQuestionTimer, questionActive]);
+
   useEffect(() => {
     if (!focusNewQuestion.current || checkpointOpen) return;
     focusNewQuestion.current = false;
@@ -344,6 +386,8 @@ export function QuizFlow({
         return;
       }
       requestKey.current = null;
+      questionElapsedMsRef.current = 0;
+      getQuestionTimer().reset(typeof document === 'undefined' || document.visibilityState !== 'hidden');
       setReveal(null);
       setCanUndo(false);
       session.resetForNextQuestion();
@@ -403,6 +447,8 @@ export function QuizFlow({
     const effectiveConfidence = overrideConfidence ?? confidence;
     if (!item || selected.length === 0 || effectiveConfidence === null || skippable || session.deferredLocal || sending.current) return;
     sending.current = true;
+    questionElapsedMsRef.current += getQuestionTimer().pause();
+    const elapsedMs = clampElapsedMs(questionElapsedMsRef.current);
     const checkStart = performance.now();
     checkStartedAt.current = checkStart;
     setBusy(true);
@@ -415,6 +461,7 @@ export function QuizFlow({
       confidence: effectiveConfidence,
       mode: ANSWER_MODE[mode],
       requestKey: requestKey.current,
+      elapsedMs,
     };
 
     const r = await act.answerAction(payload);

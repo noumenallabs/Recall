@@ -4,8 +4,9 @@ import {useMemo, useState} from 'react';
 import {LinkButton, OptionButton} from '../ui';
 import {QuestionIssueForm} from './QuestionIssueForm';
 import type {MockReviewItem} from '../../lib/traps';
+import {NEET_PG_TARGET_SEC, classifyPace, formatQuestionDuration} from '../../lib/pacing';
 
-type ReviewFilter = 'all' | 'wrong' | 'skipped' | 'marked' | 'correct';
+type ReviewFilter = 'all' | 'wrong' | 'skipped' | 'marked' | 'correct' | 'slow' | 'rushed_wrong';
 
 const letter = (i: number) => String.fromCharCode(65 + i);
 const CONFIDENCE: Record<'sure' | 'unsure' | 'guess', string> = {sure: 'Sure', unsure: 'Unsure', guess: 'Guess'};
@@ -14,6 +15,10 @@ const OUTCOME_LABEL: Record<MockReviewItem['outcome'], string> = {
   skipped: 'Skipped',
   correct: 'Correct',
 };
+
+function itemPace(it: MockReviewItem) {
+  return classifyPace(it.elapsedMs, it.targetSeconds ?? NEET_PG_TARGET_SEC, it.outcome);
+}
 
 export function MockReviewClient({
   sessionId,
@@ -30,6 +35,8 @@ export function MockReviewClient({
     let marked = 0;
     let correct = 0;
     let sureMisses = 0;
+    let slow = 0;
+    let rushedWrong = 0;
     for (const it of items) {
       if (it.outcome === 'wrong') {
         wrong += 1;
@@ -40,8 +47,11 @@ export function MockReviewClient({
         correct += 1;
       }
       if (it.marked) marked += 1;
+      const pace = itemPace(it);
+      if (pace === 'overtime') slow += 1;
+      if (pace === 'rushed_wrong') rushedWrong += 1;
     }
-    return {all: items.length, wrong, skipped, marked, correct, sureMisses};
+    return {all: items.length, wrong, skipped, marked, correct, sureMisses, slow, rushedWrong};
   }, [items]);
 
   const visible = useMemo(() => {
@@ -54,6 +64,10 @@ export function MockReviewClient({
         return items.filter((it) => it.marked);
       case 'correct':
         return items.filter((it) => it.outcome === 'correct');
+      case 'slow':
+        return items.filter((it) => itemPace(it) === 'overtime');
+      case 'rushed_wrong':
+        return items.filter((it) => itemPace(it) === 'rushed_wrong');
       default:
         return items;
     }
@@ -65,6 +79,8 @@ export function MockReviewClient({
     {id: 'skipped', label: 'Skipped', count: counts.skipped},
     {id: 'marked', label: 'Marked', count: counts.marked},
     {id: 'correct', label: 'Correct', count: counts.correct},
+    {id: 'slow', label: 'Slow', count: counts.slow},
+    {id: 'rushed_wrong', label: 'Rushed wrong', count: counts.rushedWrong},
   ];
 
   return (
@@ -100,24 +116,38 @@ export function MockReviewClient({
         </section>
       ) : (
         <ol className="student-list" aria-label="Mock review questions">
-          {visible.map((it) => (
-            <li key={it.itemIndex} className="ui-card student-section">
-              <div className="mp-review-card__meta">
-                <p className="ui-small student-muted ui-num">
-                  Q{it.itemIndex + 1} · Section {it.sectionIndex + 1} · {it.subject} · {it.title}
-                  {it.confidence ? ` · ${CONFIDENCE[it.confidence]}` : ''}
-                </p>
-                <div className="mp-review-card__badges">
-                  <span className="mp-review-badge ui-small" data-outcome={it.outcome}>
-                    {OUTCOME_LABEL[it.outcome]}
-                  </span>
-                  {it.marked ? (
-                    <span className="mp-review-badge ui-small" data-outcome="marked">
-                      Marked
+          {visible.map((it) => {
+            const pace = itemPace(it);
+            const hasTime = typeof it.elapsedMs === 'number' && Number.isFinite(it.elapsedMs);
+            const durationText = hasTime ? formatQuestionDuration(it.elapsedMs) : null;
+            const paceSuffix =
+              pace === 'overtime' ? ' · Slow' : pace === 'rushed_wrong' ? ' · Rushed' : '';
+            return (
+              <li key={it.itemIndex} className="ui-card student-section">
+                <div className="mp-review-card__meta">
+                  <p className="ui-small student-muted ui-num">
+                    Q{it.itemIndex + 1} · Section {it.sectionIndex + 1} · {it.subject} · {it.title}
+                    {it.confidence ? ` · ${CONFIDENCE[it.confidence]}` : ''}
+                  </p>
+                  <div className="mp-review-card__badges">
+                    <span className="mp-review-badge ui-small" data-outcome={it.outcome}>
+                      {OUTCOME_LABEL[it.outcome]}
                     </span>
-                  ) : null}
+                    {durationText ? (
+                      <span
+                        className="mp-review-badge ui-small ui-num"
+                        data-pace={pace === 'overtime' ? 'slow' : pace === 'rushed_wrong' ? 'rushed' : 'ok'}
+                      >
+                        {durationText}{paceSuffix}
+                      </span>
+                    ) : null}
+                    {it.marked ? (
+                      <span className="mp-review-badge ui-small" data-outcome="marked">
+                        Marked
+                      </span>
+                    ) : null}
+                  </div>
                 </div>
-              </div>
               <p className="q2-stem">{it.stem}</p>
               <div className="student-stack" role="list">
                 {it.options.map((o, i) => {
@@ -148,7 +178,8 @@ export function MockReviewClient({
                 <QuestionIssueForm itemId={it.itemId} versionId={it.versionId} />
               ) : null}
             </li>
-          ))}
+            );
+          })}
         </ol>
       )}
 
