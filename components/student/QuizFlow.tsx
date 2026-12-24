@@ -538,14 +538,10 @@ export function QuizFlow({
       }
       focusNewQuestion.current = true;
       if (pagedRun?.runId) {
-        // Undoing a skip on the last question reopens a run that was marked complete.
-        const reopened = runCompletedRef.current;
-        runCompletedRef.current = false;
         void persistCustomRun({
           cursor: deferredCard.prevResumeCursor,
           answered: runAnsweredRef.current,
           correct: runCorrectRef.current,
-          ...(reopened ? {status: 'active' as const} : {}),
         });
       }
       setDeferredCard(null);

@@ -259,7 +259,7 @@ test('traps.answer_batch SQL parity, subtransaction isolation, idempotency, guar
 
     // Internal helper cannot be called directly by recall_web
     await assert.rejects(
-      call(studentMixed, 'traps._grade_answer($1::uuid,$2::uuid,$3::uuid,$4::int[],$5,$6,$7::uuid)', [
+      call(studentMixed, 'traps._grade_answer($1::uuid,$2::uuid,$3::uuid,$4::int[],$5,$6,$7::uuid,null::int)', [
         studentMixed, medQs[0].item_id, medQs[0].version_id, [1], 'sure', 'practice', crypto.randomUUID(),
       ]),
       DENIED,

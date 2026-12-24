@@ -485,6 +485,8 @@ test('inverted planner queries, composite bundles, EXPLAIN plans, and bounded bu
     new_target: 16,
     missed_days: 2,
     has_plan: true,
+    explicit_review_cap: null,
+    explicit_new_cap: null,
   });
   await assertBundleParity('active target_sitting');
 

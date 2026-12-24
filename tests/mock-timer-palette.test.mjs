@@ -49,8 +49,8 @@ test('ServerMockFlow uses sticky telemetry bar, .q2-stem, sticky desktop palette
   assert.match(flow, /className="mp-mock-shell__main"/);
   assert.match(flow, /className="ui-card student-section mp-mock-shell__rail"/);
   assert.doesNotMatch(flow, /className="student-table"/);
-  assert.equal((flow.match(/className="msheet-table-wrap"/g) ?? []).length, 2);
-  assert.equal((flow.match(/className="msheet-table"/g) ?? []).length, 2);
+  assert.equal((flow.match(/className="msheet-table-wrap"/g) ?? []).length, 3);
+  assert.equal((flow.match(/className="msheet-table"/g) ?? []).length, 3);
   assert.match(flow, /className="msheet-num"/);
 
   const css = src('app/globals.css');

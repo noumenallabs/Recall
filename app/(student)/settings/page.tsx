@@ -22,7 +22,7 @@ export default async function SettingsPage() {
   const guest = Boolean((user as {isAnonymous?: boolean} | null)?.isAnonymous);
   const canUpgradeEmail = guest && Boolean(authConfig()?.smtp);
   const email = !guest && user?.email ? user.email : null;
-  if (!bundle) throw new Error('Failed to load student settings.');
+  if (!bundle?.profile) throw new Error('Failed to load student settings.');
   const prefs = {
     exam: profile?.exam ?? ('neetpg' as const),
     showMarks: profile?.showMarks ?? false,

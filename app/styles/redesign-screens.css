@@ -1700,7 +1700,7 @@ main:has(.rd-set-wrap) {
   height: 38px;
   padding: 0 12px;
   border-radius: var(--radius-s);
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--control-border);
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font-ui);

@@ -259,7 +259,8 @@ test('single-key practice shortcuts (Z, B, Shift+S, Enter) are disabled while fo
 test('UI components wire Note controls across PracticeSessionShell, QuestionView, MockReviewClient, and BankHub', () => {
   const shell = readFileSync(new URL('../components/student/PracticeSessionShell.tsx', import.meta.url), 'utf8');
   assert.match(shell, /onToggleNote/);
-  assert.match(shell, /<span>Note<\/span>/);
+  const footer = readFileSync(new URL('../components/student/PracticeStickyFooter.tsx', import.meta.url), 'utf8');
+  assert.match(footer, /hasNote \? 'Edit note' : 'Add note'/);
 
   const qv = readFileSync(new URL('../components/student/QuestionView.tsx', import.meta.url), 'utf8');
   assert.match(qv, /QuestionNoteEditor/);

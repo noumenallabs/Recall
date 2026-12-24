@@ -115,7 +115,7 @@ test('question_view and next_interval pg_proc contract, inlining, and caller pla
       `select l.lanname, p.prosecdef, p.provolatile, p.proconfig,
               has_function_privilege('recall_web', p.oid, 'execute') as web_exec
        from pg_proc p join pg_language l on l.oid = p.prolang
-       where p.oid = 'traps.next_interval(traps.item_schedule,boolean,text,date)'::regprocedure`,
+       where p.oid = 'traps.next_interval(traps.item_schedule,boolean,text,date,integer)'::regprocedure`,
     )
   ).rows[0];
   assert.equal(ni.lanname, 'sql', 'traps.next_interval must be language sql');

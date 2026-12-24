@@ -443,7 +443,7 @@ test('traps schema, RPCs and grants', async t => {
   assert.deepEqual(await call(sNew, 'traps.student_prefs()'), {
    exam: 'inicet', showMarks: true, reminder: '07:30', theme: 'system', textSize: 'm',
   });
-  await call(sNew, 'traps.set_prefs($1, $2, $3, $4, $5, $6, $7, $8)', ['inicet', true, '07:30', null, null, null, 'dark', 'l']);
+  await call(sNew, 'traps.set_prefs($1, $2, $3, $4, $5, $6, p_theme => $7, p_text_size => $8)', ['inicet', true, '07:30', null, null, null, 'dark', 'l']);
   assert.deepEqual(await call(sNew, 'traps.student_prefs()'), {
    exam: 'inicet', showMarks: true, reminder: '07:30', theme: 'dark', textSize: 'l',
   });

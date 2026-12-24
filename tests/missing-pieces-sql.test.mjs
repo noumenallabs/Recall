@@ -688,7 +688,7 @@ test('start_mock uses bounded per-subject lateral selection with covering index,
   const proc = (await db.query(
     `select proconfig, pg_get_functiondef(oid) as def
      from pg_proc
-     where oid = 'traps.start_mock(text)'::regprocedure`,
+     where oid = 'traps.start_mock(text,jsonb)'::regprocedure`,
   )).rows[0];
   assert.ok(proc.proconfig?.includes('plan_cache_mode=force_custom_plan'), 'start_mock must set plan_cache_mode=force_custom_plan');
   assert.match(proc.def, /uuid_hash_extended/i, 'start_mock must use uuid_hash_extended');
@@ -768,6 +768,8 @@ test('start_mock uses bounded per-subject lateral selection with covering index,
   assert.ok(neet.items.every((i) => !heldSet.has(i.itemId)), 'NEET PG mock must exclude open baseline items');
   assert.ok(!JSON.stringify(neet).includes('answerIndex') && !JSON.stringify(neet).includes('Rationale'));
 
+  // Only one mock can be open at a time.
+  await db.query('delete from traps.mock_sessions where student_id = $1', [studentId]);
   const inicet = await runAs(studentId, 'select traps.start_mock($1) as r', ['ini-cet']);
   assert.equal(inicet.items.length, 200);
   assert.equal(new Set(inicet.items.map((i) => i.itemId)).size, 200);
@@ -878,11 +880,12 @@ test('start_mock uses bounded per-subject lateral selection with covering index,
     grant execute on function traps.start_mock_legacy(text) to recall_web;
   `);
 
-  const median = (arr) => [...arr].sort((a, b) => a - b)[Math.floor(arr.length / 2)];
+  // Compare best times: a busy machine only ever adds time to a run.
+  const best = (arr) => Math.min(...arr);
   for (const profile of ['neet-pg', 'ini-cet']) {
     const beforeTimes = [];
     const afterTimes = [];
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < 9; i++) {
       await db.query('delete from traps.mock_sessions where student_id = $1', [studentId]);
       let t0 = performance.now();
       await runAs(studentId, 'select traps.start_mock_legacy($1) as r', [profile]);
@@ -898,8 +901,8 @@ test('start_mock uses bounded per-subject lateral selection with covering index,
         afterTimes.push(afterDt);
       }
     }
-    const beforeMs = median(beforeTimes);
-    const afterMs = median(afterTimes);
+    const beforeMs = best(beforeTimes);
+    const afterMs = best(afterTimes);
     assert.ok(
       afterMs < beforeMs,
       `expected bounded lateral start_mock(${profile}) (${afterMs.toFixed(2)}ms) to beat full-bank md5 (${beforeMs.toFixed(2)}ms)`,
@@ -927,6 +930,8 @@ test('start_mock uses bounded per-subject lateral selection with covering index,
   assert.equal(skewedNeet.items.length, 180, 'skewed bank fallback must still fill 180 NEET PG items');
   assert.equal(new Set(skewedNeet.items.slice(0, 19).map((i) => i.subject)).size, 19);
 
+  // Only one mock can be open at a time.
+  await db.query('delete from traps.mock_sessions where student_id = $1', [studentId]);
   const skewedInicet = await runAs(studentId, 'select traps.start_mock($1) as r', ['ini-cet']);
   assert.equal(skewedInicet.items.length, 200, 'skewed bank fallback must still fill 200 INI-CET items');
   assert.equal(new Set(skewedInicet.items.slice(0, 19).map((i) => i.subject)).size, 19);
