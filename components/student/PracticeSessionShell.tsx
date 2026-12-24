@@ -6,6 +6,7 @@ import {Button, LinkButton} from '../ui/Button';
 import {useAnnouncer} from '../ui/LiveRegion';
 import type {Confidence, ConfidencePreview} from '../ui/ConfidenceStrip';
 import type {ContrastCard, Graded} from '../../lib/traps';
+import type {TextRange} from '../../lib/question-tools';
 import type {SessionMode} from '../svg/ExamPrimitives';
 import {MissReasonGlyph} from '../svg/ExamPrimitives';
 import {formatReviewDue, getSubmitButtonLabel} from '../../lib/practice-session';
@@ -131,6 +132,8 @@ export type PracticeSessionShellProps = {
   stem: string;
   options: string[];
   selected: number[];
+  eliminated?: readonly number[];
+  highlights?: readonly TextRange[];
   multiple: boolean;
   stemRef?: Ref<HTMLHeadingElement>;
   stemLabel: string;
@@ -139,6 +142,8 @@ export type PracticeSessionShellProps = {
   askConfidence: boolean;
   confidence: Confidence | null;
   onSelect: (index: number) => void;
+  onToggleEliminate?: (index: number) => void;
+  onChangeHighlights?: (next: TextRange[]) => void;
   onConfidence: (value: Confidence) => void;
   reveal: Graded | null;
   exam?: 'neetpg' | 'inicet';
@@ -209,6 +214,8 @@ export function PracticeSessionShell({
   stem,
   options,
   selected,
+  eliminated,
+  highlights,
   multiple,
   stemRef,
   stemLabel,
@@ -217,6 +224,8 @@ export function PracticeSessionShell({
   askConfidence,
   confidence,
   onSelect,
+  onToggleEliminate,
+  onChangeHighlights,
   onConfidence,
   reveal,
   exam = 'neetpg',
@@ -345,6 +354,8 @@ export function PracticeSessionShell({
           stem={stem}
           options={options}
           selected={selected}
+          eliminated={eliminated}
+          highlights={highlights}
           multiple={multiple}
           stemRef={stemRef}
           stemLabel={stemLabel}
@@ -353,6 +364,8 @@ export function PracticeSessionShell({
           itemId={preview ? undefined : itemId}
           versionId={preview ? undefined : versionId}
           onSelect={onSelect}
+          onToggleEliminate={onToggleEliminate}
+          onChangeHighlights={onChangeHighlights}
           askConfidence={askConfidence}
           confidence={confidence}
           onConfidence={onConfidence}

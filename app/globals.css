@@ -28,6 +28,7 @@
   --trap-soft: #FDECEE;
   --ok: #1F7A4D;
   --ok-soft: #E4F3EA;
+  --stem-highlight: #FEF3C7;
   --pen: #C81E33;
   --ink-blue: #2340C8;
   --ink-blue-soft: #A9B7E8;
@@ -139,6 +140,7 @@
   --trap-soft: #3A1A20;
   --ok: #7CD3A4;
   --ok-soft: #17301F;
+  --stem-highlight: #423718;
   --pen: #FF7385;
   --ink-blue: #93A5FF;
   --ink-blue-soft: #3C4A85;
@@ -196,6 +198,7 @@
     --trap-soft: #3A1A20;
     --ok: #7CD3A4;
     --ok-soft: #17301F;
+    --stem-highlight: #423718;
     --pen: #FF7385;
     --ink-blue: #93A5FF;
     --ink-blue-soft: #3C4A85;
@@ -246,6 +249,7 @@
     --skeleton-inner: #C9D2E3;
     --control-border: #15171C;
     --chart-hold: #2340C8;
+    --stem-highlight: #FDE68A;
   }
   [data-theme="dark"] {
     --ink: #FFFFFF;
@@ -258,6 +262,7 @@
     --skeleton-inner: #4A5264;
     --control-border: #ECEEF3;
     --chart-hold: #93A5FF;
+    --stem-highlight: #5C4B16;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
@@ -271,6 +276,7 @@
       --skeleton-inner: #4A5264;
       --control-border: #ECEEF3;
       --chart-hold: #93A5FF;
+      --stem-highlight: #5C4B16;
     }
   }
 }
@@ -3116,7 +3122,80 @@ h1, .student-h1 { letter-spacing: -0.015em; }
 .ui-option[data-state="wrong"] .ui-option__mark { color: var(--pen); }
 .ui-option[data-state="wrong"] .ui-option__text { text-decoration: line-through; text-decoration-color: var(--pen); text-decoration-thickness: 1.5px; }
 .ui-option[data-state="wrong"][data-ringed-wrong="true"] { box-shadow: var(--ring-pen-wide); }
+.ui-option[data-state="eliminated"] { background: var(--surface); border-color: var(--line); color: var(--ink-3); }
+.ui-option[data-state="eliminated"]:hover { border-color: var(--line-strong); }
+.ui-option[data-state="eliminated"] .ui-option__letter { background: var(--surface); border-color: var(--line-strong); color: var(--ink-3); }
+.ui-option[data-state="eliminated"] .ui-option__text { color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--ink-3); text-decoration-thickness: 1.5px; }
 .ui-option[data-state="dimmed"] { background: var(--surface); }
+
+.ui-option-row {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+}
+
+.ui-option--eliminable {
+  padding-right: 52px;
+}
+
+.ui-option__strike {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--ink-3);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ui-option__strike-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+}
+
+.ui-option__strike:hover .ui-option__strike-icon {
+  background: var(--surface-2);
+  color: var(--ink-2);
+}
+
+.ui-option-row[data-state="selected"] .ui-option__strike:hover .ui-option__strike-icon {
+  background: var(--line);
+  color: var(--ink);
+}
+
+.ui-option__strike[aria-pressed="true"] .ui-option__strike-icon {
+  background: var(--line);
+  color: var(--ink-2);
+}
+
+.ui-option__strike[aria-pressed="true"]:hover .ui-option__strike-icon {
+  background: var(--line-strong);
+  color: var(--ink);
+}
+
+.ui-option__strike:active .ui-option__strike-icon {
+  transform: scale(0.92);
+}
+
+.ui-option__strike:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
 
 /* The confidence row and the verdict must clear the sticky Check / Next bar (WCAG 2.4.11). */
 .student-question__confidence { scroll-margin-bottom: var(--sticky-footer-h, 132px); }
@@ -4942,7 +5021,26 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
 .mp-sharebar[data-tone="picked"] .mp-sharebar__fill { background: var(--pen); }
 .mp-sharebar__pct { font-size: 13px; line-height: 18px; color: var(--ink-2); text-align: right; }
 
-/* Stem findings underline (Phase 3 §6.1) */
+/* Stem findings underline (Phase 3 §6.1) & user drag-to-highlight */
+.mp-stem-text--highlightable {
+  user-select: text;
+  -webkit-user-select: text;
+}
+.mp-stem-highlight {
+  background: var(--stem-highlight);
+  color: inherit;
+  border-radius: 0;
+  padding: 0 2px;
+  cursor: pointer;
+}
+.mp-stem-highlight:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.mp-stem-highlight--revealed {
+  background: var(--stem-highlight);
+  cursor: default;
+}
 .mp-finding {
   background: transparent;
   color: inherit;
@@ -4950,6 +5048,9 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   text-decoration-color: var(--pen);
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
+}
+.mp-finding.mp-stem-highlight--revealed {
+  background: var(--stem-highlight);
 }
 
 /* Reveal verdict & action bar (Phase 1 §4.2, Phase 2 D5) */

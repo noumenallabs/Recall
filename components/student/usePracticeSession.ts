@@ -92,6 +92,7 @@ export type UsePracticeSessionOptions = {
   revealed: boolean;
   locked: boolean;
   onSelectOption: (index: number) => void;
+  onEliminateOption?: (index: number) => void;
   onSelectConfidence: (confidence: Confidence) => void;
   onCheck: () => void;
   onAdvance: () => void;
@@ -128,6 +129,7 @@ export function usePracticeSession({
   revealed,
   locked,
   onSelectOption,
+  onEliminateOption,
   onSelectConfidence,
   onCheck,
   onAdvance,
@@ -366,9 +368,9 @@ export function usePracticeSession({
     };
   }, [onRevealPainted, preview, revealed]);
 
-  // Keyboard shortcuts: 1-9 / A-H for options, S/U/G for confidence, Enter for Check/Next.
-  const callbacksRef = useRef({onSelectOption, onSelectConfidence, onCheck, onAdvance});
-  callbacksRef.current = {onSelectOption, onSelectConfidence, onCheck, onAdvance};
+  // Keyboard shortcuts: 1-9 / A-H for options, Shift+1-9 / Shift+A-H to cross out, S/U/G for confidence, Enter for Check/Next.
+  const callbacksRef = useRef({onSelectOption, onEliminateOption, onSelectConfidence, onCheck, onAdvance});
+  callbacksRef.current = {onSelectOption, onEliminateOption, onSelectConfidence, onCheck, onAdvance};
 
   useEffect(() => {
     if (!active || disableShortcuts) return;
@@ -381,9 +383,11 @@ export function usePracticeSession({
 
       const action = resolvePracticeShortcut({
         key: event.key,
+        code: event.code,
         metaKey: event.metaKey,
         ctrlKey: event.ctrlKey,
         altKey: event.altKey,
+        shiftKey: event.shiftKey,
         defaultPrevented: event.defaultPrevented,
         isTextField,
         isToolFocused,
@@ -405,6 +409,8 @@ export function usePracticeSession({
         callbacksRef.current.onCheck();
       } else if (action.type === 'select_option') {
         callbacksRef.current.onSelectOption(action.index);
+      } else if (action.type === 'eliminate_option') {
+        callbacksRef.current.onEliminateOption?.(action.index);
       } else if (action.type === 'set_confidence') {
         callbacksRef.current.onSelectConfidence(action.confidence);
       }

@@ -7,7 +7,8 @@ import {EmptyState} from '../ui/EmptyState';
 import {SelectField} from '../ui/Field';
 import type {Confidence} from '../ui/ConfidenceStrip';
 import type {Graded, HuntItem, Subject} from '../../lib/traps';
-import {chooseOption, newRequestKey, previewActions, realActions} from './actions';
+import {applyOptionElimination, applyOptionSelection, type TextRange} from '../../lib/question-tools';
+import {newRequestKey, previewActions, realActions} from './actions';
 import {FocusHeader} from './FocusHeader';
 import {ReviewProvenance} from './ReviewProvenance';
 import {PracticeSessionShell, PracticeSessionSummary} from './PracticeSessionShell';
@@ -37,6 +38,8 @@ export function HuntFlow({
   const [items, setItems] = useState<HuntItem[]>([]);
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<number[]>([]);
+  const [eliminated, setEliminated] = useState<number[]>([]);
+  const [highlights, setHighlights] = useState<TextRange[]>([]);
   const [confidence, setConfidence] = useState<Confidence | null>(null);
   const [reveal, setReveal] = useState<Graded | null>(null);
   const [answers, setAnswers] = useState<Answer[]>([]);
@@ -91,6 +94,8 @@ export function HuntFlow({
     answerKey.current = null;
     session.resetForNextQuestion();
     setSelected([]);
+    setEliminated([]);
+    setHighlights([]);
     setSkippable(false);
     setConfidence(null);
     setReveal(null);
@@ -138,6 +143,20 @@ export function HuntFlow({
     }
   }
 
+  function selectOption(i: number) {
+    if (!currentItem || reveal || answerKey.current) return;
+    const next = applyOptionSelection(selected, eliminated, i, currentItem.selectionKind === 'multiple');
+    setSelected(next.selected);
+    setEliminated(next.eliminated);
+  }
+
+  function toggleEliminate(i: number) {
+    if (!currentItem || reveal || answerKey.current) return;
+    const next = applyOptionElimination(selected, eliminated, i);
+    setSelected(next.selected);
+    setEliminated(next.eliminated);
+  }
+
   const session = usePracticeSession({
     act,
     preview,
@@ -148,11 +167,8 @@ export function HuntFlow({
     selectedCount: selected.length,
     revealed: Boolean(reveal),
     locked: Boolean(answerKey.current),
-    onSelectOption: (i) => {
-      if (currentItem && !reveal && !answerKey.current) {
-        setSelected((p) => chooseOption(p, i, currentItem.selectionKind === 'multiple'));
-      }
-    },
+    onSelectOption: selectOption,
+    onEliminateOption: toggleEliminate,
     onSelectConfidence: (value) => {
       if (!answerKey.current) setConfidence(value);
     },
@@ -359,6 +375,8 @@ export function HuntFlow({
       stem={item.stem}
       options={item.options}
       selected={selected}
+      eliminated={eliminated}
+      highlights={highlights}
       multiple={item.selectionKind === 'multiple'}
       stemRef={stem}
       stemLabel={'Question ' + (index + 1) + ' of ' + items.length}
@@ -366,8 +384,10 @@ export function HuntFlow({
       reviewedAt={item.reviewedAt}
       askConfidence
       confidence={confidence}
-      onSelect={(i) => {
-        if (!reveal && !answerKey.current) setSelected((p) => chooseOption(p, i, item.selectionKind === 'multiple'));
+      onSelect={selectOption}
+      onToggleEliminate={toggleEliminate}
+      onChangeHighlights={(next) => {
+        if (!reveal) setHighlights(next);
       }}
       onConfidence={(value) => {
         if (answerKey.current) return;
