@@ -3,7 +3,8 @@
 import {useEffect, useState} from 'react';
 import {QuizFlow} from './QuizFlow';
 import {FocusHeader} from './FocusHeader';
-import {Button, EmptyState} from '../ui';
+import {Button} from '../ui/Button';
+import {EmptyState} from '../ui/EmptyState';
 import {PwaManager} from '../ui/PwaManager';
 import {readOfflineDailyPack, type OfflineDailyPackRecord} from '../../lib/offline-pack';
 import {getOfflineQueueCount} from '../../lib/offline-queue';

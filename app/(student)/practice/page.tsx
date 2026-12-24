@@ -7,7 +7,7 @@ import {QuizFlow} from '../../../components/student/QuizFlow';
 import {FocusHeader} from '../../../components/student/FocusHeader';
 import {EmptyFocusScreen} from '../../../components/student/EmptyFocusScreen';
 import {PracticeSkeleton} from '../../../components/student/LoadingSkeletons';
-import {LinkButton} from '../../../components/ui';
+import {LinkButton} from '../../../components/ui/Button';
 import {formatDay, plural} from '../../../components/student/format';
 
 export const metadata: Metadata = {title: 'Today’s paper'};

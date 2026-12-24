@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import {LinkButton, PendingLink} from '../ui';
+import {LinkButton} from '../ui/Button';
+import {PendingLink} from '../ui/PendingLink';
 import type {ActivityDay, Home, Progress, QueueCounts, TodayTrapSummary} from '../../lib/traps';
 import {formatDay, plural} from './format';
 import {BlueprintEmptyPreview} from '../svg/EditorialArt';

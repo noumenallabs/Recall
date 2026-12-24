@@ -204,13 +204,16 @@ test('usePracticeSession (used by QuizFlow) gates offline flush on navigator.onL
   // Interactive check() still uses act.answerAction (realActions.answerAction with resilient retry)
   assert.match(quizFlow, /const r = await act\.answerAction\(payload\);/);
 
-  // actions.ts exports replayAnswerAction without resilient() 800ms sleep
-  const actions = readFileSync(new URL('../components/student/actions.ts', import.meta.url), 'utf8');
-  const replayMatch = actions.match(/export async function replayAnswerAction[\s\S]*?\n\}/);
-  assert.ok(replayMatch, 'replayAnswerAction should be exported from actions.ts');
+  // replay-answer.ts exports replayAnswerAction without resilient() 800ms sleep, and actions.ts re-exports it
+  const replayModule = readFileSync(new URL('../components/student/replay-answer.ts', import.meta.url), 'utf8');
+  const replayMatch = replayModule.match(/export async function replayAnswerAction[\s\S]*?\n\}/);
+  assert.ok(replayMatch, 'replayAnswerAction should be exported from replay-answer.ts');
   const replayBody = replayMatch[0];
   assert.match(replayBody, /await answerAction\(input\)/);
   assert.match(replayBody, /markDataChanged\(\)/);
   assert.match(replayBody, /transportError:\s*true/);
   assert.doesNotMatch(replayBody, /setTimeout/);
+
+  const actions = readFileSync(new URL('../components/student/actions.ts', import.meta.url), 'utf8');
+  assert.match(actions, /export \{replayAnswerAction\b[\s\S]*?\} from '\.\/replay-answer'/);
 });

@@ -1,6 +1,7 @@
 'use client';
 
-import {Button, Tag} from '../ui';
+import {Button} from '../ui/Button';
+import {Tag} from '../ui/Chip';
 import type {MatchedImportRow} from '../../lib/bulk-import';
 import type {Subject} from '../../lib/traps';
 

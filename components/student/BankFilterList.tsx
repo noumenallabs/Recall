@@ -7,7 +7,7 @@ import {searchConcepts} from '../../lib/concept-search';
 import type {ConceptEntry} from '../../lib/concept-search';
 import type {BankSubject} from '../../lib/traps';
 import {practiceHref} from '../../lib/bank-links';
-import {useAnnouncer} from '../ui';
+import {useAnnouncer} from '../ui/LiveRegion';
 import {SubjectMark} from '../ui/SubjectMark';
 import {Chevron} from './Chevron';
 

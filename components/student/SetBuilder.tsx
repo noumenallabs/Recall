@@ -2,7 +2,8 @@
 
 import {useEffect, useMemo, useRef, useState, useTransition} from 'react';
 import {useRouter} from 'next/navigation';
-import {Button, RadioGroup} from '../ui';
+import {Button} from '../ui/Button';
+import {RadioGroup} from '../ui/RadioGroup';
 import type {BankDifficulty, BankSource, BankSourceCounts, BankSubject} from '../../lib/traps';
 import {DEFAULT_SET_SIZE, SET_SIZES, type SetSize} from '../../lib/paged-run';
 import {realActions} from './actions';

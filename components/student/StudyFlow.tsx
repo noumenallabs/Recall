@@ -2,8 +2,9 @@
 
 import {useEffect, useRef, useState} from 'react';
 import {EyeOff, PauseCircle} from 'lucide-react';
-import {Button, LinkButton, Tag} from '../ui';
-import type {Confidence} from '../ui';
+import {Button, LinkButton} from '../ui/Button';
+import {Tag} from '../ui/Chip';
+import type {Confidence} from '../ui/ConfidenceStrip';
 import type {Graded, StudyCard} from '../../lib/traps';
 import {chooseOption, newRequestKey, previewActions, realActions} from './actions';
 import {useReviewShortcuts} from './useReviewShortcuts';

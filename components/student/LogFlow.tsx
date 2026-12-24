@@ -3,7 +3,11 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
 import type {ChangeEvent, FormEvent, KeyboardEvent, ReactNode} from 'react';
 import {useRouter} from 'next/navigation';
-import {Button, Chip, DateField, NumberField, RadioGroup, SelectField, TextField, Tag, useAnnouncer} from '../ui';
+import {Button} from '../ui/Button';
+import {Chip, Tag} from '../ui/Chip';
+import {DateField, NumberField, SelectField, TextField} from '../ui/Field';
+import {RadioGroup} from '../ui/RadioGroup';
+import {useAnnouncer} from '../ui/LiveRegion';
 import {searchConcepts} from '../../lib/concept-search';
 import type {ConceptEntry} from '../../lib/concept-search';
 import type {Subject} from '../../lib/traps';

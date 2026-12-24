@@ -4,7 +4,7 @@ import {useState} from 'react';
 import type {BankConcept, BankSourceCounts} from '../../lib/traps';
 import type {SetSize} from '../../lib/paged-run';
 import {practiceHref} from '../../lib/bank-links';
-import {LinkButton} from '../ui';
+import {LinkButton} from '../ui/Button';
 import {SetSizePicker} from './SetSizePicker';
 import {ConceptExplorer} from './charts/ConceptExplorer';
 

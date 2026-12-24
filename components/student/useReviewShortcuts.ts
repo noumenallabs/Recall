@@ -1,7 +1,7 @@
 'use client';
 
 import {useEffect} from 'react';
-import type {Confidence} from '../ui';
+import type {Confidence} from '../ui/ConfidenceStrip';
 import {resolveReviewShortcut} from '../../lib/review-shortcuts.mjs';
 
 export type ReviewShortcutOptions = {

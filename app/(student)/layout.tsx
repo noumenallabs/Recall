@@ -1,6 +1,6 @@
 import {redirect} from 'next/navigation';
 import type {ReactNode} from 'react';
-import {LiveRegionProvider} from '../../components/ui';
+import {LiveRegionProvider} from '../../components/ui/LiveRegion';
 import {StudentShell} from '../../components/student/StudentShell';
 import {myRole} from '../../lib/traps';
 import {onboardingEnabled} from '../../lib/onboarding';

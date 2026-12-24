@@ -3,7 +3,7 @@
 import {useEffect} from 'react';
 import {flushOfflineQueue, readOfflineQueue, type OfflineAction} from '../../lib/offline-queue';
 import {notifyOfflineStateChange} from '../../lib/offline-pack';
-import {replayAnswerAction} from './actions';
+import {replayAnswerAction} from './replay-answer';
 import type {OfflineAnswerPayload} from './usePracticeSession';
 
 function currentProfileScope(): string {

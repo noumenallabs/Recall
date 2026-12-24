@@ -30,7 +30,7 @@ test('ServerMockFlow isolates 1 Hz countdown state in MockCountdownTimer', () =>
 
 test('ServerMockFlow passes a stable onSelect callback to a memoized Palette', () => {
   const flowFile = src('components/student/ServerMockFlow.tsx');
-  assert.match(flowFile, /import \{[^}]*\bPalette\b[^}]*\} from '\.\.\/ui'/);
+  assert.match(flowFile, /import \{[^}]*\bPalette\b[^}]*\} from '\.\.\/ui\/Palette'/);
   assert.doesNotMatch(flowFile, /<Palette[\s\S]*onSelect=\{\([^)]*\)\s*=>/);
   assert.match(flowFile, /<Palette[\s\S]*items=\{paletteItems\}[\s\S]*onSelect=\{setCurrentIndex\}/);
 

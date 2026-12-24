@@ -3,7 +3,7 @@ import Link from 'next/link';
 import {notFound, redirect} from 'next/navigation';
 import {bankConcepts, bankPoolSourceCounts, getSetSize, requireStudent} from '../../../../lib/traps';
 import {byTitle} from '../../../../lib/bank-links';
-import {SubjectMark} from '../../../../components/ui';
+import {SubjectMark} from '../../../../components/ui/SubjectMark';
 import {ChartTip} from '../../../../components/student/charts/ChartTip';
 import {CoverageBar, CoverageLegend} from '../../../../components/student/charts/CoverageBar';
 import {SubjectPracticeShell} from '../../../../components/student/SubjectPracticeShell';

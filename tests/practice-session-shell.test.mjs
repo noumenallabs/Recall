@@ -66,9 +66,12 @@ test('resolvePracticeShortcut handles 1-9, A-H, S/U/G, and Enter without DOM cla
 });
 
 test('Keyboard shortcuts toggle in Settings wires through usePracticeSession and PracticeSessionShell', () => {
+  const shortcutsPref = src('components/student/shortcuts-pref.ts');
+  assert.match(shortcutsPref, /SHORTCUTS_STORAGE_KEY\s*=\s*'recall\.shortcuts\.v1'/);
+  assert.match(shortcutsPref, /export function useShortcutsEnabled/);
+
   const hook = src('components/student/usePracticeSession.ts');
-  assert.match(hook, /SHORTCUTS_STORAGE_KEY\s*=\s*'recall\.shortcuts\.v1'/);
-  assert.match(hook, /export function useShortcutsEnabled/);
+  assert.match(hook, /useShortcutsEnabled/);
   assert.match(hook, /shortcutsEnabled,/);
 
   const shell = src('components/student/PracticeSessionShell.tsx');

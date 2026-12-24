@@ -1,7 +1,8 @@
 'use client';
 
 import {useMemo, useState} from 'react';
-import {LinkButton, OptionButton} from '../ui';
+import {LinkButton} from '../ui/Button';
+import {OptionButton} from '../ui/OptionButton';
 import {QuestionIssueForm} from './QuestionIssueForm';
 import type {MockReviewItem} from '../../lib/traps';
 
