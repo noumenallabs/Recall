@@ -68,6 +68,29 @@ export async function logGtAction(input:{platform:string;name:string;takenOn:str
   ||!optInt(input.answered,300)||!optInt(input.flagged,300))return {ok:false,message:'Check the GT details.'} as const;
  return run(()=>traps.logGt({...input,platform:input.platform.trim(),name:input.name.trim(),requestKey:optKey(input.requestKey)}));
 }
+export async function updateGtAction(input:{gtId:string;platform:string;name:string;takenOn:string;nextOn:string|null;answered:number|null;flagged:number|null}){
+ if(!input||!uuid.test(input.gtId)||!text(input.platform,40)||!text(input.name,80)||!date.test(input.takenOn)
+  ||(input.nextOn!==null&&!date.test(input.nextOn))||!optInt(input.answered,300)||!optInt(input.flagged,300)
+  ||(input.flagged!==null&&input.answered!==null&&input.flagged>input.answered))
+  return {ok:false,message:'Check the GT details.'} as const;
+ const r=await run(()=>traps.updateGt({...input,platform:input.platform.trim(),name:input.name.trim()}));
+ if(r.ok){
+  revalidatePath('/');
+  revalidatePath('/traps');
+  revalidatePath(`/receipt/${input.gtId}`);
+ }
+ return r;
+}
+export async function deleteGtAction(gtId:string){
+ if(!uuid.test(gtId))return {ok:false,message:'Check the test.'} as const;
+ const r=await run(()=>traps.deleteGt(gtId));
+ if(r.ok){
+  revalidatePath('/');
+  revalidatePath('/traps');
+  revalidatePath(`/receipt/${gtId}`);
+ }
+ return r;
+}
 export async function addEntryAction(input:{gtId:string;conceptId:string|null;notListedSubject:string|null;questionNo:string|null;keyDisputed:boolean;requestKey?:string|null}){
  if(!input||!uuid.test(input.gtId)||typeof input.keyDisputed!=='boolean'
   ||(input.conceptId===null)===(input.notListedSubject===null)

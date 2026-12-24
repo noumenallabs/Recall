@@ -43,8 +43,8 @@ test('writes without a session report failure, not success', () => {
   const actions = src('app/student-actions.ts');
   assert.doesNotMatch(actions, /await traps\.\w+\([^)]*\);return true;/);
   const lib = src('lib/traps.ts');
-  for (const name of ['tagMiss', 'removeEntry', 'setPrefs', 'deleteMyData']) {
-    assert.match(lib, new RegExp(`export const ${name}=\\([^)]*\\)=>exec\\(`), name);
+  for (const name of ['tagMiss', 'removeEntry', 'updateGt', 'deleteGt', 'setPrefs', 'deleteMyData']) {
+    assert.match(lib, new RegExp(`export const ${name}=\\([^)]*\\)=>\\s*exec\\(`), name);
   }
   assert.match(lib, /export const nextCard=\(\)=>rpcBox</);
 });

@@ -4,12 +4,14 @@ import {useEffect, useMemo, useRef, useState} from 'react';
 import type {FormEvent, KeyboardEvent, ReactNode} from 'react';
 import Link from 'next/link';
 import {useRouter} from 'next/navigation';
+import {ArrowLeft} from 'lucide-react';
 import {Button} from '../ui/Button';
 import {Chip, Tag} from '../ui/Chip';
 import {DateField, NumberField, SelectField, TextField} from '../ui/Field';
 import {FileUploadButton} from '../ui/FileUploadButton';
 import {RadioGroup} from '../ui/RadioGroup';
 import {SegmentedTabs} from '../ui/SegmentedTabs';
+import {Sheet} from '../ui/Sheet';
 import {useAnnouncer} from '../ui/LiveRegion';
 import {searchConcepts} from '../../lib/concept-search';
 import type {ConceptEntry} from '../../lib/concept-search';
@@ -113,7 +115,11 @@ export function LogFlow({
   const [entries, setEntries] = useState<Entry[]>([]);
   const [ready, setReady] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const [restoredFromDraft, setRestoredFromDraft] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [discardError, setDiscardError] = useState<string | null>(null);
+  const [discarding, setDiscarding] = useState(false);
+  const [confirmDiscardOpen, setConfirmDiscardOpen] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [pendingFocus, setPendingFocus] = useState<keyof Form | null>(null);
   const [busy, setBusy] = useState(false);
@@ -192,8 +198,8 @@ export function LogFlow({
       setForm(draft.form);
       setStartedAt(draft.startedAt);
       setEntries(draft.entries.map((e) => (e.status === 'saved' ? e : {...e, status: 'failed' as const})));
+      setRestoredFromDraft(true);
       const restoredNotice = `Continuing your GT log from ${formatDraftTime(draft.startedAt)}.`;
-      setNotice(restoredNotice);
       announcePolite(restoredNotice);
     } else {
       window.localStorage.removeItem(DRAFT_KEY);
@@ -304,11 +310,15 @@ export function LogFlow({
     if (form.nextOn !== '' && !DATE.test(form.nextOn)) {
       next.nextOn = 'Enter a valid date for your next GT.';
     }
-    if (optionalCount(form.answered) === undefined) {
+    const answered = optionalCount(form.answered);
+    const flagged = optionalCount(form.flagged);
+    if (answered === undefined) {
       next.answered = 'Enter a whole number from 0 to 300.';
     }
-    if (optionalCount(form.flagged) === undefined) {
+    if (flagged === undefined) {
       next.flagged = 'Enter a whole number from 0 to 300.';
+    } else if (answered !== undefined && answered !== null && flagged !== null && flagged > answered) {
+      next.flagged = 'Flagged count cannot exceed questions answered.';
     }
     return next;
   }
@@ -336,15 +346,31 @@ export function LogFlow({
     sending.current = true;
     setBusy(true);
     setError(null);
-    gtKey.current ??= newKey();
-    const r = await act.logGtAction({
-      requestKey: gtKey.current,
+    const payload = {
       platform: form.platform.trim(),
       name: form.name.trim(),
       takenOn: form.takenOn,
       nextOn: form.nextOn === '' ? null : form.nextOn,
       answered: optionalCount(form.answered) ?? null,
       flagged: optionalCount(form.flagged) ?? null,
+    };
+    if (gtId) {
+      const r = await act.updateGtAction({gtId, ...payload});
+      sending.current = false;
+      setBusy(false);
+      if (!r.ok) {
+        setError(r.message);
+        announceAssertive(r.message);
+        return;
+      }
+      if (!preview) window.localStorage.setItem(LAST_PLATFORM_KEY, payload.platform);
+      setStep('traps');
+      return;
+    }
+    gtKey.current ??= newKey();
+    const r = await act.logGtAction({
+      requestKey: gtKey.current,
+      ...payload,
     });
     sending.current = false;
     setBusy(false);
@@ -353,7 +379,7 @@ export function LogFlow({
       announceAssertive(r.message);
       return;
     }
-    if (!preview) window.localStorage.setItem(LAST_PLATFORM_KEY, form.platform.trim());
+    if (!preview) window.localStorage.setItem(LAST_PLATFORM_KEY, payload.platform);
     setGtId(r.data);
     setStep('traps');
   }
@@ -878,14 +904,106 @@ export function LogFlow({
   }
 
   function finish() {
-    if (!gtId) return;
+    if (!gtId || entries.length === 0 || savingNow || unsaved > 0) return;
     setReady(false);
     window.localStorage.removeItem(DRAFT_KEY);
     router.push(`/receipt/${gtId}`);
   }
 
+  const savedTrapCount = entries.filter((e) => e.status === 'saved').length;
   const unsaved = entries.filter((e) => e.status === 'failed').length;
   const savingNow = entries.some((e) => e.status === 'saving');
+
+  function requestDiscard() {
+    if (discarding || savingNow) return;
+    setDiscardError(null);
+    if (savedTrapCount > 0) {
+      setConfirmDiscardOpen(true);
+      return;
+    }
+    void executeDiscard();
+  }
+
+  async function executeDiscard() {
+    if (discarding) return;
+    setDiscarding(true);
+    setDiscardError(null);
+    setError(null);
+    if (gtId) {
+      const r = await act.deleteGtAction(gtId);
+      if (!r.ok) {
+        setDiscarding(false);
+        setDiscardError(r.message);
+        announceAssertive(r.message);
+        return;
+      }
+    }
+    if (!preview) window.localStorage.removeItem(DRAFT_KEY);
+    const lastPlatform = preview ? '' : (window.localStorage.getItem(LAST_PLATFORM_KEY) ?? '');
+    gtKey.current = null;
+    setGtId(null);
+    setEntries([]);
+    setStep('details');
+    setOtherPlatform(false);
+    setForm({...EMPTY_FORM, platform: lastPlatform, takenOn: todayLocal()});
+    setStartedAt(Date.now());
+    setRestoredFromDraft(false);
+    setNotice(null);
+    setError(null);
+    setDiscardError(null);
+    setFieldErrors({});
+    setQuery('');
+    setActiveId(null);
+    setListDismissed(false);
+    setQuestionNo('');
+    setKeyDisputed(false);
+    setShowNotListed(false);
+    setNotListedSubject('');
+    setInputMode('single');
+    setBulkText('');
+    setBulkRows(null);
+    setBulkError(null);
+    setBulkTruncated(null);
+    setBulkRowStatus({});
+    setConfirmDiscardOpen(false);
+    setDiscarding(false);
+    announcePolite('Draft discarded.');
+  }
+
+  const discardSheet = confirmDiscardOpen ? (
+    <Sheet
+      open
+      onClose={() => {
+        if (!discarding) setConfirmDiscardOpen(false);
+      }}
+      title="Discard this draft?"
+    >
+      <div className="rd-confirm-body">
+        <p className="ui-small student-muted">
+          This permanently deletes {form.name.trim() || 'this test'} and its {plural(savedTrapCount, 'logged trap', 'logged traps')} from your history.
+        </p>
+        {discardError ? (
+          <p className="student-error" role="alert">{discardError}</p>
+        ) : null}
+        <div className="rd-confirm-actions">
+          <Button
+            variant="secondary"
+            disabled={discarding}
+            onClick={(e) => {
+              const dialog = e.currentTarget.closest('dialog');
+              if (dialog?.open) dialog.close();
+              else setConfirmDiscardOpen(false);
+            }}
+          >
+            Keep draft
+          </Button>
+          <Button variant="danger-ghost" loading={discarding} onClick={() => void executeDiscard()}>
+            Discard draft
+          </Button>
+        </div>
+      </div>
+    </Sheet>
+  ) : null;
   const lastEntry = entries[entries.length - 1];
   const moreSummary = [questionNo.trim() ? `question ${questionNo.trim()}` : null, keyDisputed ? 'key looks wrong' : null]
     .filter(Boolean)
@@ -944,6 +1062,26 @@ export function LogFlow({
             noValidate
           >
             {tipSlot ? <div className="rd-log-tip">{tipSlot}</div> : null}
+
+            {restoredFromDraft ? (
+              <div className="rd-log-restored">
+                <p className="rd-log-restored__text">
+                  Continuing your GT log from {formatDraftTime(startedAt)}.
+                </p>
+                <Button
+                  variant="danger-ghost"
+                  className="rd-log-summary__btn"
+                  disabled={savingNow}
+                  loading={discarding && !confirmDiscardOpen}
+                  onClick={requestDiscard}
+                >
+                  Discard draft
+                </Button>
+              </div>
+            ) : null}
+            {discardError && !confirmDiscardOpen ? (
+              <p className="student-error rd-log-alert" role="alert">{discardError}</p>
+            ) : null}
 
             <p className="rd-log-label" id="which-test-label">
               Which test?<span className="ui-field__req" aria-hidden="true"> *</span>
@@ -1089,11 +1227,12 @@ export function LogFlow({
 
             <div className="rd-log-sticky">
               <Button type="submit" size="lg" className="student-cta" disabled={!ready} loading={busy}>
-                Next: mark the questions you missed
+                {gtId ? 'Save details and continue' : 'Next: mark the questions you missed'}
               </Button>
             </div>
           </form>
         )}
+        {discardSheet}
       </div>
     );
   }
@@ -1110,9 +1249,58 @@ export function LogFlow({
             <span className="rd-log-bar__seg rd-log-bar__seg--done" />
             <span className="rd-log-bar__seg rd-log-bar__seg--done" />
           </div>
-          <h2 className="student-h2" style={{marginTop: 16}}>{form.name}</h2>
-          <p className="ui-small student-muted">{form.platform}</p>
+          <section className="rd-log-summary" aria-label="Test details">
+            <div className="rd-log-summary__main">
+              <h2 className="rd-log-summary__title">{form.name}</h2>
+              <p className="rd-log-summary__meta">{form.platform} · {dateSummary}</p>
+            </div>
+            <div className="rd-log-summary__actions">
+              <Button
+                variant="secondary"
+                className="rd-log-summary__btn"
+                disabled={discarding}
+                onClick={() => {
+                  setError(null);
+                  setDiscardError(null);
+                  setFieldErrors({});
+                  setStep('details');
+                }}
+              >
+                <ArrowLeft size={14} strokeWidth={2} aria-hidden="true" />
+                <span>Edit details</span>
+              </Button>
+              <Button
+                variant="danger-ghost"
+                className="rd-log-summary__btn"
+                disabled={savingNow}
+                loading={discarding && !confirmDiscardOpen}
+                onClick={requestDiscard}
+              >
+                Discard draft
+              </Button>
+            </div>
+          </section>
         </div>
+
+        {restoredFromDraft ? (
+          <div className="rd-log-restored">
+            <p className="rd-log-restored__text">
+              Continuing your GT log from {formatDraftTime(startedAt)}.
+            </p>
+            <Button
+              variant="danger-ghost"
+              className="rd-log-summary__btn"
+              disabled={savingNow}
+              loading={discarding && !confirmDiscardOpen}
+              onClick={requestDiscard}
+            >
+              Discard draft
+            </Button>
+          </div>
+        ) : null}
+        {discardError && !confirmDiscardOpen ? (
+          <p className="student-error" role="alert">{discardError}</p>
+        ) : null}
 
         <p>Add each answer you got wrong without flagging it.</p>
         {notice ? <p className="student-notice">{notice}</p> : null}
@@ -1367,11 +1555,20 @@ export function LogFlow({
       {!((inputMode === 'bulk' && bulkRows !== null) || (inputMode === 'anki' && ankiRows !== null)) ? (
         <div className="student-sticky">
           {unsaved > 0 ? <p className="student-error" role="alert">Retry the {unsaved} unsaved {unsaved === 1 ? 'trap' : 'traps'} before you finish.</p> : null}
-          <Button size="lg" className="student-cta" disabled={savingNow || unsaved > 0} onClick={finish}>
+          {entries.length === 0 ? (
+            <p className="rd-log-done-hint">Add at least one trap to finish, or discard this draft above.</p>
+          ) : null}
+          <Button
+            size="lg"
+            className="student-cta"
+            disabled={entries.length === 0 || savingNow || unsaved > 0 || discarding}
+            onClick={finish}
+          >
             Done
           </Button>
         </div>
       ) : null}
+      {discardSheet}
     </>
   );
 }

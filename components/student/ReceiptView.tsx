@@ -1,5 +1,6 @@
 import {LinkButton} from '../ui/Button';
 import type {Receipt} from '../../lib/traps';
+import {DeleteGtControl} from './DeleteGtControl';
 import {formatDay, percent, plural} from './format';
 import {RateDeltaArrow, ReceiptPerforation} from '../svg/ExamPrimitives';
 
@@ -13,7 +14,7 @@ function summarySentence(r: Receipt): string | null {
     : `${lead}.`;
 }
 
-export function ReceiptView({receipt: r}: {receipt: Receipt}) {
+export function ReceiptView({receipt: r, preview = false}: {receipt: Receipt; preview?: boolean}) {
   const sentence = summarySentence(r);
   const better = r.rate !== null && r.previousRate !== null ? r.rate < r.previousRate : null;
   // Counts are for this test's concepts only, as they stand now.
@@ -92,6 +93,15 @@ export function ReceiptView({receipt: r}: {receipt: Receipt}) {
           <>
             <LinkButton href="/" size="lg">Back to home</LinkButton>
             <LinkButton href="/log" size="lg" variant="secondary">Log another GT</LinkButton>
+            {r.traps === 0 ? (
+              <DeleteGtControl
+                gtId={r.gtId}
+                gtName={r.name}
+                traps={r.traps}
+                redirectTo="/traps"
+                preview={preview}
+              />
+            ) : null}
           </>
         )}
       </div>
