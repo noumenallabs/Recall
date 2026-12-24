@@ -3,7 +3,7 @@
 import {useEffect} from 'react';
 import {flushOfflineQueue, readOfflineQueue, type OfflineAction} from '../../lib/offline-queue';
 import {notifyOfflineStateChange} from '../../lib/offline-pack';
-import {replayAnswerAction} from './actions';
+import {replayAnswerAction} from './replay-answer';
 import type {OfflineAnswerPayload} from './usePracticeSession';
 
 function currentProfileScope(): string {
@@ -38,7 +38,18 @@ export function OfflineQueueFlusher() {
             mode: p.mode,
             requestKey: p.requestKey,
           });
-          if (r.ok) return {ok: true};
+          if (r.ok) {
+            return {
+              ok: true,
+              summary: {
+                itemId: p.itemId,
+                title: p.title || 'Question',
+                correct: r.data.correct,
+                confidence: p.confidence,
+                dueOn: r.data.dueOn,
+              },
+            };
+          }
           return {
             ok: false,
             versionChanged: Boolean('versionChanged' in r && r.versionChanged),

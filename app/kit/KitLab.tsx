@@ -21,6 +21,7 @@ import {
   Card,
   DateField,
   EmptyState,
+  FileUploadButton,
   LinkButton,
   NumberField,
   OptionButton,
@@ -269,6 +270,9 @@ export function KitLab() {
                   <Button variant="secondary">Secondary</Button>
                   <Button variant="ghost">Ghost</Button>
                   <Button variant="danger-ghost">Delete</Button>
+                  <FileUploadButton variant="secondary" accept=".csv" onFileSelect={() => {}}>
+                    Upload CSV
+                  </FileUploadButton>
                 </div>
                 <div className="kit-stack">
                   <Button size="lg">Full width, 52 px</Button>
@@ -286,10 +290,10 @@ export function KitLab() {
                 <StudentAppBar pathnameOverride="/" showGuide />
                 <StudentAppBar pathnameOverride="/progress" showGuide />
                 <div className="kit-row">
-                  <TopNav inline activePath="/log" label={`Primary, top bar demo, ${theme}`} />
+                  <TopNav inline activePath="/traps" label={`Primary, top bar demo, ${theme}`} />
                 </div>
-                <p className="kit-note">Bottom navigation, shown inline. Log a miss is active.</p>
-                <BottomNav inline activePath="/log" label={`Primary, bottom bar demo, ${theme}`} />
+                <p className="kit-note">Bottom navigation, shown inline. My tests is active.</p>
+                <BottomNav inline activePath="/traps" label={`Primary, bottom bar demo, ${theme}`} />
                 <p className="kit-note">Segmented tabs (tablist and compact variants).</p>
                 <SegmentedTabs
                   mode="tablist"
@@ -374,9 +378,10 @@ export function KitLab() {
                 <h3 className="ui-heading">MCQ options</h3>
                 <OptionButton letter="A" state="idle">Idle option</OptionButton>
                 <OptionButton letter="B" state="selected">Selected, awaiting confirmation</OptionButton>
-                <OptionButton letter="C" state="correct">Correct: placeholder option with verified key</OptionButton>
-                <OptionButton letter="D" state="wrong">Wrong: a long placeholder answer that wraps cleanly across lines without breaking letter badge alignment</OptionButton>
-                <OptionButton letter="E" state="dimmed">Dimmed, not chosen</OptionButton>
+                <OptionButton letter="C" state="eliminated">Eliminated, crossed out by student</OptionButton>
+                <OptionButton letter="D" state="correct">Correct: placeholder option with verified key</OptionButton>
+                <OptionButton letter="E" state="wrong">Wrong: a long placeholder answer that wraps cleanly across lines without breaking letter badge alignment</OptionButton>
+                <OptionButton letter="F" state="dimmed">Dimmed, not chosen</OptionButton>
                 <p className="kit-note">Compact review options (used on mock review).</p>
                 <OptionButton letter="A" state="correct" compact disabled>Compact correct option</OptionButton>
                 <OptionButton letter="B" state="wrong" compact disabled>Compact wrong option</OptionButton>
@@ -409,6 +414,7 @@ export function KitLab() {
                   action={<LinkButton href="/" variant="secondary">Back to today</LinkButton>}
                 />
                 <PwaManager previewState="offline" />
+                <PwaManager previewState="pending" />
                 <PwaManager previewState="install" />
               </div>
 

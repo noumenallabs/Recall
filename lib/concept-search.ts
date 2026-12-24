@@ -9,10 +9,17 @@ type Prepared = {
   all: string; // all fields joined, for a fast substring pre-check
 };
 
+export type EmbeddedConceptPhrases = {
+  entry: ConceptEntry;
+  title: string | null; // space-padded normalised title (length >= 4), or null
+  aliases: string[]; // space-padded normalised aliases (length >= 4)
+};
+
 // Per-index precomputation, built once and reused for every keystroke.
 type Corpus = {
   prepared: Prepared[];
   byLength: Map<number, Candidate[]>; // unique words grouped by length (typo candidates)
+  embedded?: EmbeddedConceptPhrases[];
 };
 
 const SCORE_EXACT = 100;
@@ -92,6 +99,30 @@ function corpusFor(index: ConceptEntry[]): Corpus {
   const corpus: Corpus = {prepared, byLength};
   corpora.set(index, corpus);
   return corpus;
+}
+
+export function getEmbeddedConceptPhrases(index: ConceptEntry[]): readonly EmbeddedConceptPhrases[] {
+  if (index.length === 0) return [];
+  const corpus = corpusFor(index);
+  if (corpus.embedded) return corpus.embedded;
+
+  const embedded: EmbeddedConceptPhrases[] = [];
+  for (let i = 0; i < corpus.prepared.length; i++) {
+    const fields = corpus.prepared[i].fields;
+    const titleNorm = fields[0];
+    const title = titleNorm && titleNorm.length >= 4 ? ` ${titleNorm} ` : null;
+    const aliases: string[] = [];
+    for (let f = 1; f < fields.length; f++) {
+      const aliasNorm = fields[f];
+      if (aliasNorm.length >= 4) aliases.push(` ${aliasNorm} `);
+    }
+    if (title !== null || aliases.length > 0) {
+      embedded.push({entry: index[i], title, aliases});
+    }
+  }
+
+  corpus.embedded = embedded;
+  return embedded;
 }
 
 // Linear-time check that a and b are at most one edit apart (substitution,

@@ -1,7 +1,7 @@
 'use client';
 
 import {useState} from 'react';
-import {Button, LinkButton} from '../ui';
+import {Button, LinkButton} from '../ui/Button';
 import {clearRecallStorage} from './ProfileScope';
 import {Chevron} from './Chevron';
 
@@ -55,7 +55,7 @@ export function SignOutForm({
               ? 'Your progress stays saved on Recall, but this browser is the only way back to it. Save your progress with an email first to keep access on any device, or leave without linking.'
               : 'Your progress stays saved on Recall, but this browser is the only way back to it. Once you leave, you can’t return to it. Download your study history first if you want a copy.'}
           </p>
-          <div className="student-cta-group" style={{marginTop: 12}}>
+          <div className="student-cta-group rd-set-cta-group">
             {canUpgradeEmail ? (
               <LinkButton href="/sign-in" variant="primary" size="lg" className="student-cta">
                 Save progress with email

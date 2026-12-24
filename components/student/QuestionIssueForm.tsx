@@ -2,7 +2,8 @@
 
 import {useState} from 'react';
 import Link from 'next/link';
-import {Button, useAnnouncer} from '../ui';
+import {Button} from '../ui/Button';
+import {useAnnouncer} from '../ui/LiveRegion';
 import {reportQuestionIssue} from '../../app/question-issue-actions';
 
 const categories = [

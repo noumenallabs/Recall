@@ -3,10 +3,12 @@
 import {useEffect, useState} from 'react';
 import {QuizFlow} from './QuizFlow';
 import {FocusHeader} from './FocusHeader';
-import {Button, EmptyState} from '../ui';
+import {PracticeSkeleton} from './LoadingSkeletons';
+import {Button} from '../ui/Button';
+import {EmptyState} from '../ui/EmptyState';
 import {PwaManager} from '../ui/PwaManager';
-import {readOfflineDailyPack, type OfflineDailyPackRecord} from '../../lib/offline-pack';
-import {getOfflineQueueCount} from '../../lib/offline-queue';
+import {clearOfflineDailyPack, readOfflineDailyPack, type OfflineDailyPackRecord} from '../../lib/offline-pack';
+import {readOfflineQueue} from '../../lib/offline-queue';
 
 function readProfileScope(): string {
   try {
@@ -47,10 +49,36 @@ export function OfflinePracticeShell() {
     let alive = true;
     const scope = readProfileScope();
     setAuthMode(readAuthMode());
-    setPendingCount(getOfflineQueueCount(window.localStorage, scope));
+    const queued = readOfflineQueue(window.localStorage, scope);
+    setPendingCount(queued.length);
+    const queuedItemIds = new Set(
+      queued
+        .filter((entry) => entry.type === 'answer')
+        .map((entry) => {
+          const itemId = entry.payload?.itemId;
+          return typeof itemId === 'string' ? itemId : null;
+        })
+        .filter((id): id is string => id !== null),
+    );
     void readOfflineDailyPack({scopeKey: scope}).then((loaded) => {
       if (!alive) return;
-      setPack(loaded);
+      if (!loaded) {
+        setPack(null);
+        setLoading(false);
+        return;
+      }
+      const remainingItems = loaded.items.filter((item) => !queuedItemIds.has(item.itemId));
+      const filteredOut = loaded.items.length - remainingItems.length;
+      if (remainingItems.length === 0) {
+        setPack(null);
+        void clearOfflineDailyPack({scopeKey: scope});
+      } else {
+        setPack({
+          ...loaded,
+          items: remainingItems,
+          answeredBefore: loaded.answeredBefore + filteredOut,
+        });
+      }
       setLoading(false);
     });
     return () => {
@@ -63,11 +91,7 @@ export function OfflinePracticeShell() {
       <>
         <PwaManager />
         <main id="main-content" tabIndex={-1} className="student-main">
-          <div className="student-stack focus-session">
-            <FocusHeader label="Today’s paper" />
-            <h1 className="student-h1">Loading offline paper…</h1>
-            <p className="student-muted" role="status">Checking your cached daily questions on this device.</p>
-          </div>
+          <PracticeSkeleton label="Loading offline paper" />
         </main>
       </>
     );

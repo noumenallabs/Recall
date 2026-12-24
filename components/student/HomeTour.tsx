@@ -2,10 +2,11 @@
 
 import {useCallback, useEffect, useId, useLayoutEffect, useRef, useState} from 'react';
 import {createPortal} from 'react-dom';
-import {buttonClassName, useDialogFocusTrap} from '../ui';
+import {buttonClassName} from '../ui/Button';
+import {useDialogFocusTrap} from '../ui/useDialogFocusTrap';
+import {HOME_TOUR_KEY} from './home-tour-key';
 
-/** Seen state lives in this browser, like the guest profile. Settings → "Show tips again" clears it. */
-export const HOME_TOUR_KEY = 'recall:tour:home:v1';
+export {HOME_TOUR_KEY};
 
 export type TourStep = {
   /** Matches a data-tour attribute on Home. A step whose target isn't on screen is skipped. */

@@ -48,7 +48,7 @@ export async function POST(request: Request) {
   }
 
   const deckName = typeof body.deckName === 'string' && body.deckName.trim() ? body.deckName.trim().slice(0, 80) : 'Recall Traps';
-  const apkg = buildApkgBuffer(concepts, {deckName});
+  const apkg = await buildApkgBuffer(concepts, {deckName});
 
   return new Response(new Uint8Array(apkg), {
     headers: {
