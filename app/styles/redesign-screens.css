@@ -312,10 +312,13 @@
 }
 
 .rd-bank-tabs {
+  flex-wrap: wrap;
   margin-bottom: 4px;
 }
 
 .rd-bank-tab {
+  flex: 1 1 auto;
+  min-width: 0;
   border: 0;
   background: transparent;
   cursor: pointer;
