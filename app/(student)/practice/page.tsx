@@ -56,7 +56,7 @@ async function PracticeContent({params}: {params: PracticeParams}) {
         title="Updated question"
         items={[item]}
         answeredBefore={0}
-        backHref="/settings/reports"
+        origin={{href: '/settings/reports', label: 'Back to your reports'}}
         guestMode={guestMode}
         allowSignIn={allowSignIn}
       />
@@ -83,7 +83,17 @@ async function PracticeContent({params}: {params: PracticeParams}) {
         />
       );
     }
-    return <QuizFlow mode="blind" title={title} items={items} answeredBefore={0} guestMode={guestMode} allowSignIn={allowSignIn} />;
+    return (
+      <QuizFlow
+        mode="blind"
+        title={title}
+        items={items}
+        answeredBefore={0}
+        origin={back}
+        guestMode={guestMode}
+        allowSignIn={allowSignIn}
+      />
+    );
   }
 
   if (queue) {

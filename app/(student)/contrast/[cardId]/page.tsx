@@ -58,7 +58,12 @@ export default async function ContrastCardPage({
           mode="bank"
           title={`${card.titleA} vs ${card.titleB}`}
           items={items}
-          backHref={`/contrast/${card.cardId}`}
+          origin={{href: `/contrast/${card.cardId}`, label: 'Back to comparison'}}
+          secondaryAction={{
+            href: `/contrast/${card.cardId}?practice=1`,
+            label: 'Test this pair again',
+            reload: true,
+          }}
         />
       </main>
     );

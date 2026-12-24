@@ -266,3 +266,37 @@ test('SettingsForm shows Saving…, rolls back all preference fields on failed s
   const actions = src('components/student/actions.ts');
   assert.match(actions, /replayOnboardingAction/);
 });
+
+test('targeted QuizFlow callers supply explicit origin metadata and BankSummary never falls back to Next 20 questions without bank context', () => {
+  const contrastPage = src('app/(student)/contrast/[cardId]/page.tsx');
+  assert.match(
+    contrastPage,
+    /<QuizFlow[\s\S]*mode="bank"[\s\S]*title=\{`\$\{card\.titleA\} vs \$\{card\.titleB\}`\}[\s\S]*origin=\{\{href:\s*`\/contrast\/\$\{card\.cardId\}`\s*,\s*label:\s*'Back to comparison'\}\}[\s\S]*secondaryAction=\{\{[\s\S]*href:\s*`\/contrast\/\$\{card\.cardId\}\?practice=1`[\s\S]*label:\s*'Test this pair again'[\s\S]*reload:\s*true/,
+    'Contrast pair practice must pass explicit origin and repeat secondaryAction to QuizFlow',
+  );
+
+  const practicePage = src('app/(student)/practice/page.tsx');
+  assert.match(
+    practicePage,
+    /if \(singleItemId\)[\s\S]*<QuizFlow[\s\S]*origin=\{\{href:\s*'\/settings\/reports'\s*,\s*label:\s*'Back to your reports'\}\}/,
+    'Updated reported question (?item=<id>) must pass origin to /settings/reports',
+  );
+  assert.match(
+    practicePage,
+    /const back = fromMock \? \{href: '\/mock', label: 'Back to Timed mock'\} : \{href: '\/progress', label: 'Back to Mark sheet'\};[\s\S]*<QuizFlow[\s\S]*origin=\{back\}/,
+    'Mock confident misses (?mock=<id>) and day-30 recheck drops (?recheck=dropped) must pass origin={back}',
+  );
+
+  const quizFlow = src('components/student/QuizFlow.tsx');
+  assert.match(quizFlow, /resolveSessionExitHref\(\{[\s\S]*originHref:\s*origin\?\.href[\s\S]*pagedBackHref:\s*pagedRun\?\.backHref[\s\S]*bankBackHref:\s*bank\?\.backHref[\s\S]*backHref/);
+  assert.match(quizFlow, /<PracticeSessionShell[\s\S]*exitHref=\{exitHref\}/);
+  assert.match(quizFlow, /if \(origin && !diagnosticMode\)\s*\{\s*return \(\s*<TargetedSummary/);
+  assert.match(
+    quizFlow,
+    /function TargetedSummary\([\s\S]*<PracticeSessionSummary[\s\S]*headerLabel=\{sessionTitle\}[\s\S]*exitHref=\{origin\.href\}[\s\S]*<LinkButton href=\{origin\.href\}[^>]*>[\s\S]*\{origin\.label\}[\s\S]*<\/LinkButton>/,
+  );
+  // BankSummary must not default nextHref to '/bank' or compute left = Infinity
+  assert.doesNotMatch(quizFlow, /nextHref\s*=\s*'\/bank'/);
+  assert.doesNotMatch(quizFlow, /Infinity/);
+  assert.match(quizFlow, /resolveBankSummaryNextBatch\(\{/);
+});

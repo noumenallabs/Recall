@@ -35,3 +35,30 @@ export function formatReviewDue(iso?: string | null, todayIso?: string | null): 
 export function shouldEnqueueAnswerFailure(
   result?: {ok?: boolean; networkError?: boolean; sessionExpired?: boolean; versionSkew?: boolean} | null,
 ): {enqueue: boolean; sessionExpired: boolean; networkError: boolean};
+
+export type SessionOrigin = {
+  href: string;
+  label: string;
+};
+
+export type SessionSecondaryAction = {
+  href: string;
+  label: string;
+  /** When true, uses a native anchor so repeating the same URL reloads a fresh set. */
+  reload?: boolean;
+};
+
+export function resolveSessionExitHref(input: {
+  originHref?: string | null;
+  pagedBackHref?: string | null;
+  bankBackHref?: string | null;
+  backHref?: string | null;
+}): string | undefined;
+
+export function resolveBankSummaryNextBatch(input: {
+  nextHref?: string | null;
+  startLeft?: number | null;
+  answeredCount: number;
+  rightCount: number;
+  filter: 'unseen' | 'wrong' | 'all';
+}): {left: number | null; showNextBatch: boolean; nextCount: number};
