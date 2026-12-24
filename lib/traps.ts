@@ -1,6 +1,6 @@
 import 'server-only';
 import {cache} from 'react';
-import {asVerifiedOnce,asVerifiedOnceBatch,asVerifiedPipelined,authConfig,errorCode,type RuntimeTiming} from './session';
+import {asVerifiedOnce,asVerifiedOnceBatch,asVerifiedPipelined,asVerifiedPipelinedBatch,authConfig,errorCode,type RuntimeTiming} from './session';
 import type {BankDifficulty,BankSource} from './paged-run';
 
 // Typed wrappers over the traps.* RPCs. Identity always comes from the server
@@ -166,9 +166,12 @@ export const conceptClearance=(conceptId:string)=>optionalRpc<ConceptClearance>(
 // Phase 2 RPCs
 export const toggleSavedItem=(itemId:string)=>optionalRpc<{saved:boolean}>('select traps.toggle_saved_item($1::uuid) as r',[itemId]);
 export const bankSourceCounts=(subjects:string[]|null=null)=>optionalRpc<BankSourceCounts>('select traps.bank_source_counts($1::text[]) as r',[subjects]);
+function normalizeSetSize(n:number|null):10|20|50{
+ return n===10||n===50?n:20;
+}
 export const getSetSize=async():Promise<10|20|50>=>{
  const n=await optionalRpc<number>('select traps.get_set_size() as r');
- return n===10||n===50?n:20;
+ return normalizeSetSize(n);
 };
 export const setSetSize=(size:10|20|50)=>optionalRpc<number>('select traps.set_set_size($1) as r',[size]);
 export const bankPage=(input:{subjects?:string[]|null;concept?:string|null;sources?:BankSource[];difficulty?:BankDifficulty;seed:string;afterHash?:string|null;afterId?:string|null;limit?:number})=>
@@ -272,18 +275,20 @@ export type HomeBundle={
  onboarding:import('./onboarding').OnboardingState|null;
  queues:QueueCounts|null;
  resolvedIssues:number|null;
+ profile:StudyProfile|null;
 };
 
 /** Loads all Student Home datasets in one reviewDb checkout and round trip, falling back on 42883. */
-export async function homeBundle(includeOnboarding:boolean):Promise<HomeBundle|null>{
+export async function homeBundle(_includeOnboarding=true):Promise<HomeBundle|null>{
  const sqls=[
   'select traps.today_trap_summary() as r',
   'select traps.progress() as r',
   'select traps.home() as r',
   'select traps.activity(7) as r',
-  ...(includeOnboarding?['select traps.onboarding_state() as r']:[]),
+  'select traps.onboarding_state() as r',
   'select traps.queue_counts() as r',
   'select traps.resolved_issues_count() as r',
+  'select traps.study_profile() as r',
  ];
  try{
   const res=await asVerifiedOnceBatch(sqls,'home');
@@ -293,22 +298,24 @@ export async function homeBundle(includeOnboarding:boolean):Promise<HomeBundle|n
   const prog=unwrapRow<Progress>(res[i++]);
   const h=unwrapRow<Home>(res[i++]);
   const act=unwrapRow<ActivityDay[]>(res[i++]);
-  const ob=includeOnboarding?unwrapRow<import('./onboarding').OnboardingState>(res[i++]):null;
+  const ob=unwrapRow<import('./onboarding').OnboardingState>(res[i++]);
   const queues=unwrapRow<QueueCounts>(res[i++]);
   const resolvedIssues=unwrapRow<number>(res[i++]);
-  return {trapSummary,progress:prog,home:h,activity:act,onboarding:ob,queues,resolvedIssues};
+  const profile=unwrapRow<StudyProfile>(res[i++]);
+  return {trapSummary,progress:prog,home:h,activity:act,onboarding:ob,queues,resolvedIssues,profile};
  }catch(e){
   if(errorCode(e)!=='42883')throw e;
-  const [trapSummary,prog,h,act,ob,queues,resolvedIssues]=await Promise.all([
+  const [trapSummary,prog,h,act,ob,queues,resolvedIssues,profile]=await Promise.all([
    todayTrapSummary(),
    progress(),
    home(),
    activity(7),
-   includeOnboarding?onboardingState():Promise.resolve(null),
+   onboardingState(),
    queueCounts(),
    resolvedIssuesCount(),
+   studyProfile(),
   ]);
-  return {trapSummary,progress:prog,home:h,activity:act,onboarding:ob,queues,resolvedIssues};
+  return {trapSummary,progress:prog,home:h,activity:act,onboarding:ob,queues,resolvedIssues,profile};
  }
 }
 
@@ -359,6 +366,195 @@ export async function progressBundle():Promise<ProgressBundle|null>{
   return {progress:prog,home:h,onboarding:ob,overview:ov,activity:act,readiness,profile};
  }
 }
+
+export type SettingsBundle={
+ overview:Overview|null;
+ profile:StudyProfile|null;
+ resolvedIssues:number|null;
+ suspended:SuspendedItemRow[]|null;
+ bankSubjects:BankSubject[]|null;
+};
+
+/** Loads all Settings datasets in one reviewDb checkout and round trip, falling back on 42883. */
+export async function settingsBundle():Promise<SettingsBundle|null>{
+ const sqls=[
+  'select traps.overview() as r',
+  'select traps.study_profile() as r',
+  'select traps.resolved_issues_count() as r',
+  'select traps.suspended_items() as r',
+  'select traps.bank_subjects() as r',
+ ];
+ try{
+  const res=await asVerifiedOnceBatch(sqls,'settings');
+  if(!res)return null;
+  return {
+   overview:unwrapRow<Overview>(res[0]),
+   profile:unwrapRow<StudyProfile>(res[1]),
+   resolvedIssues:unwrapRow<number>(res[2]),
+   suspended:unwrapRow<SuspendedItemRow[]>(res[3]),
+   bankSubjects:unwrapRow<BankSubject[]>(res[4]),
+  };
+ }catch(e){
+  if(errorCode(e)!=='42883')throw e;
+  const [ov,profile,resolvedIssues,suspended,bankSubjectRows]=await Promise.all([
+   overview(),
+   studyProfile(),
+   resolvedIssuesCount(),
+   suspendedItems(),
+   bankSubjects(),
+  ]);
+  return {overview:ov,profile,resolvedIssues,suspended,bankSubjects:bankSubjectRows};
+ }
+}
+
+export type TrapsBundle={
+ overview:Overview|null;
+ recentMocks:RecentMockRow[]|null;
+ onboarding:import('./onboarding').OnboardingState|null;
+};
+
+/** Loads all My tests datasets in one reviewDb checkout and round trip, falling back on 42883. */
+export async function trapsBundle(includeOnboarding:boolean):Promise<TrapsBundle|null>{
+ const sqls=[
+  'select traps.overview() as r',
+  'select traps.recent_mocks(10) as r',
+  ...(includeOnboarding?['select traps.onboarding_state() as r']:[]),
+ ];
+ try{
+  const res=await asVerifiedOnceBatch(sqls,'traps');
+  if(!res)return null;
+  return {
+   overview:unwrapRow<Overview>(res[0]),
+   recentMocks:unwrapRow<RecentMockRow[]>(res[1]),
+   onboarding:includeOnboarding?unwrapRow<import('./onboarding').OnboardingState>(res[2]):null,
+  };
+ }catch(e){
+  if(errorCode(e)!=='42883')throw e;
+  const [ov,mocks,ob]=await Promise.all([
+   overview(),
+   recentMocks(10),
+   includeOnboarding?onboardingState():Promise.resolve(null),
+  ]);
+  return {overview:ov,recentMocks:mocks,onboarding:ob};
+ }
+}
+
+export type MockBundle={
+ prefs:Prefs|null;
+ activeMock:ServerMockSession|null;
+ recentMocks:RecentMockRow[]|null;
+};
+
+/** Loads Timed mock datasets in one reviewDb checkout and round trip (active_mock before recent_mocks), falling back on 42883. */
+export async function mockBundle():Promise<MockBundle|null>{
+ const sqls=[
+  'select traps.student_prefs() as r',
+  'select traps.active_mock() as r',
+  'select traps.recent_mocks(5) as r',
+ ];
+ try{
+  const res=await asVerifiedOnceBatch(sqls,'mock');
+  if(!res)return null;
+  return {
+   prefs:unwrapRow<Prefs>(res[0]),
+   activeMock:unwrapRow<ServerMockSession>(res[1]),
+   recentMocks:unwrapRow<RecentMockRow[]>(res[2]),
+  };
+ }catch(e){
+  if(errorCode(e)!=='42883')throw e;
+  // Resolve activeMock first so any expired session auto-submits before recentMocks is read.
+  const [prefs,active]=await Promise.all([studentPrefs(),activeMock()]);
+  const recent=await recentMocks(5);
+  return {prefs,activeMock:active,recentMocks:recent};
+ }
+}
+
+export type BankSubjectBundle={
+ concepts:BankConcept[]|null;
+ poolCounts:BankSourceCounts|null;
+ savedSize:10|20|50;
+};
+
+/** Loads Bank subject overview datasets in one pipelined reviewDb checkout, falling back on 42883. */
+export async function bankSubjectBundle(subject:string):Promise<BankSubjectBundle|null>{
+ try{
+  const res=await asVerifiedPipelinedBatch([
+   {sql:'select traps.bank_concepts($1) as r',args:[subject]},
+   {sql:'select traps.bank_pool_source_counts($1::text[],$2,$3) as r',args:[[subject],null,'any']},
+   {sql:'select traps.get_set_size() as r'},
+  ],'bank-subject');
+  if(!res)return null;
+  return {
+   concepts:unwrapRow<BankConcept[]>(res[0]),
+   poolCounts:unwrapRow<BankSourceCounts>(res[1]),
+   savedSize:normalizeSetSize(unwrapRow<number>(res[2])),
+  };
+ }catch(e){
+  if(errorCode(e)!=='42883')throw e;
+  const [concepts,poolCounts,savedSize]=await Promise.all([
+   bankConcepts(subject),
+   bankPoolSourceCounts([subject],null,'any'),
+   getSetSize(),
+  ]);
+  return {concepts,poolCounts,savedSize};
+ }
+}
+
+export type BankPracticeBundleInput={
+ subjects?:string[]|null;
+ concept?:string|null;
+ sources?:BankSource[];
+ difficulty?:BankDifficulty;
+ seed:string;
+ afterHash?:string|null;
+ afterId?:string|null;
+ limit?:number;
+ conceptsSubject?:string|null;
+};
+
+export type BankPracticeBundle={
+ savedSize:10|20|50;
+ page:BankPage|null;
+ concepts:BankConcept[]|null;
+};
+
+/** Loads Bank practice datasets in one pipelined reviewDb checkout, falling back on 42883. */
+export async function bankPracticeBundle(input:BankPracticeBundleInput):Promise<BankPracticeBundle|null>{
+ const statements:{sql:string;args?:unknown[]}[]=[
+  {sql:'select traps.get_set_size() as r'},
+  {
+   sql:'select traps.bank_page($1::text[],$2,$3::text[],$4,$5,$6,$7::uuid,$8) as r',
+   args:[
+    input.subjects??null,
+    input.concept??null,
+    input.sources&&input.sources.length>0?input.sources:['all'],
+    input.difficulty??'any',
+    input.seed,
+    input.afterHash??null,
+    input.afterId??null,
+    input.limit??10,
+   ],
+  },
+  ...(input.conceptsSubject?[{sql:'select traps.bank_concepts($1) as r',args:[input.conceptsSubject]}]:[]),
+ ];
+ try{
+  const res=await asVerifiedPipelinedBatch(statements,'bank-practice');
+  if(!res)return null;
+  return {
+   savedSize:normalizeSetSize(unwrapRow<number>(res[0])),
+   page:unwrapRow<BankPage>(res[1]),
+   concepts:input.conceptsSubject?unwrapRow<BankConcept[]>(res[2]):null,
+  };
+ }catch(e){
+  if(errorCode(e)!=='42883')throw e;
+  const [savedSize,page,concepts]=await Promise.all([
+   getSetSize(),
+   bankPage(input),
+   input.conceptsSubject?bankConcepts(input.conceptsSubject):Promise.resolve(null),
+  ]);
+  return {savedSize,page,concepts};
+ }
+}
 export const saveOnboardingPaper=(exam:'neetpg'|'inicet',targetSitting:string|null,dailyMinutes:number|null=null)=>
  rpc<import('./onboarding').OnboardingState>('select traps.save_onboarding_paper($1,$2::date,$3) as r',[exam,targetSitting,dailyMinutes]);
 export const finishOnboarding=(intent:'complete'|'skip')=>
@@ -374,5 +570,5 @@ export {errorCode};
 /** Guard for student pages: layouts and pages render in parallel, so each page checks too. */
 export async function requireStudent(){
  const {redirect}=await import('next/navigation');
- if(await myRole().catch(()=>undefined)!=='student')redirect('/');
+ if(await myRole()!=='student')redirect('/');
 }

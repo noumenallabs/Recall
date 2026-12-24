@@ -207,7 +207,7 @@ jobs:
 
   local-gate:
     if: always()
-    needs: [check-and-build, native-pg, e2e-fixture, e2e-pg]
+    needs: [check-and-build, native-pg, e2e-fixture, e2e-pg, video-checks, medmcqa-checks]
     runs-on: ubuntu-24.04
     steps:
       - name: Verify all required checks passed
@@ -216,13 +216,17 @@ jobs:
           NATIVE_PG: ${{ needs.native-pg.result }}
           E2E_FIXTURE: ${{ needs.e2e-fixture.result }}
           E2E_PG: ${{ needs.e2e-pg.result }}
+          VIDEO_CHECKS: ${{ needs.video-checks.result }}
+          MEDMCQA_CHECKS: ${{ needs.medmcqa-checks.result }}
         run: |
           set -euo pipefail
           echo "check-and-build: $CHECK_AND_BUILD"
           echo "native-pg: $NATIVE_PG"
           echo "e2e-fixture: $E2E_FIXTURE"
           echo "e2e-pg: $E2E_PG"
-          if [ "$CHECK_AND_BUILD" != "success" ] || [ "$NATIVE_PG" != "success" ] || [ "$E2E_FIXTURE" != "success" ] || [ "$E2E_PG" != "success" ]; then
+          echo "video-checks: $VIDEO_CHECKS"
+          echo "medmcqa-checks: $MEDMCQA_CHECKS"
+          if [ "$CHECK_AND_BUILD" != "success" ] || [ "$NATIVE_PG" != "success" ] || [ "$E2E_FIXTURE" != "success" ] || [ "$E2E_PG" != "success" ] || [ "$VIDEO_CHECKS" != "success" ] || [ "$MEDMCQA_CHECKS" != "success" ]; then
             echo "One or more upstream CI jobs did not succeed." >&2
             exit 1
           fi

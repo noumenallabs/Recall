@@ -1,6 +1,5 @@
 import {Suspense} from 'react';
 import type {Metadata} from 'next';
-import {redirect} from 'next/navigation';
 import {progressBundle, requireStudent} from '../../../lib/traps';
 import {onboardingEnabled} from '../../../lib/onboarding';
 import {computeMissedDays} from '../../../lib/countdown-planner';
@@ -22,7 +21,7 @@ async function ProgressContent() {
   const act = bundle?.activity ?? null;
   const readiness = bundle?.readiness ?? null;
   const profile = bundle?.profile ?? null;
-  if (!data || !h) redirect('/');
+  if (!data || !h) throw new Error('Failed to load mark sheet.');
   const showTip = Boolean(obOn && ob && !ob.tipsMuted && !ob.seenTips.includes('progress'));
   const examDate = profile?.targetSitting ?? ob?.targetSitting ?? null;
   const dailyMinutes = profile?.dailyMinutes ?? ob?.dailyMinutes ?? 60;

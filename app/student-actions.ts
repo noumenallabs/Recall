@@ -2,6 +2,7 @@
 import {revalidatePath} from 'next/cache';
 import * as traps from '../lib/traps';
 import {isValidTimeZone} from '../lib/reminder-schedule';
+import {isValidSittingDate,type ExamKey} from '../lib/onboarding';
 import {BANK_DIFFICULTIES,BANK_SOURCES} from '../lib/paged-run';
 
 // Every server action validates its input shape before any database call.
@@ -380,6 +381,59 @@ export async function replayOnboardingAction(){
   revalidatePath('/progress');
   revalidatePath('/log');
   revalidatePath('/settings');
+ }
+ return r;
+}
+export async function saveExamSetupAction(input:{exam:ExamKey;targetSitting:string|null;dailyMinutes:number}){
+ if(!input||!['neetpg','inicet'].includes(input.exam))
+  return {ok:false,message:'Choose NEET-PG or INI-CET.'} as const;
+ if(!Number.isInteger(input.dailyMinutes)||input.dailyMinutes<15||input.dailyMinutes>360)
+  return {ok:false,message:'Choose a daily study budget between 15 and 360 minutes.'} as const;
+ if(input.targetSitting!==null&&(typeof input.targetSitting!=='string'||!isValidSittingDate(input.targetSitting)))
+  return {ok:false,message:'Pick a sitting month from this month to two years ahead.'} as const;
+ const r=await run(async()=>{
+  const saved=await traps.saveOnboardingPaper(input.exam,input.targetSitting,input.dailyMinutes);
+  if(!saved)return null;
+  const finished=await traps.finishOnboarding('complete');
+  return finished??saved;
+ });
+ if(r.ok){
+  revalidatePath('/');
+  revalidatePath('/progress');
+  revalidatePath('/settings');
+  revalidatePath('/onboarding');
+ }
+ return r;
+}
+export async function dismissExamSetupAction(){
+ const r=await run(()=>traps.finishOnboarding('skip'));
+ if(r.ok){
+  revalidatePath('/');
+  revalidatePath('/onboarding');
+ }
+ return r;
+}
+export async function setExamTrackAction(exam:ExamKey){
+ if(exam!=='neetpg'&&exam!=='inicet')
+  return {ok:false,message:'Choose NEET-PG or INI-CET.'} as const;
+ const r=await run(async()=>{
+  const current=(await traps.studyProfile())??(await traps.studentPrefs());
+  const saved=await traps.setPrefs({
+   exam,
+   showMarks:current?.showMarks??false,
+   reminder:current?.reminder??null,
+   reminderTz:current?.reminderTz,
+   reminderEnabled:current?.reminderEnabled,
+   reminderChannel:current?.reminderChannel,
+  });
+  return saved?exam:null;
+ });
+ if(r.ok){
+  revalidatePath('/');
+  revalidatePath('/progress');
+  revalidatePath('/settings');
+  revalidatePath('/practice');
+  revalidatePath('/mock');
  }
  return r;
 }

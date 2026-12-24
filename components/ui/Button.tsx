@@ -1,4 +1,4 @@
-import type {ButtonHTMLAttributes} from 'react';
+import type {ComponentPropsWithRef} from 'react';
 import {cx} from './cx';
 import {PendingLink, type PendingLinkProps} from './PendingLink';
 
@@ -9,7 +9,7 @@ export function buttonClassName(variant: ButtonVariant = 'primary', size: Button
   return cx('ui-btn', `ui-btn--${variant}`, size === 'lg' && 'ui-btn--lg', className);
 }
 
-export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+export type ButtonProps = ComponentPropsWithRef<'button'> & {
   variant?: ButtonVariant;
   size?: ButtonSize;
   loading?: boolean;

@@ -2,7 +2,9 @@
 
 import {useEffect, useMemo, useRef, useState, useSyncExternalStore, useTransition} from 'react';
 import {useRouter} from 'next/navigation';
-import {Button, RadioGroup} from '../ui';
+import {Button} from '../ui/Button';
+import {Chip} from '../ui/Chip';
+import {RadioGroup} from '../ui/RadioGroup';
 import type {BankDifficulty, BankSource, BankSourceCounts, BankSubject} from '../../lib/traps';
 import {refreshEpoch, subscribeFreshness} from '../../lib/data-freshness';
 import {DEFAULT_SET_SIZE, SET_SIZES, type SetSize} from '../../lib/paged-run';
@@ -211,16 +213,15 @@ export function SetBuilder({
               const pressed = sources.includes(s.id);
               const n = counts ? counts[s.id] : null;
               return (
-                <button
+                <Chip
                   key={s.id}
-                  type="button"
-                  className="ui-chip"
-                  aria-pressed={pressed}
+                  selected={pressed}
+                  showCheck={false}
+                  count={n !== null ? `(${fmt(n)})` : undefined}
                   onClick={() => toggleSource(s.id)}
                 >
-                  <span>{s.label}</span>
-                  {n !== null ? <span className="ui-num">({fmt(n)})</span> : null}
-                </button>
+                  {s.label}
+                </Chip>
               );
             })}
           </div>
@@ -235,17 +236,17 @@ export function SetBuilder({
             className="student-chips"
             aria-label="Difficulty"
           >
-            {({index, optionProps}) => {
+            {({index, checked, optionProps}) => {
               const d = DIFFICULTIES[index];
               return (
-                <button
+                <Chip
                   key={d.id}
-                  type="button"
                   {...optionProps}
-                  className="ui-chip"
+                  selected={checked}
+                  showCheck={false}
                 >
                   {d.label}
-                </button>
+                </Chip>
               );
             }}
           </RadioGroup>
@@ -263,15 +264,16 @@ export function SetBuilder({
             className="student-chips"
             aria-label="Questions before checkpoint"
           >
-            {({option: c, optionProps}) => (
-              <button
+            {({option: c, checked, optionProps}) => (
+              <Chip
                 key={c}
-                type="button"
                 {...optionProps}
-                className="ui-chip ui-num"
+                selected={checked}
+                showCheck={false}
+                className="ui-num"
               >
                 {c}
-              </button>
+              </Chip>
             )}
           </RadioGroup>
           <p className="ui-small student-muted">
@@ -303,16 +305,15 @@ export function SetBuilder({
           </div>
           <div className="student-chips" role="group" aria-label="Subjects, weakest first">
             {sortedSubjects.map((s) => (
-              <button
+              <Chip
                 key={s.subject}
-                type="button"
-                className="ui-chip"
-                aria-pressed={selectedSubjects.includes(s.subject)}
+                selected={selectedSubjects.includes(s.subject)}
+                showCheck={false}
+                count={`(${fmt(s.total)})`}
                 onClick={() => toggleSubject(s.subject)}
               >
-                <span>{s.subject}</span>
-                <span className="ui-num">({fmt(s.total)})</span>
-              </button>
+                {s.subject}
+              </Chip>
             ))}
           </div>
         </div>
