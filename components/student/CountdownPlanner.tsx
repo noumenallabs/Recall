@@ -27,6 +27,10 @@ export interface CountdownPlannerProps {
   initialDailyMinutes?: number;
   /** Consecutive missed days computed on the server from recent activity. */
   missedDays?: number;
+  /** Optional explicit daily new question cap from Settings. */
+  dailyNewCap?: number | null;
+  /** Optional explicit daily review cap from Settings. */
+  dailyReviewCap?: number | null;
   /** Visual preview mode (uses local stand-in actions). */
   preview?: boolean;
 }
@@ -38,6 +42,8 @@ export function CountdownPlanner({
   initialExamDate = null,
   initialDailyMinutes = DEFAULT_DAILY_MINUTES,
   missedDays = 0,
+  dailyNewCap = null,
+  dailyReviewCap = null,
   preview = false,
 }: CountdownPlannerProps) {
   const act = preview ? previewActions : realActions;
@@ -67,12 +73,14 @@ export function CountdownPlanner({
       dailyMinutes,
       register,
       dueNow,
+      dailyNewCap,
+      dailyReviewCap,
     };
     if (missedDays > 0) {
       return replanAfterMissedDays(baseInput, missedDays);
     }
     return buildCountdownPlan(baseInput);
-  }, [examDate, today, dailyMinutes, register, dueNow, missedDays]);
+  }, [examDate, today, dailyMinutes, register, dueNow, missedDays, dailyNewCap, dailyReviewCap]);
 
   async function persist(nextDate: string | null, nextMinutes: number): Promise<void> {
     setSaving(true);

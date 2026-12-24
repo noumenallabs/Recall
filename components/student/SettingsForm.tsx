@@ -4,7 +4,7 @@ import {useEffect, useRef, useState} from 'react';
 import type {ChangeEvent, ReactNode} from 'react';
 import Link from 'next/link';
 import {Button, LinkButton, SegmentedTabs, TextField, useAnnouncer} from '../ui';
-import type {ConceptRow, Prefs, ReminderChannel, Subject} from '../../lib/traps';
+import type {ConceptRow, LeechAction, Prefs, ReminderChannel, Subject} from '../../lib/traps';
 import {examMeta} from '../../lib/onboarding';
 import {COMMON_TIMEZONES, isValidTimeZone} from '../../lib/reminder-schedule';
 import {buildAnkiTsv} from '../../lib/calibration';
@@ -34,6 +34,7 @@ import {MAKER_NAME} from '../../lib/brand';
 import {Chevron} from './Chevron';
 
 const CONFIRM_WORD = 'DELETE';
+const RETENTION_OPTIONS = [80, 85, 90, 95] as const;
 
 function DownloadIcon() {
   return (
@@ -85,6 +86,7 @@ function arrayBufferToBase64(buffer: ArrayBuffer | null): string {
 
 export function SettingsForm({
   initial,
+  pausedCount = 0,
   hasPushSubscription = false,
   vapidPublicKey = null,
   subjects = [],
@@ -97,6 +99,7 @@ export function SettingsForm({
   signOutSlot = null,
 }: {
   initial: Prefs;
+  pausedCount?: number;
   hasPushSubscription?: boolean;
   vapidPublicKey?: string | null;
   subjects?: readonly Subject[];
@@ -119,6 +122,19 @@ export function SettingsForm({
   const [reminderChannel, setReminderChannel] = useState<ReminderChannel>(
     initial.reminderChannel ?? (guest ? 'push' : 'email'),
   );
+  const [dailyNewCap, setDailyNewCap] = useState<number | null>(initial.dailyNewCap ?? null);
+  const [dailyReviewCap, setDailyReviewCap] = useState<number | null>(initial.dailyReviewCap ?? null);
+  const [newCapInput, setNewCapInput] = useState<string>(
+    initial.dailyNewCap !== null && initial.dailyNewCap !== undefined ? String(initial.dailyNewCap) : '',
+  );
+  const [reviewCapInput, setReviewCapInput] = useState<string>(
+    initial.dailyReviewCap !== null && initial.dailyReviewCap !== undefined ? String(initial.dailyReviewCap) : '',
+  );
+  const [desiredRetention, setDesiredRetention] = useState<number>(initial.desiredRetention ?? 90);
+  const [leechThreshold, setLeechThreshold] = useState<number>(initial.leechThreshold ?? 8);
+  const [leechThresholdInput, setLeechThresholdInput] = useState<string>(String(initial.leechThreshold ?? 8));
+  const [leechAction, setLeechAction] = useState<LeechAction>(initial.leechAction ?? 'suspend');
+  const [srError, setSrError] = useState<string | null>(null);
   const [pushSubscribed, setPushSubscribed] = useState(hasPushSubscription);
   const [pushBusy, setPushBusy] = useState(false);
   const [pushNotice, setPushNotice] = useState<string | null>(null);
@@ -126,6 +142,7 @@ export function SettingsForm({
   const [status, setStatus] = useState<{tone: 'ok' | 'error'; text: string} | null>(null);
 
   const [timeOpen, setTimeOpen] = useState(Boolean(initial.reminder));
+  const [srOpen, setSrOpen] = useState(true);
   const [ankiImportOpen, setAnkiImportOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [upgradeOpen, setUpgradeOpen] = useState(false);
@@ -154,6 +171,13 @@ export function SettingsForm({
   const [deleting, setDeleting] = useState(false);
   const [deleted, setDeleted] = useState(false);
   const saveSeqRef = useRef(0);
+  const srTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (srTimerRef.current) clearTimeout(srTimerRef.current);
+    };
+  }, []);
 
   type PrefsSnapshot = {
     exam: Prefs['exam'];
@@ -162,10 +186,27 @@ export function SettingsForm({
     reminderTz: string;
     reminderEnabled: boolean;
     reminderChannel: ReminderChannel;
+    dailyNewCap: number | null;
+    dailyReviewCap: number | null;
+    desiredRetention: number;
+    leechThreshold: number;
+    leechAction: LeechAction;
   };
 
   function currentPrefs(): PrefsSnapshot {
-    return {exam, showMarks, reminder, reminderTz, reminderEnabled, reminderChannel};
+    return {
+      exam,
+      showMarks,
+      reminder,
+      reminderTz,
+      reminderEnabled,
+      reminderChannel,
+      dailyNewCap,
+      dailyReviewCap,
+      desiredRetention,
+      leechThreshold,
+      leechAction,
+    };
   }
 
   function restorePrefs(prev: PrefsSnapshot) {
@@ -175,6 +216,14 @@ export function SettingsForm({
     setReminderTz(prev.reminderTz);
     setReminderEnabled(prev.reminderEnabled);
     setReminderChannel(prev.reminderChannel);
+    setDailyNewCap(prev.dailyNewCap);
+    setDailyReviewCap(prev.dailyReviewCap);
+    setNewCapInput(prev.dailyNewCap === null ? '' : String(prev.dailyNewCap));
+    setReviewCapInput(prev.dailyReviewCap === null ? '' : String(prev.dailyReviewCap));
+    setDesiredRetention(prev.desiredRetention);
+    setLeechThreshold(prev.leechThreshold);
+    setLeechThresholdInput(String(prev.leechThreshold));
+    setLeechAction(prev.leechAction);
   }
 
   const tzOptions = COMMON_TIMEZONES.includes(reminderTz)
@@ -193,6 +242,11 @@ export function SettingsForm({
         reminderTz: next.reminderTz,
         reminderEnabled: next.reminder === '' ? false : next.reminderEnabled,
         reminderChannel: next.reminderChannel,
+        dailyNewCap: next.dailyNewCap,
+        dailyReviewCap: next.dailyReviewCap,
+        desiredRetention: next.desiredRetention,
+        leechThreshold: next.leechThreshold,
+        leechAction: next.leechAction,
       });
       if (seq !== saveSeqRef.current) return false;
       if (r.ok) {
@@ -269,6 +323,110 @@ export function SettingsForm({
     setReminderChannel(nextChannel);
     void savePrefs({...prev, reminderChannel: nextChannel}, prev);
   }
+
+  function scheduleNumericSave(next: PrefsSnapshot, prev: PrefsSnapshot) {
+    if (srTimerRef.current) clearTimeout(srTimerRef.current);
+    srTimerRef.current = setTimeout(() => {
+      srTimerRef.current = null;
+      void savePrefs(next, prev);
+    }, 350);
+  }
+
+  function handleNewCapChange(raw: string) {
+    setNewCapInput(raw);
+    const trimmed = raw.trim();
+    if (trimmed === '') {
+      setSrError(null);
+      if (dailyNewCap === null) return;
+      const prev = currentPrefs();
+      setDailyNewCap(null);
+      scheduleNumericSave({...prev, dailyNewCap: null}, prev);
+      return;
+    }
+    if (!/^\d+$/.test(trimmed)) {
+      setSrError('New questions per day must be a whole number between 0 and 200.');
+      return;
+    }
+    const parsed = Number(trimmed);
+    if (parsed < 0 || parsed > 200) {
+      setSrError('New questions per day must be between 0 and 200.');
+      return;
+    }
+    setSrError(null);
+    if (parsed === dailyNewCap) return;
+    const prev = currentPrefs();
+    setDailyNewCap(parsed);
+    scheduleNumericSave({...prev, dailyNewCap: parsed}, prev);
+  }
+
+  function handleReviewCapChange(raw: string) {
+    setReviewCapInput(raw);
+    const trimmed = raw.trim();
+    if (trimmed === '') {
+      setSrError(null);
+      if (dailyReviewCap === null) return;
+      const prev = currentPrefs();
+      setDailyReviewCap(null);
+      scheduleNumericSave({...prev, dailyReviewCap: null}, prev);
+      return;
+    }
+    if (!/^\d+$/.test(trimmed)) {
+      setSrError('Maximum reviews per day must be a whole number between 1 and 500.');
+      return;
+    }
+    const parsed = Number(trimmed);
+    if (parsed < 1 || parsed > 500) {
+      setSrError('Maximum reviews per day must be between 1 and 500.');
+      return;
+    }
+    setSrError(null);
+    if (parsed === dailyReviewCap) return;
+    const prev = currentPrefs();
+    setDailyReviewCap(parsed);
+    scheduleNumericSave({...prev, dailyReviewCap: parsed}, prev);
+  }
+
+  function handleDesiredRetention(nextStr: string) {
+    const parsed = Number(nextStr);
+    if (!Number.isInteger(parsed) || parsed < 75 || parsed > 95 || parsed === desiredRetention) return;
+    setSrError(null);
+    const prev = currentPrefs();
+    setDesiredRetention(parsed);
+    void savePrefs({...prev, desiredRetention: parsed}, prev);
+  }
+
+  function handleLeechThresholdChange(raw: string) {
+    setLeechThresholdInput(raw);
+    const trimmed = raw.trim();
+    if (!/^\d+$/.test(trimmed)) {
+      setSrError('Leech threshold must be between 2 and 20 lapses.');
+      return;
+    }
+    const parsed = Number(trimmed);
+    if (parsed < 2 || parsed > 20) {
+      setSrError('Leech threshold must be between 2 and 20 lapses.');
+      return;
+    }
+    setSrError(null);
+    if (parsed === leechThreshold) return;
+    const prev = currentPrefs();
+    setLeechThreshold(parsed);
+    scheduleNumericSave({...prev, leechThreshold: parsed}, prev);
+  }
+
+  function handleLeechAction(nextAction: LeechAction) {
+    if (nextAction === leechAction) return;
+    setSrError(null);
+    const prev = currentPrefs();
+    setLeechAction(nextAction);
+    void savePrefs({...prev, leechAction: nextAction}, prev);
+  }
+
+  const srSummary = `${
+    dailyNewCap === null && dailyReviewCap === null
+      ? 'Auto caps'
+      : `${dailyNewCap ?? 'Auto'} new / ${dailyReviewCap ?? 'Auto'} rev`
+  } · ${desiredRetention}%`;
 
   useEffect(() => {
     if (pushNotice) announcePolite(pushNotice);
@@ -886,6 +1044,139 @@ export function SettingsForm({
                 ) : null}
               </div>
             </div>
+          ) : null}
+        </div>
+      </section>
+
+      {/* SPACED REPETITION */}
+      <section aria-labelledby="spaced-repetition-heading">
+        <p id="spaced-repetition-heading" className="rd-caps rd-set-group-label">SPACED REPETITION</p>
+        <div className="rd-card rd-set-card">
+          <button
+            type="button"
+            className="rd-set-row"
+            aria-expanded={srOpen}
+            onClick={() => setSrOpen((v) => !v)}
+          >
+            <span className="rd-set-row__main">
+              <span className="rd-set-row__title">Daily caps, retention &amp; leeches</span>
+              <span className="rd-meta rd-set-row__sub">
+                Control daily review pacing, target retention, and repeatedly missed questions.
+              </span>
+            </span>
+            <span className="rd-meta rd-set-row__val">{srSummary}</span>
+            <Chevron open={srOpen} />
+          </button>
+
+          {srOpen ? (
+            <>
+              <div className="rd-set-row--rule rd-set-sr-caps">
+                <div className="rd-set-sr-grid">
+                  <div className="rd-set-sr-field">
+                    <label htmlFor="new-questions-per-day" className="rd-set-sr-label">
+                      New questions / day
+                    </label>
+                    <input
+                      id="new-questions-per-day"
+                      type="number"
+                      inputMode="numeric"
+                      min={0}
+                      max={200}
+                      placeholder="Auto"
+                      value={newCapInput}
+                      onChange={(e) => handleNewCapChange(e.target.value)}
+                      className="rd-set-sr-input"
+                    />
+                  </div>
+                  <div className="rd-set-sr-field">
+                    <label htmlFor="max-reviews-per-day" className="rd-set-sr-label">
+                      Max reviews / day
+                    </label>
+                    <input
+                      id="max-reviews-per-day"
+                      type="number"
+                      inputMode="numeric"
+                      min={1}
+                      max={500}
+                      placeholder="Auto"
+                      value={reviewCapInput}
+                      onChange={(e) => handleReviewCapChange(e.target.value)}
+                      className="rd-set-sr-input"
+                    />
+                  </div>
+                </div>
+                <p className="rd-meta rd-set-row__sub">
+                  Leave blank to follow your countdown plan.
+                </p>
+                {srError ? (
+                  <p className="student-error" role="alert">
+                    {srError}
+                  </p>
+                ) : null}
+              </div>
+
+              <div className="rd-set-row rd-set-row--static rd-set-row--rule rd-set-sr-row-wrap">
+                <div className="rd-set-row__main">
+                  <p className="rd-set-row__title">Desired retention</p>
+                  <p className="rd-meta rd-set-row__sub">
+                    Higher retention shortens intervals and adds daily reviews.
+                  </p>
+                </div>
+                <SegmentedTabs
+                  mode="radiogroup"
+                  size="compact"
+                  label="Desired retention"
+                  value={String(desiredRetention)}
+                  onChange={handleDesiredRetention}
+                  items={RETENTION_OPTIONS.map((pct) => ({id: String(pct), label: `${pct}%`}))}
+                />
+              </div>
+
+              <div className="rd-set-row rd-set-row--static rd-set-row--rule rd-set-sr-row-wrap">
+                <div className="rd-set-row__main">
+                  <label htmlFor="leech-threshold" className="rd-set-row__title">
+                    Leech threshold
+                  </label>
+                  <p className="rd-meta rd-set-row__sub">
+                    Flag or pause a question after repeated review lapses.
+                  </p>
+                </div>
+                <div className="rd-set-sr-unit">
+                  <input
+                    id="leech-threshold"
+                    type="number"
+                    inputMode="numeric"
+                    min={2}
+                    max={20}
+                    value={leechThresholdInput}
+                    onChange={(e) => handleLeechThresholdChange(e.target.value)}
+                    className="rd-set-sr-input rd-set-sr-input--compact"
+                  />
+                  <span className="rd-meta">lapses</span>
+                </div>
+              </div>
+
+              <div className="rd-set-row--rule rd-set-sr-action-block">
+                <div className="rd-set-sr-action-row">
+                  <span className="rd-set-row__title">Leech action</span>
+                  <SegmentedTabs
+                    mode="radiogroup"
+                    size="compact"
+                    label="Leech action"
+                    value={leechAction}
+                    onChange={handleLeechAction}
+                    items={[
+                      {id: 'warn', label: 'Warn'},
+                      {id: 'suspend', label: 'Pause card'},
+                      {id: 'off', label: 'Off'},
+                    ]}
+                  />
+                </div>
+                <Link href="/settings/paused" className="rd-set-sr-link">
+                  View paused cards{pausedCount > 0 ? ` (${pausedCount})` : ''}
+                </Link>
+              </div>
+            </>
           ) : null}
         </div>
       </section>

@@ -269,8 +269,20 @@ export async function setPrefsAction(p:traps.Prefs){
   return {ok:false,message:'Check your reminder settings.'} as const;
  if(p.reminderChannel!==undefined&&p.reminderChannel!=='email'&&p.reminderChannel!=='push')
   return {ok:false,message:'Choose email or push reminders.'} as const;
+ if(p.dailyNewCap!==undefined&&p.dailyNewCap!==null&&(!Number.isInteger(p.dailyNewCap)||p.dailyNewCap<0||p.dailyNewCap>200))
+  return {ok:false,message:'New questions per day must be between 0 and 200.'} as const;
+ if(p.dailyReviewCap!==undefined&&p.dailyReviewCap!==null&&(!Number.isInteger(p.dailyReviewCap)||p.dailyReviewCap<1||p.dailyReviewCap>500))
+  return {ok:false,message:'Maximum reviews per day must be between 1 and 500.'} as const;
+ if(p.desiredRetention!==undefined&&(!Number.isInteger(p.desiredRetention)||p.desiredRetention<75||p.desiredRetention>95))
+  return {ok:false,message:'Desired retention must be between 75% and 95%.'} as const;
+ if(p.leechThreshold!==undefined&&(!Number.isInteger(p.leechThreshold)||p.leechThreshold<2||p.leechThreshold>20))
+  return {ok:false,message:'Leech threshold must be between 2 and 20 lapses.'} as const;
+ if(p.leechAction!==undefined&&p.leechAction!=='warn'&&p.leechAction!=='suspend'&&p.leechAction!=='off')
+  return {ok:false,message:'Choose a valid leech action.'} as const;
  const r=await run(()=>traps.setPrefs(p));
  if(r.ok){
+  revalidatePath('/');
+  revalidatePath('/practice');
   revalidatePath('/settings');
   revalidatePath('/progress');
  }

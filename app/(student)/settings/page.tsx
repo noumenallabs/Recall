@@ -32,6 +32,11 @@ export default async function SettingsPage() {
     reminderTz: profile?.reminderTz ?? 'Asia/Kolkata',
     reminderEnabled: profile?.reminderEnabled ?? false,
     reminderChannel: profile?.reminderChannel ?? ('email' as const),
+    dailyNewCap: profile?.dailyNewCap ?? null,
+    dailyReviewCap: profile?.dailyReviewCap ?? null,
+    desiredRetention: profile?.desiredRetention ?? 90,
+    leechThreshold: profile?.leechThreshold ?? 8,
+    leechAction: profile?.leechAction ?? ('suspend' as const),
   };
   const pausedCount = paused?.length ?? 0;
   return (
@@ -48,6 +53,7 @@ export default async function SettingsPage() {
       </p>
       <SettingsForm
         initial={prefs}
+        pausedCount={pausedCount}
         hasPushSubscription={profile?.hasPushSubscription ?? false}
         vapidPublicKey={process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? null}
         subjects={SUBJECTS}

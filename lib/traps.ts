@@ -17,8 +17,12 @@ export type Receipt={gtId:string;name:string;platform:string;takenOn:string;trap
 export type ConceptRow={conceptId:string;title:string;subject:string;timesLogged:number;firstLoggedAt:string;clearedAt:string|null;studyable:boolean;sureCorrect:number};
 export type GtRow={gtId:string;name:string;takenOn:string;traps:number;rate:number|null};
 export type ReminderChannel='email'|'push';
-export type Prefs={exam:'neetpg'|'inicet';showMarks:boolean;reminder:string|null;reminderTz?:string;reminderEnabled?:boolean;reminderChannel?:ReminderChannel};
-export type StudyProfile={exam:'neetpg'|'inicet';showMarks:boolean;reminder:string|null;targetSitting:string|null;dailyMinutes:number;reminderTz:string;reminderEnabled:boolean;reminderChannel:ReminderChannel;hasPushSubscription:boolean;dailyTarget:number;reviewTarget:number;newTarget:number;missedDays:number};
+export type LeechAction='warn'|'suspend'|'off';
+export type LeechNotice={status:'warned'|'suspended';lapses:number;threshold:number};
+export type Prefs={exam:'neetpg'|'inicet';showMarks:boolean;reminder:string|null;reminderTz?:string;reminderEnabled?:boolean;reminderChannel?:ReminderChannel;
+ dailyNewCap?:number|null;dailyReviewCap?:number|null;desiredRetention?:number;leechThreshold?:number;leechAction?:LeechAction};
+export type StudyProfile={exam:'neetpg'|'inicet';showMarks:boolean;reminder:string|null;targetSitting:string|null;dailyMinutes:number;reminderTz:string;reminderEnabled:boolean;reminderChannel:ReminderChannel;hasPushSubscription:boolean;dailyTarget:number;reviewTarget:number;newTarget:number;missedDays:number;
+ dailyNewCap?:number|null;dailyReviewCap?:number|null;desiredRetention?:number;leechThreshold?:number;leechAction?:LeechAction};
 export type SavedPlanner={targetSitting:string|null;dailyMinutes:number;dailyTarget:number;missedDays:number};
 export type LatestGtSummary={gtId:string;name:string;traps:number};
 export type TodayTrapSummary={studyableTraps:number;latestGt:LatestGtSummary|null};
@@ -29,7 +33,7 @@ export type OptionShareData={attempts:number;correctPct:number;shares:{optionInd
 export type StemFinding={start:number;end:number};
 export type Graded={correct:boolean;versionId:string;answerIndex:number|null;answerIndices:number[];dueOn:string|null;
  options:{text:string;rationale:string}[];cleared:boolean;conceptId:string;sources:{label:string;url:string}[];
- optionShares?:OptionShareData|null;findings?:StemFinding[]};
+ optionShares?:OptionShareData|null;findings?:StemFinding[];leech?:LeechNotice|null};
 export type HuntItem={itemId:string;versionId:string;selectionKind:'single'|'multiple';reviewedAt:string|null;conceptId:string;title:string;stem:string;options:string[];reviewBasis:'ai'|'clinician'|null};
 export type Mode='practice'|'retest'|'hunt'|'daily'|'diagnostic'|'recheck';
 /** A question before it is answered: no key, no rationales. */
@@ -59,7 +63,7 @@ export type IntervalPreview={sure:number;unsure:number;guess:number;wrong:number
 export type UndoResult={undone:boolean;itemId:string;conceptId:string;mode:Mode};
 export type BuryResult={itemId:string;buriedUntil:string};
 export type SuspendResult={itemId:string;suspended:boolean};
-export type SuspendedItemRow={itemId:string;conceptId:string;title:string;subject:string|null;stemPreview:string;suspendedAt:string};
+export type SuspendedItemRow={itemId:string;conceptId:string;title:string;subject:string|null;stemPreview:string;suspendedAt:string;suspendReason?:'manual'|'leech';lapses?:number};
 export type QueueName='slipping'|'recent_mistakes'|'confident_misses';
 export type QueueCounts={slipping:number;recentMistakes:number;confidentMisses:number};
 export type ConceptClearance={conceptId:string;title:string;subject:string;episodeStart:string|null;
@@ -243,7 +247,23 @@ export async function answer(input:{itemId:string;versionId:string;selectedIndic
  });
  return {...graded,sources};
 }
-export const setPrefs=(p:Prefs)=>exec('select traps.set_prefs($1,$2,$3,$4,$5,$6) as r',[p.exam,p.showMarks,p.reminder,p.reminderTz??null,p.reminderEnabled??null,p.reminderChannel??null]);
+export const setPrefs=(p:Prefs)=>exec(
+ 'select traps.set_prefs($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) as r',
+ [
+  p.exam,
+  p.showMarks,
+  p.reminder,
+  p.reminderTz??null,
+  p.reminderEnabled??null,
+  p.reminderChannel??null,
+  p.dailyNewCap??null,
+  p.dailyReviewCap??null,
+  p.desiredRetention??null,
+  p.leechThreshold??null,
+  p.leechAction??null,
+  p.dailyNewCap!==undefined||p.dailyReviewCap!==undefined,
+ ],
+);
 export const studyProfile=()=>optionalRpc<StudyProfile>('select traps.study_profile() as r');
 export const savePlanner=(targetSitting:string|null,dailyMinutes:number)=>
  rpc<SavedPlanner>('select traps.save_planner($1::date,$2) as r',[targetSitting,dailyMinutes]);

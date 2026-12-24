@@ -38,6 +38,8 @@ async function ProgressContent() {
         examDate={examDate}
         dailyMinutes={dailyMinutes}
         missedDays={missedDays}
+        dailyNewCap={profile?.dailyNewCap ?? null}
+        dailyReviewCap={profile?.dailyReviewCap ?? null}
         activityDays={act}
         readiness={readiness}
         concepts={ov?.concepts ?? []}
