@@ -224,7 +224,7 @@ export function BankSkeleton() {
 
         <div className="rd-bank-chips">
           {[62, 82, 84, 68].map((w, idx) => (
-            <Skeleton key={idx} width={w} height={34} radius="pill" />
+            <Skeleton key={idx} width={w} height={36} radius="pill" />
           ))}
         </div>
 

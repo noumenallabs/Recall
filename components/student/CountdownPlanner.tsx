@@ -9,6 +9,7 @@ import {
 } from '../../lib/countdown-planner';
 import type { RegisterRow } from '../../lib/traps';
 import { TimelineBar } from '../svg/Charts';
+import { Chip } from '../ui';
 import { previewActions, realActions } from './actions';
 
 const DEFAULT_HORIZON_DAYS = 90;
@@ -175,20 +176,19 @@ export function CountdownPlanner({
           />
         </label>
 
-        <div className="platform-chips" role="group" aria-label="Daily study minutes">
+        <div className="student-chips" role="group" aria-label="Daily study minutes">
           {MINUTE_OPTIONS.map((minutes) => {
             const isSelected = dailyMinutes === minutes;
             return (
-              <button
+              <Chip
                 key={minutes}
-                type="button"
-                className="platform-chip"
-                aria-pressed={isSelected}
+                selected={isSelected}
+                showCheck={false}
                 data-selected={isSelected ? 'true' : 'false'}
                 onClick={() => handleDailyMinutesChange(minutes)}
               >
                 {minutes} min
-              </button>
+              </Chip>
             );
           })}
         </div>

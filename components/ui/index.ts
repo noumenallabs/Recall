@@ -19,7 +19,7 @@ export type {StatProps} from './Stat';
 export {TextField, NumberField, DateField, SelectField, TextareaField} from './Field';
 export type {TextFieldProps, NumberFieldProps, DateFieldProps, SelectFieldProps, TextareaFieldProps} from './Field';
 export {Chip, Tag} from './Chip';
-export type {ChipProps} from './Chip';
+export type {ChipProps, ChipSize} from './Chip';
 export {OptionButton} from './OptionButton';
 export type {OptionButtonProps, OptionState} from './OptionButton';
 export {ConfidenceStrip, formatIntervalDays} from './ConfidenceStrip';

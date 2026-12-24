@@ -2,6 +2,7 @@
 
 import {useMemo, useState} from 'react';
 import type {ActivityDay} from '../../lib/traps';
+import {Chip} from '../ui';
 
 const DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
@@ -81,22 +82,20 @@ export function ActivityCalendar({
       <div className="mp-cal__head">
         <h2 className="ms2-h2">{headingText}</h2>
         <div className="student-actions-row" role="group" aria-label="Choose month">
-          <button
-            type="button"
-            className="ui-chip"
-            aria-pressed={offset === -1}
+          <Chip
+            selected={offset === -1}
+            showCheck={false}
             onClick={() => setOffset(-1)}
           >
             Previous month
-          </button>
-          <button
-            type="button"
-            className="ui-chip"
-            aria-pressed={offset === 0}
+          </Chip>
+          <Chip
+            selected={offset === 0}
+            showCheck={false}
             onClick={() => setOffset(0)}
           >
             This month
-          </button>
+          </Chip>
         </div>
       </div>
 

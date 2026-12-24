@@ -3,7 +3,7 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
 import type {ChangeEvent, FormEvent, KeyboardEvent, ReactNode} from 'react';
 import {useRouter} from 'next/navigation';
-import {Button, Chip, DateField, NumberField, RadioGroup, SelectField, TextField, Tag, useAnnouncer} from '../ui';
+import {Button, Chip, DateField, NumberField, RadioGroup, SegmentedTabs, SelectField, TextField, Tag, useAnnouncer} from '../ui';
 import {searchConcepts} from '../../lib/concept-search';
 import type {ConceptEntry} from '../../lib/concept-search';
 import type {Subject} from '../../lib/traps';
@@ -813,29 +813,24 @@ export function LogFlow({
         <p>Add each answer you got wrong without flagging it.</p>
         {notice ? <p className="student-notice">{notice}</p> : null}
 
-        <div className="rd-bulk-tabs" role="tablist" aria-label="Entry method">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={inputMode === 'single'}
-            className={`rd-set-seg__btn${inputMode === 'single' ? ' rd-set-seg__btn--on' : ''}`}
-            onClick={() => setInputMode('single')}
-          >
-            One by one
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={inputMode === 'bulk'}
-            className={`rd-set-seg__btn${inputMode === 'bulk' ? ' rd-set-seg__btn--on' : ''}`}
-            onClick={() => setInputMode('bulk')}
-          >
-            Bulk import
-          </button>
-        </div>
+        <SegmentedTabs
+          mode="tablist"
+          label="Entry method"
+          value={inputMode}
+          onChange={setInputMode}
+          items={[
+            {id: 'single', label: 'One by one', tabId: 'log-mode-tab-single', controls: 'log-mode-panel-single'},
+            {id: 'bulk', label: 'Bulk import', tabId: 'log-mode-tab-bulk', controls: 'log-mode-panel-bulk'},
+          ]}
+        />
 
         {inputMode === 'bulk' ? (
-          <section className="rd-bulk-panel" aria-label="Bulk Grand Test import">
+          <section
+            id="log-mode-panel-bulk"
+            role="tabpanel"
+            aria-labelledby="log-mode-tab-bulk"
+            className="rd-bulk-panel"
+          >
             {bulkRows === null ? (
               <>
                 <p className="ui-small student-muted" style={{margin: 0}}>
@@ -916,7 +911,12 @@ export function LogFlow({
             )}
           </section>
         ) : (
-          <>
+          <div
+            id="log-mode-panel-single"
+            role="tabpanel"
+            aria-labelledby="log-mode-tab-single"
+            className="student-stack"
+          >
             <TextField
               id="concept-search"
               label="Concept"
@@ -1020,7 +1020,7 @@ export function LogFlow({
                 </div>
               </div>
             </details>
-          </>
+          </div>
         )}
 
         <section aria-label="Added traps" className="student-section">
