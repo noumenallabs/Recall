@@ -3,8 +3,9 @@
 import {useEffect, useRef, useState} from 'react';
 import type {ChangeEvent, ReactNode} from 'react';
 import Link from 'next/link';
+import {useRouter} from 'next/navigation';
 import {Button, LinkButton, SegmentedTabs, TextField, useAnnouncer} from '../ui';
-import type {ConceptRow, Prefs, ReminderChannel, Subject} from '../../lib/traps';
+import type {BankSubject, ConceptRow, Prefs, ReminderChannel, Subject} from '../../lib/traps';
 import {examMeta} from '../../lib/onboarding';
 import {COMMON_TIMEZONES, isValidTimeZone} from '../../lib/reminder-schedule';
 import {buildAnkiTsv} from '../../lib/calibration';
@@ -83,11 +84,34 @@ function arrayBufferToBase64(buffer: ArrayBuffer | null): string {
   return window.btoa(binary);
 }
 
+function CheckCircleIcon({checked}: {checked: boolean}) {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="rd-reset-chip__icon"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="9" />
+      {checked ? <path d="M8.5 12.2l2.4 2.4 4.8-4.8" /> : null}
+    </svg>
+  );
+}
+
+const fmtCount = (n: number) => n.toLocaleString('en-IN');
+
 export function SettingsForm({
   initial,
   hasPushSubscription = false,
   vapidPublicKey = null,
   subjects = [],
+  bankSubjects = [],
   concepts = [],
   preview = false,
   showOnboarding = false,
@@ -100,6 +124,7 @@ export function SettingsForm({
   hasPushSubscription?: boolean;
   vapidPublicKey?: string | null;
   subjects?: readonly Subject[];
+  bankSubjects?: readonly BankSubject[];
   concepts?: readonly ConceptRow[];
   preview?: boolean;
   showOnboarding?: boolean;
@@ -108,6 +133,7 @@ export function SettingsForm({
   email?: string | null;
   signOutSlot?: ReactNode;
 }) {
+  const router = useRouter();
   const act = preview ? previewActions : realActions;
   const {announceAssertive, announcePolite} = useAnnouncer();
   const [exam, setExam] = useState<Prefs['exam']>(initial.exam);
@@ -127,9 +153,28 @@ export function SettingsForm({
 
   const [timeOpen, setTimeOpen] = useState(Boolean(initial.reminder));
   const [ankiImportOpen, setAnkiImportOpen] = useState(false);
+  const [resetOpen, setResetOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [upgradeOpen, setUpgradeOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
+
+  // QBank reset state
+  const [bankSubjectRows, setBankSubjectRows] = useState<BankSubject[]>(() => [...bankSubjects]);
+  useEffect(() => {
+    setBankSubjectRows([...bankSubjects]);
+  }, [bankSubjects]);
+  const [resetScope, setResetScope] = useState<'all' | 'subjects'>(() =>
+    bankSubjects.some((s) => s.answered > 0) ? 'subjects' : 'all',
+  );
+  const [selectedResetSubjects, setSelectedResetSubjects] = useState<string[]>(() => {
+    const completed = bankSubjects.filter((s) => s.total > 0 && s.answered >= s.total).map((s) => s.subject);
+    if (completed.length > 0) return completed;
+    const started = bankSubjects.filter((s) => s.answered > 0).map((s) => s.subject);
+    return started.length > 0 ? [started[0]] : [];
+  });
+  const [keepSchedules, setKeepSchedules] = useState(true);
+  const [resettingQbank, setResettingQbank] = useState(false);
+  const [resetNotice, setResetNotice] = useState<{tone: 'ok' | 'error'; text: string} | null>(null);
 
   // Anki export state
   const [ankiExportNotice, setAnkiExportNotice] = useState<string | null>(null);
@@ -645,6 +690,72 @@ export function SettingsForm({
     }
   }
 
+  const totalBankQuestions = bankSubjectRows.reduce((sum, s) => sum + s.total, 0);
+  const resetSubjectOptions: BankSubject[] =
+    bankSubjectRows.length > 0
+      ? bankSubjectRows
+      : subjects.map((subject) => ({subject, total: 0, answered: 0, correct: 0, wrong: 0, concepts: 0}));
+
+  function toggleResetSubject(subject: string) {
+    setResetNotice(null);
+    setSelectedResetSubjects((prev) =>
+      prev.includes(subject) ? prev.filter((s) => s !== subject) : [...prev, subject],
+    );
+  }
+
+  async function submitQbankReset() {
+    if (resettingQbank) return;
+    if (resetScope === 'subjects' && selectedResetSubjects.length === 0) return;
+    setResettingQbank(true);
+    setResetNotice(null);
+    try {
+      const targetSubjects = resetScope === 'all' ? null : selectedResetSubjects;
+      const r = await act.resetQbankProgressAction({
+        subjects: targetSubjects,
+        keepSchedules,
+      });
+      if (r.ok) {
+        const resetSet = targetSubjects ? new Set(targetSubjects) : null;
+        setBankSubjectRows((prev) =>
+          prev.map((row) =>
+            !resetSet || resetSet.has(row.subject)
+              ? {...row, answered: 0, correct: 0, wrong: 0}
+              : row,
+          ),
+        );
+        const msg =
+          resetScope === 'all'
+            ? 'Full QBank progress reset. All questions are back in your unseen pool.'
+            : selectedResetSubjects.length === 1
+              ? `${selectedResetSubjects[0]} reset. Questions are back in your unseen pool.`
+              : `${selectedResetSubjects.length} subjects reset. Questions are back in your unseen pool.`;
+        setResetNotice({tone: 'ok', text: msg});
+        announcePolite(msg);
+        if (!preview) router.refresh();
+      } else {
+        setResetNotice({tone: 'error', text: r.message});
+        announceAssertive(r.message);
+      }
+    } catch {
+      const msg = 'Could not reset QBank progress. Check your connection and try again.';
+      setResetNotice({tone: 'error', text: msg});
+      announceAssertive(msg);
+    } finally {
+      setResettingQbank(false);
+    }
+  }
+
+  const resetActionLabel =
+    resetScope === 'all'
+      ? totalBankQuestions > 0
+        ? `Reset full QBank (${fmtCount(totalBankQuestions)} questions)`
+        : 'Reset full QBank'
+      : selectedResetSubjects.length === 0
+        ? 'Select at least one subject'
+        : selectedResetSubjects.length === 1
+          ? 'Reset 1 selected subject'
+          : `Reset ${selectedResetSubjects.length} selected subjects`;
+
   if (deleted) {
     return (
       <section className="student-section" aria-labelledby="deleted-heading" style={{marginTop: 22}}>
@@ -1012,6 +1123,138 @@ export function SettingsForm({
                   }}
                 />
               )}
+            </div>
+          ) : null}
+
+          <button
+            type="button"
+            className="rd-set-row rd-set-row--rule"
+            aria-expanded={resetOpen}
+            aria-controls="reset-qbank-panel"
+            onClick={() => setResetOpen((v) => !v)}
+          >
+            <span className="rd-set-row__main">
+              <span className="rd-set-row__title">Reset QBank progress</span>
+              <span className="rd-meta rd-set-row__sub">
+                Start a fresh second pass without losing your account data.
+              </span>
+            </span>
+            <Chevron open={resetOpen} />
+          </button>
+          {resetOpen ? (
+            <div className="rd-set-expand rd-reset-panel" id="reset-qbank-panel">
+              <SegmentedTabs
+                mode="radiogroup"
+                size="compact"
+                label="Reset scope"
+                value={resetScope}
+                onChange={(next) => {
+                  setResetScope(next);
+                  setResetNotice(null);
+                }}
+                items={[
+                  {
+                    id: 'all',
+                    label:
+                      totalBankQuestions > 0
+                        ? `Full QBank (${fmtCount(totalBankQuestions)} questions)`
+                        : 'Full QBank',
+                  },
+                  {id: 'subjects', label: 'Specific subjects'},
+                ]}
+              />
+
+              {resetScope === 'subjects' && resetSubjectOptions.length > 0 ? (
+                <div className="rd-reset-chips" role="group" aria-label="Subjects to reset">
+                  {resetSubjectOptions.map((s) => {
+                    const selected = selectedResetSubjects.includes(s.subject);
+                    const done = s.total > 0 && s.answered >= s.total;
+                    return (
+                      <button
+                        key={s.subject}
+                        type="button"
+                        className={`rd-reset-chip${selected ? ' rd-reset-chip--selected' : ''}`}
+                        aria-pressed={selected}
+                        onClick={() => toggleResetSubject(s.subject)}
+                      >
+                        <span className="rd-reset-chip__left">
+                          <CheckCircleIcon checked={selected} />
+                          <span className="rd-reset-chip__name">{s.subject}</span>
+                        </span>
+                        {s.total > 0 ? (
+                          <span className="rd-reset-chip__meta rd-num">
+                            {fmtCount(s.answered)}/{fmtCount(s.total)}{done ? ' done' : ''}
+                          </span>
+                        ) : null}
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : null}
+
+              <label className="rd-reset-check">
+                <input
+                  type="checkbox"
+                  checked={keepSchedules}
+                  onChange={(e) => setKeepSchedules(e.target.checked)}
+                />
+                <span>Keep spaced-repetition review schedules</span>
+              </label>
+
+              <div className="rd-reset-summary">
+                <div className="rd-reset-summary__col">
+                  <p className="rd-caps rd-reset-summary__heading">Resets</p>
+                  <ul className="rd-reset-summary__list">
+                    <li>
+                      Unseen question pool for{' '}
+                      {resetScope === 'all' ? 'the full QBank' : 'selected subjects'}
+                    </li>
+                    <li>Current pass subject progress</li>
+                    {!keepSchedules ? (
+                      <li>
+                        Spaced-repetition review schedules for{' '}
+                        {resetScope === 'all' ? 'all questions' : 'selected subjects'}
+                      </li>
+                    ) : null}
+                  </ul>
+                </div>
+                <div className="rd-reset-summary__col">
+                  <p className="rd-caps rd-reset-summary__heading">Stays intact</p>
+                  <ul className="rd-reset-summary__list">
+                    <li>
+                      Saved bookmarks, logged Grand Tests, mistake entries, diagnostics, question
+                      reports, and settings
+                    </li>
+                    {keepSchedules ? <li>Spaced-repetition review schedules</li> : null}
+                  </ul>
+                </div>
+              </div>
+
+              {resetNotice ? (
+                <p
+                  className={
+                    resetNotice.tone === 'error'
+                      ? 'student-error rd-reset-notice'
+                      : 'student-notice rd-reset-notice'
+                  }
+                >
+                  {resetNotice.text}
+                </p>
+              ) : null}
+
+              <div className="rd-reset-actions">
+                <Button
+                  type="button"
+                  disabled={
+                    resettingQbank ||
+                    (resetScope === 'subjects' && selectedResetSubjects.length === 0)
+                  }
+                  loading={resettingQbank}
+                  onClick={() => void submitQbankReset()}
+                >
+                  {resetActionLabel}
+                </Button>
+              </div>
             </div>
           ) : null}
 

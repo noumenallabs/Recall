@@ -1,6 +1,6 @@
 import type {Metadata} from 'next';
 import Link from 'next/link';
-import {requireStudent, overview, resolvedIssuesCount, studyProfile, suspendedItems, SUBJECTS} from '../../../lib/traps';
+import {requireStudent, overview, resolvedIssuesCount, studyProfile, suspendedItems, bankSubjects, SUBJECTS} from '../../../lib/traps';
 import {redirect} from 'next/navigation';
 import {SettingsForm} from '../../../components/student/SettingsForm';
 import {onboardingEnabled} from '../../../lib/onboarding';
@@ -14,12 +14,13 @@ export const dynamic = 'force-dynamic';
 
 export default async function SettingsPage() {
   await requireStudent();
-  const [data, profile, user, resolved, paused] = await Promise.all([
+  const [data, profile, user, resolved, paused, bankSubjectRows] = await Promise.all([
     overview(),
     studyProfile(),
     verifiedUser(),
     resolvedIssuesCount(),
     suspendedItems(),
+    bankSubjects(),
   ]);
   const guest = Boolean((user as {isAnonymous?: boolean} | null)?.isAnonymous);
   const canUpgradeEmail = guest && Boolean(authConfig()?.smtp);
@@ -51,6 +52,7 @@ export default async function SettingsPage() {
         hasPushSubscription={profile?.hasPushSubscription ?? false}
         vapidPublicKey={process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? null}
         subjects={SUBJECTS}
+        bankSubjects={bankSubjectRows ?? []}
         concepts={data.concepts}
         showOnboarding={onboardingEnabled()}
         guest={guest}

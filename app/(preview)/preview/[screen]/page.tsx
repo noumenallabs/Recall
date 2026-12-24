@@ -449,10 +449,14 @@ function screen(name: string, query: Record<string, string | string[] | undefine
     }
     case 'bank-subject': {
       const subject = 'Anatomy';
-      const total = BANK_CONCEPTS.reduce((s, c) => s + c.total, 0);
-      const answered = BANK_CONCEPTS.reduce((s, c) => s + c.answered, 0);
-      const correct = BANK_CONCEPTS.reduce((s, c) => s + c.correct, 0);
-      const wrong = BANK_CONCEPTS.reduce((s, c) => s + c.wrong, 0);
+      const isDone = q('state') === 'done';
+      const displayConcepts = isDone
+        ? BANK_CONCEPTS.map((c) => ({...c, answered: c.total, correct: c.total - c.wrong}))
+        : BANK_CONCEPTS;
+      const total = displayConcepts.reduce((s, c) => s + c.total, 0);
+      const answered = displayConcepts.reduce((s, c) => s + c.answered, 0);
+      const correct = displayConcepts.reduce((s, c) => s + c.correct, 0);
+      const wrong = displayConcepts.reduce((s, c) => s + c.wrong, 0);
       return (
         <div className="student-stack">
           <p className="ui-caption"><Link href="/bank">All questions</Link></p>
@@ -461,7 +465,7 @@ function screen(name: string, query: Record<string, string | string[] | undefine
             <h1 className="student-h1">{subject}</h1>
           </div>
           <p className="student-muted">
-            {n(total)} questions in {n(BANK_CONCEPTS.length)} concepts. {n(answered)} answered, {n(wrong)} to fix.
+            {n(total)} questions in {n(displayConcepts.length)} concepts. {n(answered)} answered, {n(wrong)} to fix.
           </p>
           <ChartTip>
             <CoverageBar right={correct} wrong={wrong} total={total} label={subject} />
@@ -469,8 +473,8 @@ function screen(name: string, query: Record<string, string | string[] | undefine
           <CoverageLegend />
           <SubjectPracticeShell
             subject={subject}
-            concepts={BANK_CONCEPTS}
-            poolCounts={{unseen: 14, wrong: 5, guessed_right: 3, confident_miss: 2, due_week: 4, saved: 1, all: total}}
+            concepts={displayConcepts}
+            poolCounts={{unseen: isDone ? 0 : 14, wrong: 5, guessed_right: 3, confident_miss: 2, due_week: 4, saved: 1, all: total}}
             initialSetSize={20}
             preview
           />
@@ -699,6 +703,12 @@ function screen(name: string, query: Record<string, string | string[] | undefine
               reminderChannel: 'email',
             }}
             subjects={SUBJECTS}
+            bankSubjects={[
+              {subject: 'Pharmacology', total: 420, answered: 420, correct: 360, wrong: 60, concepts: 42},
+              {subject: 'Pathology', total: 510, answered: 510, correct: 430, wrong: 80, concepts: 51},
+              {subject: 'Anatomy', total: 480, answered: 310, correct: 250, wrong: 60, concepts: 48},
+              {subject: 'Medicine', total: 620, answered: 290, correct: 210, wrong: 80, concepts: 62},
+            ]}
             concepts={OVERVIEW.concepts}
             guest={isGuest}
             showOnboarding

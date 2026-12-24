@@ -148,6 +148,14 @@ export const savePlannerAction = async (input: {examDate: string | null; dailyMi
 export const savePushSubscriptionAction = async () => ok(true);
 export const deletePushSubscriptionAction = async () => ok(true);
 export const deleteMyDataAction = async () => ok(true);
+export const resetQbankProgressAction = async (input: {subjects: string[] | null; keepSchedules: boolean}) =>
+  ok({
+    scope: input.subjects && input.subjects.length > 0 ? ('subjects' as const) : ('all' as const),
+    subjects: input.subjects ?? [],
+    resetAt: `${TODAY}T00:00:00.000Z`,
+    keptSchedules: input.keepSchedules,
+    schedulesCleared: 0,
+  });
 export const markTipSeenAction = async () => ok(true);
 export const muteTipsAction = async () => ok(true);
 export const dismissFirstWeekAction = async () => ok(true);

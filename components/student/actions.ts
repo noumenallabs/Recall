@@ -18,6 +18,7 @@ import {
   previewIntervalsAction,
   removeEntryAction,
   replayOnboardingAction,
+  resetQbankProgressAction,
   advanceMockSectionAction,
   saveMockAnswerAction,
   saveMockAnswersAction,
@@ -67,6 +68,7 @@ const serverActions = {
   savePushSubscriptionAction,
   deletePushSubscriptionAction,
   deleteMyDataAction,
+  resetQbankProgressAction,
   replayOnboardingAction,
   diagnosticSummaryAction,
   tagMissAction,
@@ -97,6 +99,7 @@ const CHANGES_DATA = new Set([
   'buryItemAction',
   'suspendItemAction',
   'unsuspendItemAction',
+  'resetQbankProgressAction',
 ]);
 
 function succeeded(result: unknown): boolean {
@@ -349,6 +352,19 @@ export const previewActions: StudentActions = {
   deleteMyDataAction: async () => {
     await wait();
     return {ok: true, data: true};
+  },
+  resetQbankProgressAction: async (input) => {
+    await wait();
+    return {
+      ok: true,
+      data: {
+        scope: input.subjects && input.subjects.length > 0 ? 'subjects' : 'all',
+        subjects: input.subjects ?? [],
+        resetAt: new Date().toISOString(),
+        keptSchedules: input.keepSchedules,
+        schedulesCleared: 0,
+      },
+    };
   },
   replayOnboardingAction: async () => {
     await wait();

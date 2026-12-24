@@ -252,6 +252,9 @@ export const savePushSubscription=(input:{endpoint:string;p256dh:string;auth:str
 export const deletePushSubscription=(endpoint:string|null=null)=>
  rpc<boolean>('select traps.delete_push_subscription($1) as r',[endpoint]);
 export const deleteMyData=()=>exec('select traps.delete_my_data() as r');
+export type QbankResetResult={scope:'all'|'subjects';subjects:string[];resetAt:string;keptSchedules:boolean;schedulesCleared:number};
+export const resetQbankProgress=(subjects:string[]|null=null,keepSchedules=true)=>
+ rpc<QbankResetResult>('select traps.reset_qbank_progress($1::text[],$2) as r',[subjects,keepSchedules]);
 
 export async function onboardingState():Promise<import('./onboarding').OnboardingState|null>{
  return optionalRpc<import('./onboarding').OnboardingState>('select traps.onboarding_state() as r');
