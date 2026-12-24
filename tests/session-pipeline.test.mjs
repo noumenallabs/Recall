@@ -295,6 +295,10 @@ test('pool configuration and single-statement caller routing contracts', () => {
   const progressSrc = readFileSync('app/(student)/progress/page.tsx', 'utf8');
   assert.match(progressSrc, /\bprogressBundle\(/);
   assert.doesNotMatch(progressSrc, /Promise\.all\(\[\s*progress\(\)/);
+
+  assert.match(trapsSrc, /select traps\.home_bundle\(/);
+  assert.match(trapsSrc, /select traps\.progress_bundle\(\)/);
+  assert.match(trapsSrc, /errorCode\(e\)!=='42883'/);
 });
 
 test('runVerifiedOnceBatch sends begin, claims, all statements, and commit in one query on one checkout', async () => {

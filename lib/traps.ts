@@ -271,8 +271,18 @@ export type HomeBundle={
  resolvedIssues:number|null;
 };
 
-/** Loads all Student Home datasets in one reviewDb checkout and round trip, falling back on 42883. */
+/** Loads all Student Home datasets in one reviewDb checkout and round trip, sharing one adaptive plan and falling back on 42883. */
 export async function homeBundle(includeOnboarding:boolean):Promise<HomeBundle|null>{
+ try{
+  const res=await asVerifiedOnce<{r:HomeBundle}>(
+   includeOnboarding?'select traps.home_bundle(true) as r':'select traps.home_bundle(false) as r',
+   'home',
+  );
+  if(!res)return null;
+  return (res.rows[0]?.r??null) as HomeBundle|null;
+ }catch(e){
+  if(errorCode(e)!=='42883')throw e;
+ }
  const sqls=[
   'select traps.today_trap_summary() as r',
   'select traps.progress() as r',
@@ -319,8 +329,15 @@ export type ProgressBundle={
  profile:StudyProfile|null;
 };
 
-/** Loads all Mark sheet datasets in one reviewDb checkout and round trip, falling back on 42883. */
+/** Loads all Mark sheet datasets in one reviewDb checkout and round trip, sharing one adaptive plan and falling back on 42883. */
 export async function progressBundle():Promise<ProgressBundle|null>{
+ try{
+  const res=await asVerifiedOnce<{r:ProgressBundle}>('select traps.progress_bundle() as r','progress');
+  if(!res)return null;
+  return (res.rows[0]?.r??null) as ProgressBundle|null;
+ }catch(e){
+  if(errorCode(e)!=='42883')throw e;
+ }
  const sqls=[
   'select traps.progress() as r',
   'select traps.home() as r',

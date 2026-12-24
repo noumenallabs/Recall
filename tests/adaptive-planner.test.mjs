@@ -287,3 +287,252 @@ test('server study_profile, save_planner, adaptive daily quota, push subscriptio
   const candidatesAfter = (await asCron('traps.reminder_candidates()')).rows[0].res;
   assert.equal(candidatesAfter.length, 0);
 });
+
+test('inverted planner queries, composite bundles, EXPLAIN plans, and bounded buffer hits', async (t) => {
+  const db = new PGlite();
+  t.after(() => db.close());
+  await loadMigrations(db);
+
+  const mkActor = async (role) => {
+    const id = crypto.randomUUID();
+    await db.query(
+      'insert into gate.members(user_id, role, credential_verified_at) values($1, $2, now())',
+      [id, role],
+    );
+    return id;
+  };
+
+  const student = await mkActor('student');
+  const freshStudent = await mkActor('student');
+  const reviewer = await mkActor('reviewer');
+
+  const as = async (user, expression, args = [], role = 'recall_web') =>
+    db.transaction(async (tx) => {
+      await tx.exec(`set local role ${role}`);
+      await tx.query("select set_config('request.jwt.claims', $1, true)", [
+        JSON.stringify({sub: user}),
+      ]);
+      return tx.query(`select ${expression} as res`, args);
+    });
+
+  // Authorization: non-students denied bundle RPCs; internal helpers revoked from recall_web/recall_student
+  await assert.rejects(as(reviewer, 'traps.home_bundle(true)'), {code: '42501'});
+  await assert.rejects(as(reviewer, 'traps.progress_bundle()'), {code: '42501'});
+  await assert.rejects(as(student, 'traps.progress_with_plan($1::uuid, 20, 0)', [student]), {code: '42501'});
+  await assert.rejects(as(student, 'traps.study_profile_with_plan($1::uuid, 20, 20, 20, 0)', [student]), {code: '42501'});
+  await assert.rejects(as(student, 'traps.onboarding_state_with_plan($1::uuid, 20)', [student]), {code: '42501'});
+
+  // Seed 20 concepts and 1,000 published questions
+  const subjects = ['Medicine', 'Surgery', 'Pathology', 'Pharmacology', 'Anatomy', 'Physiology', 'Biochemistry', 'Microbiology', 'Pediatrics', 'Ophthalmology'];
+  for (let c = 0; c < 20; c++) {
+    await db.query(
+      'insert into traps.concepts(concept_id, subject, title) values($1, $2, $3)',
+      [`MED-perf-${c}`, subjects[c % subjects.length], `Perf concept ${c}`],
+    );
+  }
+  const itemIds = [];
+  const versionIds = [];
+  const conceptIds = [];
+  for (let i = 0; i < 1000; i++) {
+    const itemId = crypto.randomUUID();
+    const versionId = crypto.randomUUID();
+    const conceptId = `MED-perf-${i % 20}`;
+    itemIds.push(itemId);
+    versionIds.push(versionId);
+    conceptIds.push(conceptId);
+    const body = {
+      itemId: `PERF-q${i}`,
+      conceptId,
+      title: `Perf Q${i}`,
+      stem: `Clinical vignette ${i}. `.repeat(10),
+      options: [0, 1, 2, 3].map((k) => ({text: `Option ${k}`, rationale: `Rationale ${k}`})),
+      answerIndex: 1,
+      anchors: [],
+    };
+    await db.query("insert into gate.items(id, kind, tier, purpose) values($1, 'question', 'C', 'normal')", [itemId]);
+    await db.query('insert into gate.versions(id, item_id, body) values($1, $2, $3::jsonb)', [versionId, itemId, JSON.stringify(body)]);
+    await db.query("insert into traps.published(item_id, kind, concept_id, body, version_id) values($1, 'question', $2, $3::jsonb, $4)", [itemId, conceptId, JSON.stringify(body), versionId]);
+  }
+
+  // Seed 400 attempts across 30 days (days 3..32 ago -> 2 missed days), 195 scheduled + 5 unscheduled attempted
+  for (let i = 0; i < 400; i++) {
+    const dayAgo = 3 + (i % 30);
+    const idx = i % 200;
+    const mode = i % 3 === 0 ? 'daily' : 'practice';
+    await db.query(
+      `insert into traps.attempts(student_id, concept_id, item_id, version_id, chosen, choice_indices, correct, confidence, mode, result_cleared, created_at)
+       values($1, $2, $3, $4, 1, array[1], $5, 'sure', $6, false, clock_timestamp() - ($7 || ' days')::interval)`,
+      [student, conceptIds[idx], itemIds[idx], versionIds[idx], i % 2 === 0, mode, String(dayAgo)],
+    );
+  }
+  for (let idx = 0; idx < 195; idx++) {
+    const dueOffset = idx < 30 ? -1 : idx < 110 ? 5 : 20;
+    const intervalDays = idx < 30 ? 1 : idx < 110 ? 7 : 21;
+    await db.query(
+      `insert into traps.item_schedule(student_id, item_id, concept_id, interval_days, due_on, reps, lapses, last_at)
+       values($1, $2, $3, $4, traps.today() + $5::int, 2, 0, clock_timestamp() - interval '3 days')`,
+      [student, itemIds[idx], conceptIds[idx], intervalDays, dueOffset],
+    );
+  }
+  await db.exec('vacuum analyze');
+
+  // Helper to verify bundle parity with standalone RPCs
+  const assertBundleParity = async (label) => {
+    const [
+      homeTrue,
+      homeFalse,
+      progBundle,
+      trapSummary,
+      prog,
+      home,
+      act7,
+      act60,
+      ob,
+      queues,
+      resolvedIssues,
+      overview,
+      readiness,
+      profile,
+    ] = await Promise.all([
+      as(student, 'traps.home_bundle(true)').then((r) => r.rows[0].res),
+      as(student, 'traps.home_bundle(false)').then((r) => r.rows[0].res),
+      as(student, 'traps.progress_bundle()').then((r) => r.rows[0].res),
+      as(student, 'traps.today_trap_summary()').then((r) => r.rows[0].res),
+      as(student, 'traps.progress()').then((r) => r.rows[0].res),
+      as(student, 'traps.home()').then((r) => r.rows[0].res),
+      as(student, 'traps.activity(7)').then((r) => r.rows[0].res),
+      as(student, 'traps.activity(60)').then((r) => r.rows[0].res),
+      as(student, 'traps.onboarding_state()').then((r) => r.rows[0].res),
+      as(student, 'traps.queue_counts()').then((r) => r.rows[0].res),
+      as(student, 'traps.resolved_issues_count()').then((r) => r.rows[0].res),
+      as(student, 'traps.overview()').then((r) => r.rows[0].res),
+      as(student, 'traps.subject_readiness()').then((r) => r.rows[0].res),
+      as(student, 'traps.study_profile()').then((r) => r.rows[0].res),
+    ]);
+
+    assert.deepEqual(homeTrue, {trapSummary, progress: prog, home, activity: act7, onboarding: ob, queues, resolvedIssues}, `${label}: home_bundle(true) mismatch`);
+    assert.deepEqual(homeFalse, {trapSummary, progress: prog, home, activity: act7, onboarding: null, queues, resolvedIssues}, `${label}: home_bundle(false) mismatch`);
+    assert.deepEqual(progBundle, {progress: prog, home, onboarding: ob, overview, activity: act60, readiness, profile}, `${label}: progress_bundle() mismatch`);
+  };
+
+  // 1. Parity with null target_sitting
+  await assertBundleParity('null target_sitting');
+
+  // 2. Parity with active target_sitting (60 days out, 60 min/day)
+  // 1000 published - 195 scheduled - 5 unscheduled attempted = 800 unseen; missedDays = 2;
+  // baseStudyDays = 53 -> effectiveDays = 51; budget = 40; reviewCap = 24; dueNow = 30 -> reviewTarget = 24;
+  // remainingBudget = 16; requiredNew = ceil(800/51) = 16 -> newTarget = 16; dailyTarget = 40.
+  const today = (await db.query('select traps.today()::text as d')).rows[0].d;
+  await as(student, 'traps.save_planner($1::date, $2)', [addDaysIso(today, 60), 60]);
+  const activePlan = (await db.query('select * from traps.adaptive_daily_plan($1)', [student])).rows[0];
+  assert.deepEqual(activePlan, {
+    daily_target: 40,
+    review_target: 24,
+    new_target: 16,
+    missed_days: 2,
+    has_plan: true,
+  });
+  await assertBundleParity('active target_sitting');
+
+  // 3. Buffer window boundary (5 days left <= 7 buffer days -> reviewCap = full budget)
+  await as(student, 'traps.save_planner($1::date, $2)', [addDaysIso(today, 5), 45]);
+  const bufferPlan = (await db.query('select * from traps.adaptive_daily_plan($1)', [student])).rows[0];
+  assert.equal(bufferPlan.review_target, 30);
+  assert.equal(bufferPlan.new_target, 0);
+  assert.equal(bufferPlan.daily_target, 30);
+
+  // Restore 60-day active plan for EXPLAIN & buffer-hit assertions
+  await as(student, 'traps.save_planner($1::date, $2)', [addDaysIso(today, 60), 60]);
+
+  // 4. EXPLAIN (ANALYZE, BUFFERS) checks
+  const todayStart = (await db.query("select (traps.today()::timestamp at time zone 'Asia/Kolkata') as t")).rows[0].t;
+  const winStart = (await db.query("select clock_timestamp() - interval '60 days' as t")).rows[0].t;
+  const missedExplain = (
+    await db.query(
+      `explain (analyze, buffers)
+       select (a.created_at at time zone 'Asia/Kolkata')::date
+       from traps.attempts a
+       where a.student_id = $1
+         and a.created_at < $2
+         and a.created_at > $3
+       order by a.created_at desc
+       limit 1`,
+      [student, todayStart, winStart],
+    )
+  ).rows.map((r) => r['QUERY PLAN']).join('\n');
+  assert.match(missedExplain, /attempts_student_created_idx/, 'recent_missed_days must use attempts_student_created_idx');
+  assert.match(missedExplain, /rows=1(?:\.00)? loops=1/, 'recent_missed_days must read at most 1 row');
+
+  // Verify adaptive_daily_plan() does not contain a full-bank left join from traps.published
+  const planFnDef = (await db.query("select pg_get_functiondef('traps.adaptive_daily_plan(uuid)'::regprocedure) as def")).rows[0].def;
+  assert.doesNotMatch(planFnDef, /from\s+pub\b[\s\S]*left\s+join/i, 'adaptive_daily_plan must not left-join full published bank');
+
+  // Verify onboarding_state_with_plan() hoists scalar threshold out of HAVING and skips planner when no daily attempts
+  const obFnDef = (await db.query("select pg_get_functiondef('traps.onboarding_state_with_plan(uuid,int)'::regprocedure) as def")).rows[0].def;
+  assert.doesNotMatch(obFnDef, /having\s+count\(\*\)\s*>=\s*traps\.student_daily_size/i, 'HAVING must use a scalar variable, not call student_daily_size()');
+
+  // Verify bounded shared buffer hits for onboarding_state() and recent_missed_days()
+  const parseTopHits = (rows) => {
+    const line = rows.map((r) => r['QUERY PLAN']).find((l) => /^\s*Buffers:/.test(l));
+    const m = line && /shared hit=(\d+)/.exec(line);
+    return m ? Number(m[1]) : Infinity;
+  };
+  const missedHits = parseTopHits(
+    (await db.query('explain (analyze, buffers) select traps.recent_missed_days($1)', [student])).rows,
+  );
+  assert.ok(missedHits <= 10, `expected recent_missed_days shared hits <= 10, got ${missedHits}`);
+
+  const obExplain = await db.transaction(async (tx) => {
+    await tx.exec('set local role recall_web');
+    await tx.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({sub: student})]);
+    return tx.query('explain (analyze, buffers) select traps.onboarding_state() as r');
+  });
+  const obHits = parseTopHits(obExplain.rows);
+  assert.ok(obHits < 250, `expected onboarding_state shared hits < 250 (previously 1,833), got ${obHits}`);
+
+  // 5. Instrument adaptive_daily_plan() in a rolled-back transaction to prove exact call counts:
+  //    - onboarding_state() with no daily attempts: 0 calls
+  //    - onboarding_state() with 30 days of daily attempts: 1 call
+  //    - home_bundle(true): 1 call
+  //    - progress_bundle(): 1 call
+  class RollbackSentinel extends Error {}
+  try {
+    await db.transaction(async (tx) => {
+      await tx.exec(`
+        create temp table _plan_calls (n int) on commit drop;
+        alter function traps.adaptive_daily_plan(uuid) rename to adaptive_daily_plan_impl;
+        create function traps.adaptive_daily_plan(
+          p_student uuid,
+          out daily_target int,
+          out review_target int,
+          out new_target int,
+          out missed_days int,
+          out has_plan boolean
+        ) returns record
+        language plpgsql volatile security definer set search_path = pg_catalog, gate, traps as $wrap$
+        begin
+          insert into pg_temp._plan_calls values (1);
+          select * into daily_target, review_target, new_target, missed_days, has_plan
+          from traps.adaptive_daily_plan_impl(p_student);
+        end;
+        $wrap$;
+      `);
+
+      const countCalls = async (actorId, expr) => {
+        await tx.exec('delete from pg_temp._plan_calls');
+        await tx.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({sub: actorId})]);
+        await tx.query(`select ${expr}`);
+        return (await tx.query('select count(*)::int as c from pg_temp._plan_calls')).rows[0].c;
+      };
+
+      assert.equal(await countCalls(freshStudent, 'traps.onboarding_state()'), 0, 'onboarding_state should skip planner when student has no daily attempts');
+      assert.equal(await countCalls(student, 'traps.onboarding_state()'), 1, 'onboarding_state should invoke planner once across 30 study days');
+      assert.equal(await countCalls(student, 'traps.home_bundle(true)'), 1, 'home_bundle(true) should invoke planner once');
+      assert.equal(await countCalls(student, 'traps.progress_bundle()'), 1, 'progress_bundle() should invoke planner once');
+
+      throw new RollbackSentinel();
+    });
+  } catch (err) {
+    if (!(err instanceof RollbackSentinel)) throw err;
+  }
+});
