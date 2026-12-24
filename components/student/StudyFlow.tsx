@@ -10,7 +10,7 @@ import {useReviewShortcuts} from './useReviewShortcuts';
 import {FocusHeader} from './FocusHeader';
 import {ReviewProvenance} from './ReviewProvenance';
 import {PracticeSessionShell, PracticeSessionSummary} from './PracticeSessionShell';
-import {usePracticeSession} from './usePracticeSession';
+import {usePracticeSession, useShortcutsEnabled} from './usePracticeSession';
 import {ClearedStamp} from '../svg/BrandMark';
 import {ClearedMark, TrapMarginHook} from '../svg/ExamPrimitives';
 
@@ -18,6 +18,7 @@ type Phase = 'read' | 'test' | 'done';
 
 export function StudyFlow({initial, preview = false}: {initial: StudyCard | null; preview?: boolean}) {
   const act = preview ? previewActions : realActions;
+  const [shortcutsEnabled] = useShortcutsEnabled();
   const [card, setCard] = useState<StudyCard | null>(initial);
   const [position, setPosition] = useState(1);
   const [phase, setPhase] = useState<Phase>(initial ? 'read' : 'done');
@@ -297,18 +298,18 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
                 type="button"
                 className="q2-sticky__link"
                 disabled={Boolean(actionBusy)}
-                aria-keyshortcuts="b"
+                aria-keyshortcuts={shortcutsEnabled ? 'b' : undefined}
                 onClick={() => void bury()}
               >
                 <EyeOff size={14} strokeWidth={1.7} aria-hidden="true" />
                 <span>{actionBusy === 'bury' ? 'Burying…' : 'Bury'}</span>
-                <kbd className="mp-kbd" aria-hidden="true">B</kbd>
+                {shortcutsEnabled ? <kbd className="mp-kbd" aria-hidden="true">B</kbd> : null}
               </button>
               <button
                 type="button"
                 className="q2-sticky__link"
                 disabled={Boolean(actionBusy)}
-                aria-keyshortcuts="Shift+S"
+                aria-keyshortcuts={shortcutsEnabled ? 'Shift+S' : undefined}
                 onClick={() => void suspend()}
               >
                 <PauseCircle size={14} strokeWidth={1.7} aria-hidden="true" />
@@ -316,9 +317,16 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
               </button>
             </span>
           </div>
-          <Button size="lg" className="student-cta q2-sticky__btn" onClick={() => setPhase('test')} aria-keyshortcuts="Space Enter">
+          <Button
+            size="lg"
+            className="student-cta q2-sticky__btn"
+            onClick={() => setPhase('test')}
+            aria-keyshortcuts={shortcutsEnabled ? 'Space Enter' : 'Enter'}
+          >
             I’ve read it. Test me
-            <kbd className="mp-kbd mp-kbd--btn" aria-hidden="true">Space</kbd>
+            <kbd className="mp-kbd mp-kbd--btn" aria-hidden="true">
+              {shortcutsEnabled ? 'Space' : 'Enter'}
+            </kbd>
           </Button>
         </div>
       </>

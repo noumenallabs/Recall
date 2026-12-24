@@ -3,6 +3,7 @@
 import {useEffect} from 'react';
 import type {Confidence} from '../ui';
 import {resolveReviewShortcut} from '../../lib/review-shortcuts.mjs';
+import {useShortcutsEnabled} from './usePracticeSession';
 
 export type ReviewShortcutOptions = {
   enabled: boolean;
@@ -34,6 +35,8 @@ function isEditableElement(target: HTMLElement | null): boolean {
  * Unified keyboard-shortcut hook shared by QuizFlow and StudyFlow across read, test, and reveal phases.
  */
 export function useReviewShortcuts(options: ReviewShortcutOptions) {
+  const [shortcutsEnabled] = useShortcutsEnabled();
+
   useEffect(() => {
     if (!options.enabled) return;
 
@@ -60,6 +63,7 @@ export function useReviewShortcuts(options: ReviewShortcutOptions) {
           canUndo: options.canUndo,
           canBury: options.canBury,
           canSuspend: options.canSuspend,
+          shortcutsEnabled,
         },
       );
 
