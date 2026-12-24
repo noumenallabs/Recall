@@ -1,7 +1,7 @@
 import type {Metadata} from 'next';
 import Link from 'next/link';
 import {notFound, redirect} from 'next/navigation';
-import {bankConcepts, bankPoolSourceCounts, getSetSize, requireStudent} from '../../../../lib/traps';
+import {bankSubjectBundle, requireStudent} from '../../../../lib/traps';
 import {byTitle} from '../../../../lib/bank-links';
 import {SubjectMark} from '../../../../components/ui';
 import {ChartTip} from '../../../../components/student/charts/ChartTip';
@@ -23,11 +23,10 @@ const n = (x: number) => x.toLocaleString('en-IN');
 export default async function BankSubjectPage({params}: {params: Promise<{subject: string}>}) {
   await requireStudent();
   const subject = decodeURIComponent((await params).subject);
-  const [found, poolCounts, savedSize] = await Promise.all([
-    bankConcepts(subject),
-    bankPoolSourceCounts([subject], null, 'any'),
-    getSetSize(),
-  ]);
+  const bundle = await bankSubjectBundle(subject);
+  const found = bundle?.concepts ?? null;
+  const poolCounts = bundle?.poolCounts ?? null;
+  const savedSize = bundle?.savedSize ?? 20;
   if (!found) redirect('/');
   if (found.length === 0) notFound();
   const concepts = byTitle(found);

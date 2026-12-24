@@ -8,7 +8,7 @@ import { createHmac, randomBytes, randomInt, timingSafeEqual } from 'node:crypto
 import { headers } from 'next/headers';
 import { cache } from 'react';
 import { INVITED_SESSION_MAX_AGE_SECONDS, invitedSessionIsCurrent, sessionIsCurrentForRole } from './session-policy';
-import { claimsSql, errorCode, runVerifiedOnceBatch, runVerifiedPipelined } from './session-pipeline';
+import { claimsSql, errorCode, runVerifiedOnceBatch, runVerifiedPipelined, runVerifiedPipelinedBatch, type PipelinedStatement } from './session-pipeline';
 
 const local=(u:URL)=>['localhost','127.0.0.1','[::1]'].includes(u.hostname);
 const postgres=(raw:string)=>{
@@ -365,7 +365,7 @@ export async function guestUpgradeResolveConflict(
 }
 
 export { errorCode };
-export type RuntimeTiming = 'rpc' | 'answer' | 'home' | 'progress' | 'daily';
+export type RuntimeTiming = 'rpc' | 'answer' | 'home' | 'progress' | 'daily' | 'settings' | 'traps' | 'mock' | 'bank-subject' | 'bank-practice';
 
 async function withVerifiedSession<T>(
  run:(c:import('pg').PoolClient, userId:string, lap:()=>number)=>Promise<T>,
@@ -480,6 +480,43 @@ export async function asVerifiedPipelined<T = any>(sql:string, args:unknown[], t
    const ms=(n:number)=>Math.round(n*10)/10;
    // Static labels and durations only: no URLs, IDs, IPs or request payloads.
    console.info(JSON.stringify({event:'recall_rpc_timing',op:timing,ok,pipelined:true,authMs:ms(auth),poolMs:ms(pool),
+    dbMs:ms(db),totalMs:ms(performance.now()-start)}));
+  }
+ }
+}
+
+/**
+ * Runs multiple parameterized statements as the verified user in a single pipelined
+ * round trip on one `reviewDb` checkout (`begin; claims`, stmt1, stmt2, ..., `commit`).
+ */
+export async function asVerifiedPipelinedBatch(
+ statements: readonly PipelinedStatement[],
+ timing?: RuntimeTiming
+): Promise<{ rows: unknown[] }[] | null> {
+ const log = Boolean(timing) && process.env.RECALL_PERF_LOGS === '1';
+ const start = log ? performance.now() : 0;
+ let auth=0, pool=0, db=0, ok=false;
+ try{
+  const user=await verifiedUser();
+  if(log) auth=performance.now()-start;
+  if(!user)return null;
+  let mark=log?performance.now():0;
+  const result=await runVerifiedPipelinedBatch(
+   ()=>provider().reviewDb.connect(),
+   user.id,
+   statements,
+   log?{
+    onConnected:()=>{ pool=performance.now()-mark; mark=performance.now(); },
+    onSettled:()=>{ db=performance.now()-mark; },
+   }:undefined,
+  );
+  ok=true;
+  return result;
+ }finally{
+  if(log) {
+   const ms=(n:number)=>Math.round(n*10)/10;
+   // Static labels and durations only: no URLs, IDs, IPs or request payloads.
+   console.info(JSON.stringify({event:'recall_rpc_timing',op:timing,ok,pipelined:true,batch:true,authMs:ms(auth),poolMs:ms(pool),
     dbMs:ms(db),totalMs:ms(performance.now()-start)}));
   }
  }
