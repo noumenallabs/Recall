@@ -1,5 +1,7 @@
 export {Button, LinkButton, buttonClassName} from './Button';
 export type {ButtonProps, ButtonSize, ButtonVariant, LinkButtonProps} from './Button';
+export {FileUploadButton} from './FileUploadButton';
+export type {FileUploadButtonProps} from './FileUploadButton';
 export {PendingLink} from './PendingLink';
 export type {PendingLinkProps} from './PendingLink';
 export {Skeleton, SkeletonContainer} from './Skeleton';

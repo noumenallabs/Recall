@@ -1,9 +1,9 @@
 'use client';
 
 import {useEffect, useRef, useState} from 'react';
-import type {ChangeEvent, ReactNode} from 'react';
+import type {ReactNode} from 'react';
 import Link from 'next/link';
-import {Button, LinkButton, SegmentedTabs, TextField, useAnnouncer} from '../ui';
+import {Button, FileUploadButton, LinkButton, SegmentedTabs, TextField, useAnnouncer} from '../ui';
 import type {ConceptRow, Prefs, ReminderChannel, Subject} from '../../lib/traps';
 import {examMeta} from '../../lib/onboarding';
 import {COMMON_TIMEZONES, isValidTimeZone} from '../../lib/reminder-schedule';
@@ -136,7 +136,6 @@ export function SettingsForm({
   const [ankiExporting, setAnkiExporting] = useState(false);
 
   // Anki import state
-  const ankiFileRef = useRef<HTMLInputElement | null>(null);
   const [ankiParsing, setAnkiParsing] = useState(false);
   const [ankiError, setAnkiError] = useState<{error: string; recovery: string} | null>(null);
   const [ankiDeckName, setAnkiDeckName] = useState('Anki import');
@@ -478,11 +477,7 @@ export function SettingsForm({
     setAnkiDoneNotice(null);
   }
 
-  async function handleAnkiFile(event: ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0];
-    event.target.value = '';
-    if (!file) return;
-
+  async function handleAnkiFile(file: File) {
     setAnkiError(null);
     setAnkiDoneNotice(null);
     const lower = file.name.toLowerCase();
@@ -955,14 +950,6 @@ export function SettingsForm({
           </button>
           {ankiImportOpen ? (
             <div className="rd-set-expand">
-              <input
-                ref={ankiFileRef}
-                type="file"
-                accept=".apkg,.tsv,.txt,text/tab-separated-values,text/plain"
-                className="sr-only"
-                id="anki-import-file"
-                onChange={(e) => void handleAnkiFile(e)}
-              />
               {ankiRows === null ? (
                 <div className="rd-bulk-panel">
                   <p className="ui-small student-muted" style={{margin: 0}}>
@@ -970,14 +957,15 @@ export function SettingsForm({
                     HTML is stripped and nothing is saved until you confirm.
                   </p>
                   <div>
-                    <Button
-                      type="button"
+                    <FileUploadButton
+                      inputId="anki-import-file"
+                      accept=".apkg,.tsv,.txt,text/tab-separated-values,text/plain"
                       variant="secondary"
                       loading={ankiParsing}
-                      onClick={() => ankiFileRef.current?.click()}
+                      onFileSelect={handleAnkiFile}
                     >
                       {ankiParsing ? 'Reading Anki deck…' : 'Choose .apkg or .tsv file'}
-                    </Button>
+                    </FileUploadButton>
                   </div>
                   {ankiDoneNotice ? (
                     <p className="student-notice">
