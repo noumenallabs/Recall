@@ -1,5 +1,5 @@
 import type {Metadata} from 'next';
-import {requireStudent, settingsBundle} from '../../../lib/traps';
+import {requireStudent, settingsBundle, SUBJECTS} from '../../../lib/traps';
 import {SettingsForm} from '../../../components/student/SettingsForm';
 import {onboardingEnabled, sittingMonthOptions} from '../../../lib/onboarding';
 import {signOut} from '../../actions';
@@ -47,6 +47,8 @@ export default async function SettingsPage() {
         hasPushSubscription={profile?.hasPushSubscription ?? false}
         vapidPublicKey={process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? null}
         conceptCount={conceptCount}
+        subjects={SUBJECTS}
+        bankSubjects={bundle.bankSubjects ?? []}
         showOnboarding={onboardingEnabled()}
         guest={guest}
         canUpgradeEmail={canUpgradeEmail}

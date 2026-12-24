@@ -269,6 +269,9 @@ export const savePushSubscription=(input:{endpoint:string;p256dh:string;auth:str
 export const deletePushSubscription=(endpoint:string|null=null)=>
  rpc<boolean>('select traps.delete_push_subscription($1) as r',[endpoint]);
 export const deleteMyData=()=>exec('select traps.delete_my_data() as r');
+export type QbankResetResult={scope:'all'|'subjects';subjects:string[];resetAt:string;keptSchedules:boolean;schedulesCleared:number};
+export const resetQbankProgress=(subjects:string[]|null=null,keepSchedules=true)=>
+ rpc<QbankResetResult>('select traps.reset_qbank_progress($1::text[],$2) as r',[subjects,keepSchedules]);
 
 export async function onboardingState():Promise<import('./onboarding').OnboardingState|null>{
  return optionalRpc<import('./onboarding').OnboardingState>('select traps.onboarding_state() as r');
@@ -396,6 +399,7 @@ export type SettingsBundle={
  counts:SettingsCounts|null;
  profile:StudyProfile|null;
  resolvedIssues:number|null;
+ bankSubjects:BankSubject[]|null;
 };
 
 /** Loads all Settings datasets in one reviewDb checkout and round trip, falling back on 42883. */
@@ -404,6 +408,7 @@ export async function settingsBundle():Promise<SettingsBundle|null>{
   'select traps.settings_counts() as r',
   'select traps.study_profile() as r',
   'select traps.resolved_issues_count() as r',
+  'select traps.bank_subjects() as r',
  ];
  try{
   const res=await asVerifiedOnceBatch(sqls,'settings');
@@ -412,15 +417,17 @@ export async function settingsBundle():Promise<SettingsBundle|null>{
    counts:unwrapRow<SettingsCounts>(res[0]),
    profile:unwrapRow<StudyProfile>(res[1]),
    resolvedIssues:unwrapRow<number>(res[2]),
+   bankSubjects:unwrapRow<BankSubject[]>(res[3]),
   };
  }catch(e){
   if(errorCode(e)!=='42883')throw e;
-  const [counts,profile,resolvedIssues]=await Promise.all([
+  const [counts,profile,resolvedIssues,subjects]=await Promise.all([
    settingsCounts(),
    studyProfile(),
    resolvedIssuesCount(),
+   bankSubjects(),
   ]);
-  return {counts,profile,resolvedIssues};
+  return {counts,profile,resolvedIssues,bankSubjects:subjects};
  }
 }
 

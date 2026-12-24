@@ -396,6 +396,30 @@ export async function deleteMyDataAction(confirm:string){
  }
  return r;
 }
+export async function resetQbankProgressAction(input:{subjects:string[]|null;keepSchedules:boolean}){
+ if(!input||typeof input.keepSchedules!=='boolean')return {ok:false,message:'Check your reset selection.'} as const;
+ let cleanSubjects:string[]|null=null;
+ if(input.subjects!==null){
+  if(!Array.isArray(input.subjects)||input.subjects.length===0)
+   return {ok:false,message:'Choose at least one subject to reset.'} as const;
+  const valid=input.subjects.filter(s=>typeof s==='string'&&(traps.SUBJECTS as readonly string[]).includes(s));
+  if(valid.length!==input.subjects.length)
+   return {ok:false,message:'Choose valid subjects to reset.'} as const;
+  cleanSubjects=Array.from(new Set(valid));
+ }
+ const r=await run(()=>traps.resetQbankProgress(cleanSubjects,input.keepSchedules));
+ if(r.ok){
+  revalidatePath('/bank');
+  revalidatePath('/progress');
+  revalidatePath('/settings');
+  if(cleanSubjects){
+   for(const s of cleanSubjects)revalidatePath(`/bank/${encodeURIComponent(s)}`);
+  }else{
+   revalidatePath('/bank/[subject]','page');
+  }
+ }
+ return r;
+}
 
 const TIP_IDS=['traps','progress','log'] as const;
 export async function markTipSeenAction(tipId:string){

@@ -1,11 +1,12 @@
 'use client';
 
-import {useEffect, useMemo, useRef, useState, useTransition} from 'react';
+import {useEffect, useMemo, useRef, useState, useSyncExternalStore, useTransition} from 'react';
 import {useRouter} from 'next/navigation';
 import {Button} from '../ui/Button';
 import {Chip} from '../ui/Chip';
 import {RadioGroup} from '../ui/RadioGroup';
 import type {BankDifficulty, BankSource, BankSourceCounts, BankSubject} from '../../lib/traps';
+import {refreshEpoch, subscribeFreshness} from '../../lib/data-freshness';
 import {DEFAULT_SET_SIZE, SET_SIZES, type SetSize} from '../../lib/paged-run';
 import {realActions} from './actions';
 
@@ -86,6 +87,7 @@ export function SetBuilder({
     [allSelected, difficulty, selectedSubjects],
   );
 
+  const freshnessEpoch = useSyncExternalStore(subscribeFreshness, refreshEpoch, () => 0);
   const countsCacheRef = useRef<Map<string, BankSourceCounts>>(
     new Map(initialCounts ? [[DEFAULT_FILTER_KEY, initialCounts]] : []),
   );
@@ -93,16 +95,15 @@ export function SetBuilder({
   activeFilterKeyRef.current = filterKey;
 
   useEffect(() => {
+    countsCacheRef.current.clear();
     if (initialCounts) {
       countsCacheRef.current.set(DEFAULT_FILTER_KEY, initialCounts);
       if (activeFilterKeyRef.current === DEFAULT_FILTER_KEY) {
         setCounts(initialCounts);
         setLoadingCounts(false);
       }
-    } else {
-      countsCacheRef.current.delete(DEFAULT_FILTER_KEY);
     }
-  }, [initialCounts]);
+  }, [initialCounts, freshnessEpoch]);
 
   useEffect(() => {
     setCountsError(null);
@@ -144,7 +145,7 @@ export function SetBuilder({
         setCountsError('Could not load question counts. Check your connection and try again.');
       });
     return () => { alive = false; };
-  }, [allSelected, countsRetry, difficulty, filterKey, preview, selectedSubjects]);
+  }, [allSelected, countsRetry, difficulty, filterKey, freshnessEpoch, preview, selectedSubjects]);
 
   function toggleSource(id: BankSource) {
     if (id === 'all') {

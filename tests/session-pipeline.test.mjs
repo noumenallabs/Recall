@@ -781,10 +781,12 @@ test('new student route bundles run in 1 checkout against real Recall migrations
       'select traps.settings_counts() as r',
       'select traps.study_profile() as r',
       'select traps.resolved_issues_count() as r',
+      'select traps.bank_subjects() as r',
     ],
   );
   assert.equal(settingsConnects, 1);
-  assert.equal(settingsRes.length, 3);
+  assert.equal(settingsRes.length, 4);
+  assert.ok(Array.isArray(settingsRes[3].rows[0]?.r));
   assert.equal(typeof settingsRes[0].rows[0]?.r?.conceptCount, 'number');
   assert.equal(typeof settingsRes[1].rows[0]?.r?.exam, 'string');
   assert.equal(settingsRes[2].rows[0]?.r, 0);
