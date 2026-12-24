@@ -284,6 +284,27 @@ test.describe('unified sticky footer and overflow sheet', () => {
     });
   }
 
+  test('Undo and More stay on screen on a 320px phone with a wide system font', async ({page}) => {
+    await page.setViewportSize({width: 320, height: 844});
+    await page.goto('/preview/study');
+    // The app uses the device font; extra spacing stands in for the widest ones.
+    await page.addStyleTag({content: '.q2-sticky__meta {letter-spacing: 0.06em}'});
+    await page.getByRole('button', {name: /Test me/}).click();
+    await page.getByRole('radio', {name: /Fixture option one/}).click();
+    await page.getByRole('radio', {name: /Sure/}).click();
+    await page.getByRole('button', {name: 'Check answer'}).click();
+    await expect(page.locator('.q2-sticky__due-text')).toBeVisible();
+
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+    const more = page.getByRole('button', {name: 'More options'});
+    const box = await more.boundingBox();
+    expect(box!.x + box!.width).toBeLessThanOrEqual(320);
+    expect((await page.locator('.q2-sticky__meta').boundingBox())!.height).toBeLessThanOrEqual(52);
+    await more.click();
+    await expect(page.getByRole('dialog', {name: 'More options'})).toBeVisible();
+  });
+
   test('desktop 1280px renders accurate kbd badges across read, pre-reveal, and post-reveal states', async ({page}) => {
     await page.setViewportSize({width: 1280, height: 800});
     await page.goto('/preview/study');

@@ -709,10 +709,11 @@
   flex: none;
 }
 
+/* Wraps to a second line when space is tight, so Undo and More never leave the screen. */
 .q2-sticky__due-text {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  min-width: 0;
+  line-height: 1.25;
+  white-space: normal;
 }
 
 .q2-sticky__actions {
