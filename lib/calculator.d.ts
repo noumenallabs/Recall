@@ -5,6 +5,8 @@ export type CalculatorState = {
   accumulator: number | null;
   operator: CalcOperator | null;
   waitingForOperand: boolean;
+  /** The shown value (from √, %, ±, MR, M+ or M-) already is the second operand. */
+  operandReady?: boolean;
   memory: number;
   error: boolean;
 };

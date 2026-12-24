@@ -1,6 +1,6 @@
 'use client';
 
-import {useRef, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import type {ReactNode} from 'react';
 import Link from 'next/link';
 import {Button, Card, FileUploadButton, LinkButton, SegmentedTabs, SelectField, TextField, useAnnouncer} from '../ui';

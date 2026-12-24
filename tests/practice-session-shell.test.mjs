@@ -81,12 +81,6 @@ test('Keyboard shortcuts toggle in Settings wires through usePracticeSession and
   const shell = src('components/student/PracticeSessionShell.tsx');
   assert.match(shell, /useShortcutsEnabled/);
   assert.match(shell, /showShortcuts=\{effectiveShowShortcuts\}/);
-  assert.match(shell, /aria-keyshortcuts=\{effectiveShowShortcuts \? 'z' : undefined\}/);
-  assert.match(shell, /aria-keyshortcuts=\{effectiveShowShortcuts \? 'b' : undefined\}/);
-  assert.match(shell, /aria-keyshortcuts=\{effectiveShowShortcuts \? 'Shift\+B' : undefined\}/);
-  assert.match(shell, /aria-keyshortcuts=\{effectiveShowShortcuts \? 'Shift\+S' : undefined\}/);
-  assert.match(shell, /\{effectiveShowShortcuts \? <kbd className="mp-kbd" aria-hidden="true">Z<\/kbd> : null\}/);
-  assert.match(shell, /\{effectiveShowShortcuts \? <kbd className="mp-kbd" aria-hidden="true">B<\/kbd> : null\}/);
 
   const reviewHook = src('components/student/useReviewShortcuts.ts');
   assert.match(reviewHook, /useShortcutsEnabled/);
@@ -94,9 +88,6 @@ test('Keyboard shortcuts toggle in Settings wires through usePracticeSession and
 
   const studyFlow = src('components/student/StudyFlow.tsx');
   assert.match(studyFlow, /useShortcutsEnabled/);
-  assert.match(studyFlow, /aria-keyshortcuts=\{shortcutsEnabled \? 'b' : undefined\}/);
-  assert.match(studyFlow, /aria-keyshortcuts=\{shortcutsEnabled \? 'Shift\+S' : undefined\}/);
-  assert.match(studyFlow, /aria-keyshortcuts=\{shortcutsEnabled \? 'Space Enter' : 'Enter'\}/);
 
   const settings = src('components/student/SettingsForm.tsx');
   assert.match(settings, /useShortcutsEnabled/);
@@ -107,6 +98,15 @@ test('Keyboard shortcuts toggle in Settings wires through usePracticeSession and
 
   const profileScope = src('components/student/ProfileScope.tsx');
   assert.match(profileScope, /const PREFIX = 'recall\.'/);
+
+  // The shared footer hides single-key hints when shortcuts are off; Enter always works.
+  const footer = src('components/student/PracticeStickyFooter.tsx');
+  for (const key of ['undo', 'bury', 'suspend']) {
+    assert.ok(footer.includes(`aria-keyshortcuts={showShortcuts ? shortcuts.${key}?.aria : undefined}`), key);
+    assert.ok(footer.includes(`{showShortcuts && shortcuts.${key} ? (`), `${key} badge`);
+  }
+  assert.match(footer, /primaryShortcut = showShortcuts \? shortcuts\.primary : \{label: 'Enter', aria: 'Enter'\}/);
+  assert.match(studyFlow, /showShortcuts=\{shortcutsEnabled\}/);
 });
 
 test('resolveReviewShortcut blocks single-character keys and Space when shortcutsEnabled is false while keeping Enter active', () => {

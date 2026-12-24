@@ -203,3 +203,27 @@ test('FocusHeader, ServerMockFlow, and MockExamFlow render ExamTools without bre
   assert.match(calcSrc, /<Sheet\b/);
   assert.doesNotMatch(calcSrc, /fetch\(/);
 });
+
+test('calculator keeps the pending operation after √, %, ±, MR and memory keys', () => {
+  const press = (keys) => {
+    let s = createCalculatorState();
+    for (const k of keys) {
+      if (/^[0-9]$/.test(k)) s = inputDigit(s, k);
+      else if ('+-*/'.includes(k)) s = inputOperator(s, k);
+      else if (k === '=') s = evaluateEquals(s);
+      else if (k === '√') s = applySqrt(s);
+      else if (k === '%') s = applyPercent(s);
+      else if (k === '±') s = toggleSign(s);
+      else s = applyMemory(s, k);
+    }
+    return s.display;
+  };
+  assert.equal(press(['5', '+', '9', '√', '+', '1', '=']), '9', '5 + √9 + 1');
+  assert.equal(press(['3', 'M+', '5', '+', 'MR', '*', '2', '=']), '16', '(5 + MR) × 2');
+  assert.equal(press(['5', '+', '4', 'M+', '+', '1', '=']), '10', 'M+ keeps the operand');
+  assert.equal(press(['5', '0', '+', '1', '0', '%', '+', '1', '=']), '56', '50 + 10% + 1');
+  assert.equal(press(['5', '%', '3']), '3', 'a digit after % starts a new entry');
+  assert.equal(press(['5', '+', '±', '+', '1', '=']), '1', '5 + (−5) + 1');
+  // Pressing two operators in a row still only swaps the operator.
+  assert.equal(press(['5', '+', '*', '2', '=']), '10');
+});
