@@ -115,3 +115,41 @@ test('mobile viewport below 960px keeps .mp-kbd hidden', async ({page}) => {
   await page.goto('/preview/practice');
   await expect(page.locator('.mp-kbd--btn')).toBeHidden();
 });
+
+test('ConceptExplorer matrix cells meet 24x24px minimum target size with zero overlap', async ({page}) => {
+  for (const route of ['/preview/bank-subject', '/kit']) {
+    await page.goto(route);
+    const matrices = page.locator('.concepts__matrix');
+    const matrixCount = await matrices.count();
+    expect(matrixCount, `${route} should render at least one .concepts__matrix`).toBeGreaterThan(0);
+
+    for (let m = 0; m < matrixCount; m += 1) {
+      const cells = matrices.nth(m).locator('.concepts__cell');
+      const cellCount = await cells.count();
+      expect(cellCount, `${route} matrix #${m} should contain .concepts__cell buttons`).toBeGreaterThan(0);
+
+      const boxes: Array<{x: number; y: number; width: number; height: number}> = [];
+      for (let i = 0; i < cellCount; i += 1) {
+        const cell = cells.nth(i);
+        if (!(await cell.isVisible())) continue;
+        const box = await cell.boundingBox();
+        expect(box, `${route} matrix #${m} cell #${i} should have a bounding box`).not.toBeNull();
+        expect(box!.width, `${route} matrix #${m} cell #${i} width >= 24px`).toBeGreaterThanOrEqual(24);
+        expect(box!.height, `${route} matrix #${m} cell #${i} height >= 24px`).toBeGreaterThanOrEqual(24);
+        boxes.push(box!);
+      }
+
+      expect(boxes.length, `${route} matrix #${m} should have visible cells`).toBeGreaterThan(0);
+
+      for (let i = 0; i < boxes.length; i += 1) {
+        const a = boxes[i];
+        for (let j = i + 1; j < boxes.length; j += 1) {
+          const b = boxes[j];
+          const overlapsX = a.x < b.x + b.width && b.x < a.x + a.width;
+          const overlapsY = a.y < b.y + b.height && b.y < a.y + a.height;
+          expect(overlapsX && overlapsY, `${route} matrix #${m} cells #${i} and #${j} must not overlap`).toBe(false);
+        }
+      }
+    }
+  }
+});
