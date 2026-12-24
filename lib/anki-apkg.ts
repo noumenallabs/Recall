@@ -1,14 +1,18 @@
 // Server-side Anki .apkg packaged deck reader and writer using Node built-ins
-// (node:sqlite, node:zlib, node:crypto, node:fs, node:os). Zero external dependencies.
+// (node:sqlite, node:zlib, node:crypto, node:fs/promises, node:os, node:util). Zero external dependencies.
 
 import {createHash, randomUUID} from 'node:crypto';
-import {mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {DatabaseSync} from 'node:sqlite';
-import {deflateRawSync, inflateRawSync} from 'node:zlib';
+import {promisify} from 'node:util';
+import {deflateRaw, inflateRaw} from 'node:zlib';
 import {MAX_APKG_BYTES, MAX_IMPORT_ROWS, stripHtmlAndMarkup} from './bulk-import.ts';
 import type {ParsedImportRow} from './bulk-import.ts';
+
+const deflateRawAsync = promisify(deflateRaw);
+const inflateRawAsync = promisify(inflateRaw);
 
 const MAX_DECOMPRESSED_BYTES = 30 * 1024 * 1024; // 30 MB zip-bomb guard
 const ZSTD_MAGIC = [0x28, 0xb5, 0x2f, 0xfd];
@@ -142,7 +146,7 @@ function readZipDirectory(buf: Buffer): ZipFileEntry[] {
   return entries;
 }
 
-function extractZipEntry(buf: Buffer, entry: ZipFileEntry): Buffer {
+async function extractZipEntry(buf: Buffer, entry: ZipFileEntry): Promise<Buffer> {
   if (entry.uncompressedSize > MAX_DECOMPRESSED_BYTES) {
     throw new ApkgError(
       'FILE_TOO_LARGE',
@@ -175,7 +179,7 @@ function extractZipEntry(buf: Buffer, entry: ZipFileEntry): Buffer {
     return Buffer.from(raw);
   }
   if (entry.method === 8) {
-    const out = inflateRawSync(raw, {maxOutputLength: MAX_DECOMPRESSED_BYTES});
+    const out = await inflateRawAsync(raw, {maxOutputLength: MAX_DECOMPRESSED_BYTES});
     return out;
   }
   if (entry.method === 93) {
@@ -192,7 +196,7 @@ function extractZipEntry(buf: Buffer, entry: ZipFileEntry): Buffer {
   );
 }
 
-export function createZipBuffer(files: {name: string; data: Buffer}[]): Buffer {
+export async function createZipBuffer(files: {name: string; data: Buffer}[]): Promise<Buffer> {
   const localParts: Buffer[] = [];
   const centralParts: Buffer[] = [];
   let offset = 0;
@@ -200,7 +204,7 @@ export function createZipBuffer(files: {name: string; data: Buffer}[]): Buffer {
   for (const file of files) {
     const nameBuf = Buffer.from(file.name, 'utf8');
     const crc = crc32(file.data);
-    const compressed = deflateRawSync(file.data);
+    const compressed = await deflateRawAsync(file.data);
     const useDeflate = compressed.length < file.data.length;
     const method = useDeflate ? 8 : 0;
     const payload = useDeflate ? compressed : file.data;
@@ -264,7 +268,7 @@ const SQLITE_HEADER = 'SQLite format 3\0';
 /**
  * Parses an Anki .apkg archive buffer into sanitized card rows with tags and optional review metadata.
  */
-export function parseApkgBuffer(buffer: Buffer, maxRows = MAX_IMPORT_ROWS): ParsedApkgDeck {
+export async function parseApkgBuffer(buffer: Buffer, maxRows = MAX_IMPORT_ROWS): Promise<ParsedApkgDeck> {
   if (!Buffer.isBuffer(buffer) || buffer.length === 0) {
     throw new ApkgError(
       'INVALID_ZIP',
@@ -285,7 +289,8 @@ export function parseApkgBuffer(buffer: Buffer, maxRows = MAX_IMPORT_ROWS): Pars
 
   // Prefer collection.anki21 (Anki 2.1 uncompressed SQLite) or collection.anki2 (Anki 2.0/legacy).
   const dbEntry = byName.get('collection.anki21') ?? byName.get('collection.anki2');
-  const hasZstdOnly = byName.has('collection.anki21b') && !dbEntry;
+  const hasAnki21b = byName.has('collection.anki21b');
+  const hasZstdOnly = hasAnki21b && !dbEntry;
 
   if (hasZstdOnly) {
     throw new ApkgError(
@@ -302,7 +307,7 @@ export function parseApkgBuffer(buffer: Buffer, maxRows = MAX_IMPORT_ROWS): Pars
     );
   }
 
-  const dbBytes = extractZipEntry(buffer, dbEntry);
+  const dbBytes = await extractZipEntry(buffer, dbEntry);
   if (hasZstdMagic(dbBytes)) {
     throw new ApkgError(
       'UNSUPPORTED_COMPRESSION',
@@ -318,12 +323,12 @@ export function parseApkgBuffer(buffer: Buffer, maxRows = MAX_IMPORT_ROWS): Pars
     );
   }
 
-  const workDir = mkdtempSync(join(tmpdir(), 'recall-apkg-read-'));
+  const workDir = await mkdtemp(join(tmpdir(), 'recall-apkg-read-'));
   const dbPath = join(workDir, 'collection.anki2');
   let db: DatabaseSync | null = null;
 
   try {
-    writeFileSync(dbPath, dbBytes);
+    await writeFile(dbPath, dbBytes);
     db = new DatabaseSync(dbPath, {readOnly: true});
 
     let deckName = 'Anki import';
@@ -340,16 +345,23 @@ export function parseApkgBuffer(buffer: Buffer, maxRows = MAX_IMPORT_ROWS): Pars
       // Deck metadata is optional; fall back to default name.
     }
 
-    const noteRows = db
-      .prepare(
-        `SELECT n.id AS nid, n.flds AS flds, n.sfld AS sfld, n.tags AS tags,
-                MIN(c.due) AS due, MAX(c.ivl) AS ivl, MAX(c.reps) AS reps, MAX(c.lapses) AS lapses
-         FROM notes n
-         LEFT JOIN cards c ON c.nid = n.id
-         GROUP BY n.id
-         ORDER BY n.id ASC`,
-      )
-      .all() as Array<{
+    const noteStmt = db.prepare(
+      `SELECT n.id AS nid, n.flds AS flds, n.sfld AS sfld, n.tags AS tags,
+              MIN(c.due) AS due, MAX(c.ivl) AS ivl, MAX(c.reps) AS reps, MAX(c.lapses) AS lapses
+       FROM notes n
+       LEFT JOIN cards c ON c.nid = n.id
+       GROUP BY n.id
+       ORDER BY n.id ASC`,
+    );
+
+    const cap = Math.max(0, maxRows);
+    const cards: ParsedImportRow[] = [];
+    let totalFound = 0;
+    let rowIdx = 0;
+
+    for (const rawRow of noteStmt.iterate()) {
+      rowIdx++;
+      const row = rawRow as {
         nid: number;
         flds: string;
         sfld: string | number | null;
@@ -358,16 +370,34 @@ export function parseApkgBuffer(buffer: Buffer, maxRows = MAX_IMPORT_ROWS): Pars
         ivl: number | null;
         reps: number | null;
         lapses: number | null;
-      }>;
+      };
+      const rawFlds = String(row.flds ?? '');
+      const sepIdx = rawFlds.indexOf('\x1f');
+      const rawFront = sepIdx === -1 ? rawFlds : rawFlds.slice(0, sepIdx);
 
-    const cards: ParsedImportRow[] = [];
-    for (let i = 0; i < noteRows.length; i++) {
-      const row = noteRows[i];
-      const fields = String(row.flds ?? '').split('\x1f');
-      const front = stripHtmlAndMarkup(fields[0] ?? '');
+      // Once preview capacity is filled, avoid sanitizing sfld/back/tags or allocating card objects.
+      if (cards.length >= cap) {
+        if (!hasAnki21b && rawFront && !/[<&[]/.test(rawFront) && /[^\s\p{Cc}\p{Cf}]/u.test(rawFront)) {
+          totalFound++;
+          continue;
+        }
+        const front = stripHtmlAndMarkup(rawFront);
+        if (!front) continue;
+        if (hasAnki21b && /please update to the latest anki version/i.test(front)) {
+          throw new ApkgError(
+            'UNSUPPORTED_COMPRESSION',
+            'This .apkg was exported in Anki 2.1.50+ zstd format (collection.anki21b).',
+            'In Anki Desktop, re-export with "Support older Anki versions" checked (legacy .apkg), or export as "Notes in Plain Text (.txt / .tsv)".',
+          );
+        }
+        totalFound++;
+        continue;
+      }
+
+      const front = stripHtmlAndMarkup(rawFront);
       if (!front) continue;
       // Skip Anki's built-in "Please update to the latest Anki version" stub card in anki21b fallbacks.
-      if (/please update to the latest anki version/i.test(front) && byName.has('collection.anki21b')) {
+      if (hasAnki21b && /please update to the latest anki version/i.test(front)) {
         throw new ApkgError(
           'UNSUPPORTED_COMPRESSION',
           'This .apkg was exported in Anki 2.1.50+ zstd format (collection.anki21b).',
@@ -375,15 +405,17 @@ export function parseApkgBuffer(buffer: Buffer, maxRows = MAX_IMPORT_ROWS): Pars
         );
       }
 
+      totalFound++;
       const sortField = stripHtmlAndMarkup(String(row.sfld ?? ''));
-      const back = stripHtmlAndMarkup(fields.slice(1).join(' '));
+      const rawBack = sepIdx === -1 ? '' : rawFlds.slice(sepIdx + 1).replace(/\x1f/g, ' ');
+      const back = stripHtmlAndMarkup(rawBack);
       const tags = String(row.tags ?? '')
         .trim()
         .split(/\s+/)
         .filter(Boolean);
 
       cards.push({
-        rowIndex: i + 1,
+        rowIndex: rowIdx,
         rawText: sortField && sortField.length < front.length ? sortField : front,
         sortField: sortField || undefined,
         backText: back || undefined,
@@ -400,7 +432,7 @@ export function parseApkgBuffer(buffer: Buffer, maxRows = MAX_IMPORT_ROWS): Pars
       });
     }
 
-    if (cards.length === 0) {
+    if (totalFound === 0) {
       throw new ApkgError(
         'EMPTY_DECK',
         'No readable cards were found in this .apkg deck.',
@@ -408,11 +440,9 @@ export function parseApkgBuffer(buffer: Buffer, maxRows = MAX_IMPORT_ROWS): Pars
       );
     }
 
-    const totalFound = cards.length;
-    const cap = Math.max(0, maxRows);
     return {
       deckName,
-      cards: cards.slice(0, cap),
+      cards,
       totalFound,
       truncated: totalFound > cap,
     };
@@ -429,7 +459,7 @@ export function parseApkgBuffer(buffer: Buffer, maxRows = MAX_IMPORT_ROWS): Pars
     } catch {
       // ignore close errors
     }
-    rmSync(workDir, {recursive: true, force: true});
+    await rm(workDir, {recursive: true, force: true});
   }
 }
 
@@ -466,22 +496,25 @@ function ankiGuid(seed: string): string {
  * Generates a valid packaged Anki .apkg buffer containing a SQLite collection.anki2
  * with structured front prompts, back rationales/summaries, and hierarchical recall/subject tags.
  */
-export function buildApkgBuffer(
+export async function buildApkgBuffer(
   concepts: readonly ApkgExportConcept[],
   options: {deckName?: string; nowMs?: number} = {},
-): Buffer {
+): Promise<Buffer> {
   const deckName = (options.deckName ?? 'Recall Traps').trim() || 'Recall Traps';
   const nowMs = options.nowMs ?? Date.now();
   const nowSec = Math.floor(nowMs / 1000);
   const deckId = 1700000000001;
   const modelId = 1700000000002;
 
-  const workDir = mkdtempSync(join(tmpdir(), 'recall-apkg-write-'));
+  const workDir = await mkdtemp(join(tmpdir(), 'recall-apkg-write-'));
   const dbPath = join(workDir, 'collection.anki2');
   let db: DatabaseSync | null = null;
 
   try {
     db = new DatabaseSync(dbPath);
+    // Ephemeral scratch DB: disable fsyncs and keep the rollback journal in memory.
+    db.exec('PRAGMA synchronous = OFF; PRAGMA journal_mode = MEMORY;');
+    db.exec('BEGIN;');
     db.exec(`
       CREATE TABLE col (
         id integer primary key,
@@ -714,12 +747,13 @@ export function buildApkgBuffer(
       insertCard.run(cardId, noteId, deckId, nowSec, i + 1, '');
     }
 
+    db.exec('COMMIT;');
     db.close();
     db = null;
 
-    const sqliteBytes = readFileSync(dbPath);
+    const sqliteBytes = await readFile(dbPath);
     const mediaBytes = Buffer.from('{}', 'utf8');
-    return createZipBuffer([
+    return await createZipBuffer([
       {name: 'collection.anki2', data: sqliteBytes},
       {name: 'media', data: mediaBytes},
     ]);
@@ -729,6 +763,6 @@ export function buildApkgBuffer(
     } catch {
       // ignore close errors
     }
-    rmSync(workDir, {recursive: true, force: true});
+    await rm(workDir, {recursive: true, force: true});
   }
 }

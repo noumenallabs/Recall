@@ -1,4 +1,5 @@
 import {test, expect} from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 
 test.describe('quiz & study reveal polish regressions (1280x800)', () => {
   test.use({viewport: {width: 1280, height: 800}});
@@ -114,4 +115,214 @@ test('mobile viewport below 960px keeps .mp-kbd hidden', async ({page}) => {
   await page.setViewportSize({width: 390, height: 844});
   await page.goto('/preview/practice');
   await expect(page.locator('.mp-kbd--btn')).toBeHidden();
+});
+
+test.describe('bulk import review unchecked row contrast', () => {
+  const SAMPLE_ANKI_TSV = [
+    'Brachial plexus injury\tErb-Duchenne palsy affects C5-C6 upper trunk causing waiter tip deformity.',
+    'Cardiac output regulation\tFrank-Starling mechanism increases stroke volume with increased venous return.',
+    'Nephrotic syndrome\tHeavy proteinuria >3.5g/day, hypoalbuminemia, edema, and hyperlipidemia.',
+  ].join('\n');
+
+  for (const theme of ['light', 'dark'] as const) {
+    test(`unchecked BulkImportReview rows pass color-contrast in ${theme} theme`, async ({page}) => {
+      await page.goto('/preview/log');
+      await page.evaluate((nextTheme) => {
+        document.documentElement.setAttribute('data-theme', nextTheme);
+      }, theme);
+
+      await page.getByRole('tab', {name: 'Anki deck'}).click();
+      await page.locator('#anki-import-file').setInputFiles({
+        name: 'sample-traps.tsv',
+        mimeType: 'text/tab-separated-values',
+        buffer: Buffer.from(SAMPLE_ANKI_TSV, 'utf8'),
+      });
+
+      const review = page.locator('.rd-bulk-review');
+      await expect(review).toBeVisible();
+
+      const checkboxes = review.locator('.rd-bulk-check input[type="checkbox"]');
+      await expect(checkboxes).toHaveCount(3);
+
+      // Keep the first row selected and uncheck the remaining rows so both active and muted rows are verified.
+      if (!(await checkboxes.nth(0).isChecked())) {
+        await checkboxes.nth(0).check();
+      }
+      for (const index of [1, 2]) {
+        if (await checkboxes.nth(index).isChecked()) {
+          await checkboxes.nth(index).uncheck();
+        }
+      }
+
+      const mutedRows = review.locator('.rd-bulk-item--muted');
+      await expect(mutedRows).toHaveCount(2);
+
+      const mutedStyle = await mutedRows.first().evaluate((el) => {
+        const cs = getComputedStyle(el);
+        return {
+          opacity: Number(cs.opacity),
+          borderTopStyle: cs.borderTopStyle,
+        };
+      });
+      expect(mutedStyle.opacity).toBe(1);
+      expect(mutedStyle.borderTopStyle).toBe('dashed');
+
+      const disabledSelect = mutedRows.first().locator('.rd-bulk-select').first();
+      await expect(disabledSelect).toBeDisabled();
+      const disabledCursor = await disabledSelect.evaluate((el) => getComputedStyle(el).cursor);
+      expect(disabledCursor).toBe('not-allowed');
+
+      const axeReport = await new AxeBuilder({page})
+        .include('.rd-bulk-review')
+        .withRules(['color-contrast'])
+        .analyze();
+      expect(axeReport.violations).toEqual([]);
+    });
+  }
+});
+
+test('ConceptExplorer matrix cells meet 24x24px minimum target size with zero overlap', async ({page}) => {
+  for (const route of ['/preview/bank-subject', '/kit']) {
+    await page.goto(route);
+    const matrices = page.locator('.concepts__matrix');
+    const matrixCount = await matrices.count();
+    expect(matrixCount, `${route} should render at least one .concepts__matrix`).toBeGreaterThan(0);
+
+    for (let m = 0; m < matrixCount; m += 1) {
+      const cells = matrices.nth(m).locator('.concepts__cell');
+      const cellCount = await cells.count();
+      expect(cellCount, `${route} matrix #${m} should contain .concepts__cell buttons`).toBeGreaterThan(0);
+
+      const boxes: Array<{x: number; y: number; width: number; height: number}> = [];
+      for (let i = 0; i < cellCount; i += 1) {
+        const cell = cells.nth(i);
+        if (!(await cell.isVisible())) continue;
+        const box = await cell.boundingBox();
+        expect(box, `${route} matrix #${m} cell #${i} should have a bounding box`).not.toBeNull();
+        expect(box!.width, `${route} matrix #${m} cell #${i} width >= 24px`).toBeGreaterThanOrEqual(24);
+        expect(box!.height, `${route} matrix #${m} cell #${i} height >= 24px`).toBeGreaterThanOrEqual(24);
+        boxes.push(box!);
+      }
+
+      expect(boxes.length, `${route} matrix #${m} should have visible cells`).toBeGreaterThan(0);
+
+      for (let i = 0; i < boxes.length; i += 1) {
+        const a = boxes[i];
+        for (let j = i + 1; j < boxes.length; j += 1) {
+          const b = boxes[j];
+          const overlapsX = a.x < b.x + b.width && b.x < a.x + a.width;
+          const overlapsY = a.y < b.y + b.height && b.y < a.y + a.height;
+          expect(overlapsX && overlapsY, `${route} matrix #${m} cells #${i} and #${j} must not overlap`).toBe(false);
+        }
+      }
+    }
+  }
+});
+
+test.describe('unified sticky footer and overflow sheet', () => {
+  for (const width of [360, 390]) {
+    test(`mobile ${width}px post-reveal: single-row metadata, 44px controls, grouped More sheet, and MissPicker clearance`, async ({page}) => {
+      await page.setViewportSize({width, height: 844});
+      await page.goto('/preview/study');
+      await page.getByRole('button', {name: /Test me/}).click();
+      await page.getByRole('radio', {name: /Fixture option one/}).click();
+      await page.getByRole('radio', {name: /Sure/}).click();
+      await page.getByRole('button', {name: 'Check answer'}).click();
+
+      const meta = page.locator('.q2-sticky__meta');
+      await expect(meta).toBeVisible();
+      const metaBox = await meta.boundingBox();
+      expect(metaBox).not.toBeNull();
+      // Single unwrapped 44px row (allow slight subpixel rounding, never 2-row wrapped >= 72px).
+      expect(metaBox!.height).toBeLessThanOrEqual(52);
+
+      const undoBtn = page.getByRole('button', {name: 'Undo'});
+      const moreBtn = page.getByRole('button', {name: 'More options'});
+      await expect(undoBtn).toBeVisible();
+      await expect(moreBtn).toBeVisible();
+
+      const undoBox = await undoBtn.boundingBox();
+      const moreBox = await moreBtn.boundingBox();
+      expect(undoBox!.height).toBeGreaterThanOrEqual(44);
+      expect(moreBox!.height).toBeGreaterThanOrEqual(44);
+      // Undo and More sit on the same horizontal row.
+      expect(Math.abs(undoBox!.y - moreBox!.y)).toBeLessThanOrEqual(2);
+
+      // ResizeObserver publishes --sticky-footer-h on the session container.
+      const measuredVar = await page.evaluate(() =>
+        getComputedStyle(document.querySelector('.student-main') ?? document.documentElement)
+          .getPropertyValue('--sticky-footer-h')
+          .trim(),
+      );
+      expect(measuredVar).toMatch(/^\d+px$/);
+
+      // MissPicker clears the sticky footer without overlap when scrolled to bottom.
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      const missBox = await page.locator('.q2-miss').boundingBox();
+      const stickyBox = await page.locator('.student-sticky').boundingBox();
+      expect(missBox).not.toBeNull();
+      expect(stickyBox).not.toBeNull();
+      expect(missBox!.y + missBox!.height).toBeLessThanOrEqual(stickyBox!.y);
+
+      // Open More sheet: verify two groups and >= 44px row heights.
+      await moreBtn.click();
+      const dialog = page.getByRole('dialog', {name: 'More options'});
+      await expect(dialog).toBeVisible();
+      await expect(dialog.getByRole('heading', {name: 'Card info'})).toBeVisible();
+      await expect(dialog.getByRole('heading', {name: 'Queue actions'})).toBeVisible();
+
+      for (const row of await dialog.locator('.q2-more-sheet__row').all()) {
+        const box = await row.boundingBox();
+        expect(box).not.toBeNull();
+        expect(box!.height).toBeGreaterThanOrEqual(44);
+      }
+
+      // Escape closes sheet and restores focus to More button.
+      await page.keyboard.press('Escape');
+      await expect(dialog).toBeHidden();
+      await expect(moreBtn).toBeFocused();
+    });
+  }
+
+  test('desktop 1280px renders accurate kbd badges across read, pre-reveal, and post-reveal states', async ({page}) => {
+    await page.setViewportSize({width: 1280, height: 800});
+    await page.goto('/preview/study');
+
+    // Study read phase: Space on primary, B on Bury, Shift+S on Suspend inside More sheet.
+    await expect(page.locator('.q2-sticky__btn .mp-kbd--btn')).toHaveText('Space');
+    await page.getByRole('button', {name: 'More options'}).click();
+    let dialog = page.getByRole('dialog', {name: 'More options'});
+    await expect(dialog.locator('.q2-more-sheet__row', {hasText: 'Bury'}).locator('.mp-kbd')).toHaveText('B');
+    await expect(dialog.locator('.q2-more-sheet__row', {hasText: 'Suspend'}).locator('.mp-kbd')).toHaveText('Shift+S');
+    await page.keyboard.press('Escape');
+
+    // Study test (pre-reveal) phase: Enter on primary, Shift+B on Bury, Shift+S on Suspend.
+    await page.getByRole('button', {name: /Test me/}).click();
+    await expect(page.locator('.q2-sticky__btn .mp-kbd--btn')).toHaveText('Enter');
+    await page.getByRole('button', {name: 'More options'}).click();
+    dialog = page.getByRole('dialog', {name: 'More options'});
+    await expect(dialog.locator('.q2-more-sheet__row', {hasText: 'Bury'}).locator('.mp-kbd')).toHaveText('Shift+B');
+    await expect(dialog.locator('.q2-more-sheet__row', {hasText: 'Suspend'}).locator('.mp-kbd')).toHaveText('Shift+S');
+    await page.keyboard.press('Escape');
+
+    // Study post-reveal phase: Z on Undo, Enter on primary, B on Bury, Shift+S on Suspend.
+    await page.getByRole('radio', {name: /Fixture option one/}).click();
+    await page.getByRole('radio', {name: /Sure/}).click();
+    await page.getByRole('button', {name: 'Check answer'}).click();
+
+    await expect(page.locator('.q2-sticky__link', {hasText: 'Undo'}).locator('.mp-kbd')).toHaveText('Z');
+    await expect(page.locator('.q2-sticky__btn .mp-kbd--btn')).toHaveText('Enter');
+    await page.getByRole('button', {name: 'More options'}).click();
+    dialog = page.getByRole('dialog', {name: 'More options'});
+    await expect(dialog.locator('.q2-more-sheet__row', {hasText: 'Bury'}).locator('.mp-kbd')).toHaveText('B');
+    await expect(dialog.locator('.q2-more-sheet__row', {hasText: 'Suspend'}).locator('.mp-kbd')).toHaveText('Shift+S');
+  });
+
+  test('dark mode renders var(--surface) (#171A21) on .student-sticky', async ({page}) => {
+    await page.setViewportSize({width: 390, height: 844});
+    await page.goto('/preview/study');
+    await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
+    const bg = await page.locator('.student-sticky').evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(bg).toBe('rgb(23, 26, 33)');
+  });
 });

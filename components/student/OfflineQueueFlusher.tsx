@@ -3,7 +3,7 @@
 import {useEffect} from 'react';
 import {flushOfflineQueueBatch, readOfflineQueue, type OfflineAction} from '../../lib/offline-queue';
 import {notifyOfflineStateChange} from '../../lib/offline-pack';
-import {replayAnswersBatchAction} from './actions';
+import {replayAnswersBatchAction} from './replay-answer';
 import type {OfflineAnswerPayload} from './usePracticeSession';
 
 function currentProfileScope(): string {
@@ -29,18 +29,16 @@ export function OfflineQueueFlusher() {
       if (readOfflineQueue(window.localStorage, scope).length === 0) return;
       void flushOfflineQueueBatch(
         async (entries: OfflineAction[]) => {
-          const answers = entries.map((entry) => {
-            const p = (entry.payload ?? entry) as OfflineAnswerPayload;
-            return {
-              itemId: p.itemId,
-              versionId: p.versionId,
-              selectedIndices: p.selectedIndices,
-              confidence: p.confidence,
-              mode: p.mode,
-              requestKey: p.requestKey,
-            };
-          });
-          const r = await replayAnswersBatchAction({answers, compact: true});
+          const payloads = entries.map((entry) => (entry.payload ?? entry) as OfflineAnswerPayload);
+          const answers = payloads.map((p) => ({
+            itemId: p.itemId,
+            versionId: p.versionId,
+            selectedIndices: p.selectedIndices,
+            confidence: p.confidence,
+            mode: p.mode,
+            requestKey: p.requestKey,
+          }));
+          const r = await replayAnswersBatchAction({answers});
           if (!r.ok) {
             return {
               ok: false,
@@ -48,7 +46,26 @@ export function OfflineQueueFlusher() {
               transportError: Boolean('transportError' in r && r.transportError),
             };
           }
-          return r.data;
+          return r.data.map((itemResult, i) => {
+            const p = payloads[i];
+            if (itemResult.ok) {
+              return {
+                ok: true,
+                summary: {
+                  itemId: p.itemId,
+                  title: p.title || 'Question',
+                  correct: Boolean(itemResult.correct),
+                  confidence: p.confidence,
+                  dueOn: itemResult.dueOn ?? null,
+                },
+              };
+            }
+            return {
+              ok: false,
+              versionChanged: Boolean(itemResult.versionChanged),
+              stop: Boolean(itemResult.stop),
+            };
+          });
         },
         window.localStorage,
         scope,

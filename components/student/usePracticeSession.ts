@@ -1,12 +1,38 @@
 'use client';
 
-import {useCallback, useEffect, useRef, useState, useSyncExternalStore} from 'react';
-import type {Confidence, ConfidencePreview} from '../ui';
+import {useCallback, useEffect, useRef, useState} from 'react';
+import {useAnnouncer} from '../ui/LiveRegion';
+import type {Confidence, ConfidencePreview} from '../ui/ConfidenceStrip';
 import type {Mode} from '../../lib/traps';
-import {enqueueOfflineAction, flushOfflineQueueBatch, readOfflineQueue, type OfflineAction} from '../../lib/offline-queue';
-import {notifyOfflineStateChange} from '../../lib/offline-pack';
-import {resolvePracticeShortcut, shouldEnqueueAnswerFailure} from '../../lib/practice-session';
-import {replayAnswersBatchAction, type ActionFailure, type StudentActions} from './actions';
+import {
+  clearGuestRenewalCookie,
+  clearOfflineSyncReceipt,
+  enqueueOfflineAction,
+  flushOfflineQueueBatch,
+  migrateOfflineQueue,
+  readOfflineQueue,
+  readOfflineSyncReceipt,
+  type OfflineAction,
+} from '../../lib/offline-queue';
+import {OFFLINE_STATE_EVENT, notifyOfflineStateChange, pruneOfflineDailyPackItem} from '../../lib/offline-pack';
+import {formatReconnectSyncAnnouncement, resolvePracticeShortcut, shouldEnqueueAnswerFailure} from '../../lib/practice-session';
+import type {ActionFailure, StudentActions} from './actions';
+import {replayAnswersBatchAction} from './replay-answer';
+import {
+  SHORTCUTS_STORAGE_KEY,
+  SHORTCUTS_CHANGE_EVENT,
+  readShortcutsEnabled,
+  writeShortcutsEnabled,
+  useShortcutsEnabled,
+} from './shortcuts-pref';
+
+export {
+  SHORTCUTS_STORAGE_KEY,
+  SHORTCUTS_CHANGE_EVENT,
+  readShortcutsEnabled,
+  writeShortcutsEnabled,
+  useShortcutsEnabled,
+};
 
 export type OfflineAnswerPayload = {
   itemId: string;
@@ -32,81 +58,6 @@ export type SyncedVersionNotice = {
   versionId: string;
 };
 
-export const SHORTCUTS_STORAGE_KEY = 'recall.shortcuts.v1';
-export const SHORTCUTS_CHANGE_EVENT = 'recall:shortcuts-change';
-
-// Fallback used only when localStorage throws (e.g. private browsing or restricted storage).
-let shortcutsMemoryFallback: boolean | null = null;
-
-/**
- * Reads the persisted keyboard shortcuts preference from localStorage.
- * Defaults to `true` when unset, invalid, on the server, or if storage is blocked.
- */
-export function readShortcutsEnabled(): boolean {
-  if (typeof window === 'undefined') return true;
-  try {
-    const raw = window.localStorage.getItem(SHORTCUTS_STORAGE_KEY);
-    if (raw === null) return true;
-    const parsed: unknown = JSON.parse(raw);
-    if (typeof parsed === 'boolean') return parsed;
-    return true;
-  } catch {
-    return shortcutsMemoryFallback ?? true;
-  }
-}
-
-/**
- * Persists the keyboard shortcuts preference to localStorage and notifies
- * listeners in the current tab.
- */
-export function writeShortcutsEnabled(enabled: boolean): void {
-  if (typeof window === 'undefined') return;
-  try {
-    window.localStorage.setItem(SHORTCUTS_STORAGE_KEY, JSON.stringify(enabled));
-    shortcutsMemoryFallback = null;
-  } catch {
-    shortcutsMemoryFallback = enabled;
-  }
-  window.dispatchEvent(new Event(SHORTCUTS_CHANGE_EVENT));
-}
-
-function subscribeShortcutsEnabled(listener: () => void): () => void {
-  if (typeof window === 'undefined') return () => {};
-  const onStorage = (event: StorageEvent) => {
-    if (event.key === null || event.key === SHORTCUTS_STORAGE_KEY) {
-      listener();
-    }
-  };
-  const onCustom = () => {
-    listener();
-  };
-  window.addEventListener('storage', onStorage);
-  window.addEventListener(SHORTCUTS_CHANGE_EVENT, onCustom);
-  return () => {
-    window.removeEventListener('storage', onStorage);
-    window.removeEventListener(SHORTCUTS_CHANGE_EVENT, onCustom);
-  };
-}
-
-function getShortcutsServerSnapshot(): boolean {
-  return true;
-}
-
-/**
- * React hook returning the synchronized keyboard shortcuts preference and a setter.
- */
-export function useShortcutsEnabled(): readonly [boolean, (enabled: boolean) => void] {
-  const enabled = useSyncExternalStore(
-    subscribeShortcutsEnabled,
-    readShortcutsEnabled,
-    getShortcutsServerSnapshot,
-  );
-  const setEnabled = useCallback((next: boolean) => {
-    writeShortcutsEnabled(next);
-  }, []);
-  return [enabled, setEnabled] as const;
-}
-
 function currentProfileScope(): string {
   if (typeof window === 'undefined') return 'default';
   try {
@@ -116,18 +67,19 @@ function currentProfileScope(): string {
   }
 }
 
-function readStoredAuthMode(): {guestMode: boolean; allowSignIn: boolean} {
-  if (typeof window === 'undefined') return {guestMode: false, allowSignIn: true};
+function readStoredAuthMode(): {guestMode: boolean; allowSignIn: boolean; isAnonymous: boolean} {
+  if (typeof window === 'undefined') return {guestMode: false, allowSignIn: true, isAnonymous: false};
   try {
     const raw = window.localStorage.getItem('recall.authMode');
-    if (!raw) return {guestMode: false, allowSignIn: true};
-    const parsed = JSON.parse(raw) as {guestMode?: boolean; allowSignIn?: boolean};
+    if (!raw) return {guestMode: false, allowSignIn: true, isAnonymous: false};
+    const parsed = JSON.parse(raw) as {guestMode?: boolean; allowSignIn?: boolean; isAnonymous?: boolean};
     return {
       guestMode: Boolean(parsed.guestMode),
       allowSignIn: Boolean(parsed.allowSignIn),
+      isAnonymous: parsed.isAnonymous === true,
     };
   } catch {
-    return {guestMode: false, allowSignIn: true};
+    return {guestMode: false, allowSignIn: true, isAnonymous: false};
   }
 }
 
@@ -142,6 +94,7 @@ export type UsePracticeSessionOptions = {
   revealed: boolean;
   locked: boolean;
   onSelectOption: (index: number) => void;
+  onEliminateOption?: (index: number) => void;
   onSelectConfidence: (confidence: Confidence) => void;
   onCheck: () => void;
   onAdvance: () => void;
@@ -163,6 +116,8 @@ export type UsePracticeSessionOptions = {
   deferOnNetworkError?: boolean;
   /** Invoked synchronously right after handleAnswerFailure enqueues an answer locally. */
   onAnswerQueued?: (info: {networkError: boolean; sessionExpired: boolean}) => void;
+  /** When true, immediately prunes the queued item from the cached IndexedDB daily pack. */
+  pruneDailyPackOnQueue?: boolean;
 };
 
 export function usePracticeSession({
@@ -176,6 +131,7 @@ export function usePracticeSession({
   revealed,
   locked,
   onSelectOption,
+  onEliminateOption,
   onSelectConfidence,
   onCheck,
   onAdvance,
@@ -188,6 +144,7 @@ export function usePracticeSession({
   itemTitle,
   deferOnNetworkError = false,
   onAnswerQueued,
+  pruneDailyPackOnQueue = false,
 }: UsePracticeSessionOptions) {
   const [intervalPreview, setIntervalPreview] = useState<ConfidencePreview | null>(null);
   const [savedIds, setSavedIds] = useState<Set<string>>(() => new Set());
@@ -210,6 +167,7 @@ export function usePracticeSession({
   const [reportOpen, setReportOpen] = useState(false);
   const questionRoot = useRef<HTMLDivElement>(null);
   const [shortcutsEnabled] = useShortcutsEnabled();
+  const {announcePolite} = useAnnouncer();
 
   // Sync auth mode flags from localStorage when not explicitly provided via server props.
   useEffect(() => {
@@ -258,7 +216,6 @@ export function usePracticeSession({
     if (flushingRef.current) return;
     flushingRef.current = true;
     setFlushing(true);
-    const newlyGraded: SyncedAnswerSummary[] = [];
     try {
       const result = await flushOfflineQueueBatch(
         async (entries: OfflineAction[]) => {
@@ -280,41 +237,51 @@ export function usePracticeSession({
               transportError: Boolean('transportError' in r && r.transportError),
             };
           }
-          for (let i = 0; i < r.data.length && i < payloads.length; i++) {
-            const itemResult = r.data[i];
+          return r.data.map((itemResult, i) => {
             const p = payloads[i];
             if (itemResult.ok) {
-              newlyGraded.push({
-                itemId: p.itemId,
-                title: p.title || 'Question',
-                correct: Boolean(itemResult.correct),
-                confidence: p.confidence,
-                dueOn: itemResult.dueOn ?? null,
-              });
+              return {
+                ok: true,
+                summary: {
+                  itemId: p.itemId,
+                  title: p.title || 'Question',
+                  correct: Boolean(itemResult.correct),
+                  confidence: p.confidence,
+                  dueOn: itemResult.dueOn ?? null,
+                },
+              };
             }
-          }
-          return r.data;
+            return {
+              ok: false,
+              versionChanged: Boolean(itemResult.versionChanged),
+              stop: Boolean(itemResult.stop),
+            };
+          });
         },
         window.localStorage,
         scope,
       );
       const liveRemaining = readOfflineQueue(window.localStorage, scope).length;
       setQueuedCount(liveRemaining);
+      const receipt = readOfflineSyncReceipt(window.localStorage, scope);
+      setSyncedResults(receipt.syncedResults);
+      setSyncedVersionChanged(receipt.versionChanged);
       notifyOfflineStateChange();
-      if (newlyGraded.length > 0) {
-        setSyncedResults((prev) => [...prev, ...newlyGraded]);
-      }
       if (result.versionChanged.length > 0) {
         setQueuedVersionChanged((n) => n + result.versionChanged.length);
-        const notices = result.versionChanged.map((entry) => {
-          const p = (entry.payload ?? entry) as {itemId?: string; title?: string; versionId?: string};
-          return {
-            itemId: typeof p.itemId === 'string' ? p.itemId : '',
-            title: typeof p.title === 'string' && p.title ? p.title : 'Question',
-            versionId: typeof p.versionId === 'string' ? p.versionId : '',
-          };
+      }
+      // Announce only what this flush settled, including when another flusher sent it.
+      const pendingKeys = new Set(pending.map((entry) => entry.idempotencyKey));
+      const newlyGraded = receipt.syncedResults.filter((r) => pendingKeys.has(r.idempotencyKey));
+      if (newlyGraded.length > 0 || result.versionChanged.length > 0) {
+        const rightCount = newlyGraded.filter((r) => r.correct).length;
+        const wrongCount = newlyGraded.length - rightCount;
+        const announcement = formatReconnectSyncAnnouncement({
+          rightCount,
+          wrongCount,
+          versionChangedCount: result.versionChanged.length,
         });
-        setSyncedVersionChanged((prev) => [...prev, ...notices]);
+        if (announcement) announcePolite(announcement);
       }
       if (result.sessionExpired) {
         setSessionExpired(true);
@@ -325,7 +292,7 @@ export function usePracticeSession({
       flushingRef.current = false;
       setFlushing(false);
     }
-  }, [preview]);
+  }, [announcePolite, preview]);
 
   const renewGuestAndFlush = useCallback(async () => {
     if (renewBusy) return;
@@ -341,10 +308,25 @@ export function usePracticeSession({
         setRenewError('Could not renew your guest session. Try again.');
         return;
       }
-      const data = (await res.json().catch(() => null)) as {ok?: boolean} | null;
+      const data = (await res.json().catch(() => null)) as {ok?: boolean; role?: string; profileKey?: string} | null;
       if (!data?.ok) {
         setRenewError('Could not renew your guest session. Try again.');
         return;
+      }
+      if (typeof window !== 'undefined' && data.role === 'guest' && typeof data.profileKey === 'string' && data.profileKey.trim()) {
+        const nextProfile = data.profileKey.trim();
+        const prevProfile = currentProfileScope();
+        if (prevProfile !== nextProfile) {
+          if (readStoredAuthMode().isAnonymous) {
+            migrateOfflineQueue(prevProfile, nextProfile, window.localStorage);
+          }
+          try {
+            window.localStorage.setItem('recall.profile', nextProfile);
+          } catch {
+            // Storage can be blocked; flushQueued will still attempt with current scope.
+          }
+        }
+        clearGuestRenewalCookie();
       }
       setSessionExpired(false);
       await flushQueued();
@@ -356,18 +338,36 @@ export function usePracticeSession({
   }, [flushQueued, renewBusy]);
 
   const dismissSyncSummary = useCallback(() => {
+    if (!preview && typeof window !== 'undefined') {
+      clearOfflineSyncReceipt(window.localStorage, currentProfileScope());
+      notifyOfflineStateChange();
+    }
     setSyncedResults([]);
     setSyncedVersionChanged([]);
-  }, []);
+  }, [preview]);
 
   useEffect(() => {
     if (preview || typeof window === 'undefined') return;
+    const syncOfflineState = () => {
+      const scope = currentProfileScope();
+      setQueuedCount(readOfflineQueue(window.localStorage, scope).length);
+      const receipt = readOfflineSyncReceipt(window.localStorage, scope);
+      setSyncedResults(receipt.syncedResults);
+      setSyncedVersionChanged(receipt.versionChanged);
+    };
+    syncOfflineState();
     void flushQueued();
     const onOnline = () => {
       void flushQueued();
     };
     window.addEventListener('online', onOnline);
-    return () => window.removeEventListener('online', onOnline);
+    window.addEventListener(OFFLINE_STATE_EVENT, syncOfflineState);
+    window.addEventListener('storage', syncOfflineState);
+    return () => {
+      window.removeEventListener('online', onOnline);
+      window.removeEventListener(OFFLINE_STATE_EVENT, syncOfflineState);
+      window.removeEventListener('storage', syncOfflineState);
+    };
   }, [flushQueued, preview]);
 
   // Scroll & focus the verdict on reveal so keyboard and screen-reader users land on feedback.
@@ -394,25 +394,29 @@ export function usePracticeSession({
     };
   }, [onRevealPainted, preview, revealed]);
 
-  // Keyboard shortcuts: 1-9 / A-H for options, S/U/G for confidence, Enter for Check/Next.
-  const callbacksRef = useRef({onSelectOption, onSelectConfidence, onCheck, onAdvance});
-  callbacksRef.current = {onSelectOption, onSelectConfidence, onCheck, onAdvance};
+  // Keyboard shortcuts: 1-9 / A-H for options, Shift+1-9 / Shift+A-H to cross out, S/U/G for confidence, Enter for Check/Next.
+  const callbacksRef = useRef({onSelectOption, onEliminateOption, onSelectConfidence, onCheck, onAdvance});
+  callbacksRef.current = {onSelectOption, onEliminateOption, onSelectConfidence, onCheck, onAdvance};
 
   useEffect(() => {
     if (!active || disableShortcuts) return;
     function onKey(event: KeyboardEvent) {
       const target = event.target instanceof HTMLElement ? event.target : null;
       const isTextField = Boolean(target?.closest('input,select,textarea,[contenteditable=true]'));
+      const isToolFocused = Boolean(target?.closest('[data-exam-tool="calculator"],[data-exam-tool="labs-search"]'));
       const isInteractive = Boolean(target?.closest('button,a,summary'));
       const isRadio = target?.getAttribute('role') === 'radio';
 
       const action = resolvePracticeShortcut({
         key: event.key,
+        code: event.code,
         metaKey: event.metaKey,
         ctrlKey: event.ctrlKey,
         altKey: event.altKey,
+        shiftKey: event.shiftKey,
         defaultPrevented: event.defaultPrevented,
         isTextField,
+        isToolFocused,
         isInteractive,
         isRadio,
         revealed,
@@ -431,6 +435,8 @@ export function usePracticeSession({
         callbacksRef.current.onCheck();
       } else if (action.type === 'select_option') {
         callbacksRef.current.onSelectOption(action.index);
+      } else if (action.type === 'eliminate_option') {
+        callbacksRef.current.onEliminateOption?.(action.index);
       } else if (action.type === 'set_confidence') {
         callbacksRef.current.onSelectConfidence(action.confidence);
       }
@@ -479,12 +485,15 @@ export function usePracticeSession({
         scope,
       );
       setQueuedCount(list.length);
+      if (pruneDailyPackOnQueue) {
+        void pruneOfflineDailyPackItem(payload.itemId, {answered: true, scopeKey: scope});
+      }
       notifyOfflineStateChange();
       if (options?.sessionExpired) setSessionExpired(true);
       setSyncState('local');
       return true;
     },
-    [preview],
+    [preview, pruneDailyPackOnQueue],
   );
 
   const handleAnswerFailure = useCallback(

@@ -2,12 +2,25 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {
+  GUEST_RENEWAL_COOKIE,
+  OFFLINE_QUEUE_TTL_MS,
+  OFFLINE_SYNC_RECEIPT_KEY,
+  OFFLINE_SYNC_RECEIPT_TTL_MS,
+  appendOfflineSyncReceipt,
+  clearOfflineSyncReceipt,
   enqueueOfflineAction,
   flushOfflineQueue,
   flushOfflineQueueBatch,
   getOfflineQueueCount,
+  getOfflineSyncReceiptCount,
+  migrateOfflineQueue,
+  queueStorageKey,
+  readGuestRenewalCookie,
   readOfflineQueue,
+  readOfflineSyncReceipt,
   removeOfflineAction,
+  shouldMigrateGuestQueue,
+  syncReceiptStorageKey,
 } from '../lib/offline-queue.mjs';
 
 function memoryStorage() {
@@ -32,6 +45,49 @@ test('offline queue enqueues, deduplicates by idempotencyKey, and removes items'
 
   removeOfflineAction('k1', store);
   assert.deepEqual(readOfflineQueue(store).map((x) => x.idempotencyKey), ['k2']);
+});
+
+test('enqueueOfflineAction deduplicates answer actions by payload.itemId within a profile scope even when idempotencyKey differs', () => {
+  const store = memoryStorage();
+
+  enqueueOfflineAction(
+    {idempotencyKey: 'req-1', type: 'answer', payload: {itemId: 'item-1', selectedIndices: [0]}},
+    store,
+    'profile-a',
+  );
+  // Different idempotencyKey for the same itemId in the same scope must not enqueue a second answer.
+  enqueueOfflineAction(
+    {idempotencyKey: 'req-2', type: 'answer', payload: {itemId: 'item-1', selectedIndices: [2]}},
+    store,
+    'profile-a',
+  );
+  // Different itemId in the same scope is allowed.
+  enqueueOfflineAction(
+    {idempotencyKey: 'req-3', type: 'answer', payload: {itemId: 'item-2', selectedIndices: [1]}},
+    store,
+    'profile-a',
+  );
+  // Non-answer action referencing the same itemId is allowed.
+  enqueueOfflineAction(
+    {idempotencyKey: 'req-4', type: 'report', payload: {itemId: 'item-1', reason: 'typo'}},
+    store,
+    'profile-a',
+  );
+  // Same itemId in a different profile scope is allowed.
+  enqueueOfflineAction(
+    {idempotencyKey: 'req-5', type: 'answer', payload: {itemId: 'item-1', selectedIndices: [3]}},
+    store,
+    'profile-b',
+  );
+
+  const queueA = readOfflineQueue(store, 'profile-a');
+  assert.equal(queueA.length, 3);
+  assert.deepEqual(queueA.map((x) => x.idempotencyKey), ['req-1', 'req-3', 'req-4']);
+  assert.deepEqual(queueA[0].payload.selectedIndices, [0]);
+
+  const queueB = readOfflineQueue(store, 'profile-b');
+  assert.equal(queueB.length, 1);
+  assert.equal(queueB[0].idempotencyKey, 'req-5');
 });
 
 test('flushOfflineQueue retains failed items and clears succeeded ones', async () => {
@@ -298,7 +354,7 @@ test('usePracticeSession and OfflineQueueFlusher use batched replay and never re
   const quizFlow = readFileSync(new URL('../components/student/QuizFlow.tsx', import.meta.url), 'utf8');
   assert.match(quizFlow, /usePracticeSession\(/, 'QuizFlow should delegate offline flush to usePracticeSession');
   const practiceSession = readFileSync(new URL('../components/student/usePracticeSession.ts', import.meta.url), 'utf8');
-  const flushMatch = practiceSession.match(/const flushQueued = useCallback\(async \(\) => \{[\s\S]*?\n  \}, \[preview\]\);/);
+  const flushMatch = practiceSession.match(/const flushQueued = useCallback\(async \(\) => \{[\s\S]*?\n  \}, \[[^\]]*preview[^\]]*\]\);/);
   assert.ok(flushMatch, 'flushQueued callback should exist in usePracticeSession.ts');
   const flushBody = flushMatch[0];
 
@@ -321,31 +377,465 @@ test('usePracticeSession and OfflineQueueFlusher use batched replay and never re
   assert.match(flushBody, /if \(result\.sessionExpired\)\s*\{\s*setSessionExpired\(true\);/);
   assert.match(flushBody, /const liveRemaining = readOfflineQueue\(window\.localStorage, scope\)\.length;/);
 
-  // OfflineQueueFlusher also uses flushOfflineQueueBatch + replayAnswersBatchAction (compact) and never per-item replayAnswerAction
+  // OfflineQueueFlusher also uses flushOfflineQueueBatch + replayAnswersBatchAction (with summaries for sync receipts) and never per-item replayAnswerAction
   const flusher = readFileSync(new URL('../components/student/OfflineQueueFlusher.tsx', import.meta.url), 'utf8');
   assert.match(flusher, /flushOfflineQueueBatch\(/);
-  assert.match(flusher, /replayAnswersBatchAction\(\{answers,\s*compact:\s*true\}\)/);
+  assert.match(flusher, /replayAnswersBatchAction\(\{answers\}\)/);
   assert.doesNotMatch(flusher, /replayAnswerAction\(/, 'OfflineQueueFlusher.tsx must not revert to per-item replayAnswerAction');
   assert.doesNotMatch(flusher, /flushOfflineQueue\(/, 'OfflineQueueFlusher.tsx must use flushOfflineQueueBatch');
 
   // Interactive check() still uses act.answerAction (realActions.answerAction with resilient retry)
   assert.match(quizFlow, /const r = await act\.answerAction\(payload\);/);
 
-  // actions.ts exports both replayAnswerAction (compat) and replayAnswersBatchAction without resilient() sleep
-  const actions = readFileSync(new URL('../components/student/actions.ts', import.meta.url), 'utf8');
-  const replayMatch = actions.match(/export async function replayAnswerAction[\s\S]*?\n\}/);
-  assert.ok(replayMatch, 'replayAnswerAction should remain exported from actions.ts');
+  // replay-answer.ts exports both replayAnswerAction and replayAnswersBatchAction without resilient() 800ms sleep, and actions.ts re-exports them
+  const replayModule = readFileSync(new URL('../components/student/replay-answer.ts', import.meta.url), 'utf8');
+  const replayMatch = replayModule.match(/export async function replayAnswerAction[\s\S]*?\n\}/);
+  assert.ok(replayMatch, 'replayAnswerAction should be exported from replay-answer.ts');
   const replayBody = replayMatch[0];
   assert.match(replayBody, /await answerAction\(input\)/);
   assert.match(replayBody, /markDataChanged\(\)/);
   assert.match(replayBody, /transportError:\s*true/);
   assert.doesNotMatch(replayBody, /setTimeout/);
 
-  const batchReplayMatch = actions.match(/export async function replayAnswersBatchAction[\s\S]*?\n\}/);
-  assert.ok(batchReplayMatch, 'replayAnswersBatchAction should be exported from actions.ts');
+  const batchReplayMatch = replayModule.match(/export async function replayAnswersBatchAction[\s\S]*?\n\}/);
+  assert.ok(batchReplayMatch, 'replayAnswersBatchAction should be exported from replay-answer.ts');
   const batchReplayBody = batchReplayMatch[0];
   assert.match(batchReplayBody, /await answerBatchAction\(input\)/);
   assert.match(batchReplayBody, /markDataChanged\(\)/);
   assert.match(batchReplayBody, /transportError:\s*true/);
   assert.doesNotMatch(batchReplayBody, /setTimeout/);
+
+  const actions = readFileSync(new URL('../components/student/actions.ts', import.meta.url), 'utf8');
+  assert.match(actions, /export \{[\s\S]*?replayAnswerAction[\s\S]*?replayAnswersBatchAction[\s\S]*?\} from '\.\/replay-answer'/);
+});
+
+test('migrateOfflineQueue moves unexpired items, deduplicates by idempotencyKey, and clears old scope', () => {
+  const store = memoryStorage();
+  const now = Date.now();
+  const expiredAt = now - OFFLINE_QUEUE_TTL_MS - 1_000;
+
+  store.setItem(
+    queueStorageKey('guest-old'),
+    JSON.stringify([
+      {idempotencyKey: 'expired-1', queuedAt: expiredAt, type: 'answer', payload: {a: 0}},
+      {idempotencyKey: 'k1', queuedAt: now - 5_000, type: 'answer', payload: {a: 1}},
+      {idempotencyKey: 'k2', queuedAt: now - 4_000, type: 'answer', payload: {a: 2}},
+    ]),
+  );
+  enqueueOfflineAction({idempotencyKey: 'k2', queuedAt: now - 3_000, type: 'answer', payload: {a: 2}}, store, 'guest-new');
+  enqueueOfflineAction({idempotencyKey: 'k3', queuedAt: now - 2_000, type: 'answer', payload: {a: 3}}, store, 'guest-new');
+
+  const migrated = migrateOfflineQueue('guest-old', 'guest-new', store, now);
+  assert.deepEqual(migrated.map((x) => x.idempotencyKey), ['k1', 'k2', 'k3']);
+  assert.equal(store.getItem(queueStorageKey('guest-old')), null, 'old profile queue key should be removed');
+  assert.deepEqual(
+    readOfflineQueue(store, 'guest-new', now).map((x) => x.idempotencyKey),
+    ['k1', 'k2', 'k3'],
+  );
+
+  // Same-scope migration is a no-op that preserves items
+  const same = migrateOfflineQueue('guest-new', 'guest-new', store, now);
+  assert.deepEqual(same.map((x) => x.idempotencyKey), ['k1', 'k2', 'k3']);
+});
+
+test('shouldMigrateGuestQueue and readGuestRenewalCookie allow only verified guest-to-guest renewals', () => {
+  assert.equal(readGuestRenewalCookie(`foo=bar; ${GUEST_RENEWAL_COOKIE}=guest-new; baz=1`), 'guest-new');
+  assert.equal(readGuestRenewalCookie('foo=bar; baz=1'), null);
+  assert.equal(readGuestRenewalCookie(''), null);
+
+  // Valid guest-to-guest renewal with matching handoff token
+  assert.equal(
+    shouldMigrateGuestQueue({
+      previousProfile: 'guest-old',
+      nextProfile: 'guest-new',
+      previousIsAnonymous: true,
+      nextIsAnonymous: true,
+      renewalToken: 'guest-new',
+    }),
+    true,
+  );
+
+  // Refuses when transitioning from an email-verified account to a guest
+  assert.equal(
+    shouldMigrateGuestQueue({
+      previousProfile: 'member-1',
+      nextProfile: 'guest-new',
+      previousIsAnonymous: false,
+      nextIsAnonymous: true,
+      renewalToken: 'guest-new',
+    }),
+    false,
+  );
+
+  // Refuses when transitioning from a guest to an email-verified account
+  assert.equal(
+    shouldMigrateGuestQueue({
+      previousProfile: 'guest-old',
+      nextProfile: 'member-1',
+      previousIsAnonymous: true,
+      nextIsAnonymous: false,
+      renewalToken: 'member-1',
+    }),
+    false,
+  );
+
+  // Refuses when transitioning between email-verified accounts
+  assert.equal(
+    shouldMigrateGuestQueue({
+      previousProfile: 'member-1',
+      nextProfile: 'member-2',
+      previousIsAnonymous: false,
+      nextIsAnonymous: false,
+      renewalToken: 'member-2',
+    }),
+    false,
+  );
+
+  // Refuses when handoff signal is missing or belongs to another profile
+  assert.equal(
+    shouldMigrateGuestQueue({
+      previousProfile: 'guest-old',
+      nextProfile: 'guest-new',
+      previousIsAnonymous: true,
+      nextIsAnonymous: true,
+      renewalToken: null,
+    }),
+    false,
+  );
+  assert.equal(
+    shouldMigrateGuestQueue({
+      previousProfile: 'guest-old',
+      nextProfile: 'guest-new',
+      previousIsAnonymous: true,
+      nextIsAnonymous: true,
+      renewalToken: 'other-guest',
+    }),
+    false,
+  );
+
+  // Refuses after clearRecallStorage() (no previous profile)
+  assert.equal(
+    shouldMigrateGuestQueue({
+      previousProfile: null,
+      nextProfile: 'guest-new',
+      previousIsAnonymous: false,
+      nextIsAnonymous: true,
+      renewalToken: 'guest-new',
+    }),
+    false,
+  );
+});
+
+test('guest renewal handoff and inline renewal are wired across /start, ProfileScope, usePracticeSession, StudyFlow, and HuntFlow', () => {
+  const startRoute = readFileSync(new URL('../app/start/route.ts', import.meta.url), 'utf8');
+  assert.match(startRoute, /startGuestSession\(\)/);
+  assert.match(startRoute, /profileKey:\s*nextProfileKey/);
+  assert.match(startRoute, /res\.cookies\.set\(GUEST_RENEWAL_COOKIE,\s*nextProfileKey/);
+  assert.match(startRoute, /status:\s*303,\s*headers:\s*\{Location:\s*location\}/);
+
+  const shell = readFileSync(new URL('../components/student/StudentShell.tsx', import.meta.url), 'utf8');
+  assert.match(shell, /isAnonymous=\{isAnonymous\}/);
+
+  const profileScope = readFileSync(new URL('../components/student/ProfileScope.tsx', import.meta.url), 'utf8');
+  assert.match(profileScope, /const renewalToken = readGuestRenewalCookie\(\)/);
+  assert.match(profileScope, /if \(renewalToken\) clearGuestRenewalCookie\(\)/);
+  assert.match(profileScope, /JSON\.stringify\(\{guestMode,\s*allowSignIn,\s*isAnonymous\}\)/);
+  const effectIdx = profileScope.indexOf('useLayoutEffect(');
+  const migrateIdx = profileScope.indexOf('migrateOfflineQueue(previousProfile, profile, window.localStorage)', effectIdx);
+  const wipeIdx = profileScope.indexOf('for (const key of recallKeys())', effectIdx);
+  assert.ok(effectIdx >= 0 && migrateIdx > effectIdx && wipeIdx > migrateIdx, 'ProfileScope migrates queue before wiping recall.* keys');
+  assert.match(profileScope, /key !== PROFILE_KEY && key !== migratedQueueKey/);
+
+  const practiceSession = readFileSync(new URL('../components/student/usePracticeSession.ts', import.meta.url), 'utf8');
+  const renewMatch = practiceSession.match(/const renewGuestAndFlush = useCallback\(async \(\) => \{[\s\S]*?\n  \}, \[flushQueued, renewBusy\]\);/);
+  assert.ok(renewMatch, 'renewGuestAndFlush should exist in usePracticeSession.ts');
+  const renewBody = renewMatch[0];
+  const renewMigrateIdx = renewBody.indexOf('migrateOfflineQueue(prevProfile, nextProfile, window.localStorage)');
+  const renewProfileIdx = renewBody.indexOf("window.localStorage.setItem('recall.profile', nextProfile)");
+  const renewFlushIdx = renewBody.indexOf('await flushQueued()');
+  assert.ok(
+    renewMigrateIdx >= 0 && renewProfileIdx > renewMigrateIdx && renewFlushIdx > renewProfileIdx,
+    'renewGuestAndFlush migrates queue and updates recall.profile before calling flushQueued()',
+  );
+
+  for (const file of ['components/student/StudyFlow.tsx', 'components/student/HuntFlow.tsx']) {
+    const content = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
+    assert.match(content, /useGuestRenewal=\{session\.canRenewGuest \|\| !session\.canEmailSignIn\}/, `${file} should wire useGuestRenewal`);
+    assert.match(content, /renewBusy=\{session\.renewBusy\}/, `${file} should wire renewBusy`);
+    assert.match(content, /renewError=\{session\.renewError\}/, `${file} should wire renewError`);
+    assert.match(content, /onRenewGuest=\{\(\) => \{[\s\S]*?session\.renewGuestAndFlush\(\);[\s\S]*?\}\}/, `${file} should wire onRenewGuest`);
+  }
+});
+
+test('sync receipt uses recall. profile-scoped key, whitelists fields, deduplicates by idempotencyKey, expires after 24h, and clears on dismiss', () => {
+  const store = memoryStorage();
+  const t0 = Date.UTC(2026, 11, 10, 12, 0, 0);
+
+  assert.equal(OFFLINE_SYNC_RECEIPT_KEY.startsWith('recall.'), true);
+  assert.equal(syncReceiptStorageKey('profile-a'), `${OFFLINE_SYNC_RECEIPT_KEY}.profile-a`);
+  assert.equal(syncReceiptStorageKey(null), OFFLINE_SYNC_RECEIPT_KEY);
+  assert.equal(getOfflineSyncReceiptCount(store, 'profile-a', t0), 0);
+
+  appendOfflineSyncReceipt(
+    {
+      syncedResults: [
+        {
+          idempotencyKey: 'rk-1',
+          itemId: 'item-1',
+          title: 'Mitral stenosis',
+          correct: true,
+          confidence: 'sure',
+          dueOn: '2026-12-15',
+          // Sensitive / extraneous fields must be stripped before persistence.
+          answerKey: [1],
+          rationale: 'Should never be stored',
+          userId: 'raw-user-id-123',
+        },
+        {
+          idempotencyKey: 'rk-1',
+          itemId: 'item-1',
+          title: 'Duplicate ignored',
+          correct: false,
+          confidence: 'guess',
+          dueOn: '2026-12-11',
+        },
+      ],
+      versionChanged: [
+        {
+          idempotencyKey: 'rk-vc-1',
+          itemId: 'item-2',
+          title: 'Updated ECG stem',
+          versionId: 'v2',
+          rationale: 'Also stripped',
+        },
+        {
+          idempotencyKey: 'rk-vc-1',
+          itemId: 'item-2',
+          title: 'Duplicate version notice',
+          versionId: 'v3',
+        },
+      ],
+    },
+    store,
+    'profile-a',
+    t0,
+  );
+
+  // Scoped isolation: profile-b sees nothing
+  assert.equal(getOfflineSyncReceiptCount(store, 'profile-b', t0), 0);
+  assert.equal(getOfflineSyncReceiptCount(store, 'profile-a', t0), 2);
+
+  // Raw stored JSON must never contain sensitive fields
+  const rawStored = store.getItem(syncReceiptStorageKey('profile-a'));
+  assert.ok(rawStored);
+  assert.doesNotMatch(rawStored, /answerKey|rationale|raw-user-id-123/);
+
+  const receipt = readOfflineSyncReceipt(store, 'profile-a', t0 + 1000);
+  assert.equal(receipt.syncedResults.length, 1);
+  assert.deepEqual(receipt.syncedResults[0], {
+    idempotencyKey: 'rk-1',
+    itemId: 'item-1',
+    title: 'Mitral stenosis',
+    correct: true,
+    confidence: 'sure',
+    dueOn: '2026-12-15',
+    syncedAt: t0,
+  });
+  assert.equal(receipt.versionChanged.length, 1);
+  assert.deepEqual(receipt.versionChanged[0], {
+    idempotencyKey: 'rk-vc-1',
+    itemId: 'item-2',
+    title: 'Updated ECG stem',
+    versionId: 'v2',
+    syncedAt: t0,
+  });
+
+  // Appending another entry deduplicates existing keys and adds new ones
+  appendOfflineSyncReceipt(
+    {
+      syncedResults: [
+        {idempotencyKey: 'rk-1', itemId: 'item-1', title: 'Dup again', correct: false, confidence: null, dueOn: null},
+        {idempotencyKey: 'rk-2', itemId: 'item-3', title: 'Aortic stenosis', correct: false, confidence: 'unsure', dueOn: '2026-12-11'},
+      ],
+    },
+    store,
+    'profile-a',
+    t0 + 60_000,
+  );
+  assert.equal(getOfflineSyncReceiptCount(store, 'profile-a', t0 + 60_000), 3);
+
+  // Entries older than 24h are pruned on read while fresher entries remain
+  const justAfterFirstExpires = t0 + OFFLINE_SYNC_RECEIPT_TTL_MS + 1000;
+  const partiallyExpired = readOfflineSyncReceipt(store, 'profile-a', justAfterFirstExpires);
+  assert.deepEqual(partiallyExpired.syncedResults.map((r) => r.idempotencyKey), ['rk-2']);
+  assert.equal(partiallyExpired.versionChanged.length, 0);
+
+  // Once all entries expire, storage key is cleaned up
+  const allExpired = readOfflineSyncReceipt(store, 'profile-a', t0 + OFFLINE_SYNC_RECEIPT_TTL_MS + 120_000);
+  assert.equal(allExpired.syncedResults.length, 0);
+  assert.equal(allExpired.versionChanged.length, 0);
+  assert.equal(store.getItem(syncReceiptStorageKey('profile-a')), null);
+
+  // Dismissal clears only the target profile scope
+  appendOfflineSyncReceipt(
+    {syncedResults: [{idempotencyKey: 'rk-3', itemId: 'item-4', title: 'PDA', correct: true, confidence: 'sure', dueOn: null}]},
+    store,
+    'profile-a',
+    t0,
+  );
+  appendOfflineSyncReceipt(
+    {syncedResults: [{idempotencyKey: 'rk-4', itemId: 'item-5', title: 'VSD', correct: true, confidence: 'sure', dueOn: null}]},
+    store,
+    'profile-b',
+    t0,
+  );
+  clearOfflineSyncReceipt(store, 'profile-a');
+  assert.equal(getOfflineSyncReceiptCount(store, 'profile-a', t0), 0);
+  assert.equal(getOfflineSyncReceiptCount(store, 'profile-b', t0), 1);
+});
+
+test('flushOfflineQueue persists settled summary and versionChanged receipt before removing items from queue and degrades gracefully on storage errors', async () => {
+  const map = new Map();
+  const writeOrder = [];
+  const spyStorage = {
+    getItem: (k) => (map.has(k) ? map.get(k) : null),
+    setItem: (k, v) => {
+      writeOrder.push(k);
+      map.set(k, String(v));
+    },
+    removeItem: (k) => { map.delete(k); },
+  };
+
+  const scope = 'order-scope';
+  enqueueOfflineAction(
+    {idempotencyKey: 'o1', type: 'answer', payload: {itemId: 'i1', title: 'Item 1', versionId: 'v1', confidence: 'sure'}},
+    spyStorage,
+    scope,
+  );
+  enqueueOfflineAction(
+    {idempotencyKey: 'o2', type: 'answer', payload: {itemId: 'i2', title: 'Item 2', versionId: 'v2', confidence: 'guess'}},
+    spyStorage,
+    scope,
+  );
+  writeOrder.length = 0;
+
+  const result = await flushOfflineQueue(
+    async (entry) => {
+      if (entry.idempotencyKey === 'o1') {
+        return {
+          ok: true,
+          summary: {
+            itemId: 'i1',
+            title: 'Item 1',
+            correct: true,
+            confidence: 'sure',
+            dueOn: '2026-12-20',
+          },
+        };
+      }
+      return {ok: false, versionChanged: true};
+    },
+    spyStorage,
+    scope,
+  );
+
+  assert.equal(result.sent, 1);
+  assert.equal(result.versionChanged.length, 1);
+  assert.equal(result.remaining, 0);
+
+  // Receipt MUST be written before settled items are removed from the queue
+  const receiptIdx = writeOrder.indexOf(syncReceiptStorageKey(scope));
+  const queueIdx = writeOrder.indexOf(queueStorageKey(scope));
+  assert.ok(receiptIdx >= 0 && queueIdx > receiptIdx, 'sync receipt should be written before queue removal');
+
+  const receipt = readOfflineSyncReceipt(spyStorage, scope);
+  assert.equal(receipt.syncedResults.length, 1);
+  assert.equal(receipt.syncedResults[0].itemId, 'i1');
+  assert.equal(receipt.syncedResults[0].correct, true);
+  assert.equal(receipt.versionChanged.length, 1);
+  assert.equal(receipt.versionChanged[0].itemId, 'i2');
+
+  // Quota error while writing receipt must not block answer replay or throw uncaught errors
+  const quotaMap = new Map();
+  const quotaStorage = {
+    getItem: (k) => (quotaMap.has(k) ? quotaMap.get(k) : null),
+    setItem: (k, v) => {
+      if (k.startsWith(OFFLINE_SYNC_RECEIPT_KEY)) {
+        throw new Error('QuotaExceededError');
+      }
+      quotaMap.set(k, String(v));
+    },
+    removeItem: (k) => { quotaMap.delete(k); },
+  };
+  enqueueOfflineAction({idempotencyKey: 'q1', type: 'answer', payload: {itemId: 'i9'}}, quotaStorage, 'quota-scope');
+  const quotaRes = await flushOfflineQueue(
+    async () => ({
+      ok: true,
+      summary: {itemId: 'i9', title: 'Quota test', correct: false, confidence: null, dueOn: null},
+    }),
+    quotaStorage,
+    'quota-scope',
+  );
+  assert.equal(quotaRes.sent, 1);
+  assert.equal(quotaRes.remaining, 0);
+  assert.equal(getOfflineQueueCount(quotaStorage, 'quota-scope'), 0);
+});
+
+test('flushOfflineQueueBatch persists settled summary and versionChanged receipt before removing items from queue', async () => {
+  const map = new Map();
+  const writeOrder = [];
+  const spyStorage = {
+    getItem: (k) => (map.has(k) ? map.get(k) : null),
+    setItem: (k, v) => {
+      writeOrder.push(k);
+      map.set(k, String(v));
+    },
+    removeItem: (k) => { map.delete(k); },
+  };
+
+  const scope = 'batch-order-scope';
+  enqueueOfflineAction(
+    {idempotencyKey: 'bo1', type: 'answer', payload: {itemId: 'bi1', title: 'Batch Item 1', versionId: 'v1', confidence: 'sure'}},
+    spyStorage,
+    scope,
+  );
+  enqueueOfflineAction(
+    {idempotencyKey: 'bo2', type: 'answer', payload: {itemId: 'bi2', title: 'Batch Item 2', versionId: 'v2', confidence: 'guess'}},
+    spyStorage,
+    scope,
+  );
+  writeOrder.length = 0;
+
+  const result = await flushOfflineQueueBatch(
+    async () => [
+      {
+        ok: true,
+        summary: {
+          itemId: 'bi1',
+          title: 'Batch Item 1',
+          correct: true,
+          confidence: 'sure',
+          dueOn: '2026-12-20',
+        },
+      },
+      {ok: false, versionChanged: true},
+    ],
+    spyStorage,
+    scope,
+  );
+
+  assert.equal(result.sent, 1);
+  assert.equal(result.versionChanged.length, 1);
+  assert.equal(result.remaining, 0);
+
+  const receiptIdx = writeOrder.indexOf(syncReceiptStorageKey(scope));
+  const queueIdx = writeOrder.indexOf(queueStorageKey(scope));
+  assert.ok(receiptIdx >= 0 && queueIdx > receiptIdx, 'sync receipt should be written before queue removal');
+
+  const receipt = readOfflineSyncReceipt(spyStorage, scope);
+  assert.equal(receipt.syncedResults.length, 1);
+  assert.equal(receipt.syncedResults[0].itemId, 'bi1');
+  assert.equal(receipt.syncedResults[0].correct, true);
+  assert.equal(receipt.versionChanged.length, 1);
+  assert.equal(receipt.versionChanged[0].itemId, 'bi2');
 });
