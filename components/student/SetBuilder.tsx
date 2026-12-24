@@ -16,6 +16,7 @@ import {
   formatPacePerQuestion,
   type CustomBlockSize,
 } from '../../lib/custom-block';
+import {customRunHref} from '../../lib/custom-runs';
 import {realActions} from './actions';
 
 const DEFAULT_FILTER_KEY = 'all|any';
@@ -250,14 +251,31 @@ export function SetBuilder({
       return;
     }
 
-    const params = new URLSearchParams();
-    params.set('custom', '1');
-    if (!allSelected) params.set('subjects', selectedSubjects.join(','));
-    params.set('sources', sources.join(','));
-    params.set('difficulty', difficulty);
-    params.set('size', String(checkpointSize));
-    startTransition(() => {
-      router.push(`/bank/practice?${params.toString()}`);
+    if (preview) {
+      const params = new URLSearchParams();
+      params.set('custom', '1');
+      if (!allSelected) params.set('subjects', selectedSubjects.join(','));
+      params.set('sources', sources.join(','));
+      params.set('difficulty', difficulty);
+      params.set('size', String(checkpointSize));
+      startTransition(() => {
+        router.push(`/bank/practice?${params.toString()}`);
+      });
+      return;
+    }
+
+    startTransition(async () => {
+      const res = await realActions.createCustomRunAction({
+        subjects: allSelected ? null : selectedSubjects,
+        sources,
+        difficulty,
+        checkpointSize,
+      });
+      if (!res.ok) {
+        setStartError(res.message);
+        return;
+      }
+      router.push(customRunHref(res.data.runId));
     });
   }
 

@@ -1,3 +1,4 @@
+import type {MouseEvent} from 'react';
 import Link from 'next/link';
 import {X} from 'lucide-react';
 import type {SessionMode} from '../svg/ExamPrimitives';
@@ -16,6 +17,7 @@ export function FocusHeader({
   current,
   total,
   exitHref = '/',
+  onExitClick,
   mode,
   runStatus,
   showTools,
@@ -27,6 +29,7 @@ export function FocusHeader({
   current?: number;
   total?: number;
   exitHref?: string;
+  onExitClick?: (e: MouseEvent<HTMLAnchorElement>) => void;
   mode?: SessionMode;
   /** Paged run status text, e.g. "Question 34 · 1,218 left in Medicine". */
   runStatus?: string;
@@ -41,7 +44,12 @@ export function FocusHeader({
 
   return (
     <header className={`q2-header${runStatus ? ' q2-header--paged' : ''}`}>
-      <Link href={exitHref} className="q2-header__close" aria-label={mode === 'diagnostic' ? 'Leave baseline' : 'Leave paper'}>
+      <Link
+        href={exitHref}
+        onClick={onExitClick}
+        className="q2-header__close"
+        aria-label={mode === 'diagnostic' ? 'Leave baseline' : 'Leave paper'}
+      >
         <X size={22} strokeWidth={1.7} aria-hidden="true" focusable="false" />
       </Link>
       {runStatus ? (

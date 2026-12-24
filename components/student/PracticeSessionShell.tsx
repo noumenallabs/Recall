@@ -1,6 +1,6 @@
 'use client';
 
-import {useEffect, useState, type ReactNode, type Ref, type RefObject} from 'react';
+import {useEffect, useState, type MouseEvent, type ReactNode, type Ref, type RefObject} from 'react';
 import Link from 'next/link';
 import {Button, LinkButton} from '../ui/Button';
 import {useAnnouncer} from '../ui/LiveRegion';
@@ -117,6 +117,8 @@ export type PracticeSessionShellProps = {
   current?: number;
   total: number;
   exitHref?: string;
+  onExitClick?: (e: MouseEvent<HTMLAnchorElement>) => void;
+  exitNotice?: string | null;
   mode: SessionMode;
   runStatus?: string;
   srHeading: string;
@@ -206,6 +208,8 @@ export function PracticeSessionShell({
   current,
   total,
   exitHref,
+  onExitClick,
+  exitNotice,
   mode,
   runStatus,
   srHeading,
@@ -297,9 +301,15 @@ export function PracticeSessionShell({
           current={current}
           total={total}
           exitHref={exitHref}
+          onExitClick={onExitClick}
           mode={mode}
           runStatus={runStatus}
         />
+        {exitNotice ? (
+          <p className="ui-small student-muted" role="status" aria-live="polite">
+            {exitNotice}
+          </p>
+        ) : null}
         <h1 className="sr-only">{srHeading}</h1>
 
         {queuedCount > 0 ? (
@@ -445,6 +455,8 @@ export function PracticeSessionShell({
 export function PracticeSessionSummary({
   headerLabel,
   exitHref,
+  onExitClick,
+  exitNotice,
   mode,
   mark,
   eyebrow,
@@ -454,6 +466,8 @@ export function PracticeSessionSummary({
 }: {
   headerLabel: string;
   exitHref?: string;
+  onExitClick?: (e: MouseEvent<HTMLAnchorElement>) => void;
+  exitNotice?: string | null;
   mode: SessionMode;
   mark?: ReactNode;
   eyebrow?: ReactNode;
@@ -463,7 +477,12 @@ export function PracticeSessionSummary({
 }) {
   return (
     <div className="student-stack focus-session">
-      <FocusHeader label={headerLabel} exitHref={exitHref} mode={mode} />
+      <FocusHeader label={headerLabel} exitHref={exitHref} onExitClick={onExitClick} mode={mode} />
+      {exitNotice ? (
+        <p className="ui-small student-muted" role="status" aria-live="polite">
+          {exitNotice}
+        </p>
+      ) : null}
       {mark}
       {eyebrow}
       <h1 className="student-h1">{heading}</h1>

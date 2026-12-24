@@ -39,6 +39,7 @@ import type {
   BankSubject,
   ConceptClearance,
   ContrastCard,
+  CustomRun,
   Home,
   MockReviewItem,
   Overview,
@@ -439,6 +440,57 @@ function screen(name: string, query: Record<string, string | string[] | undefine
           reviewBasis: 'clinician' as const,
         },
       ];
+      const previewNowMs = Date.parse('2026-12-12T12:00:00Z');
+      const bankRecentRuns: CustomRun[] = [
+        {
+          runId: '00000000-0000-4000-8000-0000000000d1',
+          seed: '000000000000000000000000000000a1',
+          subjects: ['Medicine', 'Pharmacology'],
+          sources: ['unseen'],
+          difficulty: 'any',
+          checkpointSize: 20,
+          resumeHash: '000000000000000000000000000000b1',
+          resumeItemId: '00000000-0000-4000-8000-0000000000e1',
+          answeredCount: 7,
+          correctCount: 5,
+          status: 'active',
+          createdAt: '2026-12-12T11:30:00Z',
+          updatedAt: '2026-12-12T11:48:00Z',
+          completedAt: null,
+        },
+        {
+          runId: '00000000-0000-4000-8000-0000000000d2',
+          seed: '000000000000000000000000000000a2',
+          subjects: ['Pathology'],
+          sources: ['wrong'],
+          difficulty: 'any',
+          checkpointSize: 20,
+          resumeHash: '000000000000000000000000000000b2',
+          resumeItemId: '00000000-0000-4000-8000-0000000000e2',
+          answeredCount: 20,
+          correctCount: 15,
+          status: 'completed',
+          createdAt: '2026-12-11T09:00:00Z',
+          updatedAt: '2026-12-11T10:00:00Z',
+          completedAt: '2026-12-11T10:00:00Z',
+        },
+        {
+          runId: '00000000-0000-4000-8000-0000000000d3',
+          seed: '000000000000000000000000000000a3',
+          subjects: null,
+          sources: ['all'],
+          difficulty: 'hard',
+          checkpointSize: 10,
+          resumeHash: '000000000000000000000000000000b3',
+          resumeItemId: '00000000-0000-4000-8000-0000000000e3',
+          answeredCount: 10,
+          correctCount: 8,
+          status: 'completed',
+          createdAt: '2026-12-09T09:00:00Z',
+          updatedAt: '2026-12-09T10:00:00Z',
+          completedAt: '2026-12-09T10:00:00Z',
+        },
+      ];
       return (
         <div className="rd-bank-page">
           <div className="rd-bank-head">
@@ -450,6 +502,8 @@ function screen(name: string, query: Record<string, string | string[] | undefine
             poolCounts={{...BANK_POOL_COUNTS, saved: emptySaved ? 0 : 3}}
             savedSize={20}
             contrasts={bankContrasts}
+            recentRuns={bankRecentRuns}
+            nowMs={previewNowMs}
             initialTab={parseBankTab(q('tab'))}
             savedSeed="00000000000000000000000000000001"
             preview
