@@ -14,16 +14,18 @@ const BAND_LABEL: Record<ReadinessBand, string> = {
 
 export function ProgressTabs({
   subjectsSlot,
+  pacingSlot,
   readiness,
   activityDays,
   today,
 }: {
   subjectsSlot: ReactNode;
+  pacingSlot?: ReactNode;
   readiness: ReadonlyArray<SubjectReadinessRow> | null;
   activityDays: ReadonlyArray<ActivityDay> | null;
   today: string;
 }) {
-  const items: ReadonlyArray<TabItem<'subjects' | 'calendar'>> = [
+  const items: ReadonlyArray<TabItem<'subjects' | 'pacing' | 'calendar'>> = [
     {
       id: 'subjects',
       label: 'Subjects',
@@ -66,6 +68,19 @@ export function ProgressTabs({
       ),
     },
     {
+      id: 'pacing',
+      label: 'Pacing',
+      content: pacingSlot ?? (
+        <section className="ms2-section" aria-labelledby="pace-h">
+          <div className="ms2-section__head">
+            <h2 id="pace-h" className="ms2-h2">Pace by subject</h2>
+            <span className="ms2-meta">slowest first · mocks and practice</span>
+          </div>
+          <p className="ms2-meta">Finish a practice set or timed mock to see your pace by subject.</p>
+        </section>
+      ),
+    },
+    {
       id: 'calendar',
       label: 'Calendar',
       content: <ActivityCalendar days={activityDays ?? []} today={today} />,
@@ -73,7 +88,7 @@ export function ProgressTabs({
   ];
 
   return (
-    <section className="ms2-section" aria-label="Subjects and calendar">
+    <section className="ms2-section" aria-label="Subjects, pacing, and calendar">
       <Tabs
         items={items}
         defaultValue="subjects"

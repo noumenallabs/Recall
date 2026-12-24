@@ -9,7 +9,9 @@ import {
   bankSubjects,
   getSetSize,
   listReleasedContrasts,
+  recentCustomRuns,
   requireStudent,
+  studentPrefs,
 } from '../../../lib/traps';
 import {parseBankTab, type BankTab} from '../../../lib/bank-tabs';
 import type {BankChipFilter} from '../../../components/student/BankFilterList';
@@ -29,18 +31,23 @@ function parseFilter(raw: string | string[] | undefined): BankChipFilter {
 }
 
 async function BankContent({initialFilter, initialTab}: {initialFilter: BankChipFilter; initialTab: BankTab}) {
-  const [subjects, poolCounts, savedSize, contrasts] = await Promise.all([
+  const [subjects, poolCounts, savedSize, contrasts, prefs, recentRuns] = await Promise.all([
     bankSubjects(),
     bankPoolSourceCounts(null, null, 'any').then((c) => c ?? bankSourceCounts(null)),
     getSetSize(),
     listReleasedContrasts(),
+    studentPrefs(),
+    recentCustomRuns(5),
   ]);
   if (!subjects) throw new Error('Failed to load question bank subjects.');
+  if (!subjects) redirect('/');
+  const defaultProfile = prefs?.exam === 'inicet' ? 'ini-cet' : 'neet-pg';
   const total = subjects.reduce((s, x) => s + x.total, 0);
   const answered = subjects.reduce((s, x) => s + x.answered, 0);
   const correct = subjects.reduce((s, x) => s + x.correct, 0);
   const pct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
   const savedSeed = randomBytes(16).toString('hex');
+  const nowMs = Date.now();
 
   return (
     <>
@@ -63,9 +70,12 @@ async function BankContent({initialFilter, initialTab}: {initialFilter: BankChip
         poolCounts={poolCounts}
         savedSize={savedSize}
         contrasts={contrasts ?? []}
+        recentRuns={recentRuns ?? []}
+        nowMs={nowMs}
         initialFilter={initialFilter}
         initialTab={initialTab}
         savedSeed={savedSeed}
+        defaultProfile={defaultProfile}
       />
     </>
   );

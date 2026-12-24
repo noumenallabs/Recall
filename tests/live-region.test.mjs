@@ -162,10 +162,10 @@ test('MockReviewClient announces filter changes politely while skipping initial 
   assert.match(review, /announcePolite\(`Showing \$\{visible\.length\}/);
 });
 
-test('SuspendedItemsList names each Un-suspend button, announces restoration politely, and hands off focus', () => {
+test('SuspendedItemsList names each Resume button, announces restoration politely, and hands off focus', () => {
   const list = src('components/student/SuspendedItemsList.tsx');
   assert.match(list, /useAnnouncer/);
-  assert.match(list, /aria-label=\{`Un-suspend \$\{item\.title\}`\}/);
+  assert.match(list, /aria-label=\{`Resume \$\{item\.title\}`\}/);
   assert.match(list, /announcePolite\(/);
   assert.match(list, /pendingFocusRef/);
   // Existing visible role="alert" handles error without double-announcing via announceAssertive.

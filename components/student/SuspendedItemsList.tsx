@@ -69,7 +69,7 @@ export function SuspendedItemsList({initialItems, preview = false}: {initialItem
       <div ref={containerRef}>
         <EmptyState
           title="No paused cards."
-          body="When you suspend a question during daily practice or study, it stays here until you restore it."
+          body="When you pause a card during daily practice or study, it stays here until you resume it."
           action={<LinkButton href="/practice" variant="secondary">Back to practice</LinkButton>}
         />
       </div>
@@ -84,6 +84,10 @@ export function SuspendedItemsList({initialItems, preview = false}: {initialItem
           <div className="student-card-head">
             <div className="student-card-tags">
               {item.subject ? <Tag>{item.subject}</Tag> : null}
+              {item.suspendReason === 'leech' ? <Tag className="rd-tag-leech">Leech</Tag> : null}
+              {item.suspendReason === 'leech' && (item.lapses ?? 0) > 0 ? (
+                <Tag>{item.lapses} {item.lapses === 1 ? 'lapse' : 'lapses'}</Tag>
+              ) : null}
             </div>
             <span className="ui-small student-muted">
               Paused {formatDay(item.suspendedAt.slice(0, 10))}
@@ -96,11 +100,11 @@ export function SuspendedItemsList({initialItems, preview = false}: {initialItem
               variant="secondary"
               size="md"
               loading={busyId === item.itemId}
-              aria-label={`Un-suspend ${item.title}`}
+              aria-label={`Resume ${item.title}`}
               data-unsuspend-id={item.itemId}
               onClick={() => void restore(item.itemId)}
             >
-              Un-suspend
+              Resume
             </Button>
           </div>
         </Card>

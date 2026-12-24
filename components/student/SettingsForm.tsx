@@ -4,13 +4,15 @@ import {useEffect, useMemo, useRef, useState} from 'react';
 import type {ReactNode} from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
+import {useRouter} from 'next/navigation';
 import {Button, LinkButton} from '../ui/Button';
 import {Card} from '../ui/Card';
 import {SegmentedTabs} from '../ui/SegmentedTabs';
 import {SelectField, TextField} from '../ui/Field';
 import {useAnnouncer} from '../ui/LiveRegion';
-import type {ConceptRow, Prefs, ReminderChannel} from '../../lib/traps';
+import type {BankSubject, ConceptRow, LeechAction, Prefs, ReminderChannel, Subject, TextSizePref, ThemePref} from '../../lib/traps';
 import {examMeta, sittingMonthOptions, type SittingMonthOption} from '../../lib/onboarding';
+import {readTextSizePref, readThemePref, writeTextSizePref, writeThemePref} from '../../lib/reading-prefs';
 import {
   COMMON_TIMEZONES,
   canToggleStudyReminders,
@@ -33,6 +35,7 @@ const GuestUpgradeForm = dynamic(
 );
 
 const CONFIRM_WORD = 'DELETE';
+const RETENTION_OPTIONS = [80, 85, 90, 95] as const;
 
 function DownloadIcon() {
   return (
@@ -92,6 +95,28 @@ function formatSittingFallback(iso: string): string {
   });
 }
 
+function CheckCircleIcon({checked}: {checked: boolean}) {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="rd-reset-chip__icon"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="9" />
+      {checked ? <path d="M8.5 12.2l2.4 2.4 4.8-4.8" /> : null}
+    </svg>
+  );
+}
+
+const fmtCount = (n: number) => n.toLocaleString('en-IN');
+
 export function SettingsForm({
   initial,
   initialTargetSitting = null,
@@ -101,7 +126,10 @@ export function SettingsForm({
   resolvedReportsCount = 0,
   hasPushSubscription = false,
   vapidPublicKey = null,
+  subjects = [],
+  bankSubjects = [],
   concepts = [],
+  conceptCount,
   preview = false,
   showOnboarding = false,
   guest = false,
@@ -117,7 +145,10 @@ export function SettingsForm({
   resolvedReportsCount?: number;
   hasPushSubscription?: boolean;
   vapidPublicKey?: string | null;
+  subjects?: readonly Subject[];
+  bankSubjects?: readonly BankSubject[];
   concepts?: readonly ConceptRow[];
+  conceptCount?: number;
   preview?: boolean;
   showOnboarding?: boolean;
   guest?: boolean;
@@ -125,11 +156,15 @@ export function SettingsForm({
   email?: string | null;
   signOutSlot?: ReactNode;
 }) {
+  const router = useRouter();
   const act = preview ? previewActions : realActions;
+  const effectiveConceptCount = conceptCount ?? concepts.length;
   const {announceAssertive, announcePolite} = useAnnouncer();
   const [exam, setExam] = useState<Prefs['exam']>(initial.exam);
   const [targetSitting, setTargetSitting] = useState<string>(initialTargetSitting ?? '');
   const [showMarks, setShowMarks] = useState(initial.showMarks);
+  const [theme, setTheme] = useState<ThemePref>(initial.theme ?? 'system');
+  const [textSize, setTextSize] = useState<TextSizePref>(initial.textSize ?? 'm');
   const [shortcutsEnabled, setShortcutsEnabled] = useShortcutsEnabled();
   const [reminder, setReminder] = useState(initial.reminder ?? '');
   const [reminderTz, setReminderTz] = useState(initial.reminderTz ?? 'Asia/Kolkata');
@@ -137,6 +172,19 @@ export function SettingsForm({
   const [reminderChannel, setReminderChannel] = useState<ReminderChannel>(
     initial.reminderChannel ?? (guest ? 'push' : 'email'),
   );
+  const [dailyNewCap, setDailyNewCap] = useState<number | null>(initial.dailyNewCap ?? null);
+  const [dailyReviewCap, setDailyReviewCap] = useState<number | null>(initial.dailyReviewCap ?? null);
+  const [newCapInput, setNewCapInput] = useState<string>(
+    initial.dailyNewCap !== null && initial.dailyNewCap !== undefined ? String(initial.dailyNewCap) : '',
+  );
+  const [reviewCapInput, setReviewCapInput] = useState<string>(
+    initial.dailyReviewCap !== null && initial.dailyReviewCap !== undefined ? String(initial.dailyReviewCap) : '',
+  );
+  const [desiredRetention, setDesiredRetention] = useState<number>(initial.desiredRetention ?? 90);
+  const [leechThreshold, setLeechThreshold] = useState<number>(initial.leechThreshold ?? 8);
+  const [leechThresholdInput, setLeechThresholdInput] = useState<string>(String(initial.leechThreshold ?? 8));
+  const [leechAction, setLeechAction] = useState<LeechAction>(initial.leechAction ?? 'suspend');
+  const [srError, setSrError] = useState<string | null>(null);
   const [pushSubscribed, setPushSubscribed] = useState(hasPushSubscription);
   const [pushBusy, setPushBusy] = useState(false);
   const [pushNotice, setPushNotice] = useState<{tone: 'ok' | 'error'; text: string} | null>(null);
@@ -144,6 +192,8 @@ export function SettingsForm({
   const [status, setStatus] = useState<{tone: 'ok' | 'error'; text: string} | null>(null);
 
   const [timeOpen, setTimeOpen] = useState(false);
+  const [resetOpen, setResetOpen] = useState(false);
+  const [srOpen, setSrOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [upgradeOpen, setUpgradeOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
@@ -182,9 +232,27 @@ export function SettingsForm({
     }
   }, [upgradeOpen]);
 
+  // QBank reset state
+  const [bankSubjectRows, setBankSubjectRows] = useState<BankSubject[]>(() => [...bankSubjects]);
+  useEffect(() => {
+    setBankSubjectRows([...bankSubjects]);
+  }, [bankSubjects]);
+  const [resetScope, setResetScope] = useState<'all' | 'subjects'>(() =>
+    bankSubjects.some((s) => s.answered > 0) ? 'subjects' : 'all',
+  );
+  const [selectedResetSubjects, setSelectedResetSubjects] = useState<string[]>(() => {
+    const completed = bankSubjects.filter((s) => s.total > 0 && s.answered >= s.total).map((s) => s.subject);
+    if (completed.length > 0) return completed;
+    const started = bankSubjects.filter((s) => s.answered > 0).map((s) => s.subject);
+    return started.length > 0 ? [started[0]] : [];
+  });
+  const [keepSchedules, setKeepSchedules] = useState(true);
+  const [resettingQbank, setResettingQbank] = useState(false);
+  const [resetNotice, setResetNotice] = useState<{tone: 'ok' | 'error'; text: string} | null>(null);
+
   // Anki export state
   const [ankiExportNotice, setAnkiExportNotice] = useState<string | null>(null);
-  const [ankiExporting, setAnkiExporting] = useState(false);
+  const [ankiExporting, setAnkiExporting] = useState<'apkg' | 'tsv' | null>(null);
 
   const [replaying, setReplaying] = useState(false);
   const [tipsResetNotice, setTipsResetNotice] = useState<{tone: 'ok' | 'error'; text: string} | null>(null);
@@ -192,6 +260,13 @@ export function SettingsForm({
   const [deleting, setDeleting] = useState(false);
   const [deleted, setDeleted] = useState(false);
   const saveSeqRef = useRef(0);
+  const srTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (srTimerRef.current) clearTimeout(srTimerRef.current);
+    };
+  }, []);
 
   const availableSittingOptions = useMemo(() => {
     const base = sittingOptions ?? sittingMonthOptions();
@@ -208,10 +283,38 @@ export function SettingsForm({
     reminderTz: string;
     reminderEnabled: boolean;
     reminderChannel: ReminderChannel;
+    theme: ThemePref;
+    textSize: TextSizePref;
+    dailyNewCap: number | null;
+    dailyReviewCap: number | null;
+    desiredRetention: number;
+    leechThreshold: number;
+    leechAction: LeechAction;
   };
 
+  useEffect(() => {
+    if (preview) {
+      setTheme(readThemePref());
+      setTextSize(readTextSizePref());
+    }
+  }, [preview]);
+
   function currentPrefs(): PrefsSnapshot {
-    return {exam, showMarks, reminder, reminderTz, reminderEnabled, reminderChannel};
+    return {
+      exam,
+      showMarks,
+      reminder,
+      reminderTz,
+      reminderEnabled,
+      reminderChannel,
+      dailyNewCap,
+      dailyReviewCap,
+      desiredRetention,
+      leechThreshold,
+      leechAction,
+      theme,
+      textSize,
+    };
   }
 
   function restorePrefs(prev: PrefsSnapshot) {
@@ -221,6 +324,18 @@ export function SettingsForm({
     setReminderTz(prev.reminderTz);
     setReminderEnabled(prev.reminderEnabled);
     setReminderChannel(prev.reminderChannel);
+    setTheme(prev.theme);
+    setTextSize(prev.textSize);
+    writeThemePref(prev.theme);
+    writeTextSizePref(prev.textSize);
+    setDailyNewCap(prev.dailyNewCap);
+    setDailyReviewCap(prev.dailyReviewCap);
+    setNewCapInput(prev.dailyNewCap === null ? '' : String(prev.dailyNewCap));
+    setReviewCapInput(prev.dailyReviewCap === null ? '' : String(prev.dailyReviewCap));
+    setDesiredRetention(prev.desiredRetention);
+    setLeechThreshold(prev.leechThreshold);
+    setLeechThresholdInput(String(prev.leechThreshold));
+    setLeechAction(prev.leechAction);
   }
 
   const tzOptions = COMMON_TIMEZONES.includes(reminderTz)
@@ -239,6 +354,13 @@ export function SettingsForm({
         reminderTz: next.reminderTz,
         reminderEnabled: next.reminder === '' ? false : next.reminderEnabled,
         reminderChannel: next.reminderChannel,
+        theme: next.theme,
+        textSize: next.textSize,
+        dailyNewCap: next.dailyNewCap,
+        dailyReviewCap: next.dailyReviewCap,
+        desiredRetention: next.desiredRetention,
+        leechThreshold: next.leechThreshold,
+        leechAction: next.leechAction,
       });
       if (seq !== saveSeqRef.current) return false;
       if (r.ok) {
@@ -310,6 +432,22 @@ export function SettingsForm({
     }
   }
 
+  function handleTheme(nextTheme: ThemePref) {
+    if (nextTheme === theme) return;
+    const prev = currentPrefs();
+    setTheme(nextTheme);
+    writeThemePref(nextTheme);
+    void savePrefs({...prev, theme: nextTheme}, prev);
+  }
+
+  function handleTextSize(nextSize: TextSizePref) {
+    if (nextSize === textSize) return;
+    const prev = currentPrefs();
+    setTextSize(nextSize);
+    writeTextSizePref(nextSize);
+    void savePrefs({...prev, textSize: nextSize}, prev);
+  }
+
   function handleShowMarks() {
     const prev = currentPrefs();
     const nextShow = !showMarks;
@@ -371,6 +509,111 @@ export function SettingsForm({
       announcePolite(text);
     }
   }
+
+  function scheduleNumericSave(next: PrefsSnapshot, prev: PrefsSnapshot) {
+    if (srTimerRef.current) clearTimeout(srTimerRef.current);
+    srTimerRef.current = setTimeout(() => {
+      srTimerRef.current = null;
+      void savePrefs(next, prev);
+    }, 350);
+  }
+
+  function handleNewCapChange(raw: string) {
+    setNewCapInput(raw);
+    const trimmed = raw.trim();
+    if (trimmed === '') {
+      setSrError(null);
+      if (dailyNewCap === null) return;
+      const prev = currentPrefs();
+      setDailyNewCap(null);
+      scheduleNumericSave({...prev, dailyNewCap: null}, prev);
+      return;
+    }
+    if (!/^\d+$/.test(trimmed)) {
+      setSrError('New questions per day must be a whole number between 0 and 200.');
+      return;
+    }
+    const parsed = Number(trimmed);
+    if (parsed < 0 || parsed > 200) {
+      setSrError('New questions per day must be between 0 and 200.');
+      return;
+    }
+    setSrError(null);
+    if (parsed === dailyNewCap) return;
+    const prev = currentPrefs();
+    setDailyNewCap(parsed);
+    scheduleNumericSave({...prev, dailyNewCap: parsed}, prev);
+  }
+
+  function handleReviewCapChange(raw: string) {
+    setReviewCapInput(raw);
+    const trimmed = raw.trim();
+    if (trimmed === '') {
+      setSrError(null);
+      if (dailyReviewCap === null) return;
+      const prev = currentPrefs();
+      setDailyReviewCap(null);
+      scheduleNumericSave({...prev, dailyReviewCap: null}, prev);
+      return;
+    }
+    if (!/^\d+$/.test(trimmed)) {
+      setSrError('Maximum reviews per day must be a whole number between 1 and 500.');
+      return;
+    }
+    const parsed = Number(trimmed);
+    if (parsed < 1 || parsed > 500) {
+      setSrError('Maximum reviews per day must be between 1 and 500.');
+      return;
+    }
+    setSrError(null);
+    if (parsed === dailyReviewCap) return;
+    const prev = currentPrefs();
+    setDailyReviewCap(parsed);
+    scheduleNumericSave({...prev, dailyReviewCap: parsed}, prev);
+  }
+
+  function handleDesiredRetention(nextStr: string) {
+    const parsed = Number(nextStr);
+    if (!Number.isInteger(parsed) || parsed < 75 || parsed > 95 || parsed === desiredRetention) return;
+    setSrError(null);
+    const prev = currentPrefs();
+    setDesiredRetention(parsed);
+    void savePrefs({...prev, desiredRetention: parsed}, prev);
+  }
+
+  function handleLeechThresholdChange(raw: string) {
+    setLeechThresholdInput(raw);
+    const trimmed = raw.trim();
+    if (!/^\d+$/.test(trimmed)) {
+      setSrError('Leech threshold must be between 2 and 20 lapses.');
+      return;
+    }
+    const parsed = Number(trimmed);
+    if (parsed < 2 || parsed > 20) {
+      setSrError('Leech threshold must be between 2 and 20 lapses.');
+      return;
+    }
+    setSrError(null);
+    if (parsed === leechThreshold) return;
+    const prev = currentPrefs();
+    setLeechThreshold(parsed);
+    scheduleNumericSave({...prev, leechThreshold: parsed}, prev);
+  }
+
+  function handleLeechAction(nextAction: LeechAction) {
+    if (nextAction === leechAction) return;
+    setSrError(null);
+    const prev = currentPrefs();
+    setLeechAction(nextAction);
+    void savePrefs({...prev, leechAction: nextAction}, prev);
+  }
+
+  const srSummary = `${
+    dailyNewCap === null && dailyReviewCap === null
+      ? 'Auto caps'
+      : `${dailyNewCap ?? 'Auto'} new / ${dailyReviewCap ?? 'Auto'} rev`
+  } · ${desiredRetention}%`;
+
 
   async function enableBrowserPush() {
     if (pushBusy) return;
@@ -555,10 +798,17 @@ export function SettingsForm({
     URL.revokeObjectURL(url);
   }
 
+  function exportedCardCount(response: Response, fallback: number): number {
+    const raw = response.headers.get('x-recall-card-count');
+    if (raw === null) return fallback;
+    const parsed = Number.parseInt(raw, 10);
+    return Number.isFinite(parsed) && parsed >= 0 ? parsed : fallback;
+  }
+
   async function handleExportApkg() {
     if (ankiExporting) return;
     setAnkiExportNotice(null);
-    setAnkiExporting(true);
+    setAnkiExporting('apkg');
     try {
       const response = preview
         ? await fetch('/api/anki/export', {
@@ -572,7 +822,8 @@ export function SettingsForm({
       }
       const blob = await response.blob();
       downloadBlob(blob, 'recall-traps.apkg');
-      const msg = `Downloaded recall-traps.apkg (${concepts.length} ${concepts.length === 1 ? 'card' : 'cards'}).`;
+      const count = exportedCardCount(response, effectiveConceptCount);
+      const msg = `Downloaded recall-traps.apkg (${count} ${count === 1 ? 'card' : 'cards'}).`;
       setAnkiExportNotice(msg);
       announcePolite(msg);
     } catch {
@@ -580,24 +831,114 @@ export function SettingsForm({
       setAnkiExportNotice(msg);
       announceAssertive(msg);
     } finally {
-      setAnkiExporting(false);
+      setAnkiExporting(null);
     }
   }
 
   async function handleExportTsv() {
-    if (concepts.length === 0) {
+    if (ankiExporting) return;
+    if (effectiveConceptCount === 0) {
       const msg = 'Log at least one trap before exporting to Anki.';
       setAnkiExportNotice(msg);
       announcePolite(msg);
       return;
     }
-    const {buildAnkiTsv} = await import('../../lib/calibration');
-    const tsv = buildAnkiTsv(concepts);
-    downloadBlob(new Blob([tsv], {type: 'text/tab-separated-values;charset=utf-8'}), 'recall-traps-anki.tsv');
-    const msg = `Downloaded recall-traps-anki.tsv (${concepts.length} ${concepts.length === 1 ? 'card' : 'cards'}).`;
-    setAnkiExportNotice(msg);
-    announcePolite(msg);
+    if (preview) {
+      const {buildAnkiTsv} = await import('../../lib/calibration');
+      const tsv = buildAnkiTsv(concepts);
+      downloadBlob(new Blob([tsv], {type: 'text/tab-separated-values;charset=utf-8'}), 'recall-traps-anki.tsv');
+      const msg = `Downloaded recall-traps-anki.tsv (${effectiveConceptCount} ${effectiveConceptCount === 1 ? 'card' : 'cards'}).`;
+      setAnkiExportNotice(msg);
+      announcePolite(msg);
+      return;
+    }
+    setAnkiExportNotice(null);
+    setAnkiExporting('tsv');
+    try {
+      const response = await fetch('/settings/export/anki?format=tsv', {cache: 'no-store'});
+      if (!response.ok) {
+        throw new Error('export failed');
+      }
+      const blob = await response.blob();
+      downloadBlob(blob, 'recall-traps-anki.tsv');
+      const count = exportedCardCount(response, effectiveConceptCount);
+      const msg = `Downloaded recall-traps-anki.tsv (${count} ${count === 1 ? 'card' : 'cards'}).`;
+      setAnkiExportNotice(msg);
+      announcePolite(msg);
+    } catch {
+      const msg = 'Could not generate the .tsv export. Please try again.';
+      setAnkiExportNotice(msg);
+      announceAssertive(msg);
+    } finally {
+      setAnkiExporting(null);
+    }
   }
+
+  const totalBankQuestions = bankSubjectRows.reduce((sum, s) => sum + s.total, 0);
+  const resetSubjectOptions: BankSubject[] =
+    bankSubjectRows.length > 0
+      ? bankSubjectRows
+      : subjects.map((subject) => ({subject, total: 0, answered: 0, correct: 0, wrong: 0, concepts: 0}));
+
+  function toggleResetSubject(subject: string) {
+    setResetNotice(null);
+    setSelectedResetSubjects((prev) =>
+      prev.includes(subject) ? prev.filter((s) => s !== subject) : [...prev, subject],
+    );
+  }
+
+  async function submitQbankReset() {
+    if (resettingQbank) return;
+    if (resetScope === 'subjects' && selectedResetSubjects.length === 0) return;
+    setResettingQbank(true);
+    setResetNotice(null);
+    try {
+      const targetSubjects = resetScope === 'all' ? null : selectedResetSubjects;
+      const r = await act.resetQbankProgressAction({
+        subjects: targetSubjects,
+        keepSchedules,
+      });
+      if (r.ok) {
+        const resetSet = targetSubjects ? new Set(targetSubjects) : null;
+        setBankSubjectRows((prev) =>
+          prev.map((row) =>
+            !resetSet || resetSet.has(row.subject)
+              ? {...row, answered: 0, correct: 0, wrong: 0}
+              : row,
+          ),
+        );
+        const msg =
+          resetScope === 'all'
+            ? 'Full QBank progress reset. All questions are back in your unseen pool.'
+            : selectedResetSubjects.length === 1
+              ? `${selectedResetSubjects[0]} reset. Questions are back in your unseen pool.`
+              : `${selectedResetSubjects.length} subjects reset. Questions are back in your unseen pool.`;
+        setResetNotice({tone: 'ok', text: msg});
+        announcePolite(msg);
+        if (!preview) router.refresh();
+      } else {
+        setResetNotice({tone: 'error', text: r.message});
+        announceAssertive(r.message);
+      }
+    } catch {
+      const msg = 'Could not reset QBank progress. Check your connection and try again.';
+      setResetNotice({tone: 'error', text: msg});
+      announceAssertive(msg);
+    } finally {
+      setResettingQbank(false);
+    }
+  }
+
+  const resetActionLabel =
+    resetScope === 'all'
+      ? totalBankQuestions > 0
+        ? `Reset full QBank (${fmtCount(totalBankQuestions)} questions)`
+        : 'Reset full QBank'
+      : selectedResetSubjects.length === 0
+        ? 'Select at least one subject'
+        : selectedResetSubjects.length === 1
+          ? 'Reset 1 selected subject'
+          : `Reset ${selectedResetSubjects.length} selected subjects`;
 
   if (deleted) {
     return (
@@ -664,6 +1005,42 @@ export function SettingsForm({
                 </option>
               ))}
             </select>
+          </div>
+
+          <div className="rd-set-row rd-set-row--static rd-set-row--rule">
+            <div className="rd-set-row__main">
+              <p className="rd-set-row__title">Theme</p>
+            </div>
+            <SegmentedTabs
+              mode="radiogroup"
+              size="compact"
+              label="Theme"
+              value={theme}
+              onChange={handleTheme}
+              items={[
+                {id: 'system', label: 'System'},
+                {id: 'light', label: 'Light'},
+                {id: 'dark', label: 'Dark'},
+              ]}
+            />
+          </div>
+
+          <div className="rd-set-row rd-set-row--static rd-set-row--rule">
+            <div className="rd-set-row__main">
+              <p className="rd-set-row__title">Text size</p>
+            </div>
+            <SegmentedTabs
+              mode="radiogroup"
+              size="compact"
+              label="Text size"
+              value={textSize}
+              onChange={handleTextSize}
+              items={[
+                {id: 's', label: 'S'},
+                {id: 'm', label: 'M'},
+                {id: 'l', label: 'L'},
+              ]}
+            />
           </div>
 
           <div className="rd-set-row rd-set-row--static rd-set-row--rule">
@@ -912,6 +1289,139 @@ export function SettingsForm({
         </Card>
       </section>
 
+      {/* SPACED REPETITION */}
+      <section aria-labelledby="spaced-repetition-heading">
+        <p id="spaced-repetition-heading" className="rd-set-group-label">SPACED REPETITION</p>
+        <Card padding="none" className="rd-set-card">
+          <button
+            type="button"
+            className="rd-set-row rd-set-sr-summary-row"
+            aria-expanded={srOpen}
+            onClick={() => setSrOpen((v) => !v)}
+          >
+            <span className="rd-set-row__main">
+              <span className="rd-set-row__title">Daily caps, retention &amp; leeches</span>
+              <span className="rd-set-meta rd-set-row__sub">
+                Control daily review pacing, target retention, and repeatedly missed questions.
+              </span>
+            </span>
+            <span className="rd-set-meta rd-set-row__val">{srSummary}</span>
+            <Chevron open={srOpen} />
+          </button>
+
+          {srOpen ? (
+            <>
+              <div className="rd-set-row--rule rd-set-sr-caps">
+                <div className="rd-set-sr-grid">
+                  <div className="rd-set-sr-field">
+                    <label htmlFor="new-questions-per-day" className="rd-set-sr-label">
+                      New questions / day
+                    </label>
+                    <input
+                      id="new-questions-per-day"
+                      type="number"
+                      inputMode="numeric"
+                      min={0}
+                      max={200}
+                      placeholder="Auto"
+                      value={newCapInput}
+                      onChange={(e) => handleNewCapChange(e.target.value)}
+                      className="rd-set-sr-input"
+                    />
+                  </div>
+                  <div className="rd-set-sr-field">
+                    <label htmlFor="max-reviews-per-day" className="rd-set-sr-label">
+                      Max reviews / day
+                    </label>
+                    <input
+                      id="max-reviews-per-day"
+                      type="number"
+                      inputMode="numeric"
+                      min={1}
+                      max={500}
+                      placeholder="Auto"
+                      value={reviewCapInput}
+                      onChange={(e) => handleReviewCapChange(e.target.value)}
+                      className="rd-set-sr-input"
+                    />
+                  </div>
+                </div>
+                <p className="rd-set-meta rd-set-row__sub">
+                  Leave blank to follow your countdown plan.
+                </p>
+                {srError ? (
+                  <p className="student-error" role="alert">
+                    {srError}
+                  </p>
+                ) : null}
+              </div>
+
+              <div className="rd-set-row rd-set-row--static rd-set-row--rule rd-set-sr-row-wrap">
+                <div className="rd-set-row__main">
+                  <p className="rd-set-row__title">Desired retention</p>
+                  <p className="rd-set-meta rd-set-row__sub">
+                    Higher retention shortens intervals and adds daily reviews.
+                  </p>
+                </div>
+                <SegmentedTabs
+                  mode="radiogroup"
+                  size="compact"
+                  label="Desired retention"
+                  value={String(desiredRetention)}
+                  onChange={handleDesiredRetention}
+                  items={RETENTION_OPTIONS.map((pct) => ({id: String(pct), label: `${pct}%`}))}
+                />
+              </div>
+
+              <div className="rd-set-row rd-set-row--static rd-set-row--rule rd-set-sr-row-wrap">
+                <div className="rd-set-row__main">
+                  <label htmlFor="leech-threshold" className="rd-set-row__title">
+                    Leech threshold
+                  </label>
+                  <p className="rd-set-meta rd-set-row__sub">
+                    Flag or pause a question after repeated review lapses.
+                  </p>
+                </div>
+                <div className="rd-set-sr-unit">
+                  <input
+                    id="leech-threshold"
+                    type="number"
+                    inputMode="numeric"
+                    min={2}
+                    max={20}
+                    value={leechThresholdInput}
+                    onChange={(e) => handleLeechThresholdChange(e.target.value)}
+                    className="rd-set-sr-input rd-set-sr-input--compact"
+                  />
+                  <span className="rd-set-meta">lapses</span>
+                </div>
+              </div>
+
+              <div className="rd-set-row--rule rd-set-sr-action-block">
+                <div className="rd-set-sr-action-row">
+                  <span className="rd-set-row__title">Leech action</span>
+                  <SegmentedTabs
+                    mode="radiogroup"
+                    size="compact"
+                    label="Leech action"
+                    value={leechAction}
+                    onChange={handleLeechAction}
+                    items={[
+                      {id: 'warn', label: 'Warn'},
+                      {id: 'suspend', label: 'Pause card'},
+                      {id: 'off', label: 'Off'},
+                    ]}
+                  />
+                </div>
+                <Link href="/settings/paused" className="rd-set-sr-link">
+                  View paused cards{pausedCount > 0 ? ` (${pausedCount})` : ''}
+                </Link>
+              </div>
+            </>
+          ) : null}
+        </Card>
+      </section>
+
       {/* YOUR DATA */}
       <section aria-labelledby="data-heading">
         <p id="data-heading" className="rd-set-group-label">YOUR DATA</p>
@@ -944,8 +1454,8 @@ export function SettingsForm({
               <Button
                 type="button"
                 variant="secondary"
-                disabled={ankiExporting || concepts.length === 0}
-                loading={ankiExporting}
+                disabled={ankiExporting !== null || effectiveConceptCount === 0}
+                loading={ankiExporting === 'apkg'}
                 onClick={() => void handleExportApkg()}
               >
                 .apkg
@@ -953,13 +1463,146 @@ export function SettingsForm({
               <Button
                 type="button"
                 variant="ghost"
-                disabled={concepts.length === 0}
+                disabled={ankiExporting !== null || effectiveConceptCount === 0}
+                loading={ankiExporting === 'tsv'}
                 onClick={() => void handleExportTsv()}
               >
                 .tsv
               </Button>
             </div>
           </div>
+
+          <button
+            type="button"
+            className="rd-set-row rd-set-row--rule"
+            aria-expanded={resetOpen}
+            aria-controls="reset-qbank-panel"
+            onClick={() => setResetOpen((v) => !v)}
+          >
+            <span className="rd-set-row__main">
+              <span className="rd-set-row__title">Reset QBank progress</span>
+              <span className="rd-set-meta rd-set-row__sub">
+                Start a fresh second pass without losing your account data.
+              </span>
+            </span>
+            <Chevron open={resetOpen} />
+          </button>
+          {resetOpen ? (
+            <div className="rd-set-expand rd-reset-panel" id="reset-qbank-panel">
+              <SegmentedTabs
+                mode="radiogroup"
+                size="compact"
+                label="Reset scope"
+                value={resetScope}
+                onChange={(next) => {
+                  setResetScope(next);
+                  setResetNotice(null);
+                }}
+                items={[
+                  {
+                    id: 'all',
+                    label:
+                      totalBankQuestions > 0
+                        ? `Full QBank (${fmtCount(totalBankQuestions)})`
+                        : 'Full QBank',
+                  },
+                  {id: 'subjects', label: 'Specific subjects'},
+                ]}
+              />
+
+              {resetScope === 'subjects' && resetSubjectOptions.length > 0 ? (
+                <div className="rd-reset-chips" role="group" aria-label="Subjects to reset">
+                  {resetSubjectOptions.map((s) => {
+                    const selected = selectedResetSubjects.includes(s.subject);
+                    const done = s.total > 0 && s.answered >= s.total;
+                    return (
+                      <button
+                        key={s.subject}
+                        type="button"
+                        className={`rd-reset-chip${selected ? ' rd-reset-chip--selected' : ''}`}
+                        aria-pressed={selected}
+                        onClick={() => toggleResetSubject(s.subject)}
+                      >
+                        <span className="rd-reset-chip__left">
+                          <CheckCircleIcon checked={selected} />
+                          <span className="rd-reset-chip__name">{s.subject}</span>
+                        </span>
+                        {s.total > 0 ? (
+                          <span className="rd-reset-chip__meta rd-num">
+                            {fmtCount(s.answered)}/{fmtCount(s.total)}{done ? ' done' : ''}
+                          </span>
+                        ) : null}
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : null}
+
+              <label className="rd-reset-check">
+                <input
+                  type="checkbox"
+                  checked={keepSchedules}
+                  onChange={(e) => setKeepSchedules(e.target.checked)}
+                />
+                <span>Keep spaced-repetition review schedules</span>
+              </label>
+
+              <div className="rd-reset-summary">
+                <div className="rd-reset-summary__col">
+                  <p className="rd-reset-summary__heading">Resets</p>
+                  <ul className="rd-reset-summary__list">
+                    <li>
+                      Unseen question pool for{' '}
+                      {resetScope === 'all' ? 'the full QBank' : 'selected subjects'}
+                    </li>
+                    <li>Current pass subject progress</li>
+                    {!keepSchedules ? (
+                      <li>
+                        Spaced-repetition review schedules for{' '}
+                        {resetScope === 'all' ? 'all questions' : 'selected subjects'}
+                      </li>
+                    ) : null}
+                  </ul>
+                </div>
+                <div className="rd-reset-summary__col">
+                  <p className="rd-reset-summary__heading">Stays intact</p>
+                  <ul className="rd-reset-summary__list">
+                    <li>
+                      Saved bookmarks, logged Grand Tests, mistake entries, diagnostics, question
+                      reports, and settings
+                    </li>
+                    {keepSchedules ? <li>Spaced-repetition review schedules</li> : null}
+                  </ul>
+                </div>
+              </div>
+
+              {resetNotice ? (
+                <p
+                  className={
+                    resetNotice.tone === 'error'
+                      ? 'student-error rd-reset-notice'
+                      : 'student-notice rd-reset-notice'
+                  }
+                >
+                  {resetNotice.text}
+                </p>
+              ) : null}
+
+              <div className="rd-reset-actions">
+                <Button
+                  type="button"
+                  disabled={
+                    resettingQbank ||
+                    (resetScope === 'subjects' && selectedResetSubjects.length === 0)
+                  }
+                  loading={resettingQbank}
+                  onClick={() => void submitQbankReset()}
+                >
+                  {resetActionLabel}
+                </Button>
+              </div>
+            </div>
+          ) : null}
 
           <button
             type="button"

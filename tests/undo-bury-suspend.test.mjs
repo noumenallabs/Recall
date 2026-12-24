@@ -295,6 +295,24 @@ test('SQL: Undo, Bury, Suspend, daily_set planner compatibility, and assessment 
     // Simulate next Asia/Kolkata day (buried_until <= today): item reappears
     await db.query('update traps.item_deferrals set buried_until = traps.today() where student_id = $1 and item_id = $2', [who, surQs[0].item_id]);
     assert.equal((await call(who, 'traps.queue_counts()')).slipping, 1);
+
+    // Bury again and undo via unbury_item: item immediately reappears in queues and item_deferrals row is removed
+    await call(who, 'traps.bury_item($1::uuid, $2)', [surQs[0].item_id, 'daily']);
+    assert.deepEqual(await call(who, 'traps.queue_counts()'), {slipping: 0, recentMistakes: 0, confidentMisses: 0});
+    const unburied = await call(who, 'traps.unbury_item($1::uuid)', [surQs[0].item_id]);
+    assert.deepEqual(unburied, {itemId: surQs[0].item_id, buriedUntil: null});
+    assert.equal((await call(who, 'traps.queue_counts()')).slipping, 1);
+    assert.equal(
+      (await db.query('select count(*)::int as n from traps.item_deferrals where student_id = $1 and item_id = $2', [who, surQs[0].item_id])).rows[0].n,
+      0,
+    );
+
+    // Bury an unanswered item and undo via unbury_item: item immediately reappears in daily()
+    const freshItem = qRows[0].item_id;
+    await call(who, 'traps.bury_item($1::uuid, $2)', [freshItem, 'daily']);
+    assert.ok(!(await call(who, 'traps.daily()')).items.some((i) => i.itemId === freshItem));
+    await call(who, 'traps.unbury_item($1::uuid)', [freshItem]);
+    assert.ok((await call(who, 'traps.daily()')).items.some((i) => i.itemId === freshItem));
   });
 
   await t.test('Suspend hides item until explicitly un-suspended and lists it in suspended_items without answer keys', async () => {
@@ -339,6 +357,7 @@ test('SQL: Undo, Bury, Suspend, daily_set planner compatibility, and assessment 
     // Non-students cannot call any of the new RPCs
     await assert.rejects(call(rev1, 'traps.suspended_items()'), DENIED);
     await assert.rejects(call(rev1, 'traps.bury_item($1::uuid, $2)', [qRows[0].item_id, 'daily']), DENIED);
+    await assert.rejects(call(rev1, 'traps.unbury_item($1::uuid)', [qRows[0].item_id]), DENIED);
     await assert.rejects(call(rev1, 'traps.suspend_item($1::uuid, $2)', [qRows[0].item_id, 'daily']), DENIED);
     await assert.rejects(call(rev1, 'traps.unsuspend_item($1::uuid)', [qRows[0].item_id]), DENIED);
     await assert.rejects(call(rev1, 'traps.undo_last_attempt($1::uuid, $2)', [qRows[0].item_id, 'daily']), DENIED);

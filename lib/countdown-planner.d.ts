@@ -10,6 +10,10 @@ export interface CountdownPlanInput {
   missedDays?: number;
   /** Questions due today; when given, today's review target uses it instead of the 7-day count. */
   dueNow?: number | null;
+  /** Optional explicit daily cap on new questions (0..200). */
+  dailyNewCap?: number | null;
+  /** Optional explicit daily cap on due reviews (1..500). */
+  dailyReviewCap?: number | null;
 }
 
 export interface PrioritySubject {
@@ -31,6 +35,9 @@ export interface CountdownPlan {
   daysLeft: number;
   effectiveStudyDays: number;
   dailyQuestionBudget: number;
+  dailyNewCap: number | null;
+  dailyReviewCap: number | null;
+  hasCustomCaps: boolean;
   totalUnseen: number;
   totalSlipping: number;
   totalHolding: number;
