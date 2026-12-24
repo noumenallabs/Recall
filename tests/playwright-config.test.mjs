@@ -5,7 +5,7 @@ import {basePlaywrightUse, defineRecallPlaywrightConfig} from '../playwright.bas
 const CONFIG_EXPECTATIONS = [
   {
     file: '../playwright.config.ts',
-    testMatch: ['review.spec.ts', 'polish-regression.spec.ts', 'reflow-320.spec.ts'],
+    testMatch: ['review.spec.ts', 'polish-regression.spec.ts', 'reflow-320.spec.ts', 'a11y-live-region.spec.ts'],
     outputDir: undefined,
     workers: undefined,
     baseURL: 'http://127.0.0.1:4179',

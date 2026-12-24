@@ -3,7 +3,7 @@
 import {useActionState, useEffect, useState} from 'react';
 import {useRouter} from 'next/navigation';
 import {upgradeGuestEmail, type GuestUpgradeState} from '../../app/actions';
-import {Button, TextField} from '../ui';
+import {Button, TextField, useAnnouncer} from '../ui';
 import {clearRecallStorage} from './ProfileScope';
 
 const INITIAL: GuestUpgradeState = {step: 'email'};
@@ -17,6 +17,7 @@ export function GuestUpgradeForm({
   onDone?: (email?: string) => void;
 }) {
   const router = useRouter();
+  const {announceAssertive, announcePolite} = useAnnouncer();
   const [state, action, pending] = useActionState(upgradeGuestEmail, INITIAL);
   const [cooldown, setCooldown] = useState(0);
   const [submitting, setSubmitting] = useState<'send' | 'verify' | 'resend' | 'merge' | 'switch' | null>(null);
@@ -53,28 +54,39 @@ export function GuestUpgradeForm({
     }
   }, [state.step, state.email, state.clearStorage, redirectTo, onDone, router]);
 
+  useEffect(() => {
+    if (state.step === 'done') {
+      announcePolite(state.message ?? `Progress saved to ${state.email}.`);
+      return;
+    }
+    if (!state.message) return;
+    if (state.tone === 'error') {
+      announceAssertive(state.message);
+    } else {
+      announcePolite(state.message);
+    }
+  }, [state, announceAssertive, announcePolite]);
+
   if (state.step === 'done') {
     return (
-      <p className="ui-small" role="status">
+      <p className="ui-small">
         {state.message ?? `Progress saved to ${state.email}.`}
       </p>
     );
   }
 
-  const hasError = state.tone === 'error';
+  // Errors show on the field; other messages show below it. The announcer speaks both.
+  const emailError = state.step === 'email' && state.tone === 'error' ? state.message : undefined;
+  const tokenError = state.step === 'code' && state.tone === 'error' ? state.message : undefined;
   const feedback =
-    state.message && state.step !== 'conflict' ? (
-      <p
-        id="upgrade-feedback"
-        className={`ui-small ${hasError ? 'student-error' : 'student-muted'}`}
-        role={hasError ? 'alert' : 'status'}
-      >
+    state.message && state.step !== 'conflict' && !emailError && !tokenError ? (
+      <p id="upgrade-feedback" className="ui-small student-muted">
         {state.message}
       </p>
     ) : null;
 
   return (
-    <form className="rd-account-form" action={action}>
+    <form className="rd-account-form" action={action} noValidate>
       {redirectTo ? <input type="hidden" name="redirectTo" value={redirectTo} /> : null}
 
       {state.step === 'email' ? (
@@ -86,9 +98,8 @@ export function GuestUpgradeForm({
             label="Email address"
             autoComplete="email"
             maxLength={254}
-            aria-invalid={hasError ? true : undefined}
-            aria-describedby={feedback ? 'upgrade-feedback' : undefined}
             required
+            error={emailError}
           />
           {feedback}
           <Button
@@ -118,9 +129,8 @@ export function GuestUpgradeForm({
             autoComplete="one-time-code"
             pattern="[0-9]{6}"
             maxLength={6}
-            aria-invalid={hasError ? true : undefined}
-            aria-describedby={feedback ? 'upgrade-feedback' : undefined}
             required
+            error={tokenError}
           />
           {feedback}
           <div className="accessform__actions">

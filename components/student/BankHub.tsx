@@ -2,7 +2,7 @@
 
 import {useEffect, useMemo, useRef, useState} from 'react';
 import Link from 'next/link';
-import {Button, Chip, EmptyState, LinkButton, SegmentedTabs} from '../ui';
+import {Button, Chip, EmptyState, LinkButton, SegmentedTabs, useAnnouncer} from '../ui';
 import type {BankSourceCounts, BankSubject, ContrastCard, PagedQuizItem} from '../../lib/traps';
 import {PAGE_FETCH_SIZE, parseCursor, type SetSize} from '../../lib/paged-run';
 import {
@@ -45,6 +45,7 @@ export function BankHub({
   actions?: BankHubActions;
 }) {
   const act: BankHubActions = actions ?? (preview ? previewActions : realActions);
+  const {announcePolite} = useAnnouncer();
   const [tab, setTab] = useState<BankTab>(initialTab);
   const [savedCount, setSavedCount] = useState<number>(poolCounts?.saved ?? 0);
 
@@ -59,10 +60,17 @@ export function BankHub({
   const [savedError, setSavedError] = useState<string | null>(null);
   const [unsavingIds, setUnsavingIds] = useState<Record<string, boolean>>({});
   const savedRequestRef = useRef(0);
+  const savedItemsRef = useRef<PagedQuizItem[]>(savedItems);
+  savedItemsRef.current = savedItems;
+  const savedPanelRef = useRef<HTMLElement | null>(null);
+  const savedItemBtnRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
+  const pendingSavedFocusRef = useRef<{type: 'item'; itemId: string} | {type: 'empty'} | null>(null);
 
   // Contrast cards tab state
   const [contrastSubject, setContrastSubject] = useState<string | null>(null);
   const [contrastQuery, setContrastQuery] = useState('');
+  const contrastHasInteractedRef = useRef(false);
+  const contrastAnnounceModeRef = useRef<'immediate' | 'debounced'>('debounced');
 
   // Keep active tab synced with browser back/forward navigation.
   useEffect(() => {
@@ -101,6 +109,7 @@ export function BankHub({
     const reqId = ++savedRequestRef.current;
     setSavedLoading(true);
     setSavedError(null);
+    announcePolite('Loading saved questions…');
     const subjectArg = savedSubject ? [savedSubject] : null;
 
     void act
@@ -124,8 +133,32 @@ export function BankHub({
         if (!savedSubject) {
           setSavedCount(res.data.remainingFromPosition);
         }
+        if (res.data.items.length === 0) {
+          announcePolite(savedSubject ? `No saved questions in ${savedSubject}.` : 'No saved questions found.');
+        } else {
+          announcePolite(
+            `Loaded ${res.data.items.length} saved ${res.data.items.length === 1 ? 'question' : 'questions'}.`,
+          );
+        }
       });
-  }, [tab, savedSubject, savedLoadedScope, savedCount, savedSeed, act]);
+  }, [tab, savedSubject, savedLoadedScope, savedCount, savedSeed, act, announcePolite]);
+
+  useEffect(() => {
+    const target = pendingSavedFocusRef.current;
+    if (!target) return;
+    pendingSavedFocusRef.current = null;
+    if (target.type === 'item') {
+      const btn = savedItemBtnRefs.current.get(target.itemId);
+      if (btn) {
+        btn.focus();
+        return;
+      }
+    }
+    const fallback = savedPanelRef.current?.querySelector<HTMLElement>(
+      '.ui-empty__action button, .ui-empty__action a, .rd-bank-empty button, .rd-saved-more button, .rd-saved-toolbar a, .rd-saved-toolbar button',
+    );
+    fallback?.focus();
+  }, [savedItems, savedCount, savedSubject, savedHasMore]);
 
   async function loadMoreSaved() {
     if (!savedHasMore || !savedNextCursor || savedLoadingMore) return;
@@ -135,6 +168,7 @@ export function BankHub({
     const reqId = ++savedRequestRef.current;
     setSavedLoadingMore(true);
     setSavedError(null);
+    announcePolite('Loading more saved questions…');
     const subjectArg = savedSubject ? [savedSubject] : null;
 
     const res = await act.bankPageAction({
@@ -153,13 +187,20 @@ export function BankHub({
       return;
     }
 
+    const seen = new Set(savedItemsRef.current.map((item) => item.itemId));
+    const addedCount = res.data.items.filter((item) => !seen.has(item.itemId)).length;
     setSavedItems((prev) => {
-      const seen = new Set(prev.map((item) => item.itemId));
-      const added = res.data.items.filter((item) => !seen.has(item.itemId));
+      const prevSeen = new Set(prev.map((item) => item.itemId));
+      const added = res.data.items.filter((item) => !prevSeen.has(item.itemId));
       return [...prev, ...added];
     });
     setSavedNextCursor(res.data.nextCursor);
     setSavedHasMore(res.data.hasMore);
+    announcePolite(
+      addedCount > 0
+        ? `Loaded ${addedCount} more saved ${addedCount === 1 ? 'question' : 'questions'}.`
+        : 'No more saved questions to load.',
+    );
   }
 
   async function handleUnsave(itemId: string) {
@@ -180,8 +221,23 @@ export function BankHub({
       return;
     }
     if (!res.data.saved) {
+      const current = savedItemsRef.current;
+      const idx = current.findIndex((item) => item.itemId === itemId);
+      const removedItem = idx >= 0 ? current[idx] : null;
+      const remaining = current.filter((item) => item.itemId !== itemId);
+      if (remaining.length > 0) {
+        const nextFocusItem = remaining[idx] ?? remaining[remaining.length - 1];
+        pendingSavedFocusRef.current = {type: 'item', itemId: nextFocusItem.itemId};
+      } else {
+        pendingSavedFocusRef.current = {type: 'empty'};
+      }
       setSavedItems((prev) => prev.filter((item) => item.itemId !== itemId));
       setSavedCount((prev) => Math.max(0, prev - 1));
+      announcePolite(
+        removedItem
+          ? `Removed ${removedItem.title} from saved questions.`
+          : 'Removed question from saved questions.',
+      );
     }
   }
 
@@ -190,6 +246,26 @@ export function BankHub({
     () => filterContrastCards(contrasts, contrastSubject, contrastQuery),
     [contrasts, contrastSubject, contrastQuery],
   );
+
+  useEffect(() => {
+    if (tab !== 'contrast' || !contrastHasInteractedRef.current) return;
+    const count = visibleContrasts.length;
+    const trimmed = contrastQuery.trim();
+    let message: string;
+    if (count === 0) {
+      if (trimmed) {
+        message = `No contrast cards match “${trimmed}”.`;
+      } else if (contrastSubject) {
+        message = `No contrast cards in ${contrastSubject}.`;
+      } else {
+        message = 'No contrast cards found.';
+      }
+    } else {
+      message = `${count} contrast ${count === 1 ? 'card' : 'cards'} shown.`;
+    }
+    const debounceMs = contrastAnnounceModeRef.current === 'debounced' ? 300 : 0;
+    announcePolite(message, debounceMs);
+  }, [tab, visibleContrasts.length, contrastSubject, contrastQuery, announcePolite]);
 
   const savedPracticeHref = savedSubject
     ? `/bank/practice?custom=1&sources=saved&subjects=${encodeURIComponent(savedSubject)}`
@@ -245,6 +321,7 @@ export function BankHub({
 
       {tab === 'saved' ? (
         <section
+          ref={savedPanelRef}
           id="bank-panel-saved"
           role="tabpanel"
           aria-labelledby="bank-tab-saved"
@@ -332,6 +409,10 @@ export function BankHub({
                             <span className="rd-saved-row__concept">{item.title}</span>
                           </div>
                           <Button
+                            ref={(el) => {
+                              if (el) savedItemBtnRefs.current.set(item.itemId, el);
+                              else savedItemBtnRefs.current.delete(item.itemId);
+                            }}
                             variant="danger-ghost"
                             size="md"
                             loading={busy}
@@ -406,7 +487,11 @@ export function BankHub({
                   type="search"
                   className="rd-bank-search__input"
                   value={contrastQuery}
-                  onChange={(e) => setContrastQuery(e.target.value)}
+                  onChange={(e) => {
+                    contrastHasInteractedRef.current = true;
+                    contrastAnnounceModeRef.current = 'debounced';
+                    setContrastQuery(e.target.value);
+                  }}
                   placeholder="Search look-alike pairs or key tells"
                   aria-label="Search contrast cards"
                   autoComplete="off"
@@ -415,7 +500,11 @@ export function BankHub({
                   <button
                     type="button"
                     className="rd-bank-search__clear"
-                    onClick={() => setContrastQuery('')}
+                    onClick={() => {
+                      contrastHasInteractedRef.current = true;
+                      contrastAnnounceModeRef.current = 'immediate';
+                      setContrastQuery('');
+                    }}
                     aria-label="Clear search"
                   >
                     ×
@@ -430,7 +519,11 @@ export function BankHub({
                     showCheck={false}
                     selected={contrastSubject === null}
                     count={n(contrasts.length)}
-                    onClick={() => setContrastSubject(null)}
+                    onClick={() => {
+                      contrastHasInteractedRef.current = true;
+                      contrastAnnounceModeRef.current = 'immediate';
+                      setContrastSubject(null);
+                    }}
                   >
                     All
                   </Chip>
@@ -443,7 +536,11 @@ export function BankHub({
                         showCheck={false}
                         selected={active}
                         count={n(entry.count)}
-                        onClick={() => setContrastSubject(active ? null : entry.subject)}
+                        onClick={() => {
+                          contrastHasInteractedRef.current = true;
+                          contrastAnnounceModeRef.current = 'immediate';
+                          setContrastSubject(active ? null : entry.subject);
+                        }}
                       >
                         {entry.subject}
                       </Chip>
@@ -462,6 +559,8 @@ export function BankHub({
                   <Button
                     variant="ghost"
                     onClick={() => {
+                      contrastHasInteractedRef.current = true;
+                      contrastAnnounceModeRef.current = 'immediate';
                       setContrastSubject(null);
                       setContrastQuery('');
                     }}

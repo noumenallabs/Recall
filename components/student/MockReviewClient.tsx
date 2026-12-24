@@ -1,7 +1,7 @@
 'use client';
 
-import {useMemo, useState} from 'react';
-import {Chip, LinkButton, OptionButton} from '../ui';
+import {useEffect, useMemo, useRef, useState} from 'react';
+import {Chip, LinkButton, OptionButton, useAnnouncer} from '../ui';
 import {QuestionIssueForm} from './QuestionIssueForm';
 import type {MockReviewItem} from '../../lib/traps';
 
@@ -22,7 +22,9 @@ export function MockReviewClient({
   sessionId: string;
   items: ReadonlyArray<MockReviewItem>;
 }) {
+  const {announcePolite} = useAnnouncer();
   const [filter, setFilter] = useState<ReviewFilter>('all');
+  const hasInteractedRef = useRef(false);
 
   const counts = useMemo(() => {
     let wrong = 0;
@@ -59,6 +61,15 @@ export function MockReviewClient({
     }
   }, [filter, items]);
 
+  useEffect(() => {
+    if (!hasInteractedRef.current) return;
+    if (visible.length === 0) {
+      announcePolite('No questions match this filter.');
+    } else {
+      announcePolite(`Showing ${visible.length} ${visible.length === 1 ? 'question' : 'questions'}.`);
+    }
+  }, [filter, visible.length, announcePolite]);
+
   const filters: ReadonlyArray<{id: ReviewFilter; label: string; count: number}> = [
     {id: 'all', label: 'All', count: counts.all},
     {id: 'wrong', label: 'Wrong', count: counts.wrong},
@@ -81,7 +92,10 @@ export function MockReviewClient({
             selected={filter === f.id}
             showCheck={false}
             count={`(${f.count})`}
-            onClick={() => setFilter(f.id)}
+            onClick={() => {
+              hasInteractedRef.current = true;
+              setFilter(f.id);
+            }}
           >
             {f.label}
           </Chip>

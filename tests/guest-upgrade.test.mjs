@@ -314,11 +314,12 @@ test('UI contracts for guest email upgrade in Settings, SignOutForm, and /sign-i
   assert.match(actions, /clearStorage:false/);
   assert.match(actions, /clearStorage:true/);
 
-  // Code step offers cooldown-guarded Resend code without requiring token validation, and errors use role="alert".
+  // Code step offers cooldown-guarded Resend code without requiring token validation, and errors sit on the field and are announced assertively.
   assert.match(upgradeForm, /RESEND_COOLDOWN_SECONDS = 30/);
   assert.match(upgradeForm, /name="resend"/);
   assert.match(upgradeForm, /formNoValidate/);
   assert.match(upgradeForm, /Resend code/);
-  assert.match(upgradeForm, /role=\{hasError \? 'alert' : 'status'\}/);
+  assert.match(upgradeForm, /error=\{tokenError\}/);
+  assert.match(upgradeForm, /announceAssertive\(state\.message\)/);
   assert.match(actions, /if\(form\.get\('resend'\)==='1'\)/);
 });
