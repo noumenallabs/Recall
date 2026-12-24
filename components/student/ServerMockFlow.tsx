@@ -397,28 +397,30 @@ export function ServerMockFlow({
 
         <section className="ui-card student-section" aria-label="Marks by confidence">
           <h2 className="ui-heading">By confidence</h2>
-          <table className="student-table">
-            <thead>
-              <tr>
-                <th scope="col">Confidence</th>
-                <th scope="col">Right</th>
-                <th scope="col">Wrong</th>
-                <th scope="col">Net marks</th>
-              </tr>
-            </thead>
-            <tbody>
-              {confRows.map((row) => (
-                <tr key={row.label}>
-                  <th scope="row">{row.label}</th>
-                  <td className="ui-num">{row.stat.right}</td>
-                  <td className={`ui-num${row.label === 'Sure' && row.stat.wrong > 0 ? ' msheet-pen' : ''}`}>
-                    {row.stat.wrong}
-                  </td>
-                  <td className="ui-num">{row.stat.marks >= 0 ? `+${fmtMarks(row.stat.marks)}` : fmtMarks(row.stat.marks)}</td>
+          <div className="msheet-table-wrap">
+            <table className="msheet-table">
+              <thead>
+                <tr>
+                  <th scope="col">Confidence</th>
+                  <th scope="col" className="msheet-num">Right</th>
+                  <th scope="col" className="msheet-num">Wrong</th>
+                  <th scope="col" className="msheet-num">Net marks</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {confRows.map((row) => (
+                  <tr key={row.label}>
+                    <th scope="row">{row.label}</th>
+                    <td className="msheet-num ui-num">{row.stat.right}</td>
+                    <td className={`msheet-num ui-num${row.label === 'Sure' && row.stat.wrong > 0 ? ' msheet-pen' : ''}`}>
+                      {row.stat.wrong}
+                    </td>
+                    <td className="msheet-num ui-num">{row.stat.marks >= 0 ? `+${fmtMarks(row.stat.marks)}` : fmtMarks(row.stat.marks)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </section>
 
         <LinkButton href={`/mock/review/${result.sessionId}`} variant="secondary">
@@ -478,26 +480,28 @@ export function ServerMockFlow({
         {result.bySubject.length > 0 ? (
           <section className="ui-card student-section" aria-label="Per-subject breakdown">
             <h2 className="ui-heading">By subject</h2>
-            <table className="student-table">
-              <thead>
-                <tr>
-                  <th scope="col">Subject</th>
-                  <th scope="col">Right</th>
-                  <th scope="col">Wrong</th>
-                  <th scope="col">Skipped</th>
-                </tr>
-              </thead>
-              <tbody>
-                {result.bySubject.map((s) => (
-                  <tr key={s.subject}>
-                    <th scope="row">{s.subject}</th>
-                    <td className="ui-num">{s.correct}</td>
-                    <td className="ui-num">{s.wrong}</td>
-                    <td className="ui-num">{s.skipped}</td>
+            <div className="msheet-table-wrap">
+              <table className="msheet-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Subject</th>
+                    <th scope="col" className="msheet-num">Right</th>
+                    <th scope="col" className="msheet-num">Wrong</th>
+                    <th scope="col" className="msheet-num">Skipped</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {result.bySubject.map((s) => (
+                    <tr key={s.subject}>
+                      <th scope="row">{s.subject}</th>
+                      <td className="msheet-num ui-num">{s.correct}</td>
+                      <td className="msheet-num ui-num">{s.wrong}</td>
+                      <td className="msheet-num ui-num">{s.skipped}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </section>
         ) : null}
 
@@ -579,11 +583,10 @@ export function ServerMockFlow({
 
         {error ? <p className="student-error" role="alert">{error}</p> : null}
 
-        <div className="mp-quiz-split">
-          <div className="mp-quiz-split__left">
-            <h2 className="student-stem">{item.stem}</h2>
-          </div>
-          <div className="mp-quiz-split__right">
+        <div className="mp-mock-shell">
+          <div className="mp-mock-shell__main">
+            <h2 className="q2-stem">{item.stem}</h2>
+
             {item.selectionKind === 'multiple' ? (
               <div
                 role="group"
@@ -673,72 +676,74 @@ export function ServerMockFlow({
               </Button>
             </div>
           </div>
-        </div>
 
-        <section className="ui-card student-section" aria-label={`${activeSection.label} navigation`}>
-          <p className="ui-small student-muted">
-            <strong>{activeSection.label} palette</strong> · Closed sections stay locked.
-          </p>
-          <Palette
-            items={paletteItems}
-            currentIndex={currentIndex}
-            onSelect={setCurrentIndex}
-          />
-          <div className="student-actions-row">
-            {hasNextSection && nextSection ? (
-              !confirmAdvance ? (
+          <aside className="ui-card student-section mp-mock-shell__rail" aria-label={`${activeSection.label} navigation`}>
+            <p className="ui-small student-muted">
+              <strong>{activeSection.label} palette</strong> · Closed sections stay locked.
+            </p>
+            <Palette
+              items={paletteItems}
+              currentIndex={currentIndex}
+              onSelect={setCurrentIndex}
+            />
+            <div className="mp-mock-rail__actions">
+              {hasNextSection && nextSection ? (
+                !confirmAdvance ? (
+                  <Button
+                    size="lg"
+                    className="student-cta"
+                    onClick={() => {
+                      setConfirmAdvance(true);
+                      setConfirmSubmit(false);
+                    }}
+                  >
+                    Lock &amp; go to {nextSection.label}
+                  </Button>
+                ) : (
+                  <div className="mp-confirm-box" role="alert">
+                    <p className="ui-small">
+                      Lock {activeSection.label} permanently? You won’t be able to return to its questions
+                      {unansweredInSection > 0 ? ` (${unansweredInSection} unanswered)` : ''}.
+                    </p>
+                    <div className="student-actions-row">
+                      <Button size="lg" loading={busy} onClick={() => void advanceSection()}>
+                        Yes, lock {activeSection.label}
+                      </Button>
+                      <Button variant="secondary" onClick={() => setConfirmAdvance(false)}>
+                        Keep working
+                      </Button>
+                    </div>
+                  </div>
+                )
+              ) : null}
+
+              {!confirmSubmit ? (
                 <Button
-                  size="lg"
-                  className="student-cta"
+                  size={hasNextSection ? 'md' : 'lg'}
+                  variant={hasNextSection ? 'secondary' : 'primary'}
+                  className={hasNextSection ? undefined : 'student-cta'}
                   onClick={() => {
-                    setConfirmAdvance(true);
-                    setConfirmSubmit(false);
+                    setConfirmSubmit(true);
+                    setConfirmAdvance(false);
                   }}
                 >
-                  Lock &amp; go to {nextSection.label}
+                  Submit mock
                 </Button>
               ) : (
                 <div className="mp-confirm-box" role="alert">
-                  <p className="ui-small">
-                    Lock {activeSection.label} permanently? You won’t be able to return to its questions
-                    {unansweredInSection > 0 ? ` (${unansweredInSection} unanswered)` : ''}.
-                  </p>
                   <div className="student-actions-row">
-                    <Button size="lg" loading={busy} onClick={() => void advanceSection()}>
-                      Yes, lock {activeSection.label}
+                    <Button size="lg" loading={busy} onClick={() => void finishMock('manual')}>
+                      Yes, grade my paper
                     </Button>
-                    <Button variant="secondary" onClick={() => setConfirmAdvance(false)}>
+                    <Button variant="secondary" onClick={() => setConfirmSubmit(false)}>
                       Keep working
                     </Button>
                   </div>
                 </div>
-              )
-            ) : null}
-
-            {!confirmSubmit ? (
-              <Button
-                size={hasNextSection ? 'md' : 'lg'}
-                variant={hasNextSection ? 'secondary' : 'primary'}
-                className={hasNextSection ? undefined : 'student-cta'}
-                onClick={() => {
-                  setConfirmSubmit(true);
-                  setConfirmAdvance(false);
-                }}
-              >
-                Submit mock
-              </Button>
-            ) : (
-              <>
-                <Button size="lg" loading={busy} onClick={() => void finishMock('manual')}>
-                  Yes, grade my paper
-                </Button>
-                <Button variant="secondary" onClick={() => setConfirmSubmit(false)}>
-                  Keep working
-                </Button>
-              </>
-            )}
-          </div>
-        </section>
+              )}
+            </div>
+          </aside>
+        </div>
       </div>
     );
   }
