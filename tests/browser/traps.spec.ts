@@ -51,6 +51,7 @@ test('student: log a GT, read the receipt, study a released card, keys stay on t
  await axe(page);
 
  // Log a GT with one trap found by typing a few letters.
+ await page.getByRole('link',{name:'My tests'}).first().click();
  await page.getByRole('link',{name:'Log a miss'}).first().click();
  await page.getByRole('radio', {name: 'Other'}).click();
  await page.getByLabel('Platform name').fill('Fixture platform');

@@ -290,10 +290,10 @@ export function KitLab() {
                 <StudentAppBar pathnameOverride="/" showGuide />
                 <StudentAppBar pathnameOverride="/progress" showGuide />
                 <div className="kit-row">
-                  <TopNav inline activePath="/log" label={`Primary, top bar demo, ${theme}`} />
+                  <TopNav inline activePath="/traps" label={`Primary, top bar demo, ${theme}`} />
                 </div>
-                <p className="kit-note">Bottom navigation, shown inline. Log a miss is active.</p>
-                <BottomNav inline activePath="/log" label={`Primary, bottom bar demo, ${theme}`} />
+                <p className="kit-note">Bottom navigation, shown inline. My tests is active.</p>
+                <BottomNav inline activePath="/traps" label={`Primary, bottom bar demo, ${theme}`} />
                 <p className="kit-note">Segmented tabs (tablist and compact variants).</p>
                 <SegmentedTabs
                   mode="tablist"

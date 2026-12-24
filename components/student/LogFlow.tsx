@@ -2,21 +2,26 @@
 
 import {useEffect, useMemo, useRef, useState} from 'react';
 import type {FormEvent, KeyboardEvent, ReactNode} from 'react';
+import Link from 'next/link';
 import {useRouter} from 'next/navigation';
 import {Button, Chip, DateField, FileUploadButton, NumberField, RadioGroup, SegmentedTabs, SelectField, TextField, Tag, useAnnouncer} from '../ui';
 import {searchConcepts} from '../../lib/concept-search';
 import type {ConceptEntry} from '../../lib/concept-search';
 import type {Subject} from '../../lib/traps';
 import {
+  MAX_APKG_BYTES,
   MAX_CSV_TSV_BYTES,
   MAX_IMPORT_ROWS,
+  deterministicRequestKey,
   fetchReleasedConceptLabels,
   matchImportRows,
+  parseAnkiTsv,
   parseGtBulkInput,
   submitBatchEntries,
   supplementUnmatchedWithReleased,
   type BatchEntryInput,
   type MatchedImportRow,
+  type ParsedImportRow,
 } from '../../lib/bulk-import';
 import {PREVIEW_INDEX, previewActions, realActions} from './actions';
 import {BulkImportReview, type RowSaveState} from './BulkImportReview';
@@ -125,8 +130,9 @@ export function LogFlow({
   const [showNotListed, setShowNotListed] = useState(false);
   const [notListedSubject, setNotListedSubject] = useState('');
 
-  // Bulk import tab state (Step 2)
-  const [inputMode, setInputMode] = useState<'single' | 'bulk'>('single');
+  // Bulk import & Anki deck import tab state
+  const [detailsMode, setDetailsMode] = useState<'gt' | 'anki'>('gt');
+  const [inputMode, setInputMode] = useState<'single' | 'bulk' | 'anki'>('single');
   const [bulkText, setBulkText] = useState('');
   const [bulkError, setBulkError] = useState<{error: string; recovery: string} | null>(null);
   const [bulkMatching, setBulkMatching] = useState(false);
@@ -134,6 +140,18 @@ export function LogFlow({
   const [bulkTruncated, setBulkTruncated] = useState<{shown: number; total: number} | null>(null);
   const [bulkSubmitting, setBulkSubmitting] = useState(false);
   const [bulkRowStatus, setBulkRowStatus] = useState<Record<string, {state: RowSaveState; error?: string | null}>>({});
+
+  // Anki deck import state
+  const [ankiParsing, setAnkiParsing] = useState(false);
+  const [ankiError, setAnkiError] = useState<{error: string; recovery: string} | null>(null);
+  const [ankiDeckName, setAnkiDeckName] = useState('Anki import');
+  const [ankiBatchKey, setAnkiBatchKey] = useState<string | null>(null);
+  const [ankiGtId, setAnkiGtId] = useState<string | null>(null);
+  const [ankiRows, setAnkiRows] = useState<MatchedImportRow[] | null>(null);
+  const [ankiTruncated, setAnkiTruncated] = useState<{shown: number; total: number} | null>(null);
+  const [ankiSaving, setAnkiSaving] = useState(false);
+  const [ankiRowStatus, setAnkiRowStatus] = useState<Record<string, {state: RowSaveState; error?: string | null}>>({});
+  const [ankiDoneNotice, setAnkiDoneNotice] = useState<string | null>(null);
   const term = query.trim();
   const lookupReleased = !preview && step === 'traps' && term.length >= 2 && term.length <= 80;
   const searchingReleased = lookupReleased && released?.term !== term;
@@ -588,6 +606,259 @@ export function LogFlow({
     }
   }
 
+  function reportAnkiError(err: string, recovery: string) {
+    setAnkiError({error: err, recovery});
+    announceAssertive(`${err} ${recovery}`);
+  }
+
+  async function matchAnkiCards(
+    cards: ParsedImportRow[],
+    deckName: string,
+    truncatedInfo: {shown: number; total: number} | null,
+  ) {
+    let currentIndex = preview ? PREVIEW_INDEX : index;
+    if (!currentIndex) {
+      try {
+        currentIndex = await loadConceptIndex();
+        setIndex(currentIndex);
+      } catch {
+        currentIndex = [];
+      }
+    }
+    const batchNs = `anki-${deckName}-${todayLocal()}`;
+    let matched = matchImportRows(cards, currentIndex, subjects, {namespace: batchNs});
+    if (!preview) {
+      matched = await supplementUnmatchedWithReleased(matched, fetchReleasedConceptLabels);
+    }
+    setAnkiDeckName(deckName.slice(0, 60) || 'Anki import');
+    setAnkiBatchKey(deterministicRequestKey(batchNs, `${cards.length}:${cards[0]?.rawText ?? ''}`));
+    setAnkiGtId(null);
+    setAnkiRows(matched);
+    setAnkiTruncated(truncatedInfo);
+    setAnkiRowStatus({});
+    setAnkiDoneNotice(null);
+  }
+
+  async function handleAnkiFile(file: File) {
+    setAnkiError(null);
+    setAnkiDoneNotice(null);
+    const lower = file.name.toLowerCase();
+    const isApkg = lower.endsWith('.apkg');
+    const isText = lower.endsWith('.tsv') || lower.endsWith('.txt');
+
+    if (!isApkg && !isText) {
+      reportAnkiError(
+        'Unsupported file type.',
+        'Upload an Anki packaged deck (.apkg) or tab-separated notes file (.tsv or .txt).',
+      );
+      return;
+    }
+
+    if (isApkg && file.size > MAX_APKG_BYTES) {
+      reportAnkiError(
+        'This .apkg file exceeds the 10 MB limit.',
+        'Export a smaller deck without media, or export notes as a .tsv text file (up to 1 MB).',
+      );
+      return;
+    }
+
+    if (isText && file.size > MAX_CSV_TSV_BYTES) {
+      reportAnkiError(
+        'This text file exceeds the 1 MB limit.',
+        'Split your Anki export into batches of up to 60 cards and try again.',
+      );
+      return;
+    }
+
+    setAnkiParsing(true);
+    try {
+      if (isText) {
+        const text = await file.text();
+        const parsed = parseAnkiTsv(text, MAX_IMPORT_ROWS);
+        if (!parsed.ok) {
+          reportAnkiError(parsed.error, parsed.recovery);
+          return;
+        }
+        const deckTitle = file.name.replace(/\.(tsv|txt)$/i, '').trim() || 'Anki import';
+        await matchAnkiCards(
+          parsed.rows,
+          deckTitle,
+          parsed.truncated ? {shown: parsed.rows.length, total: parsed.totalFound} : null,
+        );
+      } else {
+        const body = new FormData();
+        body.append('file', file);
+        const res = await fetch('/api/anki/parse', {method: 'POST', body});
+        const data = (await res.json().catch(() => null)) as
+          | {deckName: string; cards: ParsedImportRow[]; totalFound: number; truncated: boolean}
+          | {error?: string; recovery?: string}
+          | null;
+        if (!res.ok || !data || !('cards' in data)) {
+          reportAnkiError(
+            (data && 'error' in data && data.error) || 'Could not read this .apkg archive.',
+            (data && 'recovery' in data && data.recovery) ||
+              'In Anki Desktop, export with "Support older Anki versions" checked, or export as a .tsv text file.',
+          );
+          return;
+        }
+        await matchAnkiCards(
+          data.cards,
+          data.deckName || 'Anki import',
+          data.truncated ? {shown: data.cards.length, total: data.totalFound} : null,
+        );
+      }
+    } catch {
+      reportAnkiError(
+        'Could not read the selected Anki file.',
+        'Try again or export notes from Anki as a tab-separated .tsv file.',
+      );
+    } finally {
+      setAnkiParsing(false);
+    }
+  }
+
+  function updateAnkiRow(id: string, patch: Partial<MatchedImportRow>) {
+    setAnkiRows((prev) => (prev ? prev.map((r) => (r.id === id ? {...r, ...patch} : r)) : prev));
+  }
+
+  function toggleAllAnkiRows(selected: boolean) {
+    setAnkiRows((prev) =>
+      prev
+        ? prev.map((r) => (ankiRowStatus[r.id]?.state === 'saved' ? r : {...r, selected}))
+        : prev,
+    );
+  }
+
+  async function submitAnkiImport(onlyFailed = false) {
+    if (!ankiRows || ankiSaving) return;
+    const targets = ankiRows.filter((r) => {
+      if (!r.selected) return false;
+      if (r.conceptId === null && !r.notListedSubject) return false;
+      const st = ankiRowStatus[r.id]?.state;
+      if (st === 'saved') return false;
+      return onlyFailed ? st === 'failed' : true;
+    });
+    if (targets.length === 0) return;
+
+    setAnkiSaving(true);
+    setAnkiError(null);
+
+    let importGtId = ankiGtId;
+    if (!importGtId) {
+      const gtRes = await act.logGtAction({
+        platform: 'Anki',
+        name: ankiDeckName.slice(0, 80) || 'Anki import',
+        takenOn: todayLocal(),
+        nextOn: null,
+        answered: null,
+        flagged: null,
+        requestKey: ankiBatchKey,
+      });
+      if (!gtRes.ok) {
+        setAnkiSaving(false);
+        reportAnkiError(gtRes.message, 'Try again once your session is active.');
+        return;
+      }
+      importGtId = gtRes.data;
+      setAnkiGtId(importGtId);
+    }
+
+    const nextStatus: Record<string, {state: RowSaveState; error?: string | null}> = {...ankiRowStatus};
+    for (const row of targets) {
+      nextStatus[row.id] = {state: 'saving'};
+    }
+    setAnkiRowStatus(nextStatus);
+
+    const batchInputs: BatchEntryInput[] = targets.map((row) => ({
+      id: row.id,
+      requestKey: row.requestKey,
+      gtId: importGtId,
+      conceptId: row.conceptId,
+      notListedSubject: row.conceptId ? null : row.notListedSubject,
+      questionNo: null,
+      keyDisputed: false,
+    }));
+
+    const settled = await submitBatchEntries(batchInputs, act.addEntryAction, {
+      concurrency: 3,
+      onRowSettled: (res) => {
+        setAnkiRowStatus((prev) => ({
+          ...prev,
+          [res.id]: {state: res.ok ? 'saved' : 'failed', error: res.error},
+        }));
+      },
+    });
+
+    setAnkiSaving(false);
+    const failed = settled.filter((r) => !r.ok).length;
+    const saved = settled.filter((r) => r.ok).length;
+    if (failed === 0) {
+      setAnkiRows(null);
+      setAnkiTruncated(null);
+      setAnkiRowStatus({});
+      const msg = `Imported ${saved} ${saved === 1 ? 'trap' : 'traps'} from "${ankiDeckName}" into Recall.`;
+      setAnkiDoneNotice(msg);
+      announcePolite(msg);
+    }
+  }
+
+  function renderAnkiImportPanel() {
+    return (
+      <section className="rd-bulk-panel rd-log-anki-panel" aria-label="Anki deck import">
+        {ankiRows === null ? (
+          <>
+            <p className="ui-small student-muted rd-bulk-copy">
+              Upload a legacy Anki deck (.apkg, up to 10 MB) or tab-separated notes (.tsv / .txt, up to 1 MB).
+              HTML is stripped and nothing is saved until you confirm.
+            </p>
+            <div className="rd-bulk-upload-row">
+              <FileUploadButton
+                inputId="anki-import-file"
+                accept=".apkg,.tsv,.txt,text/tab-separated-values,text/plain"
+                variant="secondary"
+                loading={ankiParsing}
+                onFileSelect={handleAnkiFile}
+              >
+                {ankiParsing ? 'Reading Anki deck…' : 'Choose .apkg or .tsv file'}
+              </FileUploadButton>
+            </div>
+            {ankiDoneNotice ? (
+              <p className="student-notice">
+                {ankiDoneNotice} <Link href="/traps">View traps</Link>
+              </p>
+            ) : null}
+            {ankiError ? (
+              <div className="rd-bulk-review__alert">
+                <p className="student-error rd-bulk-copy">{ankiError.error}</p>
+                <p className="ui-small student-muted rd-bulk-copy">{ankiError.recovery}</p>
+              </div>
+            ) : null}
+          </>
+        ) : (
+          <BulkImportReview
+            rows={ankiRows}
+            subjects={subjects}
+            mode="anki"
+            saving={ankiSaving}
+            truncatedInfo={ankiTruncated}
+            rowStatus={ankiRowStatus}
+            confirmLabel={`Import ${ankiRows.filter((r) => r.selected && (r.conceptId !== null || r.notListedSubject !== null)).length} traps`}
+            onChangeRow={updateAnkiRow}
+            onToggleAll={toggleAllAnkiRows}
+            onConfirm={() => void submitAnkiImport(false)}
+            onRetryFailed={() => void submitAnkiImport(true)}
+            onCancel={() => {
+              setAnkiRows(null);
+              setAnkiRowStatus({});
+              setAnkiTruncated(null);
+              setAnkiGtId(null);
+            }}
+          />
+        )}
+      </section>
+    );
+  }
+
   async function remove(entry: Entry) {
     if (entry.serverId) {
       const r = await act.removeEntryAction(entry.serverId);
@@ -629,166 +900,195 @@ export function LogFlow({
 
   if (step === 'details') {
     return (
-      <form className="rd-log-form" onSubmit={(e) => void startLogging(e)} noValidate>
+      <div className="rd-log-form">
         <div className="rd-log-head">
           <h1 className="rd-h1" style={{whiteSpace: 'nowrap'}}>Log a miss</h1>
-          <span className="rd-meta rd-num rd-log-step">Step 1 of 2</span>
+          {detailsMode === 'gt' ? <span className="rd-meta rd-num rd-log-step">Step 1 of 2</span> : null}
         </div>
-        <div className="rd-log-bar" aria-hidden="true">
-          <span className="rd-log-bar__seg rd-log-bar__seg--done" />
-          <span className="rd-log-bar__seg" />
-        </div>
-
-        {tipSlot ? <div className="rd-log-tip">{tipSlot}</div> : null}
-
-        <p className="rd-log-label" id="which-test-label">
-          Which test?<span className="ui-field__req" aria-hidden="true"> *</span>
-        </p>
-        <RadioGroup
-          options={PLATFORMS}
-          value={showCustomPlatform ? 'Other' : (PLATFORMS as readonly string[]).includes(form.platform) ? (form.platform as (typeof PLATFORMS)[number]) : null}
-          onChange={(p) => {
-            setOtherPlatform(p === 'Other');
-            setField('platform', p === 'Other' ? '' : p);
-            if (!form.name.trim() && p !== 'Other') {
-              setField('name', `${p} GT`);
-            }
-          }}
-          aria-labelledby="which-test-label"
-          aria-required
-          aria-invalid={!showCustomPlatform && Boolean(fieldErrors.platform) ? true : undefined}
-          aria-describedby={!showCustomPlatform && fieldErrors.platform ? 'log-platform-error' : undefined}
-          className="rd-log-platforms"
-        >
-          {({option: p, index: idx, checked: active, optionProps}) => (
-            <button
-              key={p}
-              type="button"
-              {...optionProps}
-              ref={(node) => {
-                optionProps.ref(node);
-                if (idx === 0) firstPlatformRadioRef.current = node;
-              }}
-              className={`rd-log-platform${active ? ' rd-log-platform--on' : ''}`}
-            >
-              {p}
-            </button>
-          )}
-        </RadioGroup>
-        {!showCustomPlatform && fieldErrors.platform ? (
-          <p id="log-platform-error" className="ui-field__error" style={{marginTop: 6}}>
-            {fieldErrors.platform}
-          </p>
-        ) : null}
-
-        {showCustomPlatform ? (
-          <div className="rd-log-field-wrap">
-            <TextField
-              id="log-platform-name"
-              label="Platform name"
-              name="platform"
-              required
-              autoComplete="off"
-              value={form.platform === 'Other' ? '' : form.platform}
-              onChange={(e) => setField('platform', e.target.value)}
-              hint="Where you sat the test."
-              error={fieldErrors.platform}
-            />
+        {detailsMode === 'gt' ? (
+          <div className="rd-log-bar" aria-hidden="true">
+            <span className="rd-log-bar__seg rd-log-bar__seg--done" />
+            <span className="rd-log-bar__seg" />
           </div>
         ) : null}
 
-        <div className="rd-log-field-wrap">
-          <TextField
-            id="log-test-name"
-            label="Test name"
-            name="gtName"
-            required
-            autoComplete="off"
-            placeholder="e.g. GT 14 or Mini Test 3"
-            value={form.name}
-            onChange={(e) => setField('name', e.target.value)}
-            error={fieldErrors.name}
-          />
-        </div>
+        <SegmentedTabs
+          mode="tablist"
+          size="compact"
+          label="Log source"
+          className="rd-log-source-tabs"
+          value={detailsMode}
+          onChange={setDetailsMode}
+          items={[
+            {id: 'gt', label: 'Grand test', tabId: 'log-source-tab-gt', controls: 'log-source-panel'},
+            {id: 'anki', label: 'Anki deck', tabId: 'log-source-tab-anki', controls: 'log-source-panel'},
+          ]}
+        />
 
-        <div className="rd-card rd-log-card">
-          <button
-            type="button"
-            className="rd-log-row"
-            aria-expanded={dateOpen}
-            onClick={() => setDateOpen((v) => !v)}
+        {detailsMode === 'anki' ? (
+          <div id="log-source-panel" role="tabpanel" aria-labelledby="log-source-tab-anki">
+            {renderAnkiImportPanel()}
+          </div>
+        ) : (
+          <form
+            id="log-source-panel"
+            role="tabpanel"
+            aria-labelledby="log-source-tab-gt"
+            onSubmit={(e) => void startLogging(e)}
+            noValidate
           >
-            <span className="rd-log-row__key">Date</span>
-            <span className="rd-log-row__val">{dateSummary}</span>
-            <Chevron open={dateOpen} />
-          </button>
-          {dateOpen ? (
-            <div className="rd-log-row__body">
-              <DateField
-                id="log-taken-on"
-                label="Date taken"
-                name="takenOn"
+            {tipSlot ? <div className="rd-log-tip">{tipSlot}</div> : null}
+
+            <p className="rd-log-label" id="which-test-label">
+              Which test?<span className="ui-field__req" aria-hidden="true"> *</span>
+            </p>
+            <RadioGroup
+              options={PLATFORMS}
+              value={showCustomPlatform ? 'Other' : (PLATFORMS as readonly string[]).includes(form.platform) ? (form.platform as (typeof PLATFORMS)[number]) : null}
+              onChange={(p) => {
+                setOtherPlatform(p === 'Other');
+                setField('platform', p === 'Other' ? '' : p);
+                if (!form.name.trim() && p !== 'Other') {
+                  setField('name', `${p} GT`);
+                }
+              }}
+              aria-labelledby="which-test-label"
+              aria-required
+              aria-invalid={!showCustomPlatform && Boolean(fieldErrors.platform) ? true : undefined}
+              aria-describedby={!showCustomPlatform && fieldErrors.platform ? 'log-platform-error' : undefined}
+              className="rd-log-platforms"
+            >
+              {({option: p, index: idx, checked: active, optionProps}) => (
+                <button
+                  key={p}
+                  type="button"
+                  {...optionProps}
+                  ref={(node) => {
+                    optionProps.ref(node);
+                    if (idx === 0) firstPlatformRadioRef.current = node;
+                  }}
+                  className={`rd-log-platform${active ? ' rd-log-platform--on' : ''}`}
+                >
+                  {p}
+                </button>
+              )}
+            </RadioGroup>
+            {!showCustomPlatform && fieldErrors.platform ? (
+              <p id="log-platform-error" className="ui-field__error" style={{marginTop: 6}}>
+                {fieldErrors.platform}
+              </p>
+            ) : null}
+
+            {showCustomPlatform ? (
+              <div className="rd-log-field-wrap">
+                <TextField
+                  id="log-platform-name"
+                  label="Platform name"
+                  name="platform"
+                  required
+                  autoComplete="off"
+                  value={form.platform === 'Other' ? '' : form.platform}
+                  onChange={(e) => setField('platform', e.target.value)}
+                  hint="Where you sat the test."
+                  error={fieldErrors.platform}
+                />
+              </div>
+            ) : null}
+
+            <div className="rd-log-field-wrap">
+              <TextField
+                id="log-test-name"
+                label="Test name"
+                name="gtName"
                 required
-                value={form.takenOn}
-                onChange={(e) => setField('takenOn', e.target.value)}
-                error={fieldErrors.takenOn}
-              />
-              <DateField
-                id="log-next-on"
-                label="Next GT date (optional)"
-                name="nextOn"
-                value={form.nextOn}
-                onChange={(e) => setField('nextOn', e.target.value)}
-                error={fieldErrors.nextOn}
+                autoComplete="off"
+                placeholder="e.g. GT 14 or Mini Test 3"
+                value={form.name}
+                onChange={(e) => setField('name', e.target.value)}
+                error={fieldErrors.name}
               />
             </div>
-          ) : null}
 
-          <button
-            type="button"
-            className="rd-log-row rd-log-row--rule"
-            aria-expanded={scoreOpen}
-            onClick={() => setScoreOpen((v) => !v)}
-          >
-            <span className="rd-log-row__key">Score</span>
-            <span className="rd-log-row__val">{scoreSummary}</span>
-            <Chevron open={scoreOpen} />
-          </button>
-          {scoreOpen ? (
-            <div className="rd-log-row__body">
-              <NumberField
-                id="log-answered"
-                label="Questions answered (optional)"
-                name="answered"
-                min={0}
-                max={300}
-                value={form.answered}
-                onChange={(e) => setField('answered', e.target.value)}
-                hint="From your result screen. Used only for your unflagged-miss rate."
-                error={fieldErrors.answered ?? (optionalCount(form.answered) === undefined ? 'Enter a whole number from 0 to 300.' : undefined)}
-              />
-              <NumberField
-                id="log-flagged"
-                label="Flagged for review (optional)"
-                name="flagged"
-                min={0}
-                max={300}
-                value={form.flagged}
-                onChange={(e) => setField('flagged', e.target.value)}
-                error={fieldErrors.flagged ?? (optionalCount(form.flagged) === undefined ? 'Enter a whole number from 0 to 300.' : undefined)}
-              />
+            <div className="rd-card rd-log-card">
+              <button
+                type="button"
+                className="rd-log-row"
+                aria-expanded={dateOpen}
+                onClick={() => setDateOpen((v) => !v)}
+              >
+                <span className="rd-log-row__key">Date</span>
+                <span className="rd-log-row__val">{dateSummary}</span>
+                <Chevron open={dateOpen} />
+              </button>
+              {dateOpen ? (
+                <div className="rd-log-row__body">
+                  <DateField
+                    id="log-taken-on"
+                    label="Date taken"
+                    name="takenOn"
+                    required
+                    value={form.takenOn}
+                    onChange={(e) => setField('takenOn', e.target.value)}
+                    error={fieldErrors.takenOn}
+                  />
+                  <DateField
+                    id="log-next-on"
+                    label="Next GT date (optional)"
+                    name="nextOn"
+                    value={form.nextOn}
+                    onChange={(e) => setField('nextOn', e.target.value)}
+                    error={fieldErrors.nextOn}
+                  />
+                </div>
+              ) : null}
+
+              <button
+                type="button"
+                className="rd-log-row rd-log-row--rule"
+                aria-expanded={scoreOpen}
+                onClick={() => setScoreOpen((v) => !v)}
+              >
+                <span className="rd-log-row__key">Score</span>
+                <span className="rd-log-row__val">{scoreSummary}</span>
+                <Chevron open={scoreOpen} />
+              </button>
+              {scoreOpen ? (
+                <div className="rd-log-row__body">
+                  <NumberField
+                    id="log-answered"
+                    label="Questions answered (optional)"
+                    name="answered"
+                    min={0}
+                    max={300}
+                    value={form.answered}
+                    onChange={(e) => setField('answered', e.target.value)}
+                    hint="From your result screen. Used only for your unflagged-miss rate."
+                    error={fieldErrors.answered ?? (optionalCount(form.answered) === undefined ? 'Enter a whole number from 0 to 300.' : undefined)}
+                  />
+                  <NumberField
+                    id="log-flagged"
+                    label="Flagged for review (optional)"
+                    name="flagged"
+                    min={0}
+                    max={300}
+                    value={form.flagged}
+                    onChange={(e) => setField('flagged', e.target.value)}
+                    error={fieldErrors.flagged ?? (optionalCount(form.flagged) === undefined ? 'Enter a whole number from 0 to 300.' : undefined)}
+                  />
+                </div>
+              ) : null}
             </div>
-          ) : null}
-        </div>
 
-        {error ? <p className="student-error" style={{marginTop: 12}}>{error}</p> : null}
+            {error ? <p className="student-error" style={{marginTop: 12}}>{error}</p> : null}
 
-        <div className="rd-log-sticky">
-          <Button type="submit" size="lg" className="student-cta" disabled={!ready} loading={busy}>
-            Next: mark the questions you missed
-          </Button>
-        </div>
-      </form>
+            <div className="rd-log-sticky">
+              <Button type="submit" size="lg" className="student-cta" disabled={!ready} loading={busy}>
+                Next: mark the questions you missed
+              </Button>
+            </div>
+          </form>
+        )}
+      </div>
     );
   }
 
@@ -819,10 +1119,15 @@ export function LogFlow({
           items={[
             {id: 'single', label: 'One by one', tabId: 'log-mode-tab-single', controls: 'log-mode-panel-single'},
             {id: 'bulk', label: 'Bulk import', tabId: 'log-mode-tab-bulk', controls: 'log-mode-panel-bulk'},
+            {id: 'anki', label: 'Anki deck', tabId: 'log-mode-tab-anki', controls: 'log-mode-panel-anki'},
           ]}
         />
 
-        {inputMode === 'bulk' ? (
+        {inputMode === 'anki' ? (
+          <div id="log-mode-panel-anki" role="tabpanel" aria-labelledby="log-mode-tab-anki">
+            {renderAnkiImportPanel()}
+          </div>
+        ) : inputMode === 'bulk' ? (
           <section
             id="log-mode-panel-bulk"
             role="tabpanel"
@@ -1053,7 +1358,7 @@ export function LogFlow({
         </section>
       </div>
 
-      {!(inputMode === 'bulk' && bulkRows !== null) ? (
+      {!((inputMode === 'bulk' && bulkRows !== null) || (inputMode === 'anki' && ankiRows !== null)) ? (
         <div className="student-sticky">
           {unsaved > 0 ? <p className="student-error" role="alert">Retry the {unsaved} unsaved {unsaved === 1 ? 'trap' : 'traps'} before you finish.</p> : null}
           <Button size="lg" className="student-cta" disabled={savingNow || unsaved > 0} onClick={finish}>

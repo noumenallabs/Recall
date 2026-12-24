@@ -1,11 +1,11 @@
 'use client';
 
-import {useEffect, useRef, useState} from 'react';
+import {useEffect, useMemo, useRef, useState} from 'react';
 import type {ReactNode} from 'react';
 import Link from 'next/link';
-import {Button, Card, FileUploadButton, LinkButton, SegmentedTabs, SelectField, TextField, useAnnouncer} from '../ui';
-import type {ConceptRow, Prefs, ReminderChannel, Subject} from '../../lib/traps';
-import {examMeta} from '../../lib/onboarding';
+import {Button, Card, LinkButton, SegmentedTabs, SelectField, TextField, useAnnouncer} from '../ui';
+import type {ConceptRow, Prefs, ReminderChannel} from '../../lib/traps';
+import {examMeta, sittingMonthOptions, type SittingMonthOption} from '../../lib/onboarding';
 import {
   COMMON_TIMEZONES,
   canToggleStudyReminders,
@@ -15,24 +15,7 @@ import {
   isValidTimeZone,
 } from '../../lib/reminder-schedule';
 import {buildAnkiTsv} from '../../lib/calibration';
-import {
-  MAX_APKG_BYTES,
-  MAX_CSV_TSV_BYTES,
-  MAX_IMPORT_ROWS,
-  deterministicRequestKey,
-  fetchReleasedConceptLabels,
-  matchImportRows,
-  parseAnkiTsv,
-  submitBatchEntries,
-  supplementUnmatchedWithReleased,
-  type BatchEntryInput,
-  type MatchedImportRow,
-  type ParsedImportRow,
-} from '../../lib/bulk-import';
-import {PREVIEW_INDEX, previewActions, realActions} from './actions';
-import {BulkImportReview, type RowSaveState} from './BulkImportReview';
-import {loadConceptIndex} from './concept-index';
-import {todayLocal} from './format';
+import {previewActions, realActions} from './actions';
 import {HOME_TOUR_KEY} from './HomeTour';
 import {clearRecallStorage} from './ProfileScope';
 import {clearOfflineDailyPack} from '../../lib/offline-pack';
@@ -91,11 +74,25 @@ function arrayBufferToBase64(buffer: ArrayBuffer | null): string {
   return window.btoa(binary);
 }
 
+function formatSittingFallback(iso: string): string {
+  const [y, m, d] = iso.split('-').map(Number);
+  if (!y || !m || !d) return iso;
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
 export function SettingsForm({
   initial,
+  initialTargetSitting = null,
+  dailyMinutes = 60,
+  sittingOptions,
+  pausedCount = 0,
+  resolvedReportsCount = 0,
   hasPushSubscription = false,
   vapidPublicKey = null,
-  subjects = [],
   concepts = [],
   preview = false,
   showOnboarding = false,
@@ -105,9 +102,13 @@ export function SettingsForm({
   signOutSlot = null,
 }: {
   initial: Prefs;
+  initialTargetSitting?: string | null;
+  dailyMinutes?: number;
+  sittingOptions?: readonly SittingMonthOption[];
+  pausedCount?: number;
+  resolvedReportsCount?: number;
   hasPushSubscription?: boolean;
   vapidPublicKey?: string | null;
-  subjects?: readonly Subject[];
   concepts?: readonly ConceptRow[];
   preview?: boolean;
   showOnboarding?: boolean;
@@ -119,6 +120,7 @@ export function SettingsForm({
   const act = preview ? previewActions : realActions;
   const {announceAssertive, announcePolite} = useAnnouncer();
   const [exam, setExam] = useState<Prefs['exam']>(initial.exam);
+  const [targetSitting, setTargetSitting] = useState<string>(initialTargetSitting ?? '');
   const [showMarks, setShowMarks] = useState(initial.showMarks);
   const [shortcutsEnabled, setShortcutsEnabled] = useShortcutsEnabled();
   const [reminder, setReminder] = useState(initial.reminder ?? '');
@@ -133,8 +135,7 @@ export function SettingsForm({
   const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState<{tone: 'ok' | 'error'; text: string} | null>(null);
 
-  const [timeOpen, setTimeOpen] = useState(Boolean(initial.reminder));
-  const [ankiImportOpen, setAnkiImportOpen] = useState(false);
+  const [timeOpen, setTimeOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [upgradeOpen, setUpgradeOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
@@ -177,24 +178,20 @@ export function SettingsForm({
   const [ankiExportNotice, setAnkiExportNotice] = useState<string | null>(null);
   const [ankiExporting, setAnkiExporting] = useState(false);
 
-  // Anki import state
-  const [ankiParsing, setAnkiParsing] = useState(false);
-  const [ankiError, setAnkiError] = useState<{error: string; recovery: string} | null>(null);
-  const [ankiDeckName, setAnkiDeckName] = useState('Anki import');
-  const [ankiBatchKey, setAnkiBatchKey] = useState<string | null>(null);
-  const [ankiGtId, setAnkiGtId] = useState<string | null>(null);
-  const [ankiRows, setAnkiRows] = useState<MatchedImportRow[] | null>(null);
-  const [ankiTruncated, setAnkiTruncated] = useState<{shown: number; total: number} | null>(null);
-  const [ankiSaving, setAnkiSaving] = useState(false);
-  const [ankiRowStatus, setAnkiRowStatus] = useState<Record<string, {state: RowSaveState; error?: string | null}>>({});
-  const [ankiDoneNotice, setAnkiDoneNotice] = useState<string | null>(null);
-
   const [replaying, setReplaying] = useState(false);
   const [tipsResetNotice, setTipsResetNotice] = useState<{tone: 'ok' | 'error'; text: string} | null>(null);
   const [confirm, setConfirm] = useState('');
   const [deleting, setDeleting] = useState(false);
   const [deleted, setDeleted] = useState(false);
   const saveSeqRef = useRef(0);
+
+  const availableSittingOptions = useMemo(() => {
+    const base = sittingOptions ?? sittingMonthOptions();
+    if (!targetSitting || base.some((opt) => opt.value === targetSitting)) {
+      return base;
+    }
+    return [{value: targetSitting, label: formatSittingFallback(targetSitting)}, ...base];
+  }, [sittingOptions, targetSitting]);
 
   type PrefsSnapshot = {
     exam: Prefs['exam'];
@@ -271,6 +268,38 @@ export function SettingsForm({
       }
       void clearOfflineDailyPack({scopeKey: scope});
     });
+  }
+
+  async function handleTargetSitting(nextSitting: string) {
+    if (nextSitting === targetSitting) return;
+    const prevSitting = targetSitting;
+    const seq = ++saveSeqRef.current;
+    setTargetSitting(nextSitting);
+    setSaving(true);
+    setStatus(null);
+    try {
+      const r = await act.savePlannerAction({
+        examDate: nextSitting === '' ? null : nextSitting,
+        dailyMinutes,
+      });
+      if (seq !== saveSeqRef.current) return;
+      if (r.ok) {
+        setStatus({tone: 'ok', text: 'Saved.'});
+        announcePolite('Saved.');
+        return;
+      }
+      setTargetSitting(prevSitting);
+      setStatus({tone: 'error', text: r.message});
+      announceAssertive(r.message);
+    } catch {
+      if (seq !== saveSeqRef.current) return;
+      const msg = 'Could not save sitting month. Check your connection and try again.';
+      setTargetSitting(prevSitting);
+      setStatus({tone: 'error', text: msg});
+      announceAssertive(msg);
+    } finally {
+      if (seq === saveSeqRef.current) setSaving(false);
+    }
   }
 
   function handleShowMarks() {
@@ -561,197 +590,6 @@ export function SettingsForm({
     announcePolite(msg);
   }
 
-  function reportAnkiError(error: string, recovery: string) {
-    setAnkiError({error, recovery});
-    announceAssertive(`${error} ${recovery}`);
-  }
-
-  async function matchAnkiCards(cards: ParsedImportRow[], deckName: string, truncatedInfo: {shown: number; total: number} | null) {
-    let index = preview ? PREVIEW_INDEX : null;
-    if (!index) {
-      try {
-        index = await loadConceptIndex();
-      } catch {
-        index = [];
-      }
-    }
-    const batchNs = `anki-${deckName}-${todayLocal()}`;
-    let matched = matchImportRows(cards, index, subjects, {namespace: batchNs});
-    if (!preview) {
-      matched = await supplementUnmatchedWithReleased(matched, fetchReleasedConceptLabels);
-    }
-    setAnkiDeckName(deckName.slice(0, 60) || 'Anki import');
-    setAnkiBatchKey(deterministicRequestKey(batchNs, `${cards.length}:${cards[0]?.rawText ?? ''}`));
-    setAnkiGtId(null);
-    setAnkiRows(matched);
-    setAnkiTruncated(truncatedInfo);
-    setAnkiRowStatus({});
-    setAnkiDoneNotice(null);
-  }
-
-  async function handleAnkiFile(file: File) {
-    setAnkiError(null);
-    setAnkiDoneNotice(null);
-    const lower = file.name.toLowerCase();
-    const isApkg = lower.endsWith('.apkg');
-    const isText = lower.endsWith('.tsv') || lower.endsWith('.txt');
-
-    if (!isApkg && !isText) {
-      reportAnkiError(
-        'Unsupported file type.',
-        'Upload an Anki packaged deck (.apkg) or tab-separated notes file (.tsv or .txt).',
-      );
-      return;
-    }
-
-    if (isApkg && file.size > MAX_APKG_BYTES) {
-      reportAnkiError(
-        'This .apkg file exceeds the 10 MB limit.',
-        'Export a smaller deck without media, or export notes as a .tsv text file (up to 1 MB).',
-      );
-      return;
-    }
-
-    if (isText && file.size > MAX_CSV_TSV_BYTES) {
-      reportAnkiError(
-        'This text file exceeds the 1 MB limit.',
-        'Split your Anki export into batches of up to 60 cards and try again.',
-      );
-      return;
-    }
-
-    setAnkiParsing(true);
-    try {
-      if (isText) {
-        const text = await file.text();
-        const parsed = parseAnkiTsv(text, MAX_IMPORT_ROWS);
-        if (!parsed.ok) {
-          reportAnkiError(parsed.error, parsed.recovery);
-          return;
-        }
-        const deckTitle = file.name.replace(/\.(tsv|txt)$/i, '').trim() || 'Anki import';
-        await matchAnkiCards(
-          parsed.rows,
-          deckTitle,
-          parsed.truncated ? {shown: parsed.rows.length, total: parsed.totalFound} : null,
-        );
-      } else {
-        const form = new FormData();
-        form.append('file', file);
-        const res = await fetch('/api/anki/parse', {method: 'POST', body: form});
-        const data = (await res.json().catch(() => null)) as
-          | {deckName: string; cards: ParsedImportRow[]; totalFound: number; truncated: boolean}
-          | {error?: string; recovery?: string}
-          | null;
-        if (!res.ok || !data || !('cards' in data)) {
-          reportAnkiError(
-            (data && 'error' in data && data.error) || 'Could not read this .apkg archive.',
-            (data && 'recovery' in data && data.recovery) ||
-              'In Anki Desktop, export with "Support older Anki versions" checked, or export as a .tsv text file.',
-          );
-          return;
-        }
-        await matchAnkiCards(
-          data.cards,
-          data.deckName || 'Anki import',
-          data.truncated ? {shown: data.cards.length, total: data.totalFound} : null,
-        );
-      }
-    } catch {
-      reportAnkiError(
-        'Could not read the selected Anki file.',
-        'Try again or export notes from Anki as a tab-separated .tsv file.',
-      );
-    } finally {
-      setAnkiParsing(false);
-    }
-  }
-
-  function updateAnkiRow(id: string, patch: Partial<MatchedImportRow>) {
-    setAnkiRows((prev) => (prev ? prev.map((r) => (r.id === id ? {...r, ...patch} : r)) : prev));
-  }
-
-  function toggleAllAnkiRows(selected: boolean) {
-    setAnkiRows((prev) =>
-      prev
-        ? prev.map((r) => (ankiRowStatus[r.id]?.state === 'saved' ? r : {...r, selected}))
-        : prev,
-    );
-  }
-
-  async function submitAnkiImport(onlyFailed = false) {
-    if (!ankiRows || ankiSaving) return;
-    const targets = ankiRows.filter((r) => {
-      if (!r.selected) return false;
-      if (r.conceptId === null && !r.notListedSubject) return false;
-      const st = ankiRowStatus[r.id]?.state;
-      if (st === 'saved') return false;
-      return onlyFailed ? st === 'failed' : true;
-    });
-    if (targets.length === 0) return;
-
-    setAnkiSaving(true);
-    setAnkiError(null);
-
-    let gtId = ankiGtId;
-    if (!gtId) {
-      const gtRes = await act.logGtAction({
-        platform: 'Anki',
-        name: ankiDeckName.slice(0, 80) || 'Anki import',
-        takenOn: todayLocal(),
-        nextOn: null,
-        answered: null,
-        flagged: null,
-        requestKey: ankiBatchKey,
-      });
-      if (!gtRes.ok) {
-        setAnkiSaving(false);
-        reportAnkiError(gtRes.message, 'Try again once your session is active.');
-        return;
-      }
-      gtId = gtRes.data;
-      setAnkiGtId(gtId);
-    }
-
-    const nextStatus: Record<string, {state: RowSaveState; error?: string | null}> = {...ankiRowStatus};
-    for (const row of targets) {
-      nextStatus[row.id] = {state: 'saving'};
-    }
-    setAnkiRowStatus(nextStatus);
-
-    const batchInputs: BatchEntryInput[] = targets.map((row) => ({
-      id: row.id,
-      requestKey: row.requestKey,
-      gtId,
-      conceptId: row.conceptId,
-      notListedSubject: row.conceptId ? null : row.notListedSubject,
-      questionNo: null,
-      keyDisputed: false,
-    }));
-
-    const settled = await submitBatchEntries(batchInputs, act.addEntryAction, {
-      concurrency: 3,
-      onRowSettled: (res) => {
-        setAnkiRowStatus((prev) => ({
-          ...prev,
-          [res.id]: {state: res.ok ? 'saved' : 'failed', error: res.error},
-        }));
-      },
-    });
-
-    setAnkiSaving(false);
-    const failed = settled.filter((r) => !r.ok).length;
-    const saved = settled.filter((r) => r.ok).length;
-    if (failed === 0) {
-      setAnkiRows(null);
-      setAnkiTruncated(null);
-      setAnkiRowStatus({});
-      const msg = `Imported ${saved} ${saved === 1 ? 'trap' : 'traps'} from "${ankiDeckName}" into Recall.`;
-      setAnkiDoneNotice(msg);
-      announcePolite(msg);
-    }
-  }
-
   if (deleted) {
     return (
       <section className="student-section rd-set-deleted" aria-labelledby="deleted-heading">
@@ -796,6 +634,27 @@ export function SettingsForm({
                 {id: 'inicet', label: 'INI-CET'},
               ]}
             />
+          </div>
+
+          <div className="rd-set-row rd-set-row--static rd-set-row--rule">
+            <div className="rd-set-row__main">
+              <label htmlFor="settings-target-sitting" className="rd-set-row__title">
+                Target sitting
+              </label>
+            </div>
+            <select
+              id="settings-target-sitting"
+              className="rd-set-select"
+              value={targetSitting}
+              onChange={(e) => void handleTargetSitting(e.target.value)}
+            >
+              <option value="">Not set</option>
+              {availableSittingOptions.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
           </div>
 
           <div className="rd-set-row rd-set-row--static rd-set-row--rule">
@@ -1023,6 +882,24 @@ export function SettingsForm({
               </div>
             </div>
           ) : null}
+
+          <Link href="/settings/paused" className="rd-set-row rd-set-row--rule">
+            <span className="rd-set-row__main">
+              <span className="rd-set-row__title">Paused cards</span>
+            </span>
+            {pausedCount > 0 ? <span className="rd-set-meta rd-set-row__val ui-num">{pausedCount}</span> : null}
+            <Chevron />
+          </Link>
+
+          <Link href="/settings/reports" className="rd-set-row rd-set-row--rule">
+            <span className="rd-set-row__main">
+              <span className="rd-set-row__title">Your question reports</span>
+            </span>
+            {resolvedReportsCount > 0 ? (
+              <span className="rd-set-meta rd-set-row__val ui-num">{resolvedReportsCount} updated</span>
+            ) : null}
+            <Chevron />
+          </Link>
         </Card>
       </section>
 
@@ -1074,75 +951,6 @@ export function SettingsForm({
               </Button>
             </div>
           </div>
-
-          <button
-            type="button"
-            className="rd-set-row rd-set-row--rule"
-            aria-expanded={ankiImportOpen}
-            onClick={() => setAnkiImportOpen((v) => !v)}
-          >
-            <span className="rd-set-row__main">
-              <span className="rd-set-row__title">Import from Anki (.apkg or .tsv)</span>
-              <span className="rd-set-meta rd-set-row__sub">
-                Match cards from an Anki deck into your Recall trap log.
-              </span>
-            </span>
-            <Chevron open={ankiImportOpen} />
-          </button>
-          {ankiImportOpen ? (
-            <div className="rd-set-expand">
-              {ankiRows === null ? (
-                <div className="rd-bulk-panel">
-                  <p className="ui-small student-muted rd-set-note">
-                    Upload a legacy Anki deck (.apkg, up to 10 MB) or tab-separated notes (.tsv / .txt, up to 1 MB).
-                    HTML is stripped and nothing is saved until you confirm.
-                  </p>
-                  <div>
-                    <FileUploadButton
-                      inputId="anki-import-file"
-                      accept=".apkg,.tsv,.txt,text/tab-separated-values,text/plain"
-                      variant="secondary"
-                      loading={ankiParsing}
-                      onFileSelect={handleAnkiFile}
-                    >
-                      {ankiParsing ? 'Reading Anki deck…' : 'Choose .apkg or .tsv file'}
-                    </FileUploadButton>
-                  </div>
-                  {ankiDoneNotice ? (
-                    <p className="student-notice">
-                      {ankiDoneNotice} <Link href="/traps">View traps</Link>
-                    </p>
-                  ) : null}
-                  {ankiError ? (
-                    <div className="rd-bulk-review__alert">
-                      <p className="student-error rd-set-note">{ankiError.error}</p>
-                      <p className="ui-small student-muted rd-set-note">{ankiError.recovery}</p>
-                    </div>
-                  ) : null}
-                </div>
-              ) : (
-                <BulkImportReview
-                  rows={ankiRows}
-                  subjects={subjects}
-                  mode="anki"
-                  saving={ankiSaving}
-                  truncatedInfo={ankiTruncated}
-                  rowStatus={ankiRowStatus}
-                  confirmLabel={`Import ${ankiRows.filter((r) => r.selected && (r.conceptId !== null || r.notListedSubject !== null)).length} traps`}
-                  onChangeRow={updateAnkiRow}
-                  onToggleAll={toggleAllAnkiRows}
-                  onConfirm={() => void submitAnkiImport(false)}
-                  onRetryFailed={() => void submitAnkiImport(true)}
-                  onCancel={() => {
-                    setAnkiRows(null);
-                    setAnkiRowStatus({});
-                    setAnkiTruncated(null);
-                    setAnkiGtId(null);
-                  }}
-                />
-              )}
-            </div>
-          ) : null}
 
           <button
             type="button"
@@ -1256,12 +1064,6 @@ export function SettingsForm({
               <Link href="/guide" className="rd-set-row rd-set-row--rule">
                 <span className="rd-set-row__main">
                   <span className="rd-set-row__title">How Recall works</span>
-                </span>
-                <Chevron />
-              </Link>
-              <Link href="/onboarding?next=/settings" className="rd-set-row rd-set-row--rule">
-                <span className="rd-set-row__main">
-                  <span className="rd-set-row__title">Change exam and sitting month</span>
                 </span>
                 <Chevron />
               </Link>

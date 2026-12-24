@@ -799,7 +799,7 @@ a[aria-busy="true"]:not(.ui-btn) {
 
 .ui-nav__list {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   margin: 0;
   padding: 0 var(--space-1);
   list-style: none;

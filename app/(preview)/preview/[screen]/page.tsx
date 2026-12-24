@@ -701,10 +701,6 @@ function screen(name: string, query: Record<string, string | string[] | undefine
         <div className="rd-settings-page">
           <h1 className="rd-h1">Settings</h1>
           <p className="rd-set-meta rd-settings-sub">Changes save as you make them.</p>
-          <p className="ui-small rd-settings-links">
-            <Link href="/settings/reports">Your question reports (2 updated)</Link>
-            <Link href="/settings/paused">Paused cards (3)</Link>
-          </p>
           <SettingsForm
             initial={{
               exam: 'neetpg',
@@ -715,7 +711,10 @@ function screen(name: string, query: Record<string, string | string[] | undefine
               reminderChannel: hasPush ? 'push' : 'email',
             }}
             hasPushSubscription={hasPush}
-            subjects={SUBJECTS}
+            initialTargetSitting="2027-05-01"
+            sittingOptions={sittingMonthOptions()}
+            pausedCount={3}
+            resolvedReportsCount={1}
             concepts={OVERVIEW.concepts}
             guest={isGuest}
             canUpgradeEmail={isGuest && q('upgrade') !== '0'}

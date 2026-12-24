@@ -26,7 +26,8 @@ test('the timed mock is graded on the server with no client answer keys', () => 
   assert.match(mockFlow, /submitMockAction/);
   assert.doesNotMatch(mockFlow, /answerKeyByItemId|scoreMockSession/);
   const bottomNav = src('components/ui/BottomNav.tsx');
-  assert.match(bottomNav, /href:\s*'\/mock'/);
+  assert.doesNotMatch(bottomNav, /href:\s*'\/mock'/);
+  assert.doesNotMatch(bottomNav, /href:\s*'\/log'/);
   assert.match(bottomNav, /'\/mock\/review'/);
 });
 
@@ -367,4 +368,38 @@ test('CountdownPlanner uses Mark sheet card classes, DateField, swatch legends, 
   const progressCss = src('app/styles/redesign-progress.css');
   assert.match(progressCss, /\.ms2-planner\b/);
   assert.match(progressCss, /\.ms2-planner__priority-row\s*\{[^}]*border-top:\s*1px solid var\(--rule\)/);
+});
+
+test('primary nav consolidates to four tabs, LogFlow owns Anki import, and Settings streamlines sub-pages and sitting selector', () => {
+  const nav = src('components/ui/BottomNav.tsx');
+  const navMatch = nav.match(/export const NAV_ITEMS[\s\S]*?=\s*\[([\s\S]*?)\];/);
+  assert.ok(navMatch, 'NAV_ITEMS array exists');
+  const navHrefs = [...navMatch[1].matchAll(/href:\s*'([^']+)'/g)].map((m) => m[1]);
+  assert.deepEqual(navHrefs, ['/', '/bank', '/traps', '/progress']);
+
+  const globals = src('app/globals.css');
+  assert.match(globals, /\.ui-nav__list\s*\{[^}]*grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\)/);
+
+  const logFlow = src('components/student/LogFlow.tsx');
+  assert.match(logFlow, /parseAnkiTsv/);
+  assert.match(logFlow, /\/api\/anki\/parse/);
+  assert.match(logFlow, /MAX_APKG_BYTES/);
+  assert.match(logFlow, /mode="anki"/);
+  assert.match(logFlow, /Anki deck/);
+
+  const settingsPage = src('app/(student)/settings/page.tsx');
+  assert.doesNotMatch(settingsPage, /href="\/settings\/reports"/);
+  assert.doesNotMatch(settingsPage, /href="\/settings\/paused"/);
+  assert.match(settingsPage, /pausedCount=\{pausedCount\}/);
+  assert.match(settingsPage, /resolvedReportsCount=\{resolved \?\? 0\}/);
+  assert.match(settingsPage, /initialTargetSitting=\{profile\?\.targetSitting \?\? null\}/);
+
+  const settingsForm = src('components/student/SettingsForm.tsx');
+  assert.doesNotMatch(settingsForm, /Import from Anki/);
+  assert.doesNotMatch(settingsForm, /BulkImportReview/);
+  assert.doesNotMatch(settingsForm, /Change exam and sitting month/);
+  assert.match(settingsForm, /id="settings-target-sitting"/);
+  assert.match(settingsForm, /savePlannerAction/);
+  assert.match(settingsForm, /href="\/settings\/paused"/);
+  assert.match(settingsForm, /href="\/settings\/reports"/);
 });
