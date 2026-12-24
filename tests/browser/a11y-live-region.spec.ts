@@ -48,7 +48,7 @@ test.describe('WCAG 2.2 live-region, Field validation, and focus handoff', () =>
   test('BankHub Saved tab announces loading and removal, and hands off focus on Unsave', async ({page}) => {
     await page.goto('/preview/bank?tab=saved');
 
-    const unsaveButtons = page.locator('.rd-saved-unsave');
+    const unsaveButtons = page.getByRole('button', {name: /^Unsave /});
     await expect(unsaveButtons.first()).toBeVisible();
     await expect(page.locator('[data-live-region="polite"]')).toContainText(/Loaded \d+ saved question/);
 
@@ -59,8 +59,8 @@ test.describe('WCAG 2.2 live-region, Field validation, and focus handoff', () =>
     const secondLabel = await unsaveButtons.nth(1).getAttribute('aria-label');
     await unsaveButtons.nth(0).click();
     await expect(page.locator('[data-live-region="polite"]')).toContainText(/Removed .+ from saved questions\./);
-    await expect(page.locator('.rd-saved-unsave').first()).toHaveAttribute('aria-label', secondLabel!);
-    await expect(page.locator('.rd-saved-unsave').first()).toBeFocused();
+    await expect(unsaveButtons.first()).toHaveAttribute('aria-label', secondLabel!);
+    await expect(unsaveButtons.first()).toBeFocused();
 
     // Unsave remaining items -> focus lands on the empty-state fallback control.
     let remaining = await unsaveButtons.count();

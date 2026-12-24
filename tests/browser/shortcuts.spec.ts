@@ -1,7 +1,27 @@
-import {test, expect} from '@playwright/test';
+import {test, expect, type Page} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 const STORAGE_KEY = 'recall.shortcuts.v1';
+
+/** Bury and Suspend live in the footer's More sheet. Checks their hints, then closes the sheet and drops focus. */
+async function expectQueueHints(page: Page, bury: string | null, suspend: string | null) {
+  await page.getByRole('button', {name: /^More/}).click();
+  const sheet = page.getByRole('dialog');
+  for (const [name, hint] of [[/Bury/, bury], [/Suspend/, suspend]] as const) {
+    const button = sheet.getByRole('button', {name});
+    await expect(button).toBeVisible();
+    if (hint === null) {
+      await expect(button).not.toHaveAttribute('aria-keyshortcuts');
+      await expect(button.locator('kbd')).toHaveCount(0);
+    } else {
+      await expect(button).toHaveAttribute('aria-keyshortcuts', hint);
+      await expect(button.locator('kbd')).toHaveCount(1);
+    }
+  }
+  await page.keyboard.press('Escape');
+  await expect(sheet).toHaveCount(0);
+  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+}
 
 test('disabling Keyboard shortcuts in Settings persists and blocks single-character keys in QuizFlow while keeping Enter and arrow keys active', async ({page}, info) => {
   await page.goto('/preview/settings');
@@ -33,12 +53,7 @@ test('disabling Keyboard shortcuts in Settings persists and blocks single-charac
   await expect(firstOption).not.toHaveAttribute('aria-keyshortcuts');
 
   // Test-phase footer Bury and Suspend buttons omit aria-keyshortcuts and single-key kbd hints.
-  const testBuryBtn = page.getByRole('button', {name: /Bury/});
-  const testSuspendBtn = page.getByRole('button', {name: /Suspend/});
-  await expect(testBuryBtn).not.toHaveAttribute('aria-keyshortcuts');
-  await expect(testSuspendBtn).not.toHaveAttribute('aria-keyshortcuts');
-  await expect(testBuryBtn.locator('kbd')).toHaveCount(0);
-  await expect(testSuspendBtn.locator('kbd')).toHaveCount(0);
+  await expectQueueHints(page, null, null);
 
   await page.keyboard.press('1');
   await page.keyboard.press('b');
@@ -68,14 +83,9 @@ test('disabling Keyboard shortcuts in Settings persists and blocks single-charac
 
   // Reveal-phase footer Undo, Bury, and Suspend buttons omit aria-keyshortcuts and kbd hints, and z/b/Shift+S do not fire.
   const revealUndoBtn = page.getByRole('button', {name: /Undo/});
-  const revealBuryBtn = page.getByRole('button', {name: /Bury/});
-  const revealSuspendBtn = page.getByRole('button', {name: /Suspend/});
   await expect(revealUndoBtn).not.toHaveAttribute('aria-keyshortcuts');
-  await expect(revealBuryBtn).not.toHaveAttribute('aria-keyshortcuts');
-  await expect(revealSuspendBtn).not.toHaveAttribute('aria-keyshortcuts');
   await expect(revealUndoBtn.locator('kbd')).toHaveCount(0);
-  await expect(revealBuryBtn.locator('kbd')).toHaveCount(0);
-  await expect(revealSuspendBtn.locator('kbd')).toHaveCount(0);
+  await expectQueueHints(page, null, null);
 
   await page.keyboard.press('z');
   await page.keyboard.press('b');
@@ -95,8 +105,7 @@ test('disabling Keyboard shortcuts in Settings persists and blocks single-charac
 
   await page.goto('/preview/practice');
   await expect(page.getByRole('radio', {name: /Fixture option one/})).toHaveAttribute('aria-keyshortcuts', 'A');
-  await expect(page.getByRole('button', {name: /Bury/})).toHaveAttribute('aria-keyshortcuts', 'Shift+B');
-  await expect(page.getByRole('button', {name: /Suspend/})).toHaveAttribute('aria-keyshortcuts', 'Shift+S');
+  await expectQueueHints(page, 'Shift+B', 'Shift+S');
   await page.keyboard.press('1');
   await expect(page.getByRole('radio', {name: /Fixture option one/})).toHaveAttribute('aria-checked', 'true');
   await page.keyboard.press('s');
@@ -105,9 +114,7 @@ test('disabling Keyboard shortcuts in Settings persists and blocks single-charac
   await expect(page.locator('.student-reveal__verdict')).toBeVisible();
   await expect(page.getByRole('button', {name: /Undo/})).toHaveAttribute('aria-keyshortcuts', 'z');
   await expect(page.getByRole('button', {name: /Undo/}).locator('kbd')).toHaveText('Z');
-  await expect(page.getByRole('button', {name: /Bury/})).toHaveAttribute('aria-keyshortcuts', 'b');
-  await expect(page.getByRole('button', {name: /Bury/}).locator('kbd')).toHaveText('B');
-  await expect(page.getByRole('button', {name: /Suspend/})).toHaveAttribute('aria-keyshortcuts', 'Shift+S');
+  await expectQueueHints(page, 'b', 'Shift+S');
 
   // Pressing z undoes the attempt when shortcuts are enabled.
   await page.keyboard.press('z');
@@ -117,12 +124,8 @@ test('disabling Keyboard shortcuts in Settings persists and blocks single-charac
 test('StudyFlow and HuntFlow respect the Keyboard shortcuts toggle via usePracticeSession and useReviewShortcuts', async ({page}) => {
   // Enabled by default: StudyFlow read-phase hints and Space shortcut work, and test-phase shortcuts work.
   await page.goto('/preview/study');
-  const readBury = page.getByRole('button', {name: /Bury/});
-  const readSuspend = page.getByRole('button', {name: /Suspend/});
   const testMeBtn = page.getByRole('button', {name: /Test me/});
-  await expect(readBury).toHaveAttribute('aria-keyshortcuts', 'b');
-  await expect(readBury.locator('kbd')).toHaveText('B');
-  await expect(readSuspend).toHaveAttribute('aria-keyshortcuts', 'Shift+S');
+  await expectQueueHints(page, 'b', 'Shift+S');
   await expect(testMeBtn).toHaveAttribute('aria-keyshortcuts', 'Space Enter');
   await expect(testMeBtn.locator('kbd')).toHaveText('Space');
 
@@ -144,12 +147,8 @@ test('StudyFlow and HuntFlow respect the Keyboard shortcuts toggle via usePracti
   await page.evaluate((k) => window.localStorage.setItem(k, 'false'), STORAGE_KEY);
   await page.goto('/preview/study');
 
-  const disabledReadBury = page.getByRole('button', {name: /Bury/});
-  const disabledReadSuspend = page.getByRole('button', {name: /Suspend/});
   const disabledTestMe = page.getByRole('button', {name: /Test me/});
-  await expect(disabledReadBury).not.toHaveAttribute('aria-keyshortcuts');
-  await expect(disabledReadBury.locator('kbd')).toHaveCount(0);
-  await expect(disabledReadSuspend).not.toHaveAttribute('aria-keyshortcuts');
+  await expectQueueHints(page, null, null);
   await expect(disabledTestMe).toHaveAttribute('aria-keyshortcuts', 'Enter');
   await expect(disabledTestMe.locator('kbd')).toHaveText('Enter');
 
@@ -162,8 +161,7 @@ test('StudyFlow and HuntFlow respect the Keyboard shortcuts toggle via usePracti
   await page.keyboard.press('Enter');
   await expect(page.locator('.q2-question')).toBeVisible();
   await expect(page.getByRole('radio', {name: /Fixture option two/})).not.toHaveAttribute('aria-keyshortcuts');
-  await expect(page.getByRole('button', {name: /Bury/})).not.toHaveAttribute('aria-keyshortcuts');
-  await expect(page.getByRole('button', {name: /Suspend/})).not.toHaveAttribute('aria-keyshortcuts');
+  await expectQueueHints(page, null, null);
 
   await page.keyboard.press('2');
   await page.keyboard.press('Shift+B');
@@ -177,9 +175,7 @@ test('StudyFlow and HuntFlow respect the Keyboard shortcuts toggle via usePracti
   await expect(page.locator('.student-reveal__verdict')).toBeVisible();
   await expect(page.getByRole('button', {name: /Undo/})).not.toHaveAttribute('aria-keyshortcuts');
   await expect(page.getByRole('button', {name: /Undo/}).locator('kbd')).toHaveCount(0);
-  await expect(page.getByRole('button', {name: /Bury/})).not.toHaveAttribute('aria-keyshortcuts');
-  await expect(page.getByRole('button', {name: /Bury/}).locator('kbd')).toHaveCount(0);
-  await expect(page.getByRole('button', {name: /Suspend/})).not.toHaveAttribute('aria-keyshortcuts');
+  await expectQueueHints(page, null, null);
   await page.keyboard.press('z');
   await page.keyboard.press('b');
   await page.keyboard.press('Shift+S');
@@ -200,6 +196,6 @@ test('Delete everything in Settings clears recall.shortcuts.v1 from localStorage
   await page.getByRole('button', {name: 'Delete everything'}).click();
   await page.getByLabel('Type DELETE to confirm').fill('DELETE');
   await page.getByRole('button', {name: 'Delete everything'}).last().click();
-  await expect(page.getByText('Your study data was deleted.')).toBeVisible();
+  await expect(page.getByRole('heading', {name: 'Your study data was deleted.'})).toBeVisible();
   expect(await page.evaluate((k) => window.localStorage.getItem(k), STORAGE_KEY)).toBeNull();
 });

@@ -673,7 +673,12 @@ test('reconnect sync announces via polite live region, keeps region landmark, an
   await route.fallback();
  });
 
- await page.getByRole('radio',{name:/Fixture option B/}).click();
+ // The order is per student, and an earlier test releases a select-all question, so answer whichever comes first correctly.
+ await expect(page.getByRole('radio',{name:/Fixture option B/}).or(page.getByRole('checkbox',{name:'Alpha'}))).toBeVisible();
+ if(await page.getByRole('checkbox',{name:'Alpha'}).isVisible()){
+  await page.getByRole('checkbox',{name:'Alpha'}).click();
+  await page.getByRole('checkbox',{name:'Gamma'}).click();
+ }else await page.getByRole('radio',{name:/Fixture option B/}).click();
  await page.getByRole('radio',{name:'Sure',exact:true}).click();
  await page.getByRole('button',{name:'Check answer'}).click();
 

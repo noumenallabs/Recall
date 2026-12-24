@@ -126,12 +126,12 @@ test.describe('bulk import review unchecked row contrast', () => {
 
   for (const theme of ['light', 'dark'] as const) {
     test(`unchecked BulkImportReview rows pass color-contrast in ${theme} theme`, async ({page}) => {
-      await page.goto('/preview/settings');
+      await page.goto('/preview/log');
       await page.evaluate((nextTheme) => {
         document.documentElement.setAttribute('data-theme', nextTheme);
       }, theme);
 
-      await page.getByRole('button', {name: /Import from Anki/}).click();
+      await page.getByRole('tab', {name: 'Anki deck'}).click();
       await page.locator('#anki-import-file').setInputFiles({
         name: 'sample-traps.tsv',
         mimeType: 'text/tab-separated-values',
