@@ -10,6 +10,7 @@ import {
   type ExamType,
 } from '../../lib/calibration';
 import { CalibrationGauge, SubjectBulletBar } from '../svg/Charts';
+import { Chip } from '../ui';
 
 export interface CalibrationCoachProps {
   subjects: SubjectScore[];
@@ -114,17 +115,16 @@ export function CalibrationCoach({
             ? 'Track sure-but-wrong answers and their negative-marking cost.'
             : 'Track sure-but-wrong answers across subjects.'}
         </p>
-        <div className="platform-chips" role="group" aria-label="Exam marking scheme">
+        <div className="student-chips" role="group" aria-label="Exam marking scheme">
           {EXAM_OPTIONS.map((option) => (
-            <button
+            <Chip
               key={option.id}
-              type="button"
-              className="platform-chip"
-              aria-pressed={exam === option.id}
+              selected={exam === option.id}
+              showCheck={false}
               onClick={() => setExam(option.id)}
             >
               {option.label}
-            </button>
+            </Chip>
           ))}
         </div>
       </div>

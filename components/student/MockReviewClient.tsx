@@ -1,7 +1,7 @@
 'use client';
 
 import {useMemo, useState} from 'react';
-import {LinkButton, OptionButton} from '../ui';
+import {Chip, LinkButton, OptionButton} from '../ui';
 import {QuestionIssueForm} from './QuestionIssueForm';
 import type {MockReviewItem} from '../../lib/traps';
 
@@ -76,15 +76,15 @@ export function MockReviewClient({
 
       <div className="mp-review-filters" role="group" aria-label="Filter review questions">
         {filters.map((f) => (
-          <button
+          <Chip
             key={f.id}
-            type="button"
-            className="ui-chip"
-            aria-pressed={filter === f.id}
+            selected={filter === f.id}
+            showCheck={false}
+            count={`(${f.count})`}
             onClick={() => setFilter(f.id)}
           >
-            {f.label} <span className="ui-num">({f.count})</span>
-          </button>
+            {f.label}
+          </Chip>
         ))}
       </div>
 

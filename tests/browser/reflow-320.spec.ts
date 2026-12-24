@@ -67,7 +67,7 @@ test.describe('WCAG 2.2 SC 1.4.10 reflow at 320x640', () => {
     await page.goto('/preview/bank');
     await page.waitForLoadState('networkidle');
 
-    const tabs = page.locator('.rd-bank-tab');
+    const tabs = page.locator('.rd-bank-hub > .ui-segmented .ui-segmented__item');
     await expect(tabs).toHaveCount(3);
 
     for (const tab of await tabs.all()) {

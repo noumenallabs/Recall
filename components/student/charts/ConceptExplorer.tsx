@@ -7,6 +7,7 @@ import type {SetSize} from '../../../lib/paged-run';
 import {conceptState, practiceHref} from '../../../lib/bank-links';
 import type {ConceptState} from '../../../lib/bank-links';
 import {UtilityGlyph} from '../../svg/ExamPrimitives';
+import {Chip} from '../../ui';
 import {ChartTip} from './ChartTip';
 import {CoverageBar} from './CoverageBar';
 
@@ -153,23 +154,33 @@ export function ConceptExplorer({subject, concepts, setSize}: {subject: string; 
       <h2 id="concepts-h" className="student-h2">By concept</h2>
 
       <div className="concepts__filters" role="group" aria-label="Show concepts">
-        <button type="button" className="chip-filter" aria-pressed={filter === 'all'} onClick={() => setFilter('all')} style={{display: 'inline-flex', alignItems: 'center', gap: 5}}>
-          <UtilityGlyph kind="filter-all" size={12} />
-          <span>All</span> <span className="chip-filter__n">{n(rows.length)}</span>
-        </button>
+        <Chip
+          size="compact"
+          showCheck={false}
+          selected={filter === 'all'}
+          count={n(rows.length)}
+          onClick={() => setFilter('all')}
+        >
+          <span style={{display: 'inline-flex', alignItems: 'center', gap: 5}}>
+            <UtilityGlyph kind="filter-all" size={12} />
+            <span>All</span>
+          </span>
+        </Chip>
         {ORDER.map((s) => (
-          <button
+          <Chip
             key={s}
-            type="button"
-            className="chip-filter"
-            aria-pressed={filter === s}
+            size="compact"
+            showCheck={false}
+            selected={filter === s}
+            count={n(counts[s])}
             onClick={() => setFilter(filter === s ? 'all' : s)}
             disabled={counts[s] === 0}
-            style={{display: 'inline-flex', alignItems: 'center', gap: 5}}
           >
-            <UtilityGlyph kind={FILTER_GLYPH[s]} size={12} />
-            <span>{NAME[s]}</span> <span className="chip-filter__n">{n(counts[s])}</span>
-          </button>
+            <span style={{display: 'inline-flex', alignItems: 'center', gap: 5}}>
+              <UtilityGlyph kind={FILTER_GLYPH[s]} size={12} />
+              <span>{NAME[s]}</span>
+            </span>
+          </Chip>
         ))}
       </div>
 

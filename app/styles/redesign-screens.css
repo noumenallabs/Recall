@@ -201,31 +201,6 @@
   display: none;
 }
 
-.rd-bank-chip {
-  height: 34px;
-  min-height: 34px;
-  padding: 0 13px;
-  border-radius: 999px;
-  border: 1px solid var(--control-border);
-  background: var(--surface);
-  color: var(--ink);
-  font-family: var(--font-ui);
-  font-size: 14px;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  white-space: nowrap;
-  cursor: pointer;
-  flex: none;
-}
-
-.rd-bank-chip--on {
-  border: 1.5px solid var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-
 .rd-bank-list {
   list-style: none;
   margin: 12px 0 0;
@@ -326,33 +301,6 @@
 
 .rd-bank-hub {
   margin-top: 14px;
-}
-
-.rd-bank-tabs {
-  flex-wrap: wrap;
-  margin-bottom: 4px;
-}
-
-.rd-bank-tab {
-  flex: 1 1 auto;
-  min-width: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  font-family: var(--font-ui);
-  font-size: 14px;
-  gap: 6px;
-  padding: 6px 8px;
-  white-space: nowrap;
-}
-
-.rd-bank-tab__count {
-  font-size: 13px;
-  color: var(--ink-3);
-}
-
-.rd-bank-tab[aria-current="page"] .rd-bank-tab__count {
-  color: var(--ink-2);
 }
 
 .rd-saved-wrap {
@@ -943,15 +891,6 @@ main:has(.rd-set-wrap) {
 }
 
 /* ── Bulk GT & Anki import/export ─────────────────────────────── */
-.rd-bulk-tabs {
-  display: inline-flex;
-  padding: 3px;
-  border-radius: var(--radius-m);
-  background: var(--surface-2);
-  gap: 4px;
-  align-self: flex-start;
-}
-
 .rd-bulk-panel {
   display: flex;
   flex-direction: column;

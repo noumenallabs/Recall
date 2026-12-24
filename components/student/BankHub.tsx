@@ -2,7 +2,7 @@
 
 import {useEffect, useMemo, useRef, useState} from 'react';
 import Link from 'next/link';
-import {Button, EmptyState, LinkButton} from '../ui';
+import {Button, Chip, EmptyState, LinkButton, SegmentedTabs} from '../ui';
 import type {BankSourceCounts, BankSubject, ContrastCard, PagedQuizItem} from '../../lib/traps';
 import {PAGE_FETCH_SIZE, parseCursor, type SetSize} from '../../lib/paged-run';
 import {
@@ -203,27 +203,19 @@ export function BankHub({
 
   return (
     <div className="rd-bank-hub">
-      <div className="student-tabs rd-bank-tabs" role="tablist" aria-label="Questions views">
-        {tabs.map((t) => {
-          const active = tab === t.id;
-          return (
-            <button
-              key={t.id}
-              id={`bank-tab-${t.id}`}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              aria-current={active ? 'page' : undefined}
-              aria-controls={`bank-panel-${t.id}`}
-              className="student-tab rd-bank-tab"
-              onClick={() => selectTab(t.id)}
-            >
-              <span className="rd-bank-tab__label">{t.label}</span>
-              <span className="rd-num rd-bank-tab__count">{n(t.count)}</span>
-            </button>
-          );
-        })}
-      </div>
+      <SegmentedTabs
+        mode="tablist"
+        label="Questions views"
+        value={tab}
+        onChange={selectTab}
+        items={tabs.map((t) => ({
+          id: t.id,
+          label: t.label,
+          count: n(t.count),
+          tabId: `bank-tab-${t.id}`,
+          controls: `bank-panel-${t.id}`,
+        }))}
+      />
 
       {tab === 'subjects' ? (
         <section
@@ -433,26 +425,28 @@ export function BankHub({
 
               {contrastSubjectList.length > 1 ? (
                 <div className="rd-bank-chips" role="group" aria-label="Filter contrast cards by subject">
-                  <button
-                    type="button"
-                    className={`rd-bank-chip${contrastSubject === null ? ' rd-bank-chip--on' : ''}`}
-                    aria-pressed={contrastSubject === null}
+                  <Chip
+                    size="compact"
+                    showCheck={false}
+                    selected={contrastSubject === null}
+                    count={n(contrasts.length)}
                     onClick={() => setContrastSubject(null)}
                   >
-                    All <span className="rd-num">{n(contrasts.length)}</span>
-                  </button>
+                    All
+                  </Chip>
                   {contrastSubjectList.map((entry) => {
                     const active = contrastSubject === entry.subject;
                     return (
-                      <button
+                      <Chip
                         key={entry.subject}
-                        type="button"
-                        className={`rd-bank-chip${active ? ' rd-bank-chip--on' : ''}`}
-                        aria-pressed={active}
+                        size="compact"
+                        showCheck={false}
+                        selected={active}
+                        count={n(entry.count)}
                         onClick={() => setContrastSubject(active ? null : entry.subject)}
                       >
-                        {entry.subject} <span className="rd-num">{n(entry.count)}</span>
-                      </button>
+                        {entry.subject}
+                      </Chip>
                     );
                   })}
                 </div>

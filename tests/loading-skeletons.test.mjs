@@ -106,7 +106,7 @@ test('BankSkeleton matches live Questions tab bar and two-column desktop grid', 
   const block = skeletons.slice(start, end);
 
   assert.match(block, /className="rd-bank-hub"/);
-  assert.match(block, /className="student-tabs rd-bank-tabs"/);
+  assert.match(block, /className="ui-segmented"/);
   assert.match(block, /className="rd-bank-grid"/);
   assert.match(block, /className="rd-bank-builder"/);
   assert.match(block, /className="rd-bank-wrap"/);

@@ -235,14 +235,14 @@ export function BankSkeleton() {
       </div>
 
       <div className="rd-bank-hub" aria-hidden="true">
-        <div className="student-tabs rd-bank-tabs">
+        <div className="ui-segmented">
           {[56, 44, 68].map((w, idx) => (
             <div
               key={idx}
               className={
                 idx === 0
-                  ? 'student-tab rd-bank-tab sk-bank-tab sk-bank-tab--active'
-                  : 'student-tab rd-bank-tab sk-bank-tab'
+                  ? 'ui-segmented__item sk-bank-tab sk-bank-tab--active'
+                  : 'ui-segmented__item sk-bank-tab'
               }
             >
               <Skeleton width={w} height={14} radius="pill" />
@@ -267,7 +267,7 @@ export function BankSkeleton() {
 
             <div className="rd-bank-chips">
               {[62, 82, 84, 68].map((w, idx) => (
-                <Skeleton key={idx} width={w} height={34} radius="pill" />
+                <Skeleton key={idx} width={w} height={36} radius="pill" />
               ))}
             </div>
 

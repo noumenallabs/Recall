@@ -11,7 +11,7 @@ import {
 import type { ExamKey } from '../../lib/onboarding';
 import type { RegisterRow } from '../../lib/traps';
 import { TimelineBar } from '../svg/Charts';
-import { DateField } from '../ui/Field';
+import { Chip, DateField } from '../ui';
 import { previewActions, realActions } from './actions';
 
 const DEFAULT_HORIZON_DAYS = 90;
@@ -348,20 +348,20 @@ export function CountdownPlanner({
           className="ms2-planner__date"
         />
 
-        <div className="platform-chips" role="group" aria-label="Daily study minutes">
+        <div className="student-chips" role="group" aria-label="Daily study minutes">
           {MINUTE_OPTIONS.map((minutes) => {
             const isSelected = dailyMinutes === minutes;
             return (
-              <button
+              <Chip
                 key={minutes}
-                type="button"
-                className="platform-chip ui-num"
-                aria-pressed={isSelected}
+                selected={isSelected}
+                showCheck={false}
+                className="ui-num"
                 data-selected={isSelected ? 'true' : 'false'}
                 onClick={() => handleDailyMinutesChange(minutes)}
               >
                 {minutes} min
-              </button>
+              </Chip>
             );
           })}
         </div>

@@ -7,7 +7,7 @@ import {searchConcepts} from '../../lib/concept-search';
 import type {ConceptEntry} from '../../lib/concept-search';
 import type {BankSubject} from '../../lib/traps';
 import {practiceHref} from '../../lib/bank-links';
-import {useAnnouncer} from '../ui';
+import {Chip, useAnnouncer} from '../ui';
 import {SubjectMark} from '../ui/SubjectMark';
 import {Chevron} from './Chevron';
 
@@ -260,15 +260,16 @@ export function BankFilterList({
         {chips.map((c) => {
           const active = filter === c.id;
           return (
-            <button
+            <Chip
               key={c.id}
-              type="button"
-              className={`rd-bank-chip${active ? ' rd-bank-chip--on' : ''}`}
-              aria-pressed={active}
+              size="compact"
+              showCheck={false}
+              selected={active}
+              count={c.count}
               onClick={() => selectFilter(c.id)}
             >
-              {c.label} <span className="rd-num">{c.count}</span>
-            </button>
+              {c.label}
+            </Chip>
           );
         })}
       </div>
