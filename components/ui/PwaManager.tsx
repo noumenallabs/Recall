@@ -28,7 +28,7 @@ function currentProfileScope(): string {
 
 export type PwaManagerProps = {
   /** Renders a deterministic banner state inline for /kit visual QA without side effects. */
-  previewState?: 'offline' | 'install';
+  previewState?: 'offline' | 'pending' | 'install';
 };
 
 /**
@@ -132,7 +132,8 @@ export function PwaManager({previewState}: PwaManagerProps = {}) {
 
   const isOffline = previewState ? previewState === 'offline' : offline;
   const isInstall = previewState ? previewState === 'install' : showInstall;
-  const effectivePendingCount = previewState ? 0 : pendingCount;
+  const effectiveCachedPackCount = previewState === 'offline' ? 5 : cachedPackCount;
+  const effectivePendingCount = previewState ? (previewState === 'pending' ? 2 : 0) : pendingCount;
   if (!isOffline && effectivePendingCount === 0 && !isInstall) return null;
 
   const pendingLabel =
@@ -151,9 +152,9 @@ export function PwaManager({previewState}: PwaManagerProps = {}) {
           <p className="pwa-banner__text pwa-banner__text--icon">
             <OfflineSyncGlyph mode="offline" size={16} />
             <span>
-              {cachedPackCount > 0 ? (
+              {effectiveCachedPackCount > 0 ? (
                 <>
-                  <strong>Offline pack ready</strong> ({cachedPackCount} {cachedPackCount === 1 ? 'question' : 'questions'})
+                  <strong>Offline pack ready</strong> ({effectiveCachedPackCount} {effectiveCachedPackCount === 1 ? 'question' : 'questions'})
                   {pendingLabel ? ` · ${pendingLabel}` : ' · Keep practising; answers queue locally.'}
                 </>
               ) : (
@@ -164,8 +165,8 @@ export function PwaManager({previewState}: PwaManagerProps = {}) {
               )}
             </span>
           </p>
-          {cachedPackCount > 0 && !onPracticeRoute && !previewState ? (
-            <Link href="/practice" className="pwa-banner__dismiss">
+          {effectiveCachedPackCount > 0 && !onPracticeRoute ? (
+            <Link href="/practice" className="pwa-banner__btn">
               Open Today’s paper
             </Link>
           ) : null}
@@ -178,15 +179,15 @@ export function PwaManager({previewState}: PwaManagerProps = {}) {
               <strong>{pendingLabel}.</strong> Open Today’s paper to review synced results.
             </span>
           </p>
-          {!onPracticeRoute && !previewState ? (
-            <Link href="/practice" className="pwa-banner__dismiss">
+          {!onPracticeRoute ? (
+            <Link href="/practice" className="pwa-banner__btn">
               Open Today’s paper
             </Link>
           ) : null}
         </div>
       ) : (
         <div className="pwa-banner__row">
-          <div style={{display: 'inline-flex', alignItems: 'center', gap: 10}}>
+          <div className="pwa-banner__text--icon">
             <BrandMark size={24} />
             <p className="pwa-banner__text">Install Recall on your home screen for faster daily sessions.</p>
           </div>

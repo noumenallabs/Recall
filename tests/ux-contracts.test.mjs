@@ -277,3 +277,39 @@ test('SettingsForm shows Saving…, rolls back all preference fields on failed s
   const actions = src('components/student/actions.ts');
   assert.match(actions, /replayOnboardingAction/);
 });
+
+test('PWA banner controls use 44px production touch targets, container-wide alignment, primary recovery CTA, and /kit parity', () => {
+  const css = src('app/globals.css');
+  assert.doesNotMatch(css, /\.kit-lab\s+\.pwa-banner__(?:btn|dismiss)/);
+
+  const rowRule = css.match(/\.pwa-banner__row\s*\{([^}]+)\}/);
+  assert.ok(rowRule, '.pwa-banner__row rule exists');
+  assert.match(rowRule[1], /max-width:\s*var\(--container-wide\)/);
+
+  const btnRule = css.match(/\.pwa-banner__btn\s*\{([^}]+)\}/);
+  assert.ok(btnRule, '.pwa-banner__btn rule exists');
+  assert.match(btnRule[1], /min-height:\s*44px/);
+  assert.match(btnRule[1], /display:\s*inline-flex/);
+  assert.match(btnRule[1], /align-items:\s*center/);
+  assert.match(btnRule[1], /text-decoration:\s*none/);
+
+  const dismissRule = css.match(/\.pwa-banner__dismiss\s*\{([^}]+)\}/);
+  assert.ok(dismissRule, '.pwa-banner__dismiss rule exists');
+  assert.match(dismissRule[1], /min-height:\s*44px/);
+
+  const pwa = src('components/ui/PwaManager.tsx');
+  assert.match(pwa, /previewState\?:\s*'offline' \| 'pending' \| 'install'/);
+  const openPaperLinks = [...pwa.matchAll(/<Link\s+href="\/practice"\s+className="([^"]+)">\s*Open Today’s paper\s*<\/Link>/g)];
+  assert.equal(openPaperLinks.length, 2, 'Both offline and pending banners render the Open Today’s paper link');
+  for (const [, cls] of openPaperLinks) {
+    assert.equal(cls, 'pwa-banner__btn', 'Open Today’s paper link must use primary .pwa-banner__btn styling');
+  }
+  assert.doesNotMatch(pwa, /!onPracticeRoute\s*&&\s*!previewState/);
+  assert.match(pwa, /!onPracticeRoute/);
+
+  const kit = src('app/kit/KitLab.tsx');
+  assert.match(kit, /<PwaManager\s+previewState="offline"\s*\/>/);
+  assert.match(kit, /<PwaManager\s+previewState="pending"\s*\/>/);
+  assert.match(kit, /<PwaManager\s+previewState="install"\s*\/>/);
+});
+

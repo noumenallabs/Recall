@@ -409,6 +409,7 @@ export function KitLab() {
                   action={<LinkButton href="/" variant="secondary">Back to today</LinkButton>}
                 />
                 <PwaManager previewState="offline" />
+                <PwaManager previewState="pending" />
                 <PwaManager previewState="install" />
               </div>
 
