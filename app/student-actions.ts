@@ -4,12 +4,13 @@ import * as traps from '../lib/traps';
 import {isValidTimeZone} from '../lib/reminder-schedule';
 import {isValidSittingDate,type ExamKey} from '../lib/onboarding';
 import {BANK_DIFFICULTIES,BANK_SOURCES} from '../lib/paged-run';
+import {isCustomBlockSize,isValidCustomDuration} from '../lib/custom-block';
 
 // Every server action validates its input shape before any database call.
 // The database re-checks ownership, ranges and rate limits.
 
 // skippable: this question cannot be answered now; the flow may move past it.
-type Result<T>={ok:true;data:T}|{ok:false;message:string;skippable?:boolean;sessionExpired?:boolean;versionChanged?:boolean};
+type Result<T>={ok:true;data:T}|{ok:false;message:string;skippable?:boolean;sessionExpired?:boolean;versionChanged?:boolean;activeMockConflict?:boolean};
 const uuid=/^[a-f\d]{8}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{12}$/i;
 const conceptId=/^[A-Z]{3}-[a-z0-9-]{1,72}$/;
 const date=/^\d{4}-\d{2}-\d{2}$/;
@@ -17,7 +18,7 @@ const text=(v:unknown,max:number)=>typeof v==='string'&&v.trim().length>0&&v.len
 const optKey=(v:unknown):string|null=>typeof v==='string'&&uuid.test(v)?v:null;
 const optInt=(v:unknown,max:number)=>v===null||(Number.isInteger(v)&&(v as number)>=0&&(v as number)<=max);
 
-function fail(error:unknown):{ok:false;message:string;skippable?:boolean;sessionExpired?:boolean;versionChanged?:boolean}{
+function fail(error:unknown):{ok:false;message:string;skippable?:boolean;sessionExpired?:boolean;versionChanged?:boolean;activeMockConflict?:boolean}{
  const code=traps.errorCode(error);
  if(code==='42501')return {ok:false,message:'Your account cannot do that. Sign in again.',sessionExpired:true};
  if(code==='22023')return {ok:false,message:'Check the details and try again.'};
@@ -45,12 +46,15 @@ function fail(error:unknown):{ok:false;message:string;skippable?:boolean;session
    'section not open yet':'This section is not open yet.',
    'section deadline passed':'Time for this section has expired.',
    'no next section':'This is the final section. Submit the mock to finish.',
+   'active mock in progress':'You already have an active timed mock in progress. Resume or submit it before starting a new block.',
+   'no matching questions':'No questions match those filters. Try widening your sources or subjects.',
   };
   return {
    ok:false,
    message:known[msg]??'That is no longer available. Go back to Today and try again.',
    skippable:['item not available','question version changed','answer already saved'].includes(msg),
    versionChanged:msg==='question version changed',
+   activeMockConflict:msg==='active mock in progress',
   };
  }
  return {ok:false,message:'Something went wrong. Please try again. Answers that were checked and saved are kept.'};
@@ -282,6 +286,41 @@ export async function contrastCardAfterMissesAction(conceptIdVal:string){
 export async function startMockAction(profile:traps.MockProfileId){
  if(profile!=='neet-pg'&&profile!=='ini-cet')return {ok:false,message:'Choose an exam profile.'} as const;
  return run(()=>traps.startMock(profile));
+}
+export async function startCustomBlockAction(input:{
+ profile:traps.MockProfileId;
+ subjects:string[]|null;
+ sources:traps.BankSource[];
+ difficulty:traps.BankDifficulty;
+ count:number;
+ durationMinutes:number;
+}){
+ if(!input||(input.profile!=='neet-pg'&&input.profile!=='ini-cet'))
+  return {ok:false,message:'Choose a scoring profile.'} as const;
+ if(!isCustomBlockSize(input.count))
+  return {ok:false,message:'Choose 10, 20, 36, or 50 questions.'} as const;
+ if(!isValidCustomDuration(input.durationMinutes))
+  return {ok:false,message:'Choose a time budget between 1 and 240 minutes.'} as const;
+ let cleanSubjects:string[]|null=null;
+ if(input.subjects!==null){
+  if(!Array.isArray(input.subjects))return {ok:false,message:'Pick at least one subject.'} as const;
+  cleanSubjects=input.subjects.filter(s=>(traps.SUBJECTS as readonly string[]).includes(s));
+  if(cleanSubjects.length===0)return {ok:false,message:'Pick at least one subject.'} as const;
+ }
+ const cleanSources=Array.isArray(input.sources)&&input.sources.length>0
+  ?input.sources.filter((s):s is traps.BankSource=>BANK_SOURCES.includes(s))
+  :(['all'] as traps.BankSource[]);
+ const cleanDiff:traps.BankDifficulty=input.difficulty&&BANK_DIFFICULTIES.includes(input.difficulty)?input.difficulty:'any';
+ const r=await run(()=>traps.startCustomBlock({
+  profile:input.profile,
+  subjects:cleanSubjects,
+  sources:cleanSources.length>0?cleanSources:['all'],
+  difficulty:cleanDiff,
+  count:input.count,
+  durationMinutes:input.durationMinutes,
+ }));
+ if(r.ok)revalidatePath('/mock');
+ return r;
 }
 export async function saveMockAnswerAction(input:{sessionId:string;itemIndex:number;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;marked:boolean;visited:boolean}){
  if(!input||!uuid.test(input.sessionId)||!Number.isInteger(input.itemIndex)||input.itemIndex<0
