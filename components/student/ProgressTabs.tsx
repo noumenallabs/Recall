@@ -2,7 +2,7 @@
 
 import type {ReactNode} from 'react';
 import type {ActivityDay, ReadinessBand, SubjectReadinessRow} from '../../lib/traps';
-import {Tabs, type TabItem} from '../ui';
+import {Tabs, type TabItem} from '../ui/Tabs';
 import {ActivityCalendar} from './ActivityCalendar';
 
 const BAND_LABEL: Record<ReadinessBand, string> = {

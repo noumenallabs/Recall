@@ -13,6 +13,7 @@ import {
   deleteMyDataAction,
   deletePushSubscriptionAction,
   diagnosticSummaryAction,
+  dismissExamSetupAction,
   huntAction,
   logGtAction,
   nextCardAction,
@@ -20,10 +21,12 @@ import {
   removeEntryAction,
   replayOnboardingAction,
   advanceMockSectionAction,
+  saveExamSetupAction,
   saveMockAnswerAction,
   saveMockAnswersAction,
   savePlannerAction,
   savePushSubscriptionAction,
+  setExamTrackAction,
   setPrefsAction,
   startMockAction,
   submitMockAction,
@@ -67,7 +70,10 @@ const serverActions = {
   nextCardAction,
   huntAction,
   setPrefsAction,
+  setExamTrackAction,
   savePlannerAction,
+  saveExamSetupAction,
+  dismissExamSetupAction,
   savePushSubscriptionAction,
   deletePushSubscriptionAction,
   deleteMyDataAction,
@@ -103,11 +109,10 @@ const CHANGES_DATA = new Set([
   'buryItemAction',
   'suspendItemAction',
   'unsuspendItemAction',
+  'saveExamSetupAction',
+  'dismissExamSetupAction',
+  'setExamTrackAction',
 ]);
-
-function succeeded(result: unknown): boolean {
-  return !(result && typeof result === 'object' && 'ok' in result && result.ok === false);
-}
 
 // Batched mock answer saves are managed by the single-flight dirty-map flusher, which
 // retries the newest snapshot on failure and must not blindly replay stale payloads.
@@ -124,34 +129,7 @@ export const realActions = Object.fromEntries(
   Object.entries(serverActions).map(([name, action]) => [name, resilient(name, action as (...args: unknown[]) => Promise<unknown>)]),
 ) as unknown as StudentActions;
 
-export type ReplayAnswerResult =
-  | Awaited<ReturnType<typeof answerAction>>
-  | {ok: false; message: string; transportError: true; sessionExpired?: false; versionChanged?: false};
-
-/** Single-attempt answer replay for offline queue flushing: no 800ms retry sleep, classifies transport errors. */
-export async function replayAnswerAction(
-  input: Parameters<typeof answerAction>[0],
-): Promise<ReplayAnswerResult> {
-  try {
-    const result = await answerAction(input);
-    if (succeeded(result)) markDataChanged();
-    return result;
-  } catch (error) {
-    const text = error instanceof Error ? error.message : '';
-    if (/server action/i.test(text)) {
-      return {
-        ok: false,
-        message: 'Recall was updated. Reload the page to continue; your answers so far are saved.',
-        transportError: true,
-      };
-    }
-    return {
-      ok: false,
-      message: 'Could not reach Recall. Check your connection and try again.',
-      transportError: true,
-    };
-  }
-}
+export {replayAnswerAction, type ReplayAnswerResult} from './replay-answer';
 
 const PREVIEW_DELAY_MS = 350;
 const wait = () => new Promise<void>((resolve) => setTimeout(resolve, PREVIEW_DELAY_MS));
@@ -339,6 +317,52 @@ export const previewActions: StudentActions = {
   setPrefsAction: async () => {
     await wait();
     return {ok: true, data: true};
+  },
+  setExamTrackAction: async (exam) => {
+    await wait();
+    return {ok: true, data: exam};
+  },
+  saveExamSetupAction: async (input) => {
+    await wait();
+    return {
+      ok: true,
+      data: {
+        exam: input.exam,
+        targetSitting: input.targetSitting,
+        dailyMinutes: input.dailyMinutes,
+        step: 2 as const,
+        version: 1,
+        startedAt: new Date().toISOString(),
+        completedAt: new Date().toISOString(),
+        skippedAt: null,
+        seenTips: [],
+        tipsMuted: false,
+        firstWeekDismissedAt: null,
+        hasActivity: false,
+        firstWeek: {baselineDone: false, dailyDone: false, blindSpotRedone: false, gtLogged: false},
+      },
+    };
+  },
+  dismissExamSetupAction: async () => {
+    await wait();
+    return {
+      ok: true,
+      data: {
+        exam: 'neetpg' as const,
+        targetSitting: null,
+        dailyMinutes: 60,
+        step: 1 as const,
+        version: 1,
+        startedAt: null,
+        completedAt: null,
+        skippedAt: new Date().toISOString(),
+        seenTips: [],
+        tipsMuted: false,
+        firstWeekDismissedAt: null,
+        hasActivity: false,
+        firstWeek: {baselineDone: false, dailyDone: false, blindSpotRedone: false, gtLogged: false},
+      },
+    };
   },
   savePlannerAction: async (input) => {
     await wait();

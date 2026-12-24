@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import {Plus} from 'lucide-react';
-import {LinkButton, SegmentedTabs, Tag} from '../ui';
+import {LinkButton} from '../ui/Button';
+import {SegmentedTabs} from '../ui/SegmentedTabs';
+import {Tag} from '../ui/Chip';
 import type {Overview, RecentMockRow} from '../../lib/traps';
 import {DeleteGtControl} from './DeleteGtControl';
 import {formatDay, percent, plural} from './format';

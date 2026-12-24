@@ -1,10 +1,17 @@
 'use client';
 
 import {useState} from 'react';
+import dynamic from 'next/dynamic';
 import {useRouter} from 'next/navigation';
-import {Button, Sheet, useAnnouncer} from '../ui';
-import {previewActions, realActions} from './actions';
+import {deleteGtAction} from '../../app/student-actions';
+import {markDataChanged} from '../../lib/data-freshness';
+import {createResilient} from '../../lib/resilient-action';
+import {Button} from '../ui/Button';
+import {useAnnouncer} from '../ui/LiveRegion';
 import {plural} from './format';
+
+const Sheet = dynamic(() => import('../ui/Sheet').then((m) => m.Sheet), {ssr: false});
+const deleteGtResilient = createResilient(deleteGtAction, {onSuccess: markDataChanged});
 
 export function DeleteGtControl({
   gtId,
@@ -21,7 +28,6 @@ export function DeleteGtControl({
   preview?: boolean;
   compact?: boolean;
 }) {
-  const act = preview ? previewActions : realActions;
   const router = useRouter();
   const {announceAssertive, announcePolite} = useAnnouncer();
   const [open, setOpen] = useState(false);
@@ -32,7 +38,9 @@ export function DeleteGtControl({
     if (busy) return;
     setBusy(true);
     setError(null);
-    const r = await act.deleteGtAction(gtId);
+    const r = preview
+      ? await new Promise<{ok: true; data: true}>((resolve) => setTimeout(() => resolve({ok: true, data: true}), 350))
+      : await deleteGtResilient(gtId);
     setBusy(false);
     if (!r.ok) {
       setError(r.message);

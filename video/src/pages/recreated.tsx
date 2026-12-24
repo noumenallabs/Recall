@@ -178,10 +178,12 @@ export function SettingsPage({resolved}: {resolved: number}) {
     <main className="student-main rd-settings-page">
       <h1 className="rd-h1">Settings</h1>
       <p className="rd-meta rd-settings-sub">Changes save as you make them.</p>
-      <p className="ui-small" style={{marginBottom: 16}}>
-        <Link href="/settings/reports">Your question reports{resolved > 0 ? ` (${resolved} updated)` : ''}</Link>
-      </p>
-      <SettingsForm initial={{exam: 'neetpg', showMarks: false, reminder: '07:30'}} showOnboarding guest={false} />
+      <SettingsForm
+        initial={{exam: 'neetpg', showMarks: false, reminder: '07:30'}}
+        resolvedReportsCount={resolved}
+        showOnboarding
+        guest={false}
+      />
     </main>
   );
 }

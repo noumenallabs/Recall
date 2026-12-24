@@ -1,7 +1,9 @@
 import type {Metadata} from 'next';
 import Link from 'next/link';
 import {conceptClearance, requireStudent} from '../../../../lib/traps';
-import {EmptyState, LinkButton, Tag} from '../../../../components/ui';
+import {EmptyState} from '../../../../components/ui/EmptyState';
+import {LinkButton} from '../../../../components/ui/Button';
+import {Tag} from '../../../../components/ui/Chip';
 import {formatDay} from '../../../../components/student/format';
 
 export const metadata: Metadata = {title: 'Mistake clearance'};

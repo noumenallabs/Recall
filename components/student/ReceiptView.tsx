@@ -1,4 +1,4 @@
-import {LinkButton} from '../ui';
+import {LinkButton} from '../ui/Button';
 import type {Receipt} from '../../lib/traps';
 import {DeleteGtControl} from './DeleteGtControl';
 import {formatDay, percent, plural} from './format';

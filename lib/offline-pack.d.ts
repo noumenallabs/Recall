@@ -41,5 +41,9 @@ export function saveOfflineDailyPack(
   options?: Omit<OfflinePackOptions, 'now'>,
 ): Promise<OfflineDailyPackRecord | null>;
 export function readOfflineDailyPack(options?: OfflinePackOptions): Promise<OfflineDailyPackRecord | null>;
+export function pruneOfflineDailyPackItem(
+  itemId: string,
+  options?: OfflinePackOptions & {answered?: boolean},
+): Promise<OfflineDailyPackRecord | null>;
 export function clearOfflineDailyPack(options?: Omit<OfflinePackOptions, 'now'>): Promise<void>;
 export function purgeAllOfflineDailyPacks(options?: Pick<OfflinePackOptions, 'idb' | 'storage'>): Promise<void>;

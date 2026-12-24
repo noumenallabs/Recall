@@ -23,9 +23,12 @@ test('LiveRegion exports LiveRegionProvider and useAnnouncer with polite and ass
   const uiIndex = src('components/ui/index.ts');
   assert.match(uiIndex, /export \{LiveRegionProvider, useAnnouncer\} from '\.\/LiveRegion'/);
 
-  const layout = src('app/(student)/layout.tsx');
-  assert.match(layout, /LiveRegionProvider/);
-  assert.match(layout, /<LiveRegionProvider>[\s\S]*<\/LiveRegionProvider>/);
+  const rootLayout = src('app/layout.tsx');
+  assert.match(rootLayout, /LiveRegionProvider/);
+  assert.match(rootLayout, /<LiveRegionProvider>[\s\S]*<\/LiveRegionProvider>/);
+
+  const studentLayout = src('app/(student)/layout.tsx');
+  assert.doesNotMatch(studentLayout, /LiveRegionProvider/);
 });
 
 test('PwaManager never wraps interactive buttons inside role="status" and uses useAnnouncer', () => {
@@ -96,4 +99,75 @@ test('BankFilterList and Palette announce updated filter counts and empty states
   assert.match(palette, /useAnnouncer/);
   assert.match(palette, /announcePolite\('No questions match this filter\.'\)/);
   assert.match(palette, /announcePolite\(`Showing \$\{count\}/);
+});
+
+test('ReconnectSyncSummary preserves region landmark, wires aria-controls, and usePracticeSession announces sync outcomes via useAnnouncer', () => {
+  const syncSummary = src('components/student/ReconnectSyncSummary.tsx');
+  assert.match(syncSummary, /import \{[^}]*\buseId\b[^}]*\} from 'react'/);
+
+  assert.match(syncSummary, /<section className="mp-sync-summary" aria-label="Reconnect sync summary">/);
+  assert.doesNotMatch(syncSummary, /role="status"/);
+  assert.doesNotMatch(syncSummary, /aria-live=/);
+  assert.match(syncSummary, /const listId = useId\(\);/);
+  assert.match(syncSummary, /aria-expanded=\{expanded\}/);
+  assert.match(syncSummary, /aria-controls=\{listId\}/);
+  assert.match(syncSummary, /<ul id=\{listId\} className="mp-sync-summary__list">/);
+
+  const sessionHook = src('components/student/usePracticeSession.ts');
+  assert.match(sessionHook, /import \{[^}]*\buseAnnouncer\b[^}]*\} from '\.\.\/ui\/LiveRegion'/);
+  assert.match(sessionHook, /const \{announcePolite\} = useAnnouncer\(\);/);
+  assert.match(sessionHook, /formatReconnectSyncAnnouncement/);
+  assert.match(sessionHook, /announcePolite\(announcement\)/);
+  assert.match(sessionHook, /\}, \[announcePolite, preview\]\);/);
+});
+
+test('GuestUpgradeForm uses TextField with error linkage and announces via useAnnouncer without role="status"', () => {
+  const form = src('components/student/GuestUpgradeForm.tsx');
+  assert.match(form, /TextField/);
+  assert.match(form, /useAnnouncer/);
+  assert.match(form, /id="upgrade-email"/);
+  assert.match(form, /id="upgrade-token"/);
+  assert.match(form, /error=\{emailError\}/);
+  assert.match(form, /error=\{tokenError\}/);
+  assert.match(form, /announceAssertive/);
+  assert.match(form, /announcePolite/);
+  assert.doesNotMatch(form, /role="status"/);
+});
+
+test('BulkImportReview uses SelectField for unmatched rows and assertive/coalesced announcements without role="status" footer errors', () => {
+  const bulk = src('components/student/BulkImportReview.tsx');
+  assert.match(bulk, /SelectField/);
+  assert.match(bulk, /useAnnouncer/);
+  assert.match(bulk, /error=\{needsSubject \?/);
+  assert.match(bulk, /announceAssertive/);
+  assert.match(bulk, /announcePolite/);
+  assert.doesNotMatch(bulk, /className="ui-small student-error"[^>]*role="status"/);
+});
+
+test('BankHub announces Saved loading, load-more, unsave, and Contrast filters with post-removal focus handoff', () => {
+  const hub = src('components/student/BankHub.tsx');
+  assert.match(hub, /useAnnouncer/);
+  assert.match(hub, /announcePolite\('Loading saved questions…'\)/);
+  assert.match(hub, /announcePolite\('Loading more saved questions…'\)/);
+  assert.match(hub, /pendingSavedFocusRef/);
+  assert.match(hub, /contrastAnnounceModeRef/);
+  assert.match(hub, /300/);
+});
+
+test('MockReviewClient announces filter changes politely while skipping initial mount', () => {
+  const review = src('components/student/MockReviewClient.tsx');
+  assert.match(review, /useAnnouncer/);
+  assert.match(review, /hasInteractedRef/);
+  assert.match(review, /announcePolite\('No questions match this filter\.'\)/);
+  assert.match(review, /announcePolite\(`Showing \$\{visible\.length\}/);
+});
+
+test('SuspendedItemsList names each Un-suspend button, announces restoration politely, and hands off focus', () => {
+  const list = src('components/student/SuspendedItemsList.tsx');
+  assert.match(list, /useAnnouncer/);
+  assert.match(list, /aria-label=\{`Un-suspend \$\{item\.title\}`\}/);
+  assert.match(list, /announcePolite\(/);
+  assert.match(list, /pendingFocusRef/);
+  // Existing visible role="alert" handles error without double-announcing via announceAssertive.
+  assert.doesNotMatch(list, /announceAssertive/);
 });

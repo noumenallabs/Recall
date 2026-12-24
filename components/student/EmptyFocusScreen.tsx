@@ -1,4 +1,6 @@
-import {EmptyState, LinkButton} from '../ui';
+import type {ReactNode} from 'react';
+import {EmptyState} from '../ui/EmptyState';
+import {LinkButton} from '../ui/Button';
 import type {SessionMode} from '../svg/ExamPrimitives';
 import {FocusHeader} from './FocusHeader';
 
@@ -10,6 +12,8 @@ export type EmptyFocusScreenProps = {
   body: string;
   actionHref: string;
   actionLabel: string;
+  /** Optional notice (such as a reconnect sync summary) rendered above the empty state. */
+  children?: ReactNode;
   /** Omit the outer <main> wrapper when already rendered inside a <main> landmark. */
   bare?: boolean;
 };
@@ -23,12 +27,14 @@ export function EmptyFocusScreen({
   body,
   actionHref,
   actionLabel,
+  children,
   bare = false,
 }: EmptyFocusScreenProps) {
   const inner = (
     <div className="student-stack focus-session">
       <FocusHeader label={label} mode={mode} />
       <h1 className="student-h1">{heading}</h1>
+      {children}
       <EmptyState
         title={title}
         body={body}
