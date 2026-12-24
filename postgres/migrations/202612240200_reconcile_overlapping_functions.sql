@@ -1924,4 +1924,65 @@ begin
 end;
 $$;
 
+-- 8. Question bank: check pass resets on the student's own answers, not on every published question.
+-- Stays inlinable (plain SQL, stable, no SECURITY DEFINER, no SET clause).
+
+create or replace function traps.bank_pool_flags(
+  p_student uuid,
+  p_subjects text[],
+  p_concept text,
+  p_difficulty text
+) returns table(
+  item_id uuid, version_id uuid, concept_id text, held boolean,
+  is_unseen boolean, is_wrong boolean, is_guessed_right boolean, is_confident_miss boolean,
+  is_due_week boolean, is_saved boolean
+)
+language sql stable as $$
+  with latest as (
+    select distinct on (a.item_id) a.item_id, a.correct, a.confidence
+    from traps.attempts a
+    left join traps.concepts ac on ac.concept_id = a.concept_id
+    left join traps.qbank_resets ar on ar.student_id = p_student and ar.subject = ''
+    left join traps.qbank_resets sr on sr.student_id = p_student and sr.subject = ac.subject
+    where a.student_id = p_student
+      and (greatest(ar.reset_at, sr.reset_at) is null or a.created_at >= greatest(ar.reset_at, sr.reset_at))
+    order by a.item_id, a.created_at desc, a.id desc
+  ),
+  blind as (
+    select b.item_id from traps.blind_spot_items(p_student) b
+  ),
+  holds as (
+    select distinct u.item_id
+    from traps.diagnostics dg, unnest(dg.item_ids) u(item_id)
+    where dg.student_id = p_student and dg.finished_at is null
+  )
+  select p.item_id, p.version_id, p.concept_id,
+    h.item_id is not null,
+    l.item_id is null,
+    l.item_id is not null and not l.correct,
+    l.item_id is not null and l.correct and l.confidence = 'guess',
+    bl.item_id is not null,
+    s.due_on is not null and s.due_on <= traps.today() + 7,
+    sv.item_id is not null
+  from traps.published p
+  join traps.concepts c on c.concept_id = p.concept_id
+  left join holds h on h.item_id = p.item_id
+  left join latest l on l.item_id = p.item_id
+  left join blind bl on bl.item_id = p.item_id
+  left join traps.item_schedule s on s.student_id = p_student and s.item_id = p.item_id
+  left join traps.saved_items sv on sv.student_id = p_student and sv.item_id = p.item_id
+  left join traps.option_share_totals d on d.version_id = p.version_id
+  where p.kind = 'question'
+    and (p_subjects is null or cardinality(p_subjects) = 0 or c.subject = any(p_subjects))
+    and (p_concept is null or p.concept_id = p_concept)
+    and (
+      p_difficulty = 'any'
+      or (coalesce(d.attempts, 0) >= 50 and (
+        (p_difficulty = 'easy' and (d.correct_picks::numeric / d.attempts::numeric) > 0.70)
+        or (p_difficulty = 'medium' and (d.correct_picks::numeric / d.attempts::numeric) between 0.50 and 0.70)
+        or (p_difficulty = 'hard' and (d.correct_picks::numeric / d.attempts::numeric) < 0.50)
+      ))
+    )
+$$;
+
 commit;

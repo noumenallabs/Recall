@@ -118,7 +118,7 @@ test('disabling Keyboard shortcuts in Settings persists and blocks single-charac
 
   // Pressing z undoes the attempt when shortcuts are enabled.
   await page.keyboard.press('z');
-  await expect(page.getByText('Last answer undone. Choose again.')).toBeVisible();
+  await expect(page.locator('.q2-action-banner').getByText('Last answer undone. Choose again.')).toBeVisible();
 });
 
 test('StudyFlow and HuntFlow respect the Keyboard shortcuts toggle via usePracticeSession and useReviewShortcuts', async ({page}) => {

@@ -22,7 +22,8 @@ export function SessionActionBanner({
   onDismiss?: () => void;
 }) {
   return (
-    <div className="q2-action-banner" role="status">
+    // Callers announce the message through the shared live region, so this is not a second one.
+    <div className="q2-action-banner">
       <div className="q2-action-banner__message">
         {banner.kind === 'paused' ? (
           <PauseCircle size={16} strokeWidth={1.75} className="q2-action-banner__icon" aria-hidden="true" />
