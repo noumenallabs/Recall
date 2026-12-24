@@ -1,7 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {formatReviewDue, getSubmitButtonLabel, resolvePracticeShortcut} from '../lib/practice-session.mjs';
+import {
+  formatReviewDue,
+  getSubmitButtonLabel,
+  resolveBankSummaryNextBatch,
+  resolvePracticeShortcut,
+  resolveSessionExitHref,
+} from '../lib/practice-session.mjs';
+import {FOOTER_SHORTCUTS, getFooterShortcuts, resolveReviewShortcut} from '../lib/review-shortcuts.mjs';
 
 const src = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 
@@ -66,23 +73,62 @@ test('resolvePracticeShortcut handles 1-9, A-H, S/U/G, and Enter without DOM cla
 });
 
 test('Keyboard shortcuts toggle in Settings wires through usePracticeSession and PracticeSessionShell', () => {
+  const shortcutsPref = src('components/student/shortcuts-pref.ts');
+  assert.match(shortcutsPref, /SHORTCUTS_STORAGE_KEY\s*=\s*'recall\.shortcuts\.v1'/);
+  assert.match(shortcutsPref, /export function useShortcutsEnabled/);
+
   const hook = src('components/student/usePracticeSession.ts');
-  assert.match(hook, /SHORTCUTS_STORAGE_KEY\s*=\s*'recall\.shortcuts\.v1'/);
-  assert.match(hook, /export function useShortcutsEnabled/);
+  assert.match(hook, /useShortcutsEnabled/);
   assert.match(hook, /shortcutsEnabled,/);
 
   const shell = src('components/student/PracticeSessionShell.tsx');
   assert.match(shell, /useShortcutsEnabled/);
   assert.match(shell, /showShortcuts=\{effectiveShowShortcuts\}/);
 
+  const reviewHook = src('components/student/useReviewShortcuts.ts');
+  assert.match(reviewHook, /useShortcutsEnabled/);
+  assert.match(reviewHook, /shortcutsEnabled,/);
+
+  const studyFlow = src('components/student/StudyFlow.tsx');
+  assert.match(studyFlow, /useShortcutsEnabled/);
+
   const settings = src('components/student/SettingsForm.tsx');
   assert.match(settings, /useShortcutsEnabled/);
   assert.match(settings, /id="shortcuts-label">Keyboard shortcuts</);
   assert.match(settings, /aria-labelledby="shortcuts-label"/);
   assert.match(settings, /aria-describedby="shortcuts-hint"/);
+  assert.match(settings, /Z, B, Shift\+B, Shift\+S/);
 
   const profileScope = src('components/student/ProfileScope.tsx');
   assert.match(profileScope, /const PREFIX = 'recall\.'/);
+
+  // The shared footer hides single-key hints when shortcuts are off; Enter always works.
+  const footer = src('components/student/PracticeStickyFooter.tsx');
+  for (const key of ['undo', 'bury', 'suspend']) {
+    assert.ok(footer.includes(`aria-keyshortcuts={showShortcuts ? shortcuts.${key}?.aria : undefined}`), key);
+    assert.ok(footer.includes(`{showShortcuts && shortcuts.${key} ? (`), `${key} badge`);
+  }
+  assert.match(footer, /primaryShortcut = showShortcuts \? shortcuts\.primary : \{label: 'Enter', aria: 'Enter'\}/);
+  assert.match(studyFlow, /showShortcuts=\{shortcutsEnabled\}/);
+});
+
+test('resolveReviewShortcut blocks single-character keys and Space when shortcutsEnabled is false while keeping Enter active', () => {
+  assert.equal(resolveReviewShortcut({key: ' '}, {phase: 'read', optionCount: 4, hasSelection: false, shortcutsEnabled: false}), null);
+  assert.equal(resolveReviewShortcut({key: 'b'}, {phase: 'read', optionCount: 4, hasSelection: false, canBury: true, shortcutsEnabled: false}), null);
+  assert.equal(resolveReviewShortcut({key: 'S', shiftKey: true}, {phase: 'read', optionCount: 4, hasSelection: false, canSuspend: true, shortcutsEnabled: false}), null);
+  assert.deepEqual(resolveReviewShortcut({key: 'Enter'}, {phase: 'read', optionCount: 4, hasSelection: false, shortcutsEnabled: false}), {type: 'start_test'});
+
+  assert.equal(resolveReviewShortcut({key: '1'}, {phase: 'test', optionCount: 4, hasSelection: false, shortcutsEnabled: false}), null);
+  assert.equal(resolveReviewShortcut({key: 'a'}, {phase: 'test', optionCount: 4, hasSelection: false, shortcutsEnabled: false}), null);
+  assert.equal(resolveReviewShortcut({key: 's'}, {phase: 'test', optionCount: 4, hasSelection: true, canAskConfidence: true, shortcutsEnabled: false}), null);
+  assert.equal(resolveReviewShortcut({key: 'B', shiftKey: true}, {phase: 'test', optionCount: 4, hasSelection: false, canBury: true, shortcutsEnabled: false}), null);
+  assert.equal(resolveReviewShortcut({key: 'S', shiftKey: true}, {phase: 'test', optionCount: 4, hasSelection: false, canSuspend: true, shortcutsEnabled: false}), null);
+  assert.deepEqual(resolveReviewShortcut({key: 'Enter'}, {phase: 'test', optionCount: 4, hasSelection: true, shortcutsEnabled: false}), {type: 'submit'});
+
+  assert.equal(resolveReviewShortcut({key: 'z'}, {phase: 'reveal', optionCount: 4, hasSelection: true, canUndo: true, shortcutsEnabled: false}), null);
+  assert.equal(resolveReviewShortcut({key: 'b'}, {phase: 'reveal', optionCount: 4, hasSelection: true, canBury: true, shortcutsEnabled: false}), null);
+  assert.equal(resolveReviewShortcut({key: 'S', shiftKey: true}, {phase: 'reveal', optionCount: 4, hasSelection: true, canSuspend: true, shortcutsEnabled: false}), null);
+  assert.deepEqual(resolveReviewShortcut({key: 'Enter'}, {phase: 'reveal', optionCount: 4, hasSelection: true, shortcutsEnabled: false}), {type: 'next'});
 });
 
 test('formatReviewDue renders tomorrow when 1 day away and short date otherwise', () => {
@@ -98,4 +144,118 @@ test('all three practice modes share PracticeSessionShell and usePracticeSession
     assert.match(content, /usePracticeSession/, `${f} must use usePracticeSession`);
     assert.doesNotMatch(content, /\.student-question/, `${f} must not gate shortcuts on missing .student-question class`);
   }
+});
+
+test('resolveSessionExitHref prioritizes explicit origin over pagedRun, bank, and legacy backHref, falling back to undefined', () => {
+  assert.equal(
+    resolveSessionExitHref({
+      originHref: '/contrast/card-1',
+      pagedBackHref: '/bank/Anatomy',
+      bankBackHref: '/bank',
+      backHref: '/legacy',
+    }),
+    '/contrast/card-1',
+  );
+  assert.equal(
+    resolveSessionExitHref({
+      pagedBackHref: '/bank/Anatomy',
+      bankBackHref: '/bank',
+      backHref: '/legacy',
+    }),
+    '/bank/Anatomy',
+  );
+  assert.equal(
+    resolveSessionExitHref({
+      bankBackHref: '/bank/Medicine',
+      backHref: '/legacy',
+    }),
+    '/bank/Medicine',
+  );
+  assert.equal(
+    resolveSessionExitHref({backHref: '/settings/reports'}),
+    '/settings/reports',
+  );
+  assert.equal(resolveSessionExitHref({}), undefined);
+  assert.equal(resolveSessionExitHref({originHref: '   ', backHref: ''}), undefined);
+});
+
+test('resolveBankSummaryNextBatch requires both an explicit nextHref and a positive numeric remaining count', () => {
+  // Missing bank context (startLeft null/undefined) never produces Next 20 questions
+  assert.deepEqual(
+    resolveBankSummaryNextBatch({nextHref: '/bank', startLeft: null, answeredCount: 5, rightCount: 4, filter: 'all'}),
+    {left: null, showNextBatch: false, nextCount: 0},
+  );
+  assert.deepEqual(
+    resolveBankSummaryNextBatch({nextHref: undefined, startLeft: 30, answeredCount: 5, rightCount: 4, filter: 'unseen'}),
+    {left: 25, showNextBatch: false, nextCount: 0},
+  );
+  assert.deepEqual(
+    resolveBankSummaryNextBatch({nextHref: '', startLeft: 30, answeredCount: 5, rightCount: 4, filter: 'unseen'}),
+    {left: 25, showNextBatch: false, nextCount: 0},
+  );
+  // Zero remaining count disables Next batch even when nextHref is present
+  assert.deepEqual(
+    resolveBankSummaryNextBatch({nextHref: '/bank/practice?subject=Anatomy', startLeft: 5, answeredCount: 5, rightCount: 3, filter: 'unseen'}),
+    {left: 0, showNextBatch: false, nextCount: 0},
+  );
+  // Valid explicit nextHref + positive remaining count caps nextCount at 20
+  assert.deepEqual(
+    resolveBankSummaryNextBatch({nextHref: '/bank/practice?subject=Anatomy', startLeft: 30, answeredCount: 5, rightCount: 3, filter: 'unseen'}),
+    {left: 25, showNextBatch: true, nextCount: 20},
+  );
+  assert.deepEqual(
+    resolveBankSummaryNextBatch({nextHref: '/bank/practice?subject=Anatomy&filter=wrong', startLeft: 10, answeredCount: 5, rightCount: 3, filter: 'wrong'}),
+    {left: 7, showNextBatch: true, nextCount: 7},
+  );
+});
+
+test('getFooterShortcuts maps primary, Undo, Bury, and Suspend badges across all sticky footer phases', () => {
+  assert.deepEqual(getFooterShortcuts('read'), {
+    primary: {label: 'Space', aria: 'Space Enter'},
+    undo: null,
+    bury: {label: 'B', aria: 'b'},
+    suspend: {label: 'Shift+S', aria: 'Shift+S'},
+  });
+  assert.deepEqual(getFooterShortcuts('test'), {
+    primary: {label: 'Enter', aria: 'Enter'},
+    undo: null,
+    bury: {label: 'Shift+B', aria: 'Shift+B'},
+    suspend: {label: 'Shift+S', aria: 'Shift+S'},
+  });
+  assert.deepEqual(getFooterShortcuts('reveal'), {
+    primary: {label: 'Enter', aria: 'Enter'},
+    undo: {label: 'Z', aria: 'z'},
+    bury: {label: 'B', aria: 'b'},
+    suspend: {label: 'Shift+S', aria: 'Shift+S'},
+  });
+  assert.deepEqual(getFooterShortcuts('deferred'), {
+    primary: {label: 'Enter', aria: 'Enter'},
+    undo: null,
+    bury: null,
+    suspend: null,
+  });
+  assert.equal(getFooterShortcuts('reveal'), FOOTER_SHORTCUTS.reveal);
+});
+
+test('PracticeSessionShell and StudyFlow share PracticeStickyFooter without duplicated .student-sticky.q2-sticky markup', () => {
+  const shell = src('components/student/PracticeSessionShell.tsx');
+  const study = src('components/student/StudyFlow.tsx');
+  const footer = src('components/student/PracticeStickyFooter.tsx');
+
+  assert.match(shell, /<PracticeStickyFooter\b/);
+  assert.doesNotMatch(shell, /className="student-sticky q2-sticky"/);
+
+  assert.match(study, /<PracticeStickyFooter\b[\s\S]*phase="read"/);
+  assert.doesNotMatch(study, /className="student-sticky q2-sticky"/);
+
+  assert.match(footer, /<Sheet\b/);
+  assert.match(footer, /ResizeObserver/);
+  assert.match(footer, /--sticky-footer-h/);
+  assert.match(footer, /getFooterShortcuts/);
+});
+
+test('globals.css defines --sticky-footer-h fallback and uses var(--surface) for .student-sticky in dark mode', () => {
+  const css = src('app/globals.css');
+  assert.match(css, /--sticky-footer-h:\s*132px;/);
+  assert.doesNotMatch(css, /\.student-sticky\s*\{\s*background:\s*var\(--bg\);\s*\}/);
 });

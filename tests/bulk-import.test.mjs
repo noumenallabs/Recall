@@ -1,6 +1,8 @@
 import {describe, it} from 'node:test';
 import assert from 'node:assert/strict';
+import {buildCatalog} from '../scripts/build-concept-index.mjs';
 
+const {getEmbeddedConceptPhrases} = await import('../lib/concept-search.ts');
 const {
   MAX_IMPORT_ROWS,
   deterministicRequestKey,
@@ -196,7 +198,139 @@ describe('matchImportRows & supplementUnmatchedWithReleased', () => {
     const matched = matchImportRows(parsed.rows, TEST_INDEX, SUBJECTS, {namespace: 'anki-1'});
     assert.equal(matched[0].conceptId, 'MED-pheochromocytoma');
     assert.equal(matched[0].confidence, 'medium');
+    assert.equal(matched[0].topScore, 65);
     assert.equal(matched[0].selected, true);
+  });
+
+  it('matches embedded aliases at score 55 and gives title matches (65) precedence over alias matches', () => {
+    const aliasOnly = parseAnkiTsv(
+      'A 6-year-old with periorbital edema most likely has minimal change disease on biopsy\tSteroids\trecall',
+    );
+    assert.equal(aliasOnly.ok, true);
+    const aliasMatched = matchImportRows(aliasOnly.rows, TEST_INDEX, SUBJECTS, {namespace: 'anki-alias'});
+    assert.equal(aliasMatched[0].conceptId, 'PAT-nephrotic');
+    assert.equal(aliasMatched[0].confidence, 'medium');
+    assert.equal(aliasMatched[0].topScore, 55);
+
+    const bothPresent = parseAnkiTsv(
+      'Which finding distinguishes Nephrotic syndrome from minimal change disease and pheo?\tBiopsy\trecall',
+    );
+    assert.equal(bothPresent.ok, true);
+    const bothMatched = matchImportRows(bothPresent.rows, TEST_INDEX, SUBJECTS, {namespace: 'anki-both'});
+    assert.equal(bothMatched[0].conceptId, 'PAT-nephrotic');
+    assert.equal(bothMatched[0].topScore, 65);
+    assert.deepEqual(
+      bothMatched[0].candidates.map((c) => c.id),
+      ['PAT-nephrotic', 'MED-pheochromocytoma'],
+    );
+  });
+
+  it('ignores embedded phrases shorter than 4 chars and guards empty index, short text, and non-positive limits', () => {
+    const shortIndex = [
+      {id: 'MED-dka', t: 'DKA', s: 'Medicine', a: ['hhnk', 'dm']},
+      {id: 'MED-copd', t: 'COPD', s: 'Medicine', a: ['cop']},
+    ];
+    const parsed = parseAnkiTsv(
+      [
+        'Patient presents with severe DKA and uncontrolled DM in emergency\tInsulin\trecall',
+        'Patient presents with severe HHNK crisis in emergency\tFluids\trecall',
+        'abc\tShort stem\trecall',
+      ].join('\n'),
+    );
+    assert.equal(parsed.ok, true);
+
+    const matched = matchImportRows(parsed.rows, shortIndex, SUBJECTS, {namespace: 'anki-short'});
+    assert.equal(matched[0].confidence, 'unmatched');
+    assert.equal(matched[0].conceptId, null);
+    assert.equal(matched[1].conceptId, 'MED-dka');
+    assert.equal(matched[1].topScore, 55);
+    assert.equal(matched[2].confidence, 'unmatched');
+
+    assert.equal(matchImportRows(parsed.rows, [], SUBJECTS, {namespace: 'empty-idx'})[1].conceptId, null);
+    assert.equal(
+      matchImportRows(parsed.rows, shortIndex, SUBJECTS, {namespace: 'zero-limit', candidateLimit: 0})[1].conceptId,
+      null,
+    );
+  });
+
+  it('normalizes diacritics and subscripts in embedded concept matching', () => {
+    const specialIndex = [
+      {id: 'DER-cafe', t: 'Café-au-lait macules', s: 'Dermatology', a: ['neurofibromatosis']},
+      {id: 'PHY-bicarb', t: 'HCO₃⁻ reabsorption', s: 'Physiology', a: ['hco₃⁻ buffer']},
+    ];
+    const parsed = parseAnkiTsv(
+      [
+        'Multiple cafe au lait macules on trunk suggest which phakomatosis?\tNF1\trecall',
+        'Where does proximal tubule HCO3 reabsorption primarily occur?\tPCT\trecall',
+        'Which system uses the hco3 buffer during metabolic acidosis?\tRenal\trecall',
+      ].join('\n'),
+    );
+    assert.equal(parsed.ok, true);
+
+    const matched = matchImportRows(parsed.rows, specialIndex, SUBJECTS, {namespace: 'anki-norm'});
+    assert.equal(matched[0].conceptId, 'DER-cafe');
+    assert.equal(matched[0].topScore, 65);
+    assert.equal(matched[1].conceptId, 'PHY-bicarb');
+    assert.equal(matched[1].topScore, 65);
+    assert.equal(matched[2].conceptId, 'PHY-bicarb');
+    assert.equal(matched[2].topScore, 55);
+  });
+
+  it('breaks embedded score ties by longer title and prefers matching subjectHint', () => {
+    const tieIndex = [
+      {id: 'MED-shock', t: 'Shock', s: 'Medicine', a: []},
+      {id: 'SUR-septic-shock', t: 'Septic shock', s: 'Surgery', a: []},
+    ];
+    const noHint = parseGtBulkInput('Management of refractory Septic shock in ICU patients', 'lines');
+    assert.equal(noHint.ok, true);
+    const byLength = matchImportRows(noHint.rows, tieIndex, SUBJECTS, {namespace: 'tie-len'});
+    assert.deepEqual(
+      byLength[0].candidates.map((c) => c.id),
+      ['SUR-septic-shock', 'MED-shock'],
+    );
+    assert.equal(byLength[0].topScore, 65);
+
+    const withHint = parseGtBulkInput(
+      'Topic,Subject\nManagement of refractory Septic shock in ICU patients,Medicine',
+      'csv',
+    );
+    assert.equal(withHint.ok, true);
+    const bySubject = matchImportRows(withHint.rows, tieIndex, SUBJECTS, {namespace: 'tie-subj'});
+    assert.deepEqual(
+      bySubject[0].candidates.map((c) => c.id),
+      ['MED-shock', 'SUR-septic-shock'],
+    );
+  });
+
+  it('reuses cached embedded phrases across 60 unmatched rows on the full catalog', async () => {
+    const {entries: catalog} = await buildCatalog('check');
+    assert.deepEqual(getEmbeddedConceptPhrases([]), []);
+    const first = getEmbeddedConceptPhrases(catalog);
+    const second = getEmbeddedConceptPhrases(catalog);
+    assert.equal(first, second, 'embedded phrases should be cached per catalog array reference');
+    assert.notEqual(first, getEmbeddedConceptPhrases([...catalog]), 'copied arrays build their own WeakMap entry');
+
+    const rows = Array.from({length: MAX_IMPORT_ROWS}, (_, i) => ({
+      rowIndex: i,
+      rawText: `Unmatched clinical vignette stem number ${i + 1} with xylophone zebra syndrome`,
+      questionNo: String(i + 1),
+      subjectHint: null,
+      keyDisputed: false,
+      tags: [],
+    }));
+
+    // Warm-up to avoid JIT startup noise, then take best of 3 runs.
+    const warm = matchImportRows(rows, catalog, SUBJECTS, {namespace: 'bench-warm'});
+    assert.equal(warm.length, MAX_IMPORT_ROWS);
+    assert.ok(warm.every((r) => r.confidence === 'unmatched'));
+
+    let bestMs = Infinity;
+    for (let run = 0; run < 3; run++) {
+      const t0 = performance.now();
+      matchImportRows(rows, catalog, SUBJECTS, {namespace: `bench-${run}`});
+      bestMs = Math.min(bestMs, performance.now() - t0);
+    }
+    assert.ok(bestMs < 1000, `60 unmatched rows took ${bestMs.toFixed(1)} ms (baseline was 1555.19 ms)`);
   });
 });
 

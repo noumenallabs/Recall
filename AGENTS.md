@@ -56,7 +56,7 @@ npm run build             # next build
 npm run check             # npm test && npm run build && npm run typecheck
 ```
 
-Additional browser and native PostgreSQL suites (run in `.github/workflows/ci.yml` `local-gate`):
+Additional browser and native PostgreSQL suites (run in `.github/workflows/ci.yml` `local-gate` alongside `check-and-build`, `video-checks`, and `medmcqa-checks`):
 
 ```sh
 npx playwright install chromium
@@ -72,9 +72,15 @@ npm run test:e2e:draft
 npm run test:restore
 ```
 
+Failed Playwright runs inherit `trace: 'retain-on-failure'` and `screenshot: 'only-on-failure'` from `playwright.base.ts`, writing `trace.zip` and a failure PNG into each suite's configured output directory (`test-results/`, `lab-test-results/`, `staging-test-results/`, `cardiovascular-test-results/`, `traps-test-results/`, `guest-test-results/`, `paging-test-results/`, or `shortcuts-test-results/`). Inspect a saved trace locally (or from a downloaded CI failure artifact) with:
+
+```sh
+npx playwright show-trace <output-dir>/<test-run>/trace.zip
+```
+
 ### `video/` and help-tour player checks
 
-Root `tsconfig.json` excludes `video/`, so root `npm run check` does not verify `video/`. Whenever you change shared components, types, stylesheets, or files under `video/`, run the same checks as the `video-checks` CI job.
+Root `tsconfig.json` excludes `video/`, so root `npm run check` does not verify `video/`. The `video-checks` CI job is required by `local-gate`; whenever you change shared components, types, stylesheets, or files under `video/`, run the same checks locally.
 
 **Prerequisite:** Install root dependencies (`npm ci`) before installing or linting `video/` dependencies so `video/` TypeScript checking can resolve root type declarations.
 
@@ -89,3 +95,14 @@ npm --prefix video run build                                          # remotion
 Notes:
 - Pass a temporary output directory (such as `/tmp/help-tour-check` locally or `"$RUNNER_TEMP/help-tour-check"` in CI) to `video/scripts/build-player.mjs` so verification does not overwrite tracked files in `public/help-tour/` or leave untracked output in `video/out/`.
 - `video/scripts/build-player.mjs` resolves `player/entry.tsx` relative to `process.cwd()`, so invoke it from the `video/` directory.
+
+### MedMCQA checks
+
+The `medmcqa-checks` CI job is required by `local-gate` and validates MedMCQA concept decisions and external review files when relevant paths change. Run these commands locally when modifying files under `data/content/medmcqa/`, `data/content/normalized/concepts.json`, `reviews/medmcqa-g1/`, `scripts/check-medmcqa-review.mjs`, or `ops/import-external-review.mjs`:
+
+```sh
+npm run check:medmcqa-concepts                                        # validate MedMCQA concept decisions (python3)
+npm run check:medmcqa-review                                          # validate reviews/medmcqa-g1/ (requires npm ci)
+npm run check:medmcqa-review -- --no-git                              # skip git commit-order checks (matches non-PR CI runs)
+npm run check:medmcqa-review -- --git-since main                      # check commit order only for reviews added after main (matches PR CI runs)
+```

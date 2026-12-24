@@ -2,11 +2,12 @@ import Link from 'next/link';
 import {X} from 'lucide-react';
 import type {SessionMode} from '../svg/ExamPrimitives';
 import {ReadingControlsButton} from './ReadingControlsButton';
+import {ExamTools} from './ExamTools';
 
 /**
  * Round 2 paper header (56px):
  * X close button (44px, "Leave paper", or "Leave baseline" on the baseline), segmented progress strip (4px tall, 3px gaps:
- * done --accent, current --ink, rest --line), and "{n}/{total}" on the right.
+ * done --accent, current --ink, rest --line), "{n}/{total}" count, and compact Labs/Calc exam-tool toggles on the right.
  * For paged runs, displays the run status ("Question 34 · 1,218 left in Medicine") alongside the stretch bar.
  */
 export function FocusHeader({
@@ -17,6 +18,7 @@ export function FocusHeader({
   exitHref = '/',
   mode,
   runStatus,
+  showTools,
 }: {
   label: string;
   done?: number;
@@ -28,8 +30,11 @@ export function FocusHeader({
   mode?: SessionMode;
   /** Paged run status text, e.g. "Question 34 · 1,218 left in Medicine". */
   runStatus?: string;
+  /** Show Labs and Calc exam-tool toggles. Defaults to true when progress is shown (active sessions). */
+  showTools?: boolean;
 }) {
   const segmented = done !== undefined && total !== undefined && total > 0;
+  const toolsVisible = showTools ?? segmented;
   const currentNum = segmented ? Math.min((current ?? done) + 1, total) : 0;
   const useContinuousBar = segmented && total > 25;
   const ratio = segmented ? Math.min(1, Math.max(0, done / total)) : 0;
@@ -103,6 +108,7 @@ export function FocusHeader({
         </>
       ) : null}
       <ReadingControlsButton />
+      {toolsVisible ? <ExamTools /> : null}
     </header>
   );
 }

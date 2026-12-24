@@ -9,11 +9,13 @@ import type {FirstWeekProgress} from '../../lib/onboarding';
 export type FirstWeekListProps = {
   items: FirstWeekProgress;
   dismissed: boolean;
+  targetSitting?: string | null;
+  onboardingEnabled?: boolean;
   preview?: boolean;
 };
 
 type LedgerRow = {
-  key: keyof FirstWeekProgress;
+  key: keyof FirstWeekProgress | 'examSetup';
   label: string;
   href: string;
   done: boolean;
@@ -22,6 +24,8 @@ type LedgerRow = {
 export function FirstWeekList({
   items,
   dismissed,
+  targetSitting = null,
+  onboardingEnabled = false,
   preview = false,
 }: FirstWeekListProps) {
   const [hidden, setHidden] = useState(false);
@@ -29,6 +33,12 @@ export function FirstWeekList({
   const [, startTransition] = useTransition();
 
   const rows: LedgerRow[] = [
+    {
+      key: 'examSetup',
+      label: 'Set exam and sitting date',
+      href: onboardingEnabled ? '/onboarding?next=/' : '/progress#planner',
+      done: Boolean(targetSitting),
+    },
     {
       key: 'baselineDone',
       label: 'Take the baseline (optional)',
@@ -56,7 +66,7 @@ export function FirstWeekList({
   ];
 
   const done = rows.reduce((count, row) => count + (row.done ? 1 : 0), 0);
-  const allDone = done === 4;
+  const allDone = done === rows.length;
 
   useEffect(() => {
     if (!allDone || dismissed || preview || autoDismissedRef.current) return;
@@ -91,7 +101,7 @@ export function FirstWeekList({
           <h2 id="first-week-heading" className="first-week__title">
             Your first week
           </h2>
-          <span className="first-week__count">{done} of 4 done</span>
+          <span className="first-week__count">{done} of {rows.length} done</span>
         </div>
         <button
           type="button"
@@ -107,7 +117,7 @@ export function FirstWeekList({
           <span className="first-week__icon first-week__icon--done" aria-hidden="true">
             <VerdictCheck size={16} />
           </span>
-          <span>All four done.</span>
+          <span>All {rows.length} done.</span>
         </p>
       ) : (
         <ol className="first-week__list">

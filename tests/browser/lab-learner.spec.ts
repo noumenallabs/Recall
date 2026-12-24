@@ -27,7 +27,7 @@ test('resumes diagnostic and gives a clear next action after grading',async({pag
  await page.getByRole('radio').first().check();
  await page.getByLabel('Confidence before grading').selectOption('guess');
  await page.getByRole('button',{name:'Submit answer'}).click();
- await expect(page.getByRole('status')).toContainText(/Correct guess · Still in review|Not quite · Review scheduled/);
+ await expect(page.locator('main').getByRole('status')).toContainText(/Correct guess · Still in review|Not quite · Review scheduled/);
  await expect(next).toBeVisible();
  expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)).toBe(0);

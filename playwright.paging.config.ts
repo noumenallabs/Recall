@@ -1,7 +1,6 @@
-import {defineConfig} from '@playwright/test';
+import {defineRecallPlaywrightConfig} from './playwright.base.ts';
 
-export default defineConfig({
-  testDir: './tests/browser',
+export default defineRecallPlaywrightConfig({
   testMatch: 'question-sets-paging.spec.ts',
   workers: 1,
   outputDir: 'paging-test-results',
@@ -32,6 +31,5 @@ export default defineConfig({
     baseURL: 'http://127.0.0.1:4182',
     viewport: {width: 360, height: 780},
     reducedMotion: 'reduce',
-    launchOptions: {executablePath: process.env.CHROMIUM_PATH},
   },
 });

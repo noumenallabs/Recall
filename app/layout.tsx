@@ -7,6 +7,7 @@ import {SvgDefs} from '../components/svg/ExamPrimitives';
 import {PerfNavTimer} from '../components/PerfNavTimer';
 import {FreshAfterChange} from '../components/FreshAfterChange';
 import {parseTextSizePref,parseThemePref,TEXT_SIZE_COOKIE,THEME_COOKIE} from '../lib/reading-prefs';
+import {LiveRegionProvider} from '../components/ui/LiveRegion';
 import './globals.css';
 import './styles/redesign-home.css';
 import './styles/redesign-question.css';
@@ -57,5 +58,5 @@ export default async function RootLayout({children}:{children:ReactNode}){
  const jar = await cookies();
  const theme = parseThemePref(jar.get(THEME_COOKIE)?.value);
  const textSize = parseTextSizePref(jar.get(TEXT_SIZE_COOKIE)?.value);
- return <html lang="en-IN" className={`${serifFace.variable} ${serifItalicFace.variable} ${handFace.variable}`} data-theme={theme === 'system' ? undefined : theme} data-text-size={textSize} data-perf={perf ? '1' : undefined}><body><SvgDefs />{children}<FreshAfterChange />{perf ? <PerfNavTimer /> : null}<Analytics /></body></html>;
+ return <html lang="en-IN" className={`${serifFace.variable} ${serifItalicFace.variable} ${handFace.variable}`} data-theme={theme === 'system' ? undefined : theme} data-text-size={textSize} data-perf={perf ? '1' : undefined}><body><SvgDefs /><LiveRegionProvider>{children}</LiveRegionProvider><FreshAfterChange />{perf ? <PerfNavTimer /> : null}<Analytics /></body></html>;
 }

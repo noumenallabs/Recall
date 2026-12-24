@@ -3,6 +3,8 @@
 import React, {useCallback, useEffect, useId, useRef, useState, useTransition} from 'react';
 import Link from 'next/link';
 import {OnboardingPaperPlate} from '../svg/OnboardingArt';
+import {Chip} from '../ui/Chip';
+import {RadioGroup} from '../ui/RadioGroup';
 import type {ExamKey} from '../../lib/onboarding';
 
 /** Where the one setup screen can send a new student. */
@@ -326,28 +328,26 @@ export default function OnboardingFlow({
             <span id={minutesLabelId} className="onboard__label">
               Daily study budget
             </span>
-            <div className="platform-chips" role="radiogroup" aria-labelledby={minutesLabelId}>
-              {DAILY_MINUTE_OPTIONS.map((minutes) => {
-                const isSelected = dailyMinutes === minutes;
-                return (
-                  <label
-                    key={minutes}
-                    className="platform-chip"
-                    data-selected={isSelected ? 'true' : 'false'}
-                  >
-                    <input
-                      type="radio"
-                      name="dailyMinutes"
-                      value={minutes}
-                      checked={isSelected}
-                      onChange={() => setDailyMinutes(minutes)}
-                      className="sr-only"
-                    />
-                    {minutes} min
-                  </label>
-                );
-              })}
-            </div>
+            <input type="hidden" name="dailyMinutes" value={dailyMinutes} />
+            <RadioGroup
+              options={DAILY_MINUTE_OPTIONS}
+              value={dailyMinutes}
+              onChange={setDailyMinutes}
+              className="student-chips"
+              aria-labelledby={minutesLabelId}
+            >
+              {({option: minutes, checked, optionProps}) => (
+                <Chip
+                  key={minutes}
+                  {...optionProps}
+                  selected={checked}
+                  showCheck={false}
+                  data-selected={checked ? 'true' : 'false'}
+                >
+                  {minutes} min
+                </Chip>
+              )}
+            </RadioGroup>
           </div>
 
           <div className="onboard__actions">

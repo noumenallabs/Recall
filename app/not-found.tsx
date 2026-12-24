@@ -8,7 +8,7 @@ export const metadata: Metadata = {title: 'Page not found'};
 // Shown for unknown URLs and for notFound() anywhere in the app.
 export default function NotFound() {
   return (
-    <main className="accessmain">
+    <main id="main-content" tabIndex={-1} className="accessmain">
       <article className="error-view">
         <p className="eyebrow">RECALL</p>
         <h1>Page not found</h1>
