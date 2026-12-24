@@ -430,6 +430,7 @@ export function usePracticeSession({
     function onKey(event: KeyboardEvent) {
       const target = event.target instanceof HTMLElement ? event.target : null;
       const isTextField = Boolean(target?.closest('input,select,textarea,[contenteditable=true]'));
+      const isToolFocused = Boolean(target?.closest('[data-exam-tool="calculator"],[data-exam-tool="labs-search"]'));
       const isInteractive = Boolean(target?.closest('button,a,summary'));
       const isRadio = target?.getAttribute('role') === 'radio';
 
@@ -440,6 +441,7 @@ export function usePracticeSession({
         altKey: event.altKey,
         defaultPrevented: event.defaultPrevented,
         isTextField,
+        isToolFocused,
         isInteractive,
         isRadio,
         revealed,

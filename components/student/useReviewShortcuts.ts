@@ -31,6 +31,12 @@ function isEditableElement(target: HTMLElement | null): boolean {
   return Boolean(target.closest('input,select,textarea,[contenteditable=true],[contenteditable=""]'));
 }
 
+function isExamToolFocused(target: HTMLElement | null): boolean {
+  const active = target ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+  if (!active) return false;
+  return Boolean(active.closest('[data-exam-tool="calculator"],[data-exam-tool="labs-search"]'));
+}
+
 /**
  * Unified keyboard-shortcut hook shared by QuizFlow and StudyFlow across read, test, and reveal phases.
  */
@@ -51,6 +57,7 @@ export function useReviewShortcuts(options: ReviewShortcutOptions) {
           altKey: event.altKey,
           shiftKey: event.shiftKey,
           isEditableTarget: isEditableElement(target),
+          isToolFocused: isExamToolFocused(target),
           isInteractiveTarget: Boolean(target?.closest('button,a,summary')),
           isConfidenceRadio: target?.getAttribute('role') === 'radio',
         },
