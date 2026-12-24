@@ -4,6 +4,7 @@ import {redirect} from 'next/navigation';
 import {daily, dailyExtra, home, mockMissesSet, practiceItem, queueSet, recheckDroppedSet, requireStudent, type QueueName} from '../../../lib/traps';
 import {authConfig} from '../../../lib/session';
 import {QuizFlow} from '../../../components/student/QuizFlow';
+import {ClearOfflineDailyPack} from '../../../components/student/ClearOfflineDailyPack';
 import {FocusHeader} from '../../../components/student/FocusHeader';
 import {EmptyFocusScreen} from '../../../components/student/EmptyFocusScreen';
 import {PracticeSkeleton} from '../../../components/student/LoadingSkeletons';
@@ -121,6 +122,7 @@ async function PracticeContent({params}: {params: PracticeParams}) {
     const next = nextDays.find((f) => f.count > 0) ?? null;
     return (
       <div className="student-stack focus-session">
+        <ClearOfflineDailyPack />
         <FocusHeader label="Today’s paper" />
         <h1 className="student-h1">Today’s paper is done.</h1>
         <p>{plural(set.doneToday, 'question', 'questions')} checked today.</p>
@@ -149,14 +151,17 @@ async function PracticeContent({params}: {params: PracticeParams}) {
   }
   if (set.items.length === 0 && (extra || set.doneToday === 0)) {
     return (
-      <EmptyFocusScreen
-        bare
-        label={extra ? 'Extra practice' : 'Today’s paper'}
-        title="Nothing to practise right now."
-        body="New questions appear once they pass review, and questions you’ve answered come back when they’re due."
-        actionHref="/"
-        actionLabel="Back to home"
-      />
+      <>
+        {!extra ? <ClearOfflineDailyPack /> : null}
+        <EmptyFocusScreen
+          bare
+          label={extra ? 'Extra practice' : 'Today’s paper'}
+          title="Nothing to practise right now."
+          body="New questions appear once they pass review, and questions you’ve answered come back when they’re due."
+          actionHref="/"
+          actionLabel="Back to home"
+        />
+      </>
     );
   }
   return (
