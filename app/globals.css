@@ -306,6 +306,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  scrollbar-gutter: stable;
   scroll-padding-top: calc(var(--nav-h) + var(--space-4) + env(safe-area-inset-top));
   scroll-padding-bottom: calc(var(--nav-h) + var(--space-4) + env(safe-area-inset-bottom));
 }
@@ -441,6 +442,28 @@ main:has(.workspace) {
   to { opacity: 1; transform: translateY(0); }
 }
 
+@supports (interpolate-size: allow-keywords) and selector(::details-content) {
+  details {
+    interpolate-size: allow-keywords;
+  }
+
+  details::details-content {
+    block-size: 0;
+    opacity: 0;
+    overflow: clip;
+    transition:
+      block-size var(--dur-base) var(--ease-out),
+      opacity var(--dur-base) var(--ease-out),
+      content-visibility var(--dur-base) var(--ease-out);
+    transition-behavior: allow-discrete;
+  }
+
+  details[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -449,6 +472,18 @@ main:has(.workspace) {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .ui-sheet::backdrop {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  details::details-content {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
@@ -1186,20 +1221,49 @@ article {
   border-radius: var(--radius-m) var(--radius-m) 0 0;
   box-shadow: var(--shadow-sheet);
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-.ui-sheet:not([open]) {
   display: none;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    opacity var(--dur-base) var(--ease-out),
+    display var(--dur-base) var(--ease-out),
+    overlay var(--dur-base) var(--ease-out);
+  transition-behavior: allow-discrete;
 }
 
 .ui-sheet[open] {
-  animation: ui-rise var(--dur-base) var(--ease-out);
+  display: flex;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@starting-style {
+  .ui-sheet[open] {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }
 
 .ui-sheet::backdrop {
   background: var(--scrim);
+  opacity: 0;
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    display var(--dur-base) var(--ease-out),
+    overlay var(--dur-base) var(--ease-out);
+  transition-behavior: allow-discrete;
+}
+
+.ui-sheet[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .ui-sheet[open]::backdrop {
+    opacity: 0;
+  }
 }
 
 .ui-sheet__head {
