@@ -110,7 +110,11 @@ test('Questions hub Saved and Contrast tab contracts', () => {
   assert.match(bankHub, /bankPageAction/);
   assert.match(bankHub, /toggleSavedItemAction/);
   assert.match(bankHub, /\/bank\/practice\?custom=1&sources=saved/);
+  assert.match(bankHub, /<Button[\s\S]*?variant="danger-ghost"[\s\S]*?size="md"[\s\S]*?loading=\{busy\}[\s\S]*?Unsave/);
+  assert.doesNotMatch(bankHub, /rd-saved-unsave/);
   assert.match(bankHub, /\/contrast\/\$\{card\.cardId\}\?practice=1/);
+  assert.match(bankHub, /Test pair/);
+  assert.doesNotMatch(bankHub, />\s*Compare\s*</);
   // Never expose answer keys or rationales in Saved tab.
   assert.doesNotMatch(bankHub, /answerIndex|answerIndices|rationale/);
 

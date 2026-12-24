@@ -5,6 +5,7 @@ import {Analytics} from '@vercel/analytics/next';
 import {SvgDefs} from '../components/svg/ExamPrimitives';
 import {PerfNavTimer} from '../components/PerfNavTimer';
 import {FreshAfterChange} from '../components/FreshAfterChange';
+import {LiveRegionProvider} from '../components/ui/LiveRegion';
 import './globals.css';
 import './styles/redesign-home.css';
 import './styles/redesign-question.css';
@@ -52,5 +53,5 @@ export const viewport:Viewport={width:'device-width',initialScale:1,themeColor:[
 export default function RootLayout({children}:{children:ReactNode}){
  // Real-phone timing (lib/perf-client) is sent only when the server's perf logs are on.
  const perf = process.env.RECALL_PERF_LOGS === '1';
- return <html lang="en-IN" className={`${serifFace.variable} ${serifItalicFace.variable} ${handFace.variable}`} data-perf={perf ? '1' : undefined}><body><SvgDefs />{children}<FreshAfterChange />{perf ? <PerfNavTimer /> : null}<Analytics /></body></html>;
+ return <html lang="en-IN" className={`${serifFace.variable} ${serifItalicFace.variable} ${handFace.variable}`} data-perf={perf ? '1' : undefined}><body><SvgDefs /><LiveRegionProvider>{children}</LiveRegionProvider><FreshAfterChange />{perf ? <PerfNavTimer /> : null}<Analytics /></body></html>;
 }

@@ -19,16 +19,6 @@ export function formatOrdinalPercentile(value: number): string {
   return `${text}th`;
 }
 
-export function formatRankNumber(n: number): string {
-  return Math.max(1, Math.round(n)).toLocaleString('en-US');
-}
-
-export function formatRankBand(low: number, high: number): string {
-  const safeLow = Math.max(1, Math.round(Math.min(low, high)));
-  const safeHigh = Math.max(safeLow + 1, Math.round(Math.max(low, high)));
-  return `Est. rank ${formatRankNumber(safeLow)} – ${formatRankNumber(safeHigh)}`;
-}
-
 export function hasLiveCohort(standing: MockStanding | null | undefined): standing is MockStanding & {
   cohortSize: number;
   cohortPercentile: number;
@@ -45,9 +35,8 @@ export function hasLiveCohort(standing: MockStanding | null | undefined): standi
 }
 
 export function displayPercentile(standing: MockStanding | null | undefined): number | null {
-  if (!standing || !standing.isFullLength) return null;
-  if (hasLiveCohort(standing)) return standing.cohortPercentile;
-  return standing.calibratedPercentile;
+  if (!hasLiveCohort(standing)) return null;
+  return standing.cohortPercentile;
 }
 
 export function formatScoreShort(n: number): string {

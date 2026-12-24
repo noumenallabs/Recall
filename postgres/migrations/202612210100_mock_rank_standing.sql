@@ -1,68 +1,16 @@
 begin;
 
--- Calibrated rank estimator with rolling 90-day live cohort percentile.
--- 1. Versioned, read-only score-to-percentile & rank-band calibration table.
--- 2. Partial index on traps.mock_sessions for fast 90-day cohort aggregation.
--- 3. traps.mock_standing(...) helper using window & ordered-set aggregates.
--- 4. Updated traps.submit_mock(uuid) and traps.recent_mocks(int).
-
-create table traps.mock_rank_calibration (
- profile_id text not null check (profile_id in ('neet-pg', 'ini-cet')),
- sitting_year int not null check (sitting_year >= 2020),
- calibration_label text not null,
- pct_floor numeric(5,2) not null check (pct_floor >= 0 and pct_floor <= 100),
- percentile numeric(5,2) not null check (percentile >= 0 and percentile <= 100),
- rank_low int not null check (rank_low >= 1),
- rank_high int not null check (rank_high > rank_low),
- primary key (profile_id, sitting_year, pct_floor)
-);
-
-revoke all on traps.mock_rank_calibration
- from public, authenticated, anon, recall_web, recall_agent, recall_lead, recall_student, recall_auth_runtime;
-
--- NEET-PG 2025 score curve (~228,000 candidates; normalized percentage of max score).
-insert into traps.mock_rank_calibration (profile_id, sitting_year, calibration_label, pct_floor, percentile, rank_low, rank_high) values
- ('neet-pg', 2025, 'Estimated from NEET-PG 2025 score curve',   0.00,  0.50, 215000, 228000),
- ('neet-pg', 2025, 'Estimated from NEET-PG 2025 score curve',  15.00,  5.00, 205000, 222000),
- ('neet-pg', 2025, 'Estimated from NEET-PG 2025 score curve',  25.00, 14.00, 185000, 205000),
- ('neet-pg', 2025, 'Estimated from NEET-PG 2025 score curve',  35.00, 28.00, 152000, 174000),
- ('neet-pg', 2025, 'Estimated from NEET-PG 2025 score curve',  45.00, 45.00, 114000, 134000),
- ('neet-pg', 2025, 'Estimated from NEET-PG 2025 score curve',  52.00, 58.00,  86000, 104000),
- ('neet-pg', 2025, 'Estimated from NEET-PG 2025 score curve',  58.00, 68.50,  64000,  78000),
- ('neet-pg', 2025, 'Estimated from NEET-PG 2025 score curve',  64.00, 77.50,  44000,  56000),
- ('neet-pg', 2025, 'Estimated from NEET-PG 2025 score curve',  68.00, 83.00,  31000,  41000),
- ('neet-pg', 2025, 'Estimated from NEET-PG 2025 score curve',  72.00, 87.80,  18500,  24500),
- ('neet-pg', 2025, 'Estimated from NEET-PG 2025 score curve',  76.00, 89.40,  16500,  21000),
- ('neet-pg', 2025, 'Estimated from NEET-PG 2025 score curve',  80.00, 93.80,   9500,  13500),
- ('neet-pg', 2025, 'Estimated from NEET-PG 2025 score curve',  84.00, 96.80,   4500,   7200),
- ('neet-pg', 2025, 'Estimated from NEET-PG 2025 score curve',  88.00, 98.60,   1800,   3200),
- ('neet-pg', 2025, 'Estimated from NEET-PG 2025 score curve',  92.00, 99.50,    450,   1100),
- ('neet-pg', 2025, 'Estimated from NEET-PG 2025 score curve',  96.00, 99.85,     80,    300),
- ('neet-pg', 2025, 'Estimated from NEET-PG 2025 score curve', 100.00, 99.95,      1,     50);
-
--- INI-CET 2025 score curve (~80,000 candidates; normalized percentage of max score).
-insert into traps.mock_rank_calibration (profile_id, sitting_year, calibration_label, pct_floor, percentile, rank_low, rank_high) values
- ('ini-cet', 2025, 'Estimated from INI-CET 2025 score curve',   0.00,  0.50,  74000,  80000),
- ('ini-cet', 2025, 'Estimated from INI-CET 2025 score curve',  20.00,  8.00,  69000,  76000),
- ('ini-cet', 2025, 'Estimated from INI-CET 2025 score curve',  32.00, 22.00,  58000,  66000),
- ('ini-cet', 2025, 'Estimated from INI-CET 2025 score curve',  42.00, 40.00,  44000,  52000),
- ('ini-cet', 2025, 'Estimated from INI-CET 2025 score curve',  50.00, 56.00,  31000,  39000),
- ('ini-cet', 2025, 'Estimated from INI-CET 2025 score curve',  56.00, 68.00,  22000,  28500),
- ('ini-cet', 2025, 'Estimated from INI-CET 2025 score curve',  62.00, 79.00,  13500,  18500),
- ('ini-cet', 2025, 'Estimated from INI-CET 2025 score curve',  67.00, 86.50,   8200,  12000),
- ('ini-cet', 2025, 'Estimated from INI-CET 2025 score curve',  72.00, 92.00,   4500,   7200),
- ('ini-cet', 2025, 'Estimated from INI-CET 2025 score curve',  77.00, 95.80,   2100,   3800),
- ('ini-cet', 2025, 'Estimated from INI-CET 2025 score curve',  82.00, 98.10,    850,   1700),
- ('ini-cet', 2025, 'Estimated from INI-CET 2025 score curve',  87.00, 99.30,    250,    650),
- ('ini-cet', 2025, 'Estimated from INI-CET 2025 score curve',  92.00, 99.80,     40,    180),
- ('ini-cet', 2025, 'Estimated from INI-CET 2025 score curve', 100.00, 99.95,      1,     35);
+-- Live Recall cohort standing for timed mocks.
+-- 1. Partial index on traps.mock_sessions for fast 90-day cohort aggregation.
+-- 2. traps.mock_standing(...) helper computing normalized score and rolling 90-day live cohort stats (N >= 50).
+-- 3. Updated traps.submit_mock(uuid) and traps.recent_mocks(int).
 
 -- Partial index supporting rolling 90-day cohort aggregates per exam profile.
 create index if not exists mock_sessions_cohort_idx
  on traps.mock_sessions (profile_id, submitted_at desc)
  where submitted_at is not null;
 
--- Compute calibrated percentile/rank band and (when N >= 50 in 90d) live cohort stats.
+-- Compute normalized score and (when full-length and N >= 50 in 90d) live Recall cohort stats.
 create or replace function traps.mock_standing(
  p_profile_id text,
  p_score numeric,
@@ -74,14 +22,6 @@ language plpgsql stable security definer set search_path=pg_catalog,gate,traps a
 declare
  v_min_items int;
  v_norm_pct numeric;
- v_sitting_year int;
- v_low record;
- v_high record;
- v_ratio numeric;
- v_cal_pct numeric;
- v_rank_low int;
- v_rank_high int;
- v_cal_label text;
  v_cohort_size int := 0;
  v_cohort_pct numeric := null;
  v_cohort_median numeric := null;
@@ -100,55 +40,16 @@ begin
   1
  );
 
- -- Partial-length mocks omit national rank-band estimates and live cohort stats.
+ -- Partial-length mocks omit live cohort stats.
  if coalesce(p_total_items, 0) < v_min_items then
   return jsonb_build_object(
    'isFullLength', false,
    'normalizedPct', v_norm_pct,
-   'calibratedPercentile', null,
-   'estimatedRankLow', null,
-   'estimatedRankHigh', null,
-   'calibrationLabel', null,
    'cohortSize', null,
    'cohortPercentile', null,
    'cohortMedianScore', null,
    'cohortTop10Score', null
   );
- end if;
-
- select max(sitting_year) into v_sitting_year
- from traps.mock_rank_calibration
- where profile_id = p_profile_id;
-
- if v_sitting_year is not null then
-  select * into v_low
-  from traps.mock_rank_calibration
-  where profile_id = p_profile_id and sitting_year = v_sitting_year and pct_floor <= v_norm_pct
-  order by pct_floor desc
-  limit 1;
-
-  select * into v_high
-  from traps.mock_rank_calibration
-  where profile_id = p_profile_id and sitting_year = v_sitting_year and pct_floor >= v_norm_pct
-  order by pct_floor asc
-  limit 1;
-
-  if v_low is null then v_low := v_high; end if;
-  if v_high is null then v_high := v_low; end if;
-
-  if v_low is not null then
-   v_cal_label := v_low.calibration_label;
-   if v_high.pct_floor = v_low.pct_floor then
-    v_ratio := 0;
-   else
-    v_ratio := (v_norm_pct - v_low.pct_floor) / (v_high.pct_floor - v_low.pct_floor);
-   end if;
-   v_cal_pct := round(greatest(0.1::numeric, least(99.9::numeric,
-    v_low.percentile + (v_high.percentile - v_low.percentile) * v_ratio
-   )), 1);
-   v_rank_low := greatest(1, round(v_low.rank_low + (v_high.rank_low - v_low.rank_low) * v_ratio)::int);
-   v_rank_high := greatest(v_rank_low + 1, round(v_low.rank_high + (v_high.rank_high - v_low.rank_high) * v_ratio)::int);
-  end if;
  end if;
 
  -- Rolling 90-day live cohort aggregates (no PII; only unlocked when N >= 50).
@@ -190,10 +91,6 @@ begin
  return jsonb_build_object(
   'isFullLength', true,
   'normalizedPct', v_norm_pct,
-  'calibratedPercentile', v_cal_pct,
-  'estimatedRankLow', v_rank_low,
-  'estimatedRankHigh', v_rank_high,
-  'calibrationLabel', v_cal_label,
   'cohortSize', case when v_cohort_size >= 50 then v_cohort_size else null end,
   'cohortPercentile', v_cohort_pct,
   'cohortMedianScore', v_cohort_median,

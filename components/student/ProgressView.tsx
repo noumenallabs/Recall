@@ -1,5 +1,5 @@
 import {ChevronRight, Download} from 'lucide-react';
-import {LinkButton} from '../ui';
+import {LinkButton} from '../ui/Button';
 import {CountdownLinkMeta, CountdownPlanner} from './CountdownPlanner';
 import {ProgressTabs} from './ProgressTabs';
 import type {ActivityDay, ConceptRow, DiagnosticComparison, DiagnosticResult, Home, MissReason, Progress, RecentMockRow, SubjectReadinessRow, SubjectScore} from '../../lib/traps';
@@ -8,7 +8,6 @@ import {
   computeStandingDelta,
   displayPercentile,
   formatOrdinalPercentile,
-  formatRankBand,
   formatScoreShort,
   hasLiveCohort,
   mockProfileLabel,
@@ -174,24 +173,15 @@ function MockStandingCard({recentMocks}: {recentMocks: ReadonlyArray<RecentMockR
             {pctile !== null ? formatOrdinalPercentile(pctile) : `${formatScoreShort(latestPoint.normalizedPct)}%`}
           </span>
           <span className="ms2-meta">
-            {pctile !== null
-              ? liveCohort
-                ? `Live cohort (N = ${standing.cohortSize.toLocaleString('en-US')})`
-                : 'Estimated percentile'
+            {liveCohort
+              ? `Live cohort (N = ${standing.cohortSize.toLocaleString('en-US')})`
               : 'Normalized score'}
           </span>
         </div>
 
         <div className="ms2-mock-standing__detail">
-          {standing?.isFullLength && standing.estimatedRankLow !== null && standing.estimatedRankHigh !== null ? (
-            <p className="ms2-mock-standing__rank ui-num">
-              {formatRankBand(standing.estimatedRankLow, standing.estimatedRankHigh)}
-            </p>
-          ) : (
-            <p className="ms2-meta">Full-length mocks unlock rank estimation.</p>
-          )}
-          <p className="ms2-meta ui-num">
-            <strong>{formatScoreShort(latest.score)} / {formatScoreShort(latest.maxScore)}</strong>
+          <p className="ms2-mock-standing__rank ui-num">
+            {formatScoreShort(latest.score)} / {formatScoreShort(latest.maxScore)}
             {delta ? (
               <>
                 {' · '}
@@ -204,12 +194,19 @@ function MockStandingCard({recentMocks}: {recentMocks: ReadonlyArray<RecentMockR
               </>
             ) : null}
           </p>
+          {liveCohort ? (
+            <p className="ms2-meta ui-num">
+              Cohort median {formatScoreShort(standing.cohortMedianScore)} · Top 10% {formatScoreShort(standing.cohortTop10Score)}
+            </p>
+          ) : (
+            <p className="ms2-meta">
+              {standing?.isFullLength
+                ? 'Live Recall cohort percentile unlocks at 50 submissions.'
+                : 'Full-length mocks unlock live cohort percentile.'}
+            </p>
+          )}
         </div>
       </div>
-
-      {standing?.calibrationLabel ? (
-        <p className="ms2-meta">{standing.calibrationLabel}</p>
-      ) : null}
 
       <LinkButton href="/mock" variant="secondary" className="ms2-cta">
         View mock trend
@@ -407,6 +404,7 @@ export function ProgressView({
               today={home.today}
               register={home.register}
               dueNow={home.dueNow}
+              initialExam={exam}
               initialExamDate={examDate}
               initialDailyMinutes={dailyMinutes}
               missedDays={missedDays}

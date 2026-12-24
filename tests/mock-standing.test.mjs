@@ -7,7 +7,6 @@ import {
   computeStandingDelta,
   displayPercentile,
   formatOrdinalPercentile,
-  formatRankBand,
   hasLiveCohort,
 } from '../lib/mock-standing.ts';
 
@@ -21,27 +20,19 @@ test('mock standing formatting and trend helpers', () => {
   assert.equal(formatOrdinalPercentile(12), '12th');
   assert.equal(formatOrdinalPercentile(13), '13th');
 
-  assert.equal(formatRankBand(16500, 21000), 'Est. rank 16,500 – 21,000');
-  // Never collapses to a single integer
-  assert.equal(formatRankBand(100, 100), 'Est. rank 100 – 101');
-
-  const calibratedOnly = {
+  const belowThreshold = {
     isFullLength: true,
     normalizedPct: 76.1,
-    calibratedPercentile: 89.4,
-    estimatedRankLow: 16500,
-    estimatedRankHigh: 21000,
-    calibrationLabel: 'Estimated from NEET-PG 2025 score curve',
     cohortSize: null,
     cohortPercentile: null,
     cohortMedianScore: null,
     cohortTop10Score: null,
   };
-  assert.equal(hasLiveCohort(calibratedOnly), false);
-  assert.equal(displayPercentile(calibratedOnly), 89.4);
+  assert.equal(hasLiveCohort(belowThreshold), false);
+  assert.equal(displayPercentile(belowThreshold), null);
 
   const withCohort = {
-    ...calibratedOnly,
+    ...belowThreshold,
     cohortSize: 64,
     cohortPercentile: 92.3,
     cohortMedianScore: 460,
@@ -53,10 +44,6 @@ test('mock standing formatting and trend helpers', () => {
   const partial = {
     isFullLength: false,
     normalizedPct: 70,
-    calibratedPercentile: null,
-    estimatedRankLow: null,
-    estimatedRankHigh: null,
-    calibrationLabel: null,
     cohortSize: null,
     cohortPercentile: null,
     cohortMedianScore: null,
@@ -76,7 +63,7 @@ test('mock standing formatting and trend helpers', () => {
       wrong: 36,
       skipped: 18,
       totalItems: 180,
-      standing: calibratedOnly,
+      standing: withCohort,
     },
     {
       sessionId: 'a',
@@ -89,7 +76,7 @@ test('mock standing formatting and trend helpers', () => {
       wrong: 38,
       skipped: 4,
       totalItems: 180,
-      standing: {...calibratedOnly, calibratedPercentile: 87.1},
+      standing: {...withCohort, cohortPercentile: 87.1},
     },
   ];
   const points = buildMockTrendPoints(rows, 5);
@@ -98,7 +85,7 @@ test('mock standing formatting and trend helpers', () => {
   assert.deepEqual(delta, {label: '+34 vs previous', positive: true, neutral: false});
 });
 
-test('SQL calibrated rank standing, partial-length guard, and 50-submission live cohort', async (t) => {
+test('SQL live cohort standing, partial-length guard, and 50-submission threshold', async (t) => {
   const db = new PGlite();
   t.after(async () => {
     await db.close();
@@ -154,11 +141,9 @@ test('SQL calibrated rank standing, partial-length guard, and 50-submission live
   await as(lead, 'recall_lead', 'select study_api.attest_rights($1, $2)', [entry.version_id, 'Rights ok']);
   await as(lead, 'recall_lead', 'select study_api.release($1::uuid[])', [[entry.version_id]]);
 
-  // 1. Calibration table is read-only / not directly accessible to recall_web.
-  await assert.rejects(
-    as(student, 'recall_web', 'select count(*) from traps.mock_rank_calibration'),
-    {code: '42501'},
-  );
+  // 1. Unsourced national calibration table is not present.
+  const calTable = await db.query(`select to_regclass('traps.mock_rank_calibration') as reg`);
+  assert.equal(calTable.rows[0].reg, null);
 
   // Helper to insert a mock session of arbitrary length and grade it via traps.submit_mock.
   async function createAndSubmitMock(who, profileId, itemCount, rightCount, wrongCount) {
@@ -188,35 +173,32 @@ test('SQL calibrated rank standing, partial-length guard, and 50-submission live
     return call(who, 'traps.submit_mock($1::uuid)', [sid]);
   }
 
-  // 2. Partial-length mock (< 90 for neet-pg) omits national rank-band estimates.
+  // 2. Partial-length mock (< 90 for neet-pg) omits live cohort stats.
   const partialRes = await createAndSubmitMock(student, 'neet-pg', 20, 15, 3);
   assert.ok(partialRes.standing);
   assert.equal(partialRes.standing.isFullLength, false);
-  assert.equal(partialRes.standing.calibratedPercentile, null);
-  assert.equal(partialRes.standing.estimatedRankLow, null);
-  assert.equal(partialRes.standing.estimatedRankHigh, null);
-  assert.equal(partialRes.standing.calibrationLabel, null);
   assert.equal(partialRes.standing.cohortSize, null);
+  assert.equal(partialRes.standing.cohortPercentile, null);
+  assert.equal(partialRes.standing.cohortMedianScore, null);
+  assert.equal(partialRes.standing.cohortTop10Score, null);
 
-  // 3. Full-length NEET-PG mock (cohort size = 1) returns calibrated percentile & rank band immediately.
+  // 3. Full-length NEET-PG mock below N=50 returns normalizedPct with null cohort stats.
   // 145 right, 32 wrong, 3 skipped out of 180 -> 580 - 32 = 548 / 720 (76.1%)
   const fullNeet = await createAndSubmitMock(student, 'neet-pg', 180, 145, 32);
   assert.ok(fullNeet.standing);
   assert.equal(fullNeet.standing.isFullLength, true);
   assert.equal(fullNeet.standing.normalizedPct, 76.1);
-  assert.ok(fullNeet.standing.calibratedPercentile >= 88 && fullNeet.standing.calibratedPercentile <= 91);
-  assert.ok(fullNeet.standing.estimatedRankLow >= 1 && fullNeet.standing.estimatedRankHigh > fullNeet.standing.estimatedRankLow);
-  assert.equal(fullNeet.standing.calibrationLabel, 'Estimated from NEET-PG 2025 score curve');
   assert.equal(fullNeet.standing.cohortSize, null);
   assert.equal(fullNeet.standing.cohortPercentile, null);
+  assert.equal(fullNeet.standing.cohortMedianScore, null);
+  assert.equal(fullNeet.standing.cohortTop10Score, null);
 
-  // 4. Full-length INI-CET mock (cohort size = 1) returns INI-CET calibrated standing.
+  // 4. Full-length INI-CET mock below N=50 returns normalizedPct with null cohort stats.
   const fullIni = await createAndSubmitMock(student, 'ini-cet', 200, 150, 30);
   assert.ok(fullIni.standing);
   assert.equal(fullIni.standing.isFullLength, true);
-  assert.equal(fullIni.standing.calibrationLabel, 'Estimated from INI-CET 2025 score curve');
-  assert.ok(fullIni.standing.calibratedPercentile > 80);
-  assert.ok(fullIni.standing.estimatedRankHigh > fullIni.standing.estimatedRankLow);
+  assert.equal(fullIni.standing.cohortSize, null);
+  assert.equal(fullIni.standing.cohortPercentile, null);
 
   // 5. Seed 48 more full-length NEET-PG submissions within 90 days (plus fullNeet = 49) + 5 old (>90d) submissions.
   // Total eligible in 90d = 49 before our next submission -> our next submission makes N = 50 and unlocks live cohort!
@@ -253,17 +235,13 @@ test('SQL calibrated rank standing, partial-length guard, and 50-submission live
   assert.ok(typeof cohortRes.standing.cohortMedianScore === 'number');
   assert.ok(typeof cohortRes.standing.cohortTop10Score === 'number');
   assert.ok(cohortRes.standing.cohortTop10Score > cohortRes.standing.cohortMedianScore);
-  // No PII in standing JSON
+  // No PII or unsourced calibration fields in standing JSON
   const standingKeys = Object.keys(cohortRes.standing).sort();
   assert.deepEqual(standingKeys, [
-    'calibratedPercentile',
-    'calibrationLabel',
     'cohortMedianScore',
     'cohortPercentile',
     'cohortSize',
     'cohortTop10Score',
-    'estimatedRankHigh',
-    'estimatedRankLow',
     'isFullLength',
     'normalizedPct',
   ]);

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
-import {BottomNav, EmptyState, LinkButton, OptionButton, StudentAppBar, SubjectMark, Tag, Timeline} from '../../../../components/ui';
+import {AppBar, BottomNav, Card, EmptyState, LinkButton, OptionButton, StudentAppBar, SubjectMark, Tag, Timeline} from '../../../../components/ui';
 import type {TimelineStep} from '../../../../components/ui';
 import Today from '../../../../components/student/Today';
 import {HuntFlow} from '../../../../components/student/HuntFlow';
@@ -98,14 +98,10 @@ const RECENT_MOCKS: RecentMockRow[] = [
     standing: {
       isFullLength: true,
       normalizedPct: 76.1,
-      calibratedPercentile: 89.4,
-      estimatedRankLow: 16500,
-      estimatedRankHigh: 21000,
-      calibrationLabel: 'Estimated from NEET-PG 2025 score curve',
-      cohortSize: null,
-      cohortPercentile: null,
-      cohortMedianScore: null,
-      cohortTop10Score: null,
+      cohortSize: 64,
+      cohortPercentile: 89.4,
+      cohortMedianScore: 468,
+      cohortTop10Score: 556,
     },
   },
   {
@@ -122,14 +118,10 @@ const RECENT_MOCKS: RecentMockRow[] = [
     standing: {
       isFullLength: true,
       normalizedPct: 71.4,
-      calibratedPercentile: 87.1,
-      estimatedRankLow: 20500,
-      estimatedRankHigh: 27000,
-      calibrationLabel: 'Estimated from NEET-PG 2025 score curve',
-      cohortSize: null,
-      cohortPercentile: null,
-      cohortMedianScore: null,
-      cohortTop10Score: null,
+      cohortSize: 60,
+      cohortPercentile: 84.2,
+      cohortMedianScore: 462,
+      cohortTop10Score: 550,
     },
   },
   {
@@ -146,14 +138,10 @@ const RECENT_MOCKS: RecentMockRow[] = [
     standing: {
       isFullLength: true,
       normalizedPct: 68.3,
-      calibratedPercentile: 83.4,
-      estimatedRankLow: 30000,
-      estimatedRankHigh: 39000,
-      calibrationLabel: 'Estimated from NEET-PG 2025 score curve',
-      cohortSize: null,
-      cohortPercentile: null,
-      cohortMedianScore: null,
-      cohortTop10Score: null,
+      cohortSize: 56,
+      cohortPercentile: 78.6,
+      cohortMedianScore: 458,
+      cohortTop10Score: 544,
     },
   },
   {
@@ -170,14 +158,10 @@ const RECENT_MOCKS: RecentMockRow[] = [
     standing: {
       isFullLength: true,
       normalizedPct: 65.0,
-      calibratedPercentile: 78.9,
-      estimatedRankLow: 41000,
-      estimatedRankHigh: 52000,
-      calibrationLabel: 'Estimated from NEET-PG 2025 score curve',
-      cohortSize: null,
-      cohortPercentile: null,
-      cohortMedianScore: null,
-      cohortTop10Score: null,
+      cohortSize: 52,
+      cohortPercentile: 71.2,
+      cohortMedianScore: 452,
+      cohortTop10Score: 538,
     },
   },
   {
@@ -194,10 +178,6 @@ const RECENT_MOCKS: RecentMockRow[] = [
     standing: {
       isFullLength: true,
       normalizedPct: 61.1,
-      calibratedPercentile: 73.2,
-      estimatedRankLow: 52000,
-      estimatedRankHigh: 64000,
-      calibrationLabel: 'Estimated from NEET-PG 2025 score curve',
       cohortSize: null,
       cohortPercentile: null,
       cohortMedianScore: null,
@@ -524,13 +504,23 @@ function screen(name: string, query: Record<string, string | string[] | undefine
   switch (name) {
     case 'today':
       return q('state') === 'first' ? (
-        <Today trapSummary={EMPTY_TRAP_SUMMARY} progress={FIRST_PROGRESS} home={FIRST_HOME} />
+        <Today
+          trapSummary={EMPTY_TRAP_SUMMARY}
+          progress={FIRST_PROGRESS}
+          home={FIRST_HOME}
+          setupDismissed={false}
+          onboardingEnabled
+          preview
+        />
       ) : (
         <Today
           trapSummary={TRAP_SUMMARY}
           progress={PROGRESS}
           home={HOME}
           queues={{slipping: 5, recentMistakes: 8, confidentMisses: 14}}
+          setupDismissed={false}
+          onboardingEnabled
+          preview
         />
       );
     case 'bank': {
@@ -828,21 +818,28 @@ function screen(name: string, query: Record<string, string | string[] | undefine
       return <GuideView exam="neetpg" targetSitting="2027-05-01" from={q('from') ?? null} />;
     case 'settings': {
       const isGuest = q('guest') === '1';
+      const hasPush = q('push') === '1';
       return (
-        <div className="student-stack">
-          <h1 className="student-h1">Settings</h1>
+        <div className="rd-settings-page">
+          <h1 className="rd-h1">Settings</h1>
+          <p className="rd-set-meta rd-settings-sub">Changes save as you make them.</p>
           <SettingsForm
             initial={{
               exam: 'neetpg',
               showMarks: false,
               reminder: '08:30',
               reminderTz: 'Asia/Kolkata',
-              reminderEnabled: !isGuest,
-              reminderChannel: 'email',
+              reminderEnabled: !isGuest || hasPush,
+              reminderChannel: hasPush ? 'push' : 'email',
             }}
-            subjects={SUBJECTS}
+            hasPushSubscription={hasPush}
+            initialTargetSitting="2027-05-01"
+            sittingOptions={sittingMonthOptions()}
+            pausedCount={3}
+            resolvedReportsCount={1}
             concepts={OVERVIEW.concepts}
             guest={isGuest}
+            canUpgradeEmail={isGuest && q('upgrade') !== '0'}
             showOnboarding
             preview
           />
@@ -851,10 +848,16 @@ function screen(name: string, query: Record<string, string | string[] | undefine
     }
     case 'paused':
       return (
-        <div className="student-stack">
-          <p className="ui-small"><Link href="/settings">Back to Settings</Link></p>
+        <div className="student-stack rd-settings-page">
+          <AppBar
+            as="p"
+            title=""
+            backHref="/settings"
+            backLabel="Settings"
+            className="rd-settings-subbar"
+          />
           <header className="student-section">
-            <h1 className="student-h1">Paused cards</h1>
+            <h1 className="rd-h1">Paused cards</h1>
             <p className="ui-small student-muted">
               Suspended questions stay out of your daily practice, review queues, and study cards until you un-suspend them.
             </p>
@@ -864,10 +867,16 @@ function screen(name: string, query: Record<string, string | string[] | undefine
       );
     case 'reports':
       return (
-        <div className="student-stack">
-          <p className="ui-small"><Link href="/settings">Back to Settings</Link></p>
+        <div className="student-stack rd-settings-page">
+          <AppBar
+            as="p"
+            title=""
+            backHref="/settings"
+            backLabel="Settings"
+            className="rd-settings-subbar"
+          />
           <header className="student-section">
-            <h1 className="student-h1">Your question reports</h1>
+            <h1 className="rd-h1">Your question reports</h1>
             <p className="ui-small student-muted">
               Your earlier answer stays as recorded. When a question is fixed, the corrected version comes back in your queue.
             </p>
@@ -881,7 +890,7 @@ function screen(name: string, query: Record<string, string | string[] | undefine
           ) : (
             <div className="student-section">
               {REPORT_ISSUES.map((issue) => (
-                <article key={issue.id} className="ui-card student-section">
+                <Card as="article" key={issue.id} className="student-section">
                   <div className="student-card-head">
                     <div className="student-card-tags">
                       <Tag>{KIND_LABEL[issue.kind] ?? issue.kind}</Tag>
@@ -893,7 +902,7 @@ function screen(name: string, query: Record<string, string | string[] | undefine
                   <p className="ui-small student-muted">{issue.stemPreview}</p>
                   {issue.note ? <p className="ui-small">Your note: {issue.note}</p> : null}
                   <Timeline steps={buildReportSteps(issue)} label="Report status" />
-                </article>
+                </Card>
               ))}
             </div>
           )}

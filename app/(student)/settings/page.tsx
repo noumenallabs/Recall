@@ -1,9 +1,7 @@
 import type {Metadata} from 'next';
-import Link from 'next/link';
-import {requireStudent, overview, resolvedIssuesCount, studyProfile, suspendedItems, SUBJECTS} from '../../../lib/traps';
-import {redirect} from 'next/navigation';
+import {requireStudent, settingsBundle} from '../../../lib/traps';
 import {SettingsForm} from '../../../components/student/SettingsForm';
-import {onboardingEnabled} from '../../../lib/onboarding';
+import {onboardingEnabled, sittingMonthOptions} from '../../../lib/onboarding';
 import {signOut} from '../../actions';
 import {SignOutForm} from '../../../components/student/SignOutForm';
 import {authConfig, verifiedUser} from '../../../lib/session';
@@ -14,17 +12,18 @@ export const dynamic = 'force-dynamic';
 
 export default async function SettingsPage() {
   await requireStudent();
-  const [data, profile, user, resolved, paused] = await Promise.all([
-    overview(),
-    studyProfile(),
+  const [bundle, user] = await Promise.all([
+    settingsBundle(),
     verifiedUser(),
-    resolvedIssuesCount(),
-    suspendedItems(),
   ]);
+  const data = bundle?.overview ?? null;
+  const profile = bundle?.profile ?? null;
+  const resolved = bundle?.resolvedIssues ?? null;
+  const paused = bundle?.suspended ?? null;
   const guest = Boolean((user as {isAnonymous?: boolean} | null)?.isAnonymous);
   const canUpgradeEmail = guest && Boolean(authConfig()?.smtp);
   const email = !guest && user?.email ? user.email : null;
-  if (!data) redirect('/');
+  if (!data) throw new Error('Failed to load student settings.');
   const prefs = {
     exam: profile?.exam ?? data.prefs?.exam ?? ('neetpg' as const),
     showMarks: profile?.showMarks ?? data.prefs?.showMarks ?? false,
@@ -37,20 +36,16 @@ export default async function SettingsPage() {
   return (
     <main id="main-content" tabIndex={-1} className="student-main rd-settings-page">
       <h1 className="rd-h1">Settings</h1>
-      <p className="rd-meta rd-settings-sub">Changes save as you make them.</p>
-      <p className="ui-small" style={{marginBottom: 16, display: 'flex', gap: 16, flexWrap: 'wrap'}}>
-        <Link href="/settings/reports">
-          Your question reports{resolved && resolved > 0 ? ` (${resolved} updated)` : ''}
-        </Link>
-        <Link href="/settings/paused">
-          Paused cards{pausedCount > 0 ? ` (${pausedCount})` : ''}
-        </Link>
-      </p>
+      <p className="rd-set-meta rd-settings-sub">Changes save as you make them.</p>
       <SettingsForm
         initial={prefs}
+        initialTargetSitting={profile?.targetSitting ?? null}
+        dailyMinutes={profile?.dailyMinutes ?? 60}
+        sittingOptions={sittingMonthOptions()}
+        pausedCount={pausedCount}
+        resolvedReportsCount={resolved ?? 0}
         hasPushSubscription={profile?.hasPushSubscription ?? false}
         vapidPublicKey={process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? null}
-        subjects={SUBJECTS}
         concepts={data.concepts}
         showOnboarding={onboardingEnabled()}
         guest={guest}

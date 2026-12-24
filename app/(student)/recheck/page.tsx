@@ -1,5 +1,4 @@
 import type {Metadata} from 'next';
-import {redirect} from 'next/navigation';
 import {errorCode, progress, requireStudent, startDiagnostic} from '../../../lib/traps';
 import {QuizFlow} from '../../../components/student/QuizFlow';
 import {EmptyFocusScreen} from '../../../components/student/EmptyFocusScreen';
@@ -17,7 +16,7 @@ export default async function RecheckPage() {
   } catch (e) {
     if (errorCode(e) !== '55000') throw e;
     const p = await progress();
-    if (!p) redirect('/');
+    if (!p) throw new Error('Failed to load recheck progress.');
     const body = p.recheck?.finishedAt
       ? 'You’ve done your recheck. Your progress page compares it with your baseline.'
       : p.recheckOpensAt
@@ -33,7 +32,7 @@ export default async function RecheckPage() {
       />
     );
   }
-  if (!set) redirect('/');
+  if (!set) throw new Error('Failed to load day-30 recheck.');
   return (
     <main id="main-content" tabIndex={-1} className="student-main">
       <QuizFlow
