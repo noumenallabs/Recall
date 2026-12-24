@@ -652,3 +652,74 @@ test('offline banner is a labelled landmark',async({page,context})=>{
  await context.setOffline(false);
  expect(violations).toEqual([]);
 });
+
+test('reconnect sync announces via polite live region, keeps region landmark, and toggles aria-controls silently',async({page})=>{
+ await page.goto('/');
+ await startToBaseline(page);
+
+ // Force the first Check answer submission to fail at the network layer so the answer is queued locally.
+ let failNext=true;
+ await page.route(url=>url.pathname==='/diagnostic',async route=>{
+  if(failNext&&route.request().method()==='POST'&&route.request().headers()['next-action']){
+   await route.abort('connectionreset');
+   return;
+  }
+  await route.fallback();
+ });
+
+ await page.getByRole('radio',{name:/Fixture option B/}).click();
+ await page.getByRole('radio',{name:'Sure',exact:true}).click();
+ await page.getByRole('button',{name:'Check answer'}).click();
+
+ const saveNowBtn=page.getByRole('button',{name:/Save 1 answer now/});
+ await expect(saveNowBtn).toBeVisible();
+
+ // Restore connectivity and flush the queued answer.
+ failNext=false;
+ await page.unrouteAll();
+ await saveNowBtn.click();
+
+ const summaryRegion=page.getByRole('region',{name:'Reconnect sync summary'});
+ await expect(summaryRegion).toBeVisible();
+ await expect(summaryRegion).not.toHaveAttribute('role','status');
+ await expect(summaryRegion).not.toHaveAttribute('aria-live',/.*/);
+
+ const politeRegion=page.locator('[data-live-region="polite"]');
+ await expect(politeRegion).toHaveText('Synced 1 queued answer: 1 right, 0 wrong.');
+
+ const toggleBtn=summaryRegion.getByRole('button',{name:'Review synced items'});
+ await expect(toggleBtn).toHaveAttribute('aria-expanded','false');
+ const controlsId=await toggleBtn.getAttribute('aria-controls');
+ expect(controlsId).toBeTruthy();
+
+ // Observe the polite live region while toggling details; disclosure changes must not re-announce.
+ await page.evaluate(()=>{
+  const node=document.querySelector('[data-live-region="polite"]');
+  (window as unknown as {__politeMutations:number}).__politeMutations=0;
+  if(!node)return;
+  const observer=new MutationObserver(()=>{
+   (window as unknown as {__politeMutations:number}).__politeMutations+=1;
+  });
+  observer.observe(node,{childList:true,characterData:true,subtree:true});
+  (window as unknown as {__politeObserver?:MutationObserver}).__politeObserver=observer;
+ });
+
+ await toggleBtn.click();
+ const hideBtn=summaryRegion.getByRole('button',{name:'Hide details'});
+ await expect(hideBtn).toHaveAttribute('aria-expanded','true');
+ const list=summaryRegion.locator('ul.mp-sync-summary__list');
+ await expect(list).toBeVisible();
+ await expect(list).toHaveAttribute('id',controlsId!);
+ expect(await axeViolations(page)).toEqual([]);
+
+ await hideBtn.click();
+ await expect(summaryRegion.getByRole('button',{name:'Review synced items'})).toHaveAttribute('aria-expanded','false');
+ await expect(list).toHaveCount(0);
+
+ const mutations=await page.evaluate(()=>{
+  const w=window as unknown as {__politeMutations:number;__politeObserver?:MutationObserver};
+  w.__politeObserver?.disconnect();
+  return w.__politeMutations;
+ });
+ expect(mutations).toBe(0);
+});

@@ -1,11 +1,11 @@
 'use client';
 
 import {useCallback, useEffect, useRef, useState, useSyncExternalStore} from 'react';
-import type {Confidence, ConfidencePreview} from '../ui';
+import {useAnnouncer, type Confidence, type ConfidencePreview} from '../ui';
 import type {Mode} from '../../lib/traps';
 import {enqueueOfflineAction, flushOfflineQueue, readOfflineQueue, type OfflineAction} from '../../lib/offline-queue';
 import {notifyOfflineStateChange} from '../../lib/offline-pack';
-import {resolvePracticeShortcut, shouldEnqueueAnswerFailure} from '../../lib/practice-session';
+import {formatReconnectSyncAnnouncement, resolvePracticeShortcut, shouldEnqueueAnswerFailure} from '../../lib/practice-session';
 import {replayAnswerAction, type ActionFailure, type StudentActions} from './actions';
 
 export type OfflineAnswerPayload = {
@@ -210,6 +210,7 @@ export function usePracticeSession({
   const [reportOpen, setReportOpen] = useState(false);
   const questionRoot = useRef<HTMLDivElement>(null);
   const [shortcutsEnabled] = useShortcutsEnabled();
+  const {announcePolite} = useAnnouncer();
 
   // Sync auth mode flags from localStorage when not explicitly provided via server props.
   useEffect(() => {
@@ -309,6 +310,16 @@ export function usePracticeSession({
         });
         setSyncedVersionChanged((prev) => [...prev, ...notices]);
       }
+      if (newlyGraded.length > 0 || result.versionChanged.length > 0) {
+        const rightCount = newlyGraded.filter((r) => r.correct).length;
+        const wrongCount = newlyGraded.length - rightCount;
+        const announcement = formatReconnectSyncAnnouncement({
+          rightCount,
+          wrongCount,
+          versionChangedCount: result.versionChanged.length,
+        });
+        if (announcement) announcePolite(announcement);
+      }
       if (result.sessionExpired) {
         setSessionExpired(true);
       } else if (liveRemaining === 0) {
@@ -318,7 +329,7 @@ export function usePracticeSession({
       flushingRef.current = false;
       setFlushing(false);
     }
-  }, [preview]);
+  }, [announcePolite, preview]);
 
   const renewGuestAndFlush = useCallback(async () => {
     if (renewBusy) return;
