@@ -1,11 +1,11 @@
 name: Deploy to production
 # Production deploys wait for an owner's approval.
 # Vercel's own Git deploys from main are off (vercel.json). After "Recall checks" passes on a push
-# to main, the "approve" job waits on the "production" environment, whose required reviewer must
-# click Approve in GitHub (Actions run page, or the email/notification). Only then does "deploy"
-# run and deploy that exact commit.
-# If several passing merges land before approval, only the newest waiting approval is kept;
-# in-progress deploys are never cancelled by newer approvals.
+# to main, "prepare" resolves the target commit and cancels any older runs still waiting for
+# approval, then "deploy" waits on the "production" environment whose required reviewer must click
+# Approve in GitHub (Actions run page, or the email/notification). Only then is that exact commit
+# deployed. Only "deploy" uses the "production" environment, so each deploy asks for approval once,
+# skipped/failed CI runs never evict waiting runs, and in-progress deploys are never cancelled.
 #
 # Setup (repo Settings → Environments → production):
 #   - Required reviewers: the owner
@@ -17,36 +17,50 @@ on:
     types: [completed]
     branches: [main]
   workflow_dispatch:
-permissions:
-  contents: read
+permissions: {}
 jobs:
-  approve:
+  prepare:
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event.workflow_run.conclusion == 'success' &&
        github.event.workflow_run.event == 'push' &&
        github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-24.04
-    environment: production
+    permissions:
+      actions: write
     concurrency:
-      group: production-deploy-approval
+      group: production-deploy-prepare
       cancel-in-progress: true
     outputs:
       sha: ${{ steps.target.outputs.sha }}
     steps:
-      - name: Resolve target commit
+      - name: Resolve target commit and supersede waiting runs
         id: target
         env:
+          GH_TOKEN: ${{ github.token }}
           TARGET_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
         run: |
           set -euo pipefail
           test -n "$TARGET_SHA"
           echo "sha=$TARGET_SHA" >> "$GITHUB_OUTPUT"
-          echo "Approved commit $TARGET_SHA for production deploy" >> "$GITHUB_STEP_SUMMARY"
+          if waiting_ids=$(gh api \
+            "repos/${GITHUB_REPOSITORY}/actions/workflows/deploy.yml/runs?status=waiting&per_page=100" \
+            --jq ".workflow_runs[] | select(.id < ${GITHUB_RUN_ID}) | .id"); then
+            for run_id in $waiting_ids; do
+              echo "Cancelling superseded waiting deploy run $run_id"
+              gh api --method POST "repos/${GITHUB_REPOSITORY}/actions/runs/${run_id}/cancel" >/dev/null || \
+                echo "::warning::Failed to cancel waiting deploy run $run_id"
+            done
+          else
+            echo "::warning::Could not list waiting deploy runs to supersede"
+          fi
+          echo "Queued commit $TARGET_SHA for production deploy approval" >> "$GITHUB_STEP_SUMMARY"
 
   deploy:
-    needs: [approve]
+    needs: [prepare]
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
     environment:
       name: production
       url: ${{ steps.deploy.outputs.url }}
@@ -56,7 +70,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ needs.approve.outputs.sha }}
+          ref: ${{ needs.prepare.outputs.sha }}
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
