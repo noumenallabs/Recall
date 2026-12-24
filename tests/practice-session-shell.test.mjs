@@ -8,7 +8,7 @@ import {
   resolvePracticeShortcut,
   resolveSessionExitHref,
 } from '../lib/practice-session.mjs';
-import {resolveReviewShortcut} from '../lib/review-shortcuts.mjs';
+import {FOOTER_SHORTCUTS, getFooterShortcuts, resolveReviewShortcut} from '../lib/review-shortcuts.mjs';
 
 const src = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 
@@ -204,4 +204,55 @@ test('resolveBankSummaryNextBatch requires both an explicit nextHref and a posit
     resolveBankSummaryNextBatch({nextHref: '/bank/practice?subject=Anatomy&filter=wrong', startLeft: 10, answeredCount: 5, rightCount: 3, filter: 'wrong'}),
     {left: 7, showNextBatch: true, nextCount: 7},
   );
+});
+
+test('getFooterShortcuts maps primary, Undo, Bury, and Suspend badges across all sticky footer phases', () => {
+  assert.deepEqual(getFooterShortcuts('read'), {
+    primary: {label: 'Space', aria: 'Space Enter'},
+    undo: null,
+    bury: {label: 'B', aria: 'b'},
+    suspend: {label: 'Shift+S', aria: 'Shift+S'},
+  });
+  assert.deepEqual(getFooterShortcuts('test'), {
+    primary: {label: 'Enter', aria: 'Enter'},
+    undo: null,
+    bury: {label: 'Shift+B', aria: 'Shift+B'},
+    suspend: {label: 'Shift+S', aria: 'Shift+S'},
+  });
+  assert.deepEqual(getFooterShortcuts('reveal'), {
+    primary: {label: 'Enter', aria: 'Enter'},
+    undo: {label: 'Z', aria: 'z'},
+    bury: {label: 'B', aria: 'b'},
+    suspend: {label: 'Shift+S', aria: 'Shift+S'},
+  });
+  assert.deepEqual(getFooterShortcuts('deferred'), {
+    primary: {label: 'Enter', aria: 'Enter'},
+    undo: null,
+    bury: null,
+    suspend: null,
+  });
+  assert.equal(getFooterShortcuts('reveal'), FOOTER_SHORTCUTS.reveal);
+});
+
+test('PracticeSessionShell and StudyFlow share PracticeStickyFooter without duplicated .student-sticky.q2-sticky markup', () => {
+  const shell = src('components/student/PracticeSessionShell.tsx');
+  const study = src('components/student/StudyFlow.tsx');
+  const footer = src('components/student/PracticeStickyFooter.tsx');
+
+  assert.match(shell, /<PracticeStickyFooter\b/);
+  assert.doesNotMatch(shell, /className="student-sticky q2-sticky"/);
+
+  assert.match(study, /<PracticeStickyFooter\b[\s\S]*phase="read"/);
+  assert.doesNotMatch(study, /className="student-sticky q2-sticky"/);
+
+  assert.match(footer, /<Sheet\b/);
+  assert.match(footer, /ResizeObserver/);
+  assert.match(footer, /--sticky-footer-h/);
+  assert.match(footer, /getFooterShortcuts/);
+});
+
+test('globals.css defines --sticky-footer-h fallback and uses var(--surface) for .student-sticky in dark mode', () => {
+  const css = src('app/globals.css');
+  assert.match(css, /--sticky-footer-h:\s*132px;/);
+  assert.doesNotMatch(css, /\.student-sticky\s*\{\s*background:\s*var\(--bg\);\s*\}/);
 });

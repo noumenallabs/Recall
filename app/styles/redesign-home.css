@@ -728,7 +728,7 @@ main:has(.h2-home) {
 }
 
 .h2-exam-setup__select {
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-border);
   border-radius: var(--radius-s);
   background: var(--surface);
   color: var(--ink);
