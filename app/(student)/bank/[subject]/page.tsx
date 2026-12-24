@@ -1,6 +1,6 @@
 import type {Metadata} from 'next';
 import Link from 'next/link';
-import {notFound, redirect} from 'next/navigation';
+import {notFound} from 'next/navigation';
 import {bankConcepts, bankPoolSourceCounts, getSetSize, requireStudent} from '../../../../lib/traps';
 import {byTitle} from '../../../../lib/bank-links';
 import {SubjectMark} from '../../../../components/ui';
@@ -28,7 +28,7 @@ export default async function BankSubjectPage({params}: {params: Promise<{subjec
     bankPoolSourceCounts([subject], null, 'any'),
     getSetSize(),
   ]);
-  if (!found) redirect('/');
+  if (!found) throw new Error('Failed to load subject concepts.');
   if (found.length === 0) notFound();
   const concepts = byTitle(found);
   const total = concepts.reduce((s, c) => s + c.total, 0);

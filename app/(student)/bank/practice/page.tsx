@@ -62,7 +62,7 @@ async function BankPracticeContent({
     afterId: parsedAt?.id ?? null,
     limit: PAGE_FETCH_SIZE,
   });
-  if (!page) redirect('/');
+  if (!page) throw new Error('Failed to load practice page.');
 
   let title: string;
   let backHref: string;

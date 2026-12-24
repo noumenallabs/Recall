@@ -371,5 +371,5 @@ export {errorCode};
 /** Guard for student pages: layouts and pages render in parallel, so each page checks too. */
 export async function requireStudent(){
  const {redirect}=await import('next/navigation');
- if(await myRole().catch(()=>undefined)!=='student')redirect('/');
+ if(await myRole()!=='student')redirect('/');
 }

@@ -8,12 +8,7 @@ import {onboardingEnabled} from '../../lib/onboarding';
 export const dynamic = 'force-dynamic';
 
 export default async function StudentLayout({children}: {children: ReactNode}) {
-  let role;
-  try {
-    role = await myRole();
-  } catch {
-    redirect('/');
-  }
+  const role = await myRole();
   if (role !== 'student') redirect('/');
   return (
     <LiveRegionProvider>
