@@ -57,7 +57,7 @@ export type Home={today:string;dueNow:number;forecast:{day:string;count:number}[
 // Missing Pieces types (Phases 1-4)
 export type IntervalPreview={sure:number;unsure:number;guess:number;wrong:number;sameDay:boolean};
 export type UndoResult={undone:boolean;itemId:string;conceptId:string;mode:Mode};
-export type BuryResult={itemId:string;buriedUntil:string};
+export type BuryResult={itemId:string;buriedUntil:string|null};
 export type SuspendResult={itemId:string;suspended:boolean};
 export type SuspendedItemRow={itemId:string;conceptId:string;title:string;subject:string|null;stemPreview:string;suspendedAt:string};
 export type QueueName='slipping'|'recent_mistakes'|'confident_misses';
@@ -154,6 +154,8 @@ export const undoLastAttempt=(itemId:string|null=null,mode:Mode|null=null)=>
  optionalRpc<UndoResult>('select traps.undo_last_attempt($1::uuid,$2) as r',[itemId,mode]);
 export const buryItem=(itemId:string,mode:Mode='daily')=>
  optionalRpc<BuryResult>('select traps.bury_item($1::uuid,$2) as r',[itemId,mode]);
+export const unburyItem=(itemId:string)=>
+ optionalRpc<BuryResult>('select traps.unbury_item($1::uuid) as r',[itemId]);
 export const suspendItem=(itemId:string,mode:Mode='daily')=>
  optionalRpc<SuspendResult>('select traps.suspend_item($1::uuid,$2) as r',[itemId,mode]);
 export const unsuspendItem=(itemId:string)=>

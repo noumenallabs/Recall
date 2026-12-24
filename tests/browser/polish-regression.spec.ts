@@ -115,3 +115,92 @@ test('mobile viewport below 960px keeps .mp-kbd hidden', async ({page}) => {
   await page.goto('/preview/practice');
   await expect(page.locator('.mp-kbd--btn')).toBeHidden();
 });
+
+test.describe('plain-language skip/pause labels and inline undo banner', () => {
+  test.use({viewport: {width: 1280, height: 800}});
+
+  test('practice: Skip today and Pause card show inline undo banner, restore on Undo, and auto-clear on submit or dismiss', async ({page}) => {
+    await page.goto('/preview/practice');
+
+    await expect(page.getByRole('button', {name: /Skip today/})).toBeVisible();
+    await expect(page.getByRole('button', {name: /Pause card/})).toBeVisible();
+    await expect(page.getByRole('button', {name: /^Bury$/})).toHaveCount(0);
+    await expect(page.getByRole('button', {name: /^Suspend$/})).toHaveCount(0);
+
+    // 1. Skip today advances to Question 2 and shows inline banner with Undo.
+    await expect(page.getByText('Fixture question 1:')).toBeVisible();
+    await page.getByRole('button', {name: /Skip today/}).click();
+    await expect(page.getByText('Fixture question 2:')).toBeVisible();
+    const banner = page.locator('.q2-action-banner');
+    await expect(banner).toBeVisible();
+    await expect(banner).toContainText('Skipped until tomorrow.');
+    await expect(banner.getByRole('button', {name: 'Undo'})).toBeVisible();
+
+    // Clicking Undo restores Question 1.
+    await banner.getByRole('button', {name: 'Undo'}).click();
+    await expect(page.getByText('Fixture question 1:')).toBeVisible();
+    await expect(banner).toContainText('Card restored.');
+
+    // Dismissing clears the banner.
+    await banner.getByRole('button', {name: 'Dismiss notification'}).click();
+    await expect(banner).toHaveCount(0);
+
+    // 2. Shift+S Pause card advances to Question 2 and shows Card paused. + Undo + Paused cards link.
+    await page.keyboard.press('Shift+S');
+    await expect(page.getByText('Fixture question 2:')).toBeVisible();
+    await expect(banner).toBeVisible();
+    await expect(banner).toContainText('Card paused.');
+    await expect(banner.getByRole('link', {name: 'Paused cards'})).toHaveAttribute('href', '/settings/paused');
+
+    // Clicking Undo restores Question 1.
+    await banner.getByRole('button', {name: 'Undo'}).click();
+    await expect(page.getByText('Fixture question 1:')).toBeVisible();
+
+    // 3. Banner auto-clears once the student submits an answer on the next card.
+    await page.getByRole('button', {name: /Skip today/}).click();
+    await expect(page.getByText('Fixture question 2:')).toBeVisible();
+    await expect(banner).toBeVisible();
+    await page.getByRole('radio', {name: /Fixture option two/}).click();
+    await page.getByRole('radio', {name: /Sure/}).click();
+    await page.getByRole('button', {name: /Check answer/}).click();
+    await expect(page.locator('.student-reveal__verdict')).toBeVisible();
+    await expect(banner).toHaveCount(0);
+  });
+
+  test('study: Skip today and Pause card show inline undo banner and restore cleanly', async ({page}) => {
+    await page.goto('/preview/study');
+
+    await expect(page.getByRole('button', {name: /Skip today/})).toBeVisible();
+    await expect(page.getByRole('button', {name: /Pause card/})).toBeVisible();
+
+    // Skip today from read mode advances to next study card with inline banner.
+    await page.getByRole('button', {name: /Skip today/}).click();
+    await expect(page.getByRole('heading', {name: 'Fixture concept B'})).toBeVisible();
+    const banner = page.locator('.q2-action-banner');
+    await expect(banner).toBeVisible();
+    await expect(banner).toContainText('Skipped until tomorrow.');
+
+    // Undo restores the first study card.
+    await banner.getByRole('button', {name: 'Undo'}).click();
+    await expect(page.getByRole('heading', {name: 'Fixture concept B'})).toHaveCount(0);
+    await expect(banner).toContainText('Card restored.');
+
+    // Pause card advances and includes Paused cards link.
+    await page.getByRole('button', {name: /Pause card/}).click();
+    await expect(page.getByRole('heading', {name: 'Fixture concept B'})).toBeVisible();
+    await expect(banner).toContainText('Card paused.');
+    await expect(banner.getByRole('link', {name: 'Paused cards'})).toHaveAttribute('href', '/settings/paused');
+
+    // Undo restores cleanly.
+    await banner.getByRole('button', {name: 'Undo'}).click();
+    await expect(page.getByRole('heading', {name: 'Fixture concept B'})).toHaveCount(0);
+  });
+
+  test('paused cards screen uses consistent Paused cards and Resume copy', async ({page}) => {
+    await page.goto('/preview/paused');
+    await expect(page.getByRole('heading', {name: 'Paused cards'})).toBeVisible();
+    await expect(page.getByRole('button', {name: 'Resume'}).first()).toBeVisible();
+    await expect(page.getByText(/Un-suspend/i)).toHaveCount(0);
+    await expect(page.getByText(/Suspended questions/i)).toHaveCount(0);
+  });
+});

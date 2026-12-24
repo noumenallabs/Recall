@@ -13,6 +13,7 @@ import {todayLocal} from './format';
 import {FocusHeader} from './FocusHeader';
 import {QuestionView} from './QuestionView';
 import {useShortcutsEnabled} from './usePracticeSession';
+import {SessionActionBanner, type SessionActionBannerData} from './SessionActionBanner';
 import type {StudentActions} from './actions';
 
 const REASONS = [
@@ -173,6 +174,9 @@ export type PracticeSessionShellProps = {
   /** Sticky footer controls */
   error: string | null;
   actionNotice?: string | null;
+  actionBanner?: SessionActionBannerData | null;
+  onUndoBanner?: () => void;
+  onDismissBanner?: () => void;
   canUndo?: boolean;
   canBury?: boolean;
   canSuspend?: boolean;
@@ -245,6 +249,9 @@ export function PracticeSessionShell({
   afterQuestion,
   error,
   actionNotice,
+  actionBanner,
+  onUndoBanner,
+  onDismissBanner,
   canUndo = false,
   canBury = false,
   canSuspend = false,
@@ -387,7 +394,14 @@ export function PracticeSessionShell({
             {error}
           </p>
         ) : null}
-        {actionNotice ? (
+        {actionBanner ? (
+          <SessionActionBanner
+            banner={actionBanner}
+            busy={actionBusy === 'undo'}
+            onUndo={onUndoBanner}
+            onDismiss={onDismissBanner}
+          />
+        ) : actionNotice ? (
           <p className="student-notice" role="status">
             {actionNotice}
           </p>
@@ -440,7 +454,7 @@ export function PracticeSessionShell({
                     onClick={onBury}
                   >
                     <EyeOff size={14} strokeWidth={1.7} aria-hidden="true" />
-                    <span>{actionBusy === 'bury' ? 'Burying…' : 'Bury'}</span>
+                    <span>{actionBusy === 'bury' ? 'Skipping…' : 'Skip today'}</span>
                     <kbd className="mp-kbd" aria-hidden="true">B</kbd>
                   </button>
                 ) : null}
@@ -453,7 +467,7 @@ export function PracticeSessionShell({
                     onClick={onSuspend}
                   >
                     <PauseCircle size={14} strokeWidth={1.7} aria-hidden="true" />
-                    <span>{actionBusy === 'suspend' ? 'Suspending…' : 'Suspend'}</span>
+                    <span>{actionBusy === 'suspend' ? 'Pausing…' : 'Pause card'}</span>
                   </button>
                 ) : null}
                 <button
@@ -505,7 +519,7 @@ export function PracticeSessionShell({
                       onClick={onBury}
                     >
                       <EyeOff size={14} strokeWidth={1.7} aria-hidden="true" />
-                      <span>{actionBusy === 'bury' ? 'Burying…' : 'Bury'}</span>
+                      <span>{actionBusy === 'bury' ? 'Skipping…' : 'Skip today'}</span>
                     </button>
                   ) : null}
                   {canSuspend && onSuspend ? (
@@ -517,7 +531,7 @@ export function PracticeSessionShell({
                       onClick={onSuspend}
                     >
                       <PauseCircle size={14} strokeWidth={1.7} aria-hidden="true" />
-                      <span>{actionBusy === 'suspend' ? 'Suspending…' : 'Suspend'}</span>
+                      <span>{actionBusy === 'suspend' ? 'Pausing…' : 'Pause card'}</span>
                     </button>
                   ) : null}
                 </span>

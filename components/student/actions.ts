@@ -6,6 +6,7 @@ import {
   bankPageAction,
   bankSourceCountsAction,
   buryItemAction,
+  unburyItemAction,
   setSetSizeAction,
   contrastCardForConceptAction,
   contrastCardAfterMissesAction,
@@ -36,7 +37,7 @@ import {
 import type {ConceptEntry} from '../../lib/concept-search';
 import {markDataChanged} from '../../lib/data-freshness';
 import {createResilient, type ActionFailure} from '../../lib/resilient-action';
-import type {HuntItem} from '../../lib/traps';
+import type {HuntItem, StudyCard} from '../../lib/traps';
 
 const serverActions = {
   logGtAction,
@@ -46,6 +47,7 @@ const serverActions = {
   previewIntervalsAction,
   undoLastAttemptAction,
   buryItemAction,
+  unburyItemAction,
   suspendItemAction,
   unsuspendItemAction,
   suspendedItemsAction,
@@ -95,6 +97,7 @@ const CHANGES_DATA = new Set([
   'submitMockAction',
   'undoLastAttemptAction',
   'buryItemAction',
+  'unburyItemAction',
   'suspendItemAction',
   'unsuspendItemAction',
 ]);
@@ -228,6 +231,10 @@ export const previewActions: StudentActions = {
     const tomorrow = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
     return {ok: true, data: {itemId, buriedUntil: tomorrow}};
   },
+  unburyItemAction: async (itemId) => {
+    await wait();
+    return {ok: true, data: {itemId, buriedUntil: null}};
+  },
   suspendItemAction: async (itemId) => {
     await wait();
     return {ok: true, data: {itemId, suspended: true}};
@@ -316,7 +323,28 @@ export const previewActions: StudentActions = {
   diagnosticSummaryAction: async () => ({ok: true, data: {result: null, comparison: null}}),
   nextCardAction: async () => {
     await wait();
-    return {ok: true, data: {card: null}};
+    const nextCard: StudyCard = {
+      conceptId: 'FIX-b',
+      title: 'Fixture concept B',
+      subject: 'Physiology',
+      card: {
+        core: 'Fixture core note for concept B. Placeholder text only.',
+        trap: 'Fixture trap for concept B. Placeholder text only.',
+        itemId: '00000000-0000-4000-8000-000000000002',
+        reviewBasis: 'ai',
+      },
+      mode: 'retest',
+      itemId: '00000000-0000-4000-8000-000000000002',
+      versionId: '11111111-0000-4000-8000-000000000002',
+      selectionKind: 'single',
+      reviewedAt: null,
+      stem: 'Fixture question 2: which option is the placeholder answer?',
+      options: ['Fixture option one', 'Fixture option two', 'Fixture option three', 'Fixture option four'],
+      askConfidence: true,
+      queueRemaining: 2,
+      reviewBasis: 'ai',
+    };
+    return {ok: true, data: {card: nextCard}};
   },
   huntAction: async () => {
     await wait();

@@ -266,3 +266,38 @@ test('SettingsForm shows Saving…, rolls back all preference fields on failed s
   const actions = src('components/student/actions.ts');
   assert.match(actions, /replayOnboardingAction/);
 });
+
+test('practice, study, and paused-cards screens use plain-language Skip today / Pause card / Resume labels and inline undo banner', () => {
+  const shell = src('components/student/PracticeSessionShell.tsx');
+  assert.match(shell, /Skip today/);
+  assert.match(shell, /Pause card/);
+  assert.doesNotMatch(shell, />Bury</);
+  assert.doesNotMatch(shell, />Suspend</);
+  assert.doesNotMatch(shell, /Burying…|Suspending…/);
+
+  const study = src('components/student/StudyFlow.tsx');
+  assert.match(study, /Skip today/);
+  assert.match(study, /Pause card/);
+  assert.doesNotMatch(study, /'Bury'|'Suspend'|Burying…|Suspending…/);
+  assert.match(study, /Skipped until tomorrow\./);
+  assert.match(study, /Card paused\./);
+  assert.match(study, /announcePolite/);
+
+  const quiz = src('components/student/QuizFlow.tsx');
+  assert.match(quiz, /Skipped until tomorrow\./);
+  assert.match(quiz, /Card paused\./);
+  assert.match(quiz, /announcePolite/);
+
+  const banner = src('components/student/SessionActionBanner.tsx');
+  assert.match(banner, /href="\/settings\/paused"/);
+  assert.match(banner, /Paused cards/);
+  assert.match(banner, /aria-label="Dismiss notification"/);
+
+  const pausedList = src('components/student/SuspendedItemsList.tsx');
+  assert.match(pausedList, />\s*Resume\s*</);
+  assert.doesNotMatch(pausedList, /Un-suspend|suspend a question/i);
+
+  const pausedPage = src('app/(student)/settings/paused/page.tsx');
+  assert.match(pausedPage, /Paused cards/);
+  assert.doesNotMatch(pausedPage, /Suspended questions|un-suspend/i);
+});

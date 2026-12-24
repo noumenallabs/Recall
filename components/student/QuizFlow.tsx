@@ -2,7 +2,7 @@
 
 import {useCallback, useEffect, useRef, useState} from 'react';
 import Link from 'next/link';
-import {Button, LinkButton, buttonClassName} from '../ui';
+import {Button, LinkButton, buttonClassName, useAnnouncer} from '../ui';
 import type {Confidence} from '../ui';
 import type {
   BankDifficulty,
@@ -39,6 +39,7 @@ import {PairedRecall} from './PairedRecall';
 import {ExaminerScoreMark} from '../svg/Charts';
 import {FirstQuestionNote} from './FirstQuestionNote';
 import {MissPicker, PracticeSessionShell, PracticeSessionSummary} from './PracticeSessionShell';
+import {SessionActionBanner, type SessionActionBannerData} from './SessionActionBanner';
 import {usePracticeSession, type SyncedAnswerSummary, type SyncedVersionNotice} from './usePracticeSession';
 
 export {MissPicker};
@@ -146,6 +147,7 @@ export function QuizFlow({
   /** True when mounted from the cached offline daily pack shell. */
   fromOfflineCache?: boolean;
 }) {
+  const {announcePolite} = useAnnouncer();
   const act = preview ? previewActions : realActions;
   const [items, setItems] = useState<QuizItem[]>(() => (pagedRun ? pagedRun.initialItems : initialItems));
   const [answeredBefore] = useState(initialAnsweredBefore);
@@ -165,7 +167,16 @@ export function QuizFlow({
   const [fetchedIntervalPreview, setFetchedIntervalPreview] = useState<FetchedIntervalPreview | null>(null);
   const [canUndo, setCanUndo] = useState(false);
   const [actionBusy, setActionBusy] = useState<'undo' | 'bury' | 'suspend' | null>(null);
-  const [actionNotice, setActionNotice] = useState<string | null>(null);
+  const [actionBanner, setActionBanner] = useState<SessionActionBannerData | null>(null);
+  const [deferredCard, setDeferredCard] = useState<{
+    kind: 'skipped' | 'paused';
+    item: QuizItem;
+    index: number;
+    selected: number[];
+    confidence: Confidence | null;
+    reveal: Graded | null;
+    prevResumeCursor: string | null;
+  } | null>(null);
   const [previewReload, setPreviewReload] = useState(0);
 
   // Paged run state: fetch cursor stays in memory only; resume cursor goes in the URL.
@@ -336,7 +347,8 @@ export function QuizFlow({
     sending.current = true;
     setActionBusy('undo');
     setError(null);
-    setActionNotice(null);
+    setActionBanner(null);
+    setDeferredCard(null);
     try {
       const r = await act.undoLastAttemptAction({itemId: currentItem.itemId, mode: ANSWER_MODE[mode]});
       if (!r.ok) {
@@ -353,7 +365,51 @@ export function QuizFlow({
         setRunAnswered((n) => Math.max(0, n - 1));
       }
       setPreviewReload((n) => n + 1);
-      setActionNotice('Last answer undone. Choose again.');
+      const msg = 'Last answer undone. Choose again.';
+      setActionBanner({kind: 'notice', message: msg});
+      announcePolite(msg);
+    } finally {
+      sending.current = false;
+      setActionBusy(null);
+    }
+  }
+
+  async function undoDeferred() {
+    if (!allowDeferAndUndo || !deferredCard || sending.current || actionBusy) return;
+    sending.current = true;
+    setActionBusy('undo');
+    setError(null);
+    try {
+      const r = deferredCard.kind === 'paused'
+        ? await act.unsuspendItemAction(deferredCard.item.itemId)
+        : await act.unburyItemAction(deferredCard.item.itemId);
+      if (!r.ok) {
+        setError(r.message);
+        return;
+      }
+      requestKey.current = null;
+      setFinished(false);
+      setCheckpointOpen(false);
+      setSkippable(false);
+      session.resetForNextQuestion();
+      setIndex(deferredCard.index);
+      setSelected(deferredCard.selected);
+      setConfidence(deferredCard.confidence);
+      setReveal(deferredCard.reveal);
+      setCanUndo(Boolean(deferredCard.reveal));
+      if (pagedRun && typeof window !== 'undefined') {
+        resumeCursorRef.current = deferredCard.prevResumeCursor;
+        window.history.replaceState(
+          null,
+          '',
+          buildRunUrl(window.location.href, pagedRun.seed, deferredCard.prevResumeCursor, runOffset + deferredCard.index),
+        );
+      }
+      focusNewQuestion.current = true;
+      setDeferredCard(null);
+      const msg = 'Card restored.';
+      setActionBanner({kind: 'notice', message: msg});
+      announcePolite(msg);
     } finally {
       sending.current = false;
       setActionBusy(null);
@@ -365,14 +421,29 @@ export function QuizFlow({
     sending.current = true;
     setActionBusy('bury');
     setError(null);
-    setActionNotice(null);
     try {
       const r = await act.buryItemAction(currentItem.itemId, ANSWER_MODE[mode]);
       if (!r.ok) {
         setError(r.message);
         return;
       }
-      advance();
+      const msg = 'Skipped until tomorrow.';
+      const nextBanner: SessionActionBannerData = {
+        kind: 'skipped',
+        message: msg,
+        canUndo: true,
+      };
+      setDeferredCard({
+        kind: 'skipped',
+        item: currentItem,
+        index,
+        selected,
+        confidence,
+        reveal,
+        prevResumeCursor: resumeCursorRef.current,
+      });
+      advance(nextBanner);
+      announcePolite(msg);
     } finally {
       sending.current = false;
       setActionBusy(null);
@@ -384,14 +455,30 @@ export function QuizFlow({
     sending.current = true;
     setActionBusy('suspend');
     setError(null);
-    setActionNotice(null);
     try {
       const r = await act.suspendItemAction(currentItem.itemId, ANSWER_MODE[mode]);
       if (!r.ok) {
         setError(r.message);
         return;
       }
-      advance();
+      const msg = 'Card paused. It will stay out of practice until you resume it.';
+      const nextBanner: SessionActionBannerData = {
+        kind: 'paused',
+        message: msg,
+        canUndo: true,
+        showPausedLink: true,
+      };
+      setDeferredCard({
+        kind: 'paused',
+        item: currentItem,
+        index,
+        selected,
+        confidence,
+        reveal,
+        prevResumeCursor: resumeCursorRef.current,
+      });
+      advance(nextBanner);
+      announcePolite(msg);
     } finally {
       sending.current = false;
       setActionBusy(null);
@@ -431,7 +518,8 @@ export function QuizFlow({
     session.setSyncState('saved');
     setReveal(r.data);
     setCanUndo(allowDeferAndUndo);
-    setActionNotice(null);
+    setActionBanner(null);
+    setDeferredCard(null);
     const ans: Answer = {title: item.title, correct: r.data.correct, sure: effectiveConfidence === 'sure'};
     setAnswers((list) => [...list, ans]);
     if (pagedRun) {
@@ -440,10 +528,15 @@ export function QuizFlow({
     }
   }
 
-  function advance() {
+  function advance(preservedBanner?: SessionActionBannerData) {
     requestKey.current = null;
     setError(null);
-    setActionNotice(null);
+    if (preservedBanner) {
+      setActionBanner(preservedBanner);
+    } else {
+      setActionBanner(null);
+      setDeferredCard(null);
+    }
     setCanUndo(false);
     setSkippable(false);
     session.resetForNextQuestion();
@@ -515,7 +608,7 @@ export function QuizFlow({
     onCheck: () => {
       void check();
     },
-    onAdvance: advance,
+    onAdvance: () => advance(),
     disableIntervalPreviewFetch: true,
     disableShortcuts: true,
     onRevealPainted,
@@ -544,7 +637,7 @@ export function QuizFlow({
       setConfidence(value);
     },
     onSubmit: () => { void check(); },
-    onNext: advance,
+    onNext: () => advance(),
     onUndo: () => { void undo(); },
     onBury: () => { void bury(); },
     onSuspend: () => { void suspend(); },
@@ -613,31 +706,46 @@ export function QuizFlow({
       );
     }
     return (
-      <Summary
-        mode={mode}
-        extra={extra}
-        answers={answers}
-        diagnostic={diagnostic}
-        preview={preview}
-        nextHref={nextHref}
-        backHref={backHref}
-        bank={bank}
-        deferredCount={session.deferredCount}
-        queuedCount={session.queuedCount}
-        sessionExpired={session.sessionExpired}
-        useGuestRenewal={session.canRenewGuest || !session.canEmailSignIn}
-        flushing={session.flushing}
-        renewBusy={session.renewBusy}
-        renewError={session.renewError}
-        onFlush={() => void session.flushQueued()}
-        onRenewGuest={() => {
-          setError(null);
-          void session.renewGuestAndFlush();
-        }}
-        syncedResults={session.syncedResults}
-        syncedVersionChanged={session.syncedVersionChanged}
-        onDismissSyncSummary={session.dismissSyncSummary}
-      />
+      <>
+        {actionBanner && deferredCard ? (
+          <div className="student-stack focus-session">
+            <SessionActionBanner
+              banner={actionBanner}
+              busy={actionBusy === 'undo'}
+              onUndo={() => void undoDeferred()}
+              onDismiss={() => {
+                setActionBanner(null);
+                setDeferredCard(null);
+              }}
+            />
+          </div>
+        ) : null}
+        <Summary
+          mode={mode}
+          extra={extra}
+          answers={answers}
+          diagnostic={diagnostic}
+          preview={preview}
+          nextHref={nextHref}
+          backHref={backHref}
+          bank={bank}
+          deferredCount={session.deferredCount}
+          queuedCount={session.queuedCount}
+          sessionExpired={session.sessionExpired}
+          useGuestRenewal={session.canRenewGuest || !session.canEmailSignIn}
+          flushing={session.flushing}
+          renewBusy={session.renewBusy}
+          renewError={session.renewError}
+          onFlush={() => void session.flushQueued()}
+          onRenewGuest={() => {
+            setError(null);
+            void session.renewGuestAndFlush();
+          }}
+          syncedResults={session.syncedResults}
+          syncedVersionChanged={session.syncedVersionChanged}
+          onDismissSyncSummary={session.dismissSyncSummary}
+        />
+      </>
     );
   }
 
@@ -778,7 +886,12 @@ export function QuizFlow({
         </>
       }
       error={error}
-      actionNotice={actionNotice}
+      actionBanner={actionBanner}
+      onUndoBanner={deferredCard ? () => void undoDeferred() : undefined}
+      onDismissBanner={() => {
+        setActionBanner(null);
+        setDeferredCard(null);
+      }}
       canUndo={allowDeferAndUndo && canUndo}
       canBury={allowDeferAndUndo}
       canSuspend={allowDeferAndUndo}
@@ -789,7 +902,7 @@ export function QuizFlow({
       skippable={Boolean(error && skippable)}
       skippableActions={
         <div className="student-cta-group">
-          <Button variant="secondary" size="lg" className="student-cta" onClick={advance}>
+          <Button variant="secondary" size="lg" className="student-cta" onClick={() => advance()}>
             Skip this question
           </Button>
           <Button variant="ghost" onClick={() => window.location.reload()}>

@@ -32,7 +32,7 @@ export function SuspendedItemsList({initialItems, preview = false}: {initialItem
     return (
       <EmptyState
         title="No paused cards."
-        body="When you suspend a question during daily practice or study, it stays here until you restore it."
+        body="When you pause a card during daily practice or study, it stays here until you resume it."
         action={<LinkButton href="/practice" variant="secondary">Back to practice</LinkButton>}
       />
     );
@@ -60,7 +60,7 @@ export function SuspendedItemsList({initialItems, preview = false}: {initialItem
               loading={busyId === item.itemId}
               onClick={() => void restore(item.itemId)}
             >
-              Un-suspend
+              Resume
             </Button>
           </div>
         </article>

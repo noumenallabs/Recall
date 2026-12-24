@@ -17,7 +17,7 @@ export default async function PausedCardsPage() {
         <header className="student-section">
           <h1 className="student-h1">Paused cards</h1>
           <p className="ui-small student-muted">
-            Suspended questions stay out of your daily practice, review queues, and study cards until you un-suspend them.
+            Paused cards stay out of your daily practice, review queues, and study cards until you resume them.
           </p>
         </header>
         <SuspendedItemsList initialItems={items} />
