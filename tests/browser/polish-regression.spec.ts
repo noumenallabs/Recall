@@ -1,4 +1,5 @@
 import {test, expect} from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 
 test.describe('quiz & study reveal polish regressions (1280x800)', () => {
   test.use({viewport: {width: 1280, height: 800}});
@@ -114,4 +115,68 @@ test('mobile viewport below 960px keeps .mp-kbd hidden', async ({page}) => {
   await page.setViewportSize({width: 390, height: 844});
   await page.goto('/preview/practice');
   await expect(page.locator('.mp-kbd--btn')).toBeHidden();
+});
+
+test.describe('bulk import review unchecked row contrast', () => {
+  const SAMPLE_ANKI_TSV = [
+    'Brachial plexus injury\tErb-Duchenne palsy affects C5-C6 upper trunk causing waiter tip deformity.',
+    'Cardiac output regulation\tFrank-Starling mechanism increases stroke volume with increased venous return.',
+    'Nephrotic syndrome\tHeavy proteinuria >3.5g/day, hypoalbuminemia, edema, and hyperlipidemia.',
+  ].join('\n');
+
+  for (const theme of ['light', 'dark'] as const) {
+    test(`unchecked BulkImportReview rows pass color-contrast in ${theme} theme`, async ({page}) => {
+      await page.goto('/preview/settings');
+      await page.evaluate((nextTheme) => {
+        document.documentElement.setAttribute('data-theme', nextTheme);
+      }, theme);
+
+      await page.getByRole('button', {name: /Import from Anki/}).click();
+      await page.locator('#anki-import-file').setInputFiles({
+        name: 'sample-traps.tsv',
+        mimeType: 'text/tab-separated-values',
+        buffer: Buffer.from(SAMPLE_ANKI_TSV, 'utf8'),
+      });
+
+      const review = page.locator('.rd-bulk-review');
+      await expect(review).toBeVisible();
+
+      const checkboxes = review.locator('.rd-bulk-check input[type="checkbox"]');
+      await expect(checkboxes).toHaveCount(3);
+
+      // Keep the first row selected and uncheck the remaining rows so both active and muted rows are verified.
+      if (!(await checkboxes.nth(0).isChecked())) {
+        await checkboxes.nth(0).check();
+      }
+      for (const index of [1, 2]) {
+        if (await checkboxes.nth(index).isChecked()) {
+          await checkboxes.nth(index).uncheck();
+        }
+      }
+
+      const mutedRows = review.locator('.rd-bulk-item--muted');
+      await expect(mutedRows).toHaveCount(2);
+
+      const mutedStyle = await mutedRows.first().evaluate((el) => {
+        const cs = getComputedStyle(el);
+        return {
+          opacity: Number(cs.opacity),
+          borderTopStyle: cs.borderTopStyle,
+        };
+      });
+      expect(mutedStyle.opacity).toBe(1);
+      expect(mutedStyle.borderTopStyle).toBe('dashed');
+
+      const disabledSelect = mutedRows.first().locator('.rd-bulk-select').first();
+      await expect(disabledSelect).toBeDisabled();
+      const disabledCursor = await disabledSelect.evaluate((el) => getComputedStyle(el).cursor);
+      expect(disabledCursor).toBe('not-allowed');
+
+      const axeReport = await new AxeBuilder({page})
+        .include('.rd-bulk-review')
+        .withRules(['color-contrast'])
+        .analyze();
+      expect(axeReport.violations).toEqual([]);
+    });
+  }
 });

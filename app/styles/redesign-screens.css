@@ -921,7 +921,8 @@ main:has(.rd-set-wrap) {
 }
 
 .rd-bulk-item--muted {
-  opacity: 0.6;
+  border-style: dashed;
+  border-color: var(--line-strong);
   background: var(--surface-2);
 }
 
@@ -955,6 +956,11 @@ main:has(.rd-set-wrap) {
   font-weight: 600;
   color: var(--ink);
   word-break: break-word;
+}
+
+.rd-bulk-item--muted .rd-bulk-item__raw {
+  color: var(--ink-2);
+  font-weight: 500;
 }
 
 .rd-bulk-item__snippet {
@@ -1022,6 +1028,12 @@ main:has(.rd-set-wrap) {
   color: var(--ink);
   font-family: var(--font-ui);
   font-size: 14px;
+}
+
+.rd-bulk-select:disabled {
+  background: var(--surface-2);
+  color: var(--ink-2);
+  cursor: not-allowed;
 }
 
 .rd-bulk-ok {
