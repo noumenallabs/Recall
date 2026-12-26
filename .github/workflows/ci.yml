@@ -31,7 +31,7 @@ jobs:
             ${{ runner.os }}-nextjs-
       - run: npm run check
       - name: Upload Next.js build output
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: next-build
           path: .next
@@ -130,7 +130,7 @@ jobs:
         run: npm run ${{ matrix.script }}
       - name: Upload Playwright failure artifacts
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-fixture-${{ matrix.suite }}
           path: ${{ matrix.results_dir }}
@@ -198,7 +198,7 @@ jobs:
         run: npm run ${{ matrix.script }}
       - name: Upload Playwright failure artifacts
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-pg-${{ matrix.suite }}
           path: ${{ matrix.results_dir }}
