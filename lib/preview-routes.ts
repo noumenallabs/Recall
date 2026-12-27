@@ -21,15 +21,15 @@ export const PREVIEW_ROUTES: ReadonlyArray<PreviewRouteEntry> = [
   // Core tabs (including '/' student Home)
   {slug: 'today', routePattern: '/', pathname: '/', label: 'Home (Today)', group: 'Core tabs', focus: false},
   {slug: 'bank', routePattern: '/bank', pathname: '/bank', label: 'Questions', group: 'Core tabs', focus: false, mainClassName: 'student-main rd-bank-page'},
-  {slug: 'log', routePattern: '/log', pathname: '/log', label: 'Log a miss', group: 'Core tabs', focus: false},
+  {slug: 'log', routePattern: '/log', pathname: '/log', label: 'Log a miss', group: 'Core tabs', focus: false, mainClassName: 'student-main rd-log-page'},
   {slug: 'progress', routePattern: '/progress', pathname: '/progress', label: 'Mark sheet', group: 'Core tabs', focus: false},
   {slug: 'traps', routePattern: '/traps', pathname: '/traps', label: 'My tests', group: 'Core tabs', focus: false},
 
   // Question bank & comparisons
-  {slug: 'bank-subject', routePattern: '/bank/[subject]', pathname: '/bank/Anatomy', label: 'Subject bank', group: 'Question bank', focus: false},
+  {slug: 'bank-subject', routePattern: '/bank/[subject]', pathname: '/bank/Anatomy', label: 'Subject bank', group: 'Question bank', focus: false, mainClassName: 'student-main rd-bank-page'},
   {slug: 'contrast', routePattern: '/contrast/[cardId]', pathname: '/contrast/fixture-card', label: 'Look-alike contrast', group: 'Question bank', focus: false},
-  {slug: 'mock', routePattern: '/mock', pathname: '/mock', label: 'Timed mock', group: 'Question bank', focus: false},
-  {slug: 'mock-review', routePattern: '/mock/review/[session]', pathname: '/mock/review/00000000-0000-4000-8000-000000000001', label: 'Mock review', group: 'Question bank', focus: false},
+  {slug: 'mock', routePattern: '/mock', pathname: '/mock', label: 'Timed mock', group: 'Question bank', focus: true, mainClassName: 'student-main mp-mock-page'},
+  {slug: 'mock-review', routePattern: '/mock/review/[session]', pathname: '/mock/review/00000000-0000-4000-8000-000000000001', label: 'Mock review', group: 'Question bank', focus: true, mainClassName: 'student-main mp-mock-page'},
 
   // Focus sessions (all 8 FOCUS_PATHS in BottomNav.tsx)
   {slug: 'practice', routePattern: '/practice', pathname: '/practice', label: 'Daily paper', group: 'Focus sessions', focus: true},
@@ -47,7 +47,7 @@ export const PREVIEW_ROUTES: ReadonlyArray<PreviewRouteEntry> = [
   {slug: 'guide', routePattern: '/guide', pathname: '/guide', label: 'How Recall works', group: 'Review & settings', focus: false},
   {slug: 'settings', routePattern: '/settings', pathname: '/settings', label: 'Settings', group: 'Review & settings', focus: false},
   {slug: 'paused', routePattern: '/settings/paused', pathname: '/settings/paused', label: 'Paused cards', group: 'Review & settings', focus: false},
-  {slug: 'reports', routePattern: '/settings/reports', pathname: '/settings/reports', label: 'Your reports', group: 'Review & settings', focus: false},
+  {slug: 'reports', routePattern: '/settings/reports', pathname: '/settings/reports', label: 'Your reports', group: 'Review & settings', focus: false, mainClassName: 'student-main rd-settings-page'},
   {slug: 'support', routePattern: '/support', pathname: '/support', label: 'Help and Support', group: 'Review & settings', focus: false, mainClassName: 'student-main support-page'},
 ];
 

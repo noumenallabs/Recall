@@ -308,9 +308,13 @@ test('source-level regression guards: submit flush barrier, visibility flush, un
     /const target = itemsRef\.current\[currentIndex\];\s*if \(target && !target\.visited\) \{[\s\S]*?flusherRef\.current\?\.markDirty\(\{[\s\S]*?\}\);\s*\}\s*void flusherRef\.current\?\.flushNow\(\);/,
     'navigation effect must gate state clone and markDirty on !target.visited while keeping flushNow() outside the guard',
   );
+  const drainMatches = flow.match(/flusherRef\.current\?\.drain\(\)/g) ?? [];
+  assert.equal(drainMatches.length, 1, 'flusherRef.current?.drain() should appear once in the shared transition helper');
   const drainPos = flow.indexOf('flusherRef.current?.drain()');
-  const submitPos = flow.indexOf('realActions.submitMockAction');
+  const submitPos = flow.indexOf('act.submitMockAction');
+  const advancePos = flow.indexOf('act.advanceMockSectionAction');
   assert.ok(drainPos > 0 && submitPos > drainPos, 'drain() must execute before submitMockAction');
+  assert.ok(advancePos > drainPos, 'drain() must execute before advanceMockSectionAction');
 
   const actions = readFileSync(new URL('../components/student/actions.ts', import.meta.url), 'utf8');
   assert.match(actions, /NO_RETRY\s*=\s*new Set\(\['saveMockAnswersAction'\]\)/);

@@ -1,80 +1,18 @@
 'use client';
 
-import {useState, type ReactNode} from 'react';
-import {Card} from '../ui/Card';
-import {EmptyState} from '../ui/EmptyState';
+import {useState} from 'react';
+import type {BugReportRow, QuestionIssueRow} from '../../lib/traps';
+import {BUG_REPORT_CATEGORY_LABEL} from '../../lib/support';
+import {AppBar} from '../ui/AppBar';
 import {LinkButton} from '../ui/Button';
+import {Card} from '../ui/Card';
 import {Tag} from '../ui/Chip';
+import {EmptyState} from '../ui/EmptyState';
 import {SegmentedTabs} from '../ui/SegmentedTabs';
 import {Timeline, type TimelineStep} from '../ui/Timeline';
 import {formatDay} from './format';
-import {BUG_REPORT_CATEGORY_LABEL} from '../../lib/support';
-import type {BugReportRow, QuestionIssueRow} from '../../lib/traps';
 
 export type ReportsTab = 'questions' | 'app';
-
-export function ReportsTabs({
-  questionCount,
-  appCount,
-  initialTab = 'questions',
-  questionsPanel,
-  appPanel,
-}: {
-  questionCount: number;
-  appCount: number;
-  initialTab?: ReportsTab;
-  questionsPanel: ReactNode;
-  appPanel: ReactNode;
-}) {
-  const [tab, setTab] = useState<ReportsTab>(initialTab);
-
-  return (
-    <div className="student-section">
-      <SegmentedTabs
-        mode="tablist"
-        label="Report type"
-        value={tab}
-        onChange={setTab}
-        items={[
-          {
-            id: 'questions',
-            label: 'Question reports',
-            count: questionCount,
-            tabId: 'reports-tab-questions',
-            controls: 'reports-panel-questions',
-          },
-          {
-            id: 'app',
-            label: 'App reports',
-            count: appCount,
-            tabId: 'reports-tab-app',
-            controls: 'reports-panel-app',
-          },
-        ]}
-      />
-
-      {tab === 'questions' ? (
-        <div
-          id="reports-panel-questions"
-          role="tabpanel"
-          aria-labelledby="reports-tab-questions"
-          className="student-section"
-        >
-          {questionsPanel}
-        </div>
-      ) : (
-        <div
-          id="reports-panel-app"
-          role="tabpanel"
-          aria-labelledby="reports-tab-app"
-          className="student-section"
-        >
-          {appPanel}
-        </div>
-      )}
-    </div>
-  );
-}
 
 const QUESTION_KIND_LABEL: Record<string, string> = {
   answer_key: 'Answer key',
@@ -159,116 +97,138 @@ function formatBugContext(context: BugReportRow['context']): string | null {
 }
 
 export function ReportsView({
-  questionIssues,
-  bugReports,
+  issues,
+  bugReports = [],
   initialTab = 'questions',
+  preview = false,
 }: {
-  questionIssues: QuestionIssueRow[];
-  bugReports: BugReportRow[];
+  issues: ReadonlyArray<QuestionIssueRow>;
+  bugReports?: ReadonlyArray<BugReportRow>;
   initialTab?: ReportsTab;
+  preview?: boolean;
 }) {
   const [tab, setTab] = useState<ReportsTab>(initialTab);
 
   return (
-    <div className="student-section">
-      <SegmentedTabs
-        mode="tablist"
-        label="Report type"
-        value={tab}
-        onChange={setTab}
-        items={[
-          {
-            id: 'questions',
-            label: 'Question reports',
-            count: questionIssues.length,
-            tabId: 'reports-tab-questions',
-            controls: 'reports-panel-questions',
-          },
-          {
-            id: 'app',
-            label: 'App reports',
-            count: bugReports.length,
-            tabId: 'reports-tab-app',
-            controls: 'reports-panel-app',
-          },
-        ]}
+    <div className="student-stack">
+      <AppBar
+        as="p"
+        title=""
+        backHref={preview ? '/preview/settings' : '/settings'}
+        backLabel="Settings"
+        className="rd-settings-subbar"
       />
+      <header className="student-section">
+        <h1 className="rd-h1">Your reports</h1>
+        <p className="ui-small student-muted">
+          Follow question errata and app bug reports you’ve sent to Recall.
+        </p>
+      </header>
 
-      {tab === 'questions' ? (
-        <div
-          id="reports-panel-questions"
-          role="tabpanel"
-          aria-labelledby="reports-tab-questions"
-          className="student-section"
-        >
-          {questionIssues.length === 0 ? (
-            <EmptyState
-              title="No question reports yet."
-              body="If an answer key, wording, or source looks wrong after you check an answer, tap Report and you can follow it here."
-              action={<LinkButton href="/practice" variant="secondary">Back to practice</LinkButton>}
-            />
-          ) : (
-            questionIssues.map((issue) => (
-              <Card as="article" key={issue.id} className="student-section">
-                <div className="student-card-head">
-                  <div className="student-card-tags">
-                    <Tag>{QUESTION_KIND_LABEL[issue.kind] ?? issue.kind}</Tag>
-                    {issue.subject ? <Tag>{issue.subject}</Tag> : null}
-                  </div>
-                  <span className="ui-small student-muted">{formatDay(issue.createdAt.slice(0, 10))}</span>
-                </div>
-                {issue.conceptTitle ? <p className="student-row__title">{issue.conceptTitle}</p> : null}
-                <p className="ui-small student-muted">{issue.stemPreview}</p>
-                {issue.note ? (
-                  <p className="ui-small">Your note: {issue.note}</p>
-                ) : null}
-                <Timeline steps={buildQuestionSteps(issue)} label="Report status" />
-                {issue.status === 'fixed' ? (
-                  <div>
-                    <LinkButton href={`/practice?item=${issue.itemId}`} variant="secondary" size="md">
-                      Practise updated question
-                    </LinkButton>
-                  </div>
-                ) : null}
-              </Card>
-            ))
-          )}
-        </div>
-      ) : (
-        <div
-          id="reports-panel-app"
-          role="tabpanel"
-          aria-labelledby="reports-tab-app"
-          className="student-section"
-        >
-          {bugReports.length === 0 ? (
-            <EmptyState
-              title="No app reports yet."
-              body="If something doesn’t sync, sign in, or display properly, send a report from Help and Support and follow it here."
-              action={<LinkButton href="/support" variant="secondary">Open Help and Support</LinkButton>}
-            />
-          ) : (
-            bugReports.map((report) => {
-              const ctxSummary = formatBugContext(report.context);
-              return (
-                <Card as="article" key={report.id} className="student-section">
+      <div className="student-section">
+        <SegmentedTabs
+          mode="tablist"
+          label="Report type"
+          value={tab}
+          onChange={setTab}
+          items={[
+            {
+              id: 'questions',
+              label: 'Question reports',
+              count: issues.length,
+              tabId: 'reports-tab-questions',
+              controls: 'reports-panel-questions',
+            },
+            {
+              id: 'app',
+              label: 'App reports',
+              count: bugReports.length,
+              tabId: 'reports-tab-app',
+              controls: 'reports-panel-app',
+            },
+          ]}
+        />
+
+        {tab === 'questions' ? (
+          <div
+            id="reports-panel-questions"
+            role="tabpanel"
+            aria-labelledby="reports-tab-questions"
+            className="student-section"
+          >
+            {issues.length === 0 ? (
+              <EmptyState
+                title="No question reports yet."
+                body="If an answer key, wording, or source looks wrong after you check an answer, tap Report and you can follow it here."
+                action={<LinkButton href={preview ? '/preview/practice' : '/practice'} variant="secondary">Back to practice</LinkButton>}
+              />
+            ) : (
+              issues.map((issue) => (
+                <Card as="article" key={issue.id} className="student-section">
                   <div className="student-card-head">
                     <div className="student-card-tags">
-                      <Tag>{BUG_REPORT_CATEGORY_LABEL[report.category] ?? report.category}</Tag>
+                      <Tag>{QUESTION_KIND_LABEL[issue.kind] ?? issue.kind}</Tag>
+                      {issue.subject ? <Tag>{issue.subject}</Tag> : null}
                     </div>
-                    <span className="ui-small student-muted">{formatDay(report.createdAt.slice(0, 10))}</span>
+                    <span className="ui-small student-muted">{formatDay(issue.createdAt.slice(0, 10))}</span>
                   </div>
-                  <p className="ui-small">{report.description}</p>
-                  {ctxSummary ? (
-                    <p className="rd-set-meta">{ctxSummary}</p>
+                  {issue.conceptTitle ? <p className="student-row__title">{issue.conceptTitle}</p> : null}
+                  <p className="ui-small student-muted">{issue.stemPreview}</p>
+                  {issue.note ? (
+                    <p className="ui-small">Your note: {issue.note}</p>
                   ) : null}
-                  <Timeline steps={buildBugReportSteps(report)} label="App report status" />
+                  <Timeline steps={buildQuestionSteps(issue)} label="Report status" />
+                  {issue.status === 'fixed' ? (
+                    <div>
+                      <LinkButton
+                        href={preview ? '/preview/practice' : `/practice?item=${issue.itemId}`}
+                        variant="secondary"
+                        size="md"
+                      >
+                        Practise updated question
+                      </LinkButton>
+                    </div>
+                  ) : null}
                 </Card>
-              );
-            })
-          )}
-        </div>
-      )}
+              ))
+            )}
+          </div>
+        ) : (
+          <div
+            id="reports-panel-app"
+            role="tabpanel"
+            aria-labelledby="reports-tab-app"
+            className="student-section"
+          >
+            {bugReports.length === 0 ? (
+              <EmptyState
+                title="No app reports yet."
+                body="If something doesn’t sync, sign in, or display properly, send a report from Help and Support and follow it here."
+                action={<LinkButton href={preview ? '/preview/support' : '/support'} variant="secondary">Open Help and Support</LinkButton>}
+              />
+            ) : (
+              bugReports.map((report) => {
+                const ctxSummary = formatBugContext(report.context);
+                return (
+                  <Card as="article" key={report.id} className="student-section">
+                    <div className="student-card-head">
+                      <div className="student-card-tags">
+                        <Tag>{BUG_REPORT_CATEGORY_LABEL[report.category] ?? report.category}</Tag>
+                      </div>
+                      <span className="ui-small student-muted">{formatDay(report.createdAt.slice(0, 10))}</span>
+                    </div>
+                    <p className="ui-small">{report.description}</p>
+                    {ctxSummary ? (
+                      <p className="rd-set-meta">{ctxSummary}</p>
+                    ) : null}
+                    <Timeline steps={buildBugReportSteps(report)} label="App report status" />
+                  </Card>
+                );
+              })
+            )}
+          </div>
+        )}
+      </div>
     </div>
   );
 }
