@@ -1,14 +1,18 @@
-'use client';
+"use client";
 
-import {useEffect, useSyncExternalStore} from 'react';
-import {useRouter} from 'next/navigation';
-import {refreshEpoch, subscribeFreshness} from '../../lib/data-freshness';
+import { useEffect, useSyncExternalStore } from "react";
+import { useRouter } from "next/navigation";
+import { refreshEpoch, subscribeFreshness } from "../../lib/data-freshness";
 
 /** Whether the connection can spare background requests (Chromium reports this; others assume yes). */
 function canWarm(): boolean {
-  const connection = (navigator as Navigator & {connection?: {saveData?: boolean; effectiveType?: string}}).connection;
+  const connection = (
+    navigator as Navigator & {
+      connection?: { saveData?: boolean; effectiveType?: string };
+    }
+  ).connection;
   if (connection?.saveData) return false;
-  return !/2g$/.test(connection?.effectiveType ?? '');
+  return !/2g$/.test(connection?.effectiveType ?? "");
 }
 
 /**
@@ -21,7 +25,11 @@ function canWarm(): boolean {
  * logged miss), which is when they should be fetched again. Tabs load one after another, not all at
  * once, so they never compete with the page the student is looking at.
  */
-export function useTabWarmup(hrefs: readonly string[], current: string, enabled: boolean) {
+export function useTabWarmup(
+  hrefs: readonly string[],
+  current: string,
+  enabled: boolean,
+) {
   const router = useRouter();
   // A refresh after the student changed data clears preloaded tabs; load them again once it is done.
   const epoch = useSyncExternalStore(subscribeFreshness, refreshEpoch, () => 0);
@@ -29,9 +37,17 @@ export function useTabWarmup(hrefs: readonly string[], current: string, enabled:
     if (!enabled || !canWarm()) return;
     const targets = hrefs.filter((href) => href !== current);
     const timers: number[] = [];
-    const start = () => targets.forEach((href, i) => timers.push(window.setTimeout(() => router.prefetch(href, {kind: 'full'}), i * 250)));
+    const start = () =>
+      targets.forEach((href, i) =>
+        timers.push(
+          window.setTimeout(
+            () => router.prefetch(href, { kind: "full" }),
+            i * 250,
+          ),
+        ),
+      );
     const idle = window.requestIdleCallback
-      ? window.requestIdleCallback(start, {timeout: 2000})
+      ? window.requestIdleCallback(start, { timeout: 2000 })
       : window.setTimeout(start, 1200);
     return () => {
       if (window.cancelIdleCallback) window.cancelIdleCallback(idle);

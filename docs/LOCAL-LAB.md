@@ -20,15 +20,15 @@ Open `http://127.0.0.1:4191/lab` in that computer's browser. The script binds on
 
 ## What “local” covers by phase
 
-| Phase | Local behavior exercised | Still not complete |
-|---|---|---|
-| M0 | Real local PostgreSQL/SMTP reviewer flow, role isolation and backup/restore in the existing suite | Real hosted sign-in, founder/lead gate; private deployment can be deferred if the founder explicitly revises the release plan |
-| M1 | Six base and two expansion fixture concepts, with nonclinical logic questions | Actual original cardiovascular notes, citations, questions and lead-approved curriculum |
-| M2 | Synthetic setup, confidence, miss capture, due queue and basic timing budget | Full student product, human medical approval and private pilot release |
-| M3 | Seeded balanced allocation; advancing a fake clock; unseen assessment; both-arm counts | Consent from real volunteers, five elapsed weeks, analysis and GO/ITERATE/STOP |
-| M4 | Optional expansion fixture content and eligible capture | Additional medically reviewed systems, offline PWA and Anki functionality |
-| M5 | Two versioned fixture profile identifiers | Real NEET PG/INI-CET session rule versions and curriculum breadth |
-| M6 | No hosted exposure; test summary export and production build | Signed public readiness review, legal approvals and live deployment |
-| M7 | Local correction log and revision increment, with persistence across reload | Real incident response, maintenance calendar and approved notices |
+| Phase | Local behavior exercised                                                                          | Still not complete                                                                                                            |
+| ----- | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| M0    | Real local PostgreSQL/SMTP reviewer flow, role isolation and backup/restore in the existing suite | Real hosted sign-in, founder/lead gate; private deployment can be deferred if the founder explicitly revises the release plan |
+| M1    | Six base and two expansion fixture concepts, with nonclinical logic questions                     | Actual original cardiovascular notes, citations, questions and lead-approved curriculum                                       |
+| M2    | Synthetic setup, confidence, miss capture, due queue and basic timing budget                      | Full student product, human medical approval and private pilot release                                                        |
+| M3    | Seeded balanced allocation; advancing a fake clock; unseen assessment; both-arm counts            | Consent from real volunteers, five elapsed weeks, analysis and GO/ITERATE/STOP                                                |
+| M4    | Optional expansion fixture content and eligible capture                                           | Additional medically reviewed systems, offline PWA and Anki functionality                                                     |
+| M5    | Two versioned fixture profile identifiers                                                         | Real NEET PG/INI-CET session rule versions and curriculum breadth                                                             |
+| M6    | No hosted exposure; test summary export and production build                                      | Signed public readiness review, legal approvals and live deployment                                                           |
+| M7    | Local correction log and revision increment, with persistence across reload                       | Real incident response, maintenance calendar and approved notices                                                             |
 
 The lab uses a temporary, local SQLite store for sessions and simulated clock control. The app's clinical reviewer service remains on PostgreSQL with Better Auth; Supabase is optional PostgreSQL hosting. The lab scheduler is intentionally simple, not FSRS or medical evidence. Do not wire its routes, fixture questions or results into a live deployment. The v3 gates in `PROJECT_STATE.md` are not bypassed.

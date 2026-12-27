@@ -3,118 +3,118 @@
 How to use: run them in order, one per new ChatGPT chat, in **Agent mode** (or a normal chat with web search on).
 Copy everything inside one box, paste, send, and save the file it returns under the batch name (for example `B001-RAD-R.jsonl`). Send the files to Claude.
 
-| # | Batch | Subject | Type | Jobs | Questions, about |
-|---|---|---|---|---|---|
-| 1 | [B001-RAD-R](#b001-rad-r) | Radiology | New concepts | RAD-R002, RAD-R003, RAD-R004, RAD-R005 | 168 |
-| 2 | [B002-RAD-R](#b002-rad-r) | Radiology | New concepts | RAD-R006, RAD-R007, RAD-R008, RAD-R009 | 168 |
-| 3 | [B003-RAD-R](#b003-rad-r) | Radiology | New concepts | RAD-R010 | 42 |
-| 4 | [B004-RAD-D](#b004-rad-d) | Radiology | Go deeper | RAD-D011, RAD-D012 | 31 |
-| 5 | [B005-RAD-I](#b005-rad-i) | Radiology | Images | RAD-I013, RAD-I014, RAD-I015, RAD-I016 | 28 |
-| 6 | [B006-RAD-I](#b006-rad-i) | Radiology | Images | RAD-I017, RAD-I018, RAD-I019, RAD-I020 | 28 |
-| 7 | [B007-RAD-I](#b007-rad-i) | Radiology | Images | RAD-I021, RAD-I022, RAD-I023, RAD-I024 | 28 |
-| 8 | [B008-RAD-I](#b008-rad-i) | Radiology | Images | RAD-I025, RAD-I026, RAD-I027, RAD-I028 | 28 |
-| 9 | [B009-RAD-I](#b009-rad-i) | Radiology | Images | RAD-I029, RAD-I030, RAD-I031, RAD-I032 | 28 |
-| 10 | [B010-RAD-I](#b010-rad-i) | Radiology | Images | RAD-I033, RAD-I034, RAD-I035, RAD-I036 | 28 |
-| 11 | [B011-RAD-I](#b011-rad-i) | Radiology | Images | RAD-I037, RAD-I038, RAD-I039, RAD-I040 | 28 |
-| 12 | [B012-RAD-I](#b012-rad-i) | Radiology | Images | RAD-I041, RAD-I042, RAD-I043, RAD-I044 | 28 |
-| 13 | [B013-RAD-I](#b013-rad-i) | Radiology | Images | RAD-I045, RAD-I046, RAD-I047, RAD-I048 | 28 |
-| 14 | [B014-PSY-R](#b014-psy-r) | Psychiatry | New concepts | PSY-R001, PSY-R002, PSY-R003, PSY-R004 | 168 |
-| 15 | [B015-PSY-R](#b015-psy-r) | Psychiatry | New concepts | PSY-R005, PSY-R006, PSY-R007, PSY-R008 | 168 |
-| 16 | [B016-PSY-R](#b016-psy-r) | Psychiatry | New concepts | PSY-R009, PSY-R010, PSY-R011, PSY-R012 | 168 |
-| 17 | [B017-PSY-R](#b017-psy-r) | Psychiatry | New concepts | PSY-R013 | 42 |
-| 18 | [B018-PSY-D](#b018-psy-d) | Psychiatry | Go deeper | PSY-D014, PSY-D015, PSY-D016, PSY-D017 | 95 |
-| 19 | [B019-ANA-R](#b019-ana-r) | Anaesthesia | New concepts | ANA-R001, ANA-R002, ANA-R003, ANA-R004 | 168 |
-| 20 | [B020-ANA-R](#b020-ana-r) | Anaesthesia | New concepts | ANA-R005, ANA-R006, ANA-R007, ANA-R008 | 168 |
-| 21 | [B021-ANA-R](#b021-ana-r) | Anaesthesia | New concepts | ANA-R009, ANA-R010, ANA-R011, ANA-R012 | 168 |
-| 22 | [B022-ANA-R](#b022-ana-r) | Anaesthesia | New concepts | ANA-R013, ANA-R014 | 84 |
-| 23 | [B023-ANA-D](#b023-ana-d) | Anaesthesia | Go deeper | ANA-D015, ANA-D016, ANA-D017 | 59 |
-| 24 | [B024-DER-R](#b024-der-r) | Dermatology | New concepts | DER-R001, DER-R002, DER-R003, DER-R004 | 168 |
-| 25 | [B025-DER-R](#b025-der-r) | Dermatology | New concepts | DER-R005, DER-R006, DER-R007 | 126 |
-| 26 | [B026-DER-D](#b026-der-d) | Dermatology | Go deeper | DER-D008, DER-D009, DER-D010, DER-D011 | 112 |
-| 27 | [B027-DER-D](#b027-der-d) | Dermatology | Go deeper | DER-D012 | 20 |
-| 28 | [B028-DER-I](#b028-der-i) | Dermatology | Images | DER-I013, DER-I014, DER-I015, DER-I016 | 28 |
-| 29 | [B029-DER-I](#b029-der-i) | Dermatology | Images | DER-I017, DER-I018, DER-I019, DER-I020 | 28 |
-| 30 | [B030-DER-I](#b030-der-i) | Dermatology | Images | DER-I021, DER-I022, DER-I023, DER-I024 | 28 |
-| 31 | [B031-DER-I](#b031-der-i) | Dermatology | Images | DER-I025, DER-I026, DER-I027, DER-I028 | 28 |
-| 32 | [B032-DER-I](#b032-der-i) | Dermatology | Images | DER-I029, DER-I030, DER-I031, DER-I032 | 28 |
-| 33 | [B033-DER-I](#b033-der-i) | Dermatology | Images | DER-I033, DER-I034, DER-I035, DER-I036 | 28 |
-| 34 | [B034-DER-I](#b034-der-i) | Dermatology | Images | DER-I037, DER-I038, DER-I039, DER-I040 | 28 |
-| 35 | [B035-DER-I](#b035-der-i) | Dermatology | Images | DER-I041 | 7 |
-| 36 | [B036-ENT-R](#b036-ent-r) | ENT | New concepts | ENT-R001, ENT-R002, ENT-R003, ENT-R004 | 168 |
-| 37 | [B037-ENT-R](#b037-ent-r) | ENT | New concepts | ENT-R005, ENT-R006, ENT-R007, ENT-R008 | 168 |
-| 38 | [B038-ENT-R](#b038-ent-r) | ENT | New concepts | ENT-R009, ENT-R010, ENT-R011, ENT-R012 | 168 |
-| 39 | [B039-ENT-R](#b039-ent-r) | ENT | New concepts | ENT-R013, ENT-R014, ENT-R015, ENT-R016 | 168 |
-| 40 | [B040-ENT-D](#b040-ent-d) | ENT | Go deeper | ENT-D017, ENT-D018, ENT-D019, ENT-D020 | 112 |
-| 41 | [B041-ENT-D](#b041-ent-d) | ENT | Go deeper | ENT-D021 | 11 |
-| 42 | [B042-ENT-I](#b042-ent-i) | ENT | Images | ENT-I022, ENT-I023, ENT-I024, ENT-I025 | 28 |
-| 43 | [B043-ENT-I](#b043-ent-i) | ENT | Images | ENT-I026, ENT-I027, ENT-I028, ENT-I029 | 28 |
-| 44 | [B044-ENT-I](#b044-ent-i) | ENT | Images | ENT-I030 | 7 |
-| 45 | [B045-OPH-R](#b045-oph-r) | Ophthalmology | New concepts | OPH-R001, OPH-R002, OPH-R003, OPH-R004 | 168 |
-| 46 | [B046-OPH-R](#b046-oph-r) | Ophthalmology | New concepts | OPH-R005, OPH-R006, OPH-R007, OPH-R008 | 168 |
-| 47 | [B047-OPH-R](#b047-oph-r) | Ophthalmology | New concepts | OPH-R009, OPH-R010, OPH-R011, OPH-R012 | 168 |
-| 48 | [B048-OPH-R](#b048-oph-r) | Ophthalmology | New concepts | OPH-R013, OPH-R014 | 84 |
-| 49 | [B049-OPH-D](#b049-oph-d) | Ophthalmology | Go deeper | OPH-D015, OPH-D016, OPH-D017, OPH-D018 | 112 |
-| 50 | [B050-OPH-D](#b050-oph-d) | Ophthalmology | Go deeper | OPH-D019 | 11 |
-| 51 | [B051-OPH-I](#b051-oph-i) | Ophthalmology | Images | OPH-I020, OPH-I021, OPH-I022, OPH-I023 | 28 |
-| 52 | [B052-OPH-I](#b052-oph-i) | Ophthalmology | Images | OPH-I024, OPH-I025, OPH-I026, OPH-I027 | 28 |
-| 53 | [B053-OPH-I](#b053-oph-i) | Ophthalmology | Images | OPH-I028, OPH-I029, OPH-I030, OPH-I031 | 28 |
-| 54 | [B054-OPH-I](#b054-oph-i) | Ophthalmology | Images | OPH-I032, OPH-I033, OPH-I034, OPH-I035 | 28 |
-| 55 | [B055-OPH-I](#b055-oph-i) | Ophthalmology | Images | OPH-I036, OPH-I037, OPH-I038, OPH-I039 | 28 |
-| 56 | [B056-OPH-I](#b056-oph-i) | Ophthalmology | Images | OPH-I040 | 7 |
-| 57 | [B057-FMT-R](#b057-fmt-r) | Forensic Medicine | New concepts | FMT-R001, FMT-R002, FMT-R003, FMT-R004 | 168 |
-| 58 | [B058-FMT-R](#b058-fmt-r) | Forensic Medicine | New concepts | FMT-R005, FMT-R006, FMT-R007, FMT-R008 | 168 |
-| 59 | [B059-FMT-R](#b059-fmt-r) | Forensic Medicine | New concepts | FMT-R009, FMT-R010, FMT-R011, FMT-R012 | 168 |
-| 60 | [B060-FMT-R](#b060-fmt-r) | Forensic Medicine | New concepts | FMT-R013 | 42 |
-| 61 | [B061-FMT-D](#b061-fmt-d) | Forensic Medicine | Go deeper | FMT-D014, FMT-D015, FMT-D016, FMT-D017 | 112 |
-| 62 | [B062-FMT-D](#b062-fmt-d) | Forensic Medicine | Go deeper | FMT-D018, FMT-D019, FMT-D020, FMT-D021 | 87 |
-| 63 | [B063-FMT-I](#b063-fmt-i) | Forensic Medicine | Images | FMT-I022, FMT-I023, FMT-I024, FMT-I025 | 28 |
-| 64 | [B064-FMT-I](#b064-fmt-i) | Forensic Medicine | Images | FMT-I026, FMT-I027, FMT-I028, FMT-I029 | 28 |
-| 65 | [B065-FMT-I](#b065-fmt-i) | Forensic Medicine | Images | FMT-I030, FMT-I031, FMT-I032 | 21 |
-| 66 | [B066-ORT-R](#b066-ort-r) | Orthopaedics | New concepts | ORT-R001, ORT-R002, ORT-R003, ORT-R004 | 168 |
-| 67 | [B067-ORT-R](#b067-ort-r) | Orthopaedics | New concepts | ORT-R005, ORT-R006, ORT-R007, ORT-R008 | 168 |
-| 68 | [B068-ORT-D](#b068-ort-d) | Orthopaedics | Go deeper | ORT-D009, ORT-D010, ORT-D011, ORT-D012 | 112 |
-| 69 | [B069-ORT-D](#b069-ort-d) | Orthopaedics | Go deeper | ORT-D013, ORT-D014, ORT-D015, ORT-D016 | 106 |
-| 70 | [B070-ORT-I](#b070-ort-i) | Orthopaedics | Images | ORT-I017, ORT-I018, ORT-I019, ORT-I020 | 28 |
-| 71 | [B071-ORT-I](#b071-ort-i) | Orthopaedics | Images | ORT-I021, ORT-I022, ORT-I023, ORT-I024 | 28 |
-| 72 | [B072-ORT-I](#b072-ort-i) | Orthopaedics | Images | ORT-I025, ORT-I026, ORT-I027 | 21 |
-| 73 | [B073-PED-R](#b073-ped-r) | Pediatrics | New concepts | PED-R001, PED-R002, PED-R003, PED-R004 | 168 |
-| 74 | [B074-PED-R](#b074-ped-r) | Pediatrics | New concepts | PED-R005, PED-R006, PED-R007, PED-R008 | 168 |
-| 75 | [B075-PED-R](#b075-ped-r) | Pediatrics | New concepts | PED-R009, PED-R010, PED-R011, PED-R012 | 168 |
-| 76 | [B076-PED-R](#b076-ped-r) | Pediatrics | New concepts | PED-R013, PED-R014, PED-R015, PED-R016 | 168 |
-| 77 | [B077-PED-D](#b077-ped-d) | Pediatrics | Go deeper | PED-D017, PED-D018, PED-D019, PED-D020 | 112 |
-| 78 | [B078-PED-D](#b078-ped-d) | Pediatrics | Go deeper | PED-D021, PED-D022, PED-D023, PED-D024 | 112 |
-| 79 | [B079-PED-D](#b079-ped-d) | Pediatrics | Go deeper | PED-D025, PED-D026, PED-D027, PED-D028 | 104 |
-| 80 | [B080-PED-I](#b080-ped-i) | Pediatrics | Images | PED-I029, PED-I030, PED-I031, PED-I032 | 28 |
-| 81 | [B081-BIO-R](#b081-bio-r) | Biochemistry | New concepts | BIO-R001, BIO-R002, BIO-R003, BIO-R004 | 168 |
-| 82 | [B082-BIO-R](#b082-bio-r) | Biochemistry | New concepts | BIO-R005, BIO-R006, BIO-R007, BIO-R008 | 168 |
-| 83 | [B083-BIO-R](#b083-bio-r) | Biochemistry | New concepts | BIO-R009, BIO-R010, BIO-R011, BIO-R012 | 168 |
-| 84 | [B084-BIO-R](#b084-bio-r) | Biochemistry | New concepts | BIO-R013, BIO-R014, BIO-R015, BIO-R016 | 168 |
-| 85 | [B085-BIO-D](#b085-bio-d) | Biochemistry | Go deeper | BIO-D017, BIO-D018, BIO-D019, BIO-D020 | 112 |
-| 86 | [B086-BIO-D](#b086-bio-d) | Biochemistry | Go deeper | BIO-D021, BIO-D022, BIO-D023, BIO-D024 | 112 |
-| 87 | [B087-BIO-D](#b087-bio-d) | Biochemistry | Go deeper | BIO-D025, BIO-D026, BIO-D027, BIO-D028 | 112 |
-| 88 | [B088-BIO-D](#b088-bio-d) | Biochemistry | Go deeper | BIO-D029, BIO-D030 | 45 |
-| 89 | [B089-ANT-R](#b089-ant-r) | Anatomy | New concepts | ANT-R001, ANT-R002, ANT-R003, ANT-R004 | 168 |
-| 90 | [B090-ANT-R](#b090-ant-r) | Anatomy | New concepts | ANT-R005, ANT-R006, ANT-R007, ANT-R008 | 168 |
-| 91 | [B091-ANT-R](#b091-ant-r) | Anatomy | New concepts | ANT-R009, ANT-R010, ANT-R011, ANT-R012 | 168 |
-| 92 | [B092-ANT-R](#b092-ant-r) | Anatomy | New concepts | ANT-R013, ANT-R014, ANT-R015, ANT-R016 | 168 |
-| 93 | [B093-ANT-R](#b093-ant-r) | Anatomy | New concepts | ANT-R017, ANT-R018, ANT-R019, ANT-R020 | 168 |
-| 94 | [B094-ANT-R](#b094-ant-r) | Anatomy | New concepts | ANT-R021, ANT-R022, ANT-R023, ANT-R024 | 168 |
-| 95 | [B095-ANT-R](#b095-ant-r) | Anatomy | New concepts | ANT-R025, ANT-R026, ANT-R027 | 126 |
-| 96 | [B096-ANT-D](#b096-ant-d) | Anatomy | Go deeper | ANT-D028, ANT-D029, ANT-D030, ANT-D031 | 112 |
-| 97 | [B097-ANT-D](#b097-ant-d) | Anatomy | Go deeper | ANT-D032, ANT-D033, ANT-D034, ANT-D035 | 112 |
-| 98 | [B098-ANT-D](#b098-ant-d) | Anatomy | Go deeper | ANT-D036, ANT-D037 | 39 |
-| 99 | [B099-ANT-I](#b099-ant-i) | Anatomy | Images | ANT-I038, ANT-I039, ANT-I040, ANT-I041 | 28 |
-| 100 | [B100-ANT-I](#b100-ant-i) | Anatomy | Images | ANT-I042, ANT-I043, ANT-I044, ANT-I045 | 28 |
-| 101 | [B101-ANT-I](#b101-ant-i) | Anatomy | Images | ANT-I046, ANT-I047, ANT-I048, ANT-I049 | 28 |
-| 102 | [B102-ANT-I](#b102-ant-i) | Anatomy | Images | ANT-I050, ANT-I051, ANT-I052, ANT-I053 | 28 |
-| 103 | [B103-ANT-I](#b103-ant-i) | Anatomy | Images | ANT-I054, ANT-I055, ANT-I056, ANT-I057 | 28 |
-| 104 | [B104-ANT-I](#b104-ant-i) | Anatomy | Images | ANT-I058 | 7 |
-| 105 | [B105-PHY-R](#b105-phy-r) | Physiology | New concepts | PHY-R001, PHY-R002, PHY-R003, PHY-R004 | 168 |
-| 106 | [B106-PHY-R](#b106-phy-r) | Physiology | New concepts | PHY-R005, PHY-R006, PHY-R007, PHY-R008 | 168 |
-| 107 | [B107-PHY-R](#b107-phy-r) | Physiology | New concepts | PHY-R009 | 42 |
-| 108 | [B108-PHY-D](#b108-phy-d) | Physiology | Go deeper | PHY-D010, PHY-D011, PHY-D012, PHY-D013 | 112 |
-| 109 | [B109-PHY-D](#b109-phy-d) | Physiology | Go deeper | PHY-D014, PHY-D015, PHY-D016, PHY-D017 | 112 |
-| 110 | [B110-PHY-D](#b110-phy-d) | Physiology | Go deeper | PHY-D018 | 28 |
+| #   | Batch                     | Subject           | Type         | Jobs                                   | Questions, about |
+| --- | ------------------------- | ----------------- | ------------ | -------------------------------------- | ---------------- |
+| 1   | [B001-RAD-R](#b001-rad-r) | Radiology         | New concepts | RAD-R002, RAD-R003, RAD-R004, RAD-R005 | 168              |
+| 2   | [B002-RAD-R](#b002-rad-r) | Radiology         | New concepts | RAD-R006, RAD-R007, RAD-R008, RAD-R009 | 168              |
+| 3   | [B003-RAD-R](#b003-rad-r) | Radiology         | New concepts | RAD-R010                               | 42               |
+| 4   | [B004-RAD-D](#b004-rad-d) | Radiology         | Go deeper    | RAD-D011, RAD-D012                     | 31               |
+| 5   | [B005-RAD-I](#b005-rad-i) | Radiology         | Images       | RAD-I013, RAD-I014, RAD-I015, RAD-I016 | 28               |
+| 6   | [B006-RAD-I](#b006-rad-i) | Radiology         | Images       | RAD-I017, RAD-I018, RAD-I019, RAD-I020 | 28               |
+| 7   | [B007-RAD-I](#b007-rad-i) | Radiology         | Images       | RAD-I021, RAD-I022, RAD-I023, RAD-I024 | 28               |
+| 8   | [B008-RAD-I](#b008-rad-i) | Radiology         | Images       | RAD-I025, RAD-I026, RAD-I027, RAD-I028 | 28               |
+| 9   | [B009-RAD-I](#b009-rad-i) | Radiology         | Images       | RAD-I029, RAD-I030, RAD-I031, RAD-I032 | 28               |
+| 10  | [B010-RAD-I](#b010-rad-i) | Radiology         | Images       | RAD-I033, RAD-I034, RAD-I035, RAD-I036 | 28               |
+| 11  | [B011-RAD-I](#b011-rad-i) | Radiology         | Images       | RAD-I037, RAD-I038, RAD-I039, RAD-I040 | 28               |
+| 12  | [B012-RAD-I](#b012-rad-i) | Radiology         | Images       | RAD-I041, RAD-I042, RAD-I043, RAD-I044 | 28               |
+| 13  | [B013-RAD-I](#b013-rad-i) | Radiology         | Images       | RAD-I045, RAD-I046, RAD-I047, RAD-I048 | 28               |
+| 14  | [B014-PSY-R](#b014-psy-r) | Psychiatry        | New concepts | PSY-R001, PSY-R002, PSY-R003, PSY-R004 | 168              |
+| 15  | [B015-PSY-R](#b015-psy-r) | Psychiatry        | New concepts | PSY-R005, PSY-R006, PSY-R007, PSY-R008 | 168              |
+| 16  | [B016-PSY-R](#b016-psy-r) | Psychiatry        | New concepts | PSY-R009, PSY-R010, PSY-R011, PSY-R012 | 168              |
+| 17  | [B017-PSY-R](#b017-psy-r) | Psychiatry        | New concepts | PSY-R013                               | 42               |
+| 18  | [B018-PSY-D](#b018-psy-d) | Psychiatry        | Go deeper    | PSY-D014, PSY-D015, PSY-D016, PSY-D017 | 95               |
+| 19  | [B019-ANA-R](#b019-ana-r) | Anaesthesia       | New concepts | ANA-R001, ANA-R002, ANA-R003, ANA-R004 | 168              |
+| 20  | [B020-ANA-R](#b020-ana-r) | Anaesthesia       | New concepts | ANA-R005, ANA-R006, ANA-R007, ANA-R008 | 168              |
+| 21  | [B021-ANA-R](#b021-ana-r) | Anaesthesia       | New concepts | ANA-R009, ANA-R010, ANA-R011, ANA-R012 | 168              |
+| 22  | [B022-ANA-R](#b022-ana-r) | Anaesthesia       | New concepts | ANA-R013, ANA-R014                     | 84               |
+| 23  | [B023-ANA-D](#b023-ana-d) | Anaesthesia       | Go deeper    | ANA-D015, ANA-D016, ANA-D017           | 59               |
+| 24  | [B024-DER-R](#b024-der-r) | Dermatology       | New concepts | DER-R001, DER-R002, DER-R003, DER-R004 | 168              |
+| 25  | [B025-DER-R](#b025-der-r) | Dermatology       | New concepts | DER-R005, DER-R006, DER-R007           | 126              |
+| 26  | [B026-DER-D](#b026-der-d) | Dermatology       | Go deeper    | DER-D008, DER-D009, DER-D010, DER-D011 | 112              |
+| 27  | [B027-DER-D](#b027-der-d) | Dermatology       | Go deeper    | DER-D012                               | 20               |
+| 28  | [B028-DER-I](#b028-der-i) | Dermatology       | Images       | DER-I013, DER-I014, DER-I015, DER-I016 | 28               |
+| 29  | [B029-DER-I](#b029-der-i) | Dermatology       | Images       | DER-I017, DER-I018, DER-I019, DER-I020 | 28               |
+| 30  | [B030-DER-I](#b030-der-i) | Dermatology       | Images       | DER-I021, DER-I022, DER-I023, DER-I024 | 28               |
+| 31  | [B031-DER-I](#b031-der-i) | Dermatology       | Images       | DER-I025, DER-I026, DER-I027, DER-I028 | 28               |
+| 32  | [B032-DER-I](#b032-der-i) | Dermatology       | Images       | DER-I029, DER-I030, DER-I031, DER-I032 | 28               |
+| 33  | [B033-DER-I](#b033-der-i) | Dermatology       | Images       | DER-I033, DER-I034, DER-I035, DER-I036 | 28               |
+| 34  | [B034-DER-I](#b034-der-i) | Dermatology       | Images       | DER-I037, DER-I038, DER-I039, DER-I040 | 28               |
+| 35  | [B035-DER-I](#b035-der-i) | Dermatology       | Images       | DER-I041                               | 7                |
+| 36  | [B036-ENT-R](#b036-ent-r) | ENT               | New concepts | ENT-R001, ENT-R002, ENT-R003, ENT-R004 | 168              |
+| 37  | [B037-ENT-R](#b037-ent-r) | ENT               | New concepts | ENT-R005, ENT-R006, ENT-R007, ENT-R008 | 168              |
+| 38  | [B038-ENT-R](#b038-ent-r) | ENT               | New concepts | ENT-R009, ENT-R010, ENT-R011, ENT-R012 | 168              |
+| 39  | [B039-ENT-R](#b039-ent-r) | ENT               | New concepts | ENT-R013, ENT-R014, ENT-R015, ENT-R016 | 168              |
+| 40  | [B040-ENT-D](#b040-ent-d) | ENT               | Go deeper    | ENT-D017, ENT-D018, ENT-D019, ENT-D020 | 112              |
+| 41  | [B041-ENT-D](#b041-ent-d) | ENT               | Go deeper    | ENT-D021                               | 11               |
+| 42  | [B042-ENT-I](#b042-ent-i) | ENT               | Images       | ENT-I022, ENT-I023, ENT-I024, ENT-I025 | 28               |
+| 43  | [B043-ENT-I](#b043-ent-i) | ENT               | Images       | ENT-I026, ENT-I027, ENT-I028, ENT-I029 | 28               |
+| 44  | [B044-ENT-I](#b044-ent-i) | ENT               | Images       | ENT-I030                               | 7                |
+| 45  | [B045-OPH-R](#b045-oph-r) | Ophthalmology     | New concepts | OPH-R001, OPH-R002, OPH-R003, OPH-R004 | 168              |
+| 46  | [B046-OPH-R](#b046-oph-r) | Ophthalmology     | New concepts | OPH-R005, OPH-R006, OPH-R007, OPH-R008 | 168              |
+| 47  | [B047-OPH-R](#b047-oph-r) | Ophthalmology     | New concepts | OPH-R009, OPH-R010, OPH-R011, OPH-R012 | 168              |
+| 48  | [B048-OPH-R](#b048-oph-r) | Ophthalmology     | New concepts | OPH-R013, OPH-R014                     | 84               |
+| 49  | [B049-OPH-D](#b049-oph-d) | Ophthalmology     | Go deeper    | OPH-D015, OPH-D016, OPH-D017, OPH-D018 | 112              |
+| 50  | [B050-OPH-D](#b050-oph-d) | Ophthalmology     | Go deeper    | OPH-D019                               | 11               |
+| 51  | [B051-OPH-I](#b051-oph-i) | Ophthalmology     | Images       | OPH-I020, OPH-I021, OPH-I022, OPH-I023 | 28               |
+| 52  | [B052-OPH-I](#b052-oph-i) | Ophthalmology     | Images       | OPH-I024, OPH-I025, OPH-I026, OPH-I027 | 28               |
+| 53  | [B053-OPH-I](#b053-oph-i) | Ophthalmology     | Images       | OPH-I028, OPH-I029, OPH-I030, OPH-I031 | 28               |
+| 54  | [B054-OPH-I](#b054-oph-i) | Ophthalmology     | Images       | OPH-I032, OPH-I033, OPH-I034, OPH-I035 | 28               |
+| 55  | [B055-OPH-I](#b055-oph-i) | Ophthalmology     | Images       | OPH-I036, OPH-I037, OPH-I038, OPH-I039 | 28               |
+| 56  | [B056-OPH-I](#b056-oph-i) | Ophthalmology     | Images       | OPH-I040                               | 7                |
+| 57  | [B057-FMT-R](#b057-fmt-r) | Forensic Medicine | New concepts | FMT-R001, FMT-R002, FMT-R003, FMT-R004 | 168              |
+| 58  | [B058-FMT-R](#b058-fmt-r) | Forensic Medicine | New concepts | FMT-R005, FMT-R006, FMT-R007, FMT-R008 | 168              |
+| 59  | [B059-FMT-R](#b059-fmt-r) | Forensic Medicine | New concepts | FMT-R009, FMT-R010, FMT-R011, FMT-R012 | 168              |
+| 60  | [B060-FMT-R](#b060-fmt-r) | Forensic Medicine | New concepts | FMT-R013                               | 42               |
+| 61  | [B061-FMT-D](#b061-fmt-d) | Forensic Medicine | Go deeper    | FMT-D014, FMT-D015, FMT-D016, FMT-D017 | 112              |
+| 62  | [B062-FMT-D](#b062-fmt-d) | Forensic Medicine | Go deeper    | FMT-D018, FMT-D019, FMT-D020, FMT-D021 | 87               |
+| 63  | [B063-FMT-I](#b063-fmt-i) | Forensic Medicine | Images       | FMT-I022, FMT-I023, FMT-I024, FMT-I025 | 28               |
+| 64  | [B064-FMT-I](#b064-fmt-i) | Forensic Medicine | Images       | FMT-I026, FMT-I027, FMT-I028, FMT-I029 | 28               |
+| 65  | [B065-FMT-I](#b065-fmt-i) | Forensic Medicine | Images       | FMT-I030, FMT-I031, FMT-I032           | 21               |
+| 66  | [B066-ORT-R](#b066-ort-r) | Orthopaedics      | New concepts | ORT-R001, ORT-R002, ORT-R003, ORT-R004 | 168              |
+| 67  | [B067-ORT-R](#b067-ort-r) | Orthopaedics      | New concepts | ORT-R005, ORT-R006, ORT-R007, ORT-R008 | 168              |
+| 68  | [B068-ORT-D](#b068-ort-d) | Orthopaedics      | Go deeper    | ORT-D009, ORT-D010, ORT-D011, ORT-D012 | 112              |
+| 69  | [B069-ORT-D](#b069-ort-d) | Orthopaedics      | Go deeper    | ORT-D013, ORT-D014, ORT-D015, ORT-D016 | 106              |
+| 70  | [B070-ORT-I](#b070-ort-i) | Orthopaedics      | Images       | ORT-I017, ORT-I018, ORT-I019, ORT-I020 | 28               |
+| 71  | [B071-ORT-I](#b071-ort-i) | Orthopaedics      | Images       | ORT-I021, ORT-I022, ORT-I023, ORT-I024 | 28               |
+| 72  | [B072-ORT-I](#b072-ort-i) | Orthopaedics      | Images       | ORT-I025, ORT-I026, ORT-I027           | 21               |
+| 73  | [B073-PED-R](#b073-ped-r) | Pediatrics        | New concepts | PED-R001, PED-R002, PED-R003, PED-R004 | 168              |
+| 74  | [B074-PED-R](#b074-ped-r) | Pediatrics        | New concepts | PED-R005, PED-R006, PED-R007, PED-R008 | 168              |
+| 75  | [B075-PED-R](#b075-ped-r) | Pediatrics        | New concepts | PED-R009, PED-R010, PED-R011, PED-R012 | 168              |
+| 76  | [B076-PED-R](#b076-ped-r) | Pediatrics        | New concepts | PED-R013, PED-R014, PED-R015, PED-R016 | 168              |
+| 77  | [B077-PED-D](#b077-ped-d) | Pediatrics        | Go deeper    | PED-D017, PED-D018, PED-D019, PED-D020 | 112              |
+| 78  | [B078-PED-D](#b078-ped-d) | Pediatrics        | Go deeper    | PED-D021, PED-D022, PED-D023, PED-D024 | 112              |
+| 79  | [B079-PED-D](#b079-ped-d) | Pediatrics        | Go deeper    | PED-D025, PED-D026, PED-D027, PED-D028 | 104              |
+| 80  | [B080-PED-I](#b080-ped-i) | Pediatrics        | Images       | PED-I029, PED-I030, PED-I031, PED-I032 | 28               |
+| 81  | [B081-BIO-R](#b081-bio-r) | Biochemistry      | New concepts | BIO-R001, BIO-R002, BIO-R003, BIO-R004 | 168              |
+| 82  | [B082-BIO-R](#b082-bio-r) | Biochemistry      | New concepts | BIO-R005, BIO-R006, BIO-R007, BIO-R008 | 168              |
+| 83  | [B083-BIO-R](#b083-bio-r) | Biochemistry      | New concepts | BIO-R009, BIO-R010, BIO-R011, BIO-R012 | 168              |
+| 84  | [B084-BIO-R](#b084-bio-r) | Biochemistry      | New concepts | BIO-R013, BIO-R014, BIO-R015, BIO-R016 | 168              |
+| 85  | [B085-BIO-D](#b085-bio-d) | Biochemistry      | Go deeper    | BIO-D017, BIO-D018, BIO-D019, BIO-D020 | 112              |
+| 86  | [B086-BIO-D](#b086-bio-d) | Biochemistry      | Go deeper    | BIO-D021, BIO-D022, BIO-D023, BIO-D024 | 112              |
+| 87  | [B087-BIO-D](#b087-bio-d) | Biochemistry      | Go deeper    | BIO-D025, BIO-D026, BIO-D027, BIO-D028 | 112              |
+| 88  | [B088-BIO-D](#b088-bio-d) | Biochemistry      | Go deeper    | BIO-D029, BIO-D030                     | 45               |
+| 89  | [B089-ANT-R](#b089-ant-r) | Anatomy           | New concepts | ANT-R001, ANT-R002, ANT-R003, ANT-R004 | 168              |
+| 90  | [B090-ANT-R](#b090-ant-r) | Anatomy           | New concepts | ANT-R005, ANT-R006, ANT-R007, ANT-R008 | 168              |
+| 91  | [B091-ANT-R](#b091-ant-r) | Anatomy           | New concepts | ANT-R009, ANT-R010, ANT-R011, ANT-R012 | 168              |
+| 92  | [B092-ANT-R](#b092-ant-r) | Anatomy           | New concepts | ANT-R013, ANT-R014, ANT-R015, ANT-R016 | 168              |
+| 93  | [B093-ANT-R](#b093-ant-r) | Anatomy           | New concepts | ANT-R017, ANT-R018, ANT-R019, ANT-R020 | 168              |
+| 94  | [B094-ANT-R](#b094-ant-r) | Anatomy           | New concepts | ANT-R021, ANT-R022, ANT-R023, ANT-R024 | 168              |
+| 95  | [B095-ANT-R](#b095-ant-r) | Anatomy           | New concepts | ANT-R025, ANT-R026, ANT-R027           | 126              |
+| 96  | [B096-ANT-D](#b096-ant-d) | Anatomy           | Go deeper    | ANT-D028, ANT-D029, ANT-D030, ANT-D031 | 112              |
+| 97  | [B097-ANT-D](#b097-ant-d) | Anatomy           | Go deeper    | ANT-D032, ANT-D033, ANT-D034, ANT-D035 | 112              |
+| 98  | [B098-ANT-D](#b098-ant-d) | Anatomy           | Go deeper    | ANT-D036, ANT-D037                     | 39               |
+| 99  | [B099-ANT-I](#b099-ant-i) | Anatomy           | Images       | ANT-I038, ANT-I039, ANT-I040, ANT-I041 | 28               |
+| 100 | [B100-ANT-I](#b100-ant-i) | Anatomy           | Images       | ANT-I042, ANT-I043, ANT-I044, ANT-I045 | 28               |
+| 101 | [B101-ANT-I](#b101-ant-i) | Anatomy           | Images       | ANT-I046, ANT-I047, ANT-I048, ANT-I049 | 28               |
+| 102 | [B102-ANT-I](#b102-ant-i) | Anatomy           | Images       | ANT-I050, ANT-I051, ANT-I052, ANT-I053 | 28               |
+| 103 | [B103-ANT-I](#b103-ant-i) | Anatomy           | Images       | ANT-I054, ANT-I055, ANT-I056, ANT-I057 | 28               |
+| 104 | [B104-ANT-I](#b104-ant-i) | Anatomy           | Images       | ANT-I058                               | 7                |
+| 105 | [B105-PHY-R](#b105-phy-r) | Physiology        | New concepts | PHY-R001, PHY-R002, PHY-R003, PHY-R004 | 168              |
+| 106 | [B106-PHY-R](#b106-phy-r) | Physiology        | New concepts | PHY-R005, PHY-R006, PHY-R007, PHY-R008 | 168              |
+| 107 | [B107-PHY-R](#b107-phy-r) | Physiology        | New concepts | PHY-R009                               | 42               |
+| 108 | [B108-PHY-D](#b108-phy-d) | Physiology        | Go deeper    | PHY-D010, PHY-D011, PHY-D012, PHY-D013 | 112              |
+| 109 | [B109-PHY-D](#b109-phy-d) | Physiology        | Go deeper    | PHY-D014, PHY-D015, PHY-D016, PHY-D017 | 112              |
+| 110 | [B110-PHY-D](#b110-phy-d) | Physiology        | Go deeper    | PHY-D018                               | 28               |
 
 ## B001-RAD-R
 

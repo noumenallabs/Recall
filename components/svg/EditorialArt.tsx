@@ -8,7 +8,10 @@ export function OmrSheetHero({ className }: { className?: string }) {
   const cols = [62, 102, 142, 182];
 
   return (
-    <figure className={className} style={{ position: 'relative', display: 'inline-block', margin: 0 }}>
+    <figure
+      className={className}
+      style={{ position: "relative", display: "inline-block", margin: 0 }}
+    >
       <svg
         width={280}
         height={180}
@@ -16,13 +19,37 @@ export function OmrSheetHero({ className }: { className?: string }) {
         fill="none"
         role="img"
         aria-label="Marked OMR answer sheet showing a trap on question 2 corrected in red pen"
-        style={{ display: 'block', maxWidth: '100%', height: 'auto' }}
+        style={{ display: "block", maxWidth: "100%", height: "auto" }}
       >
-        <rect x="6" y="6" width="268" height="168" rx="8" fill="var(--surface)" stroke="var(--line-strong)" strokeWidth="1.5" />
-        <line x1="42" y1="6" x2="42" y2="174" stroke="var(--line-strong)" strokeWidth="1.2" />
+        <rect
+          x="6"
+          y="6"
+          width="268"
+          height="168"
+          rx="8"
+          fill="var(--surface)"
+          stroke="var(--line-strong)"
+          strokeWidth="1.5"
+        />
+        <line
+          x1="42"
+          y1="6"
+          x2="42"
+          y2="174"
+          stroke="var(--line-strong)"
+          strokeWidth="1.2"
+        />
         {rows.map((row, rIdx) => (
           <g key={rIdx}>
-            <line x1="16" y1={row.y} x2="32" y2={row.y} stroke="var(--ink-2)" strokeWidth="1.5" strokeLinecap="round" />
+            <line
+              x1="16"
+              y1={row.y}
+              x2="32"
+              y2={row.y}
+              stroke="var(--ink-2)"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+            />
             {cols.map((cx, cIdx) => {
               const isFilled = row.filled === cIdx;
               const isKey = row.wrong && row.key === cIdx;
@@ -32,14 +59,30 @@ export function OmrSheetHero({ className }: { className?: string }) {
                     cx={cx}
                     cy={row.y}
                     r="9.5"
-                    fill={isFilled ? 'var(--ink-blue)' : 'none'}
-                    stroke={isKey ? 'var(--ok)' : isFilled ? 'var(--ink-blue)' : 'var(--ink-2)'}
-                    strokeWidth={isKey ? '2' : '1.4'}
+                    fill={isFilled ? "var(--ink-blue)" : "none"}
+                    stroke={
+                      isKey
+                        ? "var(--ok)"
+                        : isFilled
+                          ? "var(--ink-blue)"
+                          : "var(--ink-2)"
+                    }
+                    strokeWidth={isKey ? "2" : "1.4"}
                   />
                   {row.wrong && isFilled && (
                     <>
-                      <path d={`M ${cx - 12} ${row.y - 10} L ${cx + 12} ${row.y + 10}`} stroke="var(--pen)" strokeWidth="2.1" strokeLinecap="round" />
-                      <path d={`M ${cx + 12} ${row.y - 10} L ${cx - 12} ${row.y + 10}`} stroke="var(--pen)" strokeWidth="2.1" strokeLinecap="round" />
+                      <path
+                        d={`M ${cx - 12} ${row.y - 10} L ${cx + 12} ${row.y + 10}`}
+                        stroke="var(--pen)"
+                        strokeWidth="2.1"
+                        strokeLinecap="round"
+                      />
+                      <path
+                        d={`M ${cx + 12} ${row.y - 10} L ${cx - 12} ${row.y + 10}`}
+                        stroke="var(--pen)"
+                        strokeWidth="2.1"
+                        strokeLinecap="round"
+                      />
                       <path
                         d={`M ${cx + 6} ${row.y - 12} Q ${cx + 22} ${row.y - 24} ${cols[row.key!] - 2} ${row.y - 12}`}
                         stroke="var(--pen)"
@@ -52,13 +95,25 @@ export function OmrSheetHero({ className }: { className?: string }) {
                 </g>
               );
             })}
-            <line x1="208" y1={row.y} x2="256" y2={row.y} stroke="var(--line)" strokeWidth="1.2" />
+            <line
+              x1="208"
+              y1={row.y}
+              x2="256"
+              y2={row.y}
+              stroke="var(--line)"
+              strokeWidth="1.2"
+            />
           </g>
         ))}
       </svg>
       <span
         className="svg-hand-note"
-        style={{ position: 'absolute', right: 16, top: 62, transform: 'rotate(-4deg)' }}
+        style={{
+          position: "absolute",
+          right: 16,
+          top: 62,
+          transform: "rotate(-4deg)",
+        }}
         aria-hidden="true"
       >
         trap! &minus;1
@@ -80,11 +135,35 @@ export function ForecastChartHero({ className }: { className?: string }) {
       role="img"
       aria-label="Seven-day review forecast showing a red-hatched peak day and smooth load curve"
       className={className}
-      style={{ display: 'block', maxWidth: '100%', height: 'auto' }}
+      style={{ display: "block", maxWidth: "100%", height: "auto" }}
     >
-      <rect x="6" y="6" width="248" height="144" rx="8" fill="var(--surface)" stroke="var(--line-strong)" strokeWidth="1.5" />
-      <line x1="22" y1="68" x2="238" y2="68" stroke="var(--ink-2)" strokeWidth="1" strokeDasharray="3 3" />
-      <line x1="22" y1={baseY} x2="238" y2={baseY} stroke="var(--line-strong)" strokeWidth="1.2" />
+      <rect
+        x="6"
+        y="6"
+        width="248"
+        height="144"
+        rx="8"
+        fill="var(--surface)"
+        stroke="var(--line-strong)"
+        strokeWidth="1.5"
+      />
+      <line
+        x1="22"
+        y1="68"
+        x2="238"
+        y2="68"
+        stroke="var(--ink-2)"
+        strokeWidth="1"
+        strokeDasharray="3 3"
+      />
+      <line
+        x1="22"
+        y1={baseY}
+        x2="238"
+        y2={baseY}
+        stroke="var(--line-strong)"
+        strokeWidth="1.2"
+      />
       {heights.map((h, i) => {
         const x = 30 + i * 30;
         const isPeak = i === 3;
@@ -97,7 +176,7 @@ export function ForecastChartHero({ className }: { className?: string }) {
             height={h}
             rx="2"
             shapeRendering="crispEdges"
-            fill={isPeak ? 'var(--ink-blue)' : 'var(--ink-blue-soft)'}
+            fill={isPeak ? "var(--ink-blue)" : "var(--ink-blue-soft)"}
             stroke="var(--ink-blue)"
             strokeWidth="1.2"
           />
@@ -125,10 +204,31 @@ export function BlueprintEmptyPreview({ className }: { className?: string }) {
       role="img"
       aria-label="Preview of your seven-day forecast and subject register once you answer your first cards"
       className={className}
-      style={{ display: 'block', maxWidth: '100%', height: 'auto', opacity: 0.55 }}
+      style={{
+        display: "block",
+        maxWidth: "100%",
+        height: "auto",
+        opacity: 0.55,
+      }}
     >
-      <rect x="2" y="2" width="316" height="128" rx="8" stroke="var(--line-strong)" strokeWidth="1.4" strokeDasharray="4 4" />
-      <line x1="18" y1="74" x2="150" y2="74" stroke="var(--line-strong)" strokeWidth="1" />
+      <rect
+        x="2"
+        y="2"
+        width="316"
+        height="128"
+        rx="8"
+        stroke="var(--line-strong)"
+        strokeWidth="1.4"
+        strokeDasharray="4 4"
+      />
+      <line
+        x1="18"
+        y1="74"
+        x2="150"
+        y2="74"
+        stroke="var(--line-strong)"
+        strokeWidth="1"
+      />
       {bars.map((h, i) => (
         <rect
           key={i}
@@ -144,11 +244,35 @@ export function BlueprintEmptyPreview({ className }: { className?: string }) {
       ))}
       {[24, 44, 64, 84].map((y, row) => (
         <g key={row}>
-          <line x1="176" y1={y + 4} x2="212" y2={y + 4} stroke="var(--ink-2)" strokeWidth="1.4" strokeLinecap="round" />
-          <rect x="222" y={y} width="78" height="8" rx="2" stroke="var(--line-strong)" strokeWidth="1.2" strokeDasharray="3 2" />
+          <line
+            x1="176"
+            y1={y + 4}
+            x2="212"
+            y2={y + 4}
+            stroke="var(--ink-2)"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+          />
+          <rect
+            x="222"
+            y={y}
+            width="78"
+            height="8"
+            rx="2"
+            stroke="var(--line-strong)"
+            strokeWidth="1.2"
+            strokeDasharray="3 2"
+          />
         </g>
       ))}
-      <line x1="18" y1="104" x2="302" y2="104" stroke="var(--line)" strokeWidth="1" />
+      <line
+        x1="18"
+        y1="104"
+        x2="302"
+        y2="104"
+        stroke="var(--line)"
+        strokeWidth="1"
+      />
     </svg>
   );
 }
@@ -157,7 +281,7 @@ export function EmptyArtwork({
   variant,
   className,
 }: {
-  variant: 'cleared' | 'blank-sheet' | 'blank-omr';
+  variant: "cleared" | "blank-sheet" | "blank-omr";
   className?: string;
 }) {
   return (
@@ -170,26 +294,77 @@ export function EmptyArtwork({
       focusable="false"
       className={className}
     >
-      <rect x="10" y="5" width="76" height="54" rx="5" fill="var(--surface)" stroke="var(--line-strong)" strokeWidth="1.4" />
-      {variant === 'blank-omr' ? (
+      <rect
+        x="10"
+        y="5"
+        width="76"
+        height="54"
+        rx="5"
+        fill="var(--surface)"
+        stroke="var(--line-strong)"
+        strokeWidth="1.4"
+      />
+      {variant === "blank-omr" ? (
         [18, 30, 42].map((y) => (
           <g key={y}>
-            <line x1="18" y1={y} x2="26" y2={y} stroke="var(--ink-2)" strokeWidth="1.3" strokeLinecap="round" />
+            <line
+              x1="18"
+              y1={y}
+              x2="26"
+              y2={y}
+              stroke="var(--ink-2)"
+              strokeWidth="1.3"
+              strokeLinecap="round"
+            />
             {[36, 48, 60, 72].map((cx) => (
-              <circle key={cx} cx={cx} cy={y} r="3.4" stroke="var(--line-strong)" strokeWidth="1.3" />
+              <circle
+                key={cx}
+                cx={cx}
+                cy={y}
+                r="3.4"
+                stroke="var(--line-strong)"
+                strokeWidth="1.3"
+              />
             ))}
           </g>
         ))
       ) : (
         <>
-          <line x1="24" y1="5" x2="24" y2="59" stroke="var(--line-strong)" strokeWidth="1.1" />
+          <line
+            x1="24"
+            y1="5"
+            x2="24"
+            y2="59"
+            stroke="var(--line-strong)"
+            strokeWidth="1.1"
+          />
           {[20, 32, 44].map((y) => (
-            <line key={y} x1="30" y1={y} x2="76" y2={y} stroke="var(--line)" strokeWidth="1.2" />
+            <line
+              key={y}
+              x1="30"
+              y1={y}
+              x2="76"
+              y2={y}
+              stroke="var(--line)"
+              strokeWidth="1.2"
+            />
           ))}
-          {variant === 'cleared' && (
+          {variant === "cleared" && (
             <>
-              <path d="M56 22 L61 27 L71 16" stroke="var(--ok)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M64 23 L68 27 L78 16" stroke="var(--ok)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              <path
+                d="M56 22 L61 27 L71 16"
+                stroke="var(--ok)"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M64 23 L68 27 L78 16"
+                stroke="var(--ok)"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </>
           )}
         </>
@@ -198,15 +373,24 @@ export function EmptyArtwork({
   );
 }
 
-export function StepCircle({ step, className }: { step: number; className?: string }) {
+export function StepCircle({
+  step,
+  className,
+}: {
+  step: number;
+  className?: string;
+}) {
   return (
-    <span className={className ? `step-circle ${className}` : 'step-circle'} aria-hidden="true">
+    <span
+      className={className ? `step-circle ${className}` : "step-circle"}
+      aria-hidden="true"
+    >
       <svg
         width={28}
         height={28}
         viewBox="0 0 28 28"
         fill="none"
-        style={{ position: 'absolute', inset: 0 }}
+        style={{ position: "absolute", inset: 0 }}
       >
         <path
           d="M15 2.4 C21.8 2.1 26 7.4 25.6 14.3 C25.2 21.1 20 25.8 13.4 25.6 C6.5 25.4 2.1 20.1 2.4 13.5 C2.7 7.1 7.6 2.8 13.4 2.6"
@@ -215,7 +399,15 @@ export function StepCircle({ step, className }: { step: number; className?: stri
           strokeLinecap="round"
         />
       </svg>
-      <span style={{ position: 'relative', fontFamily: 'var(--font-serif)', fontWeight: 600, fontSize: '0.875rem', color: 'var(--ink-blue)' }}>
+      <span
+        style={{
+          position: "relative",
+          fontFamily: "var(--font-serif)",
+          fontWeight: 600,
+          fontSize: "0.875rem",
+          color: "var(--ink-blue)",
+        }}
+      >
         {step}
       </span>
     </span>

@@ -1,35 +1,51 @@
-'use client';
+"use client";
 
-import {useEffect, useMemo, useRef, useState} from 'react';
-import Link from 'next/link';
-import {Button, LinkButton} from '../ui/Button';
-import {Chip} from '../ui/Chip';
-import {EmptyState} from '../ui/EmptyState';
-import {SegmentedTabs} from '../ui/SegmentedTabs';
-import {useAnnouncer} from '../ui/LiveRegion';
-import type {BankSourceCounts, BankSubject, ContrastCard, CustomRun, MockProfileId, PagedQuizItem} from '../../lib/traps';
-import {PAGE_FETCH_SIZE, parseCursor, type SetSize} from '../../lib/paged-run';
+import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { Button, LinkButton } from "../ui/Button";
+import { Chip } from "../ui/Chip";
+import { EmptyState } from "../ui/EmptyState";
+import { SegmentedTabs } from "../ui/SegmentedTabs";
+import { useAnnouncer } from "../ui/LiveRegion";
+import type {
+  BankSourceCounts,
+  BankSubject,
+  ContrastCard,
+  CustomRun,
+  MockProfileId,
+  PagedQuizItem,
+} from "../../lib/traps";
+import {
+  PAGE_FETCH_SIZE,
+  parseCursor,
+  type SetSize,
+} from "../../lib/paged-run";
 import {
   contrastSubjects,
   filterContrastCards,
   formatStemPreview,
   parseBankTab,
   type BankTab,
-} from '../../lib/bank-tabs';
-import {previewActions, realActions, type StudentActions} from './actions';
-import {BankFilterList, type BankChipFilter} from './BankFilterList';
-import {RecentCustomSets} from './RecentCustomSets';
-import {QuestionNoteEditor, QuestionNotePreview} from './QuestionNoteEditor';
-import {ReviewProvenance} from './ReviewProvenance';
-import {SetBuilder} from './SetBuilder';
+} from "../../lib/bank-tabs";
+import { previewActions, realActions, type StudentActions } from "./actions";
+import { BankFilterList, type BankChipFilter } from "./BankFilterList";
+import { RecentCustomSets } from "./RecentCustomSets";
+import { QuestionNoteEditor, QuestionNotePreview } from "./QuestionNoteEditor";
+import { ReviewProvenance } from "./ReviewProvenance";
+import { SetBuilder } from "./SetBuilder";
 
-const n = (x: number) => x.toLocaleString('en-IN');
+const n = (x: number) => x.toLocaleString("en-IN");
 
 export type BankHubActions = Pick<
   StudentActions,
-  'bankPageAction' | 'toggleSavedItemAction' | 'createCustomRunAction' | 'dismissCustomRunAction'
+  | "bankPageAction"
+  | "toggleSavedItemAction"
+  | "createCustomRunAction"
+  | "dismissCustomRunAction"
 > &
-  Partial<Pick<StudentActions, 'getQuestionNotesAction' | 'saveQuestionNoteAction'>>;
+  Partial<
+    Pick<StudentActions, "getQuestionNotesAction" | "saveQuestionNoteAction">
+  >;
 
 export function BankHub({
   subjects,
@@ -39,10 +55,10 @@ export function BankHub({
   contrasts,
   recentRuns = [],
   nowMs,
-  initialFilter = 'all',
-  initialTab = 'subjects',
+  initialFilter = "all",
+  initialTab = "subjects",
   savedSeed,
-  defaultProfile = 'neet-pg',
+  defaultProfile = "neet-pg",
   preview = false,
   actions,
 }: {
@@ -60,13 +76,14 @@ export function BankHub({
   preview?: boolean;
   actions?: BankHubActions;
 }) {
-  const act: BankHubActions = actions ?? (preview ? previewActions : realActions);
-  const {announcePolite} = useAnnouncer();
+  const act: BankHubActions =
+    actions ?? (preview ? previewActions : realActions);
+  const { announcePolite } = useAnnouncer();
   const [tab, setTab] = useState<BankTab>(initialTab);
   const [savedCount, setSavedCount] = useState<number>(poolCounts?.saved ?? 0);
 
   // Saved tab state (loaded lazily in pages via bankPageAction)
-  const [savedSubject, setSavedSubject] = useState<string>('');
+  const [savedSubject, setSavedSubject] = useState<string>("");
   const [savedItems, setSavedItems] = useState<PagedQuizItem[]>([]);
   const [savedNextCursor, setSavedNextCursor] = useState<string | null>(null);
   const [savedHasMore, setSavedHasMore] = useState(false);
@@ -76,49 +93,57 @@ export function BankHub({
   const [savedError, setSavedError] = useState<string | null>(null);
   const [unsavingIds, setUnsavingIds] = useState<Record<string, boolean>>({});
   const [hasNoteOnly, setHasNoteOnly] = useState(false);
-  const [notesByItemId, setNotesByItemId] = useState<Record<string, string | null>>({});
+  const [notesByItemId, setNotesByItemId] = useState<
+    Record<string, string | null>
+  >({});
   const [notesLoaded, setNotesLoaded] = useState(false);
   const [editingNoteId, setEditingNoteId] = useState<string | null>(null);
   const [noteBusyId, setNoteBusyId] = useState<string | null>(null);
-  const [noteErrorByItemId, setNoteErrorByItemId] = useState<Record<string, string | null>>({});
+  const [noteErrorByItemId, setNoteErrorByItemId] = useState<
+    Record<string, string | null>
+  >({});
   const savedRequestRef = useRef(0);
   const savedItemsRef = useRef<PagedQuizItem[]>(savedItems);
   savedItemsRef.current = savedItems;
   const savedPanelRef = useRef<HTMLElement | null>(null);
   const savedItemBtnRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
-  const pendingSavedFocusRef = useRef<{type: 'item'; itemId: string} | {type: 'empty'} | null>(null);
+  const pendingSavedFocusRef = useRef<
+    { type: "item"; itemId: string } | { type: "empty" } | null
+  >(null);
 
   // Contrast cards tab state
   const [contrastSubject, setContrastSubject] = useState<string | null>(null);
-  const [contrastQuery, setContrastQuery] = useState('');
+  const [contrastQuery, setContrastQuery] = useState("");
   const contrastHasInteractedRef = useRef(false);
-  const contrastAnnounceModeRef = useRef<'immediate' | 'debounced'>('debounced');
+  const contrastAnnounceModeRef = useRef<"immediate" | "debounced">(
+    "debounced",
+  );
 
   // Keep active tab synced with browser back/forward navigation.
   useEffect(() => {
     function onPopState() {
       const url = new URL(window.location.href);
-      setTab(parseBankTab(url.searchParams.get('tab')));
+      setTab(parseBankTab(url.searchParams.get("tab")));
     }
-    window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
   }, []);
 
   function selectTab(next: BankTab) {
     setTab(next);
-    if (typeof window === 'undefined') return;
+    if (typeof window === "undefined") return;
     const url = new URL(window.location.href);
-    if (next === 'subjects') {
-      url.searchParams.delete('tab');
+    if (next === "subjects") {
+      url.searchParams.delete("tab");
     } else {
-      url.searchParams.set('tab', next);
+      url.searchParams.set("tab", next);
     }
-    window.history.replaceState(null, '', url.toString());
+    window.history.replaceState(null, "", url.toString());
   }
 
   // Lazy-load the first page of saved items when the Saved tab is active.
   useEffect(() => {
-    if (tab !== 'saved') return;
+    if (tab !== "saved") return;
     if (savedCount === 0) {
       setSavedItems([]);
       setSavedNextCursor(null);
@@ -131,13 +156,13 @@ export function BankHub({
     const reqId = ++savedRequestRef.current;
     setSavedLoading(true);
     setSavedError(null);
-    announcePolite('Loading saved questions…');
+    announcePolite("Loading saved questions…");
     const subjectArg = savedSubject ? [savedSubject] : null;
 
     void act
       .bankPageAction({
         subjects: subjectArg,
-        sources: ['saved'],
+        sources: ["saved"],
         seed: savedSeed,
         limit: PAGE_FETCH_SIZE,
       })
@@ -156,20 +181,32 @@ export function BankHub({
           setSavedCount(res.data.remainingFromPosition);
         }
         if (res.data.items.length === 0) {
-          announcePolite(savedSubject ? `No saved questions in ${savedSubject}.` : 'No saved questions found.');
+          announcePolite(
+            savedSubject
+              ? `No saved questions in ${savedSubject}.`
+              : "No saved questions found.",
+          );
         } else {
           announcePolite(
-            `Loaded ${res.data.items.length} saved ${res.data.items.length === 1 ? 'question' : 'questions'}.`,
+            `Loaded ${res.data.items.length} saved ${res.data.items.length === 1 ? "question" : "questions"}.`,
           );
         }
       });
-  }, [tab, savedSubject, savedLoadedScope, savedCount, savedSeed, act, announcePolite]);
+  }, [
+    tab,
+    savedSubject,
+    savedLoadedScope,
+    savedCount,
+    savedSeed,
+    act,
+    announcePolite,
+  ]);
 
   useEffect(() => {
     const target = pendingSavedFocusRef.current;
     if (!target) return;
     pendingSavedFocusRef.current = null;
-    if (target.type === 'item') {
+    if (target.type === "item") {
       const btn = savedItemBtnRefs.current.get(target.itemId);
       if (btn) {
         btn.focus();
@@ -177,15 +214,19 @@ export function BankHub({
       }
     }
     const fallback = savedPanelRef.current?.querySelector<HTMLElement>(
-      '.ui-empty__action button, .ui-empty__action a, .rd-bank-empty button, .rd-saved-more button, .rd-saved-toolbar a, .rd-saved-toolbar button',
+      ".ui-empty__action button, .ui-empty__action a, .rd-bank-empty button, .rd-saved-more button, .rd-saved-toolbar a, .rd-saved-toolbar button",
     );
     fallback?.focus();
   }, [savedItems, savedCount, savedSubject, savedHasMore]);
 
   // Load personal notes once when the Saved tab is active.
   useEffect(() => {
-    if (tab !== 'saved' || notesLoaded || savedCount === 0) return;
-    const fetchNotes = act.getQuestionNotesAction ?? (preview ? previewActions.getQuestionNotesAction : realActions.getQuestionNotesAction);
+    if (tab !== "saved" || notesLoaded || savedCount === 0) return;
+    const fetchNotes =
+      act.getQuestionNotesAction ??
+      (preview
+        ? previewActions.getQuestionNotesAction
+        : realActions.getQuestionNotesAction);
     let alive = true;
     void fetchNotes(null).then((res) => {
       if (!alive) return;
@@ -195,7 +236,7 @@ export function BankHub({
         for (const [id, entry] of Object.entries(res.data)) {
           next[id] = entry.note;
         }
-        setNotesByItemId((prev) => ({...next, ...prev}));
+        setNotesByItemId((prev) => ({ ...next, ...prev }));
       }
     });
     return () => {
@@ -211,12 +252,12 @@ export function BankHub({
     const reqId = ++savedRequestRef.current;
     setSavedLoadingMore(true);
     setSavedError(null);
-    announcePolite('Loading more saved questions…');
+    announcePolite("Loading more saved questions…");
     const subjectArg = savedSubject ? [savedSubject] : null;
 
     const res = await act.bankPageAction({
       subjects: subjectArg,
-      sources: ['saved'],
+      sources: ["saved"],
       seed: savedSeed,
       afterHash: cursor.hash,
       afterId: cursor.id,
@@ -231,7 +272,9 @@ export function BankHub({
     }
 
     const seen = new Set(savedItemsRef.current.map((item) => item.itemId));
-    const addedCount = res.data.items.filter((item) => !seen.has(item.itemId)).length;
+    const addedCount = res.data.items.filter(
+      (item) => !seen.has(item.itemId),
+    ).length;
     setSavedItems((prev) => {
       const prevSeen = new Set(prev.map((item) => item.itemId));
       const added = res.data.items.filter((item) => !prevSeen.has(item.itemId));
@@ -241,20 +284,20 @@ export function BankHub({
     setSavedHasMore(res.data.hasMore);
     announcePolite(
       addedCount > 0
-        ? `Loaded ${addedCount} more saved ${addedCount === 1 ? 'question' : 'questions'}.`
-        : 'No more saved questions to load.',
+        ? `Loaded ${addedCount} more saved ${addedCount === 1 ? "question" : "questions"}.`
+        : "No more saved questions to load.",
     );
   }
 
   async function handleUnsave(itemId: string) {
     if (unsavingIds[itemId]) return;
-    setUnsavingIds((prev) => ({...prev, [itemId]: true}));
+    setUnsavingIds((prev) => ({ ...prev, [itemId]: true }));
     setSavedError(null);
 
     const res = await act.toggleSavedItemAction(itemId);
 
     setUnsavingIds((prev) => {
-      const next = {...prev};
+      const next = { ...prev };
       delete next[itemId];
       return next;
     });
@@ -270,37 +313,44 @@ export function BankHub({
       const remaining = current.filter((item) => item.itemId !== itemId);
       if (remaining.length > 0) {
         const nextFocusItem = remaining[idx] ?? remaining[remaining.length - 1];
-        pendingSavedFocusRef.current = {type: 'item', itemId: nextFocusItem.itemId};
+        pendingSavedFocusRef.current = {
+          type: "item",
+          itemId: nextFocusItem.itemId,
+        };
       } else {
-        pendingSavedFocusRef.current = {type: 'empty'};
+        pendingSavedFocusRef.current = { type: "empty" };
       }
       setSavedItems((prev) => prev.filter((item) => item.itemId !== itemId));
       setSavedCount((prev) => Math.max(0, prev - 1));
       announcePolite(
         removedItem
           ? `Removed ${removedItem.title} from saved questions.`
-          : 'Removed question from saved questions.',
+          : "Removed question from saved questions.",
       );
     }
   }
 
-  async function handleSaveNote(itemId: string, text: string): Promise<boolean> {
+  async function handleSaveNote(
+    itemId: string,
+    text: string,
+  ): Promise<boolean> {
     if (noteBusyId === itemId) return false;
     const trimmed = text.trim();
-    setNoteErrorByItemId((prev) => ({...prev, [itemId]: null}));
+    setNoteErrorByItemId((prev) => ({ ...prev, [itemId]: null }));
     if (preview) {
-      setNotesByItemId((prev) => ({...prev, [itemId]: trimmed || null}));
+      setNotesByItemId((prev) => ({ ...prev, [itemId]: trimmed || null }));
       return true;
     }
-    const saveNote = act.saveQuestionNoteAction ?? realActions.saveQuestionNoteAction;
+    const saveNote =
+      act.saveQuestionNoteAction ?? realActions.saveQuestionNoteAction;
     setNoteBusyId(itemId);
     try {
       const res = await saveNote(itemId, trimmed);
       if (!res.ok) {
-        setNoteErrorByItemId((prev) => ({...prev, [itemId]: res.message}));
+        setNoteErrorByItemId((prev) => ({ ...prev, [itemId]: res.message }));
         return false;
       }
-      setNotesByItemId((prev) => ({...prev, [itemId]: res.data.note}));
+      setNotesByItemId((prev) => ({ ...prev, [itemId]: res.data.note }));
       return true;
     } finally {
       setNoteBusyId(null);
@@ -309,22 +359,29 @@ export function BankHub({
 
   const visibleSavedItems = useMemo(() => {
     if (!hasNoteOnly) return savedItems;
-    return savedItems.filter((item) => Boolean(notesByItemId[item.itemId]?.trim()));
+    return savedItems.filter((item) =>
+      Boolean(notesByItemId[item.itemId]?.trim()),
+    );
   }, [hasNoteOnly, notesByItemId, savedItems]);
 
   const notedCount = useMemo(
-    () => savedItems.filter((item) => Boolean(notesByItemId[item.itemId]?.trim())).length,
+    () =>
+      savedItems.filter((item) => Boolean(notesByItemId[item.itemId]?.trim()))
+        .length,
     [notesByItemId, savedItems],
   );
 
-  const contrastSubjectList = useMemo(() => contrastSubjects(contrasts), [contrasts]);
+  const contrastSubjectList = useMemo(
+    () => contrastSubjects(contrasts),
+    [contrasts],
+  );
   const visibleContrasts = useMemo(
     () => filterContrastCards(contrasts, contrastSubject, contrastQuery),
     [contrasts, contrastSubject, contrastQuery],
   );
 
   useEffect(() => {
-    if (tab !== 'contrast' || !contrastHasInteractedRef.current) return;
+    if (tab !== "contrast" || !contrastHasInteractedRef.current) return;
     const count = visibleContrasts.length;
     const trimmed = contrastQuery.trim();
     let message: string;
@@ -334,23 +391,30 @@ export function BankHub({
       } else if (contrastSubject) {
         message = `No contrast cards in ${contrastSubject}.`;
       } else {
-        message = 'No contrast cards found.';
+        message = "No contrast cards found.";
       }
     } else {
-      message = `${count} contrast ${count === 1 ? 'card' : 'cards'} shown.`;
+      message = `${count} contrast ${count === 1 ? "card" : "cards"} shown.`;
     }
-    const debounceMs = contrastAnnounceModeRef.current === 'debounced' ? 300 : 0;
+    const debounceMs =
+      contrastAnnounceModeRef.current === "debounced" ? 300 : 0;
     announcePolite(message, debounceMs);
-  }, [tab, visibleContrasts.length, contrastSubject, contrastQuery, announcePolite]);
+  }, [
+    tab,
+    visibleContrasts.length,
+    contrastSubject,
+    contrastQuery,
+    announcePolite,
+  ]);
 
   const savedPracticeHref = savedSubject
     ? `/bank/practice?custom=1&sources=saved&subjects=${encodeURIComponent(savedSubject)}`
-    : '/bank/practice?custom=1&sources=saved';
+    : "/bank/practice?custom=1&sources=saved";
 
-  const tabs: {id: BankTab; label: string; count: number}[] = [
-    {id: 'subjects', label: 'Subjects', count: subjects.length},
-    {id: 'saved', label: 'Saved', count: savedCount},
-    {id: 'contrast', label: 'Contrast cards', count: contrasts.length},
+  const tabs: { id: BankTab; label: string; count: number }[] = [
+    { id: "subjects", label: "Subjects", count: subjects.length },
+    { id: "saved", label: "Saved", count: savedCount },
+    { id: "contrast", label: "Contrast cards", count: contrasts.length },
   ];
 
   return (
@@ -369,7 +433,7 @@ export function BankHub({
         }))}
       />
 
-      {tab === 'subjects' ? (
+      {tab === "subjects" ? (
         <section
           id="bank-panel-subjects"
           role="tabpanel"
@@ -377,26 +441,45 @@ export function BankHub({
           className="rd-bank-panel"
         >
           {subjects.length === 0 ? (
-            <div className="student-stack" style={{marginTop: 18}}>
+            <div className="student-stack" style={{ marginTop: 18 }}>
               <EmptyState
                 title="No questions yet."
                 body="Questions appear here once they pass review."
-                action={<LinkButton href="/" variant="secondary">Back to home</LinkButton>}
+                action={
+                  <LinkButton href="/" variant="secondary">
+                    Back to home
+                  </LinkButton>
+                }
               />
             </div>
           ) : (
             <div className="rd-bank-grid">
               <div className="rd-bank-builder">
-                <SetBuilder subjects={subjects} initialCounts={poolCounts} initialSetSize={savedSize} defaultProfile={defaultProfile} preview={preview} />
-                <RecentCustomSets initialRuns={recentRuns} nowMs={nowMs} preview={preview} actions={act} />
+                <SetBuilder
+                  subjects={subjects}
+                  initialCounts={poolCounts}
+                  initialSetSize={savedSize}
+                  defaultProfile={defaultProfile}
+                  preview={preview}
+                />
+                <RecentCustomSets
+                  initialRuns={recentRuns}
+                  nowMs={nowMs}
+                  preview={preview}
+                  actions={act}
+                />
               </div>
-              <BankFilterList subjects={subjects} total={total} initialFilter={initialFilter} />
+              <BankFilterList
+                subjects={subjects}
+                total={total}
+                initialFilter={initialFilter}
+              />
             </div>
           )}
         </section>
       ) : null}
 
-      {tab === 'saved' ? (
+      {tab === "saved" ? (
         <section
           ref={savedPanelRef}
           id="bank-panel-saved"
@@ -405,12 +488,15 @@ export function BankHub({
           className="rd-bank-panel"
         >
           {savedCount === 0 ? (
-            <div className="student-stack" style={{marginTop: 18}}>
+            <div className="student-stack" style={{ marginTop: 18 }}>
               <EmptyState
                 title="No saved questions yet."
                 body="Bookmark any question while practising to collect tricky stems here for quick revision before your exam."
                 action={
-                  <Button variant="secondary" onClick={() => selectTab('subjects')}>
+                  <Button
+                    variant="secondary"
+                    onClick={() => selectTab("subjects")}
+                  >
                     Browse subjects
                   </Button>
                 }
@@ -419,8 +505,14 @@ export function BankHub({
           ) : (
             <div className="rd-saved-wrap">
               <div className="rd-saved-toolbar">
-                <LinkButton href={savedPracticeHref} variant="primary" size="md">
-                  {savedSubject ? `Practise saved in ${savedSubject}` : `Practise saved (${n(savedCount)})`}
+                <LinkButton
+                  href={savedPracticeHref}
+                  variant="primary"
+                  size="md"
+                >
+                  {savedSubject
+                    ? `Practise saved in ${savedSubject}`
+                    : `Practise saved (${n(savedCount)})`}
                 </LinkButton>
                 <div className="rd-saved-toolbar__filters">
                   <button
@@ -429,11 +521,16 @@ export function BankHub({
                     aria-pressed={hasNoteOnly}
                     onClick={() => setHasNoteOnly((v) => !v)}
                   >
-                    Has note{notedCount > 0 ? <span className="ui-num"> ({n(notedCount)})</span> : null}
+                    Has note
+                    {notedCount > 0 ? (
+                      <span className="ui-num"> ({n(notedCount)})</span>
+                    ) : null}
                   </button>
                   {subjects.length > 1 ? (
                     <label className="rd-saved-filter">
-                      <span className="sr-only">Filter saved questions by subject</span>
+                      <span className="sr-only">
+                        Filter saved questions by subject
+                      </span>
                       <select
                         className="rd-saved-filter__select"
                         value={savedSubject}
@@ -462,27 +559,32 @@ export function BankHub({
               ) : null}
 
               {savedLoading && savedItems.length === 0 ? (
-                <p className="rd-meta rd-bank-empty">Loading saved questions…</p>
+                <p className="rd-meta rd-bank-empty">
+                  Loading saved questions…
+                </p>
               ) : visibleSavedItems.length === 0 ? (
                 <div className="rd-bank-empty">
                   <p className="rd-meta">
                     {hasNoteOnly
-                      ? 'No saved questions with a personal note in this view.'
+                      ? "No saved questions with a personal note in this view."
                       : savedSubject
                         ? `No saved questions in ${savedSubject}.`
                         : savedHasMore
-                          ? 'All items on this page were removed.'
-                          : 'No saved questions found.'}
+                          ? "All items on this page were removed."
+                          : "No saved questions found."}
                   </p>
                   {hasNoteOnly ? (
-                    <Button variant="ghost" onClick={() => setHasNoteOnly(false)}>
+                    <Button
+                      variant="ghost"
+                      onClick={() => setHasNoteOnly(false)}
+                    >
                       Show all saved
                     </Button>
                   ) : savedSubject ? (
                     <Button
                       variant="ghost"
                       onClick={() => {
-                        setSavedSubject('');
+                        setSavedSubject("");
                         setSavedLoadedScope(null);
                       }}
                     >
@@ -500,8 +602,12 @@ export function BankHub({
                       <li key={item.itemId} className="rd-saved-row">
                         <div className="rd-saved-row__head">
                           <div className="rd-saved-row__meta">
-                            {item.subject ? <span className="rd-pill">{item.subject}</span> : null}
-                            <span className="rd-saved-row__concept">{item.title}</span>
+                            {item.subject ? (
+                              <span className="rd-pill">{item.subject}</span>
+                            ) : null}
+                            <span className="rd-saved-row__concept">
+                              {item.title}
+                            </span>
                           </div>
                           <div className="rd-saved-row__actions">
                             <button
@@ -509,16 +615,23 @@ export function BankHub({
                               className="rd-saved-note-toggle"
                               aria-expanded={isEditing}
                               onClick={() => {
-                                setEditingNoteId(isEditing ? null : item.itemId);
-                                setNoteErrorByItemId((prev) => ({...prev, [item.itemId]: null}));
+                                setEditingNoteId(
+                                  isEditing ? null : item.itemId,
+                                );
+                                setNoteErrorByItemId((prev) => ({
+                                  ...prev,
+                                  [item.itemId]: null,
+                                }));
                               }}
                             >
-                              {noteText ? 'Edit note' : 'Add note'}
+                              {noteText ? "Edit note" : "Add note"}
                             </button>
                             <Button
                               ref={(el) => {
-                                if (el) savedItemBtnRefs.current.set(item.itemId, el);
-                                else savedItemBtnRefs.current.delete(item.itemId);
+                                if (el)
+                                  savedItemBtnRefs.current.set(item.itemId, el);
+                                else
+                                  savedItemBtnRefs.current.delete(item.itemId);
                               }}
                               variant="danger-ghost"
                               size="md"
@@ -527,11 +640,13 @@ export function BankHub({
                               onClick={() => void handleUnsave(item.itemId)}
                               aria-label={`Unsave ${item.title}`}
                             >
-                              {busy ? 'Removing…' : 'Unsave'}
+                              {busy ? "Removing…" : "Unsave"}
                             </Button>
                           </div>
                         </div>
-                        <p className="rd-saved-row__stem">{formatStemPreview(item.stem)}</p>
+                        <p className="rd-saved-row__stem">
+                          {formatStemPreview(item.stem)}
+                        </p>
                         {isEditing ? (
                           <QuestionNoteEditor
                             note={noteText}
@@ -559,7 +674,7 @@ export function BankHub({
                     disabled={savedLoadingMore}
                     onClick={() => void loadMoreSaved()}
                   >
-                    {savedLoadingMore ? 'Loading more…' : 'Load more'}
+                    {savedLoadingMore ? "Loading more…" : "Load more"}
                   </Button>
                 </div>
               ) : null}
@@ -568,7 +683,7 @@ export function BankHub({
         </section>
       ) : null}
 
-      {tab === 'contrast' ? (
+      {tab === "contrast" ? (
         <section
           id="bank-panel-contrast"
           role="tabpanel"
@@ -576,12 +691,15 @@ export function BankHub({
           className="rd-bank-panel"
         >
           {contrasts.length === 0 ? (
-            <div className="student-stack" style={{marginTop: 18}}>
+            <div className="student-stack" style={{ marginTop: 18 }}>
               <EmptyState
                 title="No contrast cards yet."
                 body="Clinician-reviewed look-alike comparisons appear here once released."
                 action={
-                  <Button variant="secondary" onClick={() => selectTab('subjects')}>
+                  <Button
+                    variant="secondary"
+                    onClick={() => selectTab("subjects")}
+                  >
                     Browse subjects
                   </Button>
                 }
@@ -611,7 +729,7 @@ export function BankHub({
                   value={contrastQuery}
                   onChange={(e) => {
                     contrastHasInteractedRef.current = true;
-                    contrastAnnounceModeRef.current = 'debounced';
+                    contrastAnnounceModeRef.current = "debounced";
                     setContrastQuery(e.target.value);
                   }}
                   placeholder="Search look-alike pairs or key tells"
@@ -624,8 +742,8 @@ export function BankHub({
                     className="rd-bank-search__clear"
                     onClick={() => {
                       contrastHasInteractedRef.current = true;
-                      contrastAnnounceModeRef.current = 'immediate';
-                      setContrastQuery('');
+                      contrastAnnounceModeRef.current = "immediate";
+                      setContrastQuery("");
                     }}
                     aria-label="Clear search"
                   >
@@ -635,7 +753,11 @@ export function BankHub({
               </div>
 
               {contrastSubjectList.length > 1 ? (
-                <div className="rd-bank-chips" role="group" aria-label="Filter contrast cards by subject">
+                <div
+                  className="rd-bank-chips"
+                  role="group"
+                  aria-label="Filter contrast cards by subject"
+                >
                   <Chip
                     size="compact"
                     showCheck={false}
@@ -643,7 +765,7 @@ export function BankHub({
                     count={n(contrasts.length)}
                     onClick={() => {
                       contrastHasInteractedRef.current = true;
-                      contrastAnnounceModeRef.current = 'immediate';
+                      contrastAnnounceModeRef.current = "immediate";
                       setContrastSubject(null);
                     }}
                   >
@@ -660,7 +782,7 @@ export function BankHub({
                         count={n(entry.count)}
                         onClick={() => {
                           contrastHasInteractedRef.current = true;
-                          contrastAnnounceModeRef.current = 'immediate';
+                          contrastAnnounceModeRef.current = "immediate";
                           setContrastSubject(active ? null : entry.subject);
                         }}
                       >
@@ -682,30 +804,42 @@ export function BankHub({
                     variant="ghost"
                     onClick={() => {
                       contrastHasInteractedRef.current = true;
-                      contrastAnnounceModeRef.current = 'immediate';
+                      contrastAnnounceModeRef.current = "immediate";
                       setContrastSubject(null);
-                      setContrastQuery('');
+                      setContrastQuery("");
                     }}
                   >
                     Clear filters
                   </Button>
                 </div>
               ) : (
-                <ul className="rd-contrast-list" aria-label="Look-alike contrast cards">
+                <ul
+                  className="rd-contrast-list"
+                  aria-label="Look-alike contrast cards"
+                >
                   {visibleContrasts.map((card) => (
                     <li key={card.cardId} className="rd-contrast-card">
                       <div className="rd-contrast-card__tags">
-                        {card.subject ? <span className="rd-pill">{card.subject}</span> : null}
+                        {card.subject ? (
+                          <span className="rd-pill">{card.subject}</span>
+                        ) : null}
                         <ReviewProvenance basis={card.reviewBasis} />
                       </div>
                       <h2 className="rd-contrast-card__title">
-                        <Link href={`/contrast/${card.cardId}`} className="rd-contrast-card__link">
+                        <Link
+                          href={`/contrast/${card.cardId}`}
+                          className="rd-contrast-card__link"
+                        >
                           {card.titleA} vs {card.titleB}
                         </Link>
                       </h2>
                       <p className="rd-contrast-card__tell">{card.tell}</p>
                       <div className="rd-contrast-card__actions">
-                        <LinkButton href={`/contrast/${card.cardId}?practice=1`} variant="ghost" size="md">
+                        <LinkButton
+                          href={`/contrast/${card.cardId}?practice=1`}
+                          variant="ghost"
+                          size="md"
+                        >
                           Test pair
                         </LinkButton>
                       </div>

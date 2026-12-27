@@ -1,7 +1,7 @@
-import {MOCK_PROFILES} from './mock-exam.mjs';
+import { MOCK_PROFILES } from "./mock-exam.mjs";
 
-export type ExamKey = 'neetpg' | 'inicet';
-export type TipId = 'traps' | 'progress' | 'log';
+export type ExamKey = "neetpg" | "inicet";
+export type TipId = "traps" | "progress" | "log";
 
 export interface FirstWeekProgress {
   baselineDone: boolean;
@@ -33,7 +33,7 @@ export interface ExamMeta {
   questionsPerSection: number;
   totalQuestions: number;
   sectionDurationMinutes: number;
-  profileId: 'neet-pg' | 'ini-cet';
+  profileId: "neet-pg" | "ini-cet";
 }
 
 export interface SittingMonthOption {
@@ -42,23 +42,26 @@ export interface SittingMonthOption {
 }
 
 export const ALLOWED_STUDENT_ROUTES = [
-  '/',
-  '/diagnostic',
-  '/log',
-  '/practice',
-  '/bank',
-  '/mock',
-  '/traps',
-  '/hunt',
-  '/progress',
-  '/recheck',
-  '/blind',
-  '/study',
-  '/settings',
-  '/guide',
+  "/",
+  "/diagnostic",
+  "/log",
+  "/practice",
+  "/bank",
+  "/mock",
+  "/traps",
+  "/hunt",
+  "/progress",
+  "/recheck",
+  "/blind",
+  "/study",
+  "/settings",
+  "/guide",
 ] as const;
 
-const ALLOWED_BASE_SET = new Set<string>([...ALLOWED_STUDENT_ROUTES, '/receipt']);
+const ALLOWED_BASE_SET = new Set<string>([
+  ...ALLOWED_STUDENT_ROUTES,
+  "/receipt",
+]);
 
 export const REVIEW_INTERVALS = {
   wrongOrGuess: [1],
@@ -67,45 +70,46 @@ export const REVIEW_INTERVALS = {
 } as const;
 
 export function onboardingEnabled(): boolean {
-  return typeof process !== 'undefined' && process.env?.RECALL_ONBOARDING === '1';
+  return (
+    typeof process !== "undefined" && process.env?.RECALL_ONBOARDING === "1"
+  );
 }
 
 export function sanitizeNextPath(
   raw: string | null | undefined,
-  fallback = '/',
+  fallback = "/",
 ): string {
-  if (typeof raw !== 'string') return fallback;
+  if (typeof raw !== "string") return fallback;
 
   const trimmed = raw.trim();
   if (!trimmed) return fallback;
 
   if (
     /[\u0000-\u001f\u007f]/.test(trimmed) ||
-    trimmed.includes('\\') ||
-    !trimmed.startsWith('/') ||
-    trimmed.startsWith('//')
+    trimmed.includes("\\") ||
+    !trimmed.startsWith("/") ||
+    trimmed.startsWith("//")
   ) {
     return fallback;
   }
 
   let parsed: URL;
   try {
-    parsed = new URL(trimmed, 'https://recall.local');
+    parsed = new URL(trimmed, "https://recall.local");
   } catch {
     return fallback;
   }
 
-  if (parsed.origin !== 'https://recall.local') {
+  if (parsed.origin !== "https://recall.local") {
     return fallback;
   }
 
   const pathname = parsed.pathname;
-  if (!pathname.startsWith('/') || pathname.startsWith('//')) {
+  if (!pathname.startsWith("/") || pathname.startsWith("//")) {
     return fallback;
   }
 
-  const baseRoute =
-    pathname === '/' ? '/' : `/${pathname.split('/')[1] ?? ''}`;
+  const baseRoute = pathname === "/" ? "/" : `/${pathname.split("/")[1] ?? ""}`;
 
   if (!ALLOWED_BASE_SET.has(baseRoute)) {
     return fallback;
@@ -117,7 +121,7 @@ export function sanitizeNextPath(
 function formatMarkValue(value: number): string {
   const abs = Math.abs(value);
   if (Math.abs(abs - 1 / 3) < 0.01) {
-    return '⅓';
+    return "⅓";
   }
   if (Number.isInteger(abs)) {
     return String(abs);
@@ -126,7 +130,7 @@ function formatMarkValue(value: number): string {
 }
 
 export function examMeta(exam: ExamKey): ExamMeta {
-  const profileId = exam === 'neetpg' ? 'neet-pg' : 'ini-cet';
+  const profileId = exam === "neetpg" ? "neet-pg" : "ini-cet";
   const profile = MOCK_PROFILES[profileId];
 
   const marksLine = `+${formatMarkValue(profile.marksCorrect)} right / \u2212${formatMarkValue(profile.marksWrong)} wrong`;
@@ -142,13 +146,15 @@ export function examMeta(exam: ExamKey): ExamMeta {
   };
 }
 
-const MONTH_LABEL_FORMATTER = new Intl.DateTimeFormat('en-US', {
-  month: 'long',
-  year: 'numeric',
-  timeZone: 'UTC',
+const MONTH_LABEL_FORMATTER = new Intl.DateTimeFormat("en-US", {
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
 });
 
-export function sittingMonthOptions(now: Date = new Date()): SittingMonthOption[] {
+export function sittingMonthOptions(
+  now: Date = new Date(),
+): SittingMonthOption[] {
   const startYear = now.getUTCFullYear();
   const startMonth = now.getUTCMonth();
   const options: SittingMonthOption[] = [];
@@ -156,7 +162,7 @@ export function sittingMonthOptions(now: Date = new Date()): SittingMonthOption[
   for (let offset = 0; offset <= 24; offset += 1) {
     const d = new Date(Date.UTC(startYear, startMonth + offset, 1));
     const yyyy = d.getUTCFullYear();
-    const mm = String(d.getUTCMonth() + 1).padStart(2, '0');
+    const mm = String(d.getUTCMonth() + 1).padStart(2, "0");
     options.push({
       value: `${yyyy}-${mm}-01`,
       label: MONTH_LABEL_FORMATTER.format(d),
@@ -166,9 +172,12 @@ export function sittingMonthOptions(now: Date = new Date()): SittingMonthOption[
   return options;
 }
 
-export function isValidSittingDate(iso: string, now: Date = new Date()): boolean {
+export function isValidSittingDate(
+  iso: string,
+  now: Date = new Date(),
+): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return false;
-  const [yStr, mStr, dStr] = iso.split('-');
+  const [yStr, mStr, dStr] = iso.split("-");
   const y = Number(yStr);
   const m = Number(mStr);
   const d = Number(dStr);
@@ -181,9 +190,16 @@ export function isValidSittingDate(iso: string, now: Date = new Date()): boolean
     return false;
   }
 
-  const minDate = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
-  const maxDate = new Date(Date.UTC(now.getUTCFullYear() + 2, now.getUTCMonth(), 1));
-  return parsed.getTime() >= minDate.getTime() && parsed.getTime() <= maxDate.getTime();
+  const minDate = new Date(
+    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1),
+  );
+  const maxDate = new Date(
+    Date.UTC(now.getUTCFullYear() + 2, now.getUTCMonth(), 1),
+  );
+  return (
+    parsed.getTime() >= minDate.getTime() &&
+    parsed.getTime() <= maxDate.getTime()
+  );
 }
 
 /** Most questions a day the planner sets for this much study time (same rule as traps.adaptive_plan_core). */

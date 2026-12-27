@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import React, {Component, type ReactNode} from 'react';
-import {LinkButton} from '../ui/Button';
+import React, { Component, type ReactNode } from "react";
+import { LinkButton } from "../ui/Button";
 import {
   CertaintyPlate,
   ConceptMatrixPlate,
@@ -10,17 +10,17 @@ import {
   OnboardingPaperPlate,
   ReviewGapsPlate,
   TrapLifecyclePlate,
-} from '../svg/OnboardingArt';
-import type {ExamKey} from '../../lib/onboarding';
+} from "../svg/OnboardingArt";
+import type { ExamKey } from "../../lib/onboarding";
 
 class PlateBoundary extends Component<
-  {fallback: string; children: ReactNode},
-  {failed: boolean}
+  { fallback: string; children: ReactNode },
+  { failed: boolean }
 > {
-  state = {failed: false};
+  state = { failed: false };
 
   static getDerivedStateFromError() {
-    return {failed: true};
+    return { failed: true };
   }
 
   render() {
@@ -32,7 +32,7 @@ class PlateBoundary extends Component<
 }
 
 export function GuideView({
-  exam = 'neetpg',
+  exam = "neetpg",
   targetSitting = null,
   from = null,
 }: {
@@ -40,46 +40,53 @@ export function GuideView({
   targetSitting?: string | null;
   from?: string | null;
 }) {
-  const plates: readonly {id: string; caption: string; render: () => ReactNode}[] = [
+  const plates: readonly {
+    id: string;
+    caption: string;
+    render: () => ReactNode;
+  }[] = [
     {
-      id: 'paper',
-      caption: 'Your exam sets the marking.',
-      render: () => <OnboardingPaperPlate exam={exam} targetSitting={targetSitting} />,
+      id: "paper",
+      caption: "Your exam sets the marking.",
+      render: () => (
+        <OnboardingPaperPlate exam={exam} targetSitting={targetSitting} />
+      ),
     },
     {
-      id: 'certainty',
-      caption: 'Say how sure you are. Sure but wrong is a trap.',
+      id: "certainty",
+      caption: "Say how sure you are. Sure but wrong is a trap.",
       render: () => <CertaintyPlate />,
     },
     {
-      id: 'gaps',
-      caption: 'Missed questions come back tomorrow. Ones you knew come back further apart.',
+      id: "gaps",
+      caption:
+        "Missed questions come back tomorrow. Ones you knew come back further apart.",
       render: () => <ReviewGapsPlate />,
     },
     {
-      id: 'traps',
-      caption: 'A trap clears after two sure answers, a week apart.',
+      id: "traps",
+      caption: "A trap clears after two sure answers, a week apart.",
       render: () => <TrapLifecyclePlate />,
     },
     {
-      id: 'gt',
-      caption: 'Log a grand test, and its misses become traps.',
+      id: "gt",
+      caption: "Log a grand test, and its misses become traps.",
       render: () => <GtReceiptPlate />,
     },
     {
-      id: 'mock',
-      caption: 'A mock locks each section when you submit it.',
+      id: "mock",
+      caption: "A mock locks each section when you submit it.",
       render: () => <MockPalettePlate />,
     },
     {
-      id: 'bank',
-      caption: 'Subjects sort weakest first.',
+      id: "bank",
+      caption: "Subjects sort weakest first.",
       render: () => <ConceptMatrixPlate />,
     },
   ];
 
-  const returnHref = from === 'onboarding' ? '/onboarding' : '/';
-  const returnLabel = from === 'onboarding' ? 'Back to setup' : 'Back to Home';
+  const returnHref = from === "onboarding" ? "/onboarding" : "/";
+  const returnLabel = from === "onboarding" ? "Back to setup" : "Back to Home";
 
   return (
     <div className="guide">
@@ -96,16 +103,22 @@ export function GuideView({
           loading="lazy"
           allow="fullscreen"
         />
-        <figcaption className="guide-card__caption">Recall in three minutes.</figcaption>
+        <figcaption className="guide-card__caption">
+          Recall in three minutes.
+        </figcaption>
       </figure>
 
       <div className="guide__grid">
         {plates.map((plate) => (
           <figure key={plate.id} className="guide-card">
             <div className="guide-card__stage">
-              <PlateBoundary fallback={plate.caption}>{plate.render()}</PlateBoundary>
+              <PlateBoundary fallback={plate.caption}>
+                {plate.render()}
+              </PlateBoundary>
             </div>
-            <figcaption className="guide-card__caption">{plate.caption}</figcaption>
+            <figcaption className="guide-card__caption">
+              {plate.caption}
+            </figcaption>
           </figure>
         ))}
       </div>

@@ -1,6 +1,14 @@
-import {Skeleton, SkeletonContainer} from '../ui/Skeleton';
+import { Skeleton, SkeletonContainer } from "../ui/Skeleton";
 
-const WEEK_BAR_HEIGHTS = ['22%', '36%', '28%', '78%', '44%', '56%', '64%'] as const;
+const WEEK_BAR_HEIGHTS = [
+  "22%",
+  "36%",
+  "28%",
+  "78%",
+  "44%",
+  "56%",
+  "64%",
+] as const;
 
 /**
  * Geometry-matched Home loading skeleton aligned with Today.tsx and the approved Stitch mockup.
@@ -157,7 +165,11 @@ export function ProgressSkeleton() {
           <div className="ms2-tiles">
             {[0, 1, 2].map((idx) => (
               <div key={idx} className="ms2-tile sk-ms-tile">
-                <Skeleton width={56} height={36} radius={idx === 0 ? 'pill' : 'sm'} />
+                <Skeleton
+                  width={56}
+                  height={36}
+                  radius={idx === 0 ? "pill" : "sm"}
+                />
                 <Skeleton width="76%" height={12} radius="pill" />
               </div>
             ))}
@@ -178,7 +190,12 @@ export function ProgressSkeleton() {
               {[78, 64, 86, 58, 72].map((w, idx) => (
                 <div key={idx} className="ms2-subj-row">
                   <Skeleton width={`${w * 0.45}%`} height={16} />
-                  <Skeleton width={36} height={13} radius="pill" className="sk-ml-auto" />
+                  <Skeleton
+                    width={36}
+                    height={13}
+                    radius="pill"
+                    className="sk-ml-auto"
+                  />
                   <Skeleton width={34} height={14} radius="pill" />
                   <Skeleton width={68} height={8} radius="pill" />
                   <Skeleton width={38} height={13} radius="pill" />
@@ -198,7 +215,12 @@ export function ProgressSkeleton() {
                   <div className="sk-ms-reason-track">
                     <Skeleton width={`${w}%`} height={10} radius="pill" />
                   </div>
-                  <Skeleton width={24} height={14} radius="pill" className="sk-no-shrink" />
+                  <Skeleton
+                    width={24}
+                    height={14}
+                    radius="pill"
+                    className="sk-no-shrink"
+                  />
                 </div>
               ))}
             </div>
@@ -208,7 +230,12 @@ export function ProgressSkeleton() {
             {[148, 128].map((w, idx) => (
               <div key={idx} className="ms2-link-row sk-ms-link-row">
                 <Skeleton width={w} height={15} />
-                <Skeleton width={52} height={13} radius="pill" className="sk-ml-auto" />
+                <Skeleton
+                  width={52}
+                  height={13}
+                  radius="pill"
+                  className="sk-ml-auto"
+                />
                 <Skeleton width={14} height={14} />
               </div>
             ))}
@@ -241,8 +268,8 @@ export function BankSkeleton() {
               key={idx}
               className={
                 idx === 0
-                  ? 'ui-segmented__item sk-bank-tab sk-bank-tab--active'
-                  : 'ui-segmented__item sk-bank-tab'
+                  ? "ui-segmented__item sk-bank-tab sk-bank-tab--active"
+                  : "ui-segmented__item sk-bank-tab"
               }
             >
               <Skeleton width={w} height={14} radius="pill" />
@@ -298,16 +325,23 @@ export function BankSkeleton() {
  * rendered inside the route's <main className="student-main"> landmark.
  * Intentionally omits BottomNav and StudentAppBar to match live focus-mode session chrome.
  */
-export function PracticeSkeleton({label = 'Loading practice session'}: {label?: string}) {
+export function PracticeSkeleton({
+  label = "Loading practice session",
+}: {
+  label?: string;
+}) {
   return (
     <>
-      <SkeletonContainer label={label} className="student-stack focus-session q2-session">
+      <SkeletonContainer
+        label={label}
+        className="student-stack focus-session q2-session"
+      >
         <div className="q2-header" aria-hidden="true">
           <div className="q2-header__close">
             <Skeleton width={22} height={22} radius="circle" />
           </div>
           <div className="q2-header__segments sk-practice-segments">
-            {Array.from({length: 10}, (_, i) => (
+            {Array.from({ length: 10 }, (_, i) => (
               <Skeleton key={i} height={4} radius="pill" />
             ))}
           </div>

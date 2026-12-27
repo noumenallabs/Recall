@@ -1,18 +1,36 @@
-'use client';
+"use client";
 
-import {useEffect, useMemo, useRef, useState} from 'react';
-import type {ReactNode} from 'react';
-import dynamic from 'next/dynamic';
-import Link from 'next/link';
-import {useRouter} from 'next/navigation';
-import {Button, LinkButton} from '../ui/Button';
-import {Card} from '../ui/Card';
-import {SegmentedTabs} from '../ui/SegmentedTabs';
-import {SelectField, TextField} from '../ui/Field';
-import {useAnnouncer} from '../ui/LiveRegion';
-import type {BankSubject, ConceptRow, LeechAction, Prefs, ReminderChannel, Subject, TextSizePref, ThemePref} from '../../lib/traps';
-import {examMeta, sittingMonthOptions, type SittingMonthOption} from '../../lib/onboarding';
-import {readTextSizePref, readThemePref, writeTextSizePref, writeThemePref} from '../../lib/reading-prefs';
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { ReactNode } from "react";
+import dynamic from "next/dynamic";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { Button, LinkButton } from "../ui/Button";
+import { Card } from "../ui/Card";
+import { SegmentedTabs } from "../ui/SegmentedTabs";
+import { SelectField, TextField } from "../ui/Field";
+import { useAnnouncer } from "../ui/LiveRegion";
+import type {
+  BankSubject,
+  ConceptRow,
+  LeechAction,
+  Prefs,
+  ReminderChannel,
+  Subject,
+  TextSizePref,
+  ThemePref,
+} from "../../lib/traps";
+import {
+  examMeta,
+  sittingMonthOptions,
+  type SittingMonthOption,
+} from "../../lib/onboarding";
+import {
+  readTextSizePref,
+  readThemePref,
+  writeTextSizePref,
+  writeThemePref,
+} from "../../lib/reading-prefs";
 import {
   COMMON_TIMEZONES,
   canToggleStudyReminders,
@@ -20,21 +38,21 @@ import {
   executePushDisconnect,
   getReminderRowSummary,
   isValidTimeZone,
-} from '../../lib/reminder-schedule';
-import {previewActions, realActions} from './actions';
-import {HOME_TOUR_KEY} from './home-tour-key';
-import {clearRecallStorage} from './ProfileScope';
-import {clearOfflineDailyPack} from '../../lib/offline-pack';
-import {useShortcutsEnabled} from './shortcuts-pref';
-import {MAKER_NAME} from '../../lib/brand';
-import {Chevron} from './Chevron';
+} from "../../lib/reminder-schedule";
+import { previewActions, realActions } from "./actions";
+import { HOME_TOUR_KEY } from "./home-tour-key";
+import { clearRecallStorage } from "./ProfileScope";
+import { clearOfflineDailyPack } from "../../lib/offline-pack";
+import { useShortcutsEnabled } from "./shortcuts-pref";
+import { MAKER_NAME } from "../../lib/brand";
+import { Chevron } from "./Chevron";
 
 const GuestUpgradeForm = dynamic(
-  () => import('./GuestUpgradeForm').then((mod) => mod.GuestUpgradeForm),
-  {ssr: false},
+  () => import("./GuestUpgradeForm").then((mod) => mod.GuestUpgradeForm),
+  { ssr: false },
 );
 
-const CONFIRM_WORD = 'DELETE';
+const CONFIRM_WORD = "DELETE";
 const RETENTION_OPTIONS = [80, 85, 90, 95] as const;
 
 function DownloadIcon() {
@@ -58,14 +76,14 @@ function DownloadIcon() {
   );
 }
 
-function shortMarking(exam: Prefs['exam']): string {
+function shortMarking(exam: Prefs["exam"]): string {
   // examMeta(exam).marksLine is "+4 right / −1 wrong" or "+1 right / −⅓ wrong"
-  return examMeta(exam).marksLine.replace(' right', '').replace(' wrong', '');
+  return examMeta(exam).marksLine.replace(" right", "").replace(" wrong", "");
 }
 
 function urlBase64ToUint8Array(base64String: string): Uint8Array<ArrayBuffer> {
-  const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
-  const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+  const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
+  const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
   const rawData = window.atob(base64);
   const buffer = new ArrayBuffer(rawData.length);
   const output = new Uint8Array(buffer);
@@ -76,9 +94,9 @@ function urlBase64ToUint8Array(base64String: string): Uint8Array<ArrayBuffer> {
 }
 
 function arrayBufferToBase64(buffer: ArrayBuffer | null): string {
-  if (!buffer) return '';
+  if (!buffer) return "";
   const bytes = new Uint8Array(buffer);
-  let binary = '';
+  let binary = "";
   for (let i = 0; i < bytes.byteLength; i += 1) {
     binary += String.fromCharCode(bytes[i]);
   }
@@ -86,16 +104,16 @@ function arrayBufferToBase64(buffer: ArrayBuffer | null): string {
 }
 
 function formatSittingFallback(iso: string): string {
-  const [y, m, d] = iso.split('-').map(Number);
+  const [y, m, d] = iso.split("-").map(Number);
   if (!y || !m || !d) return iso;
-  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', {
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
   });
 }
 
-function CheckCircleIcon({checked}: {checked: boolean}) {
+function CheckCircleIcon({ checked }: { checked: boolean }) {
   return (
     <svg
       width="18"
@@ -115,7 +133,7 @@ function CheckCircleIcon({checked}: {checked: boolean}) {
   );
 }
 
-const fmtCount = (n: number) => n.toLocaleString('en-IN');
+const fmtCount = (n: number) => n.toLocaleString("en-IN");
 
 export function SettingsForm({
   initial,
@@ -159,37 +177,67 @@ export function SettingsForm({
   const router = useRouter();
   const act = preview ? previewActions : realActions;
   const effectiveConceptCount = conceptCount ?? concepts.length;
-  const {announceAssertive, announcePolite} = useAnnouncer();
-  const [exam, setExam] = useState<Prefs['exam']>(initial.exam);
-  const [targetSitting, setTargetSitting] = useState<string>(initialTargetSitting ?? '');
-  const [showMarks, setShowMarks] = useState(initial.showMarks);
-  const [theme, setTheme] = useState<ThemePref>(initial.theme ?? 'system');
-  const [textSize, setTextSize] = useState<TextSizePref>(initial.textSize ?? 'm');
-  const [shortcutsEnabled, setShortcutsEnabled] = useShortcutsEnabled();
-  const [reminder, setReminder] = useState(initial.reminder ?? '');
-  const [reminderTz, setReminderTz] = useState(initial.reminderTz ?? 'Asia/Kolkata');
-  const [reminderEnabled, setReminderEnabled] = useState(Boolean(initial.reminder && initial.reminderEnabled));
-  const [reminderChannel, setReminderChannel] = useState<ReminderChannel>(
-    initial.reminderChannel ?? (guest ? 'push' : 'email'),
+  const { announceAssertive, announcePolite } = useAnnouncer();
+  const [exam, setExam] = useState<Prefs["exam"]>(initial.exam);
+  const [targetSitting, setTargetSitting] = useState<string>(
+    initialTargetSitting ?? "",
   );
-  const [dailyNewCap, setDailyNewCap] = useState<number | null>(initial.dailyNewCap ?? null);
-  const [dailyReviewCap, setDailyReviewCap] = useState<number | null>(initial.dailyReviewCap ?? null);
+  const [showMarks, setShowMarks] = useState(initial.showMarks);
+  const [theme, setTheme] = useState<ThemePref>(initial.theme ?? "system");
+  const [textSize, setTextSize] = useState<TextSizePref>(
+    initial.textSize ?? "m",
+  );
+  const [shortcutsEnabled, setShortcutsEnabled] = useShortcutsEnabled();
+  const [reminder, setReminder] = useState(initial.reminder ?? "");
+  const [reminderTz, setReminderTz] = useState(
+    initial.reminderTz ?? "Asia/Kolkata",
+  );
+  const [reminderEnabled, setReminderEnabled] = useState(
+    Boolean(initial.reminder && initial.reminderEnabled),
+  );
+  const [reminderChannel, setReminderChannel] = useState<ReminderChannel>(
+    initial.reminderChannel ?? (guest ? "push" : "email"),
+  );
+  const [dailyNewCap, setDailyNewCap] = useState<number | null>(
+    initial.dailyNewCap ?? null,
+  );
+  const [dailyReviewCap, setDailyReviewCap] = useState<number | null>(
+    initial.dailyReviewCap ?? null,
+  );
   const [newCapInput, setNewCapInput] = useState<string>(
-    initial.dailyNewCap !== null && initial.dailyNewCap !== undefined ? String(initial.dailyNewCap) : '',
+    initial.dailyNewCap !== null && initial.dailyNewCap !== undefined
+      ? String(initial.dailyNewCap)
+      : "",
   );
   const [reviewCapInput, setReviewCapInput] = useState<string>(
-    initial.dailyReviewCap !== null && initial.dailyReviewCap !== undefined ? String(initial.dailyReviewCap) : '',
+    initial.dailyReviewCap !== null && initial.dailyReviewCap !== undefined
+      ? String(initial.dailyReviewCap)
+      : "",
   );
-  const [desiredRetention, setDesiredRetention] = useState<number>(initial.desiredRetention ?? 90);
-  const [leechThreshold, setLeechThreshold] = useState<number>(initial.leechThreshold ?? 8);
-  const [leechThresholdInput, setLeechThresholdInput] = useState<string>(String(initial.leechThreshold ?? 8));
-  const [leechAction, setLeechAction] = useState<LeechAction>(initial.leechAction ?? 'suspend');
+  const [desiredRetention, setDesiredRetention] = useState<number>(
+    initial.desiredRetention ?? 90,
+  );
+  const [leechThreshold, setLeechThreshold] = useState<number>(
+    initial.leechThreshold ?? 8,
+  );
+  const [leechThresholdInput, setLeechThresholdInput] = useState<string>(
+    String(initial.leechThreshold ?? 8),
+  );
+  const [leechAction, setLeechAction] = useState<LeechAction>(
+    initial.leechAction ?? "suspend",
+  );
   const [srError, setSrError] = useState<string | null>(null);
   const [pushSubscribed, setPushSubscribed] = useState(hasPushSubscription);
   const [pushBusy, setPushBusy] = useState(false);
-  const [pushNotice, setPushNotice] = useState<{tone: 'ok' | 'error'; text: string} | null>(null);
+  const [pushNotice, setPushNotice] = useState<{
+    tone: "ok" | "error";
+    text: string;
+  } | null>(null);
   const [saving, setSaving] = useState(false);
-  const [status, setStatus] = useState<{tone: 'ok' | 'error'; text: string} | null>(null);
+  const [status, setStatus] = useState<{
+    tone: "ok" | "error";
+    text: string;
+  } | null>(null);
 
   const [timeOpen, setTimeOpen] = useState(false);
   const [resetOpen, setResetOpen] = useState(false);
@@ -203,18 +251,21 @@ export function SettingsForm({
   function focusAccountUpgrade() {
     pendingFocusUpgradeRef.current = false;
     const section = accountSectionRef.current;
-    if (section && typeof section.scrollIntoView === 'function') {
+    if (section && typeof section.scrollIntoView === "function") {
       const reduced =
-        typeof window !== 'undefined' &&
-        typeof window.matchMedia === 'function' &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      section.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block: 'start'});
+        typeof window !== "undefined" &&
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      section.scrollIntoView({
+        behavior: reduced ? "auto" : "smooth",
+        block: "start",
+      });
     }
     const target =
-      document.getElementById('upgrade-email') ??
-      document.getElementById('upgrade-token') ??
-      section?.querySelector<HTMLElement>('input, button');
-    target?.focus({preventScroll: true});
+      document.getElementById("upgrade-email") ??
+      document.getElementById("upgrade-token") ??
+      section?.querySelector<HTMLElement>("input, button");
+    target?.focus({ preventScroll: true });
   }
 
   function jumpToAccountUpgrade() {
@@ -233,30 +284,46 @@ export function SettingsForm({
   }, [upgradeOpen]);
 
   // QBank reset state
-  const [bankSubjectRows, setBankSubjectRows] = useState<BankSubject[]>(() => [...bankSubjects]);
+  const [bankSubjectRows, setBankSubjectRows] = useState<BankSubject[]>(() => [
+    ...bankSubjects,
+  ]);
   useEffect(() => {
     setBankSubjectRows([...bankSubjects]);
   }, [bankSubjects]);
-  const [resetScope, setResetScope] = useState<'all' | 'subjects'>(() =>
-    bankSubjects.some((s) => s.answered > 0) ? 'subjects' : 'all',
+  const [resetScope, setResetScope] = useState<"all" | "subjects">(() =>
+    bankSubjects.some((s) => s.answered > 0) ? "subjects" : "all",
   );
-  const [selectedResetSubjects, setSelectedResetSubjects] = useState<string[]>(() => {
-    const completed = bankSubjects.filter((s) => s.total > 0 && s.answered >= s.total).map((s) => s.subject);
-    if (completed.length > 0) return completed;
-    const started = bankSubjects.filter((s) => s.answered > 0).map((s) => s.subject);
-    return started.length > 0 ? [started[0]] : [];
-  });
+  const [selectedResetSubjects, setSelectedResetSubjects] = useState<string[]>(
+    () => {
+      const completed = bankSubjects
+        .filter((s) => s.total > 0 && s.answered >= s.total)
+        .map((s) => s.subject);
+      if (completed.length > 0) return completed;
+      const started = bankSubjects
+        .filter((s) => s.answered > 0)
+        .map((s) => s.subject);
+      return started.length > 0 ? [started[0]] : [];
+    },
+  );
   const [keepSchedules, setKeepSchedules] = useState(true);
   const [resettingQbank, setResettingQbank] = useState(false);
-  const [resetNotice, setResetNotice] = useState<{tone: 'ok' | 'error'; text: string} | null>(null);
+  const [resetNotice, setResetNotice] = useState<{
+    tone: "ok" | "error";
+    text: string;
+  } | null>(null);
 
   // Anki export state
   const [ankiExportNotice, setAnkiExportNotice] = useState<string | null>(null);
-  const [ankiExporting, setAnkiExporting] = useState<'apkg' | 'tsv' | null>(null);
+  const [ankiExporting, setAnkiExporting] = useState<"apkg" | "tsv" | null>(
+    null,
+  );
 
   const [replaying, setReplaying] = useState(false);
-  const [tipsResetNotice, setTipsResetNotice] = useState<{tone: 'ok' | 'error'; text: string} | null>(null);
-  const [confirm, setConfirm] = useState('');
+  const [tipsResetNotice, setTipsResetNotice] = useState<{
+    tone: "ok" | "error";
+    text: string;
+  } | null>(null);
+  const [confirm, setConfirm] = useState("");
   const [deleting, setDeleting] = useState(false);
   const [deleted, setDeleted] = useState(false);
   const saveSeqRef = useRef(0);
@@ -273,11 +340,14 @@ export function SettingsForm({
     if (!targetSitting || base.some((opt) => opt.value === targetSitting)) {
       return base;
     }
-    return [{value: targetSitting, label: formatSittingFallback(targetSitting)}, ...base];
+    return [
+      { value: targetSitting, label: formatSittingFallback(targetSitting) },
+      ...base,
+    ];
   }, [sittingOptions, targetSitting]);
 
   type PrefsSnapshot = {
-    exam: Prefs['exam'];
+    exam: Prefs["exam"];
     showMarks: boolean;
     reminder: string;
     reminderTz: string;
@@ -330,8 +400,10 @@ export function SettingsForm({
     writeTextSizePref(prev.textSize);
     setDailyNewCap(prev.dailyNewCap);
     setDailyReviewCap(prev.dailyReviewCap);
-    setNewCapInput(prev.dailyNewCap === null ? '' : String(prev.dailyNewCap));
-    setReviewCapInput(prev.dailyReviewCap === null ? '' : String(prev.dailyReviewCap));
+    setNewCapInput(prev.dailyNewCap === null ? "" : String(prev.dailyNewCap));
+    setReviewCapInput(
+      prev.dailyReviewCap === null ? "" : String(prev.dailyReviewCap),
+    );
     setDesiredRetention(prev.desiredRetention);
     setLeechThreshold(prev.leechThreshold);
     setLeechThresholdInput(String(prev.leechThreshold));
@@ -342,7 +414,10 @@ export function SettingsForm({
     ? COMMON_TIMEZONES
     : [reminderTz, ...COMMON_TIMEZONES];
 
-  async function savePrefs(next: PrefsSnapshot, prev: PrefsSnapshot): Promise<boolean> {
+  async function savePrefs(
+    next: PrefsSnapshot,
+    prev: PrefsSnapshot,
+  ): Promise<boolean> {
     const seq = ++saveSeqRef.current;
     setSaving(true);
     setStatus(null);
@@ -350,9 +425,9 @@ export function SettingsForm({
       const r = await act.setPrefsAction({
         exam: next.exam,
         showMarks: next.showMarks,
-        reminder: next.reminder === '' ? null : next.reminder,
+        reminder: next.reminder === "" ? null : next.reminder,
         reminderTz: next.reminderTz,
-        reminderEnabled: next.reminder === '' ? false : next.reminderEnabled,
+        reminderEnabled: next.reminder === "" ? false : next.reminderEnabled,
         reminderChannel: next.reminderChannel,
         theme: next.theme,
         textSize: next.textSize,
@@ -364,19 +439,20 @@ export function SettingsForm({
       });
       if (seq !== saveSeqRef.current) return false;
       if (r.ok) {
-        setStatus({tone: 'ok', text: 'Saved.'});
-        announcePolite('Saved.');
+        setStatus({ tone: "ok", text: "Saved." });
+        announcePolite("Saved.");
         return true;
       }
       restorePrefs(prev);
-      setStatus({tone: 'error', text: r.message});
+      setStatus({ tone: "error", text: r.message });
       announceAssertive(r.message);
       return false;
     } catch {
       if (seq !== saveSeqRef.current) return false;
-      const msg = 'Could not save settings. Check your connection and try again.';
+      const msg =
+        "Could not save settings. Check your connection and try again.";
       restorePrefs(prev);
-      setStatus({tone: 'error', text: msg});
+      setStatus({ tone: "error", text: msg });
       announceAssertive(msg);
       return false;
     } finally {
@@ -384,19 +460,19 @@ export function SettingsForm({
     }
   }
 
-  function handleExam(nextExam: Prefs['exam']) {
+  function handleExam(nextExam: Prefs["exam"]) {
     if (nextExam === exam) return;
     const prev = currentPrefs();
     setExam(nextExam);
-    void savePrefs({...prev, exam: nextExam}, prev).then((ok) => {
-      if (!ok || preview || typeof window === 'undefined') return;
-      let scope = 'default';
+    void savePrefs({ ...prev, exam: nextExam }, prev).then((ok) => {
+      if (!ok || preview || typeof window === "undefined") return;
+      let scope = "default";
       try {
-        scope = window.localStorage.getItem('recall.profile') || 'default';
+        scope = window.localStorage.getItem("recall.profile") || "default";
       } catch {
-        scope = 'default';
+        scope = "default";
       }
-      void clearOfflineDailyPack({scopeKey: scope});
+      void clearOfflineDailyPack({ scopeKey: scope });
     });
   }
 
@@ -409,23 +485,24 @@ export function SettingsForm({
     setStatus(null);
     try {
       const r = await act.savePlannerAction({
-        examDate: nextSitting === '' ? null : nextSitting,
+        examDate: nextSitting === "" ? null : nextSitting,
         dailyMinutes,
       });
       if (seq !== saveSeqRef.current) return;
       if (r.ok) {
-        setStatus({tone: 'ok', text: 'Saved.'});
-        announcePolite('Saved.');
+        setStatus({ tone: "ok", text: "Saved." });
+        announcePolite("Saved.");
         return;
       }
       setTargetSitting(prevSitting);
-      setStatus({tone: 'error', text: r.message});
+      setStatus({ tone: "error", text: r.message });
       announceAssertive(r.message);
     } catch {
       if (seq !== saveSeqRef.current) return;
-      const msg = 'Could not save sitting month. Check your connection and try again.';
+      const msg =
+        "Could not save sitting month. Check your connection and try again.";
       setTargetSitting(prevSitting);
-      setStatus({tone: 'error', text: msg});
+      setStatus({ tone: "error", text: msg });
       announceAssertive(msg);
     } finally {
       if (seq === saveSeqRef.current) setSaving(false);
@@ -437,7 +514,7 @@ export function SettingsForm({
     const prev = currentPrefs();
     setTheme(nextTheme);
     writeThemePref(nextTheme);
-    void savePrefs({...prev, theme: nextTheme}, prev);
+    void savePrefs({ ...prev, theme: nextTheme }, prev);
   }
 
   function handleTextSize(nextSize: TextSizePref) {
@@ -445,14 +522,14 @@ export function SettingsForm({
     const prev = currentPrefs();
     setTextSize(nextSize);
     writeTextSizePref(nextSize);
-    void savePrefs({...prev, textSize: nextSize}, prev);
+    void savePrefs({ ...prev, textSize: nextSize }, prev);
   }
 
   function handleShowMarks() {
     const prev = currentPrefs();
     const nextShow = !showMarks;
     setShowMarks(nextShow);
-    void savePrefs({...prev, showMarks: nextShow}, prev);
+    void savePrefs({ ...prev, showMarks: nextShow }, prev);
   }
 
   function handleReminder(nextReminder: string) {
@@ -465,7 +542,7 @@ export function SettingsForm({
       pushSubscribed,
     });
     let nextTz = reminderTz;
-    if (nextReminder && reminder === '' && typeof Intl !== 'undefined') {
+    if (nextReminder && reminder === "" && typeof Intl !== "undefined") {
       const detected = Intl.DateTimeFormat().resolvedOptions().timeZone;
       if (detected && isValidTimeZone(detected)) {
         nextTz = detected;
@@ -475,7 +552,12 @@ export function SettingsForm({
     setReminder(nextReminder);
     setReminderEnabled(nextEnabled);
     void savePrefs(
-      {...prev, reminder: nextReminder, reminderTz: nextTz, reminderEnabled: nextEnabled},
+      {
+        ...prev,
+        reminder: nextReminder,
+        reminderTz: nextTz,
+        reminderEnabled: nextEnabled,
+      },
       prev,
     );
   }
@@ -483,7 +565,7 @@ export function SettingsForm({
   function handleReminderTz(nextTz: string) {
     const prev = currentPrefs();
     setReminderTz(nextTz);
-    void savePrefs({...prev, reminderTz: nextTz}, prev);
+    void savePrefs({ ...prev, reminderTz: nextTz }, prev);
   }
 
   function handleReminderEnabled() {
@@ -491,19 +573,19 @@ export function SettingsForm({
     const prev = currentPrefs();
     const nextEnabled = !reminderEnabled;
     setReminderEnabled(nextEnabled);
-    void savePrefs({...prev, reminderEnabled: nextEnabled}, prev);
+    void savePrefs({ ...prev, reminderEnabled: nextEnabled }, prev);
   }
 
   function handleReminderChannel(nextChannel: ReminderChannel) {
     if (nextChannel === reminderChannel) return;
     const prev = currentPrefs();
     setReminderChannel(nextChannel);
-    void savePrefs({...prev, reminderChannel: nextChannel}, prev);
+    void savePrefs({ ...prev, reminderChannel: nextChannel }, prev);
   }
 
-  function reportPushNotice(tone: 'ok' | 'error', text: string) {
-    setPushNotice({tone, text});
-    if (tone === 'error') {
+  function reportPushNotice(tone: "ok" | "error", text: string) {
+    setPushNotice({ tone, text });
+    if (tone === "error") {
       announceAssertive(text);
     } else {
       announcePolite(text);
@@ -521,83 +603,93 @@ export function SettingsForm({
   function handleNewCapChange(raw: string) {
     setNewCapInput(raw);
     const trimmed = raw.trim();
-    if (trimmed === '') {
+    if (trimmed === "") {
       setSrError(null);
       if (dailyNewCap === null) return;
       const prev = currentPrefs();
       setDailyNewCap(null);
-      scheduleNumericSave({...prev, dailyNewCap: null}, prev);
+      scheduleNumericSave({ ...prev, dailyNewCap: null }, prev);
       return;
     }
     if (!/^\d+$/.test(trimmed)) {
-      setSrError('New questions per day must be a whole number between 0 and 200.');
+      setSrError(
+        "New questions per day must be a whole number between 0 and 200.",
+      );
       return;
     }
     const parsed = Number(trimmed);
     if (parsed < 0 || parsed > 200) {
-      setSrError('New questions per day must be between 0 and 200.');
+      setSrError("New questions per day must be between 0 and 200.");
       return;
     }
     setSrError(null);
     if (parsed === dailyNewCap) return;
     const prev = currentPrefs();
     setDailyNewCap(parsed);
-    scheduleNumericSave({...prev, dailyNewCap: parsed}, prev);
+    scheduleNumericSave({ ...prev, dailyNewCap: parsed }, prev);
   }
 
   function handleReviewCapChange(raw: string) {
     setReviewCapInput(raw);
     const trimmed = raw.trim();
-    if (trimmed === '') {
+    if (trimmed === "") {
       setSrError(null);
       if (dailyReviewCap === null) return;
       const prev = currentPrefs();
       setDailyReviewCap(null);
-      scheduleNumericSave({...prev, dailyReviewCap: null}, prev);
+      scheduleNumericSave({ ...prev, dailyReviewCap: null }, prev);
       return;
     }
     if (!/^\d+$/.test(trimmed)) {
-      setSrError('Maximum reviews per day must be a whole number between 1 and 500.');
+      setSrError(
+        "Maximum reviews per day must be a whole number between 1 and 500.",
+      );
       return;
     }
     const parsed = Number(trimmed);
     if (parsed < 1 || parsed > 500) {
-      setSrError('Maximum reviews per day must be between 1 and 500.');
+      setSrError("Maximum reviews per day must be between 1 and 500.");
       return;
     }
     setSrError(null);
     if (parsed === dailyReviewCap) return;
     const prev = currentPrefs();
     setDailyReviewCap(parsed);
-    scheduleNumericSave({...prev, dailyReviewCap: parsed}, prev);
+    scheduleNumericSave({ ...prev, dailyReviewCap: parsed }, prev);
   }
 
   function handleDesiredRetention(nextStr: string) {
     const parsed = Number(nextStr);
-    if (!Number.isInteger(parsed) || parsed < 75 || parsed > 95 || parsed === desiredRetention) return;
+    if (
+      !Number.isInteger(parsed) ||
+      parsed < 75 ||
+      parsed > 95 ||
+      parsed === desiredRetention
+    )
+      return;
     setSrError(null);
     const prev = currentPrefs();
     setDesiredRetention(parsed);
-    void savePrefs({...prev, desiredRetention: parsed}, prev);
+    void savePrefs({ ...prev, desiredRetention: parsed }, prev);
   }
 
   function handleLeechThresholdChange(raw: string) {
     setLeechThresholdInput(raw);
     const trimmed = raw.trim();
     if (!/^\d+$/.test(trimmed)) {
-      setSrError('Leech threshold must be between 2 and 20 lapses.');
+      setSrError("Leech threshold must be between 2 and 20 lapses.");
       return;
     }
     const parsed = Number(trimmed);
     if (parsed < 2 || parsed > 20) {
-      setSrError('Leech threshold must be between 2 and 20 lapses.');
+      setSrError("Leech threshold must be between 2 and 20 lapses.");
       return;
     }
     setSrError(null);
     if (parsed === leechThreshold) return;
     const prev = currentPrefs();
     setLeechThreshold(parsed);
-    scheduleNumericSave({...prev, leechThreshold: parsed}, prev);
+    scheduleNumericSave({ ...prev, leechThreshold: parsed }, prev);
   }
 
   function handleLeechAction(nextAction: LeechAction) {
@@ -605,15 +697,14 @@ export function SettingsForm({
     setSrError(null);
     const prev = currentPrefs();
     setLeechAction(nextAction);
-    void savePrefs({...prev, leechAction: nextAction}, prev);
+    void savePrefs({ ...prev, leechAction: nextAction }, prev);
   }
 
   const srSummary = `${
     dailyNewCap === null && dailyReviewCap === null
-      ? 'Auto caps'
-      : `${dailyNewCap ?? 'Auto'} new / ${dailyReviewCap ?? 'Auto'} rev`
+      ? "Auto caps"
+      : `${dailyNewCap ?? "Auto"} new / ${dailyReviewCap ?? "Auto"} rev`
   } · ${desiredRetention}%`;
-
 
   async function enableBrowserPush() {
     if (pushBusy) return;
@@ -623,31 +714,44 @@ export function SettingsForm({
       const prev = currentPrefs();
       const nextEnabled = Boolean(reminder);
       setPushSubscribed(true);
-      setReminderChannel('push');
+      setReminderChannel("push");
       setReminderEnabled(nextEnabled);
       const prefsSaved = await savePrefs(
-        {...prev, reminderEnabled: nextEnabled, reminderChannel: 'push'},
+        { ...prev, reminderEnabled: nextEnabled, reminderChannel: "push" },
         prev,
       );
       setPushBusy(false);
       if (prefsSaved) {
-        reportPushNotice('ok', 'Browser push reminders enabled on this device.');
+        reportPushNotice(
+          "ok",
+          "Browser push reminders enabled on this device.",
+        );
       } else {
         setPushSubscribed(false);
-        reportPushNotice('error', 'Browser push connected, but reminder preferences could not be saved.');
+        reportPushNotice(
+          "error",
+          "Browser push connected, but reminder preferences could not be saved.",
+        );
       }
       return;
     }
-    if (typeof window === 'undefined' || !('Notification' in window) || !('serviceWorker' in navigator)) {
+    if (
+      typeof window === "undefined" ||
+      !("Notification" in window) ||
+      !("serviceWorker" in navigator)
+    ) {
       setPushBusy(false);
-      reportPushNotice('error', 'This browser does not support push notifications.');
+      reportPushNotice(
+        "error",
+        "This browser does not support push notifications.",
+      );
       return;
     }
     try {
       const permission = await Notification.requestPermission();
-      if (permission !== 'granted') {
+      if (permission !== "granted") {
         setPushBusy(false);
-        reportPushNotice('error', 'Notification permission was not granted.');
+        reportPushNotice("error", "Notification permission was not granted.");
         return;
       }
       const reg = await navigator.serviceWorker.ready;
@@ -662,11 +766,14 @@ export function SettingsForm({
           : null);
       if (!sub) {
         setPushBusy(false);
-        reportPushNotice('error', 'Browser push is not configured on this server yet.');
+        reportPushNotice(
+          "error",
+          "Browser push is not configured on this server yet.",
+        );
         return;
       }
-      const p256dh = arrayBufferToBase64(sub.getKey('p256dh'));
-      const auth = arrayBufferToBase64(sub.getKey('auth'));
+      const p256dh = arrayBufferToBase64(sub.getKey("p256dh"));
+      const auth = arrayBufferToBase64(sub.getKey("auth"));
       const saved = await act.savePushSubscriptionAction({
         endpoint: sub.endpoint,
         p256dh,
@@ -674,25 +781,31 @@ export function SettingsForm({
       });
       if (!saved.ok) {
         setPushBusy(false);
-        reportPushNotice('error', saved.message);
+        reportPushNotice("error", saved.message);
         return;
       }
       const prev = currentPrefs();
       setPushSubscribed(true);
-      setReminderChannel('push');
+      setReminderChannel("push");
       const nextEnabled = Boolean(reminder);
       setReminderEnabled(nextEnabled);
       const prefsSaved = await savePrefs(
-        {...prev, reminderEnabled: nextEnabled, reminderChannel: 'push'},
+        { ...prev, reminderEnabled: nextEnabled, reminderChannel: "push" },
         prev,
       );
       if (prefsSaved) {
-        reportPushNotice('ok', 'Browser push reminders enabled on this device.');
+        reportPushNotice(
+          "ok",
+          "Browser push reminders enabled on this device.",
+        );
       } else {
-        reportPushNotice('error', 'Browser push connected, but reminder preferences could not be saved.');
+        reportPushNotice(
+          "error",
+          "Browser push connected, but reminder preferences could not be saved.",
+        );
       }
     } catch {
-      reportPushNotice('error', 'Could not enable browser push notifications.');
+      reportPushNotice("error", "Could not enable browser push notifications.");
     } finally {
       setPushBusy(false);
     }
@@ -711,25 +824,36 @@ export function SettingsForm({
         prevPushSubscribed,
         guest,
         getBrowserSubscription: async () => {
-          if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return null;
+          if (
+            typeof navigator === "undefined" ||
+            !("serviceWorker" in navigator)
+          )
+            return null;
           const reg = await navigator.serviceWorker.ready;
           return reg.pushManager.getSubscription();
         },
-        deletePushSubscription: (endpoint) => act.deletePushSubscriptionAction(endpoint),
+        deletePushSubscription: (endpoint) =>
+          act.deletePushSubscriptionAction(endpoint),
         savePrefs,
-        applyState: ({pushSubscribed: nextSubscribed, reminderEnabled: nextEnabled}) => {
+        applyState: ({
+          pushSubscribed: nextSubscribed,
+          reminderEnabled: nextEnabled,
+        }) => {
           setPushSubscribed(nextSubscribed);
           setReminderEnabled(nextEnabled);
         },
-        restoreState: ({pushSubscribed: restoredSubscribed, prefs: restoredPrefs}) => {
+        restoreState: ({
+          pushSubscribed: restoredSubscribed,
+          prefs: restoredPrefs,
+        }) => {
           setPushSubscribed(restoredSubscribed);
           restorePrefs(restoredPrefs);
         },
         onSuccess: (msg) => {
-          reportPushNotice('ok', msg);
+          reportPushNotice("ok", msg);
         },
         onError: (msg) => {
-          reportPushNotice('error', msg);
+          reportPushNotice("error", msg);
         },
       });
     } finally {
@@ -743,8 +867,8 @@ export function SettingsForm({
     setTipsResetNotice(null);
     try {
       if (preview) {
-        const msg = 'Tips will show again on each page’s next visit.';
-        setTipsResetNotice({tone: 'ok', text: msg});
+        const msg = "Tips will show again on each page’s next visit.";
+        setTipsResetNotice({ tone: "ok", text: msg });
         announcePolite(msg);
         return;
       }
@@ -755,16 +879,16 @@ export function SettingsForm({
         } catch {
           // Storage may be unavailable.
         }
-        const msg = 'Tips will show again on each page’s next visit.';
-        setTipsResetNotice({tone: 'ok', text: msg});
+        const msg = "Tips will show again on each page’s next visit.";
+        setTipsResetNotice({ tone: "ok", text: msg });
         announcePolite(msg);
       } else {
-        setTipsResetNotice({tone: 'error', text: r.message});
+        setTipsResetNotice({ tone: "error", text: r.message });
         announceAssertive(r.message);
       }
     } catch {
-      const msg = 'Could not reset tips. Check your connection and try again.';
-      setTipsResetNotice({tone: 'error', text: msg});
+      const msg = "Could not reset tips. Check your connection and try again.";
+      setTipsResetNotice({ tone: "error", text: msg });
       announceAssertive(msg);
     } finally {
       setReplaying(false);
@@ -778,18 +902,18 @@ export function SettingsForm({
     const r = await act.deleteMyDataAction(CONFIRM_WORD);
     setDeleting(false);
     if (!r.ok) {
-      setStatus({tone: 'error', text: r.message});
+      setStatus({ tone: "error", text: r.message });
       announceAssertive(r.message);
       return;
     }
     clearRecallStorage();
-    announcePolite('Your study data was deleted.');
+    announcePolite("Your study data was deleted.");
     setDeleted(true);
   }
 
   function downloadBlob(blob: Blob, filename: string) {
     const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
+    const a = document.createElement("a");
     a.href = url;
     a.download = filename;
     document.body.appendChild(a);
@@ -799,7 +923,7 @@ export function SettingsForm({
   }
 
   function exportedCardCount(response: Response, fallback: number): number {
-    const raw = response.headers.get('x-recall-card-count');
+    const raw = response.headers.get("x-recall-card-count");
     if (raw === null) return fallback;
     const parsed = Number.parseInt(raw, 10);
     return Number.isFinite(parsed) && parsed >= 0 ? parsed : fallback;
@@ -808,26 +932,27 @@ export function SettingsForm({
   async function handleExportApkg() {
     if (ankiExporting) return;
     setAnkiExportNotice(null);
-    setAnkiExporting('apkg');
+    setAnkiExporting("apkg");
     try {
       const response = preview
-        ? await fetch('/api/anki/export', {
-            method: 'POST',
-            headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify({concepts, deckName: 'Recall Traps'}),
+        ? await fetch("/api/anki/export", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ concepts, deckName: "Recall Traps" }),
           })
-        : await fetch('/settings/export/anki', {cache: 'no-store'});
+        : await fetch("/settings/export/anki", { cache: "no-store" });
       if (!response.ok) {
-        throw new Error('export failed');
+        throw new Error("export failed");
       }
       const blob = await response.blob();
-      downloadBlob(blob, 'recall-traps.apkg');
+      downloadBlob(blob, "recall-traps.apkg");
       const count = exportedCardCount(response, effectiveConceptCount);
-      const msg = `Downloaded recall-traps.apkg (${count} ${count === 1 ? 'card' : 'cards'}).`;
+      const msg = `Downloaded recall-traps.apkg (${count} ${count === 1 ? "card" : "cards"}).`;
       setAnkiExportNotice(msg);
       announcePolite(msg);
     } catch {
-      const msg = 'Could not generate the .apkg deck. Try downloading the .tsv option instead.';
+      const msg =
+        "Could not generate the .apkg deck. Try downloading the .tsv option instead.";
       setAnkiExportNotice(msg);
       announceAssertive(msg);
     } finally {
@@ -838,35 +963,40 @@ export function SettingsForm({
   async function handleExportTsv() {
     if (ankiExporting) return;
     if (effectiveConceptCount === 0) {
-      const msg = 'Log at least one trap before exporting to Anki.';
+      const msg = "Log at least one trap before exporting to Anki.";
       setAnkiExportNotice(msg);
       announcePolite(msg);
       return;
     }
     if (preview) {
-      const {buildAnkiTsv} = await import('../../lib/calibration');
+      const { buildAnkiTsv } = await import("../../lib/calibration");
       const tsv = buildAnkiTsv(concepts);
-      downloadBlob(new Blob([tsv], {type: 'text/tab-separated-values;charset=utf-8'}), 'recall-traps-anki.tsv');
-      const msg = `Downloaded recall-traps-anki.tsv (${effectiveConceptCount} ${effectiveConceptCount === 1 ? 'card' : 'cards'}).`;
+      downloadBlob(
+        new Blob([tsv], { type: "text/tab-separated-values;charset=utf-8" }),
+        "recall-traps-anki.tsv",
+      );
+      const msg = `Downloaded recall-traps-anki.tsv (${effectiveConceptCount} ${effectiveConceptCount === 1 ? "card" : "cards"}).`;
       setAnkiExportNotice(msg);
       announcePolite(msg);
       return;
     }
     setAnkiExportNotice(null);
-    setAnkiExporting('tsv');
+    setAnkiExporting("tsv");
     try {
-      const response = await fetch('/settings/export/anki?format=tsv', {cache: 'no-store'});
+      const response = await fetch("/settings/export/anki?format=tsv", {
+        cache: "no-store",
+      });
       if (!response.ok) {
-        throw new Error('export failed');
+        throw new Error("export failed");
       }
       const blob = await response.blob();
-      downloadBlob(blob, 'recall-traps-anki.tsv');
+      downloadBlob(blob, "recall-traps-anki.tsv");
       const count = exportedCardCount(response, effectiveConceptCount);
-      const msg = `Downloaded recall-traps-anki.tsv (${count} ${count === 1 ? 'card' : 'cards'}).`;
+      const msg = `Downloaded recall-traps-anki.tsv (${count} ${count === 1 ? "card" : "cards"}).`;
       setAnkiExportNotice(msg);
       announcePolite(msg);
     } catch {
-      const msg = 'Could not generate the .tsv export. Please try again.';
+      const msg = "Could not generate the .tsv export. Please try again.";
       setAnkiExportNotice(msg);
       announceAssertive(msg);
     } finally {
@@ -874,26 +1004,39 @@ export function SettingsForm({
     }
   }
 
-  const totalBankQuestions = bankSubjectRows.reduce((sum, s) => sum + s.total, 0);
+  const totalBankQuestions = bankSubjectRows.reduce(
+    (sum, s) => sum + s.total,
+    0,
+  );
   const resetSubjectOptions: BankSubject[] =
     bankSubjectRows.length > 0
       ? bankSubjectRows
-      : subjects.map((subject) => ({subject, total: 0, answered: 0, correct: 0, wrong: 0, concepts: 0}));
+      : subjects.map((subject) => ({
+          subject,
+          total: 0,
+          answered: 0,
+          correct: 0,
+          wrong: 0,
+          concepts: 0,
+        }));
 
   function toggleResetSubject(subject: string) {
     setResetNotice(null);
     setSelectedResetSubjects((prev) =>
-      prev.includes(subject) ? prev.filter((s) => s !== subject) : [...prev, subject],
+      prev.includes(subject)
+        ? prev.filter((s) => s !== subject)
+        : [...prev, subject],
     );
   }
 
   async function submitQbankReset() {
     if (resettingQbank) return;
-    if (resetScope === 'subjects' && selectedResetSubjects.length === 0) return;
+    if (resetScope === "subjects" && selectedResetSubjects.length === 0) return;
     setResettingQbank(true);
     setResetNotice(null);
     try {
-      const targetSubjects = resetScope === 'all' ? null : selectedResetSubjects;
+      const targetSubjects =
+        resetScope === "all" ? null : selectedResetSubjects;
       const r = await act.resetQbankProgressAction({
         subjects: targetSubjects,
         keepSchedules,
@@ -903,26 +1046,27 @@ export function SettingsForm({
         setBankSubjectRows((prev) =>
           prev.map((row) =>
             !resetSet || resetSet.has(row.subject)
-              ? {...row, answered: 0, correct: 0, wrong: 0}
+              ? { ...row, answered: 0, correct: 0, wrong: 0 }
               : row,
           ),
         );
         const msg =
-          resetScope === 'all'
-            ? 'Full QBank progress reset. All questions are back in your unseen pool.'
+          resetScope === "all"
+            ? "Full QBank progress reset. All questions are back in your unseen pool."
             : selectedResetSubjects.length === 1
               ? `${selectedResetSubjects[0]} reset. Questions are back in your unseen pool.`
               : `${selectedResetSubjects.length} subjects reset. Questions are back in your unseen pool.`;
-        setResetNotice({tone: 'ok', text: msg});
+        setResetNotice({ tone: "ok", text: msg });
         announcePolite(msg);
         if (!preview) router.refresh();
       } else {
-        setResetNotice({tone: 'error', text: r.message});
+        setResetNotice({ tone: "error", text: r.message });
         announceAssertive(r.message);
       }
     } catch {
-      const msg = 'Could not reset QBank progress. Check your connection and try again.';
-      setResetNotice({tone: 'error', text: msg});
+      const msg =
+        "Could not reset QBank progress. Check your connection and try again.";
+      setResetNotice({ tone: "error", text: msg });
       announceAssertive(msg);
     } finally {
       setResettingQbank(false);
@@ -930,25 +1074,36 @@ export function SettingsForm({
   }
 
   const resetActionLabel =
-    resetScope === 'all'
+    resetScope === "all"
       ? totalBankQuestions > 0
         ? `Reset full QBank (${fmtCount(totalBankQuestions)} questions)`
-        : 'Reset full QBank'
+        : "Reset full QBank"
       : selectedResetSubjects.length === 0
-        ? 'Select at least one subject'
+        ? "Select at least one subject"
         : selectedResetSubjects.length === 1
-          ? 'Reset 1 selected subject'
+          ? "Reset 1 selected subject"
           : `Reset ${selectedResetSubjects.length} selected subjects`;
 
   if (deleted) {
     return (
-      <section className="student-section rd-set-deleted" aria-labelledby="deleted-heading">
-        <h2 id="deleted-heading" className="ui-heading">Your study data was deleted.</h2>
+      <section
+        className="student-section rd-set-deleted"
+        aria-labelledby="deleted-heading"
+      >
+        <h2 id="deleted-heading" className="ui-heading">
+          Your study data was deleted.
+        </h2>
         <p className="ui-small student-muted">
-          Removed: your answers, review schedule, baseline and recheck results, logged tests and mistakes, concept
-          progress, question reports and settings. Browser drafts on this device were cleared too.
+          Removed: your answers, review schedule, baseline and recheck results,
+          logged tests and mistakes, concept progress, question reports and
+          settings. Browser drafts on this device were cleared too.
         </p>
-        <LinkButton href="/" variant="secondary" size="lg" className="student-cta">
+        <LinkButton
+          href="/"
+          variant="secondary"
+          size="lg"
+          className="student-cta"
+        >
           Back to home
         </LinkButton>
       </section>
@@ -959,15 +1114,17 @@ export function SettingsForm({
     <div className="rd-set-wrap">
       {saving || status ? (
         <p
-          className={`rd-set-status ${!saving && status?.tone === 'error' ? 'student-error' : 'rd-set-meta'}`}
+          className={`rd-set-status ${!saving && status?.tone === "error" ? "student-error" : "rd-set-meta"}`}
         >
-          {saving ? 'Saving…' : status?.text}
+          {saving ? "Saving…" : status?.text}
         </p>
       ) : null}
 
       {/* STUDY */}
       <section aria-labelledby="prefs-heading">
-        <p id="prefs-heading" className="rd-set-group-label">STUDY</p>
+        <p id="prefs-heading" className="rd-set-group-label">
+          STUDY
+        </p>
         <Card padding="none" className="rd-set-card">
           <div className="rd-set-row rd-set-row--static">
             <div className="rd-set-row__main">
@@ -980,15 +1137,18 @@ export function SettingsForm({
               value={exam}
               onChange={handleExam}
               items={[
-                {id: 'neetpg', label: 'NEET PG'},
-                {id: 'inicet', label: 'INI-CET'},
+                { id: "neetpg", label: "NEET PG" },
+                { id: "inicet", label: "INI-CET" },
               ]}
             />
           </div>
 
           <div className="rd-set-row rd-set-row--static rd-set-row--rule">
             <div className="rd-set-row__main">
-              <label htmlFor="settings-target-sitting" className="rd-set-row__title">
+              <label
+                htmlFor="settings-target-sitting"
+                className="rd-set-row__title"
+              >
                 Target sitting
               </label>
             </div>
@@ -1018,9 +1178,9 @@ export function SettingsForm({
               value={theme}
               onChange={handleTheme}
               items={[
-                {id: 'system', label: 'System'},
-                {id: 'light', label: 'Light'},
-                {id: 'dark', label: 'Dark'},
+                { id: "system", label: "System" },
+                { id: "light", label: "Light" },
+                { id: "dark", label: "Dark" },
               ]}
             />
           </div>
@@ -1036,16 +1196,18 @@ export function SettingsForm({
               value={textSize}
               onChange={handleTextSize}
               items={[
-                {id: 's', label: 'S'},
-                {id: 'm', label: 'M'},
-                {id: 'l', label: 'L'},
+                { id: "s", label: "S" },
+                { id: "m", label: "M" },
+                { id: "l", label: "L" },
               ]}
             />
           </div>
 
           <div className="rd-set-row rd-set-row--static rd-set-row--rule">
             <div className="rd-set-row__main">
-              <p className="rd-set-row__title" id="marks-label">Show marks lost</p>
+              <p className="rd-set-row__title" id="marks-label">
+                Show marks lost
+              </p>
               <p className="rd-set-meta rd-set-row__sub" id="marks-hint">
                 Shown on your Mark sheet using {shortMarking(exam)} marking.
               </p>
@@ -1056,7 +1218,7 @@ export function SettingsForm({
               aria-checked={showMarks}
               aria-labelledby="marks-label"
               aria-describedby="marks-hint"
-              className={`rd-switch${showMarks ? ' rd-switch--on' : ''}`}
+              className={`rd-switch${showMarks ? " rd-switch--on" : ""}`}
               onClick={handleShowMarks}
             >
               <span className="rd-switch__thumb" />
@@ -1065,9 +1227,13 @@ export function SettingsForm({
 
           <div className="rd-set-row rd-set-row--static rd-set-row--rule">
             <div className="rd-set-row__main">
-              <p className="rd-set-row__title" id="shortcuts-label">Keyboard shortcuts</p>
+              <p className="rd-set-row__title" id="shortcuts-label">
+                Keyboard shortcuts
+              </p>
               <p className="rd-set-meta rd-set-row__sub" id="shortcuts-hint">
-                Single-key shortcuts (1–9, A–H for answers; S, U, G for confidence; Z, B, Shift+B, Shift+S for review actions). Enter and arrow keys stay active.
+                Single-key shortcuts (1–9, A–H for answers; S, U, G for
+                confidence; Z, B, Shift+B, Shift+S for review actions). Enter
+                and arrow keys stay active.
               </p>
             </div>
             <button
@@ -1076,7 +1242,7 @@ export function SettingsForm({
               aria-checked={shortcutsEnabled}
               aria-labelledby="shortcuts-label"
               aria-describedby="shortcuts-hint"
-              className={`rd-switch${shortcutsEnabled ? ' rd-switch--on' : ''}`}
+              className={`rd-switch${shortcutsEnabled ? " rd-switch--on" : ""}`}
               onClick={() => setShortcutsEnabled(!shortcutsEnabled)}
             >
               <span className="rd-switch__thumb" />
@@ -1089,7 +1255,9 @@ export function SettingsForm({
             onClick={() => setTimeOpen((v) => !v)}
           >
             <span className="rd-set-row__main">
-              <span className="rd-set-row__title">Study time &amp; reminders</span>
+              <span className="rd-set-row__title">
+                Study time &amp; reminders
+              </span>
               <span className="rd-set-meta rd-set-row__sub">
                 {getReminderRowSummary({
                   reminder,
@@ -1101,7 +1269,9 @@ export function SettingsForm({
                 })}
               </span>
             </span>
-            <span className="rd-set-meta rd-set-row__val">{reminder || 'Not set'}</span>
+            <span className="rd-set-meta rd-set-row__val">
+              {reminder || "Not set"}
+            </span>
             <Chevron open={timeOpen} />
           </button>
           {timeOpen ? (
@@ -1128,12 +1298,25 @@ export function SettingsForm({
                   ))}
                 </SelectField>
 
-                {canToggleStudyReminders({reminder, guest, pushSubscribed}) ? (
+                {canToggleStudyReminders({
+                  reminder,
+                  guest,
+                  pushSubscribed,
+                }) ? (
                   <div className="rd-set-row rd-set-row--static rd-set-row--nested">
                     <div className="rd-set-row__main">
-                      <p className="rd-set-row__title" id="reminder-active-label">Send daily study reminders</p>
-                      <p className="rd-set-meta rd-set-row__sub" id="reminder-active-hint">
-                        Deliver at {reminder} ({reminderTz}) when questions are due.
+                      <p
+                        className="rd-set-row__title"
+                        id="reminder-active-label"
+                      >
+                        Send daily study reminders
+                      </p>
+                      <p
+                        className="rd-set-meta rd-set-row__sub"
+                        id="reminder-active-hint"
+                      >
+                        Deliver at {reminder} ({reminderTz}) when questions are
+                        due.
                       </p>
                     </div>
                     <button
@@ -1142,7 +1325,7 @@ export function SettingsForm({
                       aria-checked={reminderEnabled}
                       aria-labelledby="reminder-active-label"
                       aria-describedby="reminder-active-hint"
-                      className={`rd-switch${reminderEnabled ? ' rd-switch--on' : ''}`}
+                      className={`rd-switch${reminderEnabled ? " rd-switch--on" : ""}`}
                       onClick={handleReminderEnabled}
                     >
                       <span className="rd-switch__thumb" />
@@ -1154,8 +1337,8 @@ export function SettingsForm({
                   <div className="rd-set-callout">
                     <p className="ui-small rd-set-note">
                       {pushSubscribed
-                        ? 'Guest profiles don’t have an email address. Link an email for reminders across devices, or manage browser push on this device.'
-                        : 'Guest profiles don’t have an email address. Link an email to get reminders across devices, or enable browser push notifications on this device.'}
+                        ? "Guest profiles don’t have an email address. Link an email for reminders across devices, or manage browser push on this device."
+                        : "Guest profiles don’t have an email address. Link an email to get reminders across devices, or enable browser push notifications on this device."}
                     </p>
                     <div className="rd-set-callout__actions">
                       {canUpgradeEmail ? (
@@ -1203,13 +1386,13 @@ export function SettingsForm({
                         value={reminderChannel}
                         onChange={handleReminderChannel}
                         items={[
-                          {id: 'email', label: 'Email'},
-                          {id: 'push', label: 'Push'},
+                          { id: "email", label: "Email" },
+                          { id: "push", label: "Push" },
                         ]}
                       />
                     </div>
 
-                    {reminderChannel === 'push' || pushSubscribed ? (
+                    {reminderChannel === "push" || pushSubscribed ? (
                       <div className="rd-set-push-actions">
                         {pushSubscribed ? (
                           <Button
@@ -1249,7 +1432,9 @@ export function SettingsForm({
                 ) : null}
 
                 {pushNotice ? (
-                  <p className={`${pushNotice.tone === 'error' ? 'student-error' : 'rd-set-meta'} rd-set-note`}>
+                  <p
+                    className={`${pushNotice.tone === "error" ? "student-error" : "rd-set-meta"} rd-set-note`}
+                  >
                     {pushNotice.text}
                   </p>
                 ) : null}
@@ -1259,7 +1444,7 @@ export function SettingsForm({
                     <Button
                       type="button"
                       variant="ghost"
-                      onClick={() => handleReminder('')}
+                      onClick={() => handleReminder("")}
                     >
                       Clear study time
                     </Button>
@@ -1273,16 +1458,25 @@ export function SettingsForm({
             <span className="rd-set-row__main">
               <span className="rd-set-row__title">Paused cards</span>
             </span>
-            {pausedCount > 0 ? <span className="rd-set-meta rd-set-row__val ui-num">{pausedCount}</span> : null}
+            {pausedCount > 0 ? (
+              <span className="rd-set-meta rd-set-row__val ui-num">
+                {pausedCount}
+              </span>
+            ) : null}
             <Chevron />
           </Link>
 
-          <Link href="/settings/reports" className="rd-set-row rd-set-row--rule">
+          <Link
+            href="/settings/reports"
+            className="rd-set-row rd-set-row--rule"
+          >
             <span className="rd-set-row__main">
               <span className="rd-set-row__title">Your question reports</span>
             </span>
             {resolvedReportsCount > 0 ? (
-              <span className="rd-set-meta rd-set-row__val ui-num">{resolvedReportsCount} updated</span>
+              <span className="rd-set-meta rd-set-row__val ui-num">
+                {resolvedReportsCount} updated
+              </span>
             ) : null}
             <Chevron />
           </Link>
@@ -1291,7 +1485,9 @@ export function SettingsForm({
 
       {/* SPACED REPETITION */}
       <section aria-labelledby="spaced-repetition-heading">
-        <p id="spaced-repetition-heading" className="rd-set-group-label">SPACED REPETITION</p>
+        <p id="spaced-repetition-heading" className="rd-set-group-label">
+          SPACED REPETITION
+        </p>
         <Card padding="none" className="rd-set-card">
           <button
             type="button"
@@ -1300,9 +1496,12 @@ export function SettingsForm({
             onClick={() => setSrOpen((v) => !v)}
           >
             <span className="rd-set-row__main">
-              <span className="rd-set-row__title">Daily caps, retention &amp; leeches</span>
+              <span className="rd-set-row__title">
+                Daily caps, retention &amp; leeches
+              </span>
               <span className="rd-set-meta rd-set-row__sub">
-                Control daily review pacing, target retention, and repeatedly missed questions.
+                Control daily review pacing, target retention, and repeatedly
+                missed questions.
               </span>
             </span>
             <span className="rd-set-meta rd-set-row__val">{srSummary}</span>
@@ -1314,7 +1513,10 @@ export function SettingsForm({
               <div className="rd-set-row--rule rd-set-sr-caps">
                 <div className="rd-set-sr-grid">
                   <div className="rd-set-sr-field">
-                    <label htmlFor="new-questions-per-day" className="rd-set-sr-label">
+                    <label
+                      htmlFor="new-questions-per-day"
+                      className="rd-set-sr-label"
+                    >
                       New questions / day
                     </label>
                     <input
@@ -1330,7 +1532,10 @@ export function SettingsForm({
                     />
                   </div>
                   <div className="rd-set-sr-field">
-                    <label htmlFor="max-reviews-per-day" className="rd-set-sr-label">
+                    <label
+                      htmlFor="max-reviews-per-day"
+                      className="rd-set-sr-label"
+                    >
                       Max reviews / day
                     </label>
                     <input
@@ -1369,13 +1574,19 @@ export function SettingsForm({
                   label="Desired retention"
                   value={String(desiredRetention)}
                   onChange={handleDesiredRetention}
-                  items={RETENTION_OPTIONS.map((pct) => ({id: String(pct), label: `${pct}%`}))}
+                  items={RETENTION_OPTIONS.map((pct) => ({
+                    id: String(pct),
+                    label: `${pct}%`,
+                  }))}
                 />
               </div>
 
               <div className="rd-set-row rd-set-row--static rd-set-row--rule rd-set-sr-row-wrap">
                 <div className="rd-set-row__main">
-                  <label htmlFor="leech-threshold" className="rd-set-row__title">
+                  <label
+                    htmlFor="leech-threshold"
+                    className="rd-set-row__title"
+                  >
                     Leech threshold
                   </label>
                   <p className="rd-set-meta rd-set-row__sub">
@@ -1407,14 +1618,14 @@ export function SettingsForm({
                     value={leechAction}
                     onChange={handleLeechAction}
                     items={[
-                      {id: 'warn', label: 'Warn'},
-                      {id: 'suspend', label: 'Pause card'},
-                      {id: 'off', label: 'Off'},
+                      { id: "warn", label: "Warn" },
+                      { id: "suspend", label: "Pause card" },
+                      { id: "off", label: "Off" },
                     ]}
                   />
                 </div>
                 <Link href="/settings/paused" className="rd-set-sr-link">
-                  View paused cards{pausedCount > 0 ? ` (${pausedCount})` : ''}
+                  View paused cards{pausedCount > 0 ? ` (${pausedCount})` : ""}
                 </Link>
               </div>
             </>
@@ -1424,17 +1635,18 @@ export function SettingsForm({
 
       {/* YOUR DATA */}
       <section aria-labelledby="data-heading">
-        <p id="data-heading" className="rd-set-group-label">YOUR DATA</p>
+        <p id="data-heading" className="rd-set-group-label">
+          YOUR DATA
+        </p>
         <Card padding="none" className="rd-set-card">
-          <a
-            href="/settings/export"
-            download
-            className="rd-set-row"
-          >
+          <a href="/settings/export" download className="rd-set-row">
             <span className="rd-set-row__main">
-              <span className="rd-set-row__title">Download my study history</span>
+              <span className="rd-set-row__title">
+                Download my study history
+              </span>
               <span className="rd-set-meta rd-set-row__sub">
-                A backup file of your answers, logs, and settings (JSON format). Not a sign-in or restore code.
+                A backup file of your answers, logs, and settings (JSON format).
+                Not a sign-in or restore code.
               </span>
             </span>
             <DownloadIcon />
@@ -1444,10 +1656,13 @@ export function SettingsForm({
             <div className="rd-set-row__main">
               <p className="rd-set-row__title">Export traps to Anki</p>
               <p className="rd-set-meta rd-set-row__sub">
-                Packaged .apkg deck with subject tags and study prompts, or plain .tsv.
+                Packaged .apkg deck with subject tags and study prompts, or
+                plain .tsv.
               </p>
               {ankiExportNotice ? (
-                <p className="rd-set-meta rd-set-row__sub">{ankiExportNotice}</p>
+                <p className="rd-set-meta rd-set-row__sub">
+                  {ankiExportNotice}
+                </p>
               ) : null}
             </div>
             <div className="rd-set-anki-actions">
@@ -1455,7 +1670,7 @@ export function SettingsForm({
                 type="button"
                 variant="secondary"
                 disabled={ankiExporting !== null || effectiveConceptCount === 0}
-                loading={ankiExporting === 'apkg'}
+                loading={ankiExporting === "apkg"}
                 onClick={() => void handleExportApkg()}
               >
                 .apkg
@@ -1464,7 +1679,7 @@ export function SettingsForm({
                 type="button"
                 variant="ghost"
                 disabled={ankiExporting !== null || effectiveConceptCount === 0}
-                loading={ankiExporting === 'tsv'}
+                loading={ankiExporting === "tsv"}
                 onClick={() => void handleExportTsv()}
               >
                 .tsv
@@ -1488,7 +1703,10 @@ export function SettingsForm({
             <Chevron open={resetOpen} />
           </button>
           {resetOpen ? (
-            <div className="rd-set-expand rd-reset-panel" id="reset-qbank-panel">
+            <div
+              className="rd-set-expand rd-reset-panel"
+              id="reset-qbank-panel"
+            >
               <SegmentedTabs
                 mode="radiogroup"
                 size="compact"
@@ -1500,18 +1718,22 @@ export function SettingsForm({
                 }}
                 items={[
                   {
-                    id: 'all',
+                    id: "all",
                     label:
                       totalBankQuestions > 0
                         ? `Full QBank (${fmtCount(totalBankQuestions)})`
-                        : 'Full QBank',
+                        : "Full QBank",
                   },
-                  {id: 'subjects', label: 'Specific subjects'},
+                  { id: "subjects", label: "Specific subjects" },
                 ]}
               />
 
-              {resetScope === 'subjects' && resetSubjectOptions.length > 0 ? (
-                <div className="rd-reset-chips" role="group" aria-label="Subjects to reset">
+              {resetScope === "subjects" && resetSubjectOptions.length > 0 ? (
+                <div
+                  className="rd-reset-chips"
+                  role="group"
+                  aria-label="Subjects to reset"
+                >
                   {resetSubjectOptions.map((s) => {
                     const selected = selectedResetSubjects.includes(s.subject);
                     const done = s.total > 0 && s.answered >= s.total;
@@ -1519,17 +1741,20 @@ export function SettingsForm({
                       <button
                         key={s.subject}
                         type="button"
-                        className={`rd-reset-chip${selected ? ' rd-reset-chip--selected' : ''}`}
+                        className={`rd-reset-chip${selected ? " rd-reset-chip--selected" : ""}`}
                         aria-pressed={selected}
                         onClick={() => toggleResetSubject(s.subject)}
                       >
                         <span className="rd-reset-chip__left">
                           <CheckCircleIcon checked={selected} />
-                          <span className="rd-reset-chip__name">{s.subject}</span>
+                          <span className="rd-reset-chip__name">
+                            {s.subject}
+                          </span>
                         </span>
                         {s.total > 0 ? (
                           <span className="rd-reset-chip__meta rd-num">
-                            {fmtCount(s.answered)}/{fmtCount(s.total)}{done ? ' done' : ''}
+                            {fmtCount(s.answered)}/{fmtCount(s.total)}
+                            {done ? " done" : ""}
                           </span>
                         ) : null}
                       </button>
@@ -1552,14 +1777,18 @@ export function SettingsForm({
                   <p className="rd-reset-summary__heading">Resets</p>
                   <ul className="rd-reset-summary__list">
                     <li>
-                      Unseen question pool for{' '}
-                      {resetScope === 'all' ? 'the full QBank' : 'selected subjects'}
+                      Unseen question pool for{" "}
+                      {resetScope === "all"
+                        ? "the full QBank"
+                        : "selected subjects"}
                     </li>
                     <li>Current pass subject progress</li>
                     {!keepSchedules ? (
                       <li>
-                        Spaced-repetition review schedules for{' '}
-                        {resetScope === 'all' ? 'all questions' : 'selected subjects'}
+                        Spaced-repetition review schedules for{" "}
+                        {resetScope === "all"
+                          ? "all questions"
+                          : "selected subjects"}
                       </li>
                     ) : null}
                   </ul>
@@ -1568,10 +1797,12 @@ export function SettingsForm({
                   <p className="rd-reset-summary__heading">Stays intact</p>
                   <ul className="rd-reset-summary__list">
                     <li>
-                      Saved bookmarks, logged Grand Tests, mistake entries, diagnostics, question
-                      reports, and settings
+                      Saved bookmarks, logged Grand Tests, mistake entries,
+                      diagnostics, question reports, and settings
                     </li>
-                    {keepSchedules ? <li>Spaced-repetition review schedules</li> : null}
+                    {keepSchedules ? (
+                      <li>Spaced-repetition review schedules</li>
+                    ) : null}
                   </ul>
                 </div>
               </div>
@@ -1579,9 +1810,9 @@ export function SettingsForm({
               {resetNotice ? (
                 <p
                   className={
-                    resetNotice.tone === 'error'
-                      ? 'student-error rd-reset-notice'
-                      : 'student-notice rd-reset-notice'
+                    resetNotice.tone === "error"
+                      ? "student-error rd-reset-notice"
+                      : "student-notice rd-reset-notice"
                   }
                 >
                   {resetNotice.text}
@@ -1593,7 +1824,8 @@ export function SettingsForm({
                   type="button"
                   disabled={
                     resettingQbank ||
-                    (resetScope === 'subjects' && selectedResetSubjects.length === 0)
+                    (resetScope === "subjects" &&
+                      selectedResetSubjects.length === 0)
                   }
                   loading={resettingQbank}
                   onClick={() => void submitQbankReset()}
@@ -1611,7 +1843,9 @@ export function SettingsForm({
             onClick={() => setDeleteOpen((v) => !v)}
           >
             <span className="rd-set-row__main">
-              <span className="rd-set-row__title rd-set-row__title--danger">Delete everything</span>
+              <span className="rd-set-row__title rd-set-row__title--danger">
+                Delete everything
+              </span>
             </span>
             <Chevron open={deleteOpen} />
           </button>
@@ -1641,7 +1875,9 @@ export function SettingsForm({
 
       {/* ACCOUNT */}
       <section ref={accountSectionRef} aria-labelledby="access-heading">
-        <p id="access-heading" className="rd-set-group-label">ACCOUNT</p>
+        <p id="access-heading" className="rd-set-group-label">
+          ACCOUNT
+        </p>
         <Card padding="none" className="rd-set-card">
           {guest && canUpgradeEmail ? (
             <>
@@ -1652,7 +1888,9 @@ export function SettingsForm({
                 onClick={() => setUpgradeOpen((v) => !v)}
               >
                 <span className="rd-set-row__main">
-                  <span className="rd-set-row__title">Save progress with email</span>
+                  <span className="rd-set-row__title">
+                    Save progress with email
+                  </span>
                   <span className="rd-set-meta rd-set-row__sub">
                     Link an email code to keep your history across devices.
                   </span>
@@ -1672,7 +1910,8 @@ export function SettingsForm({
               <div className="rd-set-row__main">
                 <p className="rd-set-row__title">Email</p>
                 <p className="rd-set-meta rd-set-row__sub">
-                  Sign in on any device with a 6-digit code sent to this address.
+                  Sign in on any device with a 6-digit code sent to this
+                  address.
                 </p>
               </div>
               <span className="rd-set-meta rd-set-row__val">{email}</span>
@@ -1681,7 +1920,7 @@ export function SettingsForm({
 
           <button
             type="button"
-            className={`rd-set-row${(guest && canUpgradeEmail) || (!guest && email) ? ' rd-set-row--rule' : ''}`}
+            className={`rd-set-row${(guest && canUpgradeEmail) || (!guest && email) ? " rd-set-row--rule" : ""}`}
             aria-expanded={aboutOpen}
             onClick={() => setAboutOpen((v) => !v)}
           >
@@ -1693,16 +1932,19 @@ export function SettingsForm({
           {aboutOpen ? (
             <div className="rd-set-expand">
               <p className="ui-small student-muted">
-                Each card and question is labelled with how it was checked. ‘AI-reviewed’ means an AI review checked
-                the question, its answer key and every explanation; doctors have not signed it off. ‘Clinician-reviewed’
-                means doctors checked and signed it off. If you think a key is wrong, mark ‘Key looks wrong’ when
+                Each card and question is labelled with how it was checked.
+                ‘AI-reviewed’ means an AI review checked the question, its
+                answer key and every explanation; doctors have not signed it
+                off. ‘Clinician-reviewed’ means doctors checked and signed it
+                off. If you think a key is wrong, mark ‘Key looks wrong’ when
                 logging and that trap stays out of your queue.
               </p>
               {guest ? (
                 <p className="ui-small student-muted rd-set-about-p">
-                  Your answers are saved to a guest profile on Recall. Your access to that progress is tied to this
-                  browser; clearing cookies can cut off access. To remove saved study data, use Delete everything under
-                  Your data.
+                  Your answers are saved to a guest profile on Recall. Your
+                  access to that progress is tied to this browser; clearing
+                  cookies can cut off access. To remove saved study data, use
+                  Delete everything under Your data.
                 </p>
               ) : null}
               <p className="ui-small student-muted rd-set-about-p">
@@ -1727,14 +1969,14 @@ export function SettingsForm({
               >
                 <span className="rd-set-row__main">
                   <span className="rd-set-row__title">
-                    {replaying ? 'Resetting tips…' : 'Show tips again'}
+                    {replaying ? "Resetting tips…" : "Show tips again"}
                   </span>
                 </span>
                 <Chevron />
               </button>
               {tipsResetNotice ? (
                 <p
-                  className={`rd-set-row__sub rd-set-row-notice ${tipsResetNotice.tone === 'error' ? 'student-error' : 'rd-set-meta'}`}
+                  className={`rd-set-row__sub rd-set-row-notice ${tipsResetNotice.tone === "error" ? "student-error" : "rd-set-meta"}`}
                 >
                   {tipsResetNotice.text}
                 </p>

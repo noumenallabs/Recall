@@ -6,7 +6,7 @@
 
 ## Summary
 
-Recall already has the one thing Marrow, PrepLadder and DAMS lack: it knows *how sure* a student was and *what they are about to forget*. The UX does not yet make that advantage feel inevitable. Over 24 months the plan is to (1) fix the trust and clarity gaps in the core question loop, (2) reach table-stakes parity on content and testing, and (3) build the memory-first features the incumbents structurally cannot copy.
+Recall already has the one thing Marrow, PrepLadder and DAMS lack: it knows _how sure_ a student was and _what they are about to forget_. The UX does not yet make that advantage feel inevitable. Over 24 months the plan is to (1) fix the trust and clarity gaps in the core question loop, (2) reach table-stakes parity on content and testing, and (3) build the memory-first features the incumbents structurally cannot copy.
 
 Reviewed on 11 December 2026: the live guest build at [recall-neetpg.vercel.app](https://recall-neetpg.vercel.app/) on a 375 px phone viewport and a desktop viewport, in light and dark, plus the [noumenallabs/Recall](https://github.com/noumenallabs/Recall) repo at commit 13670d6 (`DESIGN.md`, `docs/06_UX.md`, `app/globals.css`, `components/`).
 
@@ -36,50 +36,50 @@ The foundations are better than most exam apps. Keep these and build on them.
 
 Twenty issues, found by using the live app and reading the code. Severity: **Critical** breaks trust or the core loop, **High** costs retention or accessibility, **Medium** is friction, **Low** is polish.
 
-| # | Area | Issue | Evidence | Severity | Standard |
-| --- | --- | --- | --- | --- | --- |
-| A1 | Answer reveal | The correct option is outlined in red with a red tick, the same colour as the wrong answer and its cross. Correct and wrong look alike at a glance. | Baseline Q1 and Q2 reveal: both the picked-wrong A and correct B carry red borders. Spec says success uses ok green. | Critical | WCAG 1.4.1 Use of Color; `DESIGN.md` colour rules |
-| A2 | Colour system | Red means four things: correct answer, wrong answer, "due to slip" bars and the "50% right overall" stamp. Blue means primary button, "Right" in charts and "Solid" in the register. | Home, Mark sheet and Questions screens. | High | Semantic colour, one meaning per hue |
-| A3 | Design drift | Two token sets in one file. Lines 5 to 60 of `globals.css` define the ink-on-grey system; line 2172 overrides it with `--accent: #2340C8` and `--pen: #C81E33`. `DESIGN.md` allows one webfont; `app/layout.tsx` loads Source Serif 4, Inter and Caveat. | `app/globals.css` (2,571 lines, 5 `!important`), `app/layout.tsx`, `DESIGN.md`. | High | Single source of design tokens |
-| A4 | Question flow | After picking an option on a phone, the Sure/Unsure/Guess row renders below the fold under a sticky Check button. Check stays grey with no hint why. | 375 px viewport, Baseline Q1: confidence row only visible after scrolling. | Critical | Visibility of system status (Nielsen 1) |
-| A5 | Question flow | Answering takes three taps (option, confidence, Check). The spec in `06_UX.md` F4 says exactly two, with confidence submitting. | Live flow vs spec. | High | Fitts and Hick: fewer decisions per item |
-| A6 | Sticky footer | The fixed Check / Next button covers option D and the first lines of the explanation; there is no bottom padding equal to the bar's height. | Baseline Q1 desktop and mobile screenshots. | High | WCAG 2.4.11 Focus Not Obscured |
-| A7 | Explanation | Only the correct option is explained. No per-distractor reasoning, no images, no source, and copy repeats itself ("B is correct. Correct."). | Baseline Q2 reveal text. | High | Learning science: elaborative feedback |
-| A8 | Error capture | "Why you missed" is asked only in some flows; Mark sheet shows an empty "Why you missed" card with no way to act. | Mark sheet empty state. | Medium | Actionable empty states |
-| A9 | Screen reader | No live region announces the verdict on reveal. Options are `aria-pressed` toggle buttons rather than a radio group. | `QuizFlow.tsx`, `OptionButton.tsx`; DOM check found no `aria-live` in the quiz. | High | WCAG 4.1.3 Status Messages; ARIA radiogroup pattern |
-| A10 | Log a GT | Six fields on step 1, Platform as free text, two date pickers. Spec target is a median of 10 seconds per miss. | /log on 375 px. | High | `06_UX.md` F5; form minimisation |
-| A11 | Jargon | "GT", "traps", "Mark sheet", "register", "Holding", "Solid" are unexplained. A new user cannot tell what "Mock tests" holds. | Bottom nav and /traps empty state. | Medium | Match the user's language (Nielsen 2) |
-| A12 | Navigation | Five equal tabs, no capture button. The IA in `06_UX.md` asks for four tabs with a centre "+ Log a miss". Settings takes a prime tab. | `BottomNav.tsx` `NAV_ITEMS`. | Medium | Thumb-zone priority |
-| A13 | Home empty state | Before any answers, the forecast shows seven zero bars and the register shows 19 rows of empty squares. It reads as broken, not as a promise. | First visit, desktop Home. | Medium | Progressive disclosure |
-| A14 | Data density | Subject names truncate ("Community Medi..."); register squares are about 8 px with a legend in 13 px. | Desktop Home register card. | Medium | WCAG 1.4.12 Text Spacing; 2.5.8 Target Size |
-| A15 | Ruled-paper texture | Horizontal rules run behind card text on Home and Mark sheet, adding visual noise to numbers. | Mark sheet and forecast card screenshots. | Low | Figure-ground contrast |
-| A16 | Offline | `manifest.json` exists but there is no service worker, so the app does not install or work offline. Target users are on patchy 4G. | `public/` holds only `icon.svg`, `manifest.json`, `concept-index.json`. | High | PWA installability; Core Web Vitals |
-| A17 | Scheduler | Scheduling uses a small SM-2 (`traps.reschedule`). `ts-fsrs` is installed but unused. | `README.md`, `PROJECT_STATE.md`. | Medium | FSRS cuts reviews 20 to 30% for equal retention |
-| A18 | Trust signal | Every question shows a grey "AI-reviewed" chip with no explanation, which may lower trust for a medical audience. | Baseline header. | High | Transparency; `06_UX.md` trust strip |
-| A19 | Primary CTA | Primary buttons are not full-width on mobile and sit mid-screen, outside the easy thumb zone. | Home on 375 px. | Low | Thumb-zone ergonomics |
-| A20 | Motivation | Streak shows as "1 day in a row" in small grey text; no goal, no daily target, no sense of progress toward exam day. | Home and Mark sheet. | Medium | Self-determination theory: competence |
+| #   | Area                | Issue                                                                                                                                                                                                                                                    | Evidence                                                                                                             | Severity | Standard                                            |
+| --- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------- | --------------------------------------------------- |
+| A1  | Answer reveal       | The correct option is outlined in red with a red tick, the same colour as the wrong answer and its cross. Correct and wrong look alike at a glance.                                                                                                      | Baseline Q1 and Q2 reveal: both the picked-wrong A and correct B carry red borders. Spec says success uses ok green. | Critical | WCAG 1.4.1 Use of Color; `DESIGN.md` colour rules   |
+| A2  | Colour system       | Red means four things: correct answer, wrong answer, "due to slip" bars and the "50% right overall" stamp. Blue means primary button, "Right" in charts and "Solid" in the register.                                                                     | Home, Mark sheet and Questions screens.                                                                              | High     | Semantic colour, one meaning per hue                |
+| A3  | Design drift        | Two token sets in one file. Lines 5 to 60 of `globals.css` define the ink-on-grey system; line 2172 overrides it with `--accent: #2340C8` and `--pen: #C81E33`. `DESIGN.md` allows one webfont; `app/layout.tsx` loads Source Serif 4, Inter and Caveat. | `app/globals.css` (2,571 lines, 5 `!important`), `app/layout.tsx`, `DESIGN.md`.                                      | High     | Single source of design tokens                      |
+| A4  | Question flow       | After picking an option on a phone, the Sure/Unsure/Guess row renders below the fold under a sticky Check button. Check stays grey with no hint why.                                                                                                     | 375 px viewport, Baseline Q1: confidence row only visible after scrolling.                                           | Critical | Visibility of system status (Nielsen 1)             |
+| A5  | Question flow       | Answering takes three taps (option, confidence, Check). The spec in `06_UX.md` F4 says exactly two, with confidence submitting.                                                                                                                          | Live flow vs spec.                                                                                                   | High     | Fitts and Hick: fewer decisions per item            |
+| A6  | Sticky footer       | The fixed Check / Next button covers option D and the first lines of the explanation; there is no bottom padding equal to the bar's height.                                                                                                              | Baseline Q1 desktop and mobile screenshots.                                                                          | High     | WCAG 2.4.11 Focus Not Obscured                      |
+| A7  | Explanation         | Only the correct option is explained. No per-distractor reasoning, no images, no source, and copy repeats itself ("B is correct. Correct.").                                                                                                             | Baseline Q2 reveal text.                                                                                             | High     | Learning science: elaborative feedback              |
+| A8  | Error capture       | "Why you missed" is asked only in some flows; Mark sheet shows an empty "Why you missed" card with no way to act.                                                                                                                                        | Mark sheet empty state.                                                                                              | Medium   | Actionable empty states                             |
+| A9  | Screen reader       | No live region announces the verdict on reveal. Options are `aria-pressed` toggle buttons rather than a radio group.                                                                                                                                     | `QuizFlow.tsx`, `OptionButton.tsx`; DOM check found no `aria-live` in the quiz.                                      | High     | WCAG 4.1.3 Status Messages; ARIA radiogroup pattern |
+| A10 | Log a GT            | Six fields on step 1, Platform as free text, two date pickers. Spec target is a median of 10 seconds per miss.                                                                                                                                           | /log on 375 px.                                                                                                      | High     | `06_UX.md` F5; form minimisation                    |
+| A11 | Jargon              | "GT", "traps", "Mark sheet", "register", "Holding", "Solid" are unexplained. A new user cannot tell what "Mock tests" holds.                                                                                                                             | Bottom nav and /traps empty state.                                                                                   | Medium   | Match the user's language (Nielsen 2)               |
+| A12 | Navigation          | Five equal tabs, no capture button. The IA in `06_UX.md` asks for four tabs with a centre "+ Log a miss". Settings takes a prime tab.                                                                                                                    | `BottomNav.tsx` `NAV_ITEMS`.                                                                                         | Medium   | Thumb-zone priority                                 |
+| A13 | Home empty state    | Before any answers, the forecast shows seven zero bars and the register shows 19 rows of empty squares. It reads as broken, not as a promise.                                                                                                            | First visit, desktop Home.                                                                                           | Medium   | Progressive disclosure                              |
+| A14 | Data density        | Subject names truncate ("Community Medi..."); register squares are about 8 px with a legend in 13 px.                                                                                                                                                    | Desktop Home register card.                                                                                          | Medium   | WCAG 1.4.12 Text Spacing; 2.5.8 Target Size         |
+| A15 | Ruled-paper texture | Horizontal rules run behind card text on Home and Mark sheet, adding visual noise to numbers.                                                                                                                                                            | Mark sheet and forecast card screenshots.                                                                            | Low      | Figure-ground contrast                              |
+| A16 | Offline             | `manifest.json` exists but there is no service worker, so the app does not install or work offline. Target users are on patchy 4G.                                                                                                                       | `public/` holds only `icon.svg`, `manifest.json`, `concept-index.json`.                                              | High     | PWA installability; Core Web Vitals                 |
+| A17 | Scheduler           | Scheduling uses a small SM-2 (`traps.reschedule`). `ts-fsrs` is installed but unused.                                                                                                                                                                    | `README.md`, `PROJECT_STATE.md`.                                                                                     | Medium   | FSRS cuts reviews 20 to 30% for equal retention     |
+| A18 | Trust signal        | Every question shows a grey "AI-reviewed" chip with no explanation, which may lower trust for a medical audience.                                                                                                                                        | Baseline header.                                                                                                     | High     | Transparency; `06_UX.md` trust strip                |
+| A19 | Primary CTA         | Primary buttons are not full-width on mobile and sit mid-screen, outside the easy thumb zone.                                                                                                                                                            | Home on 375 px.                                                                                                      | Low      | Thumb-zone ergonomics                               |
+| A20 | Motivation          | Streak shows as "1 day in a row" in small grey text; no goal, no daily target, no sense of progress toward exam day.                                                                                                                                     | Home and Mark sheet.                                                                                                 | Medium   | Self-determination theory: competence               |
 
 ## Competitive parity and differentiation
 
-The incumbents win on **volume** (hours of video, tens of thousands of MCQs, a lakh-strong test series). Recall should not try to out-film them. It should match the study tools students cannot live without, then win on **memory, calibration and time** — what happens *after* the lecture, where all three are weak.
+The incumbents win on **volume** (hours of video, tens of thousands of MCQs, a lakh-strong test series). Recall should not try to out-film them. It should match the study tools students cannot live without, then win on **memory, calibration and time** — what happens _after_ the lecture, where all three are weak.
 
 **Parity: what the incumbents ship and where Recall stands**
 
-| Capability | Marrow | PrepLadder | DAMS | Recall today | Recall target |
-| --- | --- | --- | --- | --- | --- |
-| Question bank size | 18,500+ MCQs, PYQs, custom modules | 5,000+ new MCQs in Version XI | Thousands of PYQs with video solutions | 5,472 shown, 6,067 in bank, AI-reviewed | 15,000+ clinician-reviewed by month 18 |
-| Grand tests and rank | 130+ GTs, 1 lakh+ pan-India mock | GTs and analytics | 5-level test series, AI rank comparison | None; logs other platforms' GTs | Exam-pattern mocks (5 sections × 36 MCQs, timed) by Q3 |
-| Exam-pattern practice | 36-question custom modules, 42-minute exam mode | — | Mini, class, subject, mock, grand | Untimed 5- and 20-question sets | Section mode with locked timer |
-| Image, GIF and video MCQs | Yes, #GIFBased tag | Yes | Image and vignette Qs | Text only | Image MCQs Q2, video stems Q5 |
-| Video lectures | 850+ hours | \~280 h rapid revision + essentials | Live and recorded classes | None | Do not compete; 90-second concept clips only |
-| Notes and summaries | Edition notes with images | Printed summary charts | Handwritten notes | Concept note per concept | Interactive one-page concept cards |
-| Spaced repetition | — (revision videos) | SPARK flashcards | — | SM-2 schedule on every answer | FSRS with visible memory model |
-| Confidence and calibration | — | — | — | Sure / Unsure / Guess on every answer | Calibration coach and negative-marking simulator |
-| Error tagging | — | PYQ mapping and error flags | — | Miss reasons (partial) | Mistake taxonomy with remediation |
-| Analytics | GT analytics by subject and topic | Weak-area analytics | Video solutions plus analytics | Accuracy by subject, retention | Predicted retention per topic, time-to-exam plan |
-| Language | English | English and Hinglish | English and Hinglish | English | Hinglish explanations Q4 |
-| Offline | Downloads | Downloads | Downloads (reported flaky) | None | Offline PWA queue Q1 |
-| Ratings signal | 4.6 to 4.7 on Play, 1M+ installs | — | 3.3 on App Store (26 ratings) | Pre-launch | — |
+| Capability                 | Marrow                                          | PrepLadder                          | DAMS                                    | Recall today                            | Recall target                                          |
+| -------------------------- | ----------------------------------------------- | ----------------------------------- | --------------------------------------- | --------------------------------------- | ------------------------------------------------------ |
+| Question bank size         | 18,500+ MCQs, PYQs, custom modules              | 5,000+ new MCQs in Version XI       | Thousands of PYQs with video solutions  | 5,472 shown, 6,067 in bank, AI-reviewed | 15,000+ clinician-reviewed by month 18                 |
+| Grand tests and rank       | 130+ GTs, 1 lakh+ pan-India mock                | GTs and analytics                   | 5-level test series, AI rank comparison | None; logs other platforms' GTs         | Exam-pattern mocks (5 sections × 36 MCQs, timed) by Q3 |
+| Exam-pattern practice      | 36-question custom modules, 42-minute exam mode | —                                   | Mini, class, subject, mock, grand       | Untimed 5- and 20-question sets         | Section mode with locked timer                         |
+| Image, GIF and video MCQs  | Yes, #GIFBased tag                              | Yes                                 | Image and vignette Qs                   | Text only                               | Image MCQs Q2, video stems Q5                          |
+| Video lectures             | 850+ hours                                      | \~280 h rapid revision + essentials | Live and recorded classes               | None                                    | Do not compete; 90-second concept clips only           |
+| Notes and summaries        | Edition notes with images                       | Printed summary charts              | Handwritten notes                       | Concept note per concept                | Interactive one-page concept cards                     |
+| Spaced repetition          | — (revision videos)                             | SPARK flashcards                    | —                                       | SM-2 schedule on every answer           | FSRS with visible memory model                         |
+| Confidence and calibration | —                                               | —                                   | —                                       | Sure / Unsure / Guess on every answer   | Calibration coach and negative-marking simulator       |
+| Error tagging              | —                                               | PYQ mapping and error flags         | —                                       | Miss reasons (partial)                  | Mistake taxonomy with remediation                      |
+| Analytics                  | GT analytics by subject and topic               | Weak-area analytics                 | Video solutions plus analytics          | Accuracy by subject, retention          | Predicted retention per topic, time-to-exam plan       |
+| Language                   | English                                         | English and Hinglish                | English and Hinglish                    | English                                 | Hinglish explanations Q4                               |
+| Offline                    | Downloads                                       | Downloads                           | Downloads (reported flaky)              | None                                    | Offline PWA queue Q1                                   |
+| Ratings signal             | 4.6 to 4.7 on Play, 1M+ installs                | —                                   | 3.3 on App Store (26 ratings)           | Pre-launch                              | —                                                      |
 
 Feature sources: [Marrow on Google Play](https://play.google.com/store/apps/details?id=com.marrow), [Marrow 2026 pattern post](https://www.marrow.com/blog/neet-pg-2026-new-exam-pattern-and-how-marrow-is-adapting/), [PrepLadder Version XI features](https://www.prepladder.com/neet-pg-study-material/notifications/top-features-in-prepladder-version-xi-for-pg-2026), [DAMS on the App Store](https://apps.apple.com/us/app/id1263112084). A dash means the source page did not mention it.
 
@@ -87,7 +87,7 @@ Feature sources: [Marrow on Google Play](https://play.google.com/store/apps/deta
 
 1. **Memory map.** A living heat map of all 19 subjects showing predicted recall today and on exam day, driven by FSRS. Students see forgetting, not just scores.
 2. **Calibration coach.** Because every answer carries confidence, Recall can show "You are overconfident in Pharmacology: 31% of your Sure answers are wrong" and simulate the negative-marking cost on exam day.
-3. **GT autopsy in 60 seconds.** Paste or photograph a GT result screen; Recall extracts the wrong questions' topics and turns them into a revision queue. It makes Recall the layer *on top of* every platform the student already pays for.
+3. **GT autopsy in 60 seconds.** Paste or photograph a GT result screen; Recall extracts the wrong questions' topics and turns them into a revision queue. It makes Recall the layer _on top of_ every platform the student already pays for.
 4. **Exam-day countdown planner.** Enter the exam date and daily minutes; Recall back-plans coverage and revision so every subject peaks on exam day, and re-plans after a missed day without guilt.
 5. **Two-minute micro-sessions.** Lock-screen widget and notification cards with one question each, for queues, canteens and ward rounds.
 6. **Confusion pairs.** When a student mixes up two concepts (say, MEN 2A and 2B), Recall builds a side-by-side contrast card and interleaves them.
@@ -114,28 +114,28 @@ One north star guides the roadmap: **concepts retained on exam day per minute st
 
 **Metrics, with targets for month 24**
 
-| Metric | Definition | Target |
-| --- | --- | --- |
-| Time to first question | Landing to first answer | under 15 s |
-| Day-7 / day-30 retention | Students active on day 7 and day 30 | 45% / 25% |
-| Daily queue completion | Share of active days the due queue is cleared | 70% |
-| Retained concepts | Recheck accuracy on items first seen 30+ days earlier | +15 pp over baseline |
-| Calibration error | Gap between Sure-answer accuracy and 100% | halve within 60 days of use |
-| Miss capture time | Median seconds per logged miss | 10 s or less |
-| Accessibility | axe-core violations on core flows | 0 serious or critical |
-| Performance | LCP and INP at p75 on a mid-range Android on 4G | LCP under 2.5 s, INP under 200 ms |
-| SUS score | System Usability Scale, quarterly study | 80+ |
+| Metric                   | Definition                                            | Target                            |
+| ------------------------ | ----------------------------------------------------- | --------------------------------- |
+| Time to first question   | Landing to first answer                               | under 15 s                        |
+| Day-7 / day-30 retention | Students active on day 7 and day 30                   | 45% / 25%                         |
+| Daily queue completion   | Share of active days the due queue is cleared         | 70%                               |
+| Retained concepts        | Recheck accuracy on items first seen 30+ days earlier | +15 pp over baseline              |
+| Calibration error        | Gap between Sure-answer accuracy and 100%             | halve within 60 days of use       |
+| Miss capture time        | Median seconds per logged miss                        | 10 s or less                      |
+| Accessibility            | axe-core violations on core flows                     | 0 serious or critical             |
+| Performance              | LCP and INP at p75 on a mid-range Android on 4G       | LCP under 2.5 s, INP under 200 ms |
+| SUS score                | System Usability Scale, quarterly study               | 80+                               |
 
 ## 24-month roadmap
 
 Four phases of two quarters each, January 2027 to December 2028. Each phase ends at a gate: the next phase starts only when the gate metric is met, so effort follows evidence. Audit item numbers (A1 to A20) show what each quarter fixes.
 
-| Phase | Dates | Headline work | Gate to pass |
-| --- | --- | --- | --- |
+| Phase                | Dates           | Headline work                                                                                         | Gate to pass          |
+| -------------------- | --------------- | ----------------------------------------------------------------------------------------------------- | --------------------- |
 | 1. Trust and clarity | Jan to Jun 2027 | Two-tap answering, semantic colour, explanation v2, one design system, offline PWA, 10-second capture | SUS 70+, 10 s capture |
-| 2. Parity | Jul to Dec 2027 | Exam-pattern mocks, image MCQs, FSRS, memory map, countdown planner, grounded AI tutor | Day-30 retention 20% |
-| 3. Differentiate | Jan to Jun 2028 | GT autopsy, calibration coach, mistake ledger, Anki sync, confusion pairs, image drills | Recheck +10 pp |
-| 4. Delight and scale | Jul to Dec 2028 | Widgets and native shell, study rooms, video stems, adaptive sessions, voice mode, NExT support | Retained +15 pp |
+| 2. Parity            | Jul to Dec 2027 | Exam-pattern mocks, image MCQs, FSRS, memory map, countdown planner, grounded AI tutor                | Day-30 retention 20%  |
+| 3. Differentiate     | Jan to Jun 2028 | GT autopsy, calibration coach, mistake ledger, Anki sync, confusion pairs, image drills               | Recheck +10 pp        |
+| 4. Delight and scale | Jul to Dec 2028 | Widgets and native shell, study rooms, video stems, adaptive sessions, voice mode, NExT support       | Retained +15 pp       |
 
 Phase 1 is highlighted because it is where the next six months go; each gate must be met before the next phase starts.
 
@@ -150,7 +150,7 @@ Phase 1 is highlighted because it is where the next six months go; each gate mus
 - One-tap miss reason after every wrong answer, pre-selected to Guessed when confidence was Guess (A8).
 - Screen-reader verdict announced through a polite live region; options become a radio group with arrow-key support (A9).
 - Replace the "AI-reviewed" chip with a trust strip that opens the review record (A18).
-- *Why first:* this screen is seen 20 times a day. Every other improvement compounds on it.
+- _Why first:_ this screen is seen 20 times a day. Every other improvement compounds on it.
 
 **Q2 2027 (Apr to Jun): one design system, installable and offline**
 
@@ -219,17 +219,17 @@ The design system should be a product with its own owner and changelog. The mark
 
 **Design system v2 (Q2 2027)**
 
-| Layer | Standard |
-| --- | --- |
-| Tokens | One JSON source in the W3C Design Tokens format, compiled to CSS variables. Semantic names (`--color-correct`, `--color-wrong`, `--color-due`) over raw ones (`--pen`). |
-| Colour | Correct = green + tick, wrong = red-pen + cross, due-to-slip = amber + clock, primary action = ink (or one brand blue, chosen once). Every pair meets 4.5:1 text and 3:1 non-text contrast in light, dark and high-contrast themes. |
-| Type | Two families at most, variable, Latin subset, self-hosted. Fluid scale with `clamp()`; question stems 17 to 18 px, line height 1.55, max 68 characters a line. |
-| Space and layout | 4 px base, 8 px rhythm. Mobile single column; at 1024 px+ a two-column question view with the explanation in a right panel, as `06_UX.md` F4 describes. |
-| Motion | 120 to 240 ms, transform and opacity only. Meaningful motion: the confidence row slides up, a correct answer's tick draws in, the memory map eases between states. `prefers-reduced-motion` removes all of it. |
-| Components | Option, ConfidenceBar, VerdictBanner, ExplanationAccordion, TrustStrip, MemoryMap, ForecastChart, BottomSheet, SessionHeader, EmptyState. Each documented with all six states (default, hover, active, focus-visible, disabled, loading). |
-| Charts | One chart palette, colour-blind safe, every chart with a "Show as table" fallback (already started on Questions). |
-| Icons | Lucide only, 24 px on mobile nav, 20 px inline, always with a text label in navigation. |
-| Haptics | Short vibration on submit and on a wrong-but-sure answer on Android, off by default with reduced motion. |
+| Layer            | Standard                                                                                                                                                                                                                                  |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tokens           | One JSON source in the W3C Design Tokens format, compiled to CSS variables. Semantic names (`--color-correct`, `--color-wrong`, `--color-due`) over raw ones (`--pen`).                                                                   |
+| Colour           | Correct = green + tick, wrong = red-pen + cross, due-to-slip = amber + clock, primary action = ink (or one brand blue, chosen once). Every pair meets 4.5:1 text and 3:1 non-text contrast in light, dark and high-contrast themes.       |
+| Type             | Two families at most, variable, Latin subset, self-hosted. Fluid scale with `clamp()`; question stems 17 to 18 px, line height 1.55, max 68 characters a line.                                                                            |
+| Space and layout | 4 px base, 8 px rhythm. Mobile single column; at 1024 px+ a two-column question view with the explanation in a right panel, as `06_UX.md` F4 describes.                                                                                   |
+| Motion           | 120 to 240 ms, transform and opacity only. Meaningful motion: the confidence row slides up, a correct answer's tick draws in, the memory map eases between states. `prefers-reduced-motion` removes all of it.                            |
+| Components       | Option, ConfidenceBar, VerdictBanner, ExplanationAccordion, TrustStrip, MemoryMap, ForecastChart, BottomSheet, SessionHeader, EmptyState. Each documented with all six states (default, hover, active, focus-visible, disabled, loading). |
+| Charts           | One chart palette, colour-blind safe, every chart with a "Show as table" fallback (already started on Questions).                                                                                                                         |
+| Icons            | Lucide only, 24 px on mobile nav, 20 px inline, always with a text label in navigation.                                                                                                                                                   |
+| Haptics          | Short vibration on submit and on a wrong-but-sure answer on Android, off by default with reduced motion.                                                                                                                                  |
 
 **WCAG 2.2 AA checklist for every release**
 
@@ -249,14 +249,14 @@ The design system should be a product with its own owner and changelog. The mark
 
 **Risks**
 
-| Risk | Effect | Mitigation |
-| --- | --- | --- |
-| Review throughput | Parity on question count (15,000 reviewed) is the slowest item and gates Phase 2. | Invest in reviewer UX early; track reviewed items per reviewer-hour as a product metric. |
-| AI trust | Doctors may distrust "AI-reviewed" content and AI tutor answers. | Show the review record; ground the tutor in reviewed notes only; label anything unreviewed. |
-| GT import rights | Importing other platforms' results may raise content-rights questions. | Store only topics and outcomes, never question text; get a legal review before Q1 2028. |
-| Scope creep toward video | Competing on lecture hours drains the team. | Keep video to stems and 90-second clips; partner rather than produce. |
-| Exam pattern changes | NBEMS can change the format at short notice (as in 2026). | Keep mock mode configurable: sections, counts, timers and marking from data. |
-| Gamification drift | Pressure to add XP, badges and leaderboards. | Hold the line in `06_UX.md`; measure retention, not taps. |
+| Risk                     | Effect                                                                            | Mitigation                                                                                  |
+| ------------------------ | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Review throughput        | Parity on question count (15,000 reviewed) is the slowest item and gates Phase 2. | Invest in reviewer UX early; track reviewed items per reviewer-hour as a product metric.    |
+| AI trust                 | Doctors may distrust "AI-reviewed" content and AI tutor answers.                  | Show the review record; ground the tutor in reviewed notes only; label anything unreviewed. |
+| GT import rights         | Importing other platforms' results may raise content-rights questions.            | Store only topics and outcomes, never question text; get a legal review before Q1 2028.     |
+| Scope creep toward video | Competing on lecture hours drains the team.                                       | Keep video to stems and 90-second clips; partner rather than produce.                       |
+| Exam pattern changes     | NBEMS can change the format at short notice (as in 2026).                         | Keep mock mode configurable: sections, counts, timers and marking from data.                |
+| Gamification drift       | Pressure to add XP, badges and leaderboards.                                      | Hold the line in `06_UX.md`; measure retention, not taps.                                   |
 
 **Open questions for you**
 

@@ -6,11 +6,11 @@ Draft 2, 14 Dec. Covers every student screen, in three versions. It replaces dra
 
 ## Format
 
-| Version | Size | Shows the app as it looks on |
-|---|---|---|
-| Phone | 1080 × 1920 (9:16) | a phone: bottom navigation, one column |
-| iPad | 1440 × 1080 (4:3) | an iPad held sideways: top navigation, question and answers side by side, key hints |
-| Laptop | 1920 × 1080 (16:9) | a laptop: the iPad layout with more room |
+| Version | Size               | Shows the app as it looks on                                                        |
+| ------- | ------------------ | ----------------------------------------------------------------------------------- |
+| Phone   | 1080 × 1920 (9:16) | a phone: bottom navigation, one column                                              |
+| iPad    | 1440 × 1080 (4:3)  | an iPad held sideways: top navigation, question and answers side by side, key hints |
+| Laptop  | 1920 × 1080 (16:9) | a laptop: the iPad layout with more room                                            |
 
 - About 3 minutes at 30 fps. Same scenes and captions in all three; only the screen layout and caption placement change.
 - An iPad held upright gets the phone layout, because the side-by-side view starts at 900 px wide and the top navigation at 960 px.

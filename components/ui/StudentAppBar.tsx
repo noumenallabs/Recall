@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import {usePathname} from 'next/navigation';
-import {HelpCircle, Settings} from 'lucide-react';
-import {AppBar} from './AppBar';
-import {TopNav, isActivePath, isFocusPath} from './BottomNav';
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { HelpCircle, Settings } from "lucide-react";
+import { AppBar } from "./AppBar";
+import { TopNav, isActivePath, isFocusPath } from "./BottomNav";
 
 /**
  * Student chrome bar:
@@ -21,8 +21,12 @@ export type StudentAppBarProps = {
   inline?: boolean;
 };
 
-export function StudentAppBar({showGuide = false, pathnameOverride, inline = false}: StudentAppBarProps) {
-  const livePathname = usePathname() ?? '/';
+export function StudentAppBar({
+  showGuide = false,
+  pathnameOverride,
+  inline = false,
+}: StudentAppBarProps) {
+  const livePathname = usePathname() ?? "/";
   const pathname = pathnameOverride ?? livePathname;
   if (isFocusPath(pathname)) return null;
 
@@ -33,7 +37,7 @@ export function StudentAppBar({showGuide = false, pathnameOverride, inline = fal
           href="/guide"
           className="ui-appbar__mobile-icon"
           aria-label="How Recall works"
-          aria-current={isActivePath(pathname, '/guide') ? 'page' : undefined}
+          aria-current={isActivePath(pathname, "/guide") ? "page" : undefined}
         >
           <HelpCircle size={20} aria-hidden="true" focusable="false" />
         </Link>
@@ -42,7 +46,7 @@ export function StudentAppBar({showGuide = false, pathnameOverride, inline = fal
         href="/settings"
         className="ui-appbar__mobile-icon"
         aria-label="Settings"
-        aria-current={isActivePath(pathname, '/settings') ? 'page' : undefined}
+        aria-current={isActivePath(pathname, "/settings") ? "page" : undefined}
       >
         <Settings size={20} aria-hidden="true" focusable="false" />
       </Link>
@@ -65,7 +69,11 @@ export function StudentAppBar({showGuide = false, pathnameOverride, inline = fal
       right={
         <>
           {mobileActions}
-          <TopNav showGuide={showGuide} activePath={pathnameOverride} inline={inline} />
+          <TopNav
+            showGuide={showGuide}
+            activePath={pathnameOverride}
+            inline={inline}
+          />
         </>
       }
     />

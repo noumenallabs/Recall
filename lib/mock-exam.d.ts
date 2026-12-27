@@ -1,6 +1,6 @@
-import type { QuizItem } from './traps';
+import type { QuizItem } from "./traps";
 
-export type MockProfileId = 'neet-pg' | 'ini-cet';
+export type MockProfileId = "neet-pg" | "ini-cet";
 
 export interface MockItem extends QuizItem {
   answerIndices?: number[];
@@ -75,43 +75,45 @@ export type MockAnswerKey =
   | Map<string, number[] | number>
   | ((item: MockItem, selectedIndices: number[]) => boolean);
 
-export declare const MOCK_PROFILES: Readonly<Record<MockProfileId, MockProfile>>;
+export declare const MOCK_PROFILES: Readonly<
+  Record<MockProfileId, MockProfile>
+>;
 
 export declare function createMockSession(
   profileId: MockProfileId,
-  items: readonly MockItem[]
+  items: readonly MockItem[],
 ): MockSession;
 
 export declare function markQuestionVisited(
   session: MockSession,
-  index: number
+  index: number,
 ): MockSession;
 
 export declare function selectMockAnswer(
   session: MockSession,
   index: number,
-  optionIndex: number | null | undefined
+  optionIndex: number | null | undefined,
 ): MockSession;
 
 export declare function clearMockAnswer(
   session: MockSession,
-  index: number
+  index: number,
 ): MockSession;
 
 export declare function toggleMarkForReview(
   session: MockSession,
-  index: number
+  index: number,
 ): MockSession;
 
 export declare function recordQuestionTime(
   session: MockSession,
   index: number,
-  elapsedMs: number
+  elapsedMs: number,
 ): MockSession;
 
 export declare function advanceSection(session: MockSession): MockSession;
 
 export declare function scoreMockSession(
   session: MockSession,
-  answerKeyByItemId?: MockAnswerKey
+  answerKeyByItemId?: MockAnswerKey,
 ): MockScoreResult;

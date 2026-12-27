@@ -1,16 +1,19 @@
-'use client';
+"use client";
 
-import {useEffect} from 'react';
-import {flushOfflineQueueBatch, readOfflineQueue} from '../../lib/offline-queue';
-import {notifyOfflineStateChange} from '../../lib/offline-pack';
-import {replayQueuedAnswers} from './replay-answer';
+import { useEffect } from "react";
+import {
+  flushOfflineQueueBatch,
+  readOfflineQueue,
+} from "../../lib/offline-queue";
+import { notifyOfflineStateChange } from "../../lib/offline-pack";
+import { replayQueuedAnswers } from "./replay-answer";
 
 function currentProfileScope(): string {
-  if (typeof window === 'undefined') return 'default';
+  if (typeof window === "undefined") return "default";
   try {
-    return window.localStorage.getItem('recall.profile') || 'default';
+    return window.localStorage.getItem("recall.profile") || "default";
   } catch {
-    return 'default';
+    return "default";
   }
 }
 
@@ -21,18 +24,23 @@ function currentProfileScope(): string {
  */
 export function OfflineQueueFlusher() {
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    if (typeof window === "undefined") return;
     const flush = () => {
-      if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+      if (typeof navigator !== "undefined" && navigator.onLine === false)
+        return;
       const scope = currentProfileScope();
       if (readOfflineQueue(window.localStorage, scope).length === 0) return;
-      void flushOfflineQueueBatch(replayQueuedAnswers, window.localStorage, scope).finally(() => {
+      void flushOfflineQueueBatch(
+        replayQueuedAnswers,
+        window.localStorage,
+        scope,
+      ).finally(() => {
         notifyOfflineStateChange();
       });
     };
     flush();
-    window.addEventListener('online', flush);
-    return () => window.removeEventListener('online', flush);
+    window.addEventListener("online", flush);
+    return () => window.removeEventListener("online", flush);
   }, []);
 
   return null;

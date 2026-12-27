@@ -1,5 +1,5 @@
 /** The maker's mark. Recall is the product name everywhere; Noumenal Labs appears only as a quiet byline. */
-export const MAKER_NAME = 'Noumenal Labs';
+export const MAKER_NAME = "Noumenal Labs";
 
 /**
  * Path to the one-colour Noumenal Labs mark, e.g. '/brand/noumenal-mark.svg'.

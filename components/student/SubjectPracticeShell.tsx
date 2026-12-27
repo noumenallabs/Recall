@@ -1,17 +1,17 @@
-'use client';
+"use client";
 
-import {useEffect, useState} from 'react';
-import {useRouter} from 'next/navigation';
-import type {BankConcept, BankSourceCounts} from '../../lib/traps';
-import type {SetSize} from '../../lib/paged-run';
-import {practiceHref} from '../../lib/bank-links';
-import {Button, LinkButton} from '../ui/Button';
-import {useAnnouncer} from '../ui/LiveRegion';
-import {previewActions, realActions} from './actions';
-import {SetSizePicker} from './SetSizePicker';
-import {ConceptExplorer} from './charts/ConceptExplorer';
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import type { BankConcept, BankSourceCounts } from "../../lib/traps";
+import type { SetSize } from "../../lib/paged-run";
+import { practiceHref } from "../../lib/bank-links";
+import { Button, LinkButton } from "../ui/Button";
+import { useAnnouncer } from "../ui/LiveRegion";
+import { previewActions, realActions } from "./actions";
+import { SetSizePicker } from "./SetSizePicker";
+import { ConceptExplorer } from "./charts/ConceptExplorer";
 
-const fmt = (x: number) => x.toLocaleString('en-IN');
+const fmt = (x: number) => x.toLocaleString("en-IN");
 
 export function SubjectPracticeShell({
   subject,
@@ -28,15 +28,20 @@ export function SubjectPracticeShell({
 }) {
   const router = useRouter();
   const act = preview ? previewActions : realActions;
-  const {announceAssertive, announcePolite} = useAnnouncer();
+  const { announceAssertive, announcePolite } = useAnnouncer();
 
   const [setSize, setSetSize] = useState<SetSize>(initialSetSize);
-  const [localCounts, setLocalCounts] = useState<BankSourceCounts | null>(poolCounts);
+  const [localCounts, setLocalCounts] = useState<BankSourceCounts | null>(
+    poolCounts,
+  );
   const [localConcepts, setLocalConcepts] = useState<BankConcept[]>(concepts);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [keepSchedules, setKeepSchedules] = useState(true);
   const [resetting, setResetting] = useState(false);
-  const [resetNotice, setResetNotice] = useState<{tone: 'ok' | 'error'; text: string} | null>(null);
+  const [resetNotice, setResetNotice] = useState<{
+    tone: "ok" | "error";
+    text: string;
+  } | null>(null);
 
   useEffect(() => {
     setLocalCounts(poolCounts);
@@ -51,7 +56,9 @@ export function SubjectPracticeShell({
   const fallbackWrong = localConcepts.reduce((s, c) => s + c.wrong, 0);
 
   const totalCount = localCounts ? localCounts.all : fallbackTotal;
-  const unseenCount = localCounts ? localCounts.unseen : Math.max(0, fallbackTotal - fallbackAnswered);
+  const unseenCount = localCounts
+    ? localCounts.unseen
+    : Math.max(0, fallbackTotal - fallbackAnswered);
   const wrongCount = localCounts ? localCounts.wrong : fallbackWrong;
   const hasProgress = fallbackAnswered > 0 || unseenCount < totalCount;
   const canStartNewPass = totalCount > 0 && hasProgress;
@@ -77,19 +84,22 @@ export function SubjectPracticeShell({
               }
             : null,
         );
-        setLocalConcepts((prev) => prev.map((c) => ({...c, answered: 0, correct: 0, wrong: 0})));
+        setLocalConcepts((prev) =>
+          prev.map((c) => ({ ...c, answered: 0, correct: 0, wrong: 0 })),
+        );
         setConfirmOpen(false);
         const msg = `Started a new pass for ${subject}. All ${fmt(totalCount)} questions are back in your unseen pool.`;
-        setResetNotice({tone: 'ok', text: msg});
+        setResetNotice({ tone: "ok", text: msg });
         announcePolite(msg);
         if (!preview) router.refresh();
       } else {
-        setResetNotice({tone: 'error', text: r.message});
+        setResetNotice({ tone: "error", text: r.message });
         announceAssertive(r.message);
       }
     } catch {
-      const msg = 'Could not start a new pass. Check your connection and try again.';
-      setResetNotice({tone: 'error', text: msg});
+      const msg =
+        "Could not start a new pass. Check your connection and try again.";
+      setResetNotice({ tone: "error", text: msg });
       announceAssertive(msg);
     } finally {
       setResetting(false);
@@ -99,10 +109,18 @@ export function SubjectPracticeShell({
   return (
     <>
       <div className="mp-subject-start">
-        <SetSizePicker value={setSize} onChange={setSetSize} preview={preview} />
+        <SetSizePicker
+          value={setSize}
+          onChange={setSetSize}
+          preview={preview}
+        />
         <div className="student-cta-group">
           {unseenCount > 0 ? (
-            <LinkButton href={practiceHref({subject}, 'unseen', setSize)} size="lg" className="student-cta">
+            <LinkButton
+              href={practiceHref({ subject }, "unseen", setSize)}
+              size="lg"
+              className="student-cta"
+            >
               New questions ({fmt(unseenCount)})
             </LinkButton>
           ) : null}
@@ -123,8 +141,12 @@ export function SubjectPracticeShell({
           ) : null}
           {wrongCount > 0 ? (
             <LinkButton
-              href={practiceHref({subject}, 'wrong', setSize)}
-              variant={unseenCount > 0 || (unseenCount === 0 && canStartNewPass) ? 'secondary' : 'primary'}
+              href={practiceHref({ subject }, "wrong", setSize)}
+              variant={
+                unseenCount > 0 || (unseenCount === 0 && canStartNewPass)
+                  ? "secondary"
+                  : "primary"
+              }
               size="lg"
               className="student-cta"
             >
@@ -132,7 +154,12 @@ export function SubjectPracticeShell({
             </LinkButton>
           ) : null}
           {totalCount > 0 ? (
-            <LinkButton href={practiceHref({subject}, 'all', setSize)} variant="secondary" size="lg" className="student-cta">
+            <LinkButton
+              href={practiceHref({ subject }, "all", setSize)}
+              variant="secondary"
+              size="lg"
+              className="student-cta"
+            >
               Random from all {fmt(totalCount)}
             </LinkButton>
           ) : null}
@@ -153,22 +180,35 @@ export function SubjectPracticeShell({
         </div>
 
         {confirmOpen ? (
-          <div className="rd-new-pass-panel" role="region" aria-label={`Start a new pass for ${subject}`}>
-            <p className="rd-new-pass-panel__title">Start a new pass for {subject}?</p>
+          <div
+            className="rd-new-pass-panel"
+            role="region"
+            aria-label={`Start a new pass for ${subject}`}
+          >
+            <p className="rd-new-pass-panel__title">
+              Start a new pass for {subject}?
+            </p>
             <div className="rd-reset-summary">
               <div className="rd-reset-summary__col">
                 <p className="rd-reset-summary__heading">Resets</p>
                 <ul className="rd-reset-summary__list">
                   <li>Unseen question pool ({fmt(totalCount)} questions)</li>
                   <li>Current pass progress for {subject}</li>
-                  {!keepSchedules ? <li>Spaced-repetition review schedules for {subject}</li> : null}
+                  {!keepSchedules ? (
+                    <li>Spaced-repetition review schedules for {subject}</li>
+                  ) : null}
                 </ul>
               </div>
               <div className="rd-reset-summary__col">
                 <p className="rd-reset-summary__heading">Stays intact</p>
                 <ul className="rd-reset-summary__list">
-                  <li>Saved bookmarks, logged Grand Tests, mistake entries, diagnostics, and settings</li>
-                  {keepSchedules ? <li>Spaced-repetition review schedules</li> : null}
+                  <li>
+                    Saved bookmarks, logged Grand Tests, mistake entries,
+                    diagnostics, and settings
+                  </li>
+                  {keepSchedules ? (
+                    <li>Spaced-repetition review schedules</li>
+                  ) : null}
                 </ul>
               </div>
             </div>
@@ -181,7 +221,11 @@ export function SubjectPracticeShell({
               <span>Keep spaced-repetition review schedules</span>
             </label>
             <div className="rd-new-pass-panel__actions">
-              <Button type="button" loading={resetting} onClick={() => void confirmNewPass()}>
+              <Button
+                type="button"
+                loading={resetting}
+                onClick={() => void confirmNewPass()}
+              >
                 Confirm new pass
               </Button>
               <Button
@@ -197,13 +241,23 @@ export function SubjectPracticeShell({
         ) : null}
 
         {resetNotice ? (
-          <p className={resetNotice.tone === 'error' ? 'student-error rd-reset-notice' : 'student-notice rd-reset-notice'}>
+          <p
+            className={
+              resetNotice.tone === "error"
+                ? "student-error rd-reset-notice"
+                : "student-notice rd-reset-notice"
+            }
+          >
             {resetNotice.text}
           </p>
         ) : null}
       </div>
 
-      <ConceptExplorer subject={subject} concepts={localConcepts} setSize={setSize} />
+      <ConceptExplorer
+        subject={subject}
+        concepts={localConcepts}
+        setSize={setSize}
+      />
     </>
   );
 }

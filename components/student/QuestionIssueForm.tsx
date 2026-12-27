@@ -1,29 +1,37 @@
-'use client';
+"use client";
 
-import {useState} from 'react';
-import Link from 'next/link';
-import {Button} from '../ui/Button';
-import {useAnnouncer} from '../ui/LiveRegion';
-import {reportQuestionIssue} from '../../app/question-issue-actions';
+import { useState } from "react";
+import Link from "next/link";
+import { Button } from "../ui/Button";
+import { useAnnouncer } from "../ui/LiveRegion";
+import { reportQuestionIssue } from "../../app/question-issue-actions";
 
 const categories = [
-  ['answer_key', 'Answer key'],
-  ['wording', 'Question wording'],
-  ['media', 'Missing or unclear image'],
-  ['explanation', 'Source or explanation'],
+  ["answer_key", "Answer key"],
+  ["wording", "Question wording"],
+  ["media", "Missing or unclear image"],
+  ["explanation", "Source or explanation"],
 ] as const;
 
 /**
  * `inline` drops the disclosure: used when the sticky bar's Report button has already
  * opened the panel, so the student isn't asked to open it a second time.
  */
-export function QuestionIssueForm({itemId, versionId, inline = false}: {itemId: string; versionId: string; inline?: boolean}) {
-  const {announceAssertive, announcePolite} = useAnnouncer();
-  const [kind, setKind] = useState('');
-  const [note, setNote] = useState('');
+export function QuestionIssueForm({
+  itemId,
+  versionId,
+  inline = false,
+}: {
+  itemId: string;
+  versionId: string;
+  inline?: boolean;
+}) {
+  const { announceAssertive, announcePolite } = useAnnouncer();
+  const [kind, setKind] = useState("");
+  const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState(false);
-  const [message, setMessage] = useState('');
+  const [message, setMessage] = useState("");
 
   const form = (
     <form
@@ -32,7 +40,7 @@ export function QuestionIssueForm({itemId, versionId, inline = false}: {itemId: 
         event.preventDefault();
         if (!kind || busy) return;
         setBusy(true);
-        setMessage('');
+        setMessage("");
         try {
           const trimmed = note.trim();
           const result = await reportQuestionIssue({
@@ -42,7 +50,7 @@ export function QuestionIssueForm({itemId, versionId, inline = false}: {itemId: 
             note: trimmed ? trimmed : null,
           });
           if (result.ok) {
-            const msg = 'Report saved for this question version.';
+            const msg = "Report saved for this question version.";
             setSaved(true);
             setMessage(msg);
             announcePolite(msg);
@@ -51,7 +59,7 @@ export function QuestionIssueForm({itemId, versionId, inline = false}: {itemId: 
             announceAssertive(result.message);
           }
         } catch {
-          const msg = 'The report could not be sent. Try again.';
+          const msg = "The report could not be sent. Try again.";
           setMessage(msg);
           announceAssertive(msg);
         } finally {
@@ -60,7 +68,8 @@ export function QuestionIssueForm({itemId, versionId, inline = false}: {itemId: 
       }}
     >
       <p className="ui-small student-muted">
-        Your earlier answer stays as recorded. The corrected question comes back in your queue.
+        Your earlier answer stays as recorded. The corrected question comes back
+        in your queue.
       </p>
       <label className="ui-field">
         <span className="ui-field__label">Issue category</span>
@@ -73,7 +82,9 @@ export function QuestionIssueForm({itemId, versionId, inline = false}: {itemId: 
         >
           <option value="">Choose a category</option>
           {categories.map(([value, label]) => (
-            <option key={value} value={value}>{label}</option>
+            <option key={value} value={value}>
+              {label}
+            </option>
           ))}
         </select>
       </label>
@@ -90,8 +101,13 @@ export function QuestionIssueForm({itemId, versionId, inline = false}: {itemId: 
         />
       </label>
       <div className="student-actions-row">
-        <Button type="submit" size="md" variant="secondary" disabled={!kind || busy || saved}>
-          {busy ? 'Sending…' : saved ? 'Report sent' : 'Send report'}
+        <Button
+          type="submit"
+          size="md"
+          variant="secondary"
+          disabled={!kind || busy || saved}
+        >
+          {busy ? "Sending…" : saved ? "Report sent" : "Send report"}
         </Button>
         {saved ? (
           <Link href="/settings/reports" className="ui-small">

@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import {EyeOff, PauseCircle, RotateCcw, X} from 'lucide-react';
+import Link from "next/link";
+import { EyeOff, PauseCircle, RotateCcw, X } from "lucide-react";
 
 export type SessionActionBannerData = {
-  kind: 'skipped' | 'paused' | 'notice';
+  kind: "skipped" | "paused" | "notice";
   message: string;
   canUndo?: boolean;
   showPausedLink?: boolean;
@@ -25,10 +25,20 @@ export function SessionActionBanner({
     // Callers announce the message through the shared live region, so this is not a second one.
     <div className="q2-action-banner">
       <div className="q2-action-banner__message">
-        {banner.kind === 'paused' ? (
-          <PauseCircle size={16} strokeWidth={1.75} className="q2-action-banner__icon" aria-hidden="true" />
-        ) : banner.kind === 'skipped' ? (
-          <EyeOff size={16} strokeWidth={1.75} className="q2-action-banner__icon" aria-hidden="true" />
+        {banner.kind === "paused" ? (
+          <PauseCircle
+            size={16}
+            strokeWidth={1.75}
+            className="q2-action-banner__icon"
+            aria-hidden="true"
+          />
+        ) : banner.kind === "skipped" ? (
+          <EyeOff
+            size={16}
+            strokeWidth={1.75}
+            className="q2-action-banner__icon"
+            aria-hidden="true"
+          />
         ) : null}
         <span>{banner.message}</span>
       </div>
@@ -41,7 +51,7 @@ export function SessionActionBanner({
             onClick={onUndo}
           >
             <RotateCcw size={14} strokeWidth={1.9} aria-hidden="true" />
-            <span>{busy ? 'Undoing…' : 'Undo'}</span>
+            <span>{busy ? "Undoing…" : "Undo"}</span>
           </button>
         ) : null}
         {banner.showPausedLink ? (

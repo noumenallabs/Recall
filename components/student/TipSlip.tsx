@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import {useEffect, useState, useTransition} from 'react';
-import {markTipSeenAction, muteTipsAction} from '../../app/student-actions';
-import type {TipId} from '../../lib/onboarding';
+import { useEffect, useState, useTransition } from "react";
+import { markTipSeenAction, muteTipsAction } from "../../app/student-actions";
+import type { TipId } from "../../lib/onboarding";
 
 export type TipSlipProps = {
   tipId: TipId;
@@ -12,20 +12,20 @@ export type TipSlipProps = {
 
 const TIP_COPY: Record<TipId, string> = {
   traps:
-    'A trap clears after two sure, correct answers on different questions, at least a week apart.',
+    "A trap clears after two sure, correct answers on different questions, at least a week apart.",
   progress:
-    'Sure but wrong counts answers you were sure of and missed. In the exam, each one also costs marks.',
-  log: 'Each answer you add becomes a trap, and its questions come first in today’s paper.',
+    "Sure but wrong counts answers you were sure of and missed. In the exam, each one also costs marks.",
+  log: "Each answer you add becomes a trap, and its questions come first in today’s paper.",
 };
 
 const MODAL_SELECTOR = 'dialog[open], [aria-modal="true"]';
 
 function hasOpenModal(): boolean {
-  if (typeof document === 'undefined') return false;
+  if (typeof document === "undefined") return false;
   return document.querySelector(MODAL_SELECTOR) !== null;
 }
 
-export function TipSlip({tipId, enabled, preview = false}: TipSlipProps) {
+export function TipSlip({ tipId, enabled, preview = false }: TipSlipProps) {
   const [modalOpen, setModalOpen] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [, startTransition] = useTransition();
@@ -46,16 +46,16 @@ export function TipSlip({tipId, enabled, preview = false}: TipSlipProps) {
       subtree: true,
       childList: true,
       attributes: true,
-      attributeFilter: ['open', 'aria-modal', 'hidden'],
+      attributeFilter: ["open", "aria-modal", "hidden"],
     });
 
-    document.addEventListener('focusin', syncModalState);
-    document.addEventListener('focusout', syncModalState);
+    document.addEventListener("focusin", syncModalState);
+    document.addEventListener("focusout", syncModalState);
 
     return () => {
       observer.disconnect();
-      document.removeEventListener('focusin', syncModalState);
-      document.removeEventListener('focusout', syncModalState);
+      document.removeEventListener("focusin", syncModalState);
+      document.removeEventListener("focusout", syncModalState);
     };
   }, [active]);
 
@@ -65,13 +65,13 @@ export function TipSlip({tipId, enabled, preview = false}: TipSlipProps) {
     if (!visible) return;
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape' || event.defaultPrevented) return;
+      if (event.key !== "Escape" || event.defaultPrevented) return;
       if (hasOpenModal()) return;
       setDismissed(true);
     };
 
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [visible]);
 
   if (!visible) return null;

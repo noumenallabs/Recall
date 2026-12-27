@@ -1,9 +1,17 @@
-'use client';
+"use client";
 
-import {createContext, useCallback, useContext, useEffect, useMemo, useRef, useState} from 'react';
-import type {ReactNode} from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import type { ReactNode } from "react";
 
-export type AnnouncePoliteness = 'polite' | 'assertive';
+export type AnnouncePoliteness = "polite" | "assertive";
 
 export type AnnounceOptions = {
   politeness?: AnnouncePoliteness;
@@ -33,7 +41,7 @@ type ChannelHandles = {
 };
 
 function createHandles(): ChannelHandles {
-  return {debounceTimer: null, frameId: null, fallbackTimer: null};
+  return { debounceTimer: null, frameId: null, fallbackTimer: null };
 }
 
 function clearHandles(handles: ChannelHandles) {
@@ -41,7 +49,7 @@ function clearHandles(handles: ChannelHandles) {
     clearTimeout(handles.debounceTimer);
     handles.debounceTimer = null;
   }
-  if (handles.frameId !== null && typeof cancelAnimationFrame === 'function') {
+  if (handles.frameId !== null && typeof cancelAnimationFrame === "function") {
     cancelAnimationFrame(handles.frameId);
     handles.frameId = null;
   }
@@ -55,9 +63,9 @@ function clearHandles(handles: ChannelHandles) {
  * Permanently mounts visually hidden polite (role="status") and assertive (role="alert")
  * live regions so screen readers reliably announce dynamic status updates and errors.
  */
-export function LiveRegionProvider({children}: {children: ReactNode}) {
-  const [politeMessage, setPoliteMessage] = useState('');
-  const [assertiveMessage, setAssertiveMessage] = useState('');
+export function LiveRegionProvider({ children }: { children: ReactNode }) {
+  const [politeMessage, setPoliteMessage] = useState("");
+  const [assertiveMessage, setAssertiveMessage] = useState("");
 
   const politeHandles = useRef<ChannelHandles>(createHandles());
   const assertiveHandles = useRef<ChannelHandles>(createHandles());
@@ -77,8 +85,8 @@ export function LiveRegionProvider({children}: {children: ReactNode}) {
       const commit = () => {
         // Clear first and write on the next frame so consecutive identical messages
         // (such as repeated "Noted." confirmations) are re-announced by screen readers.
-        setter('');
-        if (typeof requestAnimationFrame === 'function') {
+        setter("");
+        if (typeof requestAnimationFrame === "function") {
           handles.frameId = requestAnimationFrame(() => {
             handles.frameId = null;
             setter(trimmed);
@@ -105,12 +113,22 @@ export function LiveRegionProvider({children}: {children: ReactNode}) {
 
   const announce = useCallback(
     (message: string, options?: AnnounceOptions) => {
-      const politeness = options?.politeness ?? 'polite';
+      const politeness = options?.politeness ?? "polite";
       const debounceMs = options?.debounceMs ?? 0;
-      if (politeness === 'assertive') {
-        scheduleWrite(message, assertiveHandles.current, setAssertiveMessage, debounceMs);
+      if (politeness === "assertive") {
+        scheduleWrite(
+          message,
+          assertiveHandles.current,
+          setAssertiveMessage,
+          debounceMs,
+        );
       } else {
-        scheduleWrite(message, politeHandles.current, setPoliteMessage, debounceMs);
+        scheduleWrite(
+          message,
+          politeHandles.current,
+          setPoliteMessage,
+          debounceMs,
+        );
       }
     },
     [scheduleWrite],
@@ -118,7 +136,12 @@ export function LiveRegionProvider({children}: {children: ReactNode}) {
 
   const announcePolite = useCallback(
     (message: string, debounceMs = 0) => {
-      scheduleWrite(message, politeHandles.current, setPoliteMessage, debounceMs);
+      scheduleWrite(
+        message,
+        politeHandles.current,
+        setPoliteMessage,
+        debounceMs,
+      );
     },
     [scheduleWrite],
   );
@@ -133,8 +156,8 @@ export function LiveRegionProvider({children}: {children: ReactNode}) {
   const clear = useCallback(() => {
     clearHandles(politeHandles.current);
     clearHandles(assertiveHandles.current);
-    setPoliteMessage('');
-    setAssertiveMessage('');
+    setPoliteMessage("");
+    setAssertiveMessage("");
   }, []);
 
   useEffect(() => {
@@ -147,7 +170,7 @@ export function LiveRegionProvider({children}: {children: ReactNode}) {
   }, []);
 
   const value = useMemo<Announcer>(
-    () => ({announce, announcePolite, announceAssertive, clear}),
+    () => ({ announce, announcePolite, announceAssertive, clear }),
     [announce, announcePolite, announceAssertive, clear],
   );
 

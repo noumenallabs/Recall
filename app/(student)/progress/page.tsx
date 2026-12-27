@@ -1,15 +1,15 @@
-import {Suspense} from 'react';
-import type {Metadata} from 'next';
-import {progressBundle, requireStudent} from '../../../lib/traps';
-import {onboardingEnabled} from '../../../lib/onboarding';
-import {computeMissedDays} from '../../../lib/countdown-planner';
-import {ProgressView} from '../../../components/student/ProgressView';
-import {ProgressSkeleton} from '../../../components/student/LoadingSkeletons';
-import {TipSlip} from '../../../components/student/TipSlip';
+import { Suspense } from "react";
+import type { Metadata } from "next";
+import { progressBundle, requireStudent } from "../../../lib/traps";
+import { onboardingEnabled } from "../../../lib/onboarding";
+import { computeMissedDays } from "../../../lib/countdown-planner";
+import { ProgressView } from "../../../components/student/ProgressView";
+import { ProgressSkeleton } from "../../../components/student/LoadingSkeletons";
+import { TipSlip } from "../../../components/student/TipSlip";
 
-export const metadata: Metadata = {title: 'Mark sheet'};
+export const metadata: Metadata = { title: "Mark sheet" };
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
 async function ProgressContent() {
   const obOn = onboardingEnabled();
@@ -21,18 +21,21 @@ async function ProgressContent() {
   const act = bundle?.activity ?? null;
   const readiness = bundle?.readiness ?? null;
   const profile = bundle?.profile ?? null;
-  if (!data || !h) throw new Error('Failed to load mark sheet.');
-  const showTip = Boolean(obOn && ob && !ob.tipsMuted && !ob.seenTips.includes('progress'));
+  if (!data || !h) throw new Error("Failed to load mark sheet.");
+  const showTip = Boolean(
+    obOn && ob && !ob.tipsMuted && !ob.seenTips.includes("progress"),
+  );
   const examDate = profile?.targetSitting ?? ob?.targetSitting ?? null;
   const dailyMinutes = profile?.dailyMinutes ?? ob?.dailyMinutes ?? 60;
-  const missedDays = profile?.missedDays ?? data.missedDays ?? computeMissedDays(act, h.today);
+  const missedDays =
+    profile?.missedDays ?? data.missedDays ?? computeMissedDays(act, h.today);
   return (
     <>
       {showTip ? <TipSlip tipId="progress" enabled /> : null}
       <ProgressView
         progress={data}
         home={h}
-        exam={profile?.exam ?? ov?.prefs?.exam ?? 'neetpg'}
+        exam={profile?.exam ?? ov?.prefs?.exam ?? "neetpg"}
         showMarks={profile?.showMarks ?? ov?.prefs?.showMarks ?? false}
         examDate={examDate}
         dailyMinutes={dailyMinutes}

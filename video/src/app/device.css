@@ -1,9 +1,9 @@
 /* Recall's root layout sets these two through next/font; the video loads the same faces in src/fonts.ts.
    The interface face is the phone's system font, Roboto on most students' Android phones. */
 :root {
-  --font-serif-face: 'Source Serif 4';
-  --font-hand-face: 'Caveat';
-  --font-ui: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  --font-serif-face: "Source Serif 4";
+  --font-hand-face: "Caveat";
+  --font-ui: "Roboto", ui-sans-serif, system-ui, sans-serif;
 }
 
 /* The device screen: Recall's breakpoints resolve against this box, not the video frame. */

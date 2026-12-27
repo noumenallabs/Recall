@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import {useState} from 'react';
-import {useRouter} from 'next/navigation';
-import {Button} from '../ui/Button';
-import {Sheet} from '../ui/Sheet';
-import {useAnnouncer} from '../ui/LiveRegion';
-import {previewActions, realActions} from './actions';
-import {plural} from './format';
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { Button } from "../ui/Button";
+import { Sheet } from "../ui/Sheet";
+import { useAnnouncer } from "../ui/LiveRegion";
+import { previewActions, realActions } from "./actions";
+import { plural } from "./format";
 
 export function DeleteGtControl({
   gtId,
@@ -25,7 +25,7 @@ export function DeleteGtControl({
 }) {
   const act = preview ? previewActions : realActions;
   const router = useRouter();
-  const {announceAssertive, announcePolite} = useAnnouncer();
+  const { announceAssertive, announcePolite } = useAnnouncer();
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -55,8 +55,8 @@ export function DeleteGtControl({
     <>
       <Button
         variant="danger-ghost"
-        size={compact ? 'md' : 'lg'}
-        className={compact ? 'mt2-row-delete' : undefined}
+        size={compact ? "md" : "lg"}
+        className={compact ? "mt2-row-delete" : undefined}
         aria-label={compact ? `Delete test ${gtName}` : undefined}
         onClick={() => {
           setError(null);
@@ -77,8 +77,8 @@ export function DeleteGtControl({
           <div className="rd-confirm-body">
             <p className="ui-small student-muted">
               {traps === 0
-                ? 'This removes the empty test from your history.'
-                : `This permanently deletes this test and its ${plural(traps, 'logged trap', 'logged traps')}, and updates your trap counts.`}
+                ? "This removes the empty test from your history."
+                : `This permanently deletes this test and its ${plural(traps, "logged trap", "logged traps")}, and updates your trap counts.`}
             </p>
             {error ? (
               <p className="student-error" role="alert">
@@ -90,14 +90,18 @@ export function DeleteGtControl({
                 variant="secondary"
                 disabled={busy}
                 onClick={(e) => {
-                  const dialog = e.currentTarget.closest('dialog');
+                  const dialog = e.currentTarget.closest("dialog");
                   if (dialog?.open) dialog.close();
                   else setOpen(false);
                 }}
               >
                 Cancel
               </Button>
-              <Button variant="danger-ghost" loading={busy} onClick={() => void confirmDelete()}>
+              <Button
+                variant="danger-ghost"
+                loading={busy}
+                onClick={() => void confirmDelete()}
+              >
                 Delete test
               </Button>
             </div>

@@ -1,8 +1,14 @@
-'use client';
+"use client";
 
-import {useCallback, useEffect, useRef, useState, type KeyboardEvent} from 'react';
-import {X} from 'lucide-react';
-import {Sheet} from '../ui/Sheet';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+} from "react";
+import { X } from "lucide-react";
+import { Sheet } from "../ui/Sheet";
 import {
   allClear,
   applyMemory,
@@ -17,7 +23,7 @@ import {
   inputOperator,
   toggleSign,
   type CalculatorState,
-} from '../../lib/calculator';
+} from "../../lib/calculator";
 
 export type BasicCalculatorProps = {
   open: boolean;
@@ -25,8 +31,14 @@ export type BasicCalculatorProps = {
   onClose: () => void;
 };
 
-export function BasicCalculator({open, isDesktop, onClose}: BasicCalculatorProps) {
-  const [state, setState] = useState<CalculatorState>(() => createCalculatorState());
+export function BasicCalculator({
+  open,
+  isDesktop,
+  onClose,
+}: BasicCalculatorProps) {
+  const [state, setState] = useState<CalculatorState>(() =>
+    createCalculatorState(),
+  );
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -41,9 +53,9 @@ export function BasicCalculator({open, isDesktop, onClose}: BasicCalculatorProps
     (event: KeyboardEvent<HTMLDivElement>) => {
       if (event.metaKey || event.ctrlKey || event.altKey) return;
 
-      const {key, shiftKey} = event;
+      const { key, shiftKey } = event;
 
-      if (key === 'Escape') {
+      if (key === "Escape") {
         event.preventDefault();
         event.stopPropagation();
         onClose();
@@ -51,7 +63,10 @@ export function BasicCalculator({open, isDesktop, onClose}: BasicCalculatorProps
       }
 
       // Let Shift+L / Shift+C bubble to the global ExamTools toggle handler.
-      if (shiftKey && (key.toLowerCase() === 'c' || key.toLowerCase() === 'l')) {
+      if (
+        shiftKey &&
+        (key.toLowerCase() === "c" || key.toLowerCase() === "l")
+      ) {
         return;
       }
 
@@ -62,42 +77,42 @@ export function BasicCalculator({open, isDesktop, onClose}: BasicCalculatorProps
         return;
       }
 
-      if (key === '.') {
+      if (key === ".") {
         event.preventDefault();
         event.stopPropagation();
         setState((prev) => inputDecimal(prev));
         return;
       }
 
-      if (key === '+' || key === '-' || key === '*' || key === '/') {
+      if (key === "+" || key === "-" || key === "*" || key === "/") {
         event.preventDefault();
         event.stopPropagation();
         setState((prev) => inputOperator(prev, key));
         return;
       }
 
-      if (key === '%') {
+      if (key === "%") {
         event.preventDefault();
         event.stopPropagation();
         setState((prev) => applyPercent(prev));
         return;
       }
 
-      if (key === 'Enter' || key === '=') {
+      if (key === "Enter" || key === "=") {
         event.preventDefault();
         event.stopPropagation();
         setState((prev) => evaluateEquals(prev));
         return;
       }
 
-      if (key === 'Backspace') {
+      if (key === "Backspace") {
         event.preventDefault();
         event.stopPropagation();
         setState((prev) => inputBackspace(prev));
         return;
       }
 
-      if (key === 'Delete' || (!shiftKey && key.toLowerCase() === 'c')) {
+      if (key === "Delete" || (!shiftKey && key.toLowerCase() === "c")) {
         event.preventDefault();
         event.stopPropagation();
         setState((prev) => clearEntry(prev));
@@ -139,7 +154,7 @@ export function BasicCalculator({open, isDesktop, onClose}: BasicCalculatorProps
           type="button"
           className="et-calc-key et-calc-key--mem"
           aria-label="Memory clear"
-          onClick={() => setState((prev) => applyMemory(prev, 'MC'))}
+          onClick={() => setState((prev) => applyMemory(prev, "MC"))}
         >
           MC
         </button>
@@ -147,7 +162,7 @@ export function BasicCalculator({open, isDesktop, onClose}: BasicCalculatorProps
           type="button"
           className="et-calc-key et-calc-key--mem"
           aria-label="Memory recall"
-          onClick={() => setState((prev) => applyMemory(prev, 'MR'))}
+          onClick={() => setState((prev) => applyMemory(prev, "MR"))}
         >
           MR
         </button>
@@ -155,7 +170,7 @@ export function BasicCalculator({open, isDesktop, onClose}: BasicCalculatorProps
           type="button"
           className="et-calc-key et-calc-key--mem"
           aria-label="Memory add"
-          onClick={() => setState((prev) => applyMemory(prev, 'M+'))}
+          onClick={() => setState((prev) => applyMemory(prev, "M+"))}
         >
           M+
         </button>
@@ -163,7 +178,7 @@ export function BasicCalculator({open, isDesktop, onClose}: BasicCalculatorProps
           type="button"
           className="et-calc-key et-calc-key--mem"
           aria-label="Memory subtract"
-          onClick={() => setState((prev) => applyMemory(prev, 'M-'))}
+          onClick={() => setState((prev) => applyMemory(prev, "M-"))}
         >
           M−
         </button>
@@ -206,21 +221,21 @@ export function BasicCalculator({open, isDesktop, onClose}: BasicCalculatorProps
         <button
           type="button"
           className="et-calc-key ui-num"
-          onClick={() => setState((prev) => inputDigit(prev, '7'))}
+          onClick={() => setState((prev) => inputDigit(prev, "7"))}
         >
           7
         </button>
         <button
           type="button"
           className="et-calc-key ui-num"
-          onClick={() => setState((prev) => inputDigit(prev, '8'))}
+          onClick={() => setState((prev) => inputDigit(prev, "8"))}
         >
           8
         </button>
         <button
           type="button"
           className="et-calc-key ui-num"
-          onClick={() => setState((prev) => inputDigit(prev, '9'))}
+          onClick={() => setState((prev) => inputDigit(prev, "9"))}
         >
           9
         </button>
@@ -228,8 +243,8 @@ export function BasicCalculator({open, isDesktop, onClose}: BasicCalculatorProps
           type="button"
           className="et-calc-key et-calc-key--op"
           aria-label="Divide"
-          aria-pressed={state.operator === '/' && state.waitingForOperand}
-          onClick={() => setState((prev) => inputOperator(prev, '/'))}
+          aria-pressed={state.operator === "/" && state.waitingForOperand}
+          onClick={() => setState((prev) => inputOperator(prev, "/"))}
         >
           ÷
         </button>
@@ -238,21 +253,21 @@ export function BasicCalculator({open, isDesktop, onClose}: BasicCalculatorProps
         <button
           type="button"
           className="et-calc-key ui-num"
-          onClick={() => setState((prev) => inputDigit(prev, '4'))}
+          onClick={() => setState((prev) => inputDigit(prev, "4"))}
         >
           4
         </button>
         <button
           type="button"
           className="et-calc-key ui-num"
-          onClick={() => setState((prev) => inputDigit(prev, '5'))}
+          onClick={() => setState((prev) => inputDigit(prev, "5"))}
         >
           5
         </button>
         <button
           type="button"
           className="et-calc-key ui-num"
-          onClick={() => setState((prev) => inputDigit(prev, '6'))}
+          onClick={() => setState((prev) => inputDigit(prev, "6"))}
         >
           6
         </button>
@@ -260,8 +275,8 @@ export function BasicCalculator({open, isDesktop, onClose}: BasicCalculatorProps
           type="button"
           className="et-calc-key et-calc-key--op"
           aria-label="Multiply"
-          aria-pressed={state.operator === '*' && state.waitingForOperand}
-          onClick={() => setState((prev) => inputOperator(prev, '*'))}
+          aria-pressed={state.operator === "*" && state.waitingForOperand}
+          onClick={() => setState((prev) => inputOperator(prev, "*"))}
         >
           ×
         </button>
@@ -270,21 +285,21 @@ export function BasicCalculator({open, isDesktop, onClose}: BasicCalculatorProps
         <button
           type="button"
           className="et-calc-key ui-num"
-          onClick={() => setState((prev) => inputDigit(prev, '1'))}
+          onClick={() => setState((prev) => inputDigit(prev, "1"))}
         >
           1
         </button>
         <button
           type="button"
           className="et-calc-key ui-num"
-          onClick={() => setState((prev) => inputDigit(prev, '2'))}
+          onClick={() => setState((prev) => inputDigit(prev, "2"))}
         >
           2
         </button>
         <button
           type="button"
           className="et-calc-key ui-num"
-          onClick={() => setState((prev) => inputDigit(prev, '3'))}
+          onClick={() => setState((prev) => inputDigit(prev, "3"))}
         >
           3
         </button>
@@ -292,8 +307,8 @@ export function BasicCalculator({open, isDesktop, onClose}: BasicCalculatorProps
           type="button"
           className="et-calc-key et-calc-key--op"
           aria-label="Subtract"
-          aria-pressed={state.operator === '-' && state.waitingForOperand}
-          onClick={() => setState((prev) => inputOperator(prev, '-'))}
+          aria-pressed={state.operator === "-" && state.waitingForOperand}
+          onClick={() => setState((prev) => inputOperator(prev, "-"))}
         >
           −
         </button>
@@ -310,7 +325,7 @@ export function BasicCalculator({open, isDesktop, onClose}: BasicCalculatorProps
         <button
           type="button"
           className="et-calc-key ui-num"
-          onClick={() => setState((prev) => inputDigit(prev, '0'))}
+          onClick={() => setState((prev) => inputDigit(prev, "0"))}
         >
           0
         </button>
@@ -326,8 +341,8 @@ export function BasicCalculator({open, isDesktop, onClose}: BasicCalculatorProps
           type="button"
           className="et-calc-key et-calc-key--op"
           aria-label="Add"
-          aria-pressed={state.operator === '+' && state.waitingForOperand}
-          onClick={() => setState((prev) => inputOperator(prev, '+'))}
+          aria-pressed={state.operator === "+" && state.waitingForOperand}
+          onClick={() => setState((prev) => inputOperator(prev, "+"))}
         >
           +
         </button>
@@ -347,7 +362,12 @@ export function BasicCalculator({open, isDesktop, onClose}: BasicCalculatorProps
 
   if (!isDesktop) {
     return (
-      <Sheet open={open} onClose={onClose} title="Calculator" className="et-sheet et-sheet--calc">
+      <Sheet
+        open={open}
+        onClose={onClose}
+        title="Calculator"
+        className="et-sheet et-sheet--calc"
+      >
         {content}
       </Sheet>
     );
@@ -370,7 +390,12 @@ export function BasicCalculator({open, isDesktop, onClose}: BasicCalculatorProps
           aria-label="Close calculator"
           onClick={onClose}
         >
-          <X size={18} strokeWidth={1.75} aria-hidden="true" focusable="false" />
+          <X
+            size={18}
+            strokeWidth={1.75}
+            aria-hidden="true"
+            focusable="false"
+          />
         </button>
       </div>
       {content}

@@ -1,17 +1,21 @@
-import type {ContrastCard} from './traps';
+import type { ContrastCard } from "./traps";
 
-export type BankTab = 'subjects' | 'saved' | 'contrast';
+export type BankTab = "subjects" | "saved" | "contrast";
 
-export function parseBankTab(raw: string | string[] | undefined | null): BankTab {
+export function parseBankTab(
+  raw: string | string[] | undefined | null,
+): BankTab {
   const val = Array.isArray(raw) ? raw[0] : raw;
-  if (val === 'saved' || val === 'contrast') return val;
-  return 'subjects';
+  if (val === "saved" || val === "contrast") return val;
+  return "subjects";
 }
 
-export type ContrastSubjectCount = {subject: string; count: number};
+export type ContrastSubjectCount = { subject: string; count: number };
 
 /** Unique subjects present across released contrast cards, sorted alphabetically. */
-export function contrastSubjects(cards: ReadonlyArray<ContrastCard>): ContrastSubjectCount[] {
+export function contrastSubjects(
+  cards: ReadonlyArray<ContrastCard>,
+): ContrastSubjectCount[] {
   const counts = new Map<string, number>();
   for (const card of cards) {
     const subject = card.subject?.trim();
@@ -19,8 +23,8 @@ export function contrastSubjects(cards: ReadonlyArray<ContrastCard>): ContrastSu
     counts.set(subject, (counts.get(subject) ?? 0) + 1);
   }
   return Array.from(counts.entries())
-    .sort((a, b) => a[0].localeCompare(b[0], 'en', {sensitivity: 'base'}))
-    .map(([subject, count]) => ({subject, count}));
+    .sort((a, b) => a[0].localeCompare(b[0], "en", { sensitivity: "base" }))
+    .map(([subject, count]) => ({ subject, count }));
 }
 
 /** Filter released contrast cards by optional subject and case-insensitive search query. */
@@ -48,10 +52,11 @@ export function filterContrastCards(
 
 /** Normalize whitespace and truncate a question stem for scannable list previews. */
 export function formatStemPreview(stem: string, maxLength = 220): string {
-  const normalized = stem.replace(/\s+/g, ' ').trim();
+  const normalized = stem.replace(/\s+/g, " ").trim();
   if (normalized.length <= maxLength) return normalized;
   const slice = normalized.slice(0, Math.max(1, maxLength - 1));
-  const lastSpace = slice.lastIndexOf(' ');
-  const cutoff = lastSpace > Math.floor(maxLength * 0.6) ? slice.slice(0, lastSpace) : slice;
+  const lastSpace = slice.lastIndexOf(" ");
+  const cutoff =
+    lastSpace > Math.floor(maxLength * 0.6) ? slice.slice(0, lastSpace) : slice;
   return `${cutoff.trimEnd()}…`;
 }

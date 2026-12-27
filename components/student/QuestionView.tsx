@@ -1,23 +1,32 @@
-import {Fragment, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode, type Ref} from 'react';
-import {Bookmark, ChevronRight} from 'lucide-react';
-import {ConfidenceStrip} from '../ui/ConfidenceStrip';
-import {OptionButton} from '../ui/OptionButton';
-import {ShareBar} from '../ui/ShareBar';
-import {useAnnouncer} from '../ui/LiveRegion';
-import type {Confidence, ConfidencePreview} from '../ui/ConfidenceStrip';
-import type {OptionState} from '../ui/OptionButton';
-import type {Graded, StemFinding} from '../../lib/traps';
-import {segmentStemText, type TextRange} from '../../lib/question-tools';
-import {formatDay} from './format';
-import {HighlightableStem} from './HighlightableStem';
-import {QuestionIssueForm} from './QuestionIssueForm';
-import {QuestionNoteEditor, QuestionNotePreview} from './QuestionNoteEditor';
+import {
+  Fragment,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type ReactNode,
+  type Ref,
+} from "react";
+import { Bookmark, ChevronRight } from "lucide-react";
+import { ConfidenceStrip } from "../ui/ConfidenceStrip";
+import { OptionButton } from "../ui/OptionButton";
+import { ShareBar } from "../ui/ShareBar";
+import { useAnnouncer } from "../ui/LiveRegion";
+import type { Confidence, ConfidencePreview } from "../ui/ConfidenceStrip";
+import type { OptionState } from "../ui/OptionButton";
+import type { Graded, StemFinding } from "../../lib/traps";
+import { segmentStemText, type TextRange } from "../../lib/question-tools";
+import { formatDay } from "./format";
+import { HighlightableStem } from "./HighlightableStem";
+import { QuestionIssueForm } from "./QuestionIssueForm";
+import { QuestionNoteEditor, QuestionNotePreview } from "./QuestionNoteEditor";
 
 type GradeFeedback = Graded & {
   versionId?: string;
   dueOn?: string | null;
   answerIndices?: readonly number[];
-  sources?: ReadonlyArray<{label: string; url: string}>;
+  sources?: ReadonlyArray<{ label: string; url: string }>;
 };
 
 type QuestionViewProps = {
@@ -35,7 +44,7 @@ type QuestionViewProps = {
   stemLabel?: string;
   itemId?: string;
   versionId?: string;
-  reviewBasis?: 'ai' | 'clinician' | null;
+  reviewBasis?: "ai" | "clinician" | null;
   reviewedAt?: string | null;
   askConfidence: boolean;
   confidence: Confidence | null;
@@ -45,13 +54,13 @@ type QuestionViewProps = {
   /** Shows keyboard shortcut badges and sets aria-keyshortcuts. */
   showShortcuts?: boolean;
   /** Exam marking scheme for negative-mark callout on Sure-but-wrong. */
-  exam?: 'neetpg' | 'inicet';
+  exam?: "neetpg" | "inicet";
   /** Bookmark state on reveal (Phase 2 D5). */
   saved?: boolean;
   onToggleSave?: () => void;
   saveBusy?: boolean;
   /** Sync badge for offline-queued vs saved answers (Phase 1 §4.11). */
-  syncState?: 'saved' | 'local' | null;
+  syncState?: "saved" | "local" | null;
   /** Set after the answer is checked. Shows the verdict and the rationales. */
   reveal: GradeFeedback | null;
   /** When true, QuizFlow renders the sticky-bar Sources / Report controls and toggles open panels via props. */
@@ -66,57 +75,68 @@ type QuestionViewProps = {
   onSaveNote?: (text: string) => Promise<boolean> | boolean;
 };
 
-const CONFIDENCE_WORD: Record<Confidence, string> = {sure: 'sure', unsure: 'unsure', guess: 'guessing'};
+const CONFIDENCE_WORD: Record<Confidence, string> = {
+  sure: "sure",
+  unsure: "unsure",
+  guess: "guessing",
+};
 
 function verdictParts(
   correct: boolean,
   askConfidence: boolean,
   confidence: Confidence | null,
-  exam: 'neetpg' | 'inicet' = 'neetpg',
+  exam: "neetpg" | "inicet" = "neetpg",
 ): {
   heading: string;
   meta: string | null;
   lossNote: string | null;
-  tone: 'blue' | 'pen';
+  tone: "blue" | "pen";
 } {
   if (correct) {
-    if (askConfidence && confidence === 'guess') {
+    if (askConfidence && confidence === "guess") {
       return {
-        heading: 'Guessed right: this comes back tomorrow.',
+        heading: "Guessed right: this comes back tomorrow.",
         meta: null,
         lossNote: null,
-        tone: 'blue',
+        tone: "blue",
       };
     }
-    if (askConfidence && confidence === 'sure') {
+    if (askConfidence && confidence === "sure") {
       return {
-        heading: 'Sure and right.',
+        heading: "Sure and right.",
         meta: null,
         lossNote: null,
-        tone: 'blue',
+        tone: "blue",
       };
     }
     return {
-      heading: 'Right.',
-      meta: askConfidence && confidence ? `You were ${CONFIDENCE_WORD[confidence]}.` : null,
+      heading: "Right.",
+      meta:
+        askConfidence && confidence
+          ? `You were ${CONFIDENCE_WORD[confidence]}.`
+          : null,
       lossNote: null,
-      tone: 'blue',
+      tone: "blue",
     };
   }
-  if (askConfidence && confidence === 'sure') {
-    const loss = exam === 'inicet' ? '−⅓ mark in INI-CET' : '−1 mark in NEET-PG';
+  if (askConfidence && confidence === "sure") {
+    const loss =
+      exam === "inicet" ? "−⅓ mark in INI-CET" : "−1 mark in NEET-PG";
     return {
-      heading: 'Sure, but wrong',
-      meta: 'That makes it a trap. It comes back tomorrow.',
+      heading: "Sure, but wrong",
+      meta: "That makes it a trap. It comes back tomorrow.",
       lossNote: loss,
-      tone: 'pen',
+      tone: "pen",
     };
   }
   return {
-    heading: 'Wrong.',
-    meta: askConfidence && confidence ? `You were ${CONFIDENCE_WORD[confidence]}.` : null,
+    heading: "Wrong.",
+    meta:
+      askConfidence && confidence
+        ? `You were ${CONFIDENCE_WORD[confidence]}.`
+        : null,
     lossNote: null,
-    tone: 'pen',
+    tone: "pen",
   };
 }
 
@@ -127,14 +147,21 @@ const localDate = (date?: string | null) =>
 
 /** Strip repetitive lead-ins like "Correct." or "B is correct." from rationales. */
 function cleanRationale(text: string): string {
-  return text.replace(/^(?:(?:Option\s+)?[A-H]\s+is\s+correct\.?\s*|Correct\.?\s*)/i, '').trim() || text;
+  return (
+    text
+      .replace(
+        /^(?:(?:Option\s+)?[A-H]\s+is\s+correct\.?\s*|Correct\.?\s*)/i,
+        "",
+      )
+      .trim() || text
+  );
 }
 
 function joinLetters(indices: number[]): string {
   const letters = indices.map(letter);
-  if (letters.length <= 1) return letters.join('');
+  if (letters.length <= 1) return letters.join("");
   if (letters.length === 2) return `${letters[0]} and ${letters[1]}`;
-  return `${letters.slice(0, -1).join(', ')} and ${letters[letters.length - 1]}`;
+  return `${letters.slice(0, -1).join(", ")} and ${letters[letters.length - 1]}`;
 }
 
 function optionState(
@@ -145,13 +172,13 @@ function optionState(
   revealed: boolean,
 ): OptionState {
   if (revealed) {
-    if (answer.includes(index)) return 'correct';
-    if (selected.includes(index)) return 'wrong';
-    return 'dimmed';
+    if (answer.includes(index)) return "correct";
+    if (selected.includes(index)) return "wrong";
+    return "dimmed";
   }
-  if (selected.includes(index)) return 'selected';
-  if (eliminated.includes(index)) return 'eliminated';
-  return 'idle';
+  if (selected.includes(index)) return "selected";
+  if (eliminated.includes(index)) return "eliminated";
+  return "idle";
 }
 
 export function renderStemWithFindings(
@@ -163,14 +190,21 @@ export function renderStemWithFindings(
   const hasHighlights = Boolean(userHighlights && userHighlights.length > 0);
   if (!hasFindings && !hasHighlights) return stem;
   const segments = segmentStemText(stem, userHighlights, findings);
-  if (segments.length === 1 && !segments[0].isFinding && segments[0].userHighlightIndex === null) {
+  if (
+    segments.length === 1 &&
+    !segments[0].isFinding &&
+    segments[0].userHighlightIndex === null
+  ) {
     return stem;
   }
 
   return segments.map((seg, i) => {
     if (seg.isFinding && seg.userHighlightIndex !== null) {
       return (
-        <mark key={`fm-${i}`} className="mp-finding mp-stem-highlight--revealed">
+        <mark
+          key={`fm-${i}`}
+          className="mp-finding mp-stem-highlight--revealed"
+        >
           {seg.text}
         </mark>
       );
@@ -184,7 +218,10 @@ export function renderStemWithFindings(
     }
     if (seg.userHighlightIndex !== null) {
       return (
-        <mark key={`h-${i}`} className="mp-stem-highlight mp-stem-highlight--revealed">
+        <mark
+          key={`h-${i}`}
+          className="mp-stem-highlight mp-stem-highlight--revealed"
+        >
           {seg.text}
         </mark>
       );
@@ -193,11 +230,16 @@ export function renderStemWithFindings(
   });
 }
 
-export function reviewSources(raw?: GradeFeedback['sources']) {
+export function reviewSources(raw?: GradeFeedback["sources"]) {
   return (raw ?? []).filter((source) => {
     try {
       const url = new URL(source.url);
-      return Boolean(source.label.trim()) && url.protocol === 'https:' && !url.username && !url.password;
+      return (
+        Boolean(source.label.trim()) &&
+        url.protocol === "https:" &&
+        !url.username &&
+        !url.password
+      );
     } catch {
       return false;
     }
@@ -226,7 +268,7 @@ export function QuestionView({
   onConfidence,
   intervalPreview = null,
   showShortcuts = false,
-  exam = 'neetpg',
+  exam = "neetpg",
   saved = false,
   onToggleSave,
   saveBusy = false,
@@ -243,7 +285,7 @@ export function QuestionView({
   onSaveNote,
 }: QuestionViewProps) {
   const promptId = useId();
-  const {announcePolite} = useAnnouncer();
+  const { announcePolite } = useAnnouncer();
   const [othersOpen, setOthersOpen] = useState(false);
   const announcedRevealRef = useRef<GradeFeedback | null>(null);
 
@@ -252,18 +294,24 @@ export function QuestionView({
     setOthersOpen(false);
   }, [stem, reveal === null]);
 
-  const chosen = typeof selected === 'number' ? [selected] : selected ?? [];
+  const chosen = typeof selected === "number" ? [selected] : (selected ?? []);
   const answer = reveal
-    ? (reveal.answerIndices ?? (typeof reveal.answerIndex === 'number' ? [reveal.answerIndex] : []))
-        .filter((index) => reveal.options[index] != null)
+    ? (
+        reveal.answerIndices ??
+        (typeof reveal.answerIndex === "number" ? [reveal.answerIndex] : [])
+      ).filter((index) => reveal.options[index] != null)
     : [];
   const chosenWrong = reveal
-    ? chosen.filter((index) => !answer.includes(index) && reveal.options[index] != null)
+    ? chosen.filter(
+        (index) => !answer.includes(index) && reveal.options[index] != null,
+      )
     : [];
   const otherDistractors = reveal
     ? reveal.options
         .map((_, index) => index)
-        .filter((index) => !answer.includes(index) && !chosenWrong.includes(index))
+        .filter(
+          (index) => !answer.includes(index) && !chosenWrong.includes(index),
+        )
     : [];
 
   const showConfidence = askConfidence && reveal === null;
@@ -274,16 +322,21 @@ export function QuestionView({
   const shownVersion = reveal?.versionId ?? versionId;
   const confidenceRef = useRef<HTMLDivElement>(null);
   const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const chosenKey = chosen.join(',');
+  const chosenKey = chosen.join(",");
   const activeRadioIndex = !multiple && chosen.length > 0 ? chosen[0] : 0;
 
-  function onOptionKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+  function onOptionKeyDown(
+    event: KeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) {
     if (multiple || reveal !== null || options.length === 0) return;
     let next: number | null = null;
-    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (index + 1) % options.length;
-    else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = (index - 1 + options.length) % options.length;
-    else if (event.key === 'Home') next = 0;
-    else if (event.key === 'End') next = options.length - 1;
+    if (event.key === "ArrowDown" || event.key === "ArrowRight")
+      next = (index + 1) % options.length;
+    else if (event.key === "ArrowUp" || event.key === "ArrowLeft")
+      next = (index - 1 + options.length) % options.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = options.length - 1;
     if (next === null) return;
     event.preventDefault();
     onSelect(next);
@@ -294,28 +347,37 @@ export function QuestionView({
     if (!confidenceReady) return;
     const row = confidenceRef.current;
     if (!row) return;
-    const barTop = document.querySelector('.student-sticky')?.getBoundingClientRect().top ?? window.innerHeight;
+    const barTop =
+      document.querySelector(".student-sticky")?.getBoundingClientRect().top ??
+      window.innerHeight;
     if (row.getBoundingClientRect().bottom > barTop - 8) {
-      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      row.scrollIntoView({block: 'end', behavior: smooth ? 'smooth' : 'auto'});
+      const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)")
+        .matches;
+      row.scrollIntoView({
+        block: "end",
+        behavior: smooth ? "smooth" : "auto",
+      });
     }
   }, [confidenceReady, chosenKey]);
 
-  const verdict = reveal ? verdictParts(reveal.correct, askConfidence, confidence, exam) : null;
-  const answerLetters = answer.map(letter).join(', ');
-  const chosenLetters = chosen.length > 0 ? chosen.map(letter).join(', ') : 'none';
+  const verdict = reveal
+    ? verdictParts(reveal.correct, askConfidence, confidence, exam)
+    : null;
+  const answerLetters = answer.map(letter).join(", ");
+  const chosenLetters =
+    chosen.length > 0 ? chosen.map(letter).join(", ") : "none";
   const verdictAnnouncement =
     reveal && verdict
       ? [
           verdict.heading,
-          verdict.lossNote ? `${verdict.lossNote}.` : '',
-          verdict.meta ?? '',
+          verdict.lossNote ? `${verdict.lossNote}.` : "",
+          verdict.meta ?? "",
           reveal.correct
-            ? `Correct ${answer.length > 1 ? 'answers' : 'answer'}: ${answerLetters}.`
-            : `${multiple ? 'Your choices' : 'Your answer'}: ${chosenLetters}. Correct ${answer.length > 1 ? 'answers' : 'answer'}: ${answerLetters}.`,
+            ? `Correct ${answer.length > 1 ? "answers" : "answer"}: ${answerLetters}.`
+            : `${multiple ? "Your choices" : "Your answer"}: ${chosenLetters}. Correct ${answer.length > 1 ? "answers" : "answer"}: ${answerLetters}.`,
         ]
           .filter(Boolean)
-          .join(' ')
+          .join(" ")
       : null;
 
   useEffect(() => {
@@ -329,14 +391,27 @@ export function QuestionView({
   }, [reveal, verdictAnnouncement, announcePolite]);
 
   const canReport = Boolean(
-    reveal && itemId && versionId && uuid.test(itemId) && uuid.test(versionId) && reveal.versionId === versionId,
+    reveal &&
+    itemId &&
+    versionId &&
+    uuid.test(itemId) &&
+    uuid.test(versionId) &&
+    reveal.versionId === versionId,
   );
-  const optionShares = reveal?.optionShares && reveal.optionShares.attempts >= 50 ? reveal.optionShares : null;
-  const shareByIndex = new Map((optionShares?.shares ?? []).map((s) => [s.optionIndex, s.pct]));
-  const findings = reveal?.findings && reveal.findings.length > 0 ? reveal.findings : null;
+  const optionShares =
+    reveal?.optionShares && reveal.optionShares.attempts >= 50
+      ? reveal.optionShares
+      : null;
+  const shareByIndex = new Map(
+    (optionShares?.shares ?? []).map((s) => [s.optionIndex, s.pct]),
+  );
+  const findings =
+    reveal?.findings && reveal.findings.length > 0 ? reveal.findings : null;
 
   return (
-    <div className={`q2-question mp-quiz-split${reveal ? ' q2-question--revealed' : ''}`}>
+    <div
+      className={`q2-question mp-quiz-split${reveal ? " q2-question--revealed" : ""}`}
+    >
       <div className="mp-quiz-split__left">
         {reveal && verdict ? (
           <div className="q2-verdict-wrap">
@@ -349,17 +424,17 @@ export function QuestionView({
               >
                 {verdict.heading}
                 <span className="sr-only">
-                  {verdict.lossNote ? ` ${verdict.lossNote}.` : ''}
-                  {verdict.meta ? ` ${verdict.meta}` : ''}
+                  {verdict.lossNote ? ` ${verdict.lossNote}.` : ""}
+                  {verdict.meta ? ` ${verdict.meta}` : ""}
                   {reveal.correct
-                    ? ` Correct ${answer.length > 1 ? 'answers' : 'answer'}: ${answer.map(letter).join(', ')}.`
-                    : ` ${multiple ? 'Your choices' : 'Your answer'}: ${chosen.length > 0 ? chosen.map(letter).join(', ') : 'none'}. Correct ${answer.length > 1 ? 'answers' : 'answer'}: ${answer.map(letter).join(', ')}.`}
+                    ? ` Correct ${answer.length > 1 ? "answers" : "answer"}: ${answer.map(letter).join(", ")}.`
+                    : ` ${multiple ? "Your choices" : "Your answer"}: ${chosen.length > 0 ? chosen.map(letter).join(", ") : "none"}. Correct ${answer.length > 1 ? "answers" : "answer"}: ${answer.map(letter).join(", ")}.`}
                 </span>
               </p>
               <div className="student-actions-row">
                 {syncState ? (
                   <span className="mp-sync-pill" data-state={syncState}>
-                    {syncState === 'local' ? 'On this phone' : 'Saved'}
+                    {syncState === "local" ? "On this phone" : "Saved"}
                   </span>
                 ) : null}
                 {onToggleSave ? (
@@ -371,18 +446,27 @@ export function QuestionView({
                     onClick={onToggleSave}
                   >
                     <Bookmark size={16} strokeWidth={1.8} aria-hidden="true" />
-                    <span>{saved ? 'Saved' : 'Save'}</span>
+                    <span>{saved ? "Saved" : "Save"}</span>
                   </button>
                 ) : null}
               </div>
             </div>
-            {verdict.lossNote ? <p className="mp-verdict-loss ui-num">{verdict.lossNote}</p> : null}
-            {verdict.meta ? <p className="q2-verdict__meta">{verdict.meta}</p> : null}
+            {verdict.lossNote ? (
+              <p className="mp-verdict-loss ui-num">{verdict.lossNote}</p>
+            ) : null}
+            {verdict.meta ? (
+              <p className="q2-verdict__meta">{verdict.meta}</p>
+            ) : null}
           </div>
         ) : null}
 
         <h2 className="student-stem q2-stem" tabIndex={-1} ref={stemRef}>
-          {stemLabel ? <span className="sr-only">{stemLabel}{'. '}</span> : null}
+          {stemLabel ? (
+            <span className="sr-only">
+              {stemLabel}
+              {". "}
+            </span>
+          ) : null}
           {reveal ? (
             renderStemWithFindings(stem, findings, highlights)
           ) : (
@@ -395,17 +479,23 @@ export function QuestionView({
           )}
         </h2>
         {findings ? (
-          <p className="ui-small student-muted">Underlined: the findings that decide it.</p>
+          <p className="ui-small student-muted">
+            Underlined: the findings that decide it.
+          </p>
         ) : null}
       </div>
 
       <div className="mp-quiz-split__right">
-        {multiple && !reveal ? <p className="ui-small student-question__prompt">Select all that apply.</p> : null}
+        {multiple && !reveal ? (
+          <p className="ui-small student-question__prompt">
+            Select all that apply.
+          </p>
+        ) : null}
 
         <div
-          role={multiple ? 'group' : 'radiogroup'}
-          aria-label={multiple ? 'Options, select all that apply' : 'Options'}
-          className={`student-options q2-options${reveal ? ' q2-options--compact' : ''}`}
+          role={multiple ? "group" : "radiogroup"}
+          aria-label={multiple ? "Options, select all that apply" : "Options"}
+          className={`student-options q2-options${reveal ? " q2-options--compact" : ""}`}
         >
           {options.map((option, index) => {
             const pct = shareByIndex.get(index);
@@ -414,19 +504,41 @@ export function QuestionView({
             return (
               <div key={index} className="mp-option-wrap">
                 <OptionButton
-                  ref={(node) => { optionRefs.current[index] = node; }}
+                  ref={(node) => {
+                    optionRefs.current[index] = node;
+                  }}
                   letter={letter(index)}
-                  state={optionState(index, chosen, eliminated, answer, reveal !== null)}
-                  onToggleEliminate={reveal === null && onToggleEliminate ? () => onToggleEliminate(index) : undefined}
-                  ringedWrong={reveal !== null && !reveal.correct && confidence === 'sure'}
+                  state={optionState(
+                    index,
+                    chosen,
+                    eliminated,
+                    answer,
+                    reveal !== null,
+                  )}
+                  onToggleEliminate={
+                    reveal === null && onToggleEliminate
+                      ? () => onToggleEliminate(index)
+                      : undefined
+                  }
+                  ringedWrong={
+                    reveal !== null && !reveal.correct && confidence === "sure"
+                  }
                   compact={reveal !== null}
                   disabled={reveal !== null}
-                  aria-keyshortcuts={showShortcuts && !reveal ? letter(index) : undefined}
+                  aria-keyshortcuts={
+                    showShortcuts && !reveal ? letter(index) : undefined
+                  }
                   onClick={() => onSelect(index)}
                   onKeyDown={(event) => onOptionKeyDown(event, index)}
-                  role={multiple ? 'checkbox' : 'radio'}
+                  role={multiple ? "checkbox" : "radio"}
                   aria-checked={isPickedOpt}
-                  tabIndex={multiple || reveal !== null ? 0 : index === activeRadioIndex ? 0 : -1}
+                  tabIndex={
+                    multiple || reveal !== null
+                      ? 0
+                      : index === activeRadioIndex
+                        ? 0
+                        : -1
+                  }
                 >
                   {option}
                 </OptionButton>
@@ -445,15 +557,24 @@ export function QuestionView({
 
         {optionShares ? (
           <p className="ui-small student-muted ui-num">
-            Share who picked each option, from {optionShares.attempts.toLocaleString('en-IN')} first attempts.
+            Share who picked each option, from{" "}
+            {optionShares.attempts.toLocaleString("en-IN")} first attempts.
           </p>
         ) : null}
 
         {showConfidence ? (
-          <div ref={confidenceRef} className="q2-confidence-wrap student-question__confidence">
+          <div
+            ref={confidenceRef}
+            className="q2-confidence-wrap student-question__confidence"
+          >
             <p className="q2-confidence__label" id={promptId}>
               How sure are you?
-              {confidenceReady ? null : <span className="q2-confidence__wait"> Pick an answer first.</span>}
+              {confidenceReady ? null : (
+                <span className="q2-confidence__wait">
+                  {" "}
+                  Pick an answer first.
+                </span>
+              )}
             </p>
             <ConfidenceStrip
               label="How sure are you?"
@@ -473,16 +594,19 @@ export function QuestionView({
               {answer.map((index) => (
                 <section key={`ok-${index}`} className="q2-why q2-why--ok">
                   <p>
-                    <strong>Why {letter(index)}.</strong>{' '}
+                    <strong>Why {letter(index)}.</strong>{" "}
                     {cleanRationale(reveal.options[index].rationale)}
                   </p>
                 </section>
               ))}
 
               {chosenWrong.map((index) => (
-                <section key={`wrong-${index}`} className="q2-why q2-why--wrong">
+                <section
+                  key={`wrong-${index}`}
+                  className="q2-why q2-why--wrong"
+                >
                   <p>
-                    <strong>Why not {letter(index)}.</strong>{' '}
+                    <strong>Why not {letter(index)}.</strong>{" "}
                     {reveal.options[index].rationale}
                   </p>
                 </section>
@@ -498,7 +622,7 @@ export function QuestionView({
                   >
                     <ChevronRight
                       size={15}
-                      className={`q2-others__chev${othersOpen ? ' q2-others__chev--open' : ''}`}
+                      className={`q2-others__chev${othersOpen ? " q2-others__chev--open" : ""}`}
                       aria-hidden="true"
                     />
                     <span>Why not {joinLetters(otherDistractors)}</span>
@@ -506,9 +630,12 @@ export function QuestionView({
                   {othersOpen ? (
                     <div className="q2-others__list">
                       {otherDistractors.map((index) => (
-                        <section key={`other-${index}`} className="q2-why q2-why--other">
+                        <section
+                          key={`other-${index}`}
+                          className="q2-why q2-why--other"
+                        >
                           <p>
-                            <strong>Why not {letter(index)}.</strong>{' '}
+                            <strong>Why not {letter(index)}.</strong>{" "}
                             {reveal.options[index].rationale}
                           </p>
                         </section>
@@ -549,13 +676,20 @@ export function QuestionView({
                   />
                 </details>
                 {canReport && itemId && versionId ? (
-                  <QuestionIssueForm key={versionId} itemId={itemId} versionId={versionId} />
+                  <QuestionIssueForm
+                    key={versionId}
+                    itemId={itemId}
+                    versionId={versionId}
+                  />
                 ) : null}
               </>
             ) : (
               <>
                 {sourcesOpen ? (
-                  <section className="q2-meta-panel" aria-label="Review and sources">
+                  <section
+                    className="q2-meta-panel"
+                    aria-label="Review and sources"
+                  >
                     <SourcesList
                       reviewBasis={reviewBasis}
                       reviewed={reviewed}
@@ -565,11 +699,21 @@ export function QuestionView({
                   </section>
                 ) : null}
                 {reportOpen ? (
-                  <section className="q2-meta-panel" aria-label="Report question issue">
+                  <section
+                    className="q2-meta-panel"
+                    aria-label="Report question issue"
+                  >
                     {canReport && itemId && versionId ? (
-                      <QuestionIssueForm key={versionId} itemId={itemId} versionId={versionId} inline />
+                      <QuestionIssueForm
+                        key={versionId}
+                        itemId={itemId}
+                        versionId={versionId}
+                        inline
+                      />
                     ) : (
-                      <p className="ui-small student-muted">Question issue reporting is available in live sessions.</p>
+                      <p className="ui-small student-muted">
+                        Question issue reporting is available in live sessions.
+                      </p>
                     )}
                   </section>
                 ) : null}
@@ -588,17 +732,19 @@ function SourcesList({
   shownVersion,
   sources,
 }: {
-  reviewBasis?: 'ai' | 'clinician' | null;
+  reviewBasis?: "ai" | "clinician" | null;
   reviewed: string | null;
   shownVersion?: string;
-  sources: ReadonlyArray<{label: string; url: string}>;
+  sources: ReadonlyArray<{ label: string; url: string }>;
 }) {
-  const {announcePolite} = useAnnouncer();
-  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
+  const { announcePolite } = useAnnouncer();
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">(
+    "idle",
+  );
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    setCopyState('idle');
+    setCopyState("idle");
     if (timerRef.current) {
       clearTimeout(timerRef.current);
       timerRef.current = null;
@@ -614,17 +760,18 @@ function SourcesList({
   async function copyReferenceId() {
     if (!shownVersion) return;
     try {
-      if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+      if (!navigator.clipboard?.writeText)
+        throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(shownVersion);
-      setCopyState('copied');
-      announcePolite('Copied');
+      setCopyState("copied");
+      announcePolite("Copied");
     } catch {
-      setCopyState('failed');
-      announcePolite('Could not copy');
+      setCopyState("failed");
+      announcePolite("Could not copy");
     }
     if (timerRef.current) clearTimeout(timerRef.current);
     timerRef.current = setTimeout(() => {
-      setCopyState('idle');
+      setCopyState("idle");
       timerRef.current = null;
     }, 2000);
   }
@@ -635,17 +782,19 @@ function SourcesList({
         <div>
           <dt>Review</dt>
           <dd>
-            {reviewBasis === 'ai'
-              ? 'An AI review checked the key and explanations. Clinicians did not sign off.'
-              : reviewBasis === 'clinician'
-                ? 'Checked and signed off by clinicians.'
-                : 'Review details are not shown for this item.'}
+            {reviewBasis === "ai"
+              ? "An AI review checked the key and explanations. Clinicians did not sign off."
+              : reviewBasis === "clinician"
+                ? "Checked and signed off by clinicians."
+                : "Review details are not shown for this item."}
           </dd>
         </div>
         {reviewed ? (
           <div>
             <dt>Reviewed</dt>
-            <dd><time dateTime={reviewed}>{formatDay(reviewed)}</time></dd>
+            <dd>
+              <time dateTime={reviewed}>{formatDay(reviewed)}</time>
+            </dd>
           </div>
         ) : null}
         <div>
@@ -653,21 +802,25 @@ function SourcesList({
           <dd>
             {sources.length > 0 ? (
               <ul>
-                {sources.map(({label, url}, index) => (
+                {sources.map(({ label, url }, index) => (
                   <li key={index}>
-                    <a href={url} target="_blank" rel="noopener noreferrer">{label}</a>
+                    <a href={url} target="_blank" rel="noopener noreferrer">
+                      {label}
+                    </a>
                   </li>
                 ))}
               </ul>
             ) : (
-              'No public source links are available for this question.'
+              "No public source links are available for this question."
             )}
           </dd>
         </div>
       </dl>
       {shownVersion ? (
         <details className="q2-support-details">
-          <summary className="q2-support-details__summary">Support details</summary>
+          <summary className="q2-support-details__summary">
+            Support details
+          </summary>
           <div className="q2-support-details__body">
             <span className="q2-support-details__label">Reference ID</span>
             <code className="q2-support-details__id">{shownVersion}</code>
@@ -680,11 +833,11 @@ function SourcesList({
                 Copy reference ID
               </button>
               <span className="q2-support-details__feedback">
-                {copyState === 'copied'
-                  ? 'Copied'
-                  : copyState === 'failed'
-                    ? 'Could not copy'
-                    : ''}
+                {copyState === "copied"
+                  ? "Copied"
+                  : copyState === "failed"
+                    ? "Could not copy"
+                    : ""}
               </span>
             </div>
           </div>

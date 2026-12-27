@@ -1,19 +1,19 @@
-import {defineConfig, type PlaywrightTestConfig} from '@playwright/test';
+import { defineConfig, type PlaywrightTestConfig } from "@playwright/test";
 
 export const basePlaywrightUse = {
-  trace: 'retain-on-failure',
-  screenshot: 'only-on-failure',
+  trace: "retain-on-failure",
+  screenshot: "only-on-failure",
   launchOptions: {
     executablePath: process.env.CHROMIUM_PATH,
   },
-} satisfies NonNullable<PlaywrightTestConfig['use']>;
+} satisfies NonNullable<PlaywrightTestConfig["use"]>;
 
 export function defineRecallPlaywrightConfig(
   config: PlaywrightTestConfig,
 ): PlaywrightTestConfig {
-  const {use, ...rest} = config;
+  const { use, ...rest } = config;
   return defineConfig({
-    testDir: './tests/browser',
+    testDir: "./tests/browser",
     ...rest,
     use: {
       ...basePlaywrightUse,

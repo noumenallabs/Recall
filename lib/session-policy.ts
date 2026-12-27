@@ -6,13 +6,24 @@ export const INVITED_SESSION_MAX_AGE_SECONDS = 8 * 60 * 60;
 export const STUDENT_SESSION_MAX_AGE_SECONDS = 30 * 24 * 60 * 60;
 
 function parseTimestamp(value: Date | string | null | undefined): number {
-  return value instanceof Date ? value.getTime() : typeof value === 'string' ? Date.parse(value) : NaN;
+  return value instanceof Date
+    ? value.getTime()
+    : typeof value === "string"
+      ? Date.parse(value)
+      : NaN;
 }
 
-export function invitedSessionIsCurrent(issued: Date | string | null | undefined, now = Date.now()) {
+export function invitedSessionIsCurrent(
+  issued: Date | string | null | undefined,
+  now = Date.now(),
+) {
   const timestamp = parseTimestamp(issued);
   const age = now - timestamp;
-  return Number.isFinite(age) && age >= 0 && age < INVITED_SESSION_MAX_AGE_SECONDS * 1000;
+  return (
+    Number.isFinite(age) &&
+    age >= 0 &&
+    age < INVITED_SESSION_MAX_AGE_SECONDS * 1000
+  );
 }
 
 export function studentSessionIsCurrent(
@@ -41,8 +52,12 @@ export function sessionIsCurrentForRole(
   },
   now = Date.now(),
 ) {
-  if (role === 'student') {
-    return studentSessionIsCurrent(session.updatedAt ?? session.createdAt, session.expiresAt, now);
+  if (role === "student") {
+    return studentSessionIsCurrent(
+      session.updatedAt ?? session.createdAt,
+      session.expiresAt,
+      now,
+    );
   }
   return invitedSessionIsCurrent(session.createdAt, now);
 }

@@ -52,31 +52,31 @@ export function applyOptionSelection(
   eliminated: readonly number[],
   index: number,
   multiple?: boolean,
-): {selected: number[]; eliminated: number[]};
+): { selected: number[]; eliminated: number[] };
 
 export function applyOptionElimination(
   selected: readonly number[],
   eliminated: readonly number[],
   index: number,
-): {selected: number[]; eliminated: number[]};
+): { selected: number[]; eliminated: number[] };
 
 export function mockAnnotationKey(sessionId: string, itemId: string): string;
 
 export function readMockAnnotations(
-  storage: Pick<Storage, 'getItem'> | null | undefined,
+  storage: Pick<Storage, "getItem"> | null | undefined,
   sessionId: string,
   itemId: string,
   stemLength?: number,
 ): MockItemAnnotations;
 
 export function writeMockAnnotations(
-  storage: Pick<Storage, 'setItem' | 'removeItem'> | null | undefined,
+  storage: Pick<Storage, "setItem" | "removeItem"> | null | undefined,
   sessionId: string,
   itemId: string,
   annotations: MockItemAnnotations,
 ): void;
 
 export function clearMockSessionAnnotations(
-  storage: Pick<Storage, 'length' | 'key' | 'removeItem'> | null | undefined,
+  storage: Pick<Storage, "length" | "key" | "removeItem"> | null | undefined,
   sessionId: string,
 ): void;

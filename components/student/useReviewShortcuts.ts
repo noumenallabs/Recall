@@ -1,13 +1,13 @@
-'use client';
+"use client";
 
-import {useEffect} from 'react';
-import type {Confidence} from '../ui/ConfidenceStrip';
-import {resolveReviewShortcut} from '../../lib/review-shortcuts.mjs';
-import {useShortcutsEnabled} from './usePracticeSession';
+import { useEffect } from "react";
+import type { Confidence } from "../ui/ConfidenceStrip";
+import { resolveReviewShortcut } from "../../lib/review-shortcuts.mjs";
+import { useShortcutsEnabled } from "./usePracticeSession";
 
 export type ReviewShortcutOptions = {
   enabled: boolean;
-  phase: 'read' | 'test' | 'reveal';
+  phase: "read" | "test" | "reveal";
   optionCount: number;
   hasSelection: boolean;
   locked?: boolean;
@@ -29,13 +29,25 @@ export type ReviewShortcutOptions = {
 function isEditableElement(target: HTMLElement | null): boolean {
   if (!target) return false;
   if (target.isContentEditable) return true;
-  return Boolean(target.closest('input,select,textarea,[contenteditable=true],[contenteditable=""]'));
+  return Boolean(
+    target.closest(
+      'input,select,textarea,[contenteditable=true],[contenteditable=""]',
+    ),
+  );
 }
 
 function isExamToolFocused(target: HTMLElement | null): boolean {
-  const active = target ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+  const active =
+    target ??
+    (document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null);
   if (!active) return false;
-  return Boolean(active.closest('[data-exam-tool="calculator"],[data-exam-tool="labs-search"]'));
+  return Boolean(
+    active.closest(
+      '[data-exam-tool="calculator"],[data-exam-tool="labs-search"]',
+    ),
+  );
 }
 
 /**
@@ -61,8 +73,8 @@ export function useReviewShortcuts(options: ReviewShortcutOptions) {
           shiftKey: event.shiftKey,
           isEditableTarget: isEditableElement(target),
           isToolFocused: isExamToolFocused(target),
-          isInteractiveTarget: Boolean(target?.closest('button,a,summary')),
-          isConfidenceRadio: target?.getAttribute('role') === 'radio',
+          isInteractiveTarget: Boolean(target?.closest("button,a,summary")),
+          isConfidenceRadio: target?.getAttribute("role") === "radio",
         },
         {
           phase: options.phase,
@@ -81,37 +93,37 @@ export function useReviewShortcuts(options: ReviewShortcutOptions) {
       event.preventDefault();
 
       switch (intent.type) {
-        case 'start_test':
+        case "start_test":
           options.onStartTest?.();
           break;
-        case 'option':
+        case "option":
           options.onSelectOption?.(intent.index);
           break;
-        case 'eliminate_option':
+        case "eliminate_option":
           options.onEliminateOption?.(intent.index);
           break;
-        case 'confidence':
+        case "confidence":
           options.onSelectConfidence?.(intent.value);
           break;
-        case 'submit':
+        case "submit":
           options.onSubmit?.();
           break;
-        case 'next':
+        case "next":
           options.onNext?.();
           break;
-        case 'undo':
+        case "undo":
           options.onUndo?.();
           break;
-        case 'bury':
+        case "bury":
           options.onBury?.();
           break;
-        case 'suspend':
+        case "suspend":
           options.onSuspend?.();
           break;
       }
     }
 
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   });
 }

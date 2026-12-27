@@ -4,13 +4,13 @@ This runbook covers a private pilot on a PostgreSQL 17 host you control, after t
 
 **Secrets.** Keep connection URLs and passwords in environment variables or a password manager. Never paste them into chat or commit them. Commands below read them from the environment where the tool allows it.
 
-| Variable | Used by | Login |
-|---|---|---|
-| `OWNER_DATABASE_URL` | manual login-role provisioning | database owner, with `CREATEROLE` |
+| Variable                     | Used by                                                                     | Login                                           |
+| ---------------------------- | --------------------------------------------------------------------------- | ----------------------------------------------- |
+| `OWNER_DATABASE_URL`         | manual login-role provisioning                                              | database owner, with `CREATEROLE`               |
 | `STAGING_OWNER_DATABASE_URL` | `ops/apply-migrations.mjs`, `ops/staging-owner.mjs`, `ops/invite-batch.mjs` | database owner, with `CREATEROLE` for bootstrap |
-| `AGENT_DATABASE_URL` | `ops/import-traps-bank.mjs` | `recall_agent_login` |
-| `DATABASE_AUTH_URL` | the app (sign-in) | `recall_auth_login` |
-| `DATABASE_REVIEW_URL` | the app (desk and students) | `recall_web_login` |
+| `AGENT_DATABASE_URL`         | `ops/import-traps-bank.mjs`                                                 | `recall_agent_login`                            |
+| `DATABASE_AUTH_URL`          | the app (sign-in)                                                           | `recall_auth_login`                             |
+| `DATABASE_REVIEW_URL`        | the app (desk and students)                                                 | `recall_web_login`                              |
 
 Remote URLs must use `sslmode=verify-full`. The app also needs `BETTER_AUTH_URL` (an exact HTTPS origin), `BETTER_AUTH_SECRET` (32 or more characters), `SMTP_URL` (`smtp:` with STARTTLS or `smtps:`) and `SMTP_FROM`. See `lib/session.ts`.
 
@@ -103,7 +103,7 @@ where u.email = '<address>';
 Invites send no email and verify no one. A reviewer or lead cannot review or release until a human has checked their credentials. Record that check in your own credential-review system, and take the receipt ID from it. Write the verification input to a file, not the command line:
 
 ```json
-{"id": "<internal-user-id>", "receipt": "<opaque-receipt-id>"}
+{ "id": "<internal-user-id>", "receipt": "<opaque-receipt-id>" }
 ```
 
 ```sh
@@ -159,9 +159,9 @@ Repeat `--concept` for several concepts. A run is one transaction: a refusal rec
 
 **6c. Release (lead).** `study_api.release` replaces the active release with exactly the set it is given. The tool therefore passes every eligible current version: approved, normal, attested, and not a transfer proposal. The dry run shows the count and what changes:
 
-- *kept*: already released and still eligible, so students keep them.
-- *added*: newly eligible, so students gain them.
-- *dropped*: released but no longer eligible, for example quarantined or retired. Students lose them.
+- _kept_: already released and still eligible, so students keep them.
+- _added_: newly eligible, so students gain them.
+- _dropped_: released but no longer eligible, for example quarantined or retired. Students lose them.
 
 ```sh
 node ops/lead-release.mjs release --db "$OWNER_URL" --lead <lead-uuid> --dry-run

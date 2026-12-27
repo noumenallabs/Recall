@@ -1,10 +1,19 @@
-import {randomBytes} from 'node:crypto';
-import {Suspense} from 'react';
-import type {Metadata} from 'next';
-import {redirect} from 'next/navigation';
-import {bankConcepts, bankPracticeBundle, getCustomRun, requireStudent} from '../../../../lib/traps';
-import type {BankDifficulty, BankFilter, BankSource} from '../../../../lib/traps';
-import {byTitle, practiceHref} from '../../../../lib/bank-links';
+import { randomBytes } from "node:crypto";
+import { Suspense } from "react";
+import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import {
+  bankConcepts,
+  bankPracticeBundle,
+  getCustomRun,
+  requireStudent,
+} from "../../../../lib/traps";
+import type {
+  BankDifficulty,
+  BankFilter,
+  BankSource,
+} from "../../../../lib/traps";
+import { byTitle, practiceHref } from "../../../../lib/bank-links";
 import {
   BANK_DIFFICULTIES,
   BANK_SOURCES,
@@ -14,18 +23,24 @@ import {
   parseCursor,
   parsePassed,
   parseSetSize,
-} from '../../../../lib/paged-run';
-import {QuizFlow} from '../../../../components/student/QuizFlow';
-import {PracticeSkeleton} from '../../../../components/student/LoadingSkeletons';
+} from "../../../../lib/paged-run";
+import { QuizFlow } from "../../../../components/student/QuizFlow";
+import { PracticeSkeleton } from "../../../../components/student/LoadingSkeletons";
 
-export const metadata: Metadata = {title: 'Subject practice'};
+export const metadata: Metadata = { title: "Subject practice" };
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
-const FILTERS: BankFilter[] = ['unseen', 'wrong', 'all'];
-const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const one = (v: string | string[] | undefined) => (typeof v === 'string' && v.length > 0 && v.length <= 2000 ? v : null);
-const TITLE: Record<BankFilter, string> = {unseen: 'New questions', wrong: 'Fix my mistakes', all: 'Random'};
+const FILTERS: BankFilter[] = ["unseen", "wrong", "all"];
+const UUID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const one = (v: string | string[] | undefined) =>
+  typeof v === "string" && v.length > 0 && v.length <= 2000 ? v : null;
+const TITLE: Record<BankFilter, string> = {
+  unseen: "New questions",
+  wrong: "Fix my mistakes",
+  all: "Random",
+};
 
 type BankPracticeScope = {
   subjects: string[] | null;
@@ -48,20 +63,25 @@ async function BankPracticeContent({
   subjectFilter: BankFilter;
 }) {
   const rawRunId = isCustom ? one(q.runId) : null;
-  const savedRun = rawRunId && UUID_RE.test(rawRunId) ? await getCustomRun(rawRunId) : null;
+  const savedRun =
+    rawRunId && UUID_RE.test(rawRunId) ? await getCustomRun(rawRunId) : null;
 
   const effectiveScope: BankPracticeScope = savedRun
     ? {
         subjects: savedRun.subjects,
         concept: null,
-        sources: savedRun.sources.length > 0 ? savedRun.sources : ['all'],
+        sources: savedRun.sources.length > 0 ? savedRun.sources : ["all"],
         difficulty: savedRun.difficulty,
       }
     : scope;
 
   const rawSeed = one(q.run);
   const seedValid = isValidSeed(rawSeed);
-  const seed = savedRun ? savedRun.seed : seedValid ? rawSeed : randomBytes(16).toString('hex');
+  const seed = savedRun
+    ? savedRun.seed
+    : seedValid
+      ? rawSeed
+      : randomBytes(16).toString("hex");
 
   const savedCursor =
     savedRun && savedRun.resumeHash && savedRun.resumeItemId
@@ -76,7 +96,12 @@ async function BankPracticeContent({
   if (savedRun) {
     // Prefer the server run cursor; on an immediate same-tab reload where an async update was still
     // in flight, allow a matching-seed URL cursor that is strictly ahead of the saved count.
-    if (seedValid && rawSeed === savedRun.seed && urlParsedAt && urlPassed > savedRun.answeredCount) {
+    if (
+      seedValid &&
+      rawSeed === savedRun.seed &&
+      urlParsedAt &&
+      urlPassed > savedRun.answeredCount
+    ) {
       effectiveRawAt = urlAt;
       initialPassed = urlPassed;
     } else {
@@ -103,44 +128,45 @@ async function BankPracticeContent({
     ? parseSetSize(savedRun.checkpointSize, savedSize)
     : parseSetSize(one(q.size) ?? one(q.limit), savedSize);
   const page = bundle?.page ?? null;
-  if (!page) throw new Error('Failed to load practice page.');
+  if (!page) throw new Error("Failed to load practice page.");
 
   let title: string;
   let backHref: string;
   let backLabel: string;
   let scopeName: string;
   let filter: BankFilter;
-  let nextConcept: {title: string; href: string} | null;
+  let nextConcept: { title: string; href: string } | null;
   let againHref: string | null;
 
   if (isCustom) {
     const replayParams = new URLSearchParams();
-    replayParams.set('custom', '1');
+    replayParams.set("custom", "1");
     if (effectiveScope.subjects && effectiveScope.subjects.length > 0) {
-      replayParams.set('subjects', effectiveScope.subjects.join(','));
+      replayParams.set("subjects", effectiveScope.subjects.join(","));
     }
-    replayParams.set('sources', effectiveScope.sources.join(','));
-    replayParams.set('difficulty', effectiveScope.difficulty);
-    replayParams.set('size', String(checkpointSize));
+    replayParams.set("sources", effectiveScope.sources.join(","));
+    replayParams.set("difficulty", effectiveScope.difficulty);
+    replayParams.set("size", String(checkpointSize));
 
     scopeName =
       effectiveScope.subjects && effectiveScope.subjects.length === 1
         ? effectiveScope.subjects[0]
         : effectiveScope.subjects && effectiveScope.subjects.length > 1
           ? `${effectiveScope.subjects.length} subjects`
-          : 'custom set';
-    title = 'Custom set';
-    backHref = '/bank';
-    backLabel = 'Back to Questions';
+          : "custom set";
+    title = "Custom set";
+    backHref = "/bank";
+    backLabel = "Back to Questions";
     filter =
       effectiveScope.sources.length === 1 &&
-      (effectiveScope.sources[0] === 'unseen' || effectiveScope.sources[0] === 'wrong')
+      (effectiveScope.sources[0] === "unseen" ||
+        effectiveScope.sources[0] === "wrong")
         ? effectiveScope.sources[0]
-        : 'all';
+        : "all";
     nextConcept = null;
     againHref = `/bank/practice?${replayParams.toString()}`;
   } else {
-    const {concept} = scope;
+    const { concept } = scope;
     const subject = askedSubject ?? page.items[0]?.subject ?? null;
     const rawConcepts = askedSubject
       ? (bundle?.concepts ?? null)
@@ -148,29 +174,42 @@ async function BankPracticeContent({
         ? await bankConcepts(subject)
         : null;
     const concepts = byTitle(rawConcepts ?? []);
-    const current = concept ? concepts.find((c) => c.conceptId === concept) ?? null : null;
+    const current = concept
+      ? (concepts.find((c) => c.conceptId === concept) ?? null)
+      : null;
     const at = current ? concepts.indexOf(current) : -1;
     const next = current
-      ? [...concepts.slice(at + 1), ...concepts.slice(0, at)].find((c) => c.answered < c.total || c.wrong > 0) ?? null
+      ? ([...concepts.slice(at + 1), ...concepts.slice(0, at)].find(
+          (c) => c.answered < c.total || c.wrong > 0,
+        ) ?? null)
       : null;
 
-    const subjectHref = subject ? `/bank/${encodeURIComponent(subject)}` : '/bank';
-    scopeName = current?.title ?? (concept ? page.items[0]?.title : null) ?? subject ?? 'this set';
+    const subjectHref = subject
+      ? `/bank/${encodeURIComponent(subject)}`
+      : "/bank";
+    scopeName =
+      current?.title ??
+      (concept ? page.items[0]?.title : null) ??
+      subject ??
+      "this set";
     title = `${scopeName} · ${TITLE[subjectFilter]}`;
     backHref = subjectHref;
-    backLabel = subject ? `Back to ${subject}` : 'Back to all questions';
+    backLabel = subject ? `Back to ${subject}` : "Back to all questions";
     filter = subjectFilter;
     nextConcept = next
       ? {
           title: next.title,
           href: practiceHref(
-            {subject, concept: next.conceptId},
-            next.wrong > 0 && next.answered >= next.total ? 'wrong' : 'unseen',
+            { subject, concept: next.conceptId },
+            next.wrong > 0 && next.answered >= next.total ? "wrong" : "unseen",
             checkpointSize,
           ),
         }
       : null;
-    againHref = concept || subject ? practiceHref({subject, concept}, 'all', checkpointSize) : null;
+    againHref =
+      concept || subject
+        ? practiceHref({ subject, concept }, "all", checkpointSize)
+        : null;
   }
 
   return (
@@ -215,35 +254,47 @@ export default async function BankPracticePage({
   await requireStudent();
   const q = await searchParams;
 
-  const isCustom = one(q.custom) === '1';
+  const isCustom = one(q.custom) === "1";
   let scope: BankPracticeScope;
   let askedSubject: string | null = null;
-  let subjectFilter: BankFilter = 'unseen';
+  let subjectFilter: BankFilter = "unseen";
 
   if (isCustom) {
     const rawSubjects = one(q.subjects);
-    const subjects = rawSubjects ? rawSubjects.split(',').map((s) => s.trim()).filter(Boolean) : null;
+    const subjects = rawSubjects
+      ? rawSubjects
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean)
+      : null;
     const rawSources = one(q.sources);
-    const parsedSources = (rawSources ? rawSources.split(',') : ['unseen']).filter((s): s is BankSource =>
+    const parsedSources = (
+      rawSources ? rawSources.split(",") : ["unseen"]
+    ).filter((s): s is BankSource =>
       (BANK_SOURCES as readonly string[]).includes(s),
     );
-    const sources: BankSource[] = parsedSources.length > 0 ? parsedSources : ['all'];
+    const sources: BankSource[] =
+      parsedSources.length > 0 ? parsedSources : ["all"];
     const rawDiff = one(q.difficulty);
-    const difficulty: BankDifficulty = (BANK_DIFFICULTIES as readonly string[]).includes(rawDiff ?? '')
+    const difficulty: BankDifficulty = (
+      BANK_DIFFICULTIES as readonly string[]
+    ).includes(rawDiff ?? "")
       ? (rawDiff as BankDifficulty)
-      : 'any';
-    scope = {subjects, concept: null, sources, difficulty};
+      : "any";
+    scope = { subjects, concept: null, sources, difficulty };
   } else {
     const concept = one(q.concept);
-    subjectFilter = (FILTERS as string[]).includes(one(q.filter) ?? '') ? (q.filter as BankFilter) : 'unseen';
+    subjectFilter = (FILTERS as string[]).includes(one(q.filter) ?? "")
+      ? (q.filter as BankFilter)
+      : "unseen";
     askedSubject = one(q.subject);
-    if (!askedSubject && !concept) redirect('/bank');
+    if (!askedSubject && !concept) redirect("/bank");
 
     scope = {
       subjects: askedSubject ? [askedSubject] : null,
       concept,
       sources: [subjectFilter],
-      difficulty: 'any',
+      difficulty: "any",
     };
   }
 

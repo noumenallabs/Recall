@@ -4,11 +4,11 @@ Same output format as prompt 5 (`recall-bank/2`), so batches go through the same
 
 ## Plan for the next three batches
 
-| Batch | Subjects, 1000 questions each (7000 per batch) |
-|---|---|
-| W03 | Orthopaedics, Dermatology, Psychiatry, Anaesthesia, Radiology, Forensic Medicine, ENT |
-| W04 | Ophthalmology, Pediatrics, Community Medicine, Anatomy, Obstetrics & Gynaecology, Biochemistry, Surgery |
-| W05 | Microbiology, Physiology, Pharmacology, Pathology, Medicine, Obstetrics & Gynaecology, Pediatrics |
+| Batch | Subjects, 1000 questions each (7000 per batch)                                                          |
+| ----- | ------------------------------------------------------------------------------------------------------- |
+| W03   | Orthopaedics, Dermatology, Psychiatry, Anaesthesia, Radiology, Forensic Medicine, ENT                   |
+| W04   | Ophthalmology, Pediatrics, Community Medicine, Anatomy, Obstetrics & Gynaecology, Biochemistry, Surgery |
+| W05   | Microbiology, Physiology, Pharmacology, Pathology, Medicine, Obstetrics & Gynaecology, Pediatrics       |
 
 Order: thinnest subjects first. W05's prompt is rebuilt after W04 is in, so its covered lists include W04.
 
@@ -35,6 +35,7 @@ COVERED:
 You are writing original NEET-PG / INI-CET practice questions for Recall, a study app. Write the questions with your code tool into `/mnt/user-data/outputs/questions/<subject-slug>.jsonl` (for example `questions/orthopaedics.jsonl`), one JSON object per line in exactly the format below.
 
 ## How to work (this is a long job)
+
 - Work in rounds of **100 questions**. In each round: pick the concepts, write the 100 lines, append them to the file with your code tool, run a check that every line parses and follows the rules, then reply with one short line: `Round N done: <lines in file> lines, <held> held.` Then stop and wait.
 - When I reply `next`, do the next round. Continue numbering ids from the last line in the file; never rewrite earlier lines.
 - Keep a list of the concepts you have used in this conversation so later rounds add new points, not repeats.
@@ -44,26 +45,53 @@ You are writing original NEET-PG / INI-CET practice questions for Recall, a stud
 ## Line format (schema `recall-bank/2`)
 
 ```json
-{"schema":"recall-bank/2",
- "id":"W03-ME-0001",
- "subject":"Medicine",
- "concept":{"existingId":"MED-digoxin-toxicity","title":"Digoxin toxicity","aliases":["digoxin","dig toxicity","digitalis"]},
- "kind":"trap",
- "format":"clinical-vignette",
- "yield":"high",
- "stem":"A 68-year-old man on digoxin for atrial fibrillation reports nausea and yellow-tinted vision. Serum potassium is 3.1 mmol/L. Which ECG finding is most specific for digoxin toxicity?",
- "options":[
-  {"text":"Bidirectional ventricular tachycardia","rationale":"Highly specific for digoxin toxicity; reflects delayed afterdepolarisations."},
-  {"text":"Reverse-tick ST depression","rationale":"Shows digoxin effect at therapeutic levels, not toxicity."},
-  {"text":"Prolonged QT interval","rationale":"Digoxin shortens rather than prolongs the QT interval."},
-  {"text":"Peaked T waves","rationale":"Suggests hyperkalaemia, not this patient's hypokalaemia."}],
- "answerIndex":0,
- "anchors":[{"label":"StatPearls · Digoxin Toxicity","url":"https://www.ncbi.nlm.nih.gov/books/NBK470568/","locator":"History and Physical","checkedOn":"2026-12-10"}],
- "clinicalRisk":false,
- "selfReview":{"state":"pass","note":""}}
+{
+  "schema": "recall-bank/2",
+  "id": "W03-ME-0001",
+  "subject": "Medicine",
+  "concept": {
+    "existingId": "MED-digoxin-toxicity",
+    "title": "Digoxin toxicity",
+    "aliases": ["digoxin", "dig toxicity", "digitalis"]
+  },
+  "kind": "trap",
+  "format": "clinical-vignette",
+  "yield": "high",
+  "stem": "A 68-year-old man on digoxin for atrial fibrillation reports nausea and yellow-tinted vision. Serum potassium is 3.1 mmol/L. Which ECG finding is most specific for digoxin toxicity?",
+  "options": [
+    {
+      "text": "Bidirectional ventricular tachycardia",
+      "rationale": "Highly specific for digoxin toxicity; reflects delayed afterdepolarisations."
+    },
+    {
+      "text": "Reverse-tick ST depression",
+      "rationale": "Shows digoxin effect at therapeutic levels, not toxicity."
+    },
+    {
+      "text": "Prolonged QT interval",
+      "rationale": "Digoxin shortens rather than prolongs the QT interval."
+    },
+    {
+      "text": "Peaked T waves",
+      "rationale": "Suggests hyperkalaemia, not this patient's hypokalaemia."
+    }
+  ],
+  "answerIndex": 0,
+  "anchors": [
+    {
+      "label": "StatPearls · Digoxin Toxicity",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK470568/",
+      "locator": "History and Physical",
+      "checkedOn": "2026-12-10"
+    }
+  ],
+  "clinicalRisk": false,
+  "selfReview": { "state": "pass", "note": "" }
+}
 ```
 
 Field rules:
+
 - `id`: `<BATCH>-<two-letter subject code>-<4 digits>`, unique. Codes: AN Anatomy, PY Physiology, BI Biochemistry, PA Pathology, MI Microbiology, PH Pharmacology, FM Forensic Medicine, CM Community Medicine, EN ENT, OP Ophthalmology, ME Medicine, SU Surgery, OG Obstetrics & Gynaecology, PE Pediatrics, OR Orthopaedics, DE Dermatology, PS Psychiatry, AE Anaesthesia, RA Radiology.
 - `subject`: exactly one of: Anatomy, Physiology, Biochemistry, Pathology, Microbiology, Pharmacology, Forensic Medicine, Community Medicine, ENT, Ophthalmology, Medicine, Surgery, Obstetrics & Gynaecology, Pediatrics, Orthopaedics, Dermatology, Psychiatry, Anaesthesia, Radiology.
 - `concept`: one nameable thing a student would type after missing the question (one disease, drug or drug class, organism, structure, law, test or criteria set, at textbook-index level).
@@ -80,6 +108,7 @@ Field rules:
 - `selfReview`: after writing, solve each question blind. `state` is `pass`, `held_clinical` (a clinical-safety doubt) or `held_editorial` (a wording or distractor problem), with a short `note` for holds.
 
 ## Style rules (questions that break these are rejected)
+
 1. **One best answer only.** Never "select two". For two-or-more-true facts, use `multi_statement`: list 3–4 numbered statements in the stem (separated by `\n`) and make the options combinations such as "1 and 3 only" or "1, 2 and 3".
 2. Open with a short patient case ("A 34-year-old woman…") or a direct question. Never use framings such as "a fictional report", "a teaching model", "in a model", "an archived study", "a planning slide" or "an image conference".
 3. Stem 20–60 words. No images, unless the needed data is given as a short table in the stem.
@@ -90,7 +119,9 @@ Field rules:
 8. Avoid COVERED concepts with 5 or more questions unless a different, high-yield point is tested. Prefer new concepts and COVERED concepts with fewer than 5 questions.
 
 ## summary.json
+
 `{"schema":"recall-bank/2","batch":"W03","counts":{"Orthopaedics":1000},"held":{"held_clinical":0,"held_editorial":0},"answerIndexSpread":[250,250,250,250],"vignetteShare":0.6}`
 
 ## Before you finish
+
 Check every line parses as JSON and follows every rule above, the ids are unique, the counts match, and `MANIFEST.sha256` lists the SHA-256 of every file.

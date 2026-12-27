@@ -114,7 +114,10 @@ export function squarify<T>(
     }
     const currentAreas = row.map((r) => r.area);
     const nextAreas = [...currentAreas, entry.area];
-    if (worstAspectRatio(nextAreas, shortSide) <= worstAspectRatio(currentAreas, shortSide)) {
+    if (
+      worstAspectRatio(nextAreas, shortSide) <=
+      worstAspectRatio(currentAreas, shortSide)
+    ) {
       row.push(entry);
     } else {
       layoutRow(row);
@@ -154,8 +157,14 @@ function layoutWithFloor<T>(
     const laidOut = squarify(weighted, width, height);
     let allFit = true;
     for (const r of laidOut) {
-      const wDeficit = minWidth > 0 && r.width < minWidth - FLOOR_EPS ? minWidth / Math.max(r.width, 1e-3) : 1;
-      const hDeficit = minHeight > 0 && r.height < minHeight - FLOOR_EPS ? minHeight / Math.max(r.height, 1e-3) : 1;
+      const wDeficit =
+        minWidth > 0 && r.width < minWidth - FLOOR_EPS
+          ? minWidth / Math.max(r.width, 1e-3)
+          : 1;
+      const hDeficit =
+        minHeight > 0 && r.height < minHeight - FLOOR_EPS
+          ? minHeight / Math.max(r.height, 1e-3)
+          : 1;
       const deficit = Math.max(wDeficit, hDeficit);
       if (deficit > 1) {
         allFit = false;
@@ -194,19 +203,19 @@ export function squarifyWithFloor<T>(
 ): SquarifyFloorResult<T> {
   const minWidth = Math.max(0, options.minWidth);
   const minHeight = Math.max(0, options.minHeight);
-  if (width <= 0 || height <= 0) return {rects: [], overflow: []};
+  if (width <= 0 || height <= 0) return { rects: [], overflow: [] };
 
   const positive = items
     .filter((item) => Number.isFinite(item.value) && item.value > 0)
     .sort((a, b) => b.value - a.value);
-  if (positive.length === 0) return {rects: [], overflow: []};
+  if (positive.length === 0) return { rects: [], overflow: [] };
 
   if (minWidth === 0 && minHeight === 0) {
-    return {rects: squarify(positive, width, height), overflow: []};
+    return { rects: squarify(positive, width, height), overflow: [] };
   }
 
   if (width + FLOOR_EPS < minWidth || height + FLOOR_EPS < minHeight) {
-    return {rects: [], overflow: positive};
+    return { rects: [], overflow: positive };
   }
 
   const maxByArea =
@@ -221,12 +230,12 @@ export function squarifyWithFloor<T>(
     const rects = layoutWithFloor(active, width, height, minWidth, minHeight);
     if (rects) {
       overflow.sort((a, b) => b.value - a.value);
-      return {rects, overflow};
+      return { rects, overflow };
     }
     const popped = active.pop();
     if (popped) overflow.push(popped);
   }
 
   overflow.sort((a, b) => b.value - a.value);
-  return {rects: [], overflow};
+  return { rects: [], overflow };
 }

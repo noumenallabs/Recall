@@ -1,32 +1,48 @@
-'use client';
+"use client";
 
-import {useEffect, useRef, useState} from 'react';
-import {Button, LinkButton} from '../ui/Button';
-import {Tag} from '../ui/Chip';
-import type {Confidence} from '../ui/ConfidenceStrip';
-import {useAnnouncer} from '../ui/LiveRegion';
-import type {Graded, StudyCard} from '../../lib/traps';
-import {applyOptionElimination, applyOptionSelection, type TextRange} from '../../lib/question-tools';
-import {newRequestKey, previewActions, realActions} from './actions';
-import {useReviewShortcuts} from './useReviewShortcuts';
-import {FocusHeader} from './FocusHeader';
-import {ReviewProvenance} from './ReviewProvenance';
-import {PracticeSessionShell, PracticeSessionSummary} from './PracticeSessionShell';
-import {PracticeStickyFooter} from './PracticeStickyFooter';
-import {SessionActionBanner, type SessionActionBannerData} from './SessionActionBanner';
-import {usePracticeSession, useShortcutsEnabled} from './usePracticeSession';
-import {ClearedStamp} from '../svg/BrandMark';
-import {ClearedMark, TrapMarginHook} from '../svg/ExamPrimitives';
+import { useEffect, useRef, useState } from "react";
+import { Button, LinkButton } from "../ui/Button";
+import { Tag } from "../ui/Chip";
+import type { Confidence } from "../ui/ConfidenceStrip";
+import { useAnnouncer } from "../ui/LiveRegion";
+import type { Graded, StudyCard } from "../../lib/traps";
+import {
+  applyOptionElimination,
+  applyOptionSelection,
+  type TextRange,
+} from "../../lib/question-tools";
+import { newRequestKey, previewActions, realActions } from "./actions";
+import { useReviewShortcuts } from "./useReviewShortcuts";
+import { FocusHeader } from "./FocusHeader";
+import { ReviewProvenance } from "./ReviewProvenance";
+import {
+  PracticeSessionShell,
+  PracticeSessionSummary,
+} from "./PracticeSessionShell";
+import { PracticeStickyFooter } from "./PracticeStickyFooter";
+import {
+  SessionActionBanner,
+  type SessionActionBannerData,
+} from "./SessionActionBanner";
+import { usePracticeSession, useShortcutsEnabled } from "./usePracticeSession";
+import { ClearedStamp } from "../svg/BrandMark";
+import { ClearedMark, TrapMarginHook } from "../svg/ExamPrimitives";
 
-type Phase = 'read' | 'test' | 'done';
+type Phase = "read" | "test" | "done";
 
-export function StudyFlow({initial, preview = false}: {initial: StudyCard | null; preview?: boolean}) {
-  const {announcePolite} = useAnnouncer();
+export function StudyFlow({
+  initial,
+  preview = false,
+}: {
+  initial: StudyCard | null;
+  preview?: boolean;
+}) {
+  const { announcePolite } = useAnnouncer();
   const act = preview ? previewActions : realActions;
   const [shortcutsEnabled] = useShortcutsEnabled();
   const [card, setCard] = useState<StudyCard | null>(initial);
   const [position, setPosition] = useState(1);
-  const [phase, setPhase] = useState<Phase>(initial ? 'read' : 'done');
+  const [phase, setPhase] = useState<Phase>(initial ? "read" : "done");
   const [selected, setSelected] = useState<number[]>([]);
   const [eliminated, setEliminated] = useState<number[]>([]);
   const [highlights, setHighlights] = useState<TextRange[]>([]);
@@ -36,18 +52,21 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
   const [error, setError] = useState<string | null>(null);
   const [skippable, setSkippable] = useState(false);
   const [canUndo, setCanUndo] = useState(false);
-  const [actionBusy, setActionBusy] = useState<'undo' | 'bury' | 'suspend' | null>(null);
-  const [actionBanner, setActionBanner] = useState<SessionActionBannerData | null>(null);
+  const [actionBusy, setActionBusy] = useState<
+    "undo" | "bury" | "suspend" | null
+  >(null);
+  const [actionBanner, setActionBanner] =
+    useState<SessionActionBannerData | null>(null);
   const [deferredCard, setDeferredCard] = useState<{
-    kind: 'skipped' | 'paused';
+    kind: "skipped" | "paused";
     card: StudyCard;
     position: number;
-    phase: 'read' | 'test';
+    phase: "read" | "test";
   } | null>(null);
   const [previewReload, setPreviewReload] = useState(0);
   const stem = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
-    if (phase === 'test') stem.current?.focus();
+    if (phase === "test") stem.current?.focus();
   }, [phase, position]);
   // Set synchronously: two taps in one frame both see busy === false.
   const sending = useRef(false);
@@ -55,7 +74,10 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
   const answerKey = useRef<string | null>(null);
   async function check(overrideConfidence?: Confidence) {
     const effectiveConfidence = overrideConfidence ?? confidence;
-    const canSubmit = !skippable && selected.length > 0 && (!card?.askConfidence || effectiveConfidence !== null);
+    const canSubmit =
+      !skippable &&
+      selected.length > 0 &&
+      (!card?.askConfidence || effectiveConfidence !== null);
     if (!card || !canSubmit || sending.current) return;
     sending.current = true;
     setBusy(true);
@@ -76,11 +98,14 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     setBusy(false);
     if (!r.ok) {
       setError(session.handleAnswerFailure(payload, r));
-      setSkippable('skippable' in r && Boolean(r.skippable));
+      setSkippable("skippable" in r && Boolean(r.skippable));
       return;
     }
-    session.setSyncState('saved');
-    session.hydrateRevealMeta(card.itemId, {saved: r.data.saved, note: r.data.note});
+    session.setSyncState("saved");
+    session.hydrateRevealMeta(card.itemId, {
+      saved: r.data.saved,
+      note: r.data.note,
+    });
     setGraded(r.data);
     setCanUndo(true);
   }
@@ -115,23 +140,26 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     }
     if (!r.data.card) {
       setCard(null);
-      setPhase('done');
+      setPhase("done");
       return;
     }
     setCard(r.data.card);
     setPosition((p) => p + 1);
-    setPhase('read');
+    setPhase("read");
   }
 
   async function undo() {
     if (!card || !graded || !canUndo || sending.current || actionBusy) return;
     sending.current = true;
-    setActionBusy('undo');
+    setActionBusy("undo");
     setError(null);
     setActionBanner(null);
     setDeferredCard(null);
     try {
-      const r = await act.undoLastAttemptAction({itemId: card.itemId, mode: card.mode});
+      const r = await act.undoLastAttemptAction({
+        itemId: card.itemId,
+        mode: card.mode,
+      });
       if (!r.ok) {
         setError(r.message);
         return;
@@ -141,8 +169,8 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
       setGraded(null);
       setCanUndo(false);
       setPreviewReload((n) => n + 1);
-      const msg = 'Last answer undone. Choose again.';
-      setActionBanner({kind: 'notice', message: msg});
+      const msg = "Last answer undone. Choose again.";
+      setActionBanner({ kind: "notice", message: msg });
       announcePolite(msg);
     } finally {
       sending.current = false;
@@ -153,12 +181,13 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
   async function undoDeferred() {
     if (!deferredCard || sending.current || actionBusy) return;
     sending.current = true;
-    setActionBusy('undo');
+    setActionBusy("undo");
     setError(null);
     try {
-      const r = deferredCard.kind === 'paused'
-        ? await act.unsuspendItemAction(deferredCard.card.itemId)
-        : await act.unburyItemAction(deferredCard.card.itemId);
+      const r =
+        deferredCard.kind === "paused"
+          ? await act.unsuspendItemAction(deferredCard.card.itemId)
+          : await act.unburyItemAction(deferredCard.card.itemId);
       if (!r.ok) {
         setError(r.message);
         return;
@@ -174,8 +203,8 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
       setCanUndo(false);
       setSkippable(false);
       setDeferredCard(null);
-      const msg = 'Card restored.';
-      setActionBanner({kind: 'notice', message: msg});
+      const msg = "Card restored.";
+      setActionBanner({ kind: "notice", message: msg });
       announcePolite(msg);
     } finally {
       sending.current = false;
@@ -186,7 +215,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
   async function bury() {
     if (!card || sending.current || actionBusy) return;
     sending.current = true;
-    setActionBusy('bury');
+    setActionBusy("bury");
     setError(null);
     try {
       const r = await act.buryItemAction(card.itemId, card.mode);
@@ -194,17 +223,17 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
         setError(r.message);
         return;
       }
-      const msg = 'Skipped until tomorrow.';
+      const msg = "Skipped until tomorrow.";
       const nextBanner: SessionActionBannerData = {
-        kind: 'skipped',
+        kind: "skipped",
         message: msg,
         canUndo: true,
       };
       setDeferredCard({
-        kind: 'skipped',
+        kind: "skipped",
         card,
         position,
-        phase: phase === 'test' ? 'test' : 'read',
+        phase: phase === "test" ? "test" : "read",
       });
       setActionBanner(nextBanner);
       announcePolite(msg);
@@ -221,7 +250,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
   async function suspend() {
     if (!card || sending.current || actionBusy) return;
     sending.current = true;
-    setActionBusy('suspend');
+    setActionBusy("suspend");
     setError(null);
     try {
       const r = await act.suspendItemAction(card.itemId, card.mode);
@@ -229,18 +258,19 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
         setError(r.message);
         return;
       }
-      const msg = 'Card paused. It will stay out of practice until you resume it.';
+      const msg =
+        "Card paused. It will stay out of practice until you resume it.";
       const nextBanner: SessionActionBannerData = {
-        kind: 'paused',
+        kind: "paused",
         message: msg,
         canUndo: true,
         showPausedLink: true,
       };
       setDeferredCard({
-        kind: 'paused',
+        kind: "paused",
         card,
         position,
-        phase: phase === 'test' ? 'test' : 'read',
+        phase: phase === "test" ? "test" : "read",
       });
       setActionBanner(nextBanner);
       announcePolite(msg);
@@ -256,7 +286,12 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
 
   function selectOption(index: number) {
     if (!card || graded || answerKey.current) return;
-    const next = applyOptionSelection(selected, eliminated, index, card.selectionKind === 'multiple');
+    const next = applyOptionSelection(
+      selected,
+      eliminated,
+      index,
+      card.selectionKind === "multiple",
+    );
     setSelected(next.selected);
     setEliminated(next.eliminated);
   }
@@ -271,7 +306,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
   const session = usePracticeSession({
     act,
     preview,
-    active: phase === 'test' && Boolean(card),
+    active: phase === "test" && Boolean(card),
     itemId: card?.itemId ?? null,
     optionCount: card?.options.length ?? 0,
     askConfidence: Boolean(card?.askConfidence),
@@ -294,8 +329,8 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
   });
 
   useReviewShortcuts({
-    enabled: phase !== 'done' && Boolean(card),
-    phase: phase === 'read' ? 'read' : graded ? 'reveal' : 'test',
+    enabled: phase !== "done" && Boolean(card),
+    phase: phase === "read" ? "read" : graded ? "reveal" : "test",
     optionCount: card?.options.length ?? 0,
     hasSelection: selected.length > 0,
     locked: Boolean(answerKey.current),
@@ -303,37 +338,57 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     canUndo: Boolean(graded) && canUndo && !actionBusy,
     canBury: !actionBusy,
     canSuspend: !actionBusy,
-    onStartTest: () => setPhase('test'),
+    onStartTest: () => setPhase("test"),
     onSelectOption: selectOption,
     onEliminateOption: toggleEliminate,
     onSelectConfidence: (value) => {
       if (graded || answerKey.current) return;
       setConfidence(value);
     },
-    onSubmit: () => { void check(); },
-    onNext: () => { void next(); },
-    onUndo: () => { void undo(); },
-    onBury: () => { void bury(); },
-    onSuspend: () => { void suspend(); },
+    onSubmit: () => {
+      void check();
+    },
+    onNext: () => {
+      void next();
+    },
+    onUndo: () => {
+      void undo();
+    },
+    onBury: () => {
+      void bury();
+    },
+    onSuspend: () => {
+      void suspend();
+    },
   });
 
-  if (phase === 'done' || !card) {
+  if (phase === "done" || !card) {
     return (
       <PracticeSessionSummary
         headerLabel="Study session"
         mode="study"
         mark={
-          <div style={{margin: '8px 0'}}>
+          <div style={{ margin: "8px 0" }}>
             <ClearedStamp size={96} label="All study cards cleared for today" />
           </div>
         }
         heading="Clear. Nothing left for today."
         actions={
           <>
-            <LinkButton href="/bank" size="lg" variant="secondary" className="student-cta">
+            <LinkButton
+              href="/bank"
+              size="lg"
+              variant="secondary"
+              className="student-cta"
+            >
               Keep going: practise a subject
             </LinkButton>
-            <LinkButton href="/" size="lg" variant="ghost" className="student-cta">
+            <LinkButton
+              href="/"
+              size="lg"
+              variant="ghost"
+              className="student-cta"
+            >
               Back to home
             </LinkButton>
           </>
@@ -342,7 +397,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
         {actionBanner ? (
           <SessionActionBanner
             banner={actionBanner}
-            busy={actionBusy === 'undo'}
+            busy={actionBusy === "undo"}
             onUndo={deferredCard ? () => void undoDeferred() : undefined}
             onDismiss={() => {
               setActionBanner(null);
@@ -355,13 +410,24 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
   }
 
   // The badge belongs to what is on screen: the note while reading, the question when testing.
-  const provenance = <ReviewProvenance basis={phase === 'read' ? (card.card.reviewBasis ?? null) : card.reviewBasis} />;
+  const provenance = (
+    <ReviewProvenance
+      basis={
+        phase === "read" ? (card.card.reviewBasis ?? null) : card.reviewBasis
+      }
+    />
+  );
 
-  if (phase === 'read') {
+  if (phase === "read") {
     return (
       <>
         <div className="student-stack focus-session">
-          <FocusHeader label="Study progress" done={position - 1} total={position - 1 + card.queueRemaining} mode="study" />
+          <FocusHeader
+            label="Study progress"
+            done={position - 1}
+            total={position - 1 + card.queueRemaining}
+            mode="study"
+          />
           <div className="student-card-head">
             <p className="ui-caption student-muted">
               Card {position} of {position - 1 + card.queueRemaining}
@@ -374,11 +440,14 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
           <h1 className="student-h1">{card.title}</h1>
           <div className="student-stack">
             <p className="student-core">{card.card.core}</p>
-            <section className="student-trap" aria-labelledby={`trap-${card.itemId}`}>
+            <section
+              className="student-trap"
+              aria-labelledby={`trap-${card.itemId}`}
+            >
               <p
                 id={`trap-${card.itemId}`}
                 className="ui-caption student-trap__label"
-                style={{display: 'inline-flex', alignItems: 'center', gap: 6}}
+                style={{ display: "inline-flex", alignItems: "center", gap: 6 }}
               >
                 <TrapMarginHook size={15} />
                 <span>The trap</span>
@@ -395,7 +464,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
             actionBanner ? (
               <SessionActionBanner
                 banner={actionBanner}
-                busy={actionBusy === 'undo'}
+                busy={actionBusy === "undo"}
                 onUndo={deferredCard ? () => void undoDeferred() : undefined}
                 onDismiss={() => {
                   setActionBanner(null);
@@ -410,7 +479,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
           onBury={() => void bury()}
           onSuspend={() => void suspend()}
           primaryLabel="I’ve read it. Test me"
-          onPrimary={() => setPhase('test')}
+          onPrimary={() => setPhase("test")}
         />
       </>
     );
@@ -436,9 +505,9 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
       selected={selected}
       eliminated={eliminated}
       highlights={highlights}
-      multiple={card.selectionKind === 'multiple'}
+      multiple={card.selectionKind === "multiple"}
       stemRef={stem}
-      stemLabel={'Card ' + position}
+      stemLabel={"Card " + position}
       reviewBasis={card.reviewBasis}
       reviewedAt={card.reviewedAt}
       askConfidence={card.askConfidence}
@@ -484,7 +553,10 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
       onSaveNote={(text) => session.saveNote(card.itemId, text)}
       afterQuestion={
         graded?.cleared ? (
-          <p className="student-cleared" style={{display: 'inline-flex', alignItems: 'center', gap: 8}}>
+          <p
+            className="student-cleared"
+            style={{ display: "inline-flex", alignItems: "center", gap: 8 }}
+          >
             <ClearedMark size={22} />
             <span>Cleared. Off your list.</span>
           </p>
@@ -506,14 +578,20 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
       onSuspend={() => void suspend()}
       skippable={skippable}
       skippableActions={
-        <Button size="lg" variant="secondary" className="student-cta" loading={busy} onClick={() => void next()}>
+        <Button
+          size="lg"
+          variant="secondary"
+          className="student-cta"
+          loading={busy}
+          onClick={() => void next()}
+        >
           Refresh card
         </Button>
       }
       busy={busy}
       onCheck={() => void check()}
       onNext={() => void next()}
-      nextLabel={skippable ? 'Refresh card' : 'Next card'}
+      nextLabel={skippable ? "Refresh card" : "Next card"}
       checkLabel="Check answer"
     />
   );

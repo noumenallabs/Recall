@@ -1,8 +1,8 @@
-export type Confidence = 'sure' | 'unsure' | 'guess';
+export type Confidence = "sure" | "unsure" | "guess";
 
 export type FsrsRating = 1 | 2 | 3 | 4;
 
-export type MemoryStatus = 'strong' | 'watch' | 'risk' | 'unstarted';
+export type MemoryStatus = "strong" | "watch" | "risk" | "unstarted";
 
 export interface FsrsCardState {
   stability: number;
@@ -40,9 +40,15 @@ export declare function ratingFromAttempt(
   confidence?: Confidence | null,
 ): FsrsRating;
 
-export declare function retrievability(elapsedDays: number, stability: number): number;
+export declare function retrievability(
+  elapsedDays: number,
+  stability: number,
+): number;
 
-export declare function nextInterval(stability: number, targetRetention?: number): number;
+export declare function nextInterval(
+  stability: number,
+  targetRetention?: number,
+): number;
 
 export declare function scheduleFsrs(
   state: FsrsCardState | null | undefined,
@@ -52,7 +58,10 @@ export declare function scheduleFsrs(
   weights?: readonly number[],
 ): FsrsScheduleResult;
 
-export declare function memoryStatus(recallPct: number, seenCount: number): MemoryStatus;
+export declare function memoryStatus(
+  recallPct: number,
+  seenCount: number,
+): MemoryStatus;
 
 export declare function projectSubjectMemory(
   rows: readonly RegisterRowLike[],

@@ -1,9 +1,13 @@
-'use client';
+"use client";
 
-import {useId, useMemo, useState} from 'react';
-import {useRouter} from 'next/navigation';
-import {dailyQuestionBudget, sittingMonthOptions, type ExamKey} from '../../lib/onboarding';
-import {previewActions, realActions} from './actions';
+import { useId, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import {
+  dailyQuestionBudget,
+  sittingMonthOptions,
+  type ExamKey,
+} from "../../lib/onboarding";
+import { previewActions, realActions } from "./actions";
 
 const MINUTE_OPTIONS: readonly number[] = [30, 45, 60, 90, 120];
 const DEFAULT_DAILY_MINUTES = 60;
@@ -18,7 +22,7 @@ export interface HomeExamSetupProps {
 
 export function HomeExamSetup({
   today,
-  initialExam = 'neetpg',
+  initialExam = "neetpg",
   initialTargetSitting = null,
   initialDailyMinutes = DEFAULT_DAILY_MINUTES,
   preview = false,
@@ -42,9 +46,11 @@ export function HomeExamSetup({
     initialTargetSitting ??
     sittingOptions[6]?.value ??
     sittingOptions[0]?.value ??
-    '';
+    "";
 
-  const [exam, setExam] = useState<ExamKey>(initialExam === 'inicet' ? 'inicet' : 'neetpg');
+  const [exam, setExam] = useState<ExamKey>(
+    initialExam === "inicet" ? "inicet" : "neetpg",
+  );
   const [targetSitting, setTargetSitting] = useState<string>(defaultSitting);
   const [dailyMinutes, setDailyMinutes] = useState<number>(
     Number.isFinite(initialDailyMinutes) && initialDailyMinutes >= 15
@@ -114,7 +120,7 @@ export function HomeExamSetup({
             aria-controls={formId}
             onClick={() => setOpen((v) => !v)}
           >
-            {open ? 'Close' : 'Set up'}
+            {open ? "Close" : "Set up"}
           </button>
           <button
             type="button"
@@ -128,97 +134,99 @@ export function HomeExamSetup({
       </div>
 
       <div id={formId} className="h2-exam-setup__form" hidden={!open}>
-      <div className="h2-exam-setup__row">
-        <div className="h2-exam-setup__field">
-          <span id={examGroupLabelId} className="h2-exam-setup__label">
-            Exam
-          </span>
-          <div
-            className="h2-exam-setup__segmented"
-            role="group"
-            aria-labelledby={examGroupLabelId}
-          >
-            <button
-              type="button"
-              className="h2-exam-setup__seg-btn"
-              aria-pressed={exam === 'neetpg'}
-              data-selected={exam === 'neetpg' ? 'true' : 'false'}
-              onClick={() => setExam('neetpg')}
+        <div className="h2-exam-setup__row">
+          <div className="h2-exam-setup__field">
+            <span id={examGroupLabelId} className="h2-exam-setup__label">
+              Exam
+            </span>
+            <div
+              className="h2-exam-setup__segmented"
+              role="group"
+              aria-labelledby={examGroupLabelId}
+            >
+              <button
+                type="button"
+                className="h2-exam-setup__seg-btn"
+                aria-pressed={exam === "neetpg"}
+                data-selected={exam === "neetpg" ? "true" : "false"}
+                onClick={() => setExam("neetpg")}
+                disabled={saving}
+              >
+                NEET-PG (+4 / −1)
+              </button>
+              <button
+                type="button"
+                className="h2-exam-setup__seg-btn"
+                aria-pressed={exam === "inicet"}
+                data-selected={exam === "inicet" ? "true" : "false"}
+                onClick={() => setExam("inicet")}
+                disabled={saving}
+              >
+                INI-CET (+1 / −⅓)
+              </button>
+            </div>
+          </div>
+
+          <div className="h2-exam-setup__field">
+            <label htmlFor={sittingSelectId} className="h2-exam-setup__label">
+              Sitting month
+            </label>
+            <select
+              id={sittingSelectId}
+              className="h2-exam-setup__select"
+              value={targetSitting}
+              onChange={(event) => setTargetSitting(event.target.value)}
               disabled={saving}
             >
-              NEET-PG (+4 / −1)
-            </button>
-            <button
-              type="button"
-              className="h2-exam-setup__seg-btn"
-              aria-pressed={exam === 'inicet'}
-              data-selected={exam === 'inicet' ? 'true' : 'false'}
-              onClick={() => setExam('inicet')}
-              disabled={saving}
-            >
-              INI-CET (+1 / −⅓)
-            </button>
+              {sittingOptions.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+              <option value="">Not decided yet</option>
+            </select>
           </div>
         </div>
 
-        <div className="h2-exam-setup__field">
-          <label htmlFor={sittingSelectId} className="h2-exam-setup__label">
-            Sitting month
-          </label>
-          <select
-            id={sittingSelectId}
-            className="h2-exam-setup__select"
-            value={targetSitting}
-            onChange={(event) => setTargetSitting(event.target.value)}
+        <div className="h2-exam-setup__footer">
+          <div
+            className="h2-exam-setup__chips"
+            role="group"
+            aria-label="Daily study time"
+          >
+            {MINUTE_OPTIONS.map((minutes) => {
+              const isSelected = dailyMinutes === minutes;
+              return (
+                <button
+                  key={minutes}
+                  type="button"
+                  className="h2-exam-setup__chip"
+                  aria-pressed={isSelected}
+                  data-selected={isSelected ? "true" : "false"}
+                  onClick={() => setDailyMinutes(minutes)}
+                  disabled={saving}
+                >
+                  {minutes} min
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            className="ui-btn ui-btn--primary h2-exam-setup__save"
+            onClick={() => void handleSave()}
             disabled={saving}
           >
-            {sittingOptions.map((opt) => (
-              <option key={opt.value} value={opt.value}>
-                {opt.label}
-              </option>
-            ))}
-            <option value="">Not decided yet</option>
-          </select>
-        </div>
-      </div>
-
-      <div className="h2-exam-setup__footer">
-        <div
-          className="h2-exam-setup__chips"
-          role="group"
-          aria-label="Daily study time"
-        >
-          {MINUTE_OPTIONS.map((minutes) => {
-            const isSelected = dailyMinutes === minutes;
-            return (
-              <button
-                key={minutes}
-                type="button"
-                className="h2-exam-setup__chip"
-                aria-pressed={isSelected}
-                data-selected={isSelected ? 'true' : 'false'}
-                onClick={() => setDailyMinutes(minutes)}
-                disabled={saving}
-              >
-                {minutes} min
-              </button>
-            );
-          })}
+            {saving ? "Saving…" : "Save plan"}
+          </button>
         </div>
 
-        <button
-          type="button"
-          className="ui-btn ui-btn--primary h2-exam-setup__save"
-          onClick={() => void handleSave()}
-          disabled={saving}
-        >
-          {saving ? 'Saving…' : 'Save plan'}
-        </button>
-      </div>
-
-      <p className="h2-meta" aria-live="polite">
-        Today’s paper can grow to {dailyQuestionBudget(dailyMinutes)} questions a day at {dailyMinutes} minutes. Change it any time in Settings.
-      </p>
+        <p className="h2-meta" aria-live="polite">
+          Today’s paper can grow to {dailyQuestionBudget(dailyMinutes)}{" "}
+          questions a day at {dailyMinutes} minutes. Change it any time in
+          Settings.
+        </p>
       </div>
 
       {error ? (

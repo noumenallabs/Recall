@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import {useEffect, useRef, useState, useTransition} from 'react';
-import {dismissFirstWeekAction} from '../../app/student-actions';
-import {VerdictCheck} from '../svg/ExamPrimitives';
-import type {FirstWeekProgress} from '../../lib/onboarding';
+import Link from "next/link";
+import { useEffect, useRef, useState, useTransition } from "react";
+import { dismissFirstWeekAction } from "../../app/student-actions";
+import { VerdictCheck } from "../svg/ExamPrimitives";
+import type { FirstWeekProgress } from "../../lib/onboarding";
 
 export type FirstWeekListProps = {
   items: FirstWeekProgress;
@@ -13,7 +13,7 @@ export type FirstWeekListProps = {
 };
 
 type LedgerRow = {
-  key: Exclude<keyof FirstWeekProgress, 'baselineDone'>;
+  key: Exclude<keyof FirstWeekProgress, "baselineDone">;
   label: string;
   href: string;
   done: boolean;
@@ -31,21 +31,21 @@ export function FirstWeekList({
   // Exam setup and the baseline have their own cards on Home, so they aren't repeated here.
   const rows: LedgerRow[] = [
     {
-      key: 'dailyDone',
-      label: 'Finish today’s paper',
-      href: '/practice',
+      key: "dailyDone",
+      label: "Finish today’s paper",
+      href: "/practice",
       done: items.dailyDone,
     },
     {
-      key: 'blindSpotRedone',
-      label: 'Redo a trap',
-      href: '/practice?queue=confident_misses',
+      key: "blindSpotRedone",
+      label: "Redo a trap",
+      href: "/practice?queue=confident_misses",
       done: items.blindSpotRedone,
     },
     {
-      key: 'gtLogged',
-      label: 'Log a miss from a grand test',
-      href: '/log',
+      key: "gtLogged",
+      label: "Log a miss from a grand test",
+      href: "/log",
       done: items.gtLogged,
     },
   ];
@@ -79,27 +79,28 @@ export function FirstWeekList({
       className="first-week"
       data-tour="first-week"
       aria-labelledby="first-week-heading"
-      data-complete={allDone ? 'true' : 'false'}
+      data-complete={allDone ? "true" : "false"}
     >
       <header className="first-week__header">
         <div className="first-week__title-group">
           <h2 id="first-week-heading" className="first-week__title">
             Your first week
           </h2>
-          <span className="first-week__count">{done} of {rows.length} done</span>
+          <span className="first-week__count">
+            {done} of {rows.length} done
+          </span>
         </div>
-        <button
-          type="button"
-          className="first-week__hide"
-          onClick={handleHide}
-        >
+        <button type="button" className="first-week__hide" onClick={handleHide}>
           Hide this list
         </button>
       </header>
 
       {allDone ? (
         <p className="first-week__done">
-          <span className="first-week__icon first-week__icon--done" aria-hidden="true">
+          <span
+            className="first-week__icon first-week__icon--done"
+            aria-hidden="true"
+          >
             <VerdictCheck size={16} />
           </span>
           <span>All {rows.length} done.</span>
@@ -110,7 +111,7 @@ export function FirstWeekList({
             <li
               key={row.key}
               className="first-week__item"
-              data-done={row.done ? 'true' : 'false'}
+              data-done={row.done ? "true" : "false"}
             >
               {row.done ? (
                 <div className="first-week__row first-week__row--done">
@@ -126,7 +127,10 @@ export function FirstWeekList({
                   <span className="sr-only">Done</span>
                 </div>
               ) : (
-                <Link href={row.href} className="first-week__row first-week__link">
+                <Link
+                  href={row.href}
+                  className="first-week__row first-week__link"
+                >
                   <span
                     className="first-week__icon first-week__icon--pending"
                     aria-hidden="true"
@@ -155,9 +159,13 @@ export function FirstWeekList({
         </ol>
       )}
       <p className="first-week__more">
-        <Link href="/?tour=1" className="first-week__guide">Tour this screen</Link>
+        <Link href="/?tour=1" className="first-week__guide">
+          Tour this screen
+        </Link>
         <span aria-hidden="true"> · </span>
-        <Link href="/guide" className="first-week__guide">How Recall works</Link>
+        <Link href="/guide" className="first-week__guide">
+          How Recall works
+        </Link>
       </p>
     </section>
   );

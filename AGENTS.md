@@ -104,6 +104,7 @@ npm --prefix video run build                                          # remotion
 ```
 
 Notes:
+
 - Pass a temporary output directory (such as `/tmp/help-tour-check` locally or `"$RUNNER_TEMP/help-tour-check"` in CI) to `video/scripts/build-player.mjs` so verification does not overwrite tracked files in `public/help-tour/` or leave untracked output in `video/out/`.
 - `video/scripts/build-player.mjs` resolves `player/entry.tsx` relative to `process.cwd()`, so invoke it from the `video/` directory.
 

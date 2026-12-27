@@ -1,5 +1,5 @@
-import type {QuizItem} from './traps';
-import type {StorageLike} from './offline-queue';
+import type { QuizItem } from "./traps";
+import type { StorageLike } from "./offline-queue";
 
 export const OFFLINE_PACK_DB_NAME: string;
 export const OFFLINE_PACK_STORE_NAME: string;
@@ -37,13 +37,19 @@ export function readOfflinePackMeta(
   now?: number,
 ): OfflineDailyPackMeta | null;
 export function saveOfflineDailyPack(
-  pack: {items: QuizItem[]; answeredBefore?: number; cachedAt?: number},
-  options?: Omit<OfflinePackOptions, 'now'>,
+  pack: { items: QuizItem[]; answeredBefore?: number; cachedAt?: number },
+  options?: Omit<OfflinePackOptions, "now">,
 ): Promise<OfflineDailyPackRecord | null>;
-export function readOfflineDailyPack(options?: OfflinePackOptions): Promise<OfflineDailyPackRecord | null>;
+export function readOfflineDailyPack(
+  options?: OfflinePackOptions,
+): Promise<OfflineDailyPackRecord | null>;
 export function pruneOfflineDailyPackItem(
   itemId: string,
-  options?: OfflinePackOptions & {answered?: boolean},
+  options?: OfflinePackOptions & { answered?: boolean },
 ): Promise<OfflineDailyPackRecord | null>;
-export function clearOfflineDailyPack(options?: Omit<OfflinePackOptions, 'now'>): Promise<void>;
-export function purgeAllOfflineDailyPacks(options?: Pick<OfflinePackOptions, 'idb' | 'storage'>): Promise<void>;
+export function clearOfflineDailyPack(
+  options?: Omit<OfflinePackOptions, "now">,
+): Promise<void>;
+export function purgeAllOfflineDailyPacks(
+  options?: Pick<OfflinePackOptions, "idb" | "storage">,
+): Promise<void>;

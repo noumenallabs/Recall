@@ -1,10 +1,19 @@
-import type {ButtonHTMLAttributes, MouseEvent, ReactNode, Ref} from 'react';
-import {Check, X} from 'lucide-react';
-import {cx} from './cx';
+import type { ButtonHTMLAttributes, MouseEvent, ReactNode, Ref } from "react";
+import { Check, X } from "lucide-react";
+import { cx } from "./cx";
 
-export type OptionState = 'idle' | 'selected' | 'eliminated' | 'correct' | 'wrong' | 'dimmed';
+export type OptionState =
+  | "idle"
+  | "selected"
+  | "eliminated"
+  | "correct"
+  | "wrong"
+  | "dimmed";
 
-export type OptionButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type'> & {
+export type OptionButtonProps = Omit<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  "type"
+> & {
   ref?: Ref<HTMLButtonElement>;
   letter: string;
   state?: OptionState;
@@ -16,15 +25,15 @@ export type OptionButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 't
 };
 
 const STATE_LABEL: Partial<Record<OptionState, string>> = {
-  correct: 'Correct answer',
-  wrong: 'Your answer, incorrect',
-  eliminated: 'Crossed out',
+  correct: "Correct answer",
+  wrong: "Your answer, incorrect",
+  eliminated: "Crossed out",
 };
 
 export function OptionButton({
   ref,
   letter,
-  state = 'idle',
+  state = "idle",
   eliminated = false,
   onToggleEliminate,
   ringedWrong = false,
@@ -36,22 +45,23 @@ export function OptionButton({
   onContextMenu,
   ...rest
 }: OptionButtonProps) {
-  const isGraded = state === 'correct' || state === 'wrong' || state === 'dimmed';
+  const isGraded =
+    state === "correct" || state === "wrong" || state === "dimmed";
   const effectiveState: OptionState = isGraded
     ? state
-    : state === 'selected'
-      ? 'selected'
-      : state === 'eliminated' || eliminated
-        ? 'eliminated'
-        : 'idle';
-  const isEliminated = effectiveState === 'eliminated';
+    : state === "selected"
+      ? "selected"
+      : state === "eliminated" || eliminated
+        ? "eliminated"
+        : "idle";
+  const isEliminated = effectiveState === "eliminated";
   const canEliminate = Boolean(onToggleEliminate) && !disabled && !isGraded;
-  const isCheckableRole = role === 'radio' || role === 'checkbox';
+  const isCheckableRole = role === "radio" || role === "checkbox";
   const pressed = isCheckableRole
     ? undefined
-    : effectiveState === 'idle' || effectiveState === 'eliminated'
+    : effectiveState === "idle" || effectiveState === "eliminated"
       ? false
-      : effectiveState === 'selected'
+      : effectiveState === "selected"
         ? true
         : undefined;
   const hidden = STATE_LABEL[effectiveState];
@@ -70,13 +80,13 @@ export function OptionButton({
       role={role}
       disabled={disabled}
       className={cx(
-        'ui-option q2-option',
-        compact && 'q2-option--compact',
-        canEliminate && 'ui-option--eliminable',
+        "ui-option q2-option",
+        compact && "q2-option--compact",
+        canEliminate && "ui-option--eliminable",
         className,
       )}
       data-state={effectiveState}
-      data-ringed-wrong={ringedWrong && state === 'wrong' ? 'true' : undefined}
+      data-ringed-wrong={ringedWrong && state === "wrong" ? "true" : undefined}
       aria-pressed={pressed}
       onContextMenu={handleContextMenu}
       {...rest}
@@ -88,13 +98,13 @@ export function OptionButton({
         {children}
         {isEliminated ? <span className="sr-only"> ({hidden})</span> : null}
       </span>
-      {effectiveState === 'correct' ? (
+      {effectiveState === "correct" ? (
         <span className="ui-option__mark">
           <Check size={18} strokeWidth={2.2} aria-hidden="true" />
           <span className="sr-only">{hidden}</span>
         </span>
       ) : null}
-      {effectiveState === 'wrong' ? (
+      {effectiveState === "wrong" ? (
         <span className="ui-option__mark">
           <X size={16} strokeWidth={2.2} aria-hidden="true" />
           <span className="sr-only">{hidden}</span>
@@ -107,7 +117,9 @@ export function OptionButton({
     return button;
   }
 
-  const strikeLabel = isEliminated ? `Restore option ${letter}` : `Cross out option ${letter}`;
+  const strikeLabel = isEliminated
+    ? `Restore option ${letter}`
+    : `Cross out option ${letter}`;
 
   return (
     <div className="ui-option-row" data-state={effectiveState}>

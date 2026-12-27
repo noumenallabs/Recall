@@ -7,15 +7,15 @@ PostgreSQL unless a measured bottleneck justifies a different design.
 
 ## Why these changes go together
 
-| Area | What needs to be true |
-|---|---|
-| Grading | Results bind to the exact served item version and ordered options. A retired or superseded item is not silently graded as its replacement. Repeated submissions do not record a second attempt. |
-| Day-30 recheck | A resumed attempt shows server totals. Compare baseline and repeat only on common, known versions; show exclusions, and do not infer mastery or rank from repeated items. |
-| Release and search | Keep drafts distinct from release eligibility; unresolved key or media questions need a version-specific decision. Test the exact labels exposed to public search; a learner view may discover eligible additional concepts without exposing the draft bank. |
-| Onboarding | New guests reach the diagnostic directly. Explain the server profile and browser session honestly; preserve access for invited students and reviewers, same-browser return and keyboard focus. |
-| Provenance and reports | Describe what AI and clinicians actually reviewed. After a graded item, support categorical reports bound to the version and no free text. No sensitive student evidence in logs or PRs. |
-| Performance | Prioritize avoidable landing transfer and role-only scripts; cache static public assets only. Keep personalized responses no-store. Measure the study loop before tuning server infrastructure. |
-| Exam fidelity | Keep converted pick-a-pair items labelled as practice, not native multiple-correct exam simulation. Native multiple correct needs explicit author format, evidence and exact-set grading. Simulated papers also need exam-versioned marking and section behavior. |
+| Area                   | What needs to be true                                                                                                                                                                                                                                             |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Grading                | Results bind to the exact served item version and ordered options. A retired or superseded item is not silently graded as its replacement. Repeated submissions do not record a second attempt.                                                                   |
+| Day-30 recheck         | A resumed attempt shows server totals. Compare baseline and repeat only on common, known versions; show exclusions, and do not infer mastery or rank from repeated items.                                                                                         |
+| Release and search     | Keep drafts distinct from release eligibility; unresolved key or media questions need a version-specific decision. Test the exact labels exposed to public search; a learner view may discover eligible additional concepts without exposing the draft bank.      |
+| Onboarding             | New guests reach the diagnostic directly. Explain the server profile and browser session honestly; preserve access for invited students and reviewers, same-browser return and keyboard focus.                                                                    |
+| Provenance and reports | Describe what AI and clinicians actually reviewed. After a graded item, support categorical reports bound to the version and no free text. No sensitive student evidence in logs or PRs.                                                                          |
+| Performance            | Prioritize avoidable landing transfer and role-only scripts; cache static public assets only. Keep personalized responses no-store. Measure the study loop before tuning server infrastructure.                                                                   |
+| Exam fidelity          | Keep converted pick-a-pair items labelled as practice, not native multiple-correct exam simulation. Native multiple correct needs explicit author format, evidence and exact-set grading. Simulated papers also need exam-versioned marking and section behavior. |
 
 ## Evidence and acceptance
 

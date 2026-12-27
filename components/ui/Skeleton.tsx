@@ -1,7 +1,7 @@
-import type {CSSProperties, ReactNode} from 'react';
-import {cx} from './cx';
+import type { CSSProperties, ReactNode } from "react";
+import { cx } from "./cx";
 
-export type SkeletonRadius = 'sm' | 'md' | 'pill' | 'circle';
+export type SkeletonRadius = "sm" | "md" | "pill" | "circle";
 
 export type SkeletonProps = {
   width?: number | string;
@@ -15,12 +15,18 @@ export type SkeletonProps = {
  * Shared loading placeholder block. Always marked aria-hidden so assistive tech
  * reads only the enclosing SkeletonContainer status announcement.
  */
-export function Skeleton({width, height, radius = 'sm', className, style}: SkeletonProps) {
+export function Skeleton({
+  width,
+  height,
+  radius = "sm",
+  className,
+  style,
+}: SkeletonProps) {
   const inlineStyle: CSSProperties | undefined =
     width !== undefined || height !== undefined || style
       ? {
-          ...(width !== undefined ? {width} : null),
-          ...(height !== undefined ? {height} : null),
+          ...(width !== undefined ? { width } : null),
+          ...(height !== undefined ? { height } : null),
           ...style,
         }
       : undefined;
@@ -28,10 +34,10 @@ export function Skeleton({width, height, radius = 'sm', className, style}: Skele
     <span
       aria-hidden="true"
       className={cx(
-        'ui-skeleton',
-        radius === 'md' && 'ui-skeleton--md',
-        radius === 'pill' && 'ui-skeleton--pill',
-        radius === 'circle' && 'ui-skeleton--circle',
+        "ui-skeleton",
+        radius === "md" && "ui-skeleton--md",
+        radius === "pill" && "ui-skeleton--pill",
+        radius === "circle" && "ui-skeleton--circle",
         className,
       )}
       style={inlineStyle}
@@ -48,9 +54,18 @@ export type SkeletonContainerProps = {
 /**
  * Accessible loading container announcing route transitions cleanly via role="status".
  */
-export function SkeletonContainer({label, className, children}: SkeletonContainerProps) {
+export function SkeletonContainer({
+  label,
+  className,
+  children,
+}: SkeletonContainerProps) {
   return (
-    <div role="status" aria-label={label} aria-live="polite" className={className}>
+    <div
+      role="status"
+      aria-label={label}
+      aria-live="polite"
+      className={className}
+    >
       <h1 className="sr-only">{label}</h1>
       {children}
     </div>

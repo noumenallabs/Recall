@@ -1,7 +1,7 @@
-import {PGlite} from '@electric-sql/pglite';
-import assert from 'node:assert/strict';
-import {readdir, readFile} from 'node:fs/promises';
-import {test} from 'node:test';
+import { PGlite } from "@electric-sql/pglite";
+import assert from "node:assert/strict";
+import { readdir, readFile } from "node:fs/promises";
+import { test } from "node:test";
 import {
   INI_CET_TARGET_SEC,
   MAX_QUESTION_ELAPSED_MS,
@@ -13,16 +13,16 @@ import {
   formatQuestionDuration,
   formatTotalDuration,
   getTargetSeconds,
-} from '../lib/pacing.mjs';
-import {createMockAnswerFlusher} from '../lib/mock-answer-flusher.mjs';
+} from "../lib/pacing.mjs";
+import { createMockAnswerFlusher } from "../lib/mock-answer-flusher.mjs";
 
-const INVALID = {code: '22023'};
+const INVALID = { code: "22023" };
 
-test('lib/pacing utilities format durations, clamp outliers, and classify pace accurately', () => {
-  assert.equal(getTargetSeconds('neet-pg'), NEET_PG_TARGET_SEC);
-  assert.equal(getTargetSeconds('neetpg'), 63);
-  assert.equal(getTargetSeconds('ini-cet'), INI_CET_TARGET_SEC);
-  assert.equal(getTargetSeconds('inicet'), 54);
+test("lib/pacing utilities format durations, clamp outliers, and classify pace accurately", () => {
+  assert.equal(getTargetSeconds("neet-pg"), NEET_PG_TARGET_SEC);
+  assert.equal(getTargetSeconds("neetpg"), 63);
+  assert.equal(getTargetSeconds("ini-cet"), INI_CET_TARGET_SEC);
+  assert.equal(getTargetSeconds("inicet"), 54);
 
   assert.equal(clampElapsedMs(null), null);
   assert.equal(clampElapsedMs(undefined), null);
@@ -31,27 +31,27 @@ test('lib/pacing utilities format durations, clamp outliers, and classify pace a
   assert.equal(clampElapsedMs(14250.6), 14251);
   assert.equal(clampElapsedMs(999_999), MAX_QUESTION_ELAPSED_MS);
 
-  assert.equal(formatQuestionDuration(null), '–');
-  assert.equal(formatQuestionDuration(14_000), '14s');
-  assert.equal(formatQuestionDuration(79_000), '1m 19s');
-  assert.equal(formatQuestionDuration(120_000), '2m 00s');
+  assert.equal(formatQuestionDuration(null), "–");
+  assert.equal(formatQuestionDuration(14_000), "14s");
+  assert.equal(formatQuestionDuration(79_000), "1m 19s");
+  assert.equal(formatQuestionDuration(120_000), "2m 00s");
 
-  assert.equal(formatTotalDuration(null), '–');
-  assert.equal(formatTotalDuration(45_000), '45s');
-  assert.equal(formatTotalDuration(2_530_000), '42m 10s');
-  assert.equal(formatTotalDuration(6_120_000), '1h 42m');
-  assert.equal(formatAllottedSeconds(2520), '42m');
+  assert.equal(formatTotalDuration(null), "–");
+  assert.equal(formatTotalDuration(45_000), "45s");
+  assert.equal(formatTotalDuration(2_530_000), "42m 10s");
+  assert.equal(formatTotalDuration(6_120_000), "1h 42m");
+  assert.equal(formatAllottedSeconds(2520), "42m");
 
-  assert.equal(classifyPace(null, 63, 'wrong'), null);
-  assert.equal(classifyPace(12_000, 63, 'wrong'), 'rushed_wrong');
-  assert.equal(classifyPace(12_000, 63, 'correct'), 'rushed');
-  assert.equal(classifyPace(45_000, 63, 'correct'), 'on_pace');
-  assert.equal(classifyPace(63_000, 63, 'correct'), 'on_pace');
-  assert.equal(classifyPace(64_000, 63, 'correct'), 'overtime');
-  assert.equal(classifyPace(55_000, 54, 'wrong'), 'overtime');
+  assert.equal(classifyPace(null, 63, "wrong"), null);
+  assert.equal(classifyPace(12_000, 63, "wrong"), "rushed_wrong");
+  assert.equal(classifyPace(12_000, 63, "correct"), "rushed");
+  assert.equal(classifyPace(45_000, 63, "correct"), "on_pace");
+  assert.equal(classifyPace(63_000, 63, "correct"), "on_pace");
+  assert.equal(classifyPace(64_000, 63, "correct"), "overtime");
+  assert.equal(classifyPace(55_000, 54, "wrong"), "overtime");
 });
 
-test('createActiveQuestionTimer pauses cleanly during hidden tabs and accumulates active time', () => {
+test("createActiveQuestionTimer pauses cleanly during hidden tabs and accumulates active time", () => {
   let now = 10_000;
   const timer = createActiveQuestionTimer(() => now);
   assert.equal(timer.isRunning(), false);
@@ -79,7 +79,7 @@ test('createActiveQuestionTimer pauses cleanly during hidden tabs and accumulate
   assert.equal(timer.pause(), 4_000);
 });
 
-test('mock-answer-flusher forwards and clamps elapsedMs when provided while preserving 5-field compatibility', async () => {
+test("mock-answer-flusher forwards and clamps elapsedMs when provided while preserving 5-field compatibility", async () => {
   const calls = [];
   const flusher = createMockAnswerFlusher({
     debounceMs: 500,
@@ -87,14 +87,14 @@ test('mock-answer-flusher forwards and clamps elapsedMs when provided while pres
     clearTimer: () => {},
     saveBatch: async (answers) => {
       calls.push(answers);
-      return {ok: true};
+      return { ok: true };
     },
   });
 
   flusher.markDirty({
     itemIndex: 0,
     selectedIndices: [1],
-    confidence: 'sure',
+    confidence: "sure",
     marked: false,
     visited: true,
     elapsedMs: 900_000,
@@ -102,7 +102,7 @@ test('mock-answer-flusher forwards and clamps elapsedMs when provided while pres
   flusher.markDirty({
     itemIndex: 1,
     selectedIndices: [2],
-    confidence: 'unsure',
+    confidence: "unsure",
     marked: false,
     visited: true,
   });
@@ -110,21 +110,36 @@ test('mock-answer-flusher forwards and clamps elapsedMs when provided while pres
   await flusher.flushNow();
   assert.equal(calls.length, 1);
   assert.deepEqual(calls[0], [
-    {itemIndex: 0, selectedIndices: [1], confidence: 'sure', marked: false, visited: true, elapsedMs: 600_000},
-    {itemIndex: 1, selectedIndices: [2], confidence: 'unsure', marked: false, visited: true},
+    {
+      itemIndex: 0,
+      selectedIndices: [1],
+      confidence: "sure",
+      marked: false,
+      visited: true,
+      elapsedMs: 600_000,
+    },
+    {
+      itemIndex: 1,
+      selectedIndices: [2],
+      confidence: "unsure",
+      marked: false,
+      visited: true,
+    },
   ]);
 });
 
 async function createPgliteWithMigrations() {
   const db = new PGlite();
-  await db.exec(await readFile('postgres/bootstrap-roles.sql', 'utf8'));
-  for (const file of (await readdir('postgres/migrations')).filter((f) => f.endsWith('.sql')).sort()) {
-    await db.exec(await readFile(`postgres/migrations/${file}`, 'utf8'));
+  await db.exec(await readFile("postgres/bootstrap-roles.sql", "utf8"));
+  for (const file of (await readdir("postgres/migrations"))
+    .filter((f) => f.endsWith(".sql"))
+    .sort()) {
+    await db.exec(await readFile(`postgres/migrations/${file}`, "utf8"));
   }
   return db;
 }
 
-test('SQL timing migration and RPCs persist, clamp, aggregate, and handle legacy null rows', async (t) => {
+test("SQL timing migration and RPCs persist, clamp, aggregate, and handle legacy null rows", async (t) => {
   const db = await createPgliteWithMigrations();
   t.after(async () => {
     await db.close();
@@ -133,22 +148,27 @@ test('SQL timing migration and RPCs persist, clamp, aggregate, and handle legacy
   const as = (who, role, sql, args = []) =>
     db.transaction(async (tx) => {
       await tx.exec(`set local role ${role}`);
-      await tx.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({sub: who})]);
+      await tx.query("select set_config('request.jwt.claims', $1, true)", [
+        JSON.stringify({ sub: who }),
+      ]);
       return tx.query(sql, args);
     });
-  const call = async (who, expr, args = [], role = 'recall_web') =>
+  const call = async (who, expr, args = [], role = "recall_web") =>
     (await as(who, role, `select ${expr} as r`, args)).rows[0].r;
   const newId = async (role) => {
     const id = crypto.randomUUID();
-    await db.query('insert into gate.members (user_id, role, credential_verified_at) values ($1, $2, now())', [id, role]);
+    await db.query(
+      "insert into gate.members (user_id, role, credential_verified_at) values ($1, $2, now())",
+      [id, role],
+    );
     return id;
   };
 
-  const studentTimed = await newId('student');
-  const studentLegacy = await newId('student');
-  const reviewer = await newId('reviewer');
-  const reviewer2 = await newId('reviewer');
-  const lead = await newId('lead_reviewer');
+  const studentTimed = await newId("student");
+  const studentLegacy = await newId("student");
+  const reviewer = await newId("reviewer");
+  const reviewer2 = await newId("reviewer");
+  const lead = await newId("lead_reviewer");
 
   await db.query(`
     insert into traps.concepts (concept_id, subject, title, aliases)
@@ -193,17 +213,24 @@ test('SQL timing migration and RPCs persist, clamp, aggregate, and handle legacy
     from gate.versions v
     where v.item_id = i.id
   `);
-  await db.query(`
+  await db.query(
+    `
     insert into gate.reviews (version_id, reviewer_id, lead_at_review, decision, rationale)
     select v.id, $1::uuid, false, 'approve', 'Pace reviewed 1' from gate.versions v
     union all
     select v.id, $2::uuid, false, 'approve', 'Pace reviewed 2' from gate.versions v
-  `, [reviewer, reviewer2]);
-  await db.query(`
+  `,
+    [reviewer, reviewer2],
+  );
+  await db.query(
+    `
     insert into gate.rights_attestations (version_id, lead_id, evidence)
     select v.id, $1::uuid, 'Pace original fixture' from gate.versions v
-  `, [lead]);
-  await db.query(`
+  `,
+    [lead],
+  );
+  await db.query(
+    `
     with ins_rel as (
       insert into gate.releases (created_by) values ($1::uuid) returning id
     ),
@@ -215,153 +242,281 @@ test('SQL timing migration and RPCs persist, clamp, aggregate, and handle legacy
     insert into gate.active_release (singleton, release_id)
     select true, id from ins_rel
     on conflict (singleton) do update set release_id = excluded.release_id
-  `, [lead]);
-  await db.query('select traps.refresh_published(null)');
+  `,
+    [lead],
+  );
+  await db.query("select traps.refresh_published(null)");
 
-  const pubRows = (await db.query(`
+  const pubRows = (
+    await db.query(`
     select p.item_id, p.version_id, c.subject
     from traps.published p
     join traps.concepts c on c.concept_id = p.concept_id
     where p.kind = 'question'
     order by c.subject, p.item_id
-  `)).rows;
+  `)
+  ).rows;
 
-  await t.test('traps.answer 7-arg persists and clamps elapsed_ms; 6-arg keeps elapsed_ms null', async () => {
-    const q1 = pubRows.find((r) => r.subject === 'Pharmacology');
-    const q2 = pubRows.find((r) => r.subject === 'Anatomy');
+  await t.test(
+    "traps.answer 7-arg persists and clamps elapsed_ms; 6-arg keeps elapsed_ms null",
+    async () => {
+      const q1 = pubRows.find((r) => r.subject === "Pharmacology");
+      const q2 = pubRows.find((r) => r.subject === "Anatomy");
 
-    // Negative elapsed_ms rejected
-    await assert.rejects(
-      call(studentTimed, 'traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,$6::uuid,$7::int)', [
-        q1.item_id, q1.version_id, [1], 'sure', 'practice', crypto.randomUUID(), -5,
-      ]),
-      INVALID,
-    );
+      // Negative elapsed_ms rejected
+      await assert.rejects(
+        call(
+          studentTimed,
+          "traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,$6::uuid,$7::int)",
+          [
+            q1.item_id,
+            q1.version_id,
+            [1],
+            "sure",
+            "practice",
+            crypto.randomUUID(),
+            -5,
+          ],
+        ),
+        INVALID,
+      );
 
-    // Outlier elapsed_ms clamped to 600000
-    await call(studentTimed, 'traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,$6::uuid,$7::int)', [
-      q1.item_id, q1.version_id, [1], 'sure', 'practice', crypto.randomUUID(), 900_000,
-    ]);
-    // Rushed wrong attempt (<20s)
-    await call(studentTimed, 'traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,$6::uuid,$7::int)', [
-      q2.item_id, q2.version_id, [0], 'sure', 'practice', crypto.randomUUID(), 12_000,
-    ]);
-    // Legacy 6-arg overload stores null elapsed_ms
-    await call(studentLegacy, 'traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,$6::uuid)', [
-      q1.item_id, q1.version_id, [1], 'sure', 'practice', crypto.randomUUID(),
-    ]);
+      // Outlier elapsed_ms clamped to 600000
+      await call(
+        studentTimed,
+        "traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,$6::uuid,$7::int)",
+        [
+          q1.item_id,
+          q1.version_id,
+          [1],
+          "sure",
+          "practice",
+          crypto.randomUUID(),
+          900_000,
+        ],
+      );
+      // Rushed wrong attempt (<20s)
+      await call(
+        studentTimed,
+        "traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,$6::uuid,$7::int)",
+        [
+          q2.item_id,
+          q2.version_id,
+          [0],
+          "sure",
+          "practice",
+          crypto.randomUUID(),
+          12_000,
+        ],
+      );
+      // Legacy 6-arg overload stores null elapsed_ms
+      await call(
+        studentLegacy,
+        "traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,$6::uuid)",
+        [
+          q1.item_id,
+          q1.version_id,
+          [1],
+          "sure",
+          "practice",
+          crypto.randomUUID(),
+        ],
+      );
 
-    const timedAttempts = (await db.query(
-      'select elapsed_ms, correct from traps.attempts where student_id = $1 order by id',
-      [studentTimed],
-    )).rows;
-    assert.deepEqual(timedAttempts, [
-      {elapsed_ms: 600_000, correct: true},
-      {elapsed_ms: 12_000, correct: false},
-    ]);
+      const timedAttempts = (
+        await db.query(
+          "select elapsed_ms, correct from traps.attempts where student_id = $1 order by id",
+          [studentTimed],
+        )
+      ).rows;
+      assert.deepEqual(timedAttempts, [
+        { elapsed_ms: 600_000, correct: true },
+        { elapsed_ms: 12_000, correct: false },
+      ]);
 
-    const legacyAttempts = (await db.query(
-      'select elapsed_ms from traps.attempts where student_id = $1',
-      [studentLegacy],
-    )).rows;
-    assert.deepEqual(legacyAttempts, [{elapsed_ms: null}]);
-  });
+      const legacyAttempts = (
+        await db.query(
+          "select elapsed_ms from traps.attempts where student_id = $1",
+          [studentLegacy],
+        )
+      ).rows;
+      assert.deepEqual(legacyAttempts, [{ elapsed_ms: null }]);
+    },
+  );
 
-  await t.test('mock timing persists across flushes, restores on active_mock, and reports in submit_mock & mock_review', async () => {
-    const mock = await call(studentTimed, 'traps.start_mock($1)', ['neet-pg']);
-    const sec0 = mock.sections[0];
-    assert.ok(sec0.endIndex >= 2, 'Section 0 should have at least 2 items');
+  await t.test(
+    "mock timing persists across flushes, restores on active_mock, and reports in submit_mock & mock_review",
+    async () => {
+      const mock = await call(studentTimed, "traps.start_mock($1)", [
+        "neet-pg",
+      ]);
+      const sec0 = mock.sections[0];
+      assert.ok(sec0.endIndex >= 2, "Section 0 should have at least 2 items");
 
-    // Negative elapsedMs rejected
-    await assert.rejects(
-      call(studentTimed, 'traps.save_mock_answers($1::uuid, $2::jsonb)', [
+      // Negative elapsedMs rejected
+      await assert.rejects(
+        call(studentTimed, "traps.save_mock_answers($1::uuid, $2::jsonb)", [
+          mock.sessionId,
+          JSON.stringify([
+            {
+              itemIndex: 0,
+              selectedIndices: [1],
+              confidence: "sure",
+              marked: false,
+              visited: true,
+              elapsedMs: -10,
+            },
+          ]),
+        ]),
+        INVALID,
+      );
+
+      // Save item 0 (overtime: 80s, correct) and item 1 (rushed wrong: 10s, wrong)
+      await call(studentTimed, "traps.save_mock_answers($1::uuid, $2::jsonb)", [
         mock.sessionId,
-        JSON.stringify([{itemIndex: 0, selectedIndices: [1], confidence: 'sure', marked: false, visited: true, elapsedMs: -10}]),
-      ]),
-      INVALID,
-    );
+        JSON.stringify([
+          {
+            itemIndex: 0,
+            selectedIndices: [1],
+            confidence: "sure",
+            marked: false,
+            visited: true,
+            elapsedMs: 80_000,
+          },
+          {
+            itemIndex: 1,
+            selectedIndices: [0],
+            confidence: "guess",
+            marked: true,
+            visited: true,
+            elapsedMs: 10_000,
+          },
+        ]),
+      ]);
 
-    // Save item 0 (overtime: 80s, correct) and item 1 (rushed wrong: 10s, wrong)
-    await call(studentTimed, 'traps.save_mock_answers($1::uuid, $2::jsonb)', [
-      mock.sessionId,
-      JSON.stringify([
-        {itemIndex: 0, selectedIndices: [1], confidence: 'sure', marked: false, visited: true, elapsedMs: 80_000},
-        {itemIndex: 1, selectedIndices: [0], confidence: 'guess', marked: true, visited: true, elapsedMs: 10_000},
-      ]),
-    ]);
+      // Lower value on subsequent flush should not shrink accumulated time (monotonic max)
+      await call(studentTimed, "traps.save_mock_answers($1::uuid, $2::jsonb)", [
+        mock.sessionId,
+        JSON.stringify([
+          {
+            itemIndex: 0,
+            selectedIndices: [1],
+            confidence: "sure",
+            marked: false,
+            visited: true,
+            elapsedMs: 30_000,
+          },
+        ]),
+      ]);
 
-    // Lower value on subsequent flush should not shrink accumulated time (monotonic max)
-    await call(studentTimed, 'traps.save_mock_answers($1::uuid, $2::jsonb)', [
-      mock.sessionId,
-      JSON.stringify([
-        {itemIndex: 0, selectedIndices: [1], confidence: 'sure', marked: false, visited: true, elapsedMs: 30_000},
-      ]),
-    ]);
+      // Refresh via active_mock restores saved elapsedMs
+      const resumed = await call(studentTimed, "traps.active_mock()");
+      assert.equal(resumed.items[0].elapsedMs, 80_000);
+      assert.equal(resumed.items[1].elapsedMs, 10_000);
+      assert.equal(resumed.items[2]?.elapsedMs ?? null, null);
 
-    // Refresh via active_mock restores saved elapsedMs
-    const resumed = await call(studentTimed, 'traps.active_mock()');
-    assert.equal(resumed.items[0].elapsedMs, 80_000);
-    assert.equal(resumed.items[1].elapsedMs, 10_000);
-    assert.equal(resumed.items[2]?.elapsedMs ?? null, null);
+      // Submit mock and check timing breakdown
+      const result = await call(studentTimed, "traps.submit_mock($1::uuid)", [
+        mock.sessionId,
+      ]);
+      assert.equal(result.timing.measuredCount, 2);
+      assert.equal(result.timing.totalElapsedMs, 90_000);
+      assert.equal(result.timing.avgSecPerQuestion, 45);
+      assert.equal(result.timing.targetSecPerQuestion, 63);
+      assert.equal(result.timing.overtimeCount, 1);
+      assert.equal(result.timing.rushedWrongCount, 1);
+      assert.equal(result.timing.bySection[0].measuredCount, 2);
+      assert.equal(result.timing.bySection[0].elapsedMs, 90_000);
+      assert.equal(result.timing.bySection[0].overtimeCount, 1);
+      assert.equal(result.timing.bySection[0].rushedWrongCount, 1);
 
-    // Submit mock and check timing breakdown
-    const result = await call(studentTimed, 'traps.submit_mock($1::uuid)', [mock.sessionId]);
-    assert.equal(result.timing.measuredCount, 2);
-    assert.equal(result.timing.totalElapsedMs, 90_000);
-    assert.equal(result.timing.avgSecPerQuestion, 45);
-    assert.equal(result.timing.targetSecPerQuestion, 63);
-    assert.equal(result.timing.overtimeCount, 1);
-    assert.equal(result.timing.rushedWrongCount, 1);
-    assert.equal(result.timing.bySection[0].measuredCount, 2);
-    assert.equal(result.timing.bySection[0].elapsedMs, 90_000);
-    assert.equal(result.timing.bySection[0].overtimeCount, 1);
-    assert.equal(result.timing.bySection[0].rushedWrongCount, 1);
+      // Mock review includes elapsedMs, targetSeconds, and preserves versionId
+      const review = await call(studentTimed, "traps.mock_review($1::uuid)", [
+        mock.sessionId,
+      ]);
+      const r0 = review.find((it) => it.itemIndex === 0);
+      const r1 = review.find((it) => it.itemIndex === 1);
+      assert.equal(r0.elapsedMs, 80_000);
+      assert.equal(r0.targetSeconds, 63);
+      assert.ok(r0.versionId, "mock_review must preserve versionId");
+      assert.equal(r1.elapsedMs, 10_000);
+      assert.equal(r1.outcome, "wrong");
+    },
+  );
 
-    // Mock review includes elapsedMs, targetSeconds, and preserves versionId
-    const review = await call(studentTimed, 'traps.mock_review($1::uuid)', [mock.sessionId]);
-    const r0 = review.find((it) => it.itemIndex === 0);
-    const r1 = review.find((it) => it.itemIndex === 1);
-    assert.equal(r0.elapsedMs, 80_000);
-    assert.equal(r0.targetSeconds, 63);
-    assert.ok(r0.versionId, 'mock_review must preserve versionId');
-    assert.equal(r1.elapsedMs, 10_000);
-    assert.equal(r1.outcome, 'wrong');
-  });
+  await t.test(
+    "legacy unmeasured mocks and attempts exclude null elapsed_ms without zero-second averages",
+    async () => {
+      const legacyMock = await call(studentLegacy, "traps.start_mock($1)", [
+        "neet-pg",
+      ]);
+      // Save answer without elapsedMs
+      await call(
+        studentLegacy,
+        "traps.save_mock_answers($1::uuid, $2::jsonb)",
+        [
+          legacyMock.sessionId,
+          JSON.stringify([
+            {
+              itemIndex: 0,
+              selectedIndices: [1],
+              confidence: "sure",
+              marked: false,
+              visited: true,
+            },
+          ]),
+        ],
+      );
+      const legacyResult = await call(
+        studentLegacy,
+        "traps.submit_mock($1::uuid)",
+        [legacyMock.sessionId],
+      );
+      assert.equal(legacyResult.timing.measuredCount, 0);
+      assert.equal(legacyResult.timing.totalElapsedMs, null);
+      assert.equal(legacyResult.timing.avgSecPerQuestion, null);
+      assert.equal(legacyResult.timing.bySection[0].avgSecPerQuestion, null);
 
-  await t.test('legacy unmeasured mocks and attempts exclude null elapsed_ms without zero-second averages', async () => {
-    const legacyMock = await call(studentLegacy, 'traps.start_mock($1)', ['neet-pg']);
-    // Save answer without elapsedMs
-    await call(studentLegacy, 'traps.save_mock_answers($1::uuid, $2::jsonb)', [
-      legacyMock.sessionId,
-      JSON.stringify([{itemIndex: 0, selectedIndices: [1], confidence: 'sure', marked: false, visited: true}]),
-    ]);
-    const legacyResult = await call(studentLegacy, 'traps.submit_mock($1::uuid)', [legacyMock.sessionId]);
-    assert.equal(legacyResult.timing.measuredCount, 0);
-    assert.equal(legacyResult.timing.totalElapsedMs, null);
-    assert.equal(legacyResult.timing.avgSecPerQuestion, null);
-    assert.equal(legacyResult.timing.bySection[0].avgSecPerQuestion, null);
+      const legacyProgress = await call(studentLegacy, "traps.progress()");
+      assert.equal(legacyProgress.pacing.measuredCount, 0);
+      assert.equal(legacyProgress.pacing.avgSecPerQuestion, null);
+      assert.deepEqual(legacyProgress.pacing.bySubject, []);
+      assert.equal(legacyProgress.pacing.buckets.rushed.count, 0);
+    },
+  );
 
-    const legacyProgress = await call(studentLegacy, 'traps.progress()');
-    assert.equal(legacyProgress.pacing.measuredCount, 0);
-    assert.equal(legacyProgress.pacing.avgSecPerQuestion, null);
-    assert.deepEqual(legacyProgress.pacing.bySubject, []);
-    assert.equal(legacyProgress.pacing.buckets.rushed.count, 0);
-  });
-
-  await t.test('traps.progress() aggregates practice + submitted mock timing slowest-first with accuracy splits', async () => {
-    const prog = await call(studentTimed, 'traps.progress()');
-    // studentTimed has 2 practice attempts (600s right, 12s wrong) + 2 mock answers (80s right, 10s wrong) = 4 measured
-    assert.equal(prog.pacing.measuredCount, 4);
-    assert.equal(prog.pacing.targetSec, 63);
-    // (600000 + 12000 + 80000 + 10000) / 4 / 1000 = 175.5
-    assert.equal(prog.pacing.avgSecPerQuestion, 175.5);
-    assert.deepEqual(prog.pacing.buckets.rushed, {count: 2, correct: 0, wrong: 2});
-    assert.deepEqual(prog.pacing.buckets.onPace, {count: 0, correct: 0, wrong: 0});
-    assert.deepEqual(prog.pacing.buckets.overtime, {count: 2, correct: 2, wrong: 0});
-    // bySubject is sorted slowest-first
-    assert.ok(prog.pacing.bySubject.length >= 2);
-    for (let i = 1; i < prog.pacing.bySubject.length; i++) {
-      assert.ok(prog.pacing.bySubject[i - 1].avgSec >= prog.pacing.bySubject[i].avgSec);
-    }
-  });
+  await t.test(
+    "traps.progress() aggregates practice + submitted mock timing slowest-first with accuracy splits",
+    async () => {
+      const prog = await call(studentTimed, "traps.progress()");
+      // studentTimed has 2 practice attempts (600s right, 12s wrong) + 2 mock answers (80s right, 10s wrong) = 4 measured
+      assert.equal(prog.pacing.measuredCount, 4);
+      assert.equal(prog.pacing.targetSec, 63);
+      // (600000 + 12000 + 80000 + 10000) / 4 / 1000 = 175.5
+      assert.equal(prog.pacing.avgSecPerQuestion, 175.5);
+      assert.deepEqual(prog.pacing.buckets.rushed, {
+        count: 2,
+        correct: 0,
+        wrong: 2,
+      });
+      assert.deepEqual(prog.pacing.buckets.onPace, {
+        count: 0,
+        correct: 0,
+        wrong: 0,
+      });
+      assert.deepEqual(prog.pacing.buckets.overtime, {
+        count: 2,
+        correct: 2,
+        wrong: 0,
+      });
+      // bySubject is sorted slowest-first
+      assert.ok(prog.pacing.bySubject.length >= 2);
+      for (let i = 1; i < prog.pacing.bySubject.length; i++) {
+        assert.ok(
+          prog.pacing.bySubject[i - 1].avgSec >=
+            prog.pacing.bySubject[i].avgSec,
+        );
+      }
+    },
+  );
 });

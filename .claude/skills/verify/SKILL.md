@@ -22,14 +22,14 @@ Set `CHROMIUM_PATH` if Chromium is not on the default path. In a Claude cloud se
 
 ## When it applies
 
-| Change | Also run |
-|---|---|
-| Migrations or SQL | `node --test tests/native-migrations.mjs` (native PostgreSQL 17; set `PG_BINDIR` if needed) |
-| Mock-test traps | `npm run test:e2e:traps` |
-| Guest baseline or landing | `npm run test:e2e:guest` |
-| Sign-in or staging flows | `npm run test:e2e:staging` |
-| `video/` or components it imports | the `video/` commands in `AGENTS.md` |
-| MedMCQA content or reviews | the MedMCQA commands in `AGENTS.md` |
+| Change                            | Also run                                                                                    |
+| --------------------------------- | ------------------------------------------------------------------------------------------- |
+| Migrations or SQL                 | `node --test tests/native-migrations.mjs` (native PostgreSQL 17; set `PG_BINDIR` if needed) |
+| Mock-test traps                   | `npm run test:e2e:traps`                                                                    |
+| Guest baseline or landing         | `npm run test:e2e:guest`                                                                    |
+| Sign-in or staging flows          | `npm run test:e2e:staging`                                                                  |
+| `video/` or components it imports | the `video/` commands in `AGENTS.md`                                                        |
+| MedMCQA content or reviews        | the MedMCQA commands in `AGENTS.md`                                                         |
 
 ## Look at it
 

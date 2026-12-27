@@ -1,12 +1,21 @@
-'use client';
+"use client";
 
-import {useEffect, useRef, useState, type ReactNode} from 'react';
-import {BookOpen, Clock, EyeOff, Flag, MoreHorizontal, PauseCircle, RotateCcw, StickyNote} from 'lucide-react';
-import {Button} from '../ui/Button';
-import {Sheet} from '../ui/Sheet';
-import {getFooterShortcuts} from '../../lib/review-shortcuts.mjs';
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  BookOpen,
+  Clock,
+  EyeOff,
+  Flag,
+  MoreHorizontal,
+  PauseCircle,
+  RotateCcw,
+  StickyNote,
+} from "lucide-react";
+import { Button } from "../ui/Button";
+import { Sheet } from "../ui/Sheet";
+import { getFooterShortcuts } from "../../lib/review-shortcuts.mjs";
 
-export type PracticeStickyFooterPhase = 'read' | 'test' | 'reveal' | 'deferred';
+export type PracticeStickyFooterPhase = "read" | "test" | "reveal" | "deferred";
 
 export type PracticeStickyFooterProps = {
   phase: PracticeStickyFooterPhase;
@@ -22,7 +31,7 @@ export type PracticeStickyFooterProps = {
   canUndo?: boolean;
   canBury?: boolean;
   canSuspend?: boolean;
-  actionBusy?: 'undo' | 'bury' | 'suspend' | null;
+  actionBusy?: "undo" | "bury" | "suspend" | null;
   onUndo?: () => void;
   onBury?: () => void;
   onSuspend?: () => void;
@@ -81,18 +90,21 @@ export function PracticeStickyFooter({
 
   const shortcuts = getFooterShortcuts(phase);
   // Enter always works, even with single-key shortcuts turned off in Settings; Space does not.
-  const primaryShortcut = showShortcuts ? shortcuts.primary : {label: 'Enter', aria: 'Enter'};
-  const showUndo = phase === 'reveal' && canUndo && Boolean(onUndo);
-  const showSources = phase === 'reveal' && Boolean(onToggleSources);
-  const showReport = phase === 'reveal' && !preview && Boolean(onToggleReport);
-  const showNote = phase === 'reveal' && Boolean(onToggleNote);
-  const showBury = phase !== 'deferred' && canBury && Boolean(onBury);
-  const showSuspend = phase !== 'deferred' && canSuspend && Boolean(onSuspend);
+  const primaryShortcut = showShortcuts
+    ? shortcuts.primary
+    : { label: "Enter", aria: "Enter" };
+  const showUndo = phase === "reveal" && canUndo && Boolean(onUndo);
+  const showSources = phase === "reveal" && Boolean(onToggleSources);
+  const showReport = phase === "reveal" && !preview && Boolean(onToggleReport);
+  const showNote = phase === "reveal" && Boolean(onToggleNote);
+  const showBury = phase !== "deferred" && canBury && Boolean(onBury);
+  const showSuspend = phase !== "deferred" && canSuspend && Boolean(onSuspend);
 
   const hasCardInfo = showNote || showSources || showReport;
   const hasQueueActions = showBury || showSuspend;
   const hasMoreActions = hasCardInfo || hasQueueActions;
-  const showMetaRow = phase !== 'deferred' && (Boolean(dueText) || showUndo || hasMoreActions);
+  const showMetaRow =
+    phase !== "deferred" && (Boolean(dueText) || showUndo || hasMoreActions);
 
   useEffect(() => {
     setMoreOpen(false);
@@ -101,23 +113,24 @@ export function PracticeStickyFooter({
   useEffect(() => {
     const el = footerRef.current;
     if (!el) return;
-    const container = (el.closest('.student-main') as HTMLElement | null) ?? el.parentElement;
+    const container =
+      (el.closest(".student-main") as HTMLElement | null) ?? el.parentElement;
     const root = document.documentElement;
 
     const syncHeight = () => {
       const measured = Math.ceil(el.getBoundingClientRect().height);
       if (measured <= 0) return;
       const value = `${measured}px`;
-      container?.style.setProperty('--sticky-footer-h', value);
-      root.style.setProperty('--sticky-footer-h', value);
+      container?.style.setProperty("--sticky-footer-h", value);
+      root.style.setProperty("--sticky-footer-h", value);
     };
 
     syncHeight();
 
-    if (typeof ResizeObserver === 'undefined') {
+    if (typeof ResizeObserver === "undefined") {
       return () => {
-        container?.style.removeProperty('--sticky-footer-h');
-        root.style.removeProperty('--sticky-footer-h');
+        container?.style.removeProperty("--sticky-footer-h");
+        root.style.removeProperty("--sticky-footer-h");
       };
     }
 
@@ -125,8 +138,8 @@ export function PracticeStickyFooter({
     observer.observe(el);
     return () => {
       observer.disconnect();
-      container?.style.removeProperty('--sticky-footer-h');
-      root.style.removeProperty('--sticky-footer-h');
+      container?.style.removeProperty("--sticky-footer-h");
+      root.style.removeProperty("--sticky-footer-h");
     };
   }, []);
 
@@ -151,7 +164,11 @@ export function PracticeStickyFooter({
         {actionBanner}
         {beforePrimary}
         {statusNote ? (
-          <p className="ui-small student-muted" role="status" aria-live="polite">
+          <p
+            className="ui-small student-muted"
+            role="status"
+            aria-live="polite"
+          >
             {statusNote}
           </p>
         ) : null}
@@ -161,8 +178,15 @@ export function PracticeStickyFooter({
             <span className="q2-sticky__due">
               {dueText ? (
                 <>
-                  <Clock size={15} strokeWidth={1.7} aria-hidden="true" className="q2-sticky__due-icon" />
-                  <span className="q2-sticky__due-text">Review again {dueText}</span>
+                  <Clock
+                    size={15}
+                    strokeWidth={1.7}
+                    aria-hidden="true"
+                    className="q2-sticky__due-icon"
+                  />
+                  <span className="q2-sticky__due-text">
+                    Review again {dueText}
+                  </span>
                 </>
               ) : null}
             </span>
@@ -172,11 +196,13 @@ export function PracticeStickyFooter({
                   type="button"
                   className="q2-sticky__link"
                   disabled={Boolean(actionBusy)}
-                  aria-keyshortcuts={showShortcuts ? shortcuts.undo?.aria : undefined}
+                  aria-keyshortcuts={
+                    showShortcuts ? shortcuts.undo?.aria : undefined
+                  }
                   onClick={onUndo}
                 >
                   <RotateCcw size={15} strokeWidth={1.7} aria-hidden="true" />
-                  <span>{actionBusy === 'undo' ? 'Undoing…' : 'Undo'}</span>
+                  <span>{actionBusy === "undo" ? "Undoing…" : "Undo"}</span>
                   {showShortcuts && shortcuts.undo ? (
                     <kbd className="mp-kbd" aria-hidden="true">
                       {shortcuts.undo.label}
@@ -193,7 +219,11 @@ export function PracticeStickyFooter({
                   aria-expanded={moreOpen}
                   onClick={() => setMoreOpen(true)}
                 >
-                  <MoreHorizontal size={16} strokeWidth={1.8} aria-hidden="true" />
+                  <MoreHorizontal
+                    size={16}
+                    strokeWidth={1.8}
+                    aria-hidden="true"
+                  />
                   <span>More</span>
                 </button>
               ) : null}
@@ -217,11 +247,22 @@ export function PracticeStickyFooter({
       </div>
 
       {hasMoreActions ? (
-        <Sheet open={moreOpen} onClose={() => setMoreOpen(false)} title="More options" className="q2-more-sheet">
+        <Sheet
+          open={moreOpen}
+          onClose={() => setMoreOpen(false)}
+          title="More options"
+          className="q2-more-sheet"
+        >
           <div className="q2-more-sheet__sections">
             {hasCardInfo ? (
-              <section className="q2-more-sheet__group" aria-labelledby="q2-more-info-heading">
-                <h3 id="q2-more-info-heading" className="q2-more-sheet__heading">
+              <section
+                className="q2-more-sheet__group"
+                aria-labelledby="q2-more-info-heading"
+              >
+                <h3
+                  id="q2-more-info-heading"
+                  className="q2-more-sheet__heading"
+                >
                   Card info
                 </h3>
                 <div className="q2-more-sheet__list">
@@ -233,8 +274,12 @@ export function PracticeStickyFooter({
                       onClick={() => runAndClose(onToggleNote)}
                     >
                       <span className="q2-more-sheet__row-main">
-                        <StickyNote size={16} strokeWidth={1.7} aria-hidden="true" />
-                        <span>{hasNote ? 'Edit note' : 'Add note'}</span>
+                        <StickyNote
+                          size={16}
+                          strokeWidth={1.7}
+                          aria-hidden="true"
+                        />
+                        <span>{hasNote ? "Edit note" : "Add note"}</span>
                       </span>
                     </button>
                   ) : null}
@@ -246,7 +291,11 @@ export function PracticeStickyFooter({
                       onClick={() => runAndClose(onToggleSources)}
                     >
                       <span className="q2-more-sheet__row-main">
-                        <BookOpen size={16} strokeWidth={1.7} aria-hidden="true" />
+                        <BookOpen
+                          size={16}
+                          strokeWidth={1.7}
+                          aria-hidden="true"
+                        />
                         <span>Sources</span>
                       </span>
                     </button>
@@ -269,8 +318,14 @@ export function PracticeStickyFooter({
             ) : null}
 
             {hasQueueActions ? (
-              <section className="q2-more-sheet__group" aria-labelledby="q2-more-queue-heading">
-                <h3 id="q2-more-queue-heading" className="q2-more-sheet__heading">
+              <section
+                className="q2-more-sheet__group"
+                aria-labelledby="q2-more-queue-heading"
+              >
+                <h3
+                  id="q2-more-queue-heading"
+                  className="q2-more-sheet__heading"
+                >
                   Queue actions
                 </h3>
                 <div className="q2-more-sheet__list">
@@ -279,12 +334,20 @@ export function PracticeStickyFooter({
                       type="button"
                       className="q2-more-sheet__row q2-more-sheet__row--caution"
                       disabled={Boolean(actionBusy)}
-                      aria-keyshortcuts={showShortcuts ? shortcuts.bury?.aria : undefined}
+                      aria-keyshortcuts={
+                        showShortcuts ? shortcuts.bury?.aria : undefined
+                      }
                       onClick={() => runAndClose(onBury)}
                     >
                       <span className="q2-more-sheet__row-main">
-                        <EyeOff size={16} strokeWidth={1.7} aria-hidden="true" />
-                        <span>{actionBusy === 'bury' ? 'Skipping…' : 'Skip today'}</span>
+                        <EyeOff
+                          size={16}
+                          strokeWidth={1.7}
+                          aria-hidden="true"
+                        />
+                        <span>
+                          {actionBusy === "bury" ? "Skipping…" : "Skip today"}
+                        </span>
                       </span>
                       {showShortcuts && shortcuts.bury ? (
                         <kbd className="mp-kbd" aria-hidden="true">
@@ -298,12 +361,20 @@ export function PracticeStickyFooter({
                       type="button"
                       className="q2-more-sheet__row q2-more-sheet__row--caution"
                       disabled={Boolean(actionBusy)}
-                      aria-keyshortcuts={showShortcuts ? shortcuts.suspend?.aria : undefined}
+                      aria-keyshortcuts={
+                        showShortcuts ? shortcuts.suspend?.aria : undefined
+                      }
                       onClick={() => runAndClose(onSuspend)}
                     >
                       <span className="q2-more-sheet__row-main">
-                        <PauseCircle size={16} strokeWidth={1.7} aria-hidden="true" />
-                        <span>{actionBusy === 'suspend' ? 'Pausing…' : 'Pause card'}</span>
+                        <PauseCircle
+                          size={16}
+                          strokeWidth={1.7}
+                          aria-hidden="true"
+                        />
+                        <span>
+                          {actionBusy === "suspend" ? "Pausing…" : "Pause card"}
+                        </span>
                       </span>
                       {showShortcuts && shortcuts.suspend ? (
                         <kbd className="mp-kbd" aria-hidden="true">

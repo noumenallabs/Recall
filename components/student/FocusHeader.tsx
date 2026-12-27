@@ -1,9 +1,9 @@
-import type {MouseEvent} from 'react';
-import Link from 'next/link';
-import {X} from 'lucide-react';
-import type {SessionMode} from '../svg/ExamPrimitives';
-import {ExamTools} from './ExamTools';
-import {ReadingControlsButton} from './ReadingControlsButton';
+import type { MouseEvent } from "react";
+import Link from "next/link";
+import { X } from "lucide-react";
+import type { SessionMode } from "../svg/ExamPrimitives";
+import { ExamTools } from "./ExamTools";
+import { ReadingControlsButton } from "./ReadingControlsButton";
 
 /**
  * Round 2 paper header (56px):
@@ -16,7 +16,7 @@ export function FocusHeader({
   done,
   current,
   total,
-  exitHref = '/',
+  exitHref = "/",
   onExitClick,
   mode,
   runStatus,
@@ -43,12 +43,12 @@ export function FocusHeader({
   const ratio = segmented ? Math.min(1, Math.max(0, done / total)) : 0;
 
   return (
-    <header className={`q2-header${runStatus ? ' q2-header--paged' : ''}`}>
+    <header className={`q2-header${runStatus ? " q2-header--paged" : ""}`}>
       <Link
         href={exitHref}
         onClick={onExitClick}
         className="q2-header__close"
-        aria-label={mode === 'diagnostic' ? 'Leave baseline' : 'Leave paper'}
+        aria-label={mode === "diagnostic" ? "Leave baseline" : "Leave paper"}
       >
         <X size={22} strokeWidth={1.7} aria-hidden="true" focusable="false" />
       </Link>
@@ -66,7 +66,10 @@ export function FocusHeader({
                 aria-valuetext={`${done} of ${total} in this stretch`}
                 className="q2-header__bar"
               >
-                <span className="q2-header__bar-fill" style={{transform: `scaleX(${ratio})`}} />
+                <span
+                  className="q2-header__bar-fill"
+                  style={{ transform: `scaleX(${ratio})` }}
+                />
               </div>
             ) : (
               <div
@@ -77,11 +80,20 @@ export function FocusHeader({
                 aria-valuenow={done}
                 aria-valuetext={`${done} of ${total} in this stretch`}
                 className="q2-header__segments"
-                style={{gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))`}}
+                style={{
+                  gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))`,
+                }}
               >
-                {Array.from({length: total}, (_, i) => {
-                  const state = i < done ? 'done' : i === done ? 'current' : 'todo';
-                  return <span key={i} className="q2-header__seg" data-state={state} />;
+                {Array.from({ length: total }, (_, i) => {
+                  const state =
+                    i < done ? "done" : i === done ? "current" : "todo";
+                  return (
+                    <span
+                      key={i}
+                      className="q2-header__seg"
+                      data-state={state}
+                    />
+                  );
                 })}
               </div>
             )
@@ -103,11 +115,13 @@ export function FocusHeader({
             aria-valuenow={done}
             aria-valuetext={`${done} of ${total} done`}
             className="q2-header__segments"
-            style={{gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))`}}
+            style={{ gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))` }}
           >
-            {Array.from({length: total}, (_, i) => {
-              const state = i < done ? 'done' : i === done ? 'current' : 'todo';
-              return <span key={i} className="q2-header__seg" data-state={state} />;
+            {Array.from({ length: total }, (_, i) => {
+              const state = i < done ? "done" : i === done ? "current" : "todo";
+              return (
+                <span key={i} className="q2-header__seg" data-state={state} />
+              );
             })}
           </div>
           <span className="q2-header__count ui-num" aria-hidden="true">

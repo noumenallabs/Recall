@@ -1,4 +1,4 @@
-import {cx} from './cx';
+import { cx } from "./cx";
 
 export type ProgressProps = {
   /** Accessible name, for example "Today's questions done". */
@@ -8,7 +8,12 @@ export type ProgressProps = {
   className?: string;
 };
 
-export function Progress({label, value, max = 100, className}: ProgressProps) {
+export function Progress({
+  label,
+  value,
+  max = 100,
+  className,
+}: ProgressProps) {
   const clamped = Math.min(max, Math.max(0, value));
   const ratio = max > 0 ? clamped / max : 0;
   return (
@@ -18,9 +23,12 @@ export function Progress({label, value, max = 100, className}: ProgressProps) {
       aria-valuemin={0}
       aria-valuemax={max}
       aria-valuenow={clamped}
-      className={cx('ui-progress', className)}
+      className={cx("ui-progress", className)}
     >
-      <div className="ui-progress__bar" style={{transform: `scaleX(${ratio})`}} />
+      <div
+        className="ui-progress__bar"
+        style={{ transform: `scaleX(${ratio})` }}
+      />
     </div>
   );
 }

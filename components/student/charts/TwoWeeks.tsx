@@ -1,23 +1,29 @@
-'use client';
+"use client";
 
-import {useId} from 'react';
-import type {ActivityDay} from '../../../lib/traps';
-import {twoWeeksBandLabels} from './twoWeeksLayout';
+import { useId } from "react";
+import type { ActivityDay } from "../../../lib/traps";
+import { twoWeeksBandLabels } from "./twoWeeksLayout";
 
-export type ForecastDay = {day: string; count: number};
+export type ForecastDay = { day: string; count: number };
 
 function dayMeta(iso: string) {
   const d = new Date(`${iso}T00:00:00Z`);
-  const shortDay = d.toLocaleDateString('en-IN', {weekday: 'short', timeZone: 'UTC'});
-  const fullDay = d.toLocaleDateString('en-IN', {weekday: 'long', timeZone: 'UTC'});
-  const tableDay = d.toLocaleDateString('en-IN', {
-    weekday: 'short',
-    day: 'numeric',
-    month: 'short',
-    timeZone: 'UTC',
+  const shortDay = d.toLocaleDateString("en-IN", {
+    weekday: "short",
+    timeZone: "UTC",
+  });
+  const fullDay = d.toLocaleDateString("en-IN", {
+    weekday: "long",
+    timeZone: "UTC",
+  });
+  const tableDay = d.toLocaleDateString("en-IN", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    timeZone: "UTC",
   });
   const num = d.getUTCDate();
-  return {initial: shortDay.slice(0, 1), shortDay, fullDay, tableDay, num};
+  return { initial: shortDay.slice(0, 1), shortDay, fullDay, tableDay, num };
 }
 
 /**
@@ -36,7 +42,7 @@ export function TwoWeeks({
   forecast: ForecastDay[];
   today: string;
 }) {
-  const uid = useId().replace(/:/g, '');
+  const uid = useId().replace(/:/g, "");
   const hatchId = `tw-hatch-${uid}`;
   const tableSummaryId = `tw-table-${uid}`;
 
@@ -81,23 +87,25 @@ export function TwoWeeks({
         }
         return `Last 7 days: ${pastTotal} answered.`;
       })()
-    : '';
+    : "";
   const futureSummary =
     futureTotal > 0
       ? `Next 7 days: ${futureTotal} due for review.`
-      : 'Next 7 days: none scheduled.';
+      : "Next 7 days: none scheduled.";
   const ariaLabel = [
     pastSummary,
     futureSummary,
-    'Complete daily counts are in the table below.',
+    "Complete daily counts are in the table below.",
   ]
     .filter(Boolean)
-    .join(' ');
+    .join(" ");
 
   return (
     <section className="h2-card h2-tw" aria-labelledby="h2-tw-heading">
       <div className="h2-tw__head">
-        <h2 id="h2-tw-heading" className="h2-section-title">{labels.title}</h2>
+        <h2 id="h2-tw-heading" className="h2-section-title">
+          {labels.title}
+        </h2>
         <span className="h2-meta">{labels.meta}</span>
       </div>
       <div className="h2-tw__chart">
@@ -119,7 +127,14 @@ export function TwoWeeks({
               patternTransform="rotate(45)"
             >
               <rect width="4" height="4" fill="var(--trap-soft)" />
-              <line x1="0" y1="0" x2="0" y2="4" stroke="var(--chart-wrong)" strokeWidth="1.6" />
+              <line
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="4"
+                stroke="var(--chart-wrong)"
+                strokeWidth="1.6"
+              />
             </pattern>
           </defs>
 
@@ -134,7 +149,13 @@ export function TwoWeeks({
             />
           ) : null}
 
-          <line x1={0} y1={axisY} x2={width} y2={axisY} stroke="var(--line-strong)" />
+          <line
+            x1={0}
+            y1={axisY}
+            x2={width}
+            y2={axisY}
+            stroke="var(--line-strong)"
+          />
 
           {labels.showDoneBandLabel ? (
             <text
@@ -169,15 +190,23 @@ export function TwoWeeks({
             const meta = dayMeta(d.day);
             const isToday = d.day === today;
             const wrong = Math.max(0, d.answered - d.correct);
-            const totalH = d.answered > 0 ? Math.max(4, (d.answered / maxVal) * maxBarH) : 0;
-            const rightH = d.answered > 0 ? (d.correct / d.answered) * totalH : 0;
+            const totalH =
+              d.answered > 0 ? Math.max(4, (d.answered / maxVal) * maxBarH) : 0;
+            const rightH =
+              d.answered > 0 ? (d.correct / d.answered) * totalH : 0;
             const wrongH = d.answered > 0 ? totalH - rightH : 0;
             const topY = axisY - totalH;
 
             return (
               <g key={`p-${d.day}`}>
                 {d.answered === 0 ? (
-                  <rect x={cx - 2} y={axisY - 2} width={4} height={2} fill="var(--line)" />
+                  <rect
+                    x={cx - 2}
+                    y={axisY - 2}
+                    width={4}
+                    height={2}
+                    fill="var(--line)"
+                  />
                 ) : (
                   <>
                     {rightH > 0 ? (
@@ -210,7 +239,10 @@ export function TwoWeeks({
                       fontWeight={700}
                       fill="var(--ink)"
                       fontFamily="var(--font-serif)"
-                      style={{fontVariantNumeric: 'tabular-nums', fontOpticalSizing: 'auto'}}
+                      style={{
+                        fontVariantNumeric: "tabular-nums",
+                        fontOpticalSizing: "auto",
+                      }}
                     >
                       {d.answered}
                     </text>
@@ -222,7 +254,7 @@ export function TwoWeeks({
                   textAnchor="middle"
                   fontSize={10.5}
                   fontWeight={isToday ? 700 : 500}
-                  fill={isToday ? 'var(--ink)' : 'var(--ink-3)'}
+                  fill={isToday ? "var(--ink)" : "var(--ink-3)"}
                   fontFamily="var(--font-ui)"
                 >
                   {isToday ? meta.shortDay : meta.initial}
@@ -233,9 +265,9 @@ export function TwoWeeks({
                   textAnchor="middle"
                   fontSize={9.5}
                   fontWeight={isToday ? 700 : 400}
-                  fill={isToday ? 'var(--ink)' : 'var(--ink-3)'}
+                  fill={isToday ? "var(--ink)" : "var(--ink-3)"}
                   fontFamily="var(--font-ui)"
-                  style={{fontVariantNumeric: 'tabular-nums'}}
+                  style={{ fontVariantNumeric: "tabular-nums" }}
                 >
                   {meta.num}
                 </text>
@@ -247,13 +279,20 @@ export function TwoWeeks({
             const i = (hasPast ? past.length : 0) + idx;
             const cx = (i + 0.5) * colW;
             const meta = dayMeta(d.day);
-            const barH = d.count > 0 ? Math.max(4, (d.count / maxVal) * maxBarH) : 0;
+            const barH =
+              d.count > 0 ? Math.max(4, (d.count / maxVal) * maxBarH) : 0;
             const topY = axisY - barH;
 
             return (
               <g key={`f-${d.day}`}>
                 {d.count === 0 ? (
-                  <rect x={cx - 2} y={axisY - 2} width={4} height={2} fill="var(--line)" />
+                  <rect
+                    x={cx - 2}
+                    y={axisY - 2}
+                    width={4}
+                    height={2}
+                    fill="var(--line)"
+                  />
                 ) : (
                   <>
                     <rect
@@ -272,7 +311,10 @@ export function TwoWeeks({
                       fontWeight={700}
                       fill="var(--accent)"
                       fontFamily="var(--font-serif)"
-                      style={{fontVariantNumeric: 'tabular-nums', fontOpticalSizing: 'auto'}}
+                      style={{
+                        fontVariantNumeric: "tabular-nums",
+                        fontOpticalSizing: "auto",
+                      }}
                     >
                       {d.count}
                     </text>
@@ -296,7 +338,7 @@ export function TwoWeeks({
                   fontSize={9.5}
                   fill="var(--ink-3)"
                   fontFamily="var(--font-ui)"
-                  style={{fontVariantNumeric: 'tabular-nums'}}
+                  style={{ fontVariantNumeric: "tabular-nums" }}
                 >
                   {meta.num}
                 </text>
@@ -343,11 +385,11 @@ export function TwoWeeks({
                   <tr key={`tp-${d.day}`}>
                     <th scope="row">
                       {dayMeta(d.day).tableDay}
-                      {d.day === today ? ' (Today)' : ''}
+                      {d.day === today ? " (Today)" : ""}
                     </th>
-                    <td>{d.answered.toLocaleString('en-IN')}</td>
-                    <td>{d.correct.toLocaleString('en-IN')}</td>
-                    <td>{wrong.toLocaleString('en-IN')}</td>
+                    <td>{d.answered.toLocaleString("en-IN")}</td>
+                    <td>{d.correct.toLocaleString("en-IN")}</td>
+                    <td>{wrong.toLocaleString("en-IN")}</td>
                   </tr>
                 );
               })}
@@ -367,7 +409,7 @@ export function TwoWeeks({
               {future.map((d) => (
                 <tr key={`tf-${d.day}`}>
                   <th scope="row">{dayMeta(d.day).tableDay}</th>
-                  <td>{d.count.toLocaleString('en-IN')}</td>
+                  <td>{d.count.toLocaleString("en-IN")}</td>
                 </tr>
               ))}
             </tbody>

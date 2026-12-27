@@ -1,12 +1,12 @@
 export type LabPanelId =
-  | 'electrolytes-abg'
-  | 'serum-chemistry'
-  | 'hematology'
-  | 'coagulation'
-  | 'urine'
-  | 'csf';
+  | "electrolytes-abg"
+  | "serum-chemistry"
+  | "hematology"
+  | "coagulation"
+  | "urine"
+  | "csf";
 
-export type LabUnitSystem = 'conventional' | 'si';
+export type LabUnitSystem = "conventional" | "si";
 
 export type LabPanelMeta = {
   id: LabPanelId;
@@ -32,4 +32,4 @@ export declare const LAB_VALUES: readonly LabValueEntry[];
 export declare function filterLabValues(query: string): LabValueEntry[];
 export declare function groupLabValuesByPanel(
   entries: readonly LabValueEntry[],
-): Array<{id: LabPanelId; label: string; items: LabValueEntry[]}>;
+): Array<{ id: LabPanelId; label: string; items: LabValueEntry[] }>;

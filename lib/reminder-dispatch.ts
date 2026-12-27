@@ -1,18 +1,18 @@
-import {buildReminderMessage, isReminderDue} from './reminder-schedule.mjs';
+import { buildReminderMessage, isReminderDue } from "./reminder-schedule.mjs";
 
 export interface ReminderCandidate {
   studentId: string;
-  exam: 'neetpg' | 'inicet';
+  exam: "neetpg" | "inicet";
   reminder: string;
   reminderTz: string;
-  reminderChannel: 'email' | 'push';
+  reminderChannel: "email" | "push";
   lastRemindedOn: string | null;
   targetSitting: string | null;
   dailyMinutes: number;
   dailySize: number;
   dailyDoneToday: number;
   dueNow: number;
-  pushSubscriptions: {endpoint: string; p256dh: string; auth: string}[];
+  pushSubscriptions: { endpoint: string; p256dh: string; auth: string }[];
 }
 
 export interface DispatchSummary {
@@ -23,11 +23,19 @@ export interface DispatchSummary {
 }
 
 export interface QueryableDb {
-  query<T = Record<string, unknown>>(sql: string, params?: unknown[]): Promise<{rows: T[]}>;
+  query<T = Record<string, unknown>>(
+    sql: string,
+    params?: unknown[],
+  ): Promise<{ rows: T[] }>;
 }
 
 export interface MailSender {
-  sendMail(message: {from: string; to: string; subject: string; text: string}): Promise<unknown>;
+  sendMail(message: {
+    from: string;
+    to: string;
+    subject: string;
+    text: string;
+  }): Promise<unknown>;
 }
 
 export interface ReminderRuntimeConfig {
@@ -55,7 +63,7 @@ export interface ReminderRuntimeFactories<
 > {
   createAuthPool(connectionString: string): TAuthDb;
   createReviewPool(connectionString: string): TReviewDb;
-  createMailer(cfg: {smtp: string; localMail: boolean}): TMailer;
+  createMailer(cfg: { smtp: string; localMail: boolean }): TMailer;
 }
 
 /**
@@ -70,8 +78,10 @@ export function createReminderRuntimeCache<
   let cached: ReminderRuntime<TAuthDb, TReviewDb, TMailer> | undefined;
 
   return {
-    get(cfg: ReminderRuntimeConfig): ReminderRuntime<TAuthDb, TReviewDb, TMailer> {
-      const key = `${cfg.authDb}\0${cfg.reviewDb}\0${cfg.smtp ?? ''}\0${cfg.localMail ? '1' : '0'}`;
+    get(
+      cfg: ReminderRuntimeConfig,
+    ): ReminderRuntime<TAuthDb, TReviewDb, TMailer> {
+      const key = `${cfg.authDb}\0${cfg.reviewDb}\0${cfg.smtp ?? ""}\0${cfg.localMail ? "1" : "0"}`;
       if (cached && cached.key === key) {
         return cached;
       }
@@ -79,7 +89,9 @@ export function createReminderRuntimeCache<
         key,
         authDb: factories.createAuthPool(cfg.authDb),
         reviewDb: factories.createReviewPool(cfg.reviewDb),
-        mailer: cfg.smtp ? factories.createMailer({smtp: cfg.smtp, localMail: cfg.localMail}) : null,
+        mailer: cfg.smtp
+          ? factories.createMailer({ smtp: cfg.smtp, localMail: cfg.localMail })
+          : null,
       };
       return cached;
     },
@@ -118,17 +130,17 @@ const DEFAULT_BUDGET_MS = 8000;
 
 type DeliveryTask =
   | {
-      kind: 'email';
+      kind: "email";
       studentId: string;
       localDate: string;
       to: string;
       msg: ReturnType<typeof buildReminderMessage>;
     }
   | {
-      kind: 'push';
+      kind: "push";
       studentId: string;
       localDate: string;
-      subscriptions: ReminderCandidate['pushSubscriptions'];
+      subscriptions: ReminderCandidate["pushSubscriptions"];
       msg: ReturnType<typeof buildReminderMessage>;
     };
 
@@ -161,7 +173,10 @@ export async function runReminderDispatch(
     50,
     Math.trunc(options.pushTimeoutMs ?? DEFAULT_PUSH_TIMEOUT_MS),
   );
-  const budgetMs = Math.max(100, Math.trunc(options.budgetMs ?? DEFAULT_BUDGET_MS));
+  const budgetMs = Math.max(
+    100,
+    Math.trunc(options.budgetMs ?? DEFAULT_BUDGET_MS),
+  );
   const nowMs = deps.nowMs ?? Date.now;
   const fetchFn = deps.fetchFn ?? fetch;
   const startedAt = nowMs();
@@ -171,8 +186,8 @@ export async function runReminderDispatch(
   let skipped = 0;
   let errors = 0;
 
-  const {rows} = await deps.reviewDb.query<{r: ReminderCandidate[]}>(
-    'select traps.reminder_candidates($1::timestamptz, $2::int, $3::int) as r',
+  const { rows } = await deps.reviewDb.query<{ r: ReminderCandidate[] }>(
+    "select traps.reminder_candidates($1::timestamptz, $2::int, $3::int) as r",
     [now.toISOString(), windowMinutes, batchLimit],
   );
   const candidates = Array.isArray(rows[0]?.r) ? rows[0].r : [];
@@ -194,10 +209,10 @@ export async function runReminderDispatch(
 
     const msg = buildReminderMessage(candidate, deps.origin);
 
-    if (candidate.reminderChannel === 'push') {
+    if (candidate.reminderChannel === "push") {
       if (deps.pushWebhookUrl && candidate.pushSubscriptions.length > 0) {
         pushTasks.push({
-          kind: 'push',
+          kind: "push",
           studentId: candidate.studentId,
           localDate: decision.localDate,
           subscriptions: candidate.pushSubscriptions,
@@ -211,13 +226,15 @@ export async function runReminderDispatch(
         skipped += 1;
         continue;
       }
-      emailCandidates.push({candidate, localDate: decision.localDate, msg});
+      emailCandidates.push({ candidate, localDate: decision.localDate, msg });
     }
   }
 
   const emailTasks: DeliveryTask[] = [];
   if (emailCandidates.length > 0) {
-    const studentIds = [...new Set(emailCandidates.map((item) => item.candidate.studentId))];
+    const studentIds = [
+      ...new Set(emailCandidates.map((item) => item.candidate.studentId)),
+    ];
     const userRows = await deps.authDb.query<{
       id: string;
       email: string;
@@ -242,7 +259,7 @@ export async function runReminderDispatch(
         continue;
       }
       emailTasks.push({
-        kind: 'email',
+        kind: "email",
         studentId: item.candidate.studentId,
         localDate: item.localDate,
         to: email,
@@ -252,7 +269,7 @@ export async function runReminderDispatch(
   }
 
   const tasks: DeliveryTask[] = [...pushTasks, ...emailTasks];
-  const delivered: {studentId: string; localDate: string}[] = [];
+  const delivered: { studentId: string; localDate: string }[] = [];
 
   if (tasks.length > 0) {
     let nextIndex = 0;
@@ -270,22 +287,26 @@ export async function runReminderDispatch(
         nextIndex += 1;
         const task = tasks[idx];
 
-        if (task.kind === 'push') {
+        if (task.kind === "push") {
           let ok = false;
           await Promise.all(
             task.subscriptions.map(async (sub) => {
               try {
                 const res = await fetchFn(deps.pushWebhookUrl!, {
-                  method: 'POST',
+                  method: "POST",
                   headers: {
-                    'content-type': 'application/json',
+                    "content-type": "application/json",
                     ...(deps.pushWebhookToken
-                      ? {authorization: `Bearer ${deps.pushWebhookToken}`}
+                      ? { authorization: `Bearer ${deps.pushWebhookToken}` }
                       : {}),
                   },
                   body: JSON.stringify({
                     subscription: sub,
-                    payload: {title: task.msg.title, body: task.msg.body, url: task.msg.url},
+                    payload: {
+                      title: task.msg.title,
+                      body: task.msg.body,
+                      url: task.msg.url,
+                    },
                   }),
                   signal: AbortSignal.timeout(pushTimeoutMs),
                 });
@@ -296,7 +317,10 @@ export async function runReminderDispatch(
             }),
           );
           if (ok) {
-            delivered.push({studentId: task.studentId, localDate: task.localDate});
+            delivered.push({
+              studentId: task.studentId,
+              localDate: task.localDate,
+            });
           }
         } else {
           try {
@@ -306,7 +330,10 @@ export async function runReminderDispatch(
               subject: task.msg.subject,
               text: task.msg.text,
             });
-            delivered.push({studentId: task.studentId, localDate: task.localDate});
+            delivered.push({
+              studentId: task.studentId,
+              localDate: task.localDate,
+            });
           } catch {
             errors += 1;
           }
@@ -314,7 +341,7 @@ export async function runReminderDispatch(
       }
     };
 
-    await Promise.all(Array.from({length: workerCount}, () => worker()));
+    await Promise.all(Array.from({ length: workerCount }, () => worker()));
 
     if (nextIndex < tasks.length) {
       skipped += tasks.length - nextIndex;
@@ -323,14 +350,11 @@ export async function runReminderDispatch(
 
   if (delivered.length > 0) {
     await deps.reviewDb.query(
-      'select traps.mark_reminded_batch($1::uuid[], $2::date[]) as updated',
-      [
-        delivered.map((d) => d.studentId),
-        delivered.map((d) => d.localDate),
-      ],
+      "select traps.mark_reminded_batch($1::uuid[], $2::date[]) as updated",
+      [delivered.map((d) => d.studentId), delivered.map((d) => d.localDate)],
     );
     sent += delivered.length;
   }
 
-  return {checked, sent, skipped, errors};
+  return { checked, sent, skipped, errors };
 }

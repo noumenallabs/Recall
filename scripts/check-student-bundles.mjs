@@ -9,56 +9,74 @@
  *   node scripts/check-student-bundles.mjs --compare /tmp/before.json
  *   node scripts/check-student-bundles.mjs --json
  */
-import {existsSync, readFileSync, writeFileSync} from 'node:fs';
-import {basename, resolve} from 'node:path';
-import {gzipSync} from 'node:zlib';
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { basename, resolve } from "node:path";
+import { gzipSync } from "node:zlib";
 
 const ROOT = process.cwd();
-const DEFAULT_STATS_PATH = resolve(ROOT, '.next/diagnostics/route-bundle-stats.json');
+const DEFAULT_STATS_PATH = resolve(
+  ROOT,
+  ".next/diagnostics/route-bundle-stats.json",
+);
 
 export const STUDENT_ROUTES = [
-  '/',
-  '/practice',
-  '/bank',
-  '/bank/practice',
-  '/bank/[subject]',
-  '/progress',
-  '/settings',
-  '/traps',
-  '/mock',
-  '/offline-practice',
+  "/",
+  "/practice",
+  "/bank",
+  "/bank/practice",
+  "/bank/[subject]",
+  "/progress",
+  "/settings",
+  "/traps",
+  "/mock",
+  "/offline-practice",
 ];
 
 const PURITY_RULES = [
   {
-    route: '/settings',
+    route: "/settings",
     forbidden: [
-      {label: 'lib/bulk-import (parseAnkiTsv)', pattern: 'parseAnkiTsv'},
-      {label: 'BulkImportReview', pattern: 'Review imported traps before saving'},
-      {label: 'HomeTour (HOME_TOUR_KEY)', pattern: 'tour-offer'},
-      {label: 'usePracticeSession (resolvePracticeShortcut)', pattern: 'resolvePracticeShortcut'},
+      { label: "lib/bulk-import (parseAnkiTsv)", pattern: "parseAnkiTsv" },
+      {
+        label: "BulkImportReview",
+        pattern: "Review imported traps before saving",
+      },
+      { label: "HomeTour (HOME_TOUR_KEY)", pattern: "tour-offer" },
+      {
+        label: "usePracticeSession (resolvePracticeShortcut)",
+        pattern: "resolvePracticeShortcut",
+      },
     ],
   },
   {
-    route: '/traps',
+    route: "/traps",
     forbidden: [
-      {label: 'PREVIEW_INDEX / previewActions', pattern: 'Fixture concept A'},
-      {label: 'Palette', pattern: 'Palette'},
-      {label: 'ConfidenceStrip', pattern: 'ConfidenceStrip'},
-      {label: 'useDialogFocusTrap', pattern: 'useDialogFocusTrap'},
+      { label: "PREVIEW_INDEX / previewActions", pattern: "Fixture concept A" },
+      { label: "Palette", pattern: "Palette" },
+      { label: "ConfidenceStrip", pattern: "ConfidenceStrip" },
+      { label: "useDialogFocusTrap", pattern: "useDialogFocusTrap" },
     ],
   },
 ];
 
 function parseArgs(argv) {
-  const args = {statsPath: DEFAULT_STATS_PATH, comparePath: null, writeSnapshotPath: null, json: false, strict: false};
+  const args = {
+    statsPath: DEFAULT_STATS_PATH,
+    comparePath: null,
+    writeSnapshotPath: null,
+    json: false,
+    strict: false,
+  };
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
-    if (a === '--stats' && argv[i + 1]) args.statsPath = resolve(ROOT, argv[++i]);
-    else if (a === '--compare' && argv[i + 1]) args.comparePath = resolve(ROOT, argv[++i]);
-    else if (a === '--write-snapshot' && argv[i + 1]) args.writeSnapshotPath = resolve(ROOT, argv[++i]);
-    else if (a === '--json') args.json = true;
-    else if (a === '--strict') args.strict = true;
+    if (a === "--stats" && argv[i + 1])
+      args.statsPath = resolve(ROOT, argv[++i]);
+    else if (a === "--compare" && argv[i + 1])
+      args.comparePath = resolve(ROOT, argv[++i]);
+    else if (a === "--write-snapshot" && argv[i + 1])
+      args.writeSnapshotPath = resolve(ROOT, argv[++i]);
+    else if (a === "--json") args.json = true;
+    else if (a === "--strict") args.strict = true;
   }
   return args;
 }
@@ -71,7 +89,7 @@ function measure(statsPath) {
   if (!existsSync(statsPath)) {
     throw new Error(`Missing ${statsPath}. Run \`npm run build\` first.`);
   }
-  const stats = JSON.parse(readFileSync(statsPath, 'utf8'));
+  const stats = JSON.parse(readFileSync(statsPath, "utf8"));
   const chunkCache = new Map();
 
   const loadChunk = (relPath) => {
@@ -81,7 +99,7 @@ function measure(statsPath) {
       chunkCache.set(relPath, {
         rawBytes: buf.length,
         gzBytes: gzipSync(buf).length,
-        text: buf.toString('utf8'),
+        text: buf.toString("utf8"),
       });
     }
     return chunkCache.get(relPath);
@@ -98,7 +116,12 @@ function measure(statsPath) {
       const info = loadChunk(cp);
       rawBytes += info.rawBytes;
       gzBytes += info.gzBytes;
-      chunks.push({path: cp, file: basename(cp), rawBytes: info.rawBytes, gzBytes: info.gzBytes});
+      chunks.push({
+        path: cp,
+        file: basename(cp),
+        rawBytes: info.rawBytes,
+        gzBytes: info.gzBytes,
+      });
     }
     routes.push({
       route,
@@ -127,7 +150,7 @@ function measure(statsPath) {
     }
   }
 
-  return {routes, purityViolations};
+  return { routes, purityViolations };
 }
 
 const args = parseArgs(process.argv.slice(2));
@@ -135,36 +158,58 @@ const report = measure(args.statsPath);
 
 if (args.writeSnapshotPath) {
   const snapshot = Object.fromEntries(
-    report.routes.map((r) => [r.route, {rawBytes: r.rawBytes, gzBytes: r.gzBytes, chunkCount: r.chunkCount}]),
+    report.routes.map((r) => [
+      r.route,
+      { rawBytes: r.rawBytes, gzBytes: r.gzBytes, chunkCount: r.chunkCount },
+    ]),
   );
-  writeFileSync(args.writeSnapshotPath, `${JSON.stringify(snapshot, null, 2)}\n`, 'utf8');
+  writeFileSync(
+    args.writeSnapshotPath,
+    `${JSON.stringify(snapshot, null, 2)}\n`,
+    "utf8",
+  );
 }
 
-const baseline = args.comparePath && existsSync(args.comparePath)
-  ? JSON.parse(readFileSync(args.comparePath, 'utf8'))
-  : null;
+const baseline =
+  args.comparePath && existsSync(args.comparePath)
+    ? JSON.parse(readFileSync(args.comparePath, "utf8"))
+    : null;
 
 if (args.json) {
-  console.log(JSON.stringify({routes: report.routes, purityViolations: report.purityViolations, baseline}, null, 2));
+  console.log(
+    JSON.stringify(
+      {
+        routes: report.routes,
+        purityViolations: report.purityViolations,
+        baseline,
+      },
+      null,
+      2,
+    ),
+  );
 } else {
   const header = baseline
-    ? `${'Route'.padEnd(20)} ${'Raw'.padStart(10)} ${'Gzip'.padStart(10)} ${'Delta gz'.padStart(11)} ${'Chunks'.padStart(7)}`
-    : `${'Route'.padEnd(20)} ${'Raw'.padStart(10)} ${'Gzip'.padStart(10)} ${'Chunks'.padStart(7)}`;
+    ? `${"Route".padEnd(20)} ${"Raw".padStart(10)} ${"Gzip".padStart(10)} ${"Delta gz".padStart(11)} ${"Chunks".padStart(7)}`
+    : `${"Route".padEnd(20)} ${"Raw".padStart(10)} ${"Gzip".padStart(10)} ${"Chunks".padStart(7)}`;
   console.log(header);
-  console.log('-'.repeat(header.length));
+  console.log("-".repeat(header.length));
   for (const r of report.routes) {
     const base = baseline?.[r.route];
-    const delta = base ? `${((r.gzBytes - base.gzBytes) / 1024 >= 0 ? '+' : '')}${((r.gzBytes - base.gzBytes) / 1024).toFixed(2)} KB` : null;
+    const delta = base
+      ? `${(r.gzBytes - base.gzBytes) / 1024 >= 0 ? "+" : ""}${((r.gzBytes - base.gzBytes) / 1024).toFixed(2)} KB`
+      : null;
     const row = baseline
-      ? `${r.route.padEnd(20)} ${formatKb(r.rawBytes).padStart(10)} ${formatKb(r.gzBytes).padStart(10)} ${(delta ?? 'n/a').padStart(11)} ${String(r.chunkCount).padStart(7)}`
+      ? `${r.route.padEnd(20)} ${formatKb(r.rawBytes).padStart(10)} ${formatKb(r.gzBytes).padStart(10)} ${(delta ?? "n/a").padStart(11)} ${String(r.chunkCount).padStart(7)}`
       : `${r.route.padEnd(20)} ${formatKb(r.rawBytes).padStart(10)} ${formatKb(r.gzBytes).padStart(10)} ${String(r.chunkCount).padStart(7)}`;
     console.log(row);
   }
-  console.log('');
+  console.log("");
   if (report.purityViolations.length === 0) {
-    console.log('Chunk purity checks: PASS (0 violations)');
+    console.log("Chunk purity checks: PASS (0 violations)");
   } else {
-    console.log(`Chunk purity checks: ${report.purityViolations.length} violation(s)`);
+    console.log(
+      `Chunk purity checks: ${report.purityViolations.length} violation(s)`,
+    );
     for (const v of report.purityViolations) {
       console.log(`  - ${v.route}: ${v.chunk} contains ${v.label}`);
     }

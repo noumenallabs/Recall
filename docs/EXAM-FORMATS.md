@@ -10,10 +10,10 @@ An item has an immutable version identifier. Separately, its answer format is
 explicitly versioned. Every index below is zero-based and names the original
 position in the version's ordered options.
 
-| Authored body | Learner choices | Correctness |
-|---|---|---|
-| Legacy `answerIndex: 1`, no versioned fields | Choose one | Choice equals index 1 |
-| `formatVersion: 1, selectionKind: "single", answerIndices: [1]` | Choose one | Exact match |
+| Authored body                                                        | Learner choices                                | Correctness                                        |
+| -------------------------------------------------------------------- | ---------------------------------------------- | -------------------------------------------------- |
+| Legacy `answerIndex: 1`, no versioned fields                         | Choose one                                     | Choice equals index 1                              |
+| `formatVersion: 1, selectionKind: "single", answerIndices: [1]`      | Choose one                                     | Exact match                                        |
 | `formatVersion: 1, selectionKind: "multiple", answerIndices: [0, 2]` | Select all that apply; no expected count shown | Set matches exactly, regardless of selection order |
 
 Version 1 does not accept the legacy key alongside the array. Keys are distinct

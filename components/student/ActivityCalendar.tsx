@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import {useMemo, useState} from 'react';
-import type {ActivityDay} from '../../lib/traps';
-import {Chip} from '../ui/Chip';
+import { useMemo, useState } from "react";
+import type { ActivityDay } from "../../lib/traps";
+import { Chip } from "../ui/Chip";
 
-const DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const DOW = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 function levelFor(count: number): 0 | 1 | 2 | 3 {
   if (count >= 20) return 3;
@@ -14,15 +14,15 @@ function levelFor(count: number): 0 | 1 | 2 | 3 {
 }
 
 function monthLabel(year: number, monthIndex: number): string {
-  return new Date(Date.UTC(year, monthIndex, 1)).toLocaleDateString('en-GB', {
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
+  return new Date(Date.UTC(year, monthIndex, 1)).toLocaleDateString("en-GB", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
   });
 }
 
 function pad2(n: number): string {
-  return String(n).padStart(2, '0');
+  return String(n).padStart(2, "0");
 }
 
 export function ActivityCalendar({
@@ -35,7 +35,7 @@ export function ActivityCalendar({
   const [offset, setOffset] = useState<0 | -1>(0);
 
   const [todayYear, todayMonth] = useMemo(() => {
-    const parts = today.slice(0, 10).split('-').map(Number);
+    const parts = today.slice(0, 10).split("-").map(Number);
     return [parts[0] || 2026, (parts[1] || 1) - 1];
   }, [today]);
 
@@ -51,9 +51,15 @@ export function ActivityCalendar({
   const firstDow = (viewDate.getUTCDay() + 6) % 7; // Monday = 0
   const daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
 
-  const cells: Array<{key: string; iso?: string; dayNum?: number; count: number; future: boolean}> = [];
+  const cells: Array<{
+    key: string;
+    iso?: string;
+    dayNum?: number;
+    count: number;
+    future: boolean;
+  }> = [];
   for (let i = 0; i < firstDow; i++) {
-    cells.push({key: `pad-${i}`, count: 0, future: false});
+    cells.push({ key: `pad-${i}`, count: 0, future: false });
   }
   for (let d = 1; d <= daysInMonth; d++) {
     const iso = `${year}-${pad2(month + 1)}-${pad2(d)}`;
@@ -67,7 +73,7 @@ export function ActivityCalendar({
     });
   }
   while (cells.length % 7 !== 0) {
-    cells.push({key: `pad-end-${cells.length}`, count: 0, future: false});
+    cells.push({ key: `pad-end-${cells.length}`, count: 0, future: false });
   }
 
   const weeks: Array<typeof cells> = [];
@@ -81,7 +87,11 @@ export function ActivityCalendar({
     <section className="mp-cal" aria-label="Study calendar">
       <div className="mp-cal__head">
         <h2 className="ms2-h2">{headingText}</h2>
-        <div className="student-actions-row" role="group" aria-label="Choose month">
+        <div
+          className="student-actions-row"
+          role="group"
+          aria-label="Choose month"
+        >
           <Chip
             selected={offset === -1}
             showCheck={false}
@@ -115,25 +125,33 @@ export function ActivityCalendar({
             <tr key={`${year}-${month}-w${weekIdx}`}>
               {week.map((cell) => {
                 if (!cell.iso || !cell.dayNum) {
-                  return <td key={cell.key} className="mp-cal__cell" data-empty="true" />;
+                  return (
+                    <td
+                      key={cell.key}
+                      className="mp-cal__cell"
+                      data-empty="true"
+                    />
+                  );
                 }
                 const lvl = cell.future ? 0 : levelFor(cell.count);
                 const statusText = cell.future
-                  ? 'upcoming'
+                  ? "upcoming"
                   : cell.count > 0
                     ? `${cell.count} answered`
-                    : 'none answered';
+                    : "none answered";
                 return (
                   <td
                     key={cell.key}
                     className="mp-cal__cell ui-num"
                     data-level={lvl}
-                    data-future={cell.future ? 'true' : undefined}
+                    data-future={cell.future ? "true" : undefined}
                   >
                     <div className="mp-cal__cell-inner">
                       <span aria-hidden="true">{cell.dayNum}</span>
                       {!cell.future && cell.count > 0 ? (
-                        <span className="mp-cal__count" aria-hidden="true">{cell.count}</span>
+                        <span className="mp-cal__count" aria-hidden="true">
+                          {cell.count}
+                        </span>
                       ) : null}
                       <span className="sr-only">{`${cell.iso}, ${statusText}`}</span>
                     </div>
@@ -150,7 +168,9 @@ export function ActivityCalendar({
         <span>10–19 answered</span>
         <span>20+ answered</span>
       </div>
-      <p className="ui-small student-muted">Missed days stay blank. Nothing resets.</p>
+      <p className="ui-small student-muted">
+        Missed days stay blank. Nothing resets.
+      </p>
     </section>
   );
 }

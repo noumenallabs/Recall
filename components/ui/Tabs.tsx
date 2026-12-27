@@ -1,7 +1,13 @@
-'use client';
+"use client";
 
-import {useId, useRef, useState, type KeyboardEvent, type ReactNode} from 'react';
-import {cx} from './cx';
+import {
+  useId,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
+import { cx } from "./cx";
 
 export type TabItem<T extends string = string> = {
   id: T;
@@ -17,7 +23,7 @@ export type TabsProps<T extends string = string> = {
   value?: T;
   defaultValue?: T;
   onValueChange?: (id: T) => void;
-  size?: 'default' | 'compact';
+  size?: "default" | "compact";
   className?: string;
   listClassName?: string;
   tabClassName?: string;
@@ -31,7 +37,7 @@ export function Tabs<T extends string = string>({
   value,
   defaultValue,
   onValueChange,
-  size = 'default',
+  size = "default",
   className,
   listClassName,
   tabClassName,
@@ -40,8 +46,11 @@ export function Tabs<T extends string = string>({
 }: TabsProps<T>) {
   const baseId = useId();
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const firstEnabledId = items.find((item) => !item.disabled)?.id ?? items[0]?.id;
-  const [internalValue, setInternalValue] = useState<T | undefined>(defaultValue ?? firstEnabledId);
+  const firstEnabledId =
+    items.find((item) => !item.disabled)?.id ?? items[0]?.id;
+  const [internalValue, setInternalValue] = useState<T | undefined>(
+    defaultValue ?? firstEnabledId,
+  );
 
   if (items.length === 0) return null;
 
@@ -53,7 +62,10 @@ export function Tabs<T extends string = string>({
     onValueChange?.(nextId);
   };
 
-  const handleKeyDown = (e: KeyboardEvent<HTMLButtonElement>, currentIndex: number) => {
+  const handleKeyDown = (
+    e: KeyboardEvent<HTMLButtonElement>,
+    currentIndex: number,
+  ) => {
     const enabledIndices = items
       .map((item, index) => (item.disabled ? -1 : index))
       .filter((index) => index >= 0);
@@ -62,18 +74,19 @@ export function Tabs<T extends string = string>({
     const currentPos = enabledIndices.indexOf(currentIndex);
     let targetIndex: number | null = null;
 
-    if (e.key === 'ArrowRight') {
-      const nextPos = currentPos >= 0 ? (currentPos + 1) % enabledIndices.length : 0;
+    if (e.key === "ArrowRight") {
+      const nextPos =
+        currentPos >= 0 ? (currentPos + 1) % enabledIndices.length : 0;
       targetIndex = enabledIndices[nextPos];
-    } else if (e.key === 'ArrowLeft') {
+    } else if (e.key === "ArrowLeft") {
       const prevPos =
         currentPos >= 0
           ? (currentPos - 1 + enabledIndices.length) % enabledIndices.length
           : enabledIndices.length - 1;
       targetIndex = enabledIndices[prevPos];
-    } else if (e.key === 'Home') {
+    } else if (e.key === "Home") {
       targetIndex = enabledIndices[0];
-    } else if (e.key === 'End') {
+    } else if (e.key === "End") {
       targetIndex = enabledIndices[enabledIndices.length - 1];
     } else {
       return;
@@ -89,7 +102,11 @@ export function Tabs<T extends string = string>({
   return (
     <div className={className}>
       <div
-        className={cx('ui-segmented', size === 'compact' && 'ui-segmented--compact', listClassName)}
+        className={cx(
+          "ui-segmented",
+          size === "compact" && "ui-segmented--compact",
+          listClassName,
+        )}
         role="tablist"
         aria-label={label}
       >
@@ -110,8 +127,8 @@ export function Tabs<T extends string = string>({
               aria-controls={panelId}
               tabIndex={isSelected ? 0 : -1}
               disabled={item.disabled}
-              data-active={isSelected ? 'true' : undefined}
-              className={cx('ui-segmented__item', tabClassName)}
+              data-active={isSelected ? "true" : undefined}
+              className={cx("ui-segmented__item", tabClassName)}
               onClick={() => selectTab(item.id)}
               onKeyDown={(e) => handleKeyDown(e, index)}
             >

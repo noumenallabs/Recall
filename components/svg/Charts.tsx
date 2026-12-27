@@ -1,11 +1,11 @@
-import {MOCK_PROFILES} from '../../lib/mock-exam';
+import { MOCK_PROFILES } from "../../lib/mock-exam";
 
 export function ProgressRing({
   value,
   max,
   size = 44,
   strokeWidth = 3.5,
-  tone = 'blue',
+  tone = "blue",
   label,
   className,
 }: {
@@ -13,7 +13,7 @@ export function ProgressRing({
   max: number;
   size?: number;
   strokeWidth?: number;
-  tone?: 'blue' | 'ok' | 'pen';
+  tone?: "blue" | "ok" | "pen";
   label: string;
   className?: string;
 }) {
@@ -21,7 +21,11 @@ export function ProgressRing({
   const r = (size - strokeWidth) / 2;
   const c = 2 * Math.PI * r;
   const stroke =
-    tone === 'ok' ? 'var(--ok)' : tone === 'pen' ? 'var(--pen)' : 'var(--ink-blue)';
+    tone === "ok"
+      ? "var(--ok)"
+      : tone === "pen"
+        ? "var(--pen)"
+        : "var(--ink-blue)";
 
   return (
     <svg
@@ -59,7 +63,7 @@ export function ProgressRing({
 function formatGaugeMark(value: number): string {
   return Number.isInteger(value)
     ? String(value)
-    : value.toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
+    : value.toFixed(2).replace(/0+$/, "").replace(/\.$/, "");
 }
 
 export function CalibrationGauge({
@@ -80,7 +84,7 @@ export function CalibrationGauge({
   const safeGain = Math.max(0, gainMarks);
   const safePenalty = Math.max(0, penaltyMarks);
   const net = safeGain - safePenalty;
-  const ariaLabel = `Marks gained plus ${formatGaugeMark(safeGain)}, marks lost minus ${formatGaugeMark(safePenalty)}, net ${net >= 0 ? '+' : ''}${formatGaugeMark(net)}`;
+  const ariaLabel = `Marks gained plus ${formatGaugeMark(safeGain)}, marks lost minus ${formatGaugeMark(safePenalty)}, net ${net >= 0 ? "+" : ""}${formatGaugeMark(net)}`;
 
   if (compact) {
     const maxMag = Math.max(safeGain, safePenalty, 1);
@@ -113,9 +117,23 @@ export function CalibrationGauge({
           />
         )}
         {rightW > 0 && (
-          <rect x={mid} y={barY} width={rightW} height={barH} rx={2} fill="var(--ok)" />
+          <rect
+            x={mid}
+            y={barY}
+            width={rightW}
+            height={barH}
+            rx={2}
+            fill="var(--ok)"
+          />
         )}
-        <line x1={mid} y1={barY - 4} x2={mid} y2={barY + barH + 4} stroke="var(--ink)" strokeWidth="1.5" />
+        <line
+          x1={mid}
+          y1={barY - 4}
+          x2={mid}
+          y2={barY + barH + 4}
+          stroke="var(--ink)"
+          strokeWidth="1.5"
+        />
       </svg>
     );
   }
@@ -138,13 +156,16 @@ export function CalibrationGauge({
   const netLabel = net > 0 ? `+${formatGaugeMark(net)}` : formatGaugeMark(net);
 
   return (
-    <div className={className ? `ms2-coach-gauge ${className}` : 'ms2-coach-gauge'}>
+    <div
+      className={className ? `ms2-coach-gauge ${className}` : "ms2-coach-gauge"}
+    >
       <div className="ms2-coach-gauge__axis ui-num">
         <span className="ms2-coach-gauge__loss">
-          {safePenalty > 0 ? `-${formatGaugeMark(safePenalty)}` : '0'} marks lost
+          {safePenalty > 0 ? `-${formatGaugeMark(safePenalty)}` : "0"} marks
+          lost
         </span>
         <span className="ms2-coach-gauge__gain">
-          {safeGain > 0 ? `+${formatGaugeMark(safeGain)}` : '0'} marks gained
+          {safeGain > 0 ? `+${formatGaugeMark(safeGain)}` : "0"} marks gained
         </span>
       </div>
       <svg
@@ -162,7 +183,14 @@ export function CalibrationGauge({
         >
           0
         </text>
-        <rect x="0%" y="16" width="100%" height="14" rx="3" fill="var(--surface-2)" />
+        <rect
+          x="0%"
+          y="16"
+          width="100%"
+          height="14"
+          rx="3"
+          fill="var(--surface-2)"
+        />
         {safePenalty > 0 && (
           <rect
             x="0%"
@@ -203,7 +231,7 @@ export function CalibrationGauge({
         >
           <polygon
             points="0,0 5,5 0,10 -5,5"
-            fill={net >= 0 ? 'var(--ink-blue)' : 'var(--pen)'}
+            fill={net >= 0 ? "var(--ink-blue)" : "var(--pen)"}
           />
         </svg>
       </svg>
@@ -219,7 +247,7 @@ export function CalibrationGauge({
         <span className="ui-num">
           <i
             className="ms2-coach-gauge__diamond"
-            data-neg={net < 0 ? 'true' : undefined}
+            data-neg={net < 0 ? "true" : undefined}
             aria-hidden="true"
           />
           Net swing ({netLabel})
@@ -233,8 +261,8 @@ export function SubjectBulletBar({
   value,
   max = 100,
   marker,
-  tone = 'blue',
-  width = '100%',
+  tone = "blue",
+  width = "100%",
   height = 14,
   label,
   className,
@@ -242,7 +270,7 @@ export function SubjectBulletBar({
   value: number;
   max?: number;
   marker?: number;
-  tone?: 'blue' | 'pen' | 'ok';
+  tone?: "blue" | "pen" | "ok";
   width?: number | string;
   height?: number;
   label: string;
@@ -250,8 +278,16 @@ export function SubjectBulletBar({
 }) {
   const frac = max > 0 ? Math.min(1, Math.max(0, value / max)) : 0;
   const fillPct = frac * 100;
-  const markerPct = marker !== undefined && max > 0 ? Math.min(1, Math.max(0, marker / max)) * 100 : undefined;
-  const fill = tone === 'pen' ? 'var(--pen)' : tone === 'ok' ? 'var(--ok)' : 'var(--ink-blue)';
+  const markerPct =
+    marker !== undefined && max > 0
+      ? Math.min(1, Math.max(0, marker / max)) * 100
+      : undefined;
+  const fill =
+    tone === "pen"
+      ? "var(--pen)"
+      : tone === "ok"
+        ? "var(--ok)"
+        : "var(--ink-blue)";
 
   return (
     <svg
@@ -259,10 +295,28 @@ export function SubjectBulletBar({
       height={height}
       role="img"
       aria-label={label}
-      className={className ? `ms2-bullet-svg ${className}` : 'ms2-bullet-svg'}
+      className={className ? `ms2-bullet-svg ${className}` : "ms2-bullet-svg"}
     >
-      <rect x="0%" y={height / 2 - 4} width="100%" height="8" rx="4" fill="var(--surface-2)" stroke="var(--line)" strokeWidth="1" />
-      {fillPct > 0 && <rect x="0%" y={height / 2 - 4} width={`${fillPct.toFixed(2)}%`} height="8" rx="4" fill={fill} />}
+      <rect
+        x="0%"
+        y={height / 2 - 4}
+        width="100%"
+        height="8"
+        rx="4"
+        fill="var(--surface-2)"
+        stroke="var(--line)"
+        strokeWidth="1"
+      />
+      {fillPct > 0 && (
+        <rect
+          x="0%"
+          y={height / 2 - 4}
+          width={`${fillPct.toFixed(2)}%`}
+          height="8"
+          rx="4"
+          fill={fill}
+        />
+      )}
       {markerPct !== undefined && (
         <line
           x1={`${markerPct.toFixed(2)}%`}
@@ -288,7 +342,14 @@ export function TimelineBar({
 }: {
   segments: Array<{
     frac: number;
-    tone: 'blue' | 'blue-soft' | 'ok' | 'pen-hatch' | 'ink-hatch' | 'buffer' | 'line';
+    tone:
+      | "blue"
+      | "blue-soft"
+      | "ok"
+      | "pen-hatch"
+      | "ink-hatch"
+      | "buffer"
+      | "line";
   }>;
   markerFrac?: number;
   markerDanger?: boolean;
@@ -298,27 +359,48 @@ export function TimelineBar({
 }) {
   const total = segments.reduce((s, seg) => s + Math.max(0, seg.frac), 0) || 1;
   let offset = 0;
-  const fillFor = (tone: (typeof segments)[number]['tone']) => {
+  const fillFor = (tone: (typeof segments)[number]["tone"]) => {
     switch (tone) {
-      case 'blue': return 'var(--ink-blue)';
-      case 'blue-soft': return 'var(--ink-blue-soft)';
-      case 'ok': return 'var(--ok)';
-      case 'pen-hatch': return 'url(#recall-hatch-pen)';
-      case 'ink-hatch': return 'url(#recall-hatch-ink)';
-      case 'buffer': return 'url(#recall-hatch-buffer)';
-      case 'line': return 'var(--line)';
+      case "blue":
+        return "var(--ink-blue)";
+      case "blue-soft":
+        return "var(--ink-blue-soft)";
+      case "ok":
+        return "var(--ok)";
+      case "pen-hatch":
+        return "url(#recall-hatch-pen)";
+      case "ink-hatch":
+        return "url(#recall-hatch-ink)";
+      case "buffer":
+        return "url(#recall-hatch-buffer)";
+      case "line":
+        return "var(--line)";
     }
   };
-  const strokeFor = (tone: (typeof segments)[number]['tone']) => {
-    if (tone === 'pen-hatch') return 'var(--pen)';
-    if (tone === 'blue-soft') return 'var(--ink-blue)';
-    if (tone === 'ink-hatch' || tone === 'buffer') return 'var(--ink-2)';
-    return 'none';
+  const strokeFor = (tone: (typeof segments)[number]["tone"]) => {
+    if (tone === "pen-hatch") return "var(--pen)";
+    if (tone === "blue-soft") return "var(--ink-blue)";
+    if (tone === "ink-hatch" || tone === "buffer") return "var(--ink-2)";
+    return "none";
   };
 
   return (
-    <svg width="100%" height={height} role="img" aria-label={label} className={className} style={{ display: 'block', overflow: 'visible' }}>
-      <rect x="0%" y="3" width="100%" height={height - 6} rx="3" fill="var(--surface-2)" />
+    <svg
+      width="100%"
+      height={height}
+      role="img"
+      aria-label={label}
+      className={className}
+      style={{ display: "block", overflow: "visible" }}
+    >
+      <rect
+        x="0%"
+        y="3"
+        width="100%"
+        height={height - 6}
+        rx="3"
+        fill="var(--surface-2)"
+      />
       {segments.map((seg, idx) => {
         const pct = (Math.max(0, seg.frac) / total) * 100;
         const xPct = offset;
@@ -333,7 +415,7 @@ export function TimelineBar({
             height={height - 6}
             fill={fillFor(seg.tone)}
             stroke={strokeFor(seg.tone)}
-            strokeWidth={strokeFor(seg.tone) === 'none' ? 0 : 1}
+            strokeWidth={strokeFor(seg.tone) === "none" ? 0 : 1}
           />
         );
       })}
@@ -345,7 +427,7 @@ export function TimelineBar({
           y2={height}
           stroke="var(--ink)"
           strokeWidth="2"
-          strokeDasharray={markerDanger ? '3 2' : undefined}
+          strokeDasharray={markerDanger ? "3 2" : undefined}
         />
       )}
     </svg>
@@ -358,7 +440,7 @@ export function ExamStructureDiagram({
   height = 48,
   className,
 }: {
-  exam: 'neet-pg' | 'ini-cet';
+  exam: "neet-pg" | "ini-cet";
   width?: number;
   height?: number;
   className?: string;
@@ -371,7 +453,15 @@ export function ExamStructureDiagram({
   const label = `${profile.label} structure: ${blocks} locked sections of ${profile.questionsPerSection} questions and ${profile.sectionDurationMinutes} minutes each`;
 
   return (
-    <svg width="100%" height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label} className={className} style={{ maxWidth: width }}>
+    <svg
+      width="100%"
+      height={height}
+      viewBox={`0 0 ${width} ${height}`}
+      role="img"
+      aria-label={label}
+      className={className}
+      style={{ maxWidth: width }}
+    >
       {Array.from({ length: blocks }).map((_, i) => {
         const x = 4 + i * (blockW + gap);
         const lockX = x + blockW + gap / 2;
@@ -383,14 +473,28 @@ export function ExamStructureDiagram({
               width={blockW}
               height={32}
               rx="4"
-              fill={i === 0 ? 'var(--surface)' : 'url(#recall-hatch-buffer)'}
-              stroke={i === 0 ? 'var(--ink-blue)' : 'var(--ink-2)'}
+              fill={i === 0 ? "var(--surface)" : "url(#recall-hatch-buffer)"}
+              stroke={i === 0 ? "var(--ink-blue)" : "var(--ink-2)"}
               strokeWidth={i === 0 ? 1.6 : 1.2}
             />
             {i < blocks - 1 && (
               <g aria-hidden="true">
-                <rect x={lockX - 3.5} y={22} width="7" height="5.5" rx="1" fill="var(--surface)" stroke="var(--ink-2)" strokeWidth="1.2" />
-                <path d={`M ${lockX - 2} 22 V 19.8 A 2 2 0 0 1 ${lockX + 2} 19.8 V 22`} fill="none" stroke="var(--ink-2)" strokeWidth="1.2" />
+                <rect
+                  x={lockX - 3.5}
+                  y={22}
+                  width="7"
+                  height="5.5"
+                  rx="1"
+                  fill="var(--surface)"
+                  stroke="var(--ink-2)"
+                  strokeWidth="1.2"
+                />
+                <path
+                  d={`M ${lockX - 2} 22 V 19.8 A 2 2 0 0 1 ${lockX + 2} 19.8 V 22`}
+                  fill="none"
+                  stroke="var(--ink-2)"
+                  strokeWidth="1.2"
+                />
               </g>
             )}
           </g>
@@ -415,10 +519,14 @@ export function ExaminerScoreMark({
 }) {
   return (
     <span
-      className={className ? `examiner-score-mark ${className}` : 'examiner-score-mark'}
+      className={
+        className ? `examiner-score-mark ${className}` : "examiner-score-mark"
+      }
       style={{ width, height }}
     >
-      <span className="sr-only">Score {score} out of {total}</span>
+      <span className="sr-only">
+        Score {score} out of {total}
+      </span>
       <svg
         width={width}
         height={height}
@@ -426,7 +534,7 @@ export function ExaminerScoreMark({
         fill="none"
         aria-hidden="true"
         focusable="false"
-        style={{ position: 'absolute', inset: 0 }}
+        style={{ position: "absolute", inset: 0 }}
       >
         <path
           d="M44 5 C66 4 80 18 79 36 C78 55 61 67 41 66 C19 65 4 52 5 34 C6 17 21 6 39 7"
@@ -437,7 +545,13 @@ export function ExaminerScoreMark({
       </svg>
       <span
         aria-hidden="true"
-        style={{ position: 'relative', fontFamily: 'var(--font-serif)', fontWeight: 600, fontSize: '1.25rem', color: 'var(--ink)' }}
+        style={{
+          position: "relative",
+          fontFamily: "var(--font-serif)",
+          fontWeight: 600,
+          fontSize: "1.25rem",
+          color: "var(--ink)",
+        }}
       >
         {score}/{total}
       </span>
@@ -471,18 +585,67 @@ export function PairedComparisonBar({
       aria-label={`First attempt ${Math.round(firstPct)} percent, re-check ${Math.round(recheckPct)} percent`}
       className={className}
     >
-      <rect x="0" y="2" width={width} height="8" rx="2" fill="var(--surface-2)" />
-      {w1 > 0 && <rect x="0" y="2" width={w1} height="8" rx="2" fill="var(--ink-blue-soft)" stroke="var(--ink-blue)" strokeWidth="1" />}
-      <rect x="0" y="14" width={width} height="8" rx="2" fill="var(--surface-2)" />
-      {w2 > 0 && <rect x="0" y="14" width={w2} height="8" rx="2" fill="var(--ok)" />}
+      <rect
+        x="0"
+        y="2"
+        width={width}
+        height="8"
+        rx="2"
+        fill="var(--surface-2)"
+      />
+      {w1 > 0 && (
+        <rect
+          x="0"
+          y="2"
+          width={w1}
+          height="8"
+          rx="2"
+          fill="var(--ink-blue-soft)"
+          stroke="var(--ink-blue)"
+          strokeWidth="1"
+        />
+      )}
+      <rect
+        x="0"
+        y="14"
+        width={width}
+        height="8"
+        rx="2"
+        fill="var(--surface-2)"
+      />
+      {w2 > 0 && (
+        <rect x="0" y="14" width={w2} height="8" rx="2" fill="var(--ok)" />
+      )}
     </svg>
   );
 }
 
-export function EditorialArrow({ width = 22, height = 12, className }: { width?: number; height?: number; className?: string }) {
+export function EditorialArrow({
+  width = 22,
+  height = 12,
+  className,
+}: {
+  width?: number;
+  height?: number;
+  className?: string;
+}) {
   return (
-    <svg width={width} height={height} viewBox="0 0 22 12" fill="none" aria-hidden="true" focusable="false" className={className}>
-      <path d="M1.5 6 H19.5 M14.8 2 L19.8 6 L14.8 10" stroke="var(--ok)" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+    <svg
+      width={width}
+      height={height}
+      viewBox="0 0 22 12"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+    >
+      <path
+        d="M1.5 6 H19.5 M14.8 2 L19.8 6 L14.8 10"
+        stroke="var(--ok)"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }

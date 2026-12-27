@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import {useEffect, useId, useState} from 'react';
-import {Button} from '../ui/Button';
-import {useAnnouncer} from '../ui/LiveRegion';
+import { useEffect, useId, useState } from "react";
+import { Button } from "../ui/Button";
+import { useAnnouncer } from "../ui/LiveRegion";
 
 export const MAX_QUESTION_NOTE_LENGTH = 1000;
 
@@ -25,16 +25,16 @@ export function QuestionNoteEditor({
 }) {
   const textareaId = useId();
   const counterId = useId();
-  const {announceAssertive, announcePolite} = useAnnouncer();
-  const [draft, setDraft] = useState(note ?? '');
+  const { announceAssertive, announcePolite } = useAnnouncer();
+  const [draft, setDraft] = useState(note ?? "");
   const [status, setStatus] = useState<string | null>(null);
 
   useEffect(() => {
-    setDraft(note ?? '');
+    setDraft(note ?? "");
   }, [note]);
 
   const trimmed = draft.trim();
-  const savedTrimmed = (note ?? '').trim();
+  const savedTrimmed = (note ?? "").trim();
   const isDirty = trimmed !== savedTrimmed;
   const hasSavedNote = savedTrimmed.length > 0;
 
@@ -43,7 +43,7 @@ export function QuestionNoteEditor({
     setStatus(null);
     const ok = await onSave(trimmed);
     if (ok) {
-      const msg = trimmed ? 'Note saved.' : 'Note cleared.';
+      const msg = trimmed ? "Note saved." : "Note cleared.";
       setStatus(msg);
       announcePolite(msg);
     } else if (error) {
@@ -53,13 +53,13 @@ export function QuestionNoteEditor({
 
   async function handleClear() {
     if (busy) return;
-    setDraft('');
+    setDraft("");
     setStatus(null);
     if (hasSavedNote) {
-      const ok = await onSave('');
+      const ok = await onSave("");
       if (ok) {
-        setStatus('Note cleared.');
-        announcePolite('Note cleared.');
+        setStatus("Note cleared.");
+        announcePolite("Note cleared.");
       }
     }
   }
@@ -101,7 +101,13 @@ export function QuestionNoteEditor({
             Save note
           </Button>
           {onClose ? (
-            <Button type="button" variant="ghost" size="md" disabled={busy} onClick={onClose}>
+            <Button
+              type="button"
+              variant="ghost"
+              size="md"
+              disabled={busy}
+              onClick={onClose}
+            >
               Done
             </Button>
           ) : null}
@@ -145,7 +151,11 @@ export function QuestionNotePreview({
       <div className="mp-note-preview__head">
         <span className="mp-note-panel__label">Your note</span>
         {onEdit ? (
-          <button type="button" className="mp-note-preview__edit" onClick={onEdit}>
+          <button
+            type="button"
+            className="mp-note-preview__edit"
+            onClick={onEdit}
+          >
             Edit note
           </button>
         ) : null}

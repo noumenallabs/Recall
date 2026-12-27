@@ -24,7 +24,7 @@ export interface OfflineSyncResultInput {
   itemId: string;
   title?: string;
   correct: boolean;
-  confidence: 'sure' | 'unsure' | 'guess' | null;
+  confidence: "sure" | "unsure" | "guess" | null;
   dueOn: string | null;
   syncedAt?: number;
 }
@@ -34,7 +34,7 @@ export interface OfflineSyncResultEntry {
   itemId: string;
   title: string;
   correct: boolean;
-  confidence: 'sure' | 'unsure' | 'guess' | null;
+  confidence: "sure" | "unsure" | "guess" | null;
   dueOn: string | null;
   syncedAt: number;
 }
@@ -109,11 +109,29 @@ export function migrateOfflineQueue(
   now?: number,
 ): OfflineAction[];
 export function syncReceiptStorageKey(scopeKey?: string | null): string;
-export function readOfflineQueue(storage?: StorageLike | null, scopeKey?: string | null, now?: number): OfflineAction[];
-export function enqueueOfflineAction(action: OfflineAction, storage?: StorageLike | null, scopeKey?: string | null): OfflineAction[];
-export function removeOfflineAction(idempotencyKey: string, storage?: StorageLike | null, scopeKey?: string | null): OfflineAction[];
-export function clearOfflineQueue(storage?: StorageLike | null, scopeKey?: string | null): void;
-export function getOfflineQueueCount(storage?: StorageLike | null, scopeKey?: string | null): number;
+export function readOfflineQueue(
+  storage?: StorageLike | null,
+  scopeKey?: string | null,
+  now?: number,
+): OfflineAction[];
+export function enqueueOfflineAction(
+  action: OfflineAction,
+  storage?: StorageLike | null,
+  scopeKey?: string | null,
+): OfflineAction[];
+export function removeOfflineAction(
+  idempotencyKey: string,
+  storage?: StorageLike | null,
+  scopeKey?: string | null,
+): OfflineAction[];
+export function clearOfflineQueue(
+  storage?: StorageLike | null,
+  scopeKey?: string | null,
+): void;
+export function getOfflineQueueCount(
+  storage?: StorageLike | null,
+  scopeKey?: string | null,
+): number;
 export function readOfflineSyncReceipt(
   storage?: StorageLike | null,
   scopeKey?: string | null,
@@ -128,7 +146,10 @@ export function appendOfflineSyncReceipt(
   scopeKey?: string | null,
   now?: number,
 ): OfflineSyncReceipt;
-export function clearOfflineSyncReceipt(storage?: StorageLike | null, scopeKey?: string | null): void;
+export function clearOfflineSyncReceipt(
+  storage?: StorageLike | null,
+  scopeKey?: string | null,
+): void;
 export function getOfflineSyncReceiptCount(
   storage?: StorageLike | null,
   scopeKey?: string | null,

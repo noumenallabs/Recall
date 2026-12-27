@@ -30,31 +30,31 @@ Single source of truth for the student app and the review desk. Matches `app/glo
 
 All colours come from CSS variables in `app/globals.css`. No hard-coded hex, `rgb()` or `oklch()` values in components or feature stylesheets: `tests/design-tokens.test.mjs` fails the build if one appears (exceptions: `app/opengraph-image.tsx`, the `themeColor` in `app/layout.tsx`, and the internal `/lab` theme).
 
-| Role | Light | Dark | Meaning |
-|---|---|---|---|
-| `--bg` | `#FFFFFF` | `#111318` | page canvas |
-| `--surface` | `#FFFFFF` | `#171A21` | cards and sheets |
-| `--surface-2` | `#F4F6FA` | `#1F232C` | subtle bands, search fields, tracks |
-| `--ink` | `#15171C` | `#ECEEF3` | primary text |
-| `--ink-2` | `#4A5060` | `#A9B0BF` | secondary text and meta |
-| `--ink-3` | `#5F6676` | `#8B93A5` | muted text and placeholders (≥4.5:1 across `--bg`, `--surface`, `--surface-2`, `--accent-soft`, `--ok-soft`, and `--trap-soft` in both themes) |
-| `--line` | `#DDE3EE` | `#2A2F3A` | card and chrome borders |
-| `--line-strong` | `#C9D2E3` | `#3A4150` | decorative dividers, card frames, and chevrons |
-| `--control-border` | `#7E8799` | `#6C758A` | interactive control borders and toggle off-state tracks (≥ 3:1 on `--bg`, `--surface`, `--surface-2`) |
-| `--rule` | `#EEF2F8` | `#1C2029` | row dividers and bar tracks |
-| `--accent` / `--ink-blue` | `#2340C8` | `#93A5FF` | one primary action per screen, links, selected states, blue-pen wins |
-| `--accent-ink` | `#FFFFFF` | `#111318` | text on `--accent` |
-| `--accent-soft` | `#EEF1FC` | `#1E2440` | selected chip/tile fills |
-| `--focus` | `#2340C8` | `#93A5FF` | 2px focus ring + 2px offset |
-| `--trap` / `--pen` / `--chart-wrong` | `#C81E33` | `#FF7385` | marks lost: sure-and-wrong, traps, chosen wrong option, "Delete everything" |
-| `--pen-ink` | `#FFFFFF` | `#111318` | text on a `--pen` fill (white on the dark pen is only 2.5:1) |
-| `--trap-soft` | `#FDECEE` | `#3A1A20` | wrong option / trap pill fill |
-| `--ok` / `--chart-right` | `#1F7A4D` | `#7CD3A4` | right answers (always paired with word or icon) |
-| `--ok-soft` | `#E4F3EA` | `#17301F` | right option fill |
-| `--ink-blue-soft` | `#A9B7E8` | `#3C4A85` | soft blue-pen decorative marks |
-| `--chart-hold` | `#5A73CC` | `#6D82D4` | upcoming scheduled review bars (≥ 3:1 on `--bg`, `--surface`, `--surface-2`) |
-| `--chart-unseen` | `var(--control-border)` | `var(--control-border)` | unseen concept matrix cells and legend swatches (≥ 3:1 on `--surface`) |
-| `--scrim` | `rgb(21 23 28 / .5)` | `rgb(0 0 0 / .6)` | behind sheets, dialogs and the home tour spotlight |
+| Role                                 | Light                   | Dark                    | Meaning                                                                                                                                        |
+| ------------------------------------ | ----------------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--bg`                               | `#FFFFFF`               | `#111318`               | page canvas                                                                                                                                    |
+| `--surface`                          | `#FFFFFF`               | `#171A21`               | cards and sheets                                                                                                                               |
+| `--surface-2`                        | `#F4F6FA`               | `#1F232C`               | subtle bands, search fields, tracks                                                                                                            |
+| `--ink`                              | `#15171C`               | `#ECEEF3`               | primary text                                                                                                                                   |
+| `--ink-2`                            | `#4A5060`               | `#A9B0BF`               | secondary text and meta                                                                                                                        |
+| `--ink-3`                            | `#5F6676`               | `#8B93A5`               | muted text and placeholders (≥4.5:1 across `--bg`, `--surface`, `--surface-2`, `--accent-soft`, `--ok-soft`, and `--trap-soft` in both themes) |
+| `--line`                             | `#DDE3EE`               | `#2A2F3A`               | card and chrome borders                                                                                                                        |
+| `--line-strong`                      | `#C9D2E3`               | `#3A4150`               | decorative dividers, card frames, and chevrons                                                                                                 |
+| `--control-border`                   | `#7E8799`               | `#6C758A`               | interactive control borders and toggle off-state tracks (≥ 3:1 on `--bg`, `--surface`, `--surface-2`)                                          |
+| `--rule`                             | `#EEF2F8`               | `#1C2029`               | row dividers and bar tracks                                                                                                                    |
+| `--accent` / `--ink-blue`            | `#2340C8`               | `#93A5FF`               | one primary action per screen, links, selected states, blue-pen wins                                                                           |
+| `--accent-ink`                       | `#FFFFFF`               | `#111318`               | text on `--accent`                                                                                                                             |
+| `--accent-soft`                      | `#EEF1FC`               | `#1E2440`               | selected chip/tile fills                                                                                                                       |
+| `--focus`                            | `#2340C8`               | `#93A5FF`               | 2px focus ring + 2px offset                                                                                                                    |
+| `--trap` / `--pen` / `--chart-wrong` | `#C81E33`               | `#FF7385`               | marks lost: sure-and-wrong, traps, chosen wrong option, "Delete everything"                                                                    |
+| `--pen-ink`                          | `#FFFFFF`               | `#111318`               | text on a `--pen` fill (white on the dark pen is only 2.5:1)                                                                                   |
+| `--trap-soft`                        | `#FDECEE`               | `#3A1A20`               | wrong option / trap pill fill                                                                                                                  |
+| `--ok` / `--chart-right`             | `#1F7A4D`               | `#7CD3A4`               | right answers (always paired with word or icon)                                                                                                |
+| `--ok-soft`                          | `#E4F3EA`               | `#17301F`               | right option fill                                                                                                                              |
+| `--ink-blue-soft`                    | `#A9B7E8`               | `#3C4A85`               | soft blue-pen decorative marks                                                                                                                 |
+| `--chart-hold`                       | `#5A73CC`               | `#6D82D4`               | upcoming scheduled review bars (≥ 3:1 on `--bg`, `--surface`, `--surface-2`)                                                                   |
+| `--chart-unseen`                     | `var(--control-border)` | `var(--control-border)` | unseen concept matrix cells and legend swatches (≥ 3:1 on `--surface`)                                                                         |
+| `--scrim`                            | `rgb(21 23 28 / .5)`    | `rgb(0 0 0 / .6)`       | behind sheets, dialogs and the home tour spotlight                                                                                             |
 
 High-contrast overrides are defined in `app/globals.css` under `@media (prefers-contrast: more)`.
 
@@ -65,27 +65,27 @@ Each subject has one mark: a Lucide glyph in the subject's own colour with a sho
 - Subject colours are for identity only. They never mean right, wrong or progress, and never fill a button or a chart bar.
 - Hues run in syllabus order, warm from Anatomy to Pharmacology and cool from Microbiology to Radiology, so neighbours in a list stay apart. Every light value is at least 4:1 on white; every dark value is at least 7:1 on `--surface`.
 
-| Subject | Glyph | Token | Light | Dark |
-|---|---|---|---|---|
-| Anatomy | `Skull` | `--subject-anatomy` | `#B85207` | `#E3956C` |
-| Physiology | `HeartPulse` | `--subject-physiology` | `#8F3700` | `#F3AC75` |
-| Biochemistry | `FlaskConical` | `--subject-biochemistry` | `#AC5F00` | `#D99D5A` |
-| Pathology | `Microscope` | `--subject-pathology` | `#814500` | `#E5B568` |
-| Pharmacology | `Pill` | `--subject-pharmacology` | `#996C00` | `#C8A753` |
-| Microbiology | `Germ` | `--subject-microbiology` | `#006B72` | `#56D3D6` |
-| Forensic Medicine | `FingerprintPattern` | `--subject-forensic-medicine` | `#008AA1` | `#3FBECE` |
-| Community Medicine | `UsersRound` | `--subject-community-medicine` | `#00658A` | `#5DCFEC` |
-| ENT | `Ear` | `--subject-ent` | `#0083B8` | `#53B9E0` |
-| Ophthalmology | `Eye` | `--subject-ophthalmology` | `#005D9D` | `#74C8FC` |
-| Medicine | `Stethoscope` | `--subject-medicine` | `#0278C7` | `#70B1ED` |
-| Surgery | `Scissors` | `--subject-surgery` | `#1351A6` | `#91C0FF` |
-| Obstetrics & Gynaecology | `Venus` | `--subject-obstetrics-and-gynaecology` | `#4F6DCC` | `#8DA8F1` |
-| Paediatrics | `Baby` | `--subject-paediatrics` | `#4546A6` | `#ADB7FF` |
-| Orthopaedics | `Bone` | `--subject-orthopaedics` | `#7262C6` | `#A7A0EC` |
-| Dermatology | `Hand` | `--subject-dermatology` | `#623B9B` | `#C7AEFB` |
-| Psychiatry | `Brain` | `--subject-psychiatry` | `#8E57B6` | `#BF97E0` |
-| Anaesthesia | `Syringe` | `--subject-anaesthesia` | `#773289` | `#DCA7EB` |
-| Radiology | `Radiation` | `--subject-radiology` | `#A34F9F` | `#D191CD` |
+| Subject                  | Glyph                | Token                                  | Light     | Dark      |
+| ------------------------ | -------------------- | -------------------------------------- | --------- | --------- |
+| Anatomy                  | `Skull`              | `--subject-anatomy`                    | `#B85207` | `#E3956C` |
+| Physiology               | `HeartPulse`         | `--subject-physiology`                 | `#8F3700` | `#F3AC75` |
+| Biochemistry             | `FlaskConical`       | `--subject-biochemistry`               | `#AC5F00` | `#D99D5A` |
+| Pathology                | `Microscope`         | `--subject-pathology`                  | `#814500` | `#E5B568` |
+| Pharmacology             | `Pill`               | `--subject-pharmacology`               | `#996C00` | `#C8A753` |
+| Microbiology             | `Germ`               | `--subject-microbiology`               | `#006B72` | `#56D3D6` |
+| Forensic Medicine        | `FingerprintPattern` | `--subject-forensic-medicine`          | `#008AA1` | `#3FBECE` |
+| Community Medicine       | `UsersRound`         | `--subject-community-medicine`         | `#00658A` | `#5DCFEC` |
+| ENT                      | `Ear`                | `--subject-ent`                        | `#0083B8` | `#53B9E0` |
+| Ophthalmology            | `Eye`                | `--subject-ophthalmology`              | `#005D9D` | `#74C8FC` |
+| Medicine                 | `Stethoscope`        | `--subject-medicine`                   | `#0278C7` | `#70B1ED` |
+| Surgery                  | `Scissors`           | `--subject-surgery`                    | `#1351A6` | `#91C0FF` |
+| Obstetrics & Gynaecology | `Venus`              | `--subject-obstetrics-and-gynaecology` | `#4F6DCC` | `#8DA8F1` |
+| Paediatrics              | `Baby`               | `--subject-paediatrics`                | `#4546A6` | `#ADB7FF` |
+| Orthopaedics             | `Bone`               | `--subject-orthopaedics`               | `#7262C6` | `#A7A0EC` |
+| Dermatology              | `Hand`               | `--subject-dermatology`                | `#623B9B` | `#C7AEFB` |
+| Psychiatry               | `Brain`              | `--subject-psychiatry`                 | `#8E57B6` | `#BF97E0` |
+| Anaesthesia              | `Syringe`            | `--subject-anaesthesia`                | `#773289` | `#DCA7EB` |
+| Radiology                | `Radiation`          | `--subject-radiology`                  | `#A34F9F` | `#D191CD` |
 
 ## Shape, spacing, elevation
 
@@ -128,40 +128,40 @@ Live specimens for every primitive and chart live in `/kit`, and all 21 student 
 
 ### UI primitives (`components/ui/*`)
 
-| Module | Exports | Key props & states |
-|---|---|---|
-| `AppBar` | `AppBar` | `title`, `as`, `backHref`, `backLabel`, `right`; 52px mobile bar. |
-| `StudentAppBar` | `StudentAppBar` | Production chrome bar; hides on all 8 focus paths (`/study`, `/hunt`, `/practice`, `/diagnostic`, `/recheck`, `/blind`, `/bank/practice`, `/onboarding`); shows mobile Settings on `/` and Export on `/progress`; supports `pathnameOverride` and `inline` for QA. |
-| `BottomNav` | `BottomNav`, `TopNav`, `isFocusPath` | 5 tabs (`Home`, `Questions`, `Log a miss`, `Mark sheet`, `My tests`); `TopNav` adds `Settings` (+ optional `Guide`); supports `inline` and `activePath`. |
-| `Button` | `Button`, `LinkButton`, `buttonClassName` | `variant`: `primary`, `secondary`, `ghost`, `danger-ghost`; `size`: `md` (44px), `lg` (52px full-width); `loading`, `disabled`. |
-| `Card` | `Card` | `as` (`div`/`section`/`article`), `padding`: `none`, `sm` (12px), `md` (20px), `lg` (24px). |
-| `Chip` | `Chip`, `Tag` | Interactive filter `Chip` (`selected`, `aria-pressed`, 44px target) and non-interactive pill `Tag`. |
-| `ConfidenceStrip` | `ConfidenceStrip`, `formatIntervalDays` | 3-choice confidence selector (`sure`, `unsure`, `guess`) with optional interval previews; never submits grading. |
-| `EmptyState` | `EmptyState` | `title`, `body`, optional `action` button. |
-| `Field` | `TextField`, `NumberField`, `DateField`, `SelectField` | `label`, `hint`, `error`, native validation and 44px+ input targets. |
-| `OptionButton` | `OptionButton` | `letter`, `state`: `idle`, `selected`, `correct`, `wrong`, `dimmed`; `compact` modifier for dense review lists. |
-| `Palette` | `Palette` | Mock question navigator with `all`/`marked`/`unanswered` filter chips and `unanswered`/`answered`/`marked`/`current` cell states. |
-| `Progress` | `Progress` | Accessible progress bar (`label`, `value` 0–100) with 150ms `--ease-out` width transition. |
-| `PwaManager` | `PwaManager` | Service worker registration, offline banner, and 3rd-session install prompt; supports `previewState` (`offline`/`install`) in `/kit`. |
-| `ReviewBadge` | `ReviewBadge` | Provenance status badge indicating review state. |
-| `ShareBar` | `ShareBar` | Horizontal percentage bar (`percent`, `isCorrect`, `isPicked`) showing peer option distribution. |
-| `Sheet` | `Sheet` | Modal bottom sheet (`open`, `onClose`, `title`) with `--scrim` backdrop and `--shadow-sheet`. |
-| `Stat` | `Stat` | Tabular display numeral (`label`, `value`, `delta`, `tone`: `default`/`trap`). |
-| `SubjectMark` | `SubjectMark`, `hasSubjectMark` | Decorative Lucide glyph + pen stroke in `--subject-*` colour (`size`: 18, 34, 56). |
-| `Timeline` | `Timeline` | Vertical status list (`steps` with `done`, `current`, `pending` states, `timestamp`, `detail`). |
-| `Toast` | `ToastProvider`, `useToast` | Transient polite status toast (`ui-rise` 150ms). |
+| Module            | Exports                                                | Key props & states                                                                                                                                                                                                                                                 |
+| ----------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `AppBar`          | `AppBar`                                               | `title`, `as`, `backHref`, `backLabel`, `right`; 52px mobile bar.                                                                                                                                                                                                  |
+| `StudentAppBar`   | `StudentAppBar`                                        | Production chrome bar; hides on all 8 focus paths (`/study`, `/hunt`, `/practice`, `/diagnostic`, `/recheck`, `/blind`, `/bank/practice`, `/onboarding`); shows mobile Settings on `/` and Export on `/progress`; supports `pathnameOverride` and `inline` for QA. |
+| `BottomNav`       | `BottomNav`, `TopNav`, `isFocusPath`                   | 5 tabs (`Home`, `Questions`, `Log a miss`, `Mark sheet`, `My tests`); `TopNav` adds `Settings` (+ optional `Guide`); supports `inline` and `activePath`.                                                                                                           |
+| `Button`          | `Button`, `LinkButton`, `buttonClassName`              | `variant`: `primary`, `secondary`, `ghost`, `danger-ghost`; `size`: `md` (44px), `lg` (52px full-width); `loading`, `disabled`.                                                                                                                                    |
+| `Card`            | `Card`                                                 | `as` (`div`/`section`/`article`), `padding`: `none`, `sm` (12px), `md` (20px), `lg` (24px).                                                                                                                                                                        |
+| `Chip`            | `Chip`, `Tag`                                          | Interactive filter `Chip` (`selected`, `aria-pressed`, 44px target) and non-interactive pill `Tag`.                                                                                                                                                                |
+| `ConfidenceStrip` | `ConfidenceStrip`, `formatIntervalDays`                | 3-choice confidence selector (`sure`, `unsure`, `guess`) with optional interval previews; never submits grading.                                                                                                                                                   |
+| `EmptyState`      | `EmptyState`                                           | `title`, `body`, optional `action` button.                                                                                                                                                                                                                         |
+| `Field`           | `TextField`, `NumberField`, `DateField`, `SelectField` | `label`, `hint`, `error`, native validation and 44px+ input targets.                                                                                                                                                                                               |
+| `OptionButton`    | `OptionButton`                                         | `letter`, `state`: `idle`, `selected`, `correct`, `wrong`, `dimmed`; `compact` modifier for dense review lists.                                                                                                                                                    |
+| `Palette`         | `Palette`                                              | Mock question navigator with `all`/`marked`/`unanswered` filter chips and `unanswered`/`answered`/`marked`/`current` cell states.                                                                                                                                  |
+| `Progress`        | `Progress`                                             | Accessible progress bar (`label`, `value` 0–100) with 150ms `--ease-out` width transition.                                                                                                                                                                         |
+| `PwaManager`      | `PwaManager`                                           | Service worker registration, offline banner, and 3rd-session install prompt; supports `previewState` (`offline`/`install`) in `/kit`.                                                                                                                              |
+| `ReviewBadge`     | `ReviewBadge`                                          | Provenance status badge indicating review state.                                                                                                                                                                                                                   |
+| `ShareBar`        | `ShareBar`                                             | Horizontal percentage bar (`percent`, `isCorrect`, `isPicked`) showing peer option distribution.                                                                                                                                                                   |
+| `Sheet`           | `Sheet`                                                | Modal bottom sheet (`open`, `onClose`, `title`) with `--scrim` backdrop and `--shadow-sheet`.                                                                                                                                                                      |
+| `Stat`            | `Stat`                                                 | Tabular display numeral (`label`, `value`, `delta`, `tone`: `default`/`trap`).                                                                                                                                                                                     |
+| `SubjectMark`     | `SubjectMark`, `hasSubjectMark`                        | Decorative Lucide glyph + pen stroke in `--subject-*` colour (`size`: 18, 34, 56).                                                                                                                                                                                 |
+| `Timeline`        | `Timeline`                                             | Vertical status list (`steps` with `done`, `current`, `pending` states, `timestamp`, `detail`).                                                                                                                                                                    |
+| `Toast`           | `ToastProvider`, `useToast`                            | Transient polite status toast (`ui-rise` 150ms).                                                                                                                                                                                                                   |
 
 ### Student charts (`components/student/charts/*`)
 
-| Module | Role & accessibility |
-|---|---|
-| `BaselineRing` | 76×76 segmented progress ring (<=40 segments, continuous fallback >40); `role="img"` with natural-language `aria-label`. |
-| `TwoWeeks` | 14-column past/future ledger (7 days done stacked right/wrong hatch + 7 days due on `--surface-2`); `role="img"` SVG. |
-| `SubjectTreemap` | Squarified subject bank treemap with `SubjectMark` glyphs and due-review indicators; container-query responsive labels. |
-| `CoverageBar` | Stacked percentage-width SVG bar (`right`, `wrong` hatch, `unseen`) + `CoverageLegend`; `role="img"` with `aria-label`. |
-| `AnswerStrip` | Answer-order glyph strip pairing shape (check, dashed circle, cross, ringed cross) with colour + `ChartTip`. |
-| `ChartTip` | Shared hover and keyboard-focus tooltip wrapper reading `data-tip` and `data-tip-label`. |
-| `ConceptExplorer` | Filterable single-SVG concept matrix (`role="img"`) with docked inspector strip, search input, and `CoverageBar` list. |
+| Module            | Role & accessibility                                                                                                     |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `BaselineRing`    | 76×76 segmented progress ring (<=40 segments, continuous fallback >40); `role="img"` with natural-language `aria-label`. |
+| `TwoWeeks`        | 14-column past/future ledger (7 days done stacked right/wrong hatch + 7 days due on `--surface-2`); `role="img"` SVG.    |
+| `SubjectTreemap`  | Squarified subject bank treemap with `SubjectMark` glyphs and due-review indicators; container-query responsive labels.  |
+| `CoverageBar`     | Stacked percentage-width SVG bar (`right`, `wrong` hatch, `unseen`) + `CoverageLegend`; `role="img"` with `aria-label`.  |
+| `AnswerStrip`     | Answer-order glyph strip pairing shape (check, dashed circle, cross, ringed cross) with colour + `ChartTip`.             |
+| `ChartTip`        | Shared hover and keyboard-focus tooltip wrapper reading `data-tip` and `data-tip-label`.                                 |
+| `ConceptExplorer` | Filterable single-SVG concept matrix (`role="img"`) with docked inspector strip, search input, and `CoverageBar` list.   |
 
 ## Accessibility & craft rules
 

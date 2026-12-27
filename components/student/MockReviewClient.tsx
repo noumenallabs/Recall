@@ -1,30 +1,52 @@
-'use client';
+"use client";
 
-import {useEffect, useMemo, useRef, useState} from 'react';
-import {Chip} from '../ui/Chip';
-import {LinkButton} from '../ui/Button';
-import {OptionButton} from '../ui/OptionButton';
-import {useAnnouncer} from '../ui/LiveRegion';
-import {Bookmark, StickyNote} from 'lucide-react';
-import {previewActions, realActions, type StudentActions} from './actions';
-import {QuestionIssueForm} from './QuestionIssueForm';
-import {QuestionNoteEditor, QuestionNotePreview} from './QuestionNoteEditor';
-import type {MockReviewItem} from '../../lib/traps';
-import {NEET_PG_TARGET_SEC, classifyPace, formatQuestionDuration} from '../../lib/pacing';
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Chip } from "../ui/Chip";
+import { LinkButton } from "../ui/Button";
+import { OptionButton } from "../ui/OptionButton";
+import { useAnnouncer } from "../ui/LiveRegion";
+import { Bookmark, StickyNote } from "lucide-react";
+import { previewActions, realActions, type StudentActions } from "./actions";
+import { QuestionIssueForm } from "./QuestionIssueForm";
+import { QuestionNoteEditor, QuestionNotePreview } from "./QuestionNoteEditor";
+import type { MockReviewItem } from "../../lib/traps";
+import {
+  NEET_PG_TARGET_SEC,
+  classifyPace,
+  formatQuestionDuration,
+} from "../../lib/pacing";
 
-type ReviewFilter = 'all' | 'wrong' | 'skipped' | 'marked' | 'correct' | 'slow' | 'rushed_wrong';
-type MockReviewActions = Pick<StudentActions, 'toggleSavedItemAction' | 'saveQuestionNoteAction'>;
+type ReviewFilter =
+  | "all"
+  | "wrong"
+  | "skipped"
+  | "marked"
+  | "correct"
+  | "slow"
+  | "rushed_wrong";
+type MockReviewActions = Pick<
+  StudentActions,
+  "toggleSavedItemAction" | "saveQuestionNoteAction"
+>;
 
 const letter = (i: number) => String.fromCharCode(65 + i);
-const CONFIDENCE: Record<'sure' | 'unsure' | 'guess', string> = {sure: 'Sure', unsure: 'Unsure', guess: 'Guess'};
-const OUTCOME_LABEL: Record<MockReviewItem['outcome'], string> = {
-  wrong: 'Wrong',
-  skipped: 'Skipped',
-  correct: 'Correct',
+const CONFIDENCE: Record<"sure" | "unsure" | "guess", string> = {
+  sure: "Sure",
+  unsure: "Unsure",
+  guess: "Guess",
+};
+const OUTCOME_LABEL: Record<MockReviewItem["outcome"], string> = {
+  wrong: "Wrong",
+  skipped: "Skipped",
+  correct: "Correct",
 };
 
 function itemPace(it: MockReviewItem) {
-  return classifyPace(it.elapsedMs, it.targetSeconds ?? NEET_PG_TARGET_SEC, it.outcome);
+  return classifyPace(
+    it.elapsedMs,
+    it.targetSeconds ?? NEET_PG_TARGET_SEC,
+    it.outcome,
+  );
 }
 
 export function MockReviewClient({
@@ -38,27 +60,42 @@ export function MockReviewClient({
   preview?: boolean;
   actions?: MockReviewActions;
 }) {
-  const act: MockReviewActions = actions ?? (preview ? previewActions : realActions);
-  const {announceAssertive, announcePolite} = useAnnouncer();
-  const [filter, setFilter] = useState<ReviewFilter>('all');
+  const act: MockReviewActions =
+    actions ?? (preview ? previewActions : realActions);
+  const { announceAssertive, announcePolite } = useAnnouncer();
+  const [filter, setFilter] = useState<ReviewFilter>("all");
   const hasInteractedRef = useRef(false);
 
-  const [savedByItemId, setSavedByItemId] = useState<Record<string, boolean>>(() => {
-    const map: Record<string, boolean> = {};
-    for (const it of items) map[it.itemId] = Boolean(it.saved);
-    return map;
-  });
-  const [saveBusyByItemId, setSaveBusyByItemId] = useState<Record<string, boolean>>({});
-  const [saveErrorByItemId, setSaveErrorByItemId] = useState<Record<string, string | null>>({});
+  const [savedByItemId, setSavedByItemId] = useState<Record<string, boolean>>(
+    () => {
+      const map: Record<string, boolean> = {};
+      for (const it of items) map[it.itemId] = Boolean(it.saved);
+      return map;
+    },
+  );
+  const [saveBusyByItemId, setSaveBusyByItemId] = useState<
+    Record<string, boolean>
+  >({});
+  const [saveErrorByItemId, setSaveErrorByItemId] = useState<
+    Record<string, string | null>
+  >({});
 
-  const [notesByItemId, setNotesByItemId] = useState<Record<string, string | null>>(() => {
+  const [notesByItemId, setNotesByItemId] = useState<
+    Record<string, string | null>
+  >(() => {
     const map: Record<string, string | null> = {};
     for (const it of items) map[it.itemId] = it.note ?? null;
     return map;
   });
-  const [noteOpenByItemId, setNoteOpenByItemId] = useState<Record<string, boolean>>({});
-  const [noteBusyByItemId, setNoteBusyByItemId] = useState<Record<string, boolean>>({});
-  const [noteErrorByItemId, setNoteErrorByItemId] = useState<Record<string, string | null>>({});
+  const [noteOpenByItemId, setNoteOpenByItemId] = useState<
+    Record<string, boolean>
+  >({});
+  const [noteBusyByItemId, setNoteBusyByItemId] = useState<
+    Record<string, boolean>
+  >({});
+  const [noteErrorByItemId, setNoteErrorByItemId] = useState<
+    Record<string, string | null>
+  >({});
 
   const counts = useMemo(() => {
     let wrong = 0;
@@ -69,36 +106,45 @@ export function MockReviewClient({
     let slow = 0;
     let rushedWrong = 0;
     for (const it of items) {
-      if (it.outcome === 'wrong') {
+      if (it.outcome === "wrong") {
         wrong += 1;
-        if (it.confidence === 'sure') sureMisses += 1;
-      } else if (it.outcome === 'skipped') {
+        if (it.confidence === "sure") sureMisses += 1;
+      } else if (it.outcome === "skipped") {
         skipped += 1;
-      } else if (it.outcome === 'correct') {
+      } else if (it.outcome === "correct") {
         correct += 1;
       }
       if (it.marked) marked += 1;
       const pace = itemPace(it);
-      if (pace === 'overtime') slow += 1;
-      if (pace === 'rushed_wrong') rushedWrong += 1;
+      if (pace === "overtime") slow += 1;
+      if (pace === "rushed_wrong") rushedWrong += 1;
     }
-    return {all: items.length, wrong, skipped, marked, correct, sureMisses, slow, rushedWrong};
+    return {
+      all: items.length,
+      wrong,
+      skipped,
+      marked,
+      correct,
+      sureMisses,
+      slow,
+      rushedWrong,
+    };
   }, [items]);
 
   const visible = useMemo(() => {
     switch (filter) {
-      case 'wrong':
-        return items.filter((it) => it.outcome === 'wrong');
-      case 'skipped':
-        return items.filter((it) => it.outcome === 'skipped');
-      case 'marked':
+      case "wrong":
+        return items.filter((it) => it.outcome === "wrong");
+      case "skipped":
+        return items.filter((it) => it.outcome === "skipped");
+      case "marked":
         return items.filter((it) => it.marked);
-      case 'correct':
-        return items.filter((it) => it.outcome === 'correct');
-      case 'slow':
-        return items.filter((it) => itemPace(it) === 'overtime');
-      case 'rushed_wrong':
-        return items.filter((it) => itemPace(it) === 'rushed_wrong');
+      case "correct":
+        return items.filter((it) => it.outcome === "correct");
+      case "slow":
+        return items.filter((it) => itemPace(it) === "overtime");
+      case "rushed_wrong":
+        return items.filter((it) => itemPace(it) === "rushed_wrong");
       default:
         return items;
     }
@@ -107,82 +153,99 @@ export function MockReviewClient({
   useEffect(() => {
     if (!hasInteractedRef.current) return;
     if (visible.length === 0) {
-      announcePolite('No questions match this filter.');
+      announcePolite("No questions match this filter.");
     } else {
-      announcePolite(`Showing ${visible.length} ${visible.length === 1 ? 'question' : 'questions'}.`);
+      announcePolite(
+        `Showing ${visible.length} ${visible.length === 1 ? "question" : "questions"}.`,
+      );
     }
   }, [filter, visible.length, announcePolite]);
   async function handleToggleSave(itemId: string) {
     if (saveBusyByItemId[itemId]) return;
-    setSaveErrorByItemId((prev) => ({...prev, [itemId]: null}));
+    setSaveErrorByItemId((prev) => ({ ...prev, [itemId]: null }));
     if (preview) {
       setSavedByItemId((prev) => {
         const next = !prev[itemId];
-        announcePolite(next ? 'Question saved.' : 'Removed from saved.');
-        return {...prev, [itemId]: next};
+        announcePolite(next ? "Question saved." : "Removed from saved.");
+        return { ...prev, [itemId]: next };
       });
       return;
     }
-    setSaveBusyByItemId((prev) => ({...prev, [itemId]: true}));
+    setSaveBusyByItemId((prev) => ({ ...prev, [itemId]: true }));
     try {
       const r = await act.toggleSavedItemAction(itemId);
       if (!r.ok) {
-        setSaveErrorByItemId((prev) => ({...prev, [itemId]: r.message}));
+        setSaveErrorByItemId((prev) => ({ ...prev, [itemId]: r.message }));
         announceAssertive(r.message);
         return;
       }
-      setSavedByItemId((prev) => ({...prev, [itemId]: r.data.saved}));
-      announcePolite(r.data.saved ? 'Question saved.' : 'Removed from saved.');
+      setSavedByItemId((prev) => ({ ...prev, [itemId]: r.data.saved }));
+      announcePolite(r.data.saved ? "Question saved." : "Removed from saved.");
     } finally {
-      setSaveBusyByItemId((prev) => ({...prev, [itemId]: false}));
+      setSaveBusyByItemId((prev) => ({ ...prev, [itemId]: false }));
     }
   }
 
   function handleToggleNote(itemId: string) {
-    setNoteOpenByItemId((prev) => ({...prev, [itemId]: !prev[itemId]}));
-    setNoteErrorByItemId((prev) => ({...prev, [itemId]: null}));
+    setNoteOpenByItemId((prev) => ({ ...prev, [itemId]: !prev[itemId] }));
+    setNoteErrorByItemId((prev) => ({ ...prev, [itemId]: null }));
   }
 
-  async function handleSaveNote(itemId: string, text: string): Promise<boolean> {
+  async function handleSaveNote(
+    itemId: string,
+    text: string,
+  ): Promise<boolean> {
     if (noteBusyByItemId[itemId]) return false;
     const trimmed = text.trim();
-    setNoteErrorByItemId((prev) => ({...prev, [itemId]: null}));
+    setNoteErrorByItemId((prev) => ({ ...prev, [itemId]: null }));
     if (preview) {
-      setNotesByItemId((prev) => ({...prev, [itemId]: trimmed || null}));
+      setNotesByItemId((prev) => ({ ...prev, [itemId]: trimmed || null }));
       return true;
     }
-    setNoteBusyByItemId((prev) => ({...prev, [itemId]: true}));
+    setNoteBusyByItemId((prev) => ({ ...prev, [itemId]: true }));
     try {
       const r = await act.saveQuestionNoteAction(itemId, trimmed);
       if (!r.ok) {
-        setNoteErrorByItemId((prev) => ({...prev, [itemId]: r.message}));
+        setNoteErrorByItemId((prev) => ({ ...prev, [itemId]: r.message }));
         return false;
       }
-      setNotesByItemId((prev) => ({...prev, [itemId]: r.data.note}));
+      setNotesByItemId((prev) => ({ ...prev, [itemId]: r.data.note }));
       return true;
     } finally {
-      setNoteBusyByItemId((prev) => ({...prev, [itemId]: false}));
+      setNoteBusyByItemId((prev) => ({ ...prev, [itemId]: false }));
     }
   }
 
-  const filters: ReadonlyArray<{id: ReviewFilter; label: string; count: number}> = [
-    {id: 'all', label: 'All', count: counts.all},
-    {id: 'wrong', label: 'Wrong', count: counts.wrong},
-    {id: 'skipped', label: 'Skipped', count: counts.skipped},
-    {id: 'marked', label: 'Marked', count: counts.marked},
-    {id: 'correct', label: 'Correct', count: counts.correct},
-    {id: 'slow', label: 'Slow', count: counts.slow},
-    {id: 'rushed_wrong', label: 'Rushed wrong', count: counts.rushedWrong},
+  const filters: ReadonlyArray<{
+    id: ReviewFilter;
+    label: string;
+    count: number;
+  }> = [
+    { id: "all", label: "All", count: counts.all },
+    { id: "wrong", label: "Wrong", count: counts.wrong },
+    { id: "skipped", label: "Skipped", count: counts.skipped },
+    { id: "marked", label: "Marked", count: counts.marked },
+    { id: "correct", label: "Correct", count: counts.correct },
+    { id: "slow", label: "Slow", count: counts.slow },
+    { id: "rushed_wrong", label: "Rushed wrong", count: counts.rushedWrong },
   ];
 
   return (
     <>
       <p className="ui-small student-muted ui-num">
-        {counts.all} {counts.all === 1 ? 'question' : 'questions'} · {counts.wrong} wrong, {counts.skipped} skipped, {counts.correct} correct
-        {counts.sureMisses > 0 ? ` · ${counts.sureMisses} Sure misses shown first` : ''}.
+        {counts.all} {counts.all === 1 ? "question" : "questions"} ·{" "}
+        {counts.wrong} wrong, {counts.skipped} skipped, {counts.correct} correct
+        {counts.sureMisses > 0
+          ? ` · ${counts.sureMisses} Sure misses shown first`
+          : ""}
+        .
       </p>
 
-      <div className="mp-review-filters" role="group" aria-label="Filter review questions">
+      <div
+        className="mp-review-filters"
+        role="group"
+        aria-label="Filter review questions"
+      >
         {filters.map((f) => (
           <Chip
             key={f.id}
@@ -200,23 +263,36 @@ export function MockReviewClient({
       </div>
 
       {counts.sureMisses > 0 ? (
-        <LinkButton href={`/practice?mock=${sessionId}`} size="lg" className="student-cta">
+        <LinkButton
+          href={`/practice?mock=${sessionId}`}
+          size="lg"
+          className="student-cta"
+        >
           Practise the Sure misses
         </LinkButton>
       ) : null}
 
       {visible.length === 0 ? (
         <section className="ui-card student-section">
-          <p className="ui-small student-muted">No questions match this filter.</p>
+          <p className="ui-small student-muted">
+            No questions match this filter.
+          </p>
         </section>
       ) : (
         <ol className="mp-review-list" aria-label="Mock review questions">
           {visible.map((it) => {
             const pace = itemPace(it);
-            const hasTime = typeof it.elapsedMs === 'number' && Number.isFinite(it.elapsedMs);
-            const durationText = hasTime ? formatQuestionDuration(it.elapsedMs) : null;
+            const hasTime =
+              typeof it.elapsedMs === "number" && Number.isFinite(it.elapsedMs);
+            const durationText = hasTime
+              ? formatQuestionDuration(it.elapsedMs)
+              : null;
             const paceSuffix =
-              pace === 'overtime' ? ' · Slow' : pace === 'rushed_wrong' ? ' · Rushed' : '';
+              pace === "overtime"
+                ? " · Slow"
+                : pace === "rushed_wrong"
+                  ? " · Rushed"
+                  : "";
             const isSaved = Boolean(savedByItemId[it.itemId]);
             const saveBusy = Boolean(saveBusyByItemId[it.itemId]);
             const saveError = saveErrorByItemId[it.itemId] ?? null;
@@ -225,26 +301,43 @@ export function MockReviewClient({
             const noteBusy = Boolean(noteBusyByItemId[it.itemId]);
             const noteError = noteErrorByItemId[it.itemId] ?? null;
             return (
-              <li key={it.itemIndex} className="ui-card student-section mp-review-card">
+              <li
+                key={it.itemIndex}
+                className="ui-card student-section mp-review-card"
+              >
                 <div className="mp-review-card__meta">
                   <p className="ui-small student-muted ui-num">
-                    Q{it.itemIndex + 1} · Section {it.sectionIndex + 1} · {it.subject} · {it.title}
-                    {it.confidence ? ` · ${CONFIDENCE[it.confidence]}` : ''}
+                    Q{it.itemIndex + 1} · Section {it.sectionIndex + 1} ·{" "}
+                    {it.subject} · {it.title}
+                    {it.confidence ? ` · ${CONFIDENCE[it.confidence]}` : ""}
                   </p>
                   <div className="mp-review-card__badges">
-                    <span className="mp-review-badge ui-small" data-outcome={it.outcome}>
+                    <span
+                      className="mp-review-badge ui-small"
+                      data-outcome={it.outcome}
+                    >
                       {OUTCOME_LABEL[it.outcome]}
                     </span>
                     {durationText ? (
                       <span
                         className="mp-review-badge ui-small ui-num"
-                        data-pace={pace === 'overtime' ? 'slow' : pace === 'rushed_wrong' ? 'rushed' : 'ok'}
+                        data-pace={
+                          pace === "overtime"
+                            ? "slow"
+                            : pace === "rushed_wrong"
+                              ? "rushed"
+                              : "ok"
+                        }
                       >
-                        {durationText}{paceSuffix}
+                        {durationText}
+                        {paceSuffix}
                       </span>
                     ) : null}
                     {it.marked ? (
-                      <span className="mp-review-badge ui-small" data-outcome="marked">
+                      <span
+                        className="mp-review-badge ui-small"
+                        data-outcome="marked"
+                      >
                         Marked
                       </span>
                     ) : null}
@@ -259,16 +352,29 @@ export function MockReviewClient({
                       <div role="listitem" key={i}>
                         <OptionButton
                           letter={letter(i)}
-                          state={isKey ? 'correct' : picked ? 'wrong' : 'dimmed'}
+                          state={
+                            isKey ? "correct" : picked ? "wrong" : "dimmed"
+                          }
                           disabled
                           compact
                         >
                           {o.text}
                         </OptionButton>
                         {o.rationale && (isKey || picked) ? (
-                          <section className={isKey ? 'q2-why q2-why--ok' : 'q2-why q2-why--wrong'}>
+                          <section
+                            className={
+                              isKey
+                                ? "q2-why q2-why--ok"
+                                : "q2-why q2-why--wrong"
+                            }
+                          >
                             <p>
-                              <strong>{isKey ? `Why ${letter(i)}.` : `Why not ${letter(i)}.`}</strong> {o.rationale}
+                              <strong>
+                                {isKey
+                                  ? `Why ${letter(i)}.`
+                                  : `Why not ${letter(i)}.`}
+                              </strong>{" "}
+                              {o.rationale}
                             </p>
                           </section>
                         ) : null}
@@ -286,8 +392,13 @@ export function MockReviewClient({
                       disabled={saveBusy}
                       onClick={() => void handleToggleSave(it.itemId)}
                     >
-                      <Bookmark size={16} strokeWidth={1.8} fill={isSaved ? 'currentColor' : 'none'} aria-hidden="true" />
-                      <span>{isSaved ? 'Saved' : 'Save'}</span>
+                      <Bookmark
+                        size={16}
+                        strokeWidth={1.8}
+                        fill={isSaved ? "currentColor" : "none"}
+                        aria-hidden="true"
+                      />
+                      <span>{isSaved ? "Saved" : "Save"}</span>
                     </button>
                     <button
                       type="button"
@@ -295,13 +406,20 @@ export function MockReviewClient({
                       aria-expanded={isNoteOpen}
                       onClick={() => handleToggleNote(it.itemId)}
                     >
-                      <StickyNote size={16} strokeWidth={1.7} aria-hidden="true" />
+                      <StickyNote
+                        size={16}
+                        strokeWidth={1.7}
+                        aria-hidden="true"
+                      />
                       <span>Note</span>
                     </button>
                   </div>
                   {it.versionId ? (
                     <div className="mp-review-card__report">
-                      <QuestionIssueForm itemId={it.itemId} versionId={it.versionId} />
+                      <QuestionIssueForm
+                        itemId={it.itemId}
+                        versionId={it.versionId}
+                      />
                     </div>
                   ) : null}
                 </div>
@@ -319,7 +437,10 @@ export function MockReviewClient({
                     onClose={() => handleToggleNote(it.itemId)}
                   />
                 ) : noteText ? (
-                  <QuestionNotePreview note={noteText} onEdit={() => handleToggleNote(it.itemId)} />
+                  <QuestionNotePreview
+                    note={noteText}
+                    onEdit={() => handleToggleNote(it.itemId)}
+                  />
                 ) : null}
               </li>
             );
@@ -327,7 +448,9 @@ export function MockReviewClient({
         </ol>
       )}
 
-      <LinkButton href="/mock" variant="secondary">Back to Timed mock</LinkButton>
+      <LinkButton href="/mock" variant="secondary">
+        Back to Timed mock
+      </LinkButton>
     </>
   );
 }

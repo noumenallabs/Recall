@@ -1,11 +1,11 @@
-import type {Confidence} from '../components/ui';
+import type { Confidence } from "../components/ui";
 
 export type PracticeShortcutAction =
-  | {type: 'advance'}
-  | {type: 'check'}
-  | {type: 'select_option'; index: number}
-  | {type: 'eliminate_option'; index: number}
-  | {type: 'set_confidence'; confidence: Confidence};
+  | { type: "advance" }
+  | { type: "check" }
+  | { type: "select_option"; index: number }
+  | { type: "eliminate_option"; index: number }
+  | { type: "set_confidence"; confidence: Confidence };
 
 export function getSubmitButtonLabel(state: {
   selectedCount: number;
@@ -34,11 +34,19 @@ export function resolvePracticeShortcut(input: {
   shortcutsEnabled?: boolean;
 }): PracticeShortcutAction | null;
 
-export function formatReviewDue(iso?: string | null, todayIso?: string | null): string | null;
+export function formatReviewDue(
+  iso?: string | null,
+  todayIso?: string | null,
+): string | null;
 
 export function shouldEnqueueAnswerFailure(
-  result?: {ok?: boolean; networkError?: boolean; sessionExpired?: boolean; versionSkew?: boolean} | null,
-): {enqueue: boolean; sessionExpired: boolean; networkError: boolean};
+  result?: {
+    ok?: boolean;
+    networkError?: boolean;
+    sessionExpired?: boolean;
+    versionSkew?: boolean;
+  } | null,
+): { enqueue: boolean; sessionExpired: boolean; networkError: boolean };
 
 export function formatReconnectSyncAnnouncement(counts: {
   rightCount: number;
@@ -69,5 +77,5 @@ export function resolveBankSummaryNextBatch(input: {
   startLeft?: number | null;
   answeredCount: number;
   rightCount: number;
-  filter: 'unseen' | 'wrong' | 'all';
-}): {left: number | null; showNextBatch: boolean; nextCount: number};
+  filter: "unseen" | "wrong" | "all";
+}): { left: number | null; showNextBatch: boolean; nextCount: number };

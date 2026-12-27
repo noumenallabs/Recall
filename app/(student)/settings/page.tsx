@@ -1,49 +1,57 @@
-import type {Metadata} from 'next';
-import {requireStudent, settingsBundle, SUBJECTS} from '../../../lib/traps';
-import {SettingsForm} from '../../../components/student/SettingsForm';
-import {onboardingEnabled, sittingMonthOptions} from '../../../lib/onboarding';
-import {signOut} from '../../actions';
-import {SignOutForm} from '../../../components/student/SignOutForm';
-import {authConfig, verifiedUser} from '../../../lib/session';
+import type { Metadata } from "next";
+import { requireStudent, settingsBundle, SUBJECTS } from "../../../lib/traps";
+import { SettingsForm } from "../../../components/student/SettingsForm";
+import {
+  onboardingEnabled,
+  sittingMonthOptions,
+} from "../../../lib/onboarding";
+import { signOut } from "../../actions";
+import { SignOutForm } from "../../../components/student/SignOutForm";
+import { authConfig, verifiedUser } from "../../../lib/session";
 
-export const metadata: Metadata = {title: 'Settings'};
+export const metadata: Metadata = { title: "Settings" };
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
 export default async function SettingsPage() {
   await requireStudent();
-  const [bundle, user] = await Promise.all([
-    settingsBundle(),
-    verifiedUser(),
-  ]);
+  const [bundle, user] = await Promise.all([settingsBundle(), verifiedUser()]);
   const counts = bundle?.counts ?? null;
   const profile = bundle?.profile ?? null;
   const resolved = bundle?.resolvedIssues ?? null;
-  const guest = Boolean((user as {isAnonymous?: boolean} | null)?.isAnonymous);
+  const guest = Boolean(
+    (user as { isAnonymous?: boolean } | null)?.isAnonymous,
+  );
   const canUpgradeEmail = guest && Boolean(authConfig()?.smtp);
   const email = !guest && user?.email ? user.email : null;
-  if (!bundle?.profile) throw new Error('Failed to load student settings.');
+  if (!bundle?.profile) throw new Error("Failed to load student settings.");
   const prefs = {
-    exam: profile?.exam ?? ('neetpg' as const),
+    exam: profile?.exam ?? ("neetpg" as const),
     showMarks: profile?.showMarks ?? false,
     reminder: profile?.reminder ?? null,
-    reminderTz: profile?.reminderTz ?? 'Asia/Kolkata',
+    reminderTz: profile?.reminderTz ?? "Asia/Kolkata",
     reminderEnabled: profile?.reminderEnabled ?? false,
-    reminderChannel: profile?.reminderChannel ?? ('email' as const),
-    theme: profile?.theme ?? ('system' as const),
-    textSize: profile?.textSize ?? ('m' as const),
+    reminderChannel: profile?.reminderChannel ?? ("email" as const),
+    theme: profile?.theme ?? ("system" as const),
+    textSize: profile?.textSize ?? ("m" as const),
     dailyNewCap: profile?.dailyNewCap ?? null,
     dailyReviewCap: profile?.dailyReviewCap ?? null,
     desiredRetention: profile?.desiredRetention ?? 90,
     leechThreshold: profile?.leechThreshold ?? 8,
-    leechAction: profile?.leechAction ?? ('suspend' as const),
+    leechAction: profile?.leechAction ?? ("suspend" as const),
   };
   const conceptCount = counts?.conceptCount ?? 0;
   const pausedCount = counts?.pausedCount ?? 0;
   return (
-    <main id="main-content" tabIndex={-1} className="student-main rd-settings-page">
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="student-main rd-settings-page"
+    >
       <h1 className="rd-h1">Settings</h1>
-      <p className="rd-set-meta rd-settings-sub">Changes save as you make them.</p>
+      <p className="rd-set-meta rd-settings-sub">
+        Changes save as you make them.
+      </p>
       <SettingsForm
         initial={prefs}
         initialTargetSitting={profile?.targetSitting ?? null}
@@ -60,7 +68,13 @@ export default async function SettingsPage() {
         guest={guest}
         canUpgradeEmail={canUpgradeEmail}
         email={email}
-        signOutSlot={<SignOutForm action={signOut} guest={guest} canUpgradeEmail={canUpgradeEmail} />}
+        signOutSlot={
+          <SignOutForm
+            action={signOut}
+            guest={guest}
+            canUpgradeEmail={canUpgradeEmail}
+          />
+        }
       />
     </main>
   );

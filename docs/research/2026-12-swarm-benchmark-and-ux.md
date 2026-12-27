@@ -1,19 +1,19 @@
 # Recall Competitive, Student & Clinical Intelligence Dossier (December 2026)
 
-*Synthesized from 10 parallel research agents covering Marrow (Ed. 8.5), PrepLadder (Ver. XI), Cerebellum Academy, CoreBTR, Kinase, NEETPGAI, Reflex, Anki/FSRS-6, UWorld/AMBOSS/RemNote, NEET PG/INI-CET topper AMAs, Cardiology ACC/AHA/ESC guidelines, Indian Android/PWA constraints, and DPDP Act 2023 / Rules 2025.*
+_Synthesized from 10 parallel research agents covering Marrow (Ed. 8.5), PrepLadder (Ver. XI), Cerebellum Academy, CoreBTR, Kinase, NEETPGAI, Reflex, Anki/FSRS-6, UWorld/AMBOSS/RemNote, NEET PG/INI-CET topper AMAs, Cardiology ACC/AHA/ESC guidelines, Indian Android/PWA constraints, and DPDP Act 2023 / Rules 2025._
 
 ## 1. Competitor Benchmark Matrix (5 Spec Tasks)
 
-| Platform | 12m Price | Log External Mistake | SRS & Queue Transparency | Weak Topic Practice | Guess / Confidence Tag | Export / Portability |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Marrow Ed. 8.5** | ₹37,999 (C) / ₹18,999 (B) | Fail | Weak (bookmarks bloat; opaque) | Strong (Custom Modules + Schema) | Fail | Fail (DRM/screenshot fear) |
-| **PrepLadder Ver. XI** | ₹26,999 ELITE | Fail | Moderate (SPARK; opaque) | Strong (Treasures, Audio QBank) | Fail | Fail |
-| **Cerebellum / CoreBTR** | ₹33,999 / ₹19,949 | Fail | Moderate (Codons; walled) | Moderate | Fail | Fail (2-device lock) |
-| **Kinase** | ₹3,499 | Fail | Strong (SM-2; 10/d free cap) | Strong (trap-distractor drills) | Partial (separate drill) | Fail |
-| **NEETPGAI** | Free / ₹2,499 Pro | Fail | Strong (auto SM-2) | Strong (Bloom + 1,001 cells) | Fail | Partial (SRS locked) |
-| **Reflex** | ₹1,499 | Fail | None | Moderate (INI-CET PYQs) | Fail | Fail |
-| **Anki** | Free / ₹2,499 iOS | Strong (manual/slow) | Best (FSRS-6) | Strong (filtered decks) | Partial (post-reveal) | Best (`.apkg` / TSV) |
-| **Recall (Target)** | **₹2,499 (M5)** | **Best (≤10s batch)** | **Best (FSRS + visible reasons)** | **Strong (unseen + note recall)** | **Best (inline pre-submit)** | **Best (JSON/CSV + M4 `.apkg`)** |
+| Platform                 | 12m Price                 | Log External Mistake  | SRS & Queue Transparency          | Weak Topic Practice               | Guess / Confidence Tag       | Export / Portability             |
+| :----------------------- | :------------------------ | :-------------------- | :-------------------------------- | :-------------------------------- | :--------------------------- | :------------------------------- |
+| **Marrow Ed. 8.5**       | ₹37,999 (C) / ₹18,999 (B) | Fail                  | Weak (bookmarks bloat; opaque)    | Strong (Custom Modules + Schema)  | Fail                         | Fail (DRM/screenshot fear)       |
+| **PrepLadder Ver. XI**   | ₹26,999 ELITE             | Fail                  | Moderate (SPARK; opaque)          | Strong (Treasures, Audio QBank)   | Fail                         | Fail                             |
+| **Cerebellum / CoreBTR** | ₹33,999 / ₹19,949         | Fail                  | Moderate (Codons; walled)         | Moderate                          | Fail                         | Fail (2-device lock)             |
+| **Kinase**               | ₹3,499                    | Fail                  | Strong (SM-2; 10/d free cap)      | Strong (trap-distractor drills)   | Partial (separate drill)     | Fail                             |
+| **NEETPGAI**             | Free / ₹2,499 Pro         | Fail                  | Strong (auto SM-2)                | Strong (Bloom + 1,001 cells)      | Fail                         | Partial (SRS locked)             |
+| **Reflex**               | ₹1,499                    | Fail                  | None                              | Moderate (INI-CET PYQs)           | Fail                         | Fail                             |
+| **Anki**                 | Free / ₹2,499 iOS         | Strong (manual/slow)  | Best (FSRS-6)                     | Strong (filtered decks)           | Partial (post-reveal)        | Best (`.apkg` / TSV)             |
+| **Recall (Target)**      | **₹2,499 (M5)**           | **Best (≤10s batch)** | **Best (FSRS + visible reasons)** | **Strong (unseen + note recall)** | **Best (inline pre-submit)** | **Best (JSON/CSV + M4 `.apkg`)** |
 
 ## 2. Top 6 Swarm-Validated Product Decisions
 

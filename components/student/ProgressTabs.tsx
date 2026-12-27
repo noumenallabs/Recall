@@ -1,15 +1,19 @@
-'use client';
+"use client";
 
-import type {ReactNode} from 'react';
-import type {ActivityDay, ReadinessBand, SubjectReadinessRow} from '../../lib/traps';
-import {Tabs, type TabItem} from '../ui/Tabs';
-import {ActivityCalendar} from './ActivityCalendar';
+import type { ReactNode } from "react";
+import type {
+  ActivityDay,
+  ReadinessBand,
+  SubjectReadinessRow,
+} from "../../lib/traps";
+import { Tabs, type TabItem } from "../ui/Tabs";
+import { ActivityCalendar } from "./ActivityCalendar";
 
 const BAND_LABEL: Record<ReadinessBand, string> = {
-  ready: 'Strong',
-  close: 'Fair',
-  weak: 'Weak',
-  insufficient: 'Not enough answers yet',
+  ready: "Strong",
+  close: "Fair",
+  weak: "Weak",
+  insufficient: "Not enough answers yet",
 };
 
 export function ProgressTabs({
@@ -25,16 +29,18 @@ export function ProgressTabs({
   activityDays: ReadonlyArray<ActivityDay> | null;
   today: string;
 }) {
-  const items: ReadonlyArray<TabItem<'subjects' | 'pacing' | 'calendar'>> = [
+  const items: ReadonlyArray<TabItem<"subjects" | "pacing" | "calendar">> = [
     {
-      id: 'subjects',
-      label: 'Subjects',
+      id: "subjects",
+      label: "Subjects",
       content: (
         <div className="student-section">
           {readiness && readiness.length > 0 ? (
             <div className="student-section">
               <div className="ms2-section__head">
-                <h2 id="readiness-h" className="ms2-h2">Projected recall</h2>
+                <h2 id="readiness-h" className="ms2-h2">
+                  Projected recall
+                </h2>
                 <span className="ms2-meta">weakest first · min 10 studied</span>
               </div>
               <ul className="student-list" aria-labelledby="readiness-h">
@@ -44,12 +50,14 @@ export function ProgressTabs({
                       <span className="student-row__title">{row.subject}</span>
                       <span className="ui-small student-muted ui-num">
                         {row.studied} of {row.total} studied
-                        {row.dueNow > 0 ? ` · ${row.dueNow} due` : ''}
+                        {row.dueNow > 0 ? ` · ${row.dueNow} due` : ""}
                       </span>
                     </div>
                     <div className="student-actions-row">
                       {row.projectedRecall !== null ? (
-                        <span className="ui-small ui-num">{Math.round(row.projectedRecall * 100)}%</span>
+                        <span className="ui-small ui-num">
+                          {Math.round(row.projectedRecall * 100)}%
+                        </span>
                       ) : null}
                       <span className="mp-band" data-band={row.band}>
                         {BAND_LABEL[row.band]}
@@ -59,7 +67,9 @@ export function ProgressTabs({
                 ))}
               </ul>
               <p className="ui-small student-muted">
-                Strong ≥ 80%, Fair 60–79%, Weak &lt; 60%. An estimate of what you’ll still remember at your exam sitting, from your own answers here. Not a measure of exam readiness.
+                Strong ≥ 80%, Fair 60–79%, Weak &lt; 60%. An estimate of what
+                you’ll still remember at your exam sitting, from your own
+                answers here. Not a measure of exam readiness.
               </p>
             </div>
           ) : null}
@@ -68,27 +78,34 @@ export function ProgressTabs({
       ),
     },
     {
-      id: 'pacing',
-      label: 'Pacing',
+      id: "pacing",
+      label: "Pacing",
       content: pacingSlot ?? (
         <section className="ms2-section" aria-labelledby="pace-h">
           <div className="ms2-section__head">
-            <h2 id="pace-h" className="ms2-h2">Pace by subject</h2>
+            <h2 id="pace-h" className="ms2-h2">
+              Pace by subject
+            </h2>
             <span className="ms2-meta">slowest first · mocks and practice</span>
           </div>
-          <p className="ms2-meta">Finish a practice set or timed mock to see your pace by subject.</p>
+          <p className="ms2-meta">
+            Finish a practice set or timed mock to see your pace by subject.
+          </p>
         </section>
       ),
     },
     {
-      id: 'calendar',
-      label: 'Calendar',
+      id: "calendar",
+      label: "Calendar",
       content: <ActivityCalendar days={activityDays ?? []} today={today} />,
     },
   ];
 
   return (
-    <section className="ms2-section" aria-label="Subjects, pacing, and calendar">
+    <section
+      className="ms2-section"
+      aria-label="Subjects, pacing, and calendar"
+    >
       <Tabs
         items={items}
         defaultValue="subjects"

@@ -4,11 +4,11 @@ export function SvgDefs() {
       aria-hidden="true"
       focusable="false"
       style={{
-        position: 'fixed',
+        position: "fixed",
         width: 0,
         height: 0,
-        overflow: 'hidden',
-        pointerEvents: 'none',
+        overflow: "hidden",
+        pointerEvents: "none",
       }}
     >
       <defs>
@@ -19,7 +19,14 @@ export function SvgDefs() {
           patternUnits="userSpaceOnUse"
           patternTransform="rotate(45)"
         >
-          <line x1="0" y1="0" x2="0" y2="6" stroke="var(--pen)" strokeWidth="1.25" />
+          <line
+            x1="0"
+            y1="0"
+            x2="0"
+            y2="6"
+            stroke="var(--pen)"
+            strokeWidth="1.25"
+          />
         </pattern>
         <pattern
           id="recall-hatch-ink"
@@ -28,7 +35,15 @@ export function SvgDefs() {
           patternUnits="userSpaceOnUse"
           patternTransform="rotate(45)"
         >
-          <line x1="0" y1="0" x2="0" y2="6" stroke="var(--ink-2)" strokeWidth="1.15" strokeOpacity="0.55" />
+          <line
+            x1="0"
+            y1="0"
+            x2="0"
+            y2="6"
+            stroke="var(--ink-2)"
+            strokeWidth="1.15"
+            strokeOpacity="0.55"
+          />
         </pattern>
         <pattern
           id="recall-hatch-buffer"
@@ -37,7 +52,15 @@ export function SvgDefs() {
           patternUnits="userSpaceOnUse"
           patternTransform="rotate(-45)"
         >
-          <line x1="0" y1="0" x2="0" y2="8" stroke="var(--ink-2)" strokeWidth="1" strokeOpacity="0.4" />
+          <line
+            x1="0"
+            y1="0"
+            x2="0"
+            y2="8"
+            stroke="var(--ink-2)"
+            strokeWidth="1"
+            strokeOpacity="0.4"
+          />
         </pattern>
 
         <symbol id="icon-repeat-loop" viewBox="0 0 14 14">
@@ -71,7 +94,14 @@ export function SvgDefs() {
           />
         </symbol>
         <symbol id="omr-answered" viewBox="0 0 20 20">
-          <rect x="2" y="2" width="16" height="16" rx="3" fill="var(--ink-blue)" />
+          <rect
+            x="2"
+            y="2"
+            width="16"
+            height="16"
+            rx="3"
+            fill="var(--ink-blue)"
+          />
         </symbol>
         <symbol id="omr-marked" viewBox="0 0 20 20">
           <rect
@@ -87,8 +117,20 @@ export function SvgDefs() {
           <path d="M12 2h5a1 1 0 0 1 1 1v5Z" fill="var(--ink)" />
         </symbol>
         <symbol id="omr-answered-marked" viewBox="0 0 20 20">
-          <rect x="2" y="2" width="16" height="16" rx="3" fill="var(--ink-blue)" />
-          <path d="M11.5 2h5.5a1 1 0 0 1 1 1v5.5Z" fill="var(--surface)" stroke="var(--ink)" strokeWidth="1" />
+          <rect
+            x="2"
+            y="2"
+            width="16"
+            height="16"
+            rx="3"
+            fill="var(--ink-blue)"
+          />
+          <path
+            d="M11.5 2h5.5a1 1 0 0 1 1 1v5.5Z"
+            fill="var(--surface)"
+            stroke="var(--ink)"
+            strokeWidth="1"
+          />
         </symbol>
         <symbol id="omr-current" viewBox="0 0 20 20">
           <rect
@@ -117,7 +159,15 @@ export function VerdictCheck({
   className?: string;
 }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 18 18" fill="none" aria-hidden="true" focusable="false" className={className}>
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 18 18"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+    >
       <path
         d="M3.2 9.6 L7.1 13.4 L14.8 4.8"
         stroke="var(--ok)"
@@ -125,7 +175,7 @@ export function VerdictCheck({
         strokeLinecap="round"
         strokeLinejoin="round"
         pathLength={1}
-        className={animate ? 'recall-pen-draw' : undefined}
+        className={animate ? "recall-pen-draw" : undefined}
       />
     </svg>
   );
@@ -143,7 +193,15 @@ export function VerdictCross({
   className?: string;
 }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 18 18" fill="none" aria-hidden="true" focusable="false" className={className}>
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 18 18"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+    >
       {ringed && (
         <path
           d="M9.4 1.8 C13.9 1.6 16.5 5.1 16.3 9.2 C16.1 13.4 12.7 16.4 8.7 16.3 C4.4 16.2 1.6 12.9 1.8 8.7 C2 4.9 4.8 2.1 8.4 1.9"
@@ -158,7 +216,7 @@ export function VerdictCross({
         strokeWidth="var(--svg-stroke-bold, 2)"
         strokeLinecap="round"
         pathLength={1}
-        className={animate ? 'recall-pen-draw recall-pen-draw--s1' : undefined}
+        className={animate ? "recall-pen-draw recall-pen-draw--s1" : undefined}
       />
       <path
         d="M12.8 5.2 L5.2 12.8"
@@ -166,7 +224,7 @@ export function VerdictCross({
         strokeWidth="var(--svg-stroke-bold, 2)"
         strokeLinecap="round"
         pathLength={1}
-        className={animate ? 'recall-pen-draw recall-pen-draw--s2' : undefined}
+        className={animate ? "recall-pen-draw recall-pen-draw--s2" : undefined}
       />
     </svg>
   );
@@ -180,7 +238,15 @@ export function TrapUnderline({
   className?: string;
 }) {
   return (
-    <svg width={width} height="6" viewBox="0 0 48 6" fill="none" aria-hidden="true" focusable="false" className={className}>
+    <svg
+      width={width}
+      height="6"
+      viewBox="0 0 48 6"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+    >
       <path
         d="M1.5 4.2 C14 1.9 33 1.7 46.5 3.6"
         stroke="var(--pen)"
@@ -193,26 +259,34 @@ export function TrapUnderline({
 
 export function OmrOptionRing({
   size = 28,
-  state = 'idle',
+  state = "idle",
   animate = false,
   className,
 }: {
   size?: number;
-  state?: 'idle' | 'selected' | 'correct' | 'wrong';
+  state?: "idle" | "selected" | "correct" | "wrong";
   animate?: boolean;
   className?: string;
 }) {
   const stroke =
-    state === 'correct'
-      ? 'var(--ok)'
-      : state === 'wrong'
-        ? 'var(--pen)'
-        : state === 'selected'
-          ? 'var(--ink-blue)'
-          : 'var(--line-strong)';
-  const active = state !== 'idle';
+    state === "correct"
+      ? "var(--ok)"
+      : state === "wrong"
+        ? "var(--pen)"
+        : state === "selected"
+          ? "var(--ink-blue)"
+          : "var(--line-strong)";
+  const active = state !== "idle";
   return (
-    <svg width={size} height={size} viewBox="0 0 28 28" fill="none" aria-hidden="true" focusable="false" className={className}>
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 28 28"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+    >
       {active ? (
         <path
           d="M14.8 2.4 C21.8 2.1 26 7.4 25.6 14.3 C25.2 21.1 20 25.8 13.4 25.6 C6.5 25.4 2.1 20.1 2.4 13.5 C2.7 7.1 7.6 2.8 13.4 2.6"
@@ -220,7 +294,7 @@ export function OmrOptionRing({
           strokeWidth="var(--svg-stroke-bold, 2)"
           strokeLinecap="round"
           pathLength={1}
-          className={animate ? 'recall-pen-draw' : undefined}
+          className={animate ? "recall-pen-draw" : undefined}
         />
       ) : (
         <circle cx="14" cy="14" r="11.2" stroke={stroke} strokeWidth="1.4" />
@@ -229,25 +303,60 @@ export function OmrOptionRing({
   );
 }
 
-export type SessionMode = 'daily' | 'diagnostic' | 'recheck' | 'blind' | 'bank' | 'study' | 'hunt' | 'mock';
+export type SessionMode =
+  | "daily"
+  | "diagnostic"
+  | "recheck"
+  | "blind"
+  | "bank"
+  | "study"
+  | "hunt"
+  | "mock";
 
 export function ConfidenceStroke({
   level,
   className,
 }: {
-  level: 'sure' | 'unsure' | 'guess';
+  level: "sure" | "unsure" | "guess";
   className?: string;
 }) {
   return (
-    <svg width={32} height={10} viewBox="0 0 32 10" fill="none" aria-hidden="true" focusable="false" className={className}>
-      {level === 'sure' && (
-        <path d="M2 5.4 C11 4.6 21 4.5 30 5.1" stroke="var(--ink-blue)" strokeWidth="2.4" strokeLinecap="round" />
+    <svg
+      width={32}
+      height={10}
+      viewBox="0 0 32 10"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+    >
+      {level === "sure" && (
+        <path
+          d="M2 5.4 C11 4.6 21 4.5 30 5.1"
+          stroke="var(--ink-blue)"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+        />
       )}
-      {level === 'unsure' && (
-        <path d="M2 5.5 Q6 2.2 10 5.5 T18 5.5 T26 5.5 T30 5" stroke="var(--ink-2)" strokeWidth="1.5" strokeLinecap="round" />
+      {level === "unsure" && (
+        <path
+          d="M2 5.5 Q6 2.2 10 5.5 T18 5.5 T26 5.5 T30 5"
+          stroke="var(--ink-2)"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
       )}
-      {level === 'guess' && (
-        <line x1="2" y1="5" x2="30" y2="5" stroke="var(--ink-2)" strokeWidth="1.5" strokeDasharray="3.2 3.2" strokeLinecap="round" />
+      {level === "guess" && (
+        <line
+          x1="2"
+          y1="5"
+          x2="30"
+          y2="5"
+          stroke="var(--ink-2)"
+          strokeWidth="1.5"
+          strokeDasharray="3.2 3.2"
+          strokeLinecap="round"
+        />
       )}
     </svg>
   );
@@ -262,78 +371,245 @@ export function MissReasonGlyph({
   size?: number;
   className?: string;
 }) {
-  const sw = 'var(--svg-stroke, 1.5)';
+  const sw = "var(--svg-stroke, 1.5)";
   const normalized = reason.toLowerCase();
-  const isTrap = normalized.includes('trap');
-  const isMixed = normalized.includes('mix');
-  const isMisread = normalized.includes('misread') || normalized.includes('read');
+  const isTrap = normalized.includes("trap");
+  const isMixed = normalized.includes("mix");
+  const isMisread =
+    normalized.includes("misread") || normalized.includes("read");
   return (
-    <svg width={size} height={size} viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false" className={className}>
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 20 20"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+    >
       {isTrap ? (
         <>
-          <path d="M10 3.2v7.6" stroke="var(--pen)" strokeWidth="2.1" strokeLinecap="round" />
+          <path
+            d="M10 3.2v7.6"
+            stroke="var(--pen)"
+            strokeWidth="2.1"
+            strokeLinecap="round"
+          />
           <circle cx="10" cy="14.6" r="1.25" fill="var(--pen)" />
-          <path d="M5.5 4.8 L3.2 3.5 M14.5 4.8 L16.8 3.5" stroke="var(--pen)" strokeWidth="1.3" strokeLinecap="round" />
+          <path
+            d="M5.5 4.8 L3.2 3.5 M14.5 4.8 L16.8 3.5"
+            stroke="var(--pen)"
+            strokeWidth="1.3"
+            strokeLinecap="round"
+          />
         </>
       ) : isMixed ? (
         <>
-          <path d="M4 7.2h11.5M12.5 4.5l3 2.7-3 2.7" stroke="var(--ink-blue)" strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M16 12.8H4.5M7.5 10.1l-3 2.7 3 2.7" stroke="var(--ink-blue)" strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" />
+          <path
+            d="M4 7.2h11.5M12.5 4.5l3 2.7-3 2.7"
+            stroke="var(--ink-blue)"
+            strokeWidth={sw}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M16 12.8H4.5M7.5 10.1l-3 2.7 3 2.7"
+            stroke="var(--ink-blue)"
+            strokeWidth={sw}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </>
       ) : isMisread ? (
         <>
-          <path d="M3 11.5 Q6.5 9 10 11.5 T17 11.5" stroke="var(--ink-2)" strokeWidth={sw} strokeLinecap="round" />
-          <path d="M7.5 15.8 L10 12.8 L12.5 15.8" stroke="var(--ink-blue)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          <path
+            d="M3 11.5 Q6.5 9 10 11.5 T17 11.5"
+            stroke="var(--ink-2)"
+            strokeWidth={sw}
+            strokeLinecap="round"
+          />
+          <path
+            d="M7.5 15.8 L10 12.8 L12.5 15.8"
+            stroke="var(--ink-blue)"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </>
       ) : (
         <>
-          <path d="M7.8 6.4a2.4 2.4 0 1 1 3.7 2c-.9.6-1.5 1.1-1.5 2.1" stroke="var(--ink-2)" strokeWidth={sw} strokeLinecap="round" />
+          <path
+            d="M7.8 6.4a2.4 2.4 0 1 1 3.7 2c-.9.6-1.5 1.1-1.5 2.1"
+            stroke="var(--ink-2)"
+            strokeWidth={sw}
+            strokeLinecap="round"
+          />
           <circle cx="10" cy="13.1" r="0.9" fill="var(--ink-2)" />
-          <line x1="4.5" y1="16.2" x2="15.5" y2="16.2" stroke="var(--line-strong)" strokeWidth="1.4" strokeLinecap="round" />
+          <line
+            x1="4.5"
+            y1="16.2"
+            x2="15.5"
+            y2="16.2"
+            stroke="var(--line-strong)"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+          />
         </>
       )}
     </svg>
   );
 }
 
-export function TrapMarginHook({ size = 16, className }: { size?: number; className?: string }) {
+export function TrapMarginHook({
+  size = 16,
+  className,
+}: {
+  size?: number;
+  className?: string;
+}) {
   return (
-    <svg width={size} height={size} viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false" className={className}>
-      <path d="M3.5 2.5 C2.5 5 2.5 11 3.5 13.5 M3.5 8 H12.5 M9.8 5.5 L12.5 8 L9.8 10.5" stroke="var(--pen)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+    >
+      <path
+        d="M3.5 2.5 C2.5 5 2.5 11 3.5 13.5 M3.5 8 H12.5 M9.8 5.5 L12.5 8 L9.8 10.5"
+        stroke="var(--pen)"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
 
-export function ClearedMark({ size = 22, className }: { size?: number; className?: string }) {
+export function ClearedMark({
+  size = 22,
+  className,
+}: {
+  size?: number;
+  className?: string;
+}) {
   return (
-    <svg width={size} height={Math.round(size * 0.85)} viewBox="0 0 24 20" fill="none" aria-hidden="true" focusable="false" className={className}>
-      <path d="M2.5 10.5 L6.5 14.5 L14.5 5.5" stroke="var(--ok)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" pathLength={1} className="recall-pen-draw" />
-      <path d="M9.5 11.2 L12.8 14.5 L21.2 5.2" stroke="var(--ok)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" pathLength={1} className="recall-pen-draw recall-pen-draw--s2" />
+    <svg
+      width={size}
+      height={Math.round(size * 0.85)}
+      viewBox="0 0 24 20"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+    >
+      <path
+        d="M2.5 10.5 L6.5 14.5 L14.5 5.5"
+        stroke="var(--ok)"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        pathLength={1}
+        className="recall-pen-draw"
+      />
+      <path
+        d="M9.5 11.2 L12.8 14.5 L21.2 5.2"
+        stroke="var(--ok)"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        pathLength={1}
+        className="recall-pen-draw recall-pen-draw--s2"
+      />
     </svg>
   );
 }
 
-export function HuntReticleMark({ size = 28, className }: { size?: number; className?: string }) {
+export function HuntReticleMark({
+  size = 28,
+  className,
+}: {
+  size?: number;
+  className?: string;
+}) {
   return (
-    <svg width={size} height={size} viewBox="0 0 28 28" fill="none" aria-hidden="true" focusable="false" className={className}>
-      <circle cx="14" cy="14" r="8.5" stroke="var(--ink-blue)" strokeWidth="1.6" />
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 28 28"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+    >
+      <circle
+        cx="14"
+        cy="14"
+        r="8.5"
+        stroke="var(--ink-blue)"
+        strokeWidth="1.6"
+      />
       <circle cx="14" cy="14" r="2.2" fill="var(--ink-blue)" />
-      <path d="M14 2.5v4.5M14 21v4.5M2.5 14h4.5M21 14h4.5" stroke="var(--ink-blue)" strokeWidth="1.6" strokeLinecap="round" />
+      <path
+        d="M14 2.5v4.5M14 21v4.5M2.5 14h4.5M21 14h4.5"
+        stroke="var(--ink-blue)"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
 
-export function TrapTransitionGlyph({ size = 24, className }: { size?: number; className?: string }) {
+export function TrapTransitionGlyph({
+  size = 24,
+  className,
+}: {
+  size?: number;
+  className?: string;
+}) {
   return (
-    <svg width={size} height={14} viewBox="0 0 24 14" fill="none" aria-hidden="true" focusable="false" className={className}>
-      <path d="M3.5 4.2v5.6M0.7 7h5.6" stroke="var(--pen)" strokeWidth="1.5" strokeLinecap="round" />
-      <path d="M9 7h4.2M11.6 5.2 L13.4 7 L11.6 8.8" stroke="var(--ink-2)" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M16 7.3 L18.2 9.6 L22.5 4.4" stroke="var(--ok)" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+    <svg
+      width={size}
+      height={14}
+      viewBox="0 0 24 14"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+    >
+      <path
+        d="M3.5 4.2v5.6M0.7 7h5.6"
+        stroke="var(--pen)"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+      <path
+        d="M9 7h4.2M11.6 5.2 L13.4 7 L11.6 8.8"
+        stroke="var(--ink-2)"
+        strokeWidth="1.25"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M16 7.3 L18.2 9.6 L22.5 4.4"
+        stroke="var(--ok)"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
 
-export function TrapTallyBadge({ count, className }: { count: number; className?: string }) {
+export function TrapTallyBadge({
+  count,
+  className,
+}: {
+  count: number;
+  className?: string;
+}) {
   const capped = Math.min(Math.max(count, 0), 15);
   const groups = Math.ceil(capped / 5);
   if (groups === 0) return null;
@@ -388,27 +664,60 @@ export function EntryStatusGlyph({
   size = 16,
   className,
 }: {
-  status: 'saving' | 'saved' | 'failed' | 'keyDisputed';
+  status: "saving" | "saved" | "failed" | "keyDisputed";
   size?: number;
   className?: string;
 }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false" className={className}>
-      {status === 'saving' && (
-        <circle cx="8" cy="8" r="5" stroke="var(--ink-blue)" strokeWidth="1.6" strokeDasharray="16 10" strokeLinecap="round" />
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+    >
+      {status === "saving" && (
+        <circle
+          cx="8"
+          cy="8"
+          r="5"
+          stroke="var(--ink-blue)"
+          strokeWidth="1.6"
+          strokeDasharray="16 10"
+          strokeLinecap="round"
+        />
       )}
-      {status === 'saved' && (
-        <path d="M3 8.5 L6.4 11.8 L13 4.5" stroke="var(--ok)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      {status === "saved" && (
+        <path
+          d="M3 8.5 L6.4 11.8 L13 4.5"
+          stroke="var(--ok)"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       )}
-      {status === 'failed' && (
+      {status === "failed" && (
         <>
           <circle cx="8" cy="8" r="6" stroke="var(--pen)" strokeWidth="1.5" />
-          <path d="M8 4.8v3.8" stroke="var(--pen)" strokeWidth="1.7" strokeLinecap="round" />
+          <path
+            d="M8 4.8v3.8"
+            stroke="var(--pen)"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+          />
           <circle cx="8" cy="11.2" r="0.9" fill="var(--pen)" />
         </>
       )}
-      {status === 'keyDisputed' && (
-        <path d="M4 2.5v11M4 3h8l-1.8 2.8L12 8.5H4" stroke="var(--ink-blue)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      {status === "keyDisputed" && (
+        <path
+          d="M4 2.5v11M4 3h8l-1.8 2.8L12 8.5H4"
+          stroke="var(--ink-blue)"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       )}
     </svg>
   );
@@ -416,15 +725,58 @@ export function EntryStatusGlyph({
 
 export function ReceiptPerforation({ className }: { className?: string }) {
   return (
-    <div className={className ? `receipt-perforation ${className}` : 'receipt-perforation'} aria-hidden="true">
-      <svg width="12" height="16" viewBox="0 0 12 16" fill="none" style={{ flexShrink: 0 }}>
-        <path d="M0 1 A7 7 0 0 1 0 15" fill="var(--bg)" stroke="var(--line-strong)" strokeWidth="1.2" />
+    <div
+      className={
+        className ? `receipt-perforation ${className}` : "receipt-perforation"
+      }
+      aria-hidden="true"
+    >
+      <svg
+        width="12"
+        height="16"
+        viewBox="0 0 12 16"
+        fill="none"
+        style={{ flexShrink: 0 }}
+      >
+        <path
+          d="M0 1 A7 7 0 0 1 0 15"
+          fill="var(--bg)"
+          stroke="var(--line-strong)"
+          strokeWidth="1.2"
+        />
       </svg>
-      <svg width="100%" height="16" viewBox="0 0 100 16" preserveAspectRatio="none" fill="none" style={{ flex: 1 }}>
-        <line x1="0" y1="8" x2="100" y2="8" stroke="var(--line-strong)" strokeWidth="1.2" strokeDasharray="4 4" vectorEffect="non-scaling-stroke" />
+      <svg
+        width="100%"
+        height="16"
+        viewBox="0 0 100 16"
+        preserveAspectRatio="none"
+        fill="none"
+        style={{ flex: 1 }}
+      >
+        <line
+          x1="0"
+          y1="8"
+          x2="100"
+          y2="8"
+          stroke="var(--line-strong)"
+          strokeWidth="1.2"
+          strokeDasharray="4 4"
+          vectorEffect="non-scaling-stroke"
+        />
       </svg>
-      <svg width="12" height="16" viewBox="0 0 12 16" fill="none" style={{ flexShrink: 0 }}>
-        <path d="M12 1 A7 7 0 0 0 12 15" fill="var(--bg)" stroke="var(--line-strong)" strokeWidth="1.2" />
+      <svg
+        width="12"
+        height="16"
+        viewBox="0 0 12 16"
+        fill="none"
+        style={{ flexShrink: 0 }}
+      >
+        <path
+          d="M12 1 A7 7 0 0 0 12 15"
+          fill="var(--bg)"
+          stroke="var(--line-strong)"
+          strokeWidth="1.2"
+        />
       </svg>
     </div>
   );
@@ -435,28 +787,67 @@ export function RateDeltaArrow({
   size = 14,
   className,
 }: {
-  direction: 'better' | 'worse' | 'flat';
+  direction: "better" | "worse" | "flat";
   size?: number;
   className?: string;
 }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false" className={className}>
-      {direction === 'better' && (
-        <path d="M3 3.5 L10.5 10.5 M6 10.5 H10.5 V6" stroke="var(--ink-blue)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 14 14"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+    >
+      {direction === "better" && (
+        <path
+          d="M3 3.5 L10.5 10.5 M6 10.5 H10.5 V6"
+          stroke="var(--ink-blue)"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       )}
-      {direction === 'worse' && (
-        <path d="M3 10.5 L10.5 3.5 M6 3.5 H10.5 V8" stroke="var(--pen)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+      {direction === "worse" && (
+        <path
+          d="M3 10.5 L10.5 3.5 M6 3.5 H10.5 V8"
+          stroke="var(--pen)"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       )}
-      {direction === 'flat' && (
-        <path d="M2.5 7 H11.5 M8.8 4.5 L11.5 7 L8.8 9.5" stroke="var(--ink-2)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      {direction === "flat" && (
+        <path
+          d="M2.5 7 H11.5 M8.8 4.5 L11.5 7 L8.8 9.5"
+          stroke="var(--ink-2)"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       )}
     </svg>
   );
 }
 
-export function RepeatLoopIcon({ size = 14, className }: { size?: number; className?: string }) {
+export function RepeatLoopIcon({
+  size = 14,
+  className,
+}: {
+  size?: number;
+  className?: string;
+}) {
   return (
-    <svg width={size} height={size} viewBox="0 0 14 14" aria-hidden="true" focusable="false" className={className}>
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 14 14"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+    >
       <use href="#icon-repeat-loop" />
     </svg>
   );
@@ -467,16 +858,34 @@ export function OfflineSyncGlyph({
   size = 16,
   className,
 }: {
-  mode: 'offline' | 'syncing';
+  mode: "offline" | "syncing";
   size?: number;
   className?: string;
 }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false" className={className}>
-      {mode === 'offline' ? (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+    >
+      {mode === "offline" ? (
         <>
-          <path d="M4.5 12h7a2.5 2.5 0 0 0 .4-4.96A3.8 3.8 0 0 0 5.1 5.6" stroke="var(--ink-2)" strokeWidth="1.4" strokeLinecap="round" />
-          <path d="M2.2 2.2 L13.8 13.8" stroke="var(--ink-2)" strokeWidth="1.5" strokeLinecap="round" />
+          <path
+            d="M4.5 12h7a2.5 2.5 0 0 0 .4-4.96A3.8 3.8 0 0 0 5.1 5.6"
+            stroke="var(--ink-2)"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+          />
+          <path
+            d="M2.2 2.2 L13.8 13.8"
+            stroke="var(--ink-2)"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
         </>
       ) : (
         <use href="#icon-repeat-loop" x="1" y="1" width="14" height="14" />
@@ -490,45 +899,122 @@ export function UtilityGlyph({
   size = 16,
   className,
 }: {
-  kind: 'export' | 'danger' | 'filter-all' | 'filter-unseen' | 'filter-weak' | 'filter-mastered';
+  kind:
+    | "export"
+    | "danger"
+    | "filter-all"
+    | "filter-unseen"
+    | "filter-weak"
+    | "filter-mastered";
   size?: number;
   className?: string;
 }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false" className={className}>
-      {kind === 'export' && (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+    >
+      {kind === "export" && (
         <>
-          <path d="M8 2.5v7.5M5.2 5.2L8 2.5l2.8 2.7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M3 10.5v2.2a.8.8 0 0 0 .8.8h8.4a.8.8 0 0 0 .8-.8v-2.2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+          <path
+            d="M8 2.5v7.5M5.2 5.2L8 2.5l2.8 2.7"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M3 10.5v2.2a.8.8 0 0 0 .8.8h8.4a.8.8 0 0 0 .8-.8v-2.2"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
         </>
       )}
-      {kind === 'danger' && (
+      {kind === "danger" && (
         <>
-          <path d="M8 2.4 L14 13 H2 Z" stroke="var(--pen)" strokeWidth="1.5" strokeLinejoin="round" />
-          <path d="M8 6.4v3.1" stroke="var(--pen)" strokeWidth="1.5" strokeLinecap="round" />
+          <path
+            d="M8 2.4 L14 13 H2 Z"
+            stroke="var(--pen)"
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M8 6.4v3.1"
+            stroke="var(--pen)"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
           <circle cx="8" cy="11.2" r="0.75" fill="var(--pen)" />
         </>
       )}
-      {kind === 'filter-all' && (
+      {kind === "filter-all" && (
         <>
-          <rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1" stroke="currentColor" strokeWidth="1.3" />
-          <rect x="9" y="2.5" width="4.5" height="4.5" rx="1" fill="var(--ink-blue)" />
-          <rect x="2.5" y="9" width="4.5" height="4.5" rx="1" fill="var(--ok)" />
+          <rect
+            x="2.5"
+            y="2.5"
+            width="4.5"
+            height="4.5"
+            rx="1"
+            stroke="currentColor"
+            strokeWidth="1.3"
+          />
+          <rect
+            x="9"
+            y="2.5"
+            width="4.5"
+            height="4.5"
+            rx="1"
+            fill="var(--ink-blue)"
+          />
+          <rect
+            x="2.5"
+            y="9"
+            width="4.5"
+            height="4.5"
+            rx="1"
+            fill="var(--ok)"
+          />
           <rect x="9" y="9" width="4.5" height="4.5" rx="1" fill="var(--pen)" />
         </>
       )}
-      {kind === 'filter-unseen' && (
-        <rect x="3" y="3" width="10" height="10" rx="2" stroke="currentColor" strokeWidth="1.4" strokeDasharray="2.5 2" />
+      {kind === "filter-unseen" && (
+        <rect
+          x="3"
+          y="3"
+          width="10"
+          height="10"
+          rx="2"
+          stroke="currentColor"
+          strokeWidth="1.4"
+          strokeDasharray="2.5 2"
+        />
       )}
-      {kind === 'filter-weak' && (
+      {kind === "filter-weak" && (
         <>
           <circle cx="8" cy="8" r="5.2" stroke="var(--pen)" strokeWidth="1.4" />
-          <path d="M8 5.2v3.2" stroke="var(--pen)" strokeWidth="1.5" strokeLinecap="round" />
+          <path
+            d="M8 5.2v3.2"
+            stroke="var(--pen)"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
           <circle cx="8" cy="10.6" r="0.75" fill="var(--pen)" />
         </>
       )}
-      {kind === 'filter-mastered' && (
-        <path d="M3.2 8.4 L6.4 11.6 L13 4.8" stroke="var(--ok)" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+      {kind === "filter-mastered" && (
+        <path
+          d="M3.2 8.4 L6.4 11.6 L13 4.8"
+          stroke="var(--ok)"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       )}
     </svg>
   );

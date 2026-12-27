@@ -71,7 +71,7 @@ Acceptance: a week of data giving p75 Check-to-verdict, p75 INP and TTFB for `/`
   rewritten `/` still gets `private, no-store` from the global rule, which is what we want for
   browsers (a signed-in user must never get a cached landing). Edge caching is added only on the
   rewrite response: the proxy sets `Vercel-CDN-Cache-Control: s-maxage=3600,
-  stale-while-revalidate=86400` there. Browsers and other proxies keep seeing `no-store`.
+stale-while-revalidate=86400` there. Browsers and other proxies keep seeing `no-store`.
   Verify on a preview deploy that Vercel's cache key does not mix cookie and no-cookie requests
   (the proxy runs before the cache lookup on Vercel; confirm with `x-vercel-cache` on `/` with
   and without a session cookie). If that cannot be confirmed, ship 1.1 without the CDN header:
@@ -113,13 +113,14 @@ Acceptance: a week of data giving p75 Check-to-verdict, p75 INP and TTFB for `/`
 
 Patchy signal is more common than being fully offline in India. When `answerAction` fails with
 a network error (not a server refusal):
+
 - keep the question, the choice and the request key QuizFlow already holds;
 - show "No signal. Your answer is kept and will be sent when you're back." with a Retry button;
 - retry automatically on the `online` event and on `visibilitychange`; the request key makes a
   resend safe, never a second answer;
 - block Next until it is sent (no queue, no storage, nothing to sync later).
-Tests: Playwright `context.setOffline(true)` during Check, then back online: one attempt
-recorded, verdict shown.
+  Tests: Playwright `context.setOffline(true)` during Check, then back online: one attempt
+  recorded, verdict shown.
 
 ### 1.6 Database connections (owner settings plus one code change)
 
@@ -151,6 +152,7 @@ Build only if 1.5's logs show students failing to send answers for longer than a
 Server action ids change with every build, and `/offline` would run cached code from an older
 build, so a flush after any deploy would fail ("Failed to find Server Action"); Vercel's skew
 protection is a paid feature. A service worker cannot call server actions at all.
+
 - `POST /api/answers/batch` (route handler, fixed URL), body
   `{v: 1, userKey, answers: [{itemId, chosen, confidence, requestKey, day}]}`, max 50.
 - Same-site check copied from `app/start/route.ts` (`Sec-Fetch-Site`, with the `Origin`
@@ -247,17 +249,17 @@ server-component design, so only with evidence.
 
 ## Order and size
 
-| Step | Size | Gate |
-|---|---|---|
-| 0.1–0.4 measurement | S | owner enables Speed Insights |
-| 1.1 static landing | S | preview check of edge cache keys |
-| 1.2 skeletons (nav prefetch off) | S | — |
-| 1.4 Check feedback, 1.7 small items | S | — |
-| 1.5 auto-retry on lost signal | S | — |
-| 1.6 pooled host + attachDatabasePool | XS + owner | preview deploy test |
-| 1.3 streaming Home | S | 0.x data |
-| 2.x offline paper (incl. migration) | L | 1.5 logs or owner request |
-| 3 local stats cache | M | 0.x data |
+| Step                                 | Size       | Gate                             |
+| ------------------------------------ | ---------- | -------------------------------- |
+| 0.1–0.4 measurement                  | S          | owner enables Speed Insights     |
+| 1.1 static landing                   | S          | preview check of edge cache keys |
+| 1.2 skeletons (nav prefetch off)     | S          | —                                |
+| 1.4 Check feedback, 1.7 small items  | S          | —                                |
+| 1.5 auto-retry on lost signal        | S          | —                                |
+| 1.6 pooled host + attachDatabasePool | XS + owner | preview deploy test              |
+| 1.3 streaming Home                   | S          | 0.x data                         |
+| 2.x offline paper (incl. migration)  | L          | 1.5 logs or owner request        |
+| 3 local stats cache                  | M          | 0.x data                         |
 
 Each step is its own PR with tests. Database changes only in 2.2, rehearsed and applied with
 the owner's OK.

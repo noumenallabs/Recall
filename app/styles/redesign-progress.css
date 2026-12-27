@@ -30,7 +30,9 @@ main:has(.ms2) {
 
 @media (min-width: 960px) {
   main:has(.ms2) {
-    padding: 28px max(var(--space-4), 4vw, calc(50% - var(--container-wide) / 2)) var(--space-8);
+    padding: 28px
+      max(var(--space-4), 4vw, calc(50% - var(--container-wide) / 2))
+      var(--space-8);
   }
   .ms2 {
     width: min(var(--container-wide), 100%);

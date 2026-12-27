@@ -1,12 +1,19 @@
-'use client';
+"use client";
 
-import {useCallback, useEffect, useId, useLayoutEffect, useRef, useState} from 'react';
-import {createPortal} from 'react-dom';
-import {buttonClassName} from '../ui/Button';
-import {useDialogFocusTrap} from '../ui/useDialogFocusTrap';
-import {HOME_TOUR_KEY} from './home-tour-key';
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
+import { createPortal } from "react-dom";
+import { buttonClassName } from "../ui/Button";
+import { useDialogFocusTrap } from "../ui/useDialogFocusTrap";
+import { HOME_TOUR_KEY } from "./home-tour-key";
 
-export {HOME_TOUR_KEY};
+export { HOME_TOUR_KEY };
 
 export type TourStep = {
   /** Matches a data-tour attribute on Home. A step whose target isn't on screen is skipped. */
@@ -15,12 +22,12 @@ export type TourStep = {
   body: string;
 };
 
-type Rect = {top: number; left: number; width: number; height: number};
+type Rect = { top: number; left: number; width: number; height: number };
 
 const PAD = 6;
 const GAP = 12;
 const CARD_W = 320;
-const FALLBACK_FOCUS_SELECTORS = ['#home-h1', 'main.student-main'] as const;
+const FALLBACK_FOCUS_SELECTORS = ["#home-h1", "main.student-main"] as const;
 
 function readSeen(): boolean {
   try {
@@ -47,8 +54,14 @@ function findTarget(target: string): HTMLElement | null {
  * "Show me" walks the screen one part at a time; "No thanks" or Esc ends it for good.
  * Open it again with /?tour=1 (the first-week list links there).
  */
-export function HomeTour({steps, offer}: {steps: TourStep[]; offer: boolean}) {
-  const [phase, setPhase] = useState<'hidden' | 'offer' | 'touring'>('hidden');
+export function HomeTour({
+  steps,
+  offer,
+}: {
+  steps: TourStep[];
+  offer: boolean;
+}) {
+  const [phase, setPhase] = useState<"hidden" | "offer" | "touring">("hidden");
   const [index, setIndex] = useState(0);
   const [rect, setRect] = useState<Rect | null>(null);
   const [live, setLive] = useState<TourStep[]>([]);
@@ -61,33 +74,38 @@ export function HomeTour({steps, offer}: {steps: TourStep[]; offer: boolean}) {
     const onScreen = steps.filter((s) => findTarget(s.target) !== null);
     if (onScreen.length === 0) {
       markSeen();
-      setPhase('hidden');
+      setPhase("hidden");
       return;
     }
     setLive(onScreen);
     setIndex(0);
-    setPhase('touring');
+    setPhase("touring");
   }, [steps]);
 
   const end = useCallback(() => {
     markSeen();
-    setPhase('hidden');
+    setPhase("hidden");
     setRect(null);
     const url = new URL(window.location.href);
-    if (url.searchParams.has('tour')) {
-      url.searchParams.delete('tour');
-      window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+    if (url.searchParams.has("tour")) {
+      url.searchParams.delete("tour");
+      window.history.replaceState(
+        null,
+        "",
+        url.pathname + url.search + url.hash,
+      );
     }
   }, []);
 
   useEffect(() => {
-    const asked = new URLSearchParams(window.location.search).get('tour') === '1';
+    const asked =
+      new URLSearchParams(window.location.search).get("tour") === "1";
     if (asked) begin();
-    else if (offer && !readSeen()) setPhase('offer');
+    else if (offer && !readSeen()) setPhase("offer");
   }, [offer, begin]);
 
-  const step = phase === 'touring' ? live[index] : undefined;
-  const isTouring = phase === 'touring' && Boolean(step && rect);
+  const step = phase === "touring" ? live[index] : undefined;
+  const isTouring = phase === "touring" && Boolean(step && rect);
 
   useDialogFocusTrap({
     active: isTouring,
@@ -103,7 +121,12 @@ export function HomeTour({steps, offer}: {steps: TourStep[]; offer: boolean}) {
     const el = findTarget(step.target);
     if (!el) return;
     const r = el.getBoundingClientRect();
-    const next = {top: r.top - PAD, left: r.left - PAD, width: r.width + PAD * 2, height: r.height + PAD * 2};
+    const next = {
+      top: r.top - PAD,
+      left: r.left - PAD,
+      width: r.width + PAD * 2,
+      height: r.height + PAD * 2,
+    };
     setRect((prev) =>
       prev &&
       prev.top === next.top &&
@@ -119,8 +142,12 @@ export function HomeTour({steps, offer}: {steps: TourStep[]; offer: boolean}) {
     if (!step) return;
     const el = findTarget(step.target);
     if (!el) return;
-    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    el.scrollIntoView({block: 'center', behavior: smooth ? 'smooth' : 'auto'});
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)")
+      .matches;
+    el.scrollIntoView({
+      block: "center",
+      behavior: smooth ? "smooth" : "auto",
+    });
     measure();
     const settle = window.setTimeout(measure, smooth ? 350 : 0);
     let rafId = 0;
@@ -131,13 +158,13 @@ export function HomeTour({steps, offer}: {steps: TourStep[]; offer: boolean}) {
         measure();
       });
     };
-    window.addEventListener('resize', scheduleMeasure);
-    window.addEventListener('scroll', scheduleMeasure, true);
+    window.addEventListener("resize", scheduleMeasure);
+    window.addEventListener("scroll", scheduleMeasure, true);
     return () => {
       window.clearTimeout(settle);
       if (rafId !== 0) window.cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', scheduleMeasure);
-      window.removeEventListener('scroll', scheduleMeasure, true);
+      window.removeEventListener("resize", scheduleMeasure);
+      window.removeEventListener("scroll", scheduleMeasure, true);
     };
   }, [step, measure]);
 
@@ -146,15 +173,25 @@ export function HomeTour({steps, offer}: {steps: TourStep[]; offer: boolean}) {
     cardRef.current?.focus();
   }, [isTouring, index]);
 
-  if (phase === 'offer') {
+  if (phase === "offer") {
     return (
       <aside className="tour-offer" aria-label="Tour of Home">
-        <p className="tour-offer__text">New here? See what’s on this screen in a few quick steps.</p>
+        <p className="tour-offer__text">
+          New here? See what’s on this screen in a few quick steps.
+        </p>
         <div className="tour-offer__actions">
-          <button type="button" className={buttonClassName('primary', 'md')} onClick={begin}>
+          <button
+            type="button"
+            className={buttonClassName("primary", "md")}
+            onClick={begin}
+          >
             Show me
           </button>
-          <button type="button" className={buttonClassName('ghost', 'md')} onClick={end}>
+          <button
+            type="button"
+            className={buttonClassName("ghost", "md")}
+            onClick={end}
+          >
             No thanks
           </button>
         </div>
@@ -162,11 +199,11 @@ export function HomeTour({steps, offer}: {steps: TourStep[]; offer: boolean}) {
     );
   }
 
-  if (!step || !rect || typeof document === 'undefined') return null;
+  if (!step || !rect || typeof document === "undefined") return null;
 
   const last = index === live.length - 1;
-  const vw = typeof window === 'undefined' ? 1024 : window.innerWidth;
-  const vh = typeof window === 'undefined' ? 768 : window.innerHeight;
+  const vw = typeof window === "undefined" ? 1024 : window.innerWidth;
+  const vh = typeof window === "undefined" ? 768 : window.innerHeight;
   const cardW = Math.min(CARD_W, vw - 24);
   const below = rect.top + rect.height + GAP + 180 < vh || rect.top < 200;
   const cardTop = below ? rect.top + rect.height + GAP : undefined;
@@ -193,29 +230,42 @@ export function HomeTour({steps, offer}: {steps: TourStep[]; offer: boolean}) {
         aria-labelledby={titleId}
         aria-describedby={bodyId}
         tabIndex={-1}
-        style={{top: cardTop, bottom: cardBottom, left: cardLeft, width: cardW}}
+        style={{
+          top: cardTop,
+          bottom: cardBottom,
+          left: cardLeft,
+          width: cardW,
+        }}
       >
         <p className="tour__count ui-num">
           {index + 1} of {live.length}
         </p>
-        <h2 id={titleId} className="tour__title">{step.title}</h2>
-        <p id={bodyId} className="tour__body">{step.body}</p>
+        <h2 id={titleId} className="tour__title">
+          {step.title}
+        </h2>
+        <p id={bodyId} className="tour__body">
+          {step.body}
+        </p>
         <div className="tour__actions">
           <button type="button" className="tour__skip" onClick={end}>
-            {last ? 'Close' : 'Skip tour'}
+            {last ? "Close" : "Skip tour"}
           </button>
           <div className="tour__nav">
             {index > 0 ? (
-              <button type="button" className={buttonClassName('secondary', 'md')} onClick={() => setIndex(index - 1)}>
+              <button
+                type="button"
+                className={buttonClassName("secondary", "md")}
+                onClick={() => setIndex(index - 1)}
+              >
                 Back
               </button>
             ) : null}
             <button
               type="button"
-              className={buttonClassName('primary', 'md')}
+              className={buttonClassName("primary", "md")}
               onClick={() => (last ? end() : setIndex(index + 1))}
             >
-              {last ? 'Done' : 'Next'}
+              {last ? "Done" : "Next"}
             </button>
           </div>
         </div>

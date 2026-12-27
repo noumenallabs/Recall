@@ -1,35 +1,55 @@
-import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
-import {readdir, readFile} from 'node:fs/promises';
-import {describe, it, test} from 'node:test';
-import {PGlite} from '@electric-sql/pglite';
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { readdir, readFile } from "node:fs/promises";
+import { describe, it, test } from "node:test";
+import { PGlite } from "@electric-sql/pglite";
 import {
   createReminderRuntimeCache,
   runReminderDispatch,
-} from '../lib/reminder-dispatch.ts';
-import {addDaysIso} from '../lib/countdown-planner.mjs';
+} from "../lib/reminder-dispatch.ts";
+import { addDaysIso } from "../lib/countdown-planner.mjs";
 
-async function loadMigrations(db, {stopBefore} = {}) {
-  await db.exec(await readFile('postgres/bootstrap-roles.sql', 'utf8'));
-  const files = (await readdir('postgres/migrations'))
-    .filter((f) => f.endsWith('.sql'))
+async function loadMigrations(db, { stopBefore } = {}) {
+  await db.exec(await readFile("postgres/bootstrap-roles.sql", "utf8"));
+  const files = (await readdir("postgres/migrations"))
+    .filter((f) => f.endsWith(".sql"))
     .sort();
   for (const file of files) {
     if (stopBefore && file === stopBefore) break;
-    await db.exec(await readFile(`postgres/migrations/${file}`, 'utf8'));
+    await db.exec(await readFile(`postgres/migrations/${file}`, "utf8"));
   }
 }
 
 async function seedPublishedQuestions(db, count) {
   const concepts = [
-    {conceptId: 'MED-rem-1', subject: 'Medicine', title: 'Reminder concept 1', aliases: []},
-    {conceptId: 'SUR-rem-2', subject: 'Surgery', title: 'Reminder concept 2', aliases: []},
-    {conceptId: 'PAT-rem-3', subject: 'Pathology', title: 'Reminder concept 3', aliases: []},
-    {conceptId: 'OBS-rem-4', subject: 'OBG', title: 'Reminder concept 4', aliases: []},
+    {
+      conceptId: "MED-rem-1",
+      subject: "Medicine",
+      title: "Reminder concept 1",
+      aliases: [],
+    },
+    {
+      conceptId: "SUR-rem-2",
+      subject: "Surgery",
+      title: "Reminder concept 2",
+      aliases: [],
+    },
+    {
+      conceptId: "PAT-rem-3",
+      subject: "Pathology",
+      title: "Reminder concept 3",
+      aliases: [],
+    },
+    {
+      conceptId: "OBS-rem-4",
+      subject: "OBG",
+      title: "Reminder concept 4",
+      aliases: [],
+    },
   ];
   for (const c of concepts) {
     await db.query(
-      'insert into traps.concepts(concept_id, subject, title, aliases) values($1, $2, $3, $4) on conflict do nothing',
+      "insert into traps.concepts(concept_id, subject, title, aliases) values($1, $2, $3, $4) on conflict do nothing",
       [c.conceptId, c.subject, c.title, c.aliases],
     );
   }
@@ -68,7 +88,7 @@ async function seedPublishedQuestions(db, count) {
     [itemIds, versionIds, conceptIds],
   );
 
-  return {itemIds, versionIds, conceptIds};
+  return { itemIds, versionIds, conceptIds };
 }
 
 async function mkStudent(db) {
@@ -80,28 +100,31 @@ async function mkStudent(db) {
   return id;
 }
 
-describe('SQL traps.reminder_candidates and traps.mark_reminded_batch', () => {
-  test('enforces JWT rejection (42501), window/day/goal/due filtering, limit, parity with student_daily_size, and mark_reminded_batch', async (t) => {
+describe("SQL traps.reminder_candidates and traps.mark_reminded_batch", () => {
+  test("enforces JWT rejection (42501), window/day/goal/due filtering, limit, parity with student_daily_size, and mark_reminded_batch", async (t) => {
     const db = new PGlite();
     t.after(() => db.close());
     await loadMigrations(db);
 
-    const {itemIds, versionIds, conceptIds} = await seedPublishedQuestions(db, 40);
-    const today = (await db.query('select traps.today()::text as d')).rows[0].d;
+    const { itemIds, versionIds, conceptIds } = await seedPublishedQuestions(
+      db,
+      40,
+    );
+    const today = (await db.query("select traps.today()::text as d")).rows[0].d;
     const target20 = addDaysIso(today, 20);
 
     const asStudent = async (userId, expr, args = []) =>
       db.transaction(async (tx) => {
-        await tx.exec('set local role recall_web');
+        await tx.exec("set local role recall_web");
         await tx.query("select set_config('request.jwt.claims', $1, true)", [
-          JSON.stringify({sub: userId}),
+          JSON.stringify({ sub: userId }),
         ]);
         return tx.query(`select ${expr} as res`, args);
       });
 
     const asCron = async (expr, args = []) =>
       db.transaction(async (tx) => {
-        await tx.exec('set local role recall_web');
+        await tx.exec("set local role recall_web");
         return tx.query(`select ${expr} as res`, args);
       });
 
@@ -109,7 +132,7 @@ describe('SQL traps.reminder_candidates and traps.mark_reminded_batch', () => {
     // -> Asia/Kolkata (UTC+5:30): 2027-03-10 08:45 (525 min)
     // -> America/New_York (EDT UTC-4? March 10 2027 is EST UTC-5): 2027-03-09 22:15 (1335 min)
     // -> UTC: 2027-03-10 03:15 (195 min)
-    const nowIso = '2027-03-10T03:15:00Z';
+    const nowIso = "2027-03-10T03:15:00Z";
 
     const sDueIst = await mkStudent(db);
     const sDueUtc = await mkStudent(db);
@@ -120,14 +143,23 @@ describe('SQL traps.reminder_candidates and traps.mark_reminded_batch', () => {
     const sInvalidTz = await mkStudent(db);
 
     // 1. Security-definer JWT checks still fail with 42501 for students
-    await assert.rejects(asStudent(sDueIst, 'traps.reminder_candidates()'), {code: '42501'});
+    await assert.rejects(asStudent(sDueIst, "traps.reminder_candidates()"), {
+      code: "42501",
+    });
     await assert.rejects(
-      asStudent(sDueIst, 'traps.reminder_candidates($1::timestamptz, $2::int, $3::int)', [nowIso, 60, 10]),
-      {code: '42501'},
+      asStudent(
+        sDueIst,
+        "traps.reminder_candidates($1::timestamptz, $2::int, $3::int)",
+        [nowIso, 60, 10],
+      ),
+      { code: "42501" },
     );
     await assert.rejects(
-      asStudent(sDueIst, 'traps.mark_reminded_batch($1::uuid[], $2::date[])', [[sDueIst], ['2027-03-10']]),
-      {code: '42501'},
+      asStudent(sDueIst, "traps.mark_reminded_batch($1::uuid[], $2::date[])", [
+        [sDueIst],
+        ["2027-03-10"],
+      ]),
+      { code: "42501" },
     );
 
     // Configure prefs for each student
@@ -141,7 +173,16 @@ describe('SQL traps.reminder_candidates and traps.mark_reminded_batch', () => {
          ($5, 'neetpg', '08:30', 'Asia/Kolkata', true, 'email', null, $8::date, 15),
          ($6, 'neetpg', '08:30', 'Asia/Kolkata', true, 'email', null, $8::date, 60),
          ($7, 'neetpg', '08:30', 'Invalid/Zone_Name', true, 'email', null, null, 60)`,
-      [sDueIst, sDueUtc, sOutOfWindow, sAlreadyReminded, sGoalMet, sNoDue, sInvalidTz, target20],
+      [
+        sDueIst,
+        sDueUtc,
+        sOutOfWindow,
+        sAlreadyReminded,
+        sGoalMet,
+        sNoDue,
+        sInvalidTz,
+        target20,
+      ],
     );
 
     await db.query(
@@ -151,14 +192,30 @@ describe('SQL traps.reminder_candidates and traps.mark_reminded_batch', () => {
     );
 
     // Give due items to everyone except sNoDue
-    for (const sid of [sDueIst, sDueUtc, sOutOfWindow, sAlreadyReminded, sGoalMet, sInvalidTz]) {
+    for (const sid of [
+      sDueIst,
+      sDueUtc,
+      sOutOfWindow,
+      sAlreadyReminded,
+      sGoalMet,
+      sInvalidTz,
+    ]) {
       await db.query(
         `insert into traps.item_schedule(student_id, item_id, concept_id, interval_days, due_on, reps, lapses, last_at)
          values
            ($1, $2, $3, 1, $8::date, 0, 1, now() - interval '3 days'),
            ($1, $4, $5, 5, $8::date + 2, 2, 0, now() - interval '2 days'),
            ($1, $6, $7, 20, $8::date + 10, 4, 0, now() - interval '2 days')`,
-        [sid, itemIds[0], conceptIds[0], itemIds[1], conceptIds[1], itemIds[2], conceptIds[2], today],
+        [
+          sid,
+          itemIds[0],
+          conceptIds[0],
+          itemIds[1],
+          conceptIds[1],
+          itemIds[2],
+          conceptIds[2],
+          today,
+        ],
       );
     }
 
@@ -176,7 +233,15 @@ describe('SQL traps.reminder_candidates and traps.mark_reminded_batch', () => {
        values
          ($1, $2, $3, $4, 0, array[0], true, 'sure', 'daily', false, '2027-03-09T19:00:00Z'::timestamptz),
          ($1, $5, $6, $7, 0, array[0], true, 'sure', 'daily', false, '2027-03-09T18:00:00Z'::timestamptz)`,
-      [sDueIst, conceptIds[0], itemIds[0], versionIds[0], conceptIds[1], itemIds[1], versionIds[1]],
+      [
+        sDueIst,
+        conceptIds[0],
+        itemIds[0],
+        versionIds[0],
+        conceptIds[1],
+        itemIds[1],
+        versionIds[1],
+      ],
     );
 
     // Meet daily goal for sGoalMet (daily_minutes=15 -> budget=10, insert 10 daily attempts on 2027-03-10 IST)
@@ -190,14 +255,19 @@ describe('SQL traps.reminder_candidates and traps.mark_reminded_batch', () => {
 
     // Windowed call should return ONLY sDueIst, sDueUtc, and sInvalidTz (fallback to Asia/Kolkata 08:45 inside [08:30, 09:30))
     const windowed = (
-      await asCron('traps.reminder_candidates($1::timestamptz, $2::int, $3::int)', [nowIso, 60, 50])
+      await asCron(
+        "traps.reminder_candidates($1::timestamptz, $2::int, $3::int)",
+        [nowIso, 60, 50],
+      )
     ).rows[0].res;
     const returnedIds = windowed.map((c) => c.studentId).sort();
     assert.deepEqual(returnedIds, [sDueIst, sDueUtc, sInvalidTz].sort());
 
     // Exact parity check: dailySize from reminder_candidates matches traps.student_daily_size
     const expectedDailySizeIst = (
-      await db.query('select traps.student_daily_size($1::uuid) as s', [sDueIst])
+      await db.query("select traps.student_daily_size($1::uuid) as s", [
+        sDueIst,
+      ])
     ).rows[0].s;
     const istCand = windowed.find((c) => c.studentId === sDueIst);
     assert.equal(istCand.dailySize, expectedDailySizeIst);
@@ -207,44 +277,61 @@ describe('SQL traps.reminder_candidates and traps.mark_reminded_batch', () => {
     const utcCand = windowed.find((c) => c.studentId === sDueUtc);
     assert.equal(utcCand.dailySize, 20);
     assert.equal(utcCand.pushSubscriptions.length, 1);
-    assert.equal(utcCand.pushSubscriptions[0].endpoint, 'https://push.example/sub/utc');
+    assert.equal(
+      utcCand.pushSubscriptions[0].endpoint,
+      "https://push.example/sub/utc",
+    );
 
     // p_limit caps returned candidates
     const limited = (
-      await asCron('traps.reminder_candidates($1::timestamptz, $2::int, $3::int)', [nowIso, 60, 2])
+      await asCron(
+        "traps.reminder_candidates($1::timestamptz, $2::int, $3::int)",
+        [nowIso, 60, 2],
+      )
     ).rows[0].res;
     assert.equal(limited.length, 2);
 
     // mark_reminded_batch validation and idempotency
     await assert.rejects(
-      asCron('traps.mark_reminded_batch($1::uuid[], $2::date[])', [[sDueIst], []]),
-      {code: '22023'},
+      asCron("traps.mark_reminded_batch($1::uuid[], $2::date[])", [
+        [sDueIst],
+        [],
+      ]),
+      { code: "22023" },
     );
     assert.equal(
-      (await asCron('traps.mark_reminded_batch($1::uuid[], $2::date[])', [[], []])).rows[0].res,
+      (
+        await asCron("traps.mark_reminded_batch($1::uuid[], $2::date[])", [
+          [],
+          [],
+        ])
+      ).rows[0].res,
       0,
     );
     // Duplicate student in batch deduplicates cleanly and updates both students once
     const updated1 = (
-      await asCron('traps.mark_reminded_batch($1::uuid[], $2::date[])', [
+      await asCron("traps.mark_reminded_batch($1::uuid[], $2::date[])", [
         [sDueIst, sDueIst, sDueUtc],
-        ['2027-03-09', '2027-03-10', '2027-03-10'],
+        ["2027-03-09", "2027-03-10", "2027-03-10"],
       ])
     ).rows[0].res;
     assert.equal(updated1, 2);
 
     // Calling again for the same date updates 0 rows
     const updated2 = (
-      await asCron('traps.mark_reminded_batch($1::uuid[], $2::date[])', [
+      await asCron("traps.mark_reminded_batch($1::uuid[], $2::date[])", [
         [sDueIst, sDueUtc],
-        ['2027-03-10', '2027-03-10'],
+        ["2027-03-10", "2027-03-10"],
       ])
     ).rows[0].res;
     assert.equal(updated2, 0);
 
     // After marking, sDueIst and sDueUtc no longer appear in windowed candidates
     const afterMark = (
-      await asCron('traps.reminder_candidates($1::timestamptz, $2::int, $3::int)', [nowIso, 60, 50])
+      await asCron(
+        "traps.reminder_candidates($1::timestamptz, $2::int, $3::int)",
+        [nowIso, 60, 50],
+      )
     ).rows[0].res;
     assert.deepEqual(
       afterMark.map((c) => c.studentId),
@@ -252,12 +339,15 @@ describe('SQL traps.reminder_candidates and traps.mark_reminded_batch', () => {
     );
   });
 
-  test('EXPLAIN (ANALYZE, BUFFERS) confirms dailyDoneToday uses attempts_student_created_idx', async (t) => {
+  test("EXPLAIN (ANALYZE, BUFFERS) confirms dailyDoneToday uses attempts_student_created_idx", async (t) => {
     const db = new PGlite();
     t.after(() => db.close());
     await loadMigrations(db);
 
-    const {itemIds, versionIds, conceptIds} = await seedPublishedQuestions(db, 20);
+    const { itemIds, versionIds, conceptIds } = await seedPublishedQuestions(
+      db,
+      20,
+    );
     const student = await mkStudent(db);
 
     // Seed enough historical attempts so planner chooses the index scan over a seq scan
@@ -266,7 +356,7 @@ describe('SQL traps.reminder_candidates and traps.mark_reminded_batch', () => {
     const verArr = [];
     const conceptArr = [];
     const tsArr = [];
-    const baseMs = Date.parse('2027-01-01T00:00:00Z');
+    const baseMs = Date.parse("2027-01-01T00:00:00Z");
     for (let i = 0; i < rows; i++) {
       itemArr.push(itemIds[i % itemIds.length]);
       verArr.push(versionIds[i % versionIds.length]);
@@ -279,7 +369,7 @@ describe('SQL traps.reminder_candidates and traps.mark_reminded_batch', () => {
        from unnest($2::text[], $3::uuid[], $4::uuid[], $5::timestamptz[]) as u(c, i, v, ts)`,
       [student, conceptArr, itemArr, verArr, tsArr],
     );
-    await db.exec('analyze traps.attempts');
+    await db.exec("analyze traps.attempts");
 
     const explain = await db.query(
       `explain (analyze, buffers)
@@ -291,7 +381,7 @@ describe('SQL traps.reminder_candidates and traps.mark_reminded_batch', () => {
          and a.created_at < (('2027-01-15'::date + 1)::timestamp at time zone 'Asia/Kolkata')`,
       [student],
     );
-    const planText = explain.rows.map((r) => r['QUERY PLAN']).join('\n');
+    const planText = explain.rows.map((r) => r["QUERY PLAN"]).join("\n");
     assert.match(
       planText,
       /attempts_student_created_idx/,
@@ -304,14 +394,15 @@ describe('SQL traps.reminder_candidates and traps.mark_reminded_batch', () => {
     );
   });
 
-  test('PGlite benchmark and regression guard: O(due_students) scaling with zero full-bank scans for out-of-window students', async (t) => {
-    const nowIso = '2027-03-10T03:15:00Z'; // 08:45 IST
+  test("PGlite benchmark and regression guard: O(due_students) scaling with zero full-bank scans for out-of-window students", async (t) => {
+    const nowIso = "2027-03-10T03:15:00Z"; // 08:45 IST
 
     const setupDb = async (stopBefore) => {
       const db = new PGlite();
-      await loadMigrations(db, {stopBefore});
-      const {itemIds, conceptIds} = await seedPublishedQuestions(db, 1000);
-      const today = (await db.query('select traps.today()::text as d')).rows[0].d;
+      await loadMigrations(db, { stopBefore });
+      const { itemIds, conceptIds } = await seedPublishedQuestions(db, 1000);
+      const today = (await db.query("select traps.today()::text as d")).rows[0]
+        .d;
       const target30 = addDaysIso(today, 30);
 
       // Seed 25 reminder-enabled students: 24 out-of-window / already-reminded, 1 due in-window
@@ -328,8 +419,8 @@ describe('SQL traps.reminder_candidates and traps.mark_reminded_batch', () => {
            values ($1, 'neetpg', $2, 'Asia/Kolkata', true, 'email', $3::date, $4::date, 60)`,
           [
             sid,
-            inWindow ? '08:30' : '15:00',
-            alreadyReminded ? '2027-03-10' : null,
+            inWindow ? "08:30" : "15:00",
+            alreadyReminded ? "2027-03-10" : null,
             target30,
           ],
         );
@@ -339,11 +430,15 @@ describe('SQL traps.reminder_candidates and traps.mark_reminded_batch', () => {
           [sid, itemIds[i % 10], conceptIds[i % 10], today],
         );
       }
-      await db.exec('analyze traps.prefs; analyze traps.published; analyze traps.item_schedule;');
-      return {db, students};
+      await db.exec(
+        "analyze traps.prefs; analyze traps.published; analyze traps.item_schedule;",
+      );
+      return { db, students };
     };
 
-    const baseline = await setupDb('202612200222_reminder_candidates_fast_path.sql');
+    const baseline = await setupDb(
+      "202612200222_reminder_candidates_fast_path.sql",
+    );
     t.after(() => baseline.db.close());
     const updated = await setupDb();
     t.after(() => updated.db.close());
@@ -360,36 +455,41 @@ describe('SQL traps.reminder_candidates and traps.mark_reminded_batch', () => {
     };
 
     // Baseline scans all 25 students * 1,000 questions
-    const baselineP50 = await timeRuns(baseline.db, 'select traps.reminder_candidates() as r');
+    const baselineP50 = await timeRuns(
+      baseline.db,
+      "select traps.reminder_candidates() as r",
+    );
     // Updated with 1 due student in-window out of 25
     const updatedOneDueP50 = await timeRuns(
       updated.db,
-      'select traps.reminder_candidates($1::timestamptz, $2::int, $3::int) as r',
+      "select traps.reminder_candidates($1::timestamptz, $2::int, $3::int) as r",
       [nowIso, 60, 250],
     );
 
     // Regression check: when 0 students are in-window, zero seq_scans occur on traps.published
-    const beforeStats = (
-      await updated.db.query(
-        "select coalesce(seq_scan, 0)::int as seq_scan from pg_stat_user_tables where schemaname = 'traps' and relname = 'published'",
-      )
-    ).rows[0]?.seq_scan ?? 0;
+    const beforeStats =
+      (
+        await updated.db.query(
+          "select coalesce(seq_scan, 0)::int as seq_scan from pg_stat_user_tables where schemaname = 'traps' and relname = 'published'",
+        )
+      ).rows[0]?.seq_scan ?? 0;
 
     const zeroWindowRes = await updated.db.query(
-      'select traps.reminder_candidates($1::timestamptz, $2::int, $3::int) as r',
-      ['2027-03-10T18:00:00Z', 60, 250], // 23:30 IST -> 0 students in window
+      "select traps.reminder_candidates($1::timestamptz, $2::int, $3::int) as r",
+      ["2027-03-10T18:00:00Z", 60, 250], // 23:30 IST -> 0 students in window
     );
     assert.deepEqual(zeroWindowRes.rows[0].r, []);
 
-    const afterStats = (
-      await updated.db.query(
-        "select coalesce(seq_scan, 0)::int as seq_scan from pg_stat_user_tables where schemaname = 'traps' and relname = 'published'",
-      )
-    ).rows[0]?.seq_scan ?? 0;
+    const afterStats =
+      (
+        await updated.db.query(
+          "select coalesce(seq_scan, 0)::int as seq_scan from pg_stat_user_tables where schemaname = 'traps' and relname = 'published'",
+        )
+      ).rows[0]?.seq_scan ?? 0;
     assert.equal(
       afterStats - beforeStats,
       0,
-      'Out-of-window reminder_candidates call must perform zero sequential scans of traps.published',
+      "Out-of-window reminder_candidates call must perform zero sequential scans of traps.published",
     );
 
     // Updated with 1 due student must be significantly faster than baseline scanning 25 students * 1,000 questions
@@ -400,13 +500,13 @@ describe('SQL traps.reminder_candidates and traps.mark_reminded_batch', () => {
   });
 });
 
-describe('dispatchDueReminders batching, timeouts, concurrency, budget, and pool reuse', () => {
+describe("dispatchDueReminders batching, timeouts, concurrency, budget, and pool reuse", () => {
   const makeCandidate = (studentId, overrides = {}) => ({
     studentId,
-    exam: 'neetpg',
-    reminder: '08:30',
-    reminderTz: 'Asia/Kolkata',
-    reminderChannel: 'email',
+    exam: "neetpg",
+    reminder: "08:30",
+    reminderTz: "Asia/Kolkata",
+    reminderChannel: "email",
     lastRemindedOn: null,
     targetSitting: null,
     dailyMinutes: 60,
@@ -417,8 +517,8 @@ describe('dispatchDueReminders batching, timeouts, concurrency, budget, and pool
     ...overrides,
   });
 
-  it('batches authDb lookup and mark_reminded_batch into 1 query each regardless of student count', async () => {
-    const now = new Date('2027-03-10T03:15:00Z'); // 08:45 IST
+  it("batches authDb lookup and mark_reminded_batch into 1 query each regardless of student count", async () => {
+    const now = new Date("2027-03-10T03:15:00Z"); // 08:45 IST
     const s1 = crypto.randomUUID();
     const s2 = crypto.randomUUID();
     const s3 = crypto.randomUUID();
@@ -431,8 +531,10 @@ describe('dispatchDueReminders batching, timeouts, concurrency, budget, and pool
       makeCandidate(s3),
       makeCandidate(sAnon),
       makeCandidate(sPush, {
-        reminderChannel: 'push',
-        pushSubscriptions: [{endpoint: 'https://push.example/1', p256dh: 'key1', auth: 'auth1'}],
+        reminderChannel: "push",
+        pushSubscriptions: [
+          { endpoint: "https://push.example/1", p256dh: "key1", auth: "auth1" },
+        ],
       }),
     ];
 
@@ -443,12 +545,12 @@ describe('dispatchDueReminders batching, timeouts, concurrency, budget, and pool
 
     const reviewDb = {
       async query(sql, params) {
-        reviewQueries.push({sql, params});
-        if (sql.includes('traps.reminder_candidates')) {
-          return {rows: [{r: candidates}]};
+        reviewQueries.push({ sql, params });
+        if (sql.includes("traps.reminder_candidates")) {
+          return { rows: [{ r: candidates }] };
         }
-        if (sql.includes('traps.mark_reminded_batch')) {
-          return {rows: [{updated: params[0].length}]};
+        if (sql.includes("traps.mark_reminded_batch")) {
+          return { rows: [{ updated: params[0].length }] };
         }
         throw new Error(`Unexpected reviewDb query: ${sql}`);
       },
@@ -456,13 +558,33 @@ describe('dispatchDueReminders batching, timeouts, concurrency, budget, and pool
 
     const authDb = {
       async query(sql, params) {
-        authQueries.push({sql, params});
+        authQueries.push({ sql, params });
         return {
           rows: [
-            {id: s1, email: 's1@example.com', isAnonymous: false, emailVerified: true},
-            {id: s2, email: 's2@example.com', isAnonymous: false, emailVerified: true},
-            {id: s3, email: 's3@example.com', isAnonymous: false, emailVerified: false},
-            {id: sAnon, email: 'anon@guest.recall.invalid', isAnonymous: true, emailVerified: true},
+            {
+              id: s1,
+              email: "s1@example.com",
+              isAnonymous: false,
+              emailVerified: true,
+            },
+            {
+              id: s2,
+              email: "s2@example.com",
+              isAnonymous: false,
+              emailVerified: true,
+            },
+            {
+              id: s3,
+              email: "s3@example.com",
+              isAnonymous: false,
+              emailVerified: false,
+            },
+            {
+              id: sAnon,
+              email: "anon@guest.recall.invalid",
+              isAnonymous: true,
+              emailVerified: true,
+            },
           ],
         };
       },
@@ -475,8 +597,8 @@ describe('dispatchDueReminders batching, timeouts, concurrency, budget, and pool
     };
 
     const fetchFn = async (url, init) => {
-      sentPushes.push({url, hasSignal: Boolean(init?.signal)});
-      return new Response('ok', {status: 200});
+      sentPushes.push({ url, hasSignal: Boolean(init?.signal) });
+      return new Response("ok", { status: 200 });
     };
 
     const summary = await runReminderDispatch(
@@ -484,72 +606,92 @@ describe('dispatchDueReminders batching, timeouts, concurrency, budget, and pool
         authDb,
         reviewDb,
         mailer,
-        from: 'noreply@recall.example',
-        origin: 'https://recall.example',
-        pushWebhookUrl: 'https://webhook.example/push',
-        pushWebhookToken: 'tok-123',
+        from: "noreply@recall.example",
+        origin: "https://recall.example",
+        pushWebhookUrl: "https://webhook.example/push",
+        pushWebhookToken: "tok-123",
         fetchFn,
       },
-      {now, windowMinutes: 60},
+      { now, windowMinutes: 60 },
     );
 
-    assert.deepEqual(summary, {checked: 5, sent: 3, skipped: 2, errors: 0});
-    assert.equal(authQueries.length, 1, 'authDb lookup must run once per batch (no N+1)');
+    assert.deepEqual(summary, { checked: 5, sent: 3, skipped: 2, errors: 0 });
+    assert.equal(
+      authQueries.length,
+      1,
+      "authDb lookup must run once per batch (no N+1)",
+    );
     assert.match(authQueries[0].sql, /where id = any\(\$1::uuid\[\]\)/i);
-    assert.equal(reviewQueries.length, 2, 'reviewDb must run 1 candidate query + 1 batch mark query');
+    assert.equal(
+      reviewQueries.length,
+      2,
+      "reviewDb must run 1 candidate query + 1 batch mark query",
+    );
     assert.match(reviewQueries[1].sql, /traps\.mark_reminded_batch/);
     assert.equal(reviewQueries[1].params[0].length, 3);
-    assert.deepEqual(sentEmails.sort(), ['s1@example.com', 's2@example.com']);
+    assert.deepEqual(sentEmails.sort(), ["s1@example.com", "s2@example.com"]);
     assert.equal(sentPushes.length, 1);
     assert.equal(sentPushes[0].hasSignal, true);
   });
 
-  it('aborts stalled push webhooks via AbortSignal.timeout without blocking other deliveries', async () => {
-    const now = new Date('2027-03-10T03:15:00Z');
+  it("aborts stalled push webhooks via AbortSignal.timeout without blocking other deliveries", async () => {
+    const now = new Date("2027-03-10T03:15:00Z");
     const sSlow = crypto.randomUUID();
     const sFast = crypto.randomUUID();
 
     const candidates = [
       makeCandidate(sSlow, {
-        reminderChannel: 'push',
-        pushSubscriptions: [{endpoint: 'https://push.example/slow', p256dh: 'k', auth: 'a'}],
+        reminderChannel: "push",
+        pushSubscriptions: [
+          { endpoint: "https://push.example/slow", p256dh: "k", auth: "a" },
+        ],
       }),
       makeCandidate(sFast, {
-        reminderChannel: 'push',
-        pushSubscriptions: [{endpoint: 'https://push.example/fast', p256dh: 'k', auth: 'a'}],
+        reminderChannel: "push",
+        pushSubscriptions: [
+          { endpoint: "https://push.example/fast", p256dh: "k", auth: "a" },
+        ],
       }),
     ];
 
     const marked = [];
     const reviewDb = {
       async query(sql, params) {
-        if (sql.includes('traps.reminder_candidates')) return {rows: [{r: candidates}]};
-        if (sql.includes('traps.mark_reminded_batch')) {
+        if (sql.includes("traps.reminder_candidates"))
+          return { rows: [{ r: candidates }] };
+        if (sql.includes("traps.mark_reminded_batch")) {
           marked.push(...params[0]);
-          return {rows: [{updated: params[0].length}]};
+          return { rows: [{ updated: params[0].length }] };
         }
-        return {rows: []};
+        return { rows: [] };
       },
     };
-    const authDb = {async query() { throw new Error('authDb should not be queried for push-only batch'); }};
+    const authDb = {
+      async query() {
+        throw new Error("authDb should not be queried for push-only batch");
+      },
+    };
 
     const fetchFn = async (_url, init) => {
       const body = JSON.parse(init.body);
-      assert.ok(init.signal instanceof AbortSignal, 'push fetch must pass an AbortSignal');
-      if (body.subscription.endpoint.endsWith('/slow')) {
+      assert.ok(
+        init.signal instanceof AbortSignal,
+        "push fetch must pass an AbortSignal",
+      );
+      if (body.subscription.endpoint.endsWith("/slow")) {
         return new Promise((_resolve, reject) => {
           const keepAlive = setTimeout(() => {}, 500);
           init.signal.addEventListener(
-            'abort',
+            "abort",
             () => {
               clearTimeout(keepAlive);
               reject(init.signal.reason);
             },
-            {once: true},
+            { once: true },
           );
         });
       }
-      return new Response('ok', {status: 200});
+      return new Response("ok", { status: 200 });
     };
 
     const summary = await runReminderDispatch(
@@ -558,20 +700,20 @@ describe('dispatchDueReminders batching, timeouts, concurrency, budget, and pool
         reviewDb,
         mailer: null,
         from: null,
-        origin: 'https://recall.example',
-        pushWebhookUrl: 'https://webhook.example/push',
+        origin: "https://recall.example",
+        pushWebhookUrl: "https://webhook.example/push",
         fetchFn,
       },
-      {now, windowMinutes: 60, pushTimeoutMs: 60, concurrency: 2},
+      { now, windowMinutes: 60, pushTimeoutMs: 60, concurrency: 2 },
     );
 
-    assert.deepEqual(summary, {checked: 2, sent: 1, skipped: 0, errors: 1});
+    assert.deepEqual(summary, { checked: 2, sent: 1, skipped: 0, errors: 1 });
     assert.deepEqual(marked, [sFast]);
   });
 
-  it('enforces bounded concurrency and soft execution time budget guard', async () => {
-    const now = new Date('2027-03-10T03:15:00Z');
-    const ids = Array.from({length: 6}, () => crypto.randomUUID());
+  it("enforces bounded concurrency and soft execution time budget guard", async () => {
+    const now = new Date("2027-03-10T03:15:00Z");
+    const ids = Array.from({ length: 6 }, () => crypto.randomUUID());
     const candidates = ids.map((id) => makeCandidate(id));
 
     let inFlight = 0;
@@ -581,12 +723,13 @@ describe('dispatchDueReminders batching, timeouts, concurrency, budget, and pool
 
     const reviewDb = {
       async query(sql, params) {
-        if (sql.includes('traps.reminder_candidates')) return {rows: [{r: candidates}]};
-        if (sql.includes('traps.mark_reminded_batch')) {
+        if (sql.includes("traps.reminder_candidates"))
+          return { rows: [{ r: candidates }] };
+        if (sql.includes("traps.mark_reminded_batch")) {
           marked.push(...params[0]);
-          return {rows: [{updated: params[0].length}]};
+          return { rows: [{ updated: params[0].length }] };
         }
-        return {rows: []};
+        return { rows: [] };
       },
     };
     const authDb = {
@@ -617,14 +760,17 @@ describe('dispatchDueReminders batching, timeouts, concurrency, budget, and pool
         authDb,
         reviewDb,
         mailer,
-        from: 'noreply@recall.example',
-        origin: 'https://recall.example',
+        from: "noreply@recall.example",
+        origin: "https://recall.example",
         nowMs: () => fakeClock,
       },
-      {now, windowMinutes: 60, concurrency: 2, budgetMs: 100},
+      { now, windowMinutes: 60, concurrency: 2, budgetMs: 100 },
     );
 
-    assert.ok(maxInFlight <= 2, `Expected maxInFlight <= 2, got ${maxInFlight}`);
+    assert.ok(
+      maxInFlight <= 2,
+      `Expected maxInFlight <= 2, got ${maxInFlight}`,
+    );
     assert.equal(summary.checked, 6);
     assert.equal(summary.sent, 2);
     assert.equal(summary.skipped, 4);
@@ -632,21 +778,31 @@ describe('dispatchDueReminders batching, timeouts, concurrency, budget, and pool
     assert.equal(marked.length, 2);
   });
 
-  it('reuses authDb, reviewDb, and mailer across invocations via createReminderRuntimeCache and matches lib/reminders.ts contracts', () => {
+  it("reuses authDb, reviewDb, and mailer across invocations via createReminderRuntimeCache and matches lib/reminders.ts contracts", () => {
     let authCreated = 0;
     let reviewCreated = 0;
     let mailerCreated = 0;
 
     const cache = createReminderRuntimeCache({
-      createAuthPool: () => ({id: ++authCreated, async query() { return {rows: []}; }}),
-      createReviewPool: () => ({id: ++reviewCreated, async query() { return {rows: []}; }}),
-      createMailer: () => ({id: ++mailerCreated, async sendMail() {}}),
+      createAuthPool: () => ({
+        id: ++authCreated,
+        async query() {
+          return { rows: [] };
+        },
+      }),
+      createReviewPool: () => ({
+        id: ++reviewCreated,
+        async query() {
+          return { rows: [] };
+        },
+      }),
+      createMailer: () => ({ id: ++mailerCreated, async sendMail() {} }),
     });
 
     const cfg = {
-      authDb: 'postgres://auth@localhost/db',
-      reviewDb: 'postgres://review@localhost/db',
-      smtp: 'smtp://localhost:1025',
+      authDb: "postgres://auth@localhost/db",
+      reviewDb: "postgres://review@localhost/db",
+      smtp: "smtp://localhost:1025",
       localMail: true,
     };
 
@@ -660,10 +816,14 @@ describe('dispatchDueReminders batching, timeouts, concurrency, budget, and pool
     assert.equal(mailerCreated, 1);
 
     // Contract assertions on lib/reminders.ts
-    const remindersSrc = readFileSync('lib/reminders.ts', 'utf8');
+    const remindersSrc = readFileSync("lib/reminders.ts", "utf8");
     assert.match(remindersSrc, /createReminderRuntimeCache/);
     assert.match(remindersSrc, /runReminderDispatch/);
     assert.match(remindersSrc, /pool:\s*true/);
-    assert.doesNotMatch(remindersSrc, /\.end\(\)/, 'lib/reminders.ts must not close reusable pools per invocation');
+    assert.doesNotMatch(
+      remindersSrc,
+      /\.end\(\)/,
+      "lib/reminders.ts must not close reusable pools per invocation",
+    );
   });
 });

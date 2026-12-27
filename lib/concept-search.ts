@@ -1,7 +1,7 @@
 // Client-safe concept search over the public concept name index.
 // Pure functions only: no React, no Node APIs, no I/O.
 
-export type ConceptEntry = {id: string; t: string; s: string; a: string[]};
+export type ConceptEntry = { id: string; t: string; s: string; a: string[] };
 
 type Prepared = {
   fields: string[]; // normalised title, then normalised aliases
@@ -28,7 +28,7 @@ const SCORE_WORD_STARTS = 60;
 const SCORE_SUBSTRING = 40;
 const SCORE_TYPO = 25;
 
-type Candidate = {w: string; mask: number; entries: number[]}; // mask: letter presence bits of w
+type Candidate = { w: string; mask: number; entries: number[] }; // mask: letter presence bits of w
 
 const corpora = new WeakMap<ConceptEntry[], Corpus>();
 
@@ -47,8 +47,8 @@ function bitCount(v: number): number {
 }
 
 function mapScript(ch: string): string {
-  if (ch === '⁺') return '+';
-  if (ch === '⁻') return '-';
+  if (ch === "⁺") return "+";
+  if (ch === "⁻") return "-";
   return String.fromCharCode(ch.charCodeAt(0) - 0x2080 + 0x30); // subscript digit
 }
 
@@ -56,9 +56,9 @@ export function normalise(s: string): string {
   return s
     .toLowerCase()
     .replace(/[⁺⁻₀-₉]/gu, mapScript)
-    .normalize('NFKD')
-    .replace(/\p{M}+/gu, '')
-    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .normalize("NFKD")
+    .replace(/\p{M}+/gu, "")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
 }
 
@@ -68,8 +68,8 @@ function prepare(entry: ConceptEntry): Prepared {
     const n = normalise(alias);
     if (n) fields.push(n);
   }
-  const words = fields.map((f) => (f ? f.split(' ') : []));
-  return {fields, words, all: fields.join(' | ')};
+  const words = fields.map((f) => (f ? f.split(" ") : []));
+  return { fields, words, all: fields.join(" | ") };
 }
 
 function corpusFor(index: ConceptEntry[]): Corpus {
@@ -90,18 +90,20 @@ function corpusFor(index: ConceptEntry[]): Corpus {
   });
   const byLength = new Map<number, Candidate[]>();
   for (const [w, entries] of wordEntries) {
-    const cand: Candidate = {w, mask: letterMask(w), entries};
+    const cand: Candidate = { w, mask: letterMask(w), entries };
     const list = byLength.get(w.length);
     if (list) list.push(cand);
     else byLength.set(w.length, [cand]);
   }
 
-  const corpus: Corpus = {prepared, byLength};
+  const corpus: Corpus = { prepared, byLength };
   corpora.set(index, corpus);
   return corpus;
 }
 
-export function getEmbeddedConceptPhrases(index: ConceptEntry[]): readonly EmbeddedConceptPhrases[] {
+export function getEmbeddedConceptPhrases(
+  index: ConceptEntry[],
+): readonly EmbeddedConceptPhrases[] {
   if (index.length === 0) return [];
   const corpus = corpusFor(index);
   if (corpus.embedded) return corpus.embedded;
@@ -117,7 +119,7 @@ export function getEmbeddedConceptPhrases(index: ConceptEntry[]): readonly Embed
       if (aliasNorm.length >= 4) aliases.push(` ${aliasNorm} `);
     }
     if (title !== null || aliases.length > 0) {
-      embedded.push({entry: index[i], title, aliases});
+      embedded.push({ entry: index[i], title, aliases });
     }
   }
 
@@ -180,7 +182,12 @@ function withinDistance(a: string, b: string, k: number): boolean {
     for (let j = 1; j <= m; j++) {
       const cost = a.charCodeAt(i - 1) === b.charCodeAt(j - 1) ? 0 : 1;
       let v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
-      if (i > 1 && j > 1 && a.charCodeAt(i - 1) === b.charCodeAt(j - 2) && a.charCodeAt(i - 2) === b.charCodeAt(j - 1)) {
+      if (
+        i > 1 &&
+        j > 1 &&
+        a.charCodeAt(i - 1) === b.charCodeAt(j - 2) &&
+        a.charCodeAt(i - 2) === b.charCodeAt(j - 1)
+      ) {
         v = Math.min(v, prev2[j - 2] + 1);
       }
       cur[j] = v;
@@ -208,7 +215,7 @@ function scoreField(token: string, field: string, words: string[]): number {
 
 // Fills out[i] with the best score of this query word against entry i.
 function scoreToken(token: string, corpus: Corpus, out: Uint8Array): void {
-  const {prepared, byLength} = corpus;
+  const { prepared, byLength } = corpus;
   for (let i = 0; i < prepared.length; i++) {
     const p = prepared[i];
     // Most entries do not contain the token at all; skip the per-field work for them.
@@ -250,12 +257,16 @@ function phraseScore(phrase: string, p: Prepared): number {
   return best;
 }
 
-export type ScoredConceptMatch = {entry: ConceptEntry; score: number};
+export type ScoredConceptMatch = { entry: ConceptEntry; score: number };
 
-export function searchConceptsWithScores(index: ConceptEntry[], query: string, limit = 8): ScoredConceptMatch[] {
+export function searchConceptsWithScores(
+  index: ConceptEntry[],
+  query: string,
+  limit = 8,
+): ScoredConceptMatch[] {
   const phrase = normalise(query);
   if (phrase.length < 2 || limit <= 0) return [];
-  const tokens = phrase.split(' ');
+  const tokens = phrase.split(" ");
   const corpus = corpusFor(index);
   const n = corpus.prepared.length;
 
@@ -278,18 +289,23 @@ export function searchConceptsWithScores(index: ConceptEntry[], query: string, l
       const boost = phraseScore(phrase, corpus.prepared[i]);
       if (boost > s) s = boost;
     }
-    matches.push({entry: index[i], score: s});
+    matches.push({ entry: index[i], score: s });
   }
 
   matches.sort((x, y) => {
     if (x.score !== y.score) return y.score - x.score;
-    if (x.entry.t.length !== y.entry.t.length) return x.entry.t.length - y.entry.t.length;
+    if (x.entry.t.length !== y.entry.t.length)
+      return x.entry.t.length - y.entry.t.length;
     if (x.entry.t !== y.entry.t) return x.entry.t < y.entry.t ? -1 : 1;
     return x.entry.id < y.entry.id ? -1 : x.entry.id > y.entry.id ? 1 : 0;
   });
   return matches.slice(0, limit);
 }
 
-export function searchConcepts(index: ConceptEntry[], query: string, limit = 8): ConceptEntry[] {
+export function searchConcepts(
+  index: ConceptEntry[],
+  query: string,
+  limit = 8,
+): ConceptEntry[] {
   return searchConceptsWithScores(index, query, limit).map((m) => m.entry);
 }

@@ -1,13 +1,13 @@
-'use client';
+"use client";
 
-import {useEffect, useMemo, useRef, useState} from 'react';
-import {Search, X} from 'lucide-react';
-import {Sheet} from '../ui/Sheet';
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Search, X } from "lucide-react";
+import { Sheet } from "../ui/Sheet";
 import {
   filterLabValues,
   groupLabValuesByPanel,
   type LabUnitSystem,
-} from '../../lib/lab-values';
+} from "../../lib/lab-values";
 
 export type LabReferencePanelProps = {
   open: boolean;
@@ -15,9 +15,13 @@ export type LabReferencePanelProps = {
   onClose: () => void;
 };
 
-export function LabReferencePanel({open, isDesktop, onClose}: LabReferencePanelProps) {
-  const [query, setQuery] = useState('');
-  const [units, setUnits] = useState<LabUnitSystem>('conventional');
+export function LabReferencePanel({
+  open,
+  isDesktop,
+  onClose,
+}: LabReferencePanelProps) {
+  const [query, setQuery] = useState("");
+  const [units, setUnits] = useState<LabUnitSystem>("conventional");
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   const groups = useMemo(() => {
@@ -60,16 +64,16 @@ export function LabReferencePanel({open, isDesktop, onClose}: LabReferencePanelP
           <button
             type="button"
             className="et-unit-btn"
-            aria-pressed={units === 'conventional'}
-            onClick={() => setUnits('conventional')}
+            aria-pressed={units === "conventional"}
+            onClick={() => setUnits("conventional")}
           >
             Conventional
           </button>
           <button
             type="button"
             className="et-unit-btn"
-            aria-pressed={units === 'si'}
-            onClick={() => setUnits('si')}
+            aria-pressed={units === "si"}
+            onClick={() => setUnits("si")}
           >
             SI
           </button>
@@ -78,22 +82,31 @@ export function LabReferencePanel({open, isDesktop, onClose}: LabReferencePanelP
 
       <div className="et-lab-list" role="region" aria-label="Reference ranges">
         {groups.length === 0 ? (
-          <p className="et-lab-empty">No lab values match &ldquo;{query.trim()}&rdquo;.</p>
+          <p className="et-lab-empty">
+            No lab values match &ldquo;{query.trim()}&rdquo;.
+          </p>
         ) : (
           groups.map((group) => (
-            <section key={group.id} className="et-lab-group" aria-labelledby={`lab-panel-${group.id}`}>
+            <section
+              key={group.id}
+              className="et-lab-group"
+              aria-labelledby={`lab-panel-${group.id}`}
+            >
               <h3 id={`lab-panel-${group.id}`} className="et-lab-group__title">
                 {group.label}
               </h3>
               <dl className="et-lab-rows">
                 {group.items.map((item) => {
-                  const m = units === 'conventional' ? item.conventional : item.si;
+                  const m =
+                    units === "conventional" ? item.conventional : item.si;
                   return (
                     <div key={item.id} className="et-lab-row">
                       <dt className="et-lab-row__name">{item.name}</dt>
                       <dd className="et-lab-row__val ui-num">
                         <span>{m.range}</span>
-                        {m.unit ? <span className="et-lab-row__unit"> {m.unit}</span> : null}
+                        {m.unit ? (
+                          <span className="et-lab-row__unit"> {m.unit}</span>
+                        ) : null}
                       </dd>
                     </div>
                   );
@@ -108,7 +121,12 @@ export function LabReferencePanel({open, isDesktop, onClose}: LabReferencePanelP
 
   if (!isDesktop) {
     return (
-      <Sheet open={open} onClose={onClose} title="Lab values" className="et-sheet">
+      <Sheet
+        open={open}
+        onClose={onClose}
+        title="Lab values"
+        className="et-sheet"
+      >
         {body}
       </Sheet>
     );
@@ -131,7 +149,12 @@ export function LabReferencePanel({open, isDesktop, onClose}: LabReferencePanelP
           aria-label="Close lab values"
           onClick={onClose}
         >
-          <X size={18} strokeWidth={1.75} aria-hidden="true" focusable="false" />
+          <X
+            size={18}
+            strokeWidth={1.75}
+            aria-hidden="true"
+            focusable="false"
+          />
         </button>
       </div>
       {body}

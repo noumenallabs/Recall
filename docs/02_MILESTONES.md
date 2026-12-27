@@ -9,6 +9,7 @@ Each milestone has an **exit gate**. The founder records a pass in `PROJECT_STAT
 ## M0 — Foundations
 
 **Agent**
+
 - Repo, CI, Supabase project (staging), migrations, roles (`student`, `reviewer`, `lead_reviewer`, `admin`, `agent_service`).
 - The review gate in the database: immutable versions, insert-only reviews, a status computed by trigger, a published view, planted-item isolation (`04_ARCHITECTURE.md` §3).
 - DB gate test suite (`04_ARCHITECTURE.md` §7) running in CI.
@@ -17,11 +18,13 @@ Each milestone has an **exit gate**. The founder records a pass in `PROJECT_STAT
 - Staging deploy behind auth.
 
 **Founder (in parallel; see `05_FOUNDER_TASKS.md`)**
+
 - Hire the medical lead (paid trial first).
 - Sign 2–4 cardiovascular subject reviewers.
 - Accounts with spending caps; give the agent scoped staging credentials only.
 
 **Exit gate**
+
 - [ ] CI shows passing tests proving `agent_service` cannot approve, publish, insert reviews, alter versions, or read planted items.
 - [ ] CI shows passing tests proving that changing an item's current version resets its status, and that a planted item can never appear in the published view.
 - [ ] Staging URL loads with login; smoke test recorded.
@@ -34,12 +37,14 @@ Each milestone has an **exit gate**. The founder records a pass in `PROJECT_STAT
 **Medical lead first:** approve the concept list. The agent proposes about 50 cardiovascular concepts spanning anatomy, physiology, pathology, pharmacology (excluding doses) and medicine, with prerequisites and NMC competency codes where mappable.
 
 **Agent**
+
 - For each approved concept: one concept note (150–300 words, every claim anchored or flagged) and **5 questions** (4 options, single best answer, rationale per option, anchors).
 - Run the AI pre-check on every item (`03_MEDICAL_REVIEW.md` §6) and attach the flags.
 - Propose about 20 candidate planted errors. The lead confirms 15 and stores them in `planted_items`; the agent never sees which ones went into the queue.
 - Load everything into the review queue.
 
 **Exit gate**
+
 - [ ] Concept list signed by the lead.
 - [ ] ≥250 questions and ≥50 notes in the review queue (DB count).
 - [ ] Two reviewers have each completed 20 items on a phone without blocking issues.
@@ -52,6 +57,7 @@ Each milestone has an **exit gate**. The founder records a pass in `PROJECT_STAT
 **Reviewers:** double-review the pilot items per `03_MEDICAL_REVIEW.md`.
 
 **Agent: student app (cardiovascular only).** Every screen follows `06_UX.md` (flows F1–F11, design system, states, accessibility).
+
 - **Onboarding:** exam target, exam date if known, daily minutes, resources already used, consent.
 - **Diagnostic:** one question per pilot concept, using the diagnostic slot and never the holdout.
 - **Practice (tutor mode):** confidence before answer (sure / unsure / guess), option rationales, concept note link, report-issue button, bookmark.
@@ -62,6 +68,7 @@ Each milestone has an **exit gate**. The founder records a pass in `PROJECT_STAT
 - **Admin dashboards:** review pipeline, reviewer quality metrics, item statistics, reports.
 
 **Exit gate**
+
 - [ ] ≥40 concepts each have ≥4 approved questions (1 diagnostic, ≥2 practice, 1 holdout) and an approved note.
 - [ ] Planted-error catch rate per reviewer pair ≥90% (≥14 of 15 caught by at least one reviewer).
 - [ ] DB query shows zero published items with fewer than the required approvals. The query is committed to the repo.
@@ -76,14 +83,14 @@ Each milestone has an **exit gate**. The founder records a pass in `PROJECT_STAT
 
 **Design: within-student, randomized at the concept level.** Each student is their own control. This gives a usable signal from 15 people, where a between-group comparison would need hundreds.
 
-| Day | What happens |
-|---|---|
-| 0 | Consent, onboarding, diagnostic across all pilot concepts |
-| 0 | Each student's missed concepts are randomly split 50/50 into **SYSTEM** and **CONTROL** |
-| 1–30 | SYSTEM concepts: scheduled retrieval, practice variants, concept notes. CONTROL concepts: hidden from in-app practice; students revise however they normally do. External misses on any pilot concept are logged; new ones get randomized too |
-| 7 | Founder check-in on usage and friction. **No test:** any quiz would give CONTROL concepts an extra retrieval and contaminate the comparison |
-| 30 | **Primary test:** the reserved holdout question for every missed concept, both arms, never seen before |
-| 31–35 | Exit interview (founder), analysis |
+| Day   | What happens                                                                                                                                                                                                                                  |
+| ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0     | Consent, onboarding, diagnostic across all pilot concepts                                                                                                                                                                                     |
+| 0     | Each student's missed concepts are randomly split 50/50 into **SYSTEM** and **CONTROL**                                                                                                                                                       |
+| 1–30  | SYSTEM concepts: scheduled retrieval, practice variants, concept notes. CONTROL concepts: hidden from in-app practice; students revise however they normally do. External misses on any pilot concept are logged; new ones get randomized too |
+| 7     | Founder check-in on usage and friction. **No test:** any quiz would give CONTROL concepts an extra retrieval and contaminate the comparison                                                                                                   |
+| 30    | **Primary test:** the reserved holdout question for every missed concept, both arms, never seen before                                                                                                                                        |
+| 31–35 | Exit interview (founder), analysis                                                                                                                                                                                                            |
 
 **Recruit** 15–20 students (interns, final-year, repeaters; mixed colleges). Expect 12–15 completers.
 
@@ -95,11 +102,11 @@ Each milestone has an **exit gate**. The founder records a pass in `PROJECT_STAT
 
 The numbers below are **proposals**. The founder and the medical lead confirm or change them, sign them in `PROJECT_STATE.md` **before day 0**, and don't change them afterwards.
 
-| Outcome | Condition |
-|---|---|
-| **GO** | SYSTEM − CONTROL ≥ 10 percentage points **and** CI lower bound > 0 **and** ≥60% of completers active ≥4 days/week in weeks 3–4 **and** zero critical errors found in published items |
-| **ITERATE** (one more 4-week cycle, changes logged in advance) | Positive difference below threshold, **or** retention passes but engagement fails |
-| **STOP / rethink the bet** | Difference ≤ 0 or CI centered on zero, **or** ≥1 critical error that the review process should have caught and a root cause shows a process failure |
+| Outcome                                                        | Condition                                                                                                                                                                            |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **GO**                                                         | SYSTEM − CONTROL ≥ 10 percentage points **and** CI lower bound > 0 **and** ≥60% of completers active ≥4 days/week in weeks 3–4 **and** zero critical errors found in published items |
+| **ITERATE** (one more 4-week cycle, changes logged in advance) | Positive difference below threshold, **or** retention passes but engagement fails                                                                                                    |
+| **STOP / rethink the bet**                                     | Difference ≤ 0 or CI centered on zero, **or** ≥1 critical error that the review process should have caught and a root cause shows a process failure                                  |
 
 This is a product decision, not a publishable study. Make no efficacy claims from it.
 
@@ -132,13 +139,13 @@ Guideline-change watch per source, scheduled Tier A re-review, correction SLAs, 
 
 ## Stop-the-line triggers (any milestone)
 
-| Trigger | Action |
-|---|---|
-| Medical lead leaves, no replacement | Freeze all publishing until replaced |
-| Critical error found in published content | Quarantine the item and its siblings from the same reviewer batch; root-cause note; resume only after lead sign-off |
-| Reviewer catch rate < 80% over ≥10 planted items | Pull that reviewer's approvals since their last good window back into the queue |
-| Rights complaint | Quarantine immediately, notify founder |
-| Review cost per approved item exceeds budget by >50% for 2 weeks | Re-scope content volume, not review depth |
+| Trigger                                                          | Action                                                                                                              |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Medical lead leaves, no replacement                              | Freeze all publishing until replaced                                                                                |
+| Critical error found in published content                        | Quarantine the item and its siblings from the same reviewer batch; root-cause note; resume only after lead sign-off |
+| Reviewer catch rate < 80% over ≥10 planted items                 | Pull that reviewer's approvals since their last good window back into the queue                                     |
+| Rights complaint                                                 | Quarantine immediately, notify founder                                                                              |
+| Review cost per approved item exceeds budget by >50% for 2 weeks | Re-scope content volume, not review depth                                                                           |
 
 ## Research (reduced, runs during M0–M2)
 

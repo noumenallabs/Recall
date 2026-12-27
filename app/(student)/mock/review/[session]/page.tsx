@@ -1,21 +1,25 @@
-import type {Metadata} from 'next';
-import {notFound} from 'next/navigation';
-import {mockReview, requireStudent} from '../../../../../lib/traps';
-import {FocusHeader} from '../../../../../components/student/FocusHeader';
-import {MockReviewClient} from '../../../../../components/student/MockReviewClient';
-import {EmptyState} from '../../../../../components/ui/EmptyState';
-import {LinkButton} from '../../../../../components/ui/Button';
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { mockReview, requireStudent } from "../../../../../lib/traps";
+import { FocusHeader } from "../../../../../components/student/FocusHeader";
+import { MockReviewClient } from "../../../../../components/student/MockReviewClient";
+import { EmptyState } from "../../../../../components/ui/EmptyState";
+import { LinkButton } from "../../../../../components/ui/Button";
 
-export const metadata: Metadata = {title: 'Mock review'};
+export const metadata: Metadata = { title: "Mock review" };
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /** All items from a submitted mock, Sure misses first, filterable across All, Wrong, Skipped, Marked, and Correct. */
-export default async function MockReviewPage({params}: {params: Promise<{session: string}>}) {
+export default async function MockReviewPage({
+  params,
+}: {
+  params: Promise<{ session: string }>;
+}) {
   await requireStudent();
-  const {session} = await params;
+  const { session } = await params;
   if (!UUID.test(session)) notFound();
   // Refused for an unsubmitted mock or another student's session.
   const items = await mockReview(session).catch(() => null);
@@ -30,7 +34,11 @@ export default async function MockReviewPage({params}: {params: Promise<{session
           <EmptyState
             title="No questions found in this mock."
             body="Return to Timed mock to start a new paper."
-            action={<LinkButton href="/mock" variant="secondary">Back to Timed mock</LinkButton>}
+            action={
+              <LinkButton href="/mock" variant="secondary">
+                Back to Timed mock
+              </LinkButton>
+            }
           />
         ) : (
           <MockReviewClient sessionId={session} items={items} />

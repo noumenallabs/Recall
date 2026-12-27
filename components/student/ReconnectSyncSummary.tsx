@@ -1,20 +1,29 @@
-'use client';
+"use client";
 
-import {useCallback, useEffect, useId, useState} from 'react';
-import Link from 'next/link';
-import {Button} from '../ui/Button';
-import {clearOfflineSyncReceipt, readOfflineSyncReceipt} from '../../lib/offline-queue';
-import {OFFLINE_STATE_EVENT, notifyOfflineStateChange} from '../../lib/offline-pack';
-import {formatReviewDue} from '../../lib/practice-session';
-import {todayLocal} from './format';
-import type {SyncedAnswerSummary, SyncedVersionNotice} from './usePracticeSession';
+import { useCallback, useEffect, useId, useState } from "react";
+import Link from "next/link";
+import { Button } from "../ui/Button";
+import {
+  clearOfflineSyncReceipt,
+  readOfflineSyncReceipt,
+} from "../../lib/offline-queue";
+import {
+  OFFLINE_STATE_EVENT,
+  notifyOfflineStateChange,
+} from "../../lib/offline-pack";
+import { formatReviewDue } from "../../lib/practice-session";
+import { todayLocal } from "./format";
+import type {
+  SyncedAnswerSummary,
+  SyncedVersionNotice,
+} from "./usePracticeSession";
 
 function currentProfileScope(): string {
-  if (typeof window === 'undefined') return 'default';
+  if (typeof window === "undefined") return "default";
   try {
-    return window.localStorage.getItem('recall.profile') || 'default';
+    return window.localStorage.getItem("recall.profile") || "default";
   } catch {
-    return 'default';
+    return "default";
   }
 }
 
@@ -31,7 +40,7 @@ export function ReconnectSyncSummary({
   const listId = useId();
   const rightCount = syncedResults.filter((r) => r.correct).length;
   const wrongCount = syncedResults.length - rightCount;
-  const today = typeof window !== 'undefined' ? todayLocal() : null;
+  const today = typeof window !== "undefined" ? todayLocal() : null;
 
   return (
     <section className="mp-sync-summary" aria-label="Reconnect sync summary">
@@ -40,17 +49,26 @@ export function ReconnectSyncSummary({
           {syncedResults.length > 0 ? (
             <p className="ui-small">
               <strong>
-                Synced {syncedResults.length} queued {syncedResults.length === 1 ? 'answer' : 'answers'}:
-              </strong>{' '}
+                Synced {syncedResults.length} queued{" "}
+                {syncedResults.length === 1 ? "answer" : "answers"}:
+              </strong>{" "}
               {rightCount} right, {wrongCount} wrong.
             </p>
           ) : null}
           {versionChanged.length > 0 ? (
             <p className="ui-small">
               <strong>
-                {versionChanged.length} {versionChanged.length === 1 ? 'question was updated' : 'questions were updated'} while you were offline.
-              </strong>{' '}
-              Answer {versionChanged.length === 1 ? 'the new version' : 'the new versions'} again.
+                {versionChanged.length}{" "}
+                {versionChanged.length === 1
+                  ? "question was updated"
+                  : "questions were updated"}{" "}
+                while you were offline.
+              </strong>{" "}
+              Answer{" "}
+              {versionChanged.length === 1
+                ? "the new version"
+                : "the new versions"}{" "}
+              again.
             </p>
           ) : null}
         </div>
@@ -63,7 +81,7 @@ export function ReconnectSyncSummary({
               aria-controls={listId}
               onClick={() => setExpanded((v) => !v)}
             >
-              {expanded ? 'Hide details' : 'Review synced items'}
+              {expanded ? "Hide details" : "Review synced items"}
             </Button>
           ) : null}
           <Button variant="ghost" size="md" onClick={onDismiss}>
@@ -77,28 +95,40 @@ export function ReconnectSyncSummary({
           {syncedResults.map((res, idx) => {
             const due = formatReviewDue(res.dueOn, today);
             return (
-              <li key={`${res.itemId}-${idx}`} className="mp-sync-summary__item">
+              <li
+                key={`${res.itemId}-${idx}`}
+                className="mp-sync-summary__item"
+              >
                 <div>
                   <p className="ui-small">
-                    <strong>{res.correct ? 'Right' : 'Wrong'}</strong> · {res.title}
+                    <strong>{res.correct ? "Right" : "Wrong"}</strong> ·{" "}
+                    {res.title}
                   </p>
                   {due ? (
                     <p className="ui-small student-muted">Review again {due}</p>
                   ) : null}
                 </div>
-                <Link href={`/practice?item=${res.itemId}`} className="ui-small">
+                <Link
+                  href={`/practice?item=${res.itemId}`}
+                  className="ui-small"
+                >
                   Practise again
                 </Link>
               </li>
             );
           })}
           {versionChanged.map((vc, idx) => (
-            <li key={`vc-${vc.itemId}-${idx}`} className="mp-sync-summary__item">
+            <li
+              key={`vc-${vc.itemId}-${idx}`}
+              className="mp-sync-summary__item"
+            >
               <div>
                 <p className="ui-small">
                   <strong>Version changed</strong> · {vc.title}
                 </p>
-                <p className="ui-small student-muted">Previous version was not graded.</p>
+                <p className="ui-small student-muted">
+                  Previous version was not graded.
+                </p>
               </div>
               {vc.itemId ? (
                 <Link href={`/practice?item=${vc.itemId}`} className="ui-small">
@@ -119,26 +149,31 @@ export function ReconnectSyncSummary({
  */
 export function StoredReconnectSyncSummary() {
   const [syncedResults, setSyncedResults] = useState<SyncedAnswerSummary[]>([]);
-  const [versionChanged, setVersionChanged] = useState<SyncedVersionNotice[]>([]);
+  const [versionChanged, setVersionChanged] = useState<SyncedVersionNotice[]>(
+    [],
+  );
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    if (typeof window === "undefined") return;
     const syncReceipt = () => {
-      const receipt = readOfflineSyncReceipt(window.localStorage, currentProfileScope());
+      const receipt = readOfflineSyncReceipt(
+        window.localStorage,
+        currentProfileScope(),
+      );
       setSyncedResults(receipt.syncedResults);
       setVersionChanged(receipt.versionChanged);
     };
     syncReceipt();
     window.addEventListener(OFFLINE_STATE_EVENT, syncReceipt);
-    window.addEventListener('storage', syncReceipt);
+    window.addEventListener("storage", syncReceipt);
     return () => {
       window.removeEventListener(OFFLINE_STATE_EVENT, syncReceipt);
-      window.removeEventListener('storage', syncReceipt);
+      window.removeEventListener("storage", syncReceipt);
     };
   }, []);
 
   const dismiss = useCallback(() => {
-    if (typeof window !== 'undefined') {
+    if (typeof window !== "undefined") {
       clearOfflineSyncReceipt(window.localStorage, currentProfileScope());
       notifyOfflineStateChange();
     }

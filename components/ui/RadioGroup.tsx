@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import {useRef} from 'react';
-import type {CSSProperties, KeyboardEvent, ReactNode} from 'react';
+import { useRef } from "react";
+import type { CSSProperties, KeyboardEvent, ReactNode } from "react";
 
 export type RovingRadioOptionProps = {
   ref: (node: HTMLButtonElement | null) => void;
-  role: 'radio';
-  'aria-checked': boolean;
+  role: "radio";
+  "aria-checked": boolean;
   tabIndex: 0 | -1;
   onClick: () => void;
   onKeyDown: (event: KeyboardEvent<HTMLButtonElement>) => void;
@@ -42,16 +42,16 @@ export function useRovingRadioGroup<T>({
 
   function onKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     if (disabled || options.length === 0) return;
-    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
       event.preventDefault();
       selectIndex(index + 1);
-    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
       event.preventDefault();
       selectIndex(index - 1);
-    } else if (event.key === 'Home') {
+    } else if (event.key === "Home") {
       event.preventDefault();
       selectIndex(0);
-    } else if (event.key === 'End') {
+    } else if (event.key === "End") {
       event.preventDefault();
       selectIndex(options.length - 1);
     }
@@ -64,8 +64,8 @@ export function useRovingRadioGroup<T>({
       ref: (node: HTMLButtonElement | null) => {
         refs.current[index] = node;
       },
-      role: 'radio',
-      'aria-checked': checked,
+      role: "radio",
+      "aria-checked": checked,
       tabIndex: index === rovingIndex ? 0 : -1,
       onClick: () => {
         if (!disabled) onChange(option);
@@ -98,11 +98,11 @@ export type RadioGroupProps<T> = {
   disabled?: boolean;
   className?: string;
   style?: CSSProperties;
-  'aria-label'?: string;
-  'aria-labelledby'?: string;
-  'aria-describedby'?: string;
-  'aria-required'?: boolean;
-  'aria-invalid'?: boolean;
+  "aria-label"?: string;
+  "aria-labelledby"?: string;
+  "aria-describedby"?: string;
+  "aria-required"?: boolean;
+  "aria-invalid"?: boolean;
   children: (args: RadioGroupRenderItemArgs<T>) => ReactNode;
 };
 
@@ -113,14 +113,19 @@ export function RadioGroup<T>({
   disabled = false,
   className,
   style,
-  'aria-label': ariaLabel,
-  'aria-labelledby': ariaLabelledBy,
-  'aria-describedby': ariaDescribedBy,
-  'aria-required': ariaRequired,
-  'aria-invalid': ariaInvalid,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
+  "aria-describedby": ariaDescribedBy,
+  "aria-required": ariaRequired,
+  "aria-invalid": ariaInvalid,
   children,
 }: RadioGroupProps<T>) {
-  const {getOptionProps} = useRovingRadioGroup({options, value, onChange, disabled});
+  const { getOptionProps } = useRovingRadioGroup({
+    options,
+    value,
+    onChange,
+    disabled,
+  });
 
   return (
     <div
@@ -138,7 +143,7 @@ export function RadioGroup<T>({
         return children({
           option,
           index,
-          checked: optionProps['aria-checked'],
+          checked: optionProps["aria-checked"],
           optionProps,
         });
       })}

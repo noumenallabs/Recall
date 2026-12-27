@@ -1,4 +1,4 @@
-import {cx} from './cx';
+import { cx } from "./cx";
 
 export type ShareBarProps = {
   percent: number;
@@ -8,12 +8,18 @@ export type ShareBarProps = {
   className?: string;
 };
 
-export function ShareBar({percent, label, isCorrect = false, isPicked = false, className}: ShareBarProps) {
+export function ShareBar({
+  percent,
+  label,
+  isCorrect = false,
+  isPicked = false,
+  className,
+}: ShareBarProps) {
   const clamped = Math.max(0, Math.min(100, Math.round(percent)));
-  const tone = isCorrect ? 'correct' : isPicked ? 'picked' : 'neutral';
+  const tone = isCorrect ? "correct" : isPicked ? "picked" : "neutral";
   return (
     <div
-      className={cx('mp-sharebar', className)}
+      className={cx("mp-sharebar", className)}
       data-tone={tone}
       role="meter"
       aria-valuemin={0}
@@ -22,9 +28,11 @@ export function ShareBar({percent, label, isCorrect = false, isPicked = false, c
       aria-label={label ?? `${clamped}% picked this option`}
     >
       <div className="mp-sharebar__track" aria-hidden="true">
-        <span className="mp-sharebar__fill" style={{width: `${clamped}%`}} />
+        <span className="mp-sharebar__fill" style={{ width: `${clamped}%` }} />
       </div>
-      <span className="mp-sharebar__pct ui-num" aria-hidden="true">{clamped}%</span>
+      <span className="mp-sharebar__pct ui-num" aria-hidden="true">
+        {clamped}%
+      </span>
     </div>
   );
 }

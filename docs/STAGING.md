@@ -1,4 +1,5 @@
 # Private M0 staging handoff: portable PostgreSQL
+
 **No real hosting or email delivery is configured.** Only deploy after the owner approves the host and qualified reviewer access. Retain the clinical approval gate and private staging only.
 
 1. Choose a private PostgreSQL 17+ database you control. Hosted Supabase PostgreSQL is **an option, not a dependency**: use a private direct or session-pooler PostgreSQL connection with verified TLS, not Supabase Auth, Supabase JS, or its Data API. A self-hosted or other managed PostgreSQL host works if it supports the same isolated roles and schema privileges. Confirm permissions/connection method in the chosen project before migration. For Supabase, use direct connections for migrations when available; the shared session pooler uses a custom role username of `[ROLE].[PROJECT_REF]`. See [Supabase’s PostgreSQL connection guide](https://supabase.com/docs/guides/database/connecting-to-postgres).

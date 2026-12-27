@@ -1,8 +1,8 @@
-import type {ReactNode} from 'react';
-import {EmptyState} from '../ui/EmptyState';
-import {LinkButton} from '../ui/Button';
-import type {SessionMode} from '../svg/ExamPrimitives';
-import {FocusHeader} from './FocusHeader';
+import type { ReactNode } from "react";
+import { EmptyState } from "../ui/EmptyState";
+import { LinkButton } from "../ui/Button";
+import type { SessionMode } from "../svg/ExamPrimitives";
+import { FocusHeader } from "./FocusHeader";
 
 export type EmptyFocusScreenProps = {
   label: string;
@@ -38,10 +38,18 @@ export function EmptyFocusScreen({
       <EmptyState
         title={title}
         body={body}
-        action={<LinkButton href={actionHref} variant="secondary">{actionLabel}</LinkButton>}
+        action={
+          <LinkButton href={actionHref} variant="secondary">
+            {actionLabel}
+          </LinkButton>
+        }
       />
     </div>
   );
   if (bare) return inner;
-  return <main id="main-content" tabIndex={-1} className="student-main">{inner}</main>;
+  return (
+    <main id="main-content" tabIndex={-1} className="student-main">
+      {inner}
+    </main>
+  );
 }

@@ -4,7 +4,7 @@
  */
 
 import { Config } from "@remotion/cli/config";
-import makeOverride from './scripts/bundler-override.cjs';
+import makeOverride from "./scripts/bundler-override.cjs";
 
 Config.setRspack(true);
 Config.setVideoImageFormat("jpeg");

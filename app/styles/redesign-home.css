@@ -315,7 +315,9 @@ main:has(.h2-home) {
 /* On a phone, stretch every tile by the same amount so the larger subjects have room for their
    mark above the name and count; areas stay proportional. */
 @media (max-width: 639px) {
-  .h2-treemap { aspect-ratio: 350 / 224; }
+  .h2-treemap {
+    aspect-ratio: 350 / 224;
+  }
 }
 
 .h2-treemap__slot {
@@ -499,22 +501,32 @@ main:has(.h2-home) {
 /* The count shows whenever the tile, as drawn, has room for a second line; the layout is computed
    at phone size, so on wider screens most tiles fit it. */
 @container (max-height: 28px) or (max-width: 34px) {
-  .h2-treemap__count { display: none; }
+  .h2-treemap__count {
+    display: none;
+  }
 }
 /* The subject mark (DESIGN.md, Subject marks) needs room above the name and count. */
 @container (max-height: 47px) or (max-width: 30px) {
-  .h2-treemap__mark { display: none; }
+  .h2-treemap__mark {
+    display: none;
+  }
 }
 @container (max-height: 12px) or (max-width: 24px) {
-  .h2-treemap__name { display: none; }
+  .h2-treemap__name {
+    display: none;
+  }
 }
 
 /* A sliver tile (a subject with a handful of questions) is narrower than the tile's own padding
    and ring; drop both so it stays inside its slot instead of spilling past the card edge.
    The tint still marks a review due, and the link's text still says so. */
 @container (max-width: 18px) {
-  .h2-treemap__tile { padding: 0; }
-  .h2-treemap__dot { display: none; }
+  .h2-treemap__tile {
+    padding: 0;
+  }
+  .h2-treemap__dot {
+    display: none;
+  }
 }
 
 /* Optional spotlight tour of Home */

@@ -4,12 +4,12 @@ Approved by Hemanth on 12 Dec 2026. This folder is the brief for whoever builds 
 
 ## What is in this folder
 
-| Path | What it is | How to use it |
-|---|---|---|
-| `html/*.html` | One standalone page per screen, 390×844, with exact sizes, spacing and colours in inline styles | **The source of truth for layout values.** Open in a browser. Read the inline styles for exact numbers. |
-| `after/*.png` | A render of each `html/` page | A quick visual target. It came from a print renderer, not a browser, so tiny font and line-break differences against the HTML are expected. Where they disagree, the HTML wins. |
-| `after/00-principles-board.png` | The cover board: tokens, the five rules, honest notes | Read once before starting. |
-| `before/*.jpg` | Full-page screenshots of the live pilot (recall-neetpg.vercel.app) on 12 Dec 2026, guest account | What the screens look like today. |
+| Path                            | What it is                                                                                       | How to use it                                                                                                                                                                   |
+| ------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `html/*.html`                   | One standalone page per screen, 390×844, with exact sizes, spacing and colours in inline styles  | **The source of truth for layout values.** Open in a browser. Read the inline styles for exact numbers.                                                                         |
+| `after/*.png`                   | A render of each `html/` page                                                                    | A quick visual target. It came from a print renderer, not a browser, so tiny font and line-break differences against the HTML are expected. Where they disagree, the HTML wins. |
+| `after/00-principles-board.png` | The cover board: tokens, the five rules, honest notes                                            | Read once before starting.                                                                                                                                                      |
+| `before/*.jpg`                  | Full-page screenshots of the live pilot (recall-neetpg.vercel.app) on 12 Dec 2026, guest account | What the screens look like today.                                                                                                                                               |
 
 The design pages use hard-coded hex values and sample numbers from the pilot on 12 Dec (4 answered, 3 of 20 baseline, and so on). In the build, every number comes from data and every colour comes from a CSS variable.
 
@@ -21,23 +21,23 @@ The design pages use hard-coded hex values and sample numbers from the pilot on 
 
 Hex in the designs → variable to use:
 
-| Hex in design | Variable |
-|---|---|
-| `#FFFFFF` | `--bg` / `--surface` |
-| `#F4F6FA` | `--surface-2` |
-| `#15171C` | `--ink` |
-| `#4A5060` | `--ink-2` |
-| `#6B7282` | no token yet. It is the muted text and placeholder grey. Add `--ink-3: #6B7282` (dark: `#7E8596`) or use `--ink-2`. Don't invent other greys. |
-| `#DDE3EE` | `--line` |
-| `#C9D2E3` | `--line-strong` |
-| `#EEF2F8` | `--rule` |
-| `#2340C8` | `--accent` / `--ink-blue` |
-| `#EEF1FC` | `--accent-soft` |
-| `#A9B7E8` | `--chart-hold` |
-| `#C81E33` | `--trap` / `--pen` / `--chart-wrong` |
-| `#FDECEE` | `--trap-soft` |
-| `#1F7A4D` | `--ok` / `--chart-right` |
-| `#E4F3EA` | `--ok-soft` |
+| Hex in design | Variable                                                                                                                                      |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `#FFFFFF`     | `--bg` / `--surface`                                                                                                                          |
+| `#F4F6FA`     | `--surface-2`                                                                                                                                 |
+| `#15171C`     | `--ink`                                                                                                                                       |
+| `#4A5060`     | `--ink-2`                                                                                                                                     |
+| `#6B7282`     | no token yet. It is the muted text and placeholder grey. Add `--ink-3: #6B7282` (dark: `#7E8596`) or use `--ink-2`. Don't invent other greys. |
+| `#DDE3EE`     | `--line`                                                                                                                                      |
+| `#C9D2E3`     | `--line-strong`                                                                                                                               |
+| `#EEF2F8`     | `--rule`                                                                                                                                      |
+| `#2340C8`     | `--accent` / `--ink-blue`                                                                                                                     |
+| `#EEF1FC`     | `--accent-soft`                                                                                                                               |
+| `#A9B7E8`     | `--chart-hold`                                                                                                                                |
+| `#C81E33`     | `--trap` / `--pen` / `--chart-wrong`                                                                                                          |
+| `#FDECEE`     | `--trap-soft`                                                                                                                                 |
+| `#1F7A4D`     | `--ok` / `--chart-right`                                                                                                                      |
+| `#E4F3EA`     | `--ok-soft`                                                                                                                                   |
 
 Dark mode and high contrast then come free from the existing variable blocks. Check every new chart in dark mode.
 
@@ -127,17 +127,17 @@ Layout, top to bottom, 20px side padding:
 
 Removed from Home, and where each goes:
 
-| Removed | Where it lives now |
-|---|---|
-| Lede paragraph | Gone. The H1 and the ring say it. |
-| Streak dots row | Mark sheet meta ("1 day in a row"). |
-| Today's answer sheet (OMR grid) | Its right and wrong counts appear in today's bar in Two weeks. Delete the `Sheet` component if nothing else uses it. |
-| "Scheduled for the next 7 days" `ActivityBars` | The future half of Two weeks. |
-| `Register` (covered so far) | The treemap. |
-| Examiner's notes list (most misses, retention, recheck done, GT) | Mark sheet ("Why you missed", retention, recheck) and My tests → Tests (GTs). Home keeps one line. |
-| "Took a grand test? Log…" line | The Log a miss tab. |
-| Countdown planner line | Mark sheet → Exam countdown row. |
-| Separate "Today's paper" section and its button | The line under the primary button. |
+| Removed                                                          | Where it lives now                                                                                                   |
+| ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Lede paragraph                                                   | Gone. The H1 and the ring say it.                                                                                    |
+| Streak dots row                                                  | Mark sheet meta ("1 day in a row").                                                                                  |
+| Today's answer sheet (OMR grid)                                  | Its right and wrong counts appear in today's bar in Two weeks. Delete the `Sheet` component if nothing else uses it. |
+| "Scheduled for the next 7 days" `ActivityBars`                   | The future half of Two weeks.                                                                                        |
+| `Register` (covered so far)                                      | The treemap.                                                                                                         |
+| Examiner's notes list (most misses, retention, recheck done, GT) | Mark sheet ("Why you missed", retention, recheck) and My tests → Tests (GTs). Home keeps one line.                   |
+| "Took a grand test? Log…" line                                   | The Log a miss tab.                                                                                                  |
+| Countdown planner line                                           | Mark sheet → Exam countdown row.                                                                                     |
+| Separate "Today's paper" section and its button                  | The line under the primary button.                                                                                   |
 
 Acceptance: on a 390×844 viewport with the pilot data, everything down to the examiner line fits above the bottom nav, with no horizontal scroll. Dark mode is legible. Axe reports no new violations.
 

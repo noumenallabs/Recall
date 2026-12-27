@@ -1,15 +1,19 @@
 // Server-side Anki .apkg packaged deck reader and writer using Node built-ins
 // (node:sqlite, node:zlib, node:crypto, node:fs/promises, node:os, node:util). Zero external dependencies.
 
-import {createHash, randomUUID} from 'node:crypto';
-import {mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
-import {tmpdir} from 'node:os';
-import {join} from 'node:path';
-import {DatabaseSync} from 'node:sqlite';
-import {promisify} from 'node:util';
-import {deflateRaw, inflateRaw} from 'node:zlib';
-import {MAX_APKG_BYTES, MAX_IMPORT_ROWS, stripHtmlAndMarkup} from './bulk-import.ts';
-import type {ParsedImportRow} from './bulk-import.ts';
+import { createHash, randomUUID } from "node:crypto";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { DatabaseSync } from "node:sqlite";
+import { promisify } from "node:util";
+import { deflateRaw, inflateRaw } from "node:zlib";
+import {
+  MAX_APKG_BYTES,
+  MAX_IMPORT_ROWS,
+  stripHtmlAndMarkup,
+} from "./bulk-import.ts";
+import type { ParsedImportRow } from "./bulk-import.ts";
 
 const deflateRawAsync = promisify(deflateRaw);
 const inflateRawAsync = promisify(inflateRaw);
@@ -18,19 +22,19 @@ const MAX_DECOMPRESSED_BYTES = 30 * 1024 * 1024; // 30 MB zip-bomb guard
 const ZSTD_MAGIC = [0x28, 0xb5, 0x2f, 0xfd];
 
 export type ApkgErrorCode =
-  | 'FILE_TOO_LARGE'
-  | 'INVALID_ZIP'
-  | 'UNSUPPORTED_COMPRESSION'
-  | 'MISSING_COLLECTION'
-  | 'INVALID_DATABASE'
-  | 'EMPTY_DECK';
+  | "FILE_TOO_LARGE"
+  | "INVALID_ZIP"
+  | "UNSUPPORTED_COMPRESSION"
+  | "MISSING_COLLECTION"
+  | "INVALID_DATABASE"
+  | "EMPTY_DECK";
 
 export class ApkgError extends Error {
   code: ApkgErrorCode;
   recovery: string;
   constructor(code: ApkgErrorCode, message: string, recovery: string) {
     super(message);
-    this.name = 'ApkgError';
+    this.name = "ApkgError";
     this.code = code;
     this.recovery = recovery;
   }
@@ -60,7 +64,7 @@ const CRC_TABLE = (() => {
   for (let i = 0; i < 256; i++) {
     let c = i;
     for (let k = 0; k < 8; k++) {
-      c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+      c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
     }
     table[i] = c >>> 0;
   }
@@ -105,9 +109,9 @@ function readZipDirectory(buf: Buffer): ZipFileEntry[] {
   }
   if (eocdOffset < 0) {
     throw new ApkgError(
-      'INVALID_ZIP',
-      'This file is not a valid Anki .apkg archive.',
-      'Re-export the deck from Anki as a legacy .apkg package or as a tab-separated text file (.tsv / .txt).',
+      "INVALID_ZIP",
+      "This file is not a valid Anki .apkg archive.",
+      "Re-export the deck from Anki as a legacy .apkg package or as a tab-separated text file (.tsv / .txt).",
     );
   }
 
@@ -115,9 +119,9 @@ function readZipDirectory(buf: Buffer): ZipFileEntry[] {
   const centralDirOffset = buf.readUInt32LE(eocdOffset + 16);
   if (centralDirOffset >= buf.length) {
     throw new ApkgError(
-      'INVALID_ZIP',
-      'This .apkg archive appears truncated or corrupted.',
-      'Re-export the deck from Anki or export notes as a .tsv text file.',
+      "INVALID_ZIP",
+      "This .apkg archive appears truncated or corrupted.",
+      "Re-export the deck from Anki or export notes as a .tsv text file.",
     );
   }
 
@@ -126,9 +130,9 @@ function readZipDirectory(buf: Buffer): ZipFileEntry[] {
   for (let i = 0; i < totalEntries; i++) {
     if (offset + 46 > buf.length || buf.readUInt32LE(offset) !== 0x02014b50) {
       throw new ApkgError(
-        'INVALID_ZIP',
-        'This .apkg archive has a malformed directory header.',
-        'Re-export the deck from Anki or export notes as a .tsv text file.',
+        "INVALID_ZIP",
+        "This .apkg archive has a malformed directory header.",
+        "Re-export the deck from Anki or export notes as a .tsv text file.",
       );
     }
     const method = buf.readUInt16LE(offset + 10);
@@ -138,28 +142,39 @@ function readZipDirectory(buf: Buffer): ZipFileEntry[] {
     const extraLen = buf.readUInt16LE(offset + 30);
     const commentLen = buf.readUInt16LE(offset + 32);
     const localHeaderOffset = buf.readUInt32LE(offset + 42);
-    const name = buf.subarray(offset + 46, offset + 46 + nameLen).toString('utf8');
+    const name = buf
+      .subarray(offset + 46, offset + 46 + nameLen)
+      .toString("utf8");
 
-    entries.push({name, method, compressedSize, uncompressedSize, localHeaderOffset});
+    entries.push({
+      name,
+      method,
+      compressedSize,
+      uncompressedSize,
+      localHeaderOffset,
+    });
     offset += 46 + nameLen + extraLen + commentLen;
   }
   return entries;
 }
 
-async function extractZipEntry(buf: Buffer, entry: ZipFileEntry): Promise<Buffer> {
+async function extractZipEntry(
+  buf: Buffer,
+  entry: ZipFileEntry,
+): Promise<Buffer> {
   if (entry.uncompressedSize > MAX_DECOMPRESSED_BYTES) {
     throw new ApkgError(
-      'FILE_TOO_LARGE',
-      'The Anki database inside this .apkg exceeds the 30 MB uncompressed limit.',
-      'Export a smaller filtered deck or export notes as a .tsv text file.',
+      "FILE_TOO_LARGE",
+      "The Anki database inside this .apkg exceeds the 30 MB uncompressed limit.",
+      "Export a smaller filtered deck or export notes as a .tsv text file.",
     );
   }
   const lh = entry.localHeaderOffset;
   if (lh + 30 > buf.length || buf.readUInt32LE(lh) !== 0x04034b50) {
     throw new ApkgError(
-      'INVALID_ZIP',
-      'This .apkg archive has a corrupted file entry.',
-      'Re-export the deck from Anki or export notes as a .tsv text file.',
+      "INVALID_ZIP",
+      "This .apkg archive has a corrupted file entry.",
+      "Re-export the deck from Anki or export notes as a .tsv text file.",
     );
   }
   const nameLen = buf.readUInt16LE(lh + 26);
@@ -168,9 +183,9 @@ async function extractZipEntry(buf: Buffer, entry: ZipFileEntry): Promise<Buffer
   const dataEnd = dataStart + entry.compressedSize;
   if (dataEnd > buf.length) {
     throw new ApkgError(
-      'INVALID_ZIP',
-      'This .apkg archive is incomplete.',
-      'Re-export the deck from Anki or export notes as a .tsv text file.',
+      "INVALID_ZIP",
+      "This .apkg archive is incomplete.",
+      "Re-export the deck from Anki or export notes as a .tsv text file.",
     );
   }
   const raw = buf.subarray(dataStart, dataEnd);
@@ -179,30 +194,34 @@ async function extractZipEntry(buf: Buffer, entry: ZipFileEntry): Promise<Buffer
     return Buffer.from(raw);
   }
   if (entry.method === 8) {
-    const out = await inflateRawAsync(raw, {maxOutputLength: MAX_DECOMPRESSED_BYTES});
+    const out = await inflateRawAsync(raw, {
+      maxOutputLength: MAX_DECOMPRESSED_BYTES,
+    });
     return out;
   }
   if (entry.method === 93) {
     throw new ApkgError(
-      'UNSUPPORTED_COMPRESSION',
-      'This .apkg uses zstd compression, which is not supported directly.',
+      "UNSUPPORTED_COMPRESSION",
+      "This .apkg uses zstd compression, which is not supported directly.",
       'In Anki Desktop, export with "Support older Anki versions" checked (legacy .apkg) or export as "Notes in Plain Text (.txt / .tsv)".',
     );
   }
   throw new ApkgError(
-    'UNSUPPORTED_COMPRESSION',
+    "UNSUPPORTED_COMPRESSION",
     `Unsupported ZIP compression method (${entry.method}) inside this .apkg.`,
     'In Anki Desktop, export with "Support older Anki versions" checked (legacy .apkg) or export as a .tsv text file.',
   );
 }
 
-export async function createZipBuffer(files: {name: string; data: Buffer}[]): Promise<Buffer> {
+export async function createZipBuffer(
+  files: { name: string; data: Buffer }[],
+): Promise<Buffer> {
   const localParts: Buffer[] = [];
   const centralParts: Buffer[] = [];
   let offset = 0;
 
   for (const file of files) {
-    const nameBuf = Buffer.from(file.name, 'utf8');
+    const nameBuf = Buffer.from(file.name, "utf8");
     const crc = crc32(file.data);
     const compressed = await deflateRawAsync(file.data);
     const useDeflate = compressed.length < file.data.length;
@@ -263,24 +282,27 @@ export async function createZipBuffer(files: {name: string; data: Buffer}[]): Pr
 
 // ---------- .apkg Parser ----------
 
-const SQLITE_HEADER = 'SQLite format 3\0';
+const SQLITE_HEADER = "SQLite format 3\0";
 
 /**
  * Parses an Anki .apkg archive buffer into sanitized card rows with tags and optional review metadata.
  */
-export async function parseApkgBuffer(buffer: Buffer, maxRows = MAX_IMPORT_ROWS): Promise<ParsedApkgDeck> {
+export async function parseApkgBuffer(
+  buffer: Buffer,
+  maxRows = MAX_IMPORT_ROWS,
+): Promise<ParsedApkgDeck> {
   if (!Buffer.isBuffer(buffer) || buffer.length === 0) {
     throw new ApkgError(
-      'INVALID_ZIP',
-      'The uploaded .apkg file is empty.',
-      'Choose a non-empty .apkg or .tsv file exported from Anki.',
+      "INVALID_ZIP",
+      "The uploaded .apkg file is empty.",
+      "Choose a non-empty .apkg or .tsv file exported from Anki.",
     );
   }
   if (buffer.length > MAX_APKG_BYTES) {
     throw new ApkgError(
-      'FILE_TOO_LARGE',
-      'This .apkg file exceeds the 10 MB limit.',
-      'Export a single deck without media, or export notes as a .tsv text file (up to 1 MB).',
+      "FILE_TOO_LARGE",
+      "This .apkg file exceeds the 10 MB limit.",
+      "Export a single deck without media, or export notes as a .tsv text file (up to 1 MB).",
     );
   }
 
@@ -288,58 +310,68 @@ export async function parseApkgBuffer(buffer: Buffer, maxRows = MAX_IMPORT_ROWS)
   const byName = new Map(entries.map((e) => [e.name, e]));
 
   // Prefer collection.anki21 (Anki 2.1 uncompressed SQLite) or collection.anki2 (Anki 2.0/legacy).
-  const dbEntry = byName.get('collection.anki21') ?? byName.get('collection.anki2');
-  const hasAnki21b = byName.has('collection.anki21b');
+  const dbEntry =
+    byName.get("collection.anki21") ?? byName.get("collection.anki2");
+  const hasAnki21b = byName.has("collection.anki21b");
   const hasZstdOnly = hasAnki21b && !dbEntry;
 
   if (hasZstdOnly) {
     throw new ApkgError(
-      'UNSUPPORTED_COMPRESSION',
-      'This .apkg uses Anki 2.1.50+ zstd-compressed format (collection.anki21b), which is not supported directly.',
+      "UNSUPPORTED_COMPRESSION",
+      "This .apkg uses Anki 2.1.50+ zstd-compressed format (collection.anki21b), which is not supported directly.",
       'In Anki Desktop, choose Export → Anki Deck Package (.apkg) with "Support older Anki versions" checked, or export as "Notes in Plain Text (.txt / .tsv)".',
     );
   }
   if (!dbEntry) {
     throw new ApkgError(
-      'MISSING_COLLECTION',
-      'No Anki collection database (collection.anki2 or collection.anki21) was found in this archive.',
-      'Make sure you uploaded an Anki .apkg deck export, or export notes as a .tsv text file.',
+      "MISSING_COLLECTION",
+      "No Anki collection database (collection.anki2 or collection.anki21) was found in this archive.",
+      "Make sure you uploaded an Anki .apkg deck export, or export notes as a .tsv text file.",
     );
   }
 
   const dbBytes = await extractZipEntry(buffer, dbEntry);
   if (hasZstdMagic(dbBytes)) {
     throw new ApkgError(
-      'UNSUPPORTED_COMPRESSION',
-      'The database inside this .apkg is zstd-compressed.',
+      "UNSUPPORTED_COMPRESSION",
+      "The database inside this .apkg is zstd-compressed.",
       'In Anki Desktop, export with "Support older Anki versions" checked (legacy .apkg) or export as a .tsv text file.',
     );
   }
-  if (dbBytes.length < 100 || dbBytes.subarray(0, 16).toString('utf8') !== SQLITE_HEADER) {
+  if (
+    dbBytes.length < 100 ||
+    dbBytes.subarray(0, 16).toString("utf8") !== SQLITE_HEADER
+  ) {
     throw new ApkgError(
-      'INVALID_DATABASE',
-      'The collection database inside this .apkg is not a valid SQLite file.',
-      'Re-export the deck from Anki or export notes as a .tsv text file.',
+      "INVALID_DATABASE",
+      "The collection database inside this .apkg is not a valid SQLite file.",
+      "Re-export the deck from Anki or export notes as a .tsv text file.",
     );
   }
 
-  const workDir = await mkdtemp(join(tmpdir(), 'recall-apkg-read-'));
-  const dbPath = join(workDir, 'collection.anki2');
+  const workDir = await mkdtemp(join(tmpdir(), "recall-apkg-read-"));
+  const dbPath = join(workDir, "collection.anki2");
   let db: DatabaseSync | null = null;
 
   try {
     await writeFile(dbPath, dbBytes);
-    db = new DatabaseSync(dbPath, {readOnly: true});
+    db = new DatabaseSync(dbPath, { readOnly: true });
 
-    let deckName = 'Anki import';
+    let deckName = "Anki import";
     try {
-      const colRow = db.prepare('SELECT decks FROM col LIMIT 1').get() as {decks?: string} | undefined;
+      const colRow = db.prepare("SELECT decks FROM col LIMIT 1").get() as
+        | { decks?: string }
+        | undefined;
       if (colRow?.decks) {
-        const decksObj = JSON.parse(colRow.decks) as Record<string, {name?: string}>;
+        const decksObj = JSON.parse(colRow.decks) as Record<
+          string,
+          { name?: string }
+        >;
         const names = Object.values(decksObj)
-          .map((d) => (typeof d?.name === 'string' ? d.name.trim() : ''))
-          .filter((n) => n && n.toLowerCase() !== 'default');
-        if (names[0]) deckName = stripHtmlAndMarkup(names[0]).slice(0, 60) || 'Anki import';
+          .map((d) => (typeof d?.name === "string" ? d.name.trim() : ""))
+          .filter((n) => n && n.toLowerCase() !== "default");
+        if (names[0])
+          deckName = stripHtmlAndMarkup(names[0]).slice(0, 60) || "Anki import";
       }
     } catch {
       // Deck metadata is optional; fall back to default name.
@@ -371,22 +403,30 @@ export async function parseApkgBuffer(buffer: Buffer, maxRows = MAX_IMPORT_ROWS)
         reps: number | null;
         lapses: number | null;
       };
-      const rawFlds = String(row.flds ?? '');
-      const sepIdx = rawFlds.indexOf('\x1f');
+      const rawFlds = String(row.flds ?? "");
+      const sepIdx = rawFlds.indexOf("\x1f");
       const rawFront = sepIdx === -1 ? rawFlds : rawFlds.slice(0, sepIdx);
 
       // Once preview capacity is filled, avoid sanitizing sfld/back/tags or allocating card objects.
       if (cards.length >= cap) {
-        if (!hasAnki21b && rawFront && !/[<&[]/.test(rawFront) && /[^\s\p{Cc}\p{Cf}]/u.test(rawFront)) {
+        if (
+          !hasAnki21b &&
+          rawFront &&
+          !/[<&[]/.test(rawFront) &&
+          /[^\s\p{Cc}\p{Cf}]/u.test(rawFront)
+        ) {
           totalFound++;
           continue;
         }
         const front = stripHtmlAndMarkup(rawFront);
         if (!front) continue;
-        if (hasAnki21b && /please update to the latest anki version/i.test(front)) {
+        if (
+          hasAnki21b &&
+          /please update to the latest anki version/i.test(front)
+        ) {
           throw new ApkgError(
-            'UNSUPPORTED_COMPRESSION',
-            'This .apkg was exported in Anki 2.1.50+ zstd format (collection.anki21b).',
+            "UNSUPPORTED_COMPRESSION",
+            "This .apkg was exported in Anki 2.1.50+ zstd format (collection.anki21b).",
             'In Anki Desktop, re-export with "Support older Anki versions" checked (legacy .apkg), or export as "Notes in Plain Text (.txt / .tsv)".',
           );
         }
@@ -397,46 +437,52 @@ export async function parseApkgBuffer(buffer: Buffer, maxRows = MAX_IMPORT_ROWS)
       const front = stripHtmlAndMarkup(rawFront);
       if (!front) continue;
       // Skip Anki's built-in "Please update to the latest Anki version" stub card in anki21b fallbacks.
-      if (hasAnki21b && /please update to the latest anki version/i.test(front)) {
+      if (
+        hasAnki21b &&
+        /please update to the latest anki version/i.test(front)
+      ) {
         throw new ApkgError(
-          'UNSUPPORTED_COMPRESSION',
-          'This .apkg was exported in Anki 2.1.50+ zstd format (collection.anki21b).',
+          "UNSUPPORTED_COMPRESSION",
+          "This .apkg was exported in Anki 2.1.50+ zstd format (collection.anki21b).",
           'In Anki Desktop, re-export with "Support older Anki versions" checked (legacy .apkg), or export as "Notes in Plain Text (.txt / .tsv)".',
         );
       }
 
       totalFound++;
-      const sortField = stripHtmlAndMarkup(String(row.sfld ?? ''));
-      const rawBack = sepIdx === -1 ? '' : rawFlds.slice(sepIdx + 1).replace(/\x1f/g, ' ');
+      const sortField = stripHtmlAndMarkup(String(row.sfld ?? ""));
+      const rawBack =
+        sepIdx === -1 ? "" : rawFlds.slice(sepIdx + 1).replace(/\x1f/g, " ");
       const back = stripHtmlAndMarkup(rawBack);
-      const tags = String(row.tags ?? '')
+      const tags = String(row.tags ?? "")
         .trim()
         .split(/\s+/)
         .filter(Boolean);
 
       cards.push({
         rowIndex: rowIdx,
-        rawText: sortField && sortField.length < front.length ? sortField : front,
+        rawText:
+          sortField && sortField.length < front.length ? sortField : front,
         sortField: sortField || undefined,
         backText: back || undefined,
-        questionNo: '',
+        questionNo: "",
         subjectHint: null,
         keyDisputed: false,
         tags,
         reviewMeta: {
-          due: typeof row.due === 'number' ? row.due : null,
-          intervalDays: typeof row.ivl === 'number' && row.ivl > 0 ? row.ivl : null,
-          reps: typeof row.reps === 'number' ? row.reps : null,
-          lapses: typeof row.lapses === 'number' ? row.lapses : null,
+          due: typeof row.due === "number" ? row.due : null,
+          intervalDays:
+            typeof row.ivl === "number" && row.ivl > 0 ? row.ivl : null,
+          reps: typeof row.reps === "number" ? row.reps : null,
+          lapses: typeof row.lapses === "number" ? row.lapses : null,
         },
       });
     }
 
     if (totalFound === 0) {
       throw new ApkgError(
-        'EMPTY_DECK',
-        'No readable cards were found in this .apkg deck.',
-        'Check that the deck contains text cards (image-only cards without text cannot be matched automatically).',
+        "EMPTY_DECK",
+        "No readable cards were found in this .apkg deck.",
+        "Check that the deck contains text cards (image-only cards without text cannot be matched automatically).",
       );
     }
 
@@ -449,8 +495,8 @@ export async function parseApkgBuffer(buffer: Buffer, maxRows = MAX_IMPORT_ROWS)
   } catch (err) {
     if (err instanceof ApkgError) throw err;
     throw new ApkgError(
-      'INVALID_DATABASE',
-      'Could not read the Anki database inside this .apkg file.',
+      "INVALID_DATABASE",
+      "Could not read the Anki database inside this .apkg file.",
       'Re-export the deck from Anki with "Support older Anki versions" checked, or export as a .tsv text file.',
     );
   } finally {
@@ -459,7 +505,7 @@ export async function parseApkgBuffer(buffer: Buffer, maxRows = MAX_IMPORT_ROWS)
     } catch {
       // ignore close errors
     }
-    await rm(workDir, {recursive: true, force: true});
+    await rm(workDir, { recursive: true, force: true });
   }
 }
 
@@ -467,28 +513,28 @@ export async function parseApkgBuffer(buffer: Buffer, maxRows = MAX_IMPORT_ROWS)
 
 function escapeHtml(text: string): string {
   return String(text)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
 function formatTagSlug(value: string): string {
-  return String(value ?? '')
+  return String(value ?? "")
     .trim()
     .toLowerCase()
-    .replace(/[^a-z0-9:_-]+/g, '_')
-    .replace(/_+/g, '_')
-    .replace(/^_+|_+$/g, '');
+    .replace(/[^a-z0-9:_-]+/g, "_")
+    .replace(/_+/g, "_")
+    .replace(/^_+|_+$/g, "");
 }
 
 function ankiChecksum(sfld: string): number {
-  const hash = createHash('sha1').update(sfld, 'utf8').digest('hex');
+  const hash = createHash("sha1").update(sfld, "utf8").digest("hex");
   return Number.parseInt(hash.slice(0, 8), 16);
 }
 
 function ankiGuid(seed: string): string {
-  const hash = createHash('sha256').update(seed, 'utf8').digest('base64url');
+  const hash = createHash("sha256").update(seed, "utf8").digest("base64url");
   return hash.slice(0, 10);
 }
 
@@ -498,23 +544,24 @@ function ankiGuid(seed: string): string {
  */
 export async function buildApkgBuffer(
   concepts: readonly ApkgExportConcept[],
-  options: {deckName?: string; nowMs?: number} = {},
+  options: { deckName?: string; nowMs?: number } = {},
 ): Promise<Buffer> {
-  const deckName = (options.deckName ?? 'Recall Traps').trim() || 'Recall Traps';
+  const deckName =
+    (options.deckName ?? "Recall Traps").trim() || "Recall Traps";
   const nowMs = options.nowMs ?? Date.now();
   const nowSec = Math.floor(nowMs / 1000);
   const deckId = 1700000000001;
   const modelId = 1700000000002;
 
-  const workDir = await mkdtemp(join(tmpdir(), 'recall-apkg-write-'));
-  const dbPath = join(workDir, 'collection.anki2');
+  const workDir = await mkdtemp(join(tmpdir(), "recall-apkg-write-"));
+  const dbPath = join(workDir, "collection.anki2");
   let db: DatabaseSync | null = null;
 
   try {
     db = new DatabaseSync(dbPath);
     // Ephemeral scratch DB: disable fsyncs and keep the rollback journal in memory.
-    db.exec('PRAGMA synchronous = OFF; PRAGMA journal_mode = MEMORY;');
-    db.exec('BEGIN;');
+    db.exec("PRAGMA synchronous = OFF; PRAGMA journal_mode = MEMORY;");
+    db.exec("BEGIN;");
     db.exec(`
       CREATE TABLE col (
         id integer primary key,
@@ -592,7 +639,7 @@ export async function buildApkgBuffer(
     const models = {
       [String(modelId)]: {
         id: modelId,
-        name: 'Recall Trap',
+        name: "Recall Trap",
         type: 0,
         mod: nowSec,
         usn: -1,
@@ -600,35 +647,50 @@ export async function buildApkgBuffer(
         did: deckId,
         tmpls: [
           {
-            name: 'Card 1',
+            name: "Card 1",
             ord: 0,
-            qfmt: '{{Front}}',
+            qfmt: "{{Front}}",
             afmt: '{{FrontSide}}\n\n<hr id="answer">\n\n{{Back}}',
-            bqfmt: '',
-            bafmt: '',
+            bqfmt: "",
+            bafmt: "",
             did: null,
-            bfont: '',
+            bfont: "",
             bsize: 0,
           },
         ],
         flds: [
-          {name: 'Front', ord: 0, sticky: false, rtl: false, font: 'Arial', size: 20},
-          {name: 'Back', ord: 1, sticky: false, rtl: false, font: 'Arial', size: 20},
+          {
+            name: "Front",
+            ord: 0,
+            sticky: false,
+            rtl: false,
+            font: "Arial",
+            size: 20,
+          },
+          {
+            name: "Back",
+            ord: 1,
+            sticky: false,
+            rtl: false,
+            font: "Arial",
+            size: 20,
+          },
         ],
         css: '.card { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 18px; text-align: left; color: #15171C; background-color: #FFFFFF; line-height: 1.5; } .subject { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: #4A5060; margin-bottom: 6px; } .prompt { font-size: 14px; color: #4A5060; margin-top: 8px; } .meta { font-size: 14px; color: #4A5060; margin-top: 8px; }',
-        latexPre: '\\documentclass[12pt]{article}\n\\special{papersize=3in,5in}\n\\usepackage[utf8]{inputenc}\n\\usepackage{amssymb,amsmath}\n\\pagestyle{empty}\n\\setlength{\\parindent}{0in}\n\\begin{document}\n',
-        latexPost: '\\end{document}',
-        req: [[0, 'any', [0]]],
+        latexPre:
+          "\\documentclass[12pt]{article}\n\\special{papersize=3in,5in}\n\\usepackage[utf8]{inputenc}\n\\usepackage{amssymb,amsmath}\n\\pagestyle{empty}\n\\setlength{\\parindent}{0in}\n\\begin{document}\n",
+        latexPost: "\\end{document}",
+        req: [[0, "any", [0]]],
         tags: [],
         vers: [],
       },
     };
 
     const decks = {
-      '1': {
+      "1": {
         id: 1,
-        name: 'Default',
-        desc: '',
+        name: "Default",
+        desc: "",
         mod: nowSec,
         usn: -1,
         lrnToday: [0, 0],
@@ -645,7 +707,7 @@ export async function buildApkgBuffer(
       [String(deckId)]: {
         id: deckId,
         name: deckName,
-        desc: 'Exported from Recall — mock-test traps and high-yield revision prompts.',
+        desc: "Exported from Recall — mock-test traps and high-yield revision prompts.",
         mod: nowSec,
         usn: -1,
         lrnToday: [0, 0],
@@ -662,18 +724,38 @@ export async function buildApkgBuffer(
     };
 
     const dconf = {
-      '1': {
+      "1": {
         id: 1,
-        name: 'Default',
+        name: "Default",
         mod: 0,
         usn: 0,
         maxTaken: 60,
         autoplay: true,
         timer: 0,
         replayq: true,
-        new: {bury: false, delays: [1, 10], initialFactor: 2500, ints: [1, 4, 0], order: 1, perDay: 20},
-        rev: {bury: false, ease4: 1.3, ivlFct: 1, maxIvl: 36500, perDay: 200, hardFactor: 1.2},
-        lapse: {delays: [10], leechAction: 1, leechFails: 8, minInt: 1, mult: 0},
+        new: {
+          bury: false,
+          delays: [1, 10],
+          initialFactor: 2500,
+          ints: [1, 4, 0],
+          order: 1,
+          perDay: 20,
+        },
+        rev: {
+          bury: false,
+          ease4: 1.3,
+          ivlFct: 1,
+          maxIvl: 36500,
+          perDay: 200,
+          hardFactor: 1.2,
+        },
+        lapse: {
+          delays: [10],
+          leechAction: 1,
+          leechFails: 8,
+          minInt: 1,
+          mult: 0,
+        },
       },
     };
 
@@ -687,13 +769,13 @@ export async function buildApkgBuffer(
       dueCounts: true,
       curModel: String(modelId),
       nextPos: concepts.length + 1,
-      sortType: 'noteFld',
+      sortType: "noteFld",
       sortBackwards: false,
       addToCur: true,
     };
 
     db.prepare(
-      'INSERT INTO col (id, crt, mod, scm, ver, dty, usn, ls, conf, models, decks, dconf, tags) VALUES (1, ?, ?, ?, 11, 0, 0, 0, ?, ?, ?, ?, ?)',
+      "INSERT INTO col (id, crt, mod, scm, ver, dty, usn, ls, conf, models, decks, dconf, tags) VALUES (1, ?, ?, ?, 11, 0, 0, 0, ?, ?, ?, ?, ?)",
     ).run(
       nowSec,
       nowMs,
@@ -702,39 +784,49 @@ export async function buildApkgBuffer(
       JSON.stringify(models),
       JSON.stringify(decks),
       JSON.stringify(dconf),
-      '{}',
+      "{}",
     );
 
     const insertNote = db.prepare(
-      'INSERT INTO notes (id, guid, mid, mod, usn, tags, flds, sfld, csum, flags, data) VALUES (?, ?, ?, ?, -1, ?, ?, ?, ?, 0, ?)',
+      "INSERT INTO notes (id, guid, mid, mod, usn, tags, flds, sfld, csum, flags, data) VALUES (?, ?, ?, ?, -1, ?, ?, ?, ?, 0, ?)",
     );
     const insertCard = db.prepare(
-      'INSERT INTO cards (id, nid, did, ord, mod, usn, type, queue, due, ivl, factor, reps, lapses, left, odue, odid, flags, data) VALUES (?, ?, ?, 0, ?, -1, 0, 0, ?, 0, 0, 0, 0, 0, 0, 0, 0, ?)',
+      "INSERT INTO cards (id, nid, did, ord, mod, usn, type, queue, due, ivl, factor, reps, lapses, left, odue, odid, flags, data) VALUES (?, ?, ?, 0, ?, -1, 0, 0, ?, 0, 0, 0, 0, 0, 0, 0, 0, ?)",
     );
 
     const safeConcepts = Array.isArray(concepts) ? concepts : [];
     for (let i = 0; i < safeConcepts.length; i++) {
       const c = safeConcepts[i];
-      if (!c || typeof c !== 'object') continue;
-      const title = stripHtmlAndMarkup(c.title || '') || 'Untitled concept';
-      const subject = stripHtmlAndMarkup(c.subject || '') || 'General';
-      const timesLogged = Math.max(0, Math.floor(Number(c.timesLogged ?? 1) || 0));
-      const sureCorrect = Math.max(0, Math.floor(Number(c.sureCorrect ?? 0) || 0));
-      const statusLabel = c.clearedAt ? 'Cleared' : 'Open trap';
-      const rationale = c.rationale ? stripHtmlAndMarkup(c.rationale) : '';
+      if (!c || typeof c !== "object") continue;
+      const title = stripHtmlAndMarkup(c.title || "") || "Untitled concept";
+      const subject = stripHtmlAndMarkup(c.subject || "") || "General";
+      const timesLogged = Math.max(
+        0,
+        Math.floor(Number(c.timesLogged ?? 1) || 0),
+      );
+      const sureCorrect = Math.max(
+        0,
+        Math.floor(Number(c.sureCorrect ?? 0) || 0),
+      );
+      const statusLabel = c.clearedAt ? "Cleared" : "Open trap";
+      const rationale = c.rationale ? stripHtmlAndMarkup(c.rationale) : "";
 
       const frontHtml = `<div class="subject">${escapeHtml(subject)}</div><div><strong>${escapeHtml(title)}</strong></div><div class="prompt">Recall the key distinction, classic presentation, and exam trap for this concept.</div>`;
       const backParts = [
         `<div><strong>${escapeHtml(title)}</strong> (${escapeHtml(subject)})</div>`,
-        rationale ? `<div class="meta">${escapeHtml(rationale)}</div>` : '',
+        rationale ? `<div class="meta">${escapeHtml(rationale)}</div>` : "",
         `<div class="meta">Status: ${escapeHtml(statusLabel)} · Logged ${timesLogged}× · Sure-correct: ${sureCorrect}/2</div>`,
       ].filter(Boolean);
-      const backHtml = backParts.join('');
+      const backHtml = backParts.join("");
 
       const subjectTag = formatTagSlug(subject);
-      const statusTag = c.clearedAt ? 'status::cleared' : 'status::open_trap';
-      const tagList = ['recall', subjectTag ? `subject::${subjectTag}` : '', statusTag].filter(Boolean);
-      const tagsField = ` ${tagList.join(' ')} `;
+      const statusTag = c.clearedAt ? "status::cleared" : "status::open_trap";
+      const tagList = [
+        "recall",
+        subjectTag ? `subject::${subjectTag}` : "",
+        statusTag,
+      ].filter(Boolean);
+      const tagsField = ` ${tagList.join(" ")} `;
 
       const noteId = nowMs + i * 2 + 1;
       const cardId = nowMs + i * 2 + 2;
@@ -743,19 +835,29 @@ export async function buildApkgBuffer(
       const sfld = title;
       const csum = ankiChecksum(sfld);
 
-      insertNote.run(noteId, guid, modelId, nowSec, tagsField, flds, sfld, csum, '');
-      insertCard.run(cardId, noteId, deckId, nowSec, i + 1, '');
+      insertNote.run(
+        noteId,
+        guid,
+        modelId,
+        nowSec,
+        tagsField,
+        flds,
+        sfld,
+        csum,
+        "",
+      );
+      insertCard.run(cardId, noteId, deckId, nowSec, i + 1, "");
     }
 
-    db.exec('COMMIT;');
+    db.exec("COMMIT;");
     db.close();
     db = null;
 
     const sqliteBytes = await readFile(dbPath);
-    const mediaBytes = Buffer.from('{}', 'utf8');
+    const mediaBytes = Buffer.from("{}", "utf8");
     return await createZipBuffer([
-      {name: 'collection.anki2', data: sqliteBytes},
-      {name: 'media', data: mediaBytes},
+      { name: "collection.anki2", data: sqliteBytes },
+      { name: "media", data: mediaBytes },
     ]);
   } finally {
     try {
@@ -763,6 +865,6 @@ export async function buildApkgBuffer(
     } catch {
       // ignore close errors
     }
-    await rm(workDir, {recursive: true, force: true});
+    await rm(workDir, { recursive: true, force: true });
   }
 }

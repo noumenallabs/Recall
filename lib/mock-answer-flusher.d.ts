@@ -1,8 +1,8 @@
-import type {MockAnswerInput} from './traps';
+import type { MockAnswerInput } from "./traps";
 
 export const DEFAULT_MOCK_FLUSH_DEBOUNCE_MS: number;
 
-export type MockFlushResult = {ok: true} | {ok: false; message: string};
+export type MockFlushResult = { ok: true } | { ok: false; message: string };
 
 export interface MockAnswerFlusher {
   markDirty(answer: MockAnswerInput): void;
@@ -14,7 +14,9 @@ export interface MockAnswerFlusher {
 }
 
 export function createMockAnswerFlusher(options: {
-  saveBatch: (answers: MockAnswerInput[]) => Promise<{ok: boolean; message?: string}>;
+  saveBatch: (
+    answers: MockAnswerInput[],
+  ) => Promise<{ ok: boolean; message?: string }>;
   debounceMs?: number;
   setTimer?: (fn: () => void, ms: number) => ReturnType<typeof setTimeout>;
   clearTimer?: (id: ReturnType<typeof setTimeout>) => void;

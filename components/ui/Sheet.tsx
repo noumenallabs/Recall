@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import {useCallback, useEffect, useId, useRef, useState} from 'react';
-import type {MouseEvent, ReactNode} from 'react';
-import {X} from 'lucide-react';
-import {cx} from './cx';
-import {restoreDialogFocus, useDialogFocusTrap} from './useDialogFocusTrap';
+import { useCallback, useEffect, useId, useRef, useState } from "react";
+import type { MouseEvent, ReactNode } from "react";
+import { X } from "lucide-react";
+import { cx } from "./cx";
+import { restoreDialogFocus, useDialogFocusTrap } from "./useDialogFocusTrap";
 
-const DEFAULT_FALLBACK_SELECTORS = ['main', '[role="main"]', 'h1'] as const;
+const DEFAULT_FALLBACK_SELECTORS = ["main", '[role="main"]', "h1"] as const;
 
 export type SheetProps = {
   open: boolean;
@@ -35,10 +35,10 @@ export function Sheet({
   const closeDialog = useCallback(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
-    if (typeof dialog.close === 'function') {
+    if (typeof dialog.close === "function") {
       if (dialog.open) dialog.close();
-    } else if (dialog.hasAttribute('open')) {
-      dialog.removeAttribute('open');
+    } else if (dialog.hasAttribute("open")) {
+      dialog.removeAttribute("open");
       setFallbackTrap(false);
       onClose();
     }
@@ -54,22 +54,24 @@ export function Sheet({
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
-    if (open && !dialog.open && !dialog.hasAttribute('open')) {
+    if (open && !dialog.open && !dialog.hasAttribute("open")) {
       previousFocusRef.current =
-        document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        document.activeElement instanceof HTMLElement
+          ? document.activeElement
+          : null;
       wasOpenRef.current = true;
-      if (typeof dialog.showModal === 'function') {
+      if (typeof dialog.showModal === "function") {
         setFallbackTrap(false);
         dialog.showModal();
       } else {
-        dialog.setAttribute('open', '');
+        dialog.setAttribute("open", "");
         setFallbackTrap(true);
       }
-    } else if (!open && (dialog.open || dialog.hasAttribute('open'))) {
-      if (typeof dialog.close === 'function' && dialog.open) {
+    } else if (!open && (dialog.open || dialog.hasAttribute("open"))) {
+      if (typeof dialog.close === "function" && dialog.open) {
         dialog.close();
       } else {
-        dialog.removeAttribute('open');
+        dialog.removeAttribute("open");
         setFallbackTrap(false);
       }
     }
@@ -85,7 +87,10 @@ export function Sheet({
     if (
       wasOpen &&
       !fallbackTrap &&
-      (!prev || !prev.isConnected || document.activeElement === document.body || document.activeElement === document.documentElement)
+      (!prev ||
+        !prev.isConnected ||
+        document.activeElement === document.body ||
+        document.activeElement === document.documentElement)
     ) {
       restoreDialogFocus(prev, fallbackFocusSelector, dialogRef.current);
     }
@@ -99,15 +104,22 @@ export function Sheet({
   return (
     <dialog
       ref={dialogRef}
-      className={cx('ui-sheet', className)}
+      className={cx("ui-sheet", className)}
       aria-labelledby={titleId}
-      aria-modal={fallbackTrap ? 'true' : undefined}
+      aria-modal={fallbackTrap ? "true" : undefined}
       onClose={handleClose}
       onClick={onClick}
     >
       <div className="ui-sheet__head">
-        <h2 id={titleId} className="ui-sheet__title">{title}</h2>
-        <button type="button" className="ui-sheet__close" aria-label="Close" onClick={closeDialog}>
+        <h2 id={titleId} className="ui-sheet__title">
+          {title}
+        </h2>
+        <button
+          type="button"
+          className="ui-sheet__close"
+          aria-label="Close"
+          onClick={closeDialog}
+        >
           <X size={20} aria-hidden="true" focusable="false" />
         </button>
       </div>

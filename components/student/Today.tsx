@@ -1,16 +1,22 @@
-import Link from 'next/link';
-import {LinkButton} from '../ui/Button';
-import {PendingLink} from '../ui/PendingLink';
-import type {ActivityDay, Home, Progress, QueueCounts, TodayTrapSummary} from '../../lib/traps';
-import {formatDay, plural} from './format';
-import {BlueprintEmptyPreview} from '../svg/EditorialArt';
-import {BaselineRing} from './charts/BaselineRing';
-import {TwoWeeks} from './charts/TwoWeeks';
-import {SubjectTreemap} from './charts/SubjectTreemap';
-import {FirstWeekList} from './FirstWeekList';
-import {HomeExamSetup} from './HomeExamSetup';
-import {HomeTour, type TourStep} from './HomeTour';
-import type {ExamKey, FirstWeekProgress} from '../../lib/onboarding';
+import Link from "next/link";
+import { LinkButton } from "../ui/Button";
+import { PendingLink } from "../ui/PendingLink";
+import type {
+  ActivityDay,
+  Home,
+  Progress,
+  QueueCounts,
+  TodayTrapSummary,
+} from "../../lib/traps";
+import { formatDay, plural } from "./format";
+import { BlueprintEmptyPreview } from "../svg/EditorialArt";
+import { BaselineRing } from "./charts/BaselineRing";
+import { TwoWeeks } from "./charts/TwoWeeks";
+import { SubjectTreemap } from "./charts/SubjectTreemap";
+import { FirstWeekList } from "./FirstWeekList";
+import { HomeExamSetup } from "./HomeExamSetup";
+import { HomeTour, type TourStep } from "./HomeTour";
+import type { ExamKey, FirstWeekProgress } from "../../lib/onboarding";
 
 /** Round 2 Home: same Recall, less reading. One screen above the nav on mobile. */
 export default function Today({
@@ -21,7 +27,7 @@ export default function Today({
   firstWeek = null,
   queues = null,
   resolvedIssues = 0,
-  exam = 'neetpg',
+  exam = "neetpg",
   targetSitting = null,
   dailyMinutes = 60,
   setupDismissed = true,
@@ -32,7 +38,7 @@ export default function Today({
   progress: Progress;
   home: Home;
   activityDays?: ActivityDay[] | null;
-  firstWeek?: {items: FirstWeekProgress; dismissed: boolean} | null;
+  firstWeek?: { items: FirstWeekProgress; dismissed: boolean } | null;
   queues?: QueueCounts | null;
   resolvedIssues?: number;
   exam?: ExamKey;
@@ -52,48 +58,55 @@ export default function Today({
   const recheckOpen = progress.recheckOpen;
   const baselineDone = Boolean(progress.baseline?.finishedAt);
   const questionCount = home.register.reduce((n, row) => n + row.total, 0);
-  const seenCount = home.register.reduce((n, row) => n + Math.max(0, row.total - row.unseen), 0);
+  const seenCount = home.register.reduce(
+    (n, row) => n + Math.max(0, row.total - row.unseen),
+    0,
+  );
   const subjectCount = home.register.filter((row) => row.total > 0).length;
   const latestGt = trapSummary?.latestGt ?? null;
   const studyableTraps = trapSummary?.studyableTraps ?? 0;
   const caughtUp = paperLeft === 0 && home.dueNow === 0;
-  const nextThreeDays = home.forecast.filter((f) => f.day > home.today).slice(0, 3);
-  const weakestSubjectRow = home.register
-    .filter((r) => r.total > 0)
-    .slice()
-    .sort((a, b) => b.slipping - a.slipping || a.solid - b.solid)[0] ?? null;
+  const nextThreeDays = home.forecast
+    .filter((f) => f.day > home.today)
+    .slice(0, 3);
+  const weakestSubjectRow =
+    home.register
+      .filter((r) => r.total > 0)
+      .slice()
+      .sort((a, b) => b.slipping - a.slipping || a.solid - b.solid)[0] ?? null;
 
   let headline: string;
   if (progress.answered === 0 && paperLeft > 0 && questionCount > 0) {
-    headline = 'Your first paper is ready.';
+    headline = "Your first paper is ready.";
   } else if (caughtUp) {
-    headline = 'Nothing due today.';
+    headline = "Nothing due today.";
   } else if (paperLeft === 0) {
-    headline = 'Today’s paper is done.';
+    headline = "Today’s paper is done.";
   } else if (home.dueNow > 0) {
-    headline = `${plural(home.dueNow, 'question is', 'questions are')} due for review.`;
+    headline = `${plural(home.dueNow, "question is", "questions are")} due for review.`;
   } else if (week > 0) {
-    headline = `${plural(week, 'question is', 'questions are')} scheduled this week.`;
+    headline = `${plural(week, "question is", "questions are")} scheduled this week.`;
   } else {
-    headline = 'No reviews scheduled for the next 7 days.';
+    headline = "No reviews scheduled for the next 7 days.";
   }
 
   // The baseline is optional: Home always leads with Today’s paper, and offers the baseline below it.
-  const primary = paperLeft === 0
-      ? {href: '/practice?extra=1', label: 'Extra practice'}
+  const primary =
+    paperLeft === 0
+      ? { href: "/practice?extra=1", label: "Extra practice" }
       : home.dueNow > 0
         ? {
-            href: '/practice',
+            href: "/practice",
             label:
               home.dueNow > paperLeft
                 ? `Review ${dueInPaper} of ${home.dueNow} due`
                 : `Revise the ${home.dueNow} now`,
           }
         : {
-            href: '/practice',
+            href: "/practice",
             label:
               paperDone === 0
-                ? 'Start today’s paper'
+                ? "Start today’s paper"
                 : `Continue today’s paper (${paperLeft} left)`,
           };
 
@@ -108,57 +121,81 @@ export default function Today({
     hand: string;
     href: string;
     action: string;
-    tone: 'pen' | 'blue';
+    tone: "pen" | "blue";
   } | null =
     home.blindSpots.count > 0
       ? {
           mark: String(home.blindSpots.count),
-          hand: home.blindSpots.count === 1 ? 'Trap to redo: sure, and wrong.' : 'Traps to redo: sure, and wrong.',
-          href: '/practice?queue=confident_misses',
-          action: 'Redo',
-          tone: 'pen',
+          hand:
+            home.blindSpots.count === 1
+              ? "Trap to redo: sure, and wrong."
+              : "Traps to redo: sure, and wrong.",
+          href: "/practice?queue=confident_misses",
+          action: "Redo",
+          tone: "pen",
         }
       : studyableTraps > 0
         ? {
             mark: String(studyableTraps),
-            hand: studyableTraps === 1 ? 'Trap card to read.' : 'Trap cards to read.',
-            href: '/study',
-            action: 'Read',
-            tone: 'pen',
+            hand:
+              studyableTraps === 1
+                ? "Trap card to read."
+                : "Trap cards to read.",
+            href: "/study",
+            action: "Read",
+            tone: "pen",
           }
         : latestGt
           ? {
               mark: String(latestGt.traps),
-              hand: `${latestGt.name}: ${latestGt.traps === 1 ? 'mistake' : 'mistakes'} logged.`,
+              hand: `${latestGt.name}: ${latestGt.traps === 1 ? "mistake" : "mistakes"} logged.`,
               href: `/receipt/${latestGt.gtId}`,
-              action: 'See',
-              tone: 'pen',
+              action: "See",
+              tone: "pen",
             }
           : null;
 
   const tourSteps: TourStep[] = [
-    {target: 'primary', title: 'Today’s paper', body: 'Start here each day. Questions you miss come back tomorrow; ones you knew come back later, further apart.'},
-    {target: 'first-week', title: 'Your first week', body: 'Three things worth doing this week, in any order. Each one ticks itself off.'},
-    {target: 'examiner', title: 'Traps', body: 'A question you were sure of and got wrong is a trap. Redo it; it clears after two sure, right answers a week apart.'},
-    {target: 'bank', title: 'The bank, by subject', body: 'Weakest subjects show first. Tap a subject to practise it on its own.'},
+    {
+      target: "primary",
+      title: "Today’s paper",
+      body: "Start here each day. Questions you miss come back tomorrow; ones you knew come back later, further apart.",
+    },
+    {
+      target: "first-week",
+      title: "Your first week",
+      body: "Three things worth doing this week, in any order. Each one ticks itself off.",
+    },
+    {
+      target: "examiner",
+      title: "Traps",
+      body: "A question you were sure of and got wrong is a trap. Redo it; it clears after two sure, right answers a week apart.",
+    },
+    {
+      target: "bank",
+      title: "The bank, by subject",
+      body: "Weakest subjects show first. Tap a subject to practise it on its own.",
+    },
   ];
 
-  const queueCards = queues ? [
-    {
-      key: 'slipping',
-      title: 'Slipping',
-      count: queues.slipping,
-      rule: 'Due today or overdue.',
-      href: '/practice?queue=slipping',
-    },
-    {
-      key: 'recent_mistakes',
-      title: 'Recent mistakes',
-      count: queues.recentMistakes,
-      rule: 'Missed on your latest try, in the last 3 days.',
-      href: '/practice?queue=recent_mistakes',
-    },
-  ] : [];
+  const queueCards = queues
+    ? [
+        {
+          key: "slipping",
+          title: "Slipping",
+          count: queues.slipping,
+          rule: "Due today or overdue.",
+          href: "/practice?queue=slipping",
+        },
+        {
+          key: "recent_mistakes",
+          title: "Recent mistakes",
+          count: queues.recentMistakes,
+          rule: "Missed on your latest try, in the last 3 days.",
+          href: "/practice?queue=recent_mistakes",
+        },
+      ]
+    : [];
   // Start the largest queue, 10 at a time (what /practice?queue= serves).
   const largestQueue = queueCards.reduce<(typeof queueCards)[number] | null>(
     (best, q) => (q.count > 0 && (!best || q.count > best.count) ? q : best),
@@ -170,68 +207,105 @@ export default function Today({
       <div className="h2-home__col">
         <header className="h2-home__header">
           <p className="h2-meta">{longDay(home.today)}</p>
-          <h1 id="home-h1" className="h2-h1">{headline}</h1>
+          <h1 id="home-h1" className="h2-h1">
+            {headline}
+          </h1>
         </header>
 
         {mockActive ? (
           <div className="h2-recheck" role="status">
-            <span className="h2-recheck__text">You have a timed test in progress. Its clock is still running.</span>
-            <Link href="/mock" prefetch={false} className="h2-link">Resume test</Link>
+            <span className="h2-recheck__text">
+              You have a timed test in progress. Its clock is still running.
+            </span>
+            <Link href="/mock" prefetch={false} className="h2-link">
+              Resume test
+            </Link>
           </div>
         ) : null}
 
         {caughtUp ? (
-          <section className="h2-card student-section" aria-label="All caught up" data-tour="primary">
+          <section
+            className="h2-card student-section"
+            aria-label="All caught up"
+            data-tour="primary"
+          >
             <div className="h2-primary__ring">
               <BaselineRing
                 done={ringDone}
                 total={Math.max(1, ringTotal)}
                 label={`Today’s paper: ${ringDone} of ${Math.max(1, ringTotal)} answered`}
               />
-              <span className="h2-ring__caption" aria-hidden="true">Done</span>
+              <span className="h2-ring__caption" aria-hidden="true">
+                Done
+              </span>
             </div>
             {nextThreeDays.length > 0 ? (
               <ul className="student-list">
                 {nextThreeDays.map((d) => (
                   <li key={d.day} className="student-row">
-                    <span className="student-row__title">{formatDay(d.day)}</span>
-                    <span className="ui-small ui-num">{plural(d.count, 'review', 'reviews')}</span>
+                    <span className="student-row__title">
+                      {formatDay(d.day)}
+                    </span>
+                    <span className="ui-small ui-num">
+                      {plural(d.count, "review", "reviews")}
+                    </span>
                   </li>
                 ))}
               </ul>
             ) : null}
-            <p className="ui-small student-muted">Extra questions never move tomorrow’s reviews earlier.</p>
+            <p className="ui-small student-muted">
+              Extra questions never move tomorrow’s reviews earlier.
+            </p>
             <div className="student-actions-row">
-              <LinkButton href="/practice?extra=1" variant="secondary">Extra practice</LinkButton>
+              <LinkButton href="/practice?extra=1" variant="secondary">
+                Extra practice
+              </LinkButton>
               {weakestSubjectRow ? (
-                <LinkButton href={`/bank/${encodeURIComponent(weakestSubjectRow.subject)}`} variant="ghost">
+                <LinkButton
+                  href={`/bank/${encodeURIComponent(weakestSubjectRow.subject)}`}
+                  variant="ghost"
+                >
                   Practise {weakestSubjectRow.subject}
                 </LinkButton>
               ) : null}
             </div>
           </section>
         ) : (
-          <section className="h2-card h2-primary" aria-label="Today’s primary action" data-tour="primary">
+          <section
+            className="h2-card h2-primary"
+            aria-label="Today’s primary action"
+            data-tour="primary"
+          >
             <div className="h2-primary__ring">
               <BaselineRing
                 done={ringDone}
                 total={Math.max(1, ringTotal)}
                 label={`Today’s paper: ${ringDone} of ${Math.max(1, ringTotal)} answered`}
               />
-              <span className="h2-ring__caption" aria-hidden="true">Today’s paper</span>
+              <span className="h2-ring__caption" aria-hidden="true">
+                Today’s paper
+              </span>
             </div>
             <div className="h2-primary__body">
               <LinkButton href={primary.href} className="h2-primary__btn">
                 {primary.label}
               </LinkButton>
               <p className="h2-primary__sub h2-meta">
-                <PendingLink href="/bank" className="h2-link ui-link-inline" compact>Browse Question Bank</PendingLink>
+                <PendingLink
+                  href="/bank"
+                  className="h2-link ui-link-inline"
+                  compact
+                >
+                  Browse Question Bank
+                </PendingLink>
               </p>
             </div>
           </section>
         )}
 
-        {firstWeek ? <HomeTour steps={tourSteps} offer={!firstWeek.dismissed} /> : null}
+        {firstWeek ? (
+          <HomeTour steps={tourSteps} offer={!firstWeek.dismissed} />
+        ) : null}
 
         {!targetSitting && !setupDismissed ? (
           <HomeExamSetup
@@ -245,14 +319,20 @@ export default function Today({
 
         {resolvedIssues > 0 ? (
           <div className="student-notice" role="status">
-            {plural(resolvedIssues, 'question report has', 'question reports have')} an update.{' '}
-            <Link href="/settings/reports">See your reports</Link>
+            {plural(
+              resolvedIssues,
+              "question report has",
+              "question reports have",
+            )}{" "}
+            an update. <Link href="/settings/reports">See your reports</Link>
           </div>
         ) : null}
 
         {recheckOpen ? (
           <div className="h2-recheck">
-            <span className="h2-recheck__text">Your day-30 recheck is open.</span>
+            <span className="h2-recheck__text">
+              Your day-30 recheck is open.
+            </span>
             <Link href="/recheck" prefetch={false} className="h2-link">
               Take the recheck
             </Link>
@@ -264,10 +344,10 @@ export default function Today({
             <span className="h2-recheck__text">
               {progress.baseline
                 ? `Baseline: ${progress.baseline.answered} of ${progress.baseline.total} answered.`
-                : 'Optional: a 20-question baseline, one per subject. It comes back on day 30 to show what stuck.'}
+                : "Optional: a 20-question baseline, one per subject. It comes back on day 30 to show what stuck."}
             </span>
             <Link href="/diagnostic" prefetch={false} className="h2-link">
-              {progress.baseline ? 'Resume baseline' : 'Take the baseline'}
+              {progress.baseline ? "Resume baseline" : "Take the baseline"}
             </Link>
           </div>
         ) : null}
@@ -280,7 +360,10 @@ export default function Today({
                 <Link key={q.key} href={q.href} className="mp-queue-card">
                   <div className="mp-queue-card__head">
                     <span className="student-row__title">{q.title}</span>
-                    <span className="mp-queue-card__count ui-num" data-zero={q.count === 0 ? 'true' : 'false'}>
+                    <span
+                      className="mp-queue-card__count ui-num"
+                      data-zero={q.count === 0 ? "true" : "false"}
+                    >
                       {q.count}
                     </span>
                   </div>
@@ -289,18 +372,29 @@ export default function Today({
               ))}
             </div>
             {largestQueue ? (
-              <LinkButton href={largestQueue.href} variant="secondary" className="student-cta ui-num">
-                Start {largestQueue.title.toLowerCase()} ({Math.min(10, largestQueue.count)})
+              <LinkButton
+                href={largestQueue.href}
+                variant="secondary"
+                className="student-cta ui-num"
+              >
+                Start {largestQueue.title.toLowerCase()} (
+                {Math.min(10, largestQueue.count)})
               </LinkButton>
             ) : null}
             {queueCards.some((q) => q.count > 10) ? (
-              <p className="ui-small student-muted">Each set runs 10 questions at a time.</p>
+              <p className="ui-small student-muted">
+                Each set runs 10 questions at a time.
+              </p>
             ) : null}
           </section>
         ) : null}
 
         {showTwoWeeks ? (
-          <TwoWeeks activity={activityDays} forecast={home.forecast} today={home.today} />
+          <TwoWeeks
+            activity={activityDays}
+            forecast={home.forecast}
+            today={home.today}
+          />
         ) : progress.answered === 0 && questionCount > 0 ? (
           <section className="h2-card h2-empty-sched">
             <h2 className="h2-section-title">Your review schedule</h2>
@@ -308,7 +402,9 @@ export default function Today({
               <BlueprintEmptyPreview />
             </div>
             <p className="h2-meta">
-              Once you check your first few answers, this shows how many questions are due each day this week, and which of the {plural(subjectCount, 'subject', 'subjects')} you’ve covered.
+              Once you check your first few answers, this shows how many
+              questions are due each day this week, and which of the{" "}
+              {plural(subjectCount, "subject", "subjects")} you’ve covered.
             </p>
           </section>
         ) : null}
@@ -324,12 +420,20 @@ export default function Today({
 
       <div className="h2-home__col">
         {questionCount > 0 ? (
-          <section className="h2-bank" aria-labelledby="h2-bank-heading" data-tour="bank">
+          <section
+            className="h2-bank"
+            aria-labelledby="h2-bank-heading"
+            data-tour="bank"
+          >
             <div className="h2-bank__head">
-              <h2 id="h2-bank-heading" className="h2-section-title">The bank, by subject</h2>
+              <h2 id="h2-bank-heading" className="h2-section-title">
+                The bank, by subject
+              </h2>
               <span className="h2-meta ui-num">
-                <strong className="h2-bank__seen">{seenCount.toLocaleString('en-IN')}</strong> of{' '}
-                {questionCount.toLocaleString('en-IN')} seen
+                <strong className="h2-bank__seen">
+                  {seenCount.toLocaleString("en-IN")}
+                </strong>{" "}
+                of {questionCount.toLocaleString("en-IN")} seen
               </span>
             </div>
             <SubjectTreemap rows={home.register} />
@@ -337,7 +441,11 @@ export default function Today({
         ) : null}
 
         {examinerLine ? (
-          <Link href={examinerLine.href} className="h2-examiner" data-tour="examiner">
+          <Link
+            href={examinerLine.href}
+            className="h2-examiner"
+            data-tour="examiner"
+          >
             <span className="h2-examiner__count" data-tone={examinerLine.tone}>
               {examinerLine.mark}
             </span>
@@ -353,10 +461,10 @@ export default function Today({
 }
 
 function longDay(day: string): string {
-  return new Date(`${day}T00:00:00Z`).toLocaleDateString('en-GB', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    timeZone: 'UTC',
+  return new Date(`${day}T00:00:00Z`).toLocaleDateString("en-GB", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    timeZone: "UTC",
   });
 }

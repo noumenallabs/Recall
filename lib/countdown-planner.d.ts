@@ -1,4 +1,4 @@
-import type { RegisterRow } from './traps';
+import type { RegisterRow } from "./traps";
 
 export interface CountdownPlanInput {
   examDate: string;
@@ -60,10 +60,10 @@ export function buildCountdownPlan(input: CountdownPlanInput): CountdownPlan;
 
 export function computeMissedDays(
   activityDays: readonly { day: string; answered: number }[] | null | undefined,
-  today: string
+  today: string,
 ): number;
 
 export function replanAfterMissedDays(
   planInput: CountdownPlanInput,
-  missedDays?: number
+  missedDays?: number,
 ): CountdownPlan;

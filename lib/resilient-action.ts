@@ -14,7 +14,12 @@ export type ResilientOptions = {
 };
 
 function succeeded(result: unknown): boolean {
-  return !(result && typeof result === 'object' && 'ok' in result && result.ok === false);
+  return !(
+    result &&
+    typeof result === "object" &&
+    "ok" in result &&
+    result.ok === false
+  );
 }
 
 /**
@@ -26,12 +31,12 @@ export function createResilient<A extends unknown[], R>(
   action: (...args: A) => Promise<R>,
   options: ResilientOptions = {},
 ): (...args: A) => Promise<R | ActionFailure> {
-  const {onSuccess, retryDelayMs = 800, noRetry = false} = options;
+  const { onSuccess, retryDelayMs = 800, noRetry = false } = options;
   return async (...args: A) => {
-    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
       return {
         ok: false,
-        message: 'Could not reach Recall. Check your connection and try again.',
+        message: "Could not reach Recall. Check your connection and try again.",
         networkError: true,
       };
     }
@@ -41,18 +46,24 @@ export function createResilient<A extends unknown[], R>(
         if (succeeded(result)) onSuccess?.();
         return result;
       } catch (error) {
-        const text = error instanceof Error ? error.message : '';
+        const text = error instanceof Error ? error.message : "";
         if (/server action/i.test(text)) {
           return {
             ok: false,
-            message: 'Recall was updated. Reload the page to continue; your answers so far are saved.',
+            message:
+              "Recall was updated. Reload the page to continue; your answers so far are saved.",
             versionSkew: true,
           };
         }
-        if (noRetry || attempt >= 1 || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
+        if (
+          noRetry ||
+          attempt >= 1 ||
+          (typeof navigator !== "undefined" && navigator.onLine === false)
+        ) {
           return {
             ok: false,
-            message: 'Could not reach Recall. Check your connection and try again.',
+            message:
+              "Could not reach Recall. Check your connection and try again.",
             networkError: true,
           };
         }

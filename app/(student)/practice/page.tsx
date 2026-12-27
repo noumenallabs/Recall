@@ -1,42 +1,64 @@
-import {Suspense} from 'react';
-import type {Metadata} from 'next';
-import {daily, dailyExtra, home, mockMissesSet, practiceItem, queueSet, recheckDroppedSet, requireStudent, type QueueName} from '../../../lib/traps';
-import {authConfig} from '../../../lib/session';
-import {QuizFlow} from '../../../components/student/QuizFlow';
-import {ClearOfflineDailyPack} from '../../../components/student/ClearOfflineDailyPack';
-import {FocusHeader} from '../../../components/student/FocusHeader';
-import {EmptyFocusScreen} from '../../../components/student/EmptyFocusScreen';
-import {StoredReconnectSyncSummary} from '../../../components/student/ReconnectSyncSummary';
-import {PracticeSkeleton} from '../../../components/student/LoadingSkeletons';
-import {LinkButton} from '../../../components/ui/Button';
-import {formatDay, plural} from '../../../components/student/format';
+import { Suspense } from "react";
+import type { Metadata } from "next";
+import {
+  daily,
+  dailyExtra,
+  home,
+  mockMissesSet,
+  practiceItem,
+  queueSet,
+  recheckDroppedSet,
+  requireStudent,
+  type QueueName,
+} from "../../../lib/traps";
+import { authConfig } from "../../../lib/session";
+import { QuizFlow } from "../../../components/student/QuizFlow";
+import { ClearOfflineDailyPack } from "../../../components/student/ClearOfflineDailyPack";
+import { FocusHeader } from "../../../components/student/FocusHeader";
+import { EmptyFocusScreen } from "../../../components/student/EmptyFocusScreen";
+import { StoredReconnectSyncSummary } from "../../../components/student/ReconnectSyncSummary";
+import { PracticeSkeleton } from "../../../components/student/LoadingSkeletons";
+import { LinkButton } from "../../../components/ui/Button";
+import { formatDay, plural } from "../../../components/student/format";
 
-export const metadata: Metadata = {title: 'Today’s paper'};
+export const metadata: Metadata = { title: "Today’s paper" };
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
 const QUEUE_TITLES: Record<QueueName, string> = {
-  slipping: 'Slipping',
-  recent_mistakes: 'Recent mistakes',
-  confident_misses: 'Confident misses',
+  slipping: "Slipping",
+  recent_mistakes: "Recent mistakes",
+  confident_misses: "Confident misses",
 };
 
 function parseQueue(raw?: string): QueueName | null {
-  if (raw === 'slipping' || raw === 'recent_mistakes' || raw === 'confident_misses') return raw;
+  if (
+    raw === "slipping" ||
+    raw === "recent_mistakes" ||
+    raw === "confident_misses"
+  )
+    return raw;
   return null;
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-type PracticeParams = {extra?: string; queue?: string; mock?: string; recheck?: string; item?: string};
+type PracticeParams = {
+  extra?: string;
+  queue?: string;
+  mock?: string;
+  recheck?: string;
+  item?: string;
+};
 
-async function PracticeContent({params}: {params: PracticeParams}) {
+async function PracticeContent({ params }: { params: PracticeParams }) {
   const cfg = authConfig();
   const guestMode = Boolean(cfg?.guest);
   const allowSignIn = Boolean(cfg?.smtp);
   const queue = parseQueue(params.queue);
 
-  const singleItemId = params.item && UUID.test(params.item) ? params.item : null;
+  const singleItemId =
+    params.item && UUID.test(params.item) ? params.item : null;
   if (singleItemId) {
     const item = await practiceItem(singleItemId).catch(() => null);
     if (!item) {
@@ -57,7 +79,7 @@ async function PracticeContent({params}: {params: PracticeParams}) {
         title="Updated question"
         items={[item]}
         answeredBefore={0}
-        origin={{href: '/settings/reports', label: 'Back to your reports'}}
+        origin={{ href: "/settings/reports", label: "Back to your reports" }}
         guestMode={guestMode}
         allowSignIn={allowSignIn}
       />
@@ -65,13 +87,17 @@ async function PracticeContent({params}: {params: PracticeParams}) {
   }
 
   const fromMock = params.mock && UUID.test(params.mock) ? params.mock : null;
-  if (fromMock || params.recheck === 'dropped') {
+  if (fromMock || params.recheck === "dropped") {
     // A mock set is refused while the mock is unsubmitted or not this student's: treat it as empty.
     const items = fromMock
       ? ((await mockMissesSet(fromMock, 20).catch(() => null)) ?? [])
       : ((await recheckDroppedSet(20)) ?? []);
-    const title = fromMock ? 'Confident misses from your mock' : 'Sure at baseline, missed on day 30';
-    const back = fromMock ? {href: '/mock', label: 'Back to Timed mock'} : {href: '/progress', label: 'Back to Mark sheet'};
+    const title = fromMock
+      ? "Confident misses from your mock"
+      : "Sure at baseline, missed on day 30";
+    const back = fromMock
+      ? { href: "/mock", label: "Back to Timed mock" }
+      : { href: "/progress", label: "Back to Mark sheet" };
     if (items.length === 0) {
       return (
         <EmptyFocusScreen
@@ -113,7 +139,7 @@ async function PracticeContent({params}: {params: PracticeParams}) {
     }
     return (
       <QuizFlow
-        mode={queue === 'confident_misses' ? 'blind' : 'daily'}
+        mode={queue === "confident_misses" ? "blind" : "daily"}
         title={QUEUE_TITLES[queue]}
         items={items}
         answeredBefore={0}
@@ -123,12 +149,14 @@ async function PracticeContent({params}: {params: PracticeParams}) {
     );
   }
 
-  const extra = params.extra === '1';
+  const extra = params.extra === "1";
   const set = extra ? await dailyExtra() : await daily();
-  if (!set) throw new Error('Failed to load practice set.');
+  if (!set) throw new Error("Failed to load practice set.");
   if (set.items.length === 0 && !extra && set.doneToday >= set.size) {
     const h = await home();
-    const nextDays = (h?.forecast ?? []).filter((f) => f.day > (h?.today ?? '')).slice(0, 3);
+    const nextDays = (h?.forecast ?? [])
+      .filter((f) => f.day > (h?.today ?? ""))
+      .slice(0, 3);
     const next = nextDays.find((f) => f.count > 0) ?? null;
     return (
       <div className="student-stack focus-session">
@@ -136,26 +164,41 @@ async function PracticeContent({params}: {params: PracticeParams}) {
         <FocusHeader label="Today’s paper" />
         <StoredReconnectSyncSummary />
         <h1 className="student-h1">Today’s paper is done.</h1>
-        <p>{plural(set.doneToday, 'question', 'questions')} checked today.</p>
+        <p>{plural(set.doneToday, "question", "questions")} checked today.</p>
         <p className="student-muted">
-          {h && h.dueNow > 0 ? `${plural(h.dueNow, 'review is', 'reviews are')} still due; extra practice serves them first.` :
-            next ? `Nothing is due now. Next review: ${plural(next.count, 'question', 'questions')} on ${formatDay(next.day)}.` :
-            'Nothing is due now.'}
+          {h && h.dueNow > 0
+            ? `${plural(h.dueNow, "review is", "reviews are")} still due; extra practice serves them first.`
+            : next
+              ? `Nothing is due now. Next review: ${plural(next.count, "question", "questions")} on ${formatDay(next.day)}.`
+              : "Nothing is due now."}
         </p>
         {nextDays.length > 0 ? (
           <ul className="student-list">
             {nextDays.map((f) => (
               <li key={f.day} className="student-row">
                 <span className="student-row__title">{formatDay(f.day)}</span>
-                <span className="ui-small ui-num">{plural(f.count, 'review', 'reviews')}</span>
+                <span className="ui-small ui-num">
+                  {plural(f.count, "review", "reviews")}
+                </span>
               </li>
             ))}
           </ul>
         ) : null}
-        <p className="ui-small student-muted">Extra questions never move tomorrow’s reviews earlier.</p>
+        <p className="ui-small student-muted">
+          Extra questions never move tomorrow’s reviews earlier.
+        </p>
         <div className="student-cta-group">
-          <LinkButton href="/" size="lg" className="student-cta">Done for today</LinkButton>
-          <LinkButton href="/practice?extra=1" variant="secondary" size="lg" className="student-cta">Extra practice</LinkButton>
+          <LinkButton href="/" size="lg" className="student-cta">
+            Done for today
+          </LinkButton>
+          <LinkButton
+            href="/practice?extra=1"
+            variant="secondary"
+            size="lg"
+            className="student-cta"
+          >
+            Extra practice
+          </LinkButton>
         </div>
       </div>
     );
@@ -166,7 +209,7 @@ async function PracticeContent({params}: {params: PracticeParams}) {
         {!extra ? <ClearOfflineDailyPack /> : null}
         <EmptyFocusScreen
           bare
-          label={extra ? 'Extra practice' : 'Today’s paper'}
+          label={extra ? "Extra practice" : "Today’s paper"}
           title="Nothing to practise right now."
           body="New questions appear once they pass review, and questions you’ve answered come back when they’re due."
           actionHref="/"
@@ -190,7 +233,11 @@ async function PracticeContent({params}: {params: PracticeParams}) {
 }
 
 /** Today's paper: the rest of today's set, a targeted item, a named queue, a mock's confident misses, or explicit extra practice. */
-export default async function PracticePage({searchParams}: {searchParams: Promise<PracticeParams>}) {
+export default async function PracticePage({
+  searchParams,
+}: {
+  searchParams: Promise<PracticeParams>;
+}) {
   await requireStudent();
   const params = await searchParams;
   return (

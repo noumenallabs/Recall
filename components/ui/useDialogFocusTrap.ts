@@ -1,29 +1,29 @@
-'use client';
+"use client";
 
-import {useEffect, useRef} from 'react';
-import type {RefObject} from 'react';
+import { useEffect, useRef } from "react";
+import type { RefObject } from "react";
 
 const FOCUSABLE_SELECTOR = [
-  'a[href]',
-  'area[href]',
-  'button:not([disabled])',
+  "a[href]",
+  "area[href]",
+  "button:not([disabled])",
   'input:not([disabled]):not([type="hidden"])',
-  'select:not([disabled])',
-  'textarea:not([disabled])',
-  'iframe',
-  'object',
-  'embed',
+  "select:not([disabled])",
+  "textarea:not([disabled])",
+  "iframe",
+  "object",
+  "embed",
   '[contenteditable]:not([contenteditable="false"])',
   '[tabindex]:not([tabindex="-1"])',
-].join(', ');
+].join(", ");
 
 const IGNORED_SIBLING_TAGS = new Set([
-  'SCRIPT',
-  'STYLE',
-  'TEMPLATE',
-  'NOSCRIPT',
-  'LINK',
-  'META',
+  "SCRIPT",
+  "STYLE",
+  "TEMPLATE",
+  "NOSCRIPT",
+  "LINK",
+  "META",
 ]);
 
 type SavedSiblingState = {
@@ -50,12 +50,14 @@ export type UseDialogFocusTrapOptions = {
 };
 
 function isVisibleAndFocusable(el: HTMLElement): boolean {
-  if (el.hasAttribute('disabled')) return false;
-  if (el.getAttribute('tabindex') === '-1') return false;
-  if (el.closest('[inert], [hidden]')) return false;
+  if (el.hasAttribute("disabled")) return false;
+  if (el.getAttribute("tabindex") === "-1") return false;
+  if (el.closest("[inert], [hidden]")) return false;
   const style = window.getComputedStyle(el);
-  if (style.display === 'none' || style.visibility === 'hidden') return false;
-  return el.offsetWidth > 0 || el.offsetHeight > 0 || el.getClientRects().length > 0;
+  if (style.display === "none" || style.visibility === "hidden") return false;
+  return (
+    el.offsetWidth > 0 || el.offsetHeight > 0 || el.getClientRects().length > 0
+  );
 }
 
 export function getFocusableElements(container: HTMLElement): HTMLElement[] {
@@ -67,22 +69,26 @@ export function getFocusableElements(container: HTMLElement): HTMLElement[] {
   return result;
 }
 
-function canRestoreFocusTo(el: HTMLElement | null, container?: HTMLElement | null): el is HTMLElement {
+function canRestoreFocusTo(
+  el: HTMLElement | null,
+  container?: HTMLElement | null,
+): el is HTMLElement {
   if (!el || !el.isConnected) return false;
   if (el === document.body || el === document.documentElement) return false;
   if (container && container.contains(el)) return false;
-  if (el.hasAttribute('disabled') || el.closest('[inert], [hidden]')) return false;
+  if (el.hasAttribute("disabled") || el.closest("[inert], [hidden]"))
+    return false;
   return true;
 }
 
 function focusWithTemporaryTabIndex(target: HTMLElement): void {
-  const hadTabIndex = target.hasAttribute('tabindex');
+  const hadTabIndex = target.hasAttribute("tabindex");
   if (!hadTabIndex) {
-    target.setAttribute('tabindex', '-1');
+    target.setAttribute("tabindex", "-1");
     const cleanup = () => {
-      target.removeAttribute('tabindex');
+      target.removeAttribute("tabindex");
     };
-    target.addEventListener('blur', cleanup, {once: true});
+    target.addEventListener("blur", cleanup, { once: true });
   }
   target.focus();
 }
@@ -96,7 +102,7 @@ export function restoreDialogFocus(
   fallbackFocusSelector?: string | readonly string[],
   container?: HTMLElement | null,
 ): boolean {
-  if (typeof document === 'undefined') return false;
+  if (typeof document === "undefined") return false;
 
   if (canRestoreFocusTo(previousFocus, container)) {
     previousFocus.focus();
@@ -104,14 +110,15 @@ export function restoreDialogFocus(
   }
 
   if (!fallbackFocusSelector) return false;
-  const selectors = typeof fallbackFocusSelector === 'string'
-    ? [fallbackFocusSelector]
-    : fallbackFocusSelector;
+  const selectors =
+    typeof fallbackFocusSelector === "string"
+      ? [fallbackFocusSelector]
+      : fallbackFocusSelector;
 
   for (const selector of selectors) {
     const target = document.querySelector<HTMLElement>(selector);
     if (!target || !target.isConnected) continue;
-    if (target.closest('[inert], [hidden]')) continue;
+    if (target.closest("[inert], [hidden]")) continue;
     focusWithTemporaryTabIndex(target);
     if (document.activeElement === target) return true;
   }
@@ -132,30 +139,30 @@ function setBackgroundInert(root: HTMLElement): () => void {
       seen.add(child);
       saved.push({
         el: child,
-        hadInert: child.hasAttribute('inert'),
-        prevAriaHidden: child.getAttribute('aria-hidden'),
+        hadInert: child.hasAttribute("inert"),
+        prevAriaHidden: child.getAttribute("aria-hidden"),
       });
-      child.setAttribute('inert', '');
-      if ('inert' in child) {
+      child.setAttribute("inert", "");
+      if ("inert" in child) {
         (child as HTMLElement).inert = true;
       }
-      child.setAttribute('aria-hidden', 'true');
+      child.setAttribute("aria-hidden", "true");
     }
     current = parent;
   }
 
   return () => {
-    for (const {el, hadInert, prevAriaHidden} of saved) {
+    for (const { el, hadInert, prevAriaHidden } of saved) {
       if (!hadInert) {
-        el.removeAttribute('inert');
-        if ('inert' in el) {
+        el.removeAttribute("inert");
+        if ("inert" in el) {
           (el as HTMLElement).inert = false;
         }
       }
       if (prevAriaHidden === null) {
-        el.removeAttribute('aria-hidden');
+        el.removeAttribute("aria-hidden");
       } else {
-        el.setAttribute('aria-hidden', prevAriaHidden);
+        el.setAttribute("aria-hidden", prevAriaHidden);
       }
     }
   };
@@ -191,20 +198,24 @@ export function useDialogFocusTrap({
     if (!container) return;
 
     const previousFocus =
-      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
 
     const exemptRoot = portalRef?.current ?? container;
-    const restoreBackground = inertBackground ? setBackgroundInert(exemptRoot) : () => {};
+    const restoreBackground = inertBackground
+      ? setBackgroundInert(exemptRoot)
+      : () => {};
 
     if (initialFocus) {
-      if (!container.hasAttribute('tabindex')) {
-        container.setAttribute('tabindex', '-1');
+      if (!container.hasAttribute("tabindex")) {
+        container.setAttribute("tabindex", "-1");
       }
       container.focus();
     }
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      if (event.key === "Escape") {
         if (onEscapeRef.current) {
           event.preventDefault();
           onEscapeRef.current();
@@ -212,7 +223,7 @@ export function useDialogFocusTrap({
         return;
       }
 
-      if (event.key !== 'Tab') return;
+      if (event.key !== "Tab") return;
 
       const focusables = getFocusableElements(container);
       if (focusables.length === 0) {
@@ -223,15 +234,28 @@ export function useDialogFocusTrap({
 
       const first = focusables[0];
       const last = focusables[focusables.length - 1];
-      const current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      const current =
+        document.activeElement instanceof HTMLElement
+          ? document.activeElement
+          : null;
 
       if (event.shiftKey) {
-        if (!current || current === container || current === first || !container.contains(current)) {
+        if (
+          !current ||
+          current === container ||
+          current === first ||
+          !container.contains(current)
+        ) {
           event.preventDefault();
           last.focus();
         }
       } else {
-        if (!current || current === container || current === last || !container.contains(current)) {
+        if (
+          !current ||
+          current === container ||
+          current === last ||
+          !container.contains(current)
+        ) {
           event.preventDefault();
           first.focus();
         }
@@ -246,12 +270,12 @@ export function useDialogFocusTrap({
       }
     };
 
-    document.addEventListener('keydown', onKeyDown);
-    document.addEventListener('focusin', onFocusIn);
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("focusin", onFocusIn);
 
     return () => {
-      document.removeEventListener('keydown', onKeyDown);
-      document.removeEventListener('focusin', onFocusIn);
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("focusin", onFocusIn);
       restoreBackground();
       restoreDialogFocus(previousFocus, fallbackRef.current, container);
     };

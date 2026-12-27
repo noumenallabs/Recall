@@ -13,7 +13,10 @@ export const DEFAULT_TIME_BY_SIZE: Record<CustomBlockSize, number> = {
 };
 
 /** Editable time budget preset chips (minutes) for each block size. */
-export const TIME_PRESETS_BY_SIZE: Record<CustomBlockSize, readonly [number, number, number]> = {
+export const TIME_PRESETS_BY_SIZE: Record<
+  CustomBlockSize,
+  readonly [number, number, number]
+> = {
   10: [10, 12, 15],
   20: [15, 23, 30],
   36: [30, 42, 60],
@@ -25,17 +28,27 @@ export function isCustomBlockSize(value: unknown): value is CustomBlockSize {
 }
 
 export function isValidCustomDuration(minutes: unknown): minutes is number {
-  return typeof minutes === 'number' && Number.isInteger(minutes) && minutes >= 1 && minutes <= 240;
+  return (
+    typeof minutes === "number" &&
+    Number.isInteger(minutes) &&
+    minutes >= 1 &&
+    minutes <= 240
+  );
 }
 
-export function formatPacePerQuestion(durationMinutes: number, questionCount: number): string {
-  if (questionCount <= 0) return '0';
+export function formatPacePerQuestion(
+  durationMinutes: number,
+  questionCount: number,
+): string {
+  if (questionCount <= 0) return "0";
   return (durationMinutes / questionCount).toFixed(2);
 }
 
-export function formatSubjectSummary(subjects: readonly string[] | null | undefined): string {
-  if (!subjects || subjects.length === 0) return 'All subjects';
+export function formatSubjectSummary(
+  subjects: readonly string[] | null | undefined,
+): string {
+  if (!subjects || subjects.length === 0) return "All subjects";
   const sorted = [...new Set(subjects)].sort((a, b) => a.localeCompare(b));
-  if (sorted.length <= 2) return sorted.join(', ');
+  if (sorted.length <= 2) return sorted.join(", ");
   return `${sorted[0]}, ${sorted[1]} +${sorted.length - 2} more`;
 }

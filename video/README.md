@@ -3,11 +3,11 @@
 Remotion 4.0.550 project: a 3-minute tour of Recall for new students, in three versions.
 The script is in SCRIPT.md.
 
-| Composition | Size | For |
-|---|---|---|
-| RecallExplainer-phone | 1080×1920 | phone, upright |
-| RecallExplainer-ipad | 1440×1080 | iPad, held sideways |
-| RecallExplainer-laptop | 1920×1080 | laptop or desktop |
+| Composition            | Size      | For                 |
+| ---------------------- | --------- | ------------------- |
+| RecallExplainer-phone  | 1080×1920 | phone, upright      |
+| RecallExplainer-ipad   | 1440×1080 | iPad, held sideways |
+| RecallExplainer-laptop | 1920×1080 | laptop or desktop   |
 
 Each scene also has its own composition, `S-<scene>-<device>`, for checking one scene.
 

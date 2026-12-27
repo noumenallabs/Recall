@@ -1,9 +1,14 @@
-'use client';
+"use client";
 
-import {useEffect, useRef, useSyncExternalStore, useTransition} from 'react';
-import {usePathname, useRouter} from 'next/navigation';
-import {isFocusPath} from './ui/BottomNav';
-import {bumpRefreshEpoch, hasDataChanged, subscribeFreshness, takeDataChanged} from '../lib/data-freshness';
+import { useEffect, useRef, useSyncExternalStore, useTransition } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { isFocusPath } from "./ui/BottomNav";
+import {
+  bumpRefreshEpoch,
+  hasDataChanged,
+  subscribeFreshness,
+  takeDataChanged,
+} from "../lib/data-freshness";
 
 /**
  * Refreshes the current page after the student changed data, so a preloaded page never keeps
@@ -12,10 +17,14 @@ import {bumpRefreshEpoch, hasDataChanged, subscribeFreshness, takeDataChanged} f
  * session screen never redraws mid-question, and refreshes the first page after the session instead.
  */
 export function FreshAfterChange() {
-  const pathname = usePathname() ?? '/';
+  const pathname = usePathname() ?? "/";
   const router = useRouter();
   const [refreshing, startRefresh] = useTransition();
-  const changed = useSyncExternalStore(subscribeFreshness, hasDataChanged, () => false);
+  const changed = useSyncExternalStore(
+    subscribeFreshness,
+    hasDataChanged,
+    () => false,
+  );
   const started = useRef(false);
 
   useEffect(() => {

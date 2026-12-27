@@ -1,26 +1,37 @@
-'use client';
+"use client";
 
-import React, {useCallback, useEffect, useId, useRef, useState, useTransition} from 'react';
-import Link from 'next/link';
-import {OnboardingPaperPlate} from '../svg/OnboardingArt';
-import {Chip} from '../ui/Chip';
-import {RadioGroup} from '../ui/RadioGroup';
-import type {ExamKey} from '../../lib/onboarding';
+import React, {
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  useTransition,
+} from "react";
+import Link from "next/link";
+import { OnboardingPaperPlate } from "../svg/OnboardingArt";
+import { Chip } from "../ui/Chip";
+import { RadioGroup } from "../ui/RadioGroup";
+import type { ExamKey } from "../../lib/onboarding";
 
 /** Where the one setup screen can send a new student. */
-export type OnboardingDestination = '/' | '/log';
+export type OnboardingDestination = "/" | "/log";
 
-export const PRACTICE_DESTINATION: OnboardingDestination = '/';
-export const LOG_DESTINATION: OnboardingDestination = '/log';
+export const PRACTICE_DESTINATION: OnboardingDestination = "/";
+export const LOG_DESTINATION: OnboardingDestination = "/log";
 
-export type SetupResult = {ok: false; message: string; field?: 'sitting'} | void;
+export type SetupResult = {
+  ok: false;
+  message: string;
+  field?: "sitting";
+} | void;
 
 export type OnboardingFlowProps = {
   initialExam: ExamKey;
   initialTargetSitting: string | null;
   initialDailyMinutes?: number;
-  sittingOptions: {value: string; label: string}[];
-  examMarks: {neetpg: string; inicet: string};
+  sittingOptions: { value: string; label: string }[];
+  examMarks: { neetpg: string; inicet: string };
   nextPath?: string | null;
   preview?: boolean;
   /** Questions in the baseline, from the server (at most 20, fewer when the bank is small). */
@@ -32,14 +43,18 @@ export type OnboardingFlowProps = {
   setupAction: (formData: FormData) => Promise<SetupResult>;
 };
 
-export const ONBOARDING_DRAFT_KEY = 'recall:onboarding:v1';
-const SAVE_ERROR_COPY = 'Couldn’t save. Check your connection and try again.';
-const SITTING_RANGE_ERROR_COPY = 'Pick a date from this month to two years ahead.';
+export const ONBOARDING_DRAFT_KEY = "recall:onboarding:v1";
+const SAVE_ERROR_COPY = "Couldn’t save. Check your connection and try again.";
+const SITTING_RANGE_ERROR_COPY =
+  "Pick a date from this month to two years ahead.";
 const DAILY_MINUTE_OPTIONS: readonly number[] = [30, 45, 60, 90, 120];
 const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 /** Days from today to the first of the chosen month. An estimate: boards announce the exact date later. */
-function daysUntilSitting(value: string, now: Date = new Date()): number | null {
+function daysUntilSitting(
+  value: string,
+  now: Date = new Date(),
+): number | null {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
   const target = Date.parse(`${value}T00:00:00Z`);
   const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
@@ -58,15 +73,19 @@ function readDraft(): StoredDraft | null {
     const raw = window.sessionStorage.getItem(ONBOARDING_DRAFT_KEY);
     if (!raw) return null;
     const parsed: unknown = JSON.parse(raw);
-    if (!parsed || typeof parsed !== 'object') return null;
+    if (!parsed || typeof parsed !== "object") return null;
     const candidate = parsed as Record<string, unknown>;
-    if (candidate.exam !== 'neetpg' && candidate.exam !== 'inicet') return null;
-    const targetSitting = typeof candidate.targetSitting === 'string' ? candidate.targetSitting : null;
+    if (candidate.exam !== "neetpg" && candidate.exam !== "inicet") return null;
+    const targetSitting =
+      typeof candidate.targetSitting === "string"
+        ? candidate.targetSitting
+        : null;
     const dailyMinutes =
-      typeof candidate.dailyMinutes === 'number' && DAILY_MINUTE_OPTIONS.includes(candidate.dailyMinutes)
+      typeof candidate.dailyMinutes === "number" &&
+      DAILY_MINUTE_OPTIONS.includes(candidate.dailyMinutes)
         ? candidate.dailyMinutes
         : undefined;
-    return {exam: candidate.exam, targetSitting, dailyMinutes};
+    return { exam: candidate.exam, targetSitting, dailyMinutes };
   } catch {
     return null;
   }
@@ -105,17 +124,24 @@ export default function OnboardingFlow({
 }: OnboardingFlowProps) {
   const [hydrated, setHydrated] = useState(false);
   const [exam, setExam] = useState<ExamKey>(initialExam);
-  const [targetSitting, setTargetSitting] = useState<string>(initialTargetSitting ?? '');
+  const [targetSitting, setTargetSitting] = useState<string>(
+    initialTargetSitting ?? "",
+  );
   const [dailyMinutes, setDailyMinutes] = useState<number>(
-    DAILY_MINUTE_OPTIONS.includes(initialDailyMinutes) ? initialDailyMinutes : 60,
+    DAILY_MINUTE_OPTIONS.includes(initialDailyMinutes)
+      ? initialDailyMinutes
+      : 60,
   );
   const [saveError, setSaveError] = useState<string | null>(null);
   const [sittingError, setSittingError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
-  const lastSubmitRef = useRef<{destination: OnboardingDestination; intent: 'complete' | 'skip'}>({
+  const lastSubmitRef = useRef<{
+    destination: OnboardingDestination;
+    intent: "complete" | "skip";
+  }>({
     destination: PRACTICE_DESTINATION,
-    intent: 'complete',
+    intent: "complete",
   });
 
   const sittingSelectId = useId();
@@ -125,8 +151,8 @@ export default function OnboardingFlow({
   const examGroupLabelId = useId();
   const ctaHintId = useId();
   const daysLeft = targetSitting ? daysUntilSitting(targetSitting) : null;
-  const minSittingDate = sittingOptions[0]?.value ?? '';
-  const maxSittingDate = sittingOptions[sittingOptions.length - 1]?.value ?? '';
+  const minSittingDate = sittingOptions[0]?.value ?? "";
+  const maxSittingDate = sittingOptions[sittingOptions.length - 1]?.value ?? "";
 
   useEffect(() => {
     setHydrated(true);
@@ -145,7 +171,7 @@ export default function OnboardingFlow({
 
   useEffect(() => {
     if (!hydrated || preview) return;
-    writeDraft({exam, targetSitting: targetSitting || null, dailyMinutes});
+    writeDraft({ exam, targetSitting: targetSitting || null, dailyMinutes });
   }, [hydrated, preview, exam, targetSitting, dailyMinutes]);
 
   const validateSitting = useCallback(
@@ -160,10 +186,10 @@ export default function OnboardingFlow({
   );
 
   const run = useCallback(
-    (destination: OnboardingDestination, intent: 'complete' | 'skip') => {
-      lastSubmitRef.current = {destination, intent};
+    (destination: OnboardingDestination, intent: "complete" | "skip") => {
+      lastSubmitRef.current = { destination, intent };
       setSaveError(null);
-      if (intent === 'complete' && !validateSitting(targetSitting)) {
+      if (intent === "complete" && !validateSitting(targetSitting)) {
         setSittingError(SITTING_RANGE_ERROR_COPY);
         return;
       }
@@ -171,37 +197,51 @@ export default function OnboardingFlow({
       if (preview) return;
 
       const formData = new FormData();
-      formData.set('exam', exam);
-      formData.set('targetSitting', targetSitting);
-      formData.set('dailyMinutes', String(dailyMinutes));
-      formData.set('destination', destination);
-      formData.set('intent', intent);
-      if (nextPath) formData.set('nextPath', nextPath);
+      formData.set("exam", exam);
+      formData.set("targetSitting", targetSitting);
+      formData.set("dailyMinutes", String(dailyMinutes));
+      formData.set("destination", destination);
+      formData.set("intent", intent);
+      if (nextPath) formData.set("nextPath", nextPath);
 
       startTransition(async () => {
         try {
           clearDraft();
           const result = await setupAction(formData);
           if (result && !result.ok) {
-            if (result.field === 'sitting') setSittingError(result.message || SITTING_RANGE_ERROR_COPY);
+            if (result.field === "sitting")
+              setSittingError(result.message || SITTING_RANGE_ERROR_COPY);
             else setSaveError(result.message || SAVE_ERROR_COPY);
           }
         } catch (error) {
           // A server-side redirect surfaces here as a thrown navigation signal; let it through.
-          if (error && typeof error === 'object' && 'digest' in error) throw error;
+          if (error && typeof error === "object" && "digest" in error)
+            throw error;
           setSaveError(SAVE_ERROR_COPY);
         }
       });
     },
-    [dailyMinutes, exam, nextPath, preview, setupAction, targetSitting, validateSitting],
+    [
+      dailyMinutes,
+      exam,
+      nextPath,
+      preview,
+      setupAction,
+      targetSitting,
+      validateSitting,
+    ],
   );
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const submitter = (event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
-    const intent = submitter?.name === 'intent' && submitter.value === 'skip' ? 'skip' : 'complete';
+    const submitter = (event.nativeEvent as SubmitEvent)
+      .submitter as HTMLButtonElement | null;
+    const intent =
+      submitter?.name === "intent" && submitter.value === "skip"
+        ? "skip"
+        : "complete";
     const destination =
-      submitter?.name === 'destination' && submitter.value === LOG_DESTINATION
+      submitter?.name === "destination" && submitter.value === LOG_DESTINATION
         ? LOG_DESTINATION
         : PRACTICE_DESTINATION;
     run(destination, intent);
@@ -211,9 +251,13 @@ export default function OnboardingFlow({
     run(lastSubmitRef.current.destination, lastSubmitRef.current.intent);
   };
 
-  const examChoices: readonly {value: ExamKey; label: string; marks: string}[] = [
-    {value: 'neetpg', label: 'NEET-PG', marks: examMarks.neetpg},
-    {value: 'inicet', label: 'INI-CET', marks: examMarks.inicet},
+  const examChoices: readonly {
+    value: ExamKey;
+    label: string;
+    marks: string;
+  }[] = [
+    { value: "neetpg", label: "NEET-PG", marks: examMarks.neetpg },
+    { value: "inicet", label: "INI-CET", marks: examMarks.inicet },
   ];
 
   return (
@@ -226,18 +270,26 @@ export default function OnboardingFlow({
           className="onboard__controls"
           noValidate
         >
-          {nextPath ? <input type="hidden" name="nextPath" value={nextPath} /> : null}
+          {nextPath ? (
+            <input type="hidden" name="nextPath" value={nextPath} />
+          ) : null}
 
           <div>
-            <h1 tabIndex={-1} className="onboard__heading" id={examGroupLabelId}>
+            <h1
+              tabIndex={-1}
+              className="onboard__heading"
+              id={examGroupLabelId}
+            >
               Which exam are you sitting?
             </h1>
-            <p className="onboard__subline">This sets the marking on your practice and mocks.</p>
+            <p className="onboard__subline">
+              This sets the marking on your practice and mocks.
+            </p>
           </div>
 
           <div
             className="onboard__choices"
-            role={hydrated ? 'group' : 'radiogroup'}
+            role={hydrated ? "group" : "radiogroup"}
             aria-labelledby={examGroupLabelId}
           >
             {examChoices.map((choice) => {
@@ -247,7 +299,7 @@ export default function OnboardingFlow({
                   <label
                     key={choice.value}
                     className="onboard-card"
-                    data-selected={isSelected ? 'true' : 'false'}
+                    data-selected={isSelected ? "true" : "false"}
                   >
                     <input
                       type="radio"
@@ -277,7 +329,7 @@ export default function OnboardingFlow({
                   <button
                     type="button"
                     aria-pressed={isSelected}
-                    data-selected={isSelected ? 'true' : 'false'}
+                    data-selected={isSelected ? "true" : "false"}
                     onClick={() => {
                       setExam(choice.value);
                       setSaveError(null);
@@ -306,16 +358,22 @@ export default function OnboardingFlow({
               onChange={(event) => {
                 const nextVal = event.target.value;
                 setTargetSitting(nextVal);
-                setSittingError(validateSitting(nextVal) ? null : SITTING_RANGE_ERROR_COPY);
+                setSittingError(
+                  validateSitting(nextVal) ? null : SITTING_RANGE_ERROR_COPY,
+                );
               }}
-              aria-describedby={sittingError ? `${sittingHintId} ${sittingErrorId}` : sittingHintId}
+              aria-describedby={
+                sittingError
+                  ? `${sittingHintId} ${sittingErrorId}`
+                  : sittingHintId
+              }
               aria-invalid={sittingError ? true : undefined}
               className="onboard__input"
             />
             <p id={sittingHintId} className="onboard__hint">
               {hydrated && daysLeft !== null
-                ? `${daysLeft.toLocaleString('en-IN')} ${daysLeft === 1 ? 'day' : 'days'} left. Builds your daily review and new-question split.`
-                : 'Leave it blank if you’re not sure yet. You can set or change it any time on Mark sheet.'}
+                ? `${daysLeft.toLocaleString("en-IN")} ${daysLeft === 1 ? "day" : "days"} left. Builds your daily review and new-question split.`
+                : "Leave it blank if you’re not sure yet. You can set or change it any time on Mark sheet."}
             </p>
             {sittingError ? (
               <p id={sittingErrorId} role="alert" className="onboard__error">
@@ -336,13 +394,13 @@ export default function OnboardingFlow({
               className="student-chips"
               aria-labelledby={minutesLabelId}
             >
-              {({option: minutes, checked, optionProps}) => (
+              {({ option: minutes, checked, optionProps }) => (
                 <Chip
                   key={minutes}
                   {...optionProps}
                   selected={checked}
                   showCheck={false}
-                  data-selected={checked ? 'true' : 'false'}
+                  data-selected={checked ? "true" : "false"}
                 >
                   {minutes} min
                 </Chip>
@@ -372,44 +430,54 @@ export default function OnboardingFlow({
               aria-describedby={ctaHintId}
               disabled={isPending}
             >
-              {nextPath ? 'Save' : 'Save and continue'}
+              {nextPath ? "Save" : "Save and continue"}
             </button>
             {nextPath ? (
               <div className="onboard__secondary">
-                <Link href={nextPath} className="onboard__skip">Cancel</Link>
+                <Link href={nextPath} className="onboard__skip">
+                  Cancel
+                </Link>
               </div>
             ) : (
-            <>
-            <p id={ctaHintId} className="onboard__hint onboard__hint--center">
-              Saves your plan. Today’s paper and an optional {baselineCount}-question baseline are on Home.
-            </p>
-            <div className="onboard__secondary">
-              <button
-                type="submit"
-                name="destination"
-                value={LOG_DESTINATION}
-                className="onboard__link"
-                disabled={isPending}
-              >
-                Just took a grand test? Log your misses first
-              </button>
-              <button
-                type="submit"
-                name="intent"
-                value="skip"
-                className="onboard__skip"
-                disabled={isPending}
-              >
-                Skip setup
-              </button>
-            </div>
-            </>
+              <>
+                <p
+                  id={ctaHintId}
+                  className="onboard__hint onboard__hint--center"
+                >
+                  Saves your plan. Today’s paper and an optional {baselineCount}
+                  -question baseline are on Home.
+                </p>
+                <div className="onboard__secondary">
+                  <button
+                    type="submit"
+                    name="destination"
+                    value={LOG_DESTINATION}
+                    className="onboard__link"
+                    disabled={isPending}
+                  >
+                    Just took a grand test? Log your misses first
+                  </button>
+                  <button
+                    type="submit"
+                    name="intent"
+                    value="skip"
+                    className="onboard__skip"
+                    disabled={isPending}
+                  >
+                    Skip setup
+                  </button>
+                </div>
+              </>
             )}
           </div>
         </form>
 
         <aside className="onboard__plate" aria-hidden="true">
-          <OnboardingPaperPlate exam={exam} targetSitting={targetSitting || null} decorative />
+          <OnboardingPaperPlate
+            exam={exam}
+            targetSitting={targetSitting || null}
+            decorative
+          />
         </aside>
       </div>
     </div>

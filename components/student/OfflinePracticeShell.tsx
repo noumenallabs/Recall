@@ -1,34 +1,41 @@
-'use client';
+"use client";
 
-import {useEffect, useState} from 'react';
-import {QuizFlow} from './QuizFlow';
-import {FocusHeader} from './FocusHeader';
-import {PracticeSkeleton} from './LoadingSkeletons';
-import {Button} from '../ui/Button';
-import {EmptyState} from '../ui/EmptyState';
-import {PwaManager} from '../ui/PwaManager';
-import {clearOfflineDailyPack, readOfflineDailyPack, type OfflineDailyPackRecord} from '../../lib/offline-pack';
-import {readOfflineQueue} from '../../lib/offline-queue';
+import { useEffect, useState } from "react";
+import { QuizFlow } from "./QuizFlow";
+import { FocusHeader } from "./FocusHeader";
+import { PracticeSkeleton } from "./LoadingSkeletons";
+import { Button } from "../ui/Button";
+import { EmptyState } from "../ui/EmptyState";
+import { PwaManager } from "../ui/PwaManager";
+import {
+  clearOfflineDailyPack,
+  readOfflineDailyPack,
+  type OfflineDailyPackRecord,
+} from "../../lib/offline-pack";
+import { readOfflineQueue } from "../../lib/offline-queue";
 
 function readProfileScope(): string {
   try {
-    return window.localStorage.getItem('recall.profile') || 'default';
+    return window.localStorage.getItem("recall.profile") || "default";
   } catch {
-    return 'default';
+    return "default";
   }
 }
 
-function readAuthMode(): {guestMode: boolean; allowSignIn: boolean} {
+function readAuthMode(): { guestMode: boolean; allowSignIn: boolean } {
   try {
-    const raw = window.localStorage.getItem('recall.authMode');
-    if (!raw) return {guestMode: true, allowSignIn: false};
-    const parsed = JSON.parse(raw) as {guestMode?: boolean; allowSignIn?: boolean};
+    const raw = window.localStorage.getItem("recall.authMode");
+    if (!raw) return { guestMode: true, allowSignIn: false };
+    const parsed = JSON.parse(raw) as {
+      guestMode?: boolean;
+      allowSignIn?: boolean;
+    };
     return {
       guestMode: Boolean(parsed.guestMode),
       allowSignIn: Boolean(parsed.allowSignIn),
     };
   } catch {
-    return {guestMode: true, allowSignIn: false};
+    return { guestMode: true, allowSignIn: false };
   }
 }
 
@@ -40,7 +47,10 @@ export function OfflinePracticeShell() {
   const [loading, setLoading] = useState(true);
   const [pack, setPack] = useState<OfflineDailyPackRecord | null>(null);
   const [pendingCount, setPendingCount] = useState(0);
-  const [authMode, setAuthMode] = useState<{guestMode: boolean; allowSignIn: boolean}>({
+  const [authMode, setAuthMode] = useState<{
+    guestMode: boolean;
+    allowSignIn: boolean;
+  }>({
     guestMode: true,
     allowSignIn: false,
   });
@@ -53,25 +63,27 @@ export function OfflinePracticeShell() {
     setPendingCount(queued.length);
     const queuedItemIds = new Set(
       queued
-        .filter((entry) => entry.type === 'answer')
+        .filter((entry) => entry.type === "answer")
         .map((entry) => {
           const itemId = entry.payload?.itemId;
-          return typeof itemId === 'string' ? itemId : null;
+          return typeof itemId === "string" ? itemId : null;
         })
         .filter((id): id is string => id !== null),
     );
-    void readOfflineDailyPack({scopeKey: scope}).then((loaded) => {
+    void readOfflineDailyPack({ scopeKey: scope }).then((loaded) => {
       if (!alive) return;
       if (!loaded) {
         setPack(null);
         setLoading(false);
         return;
       }
-      const remainingItems = loaded.items.filter((item) => !queuedItemIds.has(item.itemId));
+      const remainingItems = loaded.items.filter(
+        (item) => !queuedItemIds.has(item.itemId),
+      );
       const filteredOut = loaded.items.length - remainingItems.length;
       if (remainingItems.length === 0) {
         setPack(null);
-        void clearOfflineDailyPack({scopeKey: scope});
+        void clearOfflineDailyPack({ scopeKey: scope });
       } else {
         setPack({
           ...loaded,
@@ -109,8 +121,8 @@ export function OfflinePracticeShell() {
               title="No cached daily pack on this device."
               body={
                 pendingCount > 0
-                  ? `You have ${pendingCount} ${pendingCount === 1 ? 'answer' : 'answers'} saved locally and waiting to sync. Reconnect once to load Today’s paper and sync your answers.`
-                  : 'Open Today’s paper once while online to cache the current set on this device for offline study.'
+                  ? `You have ${pendingCount} ${pendingCount === 1 ? "answer" : "answers"} saved locally and waiting to sync. Reconnect once to load Today’s paper and sync your answers.`
+                  : "Open Today’s paper once while online to cache the current set on this device for offline study."
               }
               action={
                 <Button size="lg" onClick={() => window.location.reload()}>

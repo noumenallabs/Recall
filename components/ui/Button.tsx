@@ -1,21 +1,39 @@
-import type {ComponentPropsWithRef} from 'react';
-import {cx} from './cx';
-import {PendingLink, type PendingLinkProps} from './PendingLink';
+import type { ComponentPropsWithRef } from "react";
+import { cx } from "./cx";
+import { PendingLink, type PendingLinkProps } from "./PendingLink";
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger-ghost';
-export type ButtonSize = 'md' | 'lg';
+export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger-ghost";
+export type ButtonSize = "md" | "lg";
 
-export function buttonClassName(variant: ButtonVariant = 'primary', size: ButtonSize = 'md', className?: string): string {
-  return cx('ui-btn', `ui-btn--${variant}`, size === 'lg' && 'ui-btn--lg', className);
+export function buttonClassName(
+  variant: ButtonVariant = "primary",
+  size: ButtonSize = "md",
+  className?: string,
+): string {
+  return cx(
+    "ui-btn",
+    `ui-btn--${variant}`,
+    size === "lg" && "ui-btn--lg",
+    className,
+  );
 }
 
-export type ButtonProps = ComponentPropsWithRef<'button'> & {
+export type ButtonProps = ComponentPropsWithRef<"button"> & {
   variant?: ButtonVariant;
   size?: ButtonSize;
   loading?: boolean;
 };
 
-export function Button({variant = 'primary', size = 'md', loading = false, className, disabled, type = 'button', children, ...rest}: ButtonProps) {
+export function Button({
+  variant = "primary",
+  size = "md",
+  loading = false,
+  className,
+  disabled,
+  type = "button",
+  children,
+  ...rest
+}: ButtonProps) {
   return (
     <button
       type={type}
@@ -35,6 +53,16 @@ export type LinkButtonProps = PendingLinkProps & {
   size?: ButtonSize;
 };
 
-export function LinkButton({variant = 'primary', size = 'md', className, ...rest}: LinkButtonProps) {
-  return <PendingLink className={buttonClassName(variant, size, className)} {...rest} />;
+export function LinkButton({
+  variant = "primary",
+  size = "md",
+  className,
+  ...rest
+}: LinkButtonProps) {
+  return (
+    <PendingLink
+      className={buttonClassName(variant, size, className)}
+      {...rest}
+    />
+  );
 }

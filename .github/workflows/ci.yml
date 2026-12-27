@@ -208,7 +208,15 @@ jobs:
 
   local-gate:
     if: always()
-    needs: [check-and-build, native-pg, e2e-fixture, e2e-pg, video-checks, medmcqa-checks]
+    needs:
+      [
+        check-and-build,
+        native-pg,
+        e2e-fixture,
+        e2e-pg,
+        video-checks,
+        medmcqa-checks,
+      ]
     runs-on: ubuntu-24.04
     steps:
       - name: Verify all required checks passed

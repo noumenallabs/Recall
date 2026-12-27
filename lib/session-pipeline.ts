@@ -1,8 +1,11 @@
 export interface PipelineClient {
-  query(text: string, values?: unknown[]): Promise<{ rows: unknown[]; command?: string }>;
+  query(
+    text: string,
+    values?: unknown[],
+  ): Promise<{ rows: unknown[]; command?: string }>;
   release(err?: Error | boolean): void;
-  on?(event: 'error', listener: (err: Error) => void): unknown;
-  removeListener?(event: 'error', listener: (err: Error) => void): unknown;
+  on?(event: "error", listener: (err: Error) => void): unknown;
+  removeListener?(event: "error", listener: (err: Error) => void): unknown;
   _queryable?: boolean;
   _txStatus?: string | null;
 }
@@ -16,7 +19,10 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const PG_SQLSTATE = /^[0-9A-Z]{5}$/;
 
 export function errorCode(error: unknown): string | undefined {
-  return typeof error === 'object' && error && 'code' in error && typeof (error as { code?: unknown }).code === 'string'
+  return typeof error === "object" &&
+    error &&
+    "code" in error &&
+    typeof (error as { code?: unknown }).code === "string"
     ? (error as { code: string }).code
     : undefined;
 }
@@ -24,7 +30,7 @@ export function errorCode(error: unknown): string | undefined {
 // Claims for a validated user id, as one SQL literal statement. The id is a validated uuid,
 // so the literal is safe to inline; anything else is refused.
 export function claimsSql(id: string): string {
-  if (!UUID.test(id)) throw new Error('invalid user id');
+  if (!UUID.test(id)) throw new Error("invalid user id");
   return `select set_config('request.jwt.claims','{"sub":"${id.toLowerCase()}"}',true)`;
 }
 
@@ -32,7 +38,7 @@ export function isConnectionOrProtocolError(error: unknown): boolean {
   const code = errorCode(error);
   if (!code || !PG_SQLSTATE.test(code)) return true;
   // Class 08 = Connection Exception; 57P01/57P02/57P03 = admin/crash/cannot_connect_now.
-  return code.startsWith('08') || code.startsWith('57P');
+  return code.startsWith("08") || code.startsWith("57P");
 }
 
 /**
@@ -58,36 +64,51 @@ export async function runVerifiedPipelined<T>(
   const onError = () => {
     broken = true;
   };
-  c.on?.('error', onError);
+  c.on?.("error", onError);
   let pBegin: Promise<{ rows: unknown[]; command?: string }> | undefined;
   let pQuery: Promise<{ rows: unknown[]; command?: string }> | undefined;
   try {
     pBegin = c.query(beginSql);
     pQuery = c.query(sql, args);
-    const pCommit = c.query('commit');
-    const [beginRes, queryRes, commitRes] = await Promise.allSettled([pBegin, pQuery, pCommit]);
+    const pCommit = c.query("commit");
+    const [beginRes, queryRes, commitRes] = await Promise.allSettled([
+      pBegin,
+      pQuery,
+      pCommit,
+    ]);
     settled = true;
     hooks?.onSettled?.();
 
     const rejected = [beginRes, queryRes, commitRes].filter(
-      (r): r is PromiseRejectedResult => r.status === 'rejected',
+      (r): r is PromiseRejectedResult => r.status === "rejected",
     );
 
     if (rejected.length === 0) {
       if (c._queryable === false) broken = true;
-      return { rows: (queryRes as PromiseFulfilledResult<{ rows: unknown[] }>).value.rows as T[] };
+      return {
+        rows: (queryRes as PromiseFulfilledResult<{ rows: unknown[] }>).value
+          .rows as T[],
+      };
     }
 
-    if (c._queryable === false || rejected.some(r => isConnectionOrProtocolError(r.reason))) {
+    if (
+      c._queryable === false ||
+      rejected.some((r) => isConnectionOrProtocolError(r.reason))
+    ) {
       broken = true;
     }
 
     // Issue rollback only if the transaction may remain open and un-committed on a healthy client.
     // When statement 2 fails with a SQL error in PostgreSQL, the pipelined `commit` resolves as
     // a rollback of the aborted transaction (`commitRes.status === 'fulfilled'`).
-    if (!broken && beginRes.status === 'fulfilled' && commitRes.status === 'rejected' && c._txStatus !== 'I') {
+    if (
+      !broken &&
+      beginRes.status === "fulfilled" &&
+      commitRes.status === "rejected" &&
+      c._txStatus !== "I"
+    ) {
       try {
-        await c.query('rollback');
+        await c.query("rollback");
       } catch {
         broken = true;
       }
@@ -102,7 +123,7 @@ export async function runVerifiedPipelined<T>(
     }
     throw error;
   } finally {
-    if (!broken) c.removeListener?.('error', onError);
+    if (!broken) c.removeListener?.("error", onError);
     c.release(broken);
   }
 }
@@ -121,7 +142,8 @@ export async function runVerifiedPipelinedBatch(
     onSettled?: () => void;
   },
 ): Promise<{ rows: unknown[] }[]> {
-  if (statements.length === 0) throw new Error('asVerifiedPipelinedBatch requires at least one statement');
+  if (statements.length === 0)
+    throw new Error("asVerifiedPipelinedBatch requires at least one statement");
   const beginSql = `begin; ${claimsSql(userId)}`;
   const c = await connect();
   hooks?.onConnected?.();
@@ -130,16 +152,19 @@ export async function runVerifiedPipelinedBatch(
   const onError = () => {
     broken = true;
   };
-  c.on?.('error', onError);
+  c.on?.("error", onError);
   const pending: Promise<{ rows: unknown[]; command?: string }>[] = [];
   try {
     const pBegin = c.query(beginSql);
     pending.push(pBegin);
     for (const stmt of statements) {
-      const pStmt = stmt.args === undefined ? c.query(stmt.sql) : c.query(stmt.sql, stmt.args);
+      const pStmt =
+        stmt.args === undefined
+          ? c.query(stmt.sql)
+          : c.query(stmt.sql, stmt.args);
       pending.push(pStmt);
     }
-    const pCommit = c.query('commit');
+    const pCommit = c.query("commit");
     pending.push(pCommit);
 
     const settledAll = await Promise.allSettled(pending);
@@ -150,26 +175,34 @@ export async function runVerifiedPipelinedBatch(
     const stmtRes = settledAll.slice(1, 1 + statements.length);
     const commitRes = settledAll[1 + statements.length];
     const rejected = settledAll.filter(
-      (r): r is PromiseRejectedResult => r.status === 'rejected',
+      (r): r is PromiseRejectedResult => r.status === "rejected",
     );
 
     if (rejected.length === 0) {
       if (c._queryable === false) broken = true;
-      return stmtRes.map(r => ({
+      return stmtRes.map((r) => ({
         rows: (r as PromiseFulfilledResult<{ rows: unknown[] }>).value.rows,
       }));
     }
 
-    if (c._queryable === false || rejected.some(r => isConnectionOrProtocolError(r.reason))) {
+    if (
+      c._queryable === false ||
+      rejected.some((r) => isConnectionOrProtocolError(r.reason))
+    ) {
       broken = true;
     }
 
     // Issue rollback only if the transaction may remain open and un-committed on a healthy client.
     // When a statement fails with a SQL error in PostgreSQL, the pipelined `commit` resolves as
     // a rollback of the aborted transaction (`commitRes.status === 'fulfilled'`).
-    if (!broken && beginRes.status === 'fulfilled' && commitRes.status === 'rejected' && c._txStatus !== 'I') {
+    if (
+      !broken &&
+      beginRes.status === "fulfilled" &&
+      commitRes.status === "rejected" &&
+      c._txStatus !== "I"
+    ) {
       try {
-        await c.query('rollback');
+        await c.query("rollback");
       } catch {
         broken = true;
       }
@@ -183,7 +216,7 @@ export async function runVerifiedPipelinedBatch(
     }
     throw error;
   } finally {
-    if (!broken) c.removeListener?.('error', onError);
+    if (!broken) c.removeListener?.("error", onError);
     c.release(broken);
   }
 }
@@ -203,23 +236,29 @@ export async function runVerifiedOnceBatch(
     onSettled?: () => void;
   },
 ): Promise<{ rows: unknown[] }[]> {
-  if (sqls.length === 0) throw new Error('asVerifiedOnceBatch requires at least one statement');
+  if (sqls.length === 0)
+    throw new Error("asVerifiedOnceBatch requires at least one statement");
   for (const sql of sqls) {
-    if (sql.includes(';')) throw new Error('asVerifiedOnceBatch takes single statements');
+    if (sql.includes(";"))
+      throw new Error("asVerifiedOnceBatch takes single statements");
   }
-  const batchSql = `begin; ${claimsSql(userId)}; ${sqls.join('; ')}; commit`;
+  const batchSql = `begin; ${claimsSql(userId)}; ${sqls.join("; ")}; commit`;
   const c = await connect();
   hooks?.onConnected?.();
   let broken = false;
   const onError = () => {
     broken = true;
   };
-  c.on?.('error', onError);
+  c.on?.("error", onError);
   try {
-    const results = (await c.query(batchSql)) as unknown as { rows: unknown[] }[];
+    const results = (await c.query(batchSql)) as unknown as {
+      rows: unknown[];
+    }[];
     hooks?.onSettled?.();
     if (c._queryable === false) broken = true;
-    return results.slice(2, 2 + sqls.length).map(r => ({ rows: r?.rows ?? [] }));
+    return results
+      .slice(2, 2 + sqls.length)
+      .map((r) => ({ rows: r?.rows ?? [] }));
   } catch (error) {
     hooks?.onSettled?.();
     if (c._queryable === false || isConnectionOrProtocolError(error)) {
@@ -227,14 +266,14 @@ export async function runVerifiedOnceBatch(
     } else {
       // A failed statement leaves the transaction open and aborted; the commit after it never ran.
       try {
-        await c.query('rollback');
+        await c.query("rollback");
       } catch {
         broken = true;
       }
     }
     throw error;
   } finally {
-    if (!broken) c.removeListener?.('error', onError);
+    if (!broken) c.removeListener?.("error", onError);
     c.release(broken);
   }
 }

@@ -1,10 +1,10 @@
-import type {Metadata} from 'next';
-import {mockBundle, requireStudent} from '../../../lib/traps';
-import {ServerMockFlow} from '../../../components/student/ServerMockFlow';
+import type { Metadata } from "next";
+import { mockBundle, requireStudent } from "../../../lib/traps";
+import { ServerMockFlow } from "../../../components/student/ServerMockFlow";
 
-export const metadata: Metadata = {title: 'Timed mock'};
+export const metadata: Metadata = { title: "Timed mock" };
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
 /** Server-graded timed mock: keys and rationales stay on the server until submission. */
 export default async function MockExamPage() {
@@ -14,10 +14,14 @@ export default async function MockExamPage() {
   const prefs = bundle?.prefs ?? null;
   const active = bundle?.activeMock ?? null;
   const recent = bundle?.recentMocks ?? null;
-  const defaultProfile = prefs?.exam === 'inicet' ? 'ini-cet' : 'neet-pg';
+  const defaultProfile = prefs?.exam === "inicet" ? "ini-cet" : "neet-pg";
   return (
     <main id="main-content" tabIndex={-1} className="student-main">
-      <ServerMockFlow defaultProfile={defaultProfile} initialSession={active} recent={recent ?? []} />
+      <ServerMockFlow
+        defaultProfile={defaultProfile}
+        initialSession={active}
+        recent={recent ?? []}
+      />
     </main>
   );
 }

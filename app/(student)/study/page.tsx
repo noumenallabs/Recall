@@ -1,11 +1,11 @@
-import type {Metadata} from 'next';
-import {requireStudent} from '../../../lib/traps';
-import {StudyFlow} from '../../../components/student/StudyFlow';
-import {nextCard} from '../../../lib/traps';
+import type { Metadata } from "next";
+import { requireStudent } from "../../../lib/traps";
+import { StudyFlow } from "../../../components/student/StudyFlow";
+import { nextCard } from "../../../lib/traps";
 
-export const metadata: Metadata = {title: 'Study'};
+export const metadata: Metadata = { title: "Study" };
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
 export default async function StudyPage() {
   await requireStudent();

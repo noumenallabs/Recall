@@ -1,13 +1,13 @@
-'use client';
+"use client";
 
-import {Fragment, useCallback, useRef, type KeyboardEvent} from 'react';
-import type {StemFinding} from '../../lib/traps';
+import { Fragment, useCallback, useRef, type KeyboardEvent } from "react";
+import type { StemFinding } from "../../lib/traps";
 import {
   addHighlightRange,
   removeHighlightRange,
   segmentStemText,
   type TextRange,
-} from '../../lib/question-tools';
+} from "../../lib/question-tools";
 
 export type HighlightableStemProps = {
   stem: string;
@@ -18,9 +18,10 @@ export type HighlightableStemProps = {
 };
 
 function getSelectionOffsets(container: HTMLElement): TextRange | null {
-  if (typeof window === 'undefined') return null;
+  if (typeof window === "undefined") return null;
   const selection = window.getSelection();
-  if (!selection || selection.rangeCount === 0 || selection.isCollapsed) return null;
+  if (!selection || selection.rangeCount === 0 || selection.isCollapsed)
+    return null;
   const rawRange = selection.getRangeAt(0);
   if (!rawRange.intersectsNode(container)) return null;
 
@@ -49,7 +50,7 @@ function getSelectionOffsets(container: HTMLElement): TextRange | null {
   const trimmedEnd = end - trailingSpaces;
   if (trimmedEnd <= trimmedStart) return null;
 
-  return {start: trimmedStart, end: trimmedEnd};
+  return { start: trimmedStart, end: trimmedEnd };
 }
 
 /**
@@ -79,7 +80,8 @@ export function HighlightableStem({
   const handleRemoveHighlight = useCallback(
     (highlightIndex: number) => {
       if (!canEdit || !onChangeHighlights) return;
-      const selection = typeof window !== 'undefined' ? window.getSelection() : null;
+      const selection =
+        typeof window !== "undefined" ? window.getSelection() : null;
       if (selection && !selection.isCollapsed) return;
       onChangeHighlights(removeHighlightRange(highlights, highlightIndex));
     },
@@ -89,7 +91,12 @@ export function HighlightableStem({
   const handleMarkKeyDown = useCallback(
     (event: KeyboardEvent<HTMLElement>, highlightIndex: number) => {
       if (!canEdit) return;
-      if (event.key === 'Enter' || event.key === ' ' || event.key === 'Backspace' || event.key === 'Delete') {
+      if (
+        event.key === "Enter" ||
+        event.key === " " ||
+        event.key === "Backspace" ||
+        event.key === "Delete"
+      ) {
         event.preventDefault();
         event.stopPropagation();
         handleRemoveHighlight(highlightIndex);
@@ -103,7 +110,9 @@ export function HighlightableStem({
   return (
     <span
       ref={textRef}
-      className={canEdit ? 'mp-stem-text mp-stem-text--highlightable' : 'mp-stem-text'}
+      className={
+        canEdit ? "mp-stem-text mp-stem-text--highlightable" : "mp-stem-text"
+      }
       onMouseUp={canEdit ? commitSelection : undefined}
       onTouchEnd={canEdit ? commitSelection : undefined}
     >
@@ -111,7 +120,10 @@ export function HighlightableStem({
         const hasUser = seg.userHighlightIndex !== null;
         if (seg.isFinding && hasUser) {
           return (
-            <mark key={`fh-${i}`} className="mp-finding mp-stem-highlight--revealed">
+            <mark
+              key={`fh-${i}`}
+              className="mp-finding mp-stem-highlight--revealed"
+            >
               {seg.text}
             </mark>
           );
@@ -143,7 +155,10 @@ export function HighlightableStem({
             );
           }
           return (
-            <mark key={`hr-${i}`} className="mp-stem-highlight mp-stem-highlight--revealed">
+            <mark
+              key={`hr-${i}`}
+              className="mp-stem-highlight mp-stem-highlight--revealed"
+            >
               {seg.text}
             </mark>
           );

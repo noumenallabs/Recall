@@ -6,13 +6,13 @@
 
 `data/content/medmcqa/reworded/` is the import input: 77,992 records, one file per subject.
 
-| Group | Questions | Where it goes |
-|---|---|---|
-| Rewritten in original words, every option explained, nothing held | 72,031 | draft packets, then AI review |
-| Source stem carried an exam label (`past_exam_label`, label kept in `provenance.examLabel`) | 1,971 | owner reserve, collection `medmcqa-past-exam` |
-| NEET PG validation split, source wording | 1,559 | owner reserve, collection `medmcqa-neet-pg` |
-| Held (`held_editorial`, `held_clinical`) | 1,299 | not imported |
-| Held on a concept that is too broad or on the wrong subject (`held_concept`) | 1,132 | not imported |
+| Group                                                                                       | Questions | Where it goes                                 |
+| ------------------------------------------------------------------------------------------- | --------- | --------------------------------------------- |
+| Rewritten in original words, every option explained, nothing held                           | 72,031    | draft packets, then AI review                 |
+| Source stem carried an exam label (`past_exam_label`, label kept in `provenance.examLabel`) | 1,971     | owner reserve, collection `medmcqa-past-exam` |
+| NEET PG validation split, source wording                                                    | 1,559     | owner reserve, collection `medmcqa-neet-pg`   |
+| Held (`held_editorial`, `held_clinical`)                                                    | 1,299     | not imported                                  |
+| Held on a concept that is too broad or on the wrong subject (`held_concept`)                | 1,132     | not imported                                  |
 
 The rewrite was done by an AI agent outside this repo (PR #84's export, 76,433 train records; 2 Orthopaedics records it dropped are not included). Checks run on that export before it came here:
 
@@ -92,6 +92,7 @@ update gate.medmcqa_switch set enabled = true,  changed_at = clock_timestamp(), 
    ```
 
    It prints the input hash and the plan, checks the login can act as `recall_agent` and that the three migrations are applied, and writes nothing.
+
 3. Import: the same command with `--confirm "IMPORT 72031"`. The reserve goes first (3,530 rows, owner only), then 6,280 concept upserts and 6,280 draft packets, each in its own transaction. If it stops, re-run the same command: committed packets report as unchanged. Save the printed input hash, the commit and the counts in the private run record.
 4. Review, then release. Importing stores no reviews, so release takes nothing until one is recorded. Either record a Gemini review ([MEDMCQA-REVIEW.md](MEDMCQA-REVIEW.md)) or run the AI review (`npm run ai:review`, [OPERATOR-RUNBOOK.md](OPERATOR-RUNBOOK.md) section 11). Then a lead attests rights and releases (section 6).
 

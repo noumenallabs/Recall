@@ -1,20 +1,23 @@
-'use client';
+"use client";
 
-import {useState, useTransition} from 'react';
-import {useRouter} from 'next/navigation';
-import {Button, LinkButton} from '../ui/Button';
+import { useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { Button, LinkButton } from "../ui/Button";
 import {
   customRunAccuracyPct,
   customRunHref,
   formatCustomRunTitle,
   formatRelativeTime,
   type CustomRun,
-} from '../../lib/custom-runs';
-import {previewActions, realActions, type StudentActions} from './actions';
+} from "../../lib/custom-runs";
+import { previewActions, realActions, type StudentActions } from "./actions";
 
-const n = (x: number) => x.toLocaleString('en-IN');
+const n = (x: number) => x.toLocaleString("en-IN");
 
-export type RecentCustomSetsActions = Pick<StudentActions, 'createCustomRunAction' | 'dismissCustomRunAction'>;
+export type RecentCustomSetsActions = Pick<
+  StudentActions,
+  "createCustomRunAction" | "dismissCustomRunAction"
+>;
 
 export function RecentCustomSets({
   initialRuns,
@@ -28,9 +31,12 @@ export function RecentCustomSets({
   actions?: RecentCustomSetsActions;
 }) {
   const router = useRouter();
-  const act: RecentCustomSetsActions = actions ?? (preview ? previewActions : realActions);
+  const act: RecentCustomSetsActions =
+    actions ?? (preview ? previewActions : realActions);
   const [runs, setRuns] = useState<CustomRun[]>(() => [...initialRuns]);
-  const [dismissingIds, setDismissingIds] = useState<Record<string, boolean>>({});
+  const [dismissingIds, setDismissingIds] = useState<Record<string, boolean>>(
+    {},
+  );
   const [restartingId, setRestartingId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
@@ -39,11 +45,11 @@ export function RecentCustomSets({
 
   async function handleDismiss(runId: string) {
     if (dismissingIds[runId]) return;
-    setDismissingIds((prev) => ({...prev, [runId]: true}));
+    setDismissingIds((prev) => ({ ...prev, [runId]: true }));
     setError(null);
     const res = await act.dismissCustomRunAction(runId);
     setDismissingIds((prev) => {
-      const next = {...prev};
+      const next = { ...prev };
       delete next[runId];
       return next;
     });
@@ -79,7 +85,10 @@ export function RecentCustomSets({
   }
 
   return (
-    <section className="rd-recent-runs" aria-labelledby="recent-custom-sets-heading">
+    <section
+      className="rd-recent-runs"
+      aria-labelledby="recent-custom-sets-heading"
+    >
       <div className="rd-recent-runs__head">
         <h2 id="recent-custom-sets-heading" className="rd-recent-runs__heading">
           Recent custom sets
@@ -95,7 +104,10 @@ export function RecentCustomSets({
       <ul className="rd-recent-runs__list">
         {runs.map((run) => {
           const title = formatCustomRunTitle(run);
-          const rel = formatRelativeTime(run.completedAt ?? run.updatedAt, nowMs);
+          const rel = formatRelativeTime(
+            run.completedAt ?? run.updatedAt,
+            nowMs,
+          );
           const dismissing = Boolean(dismissingIds[run.runId]);
           const restarting = restartingId === run.runId;
           const pct = customRunAccuracyPct(run.answeredCount, run.correctCount);
@@ -104,32 +116,33 @@ export function RecentCustomSets({
             <li key={run.runId} className="rd-recent-runs__row">
               <div className="rd-recent-runs__info">
                 <p className="rd-recent-runs__title">{title}</p>
-                {run.status === 'active' ? (
+                {run.status === "active" ? (
                   <p className="rd-recent-runs__meta rd-num">
-                    Paused · {n(run.answeredCount)} answered · Checkpoint {run.checkpointSize}
-                    {rel ? ` · Updated ${rel}` : ''}
+                    Paused · {n(run.answeredCount)} answered · Checkpoint{" "}
+                    {run.checkpointSize}
+                    {rel ? ` · Updated ${rel}` : ""}
                   </p>
                 ) : (
                   <p className="rd-recent-runs__meta rd-num">
-                    Completed ·{' '}
+                    Completed ·{" "}
                     {pct !== null ? (
                       <>
                         {n(run.correctCount)}/{n(run.answeredCount)} right (
                         <span className="rd-recent-runs__pct">{pct}%</span>)
                       </>
                     ) : (
-                      '0 answered'
+                      "0 answered"
                     )}
-                    {rel ? ` · ${rel}` : ''}
+                    {rel ? ` · ${rel}` : ""}
                   </p>
                 )}
               </div>
 
               <div className="rd-recent-runs__actions">
-                {run.status === 'active' ? (
+                {run.status === "active" ? (
                   <>
                     <LinkButton
-                      href={preview ? '#' : customRunHref(run.runId)}
+                      href={preview ? "#" : customRunHref(run.runId)}
                       variant="primary"
                       size="md"
                     >
@@ -142,7 +155,7 @@ export function RecentCustomSets({
                       aria-label={dismissing ? undefined : `Dismiss ${title}`}
                       onClick={() => void handleDismiss(run.runId)}
                     >
-                      {dismissing ? 'Dismissing…' : 'Dismiss'}
+                      {dismissing ? "Dismissing…" : "Dismiss"}
                     </Button>
                   </>
                 ) : (

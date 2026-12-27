@@ -11,13 +11,13 @@ If the numbers are green and the constraints hold, the content is as safe as qua
 
 ## 2. Roles
 
-| Role | Qualification | Owns | Paid |
-|---|---|---|---|
-| **Medical lead** (1) | MD/MS/DNB, registered; recent familiarity with NEET PG / INI-CET (taught aspirants, or cleared recently); good written English | Style guide, reference precedence per subject, concept lists, planted errors, adjudication, release sign-off, gate sign-offs | Retainer + per-hour for adjudication |
-| **Subject reviewers** (2–4 for pilot) | MBBS + PG (resident or completed) in the relevant subject. For cardiovascular: medicine or cardiology, physiology, pathology, pharmacology | Reviewing items in their subject against the checklist | Per item |
-| **Exam-fit reviewer** (optional, post-pilot) | Recent ranker or PG resident | Whether an item matches exam style and level. **Not** a correctness reviewer | Per item |
-| **Students** | — | Issue reports. Signals only, never approvals | — |
-| **Agent** | — | Drafts, anchors, pre-checks, dashboards. **No approval rights** | — |
+| Role                                         | Qualification                                                                                                                              | Owns                                                                                                                         | Paid                                 |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| **Medical lead** (1)                         | MD/MS/DNB, registered; recent familiarity with NEET PG / INI-CET (taught aspirants, or cleared recently); good written English             | Style guide, reference precedence per subject, concept lists, planted errors, adjudication, release sign-off, gate sign-offs | Retainer + per-hour for adjudication |
+| **Subject reviewers** (2–4 for pilot)        | MBBS + PG (resident or completed) in the relevant subject. For cardiovascular: medicine or cardiology, physiology, pathology, pharmacology | Reviewing items in their subject against the checklist                                                                       | Per item                             |
+| **Exam-fit reviewer** (optional, post-pilot) | Recent ranker or PG resident                                                                                                               | Whether an item matches exam style and level. **Not** a correctness reviewer                                                 | Per item                             |
+| **Students**                                 | —                                                                                                                                          | Issue reports. Signals only, never approvals                                                                                 | —                                    |
+| **Agent**                                    | —                                                                                                                                          | Drafts, anchors, pre-checks, dashboards. **No approval rights**                                                              | —                                    |
 
 **Conflict of interest.** Reviewers disclose current coaching affiliations and agree, in contract, not to bring coaching material into reviews or edits. A reviewer who writes for a coaching platform can still review, but can't paste from it.
 
@@ -36,19 +36,19 @@ Before a reviewer account gets the `reviewer` role:
 
 The agent's pre-check assigns a tier; a reviewer can raise it but not lower it.
 
-| Tier | Covers | Examples |
-|---|---|---|
+| Tier  | Covers                                                                                | Examples                                                                                                      |
+| ----- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | **A** | Anything where a wrong statement could carry into clinical practice or a legal answer | Drug doses, management steps, emergency protocols, diagnostic cutoffs, national programme schedules, statutes |
-| **B** | Core mechanisms and facts | Pathophysiology, morphology, drug mechanism and adverse effects, investigations, classification |
-| **C** | Stable descriptive facts | Definitions, anatomical relations, eponyms, history |
+| **B** | Core mechanisms and facts                                                             | Pathophysiology, morphology, drug mechanism and adverse effects, investigations, classification               |
+| **C** | Stable descriptive facts                                                              | Definitions, anatomical relations, eponyms, history                                                           |
 
 **Required approvals** (distinct, credential-verified reviewers, on the exact version):
 
-| Item | Tier C | Tier B | Tier A |
-|---|---|---|---|
-| Scored question | 2 | 2 | 2 + lead |
-| Concept note | 1 | 1, plus a second review on a random 20% sample chosen by the DB | 2 + lead |
-| Image or case (post-pilot) | 2, one in the matching specialty | 2, one in the matching specialty | 2 + lead |
+| Item                       | Tier C                           | Tier B                                                          | Tier A   |
+| -------------------------- | -------------------------------- | --------------------------------------------------------------- | -------- |
+| Scored question            | 2                                | 2                                                               | 2 + lead |
+| Concept note               | 1                                | 1, plus a second review on a random 20% sample chosen by the DB | 2 + lead |
+| Image or case (post-pilot) | 2, one in the matching specialty | 2, one in the matching specialty                                | 2 + lead |
 
 **Pilot scope:** no Tier A drug doses or emergency protocols, and no image cases. ECG and image work starts in M4, once a source with commercial-use rights is cleared.
 
@@ -90,6 +90,7 @@ Track pre-check precision and recall against reviewer outcomes (did flagged item
 These are forced-choice fields, so reviews are comparable and auditable. Free-text comments are optional.
 
 **Question**
+
 - Key correct? `yes / no / ambiguous`
 - One defensibly best answer? `yes / no`
 - Every distractor wrong for the reason stated? `yes / no (which)`
@@ -123,22 +124,24 @@ This number is your main window into review quality. If reviewers catch planted 
 
 ## 10. Reviewer quality metrics (admin dashboard)
 
-| Metric | How | Healthy |
-|---|---|---|
-| Planted-error catch rate | caught / planted reviewed, per reviewer and per pair | ≥80% individual, ≥90% pair |
-| Agreement | % agreement and Cohen's kappa on decisions, per pair, over shared items | κ ≥ 0.6 |
-| Speed floor | share of reviews under 60 s (question) or 120 s (note) | <10% of a reviewer's reviews |
-| Reversal rate | approvals later overturned by the lead or by post-publication findings | trending down; investigate any reviewer far above peers |
-| Anchor completion | approved items with all claims anchored | 100% for scored items |
-| Throughput | approvals per reviewer per week | stable enough to meet the milestone plan |
+| Metric                   | How                                                                     | Healthy                                                 |
+| ------------------------ | ----------------------------------------------------------------------- | ------------------------------------------------------- |
+| Planted-error catch rate | caught / planted reviewed, per reviewer and per pair                    | ≥80% individual, ≥90% pair                              |
+| Agreement                | % agreement and Cohen's kappa on decisions, per pair, over shared items | κ ≥ 0.6                                                 |
+| Speed floor              | share of reviews under 60 s (question) or 120 s (note)                  | <10% of a reviewer's reviews                            |
+| Reversal rate            | approvals later overturned by the lead or by post-publication findings  | trending down; investigate any reviewer far above peers |
+| Anchor completion        | approved items with all claims anchored                                 | 100% for scored items                                   |
+| Throughput               | approvals per reviewer per week                                         | stable enough to meet the milestone plan                |
 
 ## 11. After publication
 
 **Item statistics** (agent computes nightly once an item has ≥30 attempts):
+
 - Difficulty: share of students answering correctly.
 - Discrimination (point-biserial): does getting this item right go with doing well overall?
 
 **Automatic quarantine** (removed from the published view immediately, sent to the lead):
+
 - Discrimination < 0 with ≥30 attempts. Strong students missing it more than weak ones usually means a wrong key or an ambiguous item.
 - Top-quartile students choose one distractor more often than the key.
 - ≥3 independent "answer is wrong" reports.
@@ -146,6 +149,7 @@ This number is your main window into review quality. If reviewers catch planted 
 **Triage within 48 hours:** any single "answer is wrong" report on a scored item, and any item with difficulty below 15%.
 
 **Critical error:** a published item with a wrong key, or a false statement that could mislead clinical understanding. For each one:
+
 1. Quarantine the item and its siblings from the same reviewer batch.
 2. Write a root-cause note: which checks missed it and why.
 3. Change the process: guide, checklist, pre-check or reviewer.
@@ -155,15 +159,15 @@ This number is your main window into review quality. If reviewers catch planted 
 
 ## 12. Founder's weekly dashboard: what to do when red
 
-| Signal | Red when | Action |
-|---|---|---|
-| Pair catch rate | <90% | Lead reviews the misses with the reviewers; re-run a planted batch |
-| Individual catch rate | <80% over ≥10 | Pull that reviewer's recent approvals back into the queue; retrain or replace |
-| Kappa | <0.6 | Lead clarifies the style guide on the disputed items |
-| Fast reviews | >10% for a reviewer | Talk to them; recheck a sample of their items |
-| Queue age | median >7 days | Add reviewer hours or slow drafting |
-| Open "wrong answer" reports | any older than 48 h | Escalate to the lead |
-| Critical errors | any | Stop-the-line (`02_MILESTONES.md`) |
+| Signal                      | Red when            | Action                                                                        |
+| --------------------------- | ------------------- | ----------------------------------------------------------------------------- |
+| Pair catch rate             | <90%                | Lead reviews the misses with the reviewers; re-run a planted batch            |
+| Individual catch rate       | <80% over ≥10       | Pull that reviewer's recent approvals back into the queue; retrain or replace |
+| Kappa                       | <0.6                | Lead clarifies the style guide on the disputed items                          |
+| Fast reviews                | >10% for a reviewer | Talk to them; recheck a sample of their items                                 |
+| Queue age                   | median >7 days      | Add reviewer hours or slow drafting                                           |
+| Open "wrong answer" reports | any older than 48 h | Escalate to the lead                                                          |
+| Critical errors             | any                 | Stop-the-line (`02_MILESTONES.md`)                                            |
 
 ## 13. Reference precedence and textbooks
 
@@ -175,13 +179,13 @@ This number is your main window into review quality. If reviewers catch planted 
 
 These per-item times are **estimates**. Replace them with the median measured in M1.
 
-| Work | Minutes each | Pilot volume | Hours |
-|---|---|---|---|
-| Question review | 8 | 250 questions × 2 reviewers | ~67 |
-| Concept note review | 20 | 50 notes (+20% sampled second review) | ~20 |
-| Adjudication | 10 | ~10% of questions | ~4 |
-| Lead fixed work (guide, precedence, concept list, planted errors, sign-offs) | — | — | ~20 |
-| **Total** | | | **~110 reviewer-hours** |
+| Work                                                                         | Minutes each | Pilot volume                          | Hours                   |
+| ---------------------------------------------------------------------------- | ------------ | ------------------------------------- | ----------------------- |
+| Question review                                                              | 8            | 250 questions × 2 reviewers           | ~67                     |
+| Concept note review                                                          | 20           | 50 notes (+20% sampled second review) | ~20                     |
+| Adjudication                                                                 | 10           | ~10% of questions                     | ~4                      |
+| Lead fixed work (guide, precedence, concept list, planted errors, sign-offs) | —            | —                                     | ~20                     |
+| **Total**                                                                    |              |                                       | **~110 reviewer-hours** |
 
 **Formula:** `hours = Σ(items × reviews_required × minutes) / 60 + adjudication + lead_fixed`. Multiply by your agreed rates. Re-run it after M1 using measured minutes.
 

@@ -1,4 +1,4 @@
-import type {ConfidencePreview} from '../components/ui/ConfidenceStrip';
+import type { ConfidencePreview } from "../components/ui/ConfidenceStrip";
 
 export type IntervalPreviewSource = {
   itemId: string;
@@ -48,5 +48,7 @@ export function resolveIntervalPreview(
   if (currentItem.intervalPreview !== undefined) {
     return currentItem.intervalPreview;
   }
-  return fetched && fetched.itemId === currentItem.itemId ? fetched.preview : null;
+  return fetched && fetched.itemId === currentItem.itemId
+    ? fetched.preview
+    : null;
 }

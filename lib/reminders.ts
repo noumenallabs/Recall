@@ -1,23 +1,24 @@
-import 'server-only';
-import {Pool} from 'pg';
-import {createTransport} from 'nodemailer';
-import {authConfig} from './session';
+import "server-only";
+import { Pool } from "pg";
+import { createTransport } from "nodemailer";
+import { authConfig } from "./session";
 import {
   createReminderRuntimeCache,
   runReminderDispatch,
   type DispatchSummary,
   type ReminderCandidate,
   type ReminderDispatchOptions,
-} from './reminder-dispatch';
+} from "./reminder-dispatch";
 
-export type {DispatchSummary, ReminderCandidate};
+export type { DispatchSummary, ReminderCandidate };
 
 const runtimeCache = createReminderRuntimeCache({
-  createAuthPool: (connectionString) => new Pool({connectionString, max: 4}),
-  createReviewPool: (connectionString) => new Pool({connectionString, max: 4}),
-  createMailer: ({smtp, localMail}) => {
+  createAuthPool: (connectionString) => new Pool({ connectionString, max: 4 }),
+  createReviewPool: (connectionString) =>
+    new Pool({ connectionString, max: 4 }),
+  createMailer: ({ smtp, localMail }) => {
     const endpoint = new URL(smtp);
-    const secure = endpoint.protocol === 'smtps:';
+    const secure = endpoint.protocol === "smtps:";
     return createTransport({
       pool: true,
       maxConnections: 5,
@@ -26,10 +27,13 @@ const runtimeCache = createReminderRuntimeCache({
       port: Number(endpoint.port || (secure ? 465 : 587)),
       secure,
       auth: endpoint.username
-        ? {user: decodeURIComponent(endpoint.username), pass: decodeURIComponent(endpoint.password)}
+        ? {
+            user: decodeURIComponent(endpoint.username),
+            pass: decodeURIComponent(endpoint.password),
+          }
         : undefined,
       requireTLS: !secure && !localMail,
-      tls: {rejectUnauthorized: true},
+      tls: { rejectUnauthorized: true },
       connectionTimeout: 5000,
       greetingTimeout: 5000,
       socketTimeout: 10000,
@@ -47,7 +51,7 @@ export async function dispatchDueReminders(
 ): Promise<DispatchSummary> {
   const cfg = authConfig();
   if (!cfg) {
-    return {checked: 0, sent: 0, skipped: 0, errors: 0};
+    return { checked: 0, sent: 0, skipped: 0, errors: 0 };
   }
 
   const runtime = runtimeCache.get({

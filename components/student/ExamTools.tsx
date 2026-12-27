@@ -1,22 +1,27 @@
-'use client';
+"use client";
 
-import {useCallback, useEffect, useRef, useState} from 'react';
-import {Calculator, FlaskConical} from 'lucide-react';
-import {LabReferencePanel} from './LabReferencePanel';
-import {BasicCalculator} from './BasicCalculator';
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Calculator, FlaskConical } from "lucide-react";
+import { LabReferencePanel } from "./LabReferencePanel";
+import { BasicCalculator } from "./BasicCalculator";
 
-const DESKTOP_MEDIA_QUERY = '(min-width: 960px)';
+const DESKTOP_MEDIA_QUERY = "(min-width: 960px)";
 
 function useIsDesktop(): boolean {
   const [isDesktop, setIsDesktop] = useState(true);
 
   useEffect(() => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    if (
+      typeof window === "undefined" ||
+      typeof window.matchMedia !== "function"
+    )
+      return;
     const mq = window.matchMedia(DESKTOP_MEDIA_QUERY);
     setIsDesktop(mq.matches);
-    const onChange = (event: MediaQueryListEvent) => setIsDesktop(event.matches);
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
+    const onChange = (event: MediaQueryListEvent) =>
+      setIsDesktop(event.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
   }, []);
 
   return isDesktop;
@@ -25,7 +30,11 @@ function useIsDesktop(): boolean {
 function isEditableTarget(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false;
   if (target.isContentEditable) return true;
-  return Boolean(target.closest('input,select,textarea,[contenteditable=true],[contenteditable=""]'));
+  return Boolean(
+    target.closest(
+      'input,select,textarea,[contenteditable=true],[contenteditable=""]',
+    ),
+  );
 }
 
 /**
@@ -36,12 +45,13 @@ export function ExamTools() {
   const isDesktop = useIsDesktop();
   const [labsOpen, setLabsOpen] = useState(false);
   const [calcOpen, setCalcOpen] = useState(false);
-  const lastOpenedRef = useRef<'labs' | 'calc'>('labs');
+  const lastOpenedRef = useRef<"labs" | "calc">("labs");
   const labsTriggerRef = useRef<HTMLButtonElement>(null);
   const calcTriggerRef = useRef<HTMLButtonElement>(null);
 
-  const restoreFocus = useCallback((tool: 'labs' | 'calc') => {
-    const btn = tool === 'labs' ? labsTriggerRef.current : calcTriggerRef.current;
+  const restoreFocus = useCallback((tool: "labs" | "calc") => {
+    const btn =
+      tool === "labs" ? labsTriggerRef.current : calcTriggerRef.current;
     btn?.focus();
     requestAnimationFrame(() => {
       if (document.activeElement !== btn) btn?.focus();
@@ -50,22 +60,22 @@ export function ExamTools() {
 
   const closeLabs = useCallback(() => {
     setLabsOpen(false);
-    restoreFocus('labs');
+    restoreFocus("labs");
   }, [restoreFocus]);
 
   const closeCalc = useCallback(() => {
     setCalcOpen(false);
-    restoreFocus('calc');
+    restoreFocus("calc");
   }, [restoreFocus]);
 
   const toggleLabs = useCallback(() => {
     setLabsOpen((prev) => {
       const next = !prev;
       if (next) {
-        lastOpenedRef.current = 'labs';
+        lastOpenedRef.current = "labs";
         if (!isDesktop) setCalcOpen(false);
       } else {
-        restoreFocus('labs');
+        restoreFocus("labs");
       }
       return next;
     });
@@ -75,10 +85,10 @@ export function ExamTools() {
     setCalcOpen((prev) => {
       const next = !prev;
       if (next) {
-        lastOpenedRef.current = 'calc';
+        lastOpenedRef.current = "calc";
         if (!isDesktop) setLabsOpen(false);
       } else {
-        restoreFocus('calc');
+        restoreFocus("calc");
       }
       return next;
     });
@@ -88,10 +98,15 @@ export function ExamTools() {
     function onKeyDown(event: KeyboardEvent) {
       if (event.metaKey || event.ctrlKey || event.altKey) return;
 
-      if (event.key === 'Escape' && (labsOpen || calcOpen)) {
+      if (event.key === "Escape" && (labsOpen || calcOpen)) {
         event.preventDefault();
-        const active = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-        const inCalc = Boolean(active?.closest('[data-exam-tool="calculator"]'));
+        const active =
+          document.activeElement instanceof HTMLElement
+            ? document.activeElement
+            : null;
+        const inCalc = Boolean(
+          active?.closest('[data-exam-tool="calculator"]'),
+        );
         const inLabs = Boolean(active?.closest('[data-exam-tool="labs"]'));
 
         if (inCalc && calcOpen) {
@@ -99,7 +114,7 @@ export function ExamTools() {
         } else if (inLabs && labsOpen) {
           closeLabs();
         } else if (labsOpen && calcOpen) {
-          if (lastOpenedRef.current === 'calc') closeCalc();
+          if (lastOpenedRef.current === "calc") closeCalc();
           else closeLabs();
         } else if (calcOpen) {
           closeCalc();
@@ -112,17 +127,17 @@ export function ExamTools() {
       if (!event.shiftKey || isEditableTarget(event.target)) return;
 
       const lower = event.key.toLowerCase();
-      if (lower === 'l') {
+      if (lower === "l") {
         event.preventDefault();
         toggleLabs();
-      } else if (lower === 'c') {
+      } else if (lower === "c") {
         event.preventDefault();
         toggleCalc();
       }
     }
 
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [calcOpen, closeCalc, closeLabs, labsOpen, toggleCalc, toggleLabs]);
 
   return (
@@ -136,7 +151,12 @@ export function ExamTools() {
           aria-keyshortcuts="Shift+L"
           onClick={toggleLabs}
         >
-          <FlaskConical size={16} strokeWidth={1.75} aria-hidden="true" focusable="false" />
+          <FlaskConical
+            size={16}
+            strokeWidth={1.75}
+            aria-hidden="true"
+            focusable="false"
+          />
           <span>Labs</span>
         </button>
         <button
@@ -147,13 +167,26 @@ export function ExamTools() {
           aria-keyshortcuts="Shift+C"
           onClick={toggleCalc}
         >
-          <Calculator size={16} strokeWidth={1.75} aria-hidden="true" focusable="false" />
+          <Calculator
+            size={16}
+            strokeWidth={1.75}
+            aria-hidden="true"
+            focusable="false"
+          />
           <span>Calc</span>
         </button>
       </div>
 
-      <LabReferencePanel open={labsOpen} isDesktop={isDesktop} onClose={closeLabs} />
-      <BasicCalculator open={calcOpen} isDesktop={isDesktop} onClose={closeCalc} />
+      <LabReferencePanel
+        open={labsOpen}
+        isDesktop={isDesktop}
+        onClose={closeLabs}
+      />
+      <BasicCalculator
+        open={calcOpen}
+        isDesktop={isDesktop}
+        onClose={closeCalc}
+      />
     </>
   );
 }

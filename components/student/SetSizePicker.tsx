@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import {useId} from 'react';
-import {SET_SIZES, type SetSize} from '../../lib/paged-run';
-import {SegmentedTabs} from '../ui/SegmentedTabs';
-import {realActions} from './actions';
+import { useId } from "react";
+import { SET_SIZES, type SetSize } from "../../lib/paged-run";
+import { SegmentedTabs } from "../ui/SegmentedTabs";
+import { realActions } from "./actions";
 
 /**
  * "10 · 20 · 50" checkpoint size selector. Saves to the student's server preferences
@@ -12,7 +12,7 @@ import {realActions} from './actions';
 export function SetSizePicker({
   value,
   onChange,
-  label = 'Checkpoint every',
+  label = "Checkpoint every",
   preview = false,
 }: {
   value: SetSize;

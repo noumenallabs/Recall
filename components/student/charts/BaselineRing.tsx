@@ -6,7 +6,7 @@
 export function BaselineRing({
   done,
   total,
-  completeLabel = 'Done',
+  completeLabel = "Done",
   label,
 }: {
   done: number;
@@ -17,7 +17,7 @@ export function BaselineRing({
   const safeTotal = Math.max(1, total);
   const clampedDone = Math.max(0, Math.min(done, safeTotal));
   const isComplete = done >= safeTotal && total > 0;
-  const strokeColor = isComplete ? 'var(--ok)' : 'var(--accent)';
+  const strokeColor = isComplete ? "var(--ok)" : "var(--accent)";
 
   const size = 76;
   const cx = 38;
@@ -62,7 +62,9 @@ export function BaselineRing({
         </svg>
         <div className="h2-ring__center">
           <span className="h2-ring__value ui-num">{done}</span>
-          <span className="h2-ring__sub ui-num">{isComplete ? completeLabel : `of ${safeTotal}`}</span>
+          <span className="h2-ring__sub ui-num">
+            {isComplete ? completeLabel : `of ${safeTotal}`}
+          </span>
         </div>
       </div>
     );
@@ -80,14 +82,14 @@ export function BaselineRing({
     };
   };
 
-  const segments = Array.from({length: safeTotal}, (_, idx) => {
+  const segments = Array.from({ length: safeTotal }, (_, idx) => {
     const startDeg = idx * stepDeg + gapDeg / 2;
     const endDeg = startDeg + sweepDeg;
     const start = polar(startDeg);
     const end = polar(endDeg);
     const largeArc = sweepDeg > 180 ? 1 : 0;
     const d = `M${start.x.toFixed(2)} ${start.y.toFixed(2)}A${r} ${r} 0 ${largeArc} 1 ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
-    return {idx, d, filled: idx < clampedDone};
+    return { idx, d, filled: idx < clampedDone };
   });
 
   return (
@@ -98,14 +100,16 @@ export function BaselineRing({
             key={seg.idx}
             d={seg.d}
             fill="none"
-            stroke={seg.filled ? strokeColor : 'var(--line)'}
+            stroke={seg.filled ? strokeColor : "var(--line)"}
             strokeWidth={strokeWidth}
           />
         ))}
       </svg>
       <div className="h2-ring__center">
         <span className="h2-ring__value ui-num">{done}</span>
-        <span className="h2-ring__sub ui-num">{isComplete ? completeLabel : `of ${safeTotal}`}</span>
+        <span className="h2-ring__sub ui-num">
+          {isComplete ? completeLabel : `of ${safeTotal}`}
+        </span>
       </div>
     </div>
   );

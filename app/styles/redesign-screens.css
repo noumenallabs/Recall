@@ -172,7 +172,9 @@
 @media (min-width: 960px) {
   main.rd-bank-page {
     max-width: none;
-    padding: 28px max(var(--space-4), 4vw, calc(50% - var(--container-wide) / 2)) var(--space-8);
+    padding: 28px
+      max(var(--space-4), 4vw, calc(50% - var(--container-wide) / 2))
+      var(--space-8);
   }
   .rd-bank-grid {
     display: grid;
@@ -318,7 +320,11 @@
   scrollbar-width: none;
   padding-bottom: 2px;
   padding-right: 28px;
-  -webkit-mask-image: linear-gradient(to right, black calc(100% - 28px), transparent);
+  -webkit-mask-image: linear-gradient(
+    to right,
+    black calc(100% - 28px),
+    transparent
+  );
   mask-image: linear-gradient(to right, black calc(100% - 28px), transparent);
 }
 .rd-bank-chips::-webkit-scrollbar {
@@ -350,8 +356,12 @@
   align-items: start;
 }
 
-.rd-bank-row__mark { margin-top: 2px; }
-.rd-bank-row__body { min-width: 0; }
+.rd-bank-row__mark {
+  margin-top: 2px;
+}
+.rd-bank-row__body {
+  min-width: 0;
+}
 
 .rd-bank-row__top {
   display: flex;

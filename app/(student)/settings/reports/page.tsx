@@ -1,52 +1,95 @@
-import type {Metadata} from 'next';
-import {myQuestionIssues, requireStudent, type QuestionIssueRow} from '../../../../lib/traps';
-import {AppBar} from '../../../../components/ui/AppBar';
-import {Card} from '../../../../components/ui/Card';
-import {EmptyState} from '../../../../components/ui/EmptyState';
-import {LinkButton} from '../../../../components/ui/Button';
-import {Tag} from '../../../../components/ui/Chip';
-import {Timeline, type TimelineStep} from '../../../../components/ui/Timeline';
-import {formatDay} from '../../../../components/student/format';
+import type { Metadata } from "next";
+import {
+  myQuestionIssues,
+  requireStudent,
+  type QuestionIssueRow,
+} from "../../../../lib/traps";
+import { AppBar } from "../../../../components/ui/AppBar";
+import { Card } from "../../../../components/ui/Card";
+import { EmptyState } from "../../../../components/ui/EmptyState";
+import { LinkButton } from "../../../../components/ui/Button";
+import { Tag } from "../../../../components/ui/Chip";
+import {
+  Timeline,
+  type TimelineStep,
+} from "../../../../components/ui/Timeline";
+import { formatDay } from "../../../../components/student/format";
 
-export const metadata: Metadata = {title: 'Your question reports'};
-export const dynamic = 'force-dynamic';
+export const metadata: Metadata = { title: "Your question reports" };
+export const dynamic = "force-dynamic";
 
 const KIND_LABEL: Record<string, string> = {
-  answer_key: 'Answer key',
-  wording: 'Question wording',
-  media: 'Missing or unclear image',
-  explanation: 'Source or explanation',
+  answer_key: "Answer key",
+  wording: "Question wording",
+  media: "Missing or unclear image",
+  explanation: "Source or explanation",
 };
 
 function buildSteps(issue: QuestionIssueRow): TimelineStep[] {
   const receivedTime = formatDay(issue.createdAt.slice(0, 10));
-  const resolvedTime = issue.resolvedAt ? formatDay(issue.resolvedAt.slice(0, 10)) : null;
-  const reviewerText = issue.reviewerRole ?? 'A subject reviewer';
+  const resolvedTime = issue.resolvedAt
+    ? formatDay(issue.resolvedAt.slice(0, 10))
+    : null;
+  const reviewerText = issue.reviewerRole ?? "A subject reviewer";
 
-  if (issue.status === 'received') {
+  if (issue.status === "received") {
     return [
-      {id: 'received', label: 'Received', timestamp: receivedTime, state: 'done'},
-      {id: 'in_review', label: 'With a reviewer', detail: 'Waiting in the review queue.', state: 'current'},
-      {id: 'outcome', label: 'Fixed or no change', state: 'pending'},
+      {
+        id: "received",
+        label: "Received",
+        timestamp: receivedTime,
+        state: "done",
+      },
+      {
+        id: "in_review",
+        label: "With a reviewer",
+        detail: "Waiting in the review queue.",
+        state: "current",
+      },
+      { id: "outcome", label: "Fixed or no change", state: "pending" },
     ];
   }
-  if (issue.status === 'in_review') {
+  if (issue.status === "in_review") {
     return [
-      {id: 'received', label: 'Received', timestamp: receivedTime, state: 'done'},
-      {id: 'in_review', label: 'With a reviewer', detail: `${reviewerText} is checking this version.`, state: 'current'},
-      {id: 'outcome', label: 'Fixed or no change', state: 'pending'},
+      {
+        id: "received",
+        label: "Received",
+        timestamp: receivedTime,
+        state: "done",
+      },
+      {
+        id: "in_review",
+        label: "With a reviewer",
+        detail: `${reviewerText} is checking this version.`,
+        state: "current",
+      },
+      { id: "outcome", label: "Fixed or no change", state: "pending" },
     ];
   }
-  const finalLabel = issue.status === 'fixed' ? 'Fixed' : 'No change';
+  const finalLabel = issue.status === "fixed" ? "Fixed" : "No change";
   return [
-    {id: 'received', label: 'Received', timestamp: receivedTime, state: 'done'},
-    {id: 'in_review', label: 'Checked by reviewer', detail: reviewerText, state: 'done'},
     {
-      id: 'outcome',
+      id: "received",
+      label: "Received",
+      timestamp: receivedTime,
+      state: "done",
+    },
+    {
+      id: "in_review",
+      label: "Checked by reviewer",
+      detail: reviewerText,
+      state: "done",
+    },
+    {
+      id: "outcome",
       label: finalLabel,
       timestamp: resolvedTime,
-      detail: issue.resolutionNote ?? (issue.status === 'fixed' ? 'Updated version released.' : 'Reviewed and kept as written.'),
-      state: 'done',
+      detail:
+        issue.resolutionNote ??
+        (issue.status === "fixed"
+          ? "Updated version released."
+          : "Reviewed and kept as written."),
+      state: "done",
     },
   ];
 }
@@ -56,7 +99,11 @@ export default async function ReportsPage() {
   const issues = (await myQuestionIssues()) ?? [];
 
   return (
-    <main id="main-content" tabIndex={-1} className="student-main rd-settings-page">
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="student-main rd-settings-page"
+    >
       <div className="student-stack">
         <AppBar
           as="p"
@@ -68,7 +115,8 @@ export default async function ReportsPage() {
         <header className="student-section">
           <h1 className="rd-h1">Your question reports</h1>
           <p className="ui-small student-muted">
-            Your earlier answer stays as recorded. When a question is fixed, the corrected version comes back in your queue.
+            Your earlier answer stays as recorded. When a question is fixed, the
+            corrected version comes back in your queue.
           </p>
         </header>
 
@@ -76,7 +124,11 @@ export default async function ReportsPage() {
           <EmptyState
             title="No reports yet."
             body="If an answer key, wording, or source looks wrong after you check an answer, tap Report and you can follow it here."
-            action={<LinkButton href="/practice" variant="secondary">Back to practice</LinkButton>}
+            action={
+              <LinkButton href="/practice" variant="secondary">
+                Back to practice
+              </LinkButton>
+            }
           />
         ) : (
           <div className="student-section">
@@ -87,17 +139,25 @@ export default async function ReportsPage() {
                     <Tag>{KIND_LABEL[issue.kind] ?? issue.kind}</Tag>
                     {issue.subject ? <Tag>{issue.subject}</Tag> : null}
                   </div>
-                  <span className="ui-small student-muted">{formatDay(issue.createdAt.slice(0, 10))}</span>
+                  <span className="ui-small student-muted">
+                    {formatDay(issue.createdAt.slice(0, 10))}
+                  </span>
                 </div>
-                {issue.conceptTitle ? <p className="student-row__title">{issue.conceptTitle}</p> : null}
+                {issue.conceptTitle ? (
+                  <p className="student-row__title">{issue.conceptTitle}</p>
+                ) : null}
                 <p className="ui-small student-muted">{issue.stemPreview}</p>
                 {issue.note ? (
                   <p className="ui-small">Your note: {issue.note}</p>
                 ) : null}
                 <Timeline steps={buildSteps(issue)} label="Report status" />
-                {issue.status === 'fixed' ? (
+                {issue.status === "fixed" ? (
                   <div>
-                    <LinkButton href={`/practice?item=${issue.itemId}`} variant="secondary" size="md">
+                    <LinkButton
+                      href={`/practice?item=${issue.itemId}`}
+                      variant="secondary"
+                      size="md"
+                    >
                       Practise updated question
                     </LinkButton>
                   </div>

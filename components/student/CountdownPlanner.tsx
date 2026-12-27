@@ -1,19 +1,19 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { useMemo, useState } from 'react';
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useMemo, useState } from "react";
 import {
   addDaysIso,
   buildCountdownPlan,
   replanAfterMissedDays,
-} from '../../lib/countdown-planner';
-import type { ExamKey } from '../../lib/onboarding';
-import type { RegisterRow } from '../../lib/traps';
-import { TimelineBar } from '../svg/Charts';
-import {Chip} from '../ui/Chip';
-import {DateField} from '../ui/Field';
-import { previewActions, realActions } from './actions';
+} from "../../lib/countdown-planner";
+import type { ExamKey } from "../../lib/onboarding";
+import type { RegisterRow } from "../../lib/traps";
+import { TimelineBar } from "../svg/Charts";
+import { Chip } from "../ui/Chip";
+import { DateField } from "../ui/Field";
+import { previewActions, realActions } from "./actions";
 
 const DEFAULT_HORIZON_DAYS = 90;
 const DEFAULT_DAILY_MINUTES = 60;
@@ -45,7 +45,7 @@ export function CountdownPlanner({
   today,
   register,
   dueNow,
-  initialExam = 'neetpg',
+  initialExam = "neetpg",
   initialExamDate = null,
   initialDailyMinutes = DEFAULT_DAILY_MINUTES,
   missedDays = 0,
@@ -57,23 +57,30 @@ export function CountdownPlanner({
   const act = preview ? previewActions : realActions;
   const defaultExamDate = useMemo(
     () => addDaysIso(today, DEFAULT_HORIZON_DAYS),
-    [today]
+    [today],
   );
 
-  const hasInitialDate = Boolean(initialExamDate && ISO_DATE_PATTERN.test(initialExamDate));
-  const [exam, setExam] = useState<ExamKey>(initialExam === 'inicet' ? 'inicet' : 'neetpg');
+  const hasInitialDate = Boolean(
+    initialExamDate && ISO_DATE_PATTERN.test(initialExamDate),
+  );
+  const [exam, setExam] = useState<ExamKey>(
+    initialExam === "inicet" ? "inicet" : "neetpg",
+  );
   const [examDate, setExamDate] = useState<string>(
-    hasInitialDate ? initialExamDate! : defaultExamDate
+    hasInitialDate ? initialExamDate! : defaultExamDate,
   );
   // No invented exam date: until the learner sets one, the planner only asks for it.
   const [dateSet, setDateSet] = useState<boolean>(hasInitialDate);
   const [dailyMinutes, setDailyMinutes] = useState<number>(
     Number.isFinite(initialDailyMinutes) && initialDailyMinutes >= 15
       ? Math.round(initialDailyMinutes)
-      : DEFAULT_DAILY_MINUTES
+      : DEFAULT_DAILY_MINUTES,
   );
   const [saving, setSaving] = useState(false);
-  const [saveStatus, setSaveStatus] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null);
+  const [saveStatus, setSaveStatus] = useState<{
+    tone: "ok" | "error";
+    text: string;
+  } | null>(null);
 
   const plan = useMemo(() => {
     const baseInput = {
@@ -89,9 +96,21 @@ export function CountdownPlanner({
       return replanAfterMissedDays(baseInput, missedDays);
     }
     return buildCountdownPlan(baseInput);
-  }, [examDate, today, dailyMinutes, register, dueNow, missedDays, dailyNewCap, dailyReviewCap]);
+  }, [
+    examDate,
+    today,
+    dailyMinutes,
+    register,
+    dueNow,
+    missedDays,
+    dailyNewCap,
+    dailyReviewCap,
+  ]);
 
-  async function persist(nextDate: string | null, nextMinutes: number): Promise<void> {
+  async function persist(
+    nextDate: string | null,
+    nextMinutes: number,
+  ): Promise<void> {
     setSaving(true);
     setSaveStatus(null);
     const result = await act.savePlannerAction({
@@ -101,13 +120,13 @@ export function CountdownPlanner({
     setSaving(false);
     setSaveStatus(
       result.ok
-        ? { tone: 'ok', text: 'Plan saved across devices.' }
-        : { tone: 'error', text: result.message }
+        ? { tone: "ok", text: "Plan saved across devices." }
+        : { tone: "error", text: result.message },
     );
   }
 
   function handleExamDateChange(nextDate: string): void {
-    if (nextDate === '') {
+    if (nextDate === "") {
       setDateSet(false);
       void persist(null, dailyMinutes);
       return;
@@ -133,10 +152,10 @@ export function CountdownPlanner({
     setSaving(false);
     if (!result.ok) {
       setExam(prevExam);
-      setSaveStatus({ tone: 'error', text: result.message });
+      setSaveStatus({ tone: "error", text: result.message });
       return;
     }
-    setSaveStatus({ tone: 'ok', text: 'Exam track saved.' });
+    setSaveStatus({ tone: "ok", text: "Exam track saved." });
     if (!preview) {
       router.refresh();
     }
@@ -156,29 +175,35 @@ export function CountdownPlanner({
           </h2>
           <p className="ms2-meta ms2-planner__sub">
             {!dateSet ? (
-              'Set your exam date to see a daily split.'
+              "Set your exam date to see a daily split."
             ) : (
               <>
                 {plan.daysLeft === 0 ? (
-                  'Exam day'
+                  "Exam day"
                 ) : plan.daysLeft === 1 ? (
                   <>
                     <span className="ui-num">1</span> day remaining
                   </>
                 ) : (
                   <>
-                    <span className="ui-num">{plan.daysLeft}</span> days remaining
+                    <span className="ui-num">{plan.daysLeft}</span> days
+                    remaining
                   </>
                 )}
                 {plan.daysLeft > plan.bufferDays ? (
                   <>
-                    {' '}· <span className="ui-num">{plan.effectiveStudyDays}</span> study days (
-                    <span className="ui-num">{plan.bufferDays}</span>-day review buffer)
+                    {" "}
+                    · <span className="ui-num">
+                      {plan.effectiveStudyDays}
+                    </span>{" "}
+                    study days (
+                    <span className="ui-num">{plan.bufferDays}</span>-day review
+                    buffer)
                   </>
                 ) : plan.daysLeft > 0 ? (
-                  ' · Final review window'
+                  " · Final review window"
                 ) : (
-                  ' · Focus on calm recall'
+                  " · Focus on calm recall"
                 )}
               </>
             )}
@@ -210,9 +235,18 @@ export function CountdownPlanner({
                     viewBox="0 0 10 10"
                     aria-hidden="true"
                   >
-                    <rect x="0" y="0" width="10" height="10" rx="2" fill="var(--ink-blue)" />
+                    <rect
+                      x="0"
+                      y="0"
+                      width="10"
+                      height="10"
+                      rx="2"
+                      fill="var(--ink-blue)"
+                    />
                   </svg>
-                  <span className="ui-num">{plan.effectiveStudyDays} study days</span>
+                  <span className="ui-num">
+                    {plan.effectiveStudyDays} study days
+                  </span>
                 </span>
                 <span className="ms2-planner__legend-item">
                   <svg
@@ -222,7 +256,14 @@ export function CountdownPlanner({
                     viewBox="0 0 10 10"
                     aria-hidden="true"
                   >
-                    <rect x="0.5" y="0.5" width="9" height="9" rx="1.5" fill="var(--surface-2)" />
+                    <rect
+                      x="0.5"
+                      y="0.5"
+                      width="9"
+                      height="9"
+                      rx="1.5"
+                      fill="var(--surface-2)"
+                    />
                     <rect
                       x="0.5"
                       y="0.5"
@@ -251,7 +292,7 @@ export function CountdownPlanner({
                       y2="12"
                       stroke="var(--ink)"
                       strokeWidth="2"
-                      strokeDasharray={!plan.onTrack ? '3 2' : undefined}
+                      strokeDasharray={!plan.onTrack ? "3 2" : undefined}
                     />
                   </svg>
                   <span>Today</span>
@@ -260,10 +301,14 @@ export function CountdownPlanner({
             </div>
             <TimelineBar
               segments={[
-                { frac: Math.max(0, plan.effectiveStudyDays), tone: 'blue' },
-                { frac: bufferDisplay, tone: 'ink-hatch' },
+                { frac: Math.max(0, plan.effectiveStudyDays), tone: "blue" },
+                { frac: bufferDisplay, tone: "ink-hatch" },
               ]}
-              markerFrac={plan.daysLeft > 0 ? Math.min(0.95, 1 / Math.max(1, plan.daysLeft)) : 0}
+              markerFrac={
+                plan.daysLeft > 0
+                  ? Math.min(0.95, 1 / Math.max(1, plan.daysLeft))
+                  : 0
+              }
               markerDanger={!plan.onTrack}
               height={18}
               label={`Exam runway: ${plan.effectiveStudyDays} active study days and ${plan.bufferDays}-day review buffer`}
@@ -272,7 +317,9 @@ export function CountdownPlanner({
 
           <div className="ms2-planner__chart">
             <div className="ms2-planner__chart-head">
-              <span className="ms2-planner__chart-title">Today&apos;s split</span>
+              <span className="ms2-planner__chart-title">
+                Today&apos;s split
+              </span>
               <div className="ms2-planner__legend">
                 <span className="ms2-planner__legend-item">
                   <svg
@@ -282,9 +329,18 @@ export function CountdownPlanner({
                     viewBox="0 0 10 10"
                     aria-hidden="true"
                   >
-                    <rect x="0" y="0" width="10" height="10" rx="2" fill="var(--ink-blue)" />
+                    <rect
+                      x="0"
+                      y="0"
+                      width="10"
+                      height="10"
+                      rx="2"
+                      fill="var(--ink-blue)"
+                    />
                   </svg>
-                  <span className="ui-num">{plan.dailyReviewTarget} review</span>
+                  <span className="ui-num">
+                    {plan.dailyReviewTarget} review
+                  </span>
                 </span>
                 <span className="ms2-planner__legend-item">
                   <svg
@@ -311,8 +367,8 @@ export function CountdownPlanner({
             </div>
             <TimelineBar
               segments={[
-                { frac: Math.max(0, plan.dailyReviewTarget), tone: 'blue' },
-                { frac: Math.max(0, plan.dailyNewTarget), tone: 'blue-soft' },
+                { frac: Math.max(0, plan.dailyReviewTarget), tone: "blue" },
+                { frac: Math.max(0, plan.dailyNewTarget), tone: "blue-soft" },
               ]}
               height={12}
               label={`Daily split: ${plan.dailyReviewTarget} review and ${plan.dailyNewTarget} new questions`}
@@ -323,14 +379,20 @@ export function CountdownPlanner({
 
       <div className="ms2-planner__controls">
         <div className="planner-exam-field">
-          <span id="countdown-exam-label" className="ms2-meta">Exam</span>
-          <div className="planner-segmented" role="group" aria-labelledby="countdown-exam-label">
+          <span id="countdown-exam-label" className="ms2-meta">
+            Exam
+          </span>
+          <div
+            className="planner-segmented"
+            role="group"
+            aria-labelledby="countdown-exam-label"
+          >
             <button
               type="button"
               className="planner-segmented__btn"
-              aria-pressed={exam === 'neetpg'}
-              data-selected={exam === 'neetpg' ? 'true' : 'false'}
-              onClick={() => void handleExamChange('neetpg')}
+              aria-pressed={exam === "neetpg"}
+              data-selected={exam === "neetpg" ? "true" : "false"}
+              onClick={() => void handleExamChange("neetpg")}
               disabled={saving}
             >
               NEET-PG
@@ -338,9 +400,9 @@ export function CountdownPlanner({
             <button
               type="button"
               className="planner-segmented__btn"
-              aria-pressed={exam === 'inicet'}
-              data-selected={exam === 'inicet' ? 'true' : 'false'}
-              onClick={() => void handleExamChange('inicet')}
+              aria-pressed={exam === "inicet"}
+              data-selected={exam === "inicet" ? "true" : "false"}
+              onClick={() => void handleExamChange("inicet")}
               disabled={saving}
             >
               INI-CET
@@ -351,13 +413,17 @@ export function CountdownPlanner({
         <DateField
           id="countdown-exam-date"
           label="Exam date"
-          value={dateSet ? examDate : ''}
+          value={dateSet ? examDate : ""}
           min={today}
           onChange={(event) => handleExamDateChange(event.target.value)}
           className="ms2-planner__date"
         />
 
-        <div className="student-chips" role="group" aria-label="Daily study minutes">
+        <div
+          className="student-chips"
+          role="group"
+          aria-label="Daily study minutes"
+        >
           {MINUTE_OPTIONS.map((minutes) => {
             const isSelected = dailyMinutes === minutes;
             return (
@@ -366,7 +432,7 @@ export function CountdownPlanner({
                 selected={isSelected}
                 showCheck={false}
                 className="ui-num"
-                data-selected={isSelected ? 'true' : 'false'}
+                data-selected={isSelected ? "true" : "false"}
                 onClick={() => handleDailyMinutesChange(minutes)}
               >
                 {minutes} min
@@ -379,9 +445,9 @@ export function CountdownPlanner({
       {saving || saveStatus ? (
         <p
           role="status"
-          className={`${saveStatus?.tone === 'error' ? 'student-error' : 'ms2-meta'} ms2-planner__status`}
+          className={`${saveStatus?.tone === "error" ? "student-error" : "ms2-meta"} ms2-planner__status`}
         >
-          {saving ? 'Saving plan…' : saveStatus?.text}
+          {saving ? "Saving plan…" : saveStatus?.text}
         </p>
       ) : null}
 
@@ -395,15 +461,19 @@ export function CountdownPlanner({
 
           {!plan.onTrack && plan.neededMinutesPerDay !== null ? (
             <p role="status" className="ms2-meta ms2-planner__note">
-              At <span className="ui-num">{plan.dailyMinutes}</span> min/day you&apos;ll keep steady
-              momentum; to cover all <span className="ui-num">{plan.totalUnseen}</span> unseen
-              questions before the buffer, aim for{' '}
-              <strong className="ui-num">{plan.neededMinutesPerDay} min/day</strong>.
+              At <span className="ui-num">{plan.dailyMinutes}</span> min/day
+              you&apos;ll keep steady momentum; to cover all{" "}
+              <span className="ui-num">{plan.totalUnseen}</span> unseen
+              questions before the buffer, aim for{" "}
+              <strong className="ui-num">
+                {plan.neededMinutesPerDay} min/day
+              </strong>
+              .
             </p>
           ) : plan.isMaintenanceMode ? (
             <p className="ms2-meta ms2-planner__note">
-              All <span className="ui-num">{plan.totalBank}</span> bank questions have been seen —
-              you&apos;re in steady maintenance mode.
+              All <span className="ui-num">{plan.totalBank}</span> bank
+              questions have been seen — you&apos;re in steady maintenance mode.
             </p>
           ) : null}
 
@@ -422,14 +492,17 @@ export function CountdownPlanner({
                       </Link>
                       <span className="ms2-meta ui-num"> · {item.reason}</span>
                     </div>
-                    <span className="ms2-planner__share ui-num">{item.dailyShare} q/day</span>
+                    <span className="ms2-planner__share ui-num">
+                      {item.dailyShare} q/day
+                    </span>
                   </li>
                 ))}
               </ul>
             </div>
           ) : (
             <p className="ms2-meta ms2-planner__note">
-              Your register is clear. <Link href="/bank">Practise a subject</Link>
+              Your register is clear.{" "}
+              <Link href="/bank">Practise a subject</Link>
             </p>
           )}
         </>
@@ -446,19 +519,20 @@ export function CountdownLinkMeta({
   today: string;
   examDate?: string | null;
 }) {
-  let label = 'Set a date';
+  let label = "Set a date";
   if (examDate && ISO_DATE_PATTERN.test(examDate)) {
     const days = Math.round(
-      (Date.parse(`${examDate}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86_400_000
+      (Date.parse(`${examDate}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) /
+        86_400_000,
     );
     label =
       days > 1
         ? `${days} days left`
         : days === 1
-          ? '1 day left'
+          ? "1 day left"
           : days === 0
-            ? 'Exam day'
-            : 'Date passed';
+            ? "Exam day"
+            : "Date passed";
   }
   return <span className="ms2-meta ui-num">{label}</span>;
 }

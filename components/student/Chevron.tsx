@@ -1,4 +1,4 @@
-export function Chevron({open}: {open?: boolean}) {
+export function Chevron({ open }: { open?: boolean }) {
   return (
     <svg
       width="18"
@@ -9,7 +9,7 @@ export function Chevron({open}: {open?: boolean}) {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={`rd-chev${open ? ' rd-chev--open' : ''}`}
+      className={`rd-chev${open ? " rd-chev--open" : ""}`}
       aria-hidden="true"
     >
       <path d="M9 6l6 6-6 6" />

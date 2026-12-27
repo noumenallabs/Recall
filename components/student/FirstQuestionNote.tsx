@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import {useState} from 'react';
-import type {Confidence} from '../ui/ConfidenceStrip';
+import { useState } from "react";
+import type { Confidence } from "../ui/ConfidenceStrip";
 
 export type FirstQuestionNoteProps = {
   /** An answer is picked, so the next step is saying how sure. */
@@ -23,9 +23,16 @@ export function FirstQuestionNote({
 
   if (!revealed) {
     return (
-      <aside className="first-q-note" role="note" aria-label="First question guide" aria-live="polite">
+      <aside
+        className="first-q-note"
+        role="note"
+        aria-label="First question guide"
+        aria-live="polite"
+      >
         {picked ? (
-          <p className="first-q-note__text">Now, how sure are you? Then check your answer.</p>
+          <p className="first-q-note__text">
+            Now, how sure are you? Then check your answer.
+          </p>
         ) : (
           <>
             <p className="first-q-note__text">Pick an answer.</p>
@@ -37,11 +44,16 @@ export function FirstQuestionNote({
   }
 
   return (
-    <aside className="first-q-note" role="note" aria-label="First question guide">
+    <aside
+      className="first-q-note"
+      role="note"
+      aria-label="First question guide"
+    >
       <p className="first-q-note__text">
-        Missed questions come back tomorrow. Ones you knew come back later, further apart.
+        Missed questions come back tomorrow. Ones you knew come back later,
+        further apart.
       </p>
-      {confidence === 'sure' && !correct ? (
+      {confidence === "sure" && !correct ? (
         <p className="first-q-note__blind">
           Sure but wrong: this one is a trap, and it comes back tomorrow.
         </p>

@@ -1,7 +1,14 @@
-'use client';
+"use client";
 
-import {useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore} from 'react';
-import {SegmentedTabs} from '../ui/SegmentedTabs';
+import {
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import { SegmentedTabs } from "../ui/SegmentedTabs";
 import {
   readTextSizePref,
   readThemePref,
@@ -10,23 +17,23 @@ import {
   writeThemePref,
   type TextSizePref,
   type ThemePref,
-} from '../../lib/reading-prefs';
-import {realActions} from './actions';
+} from "../../lib/reading-prefs";
+import { realActions } from "./actions";
 
-const THEME_ITEMS: ReadonlyArray<{id: ThemePref; label: string}> = [
-  {id: 'system', label: 'System'},
-  {id: 'light', label: 'Light'},
-  {id: 'dark', label: 'Dark'},
+const THEME_ITEMS: ReadonlyArray<{ id: ThemePref; label: string }> = [
+  { id: "system", label: "System" },
+  { id: "light", label: "Light" },
+  { id: "dark", label: "Dark" },
 ];
 
-const TEXT_SIZE_ITEMS: ReadonlyArray<{id: TextSizePref; label: string}> = [
-  {id: 's', label: 'S'},
-  {id: 'm', label: 'M'},
-  {id: 'l', label: 'L'},
+const TEXT_SIZE_ITEMS: ReadonlyArray<{ id: TextSizePref; label: string }> = [
+  { id: "s", label: "S" },
+  { id: "m", label: "M" },
+  { id: "l", label: "L" },
 ];
 
-const getServerTheme = (): ThemePref => 'system';
-const getServerTextSize = (): TextSizePref => 'm';
+const getServerTheme = (): ThemePref => "system";
+const getServerTextSize = (): TextSizePref => "m";
 
 /**
  * Compact 44px touch-target "Aa" trigger opening an anchored popover with
@@ -34,21 +41,33 @@ const getServerTextSize = (): TextSizePref => 'm';
  * and localStorage immediately and persists to the server without resetting
  * active practice or mock session state.
  */
-export function ReadingControlsButton({preview = false}: {preview?: boolean}) {
+export function ReadingControlsButton({
+  preview = false,
+}: {
+  preview?: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const popoverId = useId();
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const popoverRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
 
-  const theme = useSyncExternalStore(subscribeReadingPrefs, readThemePref, getServerTheme);
-  const textSize = useSyncExternalStore(subscribeReadingPrefs, readTextSizePref, getServerTextSize);
+  const theme = useSyncExternalStore(
+    subscribeReadingPrefs,
+    readThemePref,
+    getServerTheme,
+  );
+  const textSize = useSyncExternalStore(
+    subscribeReadingPrefs,
+    readTextSizePref,
+    getServerTextSize,
+  );
 
   useEffect(() => {
     if (!open) return;
 
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') {
+      if (event.key === "Escape") {
         event.preventDefault();
         event.stopPropagation();
         setOpen(false);
@@ -63,11 +82,11 @@ export function ReadingControlsButton({preview = false}: {preview?: boolean}) {
       }
     }
 
-    document.addEventListener('keydown', onKeyDown, true);
-    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener("keydown", onKeyDown, true);
+    document.addEventListener("pointerdown", onPointerDown);
     return () => {
-      document.removeEventListener('keydown', onKeyDown, true);
-      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener("keydown", onKeyDown, true);
+      document.removeEventListener("pointerdown", onPointerDown);
     };
   }, [open]);
 
@@ -75,7 +94,7 @@ export function ReadingControlsButton({preview = false}: {preview?: boolean}) {
     if (next === theme) return;
     writeThemePref(next);
     if (!preview) {
-      void realActions.setReadingPrefsAction({theme: next}).catch(() => {});
+      void realActions.setReadingPrefsAction({ theme: next }).catch(() => {});
     }
   }
 
@@ -83,7 +102,9 @@ export function ReadingControlsButton({preview = false}: {preview?: boolean}) {
     if (next === textSize) return;
     writeTextSizePref(next);
     if (!preview) {
-      void realActions.setReadingPrefsAction({textSize: next}).catch(() => {});
+      void realActions
+        .setReadingPrefsAction({ textSize: next })
+        .catch(() => {});
     }
   }
 
@@ -93,15 +114,16 @@ export function ReadingControlsButton({preview = false}: {preview?: boolean}) {
     const panel = popoverRef.current;
     if (!open || !panel) return;
     const place = () => {
-      panel.style.translate = 'none';
+      panel.style.translate = "none";
       const box = panel.getBoundingClientRect();
       const width = document.documentElement.clientWidth;
-      const shift = box.left < 16 ? 16 - box.left : Math.min(0, width - 16 - box.right);
+      const shift =
+        box.left < 16 ? 16 - box.left : Math.min(0, width - 16 - box.right);
       panel.style.translate = `${shift}px 0`;
     };
     place();
-    window.addEventListener('resize', place);
-    return () => window.removeEventListener('resize', place);
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
   }, [open]);
 
   return (

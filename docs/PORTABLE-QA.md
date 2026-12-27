@@ -1,4 +1,5 @@
 # Portable runtime QA
+
 Pinned runtime: Next.js 16.5.0, React 19.3.1, Better Auth 1.7.29, Node PostgreSQL client 8.23.1 and Nodemailer 10.6.3. No active Supabase client or identity dependency. PostgreSQL server exercised: 17.12.
 
 - `npm run check`: 8 SQL/registry checks; optimized Next.js build and type checking passed.

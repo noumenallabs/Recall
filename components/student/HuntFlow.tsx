@@ -1,27 +1,39 @@
-'use client';
+"use client";
 
-import {useEffect, useRef, useState} from 'react';
-import {Button, LinkButton} from '../ui/Button';
-import {Chip} from '../ui/Chip';
-import {EmptyState} from '../ui/EmptyState';
-import {SelectField} from '../ui/Field';
-import type {Confidence} from '../ui/ConfidenceStrip';
-import type {Graded, HuntItem, Subject} from '../../lib/traps';
-import {applyOptionElimination, applyOptionSelection, type TextRange} from '../../lib/question-tools';
-import {newRequestKey, previewActions, realActions} from './actions';
-import {FocusHeader} from './FocusHeader';
-import {ReviewProvenance} from './ReviewProvenance';
-import {PracticeSessionShell, PracticeSessionSummary} from './PracticeSessionShell';
-import {usePracticeSession} from './usePracticeSession';
-import {todayLocal} from './format';
-import {ExaminerScoreMark} from '../svg/Charts';
-import {EmptyArtwork} from '../svg/EditorialArt';
-import {HuntReticleMark, TrapTransitionGlyph} from '../svg/ExamPrimitives';
+import { useEffect, useRef, useState } from "react";
+import { Button, LinkButton } from "../ui/Button";
+import { Chip } from "../ui/Chip";
+import { EmptyState } from "../ui/EmptyState";
+import { SelectField } from "../ui/Field";
+import type { Confidence } from "../ui/ConfidenceStrip";
+import type { Graded, HuntItem, Subject } from "../../lib/traps";
+import {
+  applyOptionElimination,
+  applyOptionSelection,
+  type TextRange,
+} from "../../lib/question-tools";
+import { newRequestKey, previewActions, realActions } from "./actions";
+import { FocusHeader } from "./FocusHeader";
+import { ReviewProvenance } from "./ReviewProvenance";
+import {
+  PracticeSessionShell,
+  PracticeSessionSummary,
+} from "./PracticeSessionShell";
+import { usePracticeSession } from "./usePracticeSession";
+import { todayLocal } from "./format";
+import { ExaminerScoreMark } from "../svg/Charts";
+import { EmptyArtwork } from "../svg/EditorialArt";
+import { HuntReticleMark, TrapTransitionGlyph } from "../svg/ExamPrimitives";
 
 const ROUND_SIZE = 5;
 
-type Phase = 'pick' | 'asking' | 'summary' | 'empty';
-type Answer = {conceptId: string; title: string; correct: boolean; sure: boolean};
+type Phase = "pick" | "asking" | "summary" | "empty";
+type Answer = {
+  conceptId: string;
+  title: string;
+  correct: boolean;
+  sure: boolean;
+};
 
 export function HuntFlow({
   subjects,
@@ -34,7 +46,7 @@ export function HuntFlow({
 }) {
   const act = preview ? previewActions : realActions;
   const [subject, setSubject] = useState<Subject>(defaultSubject);
-  const [phase, setPhase] = useState<Phase>('pick');
+  const [phase, setPhase] = useState<Phase>("pick");
   const [items, setItems] = useState<HuntItem[]>([]);
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<number[]>([]);
@@ -52,12 +64,15 @@ export function HuntFlow({
   const sending = useRef(false);
   // Request keys stay the same until the write succeeds, so a retry never saves twice.
   const answerKey = useRef<string | null>(null);
-  const addKeys = useRef<{gt: string; entries: Record<string, string>} | null>(null);
+  const addKeys = useRef<{
+    gt: string;
+    entries: Record<string, string>;
+  } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [skippable, setSkippable] = useState(false);
   const stem = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
-    if (phase === 'asking') stem.current?.focus();
+    if (phase === "asking") stem.current?.focus();
   }, [index, phase]);
 
   const currentItem = items[index] ?? null;
@@ -83,11 +98,11 @@ export function HuntFlow({
     resetQuestion();
     if (r.data.length === 0) {
       setItems([]);
-      setPhase('empty');
+      setPhase("empty");
       return;
     }
     setItems(r.data);
-    setPhase('asking');
+    setPhase("asking");
   }
 
   function resetQuestion() {
@@ -104,7 +119,14 @@ export function HuntFlow({
   async function check(overrideConfidence?: Confidence) {
     const item = items[index];
     const effectiveConfidence = overrideConfidence ?? confidence;
-    if (!item || selected.length === 0 || effectiveConfidence === null || skippable || sending.current) return;
+    if (
+      !item ||
+      selected.length === 0 ||
+      effectiveConfidence === null ||
+      skippable ||
+      sending.current
+    )
+      return;
     sending.current = true;
     setBusy(true);
     setError(null);
@@ -114,7 +136,7 @@ export function HuntFlow({
       versionId: item.versionId,
       selectedIndices: selected,
       confidence: effectiveConfidence,
-      mode: 'hunt' as const,
+      mode: "hunt" as const,
       requestKey: answerKey.current,
     };
     const r = await act.answerAction(payload);
@@ -122,15 +144,23 @@ export function HuntFlow({
     setBusy(false);
     if (!r.ok) {
       setError(session.handleAnswerFailure(payload, r));
-      setSkippable('skippable' in r && Boolean(r.skippable));
+      setSkippable("skippable" in r && Boolean(r.skippable));
       return;
     }
-    session.setSyncState('saved');
-    session.hydrateRevealMeta(item.itemId, {saved: r.data.saved, note: r.data.note});
+    session.setSyncState("saved");
+    session.hydrateRevealMeta(item.itemId, {
+      saved: r.data.saved,
+      note: r.data.note,
+    });
     setReveal(r.data);
     setAnswers((list) => [
       ...list,
-      {conceptId: item.conceptId, title: item.title, correct: r.data.correct, sure: effectiveConfidence === 'sure'},
+      {
+        conceptId: item.conceptId,
+        title: item.title,
+        correct: r.data.correct,
+        sure: effectiveConfidence === "sure",
+      },
     ]);
   }
 
@@ -140,13 +170,18 @@ export function HuntFlow({
       setIndex(index + 1);
       resetQuestion();
     } else {
-      setPhase('summary');
+      setPhase("summary");
     }
   }
 
   function selectOption(i: number) {
     if (!currentItem || reveal || answerKey.current) return;
-    const next = applyOptionSelection(selected, eliminated, i, currentItem.selectionKind === 'multiple');
+    const next = applyOptionSelection(
+      selected,
+      eliminated,
+      i,
+      currentItem.selectionKind === "multiple",
+    );
     setSelected(next.selected);
     setEliminated(next.eliminated);
   }
@@ -161,7 +196,7 @@ export function HuntFlow({
   const session = usePracticeSession({
     act,
     preview,
-    active: phase === 'asking' && Boolean(currentItem),
+    active: phase === "asking" && Boolean(currentItem),
     itemId: currentItem?.itemId ?? null,
     optionCount: currentItem?.options.length ?? 0,
     askConfidence: true,
@@ -184,11 +219,11 @@ export function HuntFlow({
     sending.current = true;
     setBusy(true);
     setError(null);
-    addKeys.current ??= {gt: newRequestKey(), entries: {}};
+    addKeys.current ??= { gt: newRequestKey(), entries: {} };
     const keys = addKeys.current;
     const gt = await act.logGtAction({
       requestKey: keys.gt,
-      platform: 'Recall',
+      platform: "Recall",
       name: `Subject practice: ${subject}`,
       takenOn: todayLocal(),
       nextOn: null,
@@ -239,27 +274,51 @@ export function HuntFlow({
 
   // One chip per concept, even when two missed questions share it.
   const sureWrong = answers.filter(
-    (a, i) => !a.correct && a.sure && answers.findIndex((b) => !b.correct && b.sure && b.conceptId === a.conceptId) === i,
+    (a, i) =>
+      !a.correct &&
+      a.sure &&
+      answers.findIndex(
+        (b) => !b.correct && b.sure && b.conceptId === a.conceptId,
+      ) === i,
   );
   const rightCount = answers.filter((a) => a.correct).length;
 
-  if (phase === 'pick') {
+  if (phase === "pick") {
     return (
       <div className="student-stack focus-session">
         <FocusHeader label="Subject practice" mode="hunt" />
-        <div style={{display: 'inline-flex', alignItems: 'center', gap: 10}}>
+        <div style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
           <HuntReticleMark size={28} />
-          <h1 className="student-h1" style={{margin: 0}}>Subject practice</h1>
+          <h1 className="student-h1" style={{ margin: 0 }}>
+            Subject practice
+          </h1>
         </div>
-        <p className="student-muted">Five questions from one subject. You’ll say how sure you were on each.</p>
-        <SelectField label="Subject" value={subject} onChange={(e) => setSubject(e.target.value as Subject)}>
+        <p className="student-muted">
+          Five questions from one subject. You’ll say how sure you were on each.
+        </p>
+        <SelectField
+          label="Subject"
+          value={subject}
+          onChange={(e) => setSubject(e.target.value as Subject)}
+        >
           {subjects.map((s) => (
-            <option key={s} value={s}>{s}</option>
+            <option key={s} value={s}>
+              {s}
+            </option>
           ))}
         </SelectField>
-        {error ? <p className="student-error" role="alert">{error}</p> : null}
+        {error ? (
+          <p className="student-error" role="alert">
+            {error}
+          </p>
+        ) : null}
         <div className="student-cta-group">
-          <Button size="lg" className="student-cta" loading={busy} onClick={() => void start()}>
+          <Button
+            size="lg"
+            className="student-cta"
+            loading={busy}
+            onClick={() => void start()}
+          >
             Start {ROUND_SIZE} questions
           </Button>
         </div>
@@ -267,27 +326,37 @@ export function HuntFlow({
     );
   }
 
-  if (phase === 'empty') {
+  if (phase === "empty") {
     return (
       <div className="student-stack focus-session">
         <FocusHeader label="Subject practice" mode="hunt" />
         <h1 className="student-h1">Subject practice</h1>
-        <div style={{margin: '8px 0'}}><EmptyArtwork variant="cleared" /></div>
+        <div style={{ margin: "8px 0" }}>
+          <EmptyArtwork variant="cleared" />
+        </div>
         <EmptyState
           title={`No questions to show in ${subject} right now.`}
           body="Subject practice shows reviewed questions you haven’t answered in the last 14 days. Try another subject; questions you missed also come back in today’s paper."
-          action={<Button variant="secondary" onClick={() => setPhase('pick')}>Pick another subject</Button>}
+          action={
+            <Button variant="secondary" onClick={() => setPhase("pick")}>
+              Pick another subject
+            </Button>
+          }
         />
       </div>
     );
   }
 
-  if (phase === 'summary') {
+  if (phase === "summary") {
     return (
       <PracticeSessionSummary
         headerLabel="Subject practice"
         mode="hunt"
-        mark={answers.length > 0 ? <ExaminerScoreMark score={rightCount} total={answers.length} /> : null}
+        mark={
+          answers.length > 0 ? (
+            <ExaminerScoreMark score={rightCount} total={answers.length} />
+          ) : null
+        }
         heading={
           <>
             {rightCount} of {answers.length} right.
@@ -298,7 +367,12 @@ export function HuntFlow({
             <LinkButton href="/" size="lg" className="student-cta">
               Back to home
             </LinkButton>
-            <Button variant="secondary" size="lg" className="student-cta" onClick={() => setPhase('pick')}>
+            <Button
+              variant="secondary"
+              size="lg"
+              className="student-cta"
+              onClick={() => setPhase("pick")}
+            >
               Practise again
             </Button>
           </>
@@ -306,8 +380,10 @@ export function HuntFlow({
       >
         {sureWrong.length > 0 ? (
           <p>
-            {sureWrong.length === 1 ? '1 sure-but-wrong:' : `${sureWrong.length} sure-but-wrong:`}{' '}
-            {sureWrong.map((a) => a.title).join(', ')}.
+            {sureWrong.length === 1
+              ? "1 sure-but-wrong:"
+              : `${sureWrong.length} sure-but-wrong:`}{" "}
+            {sureWrong.map((a) => a.title).join(", ")}.
           </p>
         ) : (
           <p className="student-muted">No sure-but-wrong answers this round.</p>
@@ -315,7 +391,9 @@ export function HuntFlow({
 
         {sureWrong.length > 0 && added === null ? (
           <section className="student-section" aria-labelledby="add-traps">
-            <h2 id="add-traps" className="ui-heading">Add it to your traps?</h2>
+            <h2 id="add-traps" className="ui-heading">
+              Add it to your traps?
+            </h2>
             <div className="student-chips">
               {sureWrong.map((a) => (
                 <Chip
@@ -323,18 +401,30 @@ export function HuntFlow({
                   selected={chosenToAdd.includes(a.conceptId)}
                   onClick={() =>
                     setChosenToAdd((list) =>
-                      list.includes(a.conceptId) ? list.filter((id) => id !== a.conceptId) : [...list, a.conceptId],
+                      list.includes(a.conceptId)
+                        ? list.filter((id) => id !== a.conceptId)
+                        : [...list, a.conceptId],
                     )
                   }
                 >
-                  <span style={{display: 'inline-flex', alignItems: 'center', gap: 6}}>
+                  <span
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 6,
+                    }}
+                  >
                     <TrapTransitionGlyph size={20} />
                     <span>{a.title}</span>
                   </span>
                 </Chip>
               ))}
             </div>
-            {error ? <p className="student-error" role="alert">{error}</p> : null}
+            {error ? (
+              <p className="student-error" role="alert">
+                {error}
+              </p>
+            ) : null}
             <Button
               size="lg"
               className="student-cta"
@@ -342,14 +432,18 @@ export function HuntFlow({
               loading={busy}
               onClick={() => void addToTraps()}
             >
-              {savedSoFar > 0 ? `Retry ${chosenToAdd.length}` : 'Add to my traps'}
+              {savedSoFar > 0
+                ? `Retry ${chosenToAdd.length}`
+                : "Add to my traps"}
             </Button>
           </section>
         ) : null}
 
         {added !== null ? (
           <p role="status" className="student-muted">
-            {added === 0 ? 'Nothing added.' : `Added ${added} ${added === 1 ? 'trap' : 'traps'} to your list.`}
+            {added === 0
+              ? "Nothing added."
+              : `Added ${added} ${added === 1 ? "trap" : "traps"} to your list.`}
           </p>
         ) : null}
       </PracticeSessionSummary>
@@ -378,9 +472,9 @@ export function HuntFlow({
       selected={selected}
       eliminated={eliminated}
       highlights={highlights}
-      multiple={item.selectionKind === 'multiple'}
+      multiple={item.selectionKind === "multiple"}
       stemRef={stem}
-      stemLabel={'Question ' + (index + 1) + ' of ' + items.length}
+      stemLabel={"Question " + (index + 1) + " of " + items.length}
       reviewBasis={item.reviewBasis}
       reviewedAt={item.reviewedAt}
       askConfidence
@@ -424,7 +518,13 @@ export function HuntFlow({
       onToggleReport={session.toggleReport}
       onToggleNote={session.toggleNote}
       onSaveNote={(text) => session.saveNote(item.itemId, text)}
-      afterQuestion={reveal ? <p className="ui-small student-muted">This question is about {item.title}.</p> : null}
+      afterQuestion={
+        reveal ? (
+          <p className="ui-small student-muted">
+            This question is about {item.title}.
+          </p>
+        ) : null
+      }
       error={error}
       skippable={skippable}
       skippableActions={
@@ -435,7 +535,7 @@ export function HuntFlow({
       busy={busy}
       onCheck={() => void check()}
       onNext={advance}
-      nextLabel={index + 1 < items.length ? 'Next question' : 'See result'}
+      nextLabel={index + 1 < items.length ? "Next question" : "See result"}
       checkLabel="Check answer"
     />
   );

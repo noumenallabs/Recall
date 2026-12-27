@@ -1,6 +1,6 @@
-import type { ConceptRow, SubjectScore } from './traps';
+import type { ConceptRow, SubjectScore } from "./traps";
 
-export type ExamType = 'neet-pg' | 'ini-cet';
+export type ExamType = "neet-pg" | "ini-cet";
 
 export interface BlindSpotsSummary {
   count: number;
@@ -40,11 +40,13 @@ export interface NegativeMarkingSimulation {
   potentialSwingVsRight: number;
 }
 
-export function analyzeCalibration(input?: AnalyzeCalibrationInput): CalibrationAnalysis;
+export function analyzeCalibration(
+  input?: AnalyzeCalibrationInput,
+): CalibrationAnalysis;
 
 export function simulateNegativeMarking(
   sureWrongCount: number,
-  exam?: ExamType
+  exam?: ExamType,
 ): NegativeMarkingSimulation;
 
 export function buildAnkiTsv(concepts?: readonly ConceptRow[]): string;

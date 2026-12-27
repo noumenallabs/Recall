@@ -10,13 +10,13 @@ These rules apply to every task. If a task conflicts with a rule, the rule wins 
 
 **Rights status per source** (column in `sources.csv`, mirrored in the `source_permissions` table):
 
-| Status | Read and cite | Store raw copy | Process with AI | Show to students |
-|---|---|---|---|---|
-| `unverified` (default) | yes | no | no | link only |
-| `link_only` | yes | no | no | link only |
-| `private_processing` | yes | yes | yes | no |
-| `redistributable` | yes | yes | yes | yes, with attribution and license terms |
-| `excluded` | no | no | no | no |
+| Status                 | Read and cite | Store raw copy | Process with AI | Show to students                        |
+| ---------------------- | ------------- | -------------- | --------------- | --------------------------------------- |
+| `unverified` (default) | yes           | no             | no              | link only                               |
+| `link_only`            | yes           | no             | no              | link only                               |
+| `private_processing`   | yes           | yes            | yes             | no                                      |
+| `redistributable`      | yes           | yes            | yes             | yes, with attribution and license terms |
+| `excluded`             | no            | no             | no              | no                                      |
 
 The founder or medical lead changes a status, with evidence (license URL, permission email) stored in `source_permissions`. The agent may propose a change but not make it.
 

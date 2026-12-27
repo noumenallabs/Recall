@@ -1,28 +1,41 @@
-'use client';
+"use client";
 
-import {useEffect, useState, type MouseEvent, type ReactNode, type Ref, type RefObject} from 'react';
-import Link from 'next/link';
-import {Button, LinkButton} from '../ui/Button';
-import {useAnnouncer} from '../ui/LiveRegion';
-import type {Confidence, ConfidencePreview} from '../ui/ConfidenceStrip';
-import type {ContrastCard, Graded} from '../../lib/traps';
-import type {TextRange} from '../../lib/question-tools';
-import type {SessionMode} from '../svg/ExamPrimitives';
-import {MissReasonGlyph} from '../svg/ExamPrimitives';
-import {formatReviewDue, getSubmitButtonLabel} from '../../lib/practice-session';
-import {todayLocal} from './format';
-import {FocusHeader} from './FocusHeader';
-import {PracticeStickyFooter} from './PracticeStickyFooter';
-import {QuestionView} from './QuestionView';
-import {useShortcutsEnabled} from './shortcuts-pref';
-import {SessionActionBanner, type SessionActionBannerData} from './SessionActionBanner';
-import type {StudentActions} from './actions';
+import {
+  useEffect,
+  useState,
+  type MouseEvent,
+  type ReactNode,
+  type Ref,
+  type RefObject,
+} from "react";
+import Link from "next/link";
+import { Button, LinkButton } from "../ui/Button";
+import { useAnnouncer } from "../ui/LiveRegion";
+import type { Confidence, ConfidencePreview } from "../ui/ConfidenceStrip";
+import type { ContrastCard, Graded } from "../../lib/traps";
+import type { TextRange } from "../../lib/question-tools";
+import type { SessionMode } from "../svg/ExamPrimitives";
+import { MissReasonGlyph } from "../svg/ExamPrimitives";
+import {
+  formatReviewDue,
+  getSubmitButtonLabel,
+} from "../../lib/practice-session";
+import { todayLocal } from "./format";
+import { FocusHeader } from "./FocusHeader";
+import { PracticeStickyFooter } from "./PracticeStickyFooter";
+import { QuestionView } from "./QuestionView";
+import { useShortcutsEnabled } from "./shortcuts-pref";
+import {
+  SessionActionBanner,
+  type SessionActionBannerData,
+} from "./SessionActionBanner";
+import type { StudentActions } from "./actions";
 
 const REASONS = [
-  {value: 'didnt_know', label: 'Didn’t know'},
-  {value: 'mixed_up', label: 'Mixed it up'},
-  {value: 'misread', label: 'Misread'},
-  {value: 'trap', label: 'Fell for a trap'},
+  { value: "didnt_know", label: "Didn’t know" },
+  { value: "mixed_up", label: "Mixed it up" },
+  { value: "misread", label: "Misread" },
+  { value: "trap", label: "Fell for a trap" },
 ] as const;
 
 /** After a wrong answer: 2x2 grid of one-tap reason chips. */
@@ -36,7 +49,7 @@ export function MissPicker({
   act: StudentActions;
   confidence?: Confidence | null;
 }) {
-  const {announceAssertive, announcePolite} = useAnnouncer();
+  const { announceAssertive, announcePolite } = useAnnouncer();
   const [picked, setPicked] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const [contrast, setContrast] = useState<ContrastCard | null>(null);
@@ -53,7 +66,7 @@ export function MissPicker({
     };
   }, [act, conceptId]);
 
-  async function pick(reason: (typeof REASONS)[number]['value']) {
+  async function pick(reason: (typeof REASONS)[number]["value"]) {
     if (picked === reason) return;
     const before = picked;
     setPicked(reason);
@@ -66,9 +79,9 @@ export function MissPicker({
       announceAssertive(msg);
       return;
     }
-    setNote('Noted.');
-    announcePolite('Noted.');
-    if (reason === 'mixed_up' && conceptId) {
+    setNote("Noted.");
+    announcePolite("Noted.");
+    if (reason === "mixed_up" && conceptId) {
       const c = await act.contrastCardForConceptAction(conceptId);
       if (c.ok && c.data) setContrast(c.data);
     }
@@ -93,14 +106,10 @@ export function MissPicker({
           </button>
         ))}
       </div>
-      {note ? (
-        <p className="q2-miss__note">
-          {note}
-        </p>
-      ) : null}
+      {note ? <p className="q2-miss__note">{note}</p> : null}
       {contrast ? (
         <p className="ui-small">
-          Compare look-alikes:{' '}
+          Compare look-alikes:{" "}
           <Link href={`/contrast/${contrast.cardId}`}>
             {contrast.titleA} vs {contrast.titleB}
           </Link>
@@ -140,7 +149,7 @@ export type PracticeSessionShellProps = {
   multiple: boolean;
   stemRef?: Ref<HTMLHeadingElement>;
   stemLabel: string;
-  reviewBasis: 'ai' | 'clinician' | null;
+  reviewBasis: "ai" | "clinician" | null;
   reviewedAt: string | null;
   askConfidence: boolean;
   confidence: Confidence | null;
@@ -149,7 +158,7 @@ export type PracticeSessionShellProps = {
   onChangeHighlights?: (next: TextRange[]) => void;
   onConfidence: (value: Confidence) => void;
   reveal: Graded | null;
-  exam?: 'neetpg' | 'inicet';
+  exam?: "neetpg" | "inicet";
   preview?: boolean;
   showShortcuts?: boolean;
 
@@ -168,7 +177,7 @@ export type PracticeSessionShellProps = {
   onRenewGuest?: () => void;
   syncSummary?: ReactNode;
   deferredLocal?: boolean;
-  syncState: 'saved' | 'local' | null;
+  syncState: "saved" | "local" | null;
   flushing: boolean;
   onFlushQueued: () => void;
   sourcesOpen: boolean;
@@ -194,7 +203,7 @@ export type PracticeSessionShellProps = {
   canUndo?: boolean;
   canBury?: boolean;
   canSuspend?: boolean;
-  actionBusy?: 'undo' | 'bury' | 'suspend' | null;
+  actionBusy?: "undo" | "bury" | "suspend" | null;
   onUndo?: () => void;
   onBury?: () => void;
   onSuspend?: () => void;
@@ -242,7 +251,7 @@ export function PracticeSessionShell({
   onChangeHighlights,
   onConfidence,
   reveal,
-  exam = 'neetpg',
+  exam = "neetpg",
   preview = false,
   showShortcuts,
   act,
@@ -291,12 +300,18 @@ export function PracticeSessionShell({
   onCheck,
   onNext,
   nextLabel,
-  checkLabel = 'Check answer',
+  checkLabel = "Check answer",
 }: PracticeSessionShellProps) {
   const [shortcutsEnabled] = useShortcutsEnabled();
   const effectiveShowShortcuts = showShortcuts ?? shortcutsEnabled;
-  const dueText = formatReviewDue(reveal?.dueOn, typeof window !== 'undefined' ? todayLocal() : null);
-  const canSubmit = !skippable && selected.length > 0 && (!askConfidence || confidence !== null);
+  const dueText = formatReviewDue(
+    reveal?.dueOn,
+    typeof window !== "undefined" ? todayLocal() : null,
+  );
+  const canSubmit =
+    !skippable &&
+    selected.length > 0 &&
+    (!askConfidence || confidence !== null);
   const submitLabel = getSubmitButtonLabel({
     selectedCount: selected.length,
     askConfidence,
@@ -306,7 +321,10 @@ export function PracticeSessionShell({
 
   return (
     <>
-      <div className="student-stack focus-session q2-session" ref={questionRoot}>
+      <div
+        className="student-stack focus-session q2-session"
+        ref={questionRoot}
+      >
         <FocusHeader
           label={headerLabel}
           done={done}
@@ -318,7 +336,11 @@ export function PracticeSessionShell({
           runStatus={runStatus}
         />
         {exitNotice ? (
-          <p className="ui-small student-muted" role="status" aria-live="polite">
+          <p
+            className="ui-small student-muted"
+            role="status"
+            aria-live="polite"
+          >
             {exitNotice}
           </p>
         ) : null}
@@ -329,23 +351,38 @@ export function PracticeSessionShell({
             <div className="mp-offline-banner__row">
               <p className="ui-small">
                 <strong>
-                  {queuedCount} {queuedCount === 1 ? 'answer is' : 'answers are'} queued locally.
-                </strong>{' '}
+                  {queuedCount}{" "}
+                  {queuedCount === 1 ? "answer is" : "answers are"} queued
+                  locally.
+                </strong>{" "}
                 Kept on this device for 7 days until synced.
               </p>
               {sessionExpired ? (
                 useGuestRenewal && onRenewGuest ? (
-                  <Button variant="primary" size="md" loading={renewBusy} onClick={onRenewGuest}>
-                    Renew guest session &amp; save {queuedCount} {queuedCount === 1 ? 'answer' : 'answers'}
+                  <Button
+                    variant="primary"
+                    size="md"
+                    loading={renewBusy}
+                    onClick={onRenewGuest}
+                  >
+                    Renew guest session &amp; save {queuedCount}{" "}
+                    {queuedCount === 1 ? "answer" : "answers"}
                   </Button>
                 ) : (
                   <LinkButton href="/sign-in" variant="secondary" size="md">
-                    Sign in and save {queuedCount} {queuedCount === 1 ? 'answer' : 'answers'}
+                    Sign in and save {queuedCount}{" "}
+                    {queuedCount === 1 ? "answer" : "answers"}
                   </LinkButton>
                 )
               ) : (
-                <Button variant="secondary" size="md" loading={flushing} onClick={onFlushQueued}>
-                  Save {queuedCount} {queuedCount === 1 ? 'answer' : 'answers'} now
+                <Button
+                  variant="secondary"
+                  size="md"
+                  loading={flushing}
+                  onClick={onFlushQueued}
+                >
+                  Save {queuedCount} {queuedCount === 1 ? "answer" : "answers"}{" "}
+                  now
                 </Button>
               )}
             </div>
@@ -361,8 +398,10 @@ export function PracticeSessionShell({
           syncSummary
         ) : queuedVersionChanged > 0 ? (
           <p className="student-notice" role="status">
-            {queuedVersionChanged}{' '}
-            {queuedVersionChanged === 1 ? 'question changed; answer it again.' : 'questions changed; answer them again.'}
+            {queuedVersionChanged}{" "}
+            {queuedVersionChanged === 1
+              ? "question changed; answer it again."
+              : "questions changed; answer them again."}
           </p>
         ) : null}
 
@@ -371,7 +410,12 @@ export function PracticeSessionShell({
             {subject || contextTitle ? (
               <span className="q2-meta-row__subject">
                 {subject}
-                {subject && contextTitle ? <span className="q2-meta-row__sep" aria-hidden="true"> · </span> : null}
+                {subject && contextTitle ? (
+                  <span className="q2-meta-row__sep" aria-hidden="true">
+                    {" "}
+                    ·{" "}
+                  </span>
+                ) : null}
                 {contextTitle}
               </span>
             ) : null}
@@ -431,17 +475,23 @@ export function PracticeSessionShell({
       </div>
 
       <PracticeStickyFooter
-        phase={deferredLocal && !reveal ? 'deferred' : reveal ? 'reveal' : 'test'}
+        phase={
+          deferredLocal && !reveal ? "deferred" : reveal ? "reveal" : "test"
+        }
         showShortcuts={effectiveShowShortcuts}
         dueText={reveal ? dueText : null}
-        statusNote={deferredLocal && !reveal ? 'Saved on this device · Grading pending until you reconnect.' : null}
+        statusNote={
+          deferredLocal && !reveal
+            ? "Saved on this device · Grading pending until you reconnect."
+            : null
+        }
         error={error}
         actionNotice={actionBanner ? null : actionNotice}
         actionBanner={
           actionBanner ? (
             <SessionActionBanner
               banner={actionBanner}
-              busy={actionBusy === 'undo'}
+              busy={actionBusy === "undo"}
               onUndo={onUndoBanner}
               onDismiss={onDismissBanner}
             />
@@ -463,10 +513,18 @@ export function PracticeSessionShell({
         onToggleReport={onToggleReport}
         onToggleNote={onToggleNote}
         preview={preview}
-        primaryLabel={deferredLocal && !reveal ? nextLabel : reveal ? nextLabel : submitLabel}
+        primaryLabel={
+          deferredLocal && !reveal
+            ? nextLabel
+            : reveal
+              ? nextLabel
+              : submitLabel
+        }
         primaryDisabled={!deferredLocal && !reveal && !canSubmit}
         primaryLoading={deferredLocal && !reveal ? false : busy}
-        onPrimary={deferredLocal && !reveal ? onNext : reveal ? onNext : onCheck}
+        onPrimary={
+          deferredLocal && !reveal ? onNext : reveal ? onNext : onCheck
+        }
       />
     </>
   );
@@ -498,7 +556,12 @@ export function PracticeSessionSummary({
 }) {
   return (
     <div className="student-stack focus-session">
-      <FocusHeader label={headerLabel} exitHref={exitHref} onExitClick={onExitClick} mode={mode} />
+      <FocusHeader
+        label={headerLabel}
+        exitHref={exitHref}
+        onExitClick={onExitClick}
+        mode={mode}
+      />
       {exitNotice ? (
         <p className="ui-small student-muted" role="status" aria-live="polite">
           {exitNotice}

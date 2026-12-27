@@ -25,11 +25,11 @@ The harness always starts a new, localhost-only cluster, creates its own fiction
 
 Output includes commit/dirty checkout state, dataset and response-method labels, PostgreSQL version, n, min, median and nearest-rank p95/max. Four warmups per case are excluded. Run on an idle, comparable host (repeat runs, same PostgreSQL configuration/CPU, same samples and prior-history sizes) and retain the raw report with the commit before attributing any improvement. **It is a serial, warm, synthetic RPC benchmark**, not a student device test and not evidence of network latency, concurrency capacity, release throughput, or learner efficacy. The measured call includes loopback transfer and JSON parsing, not session verification, connection acquisition, transaction setup or the user interface. Default mode reports threshold misses without relabelling them; `--enforce` fails the command if any of these local p95 budgets miss:
 
-| Metric | Proposed p95 |
-| --- | ---: |
-| Home RPC | 50 ms |
-| Daily set RPC | 80 ms |
-| Answer RPC | 50 ms |
+| Metric        | Proposed p95 |
+| ------------- | -----------: |
+| Home RPC      |        50 ms |
+| Daily set RPC |        80 ms |
+| Answer RPC    |        50 ms |
 
 Progress, overview, and Medicine concept-list latency are reported without a pass threshold. Measure those, query plans and pool wait separately before tuning or extracting services. None of these local thresholds should be enforced on a variable shared CI runner. A separate approved private-stage load rehearsal would be needed to test realistic concurrent arrivals, idle DB wake and error/retry behavior. Do not run load tests on the public app or an existing student database.
 

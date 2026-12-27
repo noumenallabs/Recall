@@ -15,13 +15,13 @@ export function isValidTimeZone(tz: string): boolean;
 
 export function localDateTimeInTz(
   nowUtc: Date,
-  timeZone: string
+  timeZone: string,
 ): { localDate: string; localMinutes: number; localTime: string } | null;
 
 export function isReminderDue(
   candidate: ReminderCandidateSchedule,
   nowUtc?: Date,
-  windowMinutes?: number
+  windowMinutes?: number,
 ): { due: boolean; localDate: string | null; reason: string };
 
 export function buildReminderMessage(
@@ -32,7 +32,7 @@ export function buildReminderMessage(
     dailySize: number;
     targetSitting?: string | null;
   },
-  origin?: string
+  origin?: string,
 ): {
   title: string;
   subject: string;
@@ -59,19 +59,22 @@ export function getReminderRowSummary(state: {
   reminder: string;
   reminderTz: string;
   reminderEnabled: boolean;
-  reminderChannel: 'email' | 'push';
+  reminderChannel: "email" | "push";
   guest: boolean;
   pushSubscribed: boolean;
 }): string;
 
 export function nextReminderEnabledOnPushDisconnect(state: {
   reminderEnabled: boolean;
-  reminderChannel: 'email' | 'push';
+  reminderChannel: "email" | "push";
   guest: boolean;
 }): boolean;
 
 export function executePushDisconnect<
-  TPrefs extends { reminderEnabled: boolean; reminderChannel: 'email' | 'push' },
+  TPrefs extends {
+    reminderEnabled: boolean;
+    reminderChannel: "email" | "push";
+  },
 >(params: {
   preview: boolean;
   prevPrefs: TPrefs;
@@ -82,10 +85,13 @@ export function executePushDisconnect<
     unsubscribe?: () => Promise<unknown>;
   } | null>;
   deletePushSubscription: (
-    endpoint: string | null
+    endpoint: string | null,
   ) => Promise<{ ok: boolean; message?: string }>;
   savePrefs: (next: TPrefs, prev: TPrefs) => Promise<boolean>;
-  applyState: (next: { pushSubscribed: boolean; reminderEnabled: boolean }) => void;
+  applyState: (next: {
+    pushSubscribed: boolean;
+    reminderEnabled: boolean;
+  }) => void;
   restoreState: (prev: { pushSubscribed: boolean; prefs: TPrefs }) => void;
   onSuccess: (message: string) => void;
   onError: (message: string) => void;

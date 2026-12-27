@@ -5,15 +5,15 @@ Each task in `batches/` is already filled in: the subject, the jobs, the concept
 
 ## What changed from prompts 1 to 3
 
-| | Prompts 1 to 3 | Long-run tasks |
-|---|---|---|
-| Work per run | 1 job (15 concepts) | 4 jobs (up to 60 concepts or 40 images) |
-| Filling in | You copy FILE, TOPIC and the bank list | Already filled in |
-| Facts | claim, link, title | also a short exact quote and the source type, so each fact can be checked against its page |
-| Extra fields | none | subtopic, yield, confused_with (feeds the "pairs you mix up" drill), recent_change, image_idea; images also get modality, differentials and quality |
-| Self-check | none | ChatGPT plans, researches, checks each job, then the whole batch |
-| Output | lines pasted in chat | one downloadable `.jsonl` file plus a summary table |
-| If it runs out of room | lost lines | stops at a job boundary; reply `continue` for a part 2 file |
+|                        | Prompts 1 to 3                         | Long-run tasks                                                                                                                                      |
+| ---------------------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Work per run           | 1 job (15 concepts)                    | 4 jobs (up to 60 concepts or 40 images)                                                                                                             |
+| Filling in             | You copy FILE, TOPIC and the bank list | Already filled in                                                                                                                                   |
+| Facts                  | claim, link, title                     | also a short exact quote and the source type, so each fact can be checked against its page                                                          |
+| Extra fields           | none                                   | subtopic, yield, confused_with (feeds the "pairs you mix up" drill), recent_change, image_idea; images also get modality, differentials and quality |
+| Self-check             | none                                   | ChatGPT plans, researches, checks each job, then the whole batch                                                                                    |
+| Output                 | lines pasted in chat                   | one downloadable `.jsonl` file plus a summary table                                                                                                 |
+| If it runs out of room | lost lines                             | stops at a job boundary; reply `continue` for a part 2 file                                                                                         |
 
 ## How to run one
 
@@ -27,11 +27,11 @@ Each task in `batches/` is already filled in: the subject, the jobs, the concept
 
 ## The 110 batches
 
-| Type | Batches | What each does | Questions each, about |
-|---|---|---|---|
-| Research (`-R`) | 45 | up to 4 topics, 15 new concepts each | up to 168 |
-| Deepen (`-D`) | 26 | up to 40 concepts we already have, in depth | up to 112 |
-| Images (`-I`) | 39 | up to 4 topics, 10 licensed images each | up to 28 |
+| Type            | Batches | What each does                              | Questions each, about |
+| --------------- | ------- | ------------------------------------------- | --------------------- |
+| Research (`-R`) | 45      | up to 4 topics, 15 new concepts each        | up to 168             |
+| Deepen (`-D`)   | 26      | up to 40 concepts we already have, in depth | up to 112             |
+| Images (`-I`)   | 39      | up to 4 topics, 10 licensed images each     | up to 28              |
 
 They are ordered subject by subject, research before deepen before images, so a subject's new concepts exist before its deeper and image work.
 At 2 batches a day the whole 10,000 takes about 8 weeks.

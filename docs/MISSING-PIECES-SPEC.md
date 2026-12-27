@@ -27,30 +27,31 @@ These apply to every item below.
 
 ## 2. Screen map
 
-| # | Canvas screen | Today in the app | Size | Phase |
-| --- | --- | --- | --- | --- |
-| 1 | Home: named revision queues | `/` (`components/student/Today.tsx`); `home()` has `register` with slipping / solid / holding | M | 1 |
-| 2 | After Check: the reveal | `QuizFlow.tsx` reveal | S now, M for shares, L for underlines | 1, 2, 3 |
-| 3 | Build a set: from where | `/bank/practice`, `bankSet(subject, concept, 'unseen' \| 'wrong' \| 'all')` | M | 2 |
-| 4 | One mistake: when it leaves | Clearance rule exists in `traps.answer`; not shown to students | S | 1 |
-| 5 | Mark sheet: readiness by subject | `/progress` (`ProgressView.tsx`); `lib/fsrs.mjs` `projectSubjectMemory` | M | 2 |
-| 6 | Grand test: where marks went | `/mock` is switched off; `/receipt/[gt]` covers grand tests taken on other platforms | L | 4 |
-| 7 | Before Check: confidence shows the next review | `ConfidenceStrip.tsx`; Check is already disabled until a confidence is chosen | S | 1 |
-| 8 | Look-alike card | `MissReason` `mixed_up` exists; no cards | L (content) | 3 |
-| 9 | Home: all caught up | Today has a finish line and "Extra practice" (`/practice?extra=1`) | S | 1 |
-| 10 | Pick subjects | Bank subject list (`BankFilterList.tsx`) | S | 2 |
-| 11 | Report a problem you can follow | `traps.question_issues` and `QuestionIssueForm.tsx`; no status | M | 2 |
-| 12 | Tablet two-column paper | Phone layout stretched | M | 1 |
-| 13 | First run: exam date, then the baseline | `/onboarding` (`OnboardingFlow.tsx`) saves exam and sitting month | S | 1 |
-| 14 | Baseline result | `/diagnostic`, `diagnosticSummary('baseline')` | S | 1 |
-| 15 | Day-30 recheck | `/recheck`, `progress().comparison`, `recheckOpensAt` | S | 1 |
-| 16 | Grand test: timed paper and palette | `MockExamFlow.tsx` and `lib/mock-exam.mjs` (client-side, switched off) | L | 4 |
-| 17 | Mark sheet: a calm month | `activity(days)` | S | 1 |
-| 18 | Signed out partway through a set | `lib/offline-queue.mjs` exists but nothing uses it; the answer RPC is idempotent on `requestKey` | M | 1 |
+| #   | Canvas screen                                  | Today in the app                                                                                 | Size                                  | Phase   |
+| --- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------- | ------- |
+| 1   | Home: named revision queues                    | `/` (`components/student/Today.tsx`); `home()` has `register` with slipping / solid / holding    | M                                     | 1       |
+| 2   | After Check: the reveal                        | `QuizFlow.tsx` reveal                                                                            | S now, M for shares, L for underlines | 1, 2, 3 |
+| 3   | Build a set: from where                        | `/bank/practice`, `bankSet(subject, concept, 'unseen' \| 'wrong' \| 'all')`                      | M                                     | 2       |
+| 4   | One mistake: when it leaves                    | Clearance rule exists in `traps.answer`; not shown to students                                   | S                                     | 1       |
+| 5   | Mark sheet: readiness by subject               | `/progress` (`ProgressView.tsx`); `lib/fsrs.mjs` `projectSubjectMemory`                          | M                                     | 2       |
+| 6   | Grand test: where marks went                   | `/mock` is switched off; `/receipt/[gt]` covers grand tests taken on other platforms             | L                                     | 4       |
+| 7   | Before Check: confidence shows the next review | `ConfidenceStrip.tsx`; Check is already disabled until a confidence is chosen                    | S                                     | 1       |
+| 8   | Look-alike card                                | `MissReason` `mixed_up` exists; no cards                                                         | L (content)                           | 3       |
+| 9   | Home: all caught up                            | Today has a finish line and "Extra practice" (`/practice?extra=1`)                               | S                                     | 1       |
+| 10  | Pick subjects                                  | Bank subject list (`BankFilterList.tsx`)                                                         | S                                     | 2       |
+| 11  | Report a problem you can follow                | `traps.question_issues` and `QuestionIssueForm.tsx`; no status                                   | M                                     | 2       |
+| 12  | Tablet two-column paper                        | Phone layout stretched                                                                           | M                                     | 1       |
+| 13  | First run: exam date, then the baseline        | `/onboarding` (`OnboardingFlow.tsx`) saves exam and sitting month                                | S                                     | 1       |
+| 14  | Baseline result                                | `/diagnostic`, `diagnosticSummary('baseline')`                                                   | S                                     | 1       |
+| 15  | Day-30 recheck                                 | `/recheck`, `progress().comparison`, `recheckOpensAt`                                            | S                                     | 1       |
+| 16  | Grand test: timed paper and palette            | `MockExamFlow.tsx` and `lib/mock-exam.mjs` (client-side, switched off)                           | L                                     | 4       |
+| 17  | Mark sheet: a calm month                       | `activity(days)`                                                                                 | S                                     | 1       |
+| 18  | Signed out partway through a set               | `lib/offline-queue.mjs` exists but nothing uses it; the answer RPC is idempotent on `requestKey` | M                                     | 1       |
 
 Sizes: S is up to 1 day, M is 2 to 4 days, L is a week or more, or blocked on content.
 
 **Phases:**
+
 - **Phase 1** uses data the app already has.
 - **Phase 2** adds small server changes.
 - **Phase 3** needs reviewed content.
@@ -58,17 +59,17 @@ Sizes: S is up to 1 day, M is 2 to 4 days, L is a week or more, or blocked on co
 
 ## 3. Where the canvas is wrong, and what to build instead
 
-| Canvas | Actual rule | Build |
-| --- | --- | --- |
-| Baseline is 40 questions, about 35 minutes (13, 14) | `start_diagnostic` serves **20**: one per subject first | Show the real count from `Diagnostic.total`. Estimate time at 1 minute per question. |
-| Recheck uses "same topics, new questions" (13, 14, 15) | The recheck asks **the same questions** again. The comparison uses only versions answered in both. | Copy says "the same questions again". Show `excluded` when it is above 0. |
-| "29 of 40, up from 26" (15) | `comparison` gives `matched`, `baselineCorrect` and `recheckCorrect` | Use those numbers. Say it is the same questions 30 days later, not a measure of learning. |
-| Daily goal 18 of 30 (1) | `traps.daily_size()` is 20 | Read `dailySize` and `dailyDoneToday` from `progress()`. |
-| Confidence shows "Sure: back in 9 days" (7) | Intervals: Sure-and-right 3 days, then ×2.5; Unsure-and-right 2 days, then ×1.5; wrong or Guess 1 day; maximum 180 days; a second right answer the same day changes nothing | Compute the preview on the server (section 5.7). |
-| "Leaves after 2 Sure-and-right" (4) | A concept clears on a Sure-and-right answer that follows an earlier Sure-and-right answer on a **different question**, **at least 7 days before**, outside Hunt, since the concept was last logged | Show both conditions (section 5.4). |
-| "Your attempt is re-marked" after a fix (11) | Attempts are never re-marked | Say that the corrected question comes back in the student's queue, and that their earlier answer stays as recorded. |
-| "Dr A. Menon" (11) | No names | Show the reviewer's role and subject only. |
-| Week strip and streak alarms (1, 17) | `progress().streak` exists and Mark sheet shows "N days in a row" | Calendar without streak loss. The owner decides whether to drop the streak (D3). |
+| Canvas                                                 | Actual rule                                                                                                                                                                                        | Build                                                                                                               |
+| ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Baseline is 40 questions, about 35 minutes (13, 14)    | `start_diagnostic` serves **20**: one per subject first                                                                                                                                            | Show the real count from `Diagnostic.total`. Estimate time at 1 minute per question.                                |
+| Recheck uses "same topics, new questions" (13, 14, 15) | The recheck asks **the same questions** again. The comparison uses only versions answered in both.                                                                                                 | Copy says "the same questions again". Show `excluded` when it is above 0.                                           |
+| "29 of 40, up from 26" (15)                            | `comparison` gives `matched`, `baselineCorrect` and `recheckCorrect`                                                                                                                               | Use those numbers. Say it is the same questions 30 days later, not a measure of learning.                           |
+| Daily goal 18 of 30 (1)                                | `traps.daily_size()` is 20                                                                                                                                                                         | Read `dailySize` and `dailyDoneToday` from `progress()`.                                                            |
+| Confidence shows "Sure: back in 9 days" (7)            | Intervals: Sure-and-right 3 days, then ×2.5; Unsure-and-right 2 days, then ×1.5; wrong or Guess 1 day; maximum 180 days; a second right answer the same day changes nothing                        | Compute the preview on the server (section 5.7).                                                                    |
+| "Leaves after 2 Sure-and-right" (4)                    | A concept clears on a Sure-and-right answer that follows an earlier Sure-and-right answer on a **different question**, **at least 7 days before**, outside Hunt, since the concept was last logged | Show both conditions (section 5.4).                                                                                 |
+| "Your attempt is re-marked" after a fix (11)           | Attempts are never re-marked                                                                                                                                                                       | Say that the corrected question comes back in the student's queue, and that their earlier answer stays as recorded. |
+| "Dr A. Menon" (11)                                     | No names                                                                                                                                                                                           | Show the reviewer's role and subject only.                                                                          |
+| Week strip and streak alarms (1, 17)                   | `progress().streak` exists and Mark sheet shows "N days in a row"                                                                                                                                  | Calendar without streak loss. The owner decides whether to drop the streak (D3).                                    |
 
 ## 4. Phase 1: data the app already has
 
@@ -325,16 +326,16 @@ The timed mock stays switched off until the server grades it (`app/(student)/moc
 
 ## 9. Decisions for the owner
 
-| ID | Question | Proposal |
-| --- | --- | --- |
-| D1 | Baseline size: keep 20 (one per subject), or move to 40 as the canvas shows? | Keep 20 for the pilot. More questions mean a longer first session. |
-| D2 | Minimum attempts before showing option shares and difficulty | 50 first attempts |
-| D3 | Keep the "N days in a row" streak on the Mark sheet? | Replace it with the calendar; no streak |
-| D4 | Readiness thresholds (Ready / Close / Weak) | 80% / 60%, at least 10 questions |
-| D5 | Add "Saved" questions (bookmarks)? | Yes, in phase 2, as a builder source |
-| D6 | Who writes look-alike cards and underlined findings, and how many first? | 20 cards for the most-confused pairs, written and checked in the review desk |
-| D7 | How long unsaved answers stay on a phone | 7 days |
-| D8 | Order of phases | 1 → 2 → 3, with phase 4 gated on the server-graded mock |
+| ID  | Question                                                                     | Proposal                                                                     |
+| --- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| D1  | Baseline size: keep 20 (one per subject), or move to 40 as the canvas shows? | Keep 20 for the pilot. More questions mean a longer first session.           |
+| D2  | Minimum attempts before showing option shares and difficulty                 | 50 first attempts                                                            |
+| D3  | Keep the "N days in a row" streak on the Mark sheet?                         | Replace it with the calendar; no streak                                      |
+| D4  | Readiness thresholds (Ready / Close / Weak)                                  | 80% / 60%, at least 10 questions                                             |
+| D5  | Add "Saved" questions (bookmarks)?                                           | Yes, in phase 2, as a builder source                                         |
+| D6  | Who writes look-alike cards and underlined findings, and how many first?     | 20 cards for the most-confused pairs, written and checked in the review desk |
+| D7  | How long unsaved answers stay on a phone                                     | 7 days                                                                       |
+| D8  | Order of phases                                                              | 1 → 2 → 3, with phase 4 gated on the server-graded mock                      |
 
 ## 10. Order of work for phase 1
 
