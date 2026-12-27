@@ -13,6 +13,7 @@ import type { RegisterRow } from '../../lib/traps';
 import { TimelineBar } from '../svg/Charts';
 import {Chip} from '../ui/Chip';
 import {DateField} from '../ui/Field';
+import {SegmentedTabs} from '../ui/SegmentedTabs';
 import { previewActions, realActions } from './actions';
 
 const DEFAULT_HORIZON_DAYS = 90;
@@ -324,28 +325,16 @@ export function CountdownPlanner({
       <div className="ms2-planner__controls">
         <div className="planner-exam-field">
           <span id="countdown-exam-label" className="ms2-meta">Exam</span>
-          <div className="planner-segmented" role="group" aria-labelledby="countdown-exam-label">
-            <button
-              type="button"
-              className="planner-segmented__btn"
-              aria-pressed={exam === 'neetpg'}
-              data-selected={exam === 'neetpg' ? 'true' : 'false'}
-              onClick={() => void handleExamChange('neetpg')}
-              disabled={saving}
-            >
-              NEET-PG
-            </button>
-            <button
-              type="button"
-              className="planner-segmented__btn"
-              aria-pressed={exam === 'inicet'}
-              data-selected={exam === 'inicet' ? 'true' : 'false'}
-              onClick={() => void handleExamChange('inicet')}
-              disabled={saving}
-            >
-              INI-CET
-            </button>
-          </div>
+          <SegmentedTabs
+            mode="radiogroup"
+            aria-labelledby="countdown-exam-label"
+            value={exam}
+            onChange={(nextExam) => void handleExamChange(nextExam)}
+            items={[
+              {id: 'neetpg', label: 'NEET-PG', disabled: saving},
+              {id: 'inicet', label: 'INI-CET', disabled: saving},
+            ]}
+          />
         </div>
 
         <DateField

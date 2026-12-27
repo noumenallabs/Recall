@@ -189,8 +189,14 @@ describe('HomeExamSetup inline card and FirstWeekList checklist', () => {
     assert.match(setup, /from '\.\.\/ui\/SegmentedTabs'/);
     assert.match(setup, /from '\.\.\/ui\/Field'/);
     assert.match(setup, /from '\.\.\/ui\/Chip'/);
+    assert.match(setup, /<SegmentedTabs[\s\S]*mode="radiogroup"/);
+    assert.match(setup, /<Chip[\s\S]*selected=\{isSelected\}/);
     const css = src('app/styles/redesign-home.css');
     assert.match(css, /\.h2-link \{[^}]*min-height: 44px;/, 'h2-link is at least 44px tall');
+    const globals = src('app/globals.css');
+    for (const cls of ['ui-segmented__item', 'ui-chip']) {
+      assert.match(globals, new RegExp(`\\.${cls} \\{[^}]*min-height: 44px;`), `${cls} is at least 44px tall`);
+    }
   });
 
   it('FirstWeekList leaves out exam setup and the baseline, which have their own cards on Home', () => {

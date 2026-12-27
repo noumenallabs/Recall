@@ -581,13 +581,13 @@ test.describe('pointer-aware touch targets and planner measure cap', () => {
 
       // Mark sheet (/preview/progress): exam toggles & priority subject links >= 44px tall, zero overflow.
       await page.goto('/preview/progress');
-      const plannerBtns = page.locator('.planner-segmented__btn');
+      const plannerBtns = page.locator('.planner-exam-field .ui-segmented__item');
       const plannerBtnCount = await plannerBtns.count();
-      expect(plannerBtnCount, '/preview/progress should render .planner-segmented__btn').toBeGreaterThan(0);
+      expect(plannerBtnCount, '/preview/progress should render the exam toggle').toBeGreaterThan(0);
       for (let i = 0; i < plannerBtnCount; i += 1) {
         const box = await plannerBtns.nth(i).boundingBox();
         expect(box).not.toBeNull();
-        expect(box!.height, `.planner-segmented__btn #${i} height >= 44px`).toBeGreaterThanOrEqual(44);
+        expect(box!.height, `exam toggle #${i} height >= 44px`).toBeGreaterThanOrEqual(44);
       }
 
       const subjectLinks = page.locator('.ms2-planner__subject-link');

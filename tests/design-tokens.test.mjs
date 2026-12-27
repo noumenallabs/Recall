@@ -743,11 +743,19 @@ function extractCssRules(css, out = []) {
 }
 
 const FORM_CONTROL_SELECTOR =
-  /(?:^|[\s>+~,(])(?:input|select|textarea)(?=$|[\s>+~,.#:\[])|(?:^|[._-])(?:input|select|textarea|search)(?=$|[\s>+~,.#:\[_-])/i;
+  /(?:^|[\s>+~,(])(?:input|select|textarea|button)(?=$|[\s>+~,.#:\[])|(?:^|[._-])(?:input|select|textarea|search|btn|button|chip|key|cell|segmented|seg-btn|toggle|tab)(?=$|[\s>+~,.#:\[_-])/i;
 const LOW_CONTRAST_BORDER =
   /border(?:-(?:color|top|right|bottom|left))?\s*:[^;]*\bvar\(\s*--line(?:-strong)?\s*\)/i;
 const OUTLINE_NONE = /(?:^|[;\s])outline\s*:\s*(?:none|0(?:px)?)\b/i;
 const VISIBLE_OUTLINE = /(?:^|[;\s])outline\s*:\s*(?!(?:none|0(?:px)?)\b)[^;]+/i;
+
+// Non-interactive decorative chips/cells whose hairline borders are exempt from WCAG 2.2 SC 1.4.11.
+const NON_INTERACTIVE_CONTROL_BORDER_ALLOW = new Set([
+  '.kit-swatch__chip',
+  '.register__cell[data-s="unseen"]',
+  '.receipt-chip',
+  '.mp-cal__cell',
+]);
 
 // Composite-wrapper inputs whose outer container renders :focus-within { outline: 2px solid var(--focus) }.
 const OUTLINE_NONE_COMPOSITE_ALLOW = new Set(['.rd-bank-search__input']);
@@ -757,6 +765,8 @@ function findLowContrastControlBorders(css, rel) {
   for (const {selectors, body} of extractCssRules(stripComments(css))) {
     if (!LOW_CONTRAST_BORDER.test(body)) continue;
     for (const sel of selectors) {
+      if (/:disabled\b/i.test(sel)) continue;
+      if (NON_INTERACTIVE_CONTROL_BORDER_ALLOW.has(sel)) continue;
       if (FORM_CONTROL_SELECTOR.test(sel)) {
         const decl = body.match(LOW_CONTRAST_BORDER)?.[0]?.trim() ?? '';
         hits.push(`${rel}: ${sel} { ${decl} }`);
@@ -823,6 +833,21 @@ test('form controls use --control-border instead of low-contrast --line tokens',
     searchFocusBlock && /outline\s*:\s*2px solid var\(--focus\)/.test(searchFocusBlock[1]),
     '.rd-bank-search:focus-within declares outline: 2px solid var(--focus)',
   );
+
+  // Verify .mp-palette__cell[data-state="current"] does not duplicate global :focus-visible outline.
+  const globalsCss = stripComments(readFileSync(join(ROOT, 'app/globals.css'), 'utf8'));
+  const currentCellBlock = globalsCss.match(/\.mp-palette__cell\[data-state="current"\]\s*\{([^}]*)\}/);
+  assert.ok(currentCellBlock, 'Found .mp-palette__cell[data-state="current"] rule');
+  assert.doesNotMatch(
+    currentCellBlock[1],
+    /\boutline\s*:/i,
+    '.mp-palette__cell[data-state="current"] must not declare outline (reserved for :focus-visible)',
+  );
+  assert.match(
+    currentCellBlock[1],
+    /border\s*:\s*2px solid var\(--accent\)/,
+    '.mp-palette__cell[data-state="current"] declares border: 2px solid var(--accent)',
+  );
 });
 
 test('focus rules do not suppress keyboard outlines with unguarded outline: none/0', () => {
@@ -843,10 +868,16 @@ test('CSS contrast and focus-outline guards reject regression fixtures', () => {
   const lowContrastFixture = `
     .custom-input { border: 1px solid var(--line-strong); }
     .filter-box select { border: 1px solid var(--line); }
+    .custom-btn { border: 1px solid var(--line); }
+    .custom-chip { border: 1px solid var(--line-strong); }
+    .calc-key { border: 1px solid var(--line); }
+    .palette-cell { border: 1px solid var(--line-strong); }
+    .mode-segmented { border: 1px solid var(--line); }
     .safe-input { border: 1px solid var(--control-border); }
+    .safe-btn:disabled { border-color: var(--line); }
   `;
   const borderHits = findLowContrastControlBorders(lowContrastFixture, 'fixture.css');
-  assert.equal(borderHits.length, 2, `Expected 2 border violations, got: ${borderHits.join(', ')}`);
+  assert.equal(borderHits.length, 7, `Expected 7 border violations, got: ${borderHits.join(', ')}`);
 
   const outlineFixture = `
     .custom-input:focus { outline: none; border-color: var(--accent); }
@@ -953,7 +984,6 @@ const LEGACY_SHORT_CONTROL_HEIGHT_ALLOW = new Set([
   'app/globals.css::.kit-swatch__chip',
   'app/globals.css::.student-switch input',
   'app/globals.css::.miss__chip',
-  'app/globals.css::.planner-segmented__btn',
   'app/styles/redesign-screens.css::.rd-log-summary__btn',
   'app/styles/redesign-screens.css::.rd-set-select',
   'app/styles/redesign-screens.css::.rd-reset-check input',
