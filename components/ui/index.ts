@@ -10,7 +10,7 @@ export {PwaManager} from './PwaManager';
 export {BottomNav, TopNav} from './BottomNav';
 export {Card} from './Card';
 export {Stat} from './Stat';
-export {TextField, NumberField, DateField, SelectField} from './Field';
+export {TextField, NumberField, DateField, SelectField, useFieldIds} from './Field';
 export {Tag} from './Chip';
 export {OptionButton} from './OptionButton';
 export type {Confidence} from './ConfidenceStrip';

@@ -75,6 +75,8 @@ const ZERO_INLINE_STYLE_FILES = [
   'components/student/charts/ConceptExplorer.tsx',
   'components/student/LogFlow.tsx',
   'components/student/BulkImportReview.tsx',
+  'components/Landing.tsx',
+  'app/sign-in/page.tsx',
 ];
 
 function tokenBlock() {

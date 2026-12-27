@@ -1,7 +1,8 @@
 'use client';
 
-import {useActionState, useEffect} from 'react';
+import {useActionState, useEffect, useState} from 'react';
 import {signIn, type SignInState} from './actions';
+import {Button} from '../components/ui/Button';
 import {TextField} from '../components/ui/Field';
 import {useAnnouncer} from '../components/ui/LiveRegion';
 
@@ -10,6 +11,11 @@ const INITIAL: SignInState = {step: 'email'};
 export default function Access() {
   const {announceAssertive, announcePolite} = useAnnouncer();
   const [state, act, pending] = useActionState(signIn, INITIAL);
+  const [submitting, setSubmitting] = useState<'submit' | 'different' | null>(null);
+
+  useEffect(() => {
+    if (!pending) setSubmitting(null);
+  }, [pending]);
 
   useEffect(() => {
     if (!state.message) return;
@@ -41,9 +47,9 @@ export default function Access() {
             error={emailError}
           />
           <div className="accessform__actions">
-            <button type="submit" className="primary" disabled={pending}>
+            <Button type="submit" variant="primary" loading={pending}>
               {pending ? 'Requesting…' : 'Send sign-in code'}
-            </button>
+            </Button>
           </div>
         </>
       ) : (
@@ -64,12 +70,27 @@ export default function Access() {
             error={tokenError}
           />
           <div className="accessform__actions">
-            <button type="submit" className="primary" disabled={pending}>
-              {pending ? 'Verifying…' : 'Sign in'}
-            </button>
-            <button type="submit" name="different" value="1" formNoValidate disabled={pending}>
+            <Button
+              type="submit"
+              variant="primary"
+              loading={pending && submitting !== 'different'}
+              disabled={pending}
+              onClick={() => setSubmitting('submit')}
+            >
+              {pending && submitting !== 'different' ? 'Verifying…' : 'Sign in'}
+            </Button>
+            <Button
+              type="submit"
+              name="different"
+              value="1"
+              formNoValidate
+              variant="secondary"
+              loading={pending && submitting === 'different'}
+              disabled={pending}
+              onClick={() => setSubmitting('different')}
+            >
               Start again
-            </button>
+            </Button>
           </div>
         </>
       )}

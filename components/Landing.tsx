@@ -14,7 +14,7 @@ export default function Landing({failed, allowSignIn = false}: {failed: boolean;
     <main className="land">
       <header className="land-bar">
         <div className="land-bar__inner">
-          <div style={{display: 'inline-flex', flexDirection: 'column', gap: 2}}>
+          <div className="land-brand">
             <p className="land-word">Recall</p>
             <TrapUnderline width={48} />
           </div>
@@ -29,16 +29,20 @@ export default function Landing({failed, allowSignIn = false}: {failed: boolean;
           {failed ? <p className="notice" role="alert">Recall couldn’t start. Try again.</p> : null}
           <form method="post" action="/start" className="land-form">
             <button type="submit" aria-describedby="start-note guest-note" className={buttonClassName('primary', 'lg', 'land-start')}>Get started</button>
+            {allowSignIn ? (
+              <a className={buttonClassName('ghost', 'md', 'land-sign-in')} href="/sign-in">
+                Sign in with an invite
+              </a>
+            ) : null}
             <p className="land-note" id="start-note">
               No setup and no test first: your home screen and today’s paper are ready.
             </p>
             <p className="land-note" id="guest-note">No email needed. Your answers are saved to a guest profile tied to this browser; clearing its cookies can cut off access.</p>
-            {allowSignIn ? <a className="land-sign-in" href="/sign-in">Sign in with an invite</a> : null}
           </form>
         </div>
-        <div className="land-art" aria-hidden="true" style={{display: 'flex', flexDirection: 'column', gap: 16, alignItems: 'center'}}>
+        <div className="land-art" aria-hidden="true">
           <OmrSheetHero />
-          <ForecastChartHero />
+          <ForecastChartHero className="land-forecast" />
         </div>
       </section>
       <section className="land-points" aria-label="How it works">
