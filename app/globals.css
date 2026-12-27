@@ -5241,6 +5241,14 @@ main.mp-mock-page {
   background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
+.mp-review-cta {
+  display: grid;
+  gap: var(--space-2);
+}
+.mp-review-cta__helper {
+  margin: 0;
+  text-align: center;
+}
 .mp-review-list {
   display: grid;
   gap: var(--space-4);
