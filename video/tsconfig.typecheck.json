@@ -1,0 +1,12 @@
+{
+  // Files in ../components resolve the root copy of React's types and files here resolve this
+  // one. The two copies are not assignable to each other, so the type check uses one for both.
+  // Kept out of tsconfig.json because bundlers read "paths" there and would load the types.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "react": ["./node_modules/@types/react"],
+      "react/*": ["./node_modules/@types/react/*"]
+    }
+  }
+}
