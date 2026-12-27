@@ -144,7 +144,7 @@ export function LogFlow({
 
   // Bulk import & Anki deck import tab state
   const [detailsMode, setDetailsMode] = useState<'gt' | 'anki'>('gt');
-  const [inputMode, setInputMode] = useState<'single' | 'bulk' | 'anki'>('single');
+  const [inputMode, setInputMode] = useState<'single' | 'bulk'>('single');
   const [bulkText, setBulkText] = useState('');
   const [bulkError, setBulkError] = useState<{error: string; recovery: string} | null>(null);
   const [bulkMatching, setBulkMatching] = useState(false);
@@ -959,6 +959,7 @@ export function LogFlow({
     setKeyDisputed(false);
     setShowNotListed(false);
     setNotListedSubject('');
+    setDetailsMode('gt');
     setInputMode('single');
     setBulkText('');
     setBulkRows(null);
@@ -1023,38 +1024,45 @@ export function LogFlow({
       : 'Optional';
 
   if (step === 'details') {
+    const activeDetailsMode = gtId ? 'gt' : detailsMode;
     return (
       <div className="rd-log-form">
         <div className="rd-log-head">
           <h1 className="rd-h1" style={{whiteSpace: 'nowrap'}}>Log a miss</h1>
-          {detailsMode === 'gt' ? <span className="rd-meta rd-num rd-log-step">Step 1 of 2</span> : null}
+          {activeDetailsMode === 'gt' ? <span className="rd-meta rd-num rd-log-step">Step 1 of 2</span> : null}
         </div>
-        {detailsMode === 'gt' ? (
+        {activeDetailsMode === 'gt' ? (
           <div className="rd-log-bar" aria-hidden="true">
             <span className="rd-log-bar__seg rd-log-bar__seg--done" />
             <span className="rd-log-bar__seg" />
           </div>
         ) : null}
 
-        <SegmentedTabs
-          mode="tablist"
-          size="compact"
-          label="Log source"
-          className="rd-log-source-tabs"
-          value={detailsMode}
-          onChange={setDetailsMode}
-          items={[
-            {id: 'gt', label: 'Grand test', tabId: 'log-source-tab-gt', controls: 'log-source-panel'},
-            {id: 'anki', label: 'Anki deck', tabId: 'log-source-tab-anki', controls: 'log-source-panel'},
-          ]}
-        />
+        {!gtId ? (
+          <SegmentedTabs
+            mode="tablist"
+            size="compact"
+            label="Log source"
+            className="rd-log-source-tabs"
+            value={detailsMode}
+            onChange={setDetailsMode}
+            items={[
+              {id: 'gt', label: 'Grand test', tabId: 'log-source-tab-gt', controls: 'log-source-panel'},
+              {id: 'anki', label: 'Anki deck', tabId: 'log-source-tab-anki', controls: 'log-source-panel'},
+            ]}
+          />
+        ) : null}
 
-        {detailsMode === 'anki' ? (
+        {activeDetailsMode === 'anki' ? (
           <div id="log-source-panel" role="tabpanel" aria-labelledby="log-source-tab-anki">
             {renderAnkiImportPanel()}
           </div>
         ) : (
-          <div id="log-source-panel" role="tabpanel" aria-labelledby="log-source-tab-gt">
+          <div
+            id={!gtId ? 'log-source-panel' : undefined}
+            role={!gtId ? 'tabpanel' : undefined}
+            aria-labelledby={!gtId ? 'log-source-tab-gt' : undefined}
+          >
           <form onSubmit={(e) => void startLogging(e)} noValidate>
             {tipSlot ? <div className="rd-log-tip">{tipSlot}</div> : null}
 
@@ -1259,6 +1267,7 @@ export function LogFlow({
                   setError(null);
                   setDiscardError(null);
                   setFieldErrors({});
+                  setDetailsMode('gt');
                   setStep('details');
                 }}
               >
@@ -1309,15 +1318,10 @@ export function LogFlow({
           items={[
             {id: 'single', label: 'One by one', tabId: 'log-mode-tab-single', controls: 'log-mode-panel-single'},
             {id: 'bulk', label: 'Bulk import', tabId: 'log-mode-tab-bulk', controls: 'log-mode-panel-bulk'},
-            {id: 'anki', label: 'Anki deck', tabId: 'log-mode-tab-anki', controls: 'log-mode-panel-anki'},
           ]}
         />
 
-        {inputMode === 'anki' ? (
-          <div id="log-mode-panel-anki" role="tabpanel" aria-labelledby="log-mode-tab-anki">
-            {renderAnkiImportPanel()}
-          </div>
-        ) : inputMode === 'bulk' ? (
+        {inputMode === 'bulk' ? (
           <section
             id="log-mode-panel-bulk"
             role="tabpanel"
@@ -1548,7 +1552,7 @@ export function LogFlow({
         </section>
       </div>
 
-      {!((inputMode === 'bulk' && bulkRows !== null) || (inputMode === 'anki' && ankiRows !== null)) ? (
+      {!(inputMode === 'bulk' && bulkRows !== null) ? (
         <div className="student-sticky">
           {unsaved > 0 ? <p className="student-error" role="alert">Retry the {unsaved} unsaved {unsaved === 1 ? 'trap' : 'traps'} before you finish.</p> : null}
           {entries.length === 0 ? (
