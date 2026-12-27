@@ -1,6 +1,6 @@
 import {Suspense} from 'react';
 import type {Metadata} from 'next';
-import {daily, dailyExtra, home, mockMissesSet, practiceItem, queueSet, recheckDroppedSet, requireStudent, type QueueName} from '../../../lib/traps';
+import {daily, dailyExtra, home, mockMissesSet, practiceItem, queueSet, recheckDroppedSet, requireStudent, SUBJECTS, type QueueName} from '../../../lib/traps';
 import {authConfig} from '../../../lib/session';
 import {QuizFlow} from '../../../components/student/QuizFlow';
 import {ClearOfflineDailyPack} from '../../../components/student/ClearOfflineDailyPack';
@@ -28,7 +28,7 @@ function parseQueue(raw?: string): QueueName | null {
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-type PracticeParams = {extra?: string; queue?: string; mock?: string; recheck?: string; item?: string};
+type PracticeParams = {extra?: string; queue?: string; subject?: string; mock?: string; recheck?: string; item?: string};
 
 async function PracticeContent({params}: {params: PracticeParams}) {
   const cfg = authConfig();
@@ -98,25 +98,28 @@ async function PracticeContent({params}: {params: PracticeParams}) {
   }
 
   if (queue) {
-    const items = (await queueSet(queue, 10)) ?? [];
+    const subject = params.subject && (SUBJECTS as readonly string[]).includes(params.subject) ? params.subject : null;
+    const queueTitle = subject ? `${subject} · ${QUEUE_TITLES[queue]}` : QUEUE_TITLES[queue];
+    const items = (await queueSet(queue, 10, subject)) ?? [];
     if (items.length === 0) {
       return (
         <EmptyFocusScreen
           bare
-          label={QUEUE_TITLES[queue]}
-          title="Nothing in this queue right now."
+          label={queueTitle}
+          title={subject ? `Nothing in ${subject} right now.` : 'Nothing in this queue right now.'}
           body="Questions enter this queue as you answer them and come due for review."
-          actionHref="/"
-          actionLabel="Back to home"
+          actionHref={subject ? '/progress' : '/'}
+          actionLabel={subject ? 'Back to Mark sheet' : 'Back to home'}
         />
       );
     }
     return (
       <QuizFlow
         mode={queue === 'confident_misses' ? 'blind' : 'daily'}
-        title={QUEUE_TITLES[queue]}
+        title={queueTitle}
         items={items}
         answeredBefore={0}
+        origin={subject ? {href: '/progress', label: 'Back to Mark sheet'} : undefined}
         guestMode={guestMode}
         allowSignIn={allowSignIn}
       />

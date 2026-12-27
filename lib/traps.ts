@@ -191,7 +191,10 @@ export const unsuspendItem=(itemId:string)=>
  optionalRpc<SuspendResult>('select traps.unsuspend_item($1::uuid) as r',[itemId]);
 export const suspendedItems=()=>optionalRpc<SuspendedItemRow[]>('select traps.suspended_items() as r');
 export const queueCounts=()=>optionalRpc<QueueCounts>('select traps.queue_counts() as r');
-export const queueSet=(queue:QueueName,limit=10)=>optionalRpc<QuizItem[]>('select traps.queue_set($1,$2) as r',[queue,limit]);
+export const queueSet=(queue:QueueName,limit=10,subject:string|null=null)=>
+ subject===null
+  ?optionalRpc<QuizItem[]>('select traps.queue_set($1,$2) as r',[queue,limit])
+  :optionalRpc<QuizItem[]>('select traps.queue_set($1,$2,$3) as r',[queue,limit,subject]);
 export const conceptClearance=(conceptId:string)=>optionalRpc<ConceptClearance>('select traps.concept_clearance($1) as r',[conceptId]);
 
 // Phase 2 RPCs

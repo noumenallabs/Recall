@@ -238,6 +238,11 @@ export async function getQuestionNotesAction(itemIds:string[]|null=null){
  }
  return run(()=>traps.getQuestionNotes(itemIds));
 }
+export async function bankConceptsAction(subject:string){
+ if(typeof subject!=='string'||!(traps.SUBJECTS as readonly string[]).includes(subject))
+  return {ok:false,message:'Pick a subject.'} as const;
+ return run(()=>traps.bankConcepts(subject));
+}
 export async function bankSourceCountsAction(subjects:string[]|null,difficulty:traps.BankDifficulty='any'){
  const clean=Array.isArray(subjects)&&subjects.length>0
   ?subjects.filter(s=>(traps.SUBJECTS as readonly string[]).includes(s))
