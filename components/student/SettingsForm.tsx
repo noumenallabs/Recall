@@ -21,7 +21,7 @@ import {
   getReminderRowSummary,
   isValidTimeZone,
 } from '../../lib/reminder-schedule';
-import {previewActions, realActions} from './actions';
+import {useStudentActions} from './actions-context';
 import {HOME_TOUR_KEY} from './home-tour-key';
 import {clearRecallStorage} from './ProfileScope';
 import {clearOfflineDailyPack} from '../../lib/offline-pack';
@@ -157,7 +157,7 @@ export function SettingsForm({
   signOutSlot?: ReactNode;
 }) {
   const router = useRouter();
-  const act = preview ? previewActions : realActions;
+  const {actions: act} = useStudentActions();
   const effectiveConceptCount = conceptCount ?? concepts.length;
   const {announceAssertive, announcePolite} = useAnnouncer();
   const [exam, setExam] = useState<Prefs['exam']>(initial.exam);

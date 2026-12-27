@@ -16,7 +16,8 @@ import {
   parseBankTab,
   type BankTab,
 } from '../../lib/bank-tabs';
-import {previewActions, realActions, type StudentActions} from './actions';
+import type {StudentActions} from './actions';
+import {useStudentActions} from './actions-context';
 import {BankFilterList, type BankChipFilter} from './BankFilterList';
 import {RecentCustomSets} from './RecentCustomSets';
 import {QuestionNoteEditor, QuestionNotePreview} from './QuestionNoteEditor';
@@ -60,7 +61,8 @@ export function BankHub({
   preview?: boolean;
   actions?: BankHubActions;
 }) {
-  const act: BankHubActions = actions ?? (preview ? previewActions : realActions);
+  const {actions: ctxActions} = useStudentActions();
+  const act: BankHubActions = actions ?? ctxActions;
   const {announcePolite} = useAnnouncer();
   const [tab, setTab] = useState<BankTab>(initialTab);
   const [savedCount, setSavedCount] = useState<number>(poolCounts?.saved ?? 0);
@@ -185,7 +187,7 @@ export function BankHub({
   // Load personal notes once when the Saved tab is active.
   useEffect(() => {
     if (tab !== 'saved' || notesLoaded || savedCount === 0) return;
-    const fetchNotes = act.getQuestionNotesAction ?? (preview ? previewActions.getQuestionNotesAction : realActions.getQuestionNotesAction);
+    const fetchNotes = act.getQuestionNotesAction ?? ctxActions.getQuestionNotesAction;
     let alive = true;
     void fetchNotes(null).then((res) => {
       if (!alive) return;
@@ -201,7 +203,7 @@ export function BankHub({
     return () => {
       alive = false;
     };
-  }, [tab, notesLoaded, savedCount, act, preview]);
+  }, [tab, notesLoaded, savedCount, act, ctxActions]);
 
   async function loadMoreSaved() {
     if (!savedHasMore || !savedNextCursor || savedLoadingMore) return;
@@ -292,7 +294,7 @@ export function BankHub({
       setNotesByItemId((prev) => ({...prev, [itemId]: trimmed || null}));
       return true;
     }
-    const saveNote = act.saveQuestionNoteAction ?? realActions.saveQuestionNoteAction;
+    const saveNote = act.saveQuestionNoteAction ?? ctxActions.saveQuestionNoteAction;
     setNoteBusyId(itemId);
     try {
       const res = await saveNote(itemId, trimmed);

@@ -3,7 +3,7 @@
 import {useId, useMemo, useState} from 'react';
 import {useRouter} from 'next/navigation';
 import {dailyQuestionBudget, sittingMonthOptions, type ExamKey} from '../../lib/onboarding';
-import {previewActions, realActions} from './actions';
+import {useStudentActions} from './actions-context';
 
 const MINUTE_OPTIONS: readonly number[] = [30, 45, 60, 90, 120];
 const DEFAULT_DAILY_MINUTES = 60;
@@ -24,7 +24,7 @@ export function HomeExamSetup({
   preview = false,
 }: HomeExamSetupProps) {
   const router = useRouter();
-  const act = preview ? previewActions : realActions;
+  const {actions: act} = useStudentActions();
 
   const headingId = useId();
   const examGroupLabelId = useId();

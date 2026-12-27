@@ -29,26 +29,26 @@ export const STUDENT_ROUTES = [
   '/offline-practice',
 ];
 
-const PURITY_RULES = [
-  {
-    route: '/settings',
-    forbidden: [
-      {label: 'lib/bulk-import (parseAnkiTsv)', pattern: 'parseAnkiTsv'},
-      {label: 'BulkImportReview', pattern: 'Review imported traps before saving'},
-      {label: 'HomeTour (HOME_TOUR_KEY)', pattern: 'tour-offer'},
-      {label: 'usePracticeSession (resolvePracticeShortcut)', pattern: 'resolvePracticeShortcut'},
-    ],
-  },
-  {
-    route: '/traps',
-    forbidden: [
-      {label: 'PREVIEW_INDEX / previewActions', pattern: 'Fixture concept A'},
-      {label: 'Palette', pattern: 'Palette'},
-      {label: 'ConfidenceStrip', pattern: 'ConfidenceStrip'},
-      {label: 'useDialogFocusTrap', pattern: 'useDialogFocusTrap'},
-    ],
-  },
-];
+const PREVIEW_FIXTURE_RULE = {label: 'PREVIEW_INDEX / previewActions', pattern: 'Fixture concept A'};
+
+const ROUTE_PURITY_RULES = {
+  '/settings': [
+    {label: 'lib/bulk-import (parseAnkiTsv)', pattern: 'parseAnkiTsv'},
+    {label: 'BulkImportReview', pattern: 'Review imported traps before saving'},
+    {label: 'HomeTour (HOME_TOUR_KEY)', pattern: 'tour-offer'},
+    {label: 'usePracticeSession (resolvePracticeShortcut)', pattern: 'resolvePracticeShortcut'},
+  ],
+  '/traps': [
+    {label: 'Palette', pattern: 'Palette'},
+    {label: 'ConfidenceStrip', pattern: 'ConfidenceStrip'},
+    {label: 'useDialogFocusTrap', pattern: 'useDialogFocusTrap'},
+  ],
+};
+
+const PURITY_RULES = STUDENT_ROUTES.map((route) => ({
+  route,
+  forbidden: [PREVIEW_FIXTURE_RULE, ...(ROUTE_PURITY_RULES[route] ?? [])],
+}));
 
 function parseArgs(argv) {
   const args = {statsPath: DEFAULT_STATS_PATH, comparePath: null, writeSnapshotPath: null, json: false, strict: false};
