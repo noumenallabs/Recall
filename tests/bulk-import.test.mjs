@@ -171,23 +171,48 @@ describe('matchImportRows & supplementUnmatchedWithReleased', () => {
     assert.equal(matchSubjectHint('obgyn', SUBJECTS), 'Obstetrics & Gynaecology');
   });
 
-  it('supplements unmatched rows using /api/released-concept-labels fetcher', async () => {
+  it('supplements unmatched rows using /api/released-concept-labels batch fetcher', async () => {
     const parsed = parseGtBulkInput('Whipple triad', 'lines');
     assert.equal(parsed.ok, true);
     const initial = matchImportRows(parsed.rows, TEST_INDEX, SUBJECTS, {namespace: 'gt-2'});
     assert.equal(initial[0].confidence, 'unmatched');
 
-    const supplemented = await supplementUnmatchedWithReleased(initial, async (q) => {
-      if (q === 'Whipple triad') {
-        return [{id: 'SUR-insulinoma', t: 'Insulinoma (Whipple triad)', s: 'Surgery', a: []}];
-      }
-      return [];
-    });
+    const supplemented = await supplementUnmatchedWithReleased(initial, async (queries) =>
+      queries.map((q) =>
+        q === 'Whipple triad'
+          ? [{id: 'SUR-insulinoma', t: 'Insulinoma (Whipple triad)', s: 'Surgery', a: []}]
+          : [],
+      ),
+    );
 
     assert.equal(supplemented[0].conceptId, 'SUR-insulinoma');
     assert.equal(supplemented[0].source, 'released');
     assert.equal(supplemented[0].confidence, 'medium');
     assert.equal(supplemented[0].selected, true);
+  });
+
+  it('issues 1 batch fetch for a 60-row supplementUnmatchedWithReleased call', async () => {
+    const lines = Array.from({length: MAX_IMPORT_ROWS}, (_, i) => `Unmatched topic ${i + 1}`).join('\n');
+    const parsed = parseGtBulkInput(lines, 'lines', MAX_IMPORT_ROWS);
+    assert.equal(parsed.ok, true);
+    const initial = matchImportRows(parsed.rows, TEST_INDEX, SUBJECTS, {namespace: 'gt-60'});
+    assert.equal(initial.length, 60);
+    assert.ok(initial.every((r) => r.confidence === 'unmatched'));
+
+    let fetchCalls = 0;
+    let receivedLength = 0;
+    const supplemented = await supplementUnmatchedWithReleased(initial, async (queries) => {
+      fetchCalls++;
+      receivedLength = queries.length;
+      return queries.map((q, i) => [
+        {id: `MED-rel-${i + 1}`, t: `Released ${q}`, s: 'Medicine', a: []},
+      ]);
+    });
+
+    assert.equal(fetchCalls, 1);
+    assert.equal(receivedLength, 60);
+    assert.equal(supplemented.length, 60);
+    assert.ok(supplemented.every((r, i) => r.conceptId === `MED-rel-${i + 1}` && r.source === 'released'));
   });
 
   it('extracts embedded concepts from multi-word Anki question fronts', () => {
@@ -353,19 +378,21 @@ describe('deterministicRequestKey & submitBatchEntries', () => {
     const seenKeys = new Map();
     let failOnce = true;
 
-    const addEntryMock = async (input) => {
-      // Simulate server idempotency by requestKey
-      if (seenKeys.has(input.requestKey)) {
-        return {ok: true, data: seenKeys.get(input.requestKey)};
-      }
-      if (input.conceptId === 'PAT-nephrotic' && failOnce) {
-        failOnce = false;
-        return {ok: false, message: 'Temporary network error'};
-      }
-      const id = `srv-${seenKeys.size + 1}`;
-      seenKeys.set(input.requestKey, id);
-      return {ok: true, data: id};
-    };
+    const addEntriesBatchMock = async ({entries}) => ({
+      ok: true,
+      data: entries.map((entry) => {
+        if (seenKeys.has(entry.requestKey)) {
+          return {id: entry.id, requestKey: entry.requestKey, ok: true, serverId: seenKeys.get(entry.requestKey), error: null};
+        }
+        if (entry.conceptId === 'PAT-nephrotic' && failOnce) {
+          failOnce = false;
+          return {id: entry.id, requestKey: entry.requestKey, ok: false, serverId: null, error: 'Temporary network error'};
+        }
+        const id = `srv-${seenKeys.size + 1}`;
+        seenKeys.set(entry.requestKey, id);
+        return {id: entry.id, requestKey: entry.requestKey, ok: true, serverId: id, error: null};
+      }),
+    });
 
     const items = [
       {
@@ -388,23 +415,64 @@ describe('deterministicRequestKey & submitBatchEntries', () => {
       },
     ];
 
-    const firstRun = await submitBatchEntries(items, addEntryMock, {concurrency: 2});
+    const firstRun = await submitBatchEntries(items, addEntriesBatchMock);
     assert.equal(firstRun[0].ok, true);
     assert.equal(firstRun[1].ok, false);
     assert.equal(seenKeys.size, 1);
 
     // Retry only failed item using its exact same requestKey
     const failedItems = items.filter((_, i) => !firstRun[i].ok);
-    const retryRun = await submitBatchEntries(failedItems, addEntryMock, {concurrency: 2});
+    const retryRun = await submitBatchEntries(failedItems, addEntriesBatchMock);
     assert.equal(retryRun.length, 1);
     assert.equal(retryRun[0].ok, true);
     assert.equal(retryRun[0].requestKey, items[1].requestKey);
     assert.equal(seenKeys.size, 2);
 
     // Re-submitting already saved item returns same serverId without creating a 3rd entry
-    const dupRun = await submitBatchEntries([items[0]], addEntryMock);
+    const dupRun = await submitBatchEntries([items[0]], addEntriesBatchMock);
     assert.equal(dupRun[0].ok, true);
     assert.equal(dupRun[0].serverId, firstRun[0].serverId);
     assert.equal(seenKeys.size, 2);
+  });
+
+  it('issues 1 batch action for a 60-row submitBatchEntries call and invokes onRowSettled for every row', async () => {
+    const gtId = '00000000-0000-4000-8000-0000000000bb';
+    const items = Array.from({length: MAX_IMPORT_ROWS}, (_, i) => ({
+      id: `row-${i + 1}`,
+      requestKey: deterministicRequestKey('gt-60', `row-${i + 1}`),
+      gtId,
+      conceptId: 'MED-pheochromocytoma',
+      notListedSubject: null,
+      questionNo: String(i + 1),
+      keyDisputed: false,
+    }));
+
+    let actionCalls = 0;
+    let receivedEntries = 0;
+    const settledIds = [];
+    const results = await submitBatchEntries(
+      items,
+      async ({entries}) => {
+        actionCalls++;
+        receivedEntries = entries.length;
+        return {
+          ok: true,
+          data: entries.map((e, i) => ({
+            id: e.id,
+            requestKey: e.requestKey,
+            ok: true,
+            serverId: `srv-${i + 1}`,
+            error: null,
+          })),
+        };
+      },
+      {onRowSettled: (r) => settledIds.push(r.id)},
+    );
+
+    assert.equal(actionCalls, 1);
+    assert.equal(receivedEntries, 60);
+    assert.equal(results.length, 60);
+    assert.ok(results.every((r) => r.ok));
+    assert.deepEqual(settledIds, items.map((item) => item.id));
   });
 });

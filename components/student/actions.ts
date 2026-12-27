@@ -1,6 +1,7 @@
 // The student server actions wrapped with retry and data-freshness invalidation.
 // Preview stand-ins live in ./preview-actions and are provided via ./PreviewActionsProvider.
 import {
+  addEntriesBatchAction,
   addEntryAction,
   answerAction,
   bankPageAction,
@@ -56,6 +57,7 @@ const serverActions = {
   updateGtAction,
   deleteGtAction,
   addEntryAction,
+  addEntriesBatchAction,
   removeEntryAction,
   answerAction,
   prefetchDailyPackAction,
@@ -116,6 +118,7 @@ const CHANGES_DATA = new Set([
   'updateGtAction',
   'deleteGtAction',
   'addEntryAction',
+  'addEntriesBatchAction',
   'removeEntryAction',
   'answerAction',
   'huntAction',

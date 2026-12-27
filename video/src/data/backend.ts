@@ -195,6 +195,16 @@ export const updateGtAction = async () => ok(true);
 export const deleteGtAction = async () => ok(true);
 let entry = 0;
 export const addEntryAction = async () => ok(`8d2f3b01-4c5e-4a7f-9b2c-${String(++entry).padStart(12, '0')}`);
+export const addEntriesBatchAction = async (input: {gtId: string; entries: Array<{id: string; requestKey: string}>}) =>
+  ok(
+    input.entries.map((item) => ({
+      id: item.id,
+      requestKey: item.requestKey,
+      ok: true,
+      serverId: `8d2f3b01-4c5e-4a7f-9b2c-${String(++entry).padStart(12, '0')}`,
+      error: null,
+    })),
+  );
 export const removeEntryAction = async () => ok(true);
 export const tagMissAction = async () => ok(true);
 export const setPrefsAction = async () => ok(true);

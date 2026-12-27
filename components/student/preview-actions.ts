@@ -45,6 +45,19 @@ export const previewActions: StudentActions = {
     await wait();
     return {ok: true, data: '00000000-0000-4000-8000-0000000000bb'};
   },
+  addEntriesBatchAction: async (input) => {
+    await wait();
+    return {
+      ok: true,
+      data: input.entries.map((entry, idx) => ({
+        id: entry.id,
+        requestKey: entry.requestKey,
+        ok: true,
+        serverId: `00000000-0000-4000-8000-${String(idx + 1).padStart(12, '0')}`,
+        error: null,
+      })),
+    };
+  },
   removeEntryAction: async () => {
     await wait();
     return {ok: true, data: true};

@@ -2,6 +2,7 @@
 import {cookies} from 'next/headers';
 import {revalidatePath} from 'next/cache';
 import * as traps from '../lib/traps';
+import type {BatchEntryResult} from '../lib/bulk-import';
 import {isValidTimeZone} from '../lib/reminder-schedule';
 import {isValidSittingDate,type ExamKey} from '../lib/onboarding';
 import {BANK_DIFFICULTIES,BANK_SOURCES} from '../lib/paged-run';
@@ -105,6 +106,66 @@ export async function addEntryAction(input:{gtId:string;conceptId:string|null;no
   ||(input.notListedSubject!==null&&!(traps.SUBJECTS as readonly string[]).includes(input.notListedSubject))
   ||(input.questionNo!==null&&(typeof input.questionNo!=='string'||input.questionNo.length>12)))return {ok:false,message:'Check the entry.'} as const;
  return run(()=>traps.addEntry({...input,requestKey:optKey(input.requestKey)}));
+}
+const MAX_ENTRIES_BATCH=60;
+export type AddEntriesBatchRowInput={id:string;conceptId:string|null;notListedSubject:string|null;questionNo:string|null;keyDisputed:boolean;requestKey:string};
+function batchEntryErrorMessage(err:string):string{
+ if(err==='too many entries for this GT')return 'This test already has the maximum of 60 logged traps.';
+ if(err==='give exactly one of concept or not-listed subject'||err==='unknown subject'||err==='unknown concept'||err==='invalid concept'||err==='invalid question number'||err==='invalid entry')return 'Check the entry.';
+ return 'Could not save this entry. Please try again.';
+}
+export async function addEntriesBatchAction(input:{gtId:string;entries:AddEntriesBatchRowInput[]}):Promise<Result<BatchEntryResult[]>>{
+ if(!input||!uuid.test(input.gtId)||!Array.isArray(input.entries)||input.entries.length<1||input.entries.length>MAX_ENTRIES_BATCH)
+  return {ok:false,message:'Check the entries.'} as const;
+ const seen=new Set<string>();
+ const slots=input.entries.map((e):{id:string;requestKey:string;payload:traps.AddEntriesBatchInput|null}=>{
+  const id=typeof e?.id==='string'?e.id:'';
+  const rawKey=typeof e?.requestKey==='string'?e.requestKey:'';
+  const validKey=uuid.test(rawKey)?rawKey:null;
+  if(!e||typeof e.keyDisputed!=='boolean'
+   ||(e.conceptId===null)===(e.notListedSubject===null)
+   ||(e.conceptId!==null&&(typeof e.conceptId!=='string'||!conceptId.test(e.conceptId)))
+   ||(e.notListedSubject!==null&&(typeof e.notListedSubject!=='string'||!(traps.SUBJECTS as readonly string[]).includes(e.notListedSubject)))
+   ||(e.questionNo!==null&&(typeof e.questionNo!=='string'||e.questionNo.length>12))
+   ||!validKey||seen.has(validKey)){
+   return {id,requestKey:rawKey,payload:null};
+  }
+  seen.add(validKey);
+  return {
+   id,
+   requestKey:validKey,
+   payload:{
+    conceptId:e.conceptId,
+    notListedSubject:e.notListedSubject,
+    questionNo:e.questionNo,
+    keyDisputed:e.keyDisputed,
+    requestKey:validKey,
+   },
+  };
+ });
+ const valid=slots.flatMap(s=>s.payload?[s.payload]:[]);
+ if(!valid.length){
+  return {ok:true,data:slots.map(s=>({id:s.id,requestKey:s.requestKey,ok:false,serverId:null,error:'Check the entry.'}))};
+ }
+ const r=await run(()=>traps.addEntriesBatch(input.gtId,valid));
+ if(!r.ok)return r;
+ const data:BatchEntryResult[]=[];
+ let next=0;
+ for(const slot of slots){
+  if(!slot.payload){
+   data.push({id:slot.id,requestKey:slot.requestKey,ok:false,serverId:null,error:'Check the entry.'});
+   continue;
+  }
+  const res=r.data[next++];
+  if(!res){
+   data.push({id:slot.id,requestKey:slot.requestKey,ok:false,serverId:null,error:'Could not save this entry. Please try again.'});
+   continue;
+  }
+  data.push(res.ok
+   ?{id:slot.id,requestKey:slot.requestKey,ok:true,serverId:res.id,error:null}
+   :{id:slot.id,requestKey:slot.requestKey,ok:false,serverId:null,error:batchEntryErrorMessage(res.error)});
+ }
+ return {ok:true,data};
 }
 export async function removeEntryAction(id:string){
  if(!uuid.test(id))return {ok:false,message:'Check the entry.'} as const;

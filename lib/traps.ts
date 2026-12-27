@@ -43,6 +43,10 @@ export type AnswerBatchInput={itemId:string;versionId:string;selectedIndices:num
 export type AnswerBatchItemResult=
  |{requestKey:string|null;ok:true;correct:boolean;dueOn:string|null}
  |{requestKey:string|null;ok:false;versionChanged?:boolean;skippable?:boolean;stop?:boolean;error?:string};
+export type AddEntriesBatchInput={conceptId:string|null;notListedSubject:string|null;questionNo:string|null;keyDisputed:boolean;requestKey:string|null};
+export type AddEntriesBatchItemResult=
+ |{requestKey:string|null;ok:true;id:string}
+ |{requestKey:string|null;ok:false;error:string};
 export type HuntItem={itemId:string;versionId:string;selectionKind:'single'|'multiple';reviewedAt:string|null;conceptId:string;title:string;stem:string;options:string[];reviewBasis:'ai'|'clinician'|null};
 export type Mode='practice'|'retest'|'hunt'|'daily'|'diagnostic'|'recheck';
 /** A question before it is answered: no key, no rationales. */
@@ -302,6 +306,9 @@ export const updateGt=(input:{gtId:string;platform:string;name:string;takenOn:st
 export const deleteGt=(gtId:string)=>exec('select traps.delete_gt($1::uuid) as r',[gtId]);
 export async function addEntry(input:{gtId:string;conceptId:string|null;notListedSubject:string|null;questionNo:string|null;keyDisputed:boolean;requestKey:string|null}){
  return rpc<string>('select traps.add_entry($1::uuid,$2,$3,$4,$5,$6::uuid) as r',[input.gtId,input.conceptId,input.notListedSubject,input.questionNo,input.keyDisputed,input.requestKey]);
+}
+export async function addEntriesBatch(gtId:string,entries:AddEntriesBatchInput[]):Promise<AddEntriesBatchItemResult[]|null>{
+ return rpc<AddEntriesBatchItemResult[]>('select traps.add_entries_batch($1::uuid,$2::jsonb) as r',[gtId,JSON.stringify(entries)]);
 }
 export const removeEntry=(id:string)=>exec('select traps.remove_entry($1::uuid) as r',[id]);
 export async function answer(input:{itemId:string;versionId:string;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;mode:Mode;requestKey:string|null;elapsedMs?:number|null}){
