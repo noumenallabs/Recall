@@ -356,7 +356,7 @@ test('CountdownPlanner uses Mark sheet card classes, DateField, swatch legends, 
   assert.doesNotMatch(planner, /Today&apos;s split:/);
   assert.match(planner, /className="ms2-card ms2-planner"/);
   assert.match(planner, /className="ms2-h2"/);
-  assert.match(planner, /<DateField[\s\S]*id="countdown-exam-date"[\s\S]*label="Exam date"/);
+  assert.match(planner, /<ExamDateField[\s\S]*id="countdown-exam-date"[\s\S]*label="Exam date"/);
   assert.match(planner, /Exam runway/);
   assert.match(planner, /Today&apos;s split/);
   assert.match(planner, /of \{plan\.dailyQuestionBudget\}\/day budget/);

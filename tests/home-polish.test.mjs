@@ -168,9 +168,10 @@ describe('HomeExamSetup inline card and FirstWeekList checklist', () => {
     assert.match(today, /\{!targetSitting && !setupDismissed \? \(\s*<HomeExamSetup/);
   });
 
-  it('HomeExamSetup provides NEET-PG/INI-CET toggle, sittingMonthOptions select, 30-120 min chips, Save plan, and Dismiss', () => {
+  it('HomeExamSetup provides NEET-PG/INI-CET toggle, ExamDateField picker, 30-120 min chips, Save plan, and Dismiss', () => {
     const setup = src('components/student/HomeExamSetup.tsx');
-    assert.match(setup, /sittingMonthOptions/);
+    assert.match(setup, /<ExamDateField[\s\S]*label="Exam date"/);
+    assert.doesNotMatch(setup, /sittingMonthOptions/);
     assert.match(setup, /\[30,\s*45,\s*60,\s*90,\s*120\]/);
     assert.match(setup, /NEET-PG/);
     assert.match(setup, /INI-CET/);
@@ -186,9 +187,10 @@ describe('HomeExamSetup inline card and FirstWeekList checklist', () => {
     assert.match(setup, /aria-expanded=\{open\}/);
     assert.match(setup, /dailyQuestionBudget\(dailyMinutes\)/);
     const css = src('app/styles/redesign-home.css');
-    for (const cls of ['h2-link', 'h2-exam-setup__dismiss', 'h2-exam-setup__seg-btn', 'h2-exam-setup__select', 'h2-exam-setup__chip', 'h2-exam-setup__save']) {
+    for (const cls of ['h2-link', 'h2-exam-setup__dismiss', 'h2-exam-setup__seg-btn', 'h2-exam-setup__chip', 'h2-exam-setup__save']) {
       assert.match(css, new RegExp(`\\.${cls} \\{[^}]*min-height: 44px;`), `${cls} is at least 44px tall`);
     }
+    assert.match(css, /\.h2-exam-setup__date \.ui-input \{[^}]*min-height: 44px;/, 'h2-exam-setup__date input is at least 44px tall');
   });
 
   it('FirstWeekList leaves out exam setup and the baseline, which have their own cards on Home', () => {

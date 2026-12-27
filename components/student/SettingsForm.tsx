@@ -1,6 +1,6 @@
 'use client';
 
-import {useEffect, useMemo, useRef, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import type {ReactNode} from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
@@ -11,7 +11,14 @@ import {SegmentedTabs} from '../ui/SegmentedTabs';
 import {SelectField, TextField} from '../ui/Field';
 import {useAnnouncer} from '../ui/LiveRegion';
 import type {BankSubject, ConceptRow, LeechAction, Prefs, ReminderChannel, Subject, TextSizePref, ThemePref} from '../../lib/traps';
-import {examMeta, sittingMonthOptions, type SittingMonthOption} from '../../lib/onboarding';
+import {
+  examMeta,
+  formatExamDateCountdown,
+  isValidSittingDate,
+  SITTING_DATE_RANGE_ERROR,
+  type SittingMonthOption,
+} from '../../lib/onboarding';
+import {ExamDateField} from './ExamDateField';
 import {readTextSizePref, readThemePref, writeTextSizePref, writeThemePref} from '../../lib/reading-prefs';
 import {
   COMMON_TIMEZONES,
@@ -85,16 +92,6 @@ function arrayBufferToBase64(buffer: ArrayBuffer | null): string {
   return window.btoa(binary);
 }
 
-function formatSittingFallback(iso: string): string {
-  const [y, m, d] = iso.split('-').map(Number);
-  if (!y || !m || !d) return iso;
-  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', {
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
-}
-
 function CheckCircleIcon({checked}: {checked: boolean}) {
   return (
     <svg
@@ -121,7 +118,7 @@ export function SettingsForm({
   initial,
   initialTargetSitting = null,
   dailyMinutes = 60,
-  sittingOptions,
+  today,
   pausedCount = 0,
   resolvedReportsCount = 0,
   hasPushSubscription = false,
@@ -140,6 +137,8 @@ export function SettingsForm({
   initial: Prefs;
   initialTargetSitting?: string | null;
   dailyMinutes?: number;
+  today?: string;
+  /** @deprecated No longer used; Settings renders the shared exact ExamDateField. */
   sittingOptions?: readonly SittingMonthOption[];
   pausedCount?: number;
   resolvedReportsCount?: number;
@@ -162,6 +161,8 @@ export function SettingsForm({
   const {announceAssertive, announcePolite} = useAnnouncer();
   const [exam, setExam] = useState<Prefs['exam']>(initial.exam);
   const [targetSitting, setTargetSitting] = useState<string>(initialTargetSitting ?? '');
+  const [savedTargetSitting, setSavedTargetSitting] = useState<string>(initialTargetSitting ?? '');
+  const [sittingError, setSittingError] = useState<string | null>(null);
   const [showMarks, setShowMarks] = useState(initial.showMarks);
   const [theme, setTheme] = useState<ThemePref>(initial.theme ?? 'system');
   const [textSize, setTextSize] = useState<TextSizePref>(initial.textSize ?? 'm');
@@ -268,13 +269,9 @@ export function SettingsForm({
     };
   }, []);
 
-  const availableSittingOptions = useMemo(() => {
-    const base = sittingOptions ?? sittingMonthOptions();
-    if (!targetSitting || base.some((opt) => opt.value === targetSitting)) {
-      return base;
-    }
-    return [{value: targetSitting, label: formatSittingFallback(targetSitting)}, ...base];
-  }, [sittingOptions, targetSitting]);
+  const examDateSummary = targetSitting
+    ? `${formatExamDateCountdown(targetSitting, today)} · Synced with Home and Mark sheet`
+    : 'Not set · Synced with Home and Mark sheet';
 
   type PrefsSnapshot = {
     exam: Prefs['exam'];
@@ -401,10 +398,16 @@ export function SettingsForm({
   }
 
   async function handleTargetSitting(nextSitting: string) {
-    if (nextSitting === targetSitting) return;
-    const prevSitting = targetSitting;
-    const seq = ++saveSeqRef.current;
     setTargetSitting(nextSitting);
+    if (nextSitting !== '' && !isValidSittingDate(nextSitting, today)) {
+      setSittingError(SITTING_DATE_RANGE_ERROR);
+      announceAssertive(SITTING_DATE_RANGE_ERROR);
+      return;
+    }
+    setSittingError(null);
+    if (nextSitting === savedTargetSitting) return;
+    const prevSitting = savedTargetSitting;
+    const seq = ++saveSeqRef.current;
     setSaving(true);
     setStatus(null);
     try {
@@ -414,6 +417,7 @@ export function SettingsForm({
       });
       if (seq !== saveSeqRef.current) return;
       if (r.ok) {
+        setSavedTargetSitting(nextSitting);
         setStatus({tone: 'ok', text: 'Saved.'});
         announcePolite('Saved.');
         return;
@@ -423,7 +427,7 @@ export function SettingsForm({
       announceAssertive(r.message);
     } catch {
       if (seq !== saveSeqRef.current) return;
-      const msg = 'Could not save sitting month. Check your connection and try again.';
+      const msg = 'Could not save exam date. Check your connection and try again.';
       setTargetSitting(prevSitting);
       setStatus({tone: 'error', text: msg});
       announceAssertive(msg);
@@ -987,24 +991,17 @@ export function SettingsForm({
           </div>
 
           <div className="rd-set-row rd-set-row--static rd-set-row--rule">
-            <div className="rd-set-row__main">
-              <label htmlFor="settings-target-sitting" className="rd-set-row__title">
-                Target sitting
-              </label>
-            </div>
-            <select
+            <ExamDateField
               id="settings-target-sitting"
-              className="rd-set-select"
+              label="Exam date"
               value={targetSitting}
-              onChange={(e) => void handleTargetSitting(e.target.value)}
-            >
-              <option value="">Not set</option>
-              {availableSittingOptions.map((opt) => (
-                <option key={opt.value} value={opt.value}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
+              today={today}
+              onChange={(nextValue) => void handleTargetSitting(nextValue)}
+              hint={examDateSummary}
+              error={sittingError}
+              showClear
+              className="rd-set-exam-date"
+            />
           </div>
 
           <div className="rd-set-row rd-set-row--static rd-set-row--rule">

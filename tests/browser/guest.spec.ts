@@ -469,7 +469,7 @@ test('new guest sets exam target on the setup screen and sees it hydrated and pe
  const future=new Date();
  future.setUTCDate(future.getUTCDate()+45);
  const examDate=future.toISOString().slice(0,10);
- await page.getByLabel('Target exam date (optional)').fill(examDate);
+ await page.getByLabel('Exam date').fill(examDate);
  await page.getByText('90 min').click();
  await page.getByRole('button',{name:'Save and continue'}).click();
  await expect(page).toHaveURL(/\/$/);

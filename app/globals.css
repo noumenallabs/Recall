@@ -1043,6 +1043,43 @@ article {
   color: var(--trap);
 }
 
+.exam-date-field {
+  min-width: 0;
+}
+
+.exam-date-field .ui-input {
+  font-variant-numeric: tabular-nums;
+}
+
+.exam-date-field__clear {
+  flex: none;
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.exam-date-field__clear:hover:not(:disabled) {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.exam-date-field__clear:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.exam-date-field__clear:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 /* ---------- Chips and tags ---------- */
 
 .ui-chip {
