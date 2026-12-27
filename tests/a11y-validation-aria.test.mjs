@@ -84,3 +84,26 @@ test('Timeline exposes aria-current="step" and sr-only step states', () => {
   assert.match(timeline, /pending: 'Pending'/);
   assert.match(timeline, /<span className="sr-only">\{STATE_LABEL\[step\.state\]\}: <\/span>/);
 });
+
+test('Access sign-in form uses TextField, noValidate, useAnnouncer, and typed error guidance', () => {
+  const access = src('app/access.tsx');
+  assert.match(access, /import \{TextField\} from '\.\.\/components\/ui\/Field'/);
+  assert.match(access, /import \{useAnnouncer\} from '\.\.\/components\/ui\/LiveRegion'/);
+  assert.match(access, /<form className="accessform" action=\{act\} noValidate>/);
+  assert.match(access, /<TextField[\s\S]*?id="email"[\s\S]*?label="Invited email"[\s\S]*?required[\s\S]*?error=\{emailError\}/);
+  assert.match(
+    access,
+    /<TextField[\s\S]*?id="token"[\s\S]*?label="Email code"[\s\S]*?hint="6 to 10 digits from your sign-in email\."[\s\S]*?inputMode="numeric"[\s\S]*?autoComplete="one-time-code"[\s\S]*?maxLength=\{10\}[\s\S]*?required[\s\S]*?error=\{tokenError\}/,
+  );
+  assert.match(access, /announceAssertive\(state\.message\)/);
+  assert.match(access, /announcePolite\(state\.message\)/);
+  assert.match(access, /formNoValidate/);
+  assert.doesNotMatch(access, /role="status"/);
+
+  const actions = src('app/actions.ts');
+  assert.match(actions, /type SignInState=\{[^}]*tone\?:'ok'\|'error'/);
+  assert.match(actions, /return \{step:'email',tone:'error',message:'Enter your invited email address\.'\}/);
+  assert.match(actions, /return \{step:'code',email,tone:'ok',message:'If this address is invited, a code will arrive shortly\.'\}/);
+  assert.match(actions, /return \{step,email,tone:'error',message:'Enter the 6 to 10 digit numeric code from your email\.'\}/);
+  assert.match(actions, /return \{step,email,tone:'error',message:'That code is invalid or expired\. Try again or request a new code\.'\}/);
+});
