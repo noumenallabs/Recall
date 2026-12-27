@@ -12,6 +12,7 @@ concurrency:
 jobs:
   check-and-build:
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -41,6 +42,7 @@ jobs:
 
   native-pg:
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -83,6 +85,7 @@ jobs:
     name: e2e-fixture (${{ matrix.suite }})
     needs: [check-and-build]
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -141,6 +144,7 @@ jobs:
     name: e2e-pg (${{ matrix.suite }})
     needs: [check-and-build]
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -209,6 +213,7 @@ jobs:
     if: always()
     needs: [check-and-build, native-pg, e2e-fixture, e2e-pg, video-checks, medmcqa-checks]
     runs-on: ubuntu-24.04
+    timeout-minutes: 5
     steps:
       - name: Verify all required checks passed
         env:
@@ -233,6 +238,7 @@ jobs:
 
   video-checks:
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -254,6 +260,7 @@ jobs:
 
   medmcqa-checks:
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
         with:
