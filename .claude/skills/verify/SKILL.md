@@ -15,6 +15,7 @@ node --test tests/design-tokens.test.mjs tests/ux-contracts.test.mjs   # seconds
 npm run typecheck
 npm test            # about 3 minutes, uses PGlite, no database needed
 npm run build
+npm run check:bundles -- --strict
 npm run test:e2e    # needs the build; review desk with fixture data, mobile and desktop
 ```
 
