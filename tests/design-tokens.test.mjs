@@ -73,6 +73,7 @@ const ZERO_INLINE_STYLE_FILES = [
   'components/student/GuestUpgradeForm.tsx',
   'components/student/SignOutForm.tsx',
   'app/(student)/settings/page.tsx',
+  'components/student/charts/ConceptExplorer.tsx',
 ];
 
 function tokenBlock() {

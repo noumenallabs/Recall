@@ -490,28 +490,33 @@ function screen(name: string, query: Record<string, string | string[] | undefine
       const answered = displayConcepts.reduce((s, c) => s + c.answered, 0);
       const correct = displayConcepts.reduce((s, c) => s + c.correct, 0);
       const wrong = displayConcepts.reduce((s, c) => s + c.wrong, 0);
-      return (
-        <div className="student-stack">
+      const overview = (
+        <>
           <p className="ui-caption"><Link className="student-back" href="/bank">All questions</Link></p>
           <div className="subject-head">
             <SubjectMark subject={subject} size={56} />
-            <h1 className="student-h1">{subject}</h1>
+            <h1 className="rd-h1">{subject}</h1>
           </div>
           <p className="student-muted">
             {n(total)} questions in {n(displayConcepts.length)} concepts. {n(answered)} answered, {n(wrong)} to fix.
           </p>
-          <ChartTip>
-            <CoverageBar right={correct} wrong={wrong} total={total} label={subject} />
-          </ChartTip>
-          <CoverageLegend />
-          <SubjectPracticeShell
-            subject={subject}
-            concepts={displayConcepts}
-            poolCounts={{unseen: isDone ? 0 : 14, wrong: 5, guessed_right: 3, confident_miss: 2, due_week: 4, saved: 1, all: total}}
-            initialSetSize={20}
-            preview
-          />
-        </div>
+          <div className="rd-subject-coverage">
+            <ChartTip>
+              <CoverageBar right={correct} wrong={wrong} total={total} label={subject} />
+            </ChartTip>
+            <CoverageLegend />
+          </div>
+        </>
+      );
+      return (
+        <SubjectPracticeShell
+          subject={subject}
+          concepts={displayConcepts}
+          poolCounts={{unseen: isDone ? 0 : 14, wrong: 5, guessed_right: 3, confident_miss: 2, due_week: 4, saved: 1, all: total}}
+          initialSetSize={20}
+          overview={overview}
+          preview
+        />
       );
     }
     case 'bank-practice':

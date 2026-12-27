@@ -169,6 +169,43 @@
   min-width: 0;
 }
 
+.rd-subject-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.rd-subject-overview {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  min-width: 0;
+}
+
+.rd-subject-overview > .ui-caption,
+.rd-subject-overview > .student-muted {
+  margin: 0;
+}
+
+.rd-subject-coverage {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.rd-subject-coverage .cov {
+  margin-top: 0;
+}
+
+.rd-subject-overview > .mp-subject-start {
+  margin-top: var(--space-2);
+}
+
+.rd-subject-concepts {
+  min-width: 0;
+}
+
 @media (min-width: 960px) {
   main.rd-bank-page {
     max-width: none;
@@ -180,6 +217,11 @@
     gap: var(--space-7);
     align-items: start;
     margin-top: var(--space-5);
+  }
+  .rd-subject-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-7);
+    align-items: start;
   }
   .rd-bank-builder {
     min-width: 0;
