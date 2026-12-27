@@ -231,8 +231,8 @@ export const dismissExamSetupAction = async () =>
     firstWeek: {baselineDone: false, dailyDone: false, blindSpotRedone: false, gtLogged: false},
   });
 export const setReadingPrefsAction = async () => ok(true);
-export const savePlannerAction = async (input: {examDate: string | null; dailyMinutes: number}) =>
-  ok({targetSitting: input.examDate, dailyMinutes: input.dailyMinutes, dailySize: 20, missedDays: 0});
+export const savePlannerAction = async (input: {examDate: string | null; dailyMinutes: number; weeklySchedule?: number[] | null}) =>
+  ok({targetSitting: input.examDate, dailyMinutes: input.dailyMinutes, weeklySchedule: input.weeklySchedule ?? null, dailySize: 20, missedDays: 0});
 export const savePushSubscriptionAction = async () => ok(true);
 export const deletePushSubscriptionAction = async () => ok(true);
 export const deleteMyDataAction = async () => ok(true);

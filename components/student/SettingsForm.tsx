@@ -12,6 +12,7 @@ import {SelectField, TextField} from '../ui/Field';
 import {useAnnouncer} from '../ui/LiveRegion';
 import type {BankSubject, ConceptRow, LeechAction, Prefs, ReminderChannel, Subject, TextSizePref, ThemePref} from '../../lib/traps';
 import {examMeta, sittingMonthOptions, type SittingMonthOption} from '../../lib/onboarding';
+import {formatRestDaysSummary} from '../../lib/countdown-planner';
 import {readTextSizePref, readThemePref, writeTextSizePref, writeThemePref} from '../../lib/reading-prefs';
 import {
   COMMON_TIMEZONES,
@@ -121,6 +122,7 @@ export function SettingsForm({
   initial,
   initialTargetSitting = null,
   dailyMinutes = 60,
+  weeklySchedule = null,
   sittingOptions,
   pausedCount = 0,
   resolvedReportsCount = 0,
@@ -140,6 +142,7 @@ export function SettingsForm({
   initial: Prefs;
   initialTargetSitting?: string | null;
   dailyMinutes?: number;
+  weeklySchedule?: readonly number[] | null;
   sittingOptions?: readonly SittingMonthOption[];
   pausedCount?: number;
   resolvedReportsCount?: number;
@@ -337,6 +340,11 @@ export function SettingsForm({
     setLeechThresholdInput(String(prev.leechThreshold));
     setLeechAction(prev.leechAction);
   }
+
+  const restDaysSummary = useMemo(
+    () => formatRestDaysSummary(weeklySchedule),
+    [weeklySchedule],
+  );
 
   const tzOptions = COMMON_TIMEZONES.includes(reminderTz)
     ? COMMON_TIMEZONES
@@ -1253,6 +1261,20 @@ export function SettingsForm({
                     {pushNotice.text}
                   </p>
                 ) : null}
+
+                <div className="rd-set-row rd-set-row--static rd-set-row--nested">
+                  <div className="rd-set-row__main">
+                    <p className="rd-set-row__title">Scheduled rest days</p>
+                    <p className="rd-set-meta rd-set-row__sub">
+                      {restDaysSummary
+                        ? `${restDaysSummary} · Reminders pause on rest days.`
+                        : 'None scheduled · Studying 7 days/week.'}
+                    </p>
+                  </div>
+                  <Link href="/progress#planner" className="rd-set-meta">
+                    Edit in planner
+                  </Link>
+                </div>
 
                 {reminder ? (
                   <div className="rd-set-clear-time">

@@ -9,6 +9,7 @@ export interface ReminderCandidate {
   lastRemindedOn: string | null;
   targetSitting: string | null;
   dailyMinutes: number;
+  weeklySchedule?: number[] | null;
   dailySize: number;
   dailyDoneToday: number;
   dueNow: number;

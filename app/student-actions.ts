@@ -525,14 +525,31 @@ function isValidPlannerDate(iso:string):boolean{
  const maxDate=Date.UTC(2100,11,31);
  return parsed.getTime()>=minDate&&parsed.getTime()<=maxDate;
 }
-export async function savePlannerAction(input:{examDate:string|null;dailyMinutes:number}){
+export async function savePlannerAction(input:{examDate:string|null;dailyMinutes:number;weeklySchedule?:number[]|null}){
  if(!input||!Number.isInteger(input.dailyMinutes)||input.dailyMinutes<15||input.dailyMinutes>360)
   return {ok:false,message:'Choose a daily study budget between 15 and 360 minutes.'} as const;
  if(input.examDate!==null&&(typeof input.examDate!=='string'||!isValidPlannerDate(input.examDate)))
   return {ok:false,message:'Pick a valid upcoming exam date.'} as const;
- const r=await run(()=>traps.savePlanner(input.examDate,input.dailyMinutes));
+ let cleanSchedule:number[]|null=null;
+ if(input.weeklySchedule!==undefined&&input.weeklySchedule!==null){
+  if(!Array.isArray(input.weeklySchedule)||input.weeklySchedule.length!==7)
+   return {ok:false,message:'Provide a 7-day weekly study schedule.'} as const;
+  let activeDays=0;
+  const parsed:number[]=[];
+  for(const raw of input.weeklySchedule){
+   if(!Number.isInteger(raw)||(raw!==0&&(raw<15||raw>360)))
+    return {ok:false,message:'Each weekday must be Rest (0 min) or between 15 and 360 minutes.'} as const;
+   if(raw>0)activeDays+=1;
+   parsed.push(raw);
+  }
+  if(activeDays<1)
+   return {ok:false,message:'Keep at least one active study day per week.'} as const;
+  cleanSchedule=parsed;
+ }
+ const r=await run(()=>traps.savePlanner(input.examDate,input.dailyMinutes,cleanSchedule));
  if(r.ok){
   revalidatePath('/');
+  revalidatePath('/practice');
   revalidatePath('/progress');
   revalidatePath('/settings');
  }

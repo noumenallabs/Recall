@@ -48,6 +48,7 @@ export default async function SettingsPage() {
         initial={prefs}
         initialTargetSitting={profile?.targetSitting ?? null}
         dailyMinutes={profile?.dailyMinutes ?? 60}
+        weeklySchedule={profile?.weeklySchedule ?? null}
         sittingOptions={sittingMonthOptions()}
         pausedCount={pausedCount}
         resolvedReportsCount={resolved ?? 0}

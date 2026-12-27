@@ -25,9 +25,9 @@ export type LeechAction='warn'|'suspend'|'off';
 export type LeechNotice={status:'warned'|'suspended';lapses:number;threshold:number};
 export type Prefs={exam:'neetpg'|'inicet';showMarks:boolean;reminder:string|null;reminderTz?:string;reminderEnabled?:boolean;reminderChannel?:ReminderChannel;theme?:ThemePref;textSize?:TextSizePref;
  dailyNewCap?:number|null;dailyReviewCap?:number|null;desiredRetention?:number;leechThreshold?:number;leechAction?:LeechAction};
-export type StudyProfile={exam:'neetpg'|'inicet';showMarks:boolean;reminder:string|null;theme?:ThemePref;textSize?:TextSizePref;targetSitting:string|null;dailyMinutes:number;reminderTz:string;reminderEnabled:boolean;reminderChannel:ReminderChannel;hasPushSubscription:boolean;dailyTarget:number;reviewTarget:number;newTarget:number;missedDays:number;
+export type StudyProfile={exam:'neetpg'|'inicet';showMarks:boolean;reminder:string|null;theme?:ThemePref;textSize?:TextSizePref;targetSitting:string|null;dailyMinutes:number;weeklySchedule?:number[]|null;reminderTz:string;reminderEnabled:boolean;reminderChannel:ReminderChannel;hasPushSubscription:boolean;dailyTarget:number;reviewTarget:number;newTarget:number;missedDays:number;
  dailyNewCap?:number|null;dailyReviewCap?:number|null;desiredRetention?:number;leechThreshold?:number;leechAction?:LeechAction};
-export type SavedPlanner={targetSitting:string|null;dailyMinutes:number;dailyTarget:number;missedDays:number};
+export type SavedPlanner={targetSitting:string|null;dailyMinutes:number;weeklySchedule?:number[]|null;dailyTarget:number;missedDays:number};
 export type LatestGtSummary={gtId:string;name:string;traps:number};
 export type TodayTrapSummary={studyableTraps:number;latestGt:LatestGtSummary|null};
 export type SettingsCounts={conceptCount:number;pausedCount:number};
@@ -345,8 +345,8 @@ export const setPrefs=(p:Prefs)=>exec(
 );
 export const setReadingPrefs=(input:{theme?:ThemePref|null;textSize?:TextSizePref|null})=>exec('select traps.set_reading_prefs($1,$2) as r',[input.theme??null,input.textSize??null]);
 export const studyProfile=()=>optionalRpc<StudyProfile>('select traps.study_profile() as r');
-export const savePlanner=(targetSitting:string|null,dailyMinutes:number)=>
- rpc<SavedPlanner>('select traps.save_planner($1::date,$2) as r',[targetSitting,dailyMinutes]);
+export const savePlanner=(targetSitting:string|null,dailyMinutes:number,weeklySchedule:number[]|null=null)=>
+ rpc<SavedPlanner>('select traps.save_planner($1::date,$2,$3::smallint[]) as r',[targetSitting,dailyMinutes,weeklySchedule]);
 export const savePushSubscription=(input:{endpoint:string;p256dh:string;auth:string})=>
  rpc<boolean>('select traps.save_push_subscription($1,$2,$3) as r',[input.endpoint,input.p256dh,input.auth]);
 export const deletePushSubscription=(endpoint:string|null=null)=>
