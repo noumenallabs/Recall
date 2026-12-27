@@ -192,7 +192,7 @@ export function matchSubjectHint(raw: string | null | undefined, subjects: reado
 }
 
 /** Extracts a subject hint from Anki tags such as `subject::pathology` or bare subject names. */
-export function subjectFromTags(tags: readonly string[], subjects: readonly string[]): string | null {
+function subjectFromTags(tags: readonly string[], subjects: readonly string[]): string | null {
   for (const tag of tags) {
     if (/^subject::/i.test(tag)) {
       const hit = matchSubjectHint(tag.slice('subject::'.length), subjects);
@@ -212,7 +212,7 @@ export function subjectFromTags(tags: readonly string[], subjects: readonly stri
 /**
  * RFC-4180 CSV parser returning rows of fields or a syntax error for unclosed quotes.
  */
-export function parseCsvRecords(input: string, delimiter = ','): {ok: true; records: string[][]} | {ok: false; error: string} {
+function parseCsvRecords(input: string, delimiter = ','): {ok: true; records: string[][]} | {ok: false; error: string} {
   const text = input.replace(/^\uFEFF/, ''); // Strip UTF-8 BOM
   const records: string[][] = [];
   let row: string[] = [];
@@ -598,7 +598,7 @@ export function deterministicRequestKey(namespace: string, seed: string): string
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20, 32)}`;
 }
 
-export function classifyConfidence(matches: ScoredConceptMatch[]): MatchConfidence {
+function classifyConfidence(matches: ScoredConceptMatch[]): MatchConfidence {
   if (matches.length === 0) return 'unmatched';
   const top = matches[0].score;
   if (top >= 80) return 'high';

@@ -8,10 +8,10 @@ const src = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 test('FileUploadButton primitive is exported and encapsulates hidden file input with Button', () => {
   const index = src('components/ui/index.ts');
   assert.match(index, /export \{FileUploadButton\} from '\.\/FileUploadButton'/);
-  assert.match(index, /export type \{FileUploadButtonProps\} from '\.\/FileUploadButton'/);
 
   const comp = src('components/ui/FileUploadButton.tsx');
   assert.match(comp, /^'use client';/);
+  assert.match(comp, /export type FileUploadButtonProps\b/);
   assert.match(comp, /import \{Button, type ButtonProps\} from '\.\/Button'/);
   assert.match(comp, /type="file"/);
   assert.match(comp, /\bhidden\b/);

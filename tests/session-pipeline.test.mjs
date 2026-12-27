@@ -309,6 +309,13 @@ test('pool configuration and single-statement caller routing contracts', () => {
   assert.match(mockSrc, /\bmockBundle\(/);
   assert.doesNotMatch(mockSrc, /\b(studentPrefs|activeMock|recentMocks)\s*\(/);
 
+  const bankSrc = readFileSync('app/(student)/bank/page.tsx', 'utf8');
+  assert.match(bankSrc, /\bbankBundle\(/);
+  assert.doesNotMatch(
+    bankSrc,
+    /\b(bankSubjects|bankPoolSourceCounts|bankSourceCounts|getSetSize|listReleasedContrasts|studentPrefs|recentCustomRuns)\s*\(/,
+  );
+
   const bankSubjectSrc = readFileSync('app/(student)/bank/[subject]/page.tsx', 'utf8');
   assert.match(bankSubjectSrc, /\bbankSubjectBundle\(/);
   assert.doesNotMatch(bankSubjectSrc, /\b(bankConcepts|bankPoolSourceCounts|getSetSize)\s*\(/);
@@ -830,7 +837,33 @@ test('new student route bundles run in 1 checkout against real Recall migrations
   assert.equal(mockRes[1].rows[0]?.r ?? null, null);
   assert.ok(Array.isArray(mockRes[2].rows[0]?.r));
 
-  // 4. bankSubjectBundle (1 checkout via runVerifiedPipelinedBatch)
+  // 4. bankBundle (1 checkout via runVerifiedOnceBatch)
+  let bankConnects = 0;
+  const bankRes = await runVerifiedOnceBatch(
+    async () => {
+      bankConnects += 1;
+      return createClient();
+    },
+    studentId,
+    [
+      'select traps.bank_subjects() as r',
+      "select traps.bank_pool_source_counts(null::text[],null,'any') as r",
+      'select traps.get_set_size() as r',
+      'select traps.list_released_contrasts() as r',
+      'select traps.student_prefs() as r',
+      'select traps.recent_custom_runs(5) as r',
+    ],
+  );
+  assert.equal(bankConnects, 1);
+  assert.equal(bankRes.length, 6);
+  assert.ok(Array.isArray(bankRes[0].rows[0]?.r));
+  assert.equal(typeof bankRes[1].rows[0]?.r?.all, 'number');
+  assert.equal(typeof bankRes[2].rows[0]?.r, 'number');
+  assert.ok(Array.isArray(bankRes[3].rows[0]?.r));
+  assert.ok(bankRes[4].rows[0]?.r === null || typeof bankRes[4].rows[0]?.r === 'object');
+  assert.ok(Array.isArray(bankRes[5].rows[0]?.r));
+
+  // 5. bankSubjectBundle (1 checkout via runVerifiedPipelinedBatch)
   let bankSubjectConnects = 0;
   const bankSubjectRes = await runVerifiedPipelinedBatch(
     async () => {
@@ -850,7 +883,7 @@ test('new student route bundles run in 1 checkout against real Recall migrations
   assert.equal(typeof bankSubjectRes[1].rows[0]?.r?.all, 'number');
   assert.equal(typeof bankSubjectRes[2].rows[0]?.r, 'number');
 
-  // 5. bankPracticeBundle (1 checkout via runVerifiedPipelinedBatch)
+  // 6. bankPracticeBundle (1 checkout via runVerifiedPipelinedBatch)
   let bankPracticeConnects = 0;
   const bankPracticeRes = await runVerifiedPipelinedBatch(
     async () => {

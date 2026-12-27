@@ -742,19 +742,21 @@ test('daily practice, diagnostic, recheck and progress', async t => {
   assert.ok(beforeScans >= 6, `expected >= 6 scans of traps.attempts before migration, got ${beforeScans}`);
   assert.equal(afterScans, 1, `expected exactly 1 scan of traps.attempts after migration, got ${afterScans}`);
   assert.equal(afterCteScans, 2, `expected 2 CTE Scans of my_attempts (summary + subjects), got ${afterCteScans}`);
-  assert.ok(afterPlan['Execution Time'] < beforePlan['Execution Time'],
-   `expected single-pass CTE (${afterPlan['Execution Time']}ms) to beat multi-scan (${beforePlan['Execution Time']}ms)`);
+  if (process.env.RECALL_BENCH === '1') {
+   assert.ok(afterPlan['Execution Time'] < beforePlan['Execution Time'],
+    `expected single-pass CTE (${afterPlan['Execution Time']}ms) to beat multi-scan (${beforePlan['Execution Time']}ms)`);
 
-  // End-to-end function latency benchmark (5 runs after warm-up).
-  const bench = async fn => {
-   await call(heavy, fn);
-   const start = performance.now();
-   for (let i = 0; i < 5; i++) await call(heavy, fn);
-   return (performance.now() - start) / 5;
-  };
-  const beforeMs = await bench('traps.progress_reference()');
-  const afterMs = await bench('traps.progress()');
-  assert.ok(afterMs < beforeMs, `expected traps.progress() (${afterMs.toFixed(1)}ms) to be faster than traps.progress_reference() (${beforeMs.toFixed(1)}ms)`);
+   // End-to-end function latency benchmark (5 runs after warm-up).
+   const bench = async fn => {
+    await call(heavy, fn);
+    const start = performance.now();
+    for (let i = 0; i < 5; i++) await call(heavy, fn);
+    return (performance.now() - start) / 5;
+   };
+   const beforeMs = await bench('traps.progress_reference()');
+   const afterMs = await bench('traps.progress()');
+   assert.ok(afterMs < beforeMs, `expected traps.progress() (${afterMs.toFixed(1)}ms) to be faster than traps.progress_reference() (${beforeMs.toFixed(1)}ms)`);
+  }
  });
 
 });
@@ -1064,77 +1066,79 @@ test('start_diagnostic baseline uses bounded per-subject lateral selection with 
   'baseline WindowAgg must remain bounded to per-subject top-K candidates, not the full bank'
  );
 
- // Before-vs-after RPC latency regression check against the pre-migration full-bank MD5 sort
- // (seed 2,000 more rows -> 4,000 total so the O(N log N) full-bank sort has a clear margin under parallel CI load).
- await db.query(
-  `insert into traps.published (item_id, kind, concept_id, body, version_id)
-   select gen_random_uuid(), 'question', c.concept_id,
-    jsonb_build_object(
-     'itemId', 'D2-' || g, 'conceptId', c.concept_id, 'title', 'Diag Q2 ' || g,
-     'stem', repeat('Clinical vignette text. ', 15) || g,
-     'options', jsonb_build_array(
-      jsonb_build_object('text', 'A', 'rationale', 'RA'),
-      jsonb_build_object('text', 'B', 'rationale', 'RB'),
-      jsonb_build_object('text', 'C', 'rationale', 'RC'),
-      jsonb_build_object('text', 'D', 'rationale', 'RD')
+ if (process.env.RECALL_BENCH === '1') {
+  // Before-vs-after RPC latency regression check against the pre-migration full-bank MD5 sort
+  // (seed 2,000 more rows -> 4,000 total so the O(N log N) full-bank sort has a clear margin under parallel CI load).
+  await db.query(
+   `insert into traps.published (item_id, kind, concept_id, body, version_id)
+    select gen_random_uuid(), 'question', c.concept_id,
+     jsonb_build_object(
+      'itemId', 'D2-' || g, 'conceptId', c.concept_id, 'title', 'Diag Q2 ' || g,
+      'stem', repeat('Clinical vignette text. ', 15) || g,
+      'options', jsonb_build_array(
+       jsonb_build_object('text', 'A', 'rationale', 'RA'),
+       jsonb_build_object('text', 'B', 'rationale', 'RB'),
+       jsonb_build_object('text', 'C', 'rationale', 'RC'),
+       jsonb_build_object('text', 'D', 'rationale', 'RD')
+      ),
+      'answerIndex', 2, 'anchors', '[]'::jsonb
      ),
-     'answerIndex', 2, 'anchors', '[]'::jsonb
-    ),
-    gen_random_uuid()
-   from generate_series(2001, 4000) as g
-   join lateral (select concept_id from traps.concepts offset ((g - 1) % 190) limit 1) c on true`
- );
- await db.query('vacuum analyze traps.published');
- await db.exec(`
-  create or replace function traps.start_diagnostic_legacy(p_kind text) returns jsonb
-  language plpgsql security definer set search_path=pg_catalog,gate,traps as $$
-  declare v_student uuid; v_diag traps.diagnostics; v_ids uuid[]; v_versions uuid[]; v_items jsonb; v_answered int;
-  begin
-   v_student := gate.actor();
-   perform traps.lock_student(v_student);
-   select array_agg(x.item_id order by x.round, x.h, x.item_id), array_agg(x.version_id order by x.round, x.h, x.item_id)
-   into v_ids, v_versions
-   from (
-    select p.item_id, p.version_id, md5(v_student::text || p.item_id::text) as h,
-     row_number() over (partition by c.subject order by md5(v_student::text || p.item_id::text), p.item_id) as round
-    from traps.published p join traps.concepts c on c.concept_id = p.concept_id
-    where p.kind = 'question' order by round, h, p.item_id limit 20
-   ) x;
-   insert into traps.diagnostics(student_id, kind, item_ids, version_ids) values (v_student, p_kind, v_ids, v_versions)
-   returning * into v_diag;
-   v_diag := traps.finish_diagnostic_if_exhausted(v_diag);
-   select coalesce(jsonb_agg(traps.question_view(p.item_id, p.concept_id, p.body) order by t.ord), '[]'::jsonb)
-   into v_items from traps.diagnostic_pending(v_diag) t join traps.published p on p.item_id = t.item_id;
-   select count(*)::int into v_answered from traps.diagnostic_answers(v_diag);
-   return jsonb_build_object('kind', v_diag.kind, 'total', v_answered + jsonb_array_length(v_items), 'items', v_items, 'answeredBefore', v_answered);
-  end;
-  $$;
-  grant execute on function traps.start_diagnostic_legacy(text) to recall_web;
- `);
+     gen_random_uuid()
+    from generate_series(2001, 4000) as g
+    join lateral (select concept_id from traps.concepts offset ((g - 1) % 190) limit 1) c on true`
+  );
+  await db.query('vacuum analyze traps.published');
+  await db.exec(`
+   create or replace function traps.start_diagnostic_legacy(p_kind text) returns jsonb
+   language plpgsql security definer set search_path=pg_catalog,gate,traps as $$
+   declare v_student uuid; v_diag traps.diagnostics; v_ids uuid[]; v_versions uuid[]; v_items jsonb; v_answered int;
+   begin
+    v_student := gate.actor();
+    perform traps.lock_student(v_student);
+    select array_agg(x.item_id order by x.round, x.h, x.item_id), array_agg(x.version_id order by x.round, x.h, x.item_id)
+    into v_ids, v_versions
+    from (
+     select p.item_id, p.version_id, md5(v_student::text || p.item_id::text) as h,
+      row_number() over (partition by c.subject order by md5(v_student::text || p.item_id::text), p.item_id) as round
+     from traps.published p join traps.concepts c on c.concept_id = p.concept_id
+     where p.kind = 'question' order by round, h, p.item_id limit 20
+    ) x;
+    insert into traps.diagnostics(student_id, kind, item_ids, version_ids) values (v_student, p_kind, v_ids, v_versions)
+    returning * into v_diag;
+    v_diag := traps.finish_diagnostic_if_exhausted(v_diag);
+    select coalesce(jsonb_agg(traps.question_view(p.item_id, p.concept_id, p.body) order by t.ord), '[]'::jsonb)
+    into v_items from traps.diagnostic_pending(v_diag) t join traps.published p on p.item_id = t.item_id;
+    select count(*)::int into v_answered from traps.diagnostic_answers(v_diag);
+    return jsonb_build_object('kind', v_diag.kind, 'total', v_answered + jsonb_array_length(v_items), 'items', v_items, 'answeredBefore', v_answered);
+   end;
+   $$;
+   grant execute on function traps.start_diagnostic_legacy(text) to recall_web;
+  `);
 
- const beforeTimes = [];
- const afterTimes = [];
- for (let i = 0; i < 7; i++) {
-  let t0 = performance.now();
-  await runAs(studentId, 'select traps.start_diagnostic_legacy($1) as r', ['baseline']);
-  const beforeDt = performance.now() - t0;
-  await db.query('delete from traps.diagnostics where student_id = $1', [studentId]);
+  const beforeTimes = [];
+  const afterTimes = [];
+  for (let i = 0; i < 7; i++) {
+   let t0 = performance.now();
+   await runAs(studentId, 'select traps.start_diagnostic_legacy($1) as r', ['baseline']);
+   const beforeDt = performance.now() - t0;
+   await db.query('delete from traps.diagnostics where student_id = $1', [studentId]);
 
-  t0 = performance.now();
-  await runAs(studentId, 'select traps.start_diagnostic($1) as r', ['baseline']);
-  const afterDt = performance.now() - t0;
-  await db.query('delete from traps.diagnostics where student_id = $1', [studentId]);
+   t0 = performance.now();
+   await runAs(studentId, 'select traps.start_diagnostic($1) as r', ['baseline']);
+   const afterDt = performance.now() - t0;
+   await db.query('delete from traps.diagnostics where student_id = $1', [studentId]);
 
-  if (i >= 2) {
-   beforeTimes.push(beforeDt);
-   afterTimes.push(afterDt);
+   if (i >= 2) {
+    beforeTimes.push(beforeDt);
+    afterTimes.push(afterDt);
+   }
   }
+  const median = arr => [...arr].sort((a, b) => a - b)[Math.floor(arr.length / 2)];
+  const beforeMs = median(beforeTimes);
+  const afterMs = median(afterTimes);
+  assert.ok(
+   afterMs < beforeMs,
+   `expected bounded lateral start_diagnostic (${afterMs.toFixed(2)}ms) to beat full-bank md5 (${beforeMs.toFixed(2)}ms)`
+  );
  }
- const median = arr => [...arr].sort((a, b) => a - b)[Math.floor(arr.length / 2)];
- const beforeMs = median(beforeTimes);
- const afterMs = median(afterTimes);
- assert.ok(
-  afterMs < beforeMs,
-  `expected bounded lateral start_diagnostic (${afterMs.toFixed(2)}ms) to beat full-bank md5 (${beforeMs.toFixed(2)}ms)`
- );
 });

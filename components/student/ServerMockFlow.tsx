@@ -32,11 +32,14 @@ import {
   mockSwitchTakeaway,
   trackAnswerSelection,
 } from '../../lib/answer-changes';
-import {realActions} from './actions';
+import {useStudentActions} from './actions-context';
 import {formatDay} from './format';
 import {ExamTools} from './ExamTools';
+import {FocusHeader} from './FocusHeader';
 import {HighlightableStem} from './HighlightableStem';
 import {ReadingControlsButton} from './ReadingControlsButton';
+import {useShortcutsEnabled} from './shortcuts-pref';
+import {useReviewShortcuts} from './useReviewShortcuts';
 
 const PROFILES: ReadonlyArray<{id: MockProfileId; title: string; meta: string}> = [
   {id: 'neet-pg', title: 'NEET-PG', meta: 'Up to 180 questions · 5 sections · +4 / −1 · break-even 20%'},
@@ -118,7 +121,10 @@ export function MockCountdownTimer({
 
   useEffect(() => {
     expiredRef.current = false;
+    announcedMilestonesRef.current.clear();
     const initialLeft = Math.max(0, deadlineEpoch - Date.now());
+    prevRemainingMsRef.current = initialLeft;
+    setLowTimeAnnounced(false);
     setRemainingMs(initialLeft);
     if (initialRemainingMs <= 0 || initialLeft === 0) {
       setRemainingMs(0);
@@ -215,12 +221,16 @@ export function ServerMockFlow({
   defaultProfile = 'neet-pg',
   initialSession = null,
   recent = [],
+  preview = false,
 }: {
   defaultProfile?: MockProfileId;
   initialSession?: ServerMockSession | null;
   recent?: ReadonlyArray<RecentMockRow>;
+  preview?: boolean;
 }) {
+  const {actions: act} = useStudentActions();
   const {announceAssertive} = useAnnouncer();
+  const [shortcutsEnabled] = useShortcutsEnabled();
   const [profile, setProfile] = useState<MockProfileId>(initialSession?.profileId ?? defaultProfile);
   const [session, setSession] = useState<ServerMockSession | null>(initialSession);
   const [items, setItems] = useState<ServerMockItem[]>(() => initialSession?.items ?? []);
@@ -295,9 +305,9 @@ export function ServerMockFlow({
   const initFlusher = useCallback((sessionId: string) => {
     flusherRef.current?.dispose();
     flusherRef.current = createMockAnswerFlusher({
-      saveBatch: (answers) => realActions.saveMockAnswersAction({sessionId, answers}),
+      saveBatch: (answers) => act.saveMockAnswersAction({sessionId, answers}),
     });
-  }, []);
+  }, [act]);
 
   useEffect(() => {
     if (initialSession && !flusherRef.current) {
@@ -342,7 +352,7 @@ export function ServerMockFlow({
     if (busy) return;
     setBusy(true);
     setError(null);
-    const r = await realActions.startMockAction(profile);
+    const r = await act.startMockAction(profile);
     setBusy(false);
     if (!r.ok || !r.data) {
       const msg = r.ok ? 'Could not start mock.' : r.message;
@@ -356,25 +366,42 @@ export function ServerMockFlow({
   const isDeadlineError = (msg?: string) =>
     msg === 'The time limit for this mock has passed.' || msg === 'The time limit for this section has passed.';
 
-  const finishMock = useCallback(async (reason: 'manual' | 'timer' = 'manual') => {
-    if (!session || transitionInFlightRef.current) return;
-    transitionInFlightRef.current = true;
-    setBusy(true);
-    setError(null);
-    commitElapsedForIndex(prevIndexRef.current, {keepRunning: false, markDirty: true});
-    const flushed = await flusherRef.current?.drain();
-    if (flushed && !flushed.ok) {
-      if (reason === 'manual' || !isDeadlineError(flushed.message)) {
-        transitionInFlightRef.current = false;
+  const runTransition = useCallback(
+    async <T,>(
+      reason: 'manual' | 'timer',
+      action: (activeSession: ServerMockSession) => Promise<T>,
+    ): Promise<{session: ServerMockSession; result: T} | null> => {
+      if (!session || transitionInFlightRef.current) return null;
+      const activeSession = session;
+      transitionInFlightRef.current = true;
+      setBusy(true);
+      setError(null);
+      try {
+        commitElapsedForIndex(prevIndexRef.current, {keepRunning: false, markDirty: true});
+        const flushed = await flusherRef.current?.drain();
+        if (flushed && !flushed.ok) {
+          if (reason === 'manual' || !isDeadlineError(flushed.message)) {
+            getQuestionTimer().reset(typeof document === 'undefined' || document.visibilityState !== 'hidden');
+            setError(flushed.message || 'Could not save your latest answers. Check your connection and try again.');
+            return null;
+          }
+        }
+        const result = await action(activeSession);
+        return {session: activeSession, result};
+      } finally {
         setBusy(false);
-        getQuestionTimer().reset(typeof document === 'undefined' || document.visibilityState !== 'hidden');
-        setError(flushed.message || 'Could not save your latest answers. Check your connection and try again.');
-        return;
+        transitionInFlightRef.current = false;
       }
-    }
-    const r = await realActions.submitMockAction(session.sessionId);
-    setBusy(false);
-    transitionInFlightRef.current = false;
+    },
+    [commitElapsedForIndex, getQuestionTimer, session],
+  );
+
+  const finishMock = useCallback(async (reason: 'manual' | 'timer' = 'manual') => {
+    const transition = await runTransition(reason, (activeSession) =>
+      act.submitMockAction(activeSession.sessionId),
+    );
+    if (!transition) return;
+    const {session: activeSession, result: r} = transition;
     if (!r.ok || !r.data) {
       const msg = r.ok ? 'Could not submit mock.' : r.message;
       getQuestionTimer().reset(typeof document === 'undefined' || document.visibilityState !== 'hidden');
@@ -385,7 +412,7 @@ export function ServerMockFlow({
     flusherRef.current?.dispose();
     flusherRef.current = null;
     if (typeof window !== 'undefined') {
-      clearMockSessionAnnotations(window.sessionStorage, session.sessionId);
+      clearMockSessionAnnotations(window.sessionStorage, activeSession.sessionId);
     }
     setAnnotations({eliminated: [], highlights: []});
     const submitted = r.data;
@@ -394,8 +421,8 @@ export function ServerMockFlow({
       const nextRow: RecentMockRow = {
         sessionId: submitted.sessionId,
         profileId: submitted.profileId,
-        customBlock: submitted.customBlock ?? session.customBlock ?? null,
-        startedAt: session.startedAt,
+        customBlock: submitted.customBlock ?? activeSession.customBlock ?? null,
+        startedAt: activeSession.startedAt,
         submittedAt: submitted.submittedAt,
         score: submitted.score,
         maxScore: submitted.maxScore,
@@ -409,34 +436,21 @@ export function ServerMockFlow({
     setSession(null);
     setConfirmAdvance(false);
     setConfirmSubmit(false);
-  }, [announceAssertive, commitElapsedForIndex, getQuestionTimer, session]);
+  }, [act, announceAssertive, getQuestionTimer, runTransition]);
 
   const advanceSection = useCallback(async (reason: 'manual' | 'timer' = 'manual') => {
-    if (!session || transitionInFlightRef.current) return;
-    transitionInFlightRef.current = true;
-    setBusy(true);
-    setError(null);
-    commitElapsedForIndex(prevIndexRef.current, {keepRunning: false, markDirty: true});
-    const flushed = await flusherRef.current?.drain();
-    if (flushed && !flushed.ok) {
-      if (reason === 'manual' || !isDeadlineError(flushed.message)) {
-        transitionInFlightRef.current = false;
-        setBusy(false);
-        getQuestionTimer().reset(typeof document === 'undefined' || document.visibilityState !== 'hidden');
-        setError(flushed.message || 'Could not save your latest answers. Check your connection and try again.');
-        return;
-      }
-    }
-    const r = await realActions.advanceMockSectionAction(session.sessionId, session.activeSectionIndex);
-    setBusy(false);
-    transitionInFlightRef.current = false;
+    const transition = await runTransition(reason, (activeSession) =>
+      act.advanceMockSectionAction(activeSession.sessionId, activeSession.activeSectionIndex),
+    );
+    if (!transition) return;
+    const {result: r} = transition;
     if (!r.ok || !r.data) {
       getQuestionTimer().reset(typeof document === 'undefined' || document.visibilityState !== 'hidden');
       setError(r.ok ? 'Could not advance to the next section.' : r.message);
       return;
     }
     applySession(r.data);
-  }, [applySession, commitElapsedForIndex, getQuestionTimer, session]);
+  }, [act, applySession, getQuestionTimer, runTransition]);
 
   const activeSection = useMemo(() => (session ? getActiveSection(session) : null), [session]);
   const activeItem = session ? (items[currentIndex] ?? null) : null;
@@ -489,8 +503,29 @@ export function ServerMockFlow({
       }
       void flusherRef.current?.flushNow();
       getQuestionTimer().reset(typeof document === 'undefined' || document.visibilityState !== 'hidden');
-    } else if (!getQuestionTimer().isRunning() && (typeof document === 'undefined' || document.visibilityState !== 'hidden')) {
-      getQuestionTimer().start();
+    } else {
+      const opening = itemsRef.current[currentIndex];
+      if (opening && !opening.visited) {
+        const visitedOpening = {...opening, visited: true};
+        const updated = itemsRef.current.map((it, idx) => (idx === currentIndex ? visitedOpening : it));
+        itemsRef.current = updated;
+        setItems(updated);
+        flusherRef.current?.markDirty({
+          itemIndex: visitedOpening.itemIndex,
+          selectedIndices: visitedOpening.selectedIndices,
+          ...(visitedOpening.initialSelectedIndices !== undefined
+            ? {initialSelectedIndices: visitedOpening.initialSelectedIndices}
+            : {}),
+          ...(visitedOpening.changeCount !== undefined ? {changeCount: visitedOpening.changeCount} : {}),
+          confidence: visitedOpening.confidence,
+          marked: visitedOpening.marked,
+          visited: true,
+          ...(visitedOpening.elapsedMs != null ? {elapsedMs: visitedOpening.elapsedMs} : {}),
+        });
+      }
+      if (!getQuestionTimer().isRunning() && (typeof document === 'undefined' || document.visibilityState !== 'hidden')) {
+        getQuestionTimer().start();
+      }
     }
     prevIndexRef.current = currentIndex;
   }, [activeSection, commitElapsedForIndex, currentIndex, getQuestionTimer, session]);
@@ -516,10 +551,131 @@ export function ServerMockFlow({
       .map((it) => ({
         index: it.itemIndex,
         label: String(it.itemIndex + 1),
-        answered: it.selectedIndices.length > 0 && it.confidence !== null,
+        answered: it.selectedIndices.length > 0,
         marked: it.marked,
+        visited: it.visited || it.itemIndex === currentIndex,
       }));
-  }, [activeSection, items]);
+  }, [activeSection, currentIndex, items]);
+
+  function goToQuestion(nextIdx: number) {
+    if (!activeSection) return;
+    const clamped = Math.max(activeSection.startIndex, Math.min(activeSection.endIndex - 1, nextIdx));
+    if (clamped === currentIndex) return;
+    setCurrentIndex(clamped);
+  }
+
+  function updateCurrent(patch: Partial<ServerMockItem>) {
+    if (!activeItem) return;
+    const delta = getQuestionTimer().consume();
+    const current = itemsRef.current[currentIndex] ?? activeItem;
+    const baseElapsed = current.elapsedMs ?? 0;
+    const nextElapsedMs =
+      delta > 0 || current.elapsedMs != null
+        ? Math.min(MAX_QUESTION_ELAPSED_MS, Math.max(0, baseElapsed + delta))
+        : undefined;
+    let selectionFields: Partial<ServerMockItem> = {};
+    if (patch.selectedIndices !== undefined) {
+      const tracked = trackAnswerSelection(
+        {
+          selectedIndices: current.selectedIndices,
+          initialSelectedIndices: current.initialSelectedIndices ?? null,
+          lastNonEmptySelectedIndices: lastNonEmptyRef.current.get(current.itemIndex) ?? null,
+          changeCount: current.changeCount ?? 0,
+        },
+        patch.selectedIndices,
+      );
+      if (tracked.lastNonEmptySelectedIndices !== null) {
+        lastNonEmptyRef.current.set(current.itemIndex, tracked.lastNonEmptySelectedIndices);
+      }
+      selectionFields = {
+        selectedIndices: tracked.selectedIndices,
+        initialSelectedIndices: tracked.initialSelectedIndices,
+        changeCount: tracked.changeCount,
+      };
+    }
+    const next: ServerMockItem = {
+      ...current,
+      ...patch,
+      ...selectionFields,
+      visited: true,
+      ...(nextElapsedMs !== undefined ? {elapsedMs: nextElapsedMs} : {}),
+    };
+    const updated = itemsRef.current.map((it, idx) => (idx === currentIndex ? next : it));
+    itemsRef.current = updated;
+    setItems(updated);
+    flusherRef.current?.markDirty({
+      itemIndex: next.itemIndex,
+      selectedIndices: next.selectedIndices,
+      ...(next.initialSelectedIndices !== undefined
+        ? {initialSelectedIndices: next.initialSelectedIndices}
+        : {}),
+      ...(next.changeCount !== undefined ? {changeCount: next.changeCount} : {}),
+      confidence: next.confidence,
+      marked: next.marked,
+      visited: true,
+      ...(nextElapsedMs !== undefined ? {elapsedMs: nextElapsedMs} : {}),
+    });
+  }
+
+  function updateAnnotations(next: MockItemAnnotations) {
+    setAnnotations(next);
+    if (session && activeItem && typeof window !== 'undefined') {
+      writeMockAnnotations(window.sessionStorage, session.sessionId, activeItem.itemId, next);
+    }
+  }
+
+  function handleSelectOption(idx: number, multiple: boolean) {
+    if (!activeItem) return;
+    const next = applyOptionSelection(activeItem.selectedIndices, annotations.eliminated, idx, multiple);
+    updateCurrent({selectedIndices: next.selected});
+    if (next.eliminated.length !== annotations.eliminated.length) {
+      updateAnnotations({...annotations, eliminated: next.eliminated});
+    }
+  }
+
+  function handleToggleEliminate(idx: number) {
+    if (!activeItem) return;
+    const next = applyOptionElimination(activeItem.selectedIndices, annotations.eliminated, idx);
+    updateAnnotations({...annotations, eliminated: next.eliminated});
+    if (next.selected.length !== activeItem.selectedIndices.length) {
+      updateCurrent({selectedIndices: next.selected});
+    }
+  }
+
+  useReviewShortcuts({
+    enabled: Boolean(session && activeSection && activeItem) && !result && !confirmAdvance && !confirmSubmit,
+    phase: 'mock',
+    optionCount: activeItem?.options.length ?? 0,
+    hasSelection: (activeItem?.selectedIndices.length ?? 0) > 0,
+    locked: busy,
+    canAskConfidence: true,
+    onSelectOption: (idx) => {
+      if (!activeItem) return;
+      handleSelectOption(idx, activeItem.selectionKind === 'multiple');
+    },
+    onEliminateOption: (idx) => {
+      handleToggleEliminate(idx);
+    },
+    onSelectConfidence: (val) => {
+      if (!activeItem || activeItem.selectedIndices.length === 0) return;
+      updateCurrent({confidence: val});
+    },
+    onToggleMark: () => {
+      if (!activeItem) return;
+      updateCurrent({marked: !activeItem.marked});
+    },
+    onClear: () => {
+      if (!activeItem) return;
+      if (activeItem.selectedIndices.length === 0 && activeItem.confidence === null) return;
+      updateCurrent({selectedIndices: [], confidence: null});
+    },
+    onPrev: () => {
+      goToQuestion(currentIndex - 1);
+    },
+    onNext: () => {
+      goToQuestion(currentIndex + 1);
+    },
+  });
 
   // Result screen: "Where the marks went" (§7.2)
   if (result) {
@@ -546,7 +702,8 @@ export function ServerMockFlow({
       : 'muted';
 
     return (
-      <div className="student-stack">
+      <div className="student-stack focus-session">
+        <FocusHeader label="Mock results" exitHref="/traps" />
         <header className="student-section">
           <p className="ui-small student-muted">
             {result.customBlock ? 'Custom block · ' : ''}
@@ -791,95 +948,28 @@ export function ServerMockFlow({
     const hasNextSection = session.activeSectionIndex < session.sections.length - 1;
     const nextSection = hasNextSection ? session.sections[session.activeSectionIndex + 1] : null;
     const unansweredInSection = paletteItems.filter((p) => !p.answered).length;
+    const notVisitedInSection = paletteItems.filter((p) => !p.answered && !p.marked && !p.visited).length;
+    const answeredMarkedInSection = paletteItems.filter((p) => p.answered && p.marked).length;
+    const sectionLockSummary = [
+      unansweredInSection > 0 ? `${unansweredInSection} unanswered` : null,
+      notVisitedInSection > 0 ? `${notVisitedInSection} not visited` : null,
+      answeredMarkedInSection > 0 ? `${answeredMarkedInSection} answered & marked` : null,
+    ].filter(Boolean).join(', ');
     const unansweredInPaper = items.filter((it) => it.selectedIndices.length === 0).length;
+    const notVisitedInPaper = items.filter(
+      (it) => !(it.visited || it.itemIndex === currentIndex) && it.selectedIndices.length === 0 && !it.marked,
+    ).length;
+    const answeredMarkedInPaper = items.filter(
+      (it) => it.selectedIndices.length > 0 && it.marked,
+    ).length;
     const unopenedSections = isCustomBlock ? 0 : Math.max(0, session.sections.length - 1 - session.activeSectionIndex);
     const submitWarning = [
       isCustomBlock ? 'Submit the block now? You can’t change answers after this.' : 'Submit the whole paper now? You can’t change answers after this.',
       unansweredInPaper > 0 ? `${unansweredInPaper} of ${items.length} questions ${unansweredInPaper === 1 ? 'is' : 'are'} unanswered.` : null,
+      notVisitedInPaper > 0 ? `${notVisitedInPaper} not visited.` : null,
+      answeredMarkedInPaper > 0 ? `${answeredMarkedInPaper} answered & marked.` : null,
       unopenedSections > 0 ? `${unopenedSections} ${unopenedSections === 1 ? 'section hasn’t' : 'sections haven’t'} been opened.` : null,
     ].filter(Boolean).join(' ');
-
-    function goToQuestion(nextIdx: number) {
-      if (!activeSection) return;
-      const clamped = Math.max(activeSection.startIndex, Math.min(activeSection.endIndex - 1, nextIdx));
-      if (clamped === currentIndex) return;
-      setCurrentIndex(clamped);
-    }
-
-    function updateCurrent(patch: Partial<ServerMockItem>) {
-      const delta = getQuestionTimer().consume();
-      const current = itemsRef.current[currentIndex] ?? item;
-      const baseElapsed = current.elapsedMs ?? 0;
-      const nextElapsedMs =
-        delta > 0 || current.elapsedMs != null
-          ? Math.min(MAX_QUESTION_ELAPSED_MS, Math.max(0, baseElapsed + delta))
-          : undefined;
-      let selectionFields: Partial<ServerMockItem> = {};
-      if (patch.selectedIndices !== undefined) {
-        const tracked = trackAnswerSelection(
-          {
-            selectedIndices: current.selectedIndices,
-            initialSelectedIndices: current.initialSelectedIndices ?? null,
-            lastNonEmptySelectedIndices: lastNonEmptyRef.current.get(current.itemIndex) ?? null,
-            changeCount: current.changeCount ?? 0,
-          },
-          patch.selectedIndices,
-        );
-        if (tracked.lastNonEmptySelectedIndices !== null) {
-          lastNonEmptyRef.current.set(current.itemIndex, tracked.lastNonEmptySelectedIndices);
-        }
-        selectionFields = {
-          selectedIndices: tracked.selectedIndices,
-          initialSelectedIndices: tracked.initialSelectedIndices,
-          changeCount: tracked.changeCount,
-        };
-      }
-      const next: ServerMockItem = {
-        ...current,
-        ...patch,
-        ...selectionFields,
-        visited: true,
-        ...(nextElapsedMs !== undefined ? {elapsedMs: nextElapsedMs} : {}),
-      };
-      const updated = itemsRef.current.map((it, idx) => (idx === currentIndex ? next : it));
-      itemsRef.current = updated;
-      setItems(updated);
-      flusherRef.current?.markDirty({
-        itemIndex: next.itemIndex,
-        selectedIndices: next.selectedIndices,
-        ...(next.initialSelectedIndices !== undefined
-          ? {initialSelectedIndices: next.initialSelectedIndices}
-          : {}),
-        ...(next.changeCount !== undefined ? {changeCount: next.changeCount} : {}),
-        confidence: next.confidence,
-        marked: next.marked,
-        visited: true,
-        ...(nextElapsedMs !== undefined ? {elapsedMs: nextElapsedMs} : {}),
-      });
-    }
-
-    function updateAnnotations(next: MockItemAnnotations) {
-      setAnnotations(next);
-      if (session && typeof window !== 'undefined') {
-        writeMockAnnotations(window.sessionStorage, session.sessionId, item.itemId, next);
-      }
-    }
-
-    function handleSelectOption(idx: number, multiple: boolean) {
-      const next = applyOptionSelection(item.selectedIndices, annotations.eliminated, idx, multiple);
-      updateCurrent({selectedIndices: next.selected});
-      if (next.eliminated.length !== annotations.eliminated.length) {
-        updateAnnotations({...annotations, eliminated: next.eliminated});
-      }
-    }
-
-    function handleToggleEliminate(idx: number) {
-      const next = applyOptionElimination(item.selectedIndices, annotations.eliminated, idx);
-      updateAnnotations({...annotations, eliminated: next.eliminated});
-      if (next.selected.length !== item.selectedIndices.length) {
-        updateCurrent({selectedIndices: next.selected});
-      }
-    }
 
     return (
       <div className="student-stack focus-session" data-mock-active="true">
@@ -898,7 +988,7 @@ export function ServerMockFlow({
           </h1>
           <div className="et-mock-controls">
             <MockCountdownTimer
-              key={session.sessionId}
+              key={`${session.sessionId}-${activeSection.index}`}
               deadlineEpoch={timerConfig.deadlineEpoch}
               initialRemainingMs={timerConfig.initialRemainingMs}
               onExpire={handleTimerExpire}
@@ -958,6 +1048,7 @@ export function ServerMockFlow({
                       state={isSelected ? 'selected' : isEliminated ? 'eliminated' : 'idle'}
                       role="checkbox"
                       aria-checked={isSelected}
+                      aria-keyshortcuts={shortcutsEnabled ? letter(idx) : undefined}
                       onClick={() => handleSelectOption(idx, true)}
                       onToggleEliminate={() => handleToggleEliminate(idx)}
                     >
@@ -982,6 +1073,7 @@ export function ServerMockFlow({
                       {...optionProps}
                       letter={letter(idx)}
                       state={checked ? 'selected' : isEliminated ? 'eliminated' : 'idle'}
+                      aria-keyshortcuts={shortcutsEnabled ? letter(idx) : undefined}
                       onToggleEliminate={() => handleToggleEliminate(idx)}
                     >
                       {item.options[idx]}
@@ -992,11 +1084,12 @@ export function ServerMockFlow({
             )}
 
             <div className="student-question__confidence">
-              <p className="ui-small"><strong>How sure are you?</strong></p>
+              <p className="ui-small"><strong>How sure are you? (optional)</strong></p>
               <ConfidenceStrip
-                label="How sure are you?"
+                label="How sure are you? (optional)"
                 value={item.confidence}
                 disabled={item.selectedIndices.length === 0}
+                showShortcuts={shortcutsEnabled}
                 onChange={(val: Confidence) => updateCurrent({confidence: val})}
               />
             </div>
@@ -1005,30 +1098,38 @@ export function ServerMockFlow({
               <Button
                 variant="secondary"
                 aria-pressed={item.marked}
+                aria-keyshortcuts={shortcutsEnabled ? 'm' : undefined}
                 onClick={() => updateCurrent({marked: !item.marked})}
               >
                 {item.marked ? 'Marked for review' : 'Mark for review'}
+                {shortcutsEnabled ? <kbd className="mp-kbd" aria-hidden="true">M</kbd> : null}
               </Button>
               <Button
                 variant="ghost"
                 disabled={item.selectedIndices.length === 0 && item.confidence === null}
+                aria-keyshortcuts={shortcutsEnabled ? 'x' : undefined}
                 onClick={() => updateCurrent({selectedIndices: [], confidence: null})}
               >
                 Clear
+                {shortcutsEnabled ? <kbd className="mp-kbd" aria-hidden="true">X</kbd> : null}
               </Button>
               <Button
                 variant="secondary"
                 disabled={currentIndex <= activeSection.startIndex}
+                aria-keyshortcuts={shortcutsEnabled ? 'p' : undefined}
                 onClick={() => goToQuestion(currentIndex - 1)}
               >
                 Previous
+                {shortcutsEnabled ? <kbd className="mp-kbd" aria-hidden="true">P</kbd> : null}
               </Button>
               <Button
                 variant="secondary"
                 disabled={currentIndex >= activeSection.endIndex - 1}
+                aria-keyshortcuts={shortcutsEnabled ? 'n Enter' : 'Enter'}
                 onClick={() => goToQuestion(currentIndex + 1)}
               >
                 Next
+                {shortcutsEnabled ? <kbd className="mp-kbd" aria-hidden="true">N</kbd> : null}
               </Button>
             </div>
           </div>
@@ -1067,7 +1168,7 @@ export function ServerMockFlow({
                   <div className="mp-confirm-box" role="alert">
                     <p className="ui-small">
                       Lock {activeSection.label} permanently? You won’t be able to return to its questions
-                      {unansweredInSection > 0 ? ` (${unansweredInSection} unanswered)` : ''}.
+                      {sectionLockSummary ? ` (${sectionLockSummary})` : ''}.
                     </p>
                     <div className="student-actions-row">
                       <Button size="lg" loading={busy} onClick={() => void advanceSection()}>
@@ -1115,7 +1216,8 @@ export function ServerMockFlow({
 
   // Pre-start screen
   return (
-    <div className="student-stack">
+    <div className="student-stack focus-session">
+      <FocusHeader label="Timed mock" exitHref="/traps" />
       <header className="student-section">
         <h1 className="student-h1">Timed mock</h1>
         <p className="ui-small student-muted">

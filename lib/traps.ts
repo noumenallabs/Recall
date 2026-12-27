@@ -159,11 +159,10 @@ export const myRole=cache(async():Promise<Role|undefined>=>{
 });
 export const overview=()=>rpc<Overview>('select traps.overview() as r');
 export const studentPrefs=()=>optionalRpc<Prefs>('select traps.student_prefs() as r');
-export const todayTrapSummary=()=>optionalRpc<TodayTrapSummary>('select traps.today_trap_summary() as r');
-export const settingsCounts=()=>optionalRpc<SettingsCounts>('select traps.settings_counts() as r');
+const todayTrapSummary=()=>optionalRpc<TodayTrapSummary>('select traps.today_trap_summary() as r');
+const settingsCounts=()=>optionalRpc<SettingsCounts>('select traps.settings_counts() as r');
 export const receipt=(gt:string)=>rpc<Receipt>('select traps.receipt($1::uuid) as r',[gt]);
 export const nextCard=()=>rpcBox<StudyCard>('select traps.next_card() as r');
-export const weakestSubject=()=>rpc<string|null>('select traps.weakest_subject() as r');
 export const hunt=(subject:string,limit=5)=>rpc<HuntItem[]>('select traps.hunt($1,$2) as r',[subject,limit]);
 export const daily=()=>rpc<Daily>('select traps.daily() as r',[],'daily');
 export const dailyExtra=()=>rpc<Daily>('select traps.daily_set(true) as r',[],'daily');
@@ -171,7 +170,6 @@ export const startDiagnostic=(kind:'baseline'|'recheck')=>rpc<Diagnostic>('selec
 export const diagnosticSummary=(kind:'baseline'|'recheck')=>rpc<DiagnosticSummary>('select traps.diagnostic_summary($1) as r',[kind]);
 export const progress=()=>rpc<Progress>('select traps.progress() as r',[],'progress');
 export const home=()=>rpc<Home>('select traps.home() as r',[],'home');
-export const blindSpots=(limit=20)=>rpc<QuizItem[]>('select traps.blind_spots($1) as r',[limit]);
 export const tagMiss=(itemId:string,reason:MissReason)=>exec('select traps.tag_miss($1::uuid,$2) as r',[itemId,reason]);
 export type BankSubject={subject:string;total:number;answered:number;correct:number;wrong:number;concepts:number};
 export type BankConcept={conceptId:string;title:string;total:number;answered:number;correct:number;wrong:number};
@@ -179,7 +177,7 @@ export type BankFilter='unseen'|'wrong'|'all';
 export const bankSubjects=()=>rpc<BankSubject[]>('select traps.bank_subjects() as r');
 export const bankConcepts=(subject:string)=>rpc<BankConcept[]>('select traps.bank_concepts($1) as r',[subject]);
 export type ActivityDay={day:string;answered:number;correct:number};
-export async function activity(days=14):Promise<ActivityDay[]|null>{
+async function activity(days=14):Promise<ActivityDay[]|null>{
  return optionalRpc<ActivityDay[]>('select traps.activity($1) as r',[days]);
 }
 
@@ -196,7 +194,7 @@ export const suspendItem=(itemId:string,mode:Mode='daily')=>
 export const unsuspendItem=(itemId:string)=>
  optionalRpc<SuspendResult>('select traps.unsuspend_item($1::uuid) as r',[itemId]);
 export const suspendedItems=()=>optionalRpc<SuspendedItemRow[]>('select traps.suspended_items() as r');
-export const queueCounts=()=>optionalRpc<QueueCounts>('select traps.queue_counts() as r');
+const queueCounts=()=>optionalRpc<QueueCounts>('select traps.queue_counts() as r');
 export const queueSet=(queue:QueueName,limit=10)=>optionalRpc<QuizItem[]>('select traps.queue_set($1,$2) as r',[queue,limit]);
 export const conceptClearance=(conceptId:string)=>optionalRpc<ConceptClearance>('select traps.concept_clearance($1) as r',[conceptId]);
 
@@ -253,9 +251,9 @@ export const updateCustomRun=(input:{runId:string;resumeHash?:string|null;resume
  ]);
 export const dismissCustomRun=(runId:string)=>
  optionalRpc<boolean>('select traps.dismiss_custom_run($1::uuid) as r',[runId]);
-export const subjectReadiness=()=>optionalRpc<SubjectReadinessRow[]>('select traps.subject_readiness() as r');
+const subjectReadiness=()=>optionalRpc<SubjectReadinessRow[]>('select traps.subject_readiness() as r');
 export const myQuestionIssues=()=>optionalRpc<QuestionIssueRow[]>('select traps.my_question_issues() as r');
-export const resolvedIssuesCount=()=>optionalRpc<number>('select traps.resolved_issues_count() as r');
+const resolvedIssuesCount=()=>optionalRpc<number>('select traps.resolved_issues_count() as r');
 
 // Phase 3 RPCs (reviewed content gates)
 export const listReleasedContrasts=()=>optionalRpc<ContrastCard[]>('select traps.list_released_contrasts() as r');
@@ -278,7 +276,7 @@ export const startCustomBlock=(input:StartCustomBlockInput)=>
    durationMinutes:input.durationMinutes,
   }),
  ]);
-export const activeMock=()=>optionalRpc<ServerMockSession>('select traps.active_mock() as r');
+const activeMock=()=>optionalRpc<ServerMockSession>('select traps.active_mock() as r');
 export const saveMockAnswer=(input:{sessionId:string;itemIndex:number;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;marked:boolean;visited:boolean})=>
  optionalRpc<{ok:boolean;savedAt:string}>('select traps.save_mock_answer($1::uuid,$2,$3::int[],$4,$5,$6) as r',
   [input.sessionId,input.itemIndex,input.selectedIndices,input.confidence,input.marked,input.visited]);
@@ -288,7 +286,7 @@ export const saveMockAnswers=(input:{sessionId:string;answers:MockAnswerInput[]}
  optionalRpc<{ok:boolean;savedCount:number;savedAt:string}>('select traps.save_mock_answers($1::uuid,$2::jsonb) as r',
   [input.sessionId,JSON.stringify(input.answers)]);
 export const submitMock=(sessionId:string)=>optionalRpc<ServerMockResult>('select traps.submit_mock($1::uuid) as r',[sessionId]);
-export const recentMocks=(limit=10)=>optionalRpc<RecentMockRow[]>('select traps.recent_mocks($1) as r',[limit]);
+const recentMocks=(limit=10)=>optionalRpc<RecentMockRow[]>('select traps.recent_mocks($1) as r',[limit]);
 export type MockReviewOutcome='wrong'|'skipped'|'correct';
 export type MockReviewItem={itemIndex:number;itemId:string;versionId:string;sectionIndex:number;title:string;subject:string;stem:string;
  options:{text:string;rationale:string|null}[];selectedIndices:number[];initialSelectedIndices?:number[]|null;changeCount?:number;answerChange?:AnswerChangeKind|null;answerIndices:number[];confidence:'sure'|'unsure'|'guess'|null;
@@ -587,6 +585,51 @@ export async function mockBundle():Promise<MockBundle|null>{
   const [prefs,active]=await Promise.all([studentPrefs(),activeMock()]);
   const recent=await recentMocks(5);
   return {prefs,activeMock:active,recentMocks:recent};
+ }
+}
+
+export type BankBundle={
+ subjects:BankSubject[]|null;
+ poolCounts:BankSourceCounts|null;
+ savedSize:10|20|50;
+ contrasts:ContrastCard[]|null;
+ prefs:Prefs|null;
+ recentRuns:CustomRun[]|null;
+};
+
+/** Loads Questions hub datasets in one reviewDb checkout and round trip, falling back on 42883. */
+export async function bankBundle():Promise<BankBundle|null>{
+ const sqls=[
+  'select traps.bank_subjects() as r',
+  "select traps.bank_pool_source_counts(null::text[],null,'any') as r",
+  'select traps.get_set_size() as r',
+  'select traps.list_released_contrasts() as r',
+  'select traps.student_prefs() as r',
+  'select traps.recent_custom_runs(5) as r',
+ ];
+ try{
+  const res=await asVerifiedOnceBatch(sqls,'bank');
+  if(!res)return null;
+  const poolCounts=unwrapRow<BankSourceCounts>(res[1])??await bankSourceCounts(null);
+  return {
+   subjects:unwrapRow<BankSubject[]>(res[0]),
+   poolCounts,
+   savedSize:normalizeSetSize(unwrapRow<number>(res[2])),
+   contrasts:unwrapRow<ContrastCard[]>(res[3]),
+   prefs:unwrapRow<Prefs>(res[4]),
+   recentRuns:unwrapRow<CustomRun[]>(res[5]),
+  };
+ }catch(e){
+  if(errorCode(e)!=='42883')throw e;
+  const [subjects,poolCounts,savedSize,contrasts,prefs,recentRuns]=await Promise.all([
+   bankSubjects(),
+   bankPoolSourceCounts(null,null,'any').then((c)=>c??bankSourceCounts(null)),
+   getSetSize(),
+   listReleasedContrasts(),
+   studentPrefs(),
+   recentCustomRuns(5),
+  ]);
+  return {subjects,poolCounts,savedSize,contrasts,prefs,recentRuns};
  }
 }
 
