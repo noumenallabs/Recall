@@ -8,7 +8,7 @@ import {useRouter} from 'next/navigation';
 import {Button, LinkButton} from '../ui/Button';
 import {Card} from '../ui/Card';
 import {SegmentedTabs} from '../ui/SegmentedTabs';
-import {SelectField, TextField} from '../ui/Field';
+import {NumberField, SelectField, TextField, useFieldIds} from '../ui/Field';
 import {useAnnouncer} from '../ui/LiveRegion';
 import type {BankSubject, ConceptRow, LeechAction, Prefs, ReminderChannel, Subject, TextSizePref, ThemePref} from '../../lib/traps';
 import {examMeta, sittingMonthOptions, type SittingMonthOption} from '../../lib/onboarding';
@@ -184,7 +184,15 @@ export function SettingsForm({
   const [leechThreshold, setLeechThreshold] = useState<number>(initial.leechThreshold ?? 8);
   const [leechThresholdInput, setLeechThresholdInput] = useState<string>(String(initial.leechThreshold ?? 8));
   const [leechAction, setLeechAction] = useState<LeechAction>(initial.leechAction ?? 'suspend');
-  const [srError, setSrError] = useState<string | null>(null);
+  const [newCapError, setNewCapError] = useState<string | null>(null);
+  const [reviewCapError, setReviewCapError] = useState<string | null>(null);
+  const [leechThresholdError, setLeechThresholdError] = useState<string | null>(null);
+  const leechThresholdIds = useFieldIds(
+    'leech-threshold',
+    undefined,
+    leechThresholdError,
+    'leech-threshold-desc leech-threshold-unit',
+  );
   const [pushSubscribed, setPushSubscribed] = useState(hasPushSubscription);
   const [pushBusy, setPushBusy] = useState(false);
   const [pushNotice, setPushNotice] = useState<{tone: 'ok' | 'error'; text: string} | null>(null);
@@ -522,7 +530,7 @@ export function SettingsForm({
     setNewCapInput(raw);
     const trimmed = raw.trim();
     if (trimmed === '') {
-      setSrError(null);
+      setNewCapError(null);
       if (dailyNewCap === null) return;
       const prev = currentPrefs();
       setDailyNewCap(null);
@@ -530,15 +538,15 @@ export function SettingsForm({
       return;
     }
     if (!/^\d+$/.test(trimmed)) {
-      setSrError('New questions per day must be a whole number between 0 and 200.');
+      setNewCapError('New questions per day must be a whole number between 0 and 200.');
       return;
     }
     const parsed = Number(trimmed);
     if (parsed < 0 || parsed > 200) {
-      setSrError('New questions per day must be between 0 and 200.');
+      setNewCapError('New questions per day must be between 0 and 200.');
       return;
     }
-    setSrError(null);
+    setNewCapError(null);
     if (parsed === dailyNewCap) return;
     const prev = currentPrefs();
     setDailyNewCap(parsed);
@@ -549,7 +557,7 @@ export function SettingsForm({
     setReviewCapInput(raw);
     const trimmed = raw.trim();
     if (trimmed === '') {
-      setSrError(null);
+      setReviewCapError(null);
       if (dailyReviewCap === null) return;
       const prev = currentPrefs();
       setDailyReviewCap(null);
@@ -557,15 +565,15 @@ export function SettingsForm({
       return;
     }
     if (!/^\d+$/.test(trimmed)) {
-      setSrError('Maximum reviews per day must be a whole number between 1 and 500.');
+      setReviewCapError('Maximum reviews per day must be a whole number between 1 and 500.');
       return;
     }
     const parsed = Number(trimmed);
     if (parsed < 1 || parsed > 500) {
-      setSrError('Maximum reviews per day must be between 1 and 500.');
+      setReviewCapError('Maximum reviews per day must be between 1 and 500.');
       return;
     }
-    setSrError(null);
+    setReviewCapError(null);
     if (parsed === dailyReviewCap) return;
     const prev = currentPrefs();
     setDailyReviewCap(parsed);
@@ -575,7 +583,6 @@ export function SettingsForm({
   function handleDesiredRetention(nextStr: string) {
     const parsed = Number(nextStr);
     if (!Number.isInteger(parsed) || parsed < 75 || parsed > 95 || parsed === desiredRetention) return;
-    setSrError(null);
     const prev = currentPrefs();
     setDesiredRetention(parsed);
     void savePrefs({...prev, desiredRetention: parsed}, prev);
@@ -585,15 +592,15 @@ export function SettingsForm({
     setLeechThresholdInput(raw);
     const trimmed = raw.trim();
     if (!/^\d+$/.test(trimmed)) {
-      setSrError('Leech threshold must be between 2 and 20 lapses.');
+      setLeechThresholdError('Leech threshold must be between 2 and 20 lapses.');
       return;
     }
     const parsed = Number(trimmed);
     if (parsed < 2 || parsed > 20) {
-      setSrError('Leech threshold must be between 2 and 20 lapses.');
+      setLeechThresholdError('Leech threshold must be between 2 and 20 lapses.');
       return;
     }
-    setSrError(null);
+    setLeechThresholdError(null);
     if (parsed === leechThreshold) return;
     const prev = currentPrefs();
     setLeechThreshold(parsed);
@@ -602,7 +609,6 @@ export function SettingsForm({
 
   function handleLeechAction(nextAction: LeechAction) {
     if (nextAction === leechAction) return;
-    setSrError(null);
     const prev = currentPrefs();
     setLeechAction(nextAction);
     void savePrefs({...prev, leechAction: nextAction}, prev);
@@ -1313,47 +1319,34 @@ export function SettingsForm({
             <>
               <div className="rd-set-row--rule rd-set-sr-caps">
                 <div className="rd-set-sr-grid">
-                  <div className="rd-set-sr-field">
-                    <label htmlFor="new-questions-per-day" className="rd-set-sr-label">
-                      New questions / day
-                    </label>
-                    <input
-                      id="new-questions-per-day"
-                      type="number"
-                      inputMode="numeric"
-                      min={0}
-                      max={200}
-                      placeholder="Auto"
-                      value={newCapInput}
-                      onChange={(e) => handleNewCapChange(e.target.value)}
-                      className="rd-set-sr-input"
-                    />
-                  </div>
-                  <div className="rd-set-sr-field">
-                    <label htmlFor="max-reviews-per-day" className="rd-set-sr-label">
-                      Max reviews / day
-                    </label>
-                    <input
-                      id="max-reviews-per-day"
-                      type="number"
-                      inputMode="numeric"
-                      min={1}
-                      max={500}
-                      placeholder="Auto"
-                      value={reviewCapInput}
-                      onChange={(e) => handleReviewCapChange(e.target.value)}
-                      className="rd-set-sr-input"
-                    />
-                  </div>
+                  <NumberField
+                    id="new-questions-per-day"
+                    label="New questions / day"
+                    min={0}
+                    max={200}
+                    placeholder="Auto"
+                    value={newCapInput}
+                    onChange={(e) => handleNewCapChange(e.target.value)}
+                    error={newCapError}
+                    aria-describedby="sr-caps-hint"
+                    className="rd-set-sr-field"
+                  />
+                  <NumberField
+                    id="max-reviews-per-day"
+                    label="Max reviews / day"
+                    min={1}
+                    max={500}
+                    placeholder="Auto"
+                    value={reviewCapInput}
+                    onChange={(e) => handleReviewCapChange(e.target.value)}
+                    error={reviewCapError}
+                    aria-describedby="sr-caps-hint"
+                    className="rd-set-sr-field"
+                  />
                 </div>
-                <p className="rd-set-meta rd-set-row__sub">
+                <p id="sr-caps-hint" className="rd-set-meta rd-set-row__sub">
                   Leave blank to follow your countdown plan.
                 </p>
-                {srError ? (
-                  <p className="student-error" role="alert">
-                    {srError}
-                  </p>
-                ) : null}
               </div>
 
               <div className="rd-set-row rd-set-row--static rd-set-row--rule rd-set-sr-row-wrap">
@@ -1375,25 +1368,32 @@ export function SettingsForm({
 
               <div className="rd-set-row rd-set-row--static rd-set-row--rule rd-set-sr-row-wrap">
                 <div className="rd-set-row__main">
-                  <label htmlFor="leech-threshold" className="rd-set-row__title">
+                  <label htmlFor={leechThresholdIds.id} className="rd-set-row__title">
                     Leech threshold
                   </label>
-                  <p className="rd-set-meta rd-set-row__sub">
+                  <p id="leech-threshold-desc" className="rd-set-meta rd-set-row__sub">
                     Flag or pause a question after repeated review lapses.
                   </p>
+                  {leechThresholdError ? (
+                    <p id={leechThresholdIds.errorId} className="ui-field__error rd-set-row__sub" role="alert">
+                      {leechThresholdError}
+                    </p>
+                  ) : null}
                 </div>
                 <div className="rd-set-sr-unit">
                   <input
-                    id="leech-threshold"
+                    id={leechThresholdIds.id}
                     type="number"
                     inputMode="numeric"
                     min={2}
                     max={20}
                     value={leechThresholdInput}
                     onChange={(e) => handleLeechThresholdChange(e.target.value)}
+                    aria-invalid={leechThresholdIds.invalid || undefined}
+                    aria-describedby={leechThresholdIds.describedBy}
                     className="rd-set-sr-input rd-set-sr-input--compact"
                   />
-                  <span className="rd-set-meta">lapses</span>
+                  <span id="leech-threshold-unit" className="rd-set-meta">lapses</span>
                 </div>
               </div>
 

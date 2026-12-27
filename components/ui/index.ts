@@ -18,8 +18,15 @@ export {Card} from './Card';
 export type {CardProps} from './Card';
 export {Stat} from './Stat';
 export type {StatProps} from './Stat';
-export {TextField, NumberField, DateField, SelectField, TextareaField} from './Field';
-export type {TextFieldProps, NumberFieldProps, DateFieldProps, SelectFieldProps, TextareaFieldProps} from './Field';
+export {TextField, NumberField, DateField, SelectField, TextareaField, useFieldIds} from './Field';
+export type {
+  FieldIds,
+  TextFieldProps,
+  NumberFieldProps,
+  DateFieldProps,
+  SelectFieldProps,
+  TextareaFieldProps,
+} from './Field';
 export {Chip, Tag} from './Chip';
 export type {ChipProps, ChipSize} from './Chip';
 export {OptionButton} from './OptionButton';
