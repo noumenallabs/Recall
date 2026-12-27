@@ -188,9 +188,10 @@ describe('HomeExamSetup inline card and FirstWeekList checklist', () => {
     assert.match(today, /\{!targetSitting && !setupDismissed \? \(\s*<HomeExamSetup/);
   });
 
-  it('HomeExamSetup provides NEET-PG/INI-CET toggle, sittingMonthOptions select, 30-120 min chips, Save plan, and Dismiss', () => {
+  it('HomeExamSetup provides NEET-PG/INI-CET toggle, ExamDateField picker, 30-120 min chips, Save plan, and Dismiss', () => {
     const setup = src('components/student/HomeExamSetup.tsx');
-    assert.match(setup, /sittingMonthOptions/);
+    assert.match(setup, /<ExamDateField[\s\S]*label="Exam date"/);
+    assert.doesNotMatch(setup, /sittingMonthOptions/);
     assert.match(setup, /\[30,\s*45,\s*60,\s*90,\s*120\]/);
     assert.match(setup, /NEET-PG/);
     assert.match(setup, /INI-CET/);
@@ -214,8 +215,8 @@ describe('HomeExamSetup inline card and FirstWeekList checklist', () => {
     const css = src('app/styles/redesign-home.css');
     assert.match(css, /\.h2-link \{[^}]*min-height: 44px;/, 'h2-link is at least 44px tall');
     const globals = src('app/globals.css');
-    for (const cls of ['ui-segmented__item', 'ui-chip']) {
-      assert.match(globals, new RegExp(`\\.${cls} \\{[^}]*min-height: 44px;`), `${cls} is at least 44px tall`);
+    for (const cls of ['ui-segmented__item', 'ui-chip', 'ui-input']) {
+      assert.match(globals, new RegExp(`\\.${cls}(?:,[^{]*)? \\{[^}]*min-height: 44px;`), `${cls} is at least 44px tall`);
     }
   });
 

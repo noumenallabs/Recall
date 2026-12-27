@@ -627,7 +627,7 @@ export async function saveExamSetupAction(input:{exam:ExamKey;targetSitting:stri
  if(!Number.isInteger(input.dailyMinutes)||input.dailyMinutes<15||input.dailyMinutes>360)
   return {ok:false,message:'Choose a daily study budget between 15 and 360 minutes.'} as const;
  if(input.targetSitting!==null&&(typeof input.targetSitting!=='string'||!isValidSittingDate(input.targetSitting)))
-  return {ok:false,message:'Pick a sitting month from this month to two years ahead.'} as const;
+  return {ok:false,message:'Pick a date from this month to two years ahead.'} as const;
  const r=await run(async()=>{
   const saved=await traps.saveOnboardingPaper(input.exam,input.targetSitting,input.dailyMinutes);
   if(!saved)return null;

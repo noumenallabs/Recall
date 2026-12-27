@@ -1,13 +1,18 @@
 'use client';
 
-import {useId, useMemo, useState} from 'react';
+import {useId, useState} from 'react';
 import {useRouter} from 'next/navigation';
 import {Button} from '../ui/Button';
 import {Chip} from '../ui/Chip';
-import {SelectField} from '../ui/Field';
 import {RadioGroup} from '../ui/RadioGroup';
 import {SegmentedTabs} from '../ui/SegmentedTabs';
-import {dailyQuestionBudget, sittingMonthOptions, type ExamKey} from '../../lib/onboarding';
+import {
+  dailyQuestionBudget,
+  isValidSittingDate,
+  SITTING_DATE_RANGE_ERROR,
+  type ExamKey,
+} from '../../lib/onboarding';
+import {ExamDateField} from './ExamDateField';
 import {previewActions, realActions} from './actions';
 
 const MINUTE_OPTIONS: readonly number[] = [30, 45, 60, 90, 120];
@@ -37,21 +42,9 @@ export function HomeExamSetup({
   const sittingSelectId = useId();
   const formId = useId();
 
-  const sittingOptions = useMemo(() => {
-    const anchor = /^\d{4}-\d{2}-\d{2}$/.test(today)
-      ? new Date(`${today}T00:00:00Z`)
-      : new Date();
-    return sittingMonthOptions(anchor);
-  }, [today]);
-
-  const defaultSitting =
-    initialTargetSitting ??
-    sittingOptions[6]?.value ??
-    sittingOptions[0]?.value ??
-    '';
-
   const [exam, setExam] = useState<ExamKey>(initialExam === 'inicet' ? 'inicet' : 'neetpg');
-  const [targetSitting, setTargetSitting] = useState<string>(defaultSitting);
+  const [targetSitting, setTargetSitting] = useState<string>(initialTargetSitting ?? '');
+  const [dateError, setDateError] = useState<string | null>(null);
   const [dailyMinutes, setDailyMinutes] = useState<number>(
     Number.isFinite(initialDailyMinutes) && initialDailyMinutes >= 15
       ? Math.round(initialDailyMinutes)
@@ -64,7 +57,21 @@ export function HomeExamSetup({
 
   if (hidden) return null;
 
+  function handleDateChange(nextValue: string): void {
+    setTargetSitting(nextValue);
+    if (nextValue === '' || isValidSittingDate(nextValue, today)) {
+      setDateError(null);
+    } else {
+      setDateError(SITTING_DATE_RANGE_ERROR);
+    }
+  }
+
   async function handleSave(): Promise<void> {
+    if (targetSitting !== '' && !isValidSittingDate(targetSitting, today)) {
+      setDateError(SITTING_DATE_RANGE_ERROR);
+      return;
+    }
+    setDateError(null);
     setSaving(true);
     setError(null);
     const result = await act.saveExamSetupAction({
@@ -149,20 +156,15 @@ export function HomeExamSetup({
             />
           </div>
 
-          <SelectField
+          <ExamDateField
             id={sittingSelectId}
-            label="Sitting month"
+            label="Exam date"
             value={targetSitting}
-            onChange={(event) => setTargetSitting(event.target.value)}
+            today={today}
+            onChange={handleDateChange}
+            error={dateError}
             disabled={saving}
-          >
-            {sittingOptions.map((opt) => (
-              <option key={opt.value} value={opt.value}>
-                {opt.label}
-              </option>
-            ))}
-            <option value="">Not decided yet</option>
-          </SelectField>
+          />
         </div>
 
         <div className="h2-exam-setup__footer">

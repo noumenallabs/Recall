@@ -32,7 +32,7 @@ import {SubjectPracticeShell} from '../../../../components/student/SubjectPracti
 import {FocusHeader} from '../../../../components/student/FocusHeader';
 import {ChartTip} from '../../../../components/student/charts/ChartTip';
 import {CoverageBar, CoverageLegend} from '../../../../components/student/charts/CoverageBar';
-import {examMeta, sittingMonthOptions} from '../../../../lib/onboarding';
+import {examMeta} from '../../../../lib/onboarding';
 import {PREVIEW_ROUTE_BY_SLUG} from '../../../../lib/preview-routes';
 import type {
   BankConcept,
@@ -641,9 +641,8 @@ function screen(name: string, query: Record<string, string | string[] | undefine
       return (
         <OnboardingFlow
           initialExam="neetpg"
-          initialTargetSitting="2027-05-01"
+          initialTargetSitting="2027-05-15"
           initialDailyMinutes={60}
-          sittingOptions={sittingMonthOptions()}
           examMarks={{neetpg: examMeta('neetpg').marksLine, inicet: examMeta('inicet').marksLine}}
           preview
           setupAction={noopSetup}
@@ -674,8 +673,8 @@ function screen(name: string, query: Record<string, string | string[] | undefine
               leechAction: 'suspend',
             }}
             hasPushSubscription={hasPush}
-            initialTargetSitting="2027-05-01"
-            sittingOptions={sittingMonthOptions()}
+            initialTargetSitting="2027-05-15"
+            today="2026-12-27"
             pausedCount={3}
             resolvedReportsCount={1}
             bankSubjects={[
