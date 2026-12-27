@@ -435,9 +435,15 @@ export async function saveMockAnswersAction(input:{sessionId:string;answers:trap
  const sanitized:traps.MockAnswerInput[]=[];
  for(const a of input.answers){
   const elapsedMs=a?.elapsedMs===undefined?undefined:optElapsedMs(a.elapsedMs);
+  const hasInit=a?.initialSelectedIndices!==undefined&&a.initialSelectedIndices!==null;
+  const badInit=hasInit&&(!Array.isArray(a.initialSelectedIndices)||a.initialSelectedIndices.length>12
+   ||a.initialSelectedIndices.some(i=>!Number.isInteger(i)||i<0||i>11));
+  const hasChangeCount=a?.changeCount!==undefined&&a.changeCount!==null;
+  const badChangeCount=hasChangeCount&&(!Number.isInteger(a.changeCount)||a.changeCount!<0||a.changeCount!>1000);
   if(!a||!Number.isInteger(a.itemIndex)||a.itemIndex<0||a.itemIndex>=MAX_MOCK_ANSWER_BATCH
    ||!Array.isArray(a.selectedIndices)||a.selectedIndices.length>12
    ||a.selectedIndices.some(i=>!Number.isInteger(i)||i<0||i>11)
+   ||badInit||badChangeCount
    ||!(a.confidence===null||['sure','unsure','guess'].includes(a.confidence))
    ||typeof a.marked!=='boolean'||typeof a.visited!=='boolean'
    ||(a.elapsedMs!==undefined&&elapsedMs===undefined))

@@ -2,8 +2,9 @@ import {ChevronRight, Download} from 'lucide-react';
 import {LinkButton} from '../ui/Button';
 import {CountdownLinkMeta, CountdownPlanner} from './CountdownPlanner';
 import {ProgressTabs} from './ProgressTabs';
-import type {ActivityDay, ConceptRow, DiagnosticComparison, DiagnosticResult, Home, MissReason, Progress, ProgressPacing, SubjectPacingRow, SubjectReadinessRow, SubjectScore} from '../../lib/traps';
+import type {ActivityDay, ConceptRow, DiagnosticComparison, DiagnosticResult, Home, MissReason, Progress, ProgressAnswerChangesSummary, ProgressPacing, SubjectPacingRow, SubjectReadinessRow, SubjectScore} from '../../lib/traps';
 import {getTargetSeconds} from '../../lib/pacing';
+import {formatSignedMarks, progressSwitchTakeaway} from '../../lib/answer-changes';
 import {formatDay, formatOpensAt} from './format';
 import {PairedRecall} from './PairedRecall';
 import {CalibrationCoach} from './CalibrationCoach';
@@ -257,6 +258,65 @@ function WhereTimeGoes({pacing, targetSec}: {pacing: ProgressPacing | null | und
   );
 }
 
+function AnswerSwitching({answerChanges}: {answerChanges: ProgressAnswerChangesSummary | null | undefined}) {
+  if (!answerChanges || answerChanges.mocksTracked === 0) {
+    return (
+      <section id="answer-switching" className="ms2-card ms2-time-card" aria-labelledby="answer-switching-h">
+        <div className="ms2-time-card__head">
+          <h2 id="answer-switching-h" className="ms2-h2">Answer switching</h2>
+        </div>
+        <p className="ms2-meta ms2-time-card__empty">
+          No answer-change data yet. Submit a timed mock or custom block to see whether second-guessing helps or costs marks.
+        </p>
+      </section>
+    );
+  }
+
+  const netTone = answerChanges.netMarks < 0 ? 'trap' : answerChanges.netMarks > 0 ? 'ok' : 'muted';
+  const rows = [
+    {
+      key: 'rightToWrong',
+      title: 'Right to wrong',
+      count: answerChanges.rightToWrong,
+      tone: answerChanges.rightToWrong > 0 ? ('trap' as const) : ('muted' as const),
+    },
+    {
+      key: 'wrongToRight',
+      title: 'Wrong to right',
+      count: answerChanges.wrongToRight,
+      tone: answerChanges.wrongToRight > 0 ? ('ok' as const) : ('muted' as const),
+    },
+    {
+      key: 'wrongToWrong',
+      title: 'Wrong to wrong',
+      count: answerChanges.wrongToWrong,
+      tone: 'muted' as const,
+    },
+  ];
+
+  return (
+    <section id="answer-switching" className="ms2-card ms2-time-card" aria-labelledby="answer-switching-h">
+      <div className="ms2-time-card__head ms2-switch-head">
+        <h2 id="answer-switching-h" className="ms2-h2">Answer switching</h2>
+        <span className="ms2-time-row__acc ui-num" data-tone={netTone}>
+          {formatSignedMarks(answerChanges.netMarks)} net marks
+        </span>
+      </div>
+      <ul className="ms2-time-rows">
+        {rows.map((r) => (
+          <li key={r.key} className="ms2-time-row">
+            <span className="ms2-time-row__title">{r.title}</span>
+            <span className="ms2-time-row__acc ui-num" data-tone={r.tone}>
+              {r.count}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className="ms2-meta ms2-switch-foot">{progressSwitchTakeaway(answerChanges)}</p>
+    </section>
+  );
+}
+
 function marksText(n: number): string {
   const shown = Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
   return `${shown} ${n === 1 ? 'mark' : 'marks'}`;
@@ -419,6 +479,8 @@ export function ProgressView({
 
         <div className="ms2-col ms2-col--secondary">
           <WhereTimeGoes pacing={pacing} targetSec={targetSec} />
+
+          <AnswerSwitching answerChanges={progress.answerChanges} />
 
           <section className="ms2-section" aria-labelledby="reasons-h">
             <h2 id="reasons-h" className="ms2-h2">Why you missed</h2>

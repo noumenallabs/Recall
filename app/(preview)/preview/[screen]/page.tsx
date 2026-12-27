@@ -136,13 +136,22 @@ const PROGRESS: Progress = {
       {subject: 'Anatomy', measuredCount: 200, avgSec: 46, overtimeCount: 1, rushedWrongCount: 1},
     ],
   },
+  answerChanges: {
+    mocksTracked: 3,
+    trackedCount: 540,
+    totalChanged: 32,
+    rightToWrong: 17,
+    wrongToRight: 9,
+    wrongToWrong: 6,
+    netMarks: -40,
+  },
   baseline: {startedAt: '2026-11-20T00:00:00Z', finishedAt: '2026-11-20T00:00:00Z', total: 20, answered: 20, correct: 9,
     bySubject: [{subject: 'Anatomy', answered: 7, correct: 3}]},
   recheck: null, comparison: null,
   recheckOpensOn: '2026-12-20', recheckOpensAt: '2026-12-20T10:12:00+05:30', recheckOpen: false,
 };
 const FIRST_PROGRESS: Progress = {...PROGRESS, streak: 0, answered: 0, answeredToday: 0, dailyDoneToday: 0, dueToday: 0,
-  subjects: [], retention: {answered: 0, correct: 0}, pacing: null, baseline: null, recheckOpensOn: null, recheckOpensAt: null, recheckOpen: false};
+  subjects: [], retention: {answered: 0, correct: 0}, pacing: null, answerChanges: null, baseline: null, recheckOpensOn: null, recheckOpensAt: null, recheckOpen: false};
 
 const REGISTER_SIZES: [string, number][] = [['Anatomy', 223], ['Medicine', 1171], ['Pathology', 593], ['Pharmacology', 568], ['Physiology', 394], ['Radiology', 11]];
 const HOME: Home = {
@@ -272,6 +281,9 @@ const MOCK_REVIEW_ITEMS: MockReviewItem[] = [
       {text: 'Fixture option four', rationale: null},
     ],
     selectedIndices: [1],
+    initialSelectedIndices: [0],
+    changeCount: 1,
+    answerChange: 'right_to_wrong',
     answerIndices: [0],
     confidence: 'sure',
     marked: true,

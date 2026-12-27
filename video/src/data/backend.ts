@@ -162,6 +162,16 @@ export const saveMockAnswersAction = async (input: {answers: unknown[]}) => ok({
 export const MOCK_RESULT: ServerMockResult = {
   sessionId: MOCK_SESSION.sessionId, profileId: 'neet-pg', submittedAt: '2026-12-10T07:24:00.000Z', totalItems: 180,
   answered: 168, correct: 104, wrong: 64, skipped: 12, score: 104 * 4 - 64, maxScore: 720, markCorrect: 4, markWrong: -1,
+  answerChanges: {
+    trackedCount: 168,
+    totalChanged: 14,
+    rightToWrong: 7,
+    wrongToRight: 3,
+    wrongToWrong: 4,
+    rightToWrongMarks: -35,
+    wrongToRightMarks: 15,
+    netMarks: -20,
+  },
   byConfidence: {
     sure: {right: 71, wrong: 14, marks: 71 * 4 - 14},
     unsure: {right: 25, wrong: 23, marks: 25 * 4 - 23},

@@ -9,10 +9,11 @@ import {Bookmark, StickyNote} from 'lucide-react';
 import {previewActions, realActions, type StudentActions} from './actions';
 import {QuestionIssueForm} from './QuestionIssueForm';
 import {QuestionNoteEditor, QuestionNotePreview} from './QuestionNoteEditor';
-import type {MockReviewItem} from '../../lib/traps';
+import type {AnswerChangeKind, MockReviewItem} from '../../lib/traps';
 import {NEET_PG_TARGET_SEC, classifyPace, formatQuestionDuration} from '../../lib/pacing';
+import {classifyReviewAnswerChange, formatOptionLetters, isChangedReviewItem} from '../../lib/answer-changes';
 
-type ReviewFilter = 'all' | 'wrong' | 'skipped' | 'marked' | 'correct' | 'slow' | 'rushed_wrong';
+type ReviewFilter = 'all' | 'wrong' | 'skipped' | 'marked' | 'correct' | 'slow' | 'rushed_wrong' | 'changed';
 type MockReviewActions = Pick<StudentActions, 'toggleSavedItemAction' | 'saveQuestionNoteAction'>;
 
 const letter = (i: number) => String.fromCharCode(65 + i);
@@ -22,6 +23,21 @@ const OUTCOME_LABEL: Record<MockReviewItem['outcome'], string> = {
   skipped: 'Skipped',
   correct: 'Correct',
 };
+const CHANGE_LABEL: Record<AnswerChangeKind, string> = {
+  right_to_wrong: 'Right to wrong',
+  wrong_to_right: 'Wrong to right',
+  wrong_to_wrong: 'Wrong to wrong',
+};
+const VALID_FILTERS: ReadonlySet<ReviewFilter> = new Set([
+  'all',
+  'wrong',
+  'skipped',
+  'marked',
+  'correct',
+  'slow',
+  'rushed_wrong',
+  'changed',
+]);
 
 function itemPace(it: MockReviewItem) {
   return classifyPace(it.elapsedMs, it.targetSeconds ?? NEET_PG_TARGET_SEC, it.outcome);
@@ -42,6 +58,14 @@ export function MockReviewClient({
   const {announceAssertive, announcePolite} = useAnnouncer();
   const [filter, setFilter] = useState<ReviewFilter>('all');
   const hasInteractedRef = useRef(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const raw = new URLSearchParams(window.location.search).get('filter') as ReviewFilter | null;
+    if (raw && VALID_FILTERS.has(raw)) {
+      setFilter(raw);
+    }
+  }, []);
 
   const [savedByItemId, setSavedByItemId] = useState<Record<string, boolean>>(() => {
     const map: Record<string, boolean> = {};
@@ -68,6 +92,7 @@ export function MockReviewClient({
     let sureMisses = 0;
     let slow = 0;
     let rushedWrong = 0;
+    let changed = 0;
     for (const it of items) {
       if (it.outcome === 'wrong') {
         wrong += 1;
@@ -81,8 +106,9 @@ export function MockReviewClient({
       const pace = itemPace(it);
       if (pace === 'overtime') slow += 1;
       if (pace === 'rushed_wrong') rushedWrong += 1;
+      if (isChangedReviewItem(it)) changed += 1;
     }
-    return {all: items.length, wrong, skipped, marked, correct, sureMisses, slow, rushedWrong};
+    return {all: items.length, wrong, skipped, marked, correct, sureMisses, slow, rushedWrong, changed};
   }, [items]);
 
   const visible = useMemo(() => {
@@ -99,6 +125,8 @@ export function MockReviewClient({
         return items.filter((it) => itemPace(it) === 'overtime');
       case 'rushed_wrong':
         return items.filter((it) => itemPace(it) === 'rushed_wrong');
+      case 'changed':
+        return items.filter((it) => isChangedReviewItem(it));
       default:
         return items;
     }
@@ -173,6 +201,7 @@ export function MockReviewClient({
     {id: 'correct', label: 'Correct', count: counts.correct},
     {id: 'slow', label: 'Slow', count: counts.slow},
     {id: 'rushed_wrong', label: 'Rushed wrong', count: counts.rushedWrong},
+    {id: 'changed', label: 'Changed', count: counts.changed},
   ];
 
   return (
@@ -213,6 +242,7 @@ export function MockReviewClient({
         <ol className="mp-review-list" aria-label="Mock review questions">
           {visible.map((it) => {
             const pace = itemPace(it);
+            const changeKind = classifyReviewAnswerChange(it);
             const hasTime = typeof it.elapsedMs === 'number' && Number.isFinite(it.elapsedMs);
             const durationText = hasTime ? formatQuestionDuration(it.elapsedMs) : null;
             const paceSuffix =
@@ -235,6 +265,11 @@ export function MockReviewClient({
                     <span className="mp-review-badge ui-small" data-outcome={it.outcome}>
                       {OUTCOME_LABEL[it.outcome]}
                     </span>
+                    {changeKind && it.initialSelectedIndices && it.initialSelectedIndices.length > 0 ? (
+                      <span className="mp-review-badge ui-small ui-num" data-change={changeKind}>
+                        Initial {formatOptionLetters(it.initialSelectedIndices)} to Final {formatOptionLetters(it.selectedIndices)} · {CHANGE_LABEL[changeKind]}
+                      </span>
+                    ) : null}
                     {durationText ? (
                       <span
                         className="mp-review-badge ui-small ui-num"
