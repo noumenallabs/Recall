@@ -26,4 +26,9 @@ pre-commit:
       glob:
         - "video/src/*.{ts,tsx}"
         - "video/src/**/*.{ts,tsx}"
-      run: if [ -d node_modules ]; then ./node_modules/.bin/eslint {staged_files} && ./node_modules/.bin/prettier --check {staged_files}; fi
+      run: |
+        if [ ! -x ./node_modules/.bin/eslint ] || [ ! -x ./node_modules/.bin/prettier ]; then
+          echo "video-lint: missing video dependencies (run 'npm --prefix video ci' first)." >&2
+          exit 1
+        fi
+        ./node_modules/.bin/eslint {staged_files} && ./node_modules/.bin/prettier --check {staged_files}
