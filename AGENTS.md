@@ -55,10 +55,13 @@ Install root dependencies and run the standard verification gate:
 ```sh
 npm ci
 npm test                  # node --test tests/*.test.mjs (database checks use PGlite)
+npm run test:bench        # RECALL_BENCH=1 node --test --test-concurrency=1 ... (opt-in wall-clock timing checks)
 npm run typecheck         # tsc --noEmit (excludes video/)
 npm run build             # next build
 npm run check             # npm test && npm run build && npm run typecheck
 ```
+
+Wall-clock latency assertions in `tests/*.test.mjs` are gated behind `RECALL_BENCH=1` so concurrent `npm test` / `npm run check` runs stay deterministic while keeping all query-plan, scan-count, payload-size, cache-identity, and integrity checks active. Run `npm run test:bench` to execute all benchmark-bearing test files sequentially (`--test-concurrency=1`) with `RECALL_BENCH=1`.
 
 Additional browser and native PostgreSQL suites (run in `.github/workflows/ci.yml` `local-gate` alongside `build`, `test-and-typecheck`, `video-checks`, and `medmcqa-checks`):
 

@@ -157,11 +157,13 @@ describe('Anki .apkg writer & reader', () => {
     const apkg = await buildApkgBuffer(concepts, {deckName: 'Recall 500 Deck'});
     const exportMs = performance.now() - t0;
 
-    // Autocommit writes take >10 seconds for 500 concepts; transactional writes complete in milliseconds.
-    assert.ok(
-      exportMs < 1000,
-      `Expected 500-concept buildApkgBuffer to finish under 1000 ms (transactional), took ${exportMs.toFixed(1)} ms`,
-    );
+    if (process.env.RECALL_BENCH === '1') {
+      // Autocommit writes take >10 seconds for 500 concepts; transactional writes complete in milliseconds.
+      assert.ok(
+        exportMs < 1000,
+        `Expected 500-concept buildApkgBuffer to finish under 1000 ms (transactional), took ${exportMs.toFixed(1)} ms`,
+      );
+    }
 
     const sqliteBytes = await extractCollectionSqlite(apkg);
     const dir = await mkdtemp(join(tmpdir(), 'recall-apkg-verify-500-'));
