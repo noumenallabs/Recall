@@ -3613,10 +3613,6 @@ main.land { max-width: none; padding: 0 0 var(--space-8); }
 
 /* ---------- Timed Mock Exam & Countdown Planner ---------- */
 
-.mock-card {
-  padding: var(--space-5);
-}
-
 .planner-exam-field {
   display: inline-flex;
   align-items: center;

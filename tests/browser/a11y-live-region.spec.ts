@@ -129,7 +129,7 @@ test.describe('WCAG 2.2 live-region, Field validation, and focus handoff', () =>
   });
 
   test('HighlightableStem supports keyboard-only highlighting, two-step Escape, focus handoff, and polite announcements', async ({page}) => {
-    await page.goto('/preview/practice');
+    await page.goto('/preview/practice', {waitUntil: 'networkidle'});
 
     const polite = page.locator('[data-live-region="polite"]');
     const toggleBtn = page.getByRole('button', {name: /Highlight text/i});
@@ -265,11 +265,12 @@ test.describe('WCAG 2.2 live-region, Field validation, and focus handoff', () =>
   });
 
   test('HighlightableStem works in a timed mock (/preview/mock) with Shift+H', async ({page}) => {
-    await page.goto('/preview/mock?mode=server');
+    await page.goto('/preview/mock?mode=server', {waitUntil: 'networkidle'});
     const toggleBtn = page.getByRole('button', {name: /Highlight text/i});
     await expect(toggleBtn).toBeVisible();
     await page.keyboard.press('Shift+H');
     await expect(toggleBtn).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('[data-word-index]').first()).toBeFocused();
     await page.keyboard.press('Enter');
     await page.keyboard.press('ArrowRight');
     await page.keyboard.press('Enter');

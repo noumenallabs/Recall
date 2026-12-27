@@ -218,7 +218,7 @@ test('Lab values drawer suppresses single-key shortcuts on unit toggles and clos
   await expect(labsContainer).toBeVisible();
   await expect(labsContainer).toHaveAttribute('data-exam-tool', 'labs');
 
-  const siButton = labsContainer.getByRole('button', {name: 'SI', exact: true});
+  const siButton = labsContainer.getByRole('radio', {name: 'SI', exact: true});
   const closeButton = isMobile
     ? labsContainer.getByRole('button', {name: 'Close', exact: true})
     : labsContainer.getByRole('button', {name: 'Close lab values'});
@@ -355,7 +355,19 @@ test('ServerMockFlow supports keyboard-only answering, strikeout, mark, clear, n
   await expect(optC).toHaveAttribute('data-state', 'idle');
   await page.keyboard.press('Escape');
   await expect(calcBtn).toHaveAttribute('aria-pressed', 'false');
-  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+  // Closing hands focus back to the trigger (again one frame later), where Enter would reopen the calculator.
+  await expect(calcBtn).toBeFocused();
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => {
+            (document.activeElement as HTMLElement | null)?.blur();
+            resolve();
+          }),
+        );
+      }),
+  );
 
   // Clear selection and confidence with 'x'.
   await page.keyboard.press('x');
@@ -419,7 +431,7 @@ test('MockReviewClient supports J/N and K/P card navigation and respects note ed
   }
 
   // Opening QuestionNoteEditor and typing j/n inside the textarea does not steal focus from the editor.
-  await cards.nth(0).getByRole('button', {name: 'Note', exact: true}).click();
+  await cards.nth(0).getByRole('button', {name: /^Note\b/}).click();
   const noteTextarea = cards.nth(0).locator('.mp-note-panel textarea');
   await expect(noteTextarea).toBeVisible();
   await noteTextarea.focus();
