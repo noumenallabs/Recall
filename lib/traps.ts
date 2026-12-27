@@ -63,6 +63,8 @@ export type SubjectPacingRow={subject:string;measuredCount:number;avgSec:number;
 export type ProgressPacing={targetSec:number;measuredCount:number;avgSecPerQuestion:number|null;
  buckets:{rushed:PacingBucket;onPace:PacingBucket;overtime:PacingBucket};
  bySubject:SubjectPacingRow[]};
+export type HomeBaselineSummary={finishedAt:string|null;total:number;answered:number};
+export type HomeProgress={dailySize:number;answered:number;recheckOpen:boolean;baseline:HomeBaselineSummary|null};
 export type Progress={streak:number;answered:number;answeredToday:number;dailyDoneToday:number;dueToday:number;dailySize:number;missedDays?:number;
  subjects:SubjectScore[];retention:{answered:number;correct:number};pacing?:ProgressPacing|null;baseline:DiagnosticResult|null;recheck:DiagnosticResult|null;comparison:DiagnosticComparison|null;recheckOpensOn:string|null;recheckOpensAt:string|null;recheckOpen:boolean};
 
@@ -366,7 +368,7 @@ function unwrapRow<T>(result:{rows:unknown[]}|undefined):T|null{
 
 export type HomeBundle={
  trapSummary:TodayTrapSummary|null;
- progress:Progress|null;
+ progress:HomeProgress|null;
  home:Home|null;
  activity:ActivityDay[]|null;
  onboarding:import('./onboarding').OnboardingState|null;

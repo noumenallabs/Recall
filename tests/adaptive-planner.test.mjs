@@ -373,6 +373,7 @@ test('inverted planner queries, composite bundles, EXPLAIN plans, and bounded bu
   await assert.rejects(as(reviewer, 'traps.home_bundle(true)'), {code: '42501'});
   await assert.rejects(as(reviewer, 'traps.progress_bundle()'), {code: '42501'});
   await assert.rejects(as(student, 'traps.progress_with_plan($1::uuid, 20, 0)', [student]), {code: '42501'});
+  await assert.rejects(as(student, 'traps.home_progress_with_plan($1::uuid, 20)', [student]), {code: '42501'});
   await assert.rejects(as(student, 'traps.study_profile_with_plan($1::uuid, 20, 20, 20, 0)', [student]), {code: '42501'});
   await assert.rejects(as(student, 'traps.onboarding_state_with_plan($1::uuid, 20)', [student]), {code: '42501'});
 
@@ -464,8 +465,24 @@ test('inverted planner queries, composite bundles, EXPLAIN plans, and bounded bu
       as(student, 'traps.study_profile()').then((r) => r.rows[0].res),
     ]);
 
-    assert.deepEqual(homeTrue, {trapSummary, progress: prog, home, activity: act7, onboarding: ob, queues, resolvedIssues, profile}, `${label}: home_bundle(true) mismatch`);
-    assert.deepEqual(homeFalse, {trapSummary, progress: prog, home, activity: act7, onboarding: null, queues, resolvedIssues, profile}, `${label}: home_bundle(false) mismatch`);
+    const slimProg = {
+      dailySize: prog.dailySize,
+      answered: prog.answered > 0 ? 1 : 0,
+      recheckOpen: prog.recheckOpen,
+      baseline: prog.baseline
+        ? {
+            finishedAt: prog.baseline.finishedAt,
+            total: prog.baseline.total,
+            answered: prog.baseline.finishedAt ? prog.baseline.total : prog.baseline.answered,
+          }
+        : null,
+    };
+
+    assert.deepEqual(homeTrue, {trapSummary, progress: slimProg, home, activity: act7, onboarding: ob, queues, resolvedIssues, profile}, `${label}: home_bundle(true) mismatch`);
+    assert.deepEqual(homeFalse, {trapSummary, progress: slimProg, home, activity: act7, onboarding: null, queues, resolvedIssues, profile}, `${label}: home_bundle(false) mismatch`);
+    for (const omitted of ['pacing', 'subjects', 'retention', 'streak', 'dueToday', 'recheck', 'comparison']) {
+      assert.equal(omitted in homeTrue.progress, false, `${label}: home_bundle(true).progress must omit ${omitted}`);
+    }
     assert.deepEqual(progBundle, {progress: prog, home, onboarding: ob, overview, activity: act60, readiness, profile}, `${label}: progress_bundle() mismatch`);
   };
 

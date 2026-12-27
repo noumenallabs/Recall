@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import {LinkButton} from '../ui/Button';
 import {PendingLink} from '../ui/PendingLink';
-import type {ActivityDay, Home, Progress, QueueCounts, TodayTrapSummary} from '../../lib/traps';
+import type {ActivityDay, Home, HomeProgress, QueueCounts, TodayTrapSummary} from '../../lib/traps';
 import {formatDay, plural} from './format';
 import {BlueprintEmptyPreview} from '../svg/EditorialArt';
 import {BaselineRing} from './charts/BaselineRing';
@@ -29,7 +29,7 @@ export default function Today({
   preview = false,
 }: {
   trapSummary?: TodayTrapSummary | null;
-  progress: Progress;
+  progress: HomeProgress;
   home: Home;
   activityDays?: ActivityDay[] | null;
   firstWeek?: {items: FirstWeekProgress; dismissed: boolean} | null;
