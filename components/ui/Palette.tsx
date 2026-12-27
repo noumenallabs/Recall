@@ -5,16 +5,27 @@ import {Chip} from './Chip';
 import {cx} from './cx';
 import {useAnnouncer} from './LiveRegion';
 
-export type PaletteItemState = 'unanswered' | 'answered' | 'marked' | 'current';
+export type PaletteItemState =
+  | 'not-visited'
+  | 'not-answered'
+  | 'answered'
+  | 'marked'
+  | 'answered-marked';
 
 export type PaletteItem = {
   index: number;
   label?: string;
   answered: boolean;
   marked: boolean;
+  visited?: boolean;
 };
 
-export type PaletteFilter = 'all' | 'marked' | 'unanswered';
+export type PaletteFilter =
+  | 'all'
+  | 'not-visited'
+  | 'not-answered'
+  | 'marked'
+  | 'answered-marked';
 
 export type PaletteProps = {
   items: ReadonlyArray<PaletteItem>;
@@ -24,30 +35,60 @@ export type PaletteProps = {
   className?: string;
 };
 
+export function getPaletteItemState(item: PaletteItem, isCurrent = false): PaletteItemState {
+  if (item.answered && item.marked) return 'answered-marked';
+  if (item.answered) return 'answered';
+  if (item.marked) return 'marked';
+  if (item.visited === false && !isCurrent) return 'not-visited';
+  return 'not-answered';
+}
+
+const FILTER_ANNOUNCEMENT_LABEL: Record<PaletteFilter, string> = {
+  all: 'all',
+  'not-visited': 'not visited',
+  'not-answered': 'not answered',
+  marked: 'marked',
+  'answered-marked': 'answered and marked',
+};
+
+const STATE_ARIA_LABEL: Record<PaletteItemState, string> = {
+  'not-visited': 'not visited',
+  'not-answered': 'not answered',
+  answered: 'answered',
+  marked: 'marked for review',
+  'answered-marked': 'answered and marked for review',
+};
+
 export const Palette = memo(function Palette({items, currentIndex, onSelect, showFilters = true, className}: PaletteProps) {
   const {announcePolite} = useAnnouncer();
   const [filter, setFilter] = useState<PaletteFilter>('all');
 
-  const answeredCount = items.filter((item) => item.answered).length;
-  const markedCount = items.filter((item) => item.marked).length;
-  const unansweredCount = items.length - answeredCount;
+  const counts: Record<PaletteItemState, number> = {
+    'not-visited': 0,
+    'not-answered': 0,
+    answered: 0,
+    marked: 0,
+    'answered-marked': 0,
+  };
+  const itemStates = items.map((item) => {
+    const isCurrent = item.index === currentIndex;
+    const state = getPaletteItemState(item, isCurrent);
+    counts[state] += 1;
+    return {item, isCurrent, state};
+  });
 
   function selectFilter(next: PaletteFilter) {
     setFilter(next);
-    const count = next === 'all' ? items.length : next === 'marked' ? markedCount : unansweredCount;
+    const count = next === 'all' ? items.length : counts[next];
     if (count === 0) {
       announcePolite('No questions match this filter.');
     } else {
-      const label = next === 'all' ? 'all' : next === 'marked' ? 'marked' : 'not answered';
+      const label = FILTER_ANNOUNCEMENT_LABEL[next];
       announcePolite(`Showing ${count} ${count === 1 ? 'question' : 'questions'} (${label}).`);
     }
   }
 
-  const visible = items.filter((item) => {
-    if (filter === 'marked') return item.marked;
-    if (filter === 'unanswered') return !item.answered;
-    return true;
-  });
+  const visible = filter === 'all' ? itemStates : itemStates.filter((entry) => entry.state === filter);
 
   return (
     <section aria-label="Question palette" className={cx('mp-palette', className)}>
@@ -62,48 +103,59 @@ export const Palette = memo(function Palette({items, currentIndex, onSelect, sho
             All
           </Chip>
           <Chip
+            selected={filter === 'not-visited'}
+            showCheck={false}
+            count={`(${counts['not-visited']})`}
+            onClick={() => selectFilter('not-visited')}
+          >
+            Not visited
+          </Chip>
+          <Chip
+            selected={filter === 'not-answered'}
+            showCheck={false}
+            count={`(${counts['not-answered']})`}
+            onClick={() => selectFilter('not-answered')}
+          >
+            Not answered
+          </Chip>
+          <Chip
             selected={filter === 'marked'}
             showCheck={false}
-            count={`(${markedCount})`}
+            count={`(${counts.marked})`}
             onClick={() => selectFilter('marked')}
           >
             Marked
           </Chip>
           <Chip
-            selected={filter === 'unanswered'}
+            selected={filter === 'answered-marked'}
             showCheck={false}
-            count={`(${unansweredCount})`}
-            onClick={() => selectFilter('unanswered')}
+            count={`(${counts['answered-marked']})`}
+            onClick={() => selectFilter('answered-marked')}
           >
-            Not answered
+            Answered &amp; marked
           </Chip>
         </div>
       ) : null}
 
       <div className="mp-palette__legend" aria-hidden="true">
-        <span><i className="mp-palette__dot" data-state="answered" /> Answered ({answeredCount})</span>
-        <span><i className="mp-palette__dot" data-state="marked" /> Marked ({markedCount})</span>
-        <span><i className="mp-palette__dot" data-state="unanswered" /> Not answered ({unansweredCount})</span>
+        <span><i className="mp-palette__dot" data-state="not-visited" /> Not visited ({counts['not-visited']})</span>
+        <span><i className="mp-palette__dot" data-state="not-answered" /> Not answered ({counts['not-answered']})</span>
+        <span><i className="mp-palette__dot" data-state="answered" /> Answered ({counts.answered})</span>
+        <span><i className="mp-palette__dot" data-state="marked" /> Marked ({counts.marked})</span>
+        <span className="mp-palette__legend-wide">
+          <i className="mp-palette__dot" data-state="answered-marked" /> Answered &amp; marked ({counts['answered-marked']})
+        </span>
       </div>
 
       {visible.length === 0 ? (
         <p className="ui-small student-muted">No questions match this filter.</p>
       ) : (
         <ol className="mp-palette__grid">
-          {visible.map((item) => {
-            const isCurrent = item.index === currentIndex;
-            const state: PaletteItemState = isCurrent
-              ? 'current'
-              : item.marked
-                ? 'marked'
-                : item.answered
-                  ? 'answered'
-                  : 'unanswered';
+          {visible.map(({item, isCurrent, state}) => {
             const num = item.label ?? String(item.index + 1);
             const stateWords = [
               isCurrent ? 'current' : null,
-              item.answered ? 'answered' : 'not answered',
-              item.marked ? 'marked for review' : null,
+              STATE_ARIA_LABEL[state],
             ].filter(Boolean).join(', ');
             return (
               <li key={item.index}>
@@ -111,6 +163,7 @@ export const Palette = memo(function Palette({items, currentIndex, onSelect, sho
                   type="button"
                   className="mp-palette__cell ui-num"
                   data-state={state}
+                  data-current={isCurrent ? 'true' : undefined}
                   data-answered={item.answered ? 'true' : 'false'}
                   data-marked={item.marked ? 'true' : 'false'}
                   aria-current={isCurrent ? 'true' : undefined}
@@ -118,7 +171,13 @@ export const Palette = memo(function Palette({items, currentIndex, onSelect, sho
                   onClick={() => onSelect(item.index)}
                 >
                   <span>{num}</span>
-                  {item.marked ? <span className="mp-palette__flag" aria-hidden="true">*</span> : null}
+                  {state === 'answered-marked' ? (
+                    <span className="mp-palette__saved-flag" aria-hidden="true">
+                      *<i className="mp-palette__saved-dot" />
+                    </span>
+                  ) : state === 'marked' ? (
+                    <span className="mp-palette__flag" aria-hidden="true">*</span>
+                  ) : null}
                 </button>
               </li>
             );

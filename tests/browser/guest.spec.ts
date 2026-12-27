@@ -126,6 +126,7 @@ test('baseline check, then daily practice and progress; keys stay on the server'
    await page.getByRole('button',{name:'Send report'}).click();
    await expect(page.getByRole('region',{name:'Report question issue'}).getByText('Report saved for this question version.')).toBeVisible();
    await expect(page.getByRole('status')).toContainText('Report saved for this question version.');
+   await page.getByRole('button',{name:'Close',exact:true}).click();
    const exported=await page.request.get('/settings/export');
    expect(exported.ok()).toBe(true);
    const {questionIssues}=await exported.json();
@@ -160,9 +161,10 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  await expect(examDate).toHaveValue('');
  await expect(countdownRow).toContainText('Set a date');
  // A fill that lands before hydration is dropped by the controlled input, so retry until it sticks.
+ const plannedDate=new Date(Date.now()+90*86_400_000).toISOString().slice(0,10);
  await expect(async()=>{
   await examDate.fill('');
-  await examDate.fill('2099-01-01');
+  await examDate.fill(plannedDate);
   await expect(page.getByRole('img',{name:/^Exam runway/})).toHaveCount(1,{timeout:1000});
  }).toPass();
  await expect(page.getByText('Plan saved across devices.')).toBeVisible();
@@ -469,7 +471,7 @@ test('new guest sets exam target on the setup screen and sees it hydrated and pe
  const future=new Date();
  future.setUTCDate(future.getUTCDate()+45);
  const examDate=future.toISOString().slice(0,10);
- await page.getByLabel('Target exam date (optional)').fill(examDate);
+ await page.getByLabel('Exam date').fill(examDate);
  await page.getByText('90 min').click();
  await page.getByRole('button',{name:'Save and continue'}).click();
  await expect(page).toHaveURL(/\/$/);
@@ -811,7 +813,7 @@ test('Home points back to an open mock, and submitting one says what is left',as
  expect(await axeViolations(page)).toEqual([]);
  await page.getByRole('link',{name:'Resume test'}).click();
  await page.getByRole('button',{name:'Submit mock'}).click();
- await expect(page.getByText(/^Submit the whole paper now\? .*(\d+) of \1 questions (is|are) unanswered\. \d+ sections? ha(sn|ven)’t been opened\.$/)).toBeVisible();
+ await expect(page.getByText(/^Submit the whole paper now\? .*(\d+) of \1 questions (is|are) unanswered\. \d+ not visited\. \d+ sections? ha(sn|ven)’t been opened\.$/)).toBeVisible();
  await page.getByRole('button',{name:'Yes, grade my paper'}).click();
  await expect(page.getByRole('heading',{name:'Where the marks went'})).toBeVisible();
  // Submitting also refreshes the page behind the result; scan once that redraw is done.

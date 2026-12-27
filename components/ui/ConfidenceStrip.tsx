@@ -22,7 +22,7 @@ const OPTIONS: ReadonlyArray<{value: Confidence; label: string; shortcut: string
   {value: 'guess', label: 'Guess', shortcut: 'G'},
 ];
 
-export function formatIntervalDays(days: number | null | undefined): string | null {
+function formatIntervalDays(days: number | null | undefined): string | null {
   if (days == null || !Number.isFinite(days)) return null;
   if (days <= 0) return 'Date stays same';
   if (days === 1) return 'Back tomorrow';

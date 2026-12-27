@@ -36,12 +36,13 @@ export interface ExamMeta {
   profileId: 'neet-pg' | 'ini-cet';
 }
 
+/** @deprecated Use `ExamDateField` and `sittingDateBounds` for exact YYYY-MM-DD exam date inputs. */
 export interface SittingMonthOption {
   value: string;
   label: string;
 }
 
-export const ALLOWED_STUDENT_ROUTES = [
+const ALLOWED_STUDENT_ROUTES = [
   '/',
   '/diagnostic',
   '/log',
@@ -148,6 +149,37 @@ const MONTH_LABEL_FORMATTER = new Intl.DateTimeFormat('en-US', {
   timeZone: 'UTC',
 });
 
+const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+export const SITTING_DATE_RANGE_ERROR = 'Pick a date from this month to two years ahead.';
+
+function resolveAnchorDate(anchor?: Date | string): Date {
+  if (anchor instanceof Date) return anchor;
+  if (typeof anchor === 'string' && ISO_DATE_RE.test(anchor)) {
+    return new Date(`${anchor}T00:00:00Z`);
+  }
+  return new Date();
+}
+
+function formatUtcIsoDate(date: Date): string {
+  const yyyy = date.getUTCFullYear();
+  const mm = String(date.getUTCMonth() + 1).padStart(2, '0');
+  const dd = String(date.getUTCDate()).padStart(2, '0');
+  return `${yyyy}-${mm}-${dd}`;
+}
+
+/** Shared min/max YYYY-MM-DD bounds matching `isValidSittingDate` (1st of current month through 2 years ahead). */
+export function sittingDateBounds(anchor?: Date | string): {min: string; max: string} {
+  const now = resolveAnchorDate(anchor);
+  const minDate = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
+  const maxDate = new Date(Date.UTC(now.getUTCFullYear() + 2, now.getUTCMonth(), 1));
+  return {
+    min: formatUtcIsoDate(minDate),
+    max: formatUtcIsoDate(maxDate),
+  };
+}
+
+/** @deprecated Use `ExamDateField` and `sittingDateBounds` for exact YYYY-MM-DD student exam date inputs. */
 export function sittingMonthOptions(now: Date = new Date()): SittingMonthOption[] {
   const startYear = now.getUTCFullYear();
   const startMonth = now.getUTCMonth();
@@ -166,8 +198,8 @@ export function sittingMonthOptions(now: Date = new Date()): SittingMonthOption[
   return options;
 }
 
-export function isValidSittingDate(iso: string, now: Date = new Date()): boolean {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return false;
+export function isValidSittingDate(iso: string, now: Date | string = new Date()): boolean {
+  if (!ISO_DATE_RE.test(iso)) return false;
   const [yStr, mStr, dStr] = iso.split('-');
   const y = Number(yStr);
   const m = Number(mStr);
@@ -181,9 +213,46 @@ export function isValidSittingDate(iso: string, now: Date = new Date()): boolean
     return false;
   }
 
-  const minDate = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
-  const maxDate = new Date(Date.UTC(now.getUTCFullYear() + 2, now.getUTCMonth(), 1));
+  const anchor = resolveAnchorDate(now);
+  const minDate = new Date(Date.UTC(anchor.getUTCFullYear(), anchor.getUTCMonth(), 1));
+  const maxDate = new Date(Date.UTC(anchor.getUTCFullYear() + 2, anchor.getUTCMonth(), 1));
   return parsed.getTime() >= minDate.getTime() && parsed.getTime() <= maxDate.getTime();
+}
+
+/** Whole UTC calendar days from `anchor` (default today) to an exact YYYY-MM-DD exam date. */
+export function daysUntilSittingDate(
+  iso: string | null | undefined,
+  anchor?: Date | string,
+): number | null {
+  if (!iso || !ISO_DATE_RE.test(iso)) return null;
+  const [yStr, mStr, dStr] = iso.split('-');
+  const y = Number(yStr);
+  const m = Number(mStr);
+  const d = Number(dStr);
+  const target = new Date(Date.UTC(y, m - 1, d));
+  if (
+    target.getUTCFullYear() !== y ||
+    target.getUTCMonth() !== m - 1 ||
+    target.getUTCDate() !== d
+  ) {
+    return null;
+  }
+  const now = resolveAnchorDate(anchor);
+  const todayUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  return Math.round((target.getTime() - todayUtc) / 86_400_000);
+}
+
+/** Short human-readable countdown summary for an exam date (or `'Not set'`). */
+export function formatExamDateCountdown(
+  iso: string | null | undefined,
+  anchor?: Date | string,
+): string {
+  const days = daysUntilSittingDate(iso, anchor);
+  if (days === null) return 'Not set';
+  if (days > 1) return `${days.toLocaleString('en-IN')} days left`;
+  if (days === 1) return '1 day left';
+  if (days === 0) return 'Exam day';
+  return 'Date passed';
 }
 
 /** Most questions a day the planner sets for this much study time (same rule as traps.adaptive_plan_core). */

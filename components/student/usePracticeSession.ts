@@ -152,6 +152,7 @@ export function usePracticeSession({
   const [intervalPreview, setIntervalPreview] = useState<ConfidencePreview | null>(null);
   const [savedIds, setSavedIds] = useState<Set<string>>(() => new Set());
   const [saveBusy, setSaveBusy] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
   const [notesByItemId, setNotesByItemId] = useState<Record<string, string | null>>({});
   const [noteBusy, setNoteBusy] = useState(false);
   const [noteError, setNoteError] = useState<string | null>(null);
@@ -174,7 +175,7 @@ export function usePracticeSession({
   const [reportOpen, setReportOpen] = useState(false);
   const questionRoot = useRef<HTMLDivElement>(null);
   const [shortcutsEnabled] = useShortcutsEnabled();
-  const {announcePolite} = useAnnouncer();
+  const {announceAssertive, announcePolite} = useAnnouncer();
 
   // Sync auth mode flags from localStorage when not explicitly provided via server props.
   useEffect(() => {
@@ -371,8 +372,9 @@ export function usePracticeSession({
     function onKey(event: KeyboardEvent) {
       if (document.querySelector('[data-reading-popover="true"]')) return;
       const target = event.target instanceof HTMLElement ? event.target : null;
+      const active = target ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
       const isTextField = Boolean(target?.closest('input,select,textarea,[contenteditable=true]'));
-      const isToolFocused = Boolean(target?.closest('[data-exam-tool="calculator"],[data-exam-tool="labs-search"]'));
+      const isToolFocused = Boolean(active?.closest('[data-exam-tool="calculator"],[data-exam-tool="labs"]'));
       const isInteractive = Boolean(target?.closest('button,a,summary'));
       const isRadio = target?.getAttribute('role') === 'radio';
 
@@ -417,11 +419,14 @@ export function usePracticeSession({
   const toggleSave = useCallback(
     async (targetItemId: string) => {
       if (saveBusy) return;
+      setSaveError(null);
       if (preview) {
         setSavedIds((prev) => {
           const next = new Set(prev);
-          if (next.has(targetItemId)) next.delete(targetItemId);
-          else next.add(targetItemId);
+          const nextSaved = !next.has(targetItemId);
+          if (nextSaved) next.add(targetItemId);
+          else next.delete(targetItemId);
+          announcePolite(nextSaved ? 'Question saved.' : 'Removed from saved.');
           return next;
         });
         return;
@@ -429,19 +434,23 @@ export function usePracticeSession({
       setSaveBusy(true);
       try {
         const r = await act.toggleSavedItemAction(targetItemId);
-        if (r.ok) {
-          setSavedIds((prev) => {
-            const next = new Set(prev);
-            if (r.data.saved) next.add(targetItemId);
-            else next.delete(targetItemId);
-            return next;
-          });
+        if (!r.ok) {
+          setSaveError(r.message);
+          announceAssertive(r.message);
+          return;
         }
+        setSavedIds((prev) => {
+          const next = new Set(prev);
+          if (r.data.saved) next.add(targetItemId);
+          else next.delete(targetItemId);
+          return next;
+        });
+        announcePolite(r.data.saved ? 'Question saved.' : 'Removed from saved.');
       } finally {
         setSaveBusy(false);
       }
     },
-    [act, preview, saveBusy],
+    [act, announceAssertive, announcePolite, preview, saveBusy],
   );
 
   const enqueueOfflineAnswer = useCallback(
@@ -557,6 +566,7 @@ export function usePracticeSession({
     setReportOpen(false);
     setNoteOpen(false);
     setNoteError(null);
+    setSaveError(null);
     setSyncState(null);
     setDeferredLocal(false);
   }, []);
@@ -567,6 +577,7 @@ export function usePracticeSession({
     intervalPreview,
     savedIds,
     saveBusy,
+    saveError,
     toggleSave,
     notesByItemId,
     noteBusy,
