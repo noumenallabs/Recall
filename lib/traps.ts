@@ -38,7 +38,9 @@ export type OptionShareData={attempts:number;correctPct:number;shares:{optionInd
 export type StemFinding={start:number;end:number};
 export type Graded={correct:boolean;versionId:string;answerIndex:number|null;answerIndices:number[];dueOn:string|null;
  options:{text:string;rationale:string}[];cleared:boolean;conceptId:string;sources:{label:string;url:string}[];
- optionShares?:OptionShareData|null;findings?:StemFinding[];leech?:LeechNotice|null;saved?:boolean;note?:string|null};
+ optionShares?:OptionShareData|null;findings?:StemFinding[];leech?:LeechNotice|null;saved?:boolean;note?:string|null;
+ contrastCard?:ContrastCard|null;customRunUpdated?:boolean};
+export type AnswerCustomRunInput={runId:string;resumeHash?:string|null;resumeItemId?:string|null};
 export type AnswerBatchInput={itemId:string;versionId:string;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;mode:Mode;requestKey:string|null;elapsedMs?:number|null};
 export type AnswerBatchItemResult=
  |{requestKey:string|null;ok:true;correct:boolean;dueOn:string|null}
@@ -311,10 +313,29 @@ export async function addEntriesBatch(gtId:string,entries:AddEntriesBatchInput[]
  return rpc<AddEntriesBatchItemResult[]>('select traps.add_entries_batch($1::uuid,$2::jsonb) as r',[gtId,JSON.stringify(entries)]);
 }
 export const removeEntry=(id:string)=>exec('select traps.remove_entry($1::uuid) as r',[id]);
-export async function answer(input:{itemId:string;versionId:string;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;mode:Mode;requestKey:string|null;elapsedMs?:number|null}){
+export async function answer(input:{itemId:string;versionId:string;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;mode:Mode;requestKey:string|null;elapsedMs?:number|null;customRun?:AnswerCustomRunInput|null}){
  const elapsedMs=typeof input.elapsedMs==='number'&&Number.isFinite(input.elapsedMs)?Math.min(600_000,Math.max(0,Math.round(input.elapsedMs))):null;
- const graded=await rpc<Graded>('select traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,$6::uuid,$7::int) as r',
-  [input.itemId,input.versionId,input.selectedIndices,input.confidence,input.mode,input.requestKey,elapsedMs],'answer');
+ const customRun=input.customRun??null;
+ let graded:Graded|null;
+ try{
+  graded=await rpc<Graded>('select traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,$6::uuid,$7::int,$8::uuid,$9,$10::uuid) as r',
+   [
+    input.itemId,
+    input.versionId,
+    input.selectedIndices,
+    input.confidence,
+    input.mode,
+    input.requestKey,
+    elapsedMs,
+    customRun?.runId??null,
+    customRun?.resumeHash??null,
+    customRun?.resumeItemId??null,
+   ],'answer');
+ }catch(e){
+  if(errorCode(e)!=='42883')throw e;
+  graded=await rpc<Graded>('select traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,$6::uuid,$7::int) as r',
+   [input.itemId,input.versionId,input.selectedIndices,input.confidence,input.mode,input.requestKey,elapsedMs],'answer');
+ }
  if(!graded)return null;
  const sources=graded.sources.flatMap(s=>{
   try{

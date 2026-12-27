@@ -82,8 +82,8 @@ test('overlapping function changes stay combined after all migrations', async (t
        from pg_proc p join pg_namespace n on n.oid = p.pronamespace
        where n.nspname = 'traps' group by p.proname having count(*) > 1 order by 1`,
     )).rows;
-    // Long-standing overloads for older callers, plus answer() with and without timing.
-    assert.deepEqual(rows, [{proname: 'add_entry', n: 2}, {proname: 'answer', n: 4}, {proname: 'log_gt', n: 2}]);
+    // Long-standing overloads for older callers, plus answer() with timing and custom run progress.
+    assert.deepEqual(rows, [{proname: 'add_entry', n: 2}, {proname: 'answer', n: 5}, {proname: 'log_gt', n: 2}]);
   });
 
   await t.test('internal helpers stay closed to every application role', async () => {

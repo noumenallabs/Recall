@@ -10,6 +10,7 @@ import type {TextRange} from '../../lib/question-tools';
 import type {SessionMode} from '../svg/ExamPrimitives';
 import {MissReasonGlyph} from '../svg/ExamPrimitives';
 import {formatReviewDue, getSubmitButtonLabel} from '../../lib/practice-session';
+import {shouldFetchContrastAfterMisses} from '../../lib/custom-runs';
 import {todayLocal} from './format';
 import {FocusHeader} from './FocusHeader';
 import {PracticeStickyFooter} from './PracticeStickyFooter';
@@ -36,20 +37,22 @@ export function MissPicker({
   itemId,
   conceptId,
   act,
+  initialContrastCard,
 }: {
   itemId: string;
   conceptId?: string;
   act: StudentActions;
   confidence?: Confidence | null;
+  initialContrastCard?: ContrastCard | null;
 }) {
   const {announceAssertive, announcePolite} = useAnnouncer();
   const [picked, setPicked] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
-  const [contrast, setContrast] = useState<ContrastCard | null>(null);
+  const [contrast, setContrast] = useState<ContrastCard | null>(() => initialContrastCard ?? null);
 
-  // A second miss on either look-alike concept within 30 days offers the card without a tag.
+  // Rolling-deploy fallback: only fetch when the reveal payload omitted contrastCard.
   useEffect(() => {
-    if (!conceptId) return;
+    if (!shouldFetchContrastAfterMisses(initialContrastCard, conceptId) || !conceptId) return;
     let alive = true;
     void act.contrastCardAfterMissesAction(conceptId).then((c) => {
       if (alive && c.ok && c.data) setContrast((prev) => prev ?? c.data);
@@ -57,7 +60,7 @@ export function MissPicker({
     return () => {
       alive = false;
     };
-  }, [act, conceptId]);
+  }, [act, conceptId, initialContrastCard]);
 
   async function pick(reason: (typeof REASONS)[number]['value']) {
     if (picked === reason) return;
@@ -480,6 +483,7 @@ export function PracticeSessionShell({
             conceptId={reveal.conceptId ?? conceptId}
             act={act}
             confidence={confidence}
+            initialContrastCard={reveal.contrastCard}
           />
         ) : null}
       </div>

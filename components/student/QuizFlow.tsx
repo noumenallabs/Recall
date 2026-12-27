@@ -28,6 +28,7 @@ import {
   shouldFetchIntervalPreview,
   type FetchedIntervalPreview,
 } from '../../lib/interval-preview';
+import {shouldPersistCustomRunAfterAnswer} from '../../lib/custom-runs';
 import {readOfflineSyncReceipt} from '../../lib/offline-queue';
 import {clearOfflineDailyPack, pruneOfflineDailyPackItem, saveOfflineDailyPack} from '../../lib/offline-pack';
 import {
@@ -666,6 +667,13 @@ export function QuizFlow({
     setBusy(true);
     setError(null);
     requestKey.current ??= newRequestKey();
+    const currentPaged = pagedRun?.runId ? (item as PagedQuizItem) : null;
+    const nextCursor = currentPaged
+      ? currentPaged.posHash
+        ? formatCursor(currentPaged.posHash, currentPaged.itemId)
+        : resumeCursorRef.current
+      : null;
+    const parsedCursor = nextCursor ? parseCursor(nextCursor) : null;
     const payload = {
       itemId: item.itemId,
       versionId: item.versionId,
@@ -674,6 +682,15 @@ export function QuizFlow({
       mode: ANSWER_MODE[mode],
       requestKey: requestKey.current,
       elapsedMs,
+      ...(pagedRun?.runId && !preview
+        ? {
+            customRun: {
+              runId: pagedRun.runId,
+              resumeHash: parsedCursor?.hash ?? null,
+              resumeItemId: parsedCursor?.id ?? null,
+            },
+          }
+        : {}),
     };
 
     const r = await act.answerAction(payload);
@@ -701,11 +718,7 @@ export function QuizFlow({
       if (r.data.correct) runCorrectRef.current += 1;
       lastAnswerCorrectRef.current = r.data.correct;
       setRunAnswered(runAnsweredRef.current);
-      if (pagedRun.runId) {
-        const currentPaged = item as PagedQuizItem;
-        const nextCursor = currentPaged.posHash
-          ? formatCursor(currentPaged.posHash, currentPaged.itemId)
-          : resumeCursorRef.current;
+      if (shouldPersistCustomRunAfterAnswer(pagedRun.runId, r.data.customRunUpdated)) {
         void persistCustomRun({
           cursor: nextCursor,
           answered: runAnsweredRef.current,

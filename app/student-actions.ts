@@ -15,6 +15,7 @@ import {isTextSizePref,isThemePref,TEXT_SIZE_COOKIE,THEME_COOKIE,type TextSizePr
 // skippable: this question cannot be answered now; the flow may move past it.
 type Result<T>={ok:true;data:T}|{ok:false;message:string;skippable?:boolean;sessionExpired?:boolean;versionChanged?:boolean;activeMockConflict?:boolean};
 const uuid=/^[a-f\d]{8}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{12}$/i;
+const hex32=/^[0-9a-f]{32}$/;
 const conceptId=/^[A-Z]{3}-[a-z0-9-]{1,72}$/;
 const date=/^\d{4}-\d{2}-\d{2}$/;
 const text=(v:unknown,max:number)=>typeof v==='string'&&v.trim().length>0&&v.length<=max;
@@ -183,7 +184,7 @@ export type AnswerBatchEntryInput={itemId:string;versionId:string;selectedIndice
 export type AnswerBatchActionItem=
  |{ok:true;requestKey?:string|null;correct?:boolean;dueOn?:string|null}
  |{ok:false;requestKey?:string|null;versionChanged?:boolean;skippable?:boolean;stop?:boolean;error?:string};
-export async function answerAction(input:{itemId:string;versionId:string;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;mode:traps.Mode;requestKey?:string|null;elapsedMs?:number|null}){
+export async function answerAction(input:{itemId:string;versionId:string;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;mode:traps.Mode;requestKey?:string|null;elapsedMs?:number|null;customRun?:traps.AnswerCustomRunInput|null}){
  const elapsedMs=optElapsedMs(input?.elapsedMs);
  if(!input||!uuid.test(input.itemId)||!Array.isArray(input.selectedIndices)||input.selectedIndices.length<1||input.selectedIndices.length>12
   ||Array.from(input.selectedIndices).some(i=>!Number.isInteger(i)||i<0||i>11)
@@ -192,7 +193,22 @@ export async function answerAction(input:{itemId:string;versionId:string;selecte
   ||!MODES.includes(input.mode)||elapsedMs===undefined)return {ok:false,message:'Check your answer.'} as const;
  if(typeof input.versionId!=='string'||!uuid.test(input.versionId))
   return {ok:false,message:'Recall was updated. Refresh the page to keep practising.'} as const;
- const r=await run(()=>traps.answer({...input,requestKey:optKey(input.requestKey),elapsedMs}));
+ let customRun:traps.AnswerCustomRunInput|null=null;
+ if(input.customRun!==undefined&&input.customRun!==null){
+  if(typeof input.customRun!=='object'||typeof input.customRun.runId!=='string'||!uuid.test(input.customRun.runId))
+   return {ok:false,message:'Check your answer.'} as const;
+  const hasHash=typeof input.customRun.resumeHash==='string'&&input.customRun.resumeHash.length>0;
+  const hasId=typeof input.customRun.resumeItemId==='string'&&input.customRun.resumeItemId.length>0;
+  if(hasHash!==hasId)return {ok:false,message:'Check your answer.'} as const;
+  if(hasHash&&(!hex32.test(input.customRun.resumeHash!)||!uuid.test(input.customRun.resumeItemId!)))
+   return {ok:false,message:'Check your answer.'} as const;
+  customRun={
+   runId:input.customRun.runId,
+   resumeHash:hasHash?input.customRun.resumeHash!:null,
+   resumeItemId:hasId?input.customRun.resumeItemId!:null,
+  };
+ }
+ const r=await run(()=>traps.answer({...input,requestKey:optKey(input.requestKey),elapsedMs,customRun}));
  if(r.ok&&!['daily','diagnostic','recheck'].includes(input.mode))revalidatePath('/');
  return r;
 }
@@ -317,7 +333,6 @@ export async function bankSourceCountsAction(subjects:string[]|null,difficulty:t
   return traps.bankSourceCounts(clean);
  });
 }
-const hex32=/^[0-9a-f]{32}$/;
 export async function bankPageAction(input:{
  subjects?:string[]|null;
  concept?:string|null;
