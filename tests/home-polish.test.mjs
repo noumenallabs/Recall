@@ -185,9 +185,15 @@ describe('HomeExamSetup inline card and FirstWeekList checklist', () => {
     assert.match(setup, /const \[open, setOpen\] = useState\(false\);/);
     assert.match(setup, /aria-expanded=\{open\}/);
     assert.match(setup, /dailyQuestionBudget\(dailyMinutes\)/);
+    assert.match(setup, /<SegmentedTabs[\s\S]*mode="radiogroup"/);
+    assert.match(setup, /<Chip[\s\S]*selected=\{isSelected\}/);
     const css = src('app/styles/redesign-home.css');
-    for (const cls of ['h2-link', 'h2-exam-setup__dismiss', 'h2-exam-setup__seg-btn', 'h2-exam-setup__select', 'h2-exam-setup__chip', 'h2-exam-setup__save']) {
+    for (const cls of ['h2-link', 'h2-exam-setup__dismiss', 'h2-exam-setup__select', 'h2-exam-setup__save']) {
       assert.match(css, new RegExp(`\\.${cls} \\{[^}]*min-height: 44px;`), `${cls} is at least 44px tall`);
+    }
+    const globals = src('app/globals.css');
+    for (const cls of ['ui-segmented__item', 'ui-chip']) {
+      assert.match(globals, new RegExp(`\\.${cls} \\{[^}]*min-height: 44px;`), `${cls} is at least 44px tall`);
     }
   });
 

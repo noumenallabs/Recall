@@ -160,7 +160,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   width: 100%;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-border);
   background: var(--bg);
 }
 
@@ -972,7 +972,7 @@
   padding: var(--space-1);
   border-radius: var(--radius-s);
   background: var(--surface-2);
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-border);
 }
 
 .et-unit-btn {
@@ -990,7 +990,7 @@
 
 .et-unit-btn[aria-pressed="true"] {
   background: var(--surface);
-  border-color: var(--line-strong);
+  border-color: var(--control-border);
   color: var(--ink);
   box-shadow: var(--shadow-1);
 }
@@ -1149,7 +1149,7 @@
   min-width: 0;
   padding: 0;
   border-radius: var(--radius-s);
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--control-border);
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font-ui);
@@ -1170,7 +1170,7 @@
 
 .et-calc-key--mem {
   background: var(--surface-2);
-  border-color: var(--line);
+  border-color: var(--control-border);
   color: var(--ink-2);
 }
 

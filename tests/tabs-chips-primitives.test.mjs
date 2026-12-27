@@ -55,16 +55,20 @@ test('LogFlow, BankHub, and SetSizePicker use SegmentedTabs with proper ARIA', (
   assert.match(picker, /realActions\.setSetSizeAction/);
 });
 
-test('Chip primitive supports default/compact sizes, optional showCheck, count badge, and radio-safe aria-pressed', () => {
+test('Chip primitive supports default/compact sizes, row layout, optional showCheck, count badge, and radio-safe aria-pressed', () => {
   const chip = src('components/ui/Chip.tsx');
   assert.match(chip, /export type ChipSize = 'default' \| 'compact'/);
+  assert.match(chip, /export type ChipLayout = 'pill' \| 'row'/);
   assert.match(chip, /ui-chip--compact/);
+  assert.match(chip, /ui-chip--row/);
   assert.match(chip, /showCheck = true/);
   assert.match(chip, /ui-chip__count/);
   assert.match(chip, /aria-pressed=\{isRadio \? undefined : selected\}/);
 
   const css = src('app/globals.css');
+  assert.match(css, /\.ui-segmented\s*\{[\s\S]*?border:\s*1px solid var\(--control-border\);/);
   assert.match(css, /\.ui-chip--compact\s*\{[\s\S]*?min-height:\s*36px;/);
+  assert.match(css, /\.ui-chip--row\s*\{[\s\S]*?width:\s*100%;/);
   assert.match(css, /\.ui-chip\s*\{[\s\S]*?border:\s*1px solid var\(--control-border\);/);
   // Active chip must not change border width or font weight
   const activeBlock = css.match(/\.ui-chip\[aria-pressed="true"\],\s*\.ui-chip\[aria-checked="true"\]\s*\{([^}]*)\}/);
@@ -81,6 +85,11 @@ test('zero remaining references to obsolete tab and chip classes across app/ and
     /\bmp-size-picker__seg\b/,
     /\brd-bulk-tabs\b/,
     /\brd-bank-tabs\b/,
+    /\bh2-exam-setup__segmented\b/,
+    /\bh2-exam-setup__seg-btn\b/,
+    /\bh2-exam-setup__chip\b/,
+    /\bplanner-segmented\b/,
+    /\brd-reset-chip\b/,
   ];
 
   const files = [...walkFiles(join(ROOT, 'app')), ...walkFiles(join(ROOT, 'components'))];

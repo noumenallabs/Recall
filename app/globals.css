@@ -595,6 +595,7 @@ main:has(.workspace) {
   grid-auto-columns: minmax(0, 1fr);
   gap: var(--space-1);
   padding: var(--space-1);
+  border: 1px solid var(--control-border);
   border-radius: var(--radius-m);
   background: var(--surface-2);
 }
@@ -1074,6 +1075,29 @@ article {
   padding: 0 12px;
   font-size: 13px;
   line-height: 18px;
+}
+
+.ui-chip--row {
+  width: 100%;
+  justify-content: flex-start;
+  gap: var(--space-2);
+  padding: 10px var(--space-3);
+  border-radius: var(--radius-s);
+  text-align: left;
+}
+
+.ui-chip--row .ui-chip__label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ui-chip--row .ui-chip__count {
+  flex: none;
+  margin-left: auto;
+  font-size: var(--text-xs);
 }
 
 .ui-chip:hover:not(:disabled):not([aria-pressed="true"]):not([aria-checked="true"]) {
@@ -1803,7 +1827,7 @@ textarea[aria-invalid="true"] {
 .signout button {
   min-height: 44px;
   padding: 0 var(--space-3);
-  border-color: var(--line-strong);
+  border-color: var(--control-border);
   color: var(--ink);
   font-size: 14px;
 }
@@ -2140,7 +2164,7 @@ textarea[aria-invalid="true"] {
   min-height: 44px;
   padding: 0 var(--space-3);
   border-radius: 999px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-border);
   background: var(--surface-2);
   color: var(--accent);
   font-size: 13px;
@@ -4080,41 +4104,6 @@ body:has(main .msheet) .ui-appbar__inner { padding-inline: calc(max(0px, 50% - 5
   gap: var(--space-2);
 }
 
-.planner-segmented {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-s);
-  background: var(--surface-2);
-  gap: 2px;
-}
-
-.planner-segmented__btn {
-  border: 1px solid transparent;
-  border-radius: var(--radius-s);
-  background: transparent;
-  color: var(--ink-2);
-  min-height: 36px;
-  padding: 4px 10px;
-  font-family: var(--font-ui);
-  font-size: var(--text-sm);
-  font-weight: 500;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.planner-segmented__btn:hover:not(:disabled) {
-  color: var(--ink);
-}
-
-.planner-segmented__btn[data-selected="true"] {
-  background: var(--accent-soft);
-  border-color: var(--ink-blue-soft);
-  color: var(--accent);
-  font-weight: 600;
-}
-
 /* ==========================================================================
    Onboarding, Guide, First-Question Note, Tips & First-Week Checklist
    Canonical tokens only — zero hardcoded hex.
@@ -5108,7 +5097,7 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   gap: var(--space-1);
   min-height: 44px;
   padding: 0 var(--space-3);
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--control-border);
   border-radius: var(--radius-s);
   background: var(--surface);
   color: var(--ink);
@@ -5391,7 +5380,7 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   justify-content: center;
   width: 100%;
   min-height: 44px;
-  border: 1.5px solid var(--line-strong);
+  border: 1.5px solid var(--control-border);
   border-radius: var(--radius-s);
   background: var(--surface);
   color: var(--ink);
@@ -5408,8 +5397,8 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   box-shadow: var(--ring-pen);
 }
 .mp-palette__cell[data-state="current"] {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
+  border: 2px solid var(--accent);
+  box-shadow: var(--ring-accent);
 }
 .mp-palette__flag {
   position: absolute;

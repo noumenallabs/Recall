@@ -3,6 +3,8 @@
 import {useId, useMemo, useState} from 'react';
 import {useRouter} from 'next/navigation';
 import {dailyQuestionBudget, sittingMonthOptions, type ExamKey} from '../../lib/onboarding';
+import {Chip} from '../ui/Chip';
+import {SegmentedTabs} from '../ui/SegmentedTabs';
 import {previewActions, realActions} from './actions';
 
 const MINUTE_OPTIONS: readonly number[] = [30, 45, 60, 90, 120];
@@ -133,32 +135,16 @@ export function HomeExamSetup({
           <span id={examGroupLabelId} className="h2-exam-setup__label">
             Exam
           </span>
-          <div
-            className="h2-exam-setup__segmented"
-            role="group"
+          <SegmentedTabs
+            mode="radiogroup"
             aria-labelledby={examGroupLabelId}
-          >
-            <button
-              type="button"
-              className="h2-exam-setup__seg-btn"
-              aria-pressed={exam === 'neetpg'}
-              data-selected={exam === 'neetpg' ? 'true' : 'false'}
-              onClick={() => setExam('neetpg')}
-              disabled={saving}
-            >
-              NEET-PG (+4 / −1)
-            </button>
-            <button
-              type="button"
-              className="h2-exam-setup__seg-btn"
-              aria-pressed={exam === 'inicet'}
-              data-selected={exam === 'inicet' ? 'true' : 'false'}
-              onClick={() => setExam('inicet')}
-              disabled={saving}
-            >
-              INI-CET (+1 / −⅓)
-            </button>
-          </div>
+            value={exam}
+            onChange={setExam}
+            items={[
+              {id: 'neetpg', label: 'NEET-PG (+4 / −1)', disabled: saving},
+              {id: 'inicet', label: 'INI-CET (+1 / −⅓)', disabled: saving},
+            ]}
+          />
         </div>
 
         <div className="h2-exam-setup__field">
@@ -191,17 +177,15 @@ export function HomeExamSetup({
           {MINUTE_OPTIONS.map((minutes) => {
             const isSelected = dailyMinutes === minutes;
             return (
-              <button
+              <Chip
                 key={minutes}
-                type="button"
-                className="h2-exam-setup__chip"
-                aria-pressed={isSelected}
-                data-selected={isSelected ? 'true' : 'false'}
+                selected={isSelected}
+                className="ui-num"
                 onClick={() => setDailyMinutes(minutes)}
                 disabled={saving}
               >
                 {minutes} min
-              </button>
+              </Chip>
             );
           })}
         </div>

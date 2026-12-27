@@ -7,6 +7,7 @@ import Link from 'next/link';
 import {useRouter} from 'next/navigation';
 import {Button, LinkButton} from '../ui/Button';
 import {Card} from '../ui/Card';
+import {Chip} from '../ui/Chip';
 import {SegmentedTabs} from '../ui/SegmentedTabs';
 import {SelectField, TextField} from '../ui/Field';
 import {useAnnouncer} from '../ui/LiveRegion';
@@ -93,26 +94,6 @@ function formatSittingFallback(iso: string): string {
     year: 'numeric',
     timeZone: 'UTC',
   });
-}
-
-function CheckCircleIcon({checked}: {checked: boolean}) {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="rd-reset-chip__icon"
-      aria-hidden="true"
-    >
-      <circle cx="12" cy="12" r="9" />
-      {checked ? <path d="M8.5 12.2l2.4 2.4 4.8-4.8" /> : null}
-    </svg>
-  );
 }
 
 const fmtCount = (n: number) => n.toLocaleString('en-IN');
@@ -1516,23 +1497,19 @@ export function SettingsForm({
                     const selected = selectedResetSubjects.includes(s.subject);
                     const done = s.total > 0 && s.answered >= s.total;
                     return (
-                      <button
+                      <Chip
                         key={s.subject}
-                        type="button"
-                        className={`rd-reset-chip${selected ? ' rd-reset-chip--selected' : ''}`}
-                        aria-pressed={selected}
+                        selected={selected}
+                        layout="row"
+                        count={
+                          s.total > 0
+                            ? `${fmtCount(s.answered)}/${fmtCount(s.total)}${done ? ' done' : ''}`
+                            : undefined
+                        }
                         onClick={() => toggleResetSubject(s.subject)}
                       >
-                        <span className="rd-reset-chip__left">
-                          <CheckCircleIcon checked={selected} />
-                          <span className="rd-reset-chip__name">{s.subject}</span>
-                        </span>
-                        {s.total > 0 ? (
-                          <span className="rd-reset-chip__meta rd-num">
-                            {fmtCount(s.answered)}/{fmtCount(s.total)}{done ? ' done' : ''}
-                          </span>
-                        ) : null}
-                      </button>
+                        {s.subject}
+                      </Chip>
                     );
                   })}
                 </div>
