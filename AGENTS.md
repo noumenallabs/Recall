@@ -53,7 +53,8 @@ npm ci
 npm test                  # node --test tests/*.test.mjs (database checks use PGlite)
 npm run typecheck         # tsc --noEmit (excludes video/)
 npm run build             # next build
-npm run check             # npm test && npm run build && npm run typecheck
+npm run check:bundles -- --strict  # check student route First Load JS and chunk purity
+npm run check             # npm test && npm run build && npm run typecheck && npm run check:bundles -- --strict
 ```
 
 Additional browser and native PostgreSQL suites (run in `.github/workflows/ci.yml` `local-gate` alongside `check-and-build`, `video-checks`, and `medmcqa-checks`):
