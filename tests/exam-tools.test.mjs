@@ -196,8 +196,20 @@ test('FocusHeader, ServerMockFlow, and MockExamFlow render ExamTools without bre
   assert.match(examToolsSrc, /\(min-width:\s*960px\)/);
 
   const labPanelSrc = src('components/student/LabReferencePanel.tsx');
-  assert.match(labPanelSrc, /<Sheet\b/);
+  assert.match(labPanelSrc, /<Sheet\b[^>]*dataExamTool="labs"/);
   assert.doesNotMatch(labPanelSrc, /fetch\(/);
+
+  const sheetSrc = src('components/ui/Sheet.tsx');
+  assert.match(sheetSrc, /data-exam-tool=\{dataExamTool\}/);
+
+  const reviewShortcutsSrc = src('components/student/useReviewShortcuts.ts');
+  assert.match(reviewShortcutsSrc, /\[data-exam-tool="calculator"\],\[data-exam-tool="labs"\]/);
+  assert.doesNotMatch(reviewShortcutsSrc, /data-exam-tool="labs-search"/);
+
+  const practiceSessionSrc = src('components/student/usePracticeSession.ts');
+  assert.match(practiceSessionSrc, /\[data-exam-tool="calculator"\],\[data-exam-tool="labs"\]/);
+  assert.match(practiceSessionSrc, /document\.activeElement instanceof HTMLElement/);
+  assert.doesNotMatch(practiceSessionSrc, /data-exam-tool="labs-search"/);
 
   const calcSrc = src('components/student/BasicCalculator.tsx');
   assert.match(calcSrc, /<Sheet\b/);

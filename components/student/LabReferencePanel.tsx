@@ -108,7 +108,7 @@ export function LabReferencePanel({open, isDesktop, onClose}: LabReferencePanelP
 
   if (!isDesktop) {
     return (
-      <Sheet open={open} onClose={onClose} title="Lab values" className="et-sheet">
+      <Sheet open={open} onClose={onClose} title="Lab values" className="et-sheet" dataExamTool="labs">
         {body}
       </Sheet>
     );
