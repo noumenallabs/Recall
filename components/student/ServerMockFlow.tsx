@@ -483,7 +483,7 @@ export function ServerMockFlow({
       .map((it) => ({
         index: it.itemIndex,
         label: String(it.itemIndex + 1),
-        answered: it.selectedIndices.length > 0 && it.confidence !== null,
+        answered: it.selectedIndices.length > 0,
         marked: it.marked,
       }));
   }, [activeSection, items]);
@@ -864,9 +864,9 @@ export function ServerMockFlow({
             )}
 
             <div className="student-question__confidence">
-              <p className="ui-small"><strong>How sure are you?</strong></p>
+              <p className="ui-small"><strong>How sure are you? (optional)</strong></p>
               <ConfidenceStrip
-                label="How sure are you?"
+                label="How sure are you? (optional)"
                 value={item.confidence}
                 disabled={item.selectedIndices.length === 0}
                 onChange={(val: Confidence) => updateCurrent({confidence: val})}
