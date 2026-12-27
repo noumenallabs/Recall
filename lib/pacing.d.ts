@@ -1,5 +1,4 @@
 export const MAX_QUESTION_ELAPSED_MS: number;
-export const RUSHED_THRESHOLD_MS: number;
 export const NEET_PG_TARGET_SEC: number;
 export const INI_CET_TARGET_SEC: number;
 

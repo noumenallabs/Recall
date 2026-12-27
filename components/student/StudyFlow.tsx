@@ -11,7 +11,8 @@ import {
   applyOptionSelection,
   type TextRange,
 } from "../../lib/question-tools";
-import { newRequestKey, previewActions, realActions } from "./actions";
+import { newRequestKey } from "./actions";
+import { useStudentActions } from "./actions-context";
 import { useReviewShortcuts } from "./useReviewShortcuts";
 import { FocusHeader } from "./FocusHeader";
 import { ReviewProvenance } from "./ReviewProvenance";
@@ -38,7 +39,7 @@ export function StudyFlow({
   preview?: boolean;
 }) {
   const { announcePolite } = useAnnouncer();
-  const act = preview ? previewActions : realActions;
+  const { actions: act } = useStudentActions();
   const [shortcutsEnabled] = useShortcutsEnabled();
   const [card, setCard] = useState<StudyCard | null>(initial);
   const [position, setPosition] = useState(1);
@@ -528,6 +529,7 @@ export function StudyFlow({
       saved={session.savedIds.has(card.itemId)}
       onToggleSave={() => void session.toggleSave(card.itemId)}
       saveBusy={session.saveBusy}
+      saveError={session.saveError}
       queuedCount={session.queuedCount}
       queuedVersionChanged={session.queuedVersionChanged}
       sessionExpired={session.sessionExpired}

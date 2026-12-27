@@ -666,16 +666,14 @@ export const myRole = cache(async (): Promise<Role | undefined> => {
 export const overview = () => rpc<Overview>("select traps.overview() as r");
 export const studentPrefs = () =>
   optionalRpc<Prefs>("select traps.student_prefs() as r");
-export const todayTrapSummary = () =>
+const todayTrapSummary = () =>
   optionalRpc<TodayTrapSummary>("select traps.today_trap_summary() as r");
-export const settingsCounts = () =>
+const settingsCounts = () =>
   optionalRpc<SettingsCounts>("select traps.settings_counts() as r");
 export const receipt = (gt: string) =>
   rpc<Receipt>("select traps.receipt($1::uuid) as r", [gt]);
 export const nextCard = () =>
   rpcBox<StudyCard>("select traps.next_card() as r");
-export const weakestSubject = () =>
-  rpc<string | null>("select traps.weakest_subject() as r");
 export const hunt = (subject: string, limit = 5) =>
   rpc<HuntItem[]>("select traps.hunt($1,$2) as r", [subject, limit]);
 export const daily = () => rpc<Daily>("select traps.daily() as r", [], "daily");
@@ -688,8 +686,6 @@ export const diagnosticSummary = (kind: "baseline" | "recheck") =>
 export const progress = () =>
   rpc<Progress>("select traps.progress() as r", [], "progress");
 export const home = () => rpc<Home>("select traps.home() as r", [], "home");
-export const blindSpots = (limit = 20) =>
-  rpc<QuizItem[]>("select traps.blind_spots($1) as r", [limit]);
 export const tagMiss = (itemId: string, reason: MissReason) =>
   exec("select traps.tag_miss($1::uuid,$2) as r", [itemId, reason]);
 export type BankSubject = {
@@ -714,7 +710,7 @@ export const bankSubjects = () =>
 export const bankConcepts = (subject: string) =>
   rpc<BankConcept[]>("select traps.bank_concepts($1) as r", [subject]);
 export type ActivityDay = { day: string; answered: number; correct: number };
-export async function activity(days = 14): Promise<ActivityDay[] | null> {
+async function activity(days = 14): Promise<ActivityDay[] | null> {
   return optionalRpc<ActivityDay[]>("select traps.activity($1) as r", [days]);
 }
 
@@ -750,7 +746,7 @@ export const unsuspendItem = (itemId: string) =>
   ]);
 export const suspendedItems = () =>
   optionalRpc<SuspendedItemRow[]>("select traps.suspended_items() as r");
-export const queueCounts = () =>
+const queueCounts = () =>
   optionalRpc<QueueCounts>("select traps.queue_counts() as r");
 export const queueSet = (queue: QueueName, limit = 10) =>
   optionalRpc<QuizItem[]>("select traps.queue_set($1,$2) as r", [queue, limit]);
@@ -875,11 +871,11 @@ export const dismissCustomRun = (runId: string) =>
   optionalRpc<boolean>("select traps.dismiss_custom_run($1::uuid) as r", [
     runId,
   ]);
-export const subjectReadiness = () =>
+const subjectReadiness = () =>
   optionalRpc<SubjectReadinessRow[]>("select traps.subject_readiness() as r");
 export const myQuestionIssues = () =>
   optionalRpc<QuestionIssueRow[]>("select traps.my_question_issues() as r");
-export const resolvedIssuesCount = () =>
+const resolvedIssuesCount = () =>
   optionalRpc<number>("select traps.resolved_issues_count() as r");
 
 // Phase 3 RPCs (reviewed content gates)
@@ -923,7 +919,7 @@ export const startCustomBlock = (input: StartCustomBlockInput) =>
       durationMinutes: input.durationMinutes,
     }),
   ]);
-export const activeMock = () =>
+const activeMock = () =>
   optionalRpc<ServerMockSession>("select traps.active_mock() as r");
 export const saveMockAnswer = (input: {
   sessionId: string;
@@ -964,7 +960,7 @@ export const submitMock = (sessionId: string) =>
   optionalRpc<ServerMockResult>("select traps.submit_mock($1::uuid) as r", [
     sessionId,
   ]);
-export const recentMocks = (limit = 10) =>
+const recentMocks = (limit = 10) =>
   optionalRpc<RecentMockRow[]>("select traps.recent_mocks($1) as r", [limit]);
 export type MockReviewOutcome = "wrong" | "skipped" | "correct";
 export type MockReviewItem = {
@@ -1472,6 +1468,55 @@ export async function mockBundle(): Promise<MockBundle | null> {
     const [prefs, active] = await Promise.all([studentPrefs(), activeMock()]);
     const recent = await recentMocks(5);
     return { prefs, activeMock: active, recentMocks: recent };
+  }
+}
+
+export type BankBundle = {
+  subjects: BankSubject[] | null;
+  poolCounts: BankSourceCounts | null;
+  savedSize: 10 | 20 | 50;
+  contrasts: ContrastCard[] | null;
+  prefs: Prefs | null;
+  recentRuns: CustomRun[] | null;
+};
+
+/** Loads Questions hub datasets in one reviewDb checkout and round trip, falling back on 42883. */
+export async function bankBundle(): Promise<BankBundle | null> {
+  const sqls = [
+    "select traps.bank_subjects() as r",
+    "select traps.bank_pool_source_counts(null::text[],null,'any') as r",
+    "select traps.get_set_size() as r",
+    "select traps.list_released_contrasts() as r",
+    "select traps.student_prefs() as r",
+    "select traps.recent_custom_runs(5) as r",
+  ];
+  try {
+    const res = await asVerifiedOnceBatch(sqls, "bank");
+    if (!res) return null;
+    const poolCounts =
+      unwrapRow<BankSourceCounts>(res[1]) ?? (await bankSourceCounts(null));
+    return {
+      subjects: unwrapRow<BankSubject[]>(res[0]),
+      poolCounts,
+      savedSize: normalizeSetSize(unwrapRow<number>(res[2])),
+      contrasts: unwrapRow<ContrastCard[]>(res[3]),
+      prefs: unwrapRow<Prefs>(res[4]),
+      recentRuns: unwrapRow<CustomRun[]>(res[5]),
+    };
+  } catch (e) {
+    if (errorCode(e) !== "42883") throw e;
+    const [subjects, poolCounts, savedSize, contrasts, prefs, recentRuns] =
+      await Promise.all([
+        bankSubjects(),
+        bankPoolSourceCounts(null, null, "any").then(
+          (c) => c ?? bankSourceCounts(null),
+        ),
+        getSetSize(),
+        listReleasedContrasts(),
+        studentPrefs(),
+        recentCustomRuns(5),
+      ]);
+    return { subjects, poolCounts, savedSize, contrasts, prefs, recentRuns };
   }
 }
 

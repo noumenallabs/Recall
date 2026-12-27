@@ -12,7 +12,7 @@
     "test": "node --test tests/*.test.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "npm run format:check && npm test && npm run build && npm run typecheck",
+    "check": "npm run format:check && npm test && npm run build && npm run typecheck && npm run check:bundles -- --strict",
     "check:bundles": "node scripts/check-student-bundles.mjs",
     "start": "next start",
     "test:e2e": "playwright test",
@@ -26,8 +26,10 @@
     "test:e2e:paging": "playwright test -c playwright.paging.config.ts",
     "ai:review": "node --env-file-if-exists=.env.local ops/ai-review.mjs",
     "test:e2e:guest": "playwright test -c playwright.guest.config.ts",
+    "test:e2e:shortcuts": "playwright test -c playwright.shortcuts.config.ts",
     "check:medmcqa-concepts": "python3 data/content/medmcqa/build/concept-check.py",
-    "check:medmcqa-review": "node scripts/check-medmcqa-review.mjs --dir reviews/medmcqa-g1"
+    "check:medmcqa-review": "node scripts/check-medmcqa-review.mjs --dir reviews/medmcqa-g1",
+    "test:bench": "RECALL_BENCH=1 node --test --test-concurrency=1 tests/anki-apkg.test.mjs tests/bulk-import.test.mjs tests/concept-search.test.mjs tests/exam-tools.test.mjs tests/missing-pieces-sql.test.mjs tests/practice.test.mjs tests/reminder-dispatch.test.mjs tests/settings-counts-export.test.mjs tests/traps.test.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.18.0",

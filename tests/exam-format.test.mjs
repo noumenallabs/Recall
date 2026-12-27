@@ -2,7 +2,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { readdir, readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { authoredAnswer, selectionMatches } from "../lib/exam-format.mjs";
+import { authoredAnswer } from "../lib/exam-format.mjs";
 import { decodeQueue } from "../lib/queue.ts";
 
 const options = ["One", "Two", "Three", "Four"].map((text) => ({
@@ -79,20 +79,6 @@ test("normalized input carries a canonical native key without a legacy alias", (
     answerIndex: 0,
   };
   assert.equal(authoredAnswer(pair)?.selectionKind, "single");
-  assert.equal(selectionMatches(pair, [1, 3]), null);
-  assert.equal(selectionMatches(pair, [0]), true);
-});
-
-test("pure revision verdict treats order as irrelevant, never gives partial credit", () => {
-  assert.equal(selectionMatches(native, [2, 0]), true);
-  assert.equal(selectionMatches(native, [2]), false);
-  assert.equal(selectionMatches(native, [0, 2, 3]), false);
-  assert.equal(selectionMatches(native, [0, 1, 2, 3]), false);
-  assert.equal(selectionMatches(native, [0, 0, 2]), null);
-  assert.equal(selectionMatches(native, [0, 4]), null);
-  assert.equal(selectionMatches(native, []), null);
-  assert.equal(selectionMatches(single, [1, 2]), null);
-  assert.equal(selectionMatches(single, [1]), true);
 });
 
 test("human review desk presents every keyed option and the format, not just the JSON dump", () => {

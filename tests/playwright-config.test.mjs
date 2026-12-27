@@ -14,6 +14,8 @@ const CONFIG_EXPECTATIONS = [
       "reflow-320.spec.ts",
       "a11y-live-region.spec.ts",
       "reading-controls.spec.ts",
+      "forced-colors.spec.ts",
+      "exam-tools-a11y.spec.ts",
     ],
     outputDir: undefined,
     workers: undefined,

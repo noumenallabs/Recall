@@ -43,6 +43,7 @@ export const PREVIEW_ROUTES: ReadonlyArray<PreviewRouteEntry> = [
     label: "Log a miss",
     group: "Core tabs",
     focus: false,
+    mainClassName: "student-main rd-log-page",
   },
   {
     slug: "progress",
@@ -69,6 +70,7 @@ export const PREVIEW_ROUTES: ReadonlyArray<PreviewRouteEntry> = [
     label: "Subject bank",
     group: "Question bank",
     focus: false,
+    mainClassName: "student-main rd-bank-page",
   },
   {
     slug: "contrast",
@@ -84,7 +86,8 @@ export const PREVIEW_ROUTES: ReadonlyArray<PreviewRouteEntry> = [
     pathname: "/mock",
     label: "Timed mock",
     group: "Question bank",
-    focus: false,
+    focus: true,
+    mainClassName: "student-main mp-mock-page",
   },
   {
     slug: "mock-review",
@@ -92,7 +95,8 @@ export const PREVIEW_ROUTES: ReadonlyArray<PreviewRouteEntry> = [
     pathname: "/mock/review/00000000-0000-4000-8000-000000000001",
     label: "Mock review",
     group: "Question bank",
-    focus: false,
+    focus: true,
+    mainClassName: "student-main mp-mock-page",
   },
 
   // Focus sessions (all 8 FOCUS_PATHS in BottomNav.tsx)
@@ -209,6 +213,7 @@ export const PREVIEW_ROUTES: ReadonlyArray<PreviewRouteEntry> = [
     label: "Question reports",
     group: "Review & settings",
     focus: false,
+    mainClassName: "student-main rd-settings-page",
   },
 ];
 

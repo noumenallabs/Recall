@@ -8,7 +8,8 @@ import {
   type ReactNode,
   type Ref,
 } from "react";
-import { Bookmark, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
+import { BookmarkButton } from "../ui/BookmarkButton";
 import { ConfidenceStrip } from "../ui/ConfidenceStrip";
 import { OptionButton } from "../ui/OptionButton";
 import { ShareBar } from "../ui/ShareBar";
@@ -59,6 +60,7 @@ type QuestionViewProps = {
   saved?: boolean;
   onToggleSave?: () => void;
   saveBusy?: boolean;
+  saveError?: string | null;
   /** Sync badge for offline-queued vs saved answers (Phase 1 §4.11). */
   syncState?: "saved" | "local" | null;
   /** Set after the answer is checked. Shows the verdict and the rationales. */
@@ -272,6 +274,7 @@ export function QuestionView({
   saved = false,
   onToggleSave,
   saveBusy = false,
+  saveError = null,
   syncState = null,
   reveal,
   externalMetaControls = false,
@@ -434,20 +437,16 @@ export function QuestionView({
               <div className="student-actions-row">
                 {syncState ? (
                   <span className="mp-sync-pill" data-state={syncState}>
-                    {syncState === "local" ? "On this phone" : "Saved"}
+                    {syncState === "local" ? "On this phone" : "Synced"}
                   </span>
                 ) : null}
                 {onToggleSave ? (
-                  <button
-                    type="button"
-                    className="mp-save-btn"
-                    aria-pressed={saved}
-                    disabled={saveBusy}
+                  <BookmarkButton
+                    saved={saved}
+                    busy={saveBusy}
+                    itemLabel={stemLabel}
                     onClick={onToggleSave}
-                  >
-                    <Bookmark size={16} strokeWidth={1.8} aria-hidden="true" />
-                    <span>{saved ? "Saved" : "Save"}</span>
-                  </button>
+                  />
                 ) : null}
               </div>
             </div>
@@ -456,6 +455,11 @@ export function QuestionView({
             ) : null}
             {verdict.meta ? (
               <p className="q2-verdict__meta">{verdict.meta}</p>
+            ) : null}
+            {saveError ? (
+              <p className="mp-note-panel__error ui-small" role="alert">
+                {saveError}
+              </p>
             ) : null}
           </div>
         ) : null}
@@ -646,7 +650,7 @@ export function QuestionView({
               ) : null}
             </section>
 
-            {noteOpen && onSaveNote ? (
+            {!externalMetaControls && noteOpen && onSaveNote ? (
               <QuestionNoteEditor
                 key={itemId ?? stem}
                 note={note}
@@ -683,42 +687,7 @@ export function QuestionView({
                   />
                 ) : null}
               </>
-            ) : (
-              <>
-                {sourcesOpen ? (
-                  <section
-                    className="q2-meta-panel"
-                    aria-label="Review and sources"
-                  >
-                    <SourcesList
-                      reviewBasis={reviewBasis}
-                      reviewed={reviewed}
-                      shownVersion={shownVersion}
-                      sources={sources}
-                    />
-                  </section>
-                ) : null}
-                {reportOpen ? (
-                  <section
-                    className="q2-meta-panel"
-                    aria-label="Report question issue"
-                  >
-                    {canReport && itemId && versionId ? (
-                      <QuestionIssueForm
-                        key={versionId}
-                        itemId={itemId}
-                        versionId={versionId}
-                        inline
-                      />
-                    ) : (
-                      <p className="ui-small student-muted">
-                        Question issue reporting is available in live sessions.
-                      </p>
-                    )}
-                  </section>
-                ) : null}
-              </>
-            )}
+            ) : null}
           </div>
         ) : null}
       </div>
@@ -726,7 +695,7 @@ export function QuestionView({
   );
 }
 
-function SourcesList({
+export function SourcesList({
   reviewBasis,
   reviewed,
   shownVersion,

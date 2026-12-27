@@ -170,6 +170,7 @@ export function ConceptExplorer({
 
   const inspected =
     map.find((c) => c.conceptId === inspectedId) ?? list[0] ?? null;
+  const trimmedTitle = inspected ? inspected.title.trim() : "";
   const safeActiveIdx = Math.min(activeIdx, Math.max(0, map.length - 1));
 
   const getColumnCount = () => {
@@ -227,9 +228,7 @@ export function ConceptExplorer({
           count={n(rows.length)}
           onClick={() => setFilter("all")}
         >
-          <span
-            style={{ display: "inline-flex", alignItems: "center", gap: 5 }}
-          >
+          <span className="concepts__chip-label">
             <UtilityGlyph kind="filter-all" size={12} />
             <span>All</span>
           </span>
@@ -244,9 +243,7 @@ export function ConceptExplorer({
             onClick={() => setFilter(filter === s ? "all" : s)}
             disabled={counts[s] === 0}
           >
-            <span
-              style={{ display: "inline-flex", alignItems: "center", gap: 5 }}
-            >
+            <span className="concepts__chip-label">
               <UtilityGlyph kind={FILTER_GLYPH[s]} size={12} />
               <span>{NAME[s]}</span>
             </span>
@@ -293,17 +290,19 @@ export function ConceptExplorer({
         </div>
         {inspected ? (
           <div className="concept-inspector" aria-live="polite">
-            <div style={{ minWidth: 0 }}>
-              <p className="concept-inspector__title" style={{ margin: 0 }}>
-                {inspected.title}
-              </p>
-              <p className="ui-caption student-muted" style={{ margin: 0 }}>
+            <div className="concept-inspector__body">
+              <p className="concept-inspector__title">{inspected.title}</p>
+              <p className="ui-caption student-muted concept-inspector__meta">
                 {NAME[inspected.state]} · {n(inspected.answered)}/
                 {n(inspected.total)} answered
                 {inspected.wrong > 0 ? ` · ${n(inspected.wrong)} wrong` : ""}
               </p>
             </div>
-            <Link href={href(inspected)} className="concept-inspector__open">
+            <Link
+              href={href(inspected)}
+              className="concept-inspector__open"
+              aria-label={trimmedTitle ? `Open ${trimmedTitle}` : undefined}
+            >
               Open
             </Link>
           </div>

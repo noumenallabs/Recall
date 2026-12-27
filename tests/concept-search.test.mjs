@@ -108,7 +108,11 @@ test("normalise strips diacritics, punctuation and case", () => {
 
 test(
   "1,000 searches retain the standalone 500 ms benchmark",
-  { skip: process.env.CONCEPT_SEARCH_BENCH !== "1" },
+  {
+    skip:
+      process.env.RECALL_BENCH !== "1" &&
+      process.env.CONCEPT_SEARCH_BENCH !== "1",
+  },
   () => {
     const queries = [
       "wenck",

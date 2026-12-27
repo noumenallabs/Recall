@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { EyeOff, PauseCircle, RotateCcw, X } from "lucide-react";
+import { Button, LinkButton } from "../ui/Button";
 
 export type SessionActionBannerData = {
   kind: "skipped" | "paused" | "notice";
@@ -44,30 +44,34 @@ export function SessionActionBanner({
       </div>
       <div className="q2-action-banner__controls">
         {banner.canUndo && onUndo ? (
-          <button
-            type="button"
+          <Button
+            variant="ghost"
             className="q2-action-banner__undo"
             disabled={busy}
             onClick={onUndo}
           >
             <RotateCcw size={14} strokeWidth={1.9} aria-hidden="true" />
             <span>{busy ? "Undoing…" : "Undo"}</span>
-          </button>
+          </Button>
         ) : null}
         {banner.showPausedLink ? (
-          <Link href="/settings/paused" className="q2-action-banner__link">
+          <LinkButton
+            href="/settings/paused"
+            variant="ghost"
+            className="q2-action-banner__link"
+          >
             Paused cards
-          </Link>
+          </LinkButton>
         ) : null}
         {onDismiss ? (
-          <button
-            type="button"
+          <Button
+            variant="ghost"
             className="q2-action-banner__dismiss"
             aria-label="Dismiss notification"
             onClick={onDismiss}
           >
-            <X size={14} strokeWidth={2} aria-hidden="true" />
-          </button>
+            <X size={16} strokeWidth={2} aria-hidden="true" />
+          </Button>
         ) : null}
       </div>
     </div>

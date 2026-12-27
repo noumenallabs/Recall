@@ -373,17 +373,18 @@ export function SetBuilder({
             className="rd-builder-grid rd-builder-grid--2"
             aria-label="Mode"
           >
-            {({ index, optionProps }) => {
+            {({ index, checked, optionProps }) => {
               const m = MODES[index];
               return (
-                <button
+                <Chip
                   key={m.id}
-                  type="button"
                   {...optionProps}
-                  className="ui-chip rd-builder-tile"
+                  selected={checked}
+                  showCheck={false}
+                  className="rd-builder-tile"
                 >
                   {m.label}
-                </button>
+                </Chip>
               );
             }}
           </RadioGroup>
@@ -465,15 +466,16 @@ export function SetBuilder({
                 className="rd-builder-grid rd-builder-grid--4"
                 aria-label="Block size"
               >
-                {({ option: size, optionProps }) => (
-                  <button
+                {({ option: size, checked, optionProps }) => (
+                  <Chip
                     key={size}
-                    type="button"
                     {...optionProps}
-                    className="ui-chip ui-num rd-builder-tile"
+                    selected={checked}
+                    showCheck={false}
+                    className="ui-num rd-builder-tile"
                   >
                     {size}
-                  </button>
+                  </Chip>
                 )}
               </RadioGroup>
             </div>
@@ -494,15 +496,16 @@ export function SetBuilder({
                 className="rd-builder-grid rd-builder-grid--3"
                 aria-label="Time budget"
               >
-                {({ option: minutes, optionProps }) => (
-                  <button
+                {({ option: minutes, checked, optionProps }) => (
+                  <Chip
                     key={minutes}
-                    type="button"
                     {...optionProps}
-                    className="ui-chip ui-num rd-builder-tile"
+                    selected={checked}
+                    showCheck={false}
+                    className="ui-num rd-builder-tile"
                   >
                     {minutes} min
-                  </button>
+                  </Chip>
                 )}
               </RadioGroup>
               <p className="ui-small student-muted">
@@ -526,11 +529,12 @@ export function SetBuilder({
                 {({ index, checked, optionProps }) => {
                   const p = SCORING_PROFILES[index];
                   return (
-                    <button
+                    <Chip
                       key={p.id}
-                      type="button"
                       {...optionProps}
-                      className="ui-chip ui-num rd-builder-tile rd-builder-scoring"
+                      selected={checked}
+                      showCheck={false}
+                      className="ui-num rd-builder-tile rd-builder-scoring"
                     >
                       <span
                         className="rd-builder-radio-dot"
@@ -538,7 +542,7 @@ export function SetBuilder({
                         aria-hidden="true"
                       />
                       <span>{p.label}</span>
-                    </button>
+                    </Chip>
                   );
                 }}
               </RadioGroup>
@@ -582,22 +586,17 @@ export function SetBuilder({
               {sortedSubjects.length})
             </p>
             <div className="student-actions-row">
-              <button
-                type="button"
-                className="ui-btn ui-btn--ghost"
+              <Button
+                variant="ghost"
                 onClick={() =>
                   setSelectedSubjects(sortedSubjects.map((s) => s.subject))
                 }
               >
                 Select all
-              </button>
-              <button
-                type="button"
-                className="ui-btn ui-btn--ghost"
-                onClick={() => setSelectedSubjects([])}
-              >
+              </Button>
+              <Button variant="ghost" onClick={() => setSelectedSubjects([])}>
                 Clear all
-              </button>
+              </Button>
             </div>
           </div>
           <div

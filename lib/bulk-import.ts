@@ -220,7 +220,7 @@ export function matchSubjectHint(
 }
 
 /** Extracts a subject hint from Anki tags such as `subject::pathology` or bare subject names. */
-export function subjectFromTags(
+function subjectFromTags(
   tags: readonly string[],
   subjects: readonly string[],
 ): string | null {
@@ -243,7 +243,7 @@ export function subjectFromTags(
 /**
  * RFC-4180 CSV parser returning rows of fields or a syntax error for unclosed quotes.
  */
-export function parseCsvRecords(
+function parseCsvRecords(
   input: string,
   delimiter = ",",
 ): { ok: true; records: string[][] } | { ok: false; error: string } {
@@ -675,9 +675,7 @@ export function deterministicRequestKey(
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20, 32)}`;
 }
 
-export function classifyConfidence(
-  matches: ScoredConceptMatch[],
-): MatchConfidence {
+function classifyConfidence(matches: ScoredConceptMatch[]): MatchConfidence {
   if (matches.length === 0) return "unmatched";
   const top = matches[0].score;
   if (top >= 80) return "high";

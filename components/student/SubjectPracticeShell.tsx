@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import type { BankConcept, BankSourceCounts } from "../../lib/traps";
 import type { SetSize } from "../../lib/paged-run";
 import { practiceHref } from "../../lib/bank-links";
 import { Button, LinkButton } from "../ui/Button";
 import { useAnnouncer } from "../ui/LiveRegion";
-import { previewActions, realActions } from "./actions";
+import { useStudentActions } from "./actions-context";
 import { SetSizePicker } from "./SetSizePicker";
 import { ConceptExplorer } from "./charts/ConceptExplorer";
 
@@ -18,16 +18,18 @@ export function SubjectPracticeShell({
   concepts,
   poolCounts,
   initialSetSize,
+  overview,
   preview = false,
 }: {
   subject: string;
   concepts: BankConcept[];
   poolCounts: BankSourceCounts | null;
   initialSetSize: SetSize;
+  overview?: ReactNode;
   preview?: boolean;
 }) {
   const router = useRouter();
-  const act = preview ? previewActions : realActions;
+  const { actions: act } = useStudentActions();
   const { announceAssertive, announcePolite } = useAnnouncer();
 
   const [setSize, setSetSize] = useState<SetSize>(initialSetSize);
@@ -107,157 +109,162 @@ export function SubjectPracticeShell({
   }
 
   return (
-    <>
-      <div className="mp-subject-start">
-        <SetSizePicker
-          value={setSize}
-          onChange={setSetSize}
-          preview={preview}
-        />
-        <div className="student-cta-group">
-          {unseenCount > 0 ? (
-            <LinkButton
-              href={practiceHref({ subject }, "unseen", setSize)}
-              size="lg"
-              className="student-cta"
-            >
-              New questions ({fmt(unseenCount)})
-            </LinkButton>
-          ) : null}
-          {unseenCount === 0 && canStartNewPass ? (
-            <Button
-              type="button"
-              variant="primary"
-              size="lg"
-              className="student-cta"
-              aria-expanded={confirmOpen}
-              onClick={() => {
-                setConfirmOpen((v) => !v);
-                setResetNotice(null);
-              }}
-            >
-              Start new pass
-            </Button>
-          ) : null}
-          {wrongCount > 0 ? (
-            <LinkButton
-              href={practiceHref({ subject }, "wrong", setSize)}
-              variant={
-                unseenCount > 0 || (unseenCount === 0 && canStartNewPass)
-                  ? "secondary"
-                  : "primary"
-              }
-              size="lg"
-              className="student-cta"
-            >
-              Fix my mistakes ({fmt(wrongCount)})
-            </LinkButton>
-          ) : null}
-          {totalCount > 0 ? (
-            <LinkButton
-              href={practiceHref({ subject }, "all", setSize)}
-              variant="secondary"
-              size="lg"
-              className="student-cta"
-            >
-              Random from all {fmt(totalCount)}
-            </LinkButton>
-          ) : null}
-          {unseenCount > 0 && canStartNewPass ? (
-            <Button
-              type="button"
-              variant="ghost"
-              size="lg"
-              aria-expanded={confirmOpen}
-              onClick={() => {
-                setConfirmOpen((v) => !v);
-                setResetNotice(null);
-              }}
-            >
-              Start new pass
-            </Button>
-          ) : null}
-        </div>
-
-        {confirmOpen ? (
-          <div
-            className="rd-new-pass-panel"
-            role="region"
-            aria-label={`Start a new pass for ${subject}`}
-          >
-            <p className="rd-new-pass-panel__title">
-              Start a new pass for {subject}?
-            </p>
-            <div className="rd-reset-summary">
-              <div className="rd-reset-summary__col">
-                <p className="rd-reset-summary__heading">Resets</p>
-                <ul className="rd-reset-summary__list">
-                  <li>Unseen question pool ({fmt(totalCount)} questions)</li>
-                  <li>Current pass progress for {subject}</li>
-                  {!keepSchedules ? (
-                    <li>Spaced-repetition review schedules for {subject}</li>
-                  ) : null}
-                </ul>
-              </div>
-              <div className="rd-reset-summary__col">
-                <p className="rd-reset-summary__heading">Stays intact</p>
-                <ul className="rd-reset-summary__list">
-                  <li>
-                    Saved bookmarks, logged Grand Tests, mistake entries,
-                    diagnostics, and settings
-                  </li>
-                  {keepSchedules ? (
-                    <li>Spaced-repetition review schedules</li>
-                  ) : null}
-                </ul>
-              </div>
-            </div>
-            <label className="rd-reset-check">
-              <input
-                type="checkbox"
-                checked={keepSchedules}
-                onChange={(e) => setKeepSchedules(e.target.checked)}
-              />
-              <span>Keep spaced-repetition review schedules</span>
-            </label>
-            <div className="rd-new-pass-panel__actions">
+    <div className="rd-subject-grid">
+      <div className="rd-subject-overview">
+        {overview}
+        <div className="mp-subject-start">
+          <SetSizePicker
+            value={setSize}
+            onChange={setSetSize}
+            preview={preview}
+          />
+          <div className="student-cta-group">
+            {unseenCount > 0 ? (
+              <LinkButton
+                href={practiceHref({ subject }, "unseen", setSize)}
+                size="lg"
+                className="student-cta"
+              >
+                New questions ({fmt(unseenCount)})
+              </LinkButton>
+            ) : null}
+            {unseenCount === 0 && canStartNewPass ? (
               <Button
                 type="button"
-                loading={resetting}
-                onClick={() => void confirmNewPass()}
+                variant="primary"
+                size="lg"
+                className="student-cta"
+                aria-expanded={confirmOpen}
+                onClick={() => {
+                  setConfirmOpen((v) => !v);
+                  setResetNotice(null);
+                }}
               >
-                Confirm new pass
+                Start new pass
               </Button>
+            ) : null}
+            {wrongCount > 0 ? (
+              <LinkButton
+                href={practiceHref({ subject }, "wrong", setSize)}
+                variant={
+                  unseenCount > 0 || (unseenCount === 0 && canStartNewPass)
+                    ? "secondary"
+                    : "primary"
+                }
+                size="lg"
+                className="student-cta"
+              >
+                Fix my mistakes ({fmt(wrongCount)})
+              </LinkButton>
+            ) : null}
+            {totalCount > 0 ? (
+              <LinkButton
+                href={practiceHref({ subject }, "all", setSize)}
+                variant="secondary"
+                size="lg"
+                className="student-cta"
+              >
+                Random from all {fmt(totalCount)}
+              </LinkButton>
+            ) : null}
+            {unseenCount > 0 && canStartNewPass ? (
               <Button
                 type="button"
                 variant="ghost"
-                disabled={resetting}
-                onClick={() => setConfirmOpen(false)}
+                size="lg"
+                aria-expanded={confirmOpen}
+                onClick={() => {
+                  setConfirmOpen((v) => !v);
+                  setResetNotice(null);
+                }}
               >
-                Cancel
+                Start new pass
               </Button>
-            </div>
+            ) : null}
           </div>
-        ) : null}
 
-        {resetNotice ? (
-          <p
-            className={
-              resetNotice.tone === "error"
-                ? "student-error rd-reset-notice"
-                : "student-notice rd-reset-notice"
-            }
-          >
-            {resetNotice.text}
-          </p>
-        ) : null}
+          {confirmOpen ? (
+            <div
+              className="rd-new-pass-panel"
+              role="region"
+              aria-label={`Start a new pass for ${subject}`}
+            >
+              <p className="rd-new-pass-panel__title">
+                Start a new pass for {subject}?
+              </p>
+              <div className="rd-reset-summary">
+                <div className="rd-reset-summary__col">
+                  <p className="rd-reset-summary__heading">Resets</p>
+                  <ul className="rd-reset-summary__list">
+                    <li>Unseen question pool ({fmt(totalCount)} questions)</li>
+                    <li>Current pass progress for {subject}</li>
+                    {!keepSchedules ? (
+                      <li>Spaced-repetition review schedules for {subject}</li>
+                    ) : null}
+                  </ul>
+                </div>
+                <div className="rd-reset-summary__col">
+                  <p className="rd-reset-summary__heading">Stays intact</p>
+                  <ul className="rd-reset-summary__list">
+                    <li>
+                      Saved bookmarks, logged Grand Tests, mistake entries,
+                      diagnostics, and settings
+                    </li>
+                    {keepSchedules ? (
+                      <li>Spaced-repetition review schedules</li>
+                    ) : null}
+                  </ul>
+                </div>
+              </div>
+              <label className="rd-reset-check">
+                <input
+                  type="checkbox"
+                  checked={keepSchedules}
+                  onChange={(e) => setKeepSchedules(e.target.checked)}
+                />
+                <span>Keep spaced-repetition review schedules</span>
+              </label>
+              <div className="rd-new-pass-panel__actions">
+                <Button
+                  type="button"
+                  loading={resetting}
+                  onClick={() => void confirmNewPass()}
+                >
+                  Confirm new pass
+                </Button>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  disabled={resetting}
+                  onClick={() => setConfirmOpen(false)}
+                >
+                  Cancel
+                </Button>
+              </div>
+            </div>
+          ) : null}
+
+          {resetNotice ? (
+            <p
+              className={
+                resetNotice.tone === "error"
+                  ? "student-error rd-reset-notice"
+                  : "student-notice rd-reset-notice"
+              }
+            >
+              {resetNotice.text}
+            </p>
+          ) : null}
+        </div>
       </div>
 
-      <ConceptExplorer
-        subject={subject}
-        concepts={localConcepts}
-        setSize={setSize}
-      />
-    </>
+      <div className="rd-subject-concepts">
+        <ConceptExplorer
+          subject={subject}
+          concepts={localConcepts}
+          setSize={setSize}
+        />
+      </div>
+    </div>
   );
 }

@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
 import { requireStudent, settingsBundle, SUBJECTS } from "../../../lib/traps";
 import { SettingsForm } from "../../../components/student/SettingsForm";
-import {
-  onboardingEnabled,
-  sittingMonthOptions,
-} from "../../../lib/onboarding";
+import { onboardingEnabled } from "../../../lib/onboarding";
 import { signOut } from "../../actions";
 import { SignOutForm } from "../../../components/student/SignOutForm";
 import { authConfig, verifiedUser } from "../../../lib/session";
@@ -56,7 +53,7 @@ export default async function SettingsPage() {
         initial={prefs}
         initialTargetSitting={profile?.targetSitting ?? null}
         dailyMinutes={profile?.dailyMinutes ?? 60}
-        sittingOptions={sittingMonthOptions()}
+        today={new Date().toISOString().slice(0, 10)}
         pausedCount={pausedCount}
         resolvedReportsCount={resolved ?? 0}
         hasPushSubscription={profile?.hasPushSubscription ?? false}

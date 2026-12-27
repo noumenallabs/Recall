@@ -134,6 +134,7 @@ registerHooks({
     if (
       (specifier === "./session-policy" ||
         specifier === "./session-pipeline" ||
+        specifier === "./smtp" ||
         specifier === "./session" ||
         specifier === "./paged-run") &&
       (context.parentURL?.endsWith("/lib/session.ts") ||
@@ -217,7 +218,7 @@ test("verifiedUser and requireStudent propagate reviewDb outages while preservin
   assert.deepEqual(harness.redirects, ["/"]);
 
   // 2. Active guest student: requireStudent succeeds when DB is healthy.
-  assert.equal(await sessionMod.startGuest(), "guest");
+  assert.equal((await sessionMod.startGuestSession()).status, "guest");
   setSessionCookieFromMap();
   harness.redirects = [];
   await trapsMod.requireStudent();
@@ -296,7 +297,7 @@ test("student layout, home page, and ten student pages propagate backend failure
   assert.doesNotMatch(trapsSrc, /myRole\(\)\.catch\(/);
   assert.match(
     trapsSrc,
-    /if\s*\(\s*\(await myRole\(\)\)\s*!==\s*['"]student['"]\s*\)\s*redirect\(['"]\/['"]\)|if\s*\(\s*await myRole\(\)\s*!==\s*['"]student['"]\s*\)\s*redirect\(['"]\/['"]\)/,
+    /if\s*\(\s*\(?\s*await myRole\(\)\s*\)?\s*!==\s*["']student["']\s*\)\s*redirect\(["']\/["']\)/,
   );
 
   // StudentLayout does not wrap myRole() in try/catch redirect('/').
@@ -305,7 +306,7 @@ test("student layout, home page, and ten student pages propagate backend failure
   assert.match(layoutSrc, /const role = await myRole\(\);/);
   assert.match(
     layoutSrc,
-    /if \(role !== ['"]student['"]\) redirect\(['"]\/['"]\);/,
+    /if \(role !== ["']student["']\) redirect\(["']\/["']\);/,
   );
 
   // Home route propagates myRole and missing homeBundle payloads to app/error.tsx (no static refresh text).
@@ -375,15 +376,15 @@ test("student layout, home page, and ten student pages propagate backend failure
   );
   assert.match(
     src("app/(student)/receipt/[gt]/page.tsx"),
-    /if \(errorCode\(error\) === ['"]42501['"]\) notFound\(\);/,
+    /if \(errorCode\(error\) === ["']42501["']\) notFound\(\);/,
   );
   assert.match(
     src("app/(student)/diagnostic/page.tsx"),
-    /if \(errorCode\(e\) !== ['"]55000['"]\) throw e;[\s\S]*<EmptyFocusScreen/,
+    /if \(errorCode\(e\) !== ["']55000["']\) throw e;[\s\S]*<EmptyFocusScreen/,
   );
   assert.match(
     src("app/(student)/recheck/page.tsx"),
-    /if \(errorCode\(e\) !== ['"]55000['"]\) throw e;[\s\S]*<EmptyFocusScreen/,
+    /if \(errorCode\(e\) !== ["']55000["']\) throw e;[\s\S]*<EmptyFocusScreen/,
   );
 
   // Existing error boundaries remain wired to ErrorView with interactive Try again.

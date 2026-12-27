@@ -19,7 +19,7 @@ export type UseRovingRadioGroupOptions<T> = {
   disabled?: boolean;
 };
 
-export function useRovingRadioGroup<T>({
+function useRovingRadioGroup<T>({
   options,
   value,
   onChange,

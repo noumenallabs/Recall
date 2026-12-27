@@ -6,7 +6,7 @@ const src = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 
 test("shared RadioGroup primitive and hook are exported from components/ui", () => {
   const radioGroup = src("components/ui/RadioGroup.tsx");
-  assert.match(radioGroup, /export function useRovingRadioGroup/);
+  assert.match(radioGroup, /function useRovingRadioGroup/);
   assert.match(radioGroup, /export function RadioGroup/);
   assert.match(radioGroup, /ArrowRight/);
   assert.match(radioGroup, /ArrowDown/);
@@ -23,13 +23,12 @@ test("shared RadioGroup primitive and hook are exported from components/ui", () 
   const uiIndex = src("components/ui/index.ts");
   assert.match(
     uiIndex,
-    /export \{\s*RadioGroup,\s*useRovingRadioGroup\s*\} from ['"]\.\/RadioGroup['"]/,
+    /export \{\s*RadioGroup\s*\} from ["']\.\/RadioGroup["']/,
   );
 });
 
 test("all five student flows use shared RadioGroup and preserve multi-select checkboxes", () => {
   const flows = [
-    { file: "components/student/MockExamFlow.tsx", minGroups: 2 },
     { file: "components/student/ServerMockFlow.tsx", minGroups: 2 },
     { file: "components/student/LogFlow.tsx", minGroups: 1 },
     { file: "components/student/SetBuilder.tsx", minGroups: 2 },
@@ -53,10 +52,7 @@ test("all five student flows use shared RadioGroup and preserve multi-select che
     );
   }
 
-  for (const file of [
-    "components/student/MockExamFlow.tsx",
-    "components/student/ServerMockFlow.tsx",
-  ]) {
+  for (const file of ["components/student/ServerMockFlow.tsx"]) {
     const code = src(file);
     assert.match(
       code,
@@ -100,7 +96,7 @@ test("LogFlow concept search combobox dismisses listbox on Escape and reopens on
     logFlow,
     /const listOpen = results\.length > 0 && !listDismissed/,
   );
-  assert.match(logFlow, /event\.key === ['"]Escape['"]/);
+  assert.match(logFlow, /event\.key === ["']Escape["']/);
   assert.match(logFlow, /setListDismissed\(true\)/);
   assert.match(logFlow, /setListDismissed\(false\)/);
 });

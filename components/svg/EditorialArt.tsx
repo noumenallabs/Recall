@@ -135,7 +135,7 @@ export function ForecastChartHero({ className }: { className?: string }) {
       role="img"
       aria-label="Seven-day review forecast showing a red-hatched peak day and smooth load curve"
       className={className}
-      style={{ display: "block", maxWidth: "100%", height: "auto" }}
+      style={{ maxWidth: "100%", height: "auto" }}
     >
       <rect
         x="6"

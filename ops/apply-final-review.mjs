@@ -16,12 +16,8 @@
 // (or, on a rerun, already the corrected text). A question approval needs the reviewer's answer to equal
 // the key. Items held by a release flag stay in review (the database refuses AI approval for them).
 // Output: one JSON summary of counts. Never prints question text.
-import pg from "pg";
-import { ownerUrl } from "./staging-owner.mjs";
-import { submitReview, reviewerModel } from "./ai-review.mjs";
+import { submitReview } from "./ai-review.mjs";
 import {
-  UUID_RE,
-  fail,
   sameQuestion,
   fixedQuestion,
   fixedCard,
@@ -31,9 +27,9 @@ import {
   loadBank,
   patchBank,
   asLead,
-  runPool,
-  applyItem,
-  runCli,
+  formatReviewSummary,
+  runReviewApply,
+  runReviewCli,
 } from "./review-apply-lib.mjs";
 
 export {
@@ -99,13 +95,6 @@ export function planRow(kind, row, cur, bankEntry) {
     : { action: "approve", answer: null };
 }
 
-const summary = (decision, note) =>
-  `model: external-1\nfinal review: ${decision}\nnote: ${
-    String(note ?? "")
-      .trim()
-      .slice(0, 300) || "(none)"
-  }`;
-
 export async function run({
   db = process.env.STAGING_OWNER_DATABASE_URL,
   reviewer,
@@ -114,98 +103,43 @@ export async function run({
   dryRun = false,
   concurrency = 6,
 }) {
-  if (!UUID_RE.test(reviewer ?? "") || !UUID_RE.test(admin ?? ""))
-    throw fail("--reviewer and --admin must be member uuids");
-  const [rows, bank] = await Promise.all([readRows(dir), loadBank()]);
-  const pool = new pg.Pool({
-    connectionString: ownerUrl(db),
-    max: concurrency,
-  });
-  // An idle connection that drops must not end the run; the next query opens a new one.
-  pool.on("error", () => {});
-  const out = {
-    planned: {},
-    skipped: {},
+  return runReviewApply({
+    db,
+    reviewer,
+    admin,
+    dir,
+    dryRun,
+    concurrency,
+    statuses: ["in_review"],
+    kinds: ["question", "card"],
+    prefixCounters: true,
     done: { approved: 0, revised: 0, quarantined: 0, held: 0, failed: 0 },
-  };
-  const count = (o, k) => {
-    o[k] = (o[k] ?? 0) + 1;
-  };
-  try {
-    await reviewerModel(pool, reviewer);
-    const { rows: cur } =
-      await pool.query(`select i.id as item_id, i.kind, v.id as version_id, v.body
-      from gate.items i join gate.versions v on v.id = i.current_version_id join gate.status s on s.id = i.id
-      where s.status = 'in_review' and i.purpose = 'normal' and i.quarantined_at is null and i.retired_at is null`);
-    const q = new Map(),
-      n = new Map();
-    for (const r of cur)
-      r.kind === "question"
-        ? q.set(r.body.itemId, r)
-        : n.set(r.body.conceptId, r);
-    const work = [];
-    for (const [kind, list] of [
-      ["question", rows.question],
-      ["card", rows.card],
-    ]) {
-      for (const row of list) {
-        const key = kind === "question" ? row.id : row.conceptId;
-        const c = (kind === "question" ? q : n).get(key);
-        const p = planRow(
-          kind,
-          row,
-          c,
-          kind === "question" ? bank.byId.get(key) : bank.cards.get(key),
-        );
-        if (p.skip) {
-          count(out.skipped, `${kind}:${p.skip}`);
-          continue;
-        }
-        count(out.planned, `${kind}:${p.action}`);
-        work.push({ ...p, kind, row, cur: c });
-      }
-    }
-    if (dryRun) return out;
-    await runPool(
-      work,
-      concurrency,
-      (item) =>
-        applyItem({
-          pool,
-          admin,
-          item,
-          done: out.done,
-          reviseAction: "revise_approve",
-          reviseFn: "revise_in_review",
-          reviseNote: (w) =>
-            `final review fix: ${
-              String(w.row.note ?? "")
-                .trim()
-                .slice(0, 900) || "corrected"
-            }`,
-          afterRevise: async (w, versionId) => {
-            const r = await submitReview(
-              pool,
-              reviewer,
-              versionId,
-              "approve",
-              summary(w.row.decision, w.row.note),
-              w.answer,
-            );
-            if (r === "stale") out.done.held += 1;
-            else out.done.approved += 1;
-          },
+    plan: planRow,
+    reviseAction: "revise_approve",
+    reviseFn: "revise_in_review",
+    reviseNote: (w) =>
+      `final review fix: ${
+        String(w.row.note ?? "")
+          .trim()
+          .slice(0, 900) || "corrected"
+      }`,
+    afterRevise: async ({ pool, reviewer: rev, item: w, versionId, done }) => {
+      const r = await submitReview(
+        pool,
+        rev,
+        versionId,
+        "approve",
+        formatReviewSummary({
+          label: "final review",
+          decision: w.row.decision,
+          note: w.row.note,
         }),
-      {
-        onError: () => {
-          out.done.failed += 1;
-        },
-      },
-    );
-    return out;
-  } finally {
-    await pool.end();
-  }
+        w.answer,
+      );
+      if (r === "stale") done.held += 1;
+      else done.approved += 1;
+    },
+  });
 }
 
 // Brings the bank files in line with the decisions (fixes applied, drops held).
@@ -220,7 +154,4 @@ export async function writeBank({ dir = "reviews/final" } = {}) {
   });
 }
 
-await runCli(import.meta.url, (argv) => {
-  const o = parseArgs(argv);
-  return o.writeBank ? writeBank(o) : run(o);
-});
+await runReviewCli(import.meta.url, { run, writeBank });

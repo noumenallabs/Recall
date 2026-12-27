@@ -11,7 +11,6 @@ test("Field.tsx supports required indicator, aria-required, and TextareaField", 
   assert.match(field, /ui-field__req/);
   assert.match(field, /aria-required=\{required \|\| undefined\}/);
   assert.match(field, /export function TextareaField/);
-  assert.match(src("components/ui/index.ts"), /TextareaField/);
 });
 
 test("LogFlow Step 1 enables submit-on-click validation with required cues and auto-expansion", () => {
@@ -45,9 +44,9 @@ test("ReviewDesk enables submit-on-click validation, uses TextareaField, and rem
   const desk = src("app/review-desk.tsx");
   assert.match(
     desk,
-    /import \{\s*TextareaField\s*\} from ['"]\.\.\/components\/ui\/Field['"]/,
+    /import \{\s*TextareaField\s*\} from ["']\.\.\/components\/ui\/Field["']/,
   );
-  assert.match(desk, /<TextareaField[\s\S]*?id="reason"[\s\S]*required/);
+  assert.match(desk, /<TextareaField[\s\S]*?id="reason"[\s\S]*?required/);
   assert.doesNotMatch(desk, /disabled=\{pending\s*\|\|\s*!reason\.trim\(\)/);
   assert.doesNotMatch(desk, /<span className="timer" aria-label=/);
   assert.match(desk, /<span className="sr-only">Elapsed review time: <\/span>/);
@@ -93,7 +92,7 @@ test("prohibited aria-label attributes are removed from generic divs and spans",
   );
 });
 
-test("ServerMockFlow and MockExamFlow expose h1 headings and accessible urgent timer", () => {
+test("ServerMockFlow exposes h1 heading and accessible urgent timer", () => {
   const serverMock = src("components/student/ServerMockFlow.tsx");
   assert.match(
     serverMock,
@@ -107,22 +106,107 @@ test("ServerMockFlow and MockExamFlow expose h1 headings and accessible urgent t
   );
   assert.match(serverMock, /Low time/);
   assert.match(serverMock, /role="status"/);
-
-  const mockExam = src("components/student/MockExamFlow.tsx");
-  assert.match(mockExam, /<h1 className="mock-active-h1">/);
 });
 
 test('Timeline exposes aria-current="step" and sr-only step states', () => {
   const timeline = src("components/ui/Timeline.tsx");
   assert.match(
     timeline,
-    /aria-current=\{step\.state === ['"]current['"] \? ['"]step['"] : undefined\}/,
+    /aria-current=\{step\.state === ["']current["'] \? ["']step["'] : undefined\}/,
   );
-  assert.match(timeline, /done:\s*['"]Completed['"]/);
-  assert.match(timeline, /current:\s*['"]Current step['"]/);
-  assert.match(timeline, /pending:\s*['"]Pending['"]/);
+  assert.match(timeline, /done:\s*["']Completed["']/);
+  assert.match(timeline, /current:\s*["']Current step["']/);
+  assert.match(timeline, /pending:\s*["']Pending["']/);
   assert.match(
     timeline,
     /<span className="sr-only">\{STATE_LABEL\[step\.state\]\}: <\/span>/,
+  );
+});
+
+test('Field.tsx exports useFieldIds, merges caller aria-describedby, and announces errors with role="alert"', () => {
+  const field = src("components/ui/Field.tsx");
+  const uiIndex = src("components/ui/index.ts");
+  assert.match(field, /export type FieldIds =/);
+  assert.match(field, /export function useFieldIds\(/);
+  assert.match(field, /extraDescribedBy\?: string/);
+  assert.match(field, /["']aria-describedby["']:\s*ariaDescribedBy/);
+  assert.match(field, /useFieldIds\(id, hint, error, ariaDescribedBy\)/);
+  assert.match(field, /className="ui-field__error" role="alert"/);
+  assert.match(uiIndex, /\buseFieldIds\b/);
+  assert.match(uiIndex, /\bFieldIds\b/);
+});
+
+test("SettingsForm Spaced Repetition inputs use NumberField, per-field errors, and field hints", () => {
+  const settings = src("components/student/SettingsForm.tsx");
+  assert.match(
+    settings,
+    /import \{[^}]*\bNumberField\b[^}]*\} from ["']\.\.\/ui\/Field["']/,
+  );
+  assert.doesNotMatch(settings, /\bsrError\b/);
+  assert.doesNotMatch(settings, /\bsetSrError\b/);
+  assert.match(settings, /id="sr-caps-hint"/);
+  assert.match(
+    settings,
+    /<NumberField[\s\S]*?id="new-questions-per-day"[\s\S]*?error=\{newCapError\}[\s\S]*?aria-describedby="sr-caps-hint"/,
+  );
+  assert.match(
+    settings,
+    /<NumberField[\s\S]*?id="max-reviews-per-day"[\s\S]*?error=\{reviewCapError\}[\s\S]*?aria-describedby="sr-caps-hint"/,
+  );
+  assert.match(settings, /id="leech-threshold-desc"/);
+  assert.match(settings, /id="leech-threshold-unit"/);
+  assert.match(
+    settings,
+    /<NumberField[\s\S]*?id="leech-threshold"[\s\S]*?error=\{leechThresholdError\}[\s\S]*?aria-describedby="leech-threshold-desc leech-threshold-unit"/,
+  );
+});
+
+test("Access sign-in form uses TextField, noValidate, useAnnouncer, and typed error guidance", () => {
+  const access = src("app/access.tsx");
+  assert.match(
+    access,
+    /import \{\s*TextField\s*\} from ["']\.\.\/components\/ui\/Field["']/,
+  );
+  assert.match(
+    access,
+    /import \{\s*useAnnouncer\s*\} from ["']\.\.\/components\/ui\/LiveRegion["']/,
+  );
+  assert.match(
+    access,
+    /<form className="accessform" action=\{act\} noValidate>/,
+  );
+  assert.match(
+    access,
+    /<TextField[\s\S]*?id="email"[\s\S]*?label="Invited email"[\s\S]*?required[\s\S]*?error=\{emailError\}/,
+  );
+  assert.match(
+    access,
+    /<TextField[\s\S]*?id="token"[\s\S]*?label="Email code"[\s\S]*?hint="6 to 10 digits from your sign-in email\."[\s\S]*?inputMode="numeric"[\s\S]*?autoComplete="one-time-code"[\s\S]*?maxLength=\{10\}[\s\S]*?required[\s\S]*?error=\{tokenError\}/,
+  );
+  assert.match(access, /announceAssertive\(state\.message\)/);
+  assert.match(access, /announcePolite\(state\.message\)/);
+  assert.match(access, /formNoValidate/);
+  assert.doesNotMatch(access, /role="status"/);
+
+  const actions = src("app/actions.ts");
+  assert.match(
+    actions,
+    /type SignInState\s*=\s*\{[^}]*tone\?:\s*["']ok["']\s*\|\s*["']error["']/,
+  );
+  assert.match(
+    actions,
+    /return \{\s*step:\s*["']email["'],\s*tone:\s*["']error["'],\s*message:\s*["']Enter your invited email address\.["'],?\s*\}/,
+  );
+  assert.match(
+    actions,
+    /return \{\s*step:\s*["']code["'],\s*email,\s*tone:\s*["']ok["'],\s*message:\s*["']If this address is invited, a code will arrive shortly\.["'],?\s*\}/,
+  );
+  assert.match(
+    actions,
+    /return \{\s*step,\s*email,\s*tone:\s*["']error["'],\s*message:\s*["']Enter the 6 to 10 digit numeric code from your email\.["'],?\s*\}/,
+  );
+  assert.match(
+    actions,
+    /return \{\s*step,\s*email,\s*tone:\s*["']error["'],\s*message:\s*["']That code is invalid or expired\. Try again or request a new code\.["'],?\s*\}/,
   );
 });

@@ -15,20 +15,29 @@ const bankHubSrc = readFileSync(
   "utf8",
 );
 
+const trapsSrc = readFileSync(
+  new URL("../lib/traps.ts", import.meta.url),
+  "utf8",
+);
+
 test("SetBuilder seeds a filter-key cache from initialCounts and skips redundant mount fetch", () => {
-  // BankPage computes default counts on SSR and threads them through BankHub as initialCounts.
+  // BankPage computes default counts on SSR via bankBundle and threads them through BankHub as initialCounts.
+  assert.match(bankPageSrc, /\bbankBundle\s*\(/);
+  const bankBundleSrc = trapsSrc.match(
+    /export async function bankBundle[\s\S]*?\n\}\n/,
+  )[0];
   assert.match(
-    bankPageSrc,
-    /bankPoolSourceCounts\(null,\s*null,\s*['"]any['"]\)/,
+    bankBundleSrc,
+    /traps\.bank_pool_source_counts\(null::text\[\],\s*null,\s*'any'\)/,
   );
   assert.match(bankPageSrc, /<BankHub[\s\S]*?poolCounts=\{poolCounts\}/);
   assert.match(bankHubSrc, /<SetBuilder[^>]*initialCounts=\{poolCounts\}/);
 
   // SetBuilder builds a canonical filter key from sorted selectedSubjects (or 'all') and difficulty.
-  assert.match(setBuilderSrc, /const DEFAULT_FILTER_KEY = ['"]all\|any['"]/);
+  assert.match(setBuilderSrc, /const DEFAULT_FILTER_KEY = ["']all\|any["']/);
   assert.match(
     setBuilderSrc,
-    /allSelected\s*\?\s*['"]all['"]\s*:\s*\[\.\.\.selectedSubjects\]\.sort\(\)\.join\(['"],['"]\)/,
+    /allSelected\s*\?\s*["']all["']\s*:\s*\[\.\.\.selectedSubjects\]\.sort\(\)\.join\(["'],["']\)/,
   );
 
   // Cache ref is seeded only when initialCounts is non-null (so null still fetches on hydration).

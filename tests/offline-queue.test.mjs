@@ -9,7 +9,6 @@ import {
   appendOfflineSyncReceipt,
   clearOfflineSyncReceipt,
   enqueueOfflineAction,
-  flushOfflineQueue,
   flushOfflineQueueBatch,
   getOfflineQueueCount,
   getOfflineSyncReceiptCount,
@@ -144,7 +143,7 @@ test("enqueueOfflineAction deduplicates answer actions by payload.itemId within 
   assert.equal(queueB[0].idempotencyKey, "req-5");
 });
 
-test("flushOfflineQueue retains failed items and clears succeeded ones", async () => {
+test("flushOfflineQueueBatch retains failed items and clears succeeded ones", async () => {
   const store = memoryStorage();
   enqueueOfflineAction(
     { idempotencyKey: "ok-1", kind: "answer", payload: { a: 1 } },
@@ -159,11 +158,15 @@ test("flushOfflineQueue retains failed items and clears succeeded ones", async (
     store,
   );
 
-  const first = await flushOfflineQueue(async (item) => {
-    if (item.idempotencyKey === "ok-1") return true;
-    if (item.idempotencyKey === "fail-1") return false;
-    throw new Error("network down");
-  }, store);
+  const first = await flushOfflineQueueBatch(
+    async (items) =>
+      items.map((item) => {
+        if (item.idempotencyKey === "ok-1") return true;
+        if (item.idempotencyKey === "fail-1") return false;
+        return { ok: false, transportError: true };
+      }),
+    store,
+  );
 
   assert.deepEqual(first, {
     sent: 1,
@@ -176,7 +179,10 @@ test("flushOfflineQueue retains failed items and clears succeeded ones", async (
     ["fail-1", "throw-1"],
   );
 
-  const second = await flushOfflineQueue(async () => true, store);
+  const second = await flushOfflineQueueBatch(
+    async (items) => items.map(() => true),
+    store,
+  );
   assert.deepEqual(second, {
     sent: 2,
     failed: 0,
@@ -186,7 +192,7 @@ test("flushOfflineQueue retains failed items and clears succeeded ones", async (
   assert.equal(getOfflineQueueCount(store), 0);
 });
 
-test("flushOfflineQueue preserves items enqueued mid-flush via atomic remove-by-id merge", async () => {
+test("flushOfflineQueueBatch preserves items enqueued mid-flush via atomic remove-by-id merge", async () => {
   const store = memoryStorage();
   enqueueOfflineAction(
     { idempotencyKey: "old-1", type: "answer", payload: { a: 1 } },
@@ -199,17 +205,18 @@ test("flushOfflineQueue preserves items enqueued mid-flush via atomic remove-by-
     "merge-scope",
   );
 
-  const result = await flushOfflineQueue(
-    async (item) => {
-      if (item.idempotencyKey === "old-1") {
-        enqueueOfflineAction(
-          { idempotencyKey: "mid-flush-1", type: "answer", payload: { a: 3 } },
-          store,
-          "merge-scope",
-        );
-        return { ok: true };
-      }
-      return { ok: false, versionChanged: true };
+  const result = await flushOfflineQueueBatch(
+    async (items) => {
+      enqueueOfflineAction(
+        { idempotencyKey: "mid-flush-1", type: "answer", payload: { a: 3 } },
+        store,
+        "merge-scope",
+      );
+      return items.map((item) =>
+        item.idempotencyKey === "old-1"
+          ? { ok: true }
+          : { ok: false, versionChanged: true },
+      );
     },
     store,
     "merge-scope",
@@ -226,7 +233,7 @@ test("flushOfflineQueue preserves items enqueued mid-flush via atomic remove-by-
   );
 });
 
-test("flushOfflineQueue single-flight lock deduplicates concurrent flushes for the same scope", async () => {
+test("flushOfflineQueueBatch single-flight lock deduplicates concurrent flushes for the same scope", async () => {
   const store = memoryStorage();
   enqueueOfflineAction(
     { idempotencyKey: "c1", type: "answer", payload: { a: 1 } },
@@ -245,16 +252,14 @@ test("flushOfflineQueue single-flight lock deduplicates concurrent flushes for t
     releaseFirst = resolve;
   });
 
-  const sender = async (item) => {
-    sentOrder.push(item.idempotencyKey);
-    if (item.idempotencyKey === "c1") {
-      await firstGate;
-    }
-    return { ok: true };
+  const sender = async (items) => {
+    sentOrder.push(...items.map((item) => item.idempotencyKey));
+    await firstGate;
+    return items.map(() => ({ ok: true }));
   };
 
-  const p1 = flushOfflineQueue(sender, store, "sf-scope");
-  const p2 = flushOfflineQueue(sender, store, "sf-scope");
+  const p1 = flushOfflineQueueBatch(sender, store, "sf-scope");
+  const p2 = flushOfflineQueueBatch(sender, store, "sf-scope");
   assert.strictEqual(p1, p2);
 
   releaseFirst();
@@ -275,10 +280,10 @@ test("flushOfflineQueue single-flight lock deduplicates concurrent flushes for t
     store,
     "sf-scope",
   );
-  const r3 = await flushOfflineQueue(
-    async (item) => {
-      sentOrder.push(item.idempotencyKey);
-      return { ok: true };
+  const r3 = await flushOfflineQueueBatch(
+    async (items) => {
+      sentOrder.push(...items.map((item) => item.idempotencyKey));
+      return items.map(() => ({ ok: true }));
     },
     store,
     "sf-scope",
@@ -292,7 +297,7 @@ test("flushOfflineQueue single-flight lock deduplicates concurrent flushes for t
   });
 });
 
-test("flushOfflineQueue stops immediately on transportError, thrown error, or sessionExpired", async () => {
+test("flushOfflineQueueBatch stops immediately on transportError, thrown error, or sessionExpired", async () => {
   // Transport error stops after 1 attempt and leaves all 5 items in storage
   const store1 = memoryStorage();
   for (let i = 1; i <= 5; i++) {
@@ -303,7 +308,7 @@ test("flushOfflineQueue stops immediately on transportError, thrown error, or se
     );
   }
   let calls1 = 0;
-  const r1 = await flushOfflineQueue(
+  const r1 = await flushOfflineQueueBatch(
     async () => {
       calls1 += 1;
       return { ok: false, transportError: true };
@@ -333,7 +338,7 @@ test("flushOfflineQueue stops immediately on transportError, thrown error, or se
     );
   }
   let calls2 = 0;
-  const r2 = await flushOfflineQueue(
+  const r2 = await flushOfflineQueueBatch(
     async () => {
       calls2 += 1;
       throw new Error("offline");
@@ -367,16 +372,19 @@ test("flushOfflineQueue stops immediately on transportError, thrown error, or se
     "ff-session",
   );
   let calls3 = 0;
-  const r3 = await flushOfflineQueue(
-    async (item) => {
+  const r3 = await flushOfflineQueueBatch(
+    async (items) => {
       calls3 += 1;
-      if (item.idempotencyKey === "s1") return { ok: true };
-      return { ok: false, sessionExpired: true };
+      return items.map((item) =>
+        item.idempotencyKey === "s1"
+          ? { ok: true }
+          : { ok: false, sessionExpired: true },
+      );
     },
     store3,
     "ff-session",
   );
-  assert.equal(calls3, 2);
+  assert.equal(calls3, 1);
   assert.deepEqual(r3, {
     sent: 1,
     failed: 1,
@@ -527,7 +535,7 @@ test("flushOfflineQueueBatch flushes 20 queued answers in one batch call, preser
     ["bl-2", "bl-3", "bl-4"],
   );
 
-  // Single-flight lock coalesces concurrent flushOfflineQueueBatch and flushOfflineQueue for the same scope
+  // Single-flight lock coalesces concurrent flushOfflineQueueBatch calls for the same scope
   const storeSf = memoryStorage();
   enqueueOfflineAction(
     { idempotencyKey: "sf-1", type: "answer", payload: { i: 1 } },
@@ -548,14 +556,14 @@ test("flushOfflineQueueBatch flushes 20 queued answers in one batch call, preser
     storeSf,
     "batch-sf",
   );
-  const pSingle = flushOfflineQueue(
-    async () => ({ ok: true }),
+  const pSecond = flushOfflineQueueBatch(
+    async (items) => items.map(() => ({ ok: true })),
     storeSf,
     "batch-sf",
   );
-  assert.strictEqual(pBatch, pSingle);
+  assert.strictEqual(pBatch, pSecond);
   release();
-  const [rb, rs] = await Promise.all([pBatch, pSingle]);
+  const [rb, rs] = await Promise.all([pBatch, pSecond]);
   assert.equal(sfCalls, 1);
   assert.deepEqual(rb, {
     sent: 1,
@@ -634,7 +642,7 @@ test("usePracticeSession and OfflineQueueFlusher use batched replay and never re
   );
   assert.match(
     flushBody,
-    /const liveRemaining = readOfflineQueue\(\s*window\.localStorage,\s*scope,?\s*\)\.length;/,
+    /const liveRemaining = readOfflineQueue\(window\.localStorage, scope\)\.length;/,
   );
 
   // OfflineQueueFlusher also uses flushOfflineQueueBatch with the shared sender and never per-item replayAnswerAction
@@ -681,7 +689,7 @@ test("usePracticeSession and OfflineQueueFlusher use batched replay and never re
   );
   assert.match(
     actions,
-    /export \{\s*replayAnswerAction\b[\s\S]*?\} from ['"]\.\/replay-answer['"]/,
+    /export \{\s*replayAnswerAction\b[\s\S]*?\} from ["']\.\/replay-answer["']/,
   );
   const batchReplayMatch = replayModule.match(
     /export async function replayAnswersBatchAction[\s\S]*?\n\}/,
@@ -907,7 +915,7 @@ test("guest renewal handoff and inline renewal are wired across /start, ProfileS
   );
   assert.match(
     profileScope,
-    /key !== PROFILE_KEY\s*&&\s*key !== migratedQueueKey/,
+    /key !== PROFILE_KEY &&\s*key !== migratedQueueKey/,
   );
 
   const practiceSession = readFileSync(
@@ -926,7 +934,7 @@ test("guest renewal handoff and inline renewal are wired across /start, ProfileS
     "migrateOfflineQueue(prevProfile, nextProfile, window.localStorage)",
   );
   const renewProfileIdx = renewBody.search(
-    /window\.localStorage\.setItem\(['"]recall\.profile['"],\s*nextProfile\)/,
+    /window\.localStorage\.setItem\(["']recall\.profile["'],\s*nextProfile\)/,
   );
   const renewFlushIdx = renewBody.indexOf("await flushQueued()");
   assert.ok(
@@ -1144,7 +1152,7 @@ test("sync receipt uses recall. profile-scoped key, whitelists fields, deduplica
   assert.equal(getOfflineSyncReceiptCount(store, "profile-b", t0), 1);
 });
 
-test("flushOfflineQueue persists settled summary and versionChanged receipt before removing items from queue and degrades gracefully on storage errors", async () => {
+test("flushOfflineQueueBatch persists settled summary and versionChanged receipt before removing items from queue and degrades gracefully on storage errors", async () => {
   const map = new Map();
   const writeOrder = [];
   const spyStorage = {
@@ -1189,22 +1197,23 @@ test("flushOfflineQueue persists settled summary and versionChanged receipt befo
   );
   writeOrder.length = 0;
 
-  const result = await flushOfflineQueue(
-    async (entry) => {
-      if (entry.idempotencyKey === "o1") {
-        return {
-          ok: true,
-          summary: {
-            itemId: "i1",
-            title: "Item 1",
-            correct: true,
-            confidence: "sure",
-            dueOn: "2026-12-20",
-          },
-        };
-      }
-      return { ok: false, versionChanged: true };
-    },
+  const result = await flushOfflineQueueBatch(
+    async (items) =>
+      items.map((entry) => {
+        if (entry.idempotencyKey === "o1") {
+          return {
+            ok: true,
+            summary: {
+              itemId: "i1",
+              title: "Item 1",
+              correct: true,
+              confidence: "sure",
+              dueOn: "2026-12-20",
+            },
+          };
+        }
+        return { ok: false, versionChanged: true };
+      }),
     spyStorage,
     scope,
   );
@@ -1247,17 +1256,18 @@ test("flushOfflineQueue persists settled summary and versionChanged receipt befo
     quotaStorage,
     "quota-scope",
   );
-  const quotaRes = await flushOfflineQueue(
-    async () => ({
-      ok: true,
-      summary: {
-        itemId: "i9",
-        title: "Quota test",
-        correct: false,
-        confidence: null,
-        dueOn: null,
-      },
-    }),
+  const quotaRes = await flushOfflineQueueBatch(
+    async (items) =>
+      items.map(() => ({
+        ok: true,
+        summary: {
+          itemId: "i9",
+          title: "Quota test",
+          correct: false,
+          confidence: null,
+          dueOn: null,
+        },
+      })),
     quotaStorage,
     "quota-scope",
   );

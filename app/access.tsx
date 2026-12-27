@@ -1,57 +1,107 @@
 "use client";
-import { useActionState } from "react";
-import { signIn } from "./actions";
+
+import { useActionState, useEffect, useState } from "react";
+import { signIn, type SignInState } from "./actions";
+import { Button } from "../components/ui/Button";
+import { TextField } from "../components/ui/Field";
+import { useAnnouncer } from "../components/ui/LiveRegion";
+
+const INITIAL: SignInState = { step: "email" };
+
 export default function Access() {
-  const [state, act, pending] = useActionState(signIn, { step: "email" });
+  const { announceAssertive, announcePolite } = useAnnouncer();
+  const [state, act, pending] = useActionState(signIn, INITIAL);
+  const [submitting, setSubmitting] = useState<"submit" | "different" | null>(
+    null,
+  );
+
+  useEffect(() => {
+    if (!pending) setSubmitting(null);
+  }, [pending]);
+
+  useEffect(() => {
+    if (!state.message) return;
+    if (state.tone === "error") {
+      announceAssertive(state.message);
+    } else {
+      announcePolite(state.message);
+    }
+  }, [state, announceAssertive, announcePolite]);
+
+  const emailError =
+    state.step === "email" && state.tone === "error"
+      ? state.message
+      : undefined;
+  const tokenError =
+    state.step === "code" && state.tone === "error" ? state.message : undefined;
+  const notice =
+    state.message && !emailError && !tokenError ? (
+      <p className="notice">{state.message}</p>
+    ) : null;
+
   return (
-    <form className="accessform" action={act}>
+    <form className="accessform" action={act} noValidate>
       {state.step === "email" ? (
         <>
-          <label htmlFor="email">Invited email</label>
-          <input
-            type="email"
+          <TextField
             id="email"
             name="email"
+            type="email"
+            label="Invited email"
             autoComplete="email"
             maxLength={254}
             required
+            error={emailError}
           />
-          <button className="primary" disabled={pending}>
-            {pending ? "Requesting…" : "Send sign-in code"}
-          </button>
+          <div className="accessform__actions">
+            <Button type="submit" variant="primary" loading={pending}>
+              {pending ? "Requesting…" : "Send sign-in code"}
+            </Button>
+          </div>
         </>
       ) : (
         <>
-          <input type="hidden" name="email" value={state.email} />
+          <input type="hidden" name="email" value={state.email ?? ""} />
           <p>
             Code requested for <strong>{state.email}</strong>
           </p>
-          <label htmlFor="token">Email code</label>
-          <input
+          <TextField
             id="token"
             name="token"
+            label="Email code"
+            hint="6 to 10 digits from your sign-in email."
             inputMode="numeric"
             autoComplete="one-time-code"
-            pattern="[0-9]{6,10}"
+            maxLength={10}
             required
+            error={tokenError}
           />
-          <button className="primary" disabled={pending}>
-            {pending ? "Verifying…" : "Sign in"}
-          </button>
-          <button
-            type="submit"
-            name="different"
-            value="1"
-            formNoValidate
-            disabled={pending}
-          >
-            Start again
-          </button>
+          <div className="accessform__actions">
+            <Button
+              type="submit"
+              variant="primary"
+              loading={pending && submitting !== "different"}
+              disabled={pending}
+              onClick={() => setSubmitting("submit")}
+            >
+              {pending && submitting !== "different" ? "Verifying…" : "Sign in"}
+            </Button>
+            <Button
+              type="submit"
+              name="different"
+              value="1"
+              formNoValidate
+              variant="secondary"
+              loading={pending && submitting === "different"}
+              disabled={pending}
+              onClick={() => setSubmitting("different")}
+            >
+              Start again
+            </Button>
+          </div>
         </>
       )}
-      <p className="notice" role="status">
-        {state.message}
-      </p>
+      {notice}
     </form>
   );
 }

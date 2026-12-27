@@ -12,7 +12,6 @@ export type CalculatorState = {
 };
 
 export declare function createCalculatorState(): CalculatorState;
-export declare function formatCalculatorNumber(value: number): string;
 export declare function inputDigit(
   state: CalculatorState,
   digit: string,

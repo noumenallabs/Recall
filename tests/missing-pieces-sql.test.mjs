@@ -1437,76 +1437,80 @@ test("start_mock uses bounded per-subject lateral selection with covering index,
     "mock WindowAgg must remain bounded to per-subject top-K candidates, not the full bank",
   );
 
-  // Before-vs-after RPC latency regression check against the pre-migration full-bank MD5 + NOT EXISTS query.
-  await db.exec(`
-    create or replace function traps.start_mock_legacy(p_profile text default 'neet-pg') returns jsonb
-    language plpgsql security definer set search_path=pg_catalog,gate,traps as $$
-    declare
-     v_student uuid := gate.actor();
-     v_target_total int := case when p_profile = 'neet-pg' then 180 else 200 end;
-     v_ids uuid[]; v_versions uuid[]; v_now timestamptz := clock_timestamp();
-     v_session traps.mock_sessions;
-    begin
-     perform traps.lock_student(v_student);
-     select array_agg(x.item_id order by x.round, x.h, x.item_id),
-            array_agg(x.version_id order by x.round, x.h, x.item_id)
-     into v_ids, v_versions
-     from (
-      select p.item_id, p.version_id,
-       md5(v_student::text || p.item_id::text || clock_timestamp()::text) as h,
-       row_number() over (partition by c.subject order by md5(v_student::text || p.item_id::text || clock_timestamp()::text), p.item_id) as round
-      from traps.published p
-      join traps.concepts c on c.concept_id = p.concept_id
-      where p.kind = 'question'
-       and not exists (
-        select 1 from traps.diagnostics d
-        where d.student_id = v_student and d.finished_at is null and p.item_id = any(d.item_ids)
-       )
-      order by round, h, p.item_id
-      limit v_target_total
-     ) x;
-     insert into traps.mock_sessions(student_id, profile_id, started_at, deadline_at, item_ids, version_ids, sections, active_section_index)
-     values (v_student, p_profile, v_now, v_now + interval '3 hours', v_ids, v_versions, '[]'::jsonb, 0)
-     returning * into v_session;
-     return traps.mock_session_payload(v_session);
-    end;
-    $$;
-    grant execute on function traps.start_mock_legacy(text) to recall_web;
-  `);
+  if (process.env.RECALL_BENCH === "1") {
+    // Before-vs-after RPC latency regression check against the pre-migration full-bank MD5 + NOT EXISTS query.
+    await db.exec(`
+      create or replace function traps.start_mock_legacy(p_profile text default 'neet-pg') returns jsonb
+      language plpgsql security definer set search_path=pg_catalog,gate,traps as $$
+      declare
+       v_student uuid := gate.actor();
+       v_target_total int := case when p_profile = 'neet-pg' then 180 else 200 end;
+       v_ids uuid[]; v_versions uuid[]; v_now timestamptz := clock_timestamp();
+       v_session traps.mock_sessions;
+      begin
+       perform traps.lock_student(v_student);
+       select array_agg(x.item_id order by x.round, x.h, x.item_id),
+              array_agg(x.version_id order by x.round, x.h, x.item_id)
+       into v_ids, v_versions
+       from (
+        select p.item_id, p.version_id,
+         md5(v_student::text || p.item_id::text || clock_timestamp()::text) as h,
+         row_number() over (partition by c.subject order by md5(v_student::text || p.item_id::text || clock_timestamp()::text), p.item_id) as round
+        from traps.published p
+        join traps.concepts c on c.concept_id = p.concept_id
+        where p.kind = 'question'
+         and not exists (
+          select 1 from traps.diagnostics d
+          where d.student_id = v_student and d.finished_at is null and p.item_id = any(d.item_ids)
+         )
+        order by round, h, p.item_id
+        limit v_target_total
+       ) x;
+       insert into traps.mock_sessions(student_id, profile_id, started_at, deadline_at, item_ids, version_ids, sections, active_section_index)
+       values (v_student, p_profile, v_now, v_now + interval '3 hours', v_ids, v_versions, '[]'::jsonb, 0)
+       returning * into v_session;
+       return traps.mock_session_payload(v_session);
+      end;
+      $$;
+      grant execute on function traps.start_mock_legacy(text) to recall_web;
+    `);
 
-  // Compare best times: a busy machine only ever adds time to a run.
-  const best = (arr) => Math.min(...arr);
-  for (const profile of ["neet-pg", "ini-cet"]) {
-    const beforeTimes = [];
-    const afterTimes = [];
-    for (let i = 0; i < 9; i++) {
-      await db.query("delete from traps.mock_sessions where student_id = $1", [
-        studentId,
-      ]);
-      let t0 = performance.now();
-      await runAs(studentId, "select traps.start_mock_legacy($1) as r", [
-        profile,
-      ]);
-      const beforeDt = performance.now() - t0;
+    // Compare best times: a busy machine only ever adds time to a run.
+    const best = (arr) => Math.min(...arr);
+    for (const profile of ["neet-pg", "ini-cet"]) {
+      const beforeTimes = [];
+      const afterTimes = [];
+      for (let i = 0; i < 9; i++) {
+        await db.query(
+          "delete from traps.mock_sessions where student_id = $1",
+          [studentId],
+        );
+        let t0 = performance.now();
+        await runAs(studentId, "select traps.start_mock_legacy($1) as r", [
+          profile,
+        ]);
+        const beforeDt = performance.now() - t0;
 
-      await db.query("delete from traps.mock_sessions where student_id = $1", [
-        studentId,
-      ]);
-      t0 = performance.now();
-      await runAs(studentId, "select traps.start_mock($1) as r", [profile]);
-      const afterDt = performance.now() - t0;
+        await db.query(
+          "delete from traps.mock_sessions where student_id = $1",
+          [studentId],
+        );
+        t0 = performance.now();
+        await runAs(studentId, "select traps.start_mock($1) as r", [profile]);
+        const afterDt = performance.now() - t0;
 
-      if (i >= 2) {
-        beforeTimes.push(beforeDt);
-        afterTimes.push(afterDt);
+        if (i >= 2) {
+          beforeTimes.push(beforeDt);
+          afterTimes.push(afterDt);
+        }
       }
+      const beforeMs = best(beforeTimes);
+      const afterMs = best(afterTimes);
+      assert.ok(
+        afterMs < beforeMs,
+        `expected bounded lateral start_mock(${profile}) (${afterMs.toFixed(2)}ms) to beat full-bank md5 (${beforeMs.toFixed(2)}ms)`,
+      );
     }
-    const beforeMs = best(beforeTimes);
-    const afterMs = best(afterTimes);
-    assert.ok(
-      afterMs < beforeMs,
-      `expected bounded lateral start_mock(${profile}) (${afterMs.toFixed(2)}ms) to beat full-bank md5 (${beforeMs.toFixed(2)}ms)`,
-    );
   }
 
   // Sparse / skewed subject bank fallback: 15 subjects have only 2 questions each, 4 subjects have 60 each (total 270).

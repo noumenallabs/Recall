@@ -4,7 +4,7 @@ export const SET_SIZES = [10, 20, 50] as const;
 export type SetSize = (typeof SET_SIZES)[number];
 export const DEFAULT_SET_SIZE: SetSize = 20;
 export const PAGE_FETCH_SIZE = 10;
-export const LOAD_AHEAD_THRESHOLD = 3;
+const LOAD_AHEAD_THRESHOLD = 3;
 
 export const BANK_SOURCES = [
   "unseen",

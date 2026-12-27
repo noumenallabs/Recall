@@ -16,10 +16,12 @@ function LiveRegionSpecimen() {
 import { ChevronRight } from "lucide-react";
 import {
   AppBar,
+  BookmarkButton,
   BottomNav,
   Button,
   Card,
   DateField,
+  DetailShell,
   EmptyState,
   FileUploadButton,
   LinkButton,
@@ -126,14 +128,14 @@ const ALL_SUBJECTS: ReadonlyArray<string> = [
 ];
 
 const PALETTE_ITEMS: ReadonlyArray<PaletteItem> = [
-  { index: 0, answered: true, marked: false },
-  { index: 1, answered: true, marked: true },
-  { index: 2, answered: false, marked: false },
-  { index: 3, answered: false, marked: true },
-  { index: 4, answered: true, marked: false },
-  { index: 5, answered: false, marked: false },
-  { index: 6, answered: true, marked: false },
-  { index: 7, answered: false, marked: false },
+  { index: 0, answered: true, marked: false, visited: true },
+  { index: 1, answered: true, marked: true, visited: true },
+  { index: 2, answered: false, marked: false, visited: true },
+  { index: 3, answered: false, marked: true, visited: true },
+  { index: 4, answered: true, marked: false, visited: true },
+  { index: 5, answered: false, marked: false, visited: false },
+  { index: 6, answered: true, marked: false, visited: true },
+  { index: 7, answered: false, marked: false, visited: false },
 ];
 
 const TIMELINE_STEPS: ReadonlyArray<TimelineStep> = [
@@ -298,6 +300,7 @@ export function KitLab() {
   >("all");
   const [radioValue, setRadioValue] =
     useState<(typeof KIT_RADIO_OPTIONS)[number]>("NEET PG");
+  const [kitSaved, setKitSaved] = useState(false);
 
   return (
     <ToastProvider>
@@ -389,6 +392,11 @@ export function KitLab() {
                   >
                     Upload CSV
                   </FileUploadButton>
+                  <BookmarkButton
+                    saved={kitSaved}
+                    itemLabel="Kit sample question"
+                    onClick={() => setKitSaved((v) => !v)}
+                  />
                 </div>
                 <div className="kit-stack">
                   <Button size="lg">Full width, 52 px</Button>
@@ -545,6 +553,36 @@ export function KitLab() {
                     No padding on the card itself.
                   </p>
                 </Card>
+              </div>
+
+              <div className="kit-section kit-stack">
+                <h3 className="ui-heading">Detail shell</h3>
+                <p className="kit-note">
+                  Shared Round 2 drill-down shell with 44px back link,
+                  SubjectMark, status tags, and narrow (760px) or wide (1040px)
+                  desktop width.
+                </p>
+                <DetailShell
+                  backHref="/bank?tab=contrast"
+                  backLabel="Back to Contrast cards"
+                  subject="Pathology"
+                  tags={<ReviewBadge />}
+                  title="Crohn disease vs Ulcerative colitis"
+                  action={
+                    <LinkButton href="/preview/contrast" size="md">
+                      Test just this difference
+                    </LinkButton>
+                  }
+                  width="wide"
+                  headingLevel={2}
+                >
+                  <Card padding="sm">
+                    <p className="ui-small">
+                      Detail content renders inside the shell body with
+                      consistent Round 2 rhythm.
+                    </p>
+                  </Card>
+                </DetailShell>
               </div>
 
               <div className="kit-section kit-stack">

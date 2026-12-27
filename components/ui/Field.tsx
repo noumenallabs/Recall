@@ -18,7 +18,7 @@ type SharedFieldProps = {
   className?: string;
 };
 
-type FieldIds = {
+export type FieldIds = {
   id: string;
   describedBy?: string;
   invalid: boolean;
@@ -26,19 +26,24 @@ type FieldIds = {
   errorId: string;
 };
 
-function useFieldIds(
+export function useFieldIds(
   id: string | undefined,
   hint: ReactNode,
   error: ReactNode,
+  extraDescribedBy?: string,
 ): FieldIds {
   const generated = useId();
   const base = id ?? `ui-field-${generated}`;
   const hintId = `${base}-hint`;
   const errorId = `${base}-error`;
-  const describedBy =
-    [hint && !error ? hintId : null, error ? errorId : null]
-      .filter(Boolean)
-      .join(" ") || undefined;
+  const tokens = [
+    ...(extraDescribedBy
+      ? extraDescribedBy.trim().split(/\s+/).filter(Boolean)
+      : []),
+    hint && !error ? hintId : null,
+    error ? errorId : null,
+  ].filter((token): token is string => Boolean(token));
+  const describedBy = Array.from(new Set(tokens)).join(" ") || undefined;
   return { id: base, describedBy, invalid: Boolean(error), hintId, errorId };
 }
 
@@ -81,7 +86,7 @@ function FieldMessages({
         </p>
       ) : null}
       {error ? (
-        <p id={ids.errorId} className="ui-field__error">
+        <p id={ids.errorId} className="ui-field__error" role="alert">
           {error}
         </p>
       ) : null}
@@ -100,9 +105,10 @@ export function TextField({
   required,
   className,
   type = "text",
+  "aria-describedby": ariaDescribedBy,
   ...rest
 }: TextFieldProps) {
-  const ids = useFieldIds(id, hint, error);
+  const ids = useFieldIds(id, hint, error, ariaDescribedBy);
   return (
     <div className={cx("ui-field", className)}>
       <FieldLabel htmlFor={ids.id} label={label} required={required} />
@@ -146,9 +152,10 @@ export function SelectField({
   required,
   className,
   children,
+  "aria-describedby": ariaDescribedBy,
   ...rest
 }: SelectFieldProps) {
-  const ids = useFieldIds(id, hint, error);
+  const ids = useFieldIds(id, hint, error, ariaDescribedBy);
   return (
     <div className={cx("ui-field", className)}>
       <FieldLabel htmlFor={ids.id} label={label} required={required} />
@@ -180,9 +187,10 @@ export function TextareaField({
   error,
   required,
   className,
+  "aria-describedby": ariaDescribedBy,
   ...rest
 }: TextareaFieldProps) {
-  const ids = useFieldIds(id, hint, error);
+  const ids = useFieldIds(id, hint, error, ariaDescribedBy);
   return (
     <div className={cx("ui-field", className)}>
       <FieldLabel htmlFor={ids.id} label={label} required={required} />

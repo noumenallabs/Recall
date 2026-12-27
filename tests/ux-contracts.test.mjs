@@ -30,23 +30,9 @@ test("the timed mock is graded on the server with no client answer keys", () => 
   assert.match(mockFlow, /submitMockAction/);
   assert.doesNotMatch(mockFlow, /answerKeyByItemId|scoreMockSession/);
   const bottomNav = src("components/ui/BottomNav.tsx");
-  assert.doesNotMatch(bottomNav, /href:\s*['"]\/mock['"]/);
-  assert.doesNotMatch(bottomNav, /href:\s*['"]\/log['"]/);
-  assert.match(bottomNav, /['"]\/mock\/review['"]/);
-});
-
-test("MockExamFlow keeps solid primary button for CTA only and tints selected cards/options", () => {
-  const clientMock = src("components/student/MockExamFlow.tsx");
-  assert.match(clientMock, /className="onboard-card"/);
-  assert.match(
-    clientMock,
-    /data-selected=\{isSelected \? ['"]true['"] : undefined\}/,
-  );
-  assert.match(clientMock, /<OptionButton/);
-  assert.doesNotMatch(
-    clientMock,
-    /isSelected\s*\?\s*['"]ui-btn ui-btn--primary['"]/,
-  );
+  assert.doesNotMatch(bottomNav, /href:\s*["']\/mock["']/);
+  assert.doesNotMatch(bottomNav, /href:\s*["']\/log["']/);
+  assert.match(bottomNav, /["']\/mock\/review["']/);
 });
 
 test("writes without a session report failure, not success", () => {
@@ -73,7 +59,7 @@ test("writes without a session report failure, not success", () => {
 test("the study badge belongs to what is on screen, never the paired question", () => {
   assert.match(
     src("components/student/StudyFlow.tsx"),
-    /<ReviewProvenance\s+basis=\{\s*phase === ['"]read['"]\s*\?\s*\(card\.card\.reviewBasis \?\? null\)\s*:\s*card\.reviewBasis\s*\}\s*\/>/,
+    /<ReviewProvenance[\s\S]*?basis=\{\s*phase === ["']read["']\s*\?\s*\(card\.card\.reviewBasis \?\? null\)\s*:\s*card\.reviewBasis\s*\}[\s\S]*?\/>/,
   );
 });
 
@@ -105,7 +91,7 @@ test("Today has a finish line and no invented forecast", () => {
 test("readiness uses theme tokens, not light-only hard-coded colours", () => {
   const css = src("app/readiness/readiness.css");
   assert.doesNotMatch(css, /#132735/);
-  assert.doesNotMatch(css, /background:\s*#fff\b/);
+  assert.doesNotMatch(css, /background:#fff/);
   assert.match(css, /var\(--/);
 });
 
@@ -117,19 +103,19 @@ test("the offline banner never promises syncing that the app does not do", () =>
 
 test("browser drafts are scoped to a profile and cleared on sign-out or delete", () => {
   const scope = src("components/student/ProfileScope.tsx");
-  assert.match(scope, /['"]use client['"]/);
+  assert.match(scope, /["']use client["']/);
   assert.match(scope, /localStorage\.getItem\(PROFILE_KEY\) === profile/);
   assert.match(scope, /startsWith\(PREFIX\)/);
-  assert.match(scope, /const PREFIX = ['"]recall\.['"]/);
+  assert.match(scope, /const PREFIX = ["']recall\.["']/);
   assert.match(scope, /export function clearRecallStorage/);
   const shell = src("components/student/StudentShell.tsx");
   assert.match(shell, /<ProfileScope/);
-  assert.match(shell, /createHash\(['"]sha256['"]\)/);
+  assert.match(shell, /createHash\(["']sha256["']\)/);
   assert.doesNotMatch(shell, /profile=\{user\.id\}/);
   assert.match(src("app/(student)/layout.tsx"), /<StudentShell/);
   assert.match(src("app/page.tsx"), /<StudentShell/);
   const settingsForm = src("components/student/SettingsForm.tsx");
-  assert.doesNotMatch(settingsForm, /router\.replace\(['"]\/['"]\)/);
+  assert.doesNotMatch(settingsForm, /router\.replace\(["']\/["']\)/);
   assert.match(settingsForm, /clearRecallStorage\(\)/);
   assert.match(settingsForm, /Your study data was deleted\./);
   assert.match(
@@ -159,8 +145,8 @@ test("settings wording separates preferences, data and access, omits inert study
   );
 
   const actions = src("app/student-actions.ts");
-  assert.match(actions, /revalidatePath\(['"]\/settings['"]\)/);
-  assert.match(actions, /revalidatePath\(['"]\/progress['"]\)/);
+  assert.match(actions, /revalidatePath\(["']\/settings["']\)/);
+  assert.match(actions, /revalidatePath\(["']\/progress["']\)/);
 
   const progressPage = src("app/(student)/progress/page.tsx");
   assert.match(
@@ -198,7 +184,7 @@ test("OptionButton destructures ringedWrong and styles sure-but-wrong options wi
   assert.match(optionBtn, /ringedWrong\s*=\s*false/);
   assert.match(
     optionBtn,
-    /data-ringed-wrong=\{\s*ringedWrong && state === ['"]wrong['"] \? ['"]true['"] : undefined\s*\}/,
+    /data-ringed-wrong=\{\s*ringedWrong && state === ["']wrong["'] \? ["']true["'] : undefined\s*\}/,
   );
   const css = src("app/globals.css");
   assert.match(
@@ -235,7 +221,7 @@ test("My tests defaults to a unified Tests hub with timed mocks and external GTs
   assert.match(page, /trapsBundle\(/);
   assert.match(page, /recentMocks=\{mocks \?\? \[\]\}/);
   const view = src("components/student/TrapsView.tsx");
-  assert.match(view, /export function parseTab[\s\S]*?return ['"]gts['"];/);
+  assert.match(view, /export function parseTab[\s\S]*?return ["']gts["'];/);
   assert.match(view, /href="\/mock"/);
   assert.match(view, /Start timed mock/);
   assert.match(view, /href=\{`\/mock\/review\/\$\{m\.sessionId\}`\}/);
@@ -247,7 +233,7 @@ test("mobile StudentAppBar persists Guide and Settings and Mark sheet keeps expo
   assert.match(appBar, /if \(isFocusPath\(pathname\)\) return null;/);
   assert.match(appBar, /href="\/guide"/);
   assert.match(appBar, /href="\/settings"/);
-  assert.doesNotMatch(appBar, /pathname === ['"]\/['"]/);
+  assert.doesNotMatch(appBar, /pathname === ["']\/["']/);
   assert.doesNotMatch(appBar, /\/settings\/export/);
   const progressView = src("components/student/ProgressView.tsx");
   assert.match(progressView, /href="\/settings\/export"/);
@@ -279,13 +265,13 @@ test("study modes consolidate onto Question Bank and unified confident-miss queu
 
   // Legacy /hunt and /blind routes redirect to canonical destinations.
   const huntPage = src("app/(student)/hunt/page.tsx");
-  assert.match(huntPage, /redirect\(['"]\/bank['"]\)/);
+  assert.match(huntPage, /redirect\(["']\/bank["']\)/);
   assert.match(huntPage, /redirect\(`\/bank\/\$\{encodeURIComponent\(/);
 
   const blindPage = src("app/(student)/blind/page.tsx");
   assert.match(
     blindPage,
-    /redirect\(['"]\/practice\?queue=confident_misses['"]\)/,
+    /redirect\(["']\/practice\?queue=confident_misses["']\)/,
   );
 
   // Legacy /bank?subject=... redirects to /bank/[subject].
@@ -300,11 +286,11 @@ test("study modes consolidate onto Question Bank and unified confident-miss queu
     today,
     /href=\{`\/bank\/\$\{encodeURIComponent\(weakestSubjectRow\.subject\)\}`\}/,
   );
-  assert.doesNotMatch(today, /key:\s*['"]confident_misses['"]/);
-  assert.match(today, /href:\s*['"]\/practice\?queue=confident_misses['"]/);
+  assert.doesNotMatch(today, /key:\s*["']confident_misses["']/);
+  assert.match(today, /href:\s*["']\/practice\?queue=confident_misses["']/);
 
   // TrapsView and TipSlip no longer warn that subject practice doesn't count,
-  // while historical hunt labels remain in traps/[concept]/page.tsx.
+  // while historical hunt labels remain in ConceptClearanceView used by traps/[concept]/page.tsx.
   assert.doesNotMatch(
     src("components/student/TrapsView.tsx"),
     /Subject practice doesn’t count/,
@@ -315,7 +301,11 @@ test("study modes consolidate onto Question Bank and unified confident-miss queu
   );
   assert.match(
     src("app/(student)/traps/[concept]/page.tsx"),
-    /hunt:\s*['"]Hunt \(doesn’t count to clear\)['"]/,
+    /<ConceptClearanceView data=\{data\} \/>/,
+  );
+  assert.match(
+    src("components/student/ConceptClearanceView.tsx"),
+    /hunt:\s*["']Hunt \(doesn’t count to clear\)["']/,
   );
 });
 
@@ -334,7 +324,7 @@ test("BankFilterList surfaces concept index load failures with Retry instead of 
   const bank = src("components/student/BankFilterList.tsx");
   assert.match(
     bank,
-    /['"]idle['"] \| ['"]loading['"] \| ['"]ready['"] \| ['"]error['"]/,
+    /["']idle["'] \| ["']loading["'] \| ["']ready["'] \| ["']error["']/,
   );
   assert.doesNotMatch(bank, /\.catch\(\(\) => \{\}\)/);
   assert.match(bank, /role="alert"/);
@@ -355,7 +345,7 @@ test("SetBuilder clears stale counts and shows an inline Retry button on count f
 test("SettingsForm shows Saving…, rolls back all preference fields on failed save, and guards replayOnboardingAction", () => {
   const form = src("components/student/SettingsForm.tsx");
   assert.match(form, /\{saving \|\| status \?/);
-  assert.match(form, /\{saving \? ['"]Saving…['"] : status\?\.text\}/);
+  assert.match(form, /\{saving \? ["']Saving…["'] : status\?\.text\}/);
   assert.match(form, /announceAssertive/);
   assert.match(form, /function restorePrefs\(prev: PrefsSnapshot\)/);
   for (const field of [
@@ -378,7 +368,7 @@ test("SettingsForm shows Saving…, rolls back all preference fields on failed s
   assert.match(form, /act\.replayOnboardingAction\(\)/);
   assert.doesNotMatch(
     form,
-    /import \{\s*replayOnboardingAction\s*\} from ['"]\.\.\/\.\.\/app\/student-actions['"]/,
+    /import \{\s*replayOnboardingAction\s*\} from ["']\.\.\/\.\.\/app\/student-actions["']/,
   );
   assert.match(form, /finally \{\s*setReplaying\(false\);/);
 
@@ -408,7 +398,7 @@ test("PWA banner controls use 44px production touch targets, container-wide alig
   const pwa = src("components/ui/PwaManager.tsx");
   assert.match(
     pwa,
-    /previewState\?:\s*['"]offline['"] \| ['"]pending['"] \| ['"]install['"]/,
+    /previewState\?:\s*["']offline["'] \| ["']pending["'] \| ["']install["']/,
   );
   const openPaperLinks = [
     ...pwa.matchAll(
@@ -440,19 +430,19 @@ test("targeted QuizFlow callers supply explicit origin metadata and BankSummary 
   const contrastPage = src("app/(student)/contrast/[cardId]/page.tsx");
   assert.match(
     contrastPage,
-    /<QuizFlow[\s\S]*mode="bank"[\s\S]*title=\{`\$\{card\.titleA\} vs \$\{card\.titleB\}`\}[\s\S]*origin=\{\{\s*href:\s*`\/contrast\/\$\{card\.cardId\}`\s*,\s*label:\s*['"]Back to comparison['"],?\s*\}\}[\s\S]*secondaryAction=\{\{[\s\S]*href:\s*`\/contrast\/\$\{card\.cardId\}\?practice=1`[\s\S]*label:\s*['"]Test this pair again['"][\s\S]*reload:\s*true/,
+    /<QuizFlow[\s\S]*mode="bank"[\s\S]*title=\{`\$\{card\.titleA\} vs \$\{card\.titleB\}`\}[\s\S]*origin=\{\{\s*href:\s*`\/contrast\/\$\{card\.cardId\}`\s*,\s*label:\s*["']Back to comparison["'],?\s*\}\}[\s\S]*secondaryAction=\{\{[\s\S]*href:\s*`\/contrast\/\$\{card\.cardId\}\?practice=1`[\s\S]*label:\s*["']Test this pair again["'][\s\S]*reload:\s*true/,
     "Contrast pair practice must pass explicit origin and repeat secondaryAction to QuizFlow",
   );
 
   const practicePage = src("app/(student)/practice/page.tsx");
   assert.match(
     practicePage,
-    /if \(singleItemId\)[\s\S]*<QuizFlow[\s\S]*origin=\{\{\s*href:\s*['"]\/settings\/reports['"]\s*,\s*label:\s*['"]Back to your reports['"],?\s*\}\}/,
+    /if \(singleItemId\)[\s\S]*<QuizFlow[\s\S]*origin=\{\{\s*href:\s*["']\/settings\/reports["']\s*,\s*label:\s*["']Back to your reports["'],?\s*\}\}/,
     "Updated reported question (?item=<id>) must pass origin to /settings/reports",
   );
   assert.match(
     practicePage,
-    /const back = fromMock\s*\?\s*\{\s*href:\s*['"]\/mock['"],\s*label:\s*['"]Back to Timed mock['"],?\s*\}\s*:\s*\{\s*href:\s*['"]\/progress['"],\s*label:\s*['"]Back to Mark sheet['"],?\s*\};[\s\S]*<QuizFlow[\s\S]*origin=\{back\}/,
+    /const back = fromMock\s*\?\s*\{\s*href:\s*["']\/mock["'],\s*label:\s*["']Back to Timed mock["'],?\s*\}\s*:\s*\{\s*href:\s*["']\/progress["'],\s*label:\s*["']Back to Mark sheet["'],?\s*\};[\s\S]*<QuizFlow[\s\S]*origin=\{back\}/,
     "Mock confident misses (?mock=<id>) and day-30 recheck drops (?recheck=dropped) must pass origin={back}",
   );
 
@@ -468,10 +458,10 @@ test("targeted QuizFlow callers supply explicit origin metadata and BankSummary 
   );
   assert.match(
     quizFlow,
-    /function TargetedSummary\([\s\S]*<PracticeSessionSummary[\s\S]*headerLabel=\{sessionTitle\}[\s\S]*exitHref=\{origin\.href\}[\s\S]*<LinkButton href=\{origin\.href\}[^>]*>[\s\S]*\{origin\.label\}[\s\S]*<\/LinkButton>/,
+    /function TargetedSummary\([\s\S]*<PracticeSessionSummary[\s\S]*headerLabel=\{sessionTitle\}[\s\S]*exitHref=\{origin\.href\}[\s\S]*<LinkButton[\s\S]*?href=\{origin\.href\}[^>]*>[\s\S]*\{origin\.label\}[\s\S]*<\/LinkButton>/,
   );
   // BankSummary must not default nextHref to '/bank' or compute left = Infinity
-  assert.doesNotMatch(quizFlow, /nextHref\s*=\s*['"]\/bank['"]/);
+  assert.doesNotMatch(quizFlow, /nextHref\s*=\s*["']\/bank["']/);
   assert.doesNotMatch(quizFlow, /Infinity/);
   assert.match(quizFlow, /resolveBankSummaryNextBatch\(\{/);
 });
@@ -489,7 +479,7 @@ test("CountdownPlanner uses Mark sheet card classes, DateField, swatch legends, 
   assert.match(planner, /className="ms2-h2"/);
   assert.match(
     planner,
-    /<DateField[\s\S]*id="countdown-exam-date"[\s\S]*label="Exam date"/,
+    /<ExamDateField[\s\S]*id="countdown-exam-date"[\s\S]*label="Exam date"/,
   );
   assert.match(planner, /Exam runway/);
   assert.match(planner, /Today&apos;s split/);
@@ -512,11 +502,9 @@ test("CountdownPlanner uses Mark sheet card classes, DateField, swatch legends, 
 
 test("primary nav consolidates to four tabs, LogFlow owns Anki import, and Settings streamlines sub-pages and sitting selector", () => {
   const nav = src("components/ui/BottomNav.tsx");
-  const navMatch = nav.match(
-    /export const NAV_ITEMS[\s\S]*?=\s*\[([\s\S]*?)\];/,
-  );
+  const navMatch = nav.match(/const NAV_ITEMS[\s\S]*?=\s*\[([\s\S]*?)\];/);
   assert.ok(navMatch, "NAV_ITEMS array exists");
-  const navHrefs = [...navMatch[1].matchAll(/href:\s*['"]([^'"]+)['"]/g)].map(
+  const navHrefs = [...navMatch[1].matchAll(/href:\s*["']([^"']+)["']/g)].map(
     (m) => m[1],
   );
   assert.deepEqual(navHrefs, ["/", "/bank", "/traps", "/progress"]);
@@ -561,7 +549,7 @@ test("practice, study, and paused-cards screens use plain-language Skip today / 
   assert.match(footer, /Pause card/);
   assert.doesNotMatch(
     footer,
-    /['"]Bury['"]|['"]Suspend['"]|Burying…|Suspending…/,
+    /["']Bury["']|["']Suspend["']|Burying…|Suspending…/,
   );
   assert.doesNotMatch(shell, />Bury</);
   assert.doesNotMatch(shell, />Suspend</);
@@ -570,7 +558,7 @@ test("practice, study, and paused-cards screens use plain-language Skip today / 
   const study = src("components/student/StudyFlow.tsx");
   assert.doesNotMatch(
     study,
-    /['"]Bury['"]|['"]Suspend['"]|Burying…|Suspending…/,
+    /["']Bury["']|["']Suspend["']|Burying…|Suspending…/,
   );
   assert.match(study, /Skipped until tomorrow\./);
   assert.match(study, /Card paused\./);
@@ -601,7 +589,7 @@ test("RootLayout hydrates theme and text-size cookies without FOUC and practice/
   assert.match(layout, /TEXT_SIZE_COOKIE/);
   assert.match(
     layout,
-    /data-theme=\{theme === ['"]system['"] \? undefined : theme\}/,
+    /data-theme=\{theme === ["']system["'] \? undefined : theme\}/,
   );
   assert.match(layout, /data-text-size=\{textSize\}/);
 
@@ -623,6 +611,14 @@ test("RootLayout hydrates theme and text-size cookies without FOUC and practice/
     globals,
     /\.ui-option\s*\{[^}]*font-size:\s*var\(--text-option-scaled\)/,
   );
+  assert.match(
+    globals,
+    /\.mp-note-panel__input\s*\{[^}]*font-size:\s*var\(--text-body-scaled\)/,
+  );
+  assert.match(
+    globals,
+    /\.mp-note-preview__text\s*\{[^}]*font-size:\s*var\(--text-body-scaled\)/,
+  );
 
   const qCss = src("app/styles/redesign-question.css");
   assert.match(
@@ -633,6 +629,23 @@ test("RootLayout hydrates theme and text-size cookies without FOUC and practice/
     qCss,
     /\.q2-option__text\s*\{[^}]*font-size:\s*var\(--text-option-scaled\)/,
   );
+  assert.match(
+    qCss,
+    /\.q2-why\s*\{[^}]*font-size:\s*var\(--text-body-scaled\)/,
+  );
+  assert.match(qCss, /\.q2-why\s*\{[^}]*max-width:\s*65ch/);
+
+  const settingsForm = src("components/student/SettingsForm.tsx");
+  assert.match(
+    settingsForm,
+    /useSyncExternalStore\(\s*subscribeReadingPrefs,\s*readThemePref,/,
+  );
+  assert.match(
+    settingsForm,
+    /useSyncExternalStore\(\s*subscribeReadingPrefs,\s*readTextSizePref,/,
+  );
+  assert.match(settingsForm, /theme:\s*readThemePref\(\)/);
+  assert.match(settingsForm, /textSize:\s*readTextSizePref\(\)/);
 
   assert.match(
     src("components/student/FocusHeader.tsx"),

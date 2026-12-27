@@ -7,7 +7,7 @@ import {
   isValidSittingDate,
   onboardingEnabled,
   sanitizeNextPath,
-  sittingMonthOptions,
+  SITTING_DATE_RANGE_ERROR,
   type ExamKey,
 } from "../../../lib/onboarding";
 import {
@@ -52,7 +52,6 @@ export default async function OnboardingPage({
   const initialTargetSitting = state?.targetSitting ?? null;
   const initialDailyMinutes = state?.dailyMinutes ?? 60;
 
-  const sittingOptions = sittingMonthOptions();
   const examMarks = {
     neetpg: examMeta("neetpg").marksLine,
     inicet: examMeta("inicet").marksLine,
@@ -85,7 +84,7 @@ export default async function OnboardingPage({
         return {
           ok: false,
           field: "sitting",
-          message: "Pick a date from this month to two years ahead.",
+          message: SITTING_DATE_RANGE_ERROR,
         };
       }
       const rawMinutes = Number(formData.get("dailyMinutes"));
@@ -128,7 +127,6 @@ export default async function OnboardingPage({
         initialExam={initialExam}
         initialTargetSitting={initialTargetSitting}
         initialDailyMinutes={initialDailyMinutes}
-        sittingOptions={sittingOptions}
         examMarks={examMarks}
         nextPath={nextPath || null}
         baselineCount={baselineCount}

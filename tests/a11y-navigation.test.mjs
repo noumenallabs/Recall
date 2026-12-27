@@ -25,8 +25,13 @@ test("globals.css defines token-based global scroll-padding and preserves studen
   );
   assert.match(
     css,
-    /html:has\(\.student-sticky\)\s*\{\s*scroll-padding-bottom:\s*var\(--sticky-footer-h,\s*132px\);\s*\}/,
-    "focus-mode sticky bar uses dynamic --sticky-footer-h with 132px fallback for scroll-padding-bottom",
+    /html:has\(\.student-sticky,\s*\.rd-log-sticky\)\s*\{\s*scroll-padding-bottom:\s*calc\(\s*var\(--sticky-footer-h,\s*132px\)\s*\+\s*var\(--space-4\)\s*\+\s*env\(safe-area-inset-bottom,\s*0px\)\s*\);\s*\}/,
+    "sticky bottom bars (.student-sticky and .rd-log-sticky) reserve --sticky-footer-h + --space-4 + safe-area for scroll-padding-bottom",
+  );
+  assert.match(
+    css,
+    /@media\s*\(min-width:\s*960px\)\s*\{[\s\S]*?html:has\(\.rd-log-sticky\)\s*\{\s*scroll-padding-bottom:\s*calc\(\s*var\(--space-4\)\s*\+\s*env\(safe-area-inset-bottom\)\s*\);\s*\}\s*\}/,
+    "desktop media query resets scroll-padding-bottom for .rd-log-sticky when it becomes position: static",
   );
 });
 
@@ -70,12 +75,12 @@ test("student chrome renders a skip link to a focusable #main-content target on 
   const bar = src("components/ui/AppBar.tsx");
   assert.match(
     bar,
-    /<header className=\{cx\(['"]ui-appbar['"],\s*className\)\}>\s*\{lead\}\s*<div className="ui-appbar__inner">/,
+    /<header className=\{cx\(["']ui-appbar["'],\s*className\)\}>\s*\{lead\}\s*<div className="ui-appbar__inner">/,
   );
 
   assert.match(
     home,
-    /<main id="main-content" tabIndex=\{-1\} className="student-main">/,
+    /<main[\s\S]*?id="main-content"[\s\S]*?tabIndex=\{-1\}[\s\S]*?className="student-main"[^>]*>/,
   );
   assert.doesNotMatch(layout, /id="main-content"/);
 });

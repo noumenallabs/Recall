@@ -14,7 +14,7 @@ import {
 import { cx } from "./cx";
 import { useTabWarmup } from "./useTabWarmup";
 
-export const NAV_ITEMS: ReadonlyArray<{
+const NAV_ITEMS: ReadonlyArray<{
   href: string;
   label: string;
   icon: LucideIcon;
@@ -43,6 +43,7 @@ const FOCUS_PATHS = [
   "/blind",
   "/bank/practice",
   "/onboarding",
+  "/mock",
   "/mock/review",
 ];
 

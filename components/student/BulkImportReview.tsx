@@ -110,7 +110,7 @@ export function BulkImportReview({
             Review before saving ({rows.length}{" "}
             {rows.length === 1 ? "row" : "rows"})
           </p>
-          <p className="ui-small student-muted" style={{ margin: 0 }}>
+          <p className="ui-small student-muted rd-bulk-review__sub">
             {selectedRows.length} selected · {matchedCount} matched
             {unresolvedSelected > 0
               ? ` · ${unresolvedSelected} need a subject`
@@ -146,7 +146,7 @@ export function BulkImportReview({
 
       {failedCount > 0 ? (
         <div className="rd-bulk-review__alert" role="alert">
-          <p className="student-error" style={{ margin: 0 }}>
+          <p className="student-error">
             Saved {savedCount} of {savedCount + failedCount}. {failedCount}{" "}
             {failedCount === 1 ? "row failed" : "rows failed"} — retry uses the
             same request key so nothing duplicates.
@@ -228,34 +228,33 @@ export function BulkImportReview({
               </div>
 
               <div className="rd-bulk-item__controls">
-                <label className="rd-bulk-field">
-                  <span className="ui-small student-muted">Recall concept</span>
-                  <select
-                    className="rd-bulk-select"
-                    value={selectVal}
-                    disabled={saving || isSaved || !row.selected}
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      if (val === NOT_LISTED_VALUE) {
-                        onChangeRow(row.id, { conceptId: null });
-                      } else {
-                        onChangeRow(row.id, {
-                          conceptId: val,
-                          notListedSubject: null,
-                        });
-                      }
-                    }}
-                  >
-                    {row.candidates.map((c) => (
-                      <option key={c.id} value={c.id}>
-                        {c.t} ({c.s})
-                      </option>
-                    ))}
-                    <option value={NOT_LISTED_VALUE}>
-                      Not listed — log by subject
+                <SelectField
+                  id={`bulk-concept-${row.id}`}
+                  label="Recall concept"
+                  className="rd-bulk-field rd-bulk-field--select"
+                  value={selectVal}
+                  disabled={saving || isSaved || !row.selected}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    if (val === NOT_LISTED_VALUE) {
+                      onChangeRow(row.id, { conceptId: null });
+                    } else {
+                      onChangeRow(row.id, {
+                        conceptId: val,
+                        notListedSubject: null,
+                      });
+                    }
+                  }}
+                >
+                  {row.candidates.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.t} ({c.s})
                     </option>
-                  </select>
-                </label>
+                  ))}
+                  <option value={NOT_LISTED_VALUE}>
+                    Not listed — log by subject
+                  </option>
+                </SelectField>
 
                 {row.conceptId === null ? (
                   <SelectField
@@ -287,17 +286,17 @@ export function BulkImportReview({
               </div>
 
               {isSaving ? (
-                <p className="ui-small student-muted" style={{ margin: 0 }}>
+                <p className="ui-small student-muted rd-bulk-item__status">
                   Saving…
                 </p>
               ) : null}
               {isSaved ? (
-                <p className="ui-small rd-bulk-ok" style={{ margin: 0 }}>
+                <p className="ui-small rd-bulk-ok rd-bulk-item__status">
                   Saved
                 </p>
               ) : null}
               {isFailed ? (
-                <p className="ui-small student-error" style={{ margin: 0 }}>
+                <p className="ui-small student-error rd-bulk-item__status">
                   Not saved: {st?.error || "Try again."}
                 </p>
               ) : null}
@@ -308,7 +307,7 @@ export function BulkImportReview({
 
       <div className="rd-bulk-review__footer">
         {unresolvedSelected > 0 ? (
-          <p className="ui-small student-error" style={{ margin: 0 }}>
+          <p className="ui-small student-error">
             Pick a concept or subject for the {unresolvedSelected}{" "}
             {unresolvedSelected === 1
               ? "unmatched selected row"

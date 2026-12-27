@@ -12,13 +12,19 @@ import Link from "next/link";
 import { OnboardingPaperPlate } from "../svg/OnboardingArt";
 import { Chip } from "../ui/Chip";
 import { RadioGroup } from "../ui/RadioGroup";
-import type { ExamKey } from "../../lib/onboarding";
+import {
+  daysUntilSittingDate,
+  isValidSittingDate,
+  SITTING_DATE_RANGE_ERROR,
+  type ExamKey,
+} from "../../lib/onboarding";
+import { ExamDateField } from "./ExamDateField";
 
 /** Where the one setup screen can send a new student. */
 export type OnboardingDestination = "/" | "/log";
 
-export const PRACTICE_DESTINATION: OnboardingDestination = "/";
-export const LOG_DESTINATION: OnboardingDestination = "/log";
+const PRACTICE_DESTINATION: OnboardingDestination = "/";
+const LOG_DESTINATION: OnboardingDestination = "/log";
 
 export type SetupResult = {
   ok: false;
@@ -30,7 +36,8 @@ export type OnboardingFlowProps = {
   initialExam: ExamKey;
   initialTargetSitting: string | null;
   initialDailyMinutes?: number;
-  sittingOptions: { value: string; label: string }[];
+  /** @deprecated No longer needed; bounds come from `sittingDateBounds()`. */
+  sittingOptions?: { value: string; label: string }[];
   examMarks: { neetpg: string; inicet: string };
   nextPath?: string | null;
   preview?: boolean;
@@ -43,24 +50,9 @@ export type OnboardingFlowProps = {
   setupAction: (formData: FormData) => Promise<SetupResult>;
 };
 
-export const ONBOARDING_DRAFT_KEY = "recall:onboarding:v1";
+const ONBOARDING_DRAFT_KEY = "recall:onboarding:v1";
 const SAVE_ERROR_COPY = "Couldn’t save. Check your connection and try again.";
-const SITTING_RANGE_ERROR_COPY =
-  "Pick a date from this month to two years ahead.";
 const DAILY_MINUTE_OPTIONS: readonly number[] = [30, 45, 60, 90, 120];
-const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-
-/** Days from today to the first of the chosen month. An estimate: boards announce the exact date later. */
-function daysUntilSitting(
-  value: string,
-  now: Date = new Date(),
-): number | null {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
-  const target = Date.parse(`${value}T00:00:00Z`);
-  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-  const days = Math.round((target - today) / 86_400_000);
-  return Number.isFinite(days) && days >= 0 ? days : null;
-}
 
 type StoredDraft = {
   exam: ExamKey;
@@ -108,14 +100,13 @@ function clearDraft(): void {
 }
 
 /**
- * Setup is one screen: pick the exam (and, optionally, the sitting month), then start the
+ * Setup is one screen: pick the exam (and, optionally, the exam date), then start the
  * baseline. Logging a grand test first and skipping setup are quiet secondary paths.
  */
 export default function OnboardingFlow({
   initialExam,
   initialTargetSitting,
   initialDailyMinutes = 60,
-  sittingOptions,
   examMarks,
   nextPath = null,
   preview = false,
@@ -145,14 +136,14 @@ export default function OnboardingFlow({
   });
 
   const sittingSelectId = useId();
-  const sittingHintId = useId();
-  const sittingErrorId = useId();
   const minutesLabelId = useId();
   const examGroupLabelId = useId();
   const ctaHintId = useId();
-  const daysLeft = targetSitting ? daysUntilSitting(targetSitting) : null;
-  const minSittingDate = sittingOptions[0]?.value ?? "";
-  const maxSittingDate = sittingOptions[sittingOptions.length - 1]?.value ?? "";
+  const rawDaysLeft = targetSitting
+    ? daysUntilSittingDate(targetSitting)
+    : null;
+  const daysLeft =
+    rawDaysLeft !== null && rawDaysLeft >= 0 ? rawDaysLeft : null;
 
   useEffect(() => {
     setHydrated(true);
@@ -174,23 +165,17 @@ export default function OnboardingFlow({
     writeDraft({ exam, targetSitting: targetSitting || null, dailyMinutes });
   }, [hydrated, preview, exam, targetSitting, dailyMinutes]);
 
-  const validateSitting = useCallback(
-    (value: string): boolean => {
-      if (!value) return true;
-      if (!ISO_DATE_RE.test(value)) return false;
-      if (minSittingDate && value < minSittingDate) return false;
-      if (maxSittingDate && value > maxSittingDate) return false;
-      return true;
-    },
-    [minSittingDate, maxSittingDate],
-  );
+  const validateSitting = useCallback((value: string): boolean => {
+    if (!value) return true;
+    return isValidSittingDate(value);
+  }, []);
 
   const run = useCallback(
     (destination: OnboardingDestination, intent: "complete" | "skip") => {
       lastSubmitRef.current = { destination, intent };
       setSaveError(null);
       if (intent === "complete" && !validateSitting(targetSitting)) {
-        setSittingError(SITTING_RANGE_ERROR_COPY);
+        setSittingError(SITTING_DATE_RANGE_ERROR);
         return;
       }
       setSittingError(null);
@@ -210,7 +195,7 @@ export default function OnboardingFlow({
           const result = await setupAction(formData);
           if (result && !result.ok) {
             if (result.field === "sitting")
-              setSittingError(result.message || SITTING_RANGE_ERROR_COPY);
+              setSittingError(result.message || SITTING_DATE_RANGE_ERROR);
             else setSaveError(result.message || SAVE_ERROR_COPY);
           }
         } catch (error) {
@@ -232,10 +217,12 @@ export default function OnboardingFlow({
     ],
   );
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const submitter = (event.nativeEvent as SubmitEvent)
-      .submitter as HTMLButtonElement | null;
+    const submitter =
+      event.nativeEvent.submitter instanceof HTMLButtonElement
+        ? event.nativeEvent.submitter
+        : null;
     const intent =
       submitter?.name === "intent" && submitter.value === "skip"
         ? "skip"
@@ -344,43 +331,25 @@ export default function OnboardingFlow({
             })}
           </div>
 
-          <div className="onboard__field">
-            <label htmlFor={sittingSelectId} className="onboard__label">
-              Target exam date (optional)
-            </label>
-            <input
-              id={sittingSelectId}
-              type="date"
-              name="targetSitting"
-              min={minSittingDate || undefined}
-              max={maxSittingDate || undefined}
-              value={targetSitting}
-              onChange={(event) => {
-                const nextVal = event.target.value;
-                setTargetSitting(nextVal);
-                setSittingError(
-                  validateSitting(nextVal) ? null : SITTING_RANGE_ERROR_COPY,
-                );
-              }}
-              aria-describedby={
-                sittingError
-                  ? `${sittingHintId} ${sittingErrorId}`
-                  : sittingHintId
-              }
-              aria-invalid={sittingError ? true : undefined}
-              className="onboard__input"
-            />
-            <p id={sittingHintId} className="onboard__hint">
-              {hydrated && daysLeft !== null
+          <ExamDateField
+            id={sittingSelectId}
+            label="Exam date"
+            name="targetSitting"
+            value={targetSitting}
+            onChange={(nextVal) => {
+              setTargetSitting(nextVal);
+              setSittingError(
+                validateSitting(nextVal) ? null : SITTING_DATE_RANGE_ERROR,
+              );
+            }}
+            hint={
+              hydrated && daysLeft !== null
                 ? `${daysLeft.toLocaleString("en-IN")} ${daysLeft === 1 ? "day" : "days"} left. Builds your daily review and new-question split.`
-                : "Leave it blank if you’re not sure yet. You can set or change it any time on Mark sheet."}
-            </p>
-            {sittingError ? (
-              <p id={sittingErrorId} role="alert" className="onboard__error">
-                {sittingError}
-              </p>
-            ) : null}
-          </div>
+                : "Optional. Leave it blank if you’re not sure yet — you can set or change it any time in Settings or Mark sheet."
+            }
+            error={sittingError}
+            className="onboard__field"
+          />
 
           <div className="onboard__field">
             <span id={minutesLabelId} className="onboard__label">

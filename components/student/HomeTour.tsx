@@ -13,8 +13,6 @@ import { buttonClassName } from "../ui/Button";
 import { useDialogFocusTrap } from "../ui/useDialogFocusTrap";
 import { HOME_TOUR_KEY } from "./home-tour-key";
 
-export { HOME_TOUR_KEY };
-
 export type TourStep = {
   /** Matches a data-tour attribute on Home. A step whose target isn't on screen is skipped. */
   target: string;

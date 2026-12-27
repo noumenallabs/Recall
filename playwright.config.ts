@@ -7,6 +7,8 @@ export default defineRecallPlaywrightConfig({
     "reflow-320.spec.ts",
     "a11y-live-region.spec.ts",
     "reading-controls.spec.ts",
+    "forced-colors.spec.ts",
+    "exam-tools-a11y.spec.ts",
   ],
   webServer: {
     command: "npm run start -- --hostname 127.0.0.1 --port 4179",

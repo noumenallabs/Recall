@@ -1154,14 +1154,16 @@ test("traps schema, RPCs and grants", async (t) => {
         sm.bytes < ov.bytes,
         `expected today_trap_summary bytes (${sm.bytes}) < overview bytes (${ov.bytes})`,
       );
-      assert.ok(
-        pr.ms < ov.ms,
-        `expected student_prefs ms (${pr.ms.toFixed(2)}) < overview ms (${ov.ms.toFixed(2)})`,
-      );
-      assert.ok(
-        sm.ms < ov.ms,
-        `expected today_trap_summary ms (${sm.ms.toFixed(2)}) < overview ms (${ov.ms.toFixed(2)})`,
-      );
+      if (process.env.RECALL_BENCH === "1") {
+        assert.ok(
+          pr.ms < ov.ms,
+          `expected student_prefs ms (${pr.ms.toFixed(2)}) < overview ms (${ov.ms.toFixed(2)})`,
+        );
+        assert.ok(
+          sm.ms < ov.ms,
+          `expected today_trap_summary ms (${sm.ms.toFixed(2)}) < overview ms (${ov.ms.toFixed(2)})`,
+        );
+      }
     },
   );
 

@@ -50,10 +50,6 @@ const SUBJECT_MARKS: Record<string, { Icon: LucideIcon; token: string }> = {
   Radiology: { Icon: Radiation, token: "radiology" },
 };
 
-export function hasSubjectMark(subject: string): boolean {
-  return subject in SUBJECT_MARKS;
-}
-
 export type SubjectMarkProps = {
   subject: string;
   /** Box size in px: 34 in list rows, 56 on a subject page header. */

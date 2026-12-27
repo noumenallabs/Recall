@@ -5,7 +5,7 @@ import {
   OFFLINE_QUEUE_TTL_MS,
   clearOfflineQueue,
   enqueueOfflineAction,
-  flushOfflineQueue,
+  flushOfflineQueueBatch,
   readOfflineQueue,
 } from "../lib/offline-queue.mjs";
 import {
@@ -82,7 +82,7 @@ test("offline queue enforces 7-day TTL and profile scoping", () => {
   );
 });
 
-test("flushOfflineQueue reports sent, versionChanged, failed, and remaining counts accurately", async () => {
+test("flushOfflineQueueBatch reports sent, versionChanged, failed, and remaining counts accurately", async () => {
   const storage = makeStorage();
 
   enqueueOfflineAction(
@@ -105,13 +105,14 @@ test("flushOfflineQueue reports sent, versionChanged, failed, and remaining coun
     "p1",
   );
 
-  const result = await flushOfflineQueue(
-    async (entry) => {
-      if (entry.idempotencyKey === "rk-1") return { ok: true };
-      if (entry.idempotencyKey === "rk-2")
-        return { ok: false, versionChanged: true };
-      return { ok: false };
-    },
+  const result = await flushOfflineQueueBatch(
+    async (items) =>
+      items.map((entry) => {
+        if (entry.idempotencyKey === "rk-1") return { ok: true };
+        if (entry.idempotencyKey === "rk-2")
+          return { ok: false, versionChanged: true };
+        return { ok: false };
+      }),
     storage,
     "p1",
   );
@@ -208,7 +209,7 @@ test("QuizFlow uses embedded intervalPreview immediately and skips previewInterv
   assert.match(quizFlow, /const intervalPreview = resolveIntervalPreview\(/);
   assert.match(
     quizFlow,
-    /if\s*\(\s*!shouldFetchIntervalPreview\(\s*currentItem,\s*\{\s*preview,\s*finished,\s*checkpointOpen,?\s*\},?\s*\)/,
+    /if \(\s*!shouldFetchIntervalPreview\(currentItem,\s*\{\s*preview,\s*finished,\s*checkpointOpen,?\s*\}\)/,
   );
   assert.doesNotMatch(
     quizFlow,

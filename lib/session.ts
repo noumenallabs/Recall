@@ -3,7 +3,7 @@ import { betterAuth } from "better-auth";
 import { anonymous, emailOTP } from "better-auth/plugins";
 import { nextCookies } from "better-auth/next-js";
 import { Pool } from "pg";
-import { createTransport } from "nodemailer";
+import { createSmtpTransport } from "./smtp";
 import {
   createHmac,
   randomBytes,
@@ -37,7 +37,7 @@ const postgres = (raw: string) => {
   return u.toString();
 };
 // Guest mode: visitors use the app without signing in (an anonymous account per browser). Email sign-in is optional then.
-export const guestMode = () => process.env.RECALL_GUEST_MODE === "1";
+const guestMode = () => process.env.RECALL_GUEST_MODE === "1";
 export function authConfig() {
   const {
     DATABASE_AUTH_URL,
@@ -114,26 +114,7 @@ function build() {
     max: 4,
     pipeline: true,
   });
-  const endpoint = cfg.smtp ? new URL(cfg.smtp) : null;
-  const secure = endpoint?.protocol === "smtps:";
-  const mail =
-    endpoint &&
-    createTransport({
-      host: endpoint.hostname,
-      port: Number(endpoint.port || (secure ? 465 : 587)),
-      secure,
-      auth: endpoint.username
-        ? {
-            user: decodeURIComponent(endpoint.username),
-            pass: decodeURIComponent(endpoint.password),
-          }
-        : undefined,
-      requireTLS: !secure && !cfg.localMail,
-      tls: { rejectUnauthorized: true },
-      connectionTimeout: 5000,
-      greetingTimeout: 5000,
-      socketTimeout: 10000,
-    });
+  const mail = cfg.smtp ? createSmtpTransport(cfg.smtp, cfg.localMail) : null;
   const otp =
     mail &&
     emailOTP({
@@ -322,11 +303,6 @@ export async function startGuestSession(): Promise<StartGuestResult> {
     userId: id,
     renewed,
   };
-}
-export async function startGuest(): Promise<
-  "guest-onboarding" | "guest" | "member" | false
-> {
-  return (await startGuestSession()).status;
 }
 export async function otpRequest(email: string) {
   const p = provider();
@@ -668,6 +644,7 @@ export type RuntimeTiming =
   | "settings"
   | "traps"
   | "mock"
+  | "bank"
   | "bank-subject"
   | "bank-practice";
 
@@ -728,6 +705,68 @@ async function withVerifiedSession<T>(
           authMs: ms(auth),
           poolMs: ms(pool),
           ...extraMs(ms),
+          totalMs: ms(performance.now() - start),
+        }),
+      );
+    }
+  }
+}
+
+type RunnerTimingHooks = {
+  onConnected: () => void;
+  onSettled: () => void;
+};
+
+async function withVerifiedRunner<T>(
+  run: (
+    connect: () => Promise<import("pg").PoolClient>,
+    userId: string,
+    hooks?: RunnerTimingHooks,
+  ) => Promise<T>,
+  timing: RuntimeTiming | undefined,
+  meta: { pipelined?: true; single?: true; batch?: true },
+): Promise<T | null> {
+  const log = Boolean(timing) && process.env.RECALL_PERF_LOGS === "1";
+  const start = log ? performance.now() : 0;
+  let auth = 0,
+    pool = 0,
+    db = 0,
+    ok = false;
+  try {
+    const user = await verifiedUser();
+    if (log) auth = performance.now() - start;
+    if (!user) return null;
+    let mark = log ? performance.now() : 0;
+    const result = await run(
+      () => provider().reviewDb.connect(),
+      user.id,
+      log
+        ? {
+            onConnected: () => {
+              pool = performance.now() - mark;
+              mark = performance.now();
+            },
+            onSettled: () => {
+              db = performance.now() - mark;
+            },
+          }
+        : undefined,
+    );
+    ok = true;
+    return result;
+  } finally {
+    if (log) {
+      const ms = (n: number) => Math.round(n * 10) / 10;
+      // Static labels and durations only: no URLs, IDs, IPs or request payloads.
+      console.info(
+        JSON.stringify({
+          event: "recall_rpc_timing",
+          op: timing,
+          ok,
+          ...meta,
+          authMs: ms(auth),
+          poolMs: ms(pool),
+          dbMs: ms(db),
           totalMs: ms(performance.now() - start),
         }),
       );
@@ -795,54 +834,12 @@ export async function asVerifiedPipelined<T = any>(
   args: unknown[],
   timing?: RuntimeTiming,
 ): Promise<{ rows: T[] } | null> {
-  const log = Boolean(timing) && process.env.RECALL_PERF_LOGS === "1";
-  const start = log ? performance.now() : 0;
-  let auth = 0,
-    pool = 0,
-    db = 0,
-    ok = false;
-  try {
-    const user = await verifiedUser();
-    if (log) auth = performance.now() - start;
-    if (!user) return null;
-    let mark = log ? performance.now() : 0;
-    const result = await runVerifiedPipelined<T>(
-      () => provider().reviewDb.connect(),
-      user.id,
-      sql,
-      args,
-      log
-        ? {
-            onConnected: () => {
-              pool = performance.now() - mark;
-              mark = performance.now();
-            },
-            onSettled: () => {
-              db = performance.now() - mark;
-            },
-          }
-        : undefined,
-    );
-    ok = true;
-    return result;
-  } finally {
-    if (log) {
-      const ms = (n: number) => Math.round(n * 10) / 10;
-      // Static labels and durations only: no URLs, IDs, IPs or request payloads.
-      console.info(
-        JSON.stringify({
-          event: "recall_rpc_timing",
-          op: timing,
-          ok,
-          pipelined: true,
-          authMs: ms(auth),
-          poolMs: ms(pool),
-          dbMs: ms(db),
-          totalMs: ms(performance.now() - start),
-        }),
-      );
-    }
-  }
+  return withVerifiedRunner(
+    (connect, userId, hooks) =>
+      runVerifiedPipelined<T>(connect, userId, sql, args, hooks),
+    timing,
+    { pipelined: true },
+  );
 }
 
 /**
@@ -853,54 +850,12 @@ export async function asVerifiedPipelinedBatch(
   statements: readonly PipelinedStatement[],
   timing?: RuntimeTiming,
 ): Promise<{ rows: unknown[] }[] | null> {
-  const log = Boolean(timing) && process.env.RECALL_PERF_LOGS === "1";
-  const start = log ? performance.now() : 0;
-  let auth = 0,
-    pool = 0,
-    db = 0,
-    ok = false;
-  try {
-    const user = await verifiedUser();
-    if (log) auth = performance.now() - start;
-    if (!user) return null;
-    let mark = log ? performance.now() : 0;
-    const result = await runVerifiedPipelinedBatch(
-      () => provider().reviewDb.connect(),
-      user.id,
-      statements,
-      log
-        ? {
-            onConnected: () => {
-              pool = performance.now() - mark;
-              mark = performance.now();
-            },
-            onSettled: () => {
-              db = performance.now() - mark;
-            },
-          }
-        : undefined,
-    );
-    ok = true;
-    return result;
-  } finally {
-    if (log) {
-      const ms = (n: number) => Math.round(n * 10) / 10;
-      // Static labels and durations only: no URLs, IDs, IPs or request payloads.
-      console.info(
-        JSON.stringify({
-          event: "recall_rpc_timing",
-          op: timing,
-          ok,
-          pipelined: true,
-          batch: true,
-          authMs: ms(auth),
-          poolMs: ms(pool),
-          dbMs: ms(db),
-          totalMs: ms(performance.now() - start),
-        }),
-      );
-    }
-  }
+  return withVerifiedRunner(
+    (connect, userId, hooks) =>
+      runVerifiedPipelinedBatch(connect, userId, statements, hooks),
+    timing,
+    { pipelined: true, batch: true },
+  );
 }
 
 /**
@@ -912,54 +867,12 @@ export async function asVerifiedOnceBatch(
   sqls: readonly string[],
   timing?: RuntimeTiming,
 ): Promise<{ rows: unknown[] }[] | null> {
-  const log = Boolean(timing) && process.env.RECALL_PERF_LOGS === "1";
-  const start = log ? performance.now() : 0;
-  let auth = 0,
-    pool = 0,
-    db = 0,
-    ok = false;
-  try {
-    const user = await verifiedUser();
-    if (log) auth = performance.now() - start;
-    if (!user) return null;
-    let mark = log ? performance.now() : 0;
-    const result = await runVerifiedOnceBatch(
-      () => provider().reviewDb.connect(),
-      user.id,
-      sqls,
-      log
-        ? {
-            onConnected: () => {
-              pool = performance.now() - mark;
-              mark = performance.now();
-            },
-            onSettled: () => {
-              db = performance.now() - mark;
-            },
-          }
-        : undefined,
-    );
-    ok = true;
-    return result;
-  } finally {
-    if (log) {
-      const ms = (n: number) => Math.round(n * 10) / 10;
-      // Static labels and durations only: no URLs, IDs, IPs or request payloads.
-      console.info(
-        JSON.stringify({
-          event: "recall_rpc_timing",
-          op: timing,
-          ok,
-          single: true,
-          batch: true,
-          authMs: ms(auth),
-          poolMs: ms(pool),
-          dbMs: ms(db),
-          totalMs: ms(performance.now() - start),
-        }),
-      );
-    }
-  }
+  return withVerifiedRunner(
+    (connect, userId, hooks) =>
+      runVerifiedOnceBatch(connect, userId, sqls, hooks),
+    timing,
+    { single: true, batch: true },
+  );
 }
 export async function entries(
   tier: string | null,

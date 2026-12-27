@@ -8,7 +8,7 @@ const src = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 
 test("LiveRegion exports LiveRegionProvider and useAnnouncer with polite and assertive channels", () => {
   const live = src("components/ui/LiveRegion.tsx");
-  assert.match(live, /['"]use client['"]/);
+  assert.match(live, /["']use client["']/);
   assert.match(live, /export function LiveRegionProvider/);
   assert.match(live, /export function useAnnouncer/);
   assert.match(live, /role="status"/);
@@ -23,7 +23,7 @@ test("LiveRegion exports LiveRegionProvider and useAnnouncer with polite and ass
   const uiIndex = src("components/ui/index.ts");
   assert.match(
     uiIndex,
-    /export \{\s*LiveRegionProvider,\s*useAnnouncer\s*\} from ['"]\.\/LiveRegion['"]/,
+    /export \{\s*useAnnouncer\s*\} from ["']\.\/LiveRegion["']/,
   );
 
   const rootLayout = src("app/layout.tsx");
@@ -50,7 +50,7 @@ test("SettingsForm keeps h2 heading semantics, places tipsResetNotice outside bu
   assert.doesNotMatch(settings, /role="status"/);
   assert.match(
     settings,
-    /announcePolite\(['"]Your study data was deleted\.['"]\)/,
+    /announcePolite\(["']Your study data was deleted\.["']\)/,
   );
   assert.match(settings, /<\/button>\s*\{tipsResetNotice \?/);
 });
@@ -65,7 +65,7 @@ test("QuestionView, QuizFlow, QuestionIssueForm, and LogFlow emit updates via us
   const qf = src("components/student/PracticeSessionShell.tsx");
   assert.match(qf, /useAnnouncer/);
   assert.doesNotMatch(qf, /className="q2-miss__note"[^>]*aria-live/);
-  assert.match(qf, /announcePolite\(['"]Noted\.['"]\)/);
+  assert.match(qf, /announcePolite\(["']Noted\.["']\)/);
 
   const issue = src("components/student/QuestionIssueForm.tsx");
   assert.match(issue, /useAnnouncer/);
@@ -84,11 +84,8 @@ test("QuestionView, QuizFlow, QuestionIssueForm, and LogFlow emit updates via us
   assert.match(log, /announceAssertive\(r\.message\)/);
 });
 
-test('MockExamFlow and ServerMockFlow keep timers aria-live="off" and announce 5m, 1m, and expiry milestones', () => {
-  for (const file of [
-    "components/student/MockExamFlow.tsx",
-    "components/student/ServerMockFlow.tsx",
-  ]) {
+test('ServerMockFlow keeps timers aria-live="off" and announces 5m, 1m, and expiry milestones', () => {
+  for (const file of ["components/student/ServerMockFlow.tsx"]) {
     const code = src(file);
     assert.match(code, /useAnnouncer/, file);
     assert.match(code, /aria-live="off"/, file);
@@ -111,16 +108,22 @@ test("BankFilterList and Palette announce updated filter counts and empty states
   assert.match(palette, /useAnnouncer/);
   assert.match(
     palette,
-    /announcePolite\(['"]No questions match this filter\.['"]\)/,
+    /announcePolite\(["']No questions match this filter\.["']\)/,
   );
   assert.match(palette, /announcePolite\(\s*`Showing \$\{count\}/);
+  assert.match(palette, /["']not-visited["']:\s*["']not visited["']/);
+  assert.match(palette, /["']not-answered["']:\s*["']not answered["']/);
+  assert.match(
+    palette,
+    /["']answered-marked["']:\s*["']answered and marked["']/,
+  );
 });
 
 test("ReconnectSyncSummary preserves region landmark, wires aria-controls, and usePracticeSession announces sync outcomes via useAnnouncer", () => {
   const syncSummary = src("components/student/ReconnectSyncSummary.tsx");
   assert.match(
     syncSummary,
-    /import \{[^}]*\buseId\b[^}]*\} from ['"]react['"]/,
+    /import \{[^}]*\buseId\b[^}]*\} from ["']react["']/,
   );
 
   assert.match(
@@ -140,11 +143,11 @@ test("ReconnectSyncSummary preserves region landmark, wires aria-controls, and u
   const sessionHook = src("components/student/usePracticeSession.ts");
   assert.match(
     sessionHook,
-    /import \{[^}]*\buseAnnouncer\b[^}]*\} from ['"]\.\.\/ui\/LiveRegion['"]/,
+    /import \{[^}]*\buseAnnouncer\b[^}]*\} from ["']\.\.\/ui\/LiveRegion["']/,
   );
   assert.match(
     sessionHook,
-    /const \{\s*announcePolite\s*\} = useAnnouncer\(\);/,
+    /const \{[^}]*\bannouncePolite\b[^}]*\} = useAnnouncer\(\);/,
   );
   assert.match(sessionHook, /formatReconnectSyncAnnouncement/);
   assert.match(sessionHook, /announcePolite\(announcement\)/);
@@ -168,7 +171,7 @@ test('BulkImportReview uses SelectField for unmatched rows and assertive/coalesc
   const bulk = src("components/student/BulkImportReview.tsx");
   assert.match(bulk, /SelectField/);
   assert.match(bulk, /useAnnouncer/);
-  assert.match(bulk, /error=\{\s*needsSubject\s+\?/);
+  assert.match(bulk, /error=\{\s*needsSubject\s*\?/);
   assert.match(bulk, /announceAssertive/);
   assert.match(bulk, /announcePolite/);
   assert.doesNotMatch(
@@ -180,8 +183,8 @@ test('BulkImportReview uses SelectField for unmatched rows and assertive/coalesc
 test("BankHub announces Saved loading, load-more, unsave, and Contrast filters with post-removal focus handoff", () => {
   const hub = src("components/student/BankHub.tsx");
   assert.match(hub, /useAnnouncer/);
-  assert.match(hub, /announcePolite\(['"]Loading saved questions…['"]\)/);
-  assert.match(hub, /announcePolite\(['"]Loading more saved questions…['"]\)/);
+  assert.match(hub, /announcePolite\(["']Loading saved questions…["']\)/);
+  assert.match(hub, /announcePolite\(["']Loading more saved questions…["']\)/);
   assert.match(hub, /pendingSavedFocusRef/);
   assert.match(hub, /contrastAnnounceModeRef/);
   assert.match(hub, /300/);
@@ -193,7 +196,7 @@ test("MockReviewClient announces filter changes politely while skipping initial 
   assert.match(review, /hasInteractedRef/);
   assert.match(
     review,
-    /announcePolite\(['"]No questions match this filter\.['"]\)/,
+    /announcePolite\(["']No questions match this filter\.["']\)/,
   );
   assert.match(review, /announcePolite\(\s*`Showing \$\{visible\.length\}/);
 });

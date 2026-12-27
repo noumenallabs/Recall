@@ -9,24 +9,21 @@ test("FileUploadButton primitive is exported and encapsulates hidden file input 
   const index = src("components/ui/index.ts");
   assert.match(
     index,
-    /export \{\s*FileUploadButton\s*\} from ['"]\.\/FileUploadButton['"]/,
-  );
-  assert.match(
-    index,
-    /export type \{\s*FileUploadButtonProps\s*\} from ['"]\.\/FileUploadButton['"]/,
+    /export \{\s*FileUploadButton\s*\} from ["']\.\/FileUploadButton["']/,
   );
 
   const comp = src("components/ui/FileUploadButton.tsx");
-  assert.match(comp, /^['"]use client['"];/);
+  assert.match(comp, /^["']use client["'];/);
+  assert.match(comp, /export type FileUploadButtonProps\b/);
   assert.match(
     comp,
-    /import \{\s*Button,\s*type ButtonProps\s*\} from ['"]\.\/Button['"]/,
+    /import \{\s*Button,\s*type ButtonProps\s*\} from ["']\.\/Button["']/,
   );
   assert.match(comp, /type="file"/);
   assert.match(comp, /\bhidden\b/);
   assert.match(comp, /tabIndex=\{-1\}/);
   assert.match(comp, /aria-hidden="true"/);
-  assert.match(comp, /event\.target\.value = ['"]['"]/);
+  assert.match(comp, /event\.target\.value = ["']["']/);
   assert.match(comp, /inputRef\.current\?\.click\(\)/);
   assert.match(comp, /<Button\b/);
   assert.doesNotMatch(comp, /className="sr-only"/);
@@ -36,7 +33,7 @@ test("LogFlow uses FileUploadButton with no raw or .sr-only file inputs", () => 
   const log = src("components/student/LogFlow.tsx");
   assert.match(
     log,
-    /import \{[^}]*\bFileUploadButton\b[^}]*\} from ['"]\.\.\/ui\/FileUploadButton['"]/,
+    /import \{[^}]*\bFileUploadButton\b[^}]*\} from ["']\.\.\/ui\/FileUploadButton["']/,
   );
   assert.match(log, /<FileUploadButton[\s\S]*inputId="gt-bulk-csv"/);
   assert.doesNotMatch(log, /type="file"/);

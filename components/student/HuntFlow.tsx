@@ -12,7 +12,8 @@ import {
   applyOptionSelection,
   type TextRange,
 } from "../../lib/question-tools";
-import { newRequestKey, previewActions, realActions } from "./actions";
+import { newRequestKey } from "./actions";
+import { useStudentActions } from "./actions-context";
 import { FocusHeader } from "./FocusHeader";
 import { ReviewProvenance } from "./ReviewProvenance";
 import {
@@ -44,7 +45,7 @@ export function HuntFlow({
   defaultSubject: Subject;
   preview?: boolean;
 }) {
-  const act = preview ? previewActions : realActions;
+  const { actions: act } = useStudentActions();
   const [subject, setSubject] = useState<Subject>(defaultSubject);
   const [phase, setPhase] = useState<Phase>("pick");
   const [items, setItems] = useState<HuntItem[]>([]);
@@ -495,6 +496,7 @@ export function HuntFlow({
       saved={session.savedIds.has(item.itemId)}
       onToggleSave={() => void session.toggleSave(item.itemId)}
       saveBusy={session.saveBusy}
+      saveError={session.saveError}
       queuedCount={session.queuedCount}
       queuedVersionChanged={session.queuedVersionChanged}
       sessionExpired={session.sessionExpired}

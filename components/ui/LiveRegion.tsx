@@ -175,7 +175,7 @@ export function LiveRegionProvider({ children }: { children: ReactNode }) {
   );
 
   return (
-    <LiveRegionContext.Provider value={value}>
+    <LiveRegionContext value={value}>
       {children}
       {/* Always-mounted live regions so assistive technologies announce every dynamic update. */}
       <div
@@ -196,7 +196,7 @@ export function LiveRegionProvider({ children }: { children: ReactNode }) {
       >
         {assertiveMessage}
       </div>
-    </LiveRegionContext.Provider>
+    </LiveRegionContext>
   );
 }
 

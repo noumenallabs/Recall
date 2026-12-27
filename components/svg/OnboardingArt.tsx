@@ -667,7 +667,7 @@ export function GtReceiptPlate() {
  * Reusable circular section timer ring.
  * Uses var(--ink) normally; under 10% remaining switches to var(--ink-blue) with bold text (never red).
  */
-export function SectionTimerRing({
+function SectionTimerRing({
   remainingSeconds,
   totalSeconds,
   sectionLabel = "Sec 1",

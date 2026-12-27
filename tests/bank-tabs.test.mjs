@@ -115,13 +115,17 @@ test("formatStemPreview normalizes whitespace and truncates cleanly", () => {
 
 test("Questions hub Saved and Contrast tab contracts", () => {
   const bankPage = src("app/(student)/bank/page.tsx");
-  assert.match(bankPage, /listReleasedContrasts/);
-  assert.match(bankPage, /bankPoolSourceCounts/);
+  assert.match(bankPage, /\bbankBundle\s*\(/);
+  const bankBundleSrc = src("lib/traps.ts").match(
+    /export async function bankBundle[\s\S]*?\n\}\n/,
+  )[0];
+  assert.match(bankBundleSrc, /list_released_contrasts/);
+  assert.match(bankBundleSrc, /bank_pool_source_counts/);
   assert.match(bankPage, /parseBankTab/);
   assert.match(bankPage, /<BankHub/);
 
   const bankHub = src("components/student/BankHub.tsx");
-  assert.match(bankHub, /sources:\s*\[['"]saved['"]\]/);
+  assert.match(bankHub, /sources:\s*\[["']saved["']\]/);
   assert.match(bankHub, /bankPageAction/);
   assert.match(bankHub, /toggleSavedItemAction/);
   assert.match(bankHub, /\/bank\/practice\?custom=1&sources=saved/);
@@ -139,4 +143,9 @@ test("Questions hub Saved and Contrast tab contracts", () => {
   const contrastPage = src("app/(student)/contrast/[cardId]/page.tsx");
   assert.match(contrastPage, /href="\/bank\?tab=contrast"/);
   assert.doesNotMatch(contrastPage, /href="\/bank"/);
+  assert.match(contrastPage, /<ContrastCardView card=\{card\} \/>/);
+
+  const contrastView = src("components/student/ContrastCardView.tsx");
+  assert.match(contrastView, /backHref="\/bank\?tab=contrast"/);
+  assert.doesNotMatch(contrastView, /href="\/bank"/);
 });

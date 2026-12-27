@@ -33,11 +33,11 @@ export default async function SignIn() {
           schedule across devices.
         </p>
         <GuestUpgradeForm redirectTo="/" />
-        <details className="access-alt" style={{ marginTop: 24 }}>
-          <summary className="ui-small" style={{ cursor: "pointer" }}>
+        <details className="access-alt">
+          <summary className="access-alt__summary ui-small">
             Sign in to a different invited account
           </summary>
-          <div style={{ marginTop: 12 }}>
+          <div className="access-alt__body">
             <p className="ui-small student-muted">
               Signing in to another account leaves this guest session behind
               without linking it.
@@ -45,8 +45,10 @@ export default async function SignIn() {
             <Access />
           </div>
         </details>
-        <p className="ui-small" style={{ marginTop: 16 }}>
-          <Link href="/">Back to Recall</Link>
+        <p className="access-back ui-small">
+          <Link href="/" className="access-back__link">
+            Back to Recall
+          </Link>
         </p>
       </AccessShell>
     );

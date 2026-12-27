@@ -10,7 +10,8 @@ import {
   formatRelativeTime,
   type CustomRun,
 } from "../../lib/custom-runs";
-import { previewActions, realActions, type StudentActions } from "./actions";
+import type { StudentActions } from "./actions";
+import { useStudentActions } from "./actions-context";
 
 const n = (x: number) => x.toLocaleString("en-IN");
 
@@ -31,8 +32,8 @@ export function RecentCustomSets({
   actions?: RecentCustomSetsActions;
 }) {
   const router = useRouter();
-  const act: RecentCustomSetsActions =
-    actions ?? (preview ? previewActions : realActions);
+  const { actions: ctxActions } = useStudentActions();
+  const act: RecentCustomSetsActions = actions ?? ctxActions;
   const [runs, setRuns] = useState<CustomRun[]>(() => [...initialRuns]);
   const [dismissingIds, setDismissingIds] = useState<Record<string, boolean>>(
     {},

@@ -36,11 +36,14 @@ describe("TwoWeeks single-band and two-band headers", () => {
     assert.equal(labels.showComingUpBandLabel, false);
   });
 
-  it("TwoWeeks component gates DONE and COMING UP through twoWeeksBandLabels", () => {
+  it("TwoWeeks component gates DONE and COMING UP through twoWeeksBandLabels and renders HTML typography", () => {
     const file = src("components/student/charts/TwoWeeks.tsx");
-    assert.match(file, /twoWeeksBandLabels\(hasPast,\s*future\.length > 0\)/);
+    assert.match(file, /twoWeeksBandLabels\(hasPast,\s*hasFuture\)/);
     assert.match(file, /\{labels\.showComingUpBandLabel \?/);
     assert.match(file, /\{labels\.showDoneBandLabel \?/);
+    assert.doesNotMatch(file, /viewBox=/);
+    assert.match(file, /role="img"/);
+    assert.match(file, /aria-describedby=\{tableSummaryId\}/);
   });
 });
 
@@ -105,25 +108,38 @@ describe("SubjectTreemap responsive labels and sliver overflow grouping", () => 
     );
   });
 
-  it("fits Anatomy cleanly without clipping on 390px and 360px phones", () => {
-    // 390px viewport -> 350px treemap container (steps down to 10px so Anatomy never clips)
+  it("fits Anatomy cleanly at 12px without clipping on desktop, 390px, and 360px phones", () => {
+    const desktop = layoutSubjectTreemap(SAMPLE_BANK, 506, 266);
+    const anatDesktop = desktop.rects.find((r) => r.id === "Anatomy");
+    assert.ok(anatDesktop);
+    assert.deepEqual(
+      pickLabel("Anatomy", anatDesktop.width, anatDesktop.height),
+      {
+        text: "Anatomy",
+        small: false,
+      },
+    );
+
+    // 390px viewport -> 350px treemap container (uses 12px compact label instead of 10px fallback)
     const mobile390 = layoutSubjectTreemap(SAMPLE_BANK, 350, 224);
     const anat390 = mobile390.rects.find((r) => r.id === "Anatomy");
     assert.ok(anat390);
-    const label390 = pickLabel("Anatomy", anat390.width, anat390.height);
-    assert.equal(label390.text, "Anatomy");
-    assert.equal(label390.small, true);
+    assert.deepEqual(pickLabel("Anatomy", anat390.width, anat390.height), {
+      text: "Anat",
+      small: false,
+    });
 
-    // 360px viewport -> 320px treemap container (steps down to 10px so it does not clip)
+    // 360px viewport -> 320px treemap container (uses 12px compact label instead of 10px fallback)
     const mobile360 = layoutSubjectTreemap(SAMPLE_BANK, 320, 205);
     const anat360 = mobile360.rects.find((r) => r.id === "Anatomy");
     assert.ok(anat360);
-    const label360 = pickLabel("Anatomy", anat360.width, anat360.height);
-    assert.equal(label360.text, "Anatomy");
-    assert.equal(label360.small, true);
+    assert.deepEqual(pickLabel("Anatomy", anat360.width, anat360.height), {
+      text: "Anat",
+      small: false,
+    });
   });
 
-  it("preserves full subject names for screen readers and links overflow pill to /bank", () => {
+  it("preserves full subject names for screen readers and enforces 12px/14px/44px Home chart floors", () => {
     const file = src("components/student/charts/SubjectTreemap.tsx");
     assert.match(file, /ResizeObserver/);
     assert.match(
@@ -132,6 +148,26 @@ describe("SubjectTreemap responsive labels and sliver overflow grouping", () => 
     );
     assert.match(file, /href="\/bank"/);
     assert.match(file, /className="h2-treemap__overflow"/);
+
+    const css = src("app/styles/redesign-home.css");
+    for (const cls of [
+      "h2-ring__sub",
+      "h2-tw__key",
+      "h2-treemap__name--sm",
+      "h2-treemap__count",
+      "h2-treemap__footer",
+    ]) {
+      assert.match(
+        css,
+        new RegExp(`\\.${cls} \\{[^}]*font-size: var\\(--text-xs\\);`),
+        `${cls} uses --text-xs (12px)`,
+      );
+    }
+    assert.match(css, /\.h2-treemap__overflow \{[^}]*min-height: 44px;/);
+    assert.match(
+      css,
+      /\.h2-treemap__overflow \{[^}]*font-size: var\(--text-sm\);/,
+    );
   });
 });
 
@@ -142,10 +178,10 @@ describe("BottomNav mobile spacing and uniform icon alignment", () => {
     assert.match(nav, /<Icon size=\{24\}/);
     assert.doesNotMatch(nav, /size=\{capture \? 22 : 24\}/);
     for (const label of ["Home", "Questions", "My tests", "Mark sheet"]) {
-      assert.match(nav, new RegExp(`label:\\s*['"]${label}['"]`), label);
+      assert.match(nav, new RegExp(`label:\\s*["']${label}["']`), label);
     }
-    assert.doesNotMatch(nav, /href:\s*['"]\/log['"]/);
-    assert.doesNotMatch(nav, /href:\s*['"]\/mock['"]/);
+    assert.doesNotMatch(nav, /href:\s*["']\/log["']/);
+    assert.doesNotMatch(nav, /href:\s*["']\/mock["']/);
   });
 
   it("applies 11px compact nav styling up to 479px width with 2px horizontal padding", () => {
@@ -198,9 +234,10 @@ describe("HomeExamSetup inline card and FirstWeekList checklist", () => {
     );
   });
 
-  it("HomeExamSetup provides NEET-PG/INI-CET toggle, sittingMonthOptions select, 30-120 min chips, Save plan, and Dismiss", () => {
+  it("HomeExamSetup provides NEET-PG/INI-CET toggle, ExamDateField picker, 30-120 min chips, Save plan, and Dismiss", () => {
     const setup = src("components/student/HomeExamSetup.tsx");
-    assert.match(setup, /sittingMonthOptions/);
+    assert.match(setup, /<ExamDateField[\s\S]*label="Exam date"/);
+    assert.doesNotMatch(setup, /sittingMonthOptions/);
     assert.match(setup, /\[30,\s*45,\s*60,\s*90,\s*120\]/);
     assert.match(setup, /NEET-PG/);
     assert.match(setup, /INI-CET/);
@@ -215,18 +252,23 @@ describe("HomeExamSetup inline card and FirstWeekList checklist", () => {
     assert.match(setup, /const \[open, setOpen\] = useState\(false\);/);
     assert.match(setup, /aria-expanded=\{open\}/);
     assert.match(setup, /dailyQuestionBudget\(dailyMinutes\)/);
+    assert.match(setup, /from ["']\.\.\/ui\/Button["']/);
+    assert.match(setup, /from ["']\.\.\/ui\/SegmentedTabs["']/);
+    assert.match(setup, /from ["']\.\/ExamDateField["']/);
+    assert.match(setup, /from ["']\.\.\/ui\/Chip["']/);
+    assert.match(setup, /<SegmentedTabs[\s\S]*mode="radiogroup"/);
+    assert.match(setup, /<Chip[\s\S]*selected=\{checked\}/);
     const css = src("app/styles/redesign-home.css");
-    for (const cls of [
-      "h2-link",
-      "h2-exam-setup__dismiss",
-      "h2-exam-setup__seg-btn",
-      "h2-exam-setup__select",
-      "h2-exam-setup__chip",
-      "h2-exam-setup__save",
-    ]) {
+    assert.match(
+      css,
+      /\.h2-link \{[^}]*min-height: 44px;/,
+      "h2-link is at least 44px tall",
+    );
+    const globals = src("app/globals.css");
+    for (const cls of ["ui-segmented__item", "ui-chip", "ui-input"]) {
       assert.match(
-        css,
-        new RegExp(`\\.${cls} \\{[^}]*min-height: 44px;`),
+        globals,
+        new RegExp(`\\.${cls}(?:,[^{]*)? \\{[^}]*min-height: 44px;`),
         `${cls} is at least 44px tall`,
       );
     }
@@ -234,9 +276,9 @@ describe("HomeExamSetup inline card and FirstWeekList checklist", () => {
 
   it("FirstWeekList leaves out exam setup and the baseline, which have their own cards on Home", () => {
     const list = src("components/student/FirstWeekList.tsx");
-    assert.doesNotMatch(list, /examSetup|['"]\/diagnostic['"]/);
+    assert.doesNotMatch(list, /examSetup|["']\/diagnostic["']/);
     for (const key of ["dailyDone", "blindSpotRedone", "gtLogged"])
-      assert.match(list, new RegExp(`key:\\s*['"]${key}['"]`));
+      assert.match(list, new RegExp(`key:\\s*["']${key}["']`));
     assert.match(list, /const allDone = done === rows\.length;/);
     assert.match(list, /\{done\} of \{rows\.length\} done/);
     const today = src("components/student/Today.tsx");

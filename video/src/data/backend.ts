@@ -116,6 +116,8 @@ export async function answerBatchAction(input: {
   );
 }
 
+export const prefetchDailyPackAction = async () =>
+  ok({ items: [] as QuizItem[], doneToday: 0, size: 20 });
 export const previewIntervalsAction = async () => ok(INTERVALS);
 export const undoLastAttemptAction = async (input?: {
   itemId?: string;

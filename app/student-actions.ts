@@ -404,6 +404,13 @@ export async function answerBatchAction(input: {
   }
   return { ok: true, data };
 }
+export async function prefetchDailyPackAction() {
+  return run(async () => {
+    const daily = await traps.daily();
+    if (!daily) return null;
+    return { items: daily.items, doneToday: daily.doneToday, size: daily.size };
+  });
+}
 export async function previewIntervalsAction(itemId: string) {
   if (!uuid.test(itemId))
     return { ok: false, message: "Invalid item." } as const;
@@ -1183,7 +1190,7 @@ export async function saveExamSetupAction(input: {
   )
     return {
       ok: false,
-      message: "Pick a sitting month from this month to two years ahead.",
+      message: "Pick a date from this month to two years ahead.",
     } as const;
   const r = await run(async () => {
     const saved = await traps.saveOnboardingPaper(

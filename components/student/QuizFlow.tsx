@@ -5,6 +5,7 @@ import {
   useEffect,
   useRef,
   useState,
+  useTransition,
   type MouseEvent,
 } from "react";
 import Link from "next/link";
@@ -56,7 +57,9 @@ import {
   createActiveQuestionTimer,
   type ActiveQuestionTimer,
 } from "../../lib/pacing";
-import { newRequestKey, previewActions, realActions } from "./actions";
+import { newRequestKey, type StudentActions } from "./actions";
+import { useStudentActions } from "./actions-context";
+import { customRunHref } from "../../lib/custom-runs";
 import { useReviewShortcuts } from "./useReviewShortcuts";
 import { report as reportPerf } from "../../lib/perf-client";
 import { FocusHeader } from "./FocusHeader";
@@ -100,6 +103,8 @@ export type BankContext = {
 export type PagedRunConfig = {
   /** Server-backed custom run ID when launched from SetBuilder or Recent custom sets. */
   runId?: string;
+  /** True when the run originated from a custom set (?custom=1) rather than a subject or concept link. */
+  isCustom?: boolean;
   seed: string;
   initialResumeCursor: string | null;
   /** Questions this run had already moved past when the page loaded (from server run or URL). */
@@ -244,7 +249,7 @@ export function QuizFlow({
 }) {
   const { announcePolite } = useAnnouncer();
   const router = useRouter();
-  const act = preview ? previewActions : realActions;
+  const { actions: act } = useStudentActions();
   const [items, setItems] = useState<QuizItem[]>(() =>
     pagedRun ? pagedRun.initialItems : initialItems,
   );
@@ -604,7 +609,7 @@ export function QuizFlow({
   useEffect(() => {
     if (!finished || !diagnosticMode || preview) return;
     let current = true;
-    void realActions
+    void act
       .diagnosticSummaryAction(mode === "recheck" ? "recheck" : "baseline")
       .then((r) => {
         if (!current) return;
@@ -614,7 +619,7 @@ export function QuizFlow({
     return () => {
       current = false;
     };
-  }, [diagnosticMode, finished, mode, preview, summaryRetry]);
+  }, [act, diagnosticMode, finished, mode, preview, summaryRetry]);
 
   const onRevealPainted = useCallback(() => {
     const start = checkStartedAt.current;
@@ -1280,6 +1285,17 @@ export function QuizFlow({
             nextConcept: pagedRun.nextConcept,
             againHref: pagedRun.againHref,
           }}
+          customReplay={
+            pagedRun.isCustom && !preview
+              ? {
+                  subjects: pagedRun.scope.subjects,
+                  sources: pagedRun.scope.sources,
+                  difficulty: pagedRun.scope.difficulty,
+                  checkpointSize: pagedRun.checkpointSize,
+                }
+              : undefined
+          }
+          onCreateCustomRun={act.createCustomRunAction}
         />
       );
     }
@@ -1485,6 +1501,7 @@ export function QuizFlow({
       saved={session.savedIds.has(item.itemId)}
       onToggleSave={() => void session.toggleSave(item.itemId)}
       saveBusy={session.saveBusy}
+      saveError={session.saveError}
       queuedCount={session.queuedCount}
       queuedVersionChanged={session.queuedVersionChanged}
       sessionExpired={session.sessionExpired}
@@ -2178,6 +2195,13 @@ function TargetedSummary({
 
 const fmt = (x: number) => x.toLocaleString("en-IN");
 
+type CustomReplayConfig = {
+  subjects: string[] | null;
+  sources: BankSource[];
+  difficulty: BankDifficulty;
+  checkpointSize: SetSize;
+};
+
 function BankSummary({
   answers,
   runAnswered,
@@ -2186,6 +2210,8 @@ function BankSummary({
   nextHref,
   backHref = "/bank",
   bank,
+  customReplay,
+  onCreateCustomRun,
 }: {
   answers: Answer[];
   runAnswered?: number;
@@ -2196,7 +2222,16 @@ function BankSummary({
   nextHref?: string;
   backHref?: string;
   bank?: BankContext;
+  /** Custom-set replay scope when creating a new tracked server run instead of following a stateless link. */
+  customReplay?: CustomReplayConfig;
+  onCreateCustomRun?: StudentActions["createCustomRunAction"];
 }) {
+  const router = useRouter();
+  const [replaying, setReplaying] = useState(false);
+  const [replayError, setReplayError] = useState<string | null>(null);
+  const [isReplayPending, startReplayTransition] = useTransition();
+  const replayingRef = useRef(false);
+
   const right = answers.filter((a) => a.correct).length;
   const filter = bank?.filter ?? "all";
   const { left, showNextBatch, nextCount } = resolveBankSummaryNextBatch({
@@ -2211,8 +2246,49 @@ function BankSummary({
   const scope = bank?.scopeName ?? "this set";
   const nextConcept = bank?.nextConcept ?? null;
   const again = bank?.againHref ?? null;
+  const replayBusy = replaying || isReplayPending;
+  const canReplay = Boolean(customReplay || again);
   const hasPrimaryAction =
-    showNextBatch || (left === 0 && Boolean(nextConcept || again));
+    showNextBatch || (left === 0 && Boolean(nextConcept || canReplay));
+
+  async function handleCustomReplay() {
+    if (
+      !customReplay ||
+      !onCreateCustomRun ||
+      replayingRef.current ||
+      replaying ||
+      isReplayPending
+    )
+      return;
+    replayingRef.current = true;
+    setReplaying(true);
+    setReplayError(null);
+    try {
+      const res = await onCreateCustomRun({
+        subjects: customReplay.subjects,
+        sources: customReplay.sources,
+        difficulty: customReplay.difficulty,
+        checkpointSize: customReplay.checkpointSize,
+      });
+      if (!res.ok || !res.data?.runId) {
+        replayingRef.current = false;
+        setReplaying(false);
+        setReplayError(
+          res.ok
+            ? "Could not start this custom set again. Try again."
+            : res.message,
+        );
+        return;
+      }
+      startReplayTransition(() => {
+        router.push(customRunHref(res.data.runId));
+      });
+    } catch {
+      replayingRef.current = false;
+      setReplaying(false);
+      setReplayError("Could not start this custom set again. Try again.");
+    }
+  }
 
   const actions = (
     <>
@@ -2232,7 +2308,18 @@ function BankSummary({
           Next concept: {nextConcept.title}
         </a>
       ) : null}
-      {left === 0 && again ? (
+      {left === 0 && customReplay ? (
+        <Button
+          variant={nextConcept ? "secondary" : "primary"}
+          size="lg"
+          className="student-cta"
+          loading={replayBusy}
+          disabled={replayBusy}
+          onClick={() => void handleCustomReplay()}
+        >
+          Practise {scope} again
+        </Button>
+      ) : left === 0 && again ? (
         <a
           href={again}
           className={buttonClassName(
@@ -2289,6 +2376,11 @@ function BankSummary({
               : "Pick what to do next."}
           </p>
         )}
+        {replayError ? (
+          <p className="student-error" role="alert">
+            {replayError}
+          </p>
+        ) : null}
       </PracticeSessionSummary>
     );
   }
@@ -2323,6 +2415,11 @@ function BankSummary({
             ? "Missed questions also come back in today’s paper."
             : `${fmt(left)} ${filter === "wrong" ? "to fix" : "new"} left in ${scope}. Missed questions also come back in today’s paper.`}
       </p>
+      {replayError ? (
+        <p className="student-error" role="alert">
+          {replayError}
+        </p>
+      ) : null}
     </PracticeSessionSummary>
   );
 }

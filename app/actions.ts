@@ -12,7 +12,12 @@ import {
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 
-type SignInState = { step: "email" | "code"; email?: string; message?: string };
+export type SignInState = {
+  step: "email" | "code";
+  email?: string;
+  message?: string;
+  tone?: "ok" | "error";
+};
 export type GuestUpgradeState = {
   step: "email" | "code" | "conflict" | "done";
   email?: string;
@@ -37,7 +42,11 @@ export async function signIn(
     .trim()
     .toLowerCase();
   if (email.length > 254 || !emailValid.test(email))
-    return { step, message: "Enter your invited email address." };
+    return {
+      step: "email",
+      tone: "error",
+      message: "Enter your invited email address.",
+    };
   if (step === "email") {
     // Generic response avoids exposing invite membership or mail delivery.
     try {
@@ -48,12 +57,18 @@ export async function signIn(
     return {
       step: "code",
       email,
+      tone: "ok",
       message: "If this address is invited, a code will arrive shortly.",
     };
   }
   const token = String(form.get("token") ?? "").trim();
   if (!/^\d{6,10}$/.test(token))
-    return { step, email, message: "Enter the numeric code from your email." };
+    return {
+      step,
+      email,
+      tone: "error",
+      message: "Enter the 6 to 10 digit numeric code from your email.",
+    };
   let ok = false;
   try {
     ok = await otpVerify(email, token);
@@ -64,6 +79,7 @@ export async function signIn(
     return {
       step,
       email,
+      tone: "error",
       message:
         "That code is invalid or expired. Try again or request a new code.",
     };

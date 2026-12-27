@@ -7,7 +7,7 @@ import { EmptyState } from "../ui/EmptyState";
 import { Tag } from "../ui/Chip";
 import { useAnnouncer } from "../ui/LiveRegion";
 import type { SuspendedItemRow } from "../../lib/traps";
-import { previewActions, realActions } from "./actions";
+import { useStudentActions } from "./actions-context";
 import { formatDay } from "./format";
 
 type PendingFocusTarget =
@@ -17,12 +17,11 @@ type PendingFocusTarget =
 
 export function SuspendedItemsList({
   initialItems,
-  preview = false,
 }: {
   initialItems: SuspendedItemRow[];
   preview?: boolean;
 }) {
-  const act = preview ? previewActions : realActions;
+  const { actions: act } = useStudentActions();
   const { announcePolite } = useAnnouncer();
   const [items, setItems] = useState<SuspendedItemRow[]>(initialItems);
   const [busyId, setBusyId] = useState<string | null>(null);

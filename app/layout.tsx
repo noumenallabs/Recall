@@ -18,6 +18,7 @@ import "./styles/redesign-home.css";
 import "./styles/redesign-question.css";
 import "./styles/redesign-progress.css";
 import "./styles/redesign-screens.css";
+import "./styles/forced-colors.css";
 
 // Unified typography (A3): Source Serif 4 for stems/headings, system UI face for interface chrome,
 // and Caveat (non-preloaded) only for short examiner marks.

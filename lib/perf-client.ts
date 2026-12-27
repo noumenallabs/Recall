@@ -5,7 +5,7 @@
 export type PerfKind = "nav" | "answer";
 
 /** Collapses a path to a fixed label, so subject names and IDs never leave the phone. */
-export function routeLabel(pathname: string): string {
+function routeLabel(pathname: string): string {
   const first = pathname.split("/")[1] ?? "";
   if (first === "") return "/";
   if (pathname.startsWith("/bank/practice")) return "/bank/practice";

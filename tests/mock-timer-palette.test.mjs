@@ -17,25 +17,41 @@ test("ServerMockFlow isolates 1 Hz countdown state in MockCountdownTimer", () =>
   const timerSrc = file.slice(timerStart, flowStart);
   const flowSrc = file.slice(flowStart);
 
-  // Countdown state, interval, urgent threshold, and timer markup live in MockCountdownTimer.
+  // Countdown state, interval, urgent threshold, alert resets, and timer markup live in MockCountdownTimer.
   assert.match(timerSrc, /const \[remainingMs, setRemainingMs\] = useState\(/);
   assert.match(timerSrc, /window\.setInterval/);
   assert.match(timerSrc, /onExpireRef/);
   assert.match(timerSrc, /remainingMs < 5 \* 60 \* 1000/);
   assert.match(timerSrc, /className="mp-mock-timer ui-num"/);
-  assert.match(timerSrc, /data-urgent=\{urgent \? ['"]true['"] : undefined\}/);
+  assert.match(timerSrc, /data-urgent=\{urgent \? ["']true["'] : undefined\}/);
+
+  // Deadline updates must reset milestone and low-time alert state so later sections still announce warnings.
+  const deadlineEffectMatch = timerSrc.match(
+    /useEffect\(\(\) => \{[\s\S]*?\}, \[deadlineEpoch, initialRemainingMs, announceAssertive\]\);/,
+  );
+  assert.ok(
+    deadlineEffectMatch,
+    "MockCountdownTimer must define a deadlineEpoch effect",
+  );
+  const deadlineEffect = deadlineEffectMatch[0];
+  assert.match(deadlineEffect, /announcedMilestonesRef\.current\.clear\(\);/);
+  assert.match(deadlineEffect, /prevRemainingMsRef\.current = initialLeft;/);
+  assert.match(deadlineEffect, /setLowTimeAnnounced\(false\);/);
 
   // ServerMockFlow must not hold remainingMs state or run setInterval directly.
   assert.doesNotMatch(flowSrc, /\bsetRemainingMs\b/);
   assert.doesNotMatch(flowSrc, /\bsetInterval\b/);
-  assert.match(flowSrc, /<MockCountdownTimer[\s\S]*key=\{session\.sessionId\}/);
+  assert.match(
+    flowSrc,
+    /<MockCountdownTimer[\s\S]*key=\{`\$\{session\.sessionId\}-\$\{activeSection\.index\}`\}/,
+  );
 });
 
 test("ServerMockFlow passes a stable onSelect callback to a memoized Palette", () => {
   const flowFile = src("components/student/ServerMockFlow.tsx");
   assert.match(
     flowFile,
-    /import \{[^}]*\bPalette\b[^}]*\} from ['"]\.\.\/ui\/Palette['"]/,
+    /import \{[^}]*\bPalette\b[^}]*\} from ["']\.\.\/ui\/Palette["']/,
   );
   assert.doesNotMatch(flowFile, /<Palette[\s\S]*onSelect=\{\([^)]*\)\s*=>/);
   assert.match(
@@ -47,7 +63,42 @@ test("ServerMockFlow passes a stable onSelect callback to a memoized Palette", (
   assert.match(paletteFile, /export const Palette = memo\(function Palette\(/);
 
   const uiIndex = src("components/ui/index.ts");
-  assert.match(uiIndex, /export \{\s*Palette\s*\} from ['"]\.\/Palette['"]/);
+  assert.match(uiIndex, /export \{\s*Palette\s*\} from ["']\.\/Palette["']/);
+});
+
+test("ServerMockFlow defines palette answered state strictly by selected options and marks confidence optional", () => {
+  const flowFile = src("components/student/ServerMockFlow.tsx");
+  const paletteItemsMatch = flowFile.match(
+    /const paletteItems = useMemo\(\(\) => \{[\s\S]*?\}, \[activeSection, currentIndex, items\]\);/,
+  );
+  assert.ok(
+    paletteItemsMatch,
+    "paletteItems memo must exist in ServerMockFlow",
+  );
+  const paletteItemsBlock = paletteItemsMatch[0];
+
+  assert.match(
+    paletteItemsBlock,
+    /answered:\s*it\.selectedIndices\.length > 0,/,
+  );
+  assert.doesNotMatch(paletteItemsBlock, /confidence\s*!==\s*null/);
+
+  // Section lock and paper submit warnings share the same selected-option rule.
+  assert.match(
+    flowFile,
+    /const unansweredInSection = paletteItems\.filter\(\(p\) => !p\.answered\)\.length;/,
+  );
+  assert.match(
+    flowFile,
+    /const unansweredInPaper = items\.filter\(\s*\(it\) => it\.selectedIndices\.length === 0,?\s*\)\.length;/,
+  );
+
+  // Timed mock confidence heading and strip label communicate that confidence is optional.
+  assert.match(flowFile, /<strong>How sure are you\? \(optional\)<\/strong>/);
+  assert.match(
+    flowFile,
+    /<ConfidenceStrip[\s\S]*?label="How sure are you\? \(optional\)"[\s\S]*?disabled=\{item\.selectedIndices\.length === 0\}/,
+  );
 });
 
 test("ServerMockFlow uses sticky telemetry bar, .q2-stem, sticky desktop palette rail, and .msheet-table results", () => {
@@ -66,6 +117,24 @@ test("ServerMockFlow uses sticky telemetry bar, .q2-stem, sticky desktop palette
   assert.match(flow, /className="msheet-num"/);
 
   const css = src("app/globals.css");
+  const strippedCss = css.replace(/\/\*[\s\S]*?\*\//g, "");
+  const mockBarBlocks = [
+    ...strippedCss.matchAll(/(?:^|[}\s])\.mp-mock-bar\s*\{([^}]*)\}/g),
+  ].map((m) => m[1]);
+  assert.ok(
+    mockBarBlocks.length > 0,
+    ".mp-mock-bar rule must exist in app/globals.css",
+  );
+  const positionDecls = mockBarBlocks.flatMap((block) =>
+    [...block.matchAll(/(?:^|;)\s*position\s*:\s*([^;]+)/g)].map((m) =>
+      m[1].trim(),
+    ),
+  );
+  assert.deepEqual(
+    positionDecls,
+    ["sticky"],
+    `.mp-mock-bar must declare position: sticky exactly once with no duplicate/overriding position declaration (found: ${JSON.stringify(positionDecls)})`,
+  );
   assert.match(
     css,
     /\.mp-mock-bar\s*\{[^}]*position:\s*sticky;[^}]*top:\s*0;[^}]*z-index:\s*var\(--z-sticky\);/,
@@ -76,11 +145,40 @@ test("ServerMockFlow uses sticky telemetry bar, .q2-stem, sticky desktop palette
   );
   assert.match(
     css,
+    /main\.mp-mock-page\s*\{[^}]*max-width:\s*var\(--container-narrow\);/,
+  );
+  assert.match(
+    css,
+    /@media\s*\(min-width:\s*960px\)\s*\{[\s\S]*?main:has\(\.mp-mock-shell\)\s*\{[^}]*--container-wide/,
+  );
+  assert.match(
+    css,
     /@media\s*\(min-width:\s*960px\)\s*\{[\s\S]*?\.mp-mock-shell__rail\s*\{[^}]*position:\s*sticky;/,
   );
   assert.match(
     css,
     /\.focus-session\[data-mock-active="true"\][^{]*\{[^}]*scroll-margin-top:/,
+  );
+});
+
+test("timed mock routes use focus mode, FocusHeader exit links, and unified width scale", () => {
+  const bottomNav = src("components/ui/BottomNav.tsx");
+  assert.match(bottomNav, /const FOCUS_PATHS = \[[^\]]*["']\/mock["'][^\]]*\]/);
+
+  const serverMock = src("components/student/ServerMockFlow.tsx");
+  assert.equal(
+    (serverMock.match(/<FocusHeader\b/g) ?? []).length,
+    2,
+    "ServerMockFlow renders FocusHeader on pre-start and results",
+  );
+
+  assert.match(
+    src("app/(student)/mock/page.tsx"),
+    /className="student-main mp-mock-page"/,
+  );
+  assert.match(
+    src("app/(student)/mock/review/[session]/page.tsx"),
+    /className="student-main mp-mock-page"/,
   );
 });
 
@@ -110,4 +208,84 @@ test("MockReviewClient pins filter bar, separates cards with content-visibility,
     css,
     /\.mp-review-card\s*\{[^}]*content-visibility:\s*auto;[^}]*contain-intrinsic-size:/,
   );
+});
+
+test("ServerMockFlow passes visited into paletteItems and reports Not Visited and Answered & Marked counts", () => {
+  const flow = src("components/student/ServerMockFlow.tsx");
+  assert.match(
+    flow,
+    /visited:\s*it\.visited \|\| it\.itemIndex === currentIndex/,
+  );
+  assert.match(
+    flow,
+    /const opening = itemsRef\.current\[currentIndex\];\s*if \(opening && !opening\.visited\)/,
+  );
+  assert.match(flow, /notVisitedInSection/);
+  assert.match(flow, /answeredMarkedInSection/);
+  assert.match(flow, /notVisitedInPaper/);
+  assert.match(flow, /answeredMarkedInPaper/);
+  assert.match(flow, /not visited/);
+  assert.match(flow, /answered & marked/);
+});
+
+test("Palette exposes 5 mutually exclusive CBT states, legend entries, filter chips, data-current, and CSS tokens", () => {
+  const palette = src("components/ui/Palette.tsx");
+  assert.match(palette, /visited\?:\s*boolean;/);
+  for (const state of [
+    "not-visited",
+    "not-answered",
+    "answered",
+    "marked",
+    "answered-marked",
+  ]) {
+    assert.match(
+      palette,
+      new RegExp(`["']${state}["']`),
+      `PaletteItemState/PaletteFilter must include ${state}`,
+    );
+    assert.match(
+      palette,
+      new RegExp(`data-state="${state}"`),
+      `Legend must include ${state}`,
+    );
+  }
+  assert.match(palette, /Not visited/);
+  assert.match(palette, /Not answered/);
+  assert.match(palette, /Answered &amp; marked/);
+  assert.match(palette, /data-state=\{state\}/);
+  assert.match(
+    palette,
+    /data-current=\{isCurrent \? ["']true["'] : undefined\}/,
+  );
+  assert.match(
+    palette,
+    /aria-current=\{isCurrent \? ["']true["'] : undefined\}/,
+  );
+  assert.match(palette, /answered and marked for review/);
+
+  const css = src("app/globals.css");
+  for (const state of [
+    "not-visited",
+    "not-answered",
+    "answered",
+    "marked",
+    "answered-marked",
+  ]) {
+    assert.match(
+      css,
+      new RegExp(`\\.mp-palette__dot\\[data-state="${state}"\\]`),
+    );
+    assert.match(
+      css,
+      new RegExp(`\\.mp-palette__cell\\[data-state="${state}"\\]`),
+    );
+  }
+  assert.match(
+    css,
+    /\.mp-palette__cell\[data-current="true"\]\s*\{[^}]*box-shadow:\s*var\(--ring-current\);/,
+  );
+
+  const kit = src("app/kit/KitLab.tsx");
+  assert.match(kit, /visited:\s*true/);
+  assert.match(kit, /visited:\s*false/);
 });

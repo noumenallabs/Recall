@@ -3,16 +3,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import {
-  bankPoolSourceCounts,
-  bankSourceCounts,
-  bankSubjects,
-  getSetSize,
-  listReleasedContrasts,
-  recentCustomRuns,
-  requireStudent,
-  studentPrefs,
-} from "../../../lib/traps";
+import { bankBundle, requireStudent } from "../../../lib/traps";
 import { parseBankTab, type BankTab } from "../../../lib/bank-tabs";
 import type { BankChipFilter } from "../../../components/student/BankFilterList";
 import { BankHub } from "../../../components/student/BankHub";
@@ -37,17 +28,13 @@ async function BankContent({
   initialFilter: BankChipFilter;
   initialTab: BankTab;
 }) {
-  const [subjects, poolCounts, savedSize, contrasts, prefs, recentRuns] =
-    await Promise.all([
-      bankSubjects(),
-      bankPoolSourceCounts(null, null, "any").then(
-        (c) => c ?? bankSourceCounts(null),
-      ),
-      getSetSize(),
-      listReleasedContrasts(),
-      studentPrefs(),
-      recentCustomRuns(5),
-    ]);
+  const bundle = await bankBundle();
+  const subjects = bundle?.subjects ?? null;
+  const poolCounts = bundle?.poolCounts ?? null;
+  const savedSize = bundle?.savedSize ?? 20;
+  const contrasts = bundle?.contrasts ?? null;
+  const prefs = bundle?.prefs ?? null;
+  const recentRuns = bundle?.recentRuns ?? null;
   if (!subjects) throw new Error("Failed to load question bank subjects.");
   if (!subjects) redirect("/");
   const defaultProfile = prefs?.exam === "inicet" ? "ini-cet" : "neet-pg";

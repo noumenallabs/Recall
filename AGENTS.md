@@ -15,6 +15,10 @@ This repository uses [Lefthook](lefthook.yml) to run fast static checks in paral
   ```sh
   npm install
   ```
+- Install `video/` dependencies before committing changes under `video/src/` (required by the `video-lint` pre-commit hook):
+  ```sh
+  npm --prefix video ci
+  ```
 - Install or repair hooks manually:
   ```sh
   npx lefthook install
@@ -27,14 +31,25 @@ This repository uses [Lefthook](lefthook.yml) to run fast static checks in paral
 
 ## Local verification commands
 
+### Path-gated CI behavior
+
+`.github/workflows/ci.yml` runs a lightweight `changes` job first using native `git diff --name-only` and gates heavy downstream jobs without using workflow-level `paths`/`paths-ignore` filters, so the required `local-gate` status check always runs and reports `success` or `failure`:
+
+- **`app` gate** (`build`, `test-and-typecheck`, `native-pg`, `e2e-fixture`, `e2e-pg`): enabled unless every changed file is in a non-runtime path (`docs/`, root `*.md` except `DESIGN.md`, `.claude/`, `analysis/`, `reviews/`, or `video/`). Match locally with the **Root app checks** below.
+- **`video` gate** (`video-checks`): enabled when any changed file matches `video/`, `components/`, `lib/`, `app/**/*.css`, `package.json`, `package-lock.json`, `tsconfig.json`, or `.github/workflows/ci.yml`. Match locally with **`video/` and help-tour player checks** below.
+- **`medmcqa_concepts` and `medmcqa_review` gates** (`medmcqa-checks`): enabled only when MedMCQA concept or review paths change; otherwise `medmcqa-checks` is skipped cleanly. Match locally with **MedMCQA checks** below.
+- **Fail-open safety**: every push to `main` (a green run there allows a deploy), `workflow_dispatch`, empty or unresolvable diff bases (e.g. rebased pushes to `main`), and edits to `.github/workflows/ci.yml` set `app=true` and `video=true` so full verification runs unconditionally.
+- **`local-gate`**: runs with `if: always()` and fails if `changes` did not succeed or if any job failed, was cancelled, or was skipped while its gate output was `true`.
+
 ### Fast static checks
 
-Run these before committing UI, library, or TypeScript changes:
+Run these before committing UI, library, TypeScript, or workflow changes:
 
 ```sh
 npm run format:check
 node --test tests/design-tokens.test.mjs
 node --test tests/ux-contracts.test.mjs
+node --test tests/workflow-pinning.test.mjs
 npm run typecheck
 ```
 
@@ -44,7 +59,7 @@ Auto-format tracked files with Prettier before committing:
 npm run format
 ```
 
-For quick staged/format checks under `video/src/` (when `video/node_modules` is installed):
+For quick lint/format checks under `video/src/` (requires `npm --prefix video ci`, which is also required by the `video-lint` pre-commit hook):
 
 ```sh
 npm --prefix video run format:check
@@ -61,12 +76,16 @@ npm ci
 npm run format:check      # prettier --check . (checks root and video/ source files)
 npm run format            # prettier --write .
 npm test                  # node --test tests/*.test.mjs (database checks use PGlite)
+npm run test:bench        # RECALL_BENCH=1 node --test --test-concurrency=1 ... (opt-in wall-clock timing checks)
 npm run typecheck         # tsc --noEmit (excludes video/)
 npm run build             # next build
-npm run check             # npm run format:check && npm test && npm run build && npm run typecheck
+npm run check:bundles -- --strict  # check student route First Load JS and chunk purity
+npm run check             # npm run format:check && npm test && npm run build && npm run typecheck && npm run check:bundles -- --strict
 ```
 
-Additional browser and native PostgreSQL suites (run in `.github/workflows/ci.yml` `local-gate` alongside `check-and-build`, `video-checks`, and `medmcqa-checks`):
+Wall-clock latency assertions in `tests/*.test.mjs` are gated behind `RECALL_BENCH=1` so concurrent `npm test` / `npm run check` runs stay deterministic while keeping all query-plan, scan-count, payload-size, cache-identity, and integrity checks active. Run `npm run test:bench` to execute all benchmark-bearing test files sequentially (`--test-concurrency=1`) with `RECALL_BENCH=1`.
+
+Additional browser and native PostgreSQL suites (run in `.github/workflows/ci.yml` `local-gate` alongside `build`, `test-and-typecheck`, `video-checks`, and `medmcqa-checks`):
 
 ```sh
 npx playwright install chromium
@@ -77,6 +96,7 @@ npm run test:e2e:traps
 npm run test:e2e:guest
 npm run test:e2e:paging
 npm run test:e2e:lab
+npm run test:e2e:shortcuts
 npm run test:draft-native
 npm run test:e2e:draft
 npm run test:restore
@@ -90,7 +110,7 @@ npx playwright show-trace <output-dir>/<test-run>/trace.zip
 
 ### `video/` and help-tour player checks
 
-Root `tsconfig.json` excludes `video/`, so root `npm run check` does not verify `video/`. The `video-checks` CI job is required by `local-gate`; whenever you change shared components, types, stylesheets, or files under `video/`, run the same checks locally.
+Root `tsconfig.json` excludes `video/`, so root `npm run check` does not verify `video/`. The `video-checks` CI job is required by `local-gate`, and the `video-lint` pre-commit hook requires `npm --prefix video ci` before committing changes under `video/src/`; whenever you change shared components, types, stylesheets, or files under `video/`, run the same checks locally.
 
 **Prerequisite:** Install root dependencies (`npm ci`) before installing or linting `video/` dependencies so `video/` TypeScript checking can resolve root type declarations.
 
@@ -118,3 +138,17 @@ npm run check:medmcqa-review                                          # validate
 npm run check:medmcqa-review -- --no-git                              # skip git commit-order checks (matches non-PR CI runs)
 npm run check:medmcqa-review -- --git-since main                      # check commit order only for reviews added after main (matches PR CI runs)
 ```
+
+### Dependency audit
+
+The `dependency-audit` job in `.github/workflows/ci.yml` audits both `package-lock.json` and `video/package-lock.json` for `high` and `critical` advisories and writes full severity summaries (including `moderate` and `low` findings) to the job summary. The job only reports; it does not block merges or deploys. Run the same checks locally:
+
+```sh
+npm audit --audit-level=high
+npm --prefix video audit --audit-level=high
+```
+
+Notes:
+
+- To inspect all advisories (including `moderate` and `low`), omit `--audit-level=high` (`npm audit` and `npm --prefix video audit`).
+- Do not run `npm audit fix --force` in `video/` without verifying Remotion version alignment, as forced fixes can break pinned `@remotion/*` packages.
