@@ -134,11 +134,6 @@ export function getOfflineSyncReceiptCount(
   scopeKey?: string | null,
   now?: number,
 ): number;
-export function flushOfflineQueue(
-  sender: (item: OfflineAction) => Promise<FlushSenderOutcome>,
-  storage?: StorageLike | null,
-  scopeKey?: string | null,
-): Promise<FlushResult>;
 export function flushOfflineQueueBatch(
   batchSender: (items: OfflineAction[]) => Promise<FlushBatchSenderOutcome>,
   storage?: StorageLike | null,

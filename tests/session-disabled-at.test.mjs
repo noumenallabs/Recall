@@ -163,11 +163,11 @@ test('verifiedUser checks disabledAt in 1 authDb query, revokes immediately, and
   harness.db = await initAuthDb();
   const sessionMod = await import('../lib/session.ts');
 
-  // 1. Guest creation via startGuest() -> Better Auth signInAnonymous under recall_auth_runtime column grants.
+  // 1. Guest creation via startGuestSession() -> Better Auth signInAnonymous under recall_auth_runtime column grants.
   harness.cookies.clear();
   harness.headers = new Headers();
-  const guestResult = await sessionMod.startGuest();
-  assert.equal(guestResult, 'guest', 'startGuest should create a guest under recall_auth_runtime grants');
+  const guestResult = await sessionMod.startGuestSession();
+  assert.equal(guestResult.status, 'guest', 'startGuestSession should create a guest under recall_auth_runtime grants');
   assert.ok(harness.cookies.size > 0, 'signInAnonymous should set a session cookie');
 
   // Active guest passes verifiedUser in exactly 1 authDb query.
@@ -198,7 +198,7 @@ test('verifiedUser checks disabledAt in 1 authDb query, revokes immediately, and
   // Sign in a second guest to grab a valid signed cookie, then reassign its session to an invited user.
   harness.cookies.clear();
   harness.headers = new Headers();
-  assert.equal(await sessionMod.startGuest(), 'guest');
+  assert.equal((await sessionMod.startGuestSession()).status, 'guest');
   setSessionCookieFromMap();
   const tempGuest = await sessionMod.verifiedUser();
   assert.ok(tempGuest);

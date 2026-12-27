@@ -153,9 +153,6 @@ export async function startGuestSession(): Promise<StartGuestResult>{
  finally{c.release();}
  return {status:needsOnboarding?'guest-onboarding':'guest',userId:id,renewed};
 }
-export async function startGuest(): Promise<'guest-onboarding' | 'guest' | 'member' | false>{
- return (await startGuestSession()).status;
-}
 export async function otpRequest(email:string){
  const p=provider();
  if(!p.cfg.smtp)return;

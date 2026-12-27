@@ -9,7 +9,6 @@ import {
   appendOfflineSyncReceipt,
   clearOfflineSyncReceipt,
   enqueueOfflineAction,
-  flushOfflineQueue,
   flushOfflineQueueBatch,
   getOfflineQueueCount,
   getOfflineSyncReceiptCount,
@@ -90,38 +89,39 @@ test('enqueueOfflineAction deduplicates answer actions by payload.itemId within 
   assert.equal(queueB[0].idempotencyKey, 'req-5');
 });
 
-test('flushOfflineQueue retains failed items and clears succeeded ones', async () => {
+test('flushOfflineQueueBatch retains failed items and clears succeeded ones', async () => {
   const store = memoryStorage();
   enqueueOfflineAction({idempotencyKey: 'ok-1', kind: 'answer', payload: {a: 1}}, store);
   enqueueOfflineAction({idempotencyKey: 'fail-1', kind: 'answer', payload: {a: 2}}, store);
   enqueueOfflineAction({idempotencyKey: 'throw-1', kind: 'answer', payload: {a: 3}}, store);
 
-  const first = await flushOfflineQueue(async (item) => {
-    if (item.idempotencyKey === 'ok-1') return true;
-    if (item.idempotencyKey === 'fail-1') return false;
-    throw new Error('network down');
-  }, store);
+  const first = await flushOfflineQueueBatch(async (items) =>
+    items.map((item) => {
+      if (item.idempotencyKey === 'ok-1') return true;
+      if (item.idempotencyKey === 'fail-1') return false;
+      return {ok: false, transportError: true};
+    }),
+  store);
 
   assert.deepEqual(first, {sent: 1, failed: 2, remaining: 2, versionChanged: []});
   assert.deepEqual(readOfflineQueue(store).map((x) => x.idempotencyKey), ['fail-1', 'throw-1']);
 
-  const second = await flushOfflineQueue(async () => true, store);
+  const second = await flushOfflineQueueBatch(async (items) => items.map(() => true), store);
   assert.deepEqual(second, {sent: 2, failed: 0, remaining: 0, versionChanged: []});
   assert.equal(getOfflineQueueCount(store), 0);
 });
 
-test('flushOfflineQueue preserves items enqueued mid-flush via atomic remove-by-id merge', async () => {
+test('flushOfflineQueueBatch preserves items enqueued mid-flush via atomic remove-by-id merge', async () => {
   const store = memoryStorage();
   enqueueOfflineAction({idempotencyKey: 'old-1', type: 'answer', payload: {a: 1}}, store, 'merge-scope');
   enqueueOfflineAction({idempotencyKey: 'old-2', type: 'answer', payload: {a: 2}}, store, 'merge-scope');
 
-  const result = await flushOfflineQueue(
-    async (item) => {
-      if (item.idempotencyKey === 'old-1') {
-        enqueueOfflineAction({idempotencyKey: 'mid-flush-1', type: 'answer', payload: {a: 3}}, store, 'merge-scope');
-        return {ok: true};
-      }
-      return {ok: false, versionChanged: true};
+  const result = await flushOfflineQueueBatch(
+    async (items) => {
+      enqueueOfflineAction({idempotencyKey: 'mid-flush-1', type: 'answer', payload: {a: 3}}, store, 'merge-scope');
+      return items.map((item) =>
+        item.idempotencyKey === 'old-1' ? {ok: true} : {ok: false, versionChanged: true},
+      );
     },
     store,
     'merge-scope',
@@ -138,7 +138,7 @@ test('flushOfflineQueue preserves items enqueued mid-flush via atomic remove-by-
   );
 });
 
-test('flushOfflineQueue single-flight lock deduplicates concurrent flushes for the same scope', async () => {
+test('flushOfflineQueueBatch single-flight lock deduplicates concurrent flushes for the same scope', async () => {
   const store = memoryStorage();
   enqueueOfflineAction({idempotencyKey: 'c1', type: 'answer', payload: {a: 1}}, store, 'sf-scope');
   enqueueOfflineAction({idempotencyKey: 'c2', type: 'answer', payload: {a: 2}}, store, 'sf-scope');
@@ -147,16 +147,14 @@ test('flushOfflineQueue single-flight lock deduplicates concurrent flushes for t
   let releaseFirst;
   const firstGate = new Promise((resolve) => { releaseFirst = resolve; });
 
-  const sender = async (item) => {
-    sentOrder.push(item.idempotencyKey);
-    if (item.idempotencyKey === 'c1') {
-      await firstGate;
-    }
-    return {ok: true};
+  const sender = async (items) => {
+    sentOrder.push(...items.map((item) => item.idempotencyKey));
+    await firstGate;
+    return items.map(() => ({ok: true}));
   };
 
-  const p1 = flushOfflineQueue(sender, store, 'sf-scope');
-  const p2 = flushOfflineQueue(sender, store, 'sf-scope');
+  const p1 = flushOfflineQueueBatch(sender, store, 'sf-scope');
+  const p2 = flushOfflineQueueBatch(sender, store, 'sf-scope');
   assert.strictEqual(p1, p2);
 
   releaseFirst();
@@ -168,22 +166,22 @@ test('flushOfflineQueue single-flight lock deduplicates concurrent flushes for t
 
   // Subsequent flush after completion starts a fresh run
   enqueueOfflineAction({idempotencyKey: 'c3', type: 'answer', payload: {a: 3}}, store, 'sf-scope');
-  const r3 = await flushOfflineQueue(async (item) => {
-    sentOrder.push(item.idempotencyKey);
-    return {ok: true};
+  const r3 = await flushOfflineQueueBatch(async (items) => {
+    sentOrder.push(...items.map((item) => item.idempotencyKey));
+    return items.map(() => ({ok: true}));
   }, store, 'sf-scope');
   assert.deepEqual(sentOrder, ['c1', 'c2', 'c3']);
   assert.deepEqual(r3, {sent: 1, failed: 0, remaining: 0, versionChanged: []});
 });
 
-test('flushOfflineQueue stops immediately on transportError, thrown error, or sessionExpired', async () => {
+test('flushOfflineQueueBatch stops immediately on transportError, thrown error, or sessionExpired', async () => {
   // Transport error stops after 1 attempt and leaves all 5 items in storage
   const store1 = memoryStorage();
   for (let i = 1; i <= 5; i++) {
     enqueueOfflineAction({idempotencyKey: `t${i}`, type: 'answer', payload: {i}}, store1, 'ff-transport');
   }
   let calls1 = 0;
-  const r1 = await flushOfflineQueue(
+  const r1 = await flushOfflineQueueBatch(
     async () => {
       calls1 += 1;
       return {ok: false, transportError: true};
@@ -201,7 +199,7 @@ test('flushOfflineQueue stops immediately on transportError, thrown error, or se
     enqueueOfflineAction({idempotencyKey: `e${i}`, type: 'answer', payload: {i}}, store2, 'ff-throw');
   }
   let calls2 = 0;
-  const r2 = await flushOfflineQueue(
+  const r2 = await flushOfflineQueueBatch(
     async () => {
       calls2 += 1;
       throw new Error('offline');
@@ -218,16 +216,17 @@ test('flushOfflineQueue stops immediately on transportError, thrown error, or se
   enqueueOfflineAction({idempotencyKey: 's2', type: 'answer', payload: {i: 2}}, store3, 'ff-session');
   enqueueOfflineAction({idempotencyKey: 's3', type: 'answer', payload: {i: 3}}, store3, 'ff-session');
   let calls3 = 0;
-  const r3 = await flushOfflineQueue(
-    async (item) => {
+  const r3 = await flushOfflineQueueBatch(
+    async (items) => {
       calls3 += 1;
-      if (item.idempotencyKey === 's1') return {ok: true};
-      return {ok: false, sessionExpired: true};
+      return items.map((item) =>
+        item.idempotencyKey === 's1' ? {ok: true} : {ok: false, sessionExpired: true},
+      );
     },
     store3,
     'ff-session',
   );
-  assert.equal(calls3, 2);
+  assert.equal(calls3, 1);
   assert.deepEqual(r3, {sent: 1, failed: 1, remaining: 2, versionChanged: [], sessionExpired: true});
   assert.deepEqual(readOfflineQueue(store3, 'ff-session').map((x) => x.idempotencyKey), ['s2', 's3']);
 });
@@ -326,7 +325,7 @@ test('flushOfflineQueueBatch flushes 20 queued answers in one batch call, preser
     ['bl-2', 'bl-3', 'bl-4'],
   );
 
-  // Single-flight lock coalesces concurrent flushOfflineQueueBatch and flushOfflineQueue for the same scope
+  // Single-flight lock coalesces concurrent flushOfflineQueueBatch calls for the same scope
   const storeSf = memoryStorage();
   enqueueOfflineAction({idempotencyKey: 'sf-1', type: 'answer', payload: {i: 1}}, storeSf, 'batch-sf');
   let release;
@@ -341,10 +340,10 @@ test('flushOfflineQueueBatch flushes 20 queued answers in one batch call, preser
     storeSf,
     'batch-sf',
   );
-  const pSingle = flushOfflineQueue(async () => ({ok: true}), storeSf, 'batch-sf');
-  assert.strictEqual(pBatch, pSingle);
+  const pSecond = flushOfflineQueueBatch(async (items) => items.map(() => ({ok: true})), storeSf, 'batch-sf');
+  assert.strictEqual(pBatch, pSecond);
   release();
-  const [rb, rs] = await Promise.all([pBatch, pSingle]);
+  const [rb, rs] = await Promise.all([pBatch, pSecond]);
   assert.equal(sfCalls, 1);
   assert.deepEqual(rb, {sent: 1, failed: 0, remaining: 0, versionChanged: []});
   assert.deepEqual(rs, rb);
@@ -695,7 +694,7 @@ test('sync receipt uses recall. profile-scoped key, whitelists fields, deduplica
   assert.equal(getOfflineSyncReceiptCount(store, 'profile-b', t0), 1);
 });
 
-test('flushOfflineQueue persists settled summary and versionChanged receipt before removing items from queue and degrades gracefully on storage errors', async () => {
+test('flushOfflineQueueBatch persists settled summary and versionChanged receipt before removing items from queue and degrades gracefully on storage errors', async () => {
   const map = new Map();
   const writeOrder = [];
   const spyStorage = {
@@ -720,22 +719,23 @@ test('flushOfflineQueue persists settled summary and versionChanged receipt befo
   );
   writeOrder.length = 0;
 
-  const result = await flushOfflineQueue(
-    async (entry) => {
-      if (entry.idempotencyKey === 'o1') {
-        return {
-          ok: true,
-          summary: {
-            itemId: 'i1',
-            title: 'Item 1',
-            correct: true,
-            confidence: 'sure',
-            dueOn: '2026-12-20',
-          },
-        };
-      }
-      return {ok: false, versionChanged: true};
-    },
+  const result = await flushOfflineQueueBatch(
+    async (items) =>
+      items.map((entry) => {
+        if (entry.idempotencyKey === 'o1') {
+          return {
+            ok: true,
+            summary: {
+              itemId: 'i1',
+              title: 'Item 1',
+              correct: true,
+              confidence: 'sure',
+              dueOn: '2026-12-20',
+            },
+          };
+        }
+        return {ok: false, versionChanged: true};
+      }),
     spyStorage,
     scope,
   );
@@ -769,11 +769,12 @@ test('flushOfflineQueue persists settled summary and versionChanged receipt befo
     removeItem: (k) => { quotaMap.delete(k); },
   };
   enqueueOfflineAction({idempotencyKey: 'q1', type: 'answer', payload: {itemId: 'i9'}}, quotaStorage, 'quota-scope');
-  const quotaRes = await flushOfflineQueue(
-    async () => ({
-      ok: true,
-      summary: {itemId: 'i9', title: 'Quota test', correct: false, confidence: null, dueOn: null},
-    }),
+  const quotaRes = await flushOfflineQueueBatch(
+    async (items) =>
+      items.map(() => ({
+        ok: true,
+        summary: {itemId: 'i9', title: 'Quota test', correct: false, confidence: null, dueOn: null},
+      })),
     quotaStorage,
     'quota-scope',
   );
