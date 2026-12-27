@@ -196,9 +196,10 @@ export default function OnboardingFlow({
     [dailyMinutes, exam, nextPath, preview, setupAction, targetSitting, validateSitting],
   );
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const submitter = (event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
+    const submitter =
+      event.nativeEvent.submitter instanceof HTMLButtonElement ? event.nativeEvent.submitter : null;
     const intent = submitter?.name === 'intent' && submitter.value === 'skip' ? 'skip' : 'complete';
     const destination =
       submitter?.name === 'destination' && submitter.value === LOG_DESTINATION

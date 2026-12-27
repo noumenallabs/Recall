@@ -1,7 +1,7 @@
 'use client';
 
 import {useEffect, useMemo, useRef, useState} from 'react';
-import type {FormEvent, KeyboardEvent, ReactNode} from 'react';
+import type {KeyboardEvent, ReactNode, SubmitEvent} from 'react';
 import Link from 'next/link';
 import {useRouter} from 'next/navigation';
 import {ArrowLeft} from 'lucide-react';
@@ -323,7 +323,7 @@ export function LogFlow({
     return next;
   }
 
-  async function startLogging(event: FormEvent<HTMLFormElement>) {
+  async function startLogging(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     if (sending.current || !ready) return;
     const nextErrors = validateStep1();
