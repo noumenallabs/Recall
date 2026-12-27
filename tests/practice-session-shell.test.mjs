@@ -131,6 +131,84 @@ test('resolveReviewShortcut blocks single-character keys and Space when shortcut
   assert.deepEqual(resolveReviewShortcut({key: 'Enter'}, {phase: 'reveal', optionCount: 4, hasSelection: true, shortcutsEnabled: false}), {type: 'next'});
 });
 
+test('resolveReviewShortcut mock phase maps options, elimination, confidence, mark, clear, and navigation with guards', () => {
+  const baseState = {phase: 'mock', optionCount: 4, hasSelection: false};
+
+  // Option selection via 1-9 and A-H
+  assert.deepEqual(resolveReviewShortcut({key: '1'}, baseState), {type: 'option', index: 0});
+  assert.deepEqual(resolveReviewShortcut({key: '4'}, baseState), {type: 'option', index: 3});
+  assert.equal(resolveReviewShortcut({key: '5'}, baseState), null);
+  assert.deepEqual(resolveReviewShortcut({key: 'a'}, baseState), {type: 'option', index: 0});
+  assert.deepEqual(resolveReviewShortcut({key: 'd'}, baseState), {type: 'option', index: 3});
+  assert.equal(resolveReviewShortcut({key: 'e'}, baseState), null);
+
+  // Option elimination via Shift+A-H and Shift+1-9 (including shifted US symbols and Digit codes)
+  assert.deepEqual(resolveReviewShortcut({key: 'A', shiftKey: true}, baseState), {type: 'eliminate_option', index: 0});
+  assert.deepEqual(resolveReviewShortcut({key: 'D', shiftKey: true}, baseState), {type: 'eliminate_option', index: 3});
+  assert.equal(resolveReviewShortcut({key: 'E', shiftKey: true}, baseState), null);
+  assert.deepEqual(resolveReviewShortcut({key: '!', code: 'Digit1', shiftKey: true}, baseState), {type: 'eliminate_option', index: 0});
+  assert.deepEqual(resolveReviewShortcut({key: '$', code: 'Digit4', shiftKey: true}, baseState), {type: 'eliminate_option', index: 3});
+  assert.equal(resolveReviewShortcut({key: '%', code: 'Digit5', shiftKey: true}, baseState), null);
+
+  // Confidence requires an active selection
+  assert.equal(resolveReviewShortcut({key: 's'}, baseState), null);
+  assert.deepEqual(resolveReviewShortcut({key: 's'}, {...baseState, hasSelection: true}), {type: 'confidence', value: 'sure'});
+  assert.deepEqual(resolveReviewShortcut({key: 'u'}, {...baseState, hasSelection: true}), {type: 'confidence', value: 'unsure'});
+  assert.deepEqual(resolveReviewShortcut({key: 'g'}, {...baseState, hasSelection: true}), {type: 'confidence', value: 'guess'});
+  assert.equal(resolveReviewShortcut({key: 's'}, {...baseState, hasSelection: true, canAskConfidence: false}), null);
+
+  // Mock-specific actions: mark, clear, prev, next, Enter
+  assert.deepEqual(resolveReviewShortcut({key: 'm'}, baseState), {type: 'toggle_mark'});
+  assert.deepEqual(resolveReviewShortcut({key: 'x'}, baseState), {type: 'clear'});
+  assert.deepEqual(resolveReviewShortcut({key: 'p'}, baseState), {type: 'prev'});
+  assert.deepEqual(resolveReviewShortcut({key: 'n'}, baseState), {type: 'next'});
+  assert.deepEqual(resolveReviewShortcut({key: 'Enter'}, baseState), {type: 'next'});
+  assert.deepEqual(resolveReviewShortcut({key: 'Enter', isInteractiveTarget: true, isConfidenceRadio: true}, baseState), {type: 'next'});
+  assert.equal(resolveReviewShortcut({key: 'Enter', isInteractiveTarget: true, isConfidenceRadio: false}, baseState), null);
+
+  // shortcutsEnabled: false blocks single-character keys while keeping Enter active
+  for (const ev of [
+    {key: '1'},
+    {key: 'a'},
+    {key: 'A', shiftKey: true},
+    {key: '!', code: 'Digit1', shiftKey: true},
+    {key: 's'},
+    {key: 'm'},
+    {key: 'x'},
+    {key: 'p'},
+    {key: 'n'},
+  ]) {
+    assert.equal(resolveReviewShortcut(ev, {...baseState, hasSelection: true, shortcutsEnabled: false}), null);
+  }
+  assert.deepEqual(resolveReviewShortcut({key: 'Enter'}, {...baseState, shortcutsEnabled: false}), {type: 'next'});
+
+  // locked: true blocks all mock shortcuts including Enter
+  for (const ev of [{key: '1'}, {key: 'A', shiftKey: true}, {key: 's'}, {key: 'm'}, {key: 'x'}, {key: 'p'}, {key: 'n'}, {key: 'Enter'}]) {
+    assert.equal(resolveReviewShortcut(ev, {...baseState, hasSelection: true, locked: true}), null);
+  }
+
+  // isEditableTarget, isToolFocused, modifiers, and defaultPrevented block all mock shortcuts
+  for (const key of ['1', 'a', 's', 'm', 'x', 'p', 'n', 'Enter']) {
+    assert.equal(resolveReviewShortcut({key, isEditableTarget: true}, {...baseState, hasSelection: true}), null);
+    assert.equal(resolveReviewShortcut({key, isToolFocused: true}, {...baseState, hasSelection: true}), null);
+    assert.equal(resolveReviewShortcut({key, metaKey: true}, {...baseState, hasSelection: true}), null);
+    assert.equal(resolveReviewShortcut({key, ctrlKey: true}, {...baseState, hasSelection: true}), null);
+    assert.equal(resolveReviewShortcut({key, altKey: true}, {...baseState, hasSelection: true}), null);
+    assert.equal(resolveReviewShortcut({key, defaultPrevented: true}, {...baseState, hasSelection: true}), null);
+  }
+
+  // Source-level wiring verification for ServerMockFlow and MockReviewClient
+  const serverMock = src('components/student/ServerMockFlow.tsx');
+  assert.match(serverMock, /useShortcutsEnabled/);
+  assert.match(serverMock, /useReviewShortcuts\(/);
+  assert.match(serverMock, /phase:\s*'mock'/);
+  assert.match(serverMock, /showShortcuts=\{shortcutsEnabled\}/);
+
+  const mockReview = src('components/student/MockReviewClient.tsx');
+  assert.match(mockReview, /useShortcutsEnabled/);
+  assert.match(mockReview, /window\.addEventListener\('keydown'/);
+});
+
 test('formatReviewDue renders tomorrow when 1 day away and short date otherwise', () => {
   assert.equal(formatReviewDue('2026-12-20', '2026-12-19'), 'tomorrow');
   assert.equal(formatReviewDue('2026-12-23', '2026-12-19'), '23 Dec');
@@ -281,4 +359,29 @@ test('SettingsForm flushes pending numeric saves on blur, pagehide, visibilitych
   assert.match(settings, /onBlur=\{flushPendingNumericSave\}/);
   assert.match(settings, /addEventListener\('pagehide'/);
   assert.match(settings, /addEventListener\('visibilitychange'/);
+});
+
+test('PracticeSessionShell and PracticeStickyFooter render Card info sub-views inside Sheet while QuestionView keeps QuestionNotePreview inline', () => {
+  const shell = src('components/student/PracticeSessionShell.tsx');
+  const footer = src('components/student/PracticeStickyFooter.tsx');
+  const qv = src('components/student/QuestionView.tsx');
+  const sheet = src('components/ui/Sheet.tsx');
+
+  assert.match(sheet, /leading\?: ReactNode/);
+  assert.match(sheet, /ui-sheet__head-main/);
+
+  assert.match(footer, /note:\s*'Your note'/);
+  assert.match(footer, /sources:\s*'Sources'/);
+  assert.match(footer, /report:\s*'Report an issue'/);
+  assert.match(footer, /aria-label="Back to More options"/);
+  assert.match(footer, /sheetResetKey/);
+
+  assert.match(shell, /notePanel=\{notePanel\}/);
+  assert.match(shell, /sourcesPanel=\{sourcesPanel\}/);
+  assert.match(shell, /reportPanel=\{reportPanel\}/);
+  assert.match(shell, /sheetResetKey=\{itemId\}/);
+
+  assert.match(qv, /!externalMetaControls && noteOpen && onSaveNote/);
+  assert.match(qv, /QuestionNotePreview note=\{note\} onEdit=\{onToggleNote\}/);
+  assert.doesNotMatch(qv, /q2-meta-panel/);
 });

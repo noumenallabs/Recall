@@ -5,7 +5,7 @@ import {
   OFFLINE_QUEUE_TTL_MS,
   clearOfflineQueue,
   enqueueOfflineAction,
-  flushOfflineQueue,
+  flushOfflineQueueBatch,
   readOfflineQueue,
 } from '../lib/offline-queue.mjs';
 import {
@@ -55,19 +55,20 @@ test('offline queue enforces 7-day TTL and profile scoping', () => {
   assert.equal(readOfflineQueue(storage, 'profile-a', eightDaysLater).length, 0);
 });
 
-test('flushOfflineQueue reports sent, versionChanged, failed, and remaining counts accurately', async () => {
+test('flushOfflineQueueBatch reports sent, versionChanged, failed, and remaining counts accurately', async () => {
   const storage = makeStorage();
 
   enqueueOfflineAction({idempotencyKey: 'rk-1', type: 'answer', payload: {itemId: 'ok-1'}}, storage, 'p1');
   enqueueOfflineAction({idempotencyKey: 'rk-2', type: 'answer', payload: {itemId: 'changed-1'}}, storage, 'p1');
   enqueueOfflineAction({idempotencyKey: 'rk-3', type: 'answer', payload: {itemId: 'retry-1'}}, storage, 'p1');
 
-  const result = await flushOfflineQueue(
-    async (entry) => {
-      if (entry.idempotencyKey === 'rk-1') return {ok: true};
-      if (entry.idempotencyKey === 'rk-2') return {ok: false, versionChanged: true};
-      return {ok: false};
-    },
+  const result = await flushOfflineQueueBatch(
+    async (items) =>
+      items.map((entry) => {
+        if (entry.idempotencyKey === 'rk-1') return {ok: true};
+        if (entry.idempotencyKey === 'rk-2') return {ok: false, versionChanged: true};
+        return {ok: false};
+      }),
     storage,
     'p1',
   );

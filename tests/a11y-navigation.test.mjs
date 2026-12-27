@@ -25,8 +25,13 @@ test('globals.css defines token-based global scroll-padding and preserves studen
   );
   assert.match(
     css,
-    /html:has\(\.student-sticky\)\s*\{\s*scroll-padding-bottom:\s*var\(--sticky-footer-h,\s*132px\);\s*\}/,
-    'focus-mode sticky bar uses dynamic --sticky-footer-h with 132px fallback for scroll-padding-bottom',
+    /html:has\(\.student-sticky,\s*\.rd-log-sticky\)\s*\{\s*scroll-padding-bottom:\s*calc\(var\(--sticky-footer-h,\s*132px\)\s*\+\s*var\(--space-4\)\s*\+\s*env\(safe-area-inset-bottom,\s*0px\)\);\s*\}/,
+    'sticky bottom bars (.student-sticky and .rd-log-sticky) reserve --sticky-footer-h + --space-4 + safe-area for scroll-padding-bottom',
+  );
+  assert.match(
+    css,
+    /@media\s*\(min-width:\s*960px\)\s*\{\s*html:has\(\.rd-log-sticky\)\s*\{\s*scroll-padding-bottom:\s*calc\(var\(--space-4\)\s*\+\s*env\(safe-area-inset-bottom\)\);\s*\}\s*\}/,
+    'desktop media query resets scroll-padding-bottom for .rd-log-sticky when it becomes position: static',
   );
 });
 

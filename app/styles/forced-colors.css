@@ -1,0 +1,225 @@
+/* Centralized forced-colors / Windows High Contrast overrides.
+   Imported last in app/layout.tsx so rules win via natural cascade without !important.
+   Uses only standard CSS system color keywords; default light, dark, and prefers-contrast: more themes are untouched. */
+
+@media (forced-colors: active) {
+  /* Toggle switches (.rd-switch and legacy .student-switch) */
+  .rd-switch {
+    border: 2px solid ButtonText;
+    background: Canvas;
+  }
+
+  .rd-switch::before {
+    background: Highlight;
+  }
+
+  .rd-switch--on {
+    border-color: Highlight;
+    background: Highlight;
+  }
+
+  .rd-switch__thumb {
+    top: 1px;
+    left: 1px;
+    border: 2px solid ButtonText;
+    background: ButtonText;
+  }
+
+  .rd-switch--on .rd-switch__thumb {
+    border-color: HighlightText;
+    background: HighlightText;
+  }
+
+  .student-switch input {
+    border: 2px solid ButtonText;
+    background: Canvas;
+  }
+
+  .student-switch input::after {
+    top: 1px;
+    left: 1px;
+    border: 2px solid ButtonText;
+    background: ButtonText;
+  }
+
+  .student-switch input:checked {
+    border-color: Highlight;
+    background: Highlight;
+  }
+
+  .student-switch input:checked::after {
+    border-color: HighlightText;
+    background: HighlightText;
+  }
+
+  /* Active desktop navigation indicator (replaces stripped --ring-nav-active) */
+  .ui-topnav__link[aria-current="page"] {
+    border-bottom: 3px solid Highlight;
+    color: Highlight;
+  }
+
+  /* Selected onboarding cards (replaces stripped --ring-ink-blue) */
+  .onboard-card[data-selected="true"] {
+    border-color: Highlight;
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  /* Question options: selected and graded states (replaces --ring-accent, --ring-ok, --ring-pen-wide) */
+  .ui-option[data-state="selected"] {
+    border-color: Highlight;
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .ui-option[data-state="selected"] .ui-option__letter {
+    border: 2px solid Highlight;
+    background: Canvas;
+    color: Highlight;
+  }
+
+  .ui-option[data-state="correct"] {
+    border-color: Highlight;
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .ui-option[data-state="correct"] .ui-option__letter {
+    border: 2px solid Highlight;
+    background: Canvas;
+    color: Highlight;
+  }
+
+  .ui-option[data-state="wrong"] {
+    border-color: CanvasText;
+    border-style: dashed;
+  }
+
+  .ui-option[data-state="wrong"][data-ringed-wrong="true"] {
+    border-color: CanvasText;
+    border-style: dashed;
+    outline: 2px solid CanvasText;
+    outline-offset: 2px;
+  }
+
+  /* Mock palette cells (replaces stripped --ring-pen) */
+  .mp-palette__cell[data-answered="true"] {
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .mp-palette__cell[data-marked="true"] {
+    border: 2px dashed Highlight;
+    outline: 2px solid CanvasText;
+    outline-offset: -4px;
+  }
+
+  .mp-palette__cell[data-current="true"] {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  /* Active search / log result row (replaces stripped --ring-ink) */
+  .student-result[data-active="true"] {
+    border-color: Highlight;
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  /* Focused log inputs (replaces stripped --ring-accent-soft) */
+  .rd-log-input:focus-visible,
+  .rd-bulk-textarea:focus-visible {
+    border-color: Highlight;
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  /* Concept matrix legend keys and squares (replaces stripped --ring-wrong and --ring-unseen) */
+  .key[data-s="right"],
+  .key[data-s="done"],
+  .concepts__sq[data-s="done"] {
+    border: 1px solid Highlight;
+    background: Highlight;
+  }
+
+  .key[data-s="progress"],
+  .concepts__sq[data-s="progress"] {
+    border: 1px solid CanvasText;
+    background: CanvasText;
+  }
+
+  .key[data-s="wrong"] {
+    border: 2px dashed CanvasText;
+  }
+
+  .key[data-s="unseen"],
+  .concepts__sq[data-s="unseen"] {
+    border: 1px solid ButtonBorder;
+    background: Canvas;
+  }
+
+  /* Bank skeleton active tab (replaces stripped --ring-line) */
+  .sk-bank-tab--active {
+    border: 1px solid ButtonBorder;
+  }
+
+  /* Tour spotlight (replaces stripped --ring-scrim) */
+  .tour__spot {
+    outline: 2px solid Highlight;
+  }
+
+  /* Fill-only progress bars and segmented question progress strips */
+  .ui-progress {
+    border: 1px solid ButtonBorder;
+    background: Canvas;
+  }
+
+  .ui-progress__bar {
+    background: Highlight;
+  }
+
+  .q2-header__bar {
+    border: 1px solid ButtonBorder;
+    background: Canvas;
+  }
+
+  .q2-header__bar-fill {
+    background: Highlight;
+  }
+
+  .q2-header__seg {
+    border: 1px solid ButtonBorder;
+    background: Canvas;
+  }
+
+  .q2-header__seg[data-state="done"] {
+    border-color: Highlight;
+    background: Highlight;
+  }
+
+  .q2-header__seg[data-state="current"] {
+    border-color: CanvasText;
+    background: CanvasText;
+    outline: 1px solid CanvasText;
+    outline-offset: 1px;
+  }
+
+  /* Treemap tiles, due state, and hover indicator (replaces stripped --ring-ink-blue) */
+  .h2-treemap__tile {
+    border: 1px solid ButtonBorder;
+    background: Canvas;
+  }
+
+  .h2-treemap__tile--due {
+    border: 2px solid Highlight;
+    outline: 1px solid Highlight;
+    outline-offset: -3px;
+  }
+
+  .h2-treemap__link:hover .h2-treemap__tile {
+    border-color: LinkText;
+    outline: 2px solid LinkText;
+    outline-offset: -2px;
+  }
+}

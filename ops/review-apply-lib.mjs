@@ -1,10 +1,12 @@
 // Shared non-CLI helpers for operational review scripts:
 // ops/apply-final-review.mjs, ops/apply-held-review.mjs,
 // ops/apply-rejected-review.mjs, and ops/import-external-review.mjs.
+import pg from 'pg';
 import {readFile, readdir, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {submitReview} from './ai-review.mjs';
+import {ownerUrl} from './staging-owner.mjs';
+import {submitReview, reviewerModel} from './ai-review.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 export const QDIR = new URL('data/content/normalized/questions/', ROOT);
@@ -232,6 +234,90 @@ export async function applyItem({pool, admin, item, done, reviseAction, reviseFn
   await afterRevise(item, versionId);
 }
 
+export function formatReviewSummary({model = 'external-1', label, decision, note}) {
+  return `model: ${model}\n${label}: ${decision}\nnote: ${String(note ?? '').trim().slice(0, 300) || '(none)'}`;
+}
+
+export async function runReviewApply({
+  db = process.env.STAGING_OWNER_DATABASE_URL,
+  reviewer,
+  admin,
+  dir,
+  dryRun = false,
+  concurrency = 6,
+  readReviewRows = readRows,
+  loadBank: loadBankFn = loadBank,
+  createPool = ({db: rawDb, concurrency: max}) => new pg.Pool({connectionString: ownerUrl(rawDb), max}),
+  getReviewerModel = reviewerModel,
+  statuses,
+  kindFilter = null,
+  kinds = ['question', 'card'],
+  prefixCounters = true,
+  done,
+  plan,
+  reviseAction,
+  reviseFn,
+  reviseNote,
+  afterRevise,
+}) {
+  if (!UUID_RE.test(reviewer ?? '') || !UUID_RE.test(admin ?? '')) throw fail('--reviewer and --admin must be member uuids');
+  const [rows, bank] = await Promise.all([readReviewRows(dir), loadBankFn()]);
+  const pool = createPool({db, concurrency});
+  // An idle connection that drops must not end the run; the next query opens a new one.
+  pool.on?.('error', () => {});
+  const out = {planned: {}, skipped: {}, done: {...done}};
+  const count = (o, k) => { o[k] = (o[k] ?? 0) + 1; };
+  try {
+    const model = await getReviewerModel(pool, reviewer);
+    const where = [
+      "i.purpose = 'normal'",
+      'i.quarantined_at is null',
+      'i.retired_at is null',
+      's.status = any($1::text[])',
+    ];
+    const params = [statuses];
+    if (kindFilter) {
+      where.push('i.kind = $2');
+      params.push(kindFilter);
+    }
+    const {rows: cur} = await pool.query(
+      `select i.id as item_id, i.kind, v.id as version_id, v.body, s.status
+      from gate.items i join gate.versions v on v.id = i.current_version_id join gate.status s on s.id = i.id
+      where ${where.join(' and ')}`,
+      params,
+    );
+    const q = new Map(), n = new Map();
+    for (const r of cur) ((r.kind === 'question' || kindFilter === 'question') ? q.set(r.body.itemId, r) : n.set(r.body.conceptId, r));
+    const work = [];
+    for (const kind of kinds) {
+      for (const row of rows[kind] ?? []) {
+        const key = kind === 'question' ? row.id : row.conceptId;
+        const c = (kind === 'question' ? q : n).get(key);
+        const bankEntry = kind === 'question' ? bank.byId.get(key) : bank.cards.get(key);
+        const p = plan(kind, row, c, bankEntry);
+        const counterKey = (k) => (prefixCounters ? `${kind}:${k}` : k);
+        if (p.skip) { count(out.skipped, counterKey(p.skip)); continue; }
+        count(out.planned, counterKey(p.action));
+        work.push({...p, kind, row, cur: c});
+      }
+    }
+    if (dryRun) return out;
+    await runPool(work, concurrency, (item) => applyItem({
+      pool,
+      admin,
+      item,
+      done: out.done,
+      reviseAction,
+      reviseFn,
+      reviseNote,
+      afterRevise: (w, versionId) => afterRevise({pool, admin, reviewer, model, item: w, versionId, done: out.done}),
+    }), {onError: () => { out.done.failed += 1; }});
+    return out;
+  } finally {
+    await pool.end();
+  }
+}
+
 export async function runCli(metaUrl, main, {includeMessage = true} = {}) {
   if (!process.argv[1] || metaUrl !== pathToFileURL(path.resolve(process.argv[1])).href) return;
   try {
@@ -240,4 +326,11 @@ export async function runCli(metaUrl, main, {includeMessage = true} = {}) {
     console.error(e.usage ? e.message : (includeMessage ? `stopped: ${e.code ?? 'error'} ${e.message ?? ''}`.slice(0, 300) : `stopped: ${e.code ?? 'error'}`));
     process.exitCode = 1;
   }
+}
+
+export function runReviewCli(metaUrl, {run, writeBank}) {
+  return runCli(metaUrl, (argv) => {
+    const o = parseArgs(argv);
+    return o.writeBank ? writeBank(o) : run(o);
+  });
 }

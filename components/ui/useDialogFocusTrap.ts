@@ -58,7 +58,7 @@ function isVisibleAndFocusable(el: HTMLElement): boolean {
   return el.offsetWidth > 0 || el.offsetHeight > 0 || el.getClientRects().length > 0;
 }
 
-export function getFocusableElements(container: HTMLElement): HTMLElement[] {
+function getFocusableElements(container: HTMLElement): HTMLElement[] {
   const nodes = container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR);
   const result: HTMLElement[] = [];
   for (const el of nodes) {
@@ -99,7 +99,7 @@ export function restoreDialogFocus(
   if (typeof document === 'undefined') return false;
 
   if (canRestoreFocusTo(previousFocus, container)) {
-    previousFocus.focus();
+    previousFocus.focus({preventScroll: true});
     if (document.activeElement === previousFocus) return true;
   }
 

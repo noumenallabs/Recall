@@ -1,18 +1,32 @@
 'use client';
 
-import {useEffect, useMemo, useRef, useState} from 'react';
+import {useEffect, useRef, useState, useSyncExternalStore} from 'react';
 import type {ReactNode} from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import {useRouter} from 'next/navigation';
 import {Button, LinkButton} from '../ui/Button';
 import {Card} from '../ui/Card';
+import {Chip} from '../ui/Chip';
 import {SegmentedTabs} from '../ui/SegmentedTabs';
-import {SelectField, TextField} from '../ui/Field';
+import {NumberField, SelectField, TextField} from '../ui/Field';
 import {useAnnouncer} from '../ui/LiveRegion';
 import type {BankSubject, ConceptRow, LeechAction, Prefs, ReminderChannel, Subject, TextSizePref, ThemePref} from '../../lib/traps';
-import {examMeta, sittingMonthOptions, type SittingMonthOption} from '../../lib/onboarding';
-import {readTextSizePref, readThemePref, writeTextSizePref, writeThemePref} from '../../lib/reading-prefs';
+import {
+  examMeta,
+  formatExamDateCountdown,
+  isValidSittingDate,
+  SITTING_DATE_RANGE_ERROR,
+  type SittingMonthOption,
+} from '../../lib/onboarding';
+import {ExamDateField} from './ExamDateField';
+import {
+  readTextSizePref,
+  readThemePref,
+  subscribeReadingPrefs,
+  writeTextSizePref,
+  writeThemePref,
+} from '../../lib/reading-prefs';
 import {
   COMMON_TIMEZONES,
   canToggleStudyReminders,
@@ -22,7 +36,7 @@ import {
   isValidTimeZone,
 } from '../../lib/reminder-schedule';
 import {createSettingsSaveCoordinator, type SettingsSaveCoordinator} from '../../lib/settings-save';
-import {previewActions, realActions} from './actions';
+import {useStudentActions} from './actions-context';
 import {HOME_TOUR_KEY} from './home-tour-key';
 import {clearRecallStorage} from './ProfileScope';
 import {clearOfflineDailyPack} from '../../lib/offline-pack';
@@ -86,43 +100,13 @@ function arrayBufferToBase64(buffer: ArrayBuffer | null): string {
   return window.btoa(binary);
 }
 
-function formatSittingFallback(iso: string): string {
-  const [y, m, d] = iso.split('-').map(Number);
-  if (!y || !m || !d) return iso;
-  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', {
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
-}
-
-function CheckCircleIcon({checked}: {checked: boolean}) {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="rd-reset-chip__icon"
-      aria-hidden="true"
-    >
-      <circle cx="12" cy="12" r="9" />
-      {checked ? <path d="M8.5 12.2l2.4 2.4 4.8-4.8" /> : null}
-    </svg>
-  );
-}
-
 const fmtCount = (n: number) => n.toLocaleString('en-IN');
 
 export function SettingsForm({
   initial,
   initialTargetSitting = null,
   dailyMinutes = 60,
-  sittingOptions,
+  today,
   pausedCount = 0,
   resolvedReportsCount = 0,
   hasPushSubscription = false,
@@ -141,6 +125,8 @@ export function SettingsForm({
   initial: Prefs;
   initialTargetSitting?: string | null;
   dailyMinutes?: number;
+  today?: string;
+  /** @deprecated No longer used; Settings renders the shared exact ExamDateField. */
   sittingOptions?: readonly SittingMonthOption[];
   pausedCount?: number;
   resolvedReportsCount?: number;
@@ -158,14 +144,24 @@ export function SettingsForm({
   signOutSlot?: ReactNode;
 }) {
   const router = useRouter();
-  const act = preview ? previewActions : realActions;
+  const {actions: act} = useStudentActions();
   const effectiveConceptCount = conceptCount ?? concepts.length;
   const {announceAssertive, announcePolite} = useAnnouncer();
   const [exam, setExam] = useState<Prefs['exam']>(initial.exam);
   const [targetSitting, setTargetSitting] = useState<string>(initialTargetSitting ?? '');
+  const [savedTargetSitting, setSavedTargetSitting] = useState<string>(initialTargetSitting ?? '');
+  const [sittingError, setSittingError] = useState<string | null>(null);
   const [showMarks, setShowMarks] = useState(initial.showMarks);
-  const [theme, setTheme] = useState<ThemePref>(initial.theme ?? 'system');
-  const [textSize, setTextSize] = useState<TextSizePref>(initial.textSize ?? 'm');
+  const theme = useSyncExternalStore(
+    subscribeReadingPrefs,
+    readThemePref,
+    () => initial.theme ?? 'system',
+  );
+  const textSize = useSyncExternalStore(
+    subscribeReadingPrefs,
+    readTextSizePref,
+    () => initial.textSize ?? 'm',
+  );
   const [shortcutsEnabled, setShortcutsEnabled] = useShortcutsEnabled();
   const [reminder, setReminder] = useState(initial.reminder ?? '');
   const [reminderTz, setReminderTz] = useState(initial.reminderTz ?? 'Asia/Kolkata');
@@ -185,7 +181,9 @@ export function SettingsForm({
   const [leechThreshold, setLeechThreshold] = useState<number>(initial.leechThreshold ?? 8);
   const [leechThresholdInput, setLeechThresholdInput] = useState<string>(String(initial.leechThreshold ?? 8));
   const [leechAction, setLeechAction] = useState<LeechAction>(initial.leechAction ?? 'suspend');
-  const [srError, setSrError] = useState<string | null>(null);
+  const [newCapError, setNewCapError] = useState<string | null>(null);
+  const [reviewCapError, setReviewCapError] = useState<string | null>(null);
+  const [leechThresholdError, setLeechThresholdError] = useState<string | null>(null);
   const [pushSubscribed, setPushSubscribed] = useState(hasPushSubscription);
   const [pushBusy, setPushBusy] = useState(false);
   const [pushNotice, setPushNotice] = useState<{tone: 'ok' | 'error'; text: string} | null>(null);
@@ -271,13 +269,9 @@ export function SettingsForm({
   const announceAssertiveRef = useRef(announceAssertive);
   announceAssertiveRef.current = announceAssertive;
 
-  const availableSittingOptions = useMemo(() => {
-    const base = sittingOptions ?? sittingMonthOptions();
-    if (!targetSitting || base.some((opt) => opt.value === targetSitting)) {
-      return base;
-    }
-    return [{value: targetSitting, label: formatSittingFallback(targetSitting)}, ...base];
-  }, [sittingOptions, targetSitting]);
+  const examDateSummary = targetSitting
+    ? `${formatExamDateCountdown(targetSitting, today)} · Synced with Home and Mark sheet`
+    : 'Not set · Synced with Home and Mark sheet';
 
   type PrefsSnapshot = {
     exam: Prefs['exam'];
@@ -294,6 +288,8 @@ export function SettingsForm({
     leechThreshold: number;
     leechAction: LeechAction;
   };
+
+  const localReadingWriteRef = useRef(false);
 
   function getCoordinator(): SettingsSaveCoordinator<PrefsSnapshot> {
     if (!coordinatorRef.current) {
@@ -380,14 +376,22 @@ export function SettingsForm({
 
   useEffect(() => {
     if (preview) {
-      const nextTheme = readThemePref();
-      const nextSize = readTextSizePref();
-      setTheme(nextTheme);
-      setTextSize(nextSize);
-      getCoordinator().patchConfirmed({theme: nextTheme, textSize: nextSize});
+      getCoordinator().patchConfirmed({
+        theme: readThemePref(),
+        textSize: readTextSizePref(),
+      });
     }
   }, [preview]);
 
+  useEffect(() => {
+    return subscribeReadingPrefs(() => {
+      if (localReadingWriteRef.current) return;
+      coordinatorRef.current?.patchConfirmed({
+        theme: readThemePref(),
+        textSize: readTextSizePref(),
+      });
+    });
+  }, []);
   function currentPrefs(): PrefsSnapshot {
     return {
       exam,
@@ -401,8 +405,8 @@ export function SettingsForm({
       desiredRetention,
       leechThreshold,
       leechAction,
-      theme,
-      textSize,
+      theme: readThemePref(),
+      textSize: readTextSizePref(),
     };
   }
 
@@ -413,10 +417,13 @@ export function SettingsForm({
     setReminderTz(prev.reminderTz);
     setReminderEnabled(prev.reminderEnabled);
     setReminderChannel(prev.reminderChannel);
-    setTheme(prev.theme);
-    setTextSize(prev.textSize);
-    writeThemePref(prev.theme);
-    writeTextSizePref(prev.textSize);
+    localReadingWriteRef.current = true;
+    try {
+      if (readThemePref() !== prev.theme) writeThemePref(prev.theme);
+      if (readTextSizePref() !== prev.textSize) writeTextSizePref(prev.textSize);
+    } finally {
+      localReadingWriteRef.current = false;
+    }
     setDailyNewCap(prev.dailyNewCap);
     setDailyReviewCap(prev.dailyReviewCap);
     setNewCapInput(prev.dailyNewCap === null ? '' : String(prev.dailyNewCap));
@@ -425,7 +432,9 @@ export function SettingsForm({
     setLeechThreshold(prev.leechThreshold);
     setLeechThresholdInput(String(prev.leechThreshold));
     setLeechAction(prev.leechAction);
-    setSrError(null);
+    setNewCapError(null);
+    setReviewCapError(null);
+    setLeechThresholdError(null);
   }
   restorePrefsRef.current = restorePrefs;
 
@@ -454,10 +463,16 @@ export function SettingsForm({
   }
 
   async function handleTargetSitting(nextSitting: string) {
-    if (nextSitting === targetSitting) return;
-    const prevSitting = targetSitting;
-    const seq = ++saveSeqRef.current;
     setTargetSitting(nextSitting);
+    if (nextSitting !== '' && !isValidSittingDate(nextSitting, today)) {
+      setSittingError(SITTING_DATE_RANGE_ERROR);
+      announceAssertive(SITTING_DATE_RANGE_ERROR);
+      return;
+    }
+    setSittingError(null);
+    if (nextSitting === savedTargetSitting) return;
+    const prevSitting = savedTargetSitting;
+    const seq = ++saveSeqRef.current;
     setSaving(true);
     setStatus(null);
     try {
@@ -467,6 +482,7 @@ export function SettingsForm({
       });
       if (seq !== saveSeqRef.current) return;
       if (r.ok) {
+        setSavedTargetSitting(nextSitting);
         setStatus({tone: 'ok', text: 'Saved.'});
         announcePolite('Saved.');
         return;
@@ -476,7 +492,7 @@ export function SettingsForm({
       announceAssertive(r.message);
     } catch {
       if (seq !== saveSeqRef.current) return;
-      const msg = 'Could not save sitting month. Check your connection and try again.';
+      const msg = 'Could not save exam date. Check your connection and try again.';
       setTargetSitting(prevSitting);
       setStatus({tone: 'error', text: msg});
       announceAssertive(msg);
@@ -488,16 +504,24 @@ export function SettingsForm({
   function handleTheme(nextTheme: ThemePref) {
     if (nextTheme === theme) return;
     const prev = currentPrefs();
-    setTheme(nextTheme);
-    writeThemePref(nextTheme);
+    localReadingWriteRef.current = true;
+    try {
+      writeThemePref(nextTheme);
+    } finally {
+      localReadingWriteRef.current = false;
+    }
     void savePrefs({...prev, theme: nextTheme}, prev);
   }
 
   function handleTextSize(nextSize: TextSizePref) {
     if (nextSize === textSize) return;
     const prev = currentPrefs();
-    setTextSize(nextSize);
-    writeTextSizePref(nextSize);
+    localReadingWriteRef.current = true;
+    try {
+      writeTextSizePref(nextSize);
+    } finally {
+      localReadingWriteRef.current = false;
+    }
     void savePrefs({...prev, textSize: nextSize}, prev);
   }
 
@@ -572,7 +596,7 @@ export function SettingsForm({
     const coordinator = getCoordinator();
     const trimmed = raw.trim();
     if (trimmed === '') {
-      setSrError(null);
+      setNewCapError(null);
       if (dailyNewCap === null && coordinator.getConfirmed().dailyNewCap === null && !coordinator.hasPending()) return;
       setDailyNewCap(null);
       scheduleNumericSave({...currentPrefs(), dailyNewCap: null});
@@ -580,16 +604,16 @@ export function SettingsForm({
     }
     if (!/^\d+$/.test(trimmed)) {
       coordinator.cancelPending();
-      setSrError('New questions per day must be a whole number between 0 and 200.');
+      setNewCapError('New questions per day must be a whole number between 0 and 200.');
       return;
     }
     const parsed = Number(trimmed);
     if (parsed < 0 || parsed > 200) {
       coordinator.cancelPending();
-      setSrError('New questions per day must be between 0 and 200.');
+      setNewCapError('New questions per day must be between 0 and 200.');
       return;
     }
-    setSrError(null);
+    setNewCapError(null);
     if (parsed === dailyNewCap && parsed === coordinator.getConfirmed().dailyNewCap && !coordinator.hasPending()) return;
     setDailyNewCap(parsed);
     scheduleNumericSave({...currentPrefs(), dailyNewCap: parsed});
@@ -600,7 +624,7 @@ export function SettingsForm({
     const coordinator = getCoordinator();
     const trimmed = raw.trim();
     if (trimmed === '') {
-      setSrError(null);
+      setReviewCapError(null);
       if (dailyReviewCap === null && coordinator.getConfirmed().dailyReviewCap === null && !coordinator.hasPending()) return;
       setDailyReviewCap(null);
       scheduleNumericSave({...currentPrefs(), dailyReviewCap: null});
@@ -608,16 +632,16 @@ export function SettingsForm({
     }
     if (!/^\d+$/.test(trimmed)) {
       coordinator.cancelPending();
-      setSrError('Maximum reviews per day must be a whole number between 1 and 500.');
+      setReviewCapError('Maximum reviews per day must be a whole number between 1 and 500.');
       return;
     }
     const parsed = Number(trimmed);
     if (parsed < 1 || parsed > 500) {
       coordinator.cancelPending();
-      setSrError('Maximum reviews per day must be between 1 and 500.');
+      setReviewCapError('Maximum reviews per day must be between 1 and 500.');
       return;
     }
-    setSrError(null);
+    setReviewCapError(null);
     if (parsed === dailyReviewCap && parsed === coordinator.getConfirmed().dailyReviewCap && !coordinator.hasPending()) return;
     setDailyReviewCap(parsed);
     scheduleNumericSave({...currentPrefs(), dailyReviewCap: parsed});
@@ -626,7 +650,6 @@ export function SettingsForm({
   function handleDesiredRetention(nextStr: string) {
     const parsed = Number(nextStr);
     if (!Number.isInteger(parsed) || parsed < 75 || parsed > 95 || parsed === desiredRetention) return;
-    setSrError(null);
     setDesiredRetention(parsed);
     void savePrefs({...currentPrefs(), desiredRetention: parsed});
   }
@@ -637,16 +660,16 @@ export function SettingsForm({
     const trimmed = raw.trim();
     if (!/^\d+$/.test(trimmed)) {
       coordinator.cancelPending();
-      setSrError('Leech threshold must be between 2 and 20 lapses.');
+      setLeechThresholdError('Leech threshold must be between 2 and 20 lapses.');
       return;
     }
     const parsed = Number(trimmed);
     if (parsed < 2 || parsed > 20) {
       coordinator.cancelPending();
-      setSrError('Leech threshold must be between 2 and 20 lapses.');
+      setLeechThresholdError('Leech threshold must be between 2 and 20 lapses.');
       return;
     }
-    setSrError(null);
+    setLeechThresholdError(null);
     if (parsed === leechThreshold && parsed === coordinator.getConfirmed().leechThreshold && !coordinator.hasPending()) return;
     setLeechThreshold(parsed);
     scheduleNumericSave({...currentPrefs(), leechThreshold: parsed});
@@ -654,7 +677,6 @@ export function SettingsForm({
 
   function handleLeechAction(nextAction: LeechAction) {
     if (nextAction === leechAction) return;
-    setSrError(null);
     setLeechAction(nextAction);
     void savePrefs({...currentPrefs(), leechAction: nextAction});
   }
@@ -1020,7 +1042,7 @@ export function SettingsForm({
       <section aria-labelledby="prefs-heading">
         <p id="prefs-heading" className="rd-set-group-label">STUDY</p>
         <Card padding="none" className="rd-set-card">
-          <div className="rd-set-row rd-set-row--static">
+          <div className="rd-set-row rd-set-row--static rd-set-row--stack-mobile">
             <div className="rd-set-row__main">
               <p className="rd-set-row__title">Exam</p>
             </div>
@@ -1038,27 +1060,20 @@ export function SettingsForm({
           </div>
 
           <div className="rd-set-row rd-set-row--static rd-set-row--rule">
-            <div className="rd-set-row__main">
-              <label htmlFor="settings-target-sitting" className="rd-set-row__title">
-                Target sitting
-              </label>
-            </div>
-            <select
+            <ExamDateField
               id="settings-target-sitting"
-              className="rd-set-select"
+              label="Exam date"
               value={targetSitting}
-              onChange={(e) => void handleTargetSitting(e.target.value)}
-            >
-              <option value="">Not set</option>
-              {availableSittingOptions.map((opt) => (
-                <option key={opt.value} value={opt.value}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
+              today={today}
+              onChange={(nextValue) => void handleTargetSitting(nextValue)}
+              hint={examDateSummary}
+              error={sittingError}
+              showClear
+              className="rd-set-exam-date"
+            />
           </div>
 
-          <div className="rd-set-row rd-set-row--static rd-set-row--rule">
+          <div className="rd-set-row rd-set-row--static rd-set-row--rule rd-set-row--stack-mobile">
             <div className="rd-set-row__main">
               <p className="rd-set-row__title">Theme</p>
             </div>
@@ -1243,7 +1258,7 @@ export function SettingsForm({
 
                 {reminder && !guest ? (
                   <>
-                    <div className="rd-set-row rd-set-row--static rd-set-row--nested">
+                    <div className="rd-set-row rd-set-row--static rd-set-row--nested rd-set-row--stack-mobile">
                       <div className="rd-set-row__main">
                         <p className="rd-set-row__title">Delivery channel</p>
                       </div>
@@ -1364,49 +1379,36 @@ export function SettingsForm({
             <>
               <div className="rd-set-row--rule rd-set-sr-caps">
                 <div className="rd-set-sr-grid">
-                  <div className="rd-set-sr-field">
-                    <label htmlFor="new-questions-per-day" className="rd-set-sr-label">
-                      New questions / day
-                    </label>
-                    <input
-                      id="new-questions-per-day"
-                      type="number"
-                      inputMode="numeric"
-                      min={0}
-                      max={200}
-                      placeholder="Auto"
-                      value={newCapInput}
-                      onChange={(e) => handleNewCapChange(e.target.value)}
-                      onBlur={flushPendingNumericSave}
-                      className="rd-set-sr-input"
-                    />
-                  </div>
-                  <div className="rd-set-sr-field">
-                    <label htmlFor="max-reviews-per-day" className="rd-set-sr-label">
-                      Max reviews / day
-                    </label>
-                    <input
-                      id="max-reviews-per-day"
-                      type="number"
-                      inputMode="numeric"
-                      min={1}
-                      max={500}
-                      placeholder="Auto"
-                      value={reviewCapInput}
-                      onChange={(e) => handleReviewCapChange(e.target.value)}
-                      onBlur={flushPendingNumericSave}
-                      className="rd-set-sr-input"
-                    />
-                  </div>
+                  <NumberField
+                    id="new-questions-per-day"
+                    label="New questions / day"
+                    min={0}
+                    max={200}
+                    placeholder="Auto"
+                    value={newCapInput}
+                    onChange={(e) => handleNewCapChange(e.target.value)}
+                    onBlur={flushPendingNumericSave}
+                    error={newCapError}
+                    aria-describedby="sr-caps-hint"
+                    className="rd-set-sr-field"
+                  />
+                  <NumberField
+                    id="max-reviews-per-day"
+                    label="Max reviews / day"
+                    min={1}
+                    max={500}
+                    placeholder="Auto"
+                    value={reviewCapInput}
+                    onChange={(e) => handleReviewCapChange(e.target.value)}
+                    onBlur={flushPendingNumericSave}
+                    error={reviewCapError}
+                    aria-describedby="sr-caps-hint"
+                    className="rd-set-sr-field"
+                  />
                 </div>
-                <p className="rd-set-meta rd-set-row__sub">
+                <p id="sr-caps-hint" className="rd-set-meta rd-set-row__sub">
                   Leave blank to follow your countdown plan.
                 </p>
-                {srError ? (
-                  <p className="student-error" role="alert">
-                    {srError}
-                  </p>
-                ) : null}
               </div>
 
               <div className="rd-set-row rd-set-row--static rd-set-row--rule rd-set-sr-row-wrap">
@@ -1428,26 +1430,25 @@ export function SettingsForm({
 
               <div className="rd-set-row rd-set-row--static rd-set-row--rule rd-set-sr-row-wrap">
                 <div className="rd-set-row__main">
-                  <label htmlFor="leech-threshold" className="rd-set-row__title">
-                    Leech threshold
-                  </label>
-                  <p className="rd-set-meta rd-set-row__sub">
+                  <p className="rd-set-row__title">Leech threshold</p>
+                  <p id="leech-threshold-desc" className="rd-set-meta rd-set-row__sub">
                     Flag or pause a question after repeated review lapses.
                   </p>
                 </div>
                 <div className="rd-set-sr-unit">
-                  <input
+                  <NumberField
                     id="leech-threshold"
-                    type="number"
-                    inputMode="numeric"
+                    label="Leech threshold"
                     min={2}
                     max={20}
                     value={leechThresholdInput}
                     onChange={(e) => handleLeechThresholdChange(e.target.value)}
                     onBlur={flushPendingNumericSave}
-                    className="rd-set-sr-input rd-set-sr-input--compact"
+                    error={leechThresholdError}
+                    aria-describedby="leech-threshold-desc leech-threshold-unit"
+                    className="rd-set-sr-field rd-set-sr-field--compact"
                   />
-                  <span className="rd-set-meta">lapses</span>
+                  <span id="leech-threshold-unit" className="rd-set-meta">lapses</span>
                 </div>
               </div>
 
@@ -1570,23 +1571,19 @@ export function SettingsForm({
                     const selected = selectedResetSubjects.includes(s.subject);
                     const done = s.total > 0 && s.answered >= s.total;
                     return (
-                      <button
+                      <Chip
                         key={s.subject}
-                        type="button"
-                        className={`rd-reset-chip${selected ? ' rd-reset-chip--selected' : ''}`}
-                        aria-pressed={selected}
+                        selected={selected}
+                        layout="row"
+                        count={
+                          s.total > 0
+                            ? `${fmtCount(s.answered)}/${fmtCount(s.total)}${done ? ' done' : ''}`
+                            : undefined
+                        }
                         onClick={() => toggleResetSubject(s.subject)}
                       >
-                        <span className="rd-reset-chip__left">
-                          <CheckCircleIcon checked={selected} />
-                          <span className="rd-reset-chip__name">{s.subject}</span>
-                        </span>
-                        {s.total > 0 ? (
-                          <span className="rd-reset-chip__meta rd-num">
-                            {fmtCount(s.answered)}/{fmtCount(s.total)}{done ? ' done' : ''}
-                          </span>
-                        ) : null}
-                      </button>
+                        {s.subject}
+                      </Chip>
                     );
                   })}
                 </div>
