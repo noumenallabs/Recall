@@ -8,7 +8,8 @@ import {
   validateBookmarkTagLabel,
   type BookmarkTag,
 } from '../../lib/bookmark-tags';
-import {Button, Sheet} from '../ui';
+import {Button} from '../ui/Button';
+import {Sheet} from '../ui/Sheet';
 import {useAnnouncer} from '../ui/LiveRegion';
 
 export type ManageTagsSheetProps = {

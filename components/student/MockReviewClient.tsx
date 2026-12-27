@@ -1,15 +1,18 @@
 'use client';
 
 import {useEffect, useMemo, useRef, useState} from 'react';
+import {BookmarkButton} from '../ui/BookmarkButton';
 import {Chip} from '../ui/Chip';
 import {LinkButton} from '../ui/Button';
 import {OptionButton} from '../ui/OptionButton';
 import {useAnnouncer} from '../ui/LiveRegion';
-import {Bookmark, StickyNote} from 'lucide-react';
-import {previewActions, realActions, type StudentActions} from './actions';
+import {ChevronRight, StickyNote} from 'lucide-react';
+import type {StudentActions} from './actions';
+import {useStudentActions} from './actions-context';
 import {BookmarkTagBar} from './BookmarkTagBar';
 import {QuestionIssueForm} from './QuestionIssueForm';
 import {QuestionNoteEditor, QuestionNotePreview} from './QuestionNoteEditor';
+import {useShortcutsEnabled} from './shortcuts-pref';
 import {PRESET_BOOKMARK_TAGS, type BookmarkTag} from '../../lib/bookmark-tags';
 import type {MockReviewItem} from '../../lib/traps';
 import {NEET_PG_TARGET_SEC, classifyPace, formatQuestionDuration} from '../../lib/pacing';
@@ -19,6 +22,13 @@ type MockReviewActions = Pick<StudentActions, 'toggleSavedItemAction' | 'saveQue
   Partial<Pick<StudentActions, 'listBookmarkTagsAction' | 'createBookmarkTagAction' | 'toggleSavedItemTagAction'>>;
 
 const letter = (i: number) => String.fromCharCode(65 + i);
+
+function joinLetters(indices: number[]): string {
+  const letters = indices.map(letter);
+  if (letters.length <= 1) return letters.join('');
+  if (letters.length === 2) return `${letters[0]} and ${letters[1]}`;
+  return `${letters.slice(0, -1).join(', ')} and ${letters[letters.length - 1]}`;
+}
 const CONFIDENCE: Record<'sure' | 'unsure' | 'guess', string> = {sure: 'Sure', unsure: 'Unsure', guess: 'Guess'};
 const OUTCOME_LABEL: Record<MockReviewItem['outcome'], string> = {
   wrong: 'Wrong',
@@ -28,6 +38,16 @@ const OUTCOME_LABEL: Record<MockReviewItem['outcome'], string> = {
 
 function itemPace(it: MockReviewItem) {
   return classifyPace(it.elapsedMs, it.targetSeconds ?? NEET_PG_TARGET_SEC, it.outcome);
+}
+
+function isEditableOrFormTarget(target: HTMLElement | null): boolean {
+  if (!target) return false;
+  if (target.isContentEditable) return true;
+  return Boolean(
+    target.closest(
+      'input,select,textarea,[contenteditable=true],[contenteditable=""],.mp-note-panel,.mp-review-card__report',
+    ),
+  );
 }
 
 export function MockReviewClient({
@@ -41,14 +61,16 @@ export function MockReviewClient({
   preview?: boolean;
   actions?: MockReviewActions;
 }) {
-  const fallbackActions = preview ? previewActions : realActions;
-  const act: MockReviewActions = actions ?? fallbackActions;
-  const listBookmarkTagsAction = act.listBookmarkTagsAction ?? fallbackActions.listBookmarkTagsAction;
-  const createBookmarkTagAction = act.createBookmarkTagAction ?? fallbackActions.createBookmarkTagAction;
-  const toggleSavedItemTagAction = act.toggleSavedItemTagAction ?? fallbackActions.toggleSavedItemTagAction;
+  const {actions: ctxActions} = useStudentActions();
+  const act: MockReviewActions = actions ?? ctxActions;
+  const listBookmarkTagsAction = act.listBookmarkTagsAction ?? ctxActions.listBookmarkTagsAction;
+  const createBookmarkTagAction = act.createBookmarkTagAction ?? ctxActions.createBookmarkTagAction;
+  const toggleSavedItemTagAction = act.toggleSavedItemTagAction ?? ctxActions.toggleSavedItemTagAction;
   const {announceAssertive, announcePolite} = useAnnouncer();
+  const [shortcutsEnabled] = useShortcutsEnabled();
   const [filter, setFilter] = useState<ReviewFilter>('all');
   const hasInteractedRef = useRef(false);
+  const cardRefs = useRef<Array<HTMLLIElement | null>>([]);
 
   const [savedByItemId, setSavedByItemId] = useState<Record<string, boolean>>(() => {
     const map: Record<string, boolean> = {};
@@ -93,6 +115,7 @@ export function MockReviewClient({
   const [noteOpenByItemId, setNoteOpenByItemId] = useState<Record<string, boolean>>({});
   const [noteBusyByItemId, setNoteBusyByItemId] = useState<Record<string, boolean>>({});
   const [noteErrorByItemId, setNoteErrorByItemId] = useState<Record<string, string | null>>({});
+  const [othersOpenByItemId, setOthersOpenByItemId] = useState<Record<string, boolean>>({});
 
   const counts = useMemo(() => {
     let wrong = 0;
@@ -137,6 +160,50 @@ export function MockReviewClient({
         return items;
     }
   }, [filter, items]);
+
+  useEffect(() => {
+    cardRefs.current.length = visible.length;
+  }, [visible.length]);
+
+  useEffect(() => {
+    if (!shortcutsEnabled || visible.length === 0) return;
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      if (document.querySelector('[data-reading-popover="true"]')) return;
+      const target = event.target instanceof HTMLElement ? event.target : null;
+      if (isEditableOrFormTarget(target)) return;
+
+      const lower = event.key.toLowerCase();
+      const direction = lower === 'j' || lower === 'n' ? 1 : lower === 'k' || lower === 'p' ? -1 : 0;
+      if (direction === 0) return;
+
+      const cards = cardRefs.current.slice(0, visible.length);
+      const activeEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      const currentIdx = activeEl
+        ? cards.findIndex((card) => Boolean(card && (card === activeEl || card.contains(activeEl))))
+        : -1;
+
+      const nextIdx =
+        currentIdx === -1
+          ? direction > 0
+            ? 0
+            : visible.length - 1
+          : Math.max(0, Math.min(visible.length - 1, currentIdx + direction));
+
+      const nextCard = cards[nextIdx];
+      if (!nextCard) return;
+
+      event.preventDefault();
+      nextCard.focus({preventScroll: true});
+      const reducedMotion =
+        typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      nextCard.scrollIntoView({block: 'nearest', behavior: reducedMotion ? 'auto' : 'smooth'});
+    }
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [shortcutsEnabled, visible.length]);
 
   useEffect(() => {
     if (!hasInteractedRef.current) return;
@@ -283,7 +350,7 @@ export function MockReviewClient({
         </section>
       ) : (
         <ol className="mp-review-list" aria-label="Mock review questions">
-          {visible.map((it) => {
+          {visible.map((it, idx) => {
             const pace = itemPace(it);
             const hasTime = typeof it.elapsedMs === 'number' && Number.isFinite(it.elapsedMs);
             const durationText = hasTime ? formatQuestionDuration(it.elapsedMs) : null;
@@ -296,8 +363,25 @@ export function MockReviewClient({
             const isNoteOpen = Boolean(noteOpenByItemId[it.itemId]);
             const noteBusy = Boolean(noteBusyByItemId[it.itemId]);
             const noteError = noteErrorByItemId[it.itemId] ?? null;
+            const othersOpen = Boolean(othersOpenByItemId[it.itemId]);
+            const otherDistractors = it.options
+              .map((o, index) => ({index, rationale: o.rationale?.trim() ?? ''}))
+              .filter(
+                ({index, rationale}) =>
+                  !it.answerIndices.includes(index) &&
+                  !it.selectedIndices.includes(index) &&
+                  rationale.length > 0,
+              );
+            const itemLabel = `Q${it.itemIndex + 1}, ${it.title}`;
             return (
-              <li key={it.itemIndex} className="ui-card student-section mp-review-card">
+              <li
+                key={it.itemIndex}
+                ref={(node) => {
+                  cardRefs.current[idx] = node;
+                }}
+                tabIndex={-1}
+                className="ui-card student-section mp-review-card"
+              >
                 <div className="mp-review-card__meta">
                   <p className="ui-small student-muted ui-num">
                     Q{it.itemIndex + 1} · Section {it.sectionIndex + 1} · {it.subject} · {it.title}
@@ -348,23 +432,50 @@ export function MockReviewClient({
                     );
                   })}
                 </div>
+                {otherDistractors.length > 0 ? (
+                  <div className="q2-others">
+                    <button
+                      type="button"
+                      className="q2-others__toggle"
+                      aria-expanded={othersOpen}
+                      onClick={() =>
+                        setOthersOpenByItemId((prev) => ({...prev, [it.itemId]: !prev[it.itemId]}))
+                      }
+                    >
+                      <ChevronRight
+                        size={15}
+                        className={`q2-others__chev${othersOpen ? ' q2-others__chev--open' : ''}`}
+                        aria-hidden="true"
+                      />
+                      <span>Why not {joinLetters(otherDistractors.map((d) => d.index))}</span>
+                    </button>
+                    {othersOpen ? (
+                      <div className="q2-others__list">
+                        {otherDistractors.map(({index, rationale}) => (
+                          <section key={`other-${index}`} className="q2-why q2-why--other">
+                            <p>
+                              <strong>Why not {letter(index)}.</strong> {rationale}
+                            </p>
+                          </section>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
+                ) : null}
                 <hr className="mp-review-card__rule" />
                 <div className="mp-review-card__actions">
                   <div className="mp-review-card__primary-actions">
-                    <button
-                      type="button"
-                      className="mp-save-btn"
-                      aria-pressed={isSaved}
-                      disabled={saveBusy}
+                    <BookmarkButton
+                      saved={isSaved}
+                      busy={saveBusy}
+                      itemLabel={itemLabel}
                       onClick={() => void handleToggleSave(it.itemId)}
-                    >
-                      <Bookmark size={16} strokeWidth={1.8} fill={isSaved ? 'currentColor' : 'none'} aria-hidden="true" />
-                      <span>{isSaved ? 'Saved' : 'Save'}</span>
-                    </button>
+                    />
                     <button
                       type="button"
                       className="mp-note-btn"
                       aria-expanded={isNoteOpen}
+                      aria-label={`Note for ${itemLabel}`}
                       onClick={() => handleToggleNote(it.itemId)}
                     >
                       <StickyNote size={16} strokeWidth={1.7} aria-hidden="true" />
@@ -397,11 +508,16 @@ export function MockReviewClient({
                     note={noteText}
                     busy={noteBusy}
                     error={noteError}
+                    itemLabel={itemLabel}
                     onSave={(text) => handleSaveNote(it.itemId, text)}
                     onClose={() => handleToggleNote(it.itemId)}
                   />
                 ) : noteText ? (
-                  <QuestionNotePreview note={noteText} onEdit={() => handleToggleNote(it.itemId)} />
+                  <QuestionNotePreview
+                    note={noteText}
+                    itemLabel={itemLabel}
+                    onEdit={() => handleToggleNote(it.itemId)}
+                  />
                 ) : null}
               </li>
             );

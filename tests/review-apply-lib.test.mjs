@@ -7,14 +7,26 @@ import {pathToFileURL} from 'node:url';
 import {
   UUID_RE, CLEARABLE, fail, sameQuestion, fixedQuestion, fixedCard, heldTarget,
   pyDumps, parseArgs, readRows, loadBank, patchBank, asLead, runPool, finishHold, applyItem,
+  formatReviewSummary, runReviewApply, runReviewCli,
 } from '../ops/review-apply-lib.mjs';
 
 const opts = (n = 4) => Array.from({length: n}, (_, i) => ({text: `o${i}`, rationale: `r${i}`}));
 
 function makeMockPool(handler) {
   const calls = [];
+  const events = [];
+  let ended = 0;
   const pool = {
     calls,
+    events,
+    get ended() { return ended; },
+    on(event, listener) {
+      events.push({event, listener});
+    },
+    async end() {
+      ended += 1;
+      calls.push({via: 'end'});
+    },
     async query(sql, params) {
       calls.push({via: 'pool', sql, params});
       return handler({via: 'pool', sql, params});
@@ -280,6 +292,248 @@ test('applyItem handles drop, reviseAction, and passthrough actions', async () =
   assert.equal(done.revised, 1);
   assert.deepEqual(afterCalls, [['item-2', 'ver-new']]);
   assert.ok(pool.calls.some((c) => c.sql?.includes('study_api.revise_approved')));
+});
+
+test('formatReviewSummary formats model, label, decision, and truncated note', () => {
+  assert.equal(
+    formatReviewSummary({label: 'final review', decision: 'keep', note: '  looks good  '}),
+    'model: external-1\nfinal review: keep\nnote: looks good',
+  );
+  assert.equal(
+    formatReviewSummary({model: 'gpt-5', label: 'rejected-items review', decision: 'fix', note: '   '}),
+    'model: gpt-5\nrejected-items review: fix\nnote: (none)',
+  );
+  assert.equal(
+    formatReviewSummary({label: 'held review', decision: 'keep', note: null}),
+    'model: external-1\nheld review: keep\nnote: (none)',
+  );
+  const long = 'x'.repeat(350);
+  assert.equal(
+    formatReviewSummary({label: 'final review', decision: 'fix', note: long}),
+    `model: external-1\nfinal review: fix\nnote: ${'x'.repeat(300)}`,
+  );
+});
+
+test('runReviewApply validates reviewer and admin UUIDs before reading files or opening pool', async () => {
+  let touched = false;
+  const base = {
+    dir: 'reviews/test',
+    statuses: ['in_review'],
+    done: {approved: 0, revised: 0, quarantined: 0, failed: 0},
+    plan: () => ({skip: 'invalid'}),
+    readReviewRows: async () => { touched = true; return {question: [], card: []}; },
+    loadBank: async () => { touched = true; return {byId: new Map(), cards: new Map()}; },
+    createPool: () => { touched = true; return makeMockPool(() => ({rows: []})); },
+  };
+  await assert.rejects(
+    () => runReviewApply({...base, reviewer: 'not-a-uuid', admin: '11111111-2222-3333-4444-555555555555'}),
+    (e) => e.usage === true && /--reviewer and --admin must be member uuids/.test(e.message),
+  );
+  await assert.rejects(
+    () => runReviewApply({...base, reviewer: '11111111-2222-3333-4444-555555555555', admin: ''}),
+    (e) => e.usage === true && /--reviewer and --admin must be member uuids/.test(e.message),
+  );
+  assert.equal(touched, false);
+});
+
+test('runReviewApply supports dry-run short-circuit, counter prefixing, and bare counters', async () => {
+  const reviewer = '11111111-2222-3333-4444-555555555555';
+  const admin = '66666666-7777-8888-9999-aaaaaaaaaaaa';
+
+  // Prefixed counters (question + card) in dryRun mode
+  const pool1 = makeMockPool(() => ({
+    rows: [
+      {item_id: 'item-q1', kind: 'question', version_id: 'ver-q1', status: 'in_review', body: {itemId: 'Q1'}},
+      {item_id: 'item-c1', kind: 'note', version_id: 'ver-c1', status: 'in_review', body: {conceptId: 'C1'}},
+    ],
+  }));
+  let afterCalled = false;
+  const res1 = await runReviewApply({
+    reviewer,
+    admin,
+    dir: 'reviews/final',
+    dryRun: true,
+    readReviewRows: async () => ({
+      question: [{id: 'Q1', decision: 'keep'}, {id: 'Q2', decision: 'keep'}],
+      card: [{conceptId: 'C1', decision: 'fix'}],
+    }),
+    loadBank: async () => ({
+      byId: new Map([['Q1', {id: 'Q1'}], ['Q2', {id: 'Q2'}]]),
+      cards: new Map([['C1', {conceptId: 'C1'}]]),
+    }),
+    createPool: () => pool1,
+    getReviewerModel: async () => 'external-1',
+    statuses: ['in_review'],
+    kinds: ['question', 'card'],
+    prefixCounters: true,
+    done: {approved: 0, revised: 0, quarantined: 0, held: 0, failed: 0},
+    plan: (_kind, row, cur) => (!cur ? {skip: 'not_in_review'} : {action: row.decision === 'fix' ? 'revise_approve' : 'approve'}),
+    reviseAction: 'revise_approve',
+    reviseFn: 'revise_in_review',
+    reviseNote: () => 'note',
+    afterRevise: async () => { afterCalled = true; },
+  });
+  assert.deepEqual(res1, {
+    planned: {'question:approve': 1, 'card:revise_approve': 1},
+    skipped: {'question:not_in_review': 1},
+    done: {approved: 0, revised: 0, quarantined: 0, held: 0, failed: 0},
+  });
+  assert.equal(afterCalled, false);
+  assert.equal(pool1.ended, 1);
+  assert.equal(pool1.events.some((e) => e.event === 'error'), true);
+  assert.deepEqual(pool1.calls[0].params, [['in_review']]);
+
+  // Bare counters with kindFilter: 'question'
+  const pool2 = makeMockPool(() => ({
+    rows: [{item_id: 'item-q1', kind: 'question', version_id: 'ver-q1', status: 'approved', body: {itemId: 'Q1'}}],
+  }));
+  const res2 = await runReviewApply({
+    reviewer,
+    admin,
+    dir: 'reviews/held',
+    dryRun: true,
+    readReviewRows: async () => ({
+      question: [{id: 'Q1', decision: 'keep'}, {id: 'Q2', decision: 'keep'}],
+      card: [],
+    }),
+    loadBank: async () => ({byId: new Map([['Q1', {id: 'Q1'}]]), cards: new Map()}),
+    createPool: () => pool2,
+    getReviewerModel: async () => 'external-1',
+    statuses: ['in_review', 'approved'],
+    kindFilter: 'question',
+    kinds: ['question'],
+    prefixCounters: false,
+    done: {approved: 0, revised: 0, cleared: 0, quarantined: 0, stillHeld: 0, failed: 0},
+    plan: (_kind, _row, cur) => (cur ? {action: 'finish'} : {skip: 'not_current'}),
+    reviseAction: 'revise_finish',
+    reviseFn: 'revise_approved',
+    reviseNote: () => 'note',
+    afterRevise: async () => {},
+  });
+  assert.deepEqual(res2, {
+    planned: {finish: 1},
+    skipped: {not_current: 1},
+    done: {approved: 0, revised: 0, cleared: 0, quarantined: 0, stillHeld: 0, failed: 0},
+  });
+  assert.equal(pool2.ended, 1);
+  assert.match(pool2.calls[0].sql, /i\.kind = \$2/);
+  assert.deepEqual(pool2.calls[0].params, [['in_review', 'approved'], 'question']);
+});
+
+test('runReviewApply executes live items, passes reviewer model, counts transient failures, and always closes pool', async () => {
+  const reviewer = '11111111-2222-3333-4444-555555555555';
+  const admin = '66666666-7777-8888-9999-aaaaaaaaaaaa';
+
+  const pool = makeMockPool(({via, sql}) => {
+    if (via === 'pool') {
+      return {
+        rows: [
+          {item_id: 'i-1', kind: 'question', version_id: 'v-1', status: 'rejected', body: {itemId: 'Q1'}},
+          {item_id: 'i-2', kind: 'question', version_id: 'v-2', status: 'rejected', body: {itemId: 'Q2'}},
+          {item_id: 'i-3', kind: 'question', version_id: 'v-3', status: 'rejected', body: {itemId: 'Q3'}},
+        ],
+      };
+    }
+    if (sql?.includes('revise_rejected')) return {rows: [{v: 'v-new'}]};
+    return {rows: []};
+  });
+
+  const seenModels = [];
+  const res = await runReviewApply({
+    reviewer,
+    admin,
+    dir: 'reviews/rejected',
+    dryRun: false,
+    concurrency: 2,
+    readReviewRows: async () => ({
+      question: [
+        {id: 'Q1', decision: 'fix', note: 'fixed'},
+        {id: 'Q2', decision: 'drop'},
+        {id: 'Q3', decision: 'keep'},
+      ],
+      card: [],
+    }),
+    loadBank: async () => ({
+      byId: new Map([['Q1', {}], ['Q2', {}], ['Q3', {}]]),
+      cards: new Map(),
+    }),
+    createPool: () => pool,
+    getReviewerModel: async () => 'claude-opus-test',
+    statuses: ['rejected', 'in_review', 'approved'],
+    kinds: ['question', 'card'],
+    prefixCounters: true,
+    done: {approved: 0, revised: 0, cleared: 0, quarantined: 0, stillHeld: 0, failed: 0},
+    plan: (_kind, row) => {
+      if (row.decision === 'drop') return {action: 'drop'};
+      if (row.decision === 'fix') return {action: 'revise_finish', body: {stem: 'new'}};
+      return {action: 'finish'};
+    },
+    reviseAction: 'revise_finish',
+    reviseFn: 'revise_rejected',
+    reviseNote: (w) => `note:${w.row.id}`,
+    afterRevise: async ({model, item, versionId, done}) => {
+      seenModels.push([item.row.id, model, versionId]);
+      if (item.row.id === 'Q3') throw new Error('transient network blip');
+      done.approved += 1;
+    },
+  });
+
+  assert.deepEqual(res, {
+    planned: {'question:revise_finish': 1, 'question:drop': 1, 'question:finish': 1},
+    skipped: {},
+    done: {approved: 1, revised: 1, cleared: 0, quarantined: 1, stillHeld: 0, failed: 1},
+  });
+  assert.deepEqual(seenModels.sort(), [
+    ['Q1', 'claude-opus-test', 'v-new'],
+    ['Q3', 'claude-opus-test', 'v-3'],
+  ]);
+  assert.equal(pool.ended, 1);
+
+  // Pool cleanup when an error occurs inside try (e.g. getReviewerModel failure)
+  const errPool = makeMockPool(() => ({rows: []}));
+  await assert.rejects(
+    () => runReviewApply({
+      reviewer,
+      admin,
+      dir: 'reviews/final',
+      readReviewRows: async () => ({question: [], card: []}),
+      loadBank: async () => ({byId: new Map(), cards: new Map()}),
+      createPool: () => errPool,
+      getReviewerModel: async () => { throw new Error('reviewer not found'); },
+      statuses: ['in_review'],
+      done: {approved: 0, revised: 0, quarantined: 0, held: 0, failed: 0},
+      plan: () => ({skip: 'invalid'}),
+    }),
+    /reviewer not found/,
+  );
+  assert.equal(errPool.ended, 1);
+
+  // Pool cleanup when a database error with e.code aborts runPool
+  const dbErr = Object.assign(new Error('constraint violation'), {code: '23505'});
+  const dbErrPool = makeMockPool(({via}) => (via === 'pool'
+    ? {rows: [{item_id: 'i-1', kind: 'question', version_id: 'v-1', status: 'in_review', body: {itemId: 'Q1'}}]}
+    : {rows: []}));
+  await assert.rejects(
+    () => runReviewApply({
+      reviewer,
+      admin,
+      dir: 'reviews/final',
+      readReviewRows: async () => ({question: [{id: 'Q1', decision: 'keep'}], card: []}),
+      loadBank: async () => ({byId: new Map([['Q1', {}]]), cards: new Map()}),
+      createPool: () => dbErrPool,
+      getReviewerModel: async () => 'external-1',
+      statuses: ['in_review'],
+      done: {approved: 0, revised: 0, quarantined: 0, held: 0, failed: 0},
+      plan: () => ({action: 'approve'}),
+      reviseAction: 'revise_approve',
+      reviseFn: 'revise_in_review',
+      reviseNote: () => 'note',
+      afterRevise: async () => { throw dbErr; },
+    }),
+    (e) => e === dbErr,
+  );
+  assert.equal(dbErrPool.ended, 1);
+  assert.equal(typeof runReviewCli, 'function');
 });
 
 test('no cross-script imports exist between the four review CLI scripts', async () => {

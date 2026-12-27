@@ -153,6 +153,7 @@ export function usePracticeSession({
   const [intervalPreview, setIntervalPreview] = useState<ConfidencePreview | null>(null);
   const [savedIds, setSavedIds] = useState<Set<string>>(() => new Set());
   const [saveBusy, setSaveBusy] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
   const [bookmarkTags, setBookmarkTags] = useState<BookmarkTag[]>(() =>
     PRESET_BOOKMARK_TAGS.map((p) => ({key: p.key, label: p.label, isPreset: true, count: 0})),
   );
@@ -182,7 +183,7 @@ export function usePracticeSession({
   const [reportOpen, setReportOpen] = useState(false);
   const questionRoot = useRef<HTMLDivElement>(null);
   const [shortcutsEnabled] = useShortcutsEnabled();
-  const {announcePolite} = useAnnouncer();
+  const {announceAssertive, announcePolite} = useAnnouncer();
 
   // Sync auth mode flags from localStorage when not explicitly provided via server props.
   useEffect(() => {
@@ -379,8 +380,9 @@ export function usePracticeSession({
     function onKey(event: KeyboardEvent) {
       if (document.querySelector('[data-reading-popover="true"]')) return;
       const target = event.target instanceof HTMLElement ? event.target : null;
+      const active = target ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
       const isTextField = Boolean(target?.closest('input,select,textarea,[contenteditable=true]'));
-      const isToolFocused = Boolean(target?.closest('[data-exam-tool="calculator"],[data-exam-tool="labs-search"]'));
+      const isToolFocused = Boolean(active?.closest('[data-exam-tool="calculator"],[data-exam-tool="labs"]'));
       const isInteractive = Boolean(target?.closest('button,a,summary'));
       const isRadio = target?.getAttribute('role') === 'radio';
 
@@ -472,16 +474,19 @@ export function usePracticeSession({
   const toggleSave = useCallback(
     async (targetItemId: string) => {
       if (saveBusy) return;
+      setSaveError(null);
       if (preview) {
         setSavedIds((prev) => {
           const next = new Set(prev);
-          if (next.has(targetItemId)) {
-            next.delete(targetItemId);
-            setItemTagsByItemId((tags) => ({...tags, [targetItemId]: []}));
-          } else {
+          const nextSaved = !next.has(targetItemId);
+          if (nextSaved) {
             next.add(targetItemId);
             void ensureBookmarkTagsLoaded();
+          } else {
+            next.delete(targetItemId);
+            setItemTagsByItemId((tags) => ({...tags, [targetItemId]: []}));
           }
+          announcePolite(nextSaved ? 'Question saved.' : 'Removed from saved.');
           return next;
         });
         return;
@@ -489,25 +494,29 @@ export function usePracticeSession({
       setSaveBusy(true);
       try {
         const r = await act.toggleSavedItemAction(targetItemId);
-        if (r.ok) {
-          setSavedIds((prev) => {
-            const next = new Set(prev);
-            if (r.data.saved) next.add(targetItemId);
-            else next.delete(targetItemId);
-            return next;
-          });
-          if (r.data.saved) {
-            void ensureBookmarkTagsLoaded();
-          } else {
-            setItemTagsByItemId((prev) => ({...prev, [targetItemId]: []}));
-            setTagError(null);
-          }
+        if (!r.ok) {
+          setSaveError(r.message);
+          announceAssertive(r.message);
+          return;
         }
+        setSavedIds((prev) => {
+          const next = new Set(prev);
+          if (r.data.saved) next.add(targetItemId);
+          else next.delete(targetItemId);
+          return next;
+        });
+        if (r.data.saved) {
+          void ensureBookmarkTagsLoaded();
+        } else {
+          setItemTagsByItemId((prev) => ({...prev, [targetItemId]: []}));
+          setTagError(null);
+        }
+        announcePolite(r.data.saved ? 'Question saved.' : 'Removed from saved.');
       } finally {
         setSaveBusy(false);
       }
     },
-    [act, ensureBookmarkTagsLoaded, preview, saveBusy],
+    [act, announceAssertive, announcePolite, ensureBookmarkTagsLoaded, preview, saveBusy],
   );
 
   const enqueueOfflineAnswer = useCallback(
@@ -633,6 +642,7 @@ export function usePracticeSession({
     setNoteOpen(false);
     setNoteError(null);
     setTagError(null);
+    setSaveError(null);
     setSyncState(null);
     setDeferredLocal(false);
   }, []);
@@ -643,6 +653,7 @@ export function usePracticeSession({
     intervalPreview,
     savedIds,
     saveBusy,
+    saveError,
     toggleSave,
     bookmarkTags,
     itemTagsByItemId,

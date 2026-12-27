@@ -181,12 +181,14 @@ async function BankPracticeContent({
 
   return (
     <QuizFlow
+      key={savedRun?.runId ?? seed}
       mode="bank"
       items={page.items}
       title={title}
       backHref={backHref}
       pagedRun={{
         runId: savedRun?.runId,
+        isCustom,
         seed,
         initialResumeCursor: parsedAt ? effectiveRawAt : null,
         initialPassed,

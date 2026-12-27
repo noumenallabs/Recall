@@ -7,7 +7,8 @@ import type {Confidence} from '../ui/ConfidenceStrip';
 import {useAnnouncer} from '../ui/LiveRegion';
 import type {Graded, StudyCard} from '../../lib/traps';
 import {applyOptionElimination, applyOptionSelection, type TextRange} from '../../lib/question-tools';
-import {newRequestKey, previewActions, realActions} from './actions';
+import {newRequestKey} from './actions';
+import {useStudentActions} from './actions-context';
 import {useReviewShortcuts} from './useReviewShortcuts';
 import {FocusHeader} from './FocusHeader';
 import {ReviewProvenance} from './ReviewProvenance';
@@ -22,7 +23,7 @@ type Phase = 'read' | 'test' | 'done';
 
 export function StudyFlow({initial, preview = false}: {initial: StudyCard | null; preview?: boolean}) {
   const {announcePolite} = useAnnouncer();
-  const act = preview ? previewActions : realActions;
+  const {actions: act} = useStudentActions();
   const [shortcutsEnabled] = useShortcutsEnabled();
   const [card, setCard] = useState<StudyCard | null>(initial);
   const [position, setPosition] = useState(1);
@@ -459,6 +460,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
       saved={session.savedIds.has(card.itemId)}
       onToggleSave={() => void session.toggleSave(card.itemId)}
       saveBusy={session.saveBusy}
+      saveError={session.saveError}
       bookmarkTags={session.bookmarkTags}
       assignedTags={session.itemTagsByItemId[card.itemId] ?? graded?.tags ?? []}
       tagBusyByKey={session.tagBusyByKey}

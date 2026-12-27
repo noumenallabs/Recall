@@ -8,7 +8,8 @@ import {SelectField} from '../ui/Field';
 import type {Confidence} from '../ui/ConfidenceStrip';
 import type {Graded, HuntItem, Subject} from '../../lib/traps';
 import {applyOptionElimination, applyOptionSelection, type TextRange} from '../../lib/question-tools';
-import {newRequestKey, previewActions, realActions} from './actions';
+import {newRequestKey} from './actions';
+import {useStudentActions} from './actions-context';
 import {FocusHeader} from './FocusHeader';
 import {ReviewProvenance} from './ReviewProvenance';
 import {PracticeSessionShell, PracticeSessionSummary} from './PracticeSessionShell';
@@ -32,7 +33,7 @@ export function HuntFlow({
   defaultSubject: Subject;
   preview?: boolean;
 }) {
-  const act = preview ? previewActions : realActions;
+  const {actions: act} = useStudentActions();
   const [subject, setSubject] = useState<Subject>(defaultSubject);
   const [phase, setPhase] = useState<Phase>('pick');
   const [items, setItems] = useState<HuntItem[]>([]);
@@ -401,6 +402,7 @@ export function HuntFlow({
       saved={session.savedIds.has(item.itemId)}
       onToggleSave={() => void session.toggleSave(item.itemId)}
       saveBusy={session.saveBusy}
+      saveError={session.saveError}
       bookmarkTags={session.bookmarkTags}
       assignedTags={session.itemTagsByItemId[item.itemId] ?? reveal?.tags ?? []}
       tagBusyByKey={session.tagBusyByKey}
