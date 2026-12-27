@@ -32,6 +32,8 @@ import {ExamTools} from './ExamTools';
 import {FocusHeader} from './FocusHeader';
 import {HighlightableStem} from './HighlightableStem';
 import {ReadingControlsButton} from './ReadingControlsButton';
+import {useShortcutsEnabled} from './shortcuts-pref';
+import {useReviewShortcuts} from './useReviewShortcuts';
 
 const PROFILES: ReadonlyArray<{id: MockProfileId; title: string; meta: string}> = [
   {id: 'neet-pg', title: 'NEET-PG', meta: 'Up to 180 questions · 5 sections · +4 / −1 · break-even 20%'},
@@ -222,6 +224,7 @@ export function ServerMockFlow({
 }) {
   const act = preview ? previewActions : realActions;
   const {announceAssertive} = useAnnouncer();
+  const [shortcutsEnabled] = useShortcutsEnabled();
   const [profile, setProfile] = useState<MockProfileId>(initialSession?.profileId ?? defaultProfile);
   const [session, setSession] = useState<ServerMockSession | null>(initialSession);
   const [items, setItems] = useState<ServerMockItem[]>(() => initialSession?.items ?? []);
@@ -496,6 +499,101 @@ export function ServerMockFlow({
       }));
   }, [activeSection, items]);
 
+  function goToQuestion(nextIdx: number) {
+    if (!activeSection) return;
+    const clamped = Math.max(activeSection.startIndex, Math.min(activeSection.endIndex - 1, nextIdx));
+    if (clamped === currentIndex) return;
+    setCurrentIndex(clamped);
+  }
+
+  function updateCurrent(patch: Partial<ServerMockItem>) {
+    if (!activeItem) return;
+    const delta = getQuestionTimer().consume();
+    const current = itemsRef.current[currentIndex] ?? activeItem;
+    const baseElapsed = current.elapsedMs ?? 0;
+    const nextElapsedMs =
+      delta > 0 || current.elapsedMs != null
+        ? Math.min(MAX_QUESTION_ELAPSED_MS, Math.max(0, baseElapsed + delta))
+        : undefined;
+    const next: ServerMockItem = {
+      ...current,
+      ...patch,
+      visited: true,
+      ...(nextElapsedMs !== undefined ? {elapsedMs: nextElapsedMs} : {}),
+    };
+    const updated = itemsRef.current.map((it, idx) => (idx === currentIndex ? next : it));
+    itemsRef.current = updated;
+    setItems(updated);
+    flusherRef.current?.markDirty({
+      itemIndex: next.itemIndex,
+      selectedIndices: next.selectedIndices,
+      confidence: next.confidence,
+      marked: next.marked,
+      visited: true,
+      ...(nextElapsedMs !== undefined ? {elapsedMs: nextElapsedMs} : {}),
+    });
+  }
+
+  function updateAnnotations(next: MockItemAnnotations) {
+    setAnnotations(next);
+    if (session && activeItem && typeof window !== 'undefined') {
+      writeMockAnnotations(window.sessionStorage, session.sessionId, activeItem.itemId, next);
+    }
+  }
+
+  function handleSelectOption(idx: number, multiple: boolean) {
+    if (!activeItem) return;
+    const next = applyOptionSelection(activeItem.selectedIndices, annotations.eliminated, idx, multiple);
+    updateCurrent({selectedIndices: next.selected});
+    if (next.eliminated.length !== annotations.eliminated.length) {
+      updateAnnotations({...annotations, eliminated: next.eliminated});
+    }
+  }
+
+  function handleToggleEliminate(idx: number) {
+    if (!activeItem) return;
+    const next = applyOptionElimination(activeItem.selectedIndices, annotations.eliminated, idx);
+    updateAnnotations({...annotations, eliminated: next.eliminated});
+    if (next.selected.length !== activeItem.selectedIndices.length) {
+      updateCurrent({selectedIndices: next.selected});
+    }
+  }
+
+  useReviewShortcuts({
+    enabled: Boolean(session && activeSection && activeItem) && !result && !confirmAdvance && !confirmSubmit,
+    phase: 'mock',
+    optionCount: activeItem?.options.length ?? 0,
+    hasSelection: (activeItem?.selectedIndices.length ?? 0) > 0,
+    locked: busy,
+    canAskConfidence: true,
+    onSelectOption: (idx) => {
+      if (!activeItem) return;
+      handleSelectOption(idx, activeItem.selectionKind === 'multiple');
+    },
+    onEliminateOption: (idx) => {
+      handleToggleEliminate(idx);
+    },
+    onSelectConfidence: (val) => {
+      if (!activeItem || activeItem.selectedIndices.length === 0) return;
+      updateCurrent({confidence: val});
+    },
+    onToggleMark: () => {
+      if (!activeItem) return;
+      updateCurrent({marked: !activeItem.marked});
+    },
+    onClear: () => {
+      if (!activeItem) return;
+      if (activeItem.selectedIndices.length === 0 && activeItem.confidence === null) return;
+      updateCurrent({selectedIndices: [], confidence: null});
+    },
+    onPrev: () => {
+      goToQuestion(currentIndex - 1);
+    },
+    onNext: () => {
+      goToQuestion(currentIndex + 1);
+    },
+  });
+
   // Result screen: "Where the marks went" (§7.2)
   if (result) {
     const confRows = [
@@ -705,63 +803,6 @@ export function ServerMockFlow({
       unopenedSections > 0 ? `${unopenedSections} ${unopenedSections === 1 ? 'section hasn’t' : 'sections haven’t'} been opened.` : null,
     ].filter(Boolean).join(' ');
 
-    function goToQuestion(nextIdx: number) {
-      if (!activeSection) return;
-      const clamped = Math.max(activeSection.startIndex, Math.min(activeSection.endIndex - 1, nextIdx));
-      if (clamped === currentIndex) return;
-      setCurrentIndex(clamped);
-    }
-
-    function updateCurrent(patch: Partial<ServerMockItem>) {
-      const delta = getQuestionTimer().consume();
-      const current = itemsRef.current[currentIndex] ?? item;
-      const baseElapsed = current.elapsedMs ?? 0;
-      const nextElapsedMs =
-        delta > 0 || current.elapsedMs != null
-          ? Math.min(MAX_QUESTION_ELAPSED_MS, Math.max(0, baseElapsed + delta))
-          : undefined;
-      const next: ServerMockItem = {
-        ...current,
-        ...patch,
-        visited: true,
-        ...(nextElapsedMs !== undefined ? {elapsedMs: nextElapsedMs} : {}),
-      };
-      const updated = itemsRef.current.map((it, idx) => (idx === currentIndex ? next : it));
-      itemsRef.current = updated;
-      setItems(updated);
-      flusherRef.current?.markDirty({
-        itemIndex: next.itemIndex,
-        selectedIndices: next.selectedIndices,
-        confidence: next.confidence,
-        marked: next.marked,
-        visited: true,
-        ...(nextElapsedMs !== undefined ? {elapsedMs: nextElapsedMs} : {}),
-      });
-    }
-
-    function updateAnnotations(next: MockItemAnnotations) {
-      setAnnotations(next);
-      if (session && typeof window !== 'undefined') {
-        writeMockAnnotations(window.sessionStorage, session.sessionId, item.itemId, next);
-      }
-    }
-
-    function handleSelectOption(idx: number, multiple: boolean) {
-      const next = applyOptionSelection(item.selectedIndices, annotations.eliminated, idx, multiple);
-      updateCurrent({selectedIndices: next.selected});
-      if (next.eliminated.length !== annotations.eliminated.length) {
-        updateAnnotations({...annotations, eliminated: next.eliminated});
-      }
-    }
-
-    function handleToggleEliminate(idx: number) {
-      const next = applyOptionElimination(item.selectedIndices, annotations.eliminated, idx);
-      updateAnnotations({...annotations, eliminated: next.eliminated});
-      if (next.selected.length !== item.selectedIndices.length) {
-        updateCurrent({selectedIndices: next.selected});
-      }
-    }
-
     return (
       <div className="student-stack focus-session" data-mock-active="true">
         <header className="mp-mock-bar">
@@ -839,6 +880,7 @@ export function ServerMockFlow({
                       state={isSelected ? 'selected' : isEliminated ? 'eliminated' : 'idle'}
                       role="checkbox"
                       aria-checked={isSelected}
+                      aria-keyshortcuts={shortcutsEnabled ? letter(idx) : undefined}
                       onClick={() => handleSelectOption(idx, true)}
                       onToggleEliminate={() => handleToggleEliminate(idx)}
                     >
@@ -863,6 +905,7 @@ export function ServerMockFlow({
                       {...optionProps}
                       letter={letter(idx)}
                       state={checked ? 'selected' : isEliminated ? 'eliminated' : 'idle'}
+                      aria-keyshortcuts={shortcutsEnabled ? letter(idx) : undefined}
                       onToggleEliminate={() => handleToggleEliminate(idx)}
                     >
                       {item.options[idx]}
@@ -878,6 +921,7 @@ export function ServerMockFlow({
                 label="How sure are you? (optional)"
                 value={item.confidence}
                 disabled={item.selectedIndices.length === 0}
+                showShortcuts={shortcutsEnabled}
                 onChange={(val: Confidence) => updateCurrent({confidence: val})}
               />
             </div>
@@ -886,30 +930,38 @@ export function ServerMockFlow({
               <Button
                 variant="secondary"
                 aria-pressed={item.marked}
+                aria-keyshortcuts={shortcutsEnabled ? 'm' : undefined}
                 onClick={() => updateCurrent({marked: !item.marked})}
               >
                 {item.marked ? 'Marked for review' : 'Mark for review'}
+                {shortcutsEnabled ? <kbd className="mp-kbd" aria-hidden="true">M</kbd> : null}
               </Button>
               <Button
                 variant="ghost"
                 disabled={item.selectedIndices.length === 0 && item.confidence === null}
+                aria-keyshortcuts={shortcutsEnabled ? 'x' : undefined}
                 onClick={() => updateCurrent({selectedIndices: [], confidence: null})}
               >
                 Clear
+                {shortcutsEnabled ? <kbd className="mp-kbd" aria-hidden="true">X</kbd> : null}
               </Button>
               <Button
                 variant="secondary"
                 disabled={currentIndex <= activeSection.startIndex}
+                aria-keyshortcuts={shortcutsEnabled ? 'p' : undefined}
                 onClick={() => goToQuestion(currentIndex - 1)}
               >
                 Previous
+                {shortcutsEnabled ? <kbd className="mp-kbd" aria-hidden="true">P</kbd> : null}
               </Button>
               <Button
                 variant="secondary"
                 disabled={currentIndex >= activeSection.endIndex - 1}
+                aria-keyshortcuts={shortcutsEnabled ? 'n Enter' : 'Enter'}
                 onClick={() => goToQuestion(currentIndex + 1)}
               >
                 Next
+                {shortcutsEnabled ? <kbd className="mp-kbd" aria-hidden="true">N</kbd> : null}
               </Button>
             </div>
           </div>

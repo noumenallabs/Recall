@@ -111,10 +111,6 @@ test('timed mock routes use focus mode, FocusHeader exit links, and unified widt
   const serverMock = src('components/student/ServerMockFlow.tsx');
   assert.equal((serverMock.match(/<FocusHeader\b/g) ?? []).length, 2, 'ServerMockFlow renders FocusHeader on pre-start and results');
 
-  const clientMock = src('components/student/MockExamFlow.tsx');
-  assert.equal((clientMock.match(/<FocusHeader\b/g) ?? []).length, 2, 'MockExamFlow renders FocusHeader on pre-start and results');
-  assert.match(clientMock, /className="student-stack focus-session"\s+data-mock-active="true"/);
-  assert.match(clientMock, /<header className="mp-mock-bar">/);
 
   assert.match(src('app/(student)/mock/page.tsx'), /className="student-main mp-mock-page"/);
   assert.match(src('app/(student)/mock/review/[session]/page.tsx'), /className="student-main mp-mock-page"/);

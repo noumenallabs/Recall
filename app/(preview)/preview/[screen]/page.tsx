@@ -49,6 +49,7 @@ import type {
   QuizItem,
   Receipt,
   RecentMockRow,
+  ServerMockSession,
   StudyCard,
   SuspendedItemRow,
   TodayTrapSummary,
@@ -278,7 +279,65 @@ const MOCK_REVIEW_ITEMS: MockReviewItem[] = [
     saved: true,
     note: "Remember: option A is the primary branch; do not confuse with option B's proximal course.",
   },
+  {
+    itemIndex: 7,
+    itemId: '00000000-0000-4000-8000-000000000008',
+    versionId: '11111111-0000-4000-8000-000000000008',
+    sectionIndex: 0,
+    title: 'Fixture concept B',
+    subject: 'Physiology',
+    stem: 'Fixture mock question 8: which placeholder mechanism explains the reflex?',
+    options: [
+      {text: 'Fixture option one', rationale: null},
+      {text: 'Fixture option two', rationale: 'Placeholder rationale explaining why option B is the key.'},
+      {text: 'Fixture option three', rationale: null},
+      {text: 'Fixture option four', rationale: null},
+    ],
+    selectedIndices: [1],
+    answerIndices: [1],
+    confidence: 'sure',
+    marked: false,
+    outcome: 'correct',
+    saved: false,
+    note: null,
+  },
 ];
+
+const PREVIEW_SERVER_MOCK_SESSION: ServerMockSession = {
+  sessionId: '00000000-0000-4000-8000-000000000099',
+  profileId: 'neet-pg',
+  startedAt: '2026-12-12T06:00:00Z',
+  deadlineAt: '2026-12-12T06:30:00Z',
+  serverNow: '2026-12-12T06:00:00Z',
+  totalItems: QUIZ.length,
+  activeSectionIndex: 0,
+  lastVisitedIndex: 0,
+  sections: [
+    {
+      index: 0,
+      label: 'Section 1',
+      startIndex: 0,
+      endIndex: 3,
+      deadlineAt: '2026-12-12T06:30:00Z',
+      locked: false,
+    },
+  ],
+  items: QUIZ.map((item, idx) => ({
+    itemIndex: idx,
+    sectionIndex: 0,
+    itemId: item.itemId,
+    versionId: item.versionId,
+    selectionKind: 'single',
+    subject: ['Anatomy', 'Pathology', 'Medicine'][idx % 3],
+    stem: item.stem,
+    options: item.options,
+    selectedIndices: [],
+    confidence: null,
+    marked: false,
+    visited: idx === 0,
+    elapsedMs: 0,
+  })),
+};
 
 const PAUSED_ITEMS: SuspendedItemRow[] = [
   {
@@ -562,7 +621,7 @@ function screen(name: string, query: Record<string, string | string[] | undefine
     case 'hunt':
       return <HuntFlow subjects={SUBJECTS} defaultSubject="Anatomy" preview />;
     case 'mock':
-      return <ServerMockFlow preview />;
+      return <ServerMockFlow initialSession={q('mode') === 'server' ? PREVIEW_SERVER_MOCK_SESSION : null} preview />;
     case 'mock-review':
       return (
         <div className="student-stack focus-session">

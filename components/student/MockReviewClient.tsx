@@ -9,6 +9,7 @@ import {Bookmark, ChevronRight, StickyNote} from 'lucide-react';
 import {previewActions, realActions, type StudentActions} from './actions';
 import {QuestionIssueForm} from './QuestionIssueForm';
 import {QuestionNoteEditor, QuestionNotePreview} from './QuestionNoteEditor';
+import {useShortcutsEnabled} from './shortcuts-pref';
 import type {MockReviewItem} from '../../lib/traps';
 import {NEET_PG_TARGET_SEC, classifyPace, formatQuestionDuration} from '../../lib/pacing';
 
@@ -34,6 +35,16 @@ function itemPace(it: MockReviewItem) {
   return classifyPace(it.elapsedMs, it.targetSeconds ?? NEET_PG_TARGET_SEC, it.outcome);
 }
 
+function isEditableOrFormTarget(target: HTMLElement | null): boolean {
+  if (!target) return false;
+  if (target.isContentEditable) return true;
+  return Boolean(
+    target.closest(
+      'input,select,textarea,[contenteditable=true],[contenteditable=""],.mp-note-panel,.mp-review-card__report',
+    ),
+  );
+}
+
 export function MockReviewClient({
   sessionId,
   items,
@@ -47,8 +58,10 @@ export function MockReviewClient({
 }) {
   const act: MockReviewActions = actions ?? (preview ? previewActions : realActions);
   const {announceAssertive, announcePolite} = useAnnouncer();
+  const [shortcutsEnabled] = useShortcutsEnabled();
   const [filter, setFilter] = useState<ReviewFilter>('all');
   const hasInteractedRef = useRef(false);
+  const cardRefs = useRef<Array<HTMLLIElement | null>>([]);
 
   const [savedByItemId, setSavedByItemId] = useState<Record<string, boolean>>(() => {
     const map: Record<string, boolean> = {};
@@ -111,6 +124,50 @@ export function MockReviewClient({
         return items;
     }
   }, [filter, items]);
+
+  useEffect(() => {
+    cardRefs.current.length = visible.length;
+  }, [visible.length]);
+
+  useEffect(() => {
+    if (!shortcutsEnabled || visible.length === 0) return;
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      if (document.querySelector('[data-reading-popover="true"]')) return;
+      const target = event.target instanceof HTMLElement ? event.target : null;
+      if (isEditableOrFormTarget(target)) return;
+
+      const lower = event.key.toLowerCase();
+      const direction = lower === 'j' || lower === 'n' ? 1 : lower === 'k' || lower === 'p' ? -1 : 0;
+      if (direction === 0) return;
+
+      const cards = cardRefs.current.slice(0, visible.length);
+      const activeEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      const currentIdx = activeEl
+        ? cards.findIndex((card) => Boolean(card && (card === activeEl || card.contains(activeEl))))
+        : -1;
+
+      const nextIdx =
+        currentIdx === -1
+          ? direction > 0
+            ? 0
+            : visible.length - 1
+          : Math.max(0, Math.min(visible.length - 1, currentIdx + direction));
+
+      const nextCard = cards[nextIdx];
+      if (!nextCard) return;
+
+      event.preventDefault();
+      nextCard.focus({preventScroll: true});
+      const reducedMotion =
+        typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      nextCard.scrollIntoView({block: 'nearest', behavior: reducedMotion ? 'auto' : 'smooth'});
+    }
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [shortcutsEnabled, visible.length]);
 
   useEffect(() => {
     if (!hasInteractedRef.current) return;
@@ -219,7 +276,7 @@ export function MockReviewClient({
         </section>
       ) : (
         <ol className="mp-review-list" aria-label="Mock review questions">
-          {visible.map((it) => {
+          {visible.map((it, idx) => {
             const pace = itemPace(it);
             const hasTime = typeof it.elapsedMs === 'number' && Number.isFinite(it.elapsedMs);
             const durationText = hasTime ? formatQuestionDuration(it.elapsedMs) : null;
@@ -242,7 +299,14 @@ export function MockReviewClient({
                   rationale.length > 0,
               );
             return (
-              <li key={it.itemIndex} className="ui-card student-section mp-review-card">
+              <li
+                key={it.itemIndex}
+                ref={(node) => {
+                  cardRefs.current[idx] = node;
+                }}
+                tabIndex={-1}
+                className="ui-card student-section mp-review-card"
+              >
                 <div className="mp-review-card__meta">
                   <p className="ui-small student-muted ui-num">
                     Q{it.itemIndex + 1} · Section {it.sectionIndex + 1} · {it.subject} · {it.title}
