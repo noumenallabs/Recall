@@ -582,6 +582,51 @@ export async function mockBundle():Promise<MockBundle|null>{
  }
 }
 
+export type BankBundle={
+ subjects:BankSubject[]|null;
+ poolCounts:BankSourceCounts|null;
+ savedSize:10|20|50;
+ contrasts:ContrastCard[]|null;
+ prefs:Prefs|null;
+ recentRuns:CustomRun[]|null;
+};
+
+/** Loads Questions hub datasets in one reviewDb checkout and round trip, falling back on 42883. */
+export async function bankBundle():Promise<BankBundle|null>{
+ const sqls=[
+  'select traps.bank_subjects() as r',
+  "select traps.bank_pool_source_counts(null::text[],null,'any') as r",
+  'select traps.get_set_size() as r',
+  'select traps.list_released_contrasts() as r',
+  'select traps.student_prefs() as r',
+  'select traps.recent_custom_runs(5) as r',
+ ];
+ try{
+  const res=await asVerifiedOnceBatch(sqls,'bank');
+  if(!res)return null;
+  const poolCounts=unwrapRow<BankSourceCounts>(res[1])??await bankSourceCounts(null);
+  return {
+   subjects:unwrapRow<BankSubject[]>(res[0]),
+   poolCounts,
+   savedSize:normalizeSetSize(unwrapRow<number>(res[2])),
+   contrasts:unwrapRow<ContrastCard[]>(res[3]),
+   prefs:unwrapRow<Prefs>(res[4]),
+   recentRuns:unwrapRow<CustomRun[]>(res[5]),
+  };
+ }catch(e){
+  if(errorCode(e)!=='42883')throw e;
+  const [subjects,poolCounts,savedSize,contrasts,prefs,recentRuns]=await Promise.all([
+   bankSubjects(),
+   bankPoolSourceCounts(null,null,'any').then((c)=>c??bankSourceCounts(null)),
+   getSetSize(),
+   listReleasedContrasts(),
+   studentPrefs(),
+   recentCustomRuns(5),
+  ]);
+  return {subjects,poolCounts,savedSize,contrasts,prefs,recentRuns};
+ }
+}
+
 export type BankSubjectBundle={
  concepts:BankConcept[]|null;
  poolCounts:BankSourceCounts|null;

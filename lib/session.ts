@@ -365,7 +365,7 @@ export async function guestUpgradeResolveConflict(
 }
 
 export { errorCode };
-export type RuntimeTiming = 'rpc' | 'answer' | 'home' | 'progress' | 'daily' | 'settings' | 'traps' | 'mock' | 'bank-subject' | 'bank-practice';
+export type RuntimeTiming = 'rpc' | 'answer' | 'home' | 'progress' | 'daily' | 'settings' | 'traps' | 'mock' | 'bank' | 'bank-subject' | 'bank-practice';
 
 async function withVerifiedSession<T>(
  run:(c:import('pg').PoolClient, userId:string, lap:()=>number)=>Promise<T>,
