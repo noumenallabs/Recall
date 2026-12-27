@@ -93,6 +93,9 @@ jobs:
           - suite: lab
             script: test:e2e:lab
             results_dir: lab-test-results
+          - suite: shortcuts
+            script: test:e2e:shortcuts
+            results_dir: shortcuts-test-results
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

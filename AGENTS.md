@@ -67,6 +67,7 @@ npm run test:e2e:traps
 npm run test:e2e:guest
 npm run test:e2e:paging
 npm run test:e2e:lab
+npm run test:e2e:shortcuts
 npm run test:draft-native
 npm run test:e2e:draft
 npm run test:restore
