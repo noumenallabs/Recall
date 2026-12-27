@@ -65,7 +65,6 @@ const SHADOW_OK = /^(?:none(?:\s*!important)?|var\(--(?:shadow|ring)-[a-z0-9-]+\
 const MAX_INLINE_STYLES = 87;
 const INLINE_STYLE_ALLOW = new Set(['app/opengraph-image.tsx']);
 const ZERO_INLINE_STYLE_FILES = [
-  'components/student/MockExamFlow.tsx',
   'components/student/CountdownPlanner.tsx',
   'components/ui/PwaManager.tsx',
   'components/student/CalibrationCoach.tsx',

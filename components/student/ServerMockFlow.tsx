@@ -26,7 +26,7 @@ import {
   getTargetSeconds,
   type ActiveQuestionTimer,
 } from '../../lib/pacing';
-import {realActions} from './actions';
+import {previewActions, realActions} from './actions';
 import {formatDay} from './format';
 import {ExamTools} from './ExamTools';
 import {FocusHeader} from './FocusHeader';
@@ -213,11 +213,14 @@ export function ServerMockFlow({
   defaultProfile = 'neet-pg',
   initialSession = null,
   recent = [],
+  preview = false,
 }: {
   defaultProfile?: MockProfileId;
   initialSession?: ServerMockSession | null;
   recent?: ReadonlyArray<RecentMockRow>;
+  preview?: boolean;
 }) {
+  const act = preview ? previewActions : realActions;
   const {announceAssertive} = useAnnouncer();
   const [profile, setProfile] = useState<MockProfileId>(initialSession?.profileId ?? defaultProfile);
   const [session, setSession] = useState<ServerMockSession | null>(initialSession);
@@ -276,9 +279,9 @@ export function ServerMockFlow({
   const initFlusher = useCallback((sessionId: string) => {
     flusherRef.current?.dispose();
     flusherRef.current = createMockAnswerFlusher({
-      saveBatch: (answers) => realActions.saveMockAnswersAction({sessionId, answers}),
+      saveBatch: (answers) => act.saveMockAnswersAction({sessionId, answers}),
     });
-  }, []);
+  }, [act]);
 
   useEffect(() => {
     if (initialSession && !flusherRef.current) {
@@ -314,7 +317,7 @@ export function ServerMockFlow({
     if (busy) return;
     setBusy(true);
     setError(null);
-    const r = await realActions.startMockAction(profile);
+    const r = await act.startMockAction(profile);
     setBusy(false);
     if (!r.ok || !r.data) {
       const msg = r.ok ? 'Could not start mock.' : r.message;
@@ -360,7 +363,7 @@ export function ServerMockFlow({
 
   const finishMock = useCallback(async (reason: 'manual' | 'timer' = 'manual') => {
     const transition = await runTransition(reason, (activeSession) =>
-      realActions.submitMockAction(activeSession.sessionId),
+      act.submitMockAction(activeSession.sessionId),
     );
     if (!transition) return;
     const {session: activeSession, result: r} = transition;
@@ -398,11 +401,11 @@ export function ServerMockFlow({
     setSession(null);
     setConfirmAdvance(false);
     setConfirmSubmit(false);
-  }, [announceAssertive, getQuestionTimer, runTransition]);
+  }, [act, announceAssertive, getQuestionTimer, runTransition]);
 
   const advanceSection = useCallback(async (reason: 'manual' | 'timer' = 'manual') => {
     const transition = await runTransition(reason, (activeSession) =>
-      realActions.advanceMockSectionAction(activeSession.sessionId, activeSession.activeSectionIndex),
+      act.advanceMockSectionAction(activeSession.sessionId, activeSession.activeSectionIndex),
     );
     if (!transition) return;
     const {result: r} = transition;
@@ -412,7 +415,7 @@ export function ServerMockFlow({
       return;
     }
     applySession(r.data);
-  }, [applySession, getQuestionTimer, runTransition]);
+  }, [act, applySession, getQuestionTimer, runTransition]);
 
   const activeSection = useMemo(() => (session ? getActiveSection(session) : null), [session]);
   const activeItem = session ? (items[currentIndex] ?? null) : null;

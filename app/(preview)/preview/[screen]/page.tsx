@@ -15,7 +15,7 @@ import {TrapsView, parseTab} from '../../../../components/student/TrapsView';
 import {BankHub} from '../../../../components/student/BankHub';
 import {parseBankTab} from '../../../../lib/bank-tabs';
 import {QuizFlow} from '../../../../components/student/QuizFlow';
-import {MockExamFlow} from '../../../../components/student/MockExamFlow';
+import {ServerMockFlow} from '../../../../components/student/ServerMockFlow';
 import {MockReviewClient} from '../../../../components/student/MockReviewClient';
 import Landing from '../../../../components/Landing';
 import {ProgressView} from '../../../../components/student/ProgressView';
@@ -562,11 +562,7 @@ function screen(name: string, query: Record<string, string | string[] | undefine
     case 'hunt':
       return <HuntFlow subjects={SUBJECTS} defaultSubject="Anatomy" preview />;
     case 'mock':
-      return (
-        <MockExamFlow
-          items={QUIZ.map((item, idx) => ({...item, subject: ['Anatomy', 'Pathology', 'Medicine'][idx % 3], answerIndices: [idx % 4]}))}
-        />
-      );
+      return <ServerMockFlow preview />;
     case 'mock-review':
       return (
         <div className="student-stack focus-session">

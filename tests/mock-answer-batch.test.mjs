@@ -311,8 +311,8 @@ test('source-level regression guards: submit flush barrier, visibility flush, un
   const drainMatches = flow.match(/flusherRef\.current\?\.drain\(\)/g) ?? [];
   assert.equal(drainMatches.length, 1, 'flusherRef.current?.drain() should appear once in the shared transition helper');
   const drainPos = flow.indexOf('flusherRef.current?.drain()');
-  const submitPos = flow.indexOf('realActions.submitMockAction');
-  const advancePos = flow.indexOf('realActions.advanceMockSectionAction');
+  const submitPos = flow.indexOf('act.submitMockAction');
+  const advancePos = flow.indexOf('act.advanceMockSectionAction');
   assert.ok(drainPos > 0 && submitPos > drainPos, 'drain() must execute before submitMockAction');
   assert.ok(advancePos > drainPos, 'drain() must execute before advanceMockSectionAction');
 
