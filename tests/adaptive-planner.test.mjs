@@ -592,3 +592,160 @@ test('inverted planner queries, composite bundles, EXPLAIN plans, and bounded bu
     if (!(err instanceof RollbackSentinel)) throw err;
   }
 });
+
+test('traps.save_push_subscription caps stored endpoints per student and traps.reminder_candidates truncates oversized legacy rows', async (t) => {
+  const db = new PGlite();
+  t.after(() => db.close());
+  await loadMigrations(db);
+
+  const mkStudent = async () => {
+    const id = crypto.randomUUID();
+    await db.query(
+      "insert into gate.members(user_id, role, credential_verified_at) values($1, 'student', now())",
+      [id],
+    );
+    return id;
+  };
+
+  const s1 = await mkStudent();
+  const s2 = await mkStudent();
+  const sLegacy = await mkStudent();
+
+  const asStudent = async (userId, expression, args = []) =>
+    db.transaction(async (tx) => {
+      await tx.exec('set local role recall_web');
+      await tx.query("select set_config('request.jwt.claims', $1, true)", [
+        JSON.stringify({sub: userId}),
+      ]);
+      return tx.query(`select ${expression} as res`, args);
+    });
+
+  const asCron = async (expression, args = []) =>
+    db.transaction(async (tx) => {
+      await tx.exec('set local role recall_web');
+      return tx.query(`select ${expression} as res`, args);
+    });
+
+  // Register a subscription for s2 first to ensure eviction is strictly scoped per student
+  await asStudent(s2, 'traps.save_push_subscription($1, $2, $3)', [
+    'https://push.example/other-student',
+    'p256dh-other-1234',
+    'auth-other-1234',
+  ]);
+
+  // Register 12 distinct endpoints for s1; only the 5 newest should remain
+  for (let i = 1; i <= 12; i++) {
+    await asStudent(s1, 'traps.save_push_subscription($1, $2, $3)', [
+      `https://push.example/s1/${String(i).padStart(2, '0')}`,
+      `p256dh-key-${i}-1234`,
+      `auth-key-${i}-1234`,
+    ]);
+  }
+
+  const s1Rows = (
+    await db.query(
+      'select endpoint, p256dh from traps.push_subscriptions where student_id = $1 order by created_at desc, endpoint desc',
+      [s1],
+    )
+  ).rows;
+  assert.equal(s1Rows.length, 5, 's1 must be capped at 5 stored push subscriptions');
+  assert.deepEqual(
+    s1Rows.map((r) => r.endpoint).sort(),
+    [
+      'https://push.example/s1/08',
+      'https://push.example/s1/09',
+      'https://push.example/s1/10',
+      'https://push.example/s1/11',
+      'https://push.example/s1/12',
+    ],
+  );
+
+  // Refreshing the oldest retained endpoint (08) updates its keys and keeps it when a lexicographically smaller new endpoint arrives
+  await asStudent(s1, 'traps.save_push_subscription($1, $2, $3)', [
+    'https://push.example/s1/08',
+    'p256dh-refreshed-08',
+    'auth-refreshed-08',
+  ]);
+  await asStudent(s1, 'traps.save_push_subscription($1, $2, $3)', [
+    'https://aaa.example/new-device',
+    'p256dh-new-device',
+    'auth-new-device',
+  ]);
+
+  const s1AfterRefresh = (
+    await db.query(
+      'select endpoint, p256dh from traps.push_subscriptions where student_id = $1 order by endpoint',
+      [s1],
+    )
+  ).rows;
+  assert.equal(s1AfterRefresh.length, 5);
+  assert.ok(
+    s1AfterRefresh.some((r) => r.endpoint === 'https://aaa.example/new-device'),
+    'newly registered endpoint must be retained even if lexicographically smaller',
+  );
+  assert.ok(
+    s1AfterRefresh.some(
+      (r) => r.endpoint === 'https://push.example/s1/08' && r.p256dh === 'p256dh-refreshed-08',
+    ),
+    'refreshed endpoint must keep updated credentials and avoid eviction',
+  );
+
+  // s2's subscription is completely unaffected
+  const s2Count = (
+    await db.query('select count(*)::int as c from traps.push_subscriptions where student_id = $1', [s2])
+  ).rows[0].c;
+  assert.equal(s2Count, 1);
+
+  // Pre-existing oversized rows (inserted directly as superuser) are safely truncated to newest 5 by traps.reminder_candidates
+  const conceptId = 'MED-push-cap';
+  const itemId = crypto.randomUUID();
+  const versionId = crypto.randomUUID();
+  await db.query(
+    "insert into traps.concepts(concept_id, subject, title) values($1, 'Medicine', 'Push cap concept')",
+    [conceptId],
+  );
+  await db.query("insert into gate.items(id, kind, tier, purpose) values($1, 'question', 'C', 'normal')", [itemId]);
+  await db.query(
+    `insert into gate.versions(id, item_id, body)
+     values($1::uuid, $2::uuid, jsonb_build_object('itemId', $2::uuid::text, 'conceptId', $3::text, 'title', 'Q', 'stem', 'S?', 'answerIndex', 0, 'options', jsonb_build_array(jsonb_build_object('text', 'A', 'rationale', 'R'))))`,
+    [versionId, itemId, conceptId],
+  );
+  await db.query(
+    `insert into traps.published(item_id, version_id, kind, concept_id, body)
+     values($1::uuid, $2::uuid, 'question', $3::text, jsonb_build_object('itemId', $1::uuid::text, 'conceptId', $3::text, 'title', 'Q', 'stem', 'S?', 'answerIndex', 0, 'options', jsonb_build_array(jsonb_build_object('text', 'A', 'rationale', 'R'))))`,
+    [itemId, versionId, conceptId],
+  );
+  const today = (await db.query('select traps.today()::text as d')).rows[0].d;
+  await db.query(
+    `insert into traps.prefs(student_id, exam, reminder, reminder_tz, reminder_enabled, reminder_channel)
+     values($1, 'neetpg', '08:30', 'Asia/Kolkata', true, 'push')`,
+    [sLegacy],
+  );
+  await db.query(
+    `insert into traps.item_schedule(student_id, item_id, concept_id, interval_days, due_on, reps, lapses, last_at)
+     values($1, $2, $3, 1, $4::date, 0, 1, now() - interval '2 days')`,
+    [sLegacy, itemId, conceptId, today],
+  );
+  for (let i = 1; i <= 12; i++) {
+    await db.query(
+      `insert into traps.push_subscriptions(student_id, endpoint, p256dh, auth, created_at)
+       values($1, $2, 'p256dh-legacy-key', 'auth-legacy-key', '2027-03-01T00:00:00Z'::timestamptz + ($3 * interval '1 minute'))`,
+      [sLegacy, `https://push.example/legacy/${String(i).padStart(2, '0')}`, i],
+    );
+  }
+
+  const candidates = (await asCron('traps.reminder_candidates()')).rows[0].res;
+  const legacyCand = candidates.find((c) => c.studentId === sLegacy);
+  assert.ok(legacyCand, 'sLegacy must appear in reminder_candidates');
+  assert.equal(legacyCand.pushSubscriptions.length, 5, 'reminder_candidates must truncate pushSubscriptions to 5');
+  assert.deepEqual(
+    legacyCand.pushSubscriptions.map((s) => s.endpoint),
+    [
+      'https://push.example/legacy/12',
+      'https://push.example/legacy/11',
+      'https://push.example/legacy/10',
+      'https://push.example/legacy/09',
+      'https://push.example/legacy/08',
+    ],
+  );
+});
