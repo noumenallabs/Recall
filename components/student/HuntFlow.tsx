@@ -126,7 +126,7 @@ export function HuntFlow({
       return;
     }
     session.setSyncState('saved');
-    session.hydrateRevealMeta(item.itemId, {saved: r.data.saved, note: r.data.note});
+    session.hydrateRevealMeta(item.itemId, {saved: r.data.saved, note: r.data.note, tags: r.data.tags});
     setReveal(r.data);
     setAnswers((list) => [
       ...list,
@@ -401,6 +401,12 @@ export function HuntFlow({
       saved={session.savedIds.has(item.itemId)}
       onToggleSave={() => void session.toggleSave(item.itemId)}
       saveBusy={session.saveBusy}
+      bookmarkTags={session.bookmarkTags}
+      assignedTags={session.itemTagsByItemId[item.itemId] ?? reveal?.tags ?? []}
+      tagBusyByKey={session.tagBusyByKey}
+      tagError={session.tagError}
+      onToggleTag={(tagKey) => session.toggleItemTag(item.itemId, tagKey)}
+      onCreateTag={(label) => session.createAndAttachTag(item.itemId, label)}
       queuedCount={session.queuedCount}
       queuedVersionChanged={session.queuedVersionChanged}
       sessionExpired={session.sessionExpired}

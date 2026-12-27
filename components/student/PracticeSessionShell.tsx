@@ -6,6 +6,7 @@ import {Button, LinkButton} from '../ui/Button';
 import {useAnnouncer} from '../ui/LiveRegion';
 import type {Confidence, ConfidencePreview} from '../ui/ConfidenceStrip';
 import type {ContrastCard, Graded} from '../../lib/traps';
+import type {BookmarkTag} from '../../lib/bookmark-tags';
 import type {TextRange} from '../../lib/question-tools';
 import type {SessionMode} from '../svg/ExamPrimitives';
 import {MissReasonGlyph} from '../svg/ExamPrimitives';
@@ -159,6 +160,12 @@ export type PracticeSessionShellProps = {
   saved: boolean;
   onToggleSave: () => void;
   saveBusy: boolean;
+  bookmarkTags?: readonly BookmarkTag[];
+  assignedTags?: readonly string[];
+  tagBusyByKey?: Readonly<Record<string, boolean>>;
+  tagError?: string | null;
+  onToggleTag?: (tagKey: string) => Promise<void> | void;
+  onCreateTag?: (label: string) => Promise<{ok: true; tag: BookmarkTag} | {ok: false; message: string}>;
   queuedCount: number;
   queuedVersionChanged: number;
   sessionExpired: boolean;
@@ -250,6 +257,12 @@ export function PracticeSessionShell({
   saved,
   onToggleSave,
   saveBusy,
+  bookmarkTags,
+  assignedTags,
+  tagBusyByKey,
+  tagError,
+  onToggleTag,
+  onCreateTag,
   queuedCount,
   queuedVersionChanged,
   sessionExpired,
@@ -404,6 +417,12 @@ export function PracticeSessionShell({
           saved={saved}
           onToggleSave={onToggleSave}
           saveBusy={saveBusy}
+          bookmarkTags={bookmarkTags}
+          assignedTags={assignedTags}
+          tagBusyByKey={tagBusyByKey}
+          tagError={tagError}
+          onToggleTag={onToggleTag}
+          onCreateTag={onCreateTag}
           syncState={syncState}
           reveal={reveal}
           externalMetaControls

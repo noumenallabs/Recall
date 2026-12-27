@@ -53,6 +53,16 @@ export const suspendItemAction = async (itemId: string) => ok({itemId, suspended
 export const unsuspendItemAction = async (itemId: string) => ok({itemId, suspended: false});
 export const suspendedItemsAction = async () => ok([]);
 export const toggleSavedItemAction = async () => ok({saved: true});
+export const listBookmarkTagsAction = async () =>
+  ok({tags: [], totalSaved: 0, untaggedCount: 0, customCount: 0, maxCustomTags: 20});
+export const getSavedItemTagsAction = async () => ok({} as Record<string, string[]>);
+export const createBookmarkTagAction = async (label: string) =>
+  ok({key: '00000000-0000-4000-8000-000000000199', label, isPreset: false, count: 0});
+export const renameBookmarkTagAction = async (tagId: string, label: string) =>
+  ok({key: tagId, label, isPreset: false, count: 0});
+export const deleteBookmarkTagAction = async () => ok(true);
+export const toggleSavedItemTagAction = async (itemId: string, tagKey: string) =>
+  ok({itemId, tagKey, attached: true, tags: [tagKey]});
 export const saveQuestionNoteAction = async (itemId: string, note: string) =>
   ok({itemId, note: note.trim() ? note.trim() : null, updatedAt: note.trim() ? '2026-12-10T07:30:00.000Z' : null});
 export const getQuestionNotesAction = async () => ok({});

@@ -7,13 +7,16 @@ import {OptionButton} from '../ui/OptionButton';
 import {useAnnouncer} from '../ui/LiveRegion';
 import {Bookmark, StickyNote} from 'lucide-react';
 import {previewActions, realActions, type StudentActions} from './actions';
+import {BookmarkTagBar} from './BookmarkTagBar';
 import {QuestionIssueForm} from './QuestionIssueForm';
 import {QuestionNoteEditor, QuestionNotePreview} from './QuestionNoteEditor';
+import {PRESET_BOOKMARK_TAGS, type BookmarkTag} from '../../lib/bookmark-tags';
 import type {MockReviewItem} from '../../lib/traps';
 import {NEET_PG_TARGET_SEC, classifyPace, formatQuestionDuration} from '../../lib/pacing';
 
 type ReviewFilter = 'all' | 'wrong' | 'skipped' | 'marked' | 'correct' | 'slow' | 'rushed_wrong';
-type MockReviewActions = Pick<StudentActions, 'toggleSavedItemAction' | 'saveQuestionNoteAction'>;
+type MockReviewActions = Pick<StudentActions, 'toggleSavedItemAction' | 'saveQuestionNoteAction'> &
+  Partial<Pick<StudentActions, 'listBookmarkTagsAction' | 'createBookmarkTagAction' | 'toggleSavedItemTagAction'>>;
 
 const letter = (i: number) => String.fromCharCode(65 + i);
 const CONFIDENCE: Record<'sure' | 'unsure' | 'guess', string> = {sure: 'Sure', unsure: 'Unsure', guess: 'Guess'};
@@ -38,7 +41,11 @@ export function MockReviewClient({
   preview?: boolean;
   actions?: MockReviewActions;
 }) {
-  const act: MockReviewActions = actions ?? (preview ? previewActions : realActions);
+  const fallbackActions = preview ? previewActions : realActions;
+  const act: MockReviewActions = actions ?? fallbackActions;
+  const listBookmarkTagsAction = act.listBookmarkTagsAction ?? fallbackActions.listBookmarkTagsAction;
+  const createBookmarkTagAction = act.createBookmarkTagAction ?? fallbackActions.createBookmarkTagAction;
+  const toggleSavedItemTagAction = act.toggleSavedItemTagAction ?? fallbackActions.toggleSavedItemTagAction;
   const {announceAssertive, announcePolite} = useAnnouncer();
   const [filter, setFilter] = useState<ReviewFilter>('all');
   const hasInteractedRef = useRef(false);
@@ -50,6 +57,33 @@ export function MockReviewClient({
   });
   const [saveBusyByItemId, setSaveBusyByItemId] = useState<Record<string, boolean>>({});
   const [saveErrorByItemId, setSaveErrorByItemId] = useState<Record<string, string | null>>({});
+
+  const [bookmarkTags, setBookmarkTags] = useState<BookmarkTag[]>(() =>
+    PRESET_BOOKMARK_TAGS.map((p) => ({key: p.key, label: p.label, isPreset: true, count: 0})),
+  );
+  const tagsLoadedRef = useRef(false);
+  const [tagsByItemId, setTagsByItemId] = useState<Record<string, string[]>>(() => {
+    const map: Record<string, string[]> = {};
+    for (const it of items) map[it.itemId] = Array.isArray(it.tags) ? it.tags : [];
+    return map;
+  });
+  const [tagBusyByItemKey, setTagBusyByItemKey] = useState<Record<string, Record<string, boolean>>>({});
+  const [tagErrorByItemId, setTagErrorByItemId] = useState<Record<string, string | null>>({});
+
+  useEffect(() => {
+    const anySaved = Object.values(savedByItemId).some(Boolean);
+    if (!anySaved || tagsLoadedRef.current) return;
+    tagsLoadedRef.current = true;
+    let alive = true;
+    void listBookmarkTagsAction(null, 'any').then((r) => {
+      if (!alive) return;
+      if (r.ok && r.data?.tags?.length) setBookmarkTags(r.data.tags);
+      else tagsLoadedRef.current = false;
+    });
+    return () => {
+      alive = false;
+    };
+  }, [listBookmarkTagsAction, savedByItemId]);
 
   const [notesByItemId, setNotesByItemId] = useState<Record<string, string | null>>(() => {
     const map: Record<string, string | null> = {};
@@ -119,6 +153,7 @@ export function MockReviewClient({
       setSavedByItemId((prev) => {
         const next = !prev[itemId];
         announcePolite(next ? 'Question saved.' : 'Removed from saved.');
+        if (!next) setTagsByItemId((tags) => ({...tags, [itemId]: []}));
         return {...prev, [itemId]: next};
       });
       return;
@@ -132,10 +167,47 @@ export function MockReviewClient({
         return;
       }
       setSavedByItemId((prev) => ({...prev, [itemId]: r.data.saved}));
+      if (!r.data.saved) {
+        setTagsByItemId((prev) => ({...prev, [itemId]: []}));
+        setTagErrorByItemId((prev) => ({...prev, [itemId]: null}));
+      }
       announcePolite(r.data.saved ? 'Question saved.' : 'Removed from saved.');
     } finally {
       setSaveBusyByItemId((prev) => ({...prev, [itemId]: false}));
     }
+  }
+
+  async function handleToggleTag(itemId: string, tagKey: string) {
+    if (tagBusyByItemKey[itemId]?.[tagKey]) return;
+    setTagErrorByItemId((prev) => ({...prev, [itemId]: null}));
+    setTagBusyByItemKey((prev) => ({...prev, [itemId]: {...(prev[itemId] ?? {}), [tagKey]: true}}));
+    try {
+      const r = await toggleSavedItemTagAction(itemId, tagKey);
+      if (!r.ok) {
+        setTagErrorByItemId((prev) => ({...prev, [itemId]: r.message}));
+        return;
+      }
+      setTagsByItemId((prev) => ({...prev, [itemId]: r.data.tags}));
+    } finally {
+      setTagBusyByItemKey((prev) => ({...prev, [itemId]: {...(prev[itemId] ?? {}), [tagKey]: false}}));
+    }
+  }
+
+  async function handleCreateTag(
+    itemId: string,
+    label: string,
+  ): Promise<{ok: true; tag: BookmarkTag} | {ok: false; message: string}> {
+    setTagErrorByItemId((prev) => ({...prev, [itemId]: null}));
+    const created = await createBookmarkTagAction(label);
+    if (!created.ok) return {ok: false, message: created.message};
+    setBookmarkTags((prev) => (prev.some((t) => t.key === created.data.key) ? prev : [...prev, created.data]));
+    const attached = await toggleSavedItemTagAction(itemId, created.data.key);
+    if (attached.ok) {
+      setTagsByItemId((prev) => ({...prev, [itemId]: attached.data.tags}));
+    } else {
+      setTagErrorByItemId((prev) => ({...prev, [itemId]: attached.message}));
+    }
+    return {ok: true, tag: created.data};
   }
 
   function handleToggleNote(itemId: string) {
@@ -309,6 +381,16 @@ export function MockReviewClient({
                   <p className="mp-note-panel__error ui-small" role="alert">
                     {saveError}
                   </p>
+                ) : null}
+                {isSaved ? (
+                  <BookmarkTagBar
+                    assignedTags={tagsByItemId[it.itemId] ?? []}
+                    availableTags={bookmarkTags}
+                    busyTags={tagBusyByItemKey[it.itemId]}
+                    error={tagErrorByItemId[it.itemId] ?? null}
+                    onToggleTag={(tagKey) => handleToggleTag(it.itemId, tagKey)}
+                    onCreateTag={(label) => handleCreateTag(it.itemId, label)}
+                  />
                 ) : null}
                 {isNoteOpen ? (
                   <QuestionNoteEditor

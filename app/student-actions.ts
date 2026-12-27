@@ -5,6 +5,7 @@ import * as traps from '../lib/traps';
 import {isValidTimeZone} from '../lib/reminder-schedule';
 import {isValidSittingDate,type ExamKey} from '../lib/onboarding';
 import {BANK_DIFFICULTIES,BANK_SOURCES} from '../lib/paged-run';
+import {isAssignableBookmarkTagKey,sanitizeSavedTagFilter,validateBookmarkTagLabel} from '../lib/bookmark-tags';
 import {isCustomBlockSize,isValidCustomDuration} from '../lib/custom-block';
 import {isTextSizePref,isThemePref,TEXT_SIZE_COOKIE,THEME_COOKIE,type TextSizePref,type ThemePref} from '../lib/reading-prefs';
 
@@ -51,6 +52,10 @@ function fail(error:unknown):{ok:false;message:string;skippable?:boolean;session
    'active mock in progress':'You already have an active timed mock in progress. Resume or submit it before starting a new block.',
    'no matching questions':'No questions match those filters. Try widening your sources or subjects.',
    'custom run not found':'That custom set could not be found.',
+   'custom tag limit reached':'You can create up to 20 custom tags. Delete or rename an existing tag first.',
+   'tag already exists':'You already have a tag with that name.',
+   'tag not found':'That tag could not be found.',
+   'label already used by a built-in tag':'That name is already used by a built-in label.',
   };
   return {
    ok:false,
@@ -225,6 +230,47 @@ export async function toggleSavedItemAction(itemId:string){
  if(!uuid.test(itemId))return {ok:false,message:'Invalid item.'} as const;
  return run(()=>traps.toggleSavedItem(itemId));
 }
+export async function listBookmarkTagsAction(subjects:string[]|null=null,difficulty:traps.BankDifficulty='any'){
+ const clean=Array.isArray(subjects)&&subjects.length>0
+  ?subjects.filter(s=>(traps.SUBJECTS as readonly string[]).includes(s))
+  :null;
+ const diff:traps.BankDifficulty=BANK_DIFFICULTIES.includes(difficulty)?difficulty:'any';
+ return run(()=>traps.listBookmarkTags(clean,diff));
+}
+export async function getSavedItemTagsAction(itemIds:string[]|null=null){
+ if(itemIds!==null){
+  if(!Array.isArray(itemIds)||itemIds.length>200||itemIds.some(id=>typeof id!=='string'||!uuid.test(id)))
+   return {ok:false,message:'Invalid items.'} as const;
+ }
+ return run(()=>traps.getSavedItemTags(itemIds));
+}
+export async function createBookmarkTagAction(label:string){
+ if(typeof label!=='string')return {ok:false,message:'Enter a tag name.'} as const;
+ const checked=validateBookmarkTagLabel(label);
+ if(!checked.ok)return {ok:false,message:checked.message} as const;
+ const r=await run(()=>traps.createBookmarkTag(checked.label));
+ if(r.ok)revalidatePath('/bank');
+ return r;
+}
+export async function renameBookmarkTagAction(tagId:string,label:string){
+ if(!uuid.test(tagId)||typeof label!=='string')return {ok:false,message:'Check the tag details.'} as const;
+ const checked=validateBookmarkTagLabel(label);
+ if(!checked.ok)return {ok:false,message:checked.message} as const;
+ const r=await run(()=>traps.renameBookmarkTag(tagId,checked.label));
+ if(r.ok)revalidatePath('/bank');
+ return r;
+}
+export async function deleteBookmarkTagAction(tagId:string){
+ if(!uuid.test(tagId))return {ok:false,message:'Invalid tag.'} as const;
+ const r=await run(()=>traps.deleteBookmarkTag(tagId));
+ if(r.ok)revalidatePath('/bank');
+ return r;
+}
+export async function toggleSavedItemTagAction(itemId:string,tagKey:string){
+ if(!uuid.test(itemId)||!isAssignableBookmarkTagKey(tagKey))
+  return {ok:false,message:'Invalid tag.'} as const;
+ return run(()=>traps.toggleSavedItemTag(itemId,tagKey));
+}
 export async function saveQuestionNoteAction(itemId:string,note:string){
  if(!uuid.test(itemId)||typeof note!=='string')return {ok:false,message:'Invalid note.'} as const;
  const trimmed=note.trim();
@@ -238,13 +284,14 @@ export async function getQuestionNotesAction(itemIds:string[]|null=null){
  }
  return run(()=>traps.getQuestionNotes(itemIds));
 }
-export async function bankSourceCountsAction(subjects:string[]|null,difficulty:traps.BankDifficulty='any'){
+export async function bankSourceCountsAction(subjects:string[]|null,difficulty:traps.BankDifficulty='any',savedTags:string[]|null=null){
  const clean=Array.isArray(subjects)&&subjects.length>0
   ?subjects.filter(s=>(traps.SUBJECTS as readonly string[]).includes(s))
   :null;
  const diff:traps.BankDifficulty=BANK_DIFFICULTIES.includes(difficulty)?difficulty:'any';
+ const cleanSavedTags=sanitizeSavedTagFilter(savedTags);
  return run(async()=>{
-  const fresh=await traps.bankPoolSourceCounts(clean,null,diff);
+  const fresh=await traps.bankPoolSourceCounts(clean,null,diff,cleanSavedTags);
   if(fresh!==null)return fresh;
   return traps.bankSourceCounts(clean);
  });
@@ -255,6 +302,7 @@ export async function bankPageAction(input:{
  concept?:string|null;
  sources?:traps.BankSource[];
  difficulty?:traps.BankDifficulty;
+ savedTags?:string[]|null;
  seed:string;
  afterHash?:string|null;
  afterId?:string|null;
@@ -279,11 +327,13 @@ export async function bankPageAction(input:{
   ?input.sources.filter((s):s is traps.BankSource=>BANK_SOURCES.includes(s))
   :(['all'] as traps.BankSource[]);
  const cleanDiff:traps.BankDifficulty=input.difficulty&&BANK_DIFFICULTIES.includes(input.difficulty)?input.difficulty:'any';
+ const cleanSavedTags=sanitizeSavedTagFilter(input.savedTags);
  return run(()=>traps.bankPage({
   subjects:cleanSubjects,
   concept:cleanConcept,
   sources:cleanSources.length>0?cleanSources:['all'],
   difficulty:cleanDiff,
+  savedTags:cleanSavedTags,
   seed:input.seed,
   afterHash:hasHash?input.afterHash!:null,
   afterId:hasId?input.afterId!:null,
@@ -298,6 +348,7 @@ export async function createCustomRunAction(input:{
  subjects?:string[]|null;
  sources?:traps.BankSource[];
  difficulty?:traps.BankDifficulty;
+ savedTags?:string[]|null;
  checkpointSize?:10|20|50;
  seed?:string|null;
 }){
@@ -313,11 +364,13 @@ export async function createCustomRunAction(input:{
   ?input.sources.filter((s):s is traps.BankSource=>BANK_SOURCES.includes(s))
   :(['all'] as traps.BankSource[]);
  const cleanDiff:traps.BankDifficulty=input.difficulty&&BANK_DIFFICULTIES.includes(input.difficulty)?input.difficulty:'any';
+ const cleanSavedTags=sanitizeSavedTagFilter(input.savedTags);
  const checkpointSize:10|20|50=input.checkpointSize===10||input.checkpointSize===50?input.checkpointSize:20;
  const r=await run(()=>traps.createCustomRun({
   subjects:cleanSubjects,
   sources:cleanSources.length>0?cleanSources:['all'],
   difficulty:cleanDiff,
+  savedTags:cleanSavedTags,
   checkpointSize,
   seed:input.seed??null,
  }));
@@ -385,6 +438,7 @@ export async function startCustomBlockAction(input:{
  subjects:string[]|null;
  sources:traps.BankSource[];
  difficulty:traps.BankDifficulty;
+ savedTags?:string[]|null;
  count:number;
  durationMinutes:number;
 }){
@@ -404,11 +458,13 @@ export async function startCustomBlockAction(input:{
   ?input.sources.filter((s):s is traps.BankSource=>BANK_SOURCES.includes(s))
   :(['all'] as traps.BankSource[]);
  const cleanDiff:traps.BankDifficulty=input.difficulty&&BANK_DIFFICULTIES.includes(input.difficulty)?input.difficulty:'any';
+ const cleanSavedTags=sanitizeSavedTagFilter(input.savedTags);
  const r=await run(()=>traps.startCustomBlock({
   profile:input.profile,
   subjects:cleanSubjects,
   sources:cleanSources.length>0?cleanSources:['all'],
   difficulty:cleanDiff,
+  savedTags:cleanSavedTags,
   count:input.count,
   durationMinutes:input.durationMinutes,
  }));

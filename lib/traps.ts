@@ -2,10 +2,11 @@ import 'server-only';
 import {cache} from 'react';
 import {asVerifiedOnce,asVerifiedOnceBatch,asVerifiedPipelined,asVerifiedPipelinedBatch,authConfig,errorCode,type RuntimeTiming} from './session';
 import type {BankDifficulty,BankSource,SetSize} from './paged-run';
+import type {BookmarkTag,BookmarkTagSummary} from './bookmark-tags';
 import type {CustomRun,CustomRunStatus} from './custom-runs';
 import type {TextSizePref,ThemePref} from './reading-prefs';
 
-export type {TextSizePref,ThemePref};
+export type {BookmarkTag,BookmarkTagSummary,TextSizePref,ThemePref};
 
 // Typed wrappers over the traps.* RPCs. Identity always comes from the server
 // session (asVerified sets request.jwt.claims); nothing here trusts the client.
@@ -38,7 +39,7 @@ export type OptionShareData={attempts:number;correctPct:number;shares:{optionInd
 export type StemFinding={start:number;end:number};
 export type Graded={correct:boolean;versionId:string;answerIndex:number|null;answerIndices:number[];dueOn:string|null;
  options:{text:string;rationale:string}[];cleared:boolean;conceptId:string;sources:{label:string;url:string}[];
- optionShares?:OptionShareData|null;findings?:StemFinding[];leech?:LeechNotice|null;saved?:boolean;note?:string|null};
+ optionShares?:OptionShareData|null;findings?:StemFinding[];leech?:LeechNotice|null;saved?:boolean;note?:string|null;tags?:string[]};
 export type AnswerBatchInput={itemId:string;versionId:string;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;mode:Mode;requestKey:string|null;elapsedMs?:number|null};
 export type AnswerBatchItemResult=
  |{requestKey:string|null;ok:true;correct:boolean;dueOn:string|null}
@@ -97,8 +98,8 @@ export type QuestionIssueRow={id:string;itemId:string;versionId:string;kind:stri
 export type ContrastCard={cardId:string;versionId:string;conceptA:string;conceptB:string;titleA:string;titleB:string;subject:string|null;
  rows:{feature:string;a:string;b:string}[];tell:string;sources:{label:string;url:string}[];reviewBasis:'ai'|'clinician'|null};
 export type MockProfileId='neet-pg'|'ini-cet';
-export type CustomMockConfig={subjects:string[]|null;subjectSummary:string;sources:BankSource[];difficulty:BankDifficulty;requestedCount:number;durationMinutes:number};
-export type StartCustomBlockInput={profile:MockProfileId;subjects:string[]|null;sources:BankSource[];difficulty:BankDifficulty;count:number;durationMinutes:number};
+export type CustomMockConfig={subjects:string[]|null;subjectSummary:string;sources:BankSource[];difficulty:BankDifficulty;savedTags?:string[]|null;requestedCount:number;durationMinutes:number};
+export type StartCustomBlockInput={profile:MockProfileId;subjects:string[]|null;sources:BankSource[];difficulty:BankDifficulty;savedTags?:string[]|null;count:number;durationMinutes:number};
 export type ServerMockSection={index:number;label:string;startIndex:number;endIndex:number;durationSeconds?:number;
  startedAt?:string|null;deadlineAt?:string|null;locked?:boolean;lockedAt?:string|null};
 export type ServerMockItem={itemIndex:number;itemId:string;versionId:string;subject:string|null;selectionKind:'single'|'multiple';
@@ -196,6 +197,21 @@ export const conceptClearance=(conceptId:string)=>optionalRpc<ConceptClearance>(
 
 // Phase 2 RPCs
 export const toggleSavedItem=(itemId:string)=>optionalRpc<{saved:boolean}>('select traps.toggle_saved_item($1::uuid) as r',[itemId]);
+export type ToggleSavedItemTagResult={itemId:string;tagKey:string;attached:boolean;tags:string[]};
+export const listBookmarkTags=(subjects:string[]|null=null,difficulty:BankDifficulty='any')=>
+ optionalRpc<BookmarkTagSummary>('select traps.list_bookmark_tags($1::text[],$2) as r',[subjects,difficulty]);
+export const getSavedItemTags=(itemIds:string[]|null=null)=>
+ optionalRpc<Record<string,string[]>>('select traps.get_saved_item_tags($1::uuid[]) as r',[itemIds]);
+export const createBookmarkTag=(label:string)=>
+ optionalRpc<BookmarkTag>('select traps.create_bookmark_tag($1) as r',[label]);
+export const renameBookmarkTag=(tagId:string,label:string)=>
+ optionalRpc<BookmarkTag>('select traps.rename_bookmark_tag($1::uuid,$2) as r',[tagId,label]);
+export const deleteBookmarkTag=(tagId:string)=>
+ optionalRpc<boolean>('select traps.delete_bookmark_tag($1::uuid) as r',[tagId]);
+export const toggleSavedItemTag=(itemId:string,tagKey:string)=>
+ optionalRpc<ToggleSavedItemTagResult>('select traps.toggle_saved_item_tag($1::uuid,$2) as r',[itemId,tagKey]);
+export const setSavedItemTags=(itemId:string,tags:string[])=>
+ optionalRpc<{itemId:string;tags:string[]}>('select traps.set_saved_item_tags($1::uuid,$2::text[]) as r',[itemId,tags]);
 export type QuestionNoteEntry={note:string;createdAt:string;updatedAt:string};
 export type SaveQuestionNoteResult={itemId:string;note:string|null;updatedAt:string|null};
 export const saveQuestionNote=(itemId:string,note:string)=>
@@ -211,8 +227,8 @@ export const getSetSize=async():Promise<10|20|50>=>{
  return normalizeSetSize(n);
 };
 export const setSetSize=(size:10|20|50)=>optionalRpc<number>('select traps.set_set_size($1) as r',[size]);
-export const bankPage=(input:{subjects?:string[]|null;concept?:string|null;sources?:BankSource[];difficulty?:BankDifficulty;seed:string;afterHash?:string|null;afterId?:string|null;limit?:number})=>
- optionalRpc<BankPage>('select traps.bank_page($1::text[],$2,$3::text[],$4,$5,$6,$7::uuid,$8) as r',[
+export const bankPage=(input:{subjects?:string[]|null;concept?:string|null;sources?:BankSource[];difficulty?:BankDifficulty;savedTags?:string[]|null;seed:string;afterHash?:string|null;afterId?:string|null;limit?:number})=>
+ optionalRpc<BankPage>('select traps.bank_page($1::text[],$2,$3::text[],$4,$5,$6,$7::uuid,$8,$9::text[]) as r',[
   input.subjects??null,
   input.concept??null,
   input.sources&&input.sources.length>0?input.sources:['all'],
@@ -221,16 +237,23 @@ export const bankPage=(input:{subjects?:string[]|null;concept?:string|null;sourc
   input.afterHash??null,
   input.afterId??null,
   input.limit??10,
+  input.savedTags&&input.savedTags.length>0?input.savedTags:null,
  ]);
-export const bankPoolSourceCounts=(subjects:string[]|null=null,concept:string|null=null,difficulty:BankDifficulty='any')=>
- optionalRpc<BankSourceCounts>('select traps.bank_pool_source_counts($1::text[],$2,$3) as r',[subjects,concept,difficulty]);
-export const createCustomRun=(input:{subjects?:string[]|null;sources?:BankSource[];difficulty?:BankDifficulty;checkpointSize?:SetSize;seed?:string|null})=>
- optionalRpc<CustomRun>('select traps.create_custom_run($1::text[],$2::text[],$3,$4,$5) as r',[
+export const bankPoolSourceCounts=(subjects:string[]|null=null,concept:string|null=null,difficulty:BankDifficulty='any',savedTags:string[]|null=null)=>
+ optionalRpc<BankSourceCounts>('select traps.bank_pool_source_counts($1::text[],$2,$3,$4::text[]) as r',[
+  subjects,
+  concept,
+  difficulty,
+  savedTags&&savedTags.length>0?savedTags:null,
+ ]);
+export const createCustomRun=(input:{subjects?:string[]|null;sources?:BankSource[];difficulty?:BankDifficulty;savedTags?:string[]|null;checkpointSize?:SetSize;seed?:string|null})=>
+ optionalRpc<CustomRun>('select traps.create_custom_run($1::text[],$2::text[],$3,$4,$5,$6::text[]) as r',[
   input.subjects&&input.subjects.length>0?input.subjects:null,
   input.sources&&input.sources.length>0?input.sources:['all'],
   input.difficulty??'any',
   input.checkpointSize??20,
   input.seed??null,
+  input.savedTags&&input.savedTags.length>0?input.savedTags:null,
  ]);
 export const getCustomRun=(runId:string)=>
  optionalRpc<CustomRun>('select traps.get_custom_run($1::uuid) as r',[runId]);
@@ -268,6 +291,7 @@ export const startCustomBlock=(input:StartCustomBlockInput)=>
    subjects:input.subjects,
    sources:input.sources,
    difficulty:input.difficulty,
+   savedTags:input.savedTags&&input.savedTags.length>0?input.savedTags:null,
    count:input.count,
    durationMinutes:input.durationMinutes,
   }),
@@ -286,7 +310,7 @@ export const recentMocks=(limit=10)=>optionalRpc<RecentMockRow[]>('select traps.
 export type MockReviewOutcome='wrong'|'skipped'|'correct';
 export type MockReviewItem={itemIndex:number;itemId:string;versionId:string;sectionIndex:number;title:string;subject:string;stem:string;
  options:{text:string;rationale:string|null}[];selectedIndices:number[];answerIndices:number[];confidence:'sure'|'unsure'|'guess'|null;
- marked:boolean;outcome:MockReviewOutcome;elapsedMs?:number|null;targetSeconds?:number;saved?:boolean;note?:string|null};
+ marked:boolean;outcome:MockReviewOutcome;elapsedMs?:number|null;targetSeconds?:number;saved?:boolean;note?:string|null;tags?:string[]};
 /** All items in a submitted mock with outcomes, keys, and rationales. Refused before submission. */
 export const mockReview=(sessionId:string)=>optionalRpc<MockReviewItem[]>('select traps.mock_review($1::uuid) as r',[sessionId]);
 /** The mock's Sure-and-wrong questions as a practice set (no keys). */
@@ -620,6 +644,7 @@ export type BankPracticeBundleInput={
  concept?:string|null;
  sources?:BankSource[];
  difficulty?:BankDifficulty;
+ savedTags?:string[]|null;
  seed:string;
  afterHash?:string|null;
  afterId?:string|null;
@@ -638,7 +663,7 @@ export async function bankPracticeBundle(input:BankPracticeBundleInput):Promise<
  const statements:{sql:string;args?:unknown[]}[]=[
   {sql:'select traps.get_set_size() as r'},
   {
-   sql:'select traps.bank_page($1::text[],$2,$3::text[],$4,$5,$6,$7::uuid,$8) as r',
+   sql:'select traps.bank_page($1::text[],$2,$3::text[],$4,$5,$6,$7::uuid,$8,$9::text[]) as r',
    args:[
     input.subjects??null,
     input.concept??null,
@@ -648,6 +673,7 @@ export async function bankPracticeBundle(input:BankPracticeBundleInput):Promise<
     input.afterHash??null,
     input.afterId??null,
     input.limit??10,
+    input.savedTags&&input.savedTags.length>0?input.savedTags:null,
    ],
   },
   ...(input.conceptsSubject?[{sql:'select traps.bank_concepts($1) as r',args:[input.conceptsSubject]}]:[]),

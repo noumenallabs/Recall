@@ -4,6 +4,7 @@ import type {Metadata} from 'next';
 import {redirect} from 'next/navigation';
 import {bankConcepts, bankPracticeBundle, getCustomRun, requireStudent} from '../../../../lib/traps';
 import type {BankDifficulty, BankFilter, BankSource} from '../../../../lib/traps';
+import {parseSavedTagsParam} from '../../../../lib/bookmark-tags';
 import {byTitle, practiceHref} from '../../../../lib/bank-links';
 import {
   BANK_DIFFICULTIES,
@@ -32,6 +33,7 @@ type BankPracticeScope = {
   concept: string | null;
   sources: BankSource[];
   difficulty: BankDifficulty;
+  savedTags?: string[] | null;
 };
 
 async function BankPracticeContent({
@@ -56,6 +58,7 @@ async function BankPracticeContent({
         concept: null,
         sources: savedRun.sources.length > 0 ? savedRun.sources : ['all'],
         difficulty: savedRun.difficulty,
+        savedTags: savedRun.savedTags ?? null,
       }
     : scope;
 
@@ -121,6 +124,9 @@ async function BankPracticeContent({
     }
     replayParams.set('sources', effectiveScope.sources.join(','));
     replayParams.set('difficulty', effectiveScope.difficulty);
+    if (effectiveScope.savedTags && effectiveScope.savedTags.length > 0) {
+      replayParams.set('tags', effectiveScope.savedTags.join(','));
+    }
     replayParams.set('size', String(checkpointSize));
 
     scopeName =
@@ -232,7 +238,8 @@ export default async function BankPracticePage({
     const difficulty: BankDifficulty = (BANK_DIFFICULTIES as readonly string[]).includes(rawDiff ?? '')
       ? (rawDiff as BankDifficulty)
       : 'any';
-    scope = {subjects, concept: null, sources, difficulty};
+    const savedTags = parseSavedTagsParam(q.tags);
+    scope = {subjects, concept: null, sources, difficulty, savedTags};
   } else {
     const concept = one(q.concept);
     subjectFilter = (FILTERS as string[]).includes(one(q.filter) ?? '') ? (q.filter as BankFilter) : 'unseen';

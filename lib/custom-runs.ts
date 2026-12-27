@@ -9,6 +9,7 @@ export type CustomRun = {
   subjects: string[] | null;
   sources: BankSource[];
   difficulty: BankDifficulty;
+  savedTags?: string[] | null;
   checkpointSize: SetSize;
   resumeHash: string | null;
   resumeItemId: string | null;
