@@ -14,6 +14,11 @@ pre-commit:
         - "lib/**"
         - "tests/ux-contracts.test.mjs"
       run: node --test tests/ux-contracts.test.mjs
+    workflow-pinning:
+      glob:
+        - ".github/**"
+        - "tests/workflow-pinning.test.mjs"
+      run: node --test tests/workflow-pinning.test.mjs
     typecheck:
       glob:
         - "*.{ts,tsx}"

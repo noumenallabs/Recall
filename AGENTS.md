@@ -33,11 +33,12 @@ This repository uses [Lefthook](lefthook.yml) to run fast static checks in paral
 
 ### Fast static checks
 
-Run these before committing UI, library, or TypeScript changes:
+Run these before committing UI, library, TypeScript, or workflow changes:
 
 ```sh
 node --test tests/design-tokens.test.mjs
 node --test tests/ux-contracts.test.mjs
+node --test tests/workflow-pinning.test.mjs
 npm run typecheck
 ```
 
