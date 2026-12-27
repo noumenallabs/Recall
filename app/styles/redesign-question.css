@@ -471,7 +471,7 @@
 .q2-why {
   padding-left: 12px;
   border-left: 3px solid var(--line-strong);
-  font-size: var(--text-sm);
+  font-size: var(--text-body-scaled);
   line-height: 1.45;
   color: var(--ink);
   max-width: 65ch;

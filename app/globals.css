@@ -5842,7 +5842,7 @@ main.mp-mock-page {
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font-ui);
-  font-size: 14px;
+  font-size: var(--text-body-scaled);
   line-height: 1.5;
   resize: vertical;
 }
@@ -5961,7 +5961,7 @@ main.mp-mock-page {
 }
 .mp-note-preview__text {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--text-body-scaled);
   line-height: 1.5;
   color: var(--ink);
   white-space: pre-wrap;

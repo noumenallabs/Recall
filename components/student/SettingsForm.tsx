@@ -1,6 +1,6 @@
 'use client';
 
-import {useEffect, useMemo, useRef, useState} from 'react';
+import {useEffect, useMemo, useRef, useState, useSyncExternalStore} from 'react';
 import type {ReactNode} from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
@@ -13,7 +13,13 @@ import {NumberField, SelectField, TextField} from '../ui/Field';
 import {useAnnouncer} from '../ui/LiveRegion';
 import type {BankSubject, ConceptRow, LeechAction, Prefs, ReminderChannel, Subject, TextSizePref, ThemePref} from '../../lib/traps';
 import {examMeta, sittingMonthOptions, type SittingMonthOption} from '../../lib/onboarding';
-import {readTextSizePref, readThemePref, writeTextSizePref, writeThemePref} from '../../lib/reading-prefs';
+import {
+  readTextSizePref,
+  readThemePref,
+  subscribeReadingPrefs,
+  writeTextSizePref,
+  writeThemePref,
+} from '../../lib/reading-prefs';
 import {
   COMMON_TIMEZONES,
   canToggleStudyReminders,
@@ -144,8 +150,16 @@ export function SettingsForm({
   const [exam, setExam] = useState<Prefs['exam']>(initial.exam);
   const [targetSitting, setTargetSitting] = useState<string>(initialTargetSitting ?? '');
   const [showMarks, setShowMarks] = useState(initial.showMarks);
-  const [theme, setTheme] = useState<ThemePref>(initial.theme ?? 'system');
-  const [textSize, setTextSize] = useState<TextSizePref>(initial.textSize ?? 'm');
+  const theme = useSyncExternalStore(
+    subscribeReadingPrefs,
+    readThemePref,
+    () => initial.theme ?? 'system',
+  );
+  const textSize = useSyncExternalStore(
+    subscribeReadingPrefs,
+    readTextSizePref,
+    () => initial.textSize ?? 'm',
+  );
   const [shortcutsEnabled, setShortcutsEnabled] = useShortcutsEnabled();
   const [reminder, setReminder] = useState(initial.reminder ?? '');
   const [reminderTz, setReminderTz] = useState(initial.reminderTz ?? 'Asia/Kolkata');
@@ -273,13 +287,6 @@ export function SettingsForm({
     leechAction: LeechAction;
   };
 
-  useEffect(() => {
-    if (preview) {
-      setTheme(readThemePref());
-      setTextSize(readTextSizePref());
-    }
-  }, [preview]);
-
   function currentPrefs(): PrefsSnapshot {
     return {
       exam,
@@ -293,8 +300,8 @@ export function SettingsForm({
       desiredRetention,
       leechThreshold,
       leechAction,
-      theme,
-      textSize,
+      theme: readThemePref(),
+      textSize: readTextSizePref(),
     };
   }
 
@@ -305,10 +312,8 @@ export function SettingsForm({
     setReminderTz(prev.reminderTz);
     setReminderEnabled(prev.reminderEnabled);
     setReminderChannel(prev.reminderChannel);
-    setTheme(prev.theme);
-    setTextSize(prev.textSize);
-    writeThemePref(prev.theme);
-    writeTextSizePref(prev.textSize);
+    if (readThemePref() !== prev.theme) writeThemePref(prev.theme);
+    if (readTextSizePref() !== prev.textSize) writeTextSizePref(prev.textSize);
     setDailyNewCap(prev.dailyNewCap);
     setDailyReviewCap(prev.dailyReviewCap);
     setNewCapInput(prev.dailyNewCap === null ? '' : String(prev.dailyNewCap));
@@ -325,6 +330,10 @@ export function SettingsForm({
 
   async function savePrefs(next: PrefsSnapshot, prev: PrefsSnapshot): Promise<boolean> {
     const seq = ++saveSeqRef.current;
+    const themeChanged = next.theme !== prev.theme;
+    const textSizeChanged = next.textSize !== prev.textSize;
+    const liveTheme = themeChanged ? next.theme : readThemePref();
+    const liveTextSize = textSizeChanged ? next.textSize : readTextSizePref();
     setSaving(true);
     setStatus(null);
     try {
@@ -335,8 +344,8 @@ export function SettingsForm({
         reminderTz: next.reminderTz,
         reminderEnabled: next.reminder === '' ? false : next.reminderEnabled,
         reminderChannel: next.reminderChannel,
-        theme: next.theme,
-        textSize: next.textSize,
+        theme: liveTheme,
+        textSize: liveTextSize,
         dailyNewCap: next.dailyNewCap,
         dailyReviewCap: next.dailyReviewCap,
         desiredRetention: next.desiredRetention,
@@ -349,14 +358,22 @@ export function SettingsForm({
         announcePolite('Saved.');
         return true;
       }
-      restorePrefs(prev);
+      restorePrefs({
+        ...prev,
+        theme: themeChanged ? prev.theme : readThemePref(),
+        textSize: textSizeChanged ? prev.textSize : readTextSizePref(),
+      });
       setStatus({tone: 'error', text: r.message});
       announceAssertive(r.message);
       return false;
     } catch {
       if (seq !== saveSeqRef.current) return false;
       const msg = 'Could not save settings. Check your connection and try again.';
-      restorePrefs(prev);
+      restorePrefs({
+        ...prev,
+        theme: themeChanged ? prev.theme : readThemePref(),
+        textSize: textSizeChanged ? prev.textSize : readTextSizePref(),
+      });
       setStatus({tone: 'error', text: msg});
       announceAssertive(msg);
       return false;
@@ -416,7 +433,6 @@ export function SettingsForm({
   function handleTheme(nextTheme: ThemePref) {
     if (nextTheme === theme) return;
     const prev = currentPrefs();
-    setTheme(nextTheme);
     writeThemePref(nextTheme);
     void savePrefs({...prev, theme: nextTheme}, prev);
   }
@@ -424,7 +440,6 @@ export function SettingsForm({
   function handleTextSize(nextSize: TextSizePref) {
     if (nextSize === textSize) return;
     const prev = currentPrefs();
-    setTextSize(nextSize);
     writeTextSizePref(nextSize);
     void savePrefs({...prev, textSize: nextSize}, prev);
   }

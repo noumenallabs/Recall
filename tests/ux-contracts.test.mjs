@@ -445,10 +445,20 @@ test('RootLayout hydrates theme and text-size cookies without FOUC and practice/
   assert.match(globals, /\[data-text-size="l"\]\s*\{\s*--reading-scale:\s*1\.15;/);
   assert.match(globals, /\.student-stem\s*\{[^}]*font-size:\s*var\(--text-stem-scaled\)/);
   assert.match(globals, /\.ui-option\s*\{[^}]*font-size:\s*var\(--text-option-scaled\)/);
+  assert.match(globals, /\.mp-note-panel__input\s*\{[^}]*font-size:\s*var\(--text-body-scaled\)/);
+  assert.match(globals, /\.mp-note-preview__text\s*\{[^}]*font-size:\s*var\(--text-body-scaled\)/);
 
   const qCss = src('app/styles/redesign-question.css');
   assert.match(qCss, /\.q2-stem\s*\{[^}]*font-size:\s*var\(--text-stem-scaled\)/);
   assert.match(qCss, /\.q2-option__text\s*\{[^}]*font-size:\s*var\(--text-option-scaled\)/);
+  assert.match(qCss, /\.q2-why\s*\{[^}]*font-size:\s*var\(--text-body-scaled\)/);
+  assert.match(qCss, /\.q2-why\s*\{[^}]*max-width:\s*65ch/);
+
+  const settingsForm = src('components/student/SettingsForm.tsx');
+  assert.match(settingsForm, /useSyncExternalStore\(\s*subscribeReadingPrefs,\s*readThemePref,/);
+  assert.match(settingsForm, /useSyncExternalStore\(\s*subscribeReadingPrefs,\s*readTextSizePref,/);
+  assert.match(settingsForm, /theme:\s*readThemePref\(\)/);
+  assert.match(settingsForm, /textSize:\s*readTextSizePref\(\)/);
 
   assert.match(src('components/student/FocusHeader.tsx'), /<ReadingControlsButton/);
   assert.match(src('components/student/ServerMockFlow.tsx'), /<ReadingControlsButton/);

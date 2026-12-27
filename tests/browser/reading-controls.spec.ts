@@ -138,3 +138,111 @@ test('.student-stem scales smoothly across S/M/L text sizes', async ({page}) => 
   expect(sizes.s / sizes.m).toBeCloseTo(0.9, 1);
   expect(sizes.l / sizes.m).toBeCloseTo(1.15, 1);
 });
+
+test('Explanations and personal notes scale proportionally across S/M/L without mobile overflow', async ({page}) => {
+  await page.setViewportSize({width: 375, height: 812});
+  await page.goto('/preview/practice');
+
+  // Reveal explanation by picking an option, confidence, and checking.
+  await page.getByRole('radio', {name: /Fixture option one/}).click();
+  await page.getByRole('radio', {name: /Sure/}).click();
+  await page.getByRole('button', {name: /Check/i}).click();
+
+  const why = page.locator('.q2-why').first();
+  await expect(why).toBeVisible();
+
+  const measure = async (size: 's' | 'm' | 'l', selector: string) => {
+    await page.evaluate((nextSize) => {
+      document.documentElement.setAttribute('data-text-size', nextSize);
+    }, size);
+    return page.locator(selector).first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+  };
+
+  const whyS = await measure('s', '.q2-why');
+  const whyM = await measure('m', '.q2-why');
+  const whyL = await measure('l', '.q2-why');
+  expect(whyS / whyM).toBeCloseTo(0.9, 1);
+  expect(whyL / whyM).toBeCloseTo(1.15, 1);
+
+  // At L size on mobile width, explanation keeps readable measure and zero horizontal overflow.
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+
+  // Verify post-mock review explanation blocks and personal note editor/preview scale cleanly at mobile width.
+  await page.goto('/preview/mock-review');
+  const mockWhy = page.locator('.q2-why').first();
+  await expect(mockWhy).toBeVisible();
+  const mockWhyS = await measure('s', '.q2-why');
+  const mockWhyM = await measure('m', '.q2-why');
+  const mockWhyL = await measure('l', '.q2-why');
+  expect(mockWhyS / mockWhyM).toBeCloseTo(0.9, 1);
+  expect(mockWhyL / mockWhyM).toBeCloseTo(1.15, 1);
+
+  await page.getByRole('button', {name: /^Note$/}).first().click();
+  const noteInput = page.locator('.mp-note-panel__input').first();
+  await expect(noteInput).toBeVisible();
+
+  const inputS = await measure('s', '.mp-note-panel__input');
+  const inputM = await measure('m', '.mp-note-panel__input');
+  const inputL = await measure('l', '.mp-note-panel__input');
+  expect(inputS / inputM).toBeCloseTo(0.9, 1);
+  expect(inputL / inputM).toBeCloseTo(1.15, 1);
+
+  await noteInput.fill('Check serum potassium and ECG changes before insulin.');
+  await page.getByRole('button', {name: /Save note/i}).first().click();
+  await page.getByRole('button', {name: /^Note$/}).first().click();
+  const notePreview = page.locator('.mp-note-preview__text').first();
+  await expect(notePreview).toBeVisible();
+
+  const previewS = await measure('s', '.mp-note-preview__text');
+  const previewM = await measure('m', '.mp-note-preview__text');
+  const previewL = await measure('l', '.mp-note-preview__text');
+  expect(previewS / previewM).toBeCloseTo(0.9, 1);
+  expect(previewL / previewM).toBeCloseTo(1.15, 1);
+
+  const mockOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(mockOverflow).toBeLessThanOrEqual(0);
+});
+
+test('SettingsForm syncs immediately with external reading-pref events and preserves them on unrelated saves', async ({page}) => {
+  await page.goto('/preview/settings');
+
+  const themeGroup = page.getByRole('radiogroup', {name: 'Theme'});
+  const sizeGroup = page.getByRole('radiogroup', {name: 'Text size'});
+  await expect(themeGroup.getByRole('radio', {name: 'System'})).toHaveAttribute('aria-checked', 'true');
+  await expect(sizeGroup.getByRole('radio', {name: 'M'})).toHaveAttribute('aria-checked', 'true');
+
+  // Simulate header popover updating reading preferences without reloading Settings.
+  await page.evaluate(() => {
+    window.localStorage.setItem('recall.theme', 'dark');
+    window.localStorage.setItem('recall.textSize', 'l');
+    document.documentElement.setAttribute('data-theme', 'dark');
+    document.documentElement.setAttribute('data-text-size', 'l');
+    window.dispatchEvent(new Event('recall:reading-prefs-change'));
+  });
+
+  await expect(themeGroup.getByRole('radio', {name: 'Dark'})).toHaveAttribute('aria-checked', 'true');
+  await expect(sizeGroup.getByRole('radio', {name: 'L'})).toHaveAttribute('aria-checked', 'true');
+
+  // Simulate cross-tab storage event updating theme to Light and text size to S.
+  await page.evaluate(() => {
+    window.localStorage.setItem('recall.theme', 'light');
+    window.localStorage.setItem('recall.textSize', 's');
+    window.dispatchEvent(new StorageEvent('storage', {key: 'recall.theme', newValue: 'light'}));
+    window.dispatchEvent(new StorageEvent('storage', {key: 'recall.textSize', newValue: 's'}));
+  });
+
+  await expect(themeGroup.getByRole('radio', {name: 'Light'})).toHaveAttribute('aria-checked', 'true');
+  await expect(sizeGroup.getByRole('radio', {name: 'S'})).toHaveAttribute('aria-checked', 'true');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(page.locator('html')).toHaveAttribute('data-text-size', 's');
+
+  // Toggling an unrelated Settings switch must preserve the latest reading preferences.
+  const marksSwitch = page.getByRole('switch', {name: /Show marks lost/i});
+  await marksSwitch.click();
+  await expect(marksSwitch).toHaveAttribute('aria-checked', 'true');
+  await expect(themeGroup.getByRole('radio', {name: 'Light'})).toHaveAttribute('aria-checked', 'true');
+  await expect(sizeGroup.getByRole('radio', {name: 'S'})).toHaveAttribute('aria-checked', 'true');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(page.locator('html')).toHaveAttribute('data-text-size', 's');
+});
