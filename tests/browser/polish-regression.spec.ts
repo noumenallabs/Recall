@@ -448,3 +448,81 @@ test.describe('plain-language skip/pause labels and inline undo banner', () => {
     await expect(page.getByText(/Suspended questions/i)).toHaveCount(0);
   });
 });
+
+test.describe('Card info panels inside the More sheet', () => {
+  test.use({viewport: {width: 390, height: 844}});
+
+  test('mobile 390px: Add note and Sources drill in inside the More sheet, preserve scroll, and Edit note opens Your note directly', async ({page}) => {
+    await page.goto('/preview/practice');
+    await page.getByRole('radio', {name: /Fixture option one/}).click();
+    await page.getByRole('radio', {name: /Sure/}).click();
+    await page.getByRole('button', {name: 'Check answer'}).click();
+    await expect(page.locator('.student-reveal__verdict')).toBeVisible();
+
+    // Scroll mid-way into the reveal rationale and record scrollY.
+    await page.evaluate(() => window.scrollTo(0, 120));
+    const scrollBefore = await page.evaluate(() => window.scrollY);
+    expect(scrollBefore).toBe(120);
+
+    // Tap the sticky More button at its on-screen coordinates (avoiding synthetic scrollIntoViewIfNeeded on sticky).
+    const moreBtn = page.getByRole('button', {name: 'More options'});
+    const moreBox = await moreBtn.boundingBox();
+    expect(moreBox).not.toBeNull();
+    await page.mouse.click(moreBox!.x + moreBox!.width / 2, moreBox!.y + moreBox!.height / 2);
+    const moreDialog = page.getByRole('dialog', {name: 'More options'});
+    await expect(moreDialog).toBeVisible();
+    expect(await page.evaluate(() => window.scrollY)).toBe(scrollBefore);
+
+    // 1. Add note transitions the open sheet directly to "Your note" with focused textarea and no page scroll.
+    await moreDialog.getByRole('button', {name: 'Add note'}).click();
+    const noteDialog = page.getByRole('dialog', {name: 'Your note'});
+    await expect(noteDialog).toBeVisible();
+    const textarea = noteDialog.getByRole('textbox', {name: 'Personal note'});
+    await expect(textarea).toBeFocused();
+    expect(await page.evaluate(() => window.scrollY)).toBe(scrollBefore);
+    // No inline editor mounted inside QuestionView.
+    await expect(page.locator('.q2-reveal .mp-note-panel')).toHaveCount(0);
+
+    // Accessibility check on the open Your note sub-view.
+    const noteAxe = await new AxeBuilder({page}).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+    expect(noteAxe.violations).toEqual([]);
+
+    // 2. Back returns to More options inside the same open sheet and restores focus to Add note.
+    await noteDialog.getByRole('button', {name: 'Back to More options'}).click();
+    await expect(moreDialog).toBeVisible();
+    await expect(moreDialog.getByRole('button', {name: 'Add note'})).toBeFocused();
+
+    // 3. Sources transitions to "Sources" sub-view with Back and Close; Back returns; Escape closes and focuses More.
+    await moreDialog.getByRole('button', {name: 'Sources'}).click();
+    const sourcesDialog = page.getByRole('dialog', {name: 'Sources'});
+    await expect(sourcesDialog).toBeVisible();
+    await expect(sourcesDialog.getByRole('region', {name: 'Review and sources'})).toBeVisible();
+    await expect(page.locator('.q2-reveal .q2-meta-panel')).toHaveCount(0);
+    await sourcesDialog.getByRole('button', {name: 'Back to More options'}).click();
+    await expect(moreDialog).toBeVisible();
+    await expect(moreDialog.getByRole('button', {name: 'Sources'})).toBeFocused();
+
+    // 4. Save a personal note and tap Done: sheet closes, focus returns to More, scroll is unchanged, inline preview shows.
+    await moreDialog.getByRole('button', {name: 'Add note'}).click();
+    await expect(noteDialog).toBeVisible();
+    await textarea.fill('Remember: B is the placeholder rule.');
+    await noteDialog.getByRole('button', {name: 'Save note'}).click();
+    await expect(noteDialog.getByText('Note saved.')).toBeVisible();
+    await noteDialog.getByRole('button', {name: 'Done'}).click();
+    await expect(noteDialog).toBeHidden();
+    await expect(moreBtn).toBeFocused();
+    expect(await page.evaluate(() => window.scrollY)).toBe(scrollBefore);
+
+    const preview = page.locator('.q2-reveal .mp-note-preview');
+    await expect(preview).toBeVisible();
+    await expect(preview).toContainText('Remember: B is the placeholder rule.');
+
+    // 5. Tapping Edit note on inline QuestionNotePreview opens Your note sub-view directly with existing text.
+    await preview.getByRole('button', {name: 'Edit note'}).click();
+    await expect(noteDialog).toBeVisible();
+    await expect(textarea).toHaveValue('Remember: B is the placeholder rule.');
+    await expect(textarea).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(noteDialog).toBeHidden();
+  });
+});

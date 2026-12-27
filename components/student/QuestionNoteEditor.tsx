@@ -1,6 +1,6 @@
 'use client';
 
-import {useEffect, useId, useState} from 'react';
+import {useEffect, useId, useRef, useState} from 'react';
 import {Button} from '../ui/Button';
 import {useAnnouncer} from '../ui/LiveRegion';
 
@@ -16,15 +16,20 @@ export function QuestionNoteEditor({
   error = null,
   onSave,
   onClose,
+  autoFocus = false,
+  label = 'Your note',
 }: {
   note: string | null;
   busy?: boolean;
   error?: string | null;
   onSave: (nextNote: string) => Promise<boolean> | boolean;
   onClose?: () => void;
+  autoFocus?: boolean;
+  label?: string;
 }) {
   const textareaId = useId();
   const counterId = useId();
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
   const {announceAssertive, announcePolite} = useAnnouncer();
   const [draft, setDraft] = useState(note ?? '');
   const [status, setStatus] = useState<string | null>(null);
@@ -32,6 +37,11 @@ export function QuestionNoteEditor({
   useEffect(() => {
     setDraft(note ?? '');
   }, [note]);
+
+  useEffect(() => {
+    if (!autoFocus) return;
+    textareaRef.current?.focus({preventScroll: true});
+  }, [autoFocus]);
 
   const trimmed = draft.trim();
   const savedTrimmed = (note ?? '').trim();
@@ -68,18 +78,20 @@ export function QuestionNoteEditor({
     <section className="mp-note-panel" aria-label="Personal note">
       <div className="mp-note-panel__head">
         <label className="mp-note-panel__label" htmlFor={textareaId}>
-          Your note
+          {label}
         </label>
         <span className="mp-note-panel__count ui-num" id={counterId}>
           {draft.length} / {MAX_QUESTION_NOTE_LENGTH}
         </span>
       </div>
       <textarea
+        ref={textareaRef}
         id={textareaId}
         className="mp-note-panel__input"
         rows={3}
         maxLength={MAX_QUESTION_NOTE_LENGTH}
         aria-describedby={counterId}
+        autoFocus={autoFocus}
         value={draft}
         onChange={(event) => {
           setDraft(event.target.value);

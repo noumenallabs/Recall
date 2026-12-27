@@ -13,10 +13,16 @@ import {formatReviewDue, getSubmitButtonLabel} from '../../lib/practice-session'
 import {todayLocal} from './format';
 import {FocusHeader} from './FocusHeader';
 import {PracticeStickyFooter} from './PracticeStickyFooter';
-import {QuestionView} from './QuestionView';
+import {QuestionIssueForm} from './QuestionIssueForm';
+import {QuestionNoteEditor} from './QuestionNoteEditor';
+import {QuestionView, SourcesList, reviewSources} from './QuestionView';
 import {useShortcutsEnabled} from './shortcuts-pref';
 import {SessionActionBanner, type SessionActionBannerData} from './SessionActionBanner';
 import type {StudentActions} from './actions';
+
+const UUID_RE = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
+const localDate = (date?: string | null) =>
+  date && /^\d{4}-\d{2}-\d{2}(?:$|T)/.test(date) ? date.slice(0, 10) : null;
 
 const REASONS = [
   {value: 'didnt_know', label: 'Didn’t know'},
@@ -303,6 +309,45 @@ export function PracticeSessionShell({
     confidence,
     checkLabel,
   });
+  const revealSources = reviewSources(reveal?.sources);
+  const reviewed = localDate(reviewedAt);
+  const shownVersion = reveal?.versionId ?? (preview ? undefined : versionId);
+  const canReport = Boolean(
+    reveal && !preview && itemId && versionId && UUID_RE.test(itemId) && UUID_RE.test(versionId) && reveal.versionId === versionId,
+  );
+  const notePanel =
+    reveal && onSaveNote ? (
+      <QuestionNoteEditor
+        key={itemId}
+        note={note}
+        busy={noteBusy}
+        error={noteError}
+        onSave={onSaveNote}
+        onClose={onToggleNote}
+        autoFocus
+        label="Personal note"
+      />
+    ) : null;
+  const sourcesPanel = reveal ? (
+    <section className="q2-more-sheet__panel" aria-label="Review and sources">
+      <SourcesList
+        reviewBasis={reviewBasis}
+        reviewed={reviewed}
+        shownVersion={shownVersion}
+        sources={revealSources}
+      />
+    </section>
+  ) : null;
+  const reportPanel =
+    reveal && !preview ? (
+      <section className="q2-more-sheet__panel" aria-label="Report question issue">
+        {canReport ? (
+          <QuestionIssueForm key={versionId} itemId={itemId} versionId={versionId} inline />
+        ) : (
+          <p className="ui-small student-muted">Question issue reporting is available in live sessions.</p>
+        )}
+      </section>
+    ) : null;
 
   return (
     <>
@@ -462,6 +507,10 @@ export function PracticeSessionShell({
         onToggleSources={onToggleSources}
         onToggleReport={onToggleReport}
         onToggleNote={onToggleNote}
+        notePanel={notePanel}
+        sourcesPanel={sourcesPanel}
+        reportPanel={reportPanel}
+        sheetResetKey={itemId}
         preview={preview}
         primaryLabel={deferredLocal && !reveal ? nextLabel : reveal ? nextLabel : submitLabel}
         primaryDisabled={!deferredLocal && !reveal && !canSubmit}

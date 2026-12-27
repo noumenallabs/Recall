@@ -12,6 +12,7 @@ export type SheetProps = {
   open: boolean;
   onClose: () => void;
   title: ReactNode;
+  leading?: ReactNode;
   children?: ReactNode;
   className?: string;
   fallbackFocusSelector?: string | readonly string[];
@@ -22,6 +23,7 @@ export function Sheet({
   open,
   onClose,
   title,
+  leading,
   children,
   className,
   fallbackFocusSelector = DEFAULT_FALLBACK_SELECTORS,
@@ -106,7 +108,10 @@ export function Sheet({
       onClick={onClick}
     >
       <div className="ui-sheet__head">
-        <h2 id={titleId} className="ui-sheet__title">{title}</h2>
+        <div className="ui-sheet__head-main">
+          {leading}
+          <h2 id={titleId} className="ui-sheet__title">{title}</h2>
+        </div>
         <button type="button" className="ui-sheet__close" aria-label="Close" onClick={closeDialog}>
           <X size={20} aria-hidden="true" focusable="false" />
         </button>

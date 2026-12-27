@@ -99,7 +99,7 @@ export function restoreDialogFocus(
   if (typeof document === 'undefined') return false;
 
   if (canRestoreFocusTo(previousFocus, container)) {
-    previousFocus.focus();
+    previousFocus.focus({preventScroll: true});
     if (document.activeElement === previousFocus) return true;
   }
 
