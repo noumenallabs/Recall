@@ -467,8 +467,25 @@ export function ServerMockFlow({
       }
       void flusherRef.current?.flushNow();
       getQuestionTimer().reset(typeof document === 'undefined' || document.visibilityState !== 'hidden');
-    } else if (!getQuestionTimer().isRunning() && (typeof document === 'undefined' || document.visibilityState !== 'hidden')) {
-      getQuestionTimer().start();
+    } else {
+      const opening = itemsRef.current[currentIndex];
+      if (opening && !opening.visited) {
+        const visitedOpening = {...opening, visited: true};
+        const updated = itemsRef.current.map((it, idx) => (idx === currentIndex ? visitedOpening : it));
+        itemsRef.current = updated;
+        setItems(updated);
+        flusherRef.current?.markDirty({
+          itemIndex: visitedOpening.itemIndex,
+          selectedIndices: visitedOpening.selectedIndices,
+          confidence: visitedOpening.confidence,
+          marked: visitedOpening.marked,
+          visited: true,
+          ...(visitedOpening.elapsedMs != null ? {elapsedMs: visitedOpening.elapsedMs} : {}),
+        });
+      }
+      if (!getQuestionTimer().isRunning() && (typeof document === 'undefined' || document.visibilityState !== 'hidden')) {
+        getQuestionTimer().start();
+      }
     }
     prevIndexRef.current = currentIndex;
   }, [activeSection, commitElapsedForIndex, currentIndex, getQuestionTimer, session]);
@@ -496,8 +513,9 @@ export function ServerMockFlow({
         label: String(it.itemIndex + 1),
         answered: it.selectedIndices.length > 0,
         marked: it.marked,
+        visited: it.visited || it.itemIndex === currentIndex,
       }));
-  }, [activeSection, items]);
+  }, [activeSection, currentIndex, items]);
 
   function goToQuestion(nextIdx: number) {
     if (!activeSection) return;
@@ -795,11 +813,26 @@ export function ServerMockFlow({
     const hasNextSection = session.activeSectionIndex < session.sections.length - 1;
     const nextSection = hasNextSection ? session.sections[session.activeSectionIndex + 1] : null;
     const unansweredInSection = paletteItems.filter((p) => !p.answered).length;
+    const notVisitedInSection = paletteItems.filter((p) => !p.answered && !p.marked && !p.visited).length;
+    const answeredMarkedInSection = paletteItems.filter((p) => p.answered && p.marked).length;
+    const sectionLockSummary = [
+      unansweredInSection > 0 ? `${unansweredInSection} unanswered` : null,
+      notVisitedInSection > 0 ? `${notVisitedInSection} not visited` : null,
+      answeredMarkedInSection > 0 ? `${answeredMarkedInSection} answered & marked` : null,
+    ].filter(Boolean).join(', ');
     const unansweredInPaper = items.filter((it) => it.selectedIndices.length === 0).length;
+    const notVisitedInPaper = items.filter(
+      (it) => !(it.visited || it.itemIndex === currentIndex) && !(it.selectedIndices.length > 0 && it.confidence !== null) && !it.marked,
+    ).length;
+    const answeredMarkedInPaper = items.filter(
+      (it) => it.selectedIndices.length > 0 && it.confidence !== null && it.marked,
+    ).length;
     const unopenedSections = isCustomBlock ? 0 : Math.max(0, session.sections.length - 1 - session.activeSectionIndex);
     const submitWarning = [
       isCustomBlock ? 'Submit the block now? You can’t change answers after this.' : 'Submit the whole paper now? You can’t change answers after this.',
       unansweredInPaper > 0 ? `${unansweredInPaper} of ${items.length} questions ${unansweredInPaper === 1 ? 'is' : 'are'} unanswered.` : null,
+      notVisitedInPaper > 0 ? `${notVisitedInPaper} not visited.` : null,
+      answeredMarkedInPaper > 0 ? `${answeredMarkedInPaper} answered & marked.` : null,
       unopenedSections > 0 ? `${unopenedSections} ${unopenedSections === 1 ? 'section hasn’t' : 'sections haven’t'} been opened.` : null,
     ].filter(Boolean).join(' ');
 
@@ -1000,7 +1033,7 @@ export function ServerMockFlow({
                   <div className="mp-confirm-box" role="alert">
                     <p className="ui-small">
                       Lock {activeSection.label} permanently? You won’t be able to return to its questions
-                      {unansweredInSection > 0 ? ` (${unansweredInSection} unanswered)` : ''}.
+                      {sectionLockSummary ? ` (${sectionLockSummary})` : ''}.
                     </p>
                     <div className="student-actions-row">
                       <Button size="lg" loading={busy} onClick={() => void advanceSection()}>

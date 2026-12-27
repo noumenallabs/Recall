@@ -129,3 +129,43 @@ test('MockReviewClient pins filter bar, separates cards with content-visibility,
   assert.match(css, /\.mp-review-card\s*\{[^}]*content-visibility:\s*auto;[^}]*contain-intrinsic-size:/);
 });
 
+test('ServerMockFlow passes visited into paletteItems and reports Not Visited and Answered & Marked counts', () => {
+  const flow = src('components/student/ServerMockFlow.tsx');
+  assert.match(flow, /visited:\s*it\.visited \|\| it\.itemIndex === currentIndex/);
+  assert.match(flow, /const opening = itemsRef\.current\[currentIndex\];\s*if \(opening && !opening\.visited\)/);
+  assert.match(flow, /notVisitedInSection/);
+  assert.match(flow, /answeredMarkedInSection/);
+  assert.match(flow, /notVisitedInPaper/);
+  assert.match(flow, /answeredMarkedInPaper/);
+  assert.match(flow, /not visited/);
+  assert.match(flow, /answered & marked/);
+});
+
+test('Palette exposes 5 mutually exclusive CBT states, legend entries, filter chips, data-current, and CSS tokens', () => {
+  const palette = src('components/ui/Palette.tsx');
+  assert.match(palette, /visited\?:\s*boolean;/);
+  for (const state of ['not-visited', 'not-answered', 'answered', 'marked', 'answered-marked']) {
+    assert.match(palette, new RegExp(`'${state}'`), `PaletteItemState/PaletteFilter must include ${state}`);
+    assert.match(palette, new RegExp(`data-state="${state}"`), `Legend must include ${state}`);
+  }
+  assert.match(palette, /Not visited/);
+  assert.match(palette, /Not answered/);
+  assert.match(palette, /Answered &amp; marked/);
+  assert.match(palette, /data-state=\{state\}/);
+  assert.match(palette, /data-current=\{isCurrent \? 'true' : undefined\}/);
+  assert.match(palette, /aria-current=\{isCurrent \? 'true' : undefined\}/);
+  assert.match(palette, /answered and marked for review/);
+
+  const css = src('app/globals.css');
+  for (const state of ['not-visited', 'not-answered', 'answered', 'marked', 'answered-marked']) {
+    assert.match(css, new RegExp(`\\.mp-palette__dot\\[data-state="${state}"\\]`));
+    assert.match(css, new RegExp(`\\.mp-palette__cell\\[data-state="${state}"\\]`));
+  }
+  assert.match(css, /\.mp-palette__cell\[data-current="true"\]\s*\{[^}]*outline:\s*2px solid var\(--focus\);/);
+
+  const kit = src('app/kit/KitLab.tsx');
+  assert.match(kit, /visited:\s*true/);
+  assert.match(kit, /visited:\s*false/);
+});
+
+

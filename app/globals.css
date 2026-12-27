@@ -5380,18 +5380,60 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
 /* Question Palette (Phase 4 §7.1) */
 .mp-palette { display: grid; gap: var(--space-3); }
 .mp-palette__filters { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.mp-palette__legend { display: flex; flex-wrap: wrap; gap: var(--space-3); font-size: 13px; color: var(--ink-2); }
+.mp-palette__legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-1) var(--space-2);
+  padding: var(--space-2);
+  border-radius: var(--radius-s);
+  background: var(--surface-2);
+  font-size: 13px;
+  color: var(--ink-2);
+}
 .mp-palette__legend span { display: inline-flex; align-items: center; gap: 6px; }
+.mp-palette__legend-wide { grid-column: 1 / -1; }
 .mp-palette__dot {
-  display: inline-block;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
   width: 12px;
   height: 12px;
   border-radius: 50%;
   border: 1.5px solid var(--line-strong);
   background: var(--surface);
 }
-.mp-palette__dot[data-state="answered"] { background: var(--ink-blue); border-color: var(--ink-blue); }
-.mp-palette__dot[data-state="marked"] { border-color: var(--pen); background: var(--trap-soft); }
+.mp-palette__dot[data-state="not-visited"] {
+  background: var(--surface-2);
+  border-color: var(--line-strong);
+}
+.mp-palette__dot[data-state="not-answered"] {
+  background: var(--surface);
+  border-color: var(--trap);
+}
+.mp-palette__dot[data-state="answered"] {
+  background: var(--ink-blue);
+  border-color: var(--ink-blue);
+}
+.mp-palette__dot[data-state="marked"] {
+  background: var(--trap-soft);
+  border-color: var(--pen);
+}
+.mp-palette__dot[data-state="answered-marked"] {
+  width: 14px;
+  height: 14px;
+  background: var(--ink-blue);
+  border-color: var(--pen);
+  box-shadow: var(--ring-pen);
+}
+.mp-palette__dot[data-state="answered-marked"]::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ok);
+}
 .mp-palette__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
@@ -5414,16 +5456,33 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   font-size: 14px;
   font-weight: 600;
 }
-.mp-palette__cell[data-answered="true"] {
+.mp-palette__cell[data-state="not-visited"] {
+  background: var(--surface-2);
+  border-color: var(--line);
+  color: var(--ink-2);
+}
+.mp-palette__cell[data-state="not-answered"] {
+  background: var(--surface);
+  border-color: var(--trap);
+  color: var(--ink);
+}
+.mp-palette__cell[data-state="answered"] {
   background: var(--ink-blue);
   border-color: var(--ink-blue);
   color: var(--accent-ink);
 }
-.mp-palette__cell[data-marked="true"] {
+.mp-palette__cell[data-state="marked"] {
+  background: var(--trap-soft);
   border-color: var(--pen);
+  color: var(--ink);
+}
+.mp-palette__cell[data-state="answered-marked"] {
+  background: var(--ink-blue);
+  border-color: var(--pen);
+  color: var(--accent-ink);
   box-shadow: var(--ring-pen);
 }
-.mp-palette__cell[data-state="current"] {
+.mp-palette__cell[data-current="true"] {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
@@ -5435,7 +5494,30 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   line-height: 1;
   color: var(--pen);
 }
-.mp-palette__cell[data-answered="true"] .mp-palette__flag { color: var(--accent-ink); }
+.mp-palette__saved-flag {
+  position: absolute;
+  top: -3px;
+  right: -2px;
+  z-index: var(--z-base);
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 4px;
+  border-radius: 999px;
+  border: 1px solid var(--pen);
+  background: var(--surface);
+  color: var(--pen);
+  font-size: var(--text-xs);
+  line-height: 1;
+  font-weight: 700;
+}
+.mp-palette__saved-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ok);
+}
 
 /* Paired bars for Day-30 Recheck (Phase 1 §4.9) */
 .mp-paired-bars { display: grid; gap: var(--space-3); }
