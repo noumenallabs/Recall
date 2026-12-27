@@ -21,7 +21,7 @@ export const PREVIEW_ROUTES: ReadonlyArray<PreviewRouteEntry> = [
   // Core tabs (including '/' student Home)
   {slug: 'today', routePattern: '/', pathname: '/', label: 'Home (Today)', group: 'Core tabs', focus: false},
   {slug: 'bank', routePattern: '/bank', pathname: '/bank', label: 'Questions', group: 'Core tabs', focus: false, mainClassName: 'student-main rd-bank-page'},
-  {slug: 'log', routePattern: '/log', pathname: '/log', label: 'Log a miss', group: 'Core tabs', focus: false},
+  {slug: 'log', routePattern: '/log', pathname: '/log', label: 'Log a miss', group: 'Core tabs', focus: false, mainClassName: 'student-main rd-log-page'},
   {slug: 'progress', routePattern: '/progress', pathname: '/progress', label: 'Mark sheet', group: 'Core tabs', focus: false},
   {slug: 'traps', routePattern: '/traps', pathname: '/traps', label: 'My tests', group: 'Core tabs', focus: false},
 

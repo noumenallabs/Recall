@@ -109,7 +109,7 @@ test.describe('WCAG 2.2 live-region, Field validation, and focus handoff', () =>
     await page.locator('.rd-bulk-check input[type="checkbox"]').first().check();
 
     // Subject select for the selected unmatched row must expose aria-invalid="true" and aria-describedby.
-    const subjectSelect = page.locator('.rd-bulk-field--select select').first();
+    const subjectSelect = page.locator('.rd-bulk-field--select select[id^="bulk-subject-"]').first();
     await expect(subjectSelect).toBeVisible();
     await expect(subjectSelect).toHaveAttribute('aria-invalid', 'true');
     const describedBy = await subjectSelect.getAttribute('aria-describedby');

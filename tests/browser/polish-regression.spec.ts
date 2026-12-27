@@ -167,7 +167,7 @@ test.describe('bulk import review unchecked row contrast', () => {
       expect(mutedStyle.opacity).toBe(1);
       expect(mutedStyle.borderTopStyle).toBe('dashed');
 
-      const disabledSelect = mutedRows.first().locator('.rd-bulk-select').first();
+      const disabledSelect = mutedRows.first().locator('.rd-bulk-field--select select').first();
       await expect(disabledSelect).toBeDisabled();
       const disabledCursor = await disabledSelect.evaluate((el) => getComputedStyle(el).cursor);
       expect(disabledCursor).toBe('not-allowed');
