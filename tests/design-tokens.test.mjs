@@ -692,3 +692,213 @@ test('public/help-tour/index.html declares color-scheme and dark-mode background
     'public/help-tour/index.html must define a prefers-color-scheme: dark background rule',
   );
 });
+
+const INTERACTIVE_CONTROL_SELECTOR =
+  /(?:^|[\s>+~,(])(?:button|input|select|textarea)(?=$|[\s>+~,.#:\[])|(?:^|[._-])(?:btn|button|chip|seg-btn|segmented__item|dismiss|undo|select|input|textarea|action-banner__link)(?=$|[\s>+~,.#:\[_-])/i;
+const NON_INTERACTIVE_SUBELEMENT =
+  /(?:__)(?:label|hint|error|icon|count|sub|meta|head|row|grid|field|unit|controls|message)\b/i;
+
+// Frozen legacy exceptions outside the four migrated surfaces; never add new entries, remove as migrated.
+const LEGACY_SMALL_CONTROL_FONT_ALLOW = new Set([
+  'app/globals.css::.ui-chip--compact',
+  'app/globals.css::.signout button',
+  'app/globals.css::.kit-theme-switch__btn',
+  'app/globals.css::.kit-routes-chip',
+  'app/styles/redesign-question.css::.q2-reading__segmented .ui-segmented__item',
+  'app/styles/redesign-screens.css::.rd-bank-hub > .ui-segmented > .ui-segmented__item',
+  'app/styles/redesign-screens.css::.rd-log-summary__btn',
+]);
+
+const LEGACY_SHORT_CONTROL_HEIGHT_ALLOW = new Set([
+  'app/globals.css::.ui-segmented--compact .ui-segmented__item',
+  'app/globals.css::.ui-chip--compact',
+  'app/globals.css::.check input',
+  'app/globals.css::.kit-swatch__chip',
+  'app/globals.css::.student-switch input',
+  'app/globals.css::.miss__chip',
+  'app/globals.css::.planner-segmented__btn',
+  'app/styles/redesign-screens.css::.rd-log-summary__btn',
+  'app/styles/redesign-screens.css::.rd-set-select',
+  'app/styles/redesign-screens.css::.rd-reset-check input',
+  'app/styles/redesign-screens.css::.rd-bulk-field--select .ui-input',
+  'app/styles/redesign-screens.css::.rd-bulk-select',
+]);
+
+const ZERO_RAW_UI_BUTTON_FILES = [
+  'components/student/HomeExamSetup.tsx',
+  'components/student/SessionActionBanner.tsx',
+  'components/student/SettingsForm.tsx',
+  'components/student/SetBuilder.tsx',
+];
+
+// Frozen legacy counts for untouched files; never add new entries or raise counts.
+const LEGACY_RAW_UI_BUTTON_MAX = new Map([
+  ['components/student/BankFilterList.tsx', 1],
+  ['components/student/BankHub.tsx', 1],
+  ['components/student/CalibrationCoach.tsx', 2],
+  ['components/student/MockExamFlow.tsx', 9],
+]);
+
+function isInteractiveControlSelector(sel) {
+  return (
+    INTERACTIVE_CONTROL_SELECTOR.test(sel) &&
+    !sel.includes('::') &&
+    !NON_INTERACTIVE_SUBELEMENT.test(sel)
+  );
+}
+
+function findUndersizedControlFontSizes(css, rel, allowlist = new Set()) {
+  const hits = [];
+  for (const {selectors, body} of extractCssRules(stripComments(css))) {
+    const fsMatch = body.match(/(?:^|[;\s])font-size\s*:\s*([^;}]+)/i);
+    if (!fsMatch) continue;
+    const val = fsMatch[1].trim();
+    const px = val.match(/^(\d+(?:\.\d+)?)px$/);
+    const isSmall = (px && parseFloat(px[1]) < 14) || /^var\(\s*--text-(?:xs|meta|caption|2xs)\s*\)$/.test(val);
+    if (!isSmall) continue;
+    for (const sel of selectors) {
+      if (!isInteractiveControlSelector(sel)) continue;
+      if (allowlist.has(`${rel}::${sel}`)) continue;
+      hits.push(`${rel}: ${sel} { font-size: ${val} }`);
+    }
+  }
+  return hits;
+}
+
+function findUndersizedControlHeights(css, rel, allowlist = new Set()) {
+  const hits = [];
+  for (const {selectors, body} of extractCssRules(stripComments(css))) {
+    const heightMatches = [...body.matchAll(/(?:^|[;\s])((?:min-)?height)\s*:\s*(\d+(?:\.\d+)?)px/gi)];
+    const shortMatch = heightMatches.find((m) => parseFloat(m[2]) < 44);
+    if (!shortMatch) continue;
+    for (const sel of selectors) {
+      if (!isInteractiveControlSelector(sel)) continue;
+      if (allowlist.has(`${rel}::${sel}`)) continue;
+      hits.push(`${rel}: ${sel} { ${shortMatch[1]}: ${shortMatch[2]}px }`);
+    }
+  }
+  return hits;
+}
+
+function findRawUiPrimitiveButtons(tsx, rel) {
+  const hits = [];
+  const re = /<button\b[^>]*className=(?:"[^"]*\bui-(?:btn|chip)\b[^"]*"|\{[^}]*\bui-(?:btn|chip)\b[^}]*\})/gs;
+  for (const m of tsx.matchAll(re)) {
+    const line = tsx.slice(0, m.index).split('\n').length;
+    hits.push(`${rel}:${line}: ${m[0].replace(/\s+/g, ' ')}`);
+  }
+  return hits;
+}
+
+test('interactive controls keep >= 14px font-size floor (DESIGN.md)', () => {
+  const hits = [];
+  for (const rel of CSS) {
+    if (CSS_COLOUR_ALLOW.has(rel)) continue;
+    hits.push(...findUndersizedControlFontSizes(cssBody(rel), rel, LEGACY_SMALL_CONTROL_FONT_ALLOW));
+  }
+  assert.deepEqual(
+    hits,
+    [],
+    'Interactive controls must use >= 14px font-size (DESIGN.md). Migrate to components/ui/ primitives instead:\n' +
+      hits.join('\n'),
+  );
+});
+
+test('interactive controls keep >= 44px target height floor (DESIGN.md)', () => {
+  const hits = [];
+  for (const rel of CSS) {
+    if (CSS_COLOUR_ALLOW.has(rel)) continue;
+    hits.push(...findUndersizedControlHeights(cssBody(rel), rel, LEGACY_SHORT_CONTROL_HEIGHT_ALLOW));
+  }
+  assert.deepEqual(
+    hits,
+    [],
+    'Interactive controls must keep >= 44px height/min-height (DESIGN.md). Migrate to components/ui/ primitives instead:\n' +
+      hits.join('\n'),
+  );
+});
+
+test('no new raw .ui-btn or .ui-chip <button> elements outside components/ui/', () => {
+  const violations = [];
+  for (const rel of TSX) {
+    if (rel.startsWith('components/ui/')) continue;
+    const text = readFileSync(join(ROOT, rel), 'utf8');
+    const hits = findRawUiPrimitiveButtons(text, rel);
+    if (ZERO_RAW_UI_BUTTON_FILES.includes(rel)) {
+      assert.equal(
+        hits.length,
+        0,
+        `${rel} must have 0 raw .ui-btn/.ui-chip <button> elements (found ${hits.length}):\n${hits.join('\n')}`,
+      );
+      continue;
+    }
+    const max = LEGACY_RAW_UI_BUTTON_MAX.get(rel) ?? 0;
+    if (hits.length > max) {
+      violations.push(`${rel}: found ${hits.length} raw .ui-btn/.ui-chip <button> element(s) (limit ${max}):\n${hits.join('\n')}`);
+    }
+  }
+  assert.deepEqual(
+    violations,
+    [],
+    'Use Button or Chip from components/ui/ instead of raw <button className="ui-btn|ui-chip">:\n' +
+      violations.join('\n'),
+  );
+});
+
+test('interactive control floor and primitive-adoption guards pass valid fixtures and reject regressions', () => {
+  const validCss = `
+    .my-btn { font-size: 14px; min-height: 44px; }
+    .my-input { font-size: 16px; min-height: 44px; }
+    .my-field__label { font-size: 12px; }
+    .my-meta { font-size: var(--text-meta); height: 20px; }
+  `;
+  assert.deepEqual(findUndersizedControlFontSizes(validCss, 'valid.css'), [], 'Accepts >= 14px controls and non-interactive labels');
+  assert.deepEqual(findUndersizedControlHeights(validCss, 'valid.css'), [], 'Accepts >= 44px controls and non-interactive meta');
+
+  const badFontCss = `
+    .custom-btn { font-size: 13px; }
+    .custom-chip { font-size: var(--text-xs); }
+    .custom-select { font-size: var(--text-meta); }
+  `;
+  const fontHits = findUndersizedControlFontSizes(badFontCss, 'bad-font.css');
+  assert.equal(fontHits.length, 3, `Expected 3 sub-14px font violations, got: ${fontHits.join(', ')}`);
+
+  const badHeightCss = `
+    .custom-dismiss { width: 24px; height: 24px; }
+    .custom-input { height: 38px; }
+    .custom-btn { min-height: 36px; }
+  `;
+  const heightHits = findUndersizedControlHeights(badHeightCss, 'bad-height.css');
+  assert.equal(heightHits.length, 3, `Expected 3 sub-44px height violations, got: ${heightHits.join(', ')}`);
+
+  const validTsx = `
+    export function Good() {
+      return (
+        <div>
+          <Button variant="primary">Save plan</Button>
+          <Chip selected>60 min</Chip>
+          <button type="button" className="custom-trigger">Toggle</button>
+        </div>
+      );
+    }
+  `;
+  assert.deepEqual(findRawUiPrimitiveButtons(validTsx, 'Good.tsx'), [], 'Accepts Button/Chip primitives and non-primitive buttons');
+
+  const badTsx = `
+    export function Bad() {
+      return (
+        <div>
+          <button type="button" className="ui-btn ui-btn--ghost">Clear all</button>
+          <button
+            type="button"
+            className="ui-chip rd-builder-tile"
+          >
+            30 min
+          </button>
+        </div>
+      );
+    }
+  `;
+  const rawHits = findRawUiPrimitiveButtons(badTsx, 'Bad.tsx');
+  assert.equal(rawHits.length, 2, `Expected 2 raw primitive button violations, got: ${rawHits.join(', ')}`);
+});
