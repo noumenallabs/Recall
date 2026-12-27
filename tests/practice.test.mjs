@@ -1140,3 +1140,372 @@ test('start_diagnostic baseline uses bounded per-subject lateral selection with 
   );
  }
 });
+
+test('daily_set preloads excluded uuid array and uses concepts covering index with exact equivalence', async t => {
+ const db = new PGlite();
+ t.after(async () => { await db.close(); });
+ await db.exec(await readFile('postgres/bootstrap-roles.sql', 'utf8'));
+ const allFiles = (await readdir('postgres/migrations')).filter(f => f.endsWith('.sql')).sort();
+ const baselineFiles = allFiles.filter(f => f <= '202612200302_spaced_repetition_settings.sql');
+ const upgradeFiles = allFiles.filter(f => f > '202612200302_spaced_repetition_settings.sql');
+ for (const file of baselineFiles) {
+  await db.exec(await readFile(`postgres/migrations/${file}`, 'utf8'));
+ }
+
+ // Seed 19 subjects, 190 concepts, 1,000 published questions, and two students:
+ // activeStudent (due reviews, open traps, active/expired deferrals, reserved baseline, 400 attempts)
+ // freshStudent (empty v_excluded edge case).
+ const activeStudent = crypto.randomUUID();
+ const freshStudent = crypto.randomUUID();
+ await db.query(
+  'insert into gate.members (user_id, role, credential_verified_at) values ($1, $2, now()), ($3, $2, now())',
+  [activeStudent, 'student', freshStudent]
+ );
+
+ const subjects = Array.from({length: 19}, (_, i) => `Subject-${String(i + 1).padStart(2, '0')}`);
+ const concepts = [];
+ for (let i = 0; i < 190; i++) {
+  const s = i % 19;
+  const code = String.fromCharCode(65 + Math.floor(s / 26)) + String.fromCharCode(65 + (s % 26)) + 'E';
+  concepts.push({
+   concept_id: `${code}-equiv-${i + 1}`,
+   subject: subjects[s],
+   title: `${subjects[s]} Concept ${i + 1} clinical overview`
+  });
+ }
+ await db.query(
+  `insert into traps.concepts (concept_id, subject, title)
+   select x.concept_id, x.subject, x.title
+   from jsonb_to_recordset($1::jsonb) as x(concept_id text, subject text, title text)`,
+  [JSON.stringify(concepts)]
+ );
+
+ const items = [];
+ for (let g = 1; g <= 1000; g++) {
+  const c = concepts[(g - 1) % 190];
+  items.push({item_id: crypto.randomUUID(), version_id: crypto.randomUUID(), concept_id: c.concept_id, g});
+ }
+ await db.query(
+  `insert into gate.items (id, kind, tier, purpose)
+   select x.item_id, 'question', 'A', 'normal'
+   from jsonb_to_recordset($1::jsonb) as x(item_id uuid, version_id uuid, concept_id text, g int)`,
+  [JSON.stringify(items)]
+ );
+ await db.query(
+  `insert into traps.published (item_id, kind, concept_id, body, version_id)
+   select x.item_id, 'question', x.concept_id,
+    jsonb_build_object(
+     'itemId', 'EQ-' || x.g, 'conceptId', x.concept_id, 'title', 'Equiv Q ' || x.g,
+     'stem', repeat('Clinical vignette text. ', 10) || x.g,
+     'options', jsonb_build_array(
+      jsonb_build_object('text', 'A', 'rationale', 'RA'),
+      jsonb_build_object('text', 'B', 'rationale', 'RB'),
+      jsonb_build_object('text', 'C', 'rationale', 'RC'),
+      jsonb_build_object('text', 'D', 'rationale', 'RD')
+     ),
+     'answerIndex', 1, 'anchors', '[]'::jsonb
+    ),
+    x.version_id
+   from jsonb_to_recordset($1::jsonb) as x(item_id uuid, version_id uuid, concept_id text, g int)`,
+  [JSON.stringify(items)]
+ );
+
+ // 400 prior attempts (excluded from fresh selection, also drive subject_rank accuracy & counts).
+ await db.query(
+  `insert into traps.attempts (student_id, concept_id, item_id, chosen, correct, confidence, mode, created_at)
+   select $1::uuid, x.concept_id, x.item_id, 1, (x.g % 3 = 0), 'sure', 'practice', now() - interval '4 days'
+   from jsonb_to_recordset($2::jsonb) as x(item_id uuid, version_id uuid, concept_id text, g int)`,
+  [activeStudent, JSON.stringify(items.slice(0, 400))]
+ );
+
+ // 3 due reviews (items 400..402) and 2 future scheduled items (items 403..404).
+ const today = (await db.query('select traps.today() as d')).rows[0].d;
+ await db.query(
+  `insert into traps.item_schedule (student_id, item_id, concept_id, interval_days, due_on, reps, lapses, last_at)
+   select $1::uuid, x.item_id, x.concept_id, 3,
+    case when x.g <= 403 then $2::date - 1 else $2::date + 5 end,
+    1, 0, now() - interval '3 days'
+   from jsonb_to_recordset($3::jsonb) as x(item_id uuid, version_id uuid, concept_id text, g int)`,
+  [activeStudent, today, JSON.stringify(items.slice(400, 405))]
+ );
+
+ // Open traps on 2 concepts (will supply Stage 1 items, leaving Stage 2 to backfill the rest).
+ const openTrapConcepts = [concepts[10].concept_id, concepts[25].concept_id];
+ await db.query(
+  `insert into traps.student_concepts (student_id, concept_id, times_logged, cleared_at)
+   values ($1, $2, 2, null), ($1, $3, 1, null)`,
+  [activeStudent, openTrapConcepts[0], openTrapConcepts[1]]
+ );
+
+ // Deferrals: 1 suspended item (405), 1 actively buried item (406), 1 expired burial (407, eligible).
+ await db.query(
+  `insert into traps.item_deferrals (student_id, item_id, suspended_at, buried_until)
+   values ($1, $2, now(), null), ($1, $3, null, $5::date + 2), ($1, $4, null, $5::date)`,
+  [activeStudent, items[405].item_id, items[406].item_id, items[407].item_id, today]
+ );
+
+ // Unfinished baseline reservation (items 408..410).
+ await db.query(
+  `insert into traps.diagnostics (student_id, kind, item_ids, version_ids)
+   values ($1, 'baseline', $2::uuid[], $3::uuid[])`,
+  [
+   activeStudent,
+   items.slice(408, 411).map(x => x.item_id),
+   items.slice(408, 411).map(x => x.version_id)
+  ]
+ );
+
+ for (const tbl of ['traps.published', 'traps.concepts', 'traps.item_schedule', 'traps.attempts', 'traps.student_concepts', 'traps.diagnostics', 'traps.item_deferrals']) {
+  await db.query(`vacuum analyze ${tbl}`);
+ }
+
+ const runDaily = (uid, extra) => db.transaction(async tx => {
+  await tx.exec('set local role recall_web');
+  await tx.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({sub: uid})]);
+  return (await tx.query('select traps.daily_set($1) as r', [extra])).rows[0].r;
+ });
+
+ // Capture baseline outputs before upgrading from 202612200302.
+ const baseActive = await runDaily(activeStudent, false);
+ const baseActiveExtra = await runDaily(activeStudent, true);
+ const baseFresh = await runDaily(freshStudent, false);
+
+ // Measure baseline Stage 2 EXPLAIN (ANALYZE, BUFFERS) over 5 runs after warmup.
+ const baselineStage2Sql = `
+  explain (analyze, buffers, format json)
+  with subject_rank as (
+   select c.subject,
+    row_number() over (order by
+     coalesce(avg(case when a.correct then 1.0 else 0.0 end), 0.5),
+     count(a.id), c.subject) as r
+   from traps.concepts c
+   left join traps.attempts a on a.student_id = $1::uuid and a.concept_id = c.concept_id
+   group by c.subject
+  ),
+  excluded as materialized (
+   select s.item_id from traps.item_schedule s where s.student_id = $1::uuid
+   union
+   select a.item_id from traps.attempts a where a.student_id = $1::uuid
+   union
+   select def.item_id from traps.item_deferrals def
+   where def.student_id = $1::uuid
+    and (def.suspended_at is not null or def.buried_until > $2::date)
+   union
+   select unnest($3::uuid[]) as item_id
+  ),
+  bounded as (
+   select t.item_id, t.concept_id, sr.subject, sr.r, t.h1, t.h2
+   from subject_rank sr
+   cross join lateral (
+    select p.item_id, p.concept_id,
+     uuid_hash_extended(p.item_id, hashtextextended($1::text, 1)) as h1,
+     uuid_hash_extended(p.item_id, hashtextextended($1::text, 2)) as h2
+    from traps.concepts c
+    join traps.published p on p.concept_id = c.concept_id and p.kind = 'question'
+    where c.subject = sr.subject
+     and not exists (select 1 from traps.student_concepts sc
+      where sc.student_id = $1::uuid and sc.concept_id = c.concept_id and sc.cleared_at is null)
+     and not exists (select 1 from excluded ex where ex.item_id = p.item_id)
+    order by h1, h2, p.item_id
+    limit 20
+   ) t
+  ),
+  ranked as (
+   select b.item_id, b.concept_id,
+    row_number() over (partition by b.subject order by b.h1, b.h2, b.item_id)::int * 100 + b.r::int as k2,
+    b.h1, b.h2
+   from bounded b
+  ),
+  pick as (
+   select r.item_id, r.concept_id, r.k2, r.h1, r.h2
+   from ranked r
+   order by r.k2, r.h1, r.h2, r.item_id
+   limit 20
+  )
+  select
+   coalesce(jsonb_agg(traps.question_view(k.item_id, k.concept_id, p.body) order by k.k2, k.h1, k.h2, k.item_id), '[]'::jsonb),
+   count(*)::int
+  from pick k
+  join traps.published p on p.item_id = k.item_id`;
+ const reservedIds = items.slice(408, 411).map(x => x.item_id);
+ const baseTimes = [];
+ for (let i = 0; i < 6; i++) {
+  const plan = (await db.query(baselineStage2Sql, [activeStudent, today, reservedIds])).rows[0]['QUERY PLAN'][0];
+  if (i > 0) baseTimes.push(plan['Execution Time']);
+ }
+
+ // Upgrade database from 202612200302 through the new migration.
+ for (const file of upgradeFiles) {
+  await db.exec(await readFile(`postgres/migrations/${file}`, 'utf8'));
+ }
+ for (const tbl of ['traps.published', 'traps.concepts', 'traps.item_schedule', 'traps.attempts', 'traps.student_concepts', 'traps.diagnostics', 'traps.item_deferrals']) {
+  await db.query(`vacuum analyze ${tbl}`);
+ }
+
+ // Verify concepts_subject_concept_idx and daily_set function definition.
+ const conceptsIdx = (await db.query(
+  `select indexdef from pg_indexes
+   where schemaname = 'traps' and tablename = 'concepts' and indexname = 'concepts_subject_concept_idx'`
+ )).rows[0];
+ assert.ok(conceptsIdx, 'concepts_subject_concept_idx must exist on traps.concepts');
+ assert.match(conceptsIdx.indexdef, /\(subject, concept_id\)/i);
+
+ const proc = (await db.query(
+  `select proconfig, pg_get_functiondef(oid) as def
+   from pg_proc
+   where oid = 'traps.daily_set(boolean)'::regprocedure`
+ )).rows[0];
+ assert.ok(proc.proconfig?.includes('plan_cache_mode=force_custom_plan'), 'daily_set must preserve plan_cache_mode=force_custom_plan');
+ assert.match(proc.def, /!= all\(v_excluded\)/i, 'daily_set must filter with != all(v_excluded)');
+ assert.doesNotMatch(proc.def, /excluded\s+as\s+materialized/i, 'daily_set must not materialize an excluded CTE');
+
+ // Confirm 100% output equivalence across due reviews, open traps, deferrals, reservations, and backfill.
+ const afterActive = await runDaily(activeStudent, false);
+ const afterActiveExtra = await runDaily(activeStudent, true);
+ const afterFresh = await runDaily(freshStudent, false);
+
+ assert.deepEqual(
+  afterActive.items.map(i => i.itemId),
+  baseActive.items.map(i => i.itemId),
+  'daily_set(false) ordered item_ids must match baseline across due, open traps, deferrals, and backfill'
+ );
+ assert.deepEqual(afterActive, baseActive, 'daily_set(false) full payload must match baseline');
+ assert.deepEqual(
+  afterActiveExtra.items.map(i => i.itemId),
+  baseActiveExtra.items.map(i => i.itemId),
+  'daily_set(true) ordered item_ids must match baseline'
+ );
+ assert.deepEqual(
+  afterFresh.items.map(i => i.itemId),
+  baseFresh.items.map(i => i.itemId),
+  'daily_set(false) with empty v_excluded must match baseline'
+ );
+ assert.equal(afterActive.due, 3);
+ assert.equal(afterActive.fresh, 17);
+ const excludedSet = new Set([
+  ...items.slice(0, 400).map(x => x.item_id),
+  items[403].item_id,
+  items[404].item_id,
+  items[405].item_id,
+  items[406].item_id,
+  ...reservedIds
+ ]);
+ assert.ok(
+  afterActive.items.every(i => !excludedSet.has(i.itemId)),
+  'daily_set must never return attempted, future-scheduled, suspended, actively buried, or reserved items'
+ );
+
+ // Verify optimized Stage 2 EXPLAIN (ANALYZE, BUFFERS) plan and speedup.
+ const vExcluded = (await db.query(
+  `select coalesce(array_agg(ex.item_id), '{}'::uuid[]) as arr from (
+    select s.item_id from traps.item_schedule s where s.student_id = $1::uuid
+    union
+    select a.item_id from traps.attempts a where a.student_id = $1::uuid
+    union
+    select def.item_id from traps.item_deferrals def
+    where def.student_id = $1::uuid and (def.suspended_at is not null or def.buried_until > $2::date)
+    union
+    select u.item_id from unnest($3::uuid[]) as u(item_id) where u.item_id is not null
+   ) ex`,
+  [activeStudent, today, reservedIds]
+ )).rows[0].arr;
+ const vSubjectRank = (await db.query(
+  `select coalesce(array_agg(sr.subject order by sr.acc, sr.attempts, sr.subject), '{}'::text[]) as arr from (
+    select c.subject,
+     coalesce(avg(case when a.correct then 1.0 else 0.0 end), 0.5) as acc,
+     count(a.id) as attempts
+    from traps.concepts c
+    left join traps.attempts a on a.student_id = $1::uuid and a.concept_id = c.concept_id
+    group by c.subject
+   ) sr`,
+  [activeStudent]
+ )).rows[0].arr;
+
+ const optStage2Sql = `
+  explain (analyze, buffers, format json)
+  with bounded as (
+   select t.item_id, t.concept_id, sr.subject, sr.r, t.h1, t.h2
+   from unnest($2::text[]) with ordinality as sr(subject, r)
+   cross join lateral (
+    select p.item_id, p.concept_id,
+     uuid_hash_extended(p.item_id, hashtextextended($1::text, 1)) as h1,
+     uuid_hash_extended(p.item_id, hashtextextended($1::text, 2)) as h2
+    from traps.concepts c
+    join traps.published p on p.concept_id = c.concept_id and p.kind = 'question'
+    where c.subject = sr.subject
+     and not exists (select 1 from traps.student_concepts sc
+      where sc.student_id = $1::uuid and sc.concept_id = c.concept_id and sc.cleared_at is null)
+     and p.item_id != all($3::uuid[])
+    order by h1, h2, p.item_id
+    limit 20
+   ) t
+  ),
+  ranked as (
+   select b.item_id, b.concept_id,
+    row_number() over (partition by b.subject order by b.h1, b.h2, b.item_id)::int * 100 + b.r::int as k2,
+    b.h1, b.h2
+   from bounded b
+  ),
+  pick as (
+   select r.item_id, r.concept_id, r.k2, r.h1, r.h2
+   from ranked r
+   order by r.k2, r.h1, r.h2, r.item_id
+   limit 20
+  )
+  select
+   coalesce(jsonb_agg(traps.question_view(k.item_id, k.concept_id, p.body) order by k.k2, k.h1, k.h2, k.item_id), '[]'::jsonb),
+   count(*)::int
+  from pick k
+  join traps.published p on p.item_id = k.item_id`;
+
+ await db.exec('set plan_cache_mode = force_custom_plan');
+ const optTimes = [];
+ let lastPlan = null;
+ for (let i = 0; i < 6; i++) {
+  const plan = (await db.query(optStage2Sql, [activeStudent, vSubjectRank, vExcluded])).rows[0]['QUERY PLAN'][0];
+  lastPlan = plan;
+  if (i > 0) optTimes.push(plan['Execution Time']);
+ }
+
+ const nodes = [];
+ const walk = n => {
+  nodes.push(n);
+  for (const child of n.Plans ?? []) walk(child);
+ };
+ walk(lastPlan.Plan);
+
+ assert.equal(
+  nodes.filter(n => n['Node Type'] === 'CTE Scan' && n['CTE Name'] === 'excluded').length,
+  0,
+  'Stage 2 must have zero CTE Scan on excluded nodes'
+ );
+ assert.equal(
+  nodes.filter(n => n['Node Type'] === 'Seq Scan' && n['Relation Name'] === 'concepts').length,
+  0,
+  'Stage 2 must have zero Seq Scan on concepts nodes'
+ );
+ assert.ok(
+  nodes.some(n => n['Node Type'] === 'Index Only Scan' && n['Index Name'] === 'concepts_subject_concept_idx'),
+  'Stage 2 must use Index Only Scan on concepts_subject_concept_idx'
+ );
+ assert.ok(
+  nodes.some(n => n['Node Type'] === 'Index Only Scan' && n['Index Name'] === 'published_question_concept_item_idx'),
+  'Stage 2 must use Index Only Scan on published_question_concept_item_idx'
+ );
+ assert.ok(
+  nodes.every(n => (n['Temp Read Blocks'] ?? 0) === 0 && (n['Temp Written Blocks'] ?? 0) === 0),
+  'Stage 2 must not spill temporary buffers to disk'
+ );
+ assert.ok(
+  nodes.filter(n => n['Node Type'] === 'WindowAgg').every(n => (n['Actual Rows'] ?? 0) <= 400),
+  'Stage 2 WindowAgg must remain bounded to per-subject top-K candidates'
+ );
+
+ const median = arr => [...arr].sort((a, b) => a - b)[Math.floor(arr.length / 2)];
+ const baseMedian = median(baseTimes);
+ const optMedian = median(optTimes);
+ assert.ok(
+  optMedian < baseMedian,
+  `expected preloaded v_excluded Stage 2 (${optMedian.toFixed(2)}ms) to beat materialized excluded CTE (${baseMedian.toFixed(2)}ms)`
+ );
+});
