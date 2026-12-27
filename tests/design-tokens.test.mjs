@@ -57,8 +57,8 @@ test('no raw colours outside the token block', () => {
 const RADIUS_OK = /^(?:0|50%|999px|9999px|var\(--radius-[sm]\)(?: var\(--radius-[sm]\) 0 0)?|inherit)$/;
 const SIZE_OK = new Set(['39px', '25px', '24px', '20px', '18.5px', '16.5px', '16px', '14px', '13px', '28px', 'inherit', '1em', '100%']);
 // Ratchet: today's counts of off-system values. Lower these when you clean up; never raise them.
-const MAX_RAW_RADIUS = 27;
-const MAX_RAW_FONT_SIZE = 59;
+const MAX_RAW_RADIUS = 18;
+const MAX_RAW_FONT_SIZE = 49;
 
 const Z_INDEX_OK = /^(?:0|auto|var\(--z-[a-z0-9-]+\))$/;
 const SHADOW_OK = /^(?:none(?:\s*!important)?|var\(--(?:shadow|ring)-[a-z0-9-]+\))$/;
@@ -1169,3 +1169,55 @@ test('interactive control floor and primitive-adoption guards pass valid fixture
   const rawHits = findRawUiPrimitiveButtons(badTsx, 'Bad.tsx');
   assert.equal(rawHits.length, 2, `Expected 2 raw primitive button violations, got: ${rawHits.join(', ')}`);
 });
+
+const DYNAMIC_CLASS_PREFIXES = ['ui-btn--', 'ui-card--pad-'];
+const SELECTOR_SCAN_DIRS = ['app', 'components', 'lib', 'tests', 'scripts', 'video/src'];
+const SELECTOR_SCAN_EXTS = ['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs', '.html'];
+
+function extractCssClassNames(css) {
+  const classes = new Set();
+  for (const {selectors} of extractCssRules(stripComments(css))) {
+    for (const sel of selectors) {
+      const cleaned = sel.replace(/\[[^\]]*\]/g, '');
+      for (const m of cleaned.matchAll(/\.([a-zA-Z_-][a-zA-Z0-9_-]*)/g)) {
+        classes.add(m[1]);
+      }
+    }
+  }
+  return [...classes].sort();
+}
+
+function findOrphanedCssClasses(css, corpus, allowPrefixes = DYNAMIC_CLASS_PREFIXES) {
+  const orphaned = [];
+  for (const cls of extractCssClassNames(css)) {
+    if (allowPrefixes.some((prefix) => cls.startsWith(prefix))) continue;
+    const escaped = cls.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const re = new RegExp(`(?<![a-zA-Z0-9_-])${escaped}(?![a-zA-Z0-9_-])`);
+    if (!re.test(corpus)) orphaned.push(cls);
+  }
+  return orphaned;
+}
+
+test('every CSS class selector in app/globals.css is referenced in active source or test files', () => {
+  const globalsCss = readFileSync(join(ROOT, 'app/globals.css'), 'utf8');
+  const files = SELECTOR_SCAN_DIRS.flatMap((dir) => walk(dir, SELECTOR_SCAN_EXTS));
+  const corpus = files.map((rel) => readFileSync(join(ROOT, rel), 'utf8')).join('\n');
+  const orphaned = findOrphanedCssClasses(globalsCss, corpus);
+  assert.deepEqual(
+    orphaned,
+    [],
+    `Unreferenced CSS class selector(s) in app/globals.css (${orphaned.length}). Remove dead rules or reference them in active code:\n` +
+      orphaned.map((c) => `  .${c}`).join('\n'),
+  );
+
+  // Verify the guard catches dead selectors while honoring the explicit dynamic prefix allowlist.
+  const fixtureCss = `
+    .active-class { color: var(--ink); }
+    .dead-fixture-class { color: var(--pen); }
+    .ui-btn--dynamic-variant { color: var(--ink); }
+    .ui-card--pad-custom { padding: 0; }
+  `;
+  const fixtureOrphans = findOrphanedCssClasses(fixtureCss, '<div className="active-class" />');
+  assert.deepEqual(fixtureOrphans, ['dead-fixture-class']);
+});
+
