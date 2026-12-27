@@ -193,15 +193,19 @@ test('ConceptExplorer matrix cells meet 44x44px minimum target size with zero ov
       const cellCount = await cells.count();
       expect(cellCount, `${route} matrix #${m} should contain .concepts__cell buttons`).toBeGreaterThan(0);
 
-      const boxes: Array<{x: number; y: number; width: number; height: number}> = [];
-      for (let i = 0; i < cellCount; i += 1) {
-        const cell = cells.nth(i);
-        if (!(await cell.isVisible())) continue;
-        const box = await cell.boundingBox();
-        expect(box, `${route} matrix #${m} cell #${i} should have a bounding box`).not.toBeNull();
-        expect(box!.width, `${route} matrix #${m} cell #${i} width >= 44px`).toBeGreaterThanOrEqual(44);
-        expect(box!.height, `${route} matrix #${m} cell #${i} height >= 44px`).toBeGreaterThanOrEqual(44);
-        boxes.push(box!);
+      // Measure every cell in one step: a font or image loading between separate reads would
+      // compare positions from two different layouts.
+      const boxes = await cells.evaluateAll((nodes) =>
+        nodes
+          .filter((node) => (node as HTMLElement).checkVisibility({visibilityProperty: true}))
+          .map((node) => {
+            const {x, y, width, height} = node.getBoundingClientRect();
+            return {x, y, width, height};
+          }),
+      );
+      for (const [i, box] of boxes.entries()) {
+        expect(box.width, `${route} matrix #${m} cell #${i} width >= 44px`).toBeGreaterThanOrEqual(44);
+        expect(box.height, `${route} matrix #${m} cell #${i} height >= 44px`).toBeGreaterThanOrEqual(44);
       }
 
       expect(boxes.length, `${route} matrix #${m} should have visible cells`).toBeGreaterThan(0);
