@@ -133,6 +133,18 @@ test('QuestionView hides raw shownVersion behind a collapsed Support details dis
   assert.match(src, /Copy reference ID/);
 });
 
+test('QuestionView labels synced attempts Synced, keeps local copy, and fills active Bookmark icon', () => {
+  const src = readFileSync(join(ROOT, 'components/student/QuestionView.tsx'), 'utf8');
+  const pillMatch = src.match(/<span className="mp-sync-pill" data-state=\{syncState\}>([\s\S]*?)<\/span>/);
+  assert.ok(pillMatch, 'Expected .mp-sync-pill with data-state={syncState} in QuestionView.tsx');
+  assert.match(pillMatch[1], /syncState === 'local' \? 'On this phone' : 'Synced'/);
+  assert.doesNotMatch(pillMatch[1], /'Saved'/);
+  assert.match(
+    src,
+    /<Bookmark[^>]*fill=\{saved \? 'currentColor' : 'none'\}[^>]*\/>/,
+  );
+});
+
 test('banned-copy scanner catches reintroduced jargon and suggests replacement', () => {
   const sample = '<h2>Named queues</h2>\n<p>Based on spaced-repetition stability.</p>';
   const hits = findBannedCopy(sample, 'components/student/Example.tsx');
