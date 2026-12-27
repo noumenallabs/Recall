@@ -29,7 +29,9 @@ import {OptionButton} from '../ui/OptionButton';
 import {RadioGroup} from '../ui/RadioGroup';
 import {useAnnouncer} from '../ui/LiveRegion';
 import { ExamTools } from './ExamTools';
+import { FocusHeader } from './FocusHeader';
 import { HighlightableStem } from './HighlightableStem';
+import { ReadingControlsButton } from './ReadingControlsButton';
 
 export interface MockExamFlowProps {
   items: MockItem[];
@@ -324,7 +326,8 @@ export function MockExamFlow({
     const previewSession = createMockSession(selectedProfile, items);
 
     return (
-      <section className="student-stack">
+      <section className="student-stack focus-session">
+        <FocusHeader label="Timed mock" exitHref="/traps" />
         <header>
           <h1 className="student-h1">Timed Mock Exam</h1>
           <p className="home-muted mock-lead">
@@ -408,8 +411,8 @@ export function MockExamFlow({
     const lowTime = remainingMs / Math.max(1, activeSection.durationMs) < 0.1;
 
     return (
-      <section className="student-stack">
-        <header className="home-paper home-row mock-active-head">
+      <section className="student-stack focus-session" data-mock-active="true">
+        <header className="mp-mock-bar">
           <div className="mock-active-title">
             <h1 className="mock-active-h1">
               {session.profile.label} · {activeSection.label} of {session.sections.length}
@@ -436,6 +439,7 @@ export function MockExamFlow({
                 {formatCountdown(remainingMs)}
               </div>
             </div>
+            <ReadingControlsButton />
             <ExamTools />
           </div>
         </header>
@@ -620,7 +624,8 @@ export function MockExamFlow({
 
   if (phase === 'results' && session && score) {
     return (
-      <section className="student-stack">
+      <section className="student-stack focus-session">
+        <FocusHeader label="Mock results" exitHref="/traps" />
         <header className="home-row mock-results-head">
           <div>
             <h1 className="student-h1">{session.profile.label} Simulation Results</h1>
