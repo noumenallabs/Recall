@@ -669,6 +669,8 @@ test.describe('pointer-aware touch targets and planner measure cap', () => {
       ).toBeLessThanOrEqual(noteMeasure.capPx + 1);
     });
   }
+});
+
 test.describe('log screen sticky footer focus clearance (WCAG 2.4.11)', () => {
   for (const viewport of [
     {width: 375, height: 667},
