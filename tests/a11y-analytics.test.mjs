@@ -68,7 +68,14 @@ test('ConceptExplorer encodes states with non-color patterns/glyphs and provides
   assert.match(ce, /End/);
 
   const css = src('app/globals.css');
-  assert.match(css, /\.concepts__cell\s*\{[\s\S]*?min-width:\s*24px;[\s\S]*?min-height:\s*24px;/);
+  assert.match(css, /\.concepts__cell\s*\{[\s\S]*?min-width:\s*44px;[\s\S]*?min-height:\s*44px;/);
+  assert.doesNotMatch(css, /\.cov__seg\b/);
+  assert.doesNotMatch(css, /\.concepts__map\s*\{/);
+  assert.doesNotMatch(css, /\.concepts__sq\b/);
+
+  const cov = src('components/student/charts/CoverageBar.tsx');
+  assert.match(cov, /fill="var\(--chart-right\)"/);
+  assert.doesNotMatch(cov, /fill="var\(--ink-blue\)"/);
 });
 
 test('TwoWeeks exposes a collapsible chart-table with all past and upcoming days without .slice(0, 4)', () => {

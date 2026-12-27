@@ -2,7 +2,7 @@ const n = (x: number) => x.toLocaleString('en-IN');
 
 /**
  * One stacked percentage-width SVG bar (no viewBox so #recall-hatch-pen never stretches):
- * right (solid blue), wrong (crimson diagonal hatch), then unseen (surface track).
+ * right (solid green), wrong (crimson diagonal hatch), then unseen (surface track).
  */
 export function CoverageBar({right, wrong, total, label}: {right: number; wrong: number; total: number; label: string}) {
   const pct = (x: number) => (total > 0 ? (x / total) * 100 : 0);
@@ -20,7 +20,7 @@ export function CoverageBar({right, wrong, total, label}: {right: number; wrong:
     >
       <rect x="0%" y="0" width="100%" height="8" fill="var(--surface-2)" />
       {right > 0 ? (
-        <rect x="0%" y="0" width={`${rightW.toFixed(2)}%`} height="8" fill="var(--ink-blue)" />
+        <rect x="0%" y="0" width={`${rightW.toFixed(2)}%`} height="8" fill="var(--chart-right)" />
       ) : null}
       {wrong > 0 ? (
         <rect

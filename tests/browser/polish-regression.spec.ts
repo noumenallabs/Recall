@@ -181,7 +181,7 @@ test.describe('bulk import review unchecked row contrast', () => {
   }
 });
 
-test('ConceptExplorer matrix cells meet 24x24px minimum target size with zero overlap', async ({page}) => {
+test('ConceptExplorer matrix cells meet 44x44px minimum target size with zero overlap', async ({page}) => {
   for (const route of ['/preview/bank-subject', '/kit']) {
     await page.goto(route);
     const matrices = page.locator('.concepts__matrix');
@@ -199,8 +199,8 @@ test('ConceptExplorer matrix cells meet 24x24px minimum target size with zero ov
         if (!(await cell.isVisible())) continue;
         const box = await cell.boundingBox();
         expect(box, `${route} matrix #${m} cell #${i} should have a bounding box`).not.toBeNull();
-        expect(box!.width, `${route} matrix #${m} cell #${i} width >= 24px`).toBeGreaterThanOrEqual(24);
-        expect(box!.height, `${route} matrix #${m} cell #${i} height >= 24px`).toBeGreaterThanOrEqual(24);
+        expect(box!.width, `${route} matrix #${m} cell #${i} width >= 44px`).toBeGreaterThanOrEqual(44);
+        expect(box!.height, `${route} matrix #${m} cell #${i} height >= 44px`).toBeGreaterThanOrEqual(44);
         boxes.push(box!);
       }
 

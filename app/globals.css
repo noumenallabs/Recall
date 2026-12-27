@@ -3446,13 +3446,6 @@ body:has(main .msheet) .ui-appbar__inner { padding-inline: calc(max(0px, 50% - 5
 .chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
 
 .cov { display: flex; gap: 2px; height: 8px; margin-top: var(--space-2); }
-.cov__seg { min-width: 3px; border-radius: 0; }
-.cov__seg:first-child { border-top-left-radius: 4px; border-bottom-left-radius: 4px; }
-.cov__seg:last-child { border-top-right-radius: 4px; border-bottom-right-radius: 4px; }
-.cov__seg[data-s="right"] { background: var(--chart-right); }
-.cov__seg[data-s="wrong"] { background: repeating-linear-gradient(135deg, var(--chart-wrong) 0 2px, color-mix(in srgb, var(--chart-wrong) 35%, transparent) 2px 4px); }
-.cov__seg[data-s="unseen"] { background: var(--surface-2); }
-.cov__seg:hover { filter: brightness(1.12); }
 
 .chart-table summary { cursor: pointer; font-size: 13px; color: var(--ink-2); }
 .chart-table table { margin-top: var(--space-2); width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
@@ -3466,23 +3459,22 @@ body:has(main .msheet) .ui-appbar__inner { padding-inline: calc(max(0px, 50% - 5
   min-width: 0;
 }
 .concepts__filters { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.concepts__map { display: flex; flex-wrap: wrap; gap: 3px; padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--surface); }
+.concepts__chip-label { display: inline-flex; align-items: center; gap: 5px; }
 .concepts__map-frame { min-width: 0; }
 .concepts__matrix {
   display: grid;
-  grid-template-columns: repeat(auto-fill, 24px);
-  gap: var(--space-1);
+  grid-template-columns: repeat(auto-fill, 44px);
+  gap: var(--space-2);
   width: 100%;
-  max-width: 375px;
   min-width: 0;
 }
 .concepts__cell {
   display: grid;
   place-items: center;
-  min-width: 24px;
-  min-height: 24px;
-  width: 24px;
-  height: 24px;
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 0;
   border-radius: var(--radius-s);
@@ -3491,8 +3483,8 @@ body:has(main .msheet) .ui-appbar__inner { padding-inline: calc(max(0px, 50% - 5
 }
 .concepts__cell-svg {
   display: block;
-  width: 16px;
-  height: 16px;
+  width: 34px;
+  height: 34px;
 }
 .concepts__cell[data-dim="true"] { opacity: 0.2; }
 .concepts__cell[aria-pressed="true"] {
@@ -3503,13 +3495,6 @@ body:has(main .msheet) .ui-appbar__inner { padding-inline: calc(max(0px, 50% - 5
   outline: 2px solid var(--ink-blue);
   outline-offset: 2px;
 }
-.concepts__sq { display: block; width: 14px; height: 14px; border-radius: 3px; }
-.concepts__sq[data-s="done"] { background: var(--chart-right); }
-.concepts__sq[data-s="progress"] { background: var(--chart-hold); }
-.concepts__sq[data-s="weak"] { border: 2px solid var(--chart-wrong); border-radius: 50%; }
-.concepts__sq[data-s="unseen"] { box-shadow: var(--ring-unseen); }
-.concepts__sq:hover { outline: 2px solid var(--ink); outline-offset: 1px; }
-.concepts__sq[data-dim] { opacity: .18; }
 .concepts__search { display: grid; gap: var(--space-1); }
 .concepts__search input {
   min-height: 44px; padding: 0 var(--space-3); border: 1px solid var(--control-border); border-radius: var(--radius-s);
@@ -3806,14 +3791,23 @@ body:has(main .msheet) .ui-appbar__inner { padding-inline: calc(max(0px, 50% - 5
   background: var(--surface-2);
 }
 
+.concept-inspector__body {
+  min-width: 0;
+}
+
 .concept-inspector__title {
+  margin: 0;
   font-weight: 500;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   color: var(--ink);
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.concept-inspector__meta {
+  margin: 0;
 }
 
 .concept-inspector__open {
