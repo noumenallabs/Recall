@@ -220,6 +220,8 @@ export const previewActions: StudentActions = {
         ),
         optionShares: null,
         findings: [],
+        contrastCard: null,
+        customRunUpdated: Boolean(input.customRun?.runId),
       },
     };
   },

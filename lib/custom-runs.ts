@@ -89,3 +89,19 @@ export function customRunAccuracyPct(answeredCount: number, correctCount: number
   if (answeredCount <= 0) return null;
   return Math.round((correctCount / answeredCount) * 100);
 }
+
+/** Whether QuizFlow must fire a follow-up updateCustomRunAction after grading (rolling-deploy fallback). */
+export function shouldPersistCustomRunAfterAnswer(
+  runId: string | null | undefined,
+  customRunUpdated: boolean | undefined,
+): boolean {
+  return Boolean(runId) && customRunUpdated !== true;
+}
+
+/** Whether MissPicker must fetch contrastCardAfterMissesAction (rolling-deploy fallback when reveal omitted contrastCard). */
+export function shouldFetchContrastAfterMisses(
+  initialContrastCard: unknown,
+  conceptId: string | null | undefined,
+): boolean {
+  return initialContrastCard === undefined && Boolean(conceptId);
+}
