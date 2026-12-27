@@ -75,7 +75,7 @@ test('QuizFlow BankSummary creates tracked custom runs on replay, guards double-
     /customReplay=\{\s*pagedRun\.isCustom && !preview\s*\?\s*\{\s*subjects:\s*pagedRun\.scope\.subjects,\s*sources:\s*pagedRun\.scope\.sources,\s*difficulty:\s*pagedRun\.scope\.difficulty,\s*checkpointSize:\s*pagedRun\.checkpointSize,\s*\}\s*:\s*undefined\s*\}/,
   );
   assert.match(quizFlow, /onCreateCustomRun=\{act\.createCustomRunAction\}/);
-  assert.match(quizFlow, /if \(!customReplay \|\| replayingRef\.current \|\| replaying \|\| isReplayPending\) return;/);
+  assert.match(quizFlow, /if \(!customReplay \|\| !onCreateCustomRun \|\| replayingRef\.current \|\| replaying \|\| isReplayPending\) return;/);
   assert.match(quizFlow, /router\.push\(customRunHref\(res\.data\.runId\)\);/);
   assert.match(
     quizFlow,

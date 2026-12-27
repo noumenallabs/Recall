@@ -58,11 +58,11 @@ const RADIUS_OK = /^(?:0|50%|999px|9999px|var\(--radius-[sm]\)(?: var\(--radius-
 const SIZE_OK = new Set(['39px', '25px', '24px', '20px', '18.5px', '16.5px', '16px', '14px', '13px', '28px', 'inherit', '1em', '100%']);
 // Ratchet: today's counts of off-system values. Lower these when you clean up; never raise them.
 const MAX_RAW_RADIUS = 18;
-const MAX_RAW_FONT_SIZE = 49;
+const MAX_RAW_FONT_SIZE = 40;
 
 const Z_INDEX_OK = /^(?:0|auto|var\(--z-[a-z0-9-]+\))$/;
 const SHADOW_OK = /^(?:none(?:\s*!important)?|var\(--(?:shadow|ring)-[a-z0-9-]+\))$/;
-const MAX_INLINE_STYLES = 70;
+const MAX_INLINE_STYLES = 57;
 const INLINE_STYLE_ALLOW = new Set(['app/opengraph-image.tsx']);
 const ZERO_INLINE_STYLE_FILES = [
   'components/student/CountdownPlanner.tsx',
@@ -317,7 +317,7 @@ test('DESIGN.md documents every BottomNav NAV_ITEMS tab label and FOCUS_PATHS en
   const doc = readFileSync(join(ROOT, 'DESIGN.md'), 'utf8');
   const bottomNavSrc = readFileSync(join(ROOT, 'components/ui/BottomNav.tsx'), 'utf8');
 
-  const navItemsBlock = bottomNavSrc.match(/export const NAV_ITEMS[\s\S]*?=\s*\[([\s\S]*?)\];/);
+  const navItemsBlock = bottomNavSrc.match(/const NAV_ITEMS[\s\S]*?=\s*\[([\s\S]*?)\];/);
   assert.ok(navItemsBlock, 'Expected NAV_ITEMS declaration in components/ui/BottomNav.tsx');
   const navLabels = [...navItemsBlock[1].matchAll(/label:\s*'([^']+)'/g)].map((m) => m[1]);
   assert.ok(navLabels.length > 0, 'Expected at least one tab label in NAV_ITEMS');
@@ -1173,7 +1173,7 @@ test('interactive control floor and primitive-adoption guards pass valid fixture
   assert.equal(rawHits.length, 2, `Expected 2 raw primitive button violations, got: ${rawHits.join(', ')}`);
 });
 
-const DYNAMIC_CLASS_PREFIXES = ['ui-btn--', 'ui-card--pad-'];
+const DYNAMIC_CLASS_PREFIXES = ['ui-btn--', 'ui-card--pad-', 'detail-shell--'];
 const SELECTOR_SCAN_DIRS = ['app', 'components', 'lib', 'tests', 'scripts', 'video/src'];
 const SELECTOR_SCAN_EXTS = ['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs', '.html'];
 

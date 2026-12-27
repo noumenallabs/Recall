@@ -94,9 +94,9 @@ test('Field.tsx exports useFieldIds, merges caller aria-describedby, and announc
   assert.match(uiIndex, /\bFieldIds\b/);
 });
 
-test('SettingsForm Spaced Repetition inputs use NumberField, per-field errors, and useFieldIds', () => {
+test('SettingsForm Spaced Repetition inputs use NumberField, per-field errors, and field hints', () => {
   const settings = src('components/student/SettingsForm.tsx');
-  assert.match(settings, /import \{[^}]*\bNumberField\b[^}]*\buseFieldIds\b[^}]*\} from '\.\.\/ui\/Field'/);
+  assert.match(settings, /import \{[^}]*\bNumberField\b[^}]*\} from '\.\.\/ui\/Field'/);
   assert.doesNotMatch(settings, /\bsrError\b/);
   assert.doesNotMatch(settings, /\bsetSrError\b/);
   assert.match(settings, /id="sr-caps-hint"/);

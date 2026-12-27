@@ -208,10 +208,10 @@ describe('HomeExamSetup inline card and FirstWeekList checklist', () => {
     assert.match(setup, /dailyQuestionBudget\(dailyMinutes\)/);
     assert.match(setup, /from '\.\.\/ui\/Button'/);
     assert.match(setup, /from '\.\.\/ui\/SegmentedTabs'/);
-    assert.match(setup, /from '\.\.\/ui\/Field'/);
+    assert.match(setup, /from '\.\/ExamDateField'/);
     assert.match(setup, /from '\.\.\/ui\/Chip'/);
     assert.match(setup, /<SegmentedTabs[\s\S]*mode="radiogroup"/);
-    assert.match(setup, /<Chip[\s\S]*selected=\{isSelected\}/);
+    assert.match(setup, /<Chip[\s\S]*selected=\{checked\}/);
     const css = src('app/styles/redesign-home.css');
     assert.match(css, /\.h2-link \{[^}]*min-height: 44px;/, 'h2-link is at least 44px tall');
     const globals = src('app/globals.css');

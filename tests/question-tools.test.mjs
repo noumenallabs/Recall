@@ -249,7 +249,7 @@ test('tokenizeStemWords and buildWordSelectionRange map clinical words to exact 
 
 test('HighlightableStem exposes keyboard and single-pointer highlight controls with Shift+H and live announcements', () => {
   const src = readFileSync(new URL('../components/student/HighlightableStem.tsx', import.meta.url), 'utf8');
-  assert.match(src, /aria-keyshortcuts="Shift\+H"/);
+  assert.match(src, /aria-keyshortcuts=\{shortcutsEnabled \? 'Shift\+H' : undefined\}/);
   assert.match(src, /aria-pressed=\{highlightMode\}/);
   assert.match(src, /Clear highlights/);
   assert.match(src, /useAnnouncer/);

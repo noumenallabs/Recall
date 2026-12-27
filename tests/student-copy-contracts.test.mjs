@@ -139,8 +139,9 @@ test('QuestionView labels synced attempts Synced, keeps local copy, and fills ac
   assert.ok(pillMatch, 'Expected .mp-sync-pill with data-state={syncState} in QuestionView.tsx');
   assert.match(pillMatch[1], /syncState === 'local' \? 'On this phone' : 'Synced'/);
   assert.doesNotMatch(pillMatch[1], /'Saved'/);
+  assert.match(src, /<BookmarkButton\b[^>]*saved=\{/);
   assert.match(
-    src,
+    readFileSync(join(ROOT, 'components/ui/BookmarkButton.tsx'), 'utf8'),
     /<Bookmark[^>]*fill=\{saved \? 'currentColor' : 'none'\}[^>]*\/>/,
   );
 });

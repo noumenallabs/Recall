@@ -822,10 +822,10 @@ export function ServerMockFlow({
     ].filter(Boolean).join(', ');
     const unansweredInPaper = items.filter((it) => it.selectedIndices.length === 0).length;
     const notVisitedInPaper = items.filter(
-      (it) => !(it.visited || it.itemIndex === currentIndex) && !(it.selectedIndices.length > 0 && it.confidence !== null) && !it.marked,
+      (it) => !(it.visited || it.itemIndex === currentIndex) && it.selectedIndices.length === 0 && !it.marked,
     ).length;
     const answeredMarkedInPaper = items.filter(
-      (it) => it.selectedIndices.length > 0 && it.confidence !== null && it.marked,
+      (it) => it.selectedIndices.length > 0 && it.marked,
     ).length;
     const unopenedSections = isCustomBlock ? 0 : Math.max(0, session.sections.length - 1 - session.activeSectionIndex);
     const submitWarning = [

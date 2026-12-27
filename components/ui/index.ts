@@ -12,6 +12,7 @@ export {Card} from './Card';
 export {DetailShell} from './DetailShell';
 export {Stat} from './Stat';
 export {TextField, NumberField, DateField, SelectField, useFieldIds} from './Field';
+export type {FieldIds} from './Field';
 export {Tag} from './Chip';
 export {OptionButton} from './OptionButton';
 export type {Confidence} from './ConfidenceStrip';

@@ -162,7 +162,7 @@ main:has(.h2-home) {
   border-radius: var(--radius-s);
   background: transparent;
   font: inherit;
-  font-size: 13px;
+  font-size: var(--text-sm);
   line-height: 18px;
   font-weight: 600;
   cursor: pointer;

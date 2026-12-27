@@ -53,7 +53,7 @@ test('ServerMockFlow passes a stable onSelect callback to a memoized Palette', (
 
 test('ServerMockFlow defines palette answered state strictly by selected options and marks confidence optional', () => {
   const flowFile = src('components/student/ServerMockFlow.tsx');
-  const paletteItemsMatch = flowFile.match(/const paletteItems = useMemo\(\(\) => \{[\s\S]*?\}, \[activeSection, items\]\);/);
+  const paletteItemsMatch = flowFile.match(/const paletteItems = useMemo\(\(\) => \{[\s\S]*?\}, \[activeSection, currentIndex, items\]\);/);
   assert.ok(paletteItemsMatch, 'paletteItems memo must exist in ServerMockFlow');
   const paletteItemsBlock = paletteItemsMatch[0];
 

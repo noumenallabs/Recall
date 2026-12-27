@@ -1746,7 +1746,7 @@ function BankSummary({
   bank?: BankContext;
   /** Custom-set replay scope when creating a new tracked server run instead of following a stateless link. */
   customReplay?: CustomReplayConfig;
-  onCreateCustomRun: StudentActions['createCustomRunAction'];
+  onCreateCustomRun?: StudentActions['createCustomRunAction'];
 }) {
   const router = useRouter();
   const [replaying, setReplaying] = useState(false);
@@ -1773,7 +1773,7 @@ function BankSummary({
   const hasPrimaryAction = showNextBatch || (left === 0 && Boolean(nextConcept || canReplay));
 
   async function handleCustomReplay() {
-    if (!customReplay || replayingRef.current || replaying || isReplayPending) return;
+    if (!customReplay || !onCreateCustomRun || replayingRef.current || replaying || isReplayPending) return;
     replayingRef.current = true;
     setReplaying(true);
     setReplayError(null);

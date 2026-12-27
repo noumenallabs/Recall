@@ -15,7 +15,7 @@ Single source of truth for the student app and the review desk. Matches `app/glo
 1. **One job per screen**, and its primary button above the fold.
 2. **Numbers before sentences.** A count, ring, or bar says it faster than a paragraph.
 3. **Red and the red pen mean marks lost. Wins get the blue pen.**
-4. **A paper hides the app.** No brand bar or bottom tabs while answering or on focus paths (`/study`, `/hunt`, `/practice`, `/diagnostic`, `/recheck`, `/blind`, `/bank/practice`, `/onboarding`, `/mock/review`).
+4. **A paper hides the app.** No brand bar or bottom tabs while answering or on focus paths (`/study`, `/hunt`, `/practice`, `/diagnostic`, `/recheck`, `/blind`, `/bank/practice`, `/onboarding`, `/mock`, `/mock/review`).
 5. **One name per place.** The bottom-nav tab label and the page H1 match (`Home`, `Questions`, `My tests`, `Mark sheet`).
 
 ## Typography
@@ -133,8 +133,9 @@ Live specimens for every primitive and chart live in `/kit`, and all 22 student 
 | Module | Exports | Key props & states |
 |---|---|---|
 | `AppBar` | `AppBar` | `title`, `as`, `backHref`, `backLabel`, `lead`, `right`; 52px mobile bar. |
-| `StudentAppBar` | `StudentAppBar` | Production chrome bar; hides on all 9 focus paths (`/study`, `/hunt`, `/practice`, `/diagnostic`, `/recheck`, `/blind`, `/bank/practice`, `/onboarding`, `/mock/review`); renders mobile Settings gear on every non-focus route plus optional Guide (`showGuide`); supports `pathnameOverride` and `inline` for QA. |
-| `BottomNav` | `BottomNav`, `TopNav`, `NAV_ITEMS`, `isFocusPath`, `isActivePath` | 4 tabs (`Home`, `Questions`, `My tests`, `Mark sheet`); `TopNav` adds `Settings` (+ optional `Guide` via `showGuide`); hides on all 9 focus paths; supports `inline` and `activePath`. |
+| `StudentAppBar` | `StudentAppBar` | Production chrome bar; hides on all 10 focus paths (`/study`, `/hunt`, `/practice`, `/diagnostic`, `/recheck`, `/blind`, `/bank/practice`, `/onboarding`, `/mock`, `/mock/review`); renders mobile Settings gear on every non-focus route plus optional Guide (`showGuide`); supports `pathnameOverride` and `inline` for QA. |
+| `BookmarkButton` | `BookmarkButton` | Save toggle for a question: a constant `Save` label with `aria-pressed`, and a filled icon when saved. `itemLabel` names the question in lists. |
+| `BottomNav` | `BottomNav`, `TopNav`, `isFocusPath`, `isActivePath` | 4 tabs (`Home`, `Questions`, `My tests`, `Mark sheet`); `TopNav` adds `Settings` (+ optional `Guide` via `showGuide`); hides on all 10 focus paths; supports `inline` and `activePath`. |
 | `Button` | `Button`, `LinkButton`, `buttonClassName` | `variant`: `primary`, `secondary`, `ghost`, `danger-ghost`; `size`: `md` (44px), `lg` (52px full-width); `loading`, `disabled`. |
 | `Card` | `Card` | `as` (`div`/`section`/`article`), `padding`: `none`, `sm` (12px), `md` (20px), `lg` (24px). |
 | `Chip` | `Chip`, `Tag` | Interactive filter `Chip` (`selected`, `aria-pressed`, 44px target) and non-interactive pill `Tag`. |
