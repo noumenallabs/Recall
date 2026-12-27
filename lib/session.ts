@@ -3,7 +3,7 @@ import { betterAuth } from 'better-auth';
 import { anonymous, emailOTP } from 'better-auth/plugins';
 import { nextCookies } from 'better-auth/next-js';
 import { Pool } from 'pg';
-import { createTransport } from 'nodemailer';
+import { createSmtpTransport } from './smtp';
 import { createHmac, randomBytes, randomInt, timingSafeEqual } from 'node:crypto';
 import { headers } from 'next/headers';
 import { cache } from 'react';
@@ -40,14 +40,7 @@ function build(){
  if(!cfg)throw Error('Private staging is not configured.');
  const authDb=new Pool({connectionString:cfg.authDb,max:4,pipeline:false});
  const reviewDb=new Pool({connectionString:cfg.reviewDb,max:4,pipeline:true});
- const endpoint=cfg.smtp?new URL(cfg.smtp):null;
- const secure=endpoint?.protocol==='smtps:';
- const mail=endpoint&&createTransport({
-  host:endpoint.hostname,port:Number(endpoint.port|| (secure?465:587)),secure,
-  auth:endpoint.username?{user:decodeURIComponent(endpoint.username),pass:decodeURIComponent(endpoint.password)}:undefined,
-  requireTLS:!secure&&!cfg.localMail,tls:{rejectUnauthorized:true},
-  connectionTimeout:5000,greetingTimeout:5000,socketTimeout:10000
- });
+ const mail=cfg.smtp?createSmtpTransport(cfg.smtp,cfg.localMail):null;
  const otp=mail&&emailOTP({
    disableSignUp:true,otpLength:6,expiresIn:300,allowedAttempts:3,storeOTP:'hashed',
    async sendVerificationOTP({email,otp,type}){
