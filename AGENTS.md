@@ -56,7 +56,7 @@ npm run build             # next build
 npm run check             # npm test && npm run build && npm run typecheck
 ```
 
-Additional browser and native PostgreSQL suites (run in `.github/workflows/ci.yml` `local-gate` alongside `check-and-build`, `video-checks`, and `medmcqa-checks`):
+Additional browser and native PostgreSQL suites (run in `.github/workflows/ci.yml` `local-gate` alongside `build`, `test-and-typecheck`, `video-checks`, and `medmcqa-checks`):
 
 ```sh
 npx playwright install chromium

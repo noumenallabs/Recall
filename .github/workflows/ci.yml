@@ -10,7 +10,7 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
-  check-and-build:
+  build:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -29,7 +29,7 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-nextjs-${{ hashFiles('package-lock.json') }}-
             ${{ runner.os }}-nextjs-
-      - run: npm run check
+      - run: npm run build
       - name: Upload Next.js build output
         uses: actions/upload-artifact@v4
         with:
@@ -38,6 +38,20 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 1
+
+  test-and-typecheck:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
 
   native-pg:
     runs-on: ubuntu-24.04
@@ -81,7 +95,7 @@ jobs:
 
   e2e-fixture:
     name: e2e-fixture (${{ matrix.suite }})
-    needs: [check-and-build]
+    needs: [build]
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -139,7 +153,7 @@ jobs:
 
   e2e-pg:
     name: e2e-pg (${{ matrix.suite }})
-    needs: [check-and-build]
+    needs: [build]
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -207,12 +221,13 @@ jobs:
 
   local-gate:
     if: always()
-    needs: [check-and-build, native-pg, e2e-fixture, e2e-pg, video-checks, medmcqa-checks]
+    needs: [build, test-and-typecheck, native-pg, e2e-fixture, e2e-pg, video-checks, medmcqa-checks]
     runs-on: ubuntu-24.04
     steps:
       - name: Verify all required checks passed
         env:
-          CHECK_AND_BUILD: ${{ needs.check-and-build.result }}
+          BUILD: ${{ needs.build.result }}
+          TEST_AND_TYPECHECK: ${{ needs.test-and-typecheck.result }}
           NATIVE_PG: ${{ needs.native-pg.result }}
           E2E_FIXTURE: ${{ needs.e2e-fixture.result }}
           E2E_PG: ${{ needs.e2e-pg.result }}
@@ -220,13 +235,14 @@ jobs:
           MEDMCQA_CHECKS: ${{ needs.medmcqa-checks.result }}
         run: |
           set -euo pipefail
-          echo "check-and-build: $CHECK_AND_BUILD"
+          echo "build: $BUILD"
+          echo "test-and-typecheck: $TEST_AND_TYPECHECK"
           echo "native-pg: $NATIVE_PG"
           echo "e2e-fixture: $E2E_FIXTURE"
           echo "e2e-pg: $E2E_PG"
           echo "video-checks: $VIDEO_CHECKS"
           echo "medmcqa-checks: $MEDMCQA_CHECKS"
-          if [ "$CHECK_AND_BUILD" != "success" ] || [ "$NATIVE_PG" != "success" ] || [ "$E2E_FIXTURE" != "success" ] || [ "$E2E_PG" != "success" ] || [ "$VIDEO_CHECKS" != "success" ] || [ "$MEDMCQA_CHECKS" != "success" ]; then
+          if [ "$BUILD" != "success" ] || [ "$TEST_AND_TYPECHECK" != "success" ] || [ "$NATIVE_PG" != "success" ] || [ "$E2E_FIXTURE" != "success" ] || [ "$E2E_PG" != "success" ] || [ "$VIDEO_CHECKS" != "success" ] || [ "$MEDMCQA_CHECKS" != "success" ]; then
             echo "One or more upstream CI jobs did not succeed." >&2
             exit 1
           fi
