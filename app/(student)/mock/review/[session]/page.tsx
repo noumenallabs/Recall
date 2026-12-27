@@ -24,7 +24,7 @@ export default async function MockReviewPage({params}: {params: Promise<{session
   return (
     <main id="main-content" tabIndex={-1} className="student-main">
       <div className="student-stack focus-session">
-        <FocusHeader label="Mock review" exitHref="/mock" />
+        <FocusHeader label="Mock review" exitHref="/mock" showTools={true} />
         <h1 className="student-h1">Mock review</h1>
         {items.length === 0 ? (
           <EmptyState

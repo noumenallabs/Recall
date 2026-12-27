@@ -5,7 +5,7 @@ import {Chip} from '../ui/Chip';
 import {LinkButton} from '../ui/Button';
 import {OptionButton} from '../ui/OptionButton';
 import {useAnnouncer} from '../ui/LiveRegion';
-import {Bookmark, StickyNote} from 'lucide-react';
+import {Bookmark, ChevronRight, StickyNote} from 'lucide-react';
 import {previewActions, realActions, type StudentActions} from './actions';
 import {QuestionIssueForm} from './QuestionIssueForm';
 import {QuestionNoteEditor, QuestionNotePreview} from './QuestionNoteEditor';
@@ -16,6 +16,13 @@ type ReviewFilter = 'all' | 'wrong' | 'skipped' | 'marked' | 'correct' | 'slow' 
 type MockReviewActions = Pick<StudentActions, 'toggleSavedItemAction' | 'saveQuestionNoteAction'>;
 
 const letter = (i: number) => String.fromCharCode(65 + i);
+
+function joinLetters(indices: number[]): string {
+  const letters = indices.map(letter);
+  if (letters.length <= 1) return letters.join('');
+  if (letters.length === 2) return `${letters[0]} and ${letters[1]}`;
+  return `${letters.slice(0, -1).join(', ')} and ${letters[letters.length - 1]}`;
+}
 const CONFIDENCE: Record<'sure' | 'unsure' | 'guess', string> = {sure: 'Sure', unsure: 'Unsure', guess: 'Guess'};
 const OUTCOME_LABEL: Record<MockReviewItem['outcome'], string> = {
   wrong: 'Wrong',
@@ -59,6 +66,7 @@ export function MockReviewClient({
   const [noteOpenByItemId, setNoteOpenByItemId] = useState<Record<string, boolean>>({});
   const [noteBusyByItemId, setNoteBusyByItemId] = useState<Record<string, boolean>>({});
   const [noteErrorByItemId, setNoteErrorByItemId] = useState<Record<string, string | null>>({});
+  const [othersOpenByItemId, setOthersOpenByItemId] = useState<Record<string, boolean>>({});
 
   const counts = useMemo(() => {
     let wrong = 0;
@@ -224,6 +232,15 @@ export function MockReviewClient({
             const isNoteOpen = Boolean(noteOpenByItemId[it.itemId]);
             const noteBusy = Boolean(noteBusyByItemId[it.itemId]);
             const noteError = noteErrorByItemId[it.itemId] ?? null;
+            const othersOpen = Boolean(othersOpenByItemId[it.itemId]);
+            const otherDistractors = it.options
+              .map((o, index) => ({index, rationale: o.rationale?.trim() ?? ''}))
+              .filter(
+                ({index, rationale}) =>
+                  !it.answerIndices.includes(index) &&
+                  !it.selectedIndices.includes(index) &&
+                  rationale.length > 0,
+              );
             return (
               <li key={it.itemIndex} className="ui-card student-section mp-review-card">
                 <div className="mp-review-card__meta">
@@ -276,6 +293,36 @@ export function MockReviewClient({
                     );
                   })}
                 </div>
+                {otherDistractors.length > 0 ? (
+                  <div className="q2-others">
+                    <button
+                      type="button"
+                      className="q2-others__toggle"
+                      aria-expanded={othersOpen}
+                      onClick={() =>
+                        setOthersOpenByItemId((prev) => ({...prev, [it.itemId]: !prev[it.itemId]}))
+                      }
+                    >
+                      <ChevronRight
+                        size={15}
+                        className={`q2-others__chev${othersOpen ? ' q2-others__chev--open' : ''}`}
+                        aria-hidden="true"
+                      />
+                      <span>Why not {joinLetters(otherDistractors.map((d) => d.index))}</span>
+                    </button>
+                    {othersOpen ? (
+                      <div className="q2-others__list">
+                        {otherDistractors.map(({index, rationale}) => (
+                          <section key={`other-${index}`} className="q2-why q2-why--other">
+                            <p>
+                              <strong>Why not {letter(index)}.</strong> {rationale}
+                            </p>
+                          </section>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
+                ) : null}
                 <hr className="mp-review-card__rule" />
                 <div className="mp-review-card__actions">
                   <div className="mp-review-card__primary-actions">
