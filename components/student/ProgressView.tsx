@@ -2,7 +2,7 @@ import {ChevronRight, Download} from 'lucide-react';
 import {LinkButton} from '../ui/Button';
 import {CountdownLinkMeta, CountdownPlanner} from './CountdownPlanner';
 import {ProgressTabs} from './ProgressTabs';
-import type {ActivityDay, ConceptRow, DiagnosticComparison, DiagnosticResult, Home, MissReason, Progress, ProgressPacing, SubjectPacingRow, SubjectReadinessRow, SubjectScore} from '../../lib/traps';
+import type {ActivityDay, ConceptRow, DiagnosticComparison, DiagnosticResult, Home, MissReason, Progress, ProgressPacing, RecentMockRow, SubjectPacingRow, SubjectReadinessRow, SubjectScore} from '../../lib/traps';
 import {getTargetSeconds} from '../../lib/pacing';
 import {formatDay, formatOpensAt} from './format';
 import {PairedRecall} from './PairedRecall';
@@ -274,6 +274,7 @@ export function ProgressView({
   dailyReviewCap = null,
   activityDays = null,
   readiness = null,
+  recentMocks = null,
   preview = false,
   concepts = [],
 }: {
@@ -288,6 +289,7 @@ export function ProgressView({
   dailyReviewCap?: number | null;
   activityDays?: ActivityDay[] | null;
   readiness?: SubjectReadinessRow[] | null;
+  recentMocks?: RecentMockRow[] | null;
   preview?: boolean;
   concepts?: ConceptRow[];
 }) {
@@ -413,6 +415,7 @@ export function ProgressView({
             pacingSlot={pacingBlock}
             readiness={readiness}
             activityDays={activityDays}
+            recentMocks={recentMocks}
             today={home.today}
           />
         </div>

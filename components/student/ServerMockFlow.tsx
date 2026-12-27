@@ -31,6 +31,7 @@ import {formatDay} from './format';
 import {ExamTools} from './ExamTools';
 import {HighlightableStem} from './HighlightableStem';
 import {ReadingControlsButton} from './ReadingControlsButton';
+import {MockScoreTrend} from './charts/MockScoreTrend';
 
 const PROFILES: ReadonlyArray<{id: MockProfileId; title: string; meta: string}> = [
   {id: 'neet-pg', title: 'NEET-PG', meta: 'Up to 180 questions · 5 sections · +4 / −1 · break-even 20%'},
@@ -1023,6 +1024,10 @@ export function ServerMockFlow({
           Start timed mock
         </Button>
       </section>
+
+      {recentList.length >= 2 ? (
+        <MockScoreTrend mocks={recentList} showEmptyState={false} className="ui-card" />
+      ) : null}
 
       {recentList.length > 0 ? (
         <section className="student-section" aria-label="Recent mocks">

@@ -87,28 +87,89 @@ const RECENT_MOCKS: RecentMockRow[] = [
   {
     sessionId: '00000000-0000-4000-8000-000000000011',
     profileId: 'neet-pg',
-    startedAt: '2026-12-12T06:00:00Z',
-    submittedAt: '2026-12-12T09:00:00Z',
-    score: 480,
+    startedAt: '2026-12-18T06:00:00Z',
+    submittedAt: '2026-12-18T09:00:00Z',
+    score: 511,
     maxScore: 720,
-    correct: 128,
-    wrong: 32,
-    skipped: 20,
+    correct: 136,
+    wrong: 33,
+    skipped: 11,
     totalItems: 180,
   },
   {
     sessionId: '00000000-0000-4000-8000-000000000012',
-    profileId: 'ini-cet',
-    startedAt: '2026-12-04T06:00:00Z',
-    submittedAt: '2026-12-04T09:00:00Z',
-    score: 129.33,
-    maxScore: 200,
-    correct: 142,
-    wrong: 38,
+    profileId: 'neet-pg',
+    startedAt: '2026-12-07T06:00:00Z',
+    submittedAt: '2026-12-07T09:00:00Z',
+    score: 490,
+    maxScore: 720,
+    correct: 130,
+    wrong: 30,
     skipped: 20,
+    totalItems: 180,
+  },
+  {
+    sessionId: '00000000-0000-4000-8000-000000000013',
+    profileId: 'ini-cet',
+    startedAt: '2026-11-24T06:00:00Z',
+    submittedAt: '2026-11-24T09:00:00Z',
+    score: 126,
+    maxScore: 200,
+    correct: 138,
+    wrong: 36,
+    skipped: 26,
     totalItems: 200,
   },
+  {
+    sessionId: '00000000-0000-4000-8000-000000000014',
+    profileId: 'neet-pg',
+    startedAt: '2026-11-11T06:00:00Z',
+    submittedAt: '2026-11-11T09:00:00Z',
+    score: 461,
+    maxScore: 720,
+    correct: 124,
+    wrong: 35,
+    skipped: 21,
+    totalItems: 180,
+  },
+  {
+    sessionId: '00000000-0000-4000-8000-000000000015',
+    profileId: 'ini-cet',
+    startedAt: '2026-10-28T06:00:00Z',
+    submittedAt: '2026-10-28T09:00:00Z',
+    score: 122,
+    maxScore: 200,
+    correct: 134,
+    wrong: 36,
+    skipped: 30,
+    totalItems: 200,
+  },
+  {
+    sessionId: '00000000-0000-4000-8000-000000000016',
+    profileId: 'neet-pg',
+    startedAt: '2026-10-14T06:00:00Z',
+    submittedAt: '2026-10-14T09:00:00Z',
+    score: 418,
+    maxScore: 720,
+    correct: 114,
+    wrong: 38,
+    skipped: 28,
+    totalItems: 180,
+  },
 ];
+
+const PREVIEW_ACTIVITY_DAYS: ReadonlyArray<{day: string; answered: number; correct: number}> = Array.from(
+  {length: 60},
+  (_, i) => {
+    const d = new Date(Date.UTC(2026, 11, 10) - (59 - i) * 86_400_000);
+    const iso = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+    if (i % 9 === 4) return {day: iso, answered: 0, correct: 0};
+    const answered = 18 + ((i * 7) % 24);
+    const rate = 0.56 + (i / 59) * 0.19;
+    const correct = Math.min(answered, Math.max(0, Math.round(answered * rate)));
+    return {day: iso, answered, correct};
+  },
+);
 
 const PROGRESS: Progress = {
   streak: 4, answered: 1240, answeredToday: 7, dailyDoneToday: 7, dueToday: 5, dailySize: 20,
@@ -633,6 +694,8 @@ function screen(name: string, query: Record<string, string | string[] | undefine
           examDate={previewTargetSitting ?? (q('state') === 'first' ? null : '2027-03-10')}
           dailyMinutes={60}
           missedDays={q('state') === 'first' ? 0 : 2}
+          activityDays={q('state') === 'first' ? [] : [...PREVIEW_ACTIVITY_DAYS]}
+          recentMocks={q('state') === 'first' ? [] : RECENT_MOCKS}
           concepts={q('state') === 'first' ? [] : OVERVIEW.concepts}
           preview
         />

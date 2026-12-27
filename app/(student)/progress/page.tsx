@@ -21,6 +21,7 @@ async function ProgressContent() {
   const act = bundle?.activity ?? null;
   const readiness = bundle?.readiness ?? null;
   const profile = bundle?.profile ?? null;
+  const recentMocks = bundle?.recentMocks ?? null;
   if (!data || !h) throw new Error('Failed to load mark sheet.');
   const showTip = Boolean(obOn && ob && !ob.tipsMuted && !ob.seenTips.includes('progress'));
   const examDate = profile?.targetSitting ?? ob?.targetSitting ?? null;
@@ -41,6 +42,7 @@ async function ProgressContent() {
         dailyReviewCap={profile?.dailyReviewCap ?? null}
         activityDays={act}
         readiness={readiness}
+        recentMocks={recentMocks}
         concepts={ov?.concepts ?? []}
       />
     </>

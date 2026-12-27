@@ -49,15 +49,17 @@ import {
 } from '../../components/ui';
 import type {PaletteItem, TimelineStep} from '../../components/ui';
 import {KitInteractive} from '../../components/ui/KitInteractive';
+import {AccuracyTrend} from '../../components/student/charts/AccuracyTrend';
 import {AnswerStrip} from '../../components/student/charts/AnswerStrip';
 import {BaselineRing} from '../../components/student/charts/BaselineRing';
 import {ChartTip} from '../../components/student/charts/ChartTip';
 import {ConceptExplorer} from '../../components/student/charts/ConceptExplorer';
 import {CoverageBar, CoverageLegend} from '../../components/student/charts/CoverageBar';
+import {MockScoreTrend} from '../../components/student/charts/MockScoreTrend';
 import {SubjectTreemap} from '../../components/student/charts/SubjectTreemap';
 import {TwoWeeks} from '../../components/student/charts/TwoWeeks';
 import {PREVIEW_ROUTES} from '../../lib/preview-routes';
-import type {ActivityDay, BankConcept, RegisterRow} from '../../lib/traps';
+import type {ActivityDay, BankConcept, RecentMockRow, RegisterRow} from '../../lib/traps';
 
 type Theme = 'light' | 'dark';
 type Category = 'tokens' | 'primitives' | 'charts' | 'preview';
@@ -545,6 +547,53 @@ export function KitLab() {
 
               <div className="kit-chart-card kit-stack">
                 <ConceptExplorer subject="Anatomy" concepts={CONCEPT_EXPLORER_ITEMS} />
+              </div>
+
+              <div className="kit-chart-card kit-stack">
+                <AccuracyTrend days={ACTIVITY_DAYS} today="2026-12-10" />
+              </div>
+
+              <div className="kit-chart-card kit-stack">
+                <MockScoreTrend
+                  mocks={[
+                    {
+                      sessionId: '00000000-0000-4000-8000-000000000101',
+                      profileId: 'neet-pg',
+                      startedAt: '2026-12-10T06:00:00Z',
+                      submittedAt: '2026-12-10T09:00:00Z',
+                      score: 511,
+                      maxScore: 720,
+                      correct: 136,
+                      wrong: 33,
+                      skipped: 11,
+                      totalItems: 180,
+                    },
+                    {
+                      sessionId: '00000000-0000-4000-8000-000000000102',
+                      profileId: 'ini-cet',
+                      startedAt: '2026-11-28T06:00:00Z',
+                      submittedAt: '2026-11-28T09:00:00Z',
+                      score: 126,
+                      maxScore: 200,
+                      correct: 138,
+                      wrong: 36,
+                      skipped: 26,
+                      totalItems: 200,
+                    },
+                    {
+                      sessionId: '00000000-0000-4000-8000-000000000103',
+                      profileId: 'neet-pg',
+                      startedAt: '2026-11-12T06:00:00Z',
+                      submittedAt: '2026-11-12T09:00:00Z',
+                      score: 432,
+                      maxScore: 720,
+                      correct: 118,
+                      wrong: 40,
+                      skipped: 22,
+                      totalItems: 180,
+                    },
+                  ] satisfies RecentMockRow[]}
+                />
               </div>
             </section>
 

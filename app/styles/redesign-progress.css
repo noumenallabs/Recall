@@ -1318,3 +1318,233 @@ main:has(.mt2) {
   padding: 6px 10px;
   font-size: 13px;
 }
+
+/* ---------- Trends tab & longitudinal charts ---------- */
+
+.ms2-trends {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  padding-top: var(--space-2);
+  min-width: 0;
+}
+
+.ms2-trend {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.ms2-trends > .ms2-trend--mocks {
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--rule);
+}
+
+.ms2-trend__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.ms2-trend__chips {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.ms2-trend__chip {
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: var(--radius-s);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ms2-trend__chip:hover {
+  color: var(--ink);
+  background: var(--surface-2);
+}
+
+.ms2-trend__chip[aria-pressed="true"] {
+  border-color: var(--ink-blue);
+  background: var(--accent-soft);
+  color: var(--ink-blue);
+  font-weight: 600;
+}
+
+.ms2-trend__chip:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.ms2-trend__summary {
+  margin: 0;
+  font-size: var(--text-meta);
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+.ms2-trend__summary-val {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.ms2-trend__delta {
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.ms2-trend__delta[data-tone="up"] {
+  color: var(--ok);
+}
+
+.ms2-trend__chart {
+  width: 100%;
+  min-width: 0;
+}
+
+.ms2-trend__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.ms2-trend__svg text {
+  font-family: var(--font-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.ms2-trend__grid-line {
+  stroke: var(--line);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.ms2-trend__baseline {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.ms2-trend__bar {
+  fill: var(--line);
+}
+
+.ms2-trend__bar--active {
+  fill: var(--ink-blue-soft);
+}
+
+.ms2-trend__line {
+  fill: none;
+  stroke: var(--ink-blue);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ms2-trend__guide {
+  stroke: var(--ink-blue-soft);
+  stroke-width: 1;
+  stroke-dasharray: 2 2;
+}
+
+.ms2-trend__point,
+.ms2-trend__link {
+  cursor: pointer;
+}
+
+.ms2-trend__point:focus-visible,
+.ms2-trend__link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.ms2-trend__dot {
+  fill: var(--ink-blue);
+  stroke: var(--surface);
+  stroke-width: 1.5;
+  opacity: 0;
+}
+
+.ms2-trend__dot--active,
+.ms2-trend__point:hover .ms2-trend__dot,
+.ms2-trend__point:focus-visible .ms2-trend__dot {
+  opacity: 1;
+  stroke-width: 2;
+}
+
+.ms2-trend__axis-label {
+  fill: var(--ink-3);
+  font-size: var(--text-xs);
+}
+
+.ms2-trend__val-label {
+  fill: var(--ink);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.ms2-trend__date-label {
+  fill: var(--ink-2);
+  font-size: var(--text-xs);
+}
+
+.ms2-trend__tag-label {
+  fill: var(--ink-3);
+  font-size: var(--text-xs);
+}
+
+.ms2-trend__pill {
+  pointer-events: none;
+}
+
+.ms2-trend__pill-bg {
+  fill: var(--surface);
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.ms2-trend__pill-text {
+  fill: var(--ink);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.ms2-trend__empty {
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: var(--surface-2);
+}
+
+.ms2-trend__empty-text {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.ms2-trend__table summary {
+  color: var(--ink-blue);
+  font-weight: 500;
+  font-size: var(--text-xs);
+}
+
+.ms2-trend__table-link {
+  color: var(--ink-blue);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.ms2-trend__table-link:hover {
+  text-decoration: underline;
+}
+

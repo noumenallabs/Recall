@@ -447,6 +447,7 @@ test('inverted planner queries, composite bundles, EXPLAIN plans, and bounded bu
       overview,
       readiness,
       profile,
+      recentMocks,
     ] = await Promise.all([
       as(student, 'traps.home_bundle(true)').then((r) => r.rows[0].res),
       as(student, 'traps.home_bundle(false)').then((r) => r.rows[0].res),
@@ -462,11 +463,12 @@ test('inverted planner queries, composite bundles, EXPLAIN plans, and bounded bu
       as(student, 'traps.overview()').then((r) => r.rows[0].res),
       as(student, 'traps.subject_readiness()').then((r) => r.rows[0].res),
       as(student, 'traps.study_profile()').then((r) => r.rows[0].res),
+      as(student, 'traps.recent_mocks(10)').then((r) => r.rows[0].res),
     ]);
 
     assert.deepEqual(homeTrue, {trapSummary, progress: prog, home, activity: act7, onboarding: ob, queues, resolvedIssues, profile}, `${label}: home_bundle(true) mismatch`);
     assert.deepEqual(homeFalse, {trapSummary, progress: prog, home, activity: act7, onboarding: null, queues, resolvedIssues, profile}, `${label}: home_bundle(false) mismatch`);
-    assert.deepEqual(progBundle, {progress: prog, home, onboarding: ob, overview, activity: act60, readiness, profile}, `${label}: progress_bundle() mismatch`);
+    assert.deepEqual(progBundle, {progress: prog, home, onboarding: ob, overview, activity: act60, readiness, profile, recentMocks}, `${label}: progress_bundle() mismatch`);
   };
 
   // 1. Parity with null target_sitting
