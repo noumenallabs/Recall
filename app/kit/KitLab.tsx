@@ -16,6 +16,7 @@ function LiveRegionSpecimen() {
 import {ChevronRight} from 'lucide-react';
 import {
   AppBar,
+  BookmarkButton,
   BottomNav,
   Button,
   Card,
@@ -201,6 +202,7 @@ export function KitLab() {
   const [paletteIndex, setPaletteIndex] = useState(2);
   const [segmentedTab, setSegmentedTab] = useState<'all' | 'saved' | 'contrasts'>('all');
   const [radioValue, setRadioValue] = useState<(typeof KIT_RADIO_OPTIONS)[number]>('NEET PG');
+  const [kitSaved, setKitSaved] = useState(false);
 
   return (
     <ToastProvider>
@@ -273,6 +275,11 @@ export function KitLab() {
                   <FileUploadButton variant="secondary" accept=".csv" onFileSelect={() => {}}>
                     Upload CSV
                   </FileUploadButton>
+                  <BookmarkButton
+                    saved={kitSaved}
+                    itemLabel="Kit sample question"
+                    onClick={() => setKitSaved((v) => !v)}
+                  />
                 </div>
                 <div className="kit-stack">
                   <Button size="lg">Full width, 52 px</Button>

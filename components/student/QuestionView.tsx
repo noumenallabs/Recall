@@ -1,5 +1,6 @@
 import {Fragment, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode, type Ref} from 'react';
-import {Bookmark, ChevronRight} from 'lucide-react';
+import {ChevronRight} from 'lucide-react';
+import {BookmarkButton} from '../ui/BookmarkButton';
 import {ConfidenceStrip} from '../ui/ConfidenceStrip';
 import {OptionButton} from '../ui/OptionButton';
 import {ShareBar} from '../ui/ShareBar';
@@ -363,16 +364,12 @@ export function QuestionView({
                   </span>
                 ) : null}
                 {onToggleSave ? (
-                  <button
-                    type="button"
-                    className="mp-save-btn"
-                    aria-pressed={saved}
-                    disabled={saveBusy}
+                  <BookmarkButton
+                    saved={saved}
+                    busy={saveBusy}
+                    itemLabel={stemLabel}
                     onClick={onToggleSave}
-                  >
-                    <Bookmark size={16} strokeWidth={1.8} aria-hidden="true" />
-                    <span>{saved ? 'Saved' : 'Save'}</span>
-                  </button>
+                  />
                 ) : null}
               </div>
             </div>
