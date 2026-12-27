@@ -13,7 +13,7 @@ import {
 import Link from 'next/link';
 import {ArrowRight, ChevronDown} from 'lucide-react';
 import {Skeleton} from '../ui/Skeleton';
-import {previewActions, realActions} from './actions';
+import {useStudentActions} from './actions-context';
 import type {BankConcept, Home, SubjectPacingRow, SubjectScore} from '../../lib/traps';
 import {
   conceptPracticeHref,
@@ -37,11 +37,12 @@ interface SubjectDrilldownContextValue {
 
 const SubjectDrilldownContext = createContext<SubjectDrilldownContextValue | null>(null);
 
-function useLocalDrilldownStore(preview: boolean, sureWrongBySubject: Record<string, number>): SubjectDrilldownContextValue {
+function useLocalDrilldownStore(sureWrongBySubject: Record<string, number>): SubjectDrilldownContextValue {
   const [cache, setCache] = useState<Record<string, ConceptCacheEntry>>({});
   const cacheRef = useRef<Record<string, ConceptCacheEntry>>({});
   const inFlightRef = useRef<Set<string>>(new Set());
 
+  const {actions} = useStudentActions();
   const loadSubject = useCallback(
     (subject: string, force = false) => {
       if (!force && (cacheRef.current[subject]?.status === 'ready' || inFlightRef.current.has(subject))) {
@@ -52,7 +53,6 @@ function useLocalDrilldownStore(preview: boolean, sureWrongBySubject: Record<str
       cacheRef.current = {...cacheRef.current, [subject]: loadingEntry};
       setCache((prev) => ({...prev, [subject]: loadingEntry}));
 
-      const actions = preview ? previewActions : realActions;
       void actions
         .bankConceptsAction(subject)
         .then((res) => {
@@ -74,7 +74,7 @@ function useLocalDrilldownStore(preview: boolean, sureWrongBySubject: Record<str
           inFlightRef.current.delete(subject);
         });
     },
-    [preview],
+    [actions],
   );
 
   return useMemo(
@@ -84,28 +84,26 @@ function useLocalDrilldownStore(preview: boolean, sureWrongBySubject: Record<str
 }
 
 export function SubjectDrilldownProvider({
-  preview = false,
   sureWrongBySubject = {},
   children,
 }: {
-  preview?: boolean;
   sureWrongBySubject?: Record<string, number>;
   children: ReactNode;
 }) {
-  const store = useLocalDrilldownStore(preview, sureWrongBySubject);
+  const store = useLocalDrilldownStore(sureWrongBySubject);
   return <SubjectDrilldownContext.Provider value={store}>{children}</SubjectDrilldownContext.Provider>;
 }
 
 const EMPTY_MAP: Record<string, number> = {};
 
-export function useSubjectDrilldown(preview = false): SubjectDrilldownContextValue {
+export function useSubjectDrilldown(): SubjectDrilldownContextValue {
   const ctx = useContext(SubjectDrilldownContext);
-  const fallback = useLocalDrilldownStore(preview, EMPTY_MAP);
+  const fallback = useLocalDrilldownStore(EMPTY_MAP);
   return ctx ?? fallback;
 }
 
-export function useExpandedSubject(preview = false) {
-  const {loadSubject} = useSubjectDrilldown(preview);
+export function useExpandedSubject() {
+  const {loadSubject} = useSubjectDrilldown();
   const [expanded, setExpanded] = useState<string | null>(null);
   const idPrefix = useId();
 
@@ -132,14 +130,12 @@ export function SubjectDrilldownDrawer({
   subject,
   panelId,
   sureWrongCountOverride,
-  preview = false,
 }: {
   subject: string;
   panelId: string;
   sureWrongCountOverride?: number;
-  preview?: boolean;
 }) {
-  const {cache, loadSubject, sureWrongBySubject} = useSubjectDrilldown(preview);
+  const {cache, loadSubject, sureWrongBySubject} = useSubjectDrilldown();
   const entry = cache[subject];
   const sureWrongCount = sureWrongCountOverride ?? sureWrongBySubject[subject] ?? 0;
 

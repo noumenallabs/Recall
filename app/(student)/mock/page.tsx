@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic';
 /** Server-graded timed mock: keys and rationales stay on the server until submission. */
 export default async function MockExamPage() {
   await requireStudent();
-  // mockBundle runs active_mock before recent_mocks(5) in one transaction so expired sessions auto-submit first.
+  // mockBundle runs active_mock before recent_mocks(10) in one transaction so expired sessions auto-submit first.
   const bundle = await mockBundle();
   const prefs = bundle?.prefs ?? null;
   const active = bundle?.activeMock ?? null;

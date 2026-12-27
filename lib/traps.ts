@@ -471,6 +471,7 @@ export type ProgressBundle={
  activity:ActivityDay[]|null;
  readiness:SubjectReadinessRow[]|null;
  profile:StudyProfile|null;
+ recentMocks?:RecentMockRow[]|null;
 };
 
 /** Loads all Mark sheet datasets in one reviewDb checkout and round trip, sharing one adaptive plan and falling back on 42883. */
@@ -490,6 +491,7 @@ export async function progressBundle():Promise<ProgressBundle|null>{
   'select traps.activity(60) as r',
   'select traps.subject_readiness() as r',
   'select traps.study_profile() as r',
+  'select traps.recent_mocks(10) as r',
  ];
  try{
   const res=await asVerifiedOnceBatch(sqls,'progress');
@@ -502,10 +504,11 @@ export async function progressBundle():Promise<ProgressBundle|null>{
    activity:unwrapRow<ActivityDay[]>(res[4]),
    readiness:unwrapRow<SubjectReadinessRow[]>(res[5]),
    profile:unwrapRow<StudyProfile>(res[6]),
+   recentMocks:unwrapRow<RecentMockRow[]>(res[7]),
   };
  }catch(e){
   if(errorCode(e)!=='42883')throw e;
-  const [prog,h,ob,ov,act,readiness,profile]=await Promise.all([
+  const [prog,h,ob,ov,act,readiness,profile,recent]=await Promise.all([
    progress(),
    home(),
    onboardingState(),
@@ -513,8 +516,9 @@ export async function progressBundle():Promise<ProgressBundle|null>{
    activity(60),
    subjectReadiness(),
    studyProfile(),
+   recentMocks(10),
   ]);
-  return {progress:prog,home:h,onboarding:ob,overview:ov,activity:act,readiness,profile};
+  return {progress:prog,home:h,onboarding:ob,overview:ov,activity:act,readiness,profile,recentMocks:recent};
  }
 }
 
@@ -597,7 +601,7 @@ export async function mockBundle():Promise<MockBundle|null>{
  const sqls=[
   'select traps.student_prefs() as r',
   'select traps.active_mock() as r',
-  'select traps.recent_mocks(5) as r',
+  'select traps.recent_mocks(10) as r',
  ];
  try{
   const res=await asVerifiedOnceBatch(sqls,'mock');
@@ -611,7 +615,7 @@ export async function mockBundle():Promise<MockBundle|null>{
   if(errorCode(e)!=='42883')throw e;
   // Resolve activeMock first so any expired session auto-submits before recentMocks is read.
   const [prefs,active]=await Promise.all([studentPrefs(),activeMock()]);
-  const recent=await recentMocks(5);
+  const recent=await recentMocks(10);
   return {prefs,activeMock:active,recentMocks:recent};
  }
 }

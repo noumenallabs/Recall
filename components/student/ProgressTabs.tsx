@@ -2,10 +2,12 @@
 
 import type {ReactNode} from 'react';
 import {ChevronDown} from 'lucide-react';
-import type {ActivityDay, ReadinessBand, SubjectReadinessRow} from '../../lib/traps';
+import type {ActivityDay, ReadinessBand, SubjectReadinessRow, RecentMockRow} from '../../lib/traps';
 import {Tabs, type TabItem} from '../ui/Tabs';
 import {ActivityCalendar} from './ActivityCalendar';
 import {SubjectDrilldownDrawer, useExpandedSubject} from './SubjectDrilldown';
+import {AccuracyTrend} from './charts/AccuracyTrend';
+import {MockScoreTrend} from './charts/MockScoreTrend';
 
 const BAND_LABEL: Record<ReadinessBand, string> = {
   ready: 'Strong',
@@ -19,16 +21,18 @@ export function ProgressTabs({
   pacingSlot,
   readiness,
   activityDays,
+  recentMocks = null,
   today,
 }: {
   subjectsSlot: ReactNode;
   pacingSlot?: ReactNode;
   readiness: ReadonlyArray<SubjectReadinessRow> | null;
   activityDays: ReadonlyArray<ActivityDay> | null;
+  recentMocks?: ReadonlyArray<RecentMockRow> | null;
   today: string;
 }) {
   const {expanded, toggle, panelIdFor} = useExpandedSubject();
-  const items: ReadonlyArray<TabItem<'subjects' | 'pacing' | 'calendar'>> = [
+  const items: ReadonlyArray<TabItem<'subjects' | 'pacing' | 'calendar' | 'trends'>> = [
     {
       id: 'subjects',
       label: 'Subjects',
@@ -108,10 +112,20 @@ export function ProgressTabs({
       label: 'Calendar',
       content: <ActivityCalendar days={activityDays ?? []} today={today} />,
     },
+    {
+      id: 'trends',
+      label: 'Trends',
+      content: (
+        <div className="ms2-trends">
+          <AccuracyTrend days={activityDays ?? []} today={today} />
+          <MockScoreTrend mocks={recentMocks ?? []} />
+        </div>
+      ),
+    },
   ];
 
   return (
-    <section className="ms2-section" aria-label="Subjects, pacing, and calendar">
+    <section className="ms2-section" aria-label="Subjects, pacing, calendar, and trends">
       <Tabs
         items={items}
         defaultValue="subjects"

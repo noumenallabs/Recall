@@ -3,7 +3,7 @@ import {LinkButton} from '../ui/Button';
 import {CountdownLinkMeta, CountdownPlanner} from './CountdownPlanner';
 import {ProgressTabs} from './ProgressTabs';
 import {InteractivePaceBySubject, InteractiveSubjectRows, SubjectDrilldownProvider} from './SubjectDrilldown';
-import type {ActivityDay, ConceptRow, DiagnosticComparison, DiagnosticResult, Home, MissReason, Progress, ProgressPacing} from '../../lib/traps';
+import type {ActivityDay, ConceptRow, DiagnosticComparison, DiagnosticResult, Home, MissReason, Progress, ProgressPacing, RecentMockRow} from '../../lib/traps';
 import {getTargetSeconds} from '../../lib/pacing';
 import {formatDay, formatOpensAt} from './format';
 import {PairedRecall} from './PairedRecall';
@@ -196,6 +196,7 @@ export function ProgressView({
   dailyReviewCap = null,
   activityDays = null,
   readiness = null,
+  recentMocks = null,
   preview = false,
   concepts = [],
 }: {
@@ -210,6 +211,7 @@ export function ProgressView({
   dailyReviewCap?: number | null;
   activityDays?: ActivityDay[] | null;
   readiness?: SubjectReadinessRow[] | null;
+  recentMocks?: RecentMockRow[] | null;
   preview?: boolean;
   concepts?: ConceptRow[];
 }) {
@@ -256,7 +258,7 @@ export function ProgressView({
   );
 
   return (
-    <SubjectDrilldownProvider preview={preview} sureWrongBySubject={sureWrongBySubject}>
+    <SubjectDrilldownProvider sureWrongBySubject={sureWrongBySubject}>
       <div className="ms2">
       <div className="ms2-grid">
         <div className="ms2-col ms2-col--primary">
@@ -338,6 +340,7 @@ export function ProgressView({
             pacingSlot={pacingBlock}
             readiness={readiness}
             activityDays={activityDays}
+            recentMocks={recentMocks}
             today={home.today}
           />
         </div>
