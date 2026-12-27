@@ -66,6 +66,11 @@ test('ConceptExplorer encodes states with non-color patterns/glyphs and provides
   assert.match(ce, /ArrowUp/);
   assert.match(ce, /Home/);
   assert.match(ce, /End/);
+  assert.match(ce, /const trimmedTitle = inspected \? inspected\.title\.trim\(\) : '';/);
+  assert.match(
+    ce,
+    /<Link[\s\S]*?className="concept-inspector__open"[\s\S]*?aria-label=\{trimmedTitle \? `Open \$\{trimmedTitle\}` : undefined\}[\s\S]*?>\s*Open\s*<\/Link>/,
+  );
 
   const css = src('app/globals.css');
   assert.match(css, /\.concepts__cell\s*\{[\s\S]*?min-width:\s*24px;[\s\S]*?min-height:\s*24px;/);

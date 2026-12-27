@@ -116,6 +116,7 @@ export function ConceptExplorer({subject, concepts, setSize}: {subject: string; 
   const href = (c: BankConcept) => practiceHref({subject, concept: c.conceptId}, c.wrong > 0 ? 'wrong' : c.answered < c.total ? 'unseen' : 'all', setSize);
 
   const inspected = map.find((c) => c.conceptId === inspectedId) ?? list[0] ?? null;
+  const trimmedTitle = inspected ? inspected.title.trim() : '';
   const safeActiveIdx = Math.min(activeIdx, Math.max(0, map.length - 1));
 
   const getColumnCount = () => {
@@ -230,7 +231,11 @@ export function ConceptExplorer({subject, concepts, setSize}: {subject: string; 
                 {inspected.wrong > 0 ? ` · ${n(inspected.wrong)} wrong` : ''}
               </p>
             </div>
-            <Link href={href(inspected)} className="concept-inspector__open">
+            <Link
+              href={href(inspected)}
+              className="concept-inspector__open"
+              aria-label={trimmedTitle ? `Open ${trimmedTitle}` : undefined}
+            >
               Open
             </Link>
           </div>
