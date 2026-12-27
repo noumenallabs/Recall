@@ -66,6 +66,7 @@ const MAX_INLINE_STYLES = 70;
 const INLINE_STYLE_ALLOW = new Set(['app/opengraph-image.tsx']);
 const ZERO_INLINE_STYLE_FILES = [
   'components/student/CountdownPlanner.tsx',
+  'components/student/ReceiptView.tsx',
   'components/ui/PwaManager.tsx',
   'components/student/CalibrationCoach.tsx',
   'components/student/SettingsForm.tsx',
@@ -1223,3 +1224,36 @@ test('every CSS class selector in app/globals.css is referenced in active source
   assert.deepEqual(fixtureOrphans, ['dead-fixture-class']);
 });
 
+
+test('@media print consolidates ink-safe light-paper tokens and hides navigation chrome', () => {
+  const globals = stripComments(readFileSync(join(ROOT, 'app/globals.css'), 'utf8'));
+  const printBlocks = parseTopLevelBlocks(globals).filter((b) => /^@media\s+print\b/.test(b.prelude));
+  assert.equal(printBlocks.length, 1, `Expected 1 consolidated @media print block in app/globals.css, found ${printBlocks.length}`);
+  const printBody = printBlocks[0].body;
+
+  // Resets dark-mode tokens for both explicit [data-theme="dark"] and OS prefers-color-scheme: dark.
+  assert.match(printBody, /\[data-theme="dark"\]/, '@media print resets [data-theme="dark"] tokens');
+  assert.match(printBody, /:root:not\(\[data-theme="light"\]\)/, '@media print resets OS dark-mode tokens');
+  assert.match(printBody, /--bg\s*:\s*#FFFFFF\s*;/i, '@media print resets --bg to white');
+  assert.match(printBody, /--surface\s*:\s*#FFFFFF\s*;/i, '@media print resets --surface to white');
+  assert.match(printBody, /--ink\s*:\s*#15171C\s*;/i, '@media print resets --ink to dark ink');
+
+  // Hides core navigation chrome, action bars, and guide-only selectors.
+  for (const sel of [
+    '.ui-appbar',
+    '.ui-nav',
+    '.pwa-banner',
+    '.skip',
+    '.home-actions',
+    '.student-cta',
+    '.detail-back',
+    '.tip-slip',
+    '.first-q-note',
+    '.onboard__topbar',
+    '.onboard__actions',
+    '.guide__footer',
+  ]) {
+    assert.ok(printBody.includes(sel), `@media print must hide ${sel}`);
+  }
+  assert.match(printBody, /max-width\s*:\s*none\s*!important/, '@media print removes main max-width cap');
+});

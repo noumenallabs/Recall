@@ -1,7 +1,7 @@
-import Link from 'next/link';
 import type {ContrastCard} from '../../lib/traps';
 import {LinkButton} from '../ui/Button';
-import {Tag} from '../ui/Chip';
+import {Card} from '../ui/Card';
+import {DetailShell} from '../ui/DetailShell';
 import {ReviewProvenance} from './ReviewProvenance';
 
 export function ContrastCardView({
@@ -12,25 +12,25 @@ export function ContrastCardView({
   preview?: boolean;
 }) {
   return (
-    <div className="student-stack">
-      <p className="ui-small"><Link className="student-back" href="/bank?tab=contrast">Back to Contrast cards</Link></p>
+    <DetailShell
+      width="wide"
+      backHref="/bank?tab=contrast"
+      backLabel="Back to Contrast cards"
+      subject={card.subject}
+      tags={<ReviewProvenance basis={card.reviewBasis} />}
+      title={`${card.titleA} vs ${card.titleB}`}
+      action={
+        <LinkButton href={preview ? '/preview/bank-practice' : `/contrast/${card.cardId}?practice=1`} size="md" className="detail-header-cta">
+          Test just this difference
+        </LinkButton>
+      }
+    >
+      <section className="mp-contrast-tell" aria-label="The tell">
+        <p className="mp-contrast-tell__label">The tell</p>
+        <p className="mp-contrast-tell__body">{card.tell}</p>
+      </section>
 
-      <header className="student-section">
-        <div className="student-card-tags">
-          {card.subject ? <Tag>{card.subject}</Tag> : null}
-          <ReviewProvenance basis={card.reviewBasis} />
-        </div>
-        <h1 className="student-h1">
-          {card.titleA} vs {card.titleB}
-        </h1>
-      </header>
-
-      <div className="mp-contrast-tell">
-        <p className="ui-caption student-muted">The tell</p>
-        <p>{card.tell}</p>
-      </div>
-
-      <section className="student-section" aria-label="Feature comparison">
+      <Card as="section" padding="none" className="detail-table-card" aria-label="Feature comparison">
         <div className="msheet-table-wrap">
           <table className="mp-contrast-table">
             <thead>
@@ -51,7 +51,7 @@ export function ContrastCardView({
             </tbody>
           </table>
         </div>
-      </section>
+      </Card>
 
       {card.sources.length > 0 ? (
         <details className="student-review-details">
@@ -65,14 +65,6 @@ export function ContrastCardView({
           </ul>
         </details>
       ) : null}
-
-      <LinkButton
-        href={preview ? '/preview/bank-practice' : `/contrast/${card.cardId}?practice=1`}
-        size="lg"
-        className="student-cta"
-      >
-        Test just this difference
-      </LinkButton>
-    </div>
+    </DetailShell>
   );
 }

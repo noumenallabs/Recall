@@ -1,7 +1,8 @@
-import Link from 'next/link';
 import type {ConceptClearance} from '../../lib/traps';
 import {LinkButton} from '../ui/Button';
+import {Card} from '../ui/Card';
 import {Tag} from '../ui/Chip';
+import {DetailShell} from '../ui/DetailShell';
 import {formatDay} from './format';
 
 const REASON_LABEL: Record<string, string> = {
@@ -20,6 +21,16 @@ const MODE_LABEL: Record<string, string> = {
   recheck: 'Recheck',
 };
 
+const CONFIDENCE_LABEL: Record<string, string> = {
+  sure: 'Sure',
+  unsure: 'Unsure',
+  guess: 'Guess',
+};
+
+function formatConfidence(value: string): string {
+  return CONFIDENCE_LABEL[value] ?? value.charAt(0).toUpperCase() + value.slice(1);
+}
+
 export function ConceptClearanceView({
   data,
   preview = false,
@@ -36,27 +47,35 @@ export function ConceptClearanceView({
     : `/bank/practice?concept=${encodeURIComponent(data.conceptId)}&filter=all`;
 
   return (
-    <div className="student-stack">
-      <p className="ui-small"><Link className="student-back" href="/traps">Back to My tests</Link></p>
-
-      <header className="student-section">
-        <p className="ui-small student-muted">{data.subject}</p>
-        <h1 className="student-h1">{data.title}</h1>
-        <div className="student-actions-row">
-          <Tag className={cleared ? 'student-tag--ready' : undefined}>
-            {cleared ? `Cleared ${formatDay(data.clearedAt!.slice(0, 10))}` : `${doneCount} of 2 to clear`}
-          </Tag>
-        </div>
-      </header>
-
-      <section className="ui-card student-section" aria-label="Clearance rule">
-        <h2 className="ui-heading">How this clears</h2>
-        <p className="ui-num">
-          <strong>{doneCount} of 2</strong> Sure-and-right answers, on different questions, 7 days apart.
+    <DetailShell
+      width="narrow"
+      backHref="/traps"
+      backLabel="Back to My tests"
+      subject={data.subject}
+      title={data.title}
+      tags={
+        <Tag className={cleared ? 'student-tag--ready' : undefined}>
+          {cleared ? (
+            <>
+              Cleared <time className="ui-num" dateTime={data.clearedAt!.slice(0, 10)}>{formatDay(data.clearedAt!.slice(0, 10))}</time>
+            </>
+          ) : (
+            <>
+              <span className="ui-num">{doneCount}</span> of <span className="ui-num">2</span> to clear
+            </>
+          )}
+        </Tag>
+      }
+    >
+      <Card as="section" className="detail-section" aria-label="Clearance rule">
+        <h2 className="detail-section-heading">How this clears</h2>
+        <p>
+          <strong className="ui-num">{doneCount} of 2</strong> Sure-and-right answers, on different questions, 7 days apart.
         </p>
         {!cleared && data.nextEligibleOn ? (
           <p className="ui-small student-muted">
-            Next clearing answer counts from <time dateTime={data.nextEligibleOn}>{formatDay(data.nextEligibleOn)}</time>.
+            Next clearing answer counts from{' '}
+            <time className="ui-num" dateTime={data.nextEligibleOn}>{formatDay(data.nextEligibleOn)}</time>.
           </p>
         ) : null}
         {!cleared && data.answeredToday ? (
@@ -65,25 +84,29 @@ export function ConceptClearanceView({
           </p>
         ) : null}
         {!cleared ? (
-          <LinkButton href={retryHref} size="lg" className="student-cta">
-            Retry now
-          </LinkButton>
+          <div className="detail-actions">
+            <LinkButton href={retryHref} size="md">
+              Retry now
+            </LinkButton>
+          </div>
         ) : null}
-      </section>
+      </Card>
 
       {Object.keys(data.missReasons).length > 0 ? (
-        <section className="student-section" aria-label="Why you missed it">
-          <h2 className="ui-heading">Why you missed it</h2>
+        <Card as="section" className="detail-section" aria-label="Why you missed it">
+          <h2 className="detail-section-heading">Why you missed it</h2>
           <div className="student-chips">
             {Object.entries(data.missReasons).map(([key, count]) => (
-              <Tag key={key}>{REASON_LABEL[key] ?? key}: {count}</Tag>
+              <Tag key={key}>
+                {REASON_LABEL[key] ?? key}: <span className="ui-num">{count}</span>
+              </Tag>
             ))}
           </div>
-        </section>
+        </Card>
       ) : null}
 
-      <section className="student-section" aria-label="Attempt history">
-        <h2 className="ui-heading">Recent attempts</h2>
+      <Card as="section" className="detail-section" aria-label="Attempt history">
+        <h2 className="detail-section-heading">Recent attempts</h2>
         {data.attempts.length === 0 ? (
           <p className="ui-small student-muted">No attempts recorded yet.</p>
         ) : (
@@ -93,10 +116,11 @@ export function ConceptClearanceView({
                 <div className="student-row__main">
                   <span className="student-row__title">
                     {a.correct ? 'Right' : 'Wrong'}
-                    {a.confidence ? ` · ${a.confidence}` : ''}
+                    {a.confidence ? ` · ${formatConfidence(a.confidence)}` : ''}
                   </span>
                   <span className="ui-small student-muted">
-                    {formatDay(a.answeredAt.slice(0, 10))} · {MODE_LABEL[a.mode] ?? a.mode}
+                    <time className="ui-num" dateTime={a.answeredAt.slice(0, 10)}>{formatDay(a.answeredAt.slice(0, 10))}</time> ·{' '}
+                    {MODE_LABEL[a.mode] ?? a.mode}
                     {a.missReason ? ` · ${REASON_LABEL[a.missReason] ?? a.missReason}` : ''}
                   </span>
                 </div>
@@ -104,7 +128,7 @@ export function ConceptClearanceView({
             ))}
           </ul>
         )}
-      </section>
-    </div>
+      </Card>
+    </DetailShell>
   );
 }

@@ -1,5 +1,6 @@
 import type {Metadata} from 'next';
 import Link from 'next/link';
+import {ChevronLeft} from 'lucide-react';
 import {contrastSet, listReleasedContrasts, requireStudent} from '../../../../lib/traps';
 import {EmptyState} from '../../../../components/ui/EmptyState';
 import {LinkButton} from '../../../../components/ui/Button';
@@ -25,8 +26,13 @@ export default async function ContrastCardPage({
   if (!card) {
     return (
       <main id="main-content" tabIndex={-1} className="student-main">
-        <div className="student-stack">
-          <p className="ui-small"><Link className="student-back" href="/bank?tab=contrast">Back to Contrast cards</Link></p>
+        <div className="detail-shell detail-shell--narrow">
+          <nav aria-label="Back navigation" className="detail-nav">
+            <Link className="detail-back" href="/bank?tab=contrast">
+              <ChevronLeft size={18} strokeWidth={2} aria-hidden="true" focusable="false" />
+              <span>Back to Contrast cards</span>
+            </Link>
+          </nav>
           <EmptyState
             headingLevel={1}
             title="Look-alike card not available."
@@ -43,8 +49,13 @@ export default async function ContrastCardPage({
     if (items.length === 0) {
       return (
         <main id="main-content" tabIndex={-1} className="student-main">
-          <div className="student-stack">
-            <p className="ui-small"><Link className="student-back" href={`/contrast/${card.cardId}`}>Back to comparison</Link></p>
+          <div className="detail-shell detail-shell--narrow">
+            <nav aria-label="Back navigation" className="detail-nav">
+              <Link className="detail-back" href={`/contrast/${card.cardId}`}>
+                <ChevronLeft size={18} strokeWidth={2} aria-hidden="true" focusable="false" />
+                <span>Back to comparison</span>
+              </Link>
+            </nav>
             <EmptyState
               headingLevel={1}
               title="No practice questions available for this pair yet."

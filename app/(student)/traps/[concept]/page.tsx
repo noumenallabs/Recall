@@ -1,5 +1,6 @@
 import type {Metadata} from 'next';
 import Link from 'next/link';
+import {ChevronLeft} from 'lucide-react';
 import {conceptClearance, requireStudent} from '../../../../lib/traps';
 import {EmptyState} from '../../../../components/ui/EmptyState';
 import {LinkButton} from '../../../../components/ui/Button';
@@ -21,9 +22,15 @@ export default async function ConceptClearancePage({
   if (!data) {
     return (
       <main id="main-content" tabIndex={-1} className="student-main">
-        <div className="student-stack">
-          <p className="ui-small"><Link className="student-back" href="/traps">Back to My tests</Link></p>
+        <div className="detail-shell detail-shell--narrow">
+          <nav aria-label="Back navigation" className="detail-nav">
+            <Link className="detail-back" href="/traps">
+              <ChevronLeft size={18} strokeWidth={2} aria-hidden="true" focusable="false" />
+              <span>Back to My tests</span>
+            </Link>
+          </nav>
           <EmptyState
+            headingLevel={1}
             title="Concept not found."
             body="This concept is not in your review history yet."
             action={<LinkButton href="/traps" variant="secondary">Back to My tests</LinkButton>}

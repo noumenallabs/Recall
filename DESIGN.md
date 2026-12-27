@@ -139,6 +139,7 @@ Live specimens for every primitive and chart live in `/kit`, and all 22 student 
 | `Card` | `Card` | `as` (`div`/`section`/`article`), `padding`: `none`, `sm` (12px), `md` (20px), `lg` (24px). |
 | `Chip` | `Chip`, `Tag` | Interactive filter `Chip` (`selected`, `aria-pressed`, 44px target) and non-interactive pill `Tag`. |
 | `ConfidenceStrip` | `ConfidenceStrip`, `formatIntervalDays` | 3-choice confidence selector (`sure`, `unsure`, `guess`) with optional interval previews; never submits grading. |
+| `DetailShell` | `DetailShell` | Shared Round 2 drill-down layout (`backHref`, `backLabel`, `title`, optional `subject` with `SubjectMark`, `kicker`, `tags`, `subtitle`, `action`, `width`: `narrow` 760px / `wide` 1040px); 44px back link with left chevron. |
 | `EmptyState` | `EmptyState` | `title`, `body`, optional `action` button. |
 | `Field` | `TextField`, `NumberField`, `DateField`, `SelectField` | `label`, `hint`, `error`, native validation and 44px+ input targets. |
 | `FileUploadButton` | `FileUploadButton` | Hidden `<input type="file">` triggered by `Button` (`accept`, `inputId`, `onFileSelect`, `loading`, `disabled`). |

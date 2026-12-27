@@ -9,6 +9,7 @@ export {StudentAppBar} from './StudentAppBar';
 export {PwaManager} from './PwaManager';
 export {BottomNav, TopNav} from './BottomNav';
 export {Card} from './Card';
+export {DetailShell} from './DetailShell';
 export {Stat} from './Stat';
 export {TextField, NumberField, DateField, SelectField, useFieldIds} from './Field';
 export {Tag} from './Chip';
