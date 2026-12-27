@@ -58,7 +58,8 @@ npm test                  # node --test tests/*.test.mjs (database checks use PG
 npm run test:bench        # RECALL_BENCH=1 node --test --test-concurrency=1 ... (opt-in wall-clock timing checks)
 npm run typecheck         # tsc --noEmit (excludes video/)
 npm run build             # next build
-npm run check             # npm test && npm run build && npm run typecheck
+npm run check:bundles -- --strict  # check student route First Load JS and chunk purity
+npm run check             # npm test && npm run build && npm run typecheck && npm run check:bundles -- --strict
 ```
 
 Wall-clock latency assertions in `tests/*.test.mjs` are gated behind `RECALL_BENCH=1` so concurrent `npm test` / `npm run check` runs stay deterministic while keeping all query-plan, scan-count, payload-size, cache-identity, and integrity checks active. Run `npm run test:bench` to execute all benchmark-bearing test files sequentially (`--test-concurrency=1`) with `RECALL_BENCH=1`.

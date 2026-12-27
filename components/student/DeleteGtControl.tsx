@@ -1,12 +1,17 @@
 'use client';
 
-import {useState} from 'react';
+import {lazy, Suspense, useState} from 'react';
 import {useRouter} from 'next/navigation';
+import {deleteGtAction} from '../../app/student-actions';
+import {markDataChanged} from '../../lib/data-freshness';
+import {createResilient} from '../../lib/resilient-action';
 import {Button} from '../ui/Button';
-import {Sheet} from '../ui/Sheet';
 import {useAnnouncer} from '../ui/LiveRegion';
-import {previewActions, realActions} from './actions';
-import {plural} from './format';
+
+const DeleteGtSheet = lazy(() => import('./DeleteGtSheet'));
+
+const resilientDeleteGt = createResilient(deleteGtAction, {onSuccess: markDataChanged});
+const previewDeleteGt = async (): Promise<{ok: true; data: boolean}> => ({ok: true, data: true});
 
 export function DeleteGtControl({
   gtId,
@@ -23,7 +28,6 @@ export function DeleteGtControl({
   preview?: boolean;
   compact?: boolean;
 }) {
-  const act = preview ? previewActions : realActions;
   const router = useRouter();
   const {announceAssertive, announcePolite} = useAnnouncer();
   const [open, setOpen] = useState(false);
@@ -34,7 +38,7 @@ export function DeleteGtControl({
     if (busy) return;
     setBusy(true);
     setError(null);
-    const r = await act.deleteGtAction(gtId);
+    const r = preview ? await previewDeleteGt() : await resilientDeleteGt(gtId);
     setBusy(false);
     if (!r.ok) {
       setError(r.message);
@@ -59,6 +63,7 @@ export function DeleteGtControl({
         className={compact ? 'mt2-row-delete' : undefined}
         aria-label={compact ? `Delete test ${gtName}` : undefined}
         onClick={() => {
+          if (busy) return;
           setError(null);
           setOpen(true);
         }}
@@ -67,42 +72,16 @@ export function DeleteGtControl({
       </Button>
 
       {open ? (
-        <Sheet
-          open
-          onClose={() => {
-            if (!busy) setOpen(false);
-          }}
-          title={`Delete ${gtName}?`}
-        >
-          <div className="rd-confirm-body">
-            <p className="ui-small student-muted">
-              {traps === 0
-                ? 'This removes the empty test from your history.'
-                : `This permanently deletes this test and its ${plural(traps, 'logged trap', 'logged traps')}, and updates your trap counts.`}
-            </p>
-            {error ? (
-              <p className="student-error" role="alert">
-                {error}
-              </p>
-            ) : null}
-            <div className="rd-confirm-actions">
-              <Button
-                variant="secondary"
-                disabled={busy}
-                onClick={(e) => {
-                  const dialog = e.currentTarget.closest('dialog');
-                  if (dialog?.open) dialog.close();
-                  else setOpen(false);
-                }}
-              >
-                Cancel
-              </Button>
-              <Button variant="danger-ghost" loading={busy} onClick={() => void confirmDelete()}>
-                Delete test
-              </Button>
-            </div>
-          </div>
-        </Sheet>
+        <Suspense fallback={null}>
+          <DeleteGtSheet
+            gtName={gtName}
+            traps={traps}
+            busy={busy}
+            error={error}
+            onClose={() => setOpen(false)}
+            onConfirm={() => void confirmDelete()}
+          />
+        </Suspense>
       ) : null}
     </>
   );
