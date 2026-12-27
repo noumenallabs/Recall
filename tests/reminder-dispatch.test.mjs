@@ -254,6 +254,87 @@ describe('SQL traps.reminder_candidates and traps.mark_reminded_batch', () => {
     );
   });
 
+  test('suppresses email and push reminders on scheduled rest days in learner local timezone', async (t) => {
+    const {isReminderDue} = await import('../lib/reminder-schedule.mjs');
+
+    // 2027-03-10 is Wednesday (ISO weekday index 2, 1-based ISODOW = 3)
+    // 2027-03-10T03:15:00Z -> Asia/Kolkata is 2027-03-10 (Wed) 08:45; America/New_York is 2027-03-09 (Tue) 22:15
+    const nowUtc = new Date('2027-03-10T03:15:00Z');
+    const wedRestSchedule = [60, 60, 0, 60, 60, 90, 90];
+
+    // In Asia/Kolkata it's Wednesday -> suppressed with reason 'rest_day'
+    const istRes = isReminderDue(
+      {
+        exam: 'neetpg',
+        reminder: '08:30',
+        reminderTz: 'Asia/Kolkata',
+        lastRemindedOn: null,
+        dailyDoneToday: 0,
+        dailySize: 20,
+        dueNow: 5,
+        weeklySchedule: wedRestSchedule,
+      },
+      nowUtc,
+      60,
+    );
+    assert.deepEqual(istRes, {due: false, localDate: '2027-03-10', reason: 'rest_day'});
+
+    // In America/New_York it's still Tuesday (index 1, 60 min) -> NOT suppressed as rest_day
+    const nyRes = isReminderDue(
+      {
+        exam: 'neetpg',
+        reminder: '22:00',
+        reminderTz: 'America/New_York',
+        lastRemindedOn: null,
+        dailyDoneToday: 0,
+        dailySize: 20,
+        dueNow: 5,
+        weeklySchedule: wedRestSchedule,
+      },
+      nowUtc,
+      60,
+    );
+    assert.deepEqual(nyRes, {due: true, localDate: '2027-03-09', reason: 'due'});
+
+    // SQL traps.reminder_candidates also suppresses the Wednesday rest-day student in Asia/Kolkata
+    const db = new PGlite();
+    t.after(() => db.close());
+    await loadMigrations(db);
+
+    const {itemIds, conceptIds} = await seedPublishedQuestions(db, 10);
+    const today = (await db.query('select traps.today()::text as d')).rows[0].d;
+    const sRestWed = await mkStudent(db);
+    const sStudyWed = await mkStudent(db);
+
+    await db.query(
+      `insert into traps.prefs(student_id, exam, reminder, reminder_tz, reminder_enabled, reminder_channel, target_sitting, daily_minutes, weekly_schedule)
+       values
+         ($1, 'neetpg', '08:30', 'Asia/Kolkata', true, 'email', $3::date, 60, $4::smallint[]),
+         ($2, 'neetpg', '08:30', 'Asia/Kolkata', true, 'email', $3::date, 60, $5::smallint[])`,
+      [sRestWed, sStudyWed, addDaysIso(today, 30), wedRestSchedule, [60, 60, 60, 60, 60, 60, 0]],
+    );
+    for (const sid of [sRestWed, sStudyWed]) {
+      await db.query(
+        `insert into traps.item_schedule(student_id, item_id, concept_id, interval_days, due_on, reps, lapses, last_at)
+         values ($1, $2, $3, 1, $4::date, 0, 1, now() - interval '2 days')`,
+        [sid, itemIds[0], conceptIds[0], today],
+      );
+    }
+
+    const candidates = (
+      await db.transaction(async (tx) => {
+        await tx.exec('set local role recall_web');
+        return tx.query('select traps.reminder_candidates($1::timestamptz, 60, 50) as res', [
+          '2027-03-10T03:15:00Z',
+        ]);
+      })
+    ).rows[0].res;
+    assert.deepEqual(
+      candidates.map((c) => c.studentId),
+      [sStudyWed],
+    );
+  });
+
   test('EXPLAIN (ANALYZE, BUFFERS) confirms dailyDoneToday uses attempts_student_created_idx', async (t) => {
     const db = new PGlite();
     t.after(() => db.close());

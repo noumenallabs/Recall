@@ -768,3 +768,141 @@ test('traps.save_push_subscription caps stored endpoints per student and traps.r
     ],
   );
 });
+
+test('SQL weekly_schedule: save_planner validation, parity with buildCountdownPlan, rest-day zero target, and missed-day exclusion', async (t) => {
+  const db = new PGlite();
+  t.after(() => db.close());
+  await loadMigrations(db);
+
+  // Seed 200 published questions across 2 subjects
+  await db.query(
+    `insert into traps.concepts(concept_id, subject, title, aliases)
+     values ('ANA-w1', 'Anatomy', 'Upper limb', '{}'),
+            ('PHY-w1', 'Physiology', 'Renal', '{}')`,
+  );
+  const itemIds = [];
+  const verIds = [];
+  const concepts = [];
+  for (let i = 0; i < 200; i++) {
+    itemIds.push(crypto.randomUUID());
+    verIds.push(crypto.randomUUID());
+    concepts.push(i % 2 === 0 ? 'ANA-w1' : 'PHY-w1');
+  }
+  await db.query(
+    `insert into gate.items(id, kind, tier, purpose)
+     select u.id, 'question', 'C', 'normal' from unnest($1::uuid[]) as u(id)`,
+    [itemIds],
+  );
+  await db.query(
+    `insert into gate.versions(id, item_id, body)
+     select u.v, u.i, jsonb_build_object('itemId', u.i::text, 'conceptId', u.c, 'title', 'Q', 'stem', 'S?', 'answerIndex', 0, 'options', jsonb_build_array(jsonb_build_object('text', 'A', 'rationale', 'R')))
+     from unnest($1::uuid[], $2::uuid[], $3::text[]) as u(i, v, c)`,
+    [itemIds, verIds, concepts],
+  );
+  await db.query(
+    `insert into traps.published(item_id, version_id, kind, concept_id, body)
+     select u.i, u.v, 'question', u.c, jsonb_build_object('itemId', u.i::text, 'conceptId', u.c, 'title', 'Q', 'stem', 'S?', 'answerIndex', 0, 'options', jsonb_build_array(jsonb_build_object('text', 'A', 'rationale', 'R')))
+     from unnest($1::uuid[], $2::uuid[], $3::text[]) as u(i, v, c)`,
+    [itemIds, verIds, concepts],
+  );
+
+  const student = crypto.randomUUID();
+  await db.query(
+    "insert into gate.members(user_id, role, credential_verified_at) values($1, 'student', now())",
+    [student],
+  );
+
+  const asStudent = async (expr, args = []) =>
+    db.transaction(async (tx) => {
+      await tx.exec('set local role recall_web');
+      await tx.query("select set_config('request.jwt.claims', $1, true)", [
+        JSON.stringify({sub: student}),
+      ]);
+      return tx.query(`select ${expr} as res`, args);
+    });
+
+  const today = (await db.query('select traps.today()::text as d')).rows[0].d;
+  const target60 = addDaysIso(today, 60);
+  const todayDow = (await db.query('select extract(isodow from traps.today())::int as d')).rows[0].d; // 1..7
+  const yesterdayDow = ((todayDow + 5) % 7) + 1;
+  const twoDaysAgoDow = ((todayDow + 4) % 7) + 1;
+
+  // 1. All-rest schedule is rejected with 22023
+  await assert.rejects(
+    asStudent('traps.save_planner($1::date, $2::int, $3::smallint[])', [
+      target60,
+      60,
+      [0, 0, 0, 0, 0, 0, 0],
+    ]),
+    {code: '22023'},
+  );
+
+  // 2. Schedule where yesterday & 2 days ago are rest days, today is active (90 min)
+  const schedule = [60, 60, 60, 60, 60, 60, 60];
+  schedule[yesterdayDow - 1] = 0;
+  schedule[twoDaysAgoDow - 1] = 0;
+  schedule[todayDow - 1] = 90;
+
+  const saved = (
+    await asStudent('traps.save_planner($1::date, $2::int, $3::smallint[])', [
+      target60,
+      60,
+      schedule,
+    ])
+  ).rows[0].res;
+  assert.deepEqual(saved.weeklySchedule, schedule);
+
+  // Study profile and export_my_data both expose weeklySchedule
+  const profile = (await asStudent('traps.study_profile()')).rows[0].res;
+  assert.deepEqual(profile.weeklySchedule, schedule);
+  const exported = (await asStudent('traps.export_my_data()')).rows[0].res;
+  assert.deepEqual(exported.prefs.weeklySchedule, schedule);
+
+  // 3. Last attempt was 3 days ago; since yesterday & 2 days ago are rest days, missed_days = 0
+  await db.query(
+    `insert into traps.attempts(student_id, concept_id, item_id, version_id, chosen, choice_indices, correct, confidence, mode, result_cleared, created_at)
+     values ($1, $2, $3, $4, 0, array[0], true, 'sure', 'daily', false, ((traps.today() - 3)::timestamp + interval '10 hours') at time zone 'Asia/Kolkata')`,
+    [student, concepts[0], itemIds[0], verIds[0]],
+  );
+  const missed = (await db.query('select traps.recent_missed_days($1) as m', [student])).rows[0].m;
+  assert.equal(missed, 0, 'scheduled rest days must not count as missed days');
+
+  // 4. Parity check: adaptive_daily_plan matches buildCountdownPlan for today (90 min -> 60 q budget)
+  const {buildCountdownPlan} = await import('../lib/countdown-planner.mjs');
+  const sqlPlan = (await db.query('select * from traps.adaptive_daily_plan($1)', [student])).rows[0];
+  const jsPlan = buildCountdownPlan({
+    examDate: target60,
+    today,
+    dailyMinutes: 60,
+    weeklySchedule: schedule,
+    register: [
+      {subject: 'Anatomy', total: 100, unseen: 100, slipping: 0, solid: 0, holding: 0},
+      {subject: 'Physiology', total: 100, unseen: 100, slipping: 0, solid: 0, holding: 0},
+    ],
+    dueNow: 0,
+  });
+  assert.equal(sqlPlan.daily_target, jsPlan.dailyTotalTarget);
+  assert.equal(sqlPlan.review_target, jsPlan.dailyReviewTarget);
+  assert.equal(sqlPlan.new_target, jsPlan.dailyNewTarget);
+  assert.equal(sqlPlan.missed_days, 0);
+
+  // 5. Legacy 2-arg save_planner preserves existing weekly_schedule
+  const saved2Arg = (
+    await asStudent('traps.save_planner($1::date, $2::int)', [target60, 45])
+  ).rows[0].res;
+  assert.deepEqual(saved2Arg.weeklySchedule, schedule);
+
+  // 6. Setting today as a rest day yields daily_target = 0, review_target = 0, new_target = 0
+  const todayRest = [60, 60, 60, 60, 60, 60, 60];
+  todayRest[todayDow - 1] = 0;
+  await asStudent('traps.save_planner($1::date, $2::int, $3::smallint[])', [
+    target60,
+    60,
+    todayRest,
+  ]);
+  const restPlan = (await db.query('select * from traps.adaptive_daily_plan($1)', [student])).rows[0];
+  assert.equal(restPlan.daily_target, 0);
+  assert.equal(restPlan.review_target, 0);
+  assert.equal(restPlan.new_target, 0);
+  assert.equal(restPlan.has_plan, true);
+});

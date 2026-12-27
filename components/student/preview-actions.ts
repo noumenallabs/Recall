@@ -457,6 +457,7 @@ export const previewActions: StudentActions = {
       data: {
         targetSitting: input.examDate,
         dailyMinutes: input.dailyMinutes,
+        weeklySchedule: input.weeklySchedule ?? null,
         dailyTarget: Math.max(5, Math.floor(input.dailyMinutes / 1.5)),
         missedDays: 0,
       },

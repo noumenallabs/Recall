@@ -26,7 +26,8 @@ async function ProgressContent() {
   const showTip = Boolean(obOn && ob && !ob.tipsMuted && !ob.seenTips.includes('progress'));
   const examDate = profile?.targetSitting ?? ob?.targetSitting ?? null;
   const dailyMinutes = profile?.dailyMinutes ?? ob?.dailyMinutes ?? 60;
-  const missedDays = profile?.missedDays ?? data.missedDays ?? computeMissedDays(act, h.today);
+  const weeklySchedule = profile?.weeklySchedule ?? null;
+  const missedDays = profile?.missedDays ?? data.missedDays ?? computeMissedDays(act, h.today, weeklySchedule);
   return (
     <>
       {showTip ? <TipSlip tipId="progress" enabled /> : null}
@@ -37,6 +38,7 @@ async function ProgressContent() {
         showMarks={profile?.showMarks ?? ov?.prefs?.showMarks ?? false}
         examDate={examDate}
         dailyMinutes={dailyMinutes}
+        weeklySchedule={weeklySchedule}
         missedDays={missedDays}
         dailyNewCap={profile?.dailyNewCap ?? null}
         dailyReviewCap={profile?.dailyReviewCap ?? null}

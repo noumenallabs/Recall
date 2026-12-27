@@ -1,6 +1,6 @@
 'use client';
 
-import {useEffect, useRef, useState, useSyncExternalStore} from 'react';
+import {useEffect, useMemo, useRef, useState, useSyncExternalStore} from 'react';
 import type {ReactNode} from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
@@ -27,6 +27,7 @@ import {
   writeTextSizePref,
   writeThemePref,
 } from '../../lib/reading-prefs';
+import {formatRestDaysSummary} from '../../lib/countdown-planner';
 import {
   COMMON_TIMEZONES,
   canToggleStudyReminders,
@@ -107,6 +108,7 @@ export function SettingsForm({
   initialTargetSitting = null,
   dailyMinutes = 60,
   today,
+  weeklySchedule = null,
   pausedCount = 0,
   resolvedReportsCount = 0,
   hasPushSubscription = false,
@@ -125,6 +127,7 @@ export function SettingsForm({
   initial: Prefs;
   initialTargetSitting?: string | null;
   dailyMinutes?: number;
+  weeklySchedule?: readonly number[] | null;
   today?: string;
   /** @deprecated No longer used; Settings renders the shared exact ExamDateField. */
   sittingOptions?: readonly SittingMonthOption[];
@@ -435,6 +438,11 @@ export function SettingsForm({
     setLeechThresholdError(null);
   }
   restorePrefsRef.current = restorePrefs;
+
+  const restDaysSummary = useMemo(
+    () => formatRestDaysSummary(weeklySchedule),
+    [weeklySchedule],
+  );
 
   const tzOptions = COMMON_TIMEZONES.includes(reminderTz)
     ? COMMON_TIMEZONES
@@ -1307,6 +1315,20 @@ export function SettingsForm({
                     {pushNotice.text}
                   </p>
                 ) : null}
+
+                <div className="rd-set-row rd-set-row--static rd-set-row--nested">
+                  <div className="rd-set-row__main">
+                    <p className="rd-set-row__title">Scheduled rest days</p>
+                    <p className="rd-set-meta rd-set-row__sub">
+                      {restDaysSummary
+                        ? `${restDaysSummary} · Reminders pause on rest days.`
+                        : 'None scheduled · Studying 7 days/week.'}
+                    </p>
+                  </div>
+                  <Link href="/progress#planner" className="rd-set-meta">
+                    Edit in planner
+                  </Link>
+                </div>
 
                 {reminder ? (
                   <div className="rd-set-clear-time">
