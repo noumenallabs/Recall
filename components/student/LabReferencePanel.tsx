@@ -2,6 +2,11 @@
 
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {Search, X} from 'lucide-react';
+import {
+  LAB_SEARCH_ANNOUNCE_DEBOUNCE_MS,
+  formatLabSearchAnnouncement,
+} from '../../lib/exam-tools-a11y.mjs';
+import {useAnnouncer} from '../ui/LiveRegion';
 import {Sheet} from '../ui/Sheet';
 import {
   filterLabValues,
@@ -19,11 +24,29 @@ export function LabReferencePanel({open, isDesktop, onClose}: LabReferencePanelP
   const [query, setQuery] = useState('');
   const [units, setUnits] = useState<LabUnitSystem>('conventional');
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const lastAnnouncedQueryRef = useRef(query);
+  const {announcePolite} = useAnnouncer();
 
-  const groups = useMemo(() => {
+  const {groups, matchCount} = useMemo(() => {
     const filtered = filterLabValues(query);
-    return groupLabValuesByPanel(filtered);
+    return {
+      groups: groupLabValuesByPanel(filtered),
+      matchCount: filtered.length,
+    };
   }, [query]);
+
+  useEffect(() => {
+    if (!open) {
+      lastAnnouncedQueryRef.current = query;
+      return;
+    }
+    if (query === lastAnnouncedQueryRef.current) return;
+    lastAnnouncedQueryRef.current = query;
+    announcePolite(
+      formatLabSearchAnnouncement(matchCount, query),
+      LAB_SEARCH_ANNOUNCE_DEBOUNCE_MS,
+    );
+  }, [open, query, matchCount, announcePolite]);
 
   useEffect(() => {
     if (!open) return;
@@ -76,7 +99,7 @@ export function LabReferencePanel({open, isDesktop, onClose}: LabReferencePanelP
         </div>
       </div>
 
-      <div className="et-lab-list" role="region" aria-label="Reference ranges">
+      <div className="et-lab-list" role="region" aria-label="Reference ranges" tabIndex={0}>
         {groups.length === 0 ? (
           <p className="et-lab-empty">No lab values match &ldquo;{query.trim()}&rdquo;.</p>
         ) : (

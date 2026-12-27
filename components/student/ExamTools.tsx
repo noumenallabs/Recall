@@ -2,8 +2,10 @@
 
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {Calculator, FlaskConical} from 'lucide-react';
+import {getExamToolKeyShortcuts, resolveExamToolShortcut} from '../../lib/exam-tools-a11y.mjs';
 import {LabReferencePanel} from './LabReferencePanel';
 import {BasicCalculator} from './BasicCalculator';
+import {useShortcutsEnabled} from './shortcuts-pref';
 
 const DESKTOP_MEDIA_QUERY = '(min-width: 960px)';
 
@@ -34,6 +36,8 @@ function isEditableTarget(target: EventTarget | null): boolean {
  */
 export function ExamTools() {
   const isDesktop = useIsDesktop();
+  const [shortcutsEnabled] = useShortcutsEnabled();
+  const keyShortcuts = getExamToolKeyShortcuts(shortcutsEnabled);
   const [labsOpen, setLabsOpen] = useState(false);
   const [calcOpen, setCalcOpen] = useState(false);
   const lastOpenedRef = useRef<'labs' | 'calc'>('labs');
@@ -86,44 +90,48 @@ export function ExamTools() {
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
-      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      const active = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      const intent = resolveExamToolShortcut(
+        {
+          key: event.key,
+          metaKey: event.metaKey,
+          ctrlKey: event.ctrlKey,
+          altKey: event.altKey,
+          shiftKey: event.shiftKey,
+          isEditableTarget: isEditableTarget(event.target),
+          focusInCalc: Boolean(active?.closest('[data-exam-tool="calculator"]')),
+          focusInLabs: Boolean(active?.closest('[data-exam-tool="labs"]')),
+        },
+        {
+          labsOpen,
+          calcOpen,
+          lastOpened: lastOpenedRef.current,
+          shortcutsEnabled,
+        },
+      );
 
-      if (event.key === 'Escape' && (labsOpen || calcOpen)) {
-        event.preventDefault();
-        const active = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-        const inCalc = Boolean(active?.closest('[data-exam-tool="calculator"]'));
-        const inLabs = Boolean(active?.closest('[data-exam-tool="labs"]'));
+      if (!intent) return;
+      event.preventDefault();
 
-        if (inCalc && calcOpen) {
+      switch (intent.type) {
+        case 'close_calc':
           closeCalc();
-        } else if (inLabs && labsOpen) {
+          break;
+        case 'close_labs':
           closeLabs();
-        } else if (labsOpen && calcOpen) {
-          if (lastOpenedRef.current === 'calc') closeCalc();
-          else closeLabs();
-        } else if (calcOpen) {
-          closeCalc();
-        } else if (labsOpen) {
-          closeLabs();
-        }
-        return;
-      }
-
-      if (!event.shiftKey || isEditableTarget(event.target)) return;
-
-      const lower = event.key.toLowerCase();
-      if (lower === 'l') {
-        event.preventDefault();
-        toggleLabs();
-      } else if (lower === 'c') {
-        event.preventDefault();
-        toggleCalc();
+          break;
+        case 'toggle_labs':
+          toggleLabs();
+          break;
+        case 'toggle_calc':
+          toggleCalc();
+          break;
       }
     }
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [calcOpen, closeCalc, closeLabs, labsOpen, toggleCalc, toggleLabs]);
+  }, [calcOpen, closeCalc, closeLabs, labsOpen, shortcutsEnabled, toggleCalc, toggleLabs]);
 
   return (
     <>
@@ -133,7 +141,7 @@ export function ExamTools() {
           type="button"
           className="et-trigger"
           aria-pressed={labsOpen}
-          aria-keyshortcuts="Shift+L"
+          aria-keyshortcuts={keyShortcuts.labs}
           onClick={toggleLabs}
         >
           <FlaskConical size={16} strokeWidth={1.75} aria-hidden="true" focusable="false" />
@@ -144,7 +152,7 @@ export function ExamTools() {
           type="button"
           className="et-trigger"
           aria-pressed={calcOpen}
-          aria-keyshortcuts="Shift+C"
+          aria-keyshortcuts={keyShortcuts.calc}
           onClick={toggleCalc}
         >
           <Calculator size={16} strokeWidth={1.75} aria-hidden="true" focusable="false" />

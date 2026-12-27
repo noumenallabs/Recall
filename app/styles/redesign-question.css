@@ -1006,9 +1006,19 @@
   align-content: start;
 }
 
+.et-lab-list:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+  border-radius: var(--radius-s);
+}
+
 .et-sheet .et-lab-list {
   padding: var(--space-3) 0 var(--space-4);
   max-height: 55vh;
+}
+
+.et-sheet .et-lab-list:focus-visible {
+  outline-offset: 2px;
 }
 
 .et-lab-group {
