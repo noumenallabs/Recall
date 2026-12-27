@@ -30,7 +30,7 @@ function isEditableTarget(target: EventTarget | null): boolean {
 
 /**
  * Compact Labs and Calc toggle buttons + responsive LabReferencePanel and BasicCalculator.
- * Shared across FocusHeader (StudyFlow, QuizFlow, HuntFlow), ServerMockFlow, and MockExamFlow.
+ * Shared across FocusHeader (StudyFlow, QuizFlow, HuntFlow) and ServerMockFlow.
  */
 export function ExamTools() {
   const isDesktop = useIsDesktop();

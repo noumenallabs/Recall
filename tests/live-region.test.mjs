@@ -75,8 +75,8 @@ test('QuestionView, QuizFlow, QuestionIssueForm, and LogFlow emit updates via us
   assert.match(log, /announceAssertive\(r\.message\)/);
 });
 
-test('MockExamFlow and ServerMockFlow keep timers aria-live="off" and announce 5m, 1m, and expiry milestones', () => {
-  for (const file of ['components/student/MockExamFlow.tsx', 'components/student/ServerMockFlow.tsx']) {
+test('ServerMockFlow keeps timers aria-live="off" and announces 5m, 1m, and expiry milestones', () => {
+  for (const file of ['components/student/ServerMockFlow.tsx']) {
     const code = src(file);
     assert.match(code, /useAnnouncer/, file);
     assert.match(code, /aria-live="off"/, file);

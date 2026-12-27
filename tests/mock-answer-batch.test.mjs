@@ -309,7 +309,7 @@ test('source-level regression guards: submit flush barrier, visibility flush, un
     'navigation effect must gate state clone and markDirty on !target.visited while keeping flushNow() outside the guard',
   );
   const drainPos = flow.indexOf('flusherRef.current?.drain()');
-  const submitPos = flow.indexOf('realActions.submitMockAction');
+  const submitPos = flow.indexOf('act.submitMockAction');
   assert.ok(drainPos > 0 && submitPos > drainPos, 'drain() must execute before submitMockAction');
 
   const actions = readFileSync(new URL('../components/student/actions.ts', import.meta.url), 'utf8');
