@@ -108,19 +108,11 @@ test('SettingsForm Spaced Repetition inputs use NumberField, per-field errors, a
     settings,
     /<NumberField[\s\S]*?id="max-reviews-per-day"[\s\S]*?error=\{reviewCapError\}[\s\S]*?aria-describedby="sr-caps-hint"/,
   );
-  assert.match(
-    settings,
-    /useFieldIds\(\s*'leech-threshold',\s*undefined,\s*leechThresholdError,\s*'leech-threshold-desc leech-threshold-unit'/,
-  );
   assert.match(settings, /id="leech-threshold-desc"/);
   assert.match(settings, /id="leech-threshold-unit"/);
   assert.match(
     settings,
-    /<input[\s\S]*?id=\{leechThresholdIds\.id\}[\s\S]*?aria-invalid=\{leechThresholdIds\.invalid \|\| undefined\}[\s\S]*?aria-describedby=\{leechThresholdIds\.describedBy\}/,
-  );
-  assert.match(
-    settings,
-    /<p id=\{leechThresholdIds\.errorId\} className="ui-field__error rd-set-row__sub" role="alert">/,
+    /<NumberField[\s\S]*?id="leech-threshold"[\s\S]*?error=\{leechThresholdError\}[\s\S]*?aria-describedby="leech-threshold-desc leech-threshold-unit"/,
   );
 });
 
