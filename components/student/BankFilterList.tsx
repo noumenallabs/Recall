@@ -10,7 +10,8 @@ import {practiceHref} from '../../lib/bank-links';
 import {Chip} from '../ui/Chip';
 import {useAnnouncer} from '../ui/LiveRegion';
 import {SubjectMark} from '../ui/SubjectMark';
-import {previewActions, realActions, type StudentActions} from './actions';
+import type {StudentActions} from './actions';
+import {useStudentActions} from './actions-context';
 import {Chevron} from './Chevron';
 
 export type BankChipFilter = 'all' | 'fix' | 'started' | 'new';
@@ -38,18 +39,15 @@ export function BankFilterList({
   subjects,
   total,
   initialFilter = 'all',
-  preview = false,
   actions,
 }: {
   subjects: BankSubject[];
   total: number;
   initialFilter?: BankChipFilter;
-  preview?: boolean;
   actions?: Partial<Pick<StudentActions, 'searchBankQuestionsAction'>>;
 }) {
-  const searchBankQuestions =
-    actions?.searchBankQuestionsAction ??
-    (preview ? previewActions.searchBankQuestionsAction : realActions.searchBankQuestionsAction);
+  const {actions: ctxActions} = useStudentActions();
+  const searchBankQuestions = actions?.searchBankQuestionsAction ?? ctxActions.searchBankQuestionsAction;
   const {announcePolite} = useAnnouncer();
   const [filter, setFilter] = useState<BankChipFilter>(initialFilter);
   const [query, setQuery] = useState('');

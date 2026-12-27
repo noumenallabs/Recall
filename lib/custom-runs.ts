@@ -27,6 +27,7 @@ const SOURCE_LABELS: Record<BankSource, string> = {
   confident_miss: 'Sure but wrong',
   due_week: 'Due this week',
   saved: 'Saved',
+  noted: 'Has note',
   all: 'All',
 };
 

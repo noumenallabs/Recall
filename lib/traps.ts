@@ -210,11 +210,22 @@ export const conceptClearance=(conceptId:string)=>optionalRpc<ConceptClearance>(
 // Phase 2 RPCs
 export const toggleSavedItem=(itemId:string)=>optionalRpc<{saved:boolean}>('select traps.toggle_saved_item($1::uuid) as r',[itemId]);
 export type QuestionNoteEntry={note:string;createdAt:string;updatedAt:string};
+export type QuestionNoteListItem={itemId:string;conceptId:string;title:string;subject:string|null;stem:string;note:string;createdAt:string;updatedAt:string};
+export type QuestionNoteCursor={updatedAt:string;itemId:string};
+export type QuestionNoteSearchPage={items:QuestionNoteListItem[];totalMatching:number;totalNotes:number;hasMore:boolean;nextCursor:QuestionNoteCursor|null};
 export type SaveQuestionNoteResult={itemId:string;note:string|null;updatedAt:string|null};
 export const saveQuestionNote=(itemId:string,note:string)=>
  optionalRpc<SaveQuestionNoteResult>('select traps.save_question_note($1::uuid,$2) as r',[itemId,note]);
 export const getQuestionNotes=(itemIds:string[]|null=null)=>
  optionalRpc<Record<string,QuestionNoteEntry>>('select traps.get_question_notes($1::uuid[]) as r',[itemIds]);
+export const searchQuestionNotes=(input:{query?:string|null;subject?:string|null;afterUpdatedAt?:string|null;afterItemId?:string|null;limit?:number}={})=>
+ optionalRpc<QuestionNoteSearchPage>('select traps.search_question_notes($1,$2,$3::timestamptz,$4::uuid,$5) as r',[
+  input.query??null,
+  input.subject??null,
+  input.afterUpdatedAt??null,
+  input.afterItemId??null,
+  input.limit??10,
+ ]);
 export const bankSourceCounts=(subjects:string[]|null=null)=>optionalRpc<BankSourceCounts>('select traps.bank_source_counts($1::text[]) as r',[subjects]);
 function normalizeSetSize(n:number|null):10|20|50{
  return n===10||n===50?n:20;

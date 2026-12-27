@@ -152,6 +152,71 @@ export const previewActions: StudentActions = {
       ],
     };
   },
+  searchQuestionNotesAction: async (input) => {
+    const allNotes = [
+      {
+        itemId: '00000000-0000-4000-8000-0000000000b1',
+        conceptId: 'FIX-d',
+        title: 'Beta-blocker vs calcium channel blocker overdose',
+        subject: 'Pharmacology',
+        stem: 'A 34-year-old man presents to the emergency department 2 hours after an intentional ingestion with bradycardia (HR 38/min), hypotension (BP 76/44 mmHg), and lethargy.',
+        note: 'Glucagon for beta-blockers (bypasses receptor via Gs); high-dose insulin + calcium for CCB.',
+        createdAt: '2026-12-10T09:00:00Z',
+        updatedAt: '2026-12-10T10:00:00Z',
+      },
+      {
+        itemId: '00000000-0000-4000-8000-0000000000a1',
+        conceptId: 'FIX-a',
+        title: 'Minimal change disease vs FSGS',
+        subject: 'Medicine',
+        stem: 'A 6-year-old boy is brought with periorbital edema and frothy urine for 10 days. Urinalysis reveals 4+ proteinuria without hematuria, and serum albumin is 1.9 g/dL.',
+        note: 'Normal light microscopy + foot process effacement on EM; responds to steroids in children.',
+        createdAt: '2026-12-07T08:00:00Z',
+        updatedAt: '2026-12-07T08:00:00Z',
+      },
+      {
+        itemId: '00000000-0000-4000-8000-0000000000a3',
+        conceptId: 'FIX-c',
+        title: 'Reed-Sternberg cell markers',
+        subject: 'Pathology',
+        stem: 'A 24-year-old woman presents with painless cervical lymphadenopathy and night sweats. Excisional biopsy shows large binucleate cells with prominent eosinophilic nucleoli.',
+        note: 'Classical Hodgkin = CD15+, CD30+, CD45-; nodular lymphocyte-predominant = CD20+, CD45+.',
+        createdAt: '2026-12-05T10:30:00Z',
+        updatedAt: '2026-12-05T10:30:00Z',
+      },
+    ];
+    const term = (input?.query ?? '').trim().toLowerCase();
+    const subject = (input?.subject ?? '').trim();
+    const matched = allNotes.filter((row) => {
+      if (subject && row.subject !== subject) return false;
+      if (!term) return true;
+      return (
+        row.note.toLowerCase().includes(term) ||
+        row.title.toLowerCase().includes(term) ||
+        row.stem.toLowerCase().includes(term) ||
+        (row.subject ?? '').toLowerCase().includes(term)
+      );
+    });
+    const limit = input?.limit ?? 10;
+    const afterAt = input?.afterUpdatedAt ?? null;
+    const afterId = input?.afterItemId ?? null;
+    const after = afterAt && afterId
+      ? matched.filter((r) => r.updatedAt < afterAt || (r.updatedAt === afterAt && r.itemId < afterId))
+      : matched;
+    const page = after.slice(0, limit);
+    const hasMore = after.length > limit;
+    const last = page[page.length - 1] ?? null;
+    return {
+      ok: true,
+      data: {
+        items: page,
+        totalMatching: matched.length,
+        totalNotes: allNotes.length,
+        hasMore,
+        nextCursor: hasMore && last ? {updatedAt: last.updatedAt, itemId: last.itemId} : null,
+      },
+    };
+  },
   bankPageAction: async (input) => {
     if (input.sources?.includes('saved')) {
       const allSaved = [
@@ -217,7 +282,7 @@ export const previewActions: StudentActions = {
   },
   bankSourceCountsAction: async () => ({
     ok: true,
-    data: {unseen: 12, wrong: 4, guessed_right: 2, confident_miss: 1, due_week: 5, saved: 3, all: 20},
+    data: {unseen: 12, wrong: 4, guessed_right: 2, confident_miss: 1, due_week: 5, saved: 3, noted: 3, all: 20},
   }),
   searchBankQuestionsAction: async (query, limit = 8) => {
     await wait();

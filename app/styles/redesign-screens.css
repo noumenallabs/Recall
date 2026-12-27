@@ -59,20 +59,22 @@ main.rd-bank-page {
 }
 
 @media (max-width: 479px) {
-  /* The three tab names differ in length: size each to its text so counts aren't cut off. */
+  /* Reflow the four Questions hub tabs into a 2x2 grid on narrow screens so every tab stays >=44px and inside 320px. */
   .rd-bank-hub > .ui-segmented {
-    grid-auto-columns: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row;
   }
 
   .rd-bank-hub > .ui-segmented > .ui-segmented__item {
-    padding: 0 6px;
+    padding: 0 8px;
   }
 }
 
 @media (max-width: 339px) {
   .rd-bank-hub > .ui-segmented > .ui-segmented__item {
-    gap: 3px;
-    padding: 0 3px;
+    gap: 4px;
+    padding: 0 6px;
     font-size: 13px;
   }
 }
@@ -618,6 +620,27 @@ main.rd-bank-page {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+}
+
+.rd-notes-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rd-notes-toolbar__search {
+  flex: 1 1 240px;
+  min-width: 0;
+  max-width: 440px;
+  margin: 0;
+}
+
+.rd-note-row__updated {
+  font-size: 13px;
+  color: var(--ink-2);
+  white-space: nowrap;
 }
 
 .rd-saved-filter__select {
