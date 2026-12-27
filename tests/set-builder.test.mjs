@@ -6,9 +6,13 @@ const setBuilderSrc = readFileSync(new URL('../components/student/SetBuilder.tsx
 const bankPageSrc = readFileSync(new URL('../app/(student)/bank/page.tsx', import.meta.url), 'utf8');
 const bankHubSrc = readFileSync(new URL('../components/student/BankHub.tsx', import.meta.url), 'utf8');
 
+const trapsSrc = readFileSync(new URL('../lib/traps.ts', import.meta.url), 'utf8');
+
 test('SetBuilder seeds a filter-key cache from initialCounts and skips redundant mount fetch', () => {
-  // BankPage computes default counts on SSR and threads them through BankHub as initialCounts.
-  assert.match(bankPageSrc, /bankPoolSourceCounts\(null,\s*null,\s*'any'\)/);
+  // BankPage computes default counts on SSR via bankBundle and threads them through BankHub as initialCounts.
+  assert.match(bankPageSrc, /\bbankBundle\s*\(/);
+  const bankBundleSrc = trapsSrc.match(/export async function bankBundle[\s\S]*?\n\}\n/)[0];
+  assert.match(bankBundleSrc, /traps\.bank_pool_source_counts\(null::text\[\],\s*null,\s*'any'\)/);
   assert.match(bankPageSrc, /<BankHub[\s\S]*?poolCounts=\{poolCounts\}/);
   assert.match(bankHubSrc, /<SetBuilder[^>]*initialCounts=\{poolCounts\}/);
 

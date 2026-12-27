@@ -16,7 +16,8 @@ import {
   parseBankTab,
   type BankTab,
 } from '../../lib/bank-tabs';
-import {previewActions, realActions, type StudentActions} from './actions';
+import type {StudentActions} from './actions';
+import {useStudentActions} from './actions-context';
 import {BankFilterList, type BankChipFilter} from './BankFilterList';
 import {RecentCustomSets} from './RecentCustomSets';
 import {QuestionNoteEditor, QuestionNotePreview} from './QuestionNoteEditor';
@@ -60,8 +61,9 @@ export function BankHub({
   preview?: boolean;
   actions?: BankHubActions;
 }) {
-  const act: BankHubActions = actions ?? (preview ? previewActions : realActions);
-  const {announcePolite} = useAnnouncer();
+  const {actions: ctxActions} = useStudentActions();
+  const act: BankHubActions = actions ?? ctxActions;
+  const {announceAssertive, announcePolite} = useAnnouncer();
   const [tab, setTab] = useState<BankTab>(initialTab);
   const [savedCount, setSavedCount] = useState<number>(poolCounts?.saved ?? 0);
 
@@ -78,6 +80,9 @@ export function BankHub({
   const [hasNoteOnly, setHasNoteOnly] = useState(false);
   const [notesByItemId, setNotesByItemId] = useState<Record<string, string | null>>({});
   const [notesLoaded, setNotesLoaded] = useState(false);
+  const [notesLoading, setNotesLoading] = useState(false);
+  const [notesError, setNotesError] = useState<string | null>(null);
+  const [notesRetryCount, setNotesRetryCount] = useState(0);
   const [editingNoteId, setEditingNoteId] = useState<string | null>(null);
   const [noteBusyId, setNoteBusyId] = useState<string | null>(null);
   const [noteErrorByItemId, setNoteErrorByItemId] = useState<Record<string, string | null>>({});
@@ -182,26 +187,43 @@ export function BankHub({
     fallback?.focus();
   }, [savedItems, savedCount, savedSubject, savedHasMore]);
 
-  // Load personal notes once when the Saved tab is active.
+  // Load personal notes once when the Saved tab is active (or on retry).
   useEffect(() => {
     if (tab !== 'saved' || notesLoaded || savedCount === 0) return;
-    const fetchNotes = act.getQuestionNotesAction ?? (preview ? previewActions.getQuestionNotesAction : realActions.getQuestionNotesAction);
+    const fetchNotes = act.getQuestionNotesAction ?? ctxActions.getQuestionNotesAction;
     let alive = true;
-    void fetchNotes(null).then((res) => {
-      if (!alive) return;
-      setNotesLoaded(true);
-      if (res.ok && res.data) {
-        const next: Record<string, string | null> = {};
-        for (const [id, entry] of Object.entries(res.data)) {
-          next[id] = entry.note;
+    setNotesLoading(true);
+    setNotesError(null);
+    void fetchNotes(null)
+      .then((res) => {
+        if (!alive) return;
+        setNotesLoading(false);
+        if (!res.ok) {
+          const msg = res.message || 'Could not load personal notes. Try again.';
+          setNotesError(msg);
+          announceAssertive(msg);
+          return;
         }
-        setNotesByItemId((prev) => ({...next, ...prev}));
-      }
-    });
+        setNotesLoaded(true);
+        if (res.data) {
+          const next: Record<string, string | null> = {};
+          for (const [id, entry] of Object.entries(res.data)) {
+            next[id] = entry.note;
+          }
+          setNotesByItemId((prev) => ({...next, ...prev}));
+        }
+      })
+      .catch(() => {
+        if (!alive) return;
+        setNotesLoading(false);
+        const msg = 'Could not load personal notes. Try again.';
+        setNotesError(msg);
+        announceAssertive(msg);
+      });
     return () => {
       alive = false;
     };
-  }, [tab, notesLoaded, savedCount, act, preview]);
+  }, [tab, notesLoaded, notesRetryCount, savedCount, act, ctxActions, announceAssertive]);
 
   async function loadMoreSaved() {
     if (!savedHasMore || !savedNextCursor || savedLoadingMore) return;
@@ -292,7 +314,7 @@ export function BankHub({
       setNotesByItemId((prev) => ({...prev, [itemId]: trimmed || null}));
       return true;
     }
-    const saveNote = act.saveQuestionNoteAction ?? realActions.saveQuestionNoteAction;
+    const saveNote = act.saveQuestionNoteAction ?? ctxActions.saveQuestionNoteAction;
     setNoteBusyId(itemId);
     try {
       const res = await saveNote(itemId, trimmed);
@@ -308,9 +330,9 @@ export function BankHub({
   }
 
   const visibleSavedItems = useMemo(() => {
-    if (!hasNoteOnly) return savedItems;
+    if (!hasNoteOnly || !notesLoaded) return savedItems;
     return savedItems.filter((item) => Boolean(notesByItemId[item.itemId]?.trim()));
-  }, [hasNoteOnly, notesByItemId, savedItems]);
+  }, [hasNoteOnly, notesByItemId, notesLoaded, savedItems]);
 
   const notedCount = useMemo(
     () => savedItems.filter((item) => Boolean(notesByItemId[item.itemId]?.trim())).length,
@@ -427,9 +449,10 @@ export function BankHub({
                     type="button"
                     className="ui-chip"
                     aria-pressed={hasNoteOnly}
+                    disabled={!notesLoaded}
                     onClick={() => setHasNoteOnly((v) => !v)}
                   >
-                    Has note{notedCount > 0 ? <span className="ui-num"> ({n(notedCount)})</span> : null}
+                    Has note{notesLoaded && notedCount > 0 ? <span className="ui-num"> ({n(notedCount)})</span> : null}
                   </button>
                   {subjects.length > 1 ? (
                     <label className="rd-saved-filter">
@@ -459,6 +482,24 @@ export function BankHub({
                 <p className="ui-small rd-saved-error" role="alert">
                   {savedError}
                 </p>
+              ) : null}
+
+              {notesError ? (
+                <div className="rd-saved-notes-error" role="alert">
+                  <p className="ui-small rd-saved-notes-error__text">{notesError}</p>
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="md"
+                    loading={notesLoading}
+                    onClick={() => {
+                      setNotesError(null);
+                      setNotesRetryCount((c) => c + 1);
+                    }}
+                  >
+                    Retry notes
+                  </Button>
+                </div>
               ) : null}
 
               {savedLoading && savedItems.length === 0 ? (
@@ -508,6 +549,7 @@ export function BankHub({
                               type="button"
                               className="rd-saved-note-toggle"
                               aria-expanded={isEditing}
+                              aria-label={`${noteText ? 'Edit note' : 'Add note'} for ${item.title}`}
                               onClick={() => {
                                 setEditingNoteId(isEditing ? null : item.itemId);
                                 setNoteErrorByItemId((prev) => ({...prev, [item.itemId]: null}));
@@ -537,12 +579,14 @@ export function BankHub({
                             note={noteText}
                             busy={noteBusyId === item.itemId}
                             error={noteErrorByItemId[item.itemId] ?? null}
+                            itemLabel={item.title}
                             onSave={(text) => handleSaveNote(item.itemId, text)}
                             onClose={() => setEditingNoteId(null)}
                           />
                         ) : noteText ? (
                           <QuestionNotePreview
                             note={noteText}
+                            itemLabel={item.title}
                             onEdit={() => setEditingNoteId(item.itemId)}
                           />
                         ) : null}

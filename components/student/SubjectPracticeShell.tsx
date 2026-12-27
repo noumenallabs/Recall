@@ -1,13 +1,13 @@
 'use client';
 
-import {useEffect, useState} from 'react';
+import {useEffect, useState, type ReactNode} from 'react';
 import {useRouter} from 'next/navigation';
 import type {BankConcept, BankSourceCounts} from '../../lib/traps';
 import type {SetSize} from '../../lib/paged-run';
 import {practiceHref} from '../../lib/bank-links';
 import {Button, LinkButton} from '../ui/Button';
 import {useAnnouncer} from '../ui/LiveRegion';
-import {previewActions, realActions} from './actions';
+import {useStudentActions} from './actions-context';
 import {SetSizePicker} from './SetSizePicker';
 import {ConceptExplorer} from './charts/ConceptExplorer';
 
@@ -18,16 +18,18 @@ export function SubjectPracticeShell({
   concepts,
   poolCounts,
   initialSetSize,
+  overview,
   preview = false,
 }: {
   subject: string;
   concepts: BankConcept[];
   poolCounts: BankSourceCounts | null;
   initialSetSize: SetSize;
+  overview?: ReactNode;
   preview?: boolean;
 }) {
   const router = useRouter();
-  const act = preview ? previewActions : realActions;
+  const {actions: act} = useStudentActions();
   const {announceAssertive, announcePolite} = useAnnouncer();
 
   const [setSize, setSetSize] = useState<SetSize>(initialSetSize);
@@ -97,8 +99,10 @@ export function SubjectPracticeShell({
   }
 
   return (
-    <>
-      <div className="mp-subject-start">
+    <div className="rd-subject-grid">
+      <div className="rd-subject-overview">
+        {overview}
+        <div className="mp-subject-start">
         <SetSizePicker value={setSize} onChange={setSetSize} preview={preview} />
         <div className="student-cta-group">
           {unseenCount > 0 ? (
@@ -201,9 +205,12 @@ export function SubjectPracticeShell({
             {resetNotice.text}
           </p>
         ) : null}
+        </div>
       </div>
 
-      <ConceptExplorer subject={subject} concepts={localConcepts} setSize={setSize} />
-    </>
+      <div className="rd-subject-concepts">
+        <ConceptExplorer subject={subject} concepts={localConcepts} setSize={setSize} />
+      </div>
+    </div>
   );
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import {useEffect, useMemo, useRef, useState} from 'react';
-import type {FormEvent, KeyboardEvent, ReactNode} from 'react';
+import type {KeyboardEvent, ReactNode, SubmitEvent} from 'react';
 import Link from 'next/link';
 import {useRouter} from 'next/navigation';
 import {ArrowLeft} from 'lucide-react';
@@ -31,7 +31,7 @@ import {
   type MatchedImportRow,
   type ParsedImportRow,
 } from '../../lib/bulk-import';
-import {PREVIEW_INDEX, previewActions, realActions} from './actions';
+import {useStudentActions} from './actions-context';
 import {BulkImportReview, type RowSaveState} from './BulkImportReview';
 import {loadConceptIndex} from './concept-index';
 import {formatDraftTime, plural, todayLocal} from './format';
@@ -103,7 +103,7 @@ export function LogFlow({
   preview?: boolean;
   tipSlot?: ReactNode;
 }) {
-  const act = preview ? previewActions : realActions;
+  const {actions: act, previewIndex} = useStudentActions();
   const router = useRouter();
   const {announceAssertive, announcePolite} = useAnnouncer();
 
@@ -144,7 +144,7 @@ export function LogFlow({
 
   // Bulk import & Anki deck import tab state
   const [detailsMode, setDetailsMode] = useState<'gt' | 'anki'>('gt');
-  const [inputMode, setInputMode] = useState<'single' | 'bulk' | 'anki'>('single');
+  const [inputMode, setInputMode] = useState<'single' | 'bulk'>('single');
   const [bulkText, setBulkText] = useState('');
   const [bulkError, setBulkError] = useState<{error: string; recovery: string} | null>(null);
   const [bulkMatching, setBulkMatching] = useState(false);
@@ -185,7 +185,7 @@ export function LogFlow({
   // Restore an in-progress log from this phone, or start a fresh one.
   useEffect(() => {
     if (preview) {
-      setIndex(PREVIEW_INDEX);
+      setIndex(previewIndex ?? []);
       setForm((f) => ({...f, takenOn: todayLocal()}));
       setReady(true);
       return;
@@ -207,7 +207,7 @@ export function LogFlow({
       setForm((f) => ({...f, platform: lastPlatform, takenOn: todayLocal()}));
     }
     setReady(true);
-  }, [preview]);
+  }, [preview, previewIndex]);
 
   // Load the concept index once the traps step is shown.
   useEffect(() => {
@@ -323,7 +323,7 @@ export function LogFlow({
     return next;
   }
 
-  async function startLogging(event: FormEvent<HTMLFormElement>) {
+  async function startLogging(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     if (sending.current || !ready) return;
     const nextErrors = validateStep1();
@@ -648,7 +648,7 @@ export function LogFlow({
     deckName: string,
     truncatedInfo: {shown: number; total: number} | null,
   ) {
-    let currentIndex = preview ? PREVIEW_INDEX : index;
+    let currentIndex = preview ? previewIndex : index;
     if (!currentIndex) {
       try {
         currentIndex = await loadConceptIndex();
@@ -959,6 +959,7 @@ export function LogFlow({
     setKeyDisputed(false);
     setShowNotListed(false);
     setNotListedSubject('');
+    setDetailsMode('gt');
     setInputMode('single');
     setBulkText('');
     setBulkRows(null);
@@ -1023,38 +1024,45 @@ export function LogFlow({
       : 'Optional';
 
   if (step === 'details') {
+    const activeDetailsMode = gtId ? 'gt' : detailsMode;
     return (
       <div className="rd-log-form">
         <div className="rd-log-head">
-          <h1 className="rd-h1" style={{whiteSpace: 'nowrap'}}>Log a miss</h1>
-          {detailsMode === 'gt' ? <span className="rd-meta rd-num rd-log-step">Step 1 of 2</span> : null}
+          <h1 className="rd-h1 rd-log-title">Log a miss</h1>
+          {activeDetailsMode === 'gt' ? <span className="rd-meta rd-num rd-log-step">Step 1 of 2</span> : null}
         </div>
-        {detailsMode === 'gt' ? (
+        {activeDetailsMode === 'gt' ? (
           <div className="rd-log-bar" aria-hidden="true">
             <span className="rd-log-bar__seg rd-log-bar__seg--done" />
             <span className="rd-log-bar__seg" />
           </div>
         ) : null}
 
-        <SegmentedTabs
-          mode="tablist"
-          size="compact"
-          label="Log source"
-          className="rd-log-source-tabs"
-          value={detailsMode}
-          onChange={setDetailsMode}
-          items={[
-            {id: 'gt', label: 'Grand test', tabId: 'log-source-tab-gt', controls: 'log-source-panel'},
-            {id: 'anki', label: 'Anki deck', tabId: 'log-source-tab-anki', controls: 'log-source-panel'},
-          ]}
-        />
+        {!gtId ? (
+          <SegmentedTabs
+            mode="tablist"
+            size="compact"
+            label="Log source"
+            className="rd-log-source-tabs"
+            value={detailsMode}
+            onChange={setDetailsMode}
+            items={[
+              {id: 'gt', label: 'Grand test', tabId: 'log-source-tab-gt', controls: 'log-source-panel'},
+              {id: 'anki', label: 'Anki deck', tabId: 'log-source-tab-anki', controls: 'log-source-panel'},
+            ]}
+          />
+        ) : null}
 
-        {detailsMode === 'anki' ? (
+        {activeDetailsMode === 'anki' ? (
           <div id="log-source-panel" role="tabpanel" aria-labelledby="log-source-tab-anki">
             {renderAnkiImportPanel()}
           </div>
         ) : (
-          <div id="log-source-panel" role="tabpanel" aria-labelledby="log-source-tab-gt">
+          <div
+            id={!gtId ? 'log-source-panel' : undefined}
+            role={!gtId ? 'tabpanel' : undefined}
+            aria-labelledby={!gtId ? 'log-source-tab-gt' : undefined}
+          >
           <form onSubmit={(e) => void startLogging(e)} noValidate>
             {tipSlot ? <div className="rd-log-tip">{tipSlot}</div> : null}
 
@@ -1113,7 +1121,7 @@ export function LogFlow({
               )}
             </RadioGroup>
             {!showCustomPlatform && fieldErrors.platform ? (
-              <p id="log-platform-error" className="ui-field__error" style={{marginTop: 6}}>
+              <p id="log-platform-error" className="ui-field__error rd-log-platform-error">
                 {fieldErrors.platform}
               </p>
             ) : null}
@@ -1218,7 +1226,7 @@ export function LogFlow({
               ) : null}
             </div>
 
-            {error ? <p className="student-error" style={{marginTop: 12}}>{error}</p> : null}
+            {error ? <p className="student-error rd-log-alert">{error}</p> : null}
 
             <div className="rd-log-sticky">
               <Button type="submit" size="lg" className="student-cta" disabled={!ready} loading={busy}>
@@ -1234,11 +1242,11 @@ export function LogFlow({
   }
 
   return (
-    <>
+    <div className="rd-log-form">
       <div className="student-stack">
         <div>
           <div className="rd-log-head">
-            <h1 className="rd-h1" style={{whiteSpace: 'nowrap'}}>Log a miss</h1>
+            <h1 className="rd-h1 rd-log-title">Log a miss</h1>
             <span className="rd-meta rd-num rd-log-step">Step 2 of 2</span>
           </div>
           <div className="rd-log-bar" aria-hidden="true">
@@ -1259,6 +1267,7 @@ export function LogFlow({
                   setError(null);
                   setDiscardError(null);
                   setFieldErrors({});
+                  setDetailsMode('gt');
                   setStep('details');
                 }}
               >
@@ -1309,15 +1318,10 @@ export function LogFlow({
           items={[
             {id: 'single', label: 'One by one', tabId: 'log-mode-tab-single', controls: 'log-mode-panel-single'},
             {id: 'bulk', label: 'Bulk import', tabId: 'log-mode-tab-bulk', controls: 'log-mode-panel-bulk'},
-            {id: 'anki', label: 'Anki deck', tabId: 'log-mode-tab-anki', controls: 'log-mode-panel-anki'},
           ]}
         />
 
-        {inputMode === 'anki' ? (
-          <div id="log-mode-panel-anki" role="tabpanel" aria-labelledby="log-mode-tab-anki">
-            {renderAnkiImportPanel()}
-          </div>
-        ) : inputMode === 'bulk' ? (
+        {inputMode === 'bulk' ? (
           <section
             id="log-mode-panel-bulk"
             role="tabpanel"
@@ -1326,7 +1330,7 @@ export function LogFlow({
           >
             {bulkRows === null ? (
               <>
-                <p className="ui-small student-muted" style={{margin: 0}}>
+                <p className="ui-small student-muted rd-bulk-note">
                   Paste one missed topic per line or upload a CSV (optional columns: question no., subject, disputed key).
                   Up to {remainingSlots} {remainingSlots === 1 ? 'row' : 'rows'} left on this test.
                 </p>
@@ -1344,7 +1348,7 @@ export function LogFlow({
                 </div>
 
                 <label className="rd-bulk-field" htmlFor="gt-bulk-textarea">
-                  <span className="rd-log-label" style={{marginTop: 0}}>Topics or CSV rows</span>
+                  <span className="rd-log-label rd-log-label--flush">Topics or CSV rows</span>
                   <textarea
                     id="gt-bulk-textarea"
                     rows={6}
@@ -1360,8 +1364,8 @@ export function LogFlow({
 
                 {bulkError ? (
                   <div className="rd-bulk-review__alert" role="alert">
-                    <p className="student-error" style={{margin: 0}}>{bulkError.error}</p>
-                    <p className="ui-small student-muted" style={{margin: 0}}>{bulkError.recovery}</p>
+                    <p className="student-error">{bulkError.error}</p>
+                    <p className="ui-small student-muted">{bulkError.recovery}</p>
                   </div>
                 ) : null}
 
@@ -1430,9 +1434,9 @@ export function LogFlow({
               }
             />
 
-            <div style={{display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap'}}>
+            <div className="rd-log-tally">
               {entries.length > 0 ? <TrapTallyBadge count={entries.length} /> : null}
-              <p className="ui-small student-muted student-count" role="status" style={{margin: 0}}>
+              <p className="ui-small student-muted student-count" role="status">
                 {entries.length === 0
                   ? 'No traps added yet.'
                   : `${plural(entries.length, 'trap added', 'traps added')}${lastEntry ? ` · last: ${lastEntry.title}` : ''}`}
@@ -1515,7 +1519,7 @@ export function LogFlow({
               {entries.map((e) => (
                 <li key={e.key} className="student-entry">
                   <div className="student-entry__main">
-                    <p className="student-entry__title" style={{display: 'inline-flex', alignItems: 'center', gap: 6}}>
+                    <p className="student-entry__title rd-log-entry-title">
                       <EntryStatusGlyph status={e.keyDisputed && e.status === 'saved' ? 'keyDisputed' : e.status} size={15} />
                       <span>{e.title}</span>
                     </p>
@@ -1548,8 +1552,8 @@ export function LogFlow({
         </section>
       </div>
 
-      {!((inputMode === 'bulk' && bulkRows !== null) || (inputMode === 'anki' && ankiRows !== null)) ? (
-        <div className="student-sticky">
+      {!(inputMode === 'bulk' && bulkRows !== null) ? (
+        <div className="rd-log-sticky">
           {unsaved > 0 ? <p className="student-error" role="alert">Retry the {unsaved} unsaved {unsaved === 1 ? 'trap' : 'traps'} before you finish.</p> : null}
           {entries.length === 0 ? (
             <p className="rd-log-done-hint">Add at least one trap to finish, or discard this draft above.</p>
@@ -1565,6 +1569,6 @@ export function LogFlow({
         </div>
       ) : null}
       {discardSheet}
-    </>
+    </div>
   );
 }

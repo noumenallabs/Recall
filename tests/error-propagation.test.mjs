@@ -116,7 +116,7 @@ registerHooks({
     }
     if (specifier === 'pg') return {url: 'virtual:pg', shortCircuit: true};
     if (
-      (specifier === './session-policy' || specifier === './session-pipeline' || specifier === './session' || specifier === './paged-run') &&
+      (specifier === './session-policy' || specifier === './session-pipeline' || specifier === './smtp' || specifier === './session' || specifier === './paged-run') &&
       (context.parentURL?.endsWith('/lib/session.ts') || context.parentURL?.endsWith('/lib/traps.ts'))
     ) {
       return nextResolve(`${specifier}.ts`, context);
@@ -189,7 +189,7 @@ test('verifiedUser and requireStudent propagate reviewDb outages while preservin
   assert.deepEqual(harness.redirects, ['/']);
 
   // 2. Active guest student: requireStudent succeeds when DB is healthy.
-  assert.equal(await sessionMod.startGuest(), 'guest');
+  assert.equal((await sessionMod.startGuestSession()).status, 'guest');
   setSessionCookieFromMap();
   harness.redirects = [];
   await trapsMod.requireStudent();

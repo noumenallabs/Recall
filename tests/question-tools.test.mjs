@@ -1,9 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {
   addHighlightRange,
   applyOptionElimination,
   applyOptionSelection,
+  buildWordSelectionRange,
   clearMockSessionAnnotations,
   mockAnnotationKey,
   normalizeHighlightRanges,
@@ -11,6 +13,7 @@ import {
   removeHighlightRange,
   segmentStemText,
   toggleEliminatedOption,
+  tokenizeStemWords,
   writeMockAnnotations,
 } from '../lib/question-tools.mjs';
 import {resolveReviewShortcut} from '../lib/review-shortcuts.mjs';
@@ -206,4 +209,57 @@ test('mock sessionStorage helpers persist per-item annotations and clear on sess
     eliminated: [0],
     highlights: [{start: 5, end: 10}],
   });
+});
+
+test('tokenizeStemWords and buildWordSelectionRange map clinical words to exact stem offsets', () => {
+  const stem = 'A 58-year-old man (BP 180/110 mmHg) has Hb 8.2 g/dL and tearing chest pain?';
+  const tokens = tokenizeStemWords(stem);
+
+  assert.deepEqual(
+    tokens.map((t) => t.text),
+    ['A', '58-year-old', 'man', 'BP', '180/110', 'mmHg', 'has', 'Hb', '8.2', 'g/dL', 'and', 'tearing', 'chest', 'pain'],
+  );
+
+  for (let i = 0; i < tokens.length; i += 1) {
+    assert.equal(tokens[i].index, i);
+    assert.equal(stem.slice(tokens[i].start, tokens[i].end), tokens[i].text);
+  }
+
+  // Forward multi-word range ("tearing chest pain")
+  const forward = buildWordSelectionRange(tokens, 11, 13);
+  assert.ok(forward);
+  assert.equal(stem.slice(forward.start, forward.end), 'tearing chest pain');
+
+  // Backward multi-word range ("Hb 8.2 g/dL")
+  const backward = buildWordSelectionRange(tokens, 9, 7);
+  assert.ok(backward);
+  assert.equal(stem.slice(backward.start, backward.end), 'Hb 8.2 g/dL');
+
+  // Single-word range ("58-year-old")
+  const single = buildWordSelectionRange(tokens, 1, 1);
+  assert.ok(single);
+  assert.equal(stem.slice(single.start, single.end), '58-year-old');
+
+  // Invalid inputs return null
+  assert.equal(buildWordSelectionRange([], 0, 0), null);
+  assert.equal(buildWordSelectionRange(tokens, -1, 2), null);
+  assert.equal(buildWordSelectionRange(tokens, 0, 99), null);
+  assert.deepEqual(tokenizeStemWords(''), []);
+});
+
+test('HighlightableStem exposes keyboard and single-pointer highlight controls with Shift+H and live announcements', () => {
+  const src = readFileSync(new URL('../components/student/HighlightableStem.tsx', import.meta.url), 'utf8');
+  assert.match(src, /aria-keyshortcuts=\{shortcutsEnabled \? 'Shift\+H' : undefined\}/);
+  assert.match(src, /aria-pressed=\{highlightMode\}/);
+  assert.match(src, /Clear highlights/);
+  assert.match(src, /useAnnouncer/);
+  assert.match(src, /announcePolite/);
+  assert.match(src, /ArrowLeft/);
+  assert.match(src, /ArrowRight/);
+  assert.match(src, /'Home'/);
+  assert.match(src, /'End'/);
+  assert.match(src, /'Escape'/);
+  assert.match(src, /aria-describedby=\{instructionsId\}/);
+  assert.match(src, /onMouseUp=\{commitSelection\}/);
+  assert.match(src, /onTouchEnd=\{commitSelection\}/);
 });
