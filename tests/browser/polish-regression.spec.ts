@@ -219,6 +219,42 @@ test('ConceptExplorer matrix cells meet 24x24px minimum target size with zero ov
   }
 });
 
+test('ConceptExplorer inspector Open link exposes descriptive accessible name and updates on cell selection', async ({page}) => {
+  for (const route of ['/preview/bank-subject', '/kit']) {
+    await page.goto(route);
+    const frames = page.locator('.concepts__map-frame');
+    const frameCount = await frames.count();
+    expect(frameCount, `${route} should render at least one .concepts__map-frame`).toBeGreaterThan(0);
+
+    for (let f = 0; f < frameCount; f += 1) {
+      const frame = frames.nth(f);
+      const titleEl = frame.locator('.concept-inspector__title');
+      const openLink = frame.locator('.concept-inspector__open');
+
+      await expect(titleEl).toBeVisible();
+      await expect(openLink).toBeVisible();
+
+      const initialTitle = ((await titleEl.textContent()) ?? '').trim();
+      expect(initialTitle.length, `${route} frame #${f} should display an initial concept title`).toBeGreaterThan(0);
+      await expect(openLink).toHaveText('Open');
+      await expect(openLink).toHaveAttribute('aria-label', `Open ${initialTitle}`);
+      await expect(openLink).toHaveAccessibleName(`Open ${initialTitle}`);
+
+      const unselectedCell = frame.locator('.concepts__cell[aria-pressed="false"]').first();
+      if ((await unselectedCell.count()) > 0) {
+        await unselectedCell.click();
+        await expect(titleEl).not.toHaveText(initialTitle);
+        const nextTitle = ((await titleEl.textContent()) ?? '').trim();
+        expect(nextTitle.length, `${route} frame #${f} should display the newly selected concept title`).toBeGreaterThan(0);
+        expect(nextTitle).not.toBe(initialTitle);
+        await expect(openLink).toHaveText('Open');
+        await expect(openLink).toHaveAttribute('aria-label', `Open ${nextTitle}`);
+        await expect(openLink).toHaveAccessibleName(`Open ${nextTitle}`);
+      }
+    }
+  }
+});
+
 test.describe('unified sticky footer and overflow sheet', () => {
   for (const width of [360, 390]) {
     test(`mobile ${width}px post-reveal: single-row metadata, 44px controls, grouped More sheet, and MissPicker clearance`, async ({page}) => {
