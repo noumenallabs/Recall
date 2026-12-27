@@ -448,3 +448,152 @@ test.describe('plain-language skip/pause labels and inline undo banner', () => {
     await expect(page.getByText(/Suspended questions/i)).toHaveCount(0);
   });
 });
+
+test.describe('exam-tools shell layout, footer clearance, header chrome, and unit SegmentedTabs', () => {
+  for (const width of [960, 1440]) {
+    test(`desktop ${width}x900 keeps single-column study and mock content > 520px wide when Lab values drawer opens`, async ({page}) => {
+      await page.setViewportSize({width, height: 900});
+
+      // Study read phase
+      await page.goto('/preview/study');
+      await page.getByRole('button', {name: 'Labs'}).click();
+      await expect(page.getByRole('region', {name: 'Lab values'})).toBeVisible();
+
+      const studyMetrics = await page.evaluate(() => {
+        const stack = document.querySelector('main.student-main > .student-stack');
+        const header = document.querySelector('.q2-header');
+        return {
+          contentWidth: stack ? stack.getBoundingClientRect().width : 0,
+          headerOverflow: header ? header.scrollWidth - header.clientWidth : 0,
+          docOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        };
+      });
+      expect(studyMetrics.contentWidth).toBeGreaterThan(520);
+      expect(studyMetrics.headerOverflow).toBeLessThanOrEqual(0);
+      expect(studyMetrics.docOverflow).toBeLessThanOrEqual(0);
+
+      // Mock active phase
+      await page.goto('/preview/mock');
+      await page.getByRole('button', {name: /Start .* simulation/}).click();
+      await page.getByRole('button', {name: 'Labs'}).click();
+      await expect(page.getByRole('region', {name: 'Lab values'})).toBeVisible();
+
+      const mockMetrics = await page.evaluate(() => {
+        const card = document.querySelector('.mock-card');
+        return {
+          contentWidth: card ? card.getBoundingClientRect().width : 0,
+          docOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        };
+      });
+      expect(mockMetrics.contentWidth).toBeGreaterThan(520);
+      expect(mockMetrics.docOverflow).toBeLessThanOrEqual(0);
+    });
+  }
+
+  for (const viewport of [
+    {width: 1280, height: 800},
+    {width: 1440, height: 900},
+  ]) {
+    test(`desktop ${viewport.width}x${viewport.height} Calculator popover has zero overlap with sticky footer and CTA`, async ({page}) => {
+      await page.setViewportSize(viewport);
+      await page.goto('/preview/practice');
+      await page.getByRole('button', {name: 'Calc'}).click();
+
+      const calc = page.getByRole('region', {name: 'Calculator'});
+      await expect(calc).toBeVisible();
+
+      const boxes = await page.evaluate(() => {
+        const calcRect = document.querySelector('.et-calc-popover')!.getBoundingClientRect();
+        const stickyRect = document.querySelector('.q2-sticky')!.getBoundingClientRect();
+        const btnRect = document.querySelector('.q2-sticky__btn')!.getBoundingClientRect();
+        const intersects = (a: DOMRect, b: DOMRect) =>
+          Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) *
+          Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+        return {
+          calcBottom: calcRect.bottom,
+          stickyTop: stickyRect.top,
+          overlapSticky: intersects(calcRect, stickyRect),
+          overlapBtn: intersects(calcRect, btnRect),
+        };
+      });
+      expect(boxes.overlapSticky).toBe(0);
+      expect(boxes.overlapBtn).toBe(0);
+      expect(boxes.calcBottom).toBeLessThanOrEqual(boxes.stickyTop);
+    });
+  }
+
+  test('360x780 mobile practice header has zero trigger overlap, 44px touch targets, > 3px segments, and matched Aa/Labs/Calc chrome', async ({page}) => {
+    await page.setViewportSize({width: 360, height: 780});
+    await page.goto('/preview/practice');
+
+    const mobile = await page.evaluate(() => {
+      const readingTrigger = document.querySelector('.q2-reading__trigger')!.getBoundingClientRect();
+      const readingBadge = document.querySelector('.q2-reading__badge')!;
+      const readingBadgeRect = readingBadge.getBoundingClientRect();
+      const triggers = Array.from(document.querySelectorAll('.et-trigger'));
+      const labsRect = triggers[0]!.getBoundingClientRect();
+      const calcRect = triggers[1]!.getBoundingClientRect();
+      const badgeStyle = getComputedStyle(readingBadge);
+      const labsStyle = getComputedStyle(triggers[0]!);
+      const segs = Array.from(document.querySelectorAll('.q2-header__seg')).map(
+        (el) => el.getBoundingClientRect().width,
+      );
+      return {
+        readingTrigger,
+        readingBadgeRect,
+        labsRect,
+        calcRect,
+        badgeBg: badgeStyle.backgroundColor,
+        labsBg: labsStyle.backgroundColor,
+        badgeBorder: badgeStyle.borderColor,
+        labsBorder: labsStyle.borderColor,
+        minSegWidth: Math.min(...segs),
+        docOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      };
+    });
+
+    expect(mobile.readingTrigger.width).toBeGreaterThanOrEqual(44);
+    expect(mobile.readingTrigger.height).toBeGreaterThanOrEqual(44);
+    expect(mobile.labsRect.width).toBeGreaterThanOrEqual(44);
+    expect(mobile.labsRect.height).toBeGreaterThanOrEqual(44);
+    expect(mobile.calcRect.width).toBeGreaterThanOrEqual(44);
+    expect(mobile.calcRect.height).toBeGreaterThanOrEqual(44);
+    // Positive gap (zero overlap) between Aa, Labs, and Calc
+    expect(mobile.labsRect.left - mobile.readingTrigger.right).toBeGreaterThan(0);
+    expect(mobile.calcRect.left - mobile.labsRect.right).toBeGreaterThan(0);
+    // Matched visual height and surface/border tokens
+    expect(Math.abs(mobile.readingBadgeRect.height - mobile.labsRect.height)).toBeLessThanOrEqual(0.5);
+    expect(mobile.badgeBg).toBe(mobile.labsBg);
+    expect(mobile.badgeBorder).toBe(mobile.labsBorder);
+    // Progress segments stay wider than 3px with zero horizontal overflow
+    expect(mobile.minSegWidth).toBeGreaterThan(3);
+    expect(mobile.docOverflow).toBeLessThanOrEqual(0);
+  });
+
+  test('LabReferencePanel renders Conventional/SI via SegmentedTabs radiogroup with keyboard arrow navigation', async ({page}) => {
+    await page.setViewportSize({width: 1440, height: 900});
+    await page.goto('/preview/practice');
+    await page.getByRole('button', {name: 'Labs'}).click();
+
+    const drawer = page.getByRole('region', {name: 'Lab values'});
+    await expect(drawer).toBeVisible();
+
+    const unitGroup = drawer.getByRole('radiogroup', {name: 'Unit system'});
+    await expect(unitGroup).toBeVisible();
+
+    const conv = unitGroup.getByRole('radio', {name: 'Conventional'});
+    const si = unitGroup.getByRole('radio', {name: 'SI'});
+    await expect(conv).toHaveAttribute('aria-checked', 'true');
+    await expect(si).toHaveAttribute('aria-checked', 'false');
+
+    await conv.focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(si).toBeFocused();
+    await expect(si).toHaveAttribute('aria-checked', 'true');
+    await expect(conv).toHaveAttribute('aria-checked', 'false');
+
+    await page.keyboard.press('ArrowLeft');
+    await expect(conv).toBeFocused();
+    await expect(conv).toHaveAttribute('aria-checked', 'true');
+  });
+});

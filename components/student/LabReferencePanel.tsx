@@ -3,11 +3,17 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {Search, X} from 'lucide-react';
 import {Sheet} from '../ui/Sheet';
+import {SegmentedTabs} from '../ui/SegmentedTabs';
 import {
   filterLabValues,
   groupLabValuesByPanel,
   type LabUnitSystem,
 } from '../../lib/lab-values';
+
+const UNIT_ITEMS: ReadonlyArray<{id: LabUnitSystem; label: string}> = [
+  {id: 'conventional', label: 'Conventional'},
+  {id: 'si', label: 'SI'},
+];
 
 export type LabReferencePanelProps = {
   open: boolean;
@@ -56,24 +62,14 @@ export function LabReferencePanel({open, isDesktop, onClose}: LabReferencePanelP
           />
         </div>
 
-        <div className="et-unit-toggle" role="group" aria-label="Unit system">
-          <button
-            type="button"
-            className="et-unit-btn"
-            aria-pressed={units === 'conventional'}
-            onClick={() => setUnits('conventional')}
-          >
-            Conventional
-          </button>
-          <button
-            type="button"
-            className="et-unit-btn"
-            aria-pressed={units === 'si'}
-            onClick={() => setUnits('si')}
-          >
-            SI
-          </button>
-        </div>
+        <SegmentedTabs
+          mode="radiogroup"
+          size="compact"
+          label="Unit system"
+          value={units}
+          onChange={setUnits}
+          items={UNIT_ITEMS}
+        />
       </div>
 
       <div className="et-lab-list" role="region" aria-label="Reference ranges">

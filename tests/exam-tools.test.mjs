@@ -204,6 +204,21 @@ test('FocusHeader, ServerMockFlow, and MockExamFlow render ExamTools without bre
   assert.doesNotMatch(calcSrc, /fetch\(/);
 });
 
+test('LabReferencePanel reuses SegmentedTabs, FocusHeader groups actions, and CSS reserves drawer width and footer clearance', () => {
+  const focusHeaderSrc = src('components/student/FocusHeader.tsx');
+  assert.match(focusHeaderSrc, /className="q2-header__actions"/);
+
+  const labPanelSrc = src('components/student/LabReferencePanel.tsx');
+  assert.match(labPanelSrc, /<SegmentedTabs[\s\S]*mode="radiogroup"[\s\S]*size="compact"/);
+  assert.doesNotMatch(labPanelSrc, /\bet-unit-toggle\b|\bet-unit-btn\b/);
+
+  const css = src('app/styles/redesign-question.css');
+  assert.doesNotMatch(css, /\.et-unit-toggle\b|\.et-unit-btn\b/);
+  assert.doesNotMatch(css, /\.q2-reading\s*\{[^}]*margin-right:\s*-6px/);
+  assert.match(css, /main\.student-main:has\(\.et-drawer\)\s*\{[^}]*max-width:/);
+  assert.match(css, /\.student-main:has\(\.student-sticky\)\s+\.et-calc-popover\s*\{[^}]*bottom:\s*calc\(var\(--sticky-footer-h,\s*132px\)\s*\+\s*var\(--space-3\)\)/);
+});
+
 test('calculator keeps the pending operation after √, %, ±, MR and memory keys', () => {
   const press = (keys) => {
     let s = createCalculatorState();

@@ -81,6 +81,8 @@ test('zero remaining references to obsolete tab and chip classes across app/ and
     /\bmp-size-picker__seg\b/,
     /\brd-bulk-tabs\b/,
     /\brd-bank-tabs\b/,
+    /\bet-unit-toggle\b/,
+    /\bet-unit-btn\b/,
   ];
 
   const files = [...walkFiles(join(ROOT, 'app')), ...walkFiles(join(ROOT, 'components'))];
