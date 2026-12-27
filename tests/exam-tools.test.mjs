@@ -227,3 +227,48 @@ test('calculator keeps the pending operation after √, %, ±, MR and memory key
   // Pressing two operators in a row still only swaps the operator.
   assert.equal(press(['5', '+', '*', '2', '=']), '10');
 });
+
+test('ExamTools lazy-loads panels on demand and panels short-circuit while closed', () => {
+  const examToolsSrc = src('components/student/ExamTools.tsx');
+  assert.match(examToolsSrc, /import\s+dynamic\s+from\s+['"]next\/dynamic['"]/);
+  assert.doesNotMatch(
+    examToolsSrc,
+    /import\s+\{[^}]*LabReferencePanel[^}]*\}\s+from\s+['"]\.\/LabReferencePanel['"]/,
+    'ExamTools must not statically import LabReferencePanel',
+  );
+  assert.doesNotMatch(
+    examToolsSrc,
+    /import\s+\{[^}]*BasicCalculator[^}]*\}\s+from\s+['"]\.\/BasicCalculator['"]/,
+    'ExamTools must not statically import BasicCalculator',
+  );
+  assert.match(examToolsSrc, /import\(['"]\.\/LabReferencePanel['"]\)/);
+  assert.match(examToolsSrc, /import\(['"]\.\/BasicCalculator['"]\)/);
+  assert.match(examToolsSrc, /const\s+LabReferencePanel\s*=\s*dynamic\([\s\S]*?ssr:\s*false/);
+  assert.match(examToolsSrc, /const\s+BasicCalculator\s*=\s*dynamic\([\s\S]*?ssr:\s*false/);
+  assert.match(examToolsSrc, /\{labsOpen\s*\?/);
+  assert.match(examToolsSrc, /\{calcOpen\s*\?/);
+  assert.match(examToolsSrc, /getDerivedStateFromError/);
+  assert.match(examToolsSrc, /requestIdleCallback/);
+
+  const labPanelSrc = src('components/student/LabReferencePanel.tsx');
+  const labGuardIdx = labPanelSrc.indexOf('if (!open) return [];');
+  const filterCallIdx = labPanelSrc.indexOf('filterLabValues(query)');
+  assert.ok(labGuardIdx !== -1 && filterCallIdx !== -1 && labGuardIdx < filterCallIdx,
+    'LabReferencePanel must short-circuit when !open before calling filterLabValues');
+  const labRenderGuardIdx = labPanelSrc.indexOf('if (!open) return null;');
+  const labBodyIdx = labPanelSrc.indexOf('const body =');
+  const labSheetIdx = labPanelSrc.indexOf('<Sheet');
+  assert.ok(
+    labRenderGuardIdx !== -1 && labRenderGuardIdx < labBodyIdx && labRenderGuardIdx < labSheetIdx,
+    'LabReferencePanel must return null when !open before constructing body JSX or mobile Sheet',
+  );
+
+  const calcSrc = src('components/student/BasicCalculator.tsx');
+  const calcRenderGuardIdx = calcSrc.indexOf('if (!open) return null;');
+  const calcContentIdx = calcSrc.indexOf('const content =');
+  const calcSheetIdx = calcSrc.indexOf('<Sheet');
+  assert.ok(
+    calcRenderGuardIdx !== -1 && calcRenderGuardIdx < calcContentIdx && calcRenderGuardIdx < calcSheetIdx,
+    'BasicCalculator must return null when !open before constructing keypad JSX or mobile Sheet',
+  );
+});

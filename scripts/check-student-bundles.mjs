@@ -26,7 +26,27 @@ export const STUDENT_ROUTES = [
   '/settings',
   '/traps',
   '/mock',
+  '/mock/review/[session]',
   '/offline-practice',
+];
+
+const EXAM_TOOL_FORBIDDEN = [
+  {label: 'lib/lab-values (electrolytes-abg)', pattern: 'electrolytes-abg'},
+  {label: 'LabReferencePanel (Search lab values)', pattern: 'Search lab values'},
+  {label: 'BasicCalculator (Calculator keypad)', pattern: 'Calculator keypad'},
+];
+
+const EXAM_TOOL_ROUTES = [
+  '/practice',
+  '/bank/practice',
+  '/offline-practice',
+  '/mock',
+  '/mock/review/[session]',
+  '/study',
+  '/diagnostic',
+  '/recheck',
+  '/contrast/[cardId]',
+  '/preview/[screen]',
 ];
 
 const PURITY_RULES = [
@@ -48,6 +68,10 @@ const PURITY_RULES = [
       {label: 'useDialogFocusTrap', pattern: 'useDialogFocusTrap'},
     ],
   },
+  ...EXAM_TOOL_ROUTES.map((route) => ({
+    route,
+    forbidden: EXAM_TOOL_FORBIDDEN,
+  })),
 ];
 
 function parseArgs(argv) {

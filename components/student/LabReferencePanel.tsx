@@ -13,17 +13,30 @@ export type LabReferencePanelProps = {
   open: boolean;
   isDesktop: boolean;
   onClose: () => void;
+  initialQuery?: string;
+  initialUnits?: LabUnitSystem;
+  onQueryChange?: (query: string) => void;
+  onUnitsChange?: (units: LabUnitSystem) => void;
 };
 
-export function LabReferencePanel({open, isDesktop, onClose}: LabReferencePanelProps) {
-  const [query, setQuery] = useState('');
-  const [units, setUnits] = useState<LabUnitSystem>('conventional');
+export function LabReferencePanel({
+  open,
+  isDesktop,
+  onClose,
+  initialQuery = '',
+  initialUnits = 'conventional',
+  onQueryChange,
+  onUnitsChange,
+}: LabReferencePanelProps) {
+  const [query, setQuery] = useState(initialQuery);
+  const [units, setUnits] = useState<LabUnitSystem>(initialUnits);
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   const groups = useMemo(() => {
+    if (!open) return [];
     const filtered = filterLabValues(query);
     return groupLabValuesByPanel(filtered);
-  }, [query]);
+  }, [open, query]);
 
   useEffect(() => {
     if (!open) return;
@@ -32,6 +45,18 @@ export function LabReferencePanel({open, isDesktop, onClose}: LabReferencePanelP
     });
     return () => cancelAnimationFrame(frame);
   }, [open, isDesktop]);
+
+  if (!open) return null;
+
+  const handleQueryChange = (next: string) => {
+    setQuery(next);
+    onQueryChange?.(next);
+  };
+
+  const handleUnitsChange = (next: LabUnitSystem) => {
+    setUnits(next);
+    onUnitsChange?.(next);
+  };
 
   const body = (
     <div className="et-labs-body" data-exam-tool="labs">
@@ -48,7 +73,7 @@ export function LabReferencePanel({open, isDesktop, onClose}: LabReferencePanelP
             ref={searchInputRef}
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => handleQueryChange(e.target.value)}
             placeholder="Search labs (e.g. HCO3, Na+, albumin)"
             aria-label="Search lab values"
             data-exam-tool="labs-search"
@@ -61,7 +86,7 @@ export function LabReferencePanel({open, isDesktop, onClose}: LabReferencePanelP
             type="button"
             className="et-unit-btn"
             aria-pressed={units === 'conventional'}
-            onClick={() => setUnits('conventional')}
+            onClick={() => handleUnitsChange('conventional')}
           >
             Conventional
           </button>
@@ -69,7 +94,7 @@ export function LabReferencePanel({open, isDesktop, onClose}: LabReferencePanelP
             type="button"
             className="et-unit-btn"
             aria-pressed={units === 'si'}
-            onClick={() => setUnits('si')}
+            onClick={() => handleUnitsChange('si')}
           >
             SI
           </button>
@@ -113,8 +138,6 @@ export function LabReferencePanel({open, isDesktop, onClose}: LabReferencePanelP
       </Sheet>
     );
   }
-
-  if (!open) return null;
 
   return (
     <aside
