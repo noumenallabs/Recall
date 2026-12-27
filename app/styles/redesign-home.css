@@ -1,12 +1,17 @@
 /* Round 2 redesign: Home (/) styles — canonical CSS tokens only, zero hardcoded hex. */
 
+body:has(main .h2-home) {
+  --page-max: var(--container-wide);
+  --page-pad: var(--space-5);
+}
+
 main:has(.h2-home) {
   max-width: none;
-  padding: 16px 20px calc(var(--nav-h) + env(safe-area-inset-bottom) + 20px);
+  padding: var(--space-4) var(--page-pad) calc(var(--nav-h) + env(safe-area-inset-bottom) + var(--space-5));
 }
 
 .h2-home {
-  width: min(var(--container-wide), 100%);
+  width: min(var(--page-max), 100%);
   margin: 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -22,8 +27,11 @@ main:has(.h2-home) {
 }
 
 @media (min-width: 960px) {
+  body:has(main .h2-home) {
+    --page-pad: max(var(--space-4), 4vw);
+  }
   main:has(.h2-home) {
-    padding: 28px max(var(--space-4), 4vw) var(--space-8);
+    padding: 28px var(--page-pad) var(--space-8);
   }
   .h2-home {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
