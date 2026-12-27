@@ -199,3 +199,132 @@ test('Delete everything in Settings clears recall.shortcuts.v1 from localStorage
   await expect(page.getByRole('heading', {name: 'Your study data was deleted.'})).toBeVisible();
   expect(await page.evaluate((k) => window.localStorage.getItem(k), STORAGE_KEY)).toBeNull();
 });
+
+test('ServerMockFlow supports keyboard-only answering, strikeout, mark, clear, navigation, ExamTools Shift+C coexistence, and Settings suppression', async ({page}, info) => {
+  await page.goto('/preview/mock?mode=server');
+  await expect(page.getByText('Fixture question 1:')).toBeVisible();
+
+  const optA = page.getByRole('radio', {name: /Fixture option one/});
+  const optB = page.getByRole('radio', {name: /Fixture option two/});
+  const optC = page.getByRole('radio', {name: /Fixture option three/});
+  const sureRadio = page.getByRole('radio', {name: /^Sure/});
+  const markBtn = page.getByRole('button', {name: /Mark(ed)? for review/});
+  const clearBtn = page.getByRole('button', {name: /^Clear/});
+  const prevBtn = page.getByRole('button', {name: /^Previous/});
+  const nextBtn = page.getByRole('button', {name: /^Next/});
+
+  // Verify aria-keyshortcuts and kbd hints when shortcuts are enabled.
+  await expect(optA).toHaveAttribute('aria-keyshortcuts', 'A');
+  await expect(sureRadio).toHaveAttribute('aria-keyshortcuts', 'S');
+  await expect(markBtn).toHaveAttribute('aria-keyshortcuts', 'm');
+  await expect(clearBtn).toHaveAttribute('aria-keyshortcuts', 'x');
+  await expect(prevBtn).toHaveAttribute('aria-keyshortcuts', 'p');
+  await expect(nextBtn).toHaveAttribute('aria-keyshortcuts', 'n Enter');
+  await expect(markBtn.locator('kbd')).toHaveText('M');
+  await expect(clearBtn.locator('kbd')).toHaveText('X');
+  await expect(prevBtn.locator('kbd')).toHaveText('P');
+  await expect(nextBtn.locator('kbd')).toHaveText('N');
+
+  // Verify accessibility of ServerMockFlow with shortcut hints.
+  const report = await new AxeBuilder({page}).analyze();
+  expect(report.violations.map((v) => v.id)).toEqual([]);
+
+  // Select option A with '1', strike out option B with 'Shift+B', rate confidence with 's', mark with 'm'.
+  await page.keyboard.press('1');
+  await expect(optA).toHaveAttribute('aria-checked', 'true');
+  await page.keyboard.press('Shift+B');
+  await expect(optB).toHaveAttribute('data-state', 'eliminated');
+  await page.keyboard.press('s');
+  await expect(sureRadio).toHaveAttribute('aria-checked', 'true');
+  await page.keyboard.press('m');
+  await expect(markBtn).toHaveAttribute('aria-pressed', 'true');
+
+  if (info.project.name === 'desktop') {
+    await page.screenshot({path: '/tmp/server-mock-shortcuts-desktop.png', fullPage: true});
+  }
+
+  // Shift+C toggles ExamTools calculator without eliminating option C.
+  const calcBtn = page.getByRole('button', {name: 'Calc', exact: true});
+  await page.keyboard.press('Shift+C');
+  await expect(calcBtn).toHaveAttribute('aria-pressed', 'true');
+  await expect(optC).toHaveAttribute('data-state', 'idle');
+  await page.keyboard.press('Escape');
+  await expect(calcBtn).toHaveAttribute('aria-pressed', 'false');
+  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+
+  // Clear selection and confidence with 'x'.
+  await page.keyboard.press('x');
+  await expect(optA).toHaveAttribute('aria-checked', 'false');
+  await expect(sureRadio).toHaveAttribute('aria-checked', 'false');
+  await expect(sureRadio).toBeDisabled();
+
+  // Navigate forward with 'n', forward again with 'Enter', and back with 'p'.
+  await page.keyboard.press('n');
+  await expect(page.getByText('Fixture question 2:')).toBeVisible();
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('Fixture question 3:')).toBeVisible();
+  await page.keyboard.press('p');
+  await expect(page.getByText('Fixture question 2:')).toBeVisible();
+
+  // Disable shortcuts in Settings and verify single-character shortcuts and hints are suppressed while Enter stays active.
+  await page.goto('/preview/settings');
+  await page.getByRole('switch', {name: 'Keyboard shortcuts'}).click();
+  await expect(page.getByRole('switch', {name: 'Keyboard shortcuts'})).toHaveAttribute('aria-checked', 'false');
+
+  await page.goto('/preview/mock?mode=server');
+  await expect(page.getByText('Fixture question 1:')).toBeVisible();
+  await expect(optA).not.toHaveAttribute('aria-keyshortcuts');
+  await expect(sureRadio).not.toHaveAttribute('aria-keyshortcuts');
+  await expect(markBtn).not.toHaveAttribute('aria-keyshortcuts');
+  await expect(clearBtn).not.toHaveAttribute('aria-keyshortcuts');
+  await expect(prevBtn).not.toHaveAttribute('aria-keyshortcuts');
+  await expect(nextBtn).toHaveAttribute('aria-keyshortcuts', 'Enter');
+  await expect(markBtn.locator('kbd')).toHaveCount(0);
+  await expect(nextBtn.locator('kbd')).toHaveCount(0);
+
+  await page.keyboard.press('1');
+  await page.keyboard.press('m');
+  await page.keyboard.press('n');
+  await expect(optA).toHaveAttribute('aria-checked', 'false');
+  await expect(markBtn).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.getByText('Fixture question 1:')).toBeVisible();
+
+  // Enter still advances to question 2 when single-character shortcuts are disabled.
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('Fixture question 2:')).toBeVisible();
+});
+
+test('MockReviewClient supports J/N and K/P card navigation and respects note editor focus and Settings toggle', async ({page}, info) => {
+  await page.goto('/preview/mock-review');
+  const cards = page.locator('.mp-review-list > .mp-review-card');
+  await expect(cards).toHaveCount(2);
+
+  // J focuses first card, N advances to second card, K returns to first card, P stays at first card.
+  await page.keyboard.press('j');
+  await expect(cards.nth(0)).toBeFocused();
+  await page.keyboard.press('n');
+  await expect(cards.nth(1)).toBeFocused();
+  await page.keyboard.press('k');
+  await expect(cards.nth(0)).toBeFocused();
+  await page.keyboard.press('p');
+  await expect(cards.nth(0)).toBeFocused();
+
+  if (info.project.name === 'desktop') {
+    await page.screenshot({path: '/tmp/mock-review-shortcuts-desktop.png', fullPage: true});
+  }
+
+  // Opening QuestionNoteEditor and typing j/n inside the textarea does not steal focus from the editor.
+  await cards.nth(0).getByRole('button', {name: 'Note', exact: true}).click();
+  const noteTextarea = cards.nth(0).locator('.mp-note-panel textarea');
+  await expect(noteTextarea).toBeVisible();
+  await noteTextarea.focus();
+  await page.keyboard.press('j');
+  await expect(noteTextarea).toBeFocused();
+
+  // Disable shortcuts and verify j/n do not move focus.
+  await page.evaluate((k) => window.localStorage.setItem(k, 'false'), STORAGE_KEY);
+  await page.goto('/preview/mock-review');
+  await expect(cards).toHaveCount(2);
+  await page.keyboard.press('j');
+  await expect(cards.nth(0)).not.toBeFocused();
+});
