@@ -80,3 +80,46 @@ test('Timeline exposes aria-current="step" and sr-only step states', () => {
   assert.match(timeline, /pending: 'Pending'/);
   assert.match(timeline, /<span className="sr-only">\{STATE_LABEL\[step\.state\]\}: <\/span>/);
 });
+
+test('Field.tsx exports useFieldIds, merges caller aria-describedby, and announces errors with role="alert"', () => {
+  const field = src('components/ui/Field.tsx');
+  const uiIndex = src('components/ui/index.ts');
+  assert.match(field, /export type FieldIds =/);
+  assert.match(field, /export function useFieldIds\(/);
+  assert.match(field, /extraDescribedBy\?: string/);
+  assert.match(field, /'aria-describedby': ariaDescribedBy/);
+  assert.match(field, /useFieldIds\(id, hint, error, ariaDescribedBy\)/);
+  assert.match(field, /className="ui-field__error" role="alert"/);
+  assert.match(uiIndex, /\buseFieldIds\b/);
+  assert.match(uiIndex, /\bFieldIds\b/);
+});
+
+test('SettingsForm Spaced Repetition inputs use NumberField, per-field errors, and useFieldIds', () => {
+  const settings = src('components/student/SettingsForm.tsx');
+  assert.match(settings, /import \{[^}]*\bNumberField\b[^}]*\buseFieldIds\b[^}]*\} from '\.\.\/ui\/Field'/);
+  assert.doesNotMatch(settings, /\bsrError\b/);
+  assert.doesNotMatch(settings, /\bsetSrError\b/);
+  assert.match(settings, /id="sr-caps-hint"/);
+  assert.match(
+    settings,
+    /<NumberField[\s\S]*?id="new-questions-per-day"[\s\S]*?error=\{newCapError\}[\s\S]*?aria-describedby="sr-caps-hint"/,
+  );
+  assert.match(
+    settings,
+    /<NumberField[\s\S]*?id="max-reviews-per-day"[\s\S]*?error=\{reviewCapError\}[\s\S]*?aria-describedby="sr-caps-hint"/,
+  );
+  assert.match(
+    settings,
+    /useFieldIds\(\s*'leech-threshold',\s*undefined,\s*leechThresholdError,\s*'leech-threshold-desc leech-threshold-unit'/,
+  );
+  assert.match(settings, /id="leech-threshold-desc"/);
+  assert.match(settings, /id="leech-threshold-unit"/);
+  assert.match(
+    settings,
+    /<input[\s\S]*?id=\{leechThresholdIds\.id\}[\s\S]*?aria-invalid=\{leechThresholdIds\.invalid \|\| undefined\}[\s\S]*?aria-describedby=\{leechThresholdIds\.describedBy\}/,
+  );
+  assert.match(
+    settings,
+    /<p id=\{leechThresholdIds\.errorId\} className="ui-field__error rd-set-row__sub" role="alert">/,
+  );
+});
