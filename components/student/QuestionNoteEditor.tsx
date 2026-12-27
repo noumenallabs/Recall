@@ -14,15 +14,18 @@ export function QuestionNoteEditor({
   note,
   busy = false,
   error = null,
+  itemLabel,
   onSave,
   onClose,
 }: {
   note: string | null;
   busy?: boolean;
   error?: string | null;
+  itemLabel?: string;
   onSave: (nextNote: string) => Promise<boolean> | boolean;
   onClose?: () => void;
 }) {
+  const contextLabel = itemLabel?.trim() || undefined;
   const textareaId = useId();
   const counterId = useId();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -106,10 +109,13 @@ export function QuestionNoteEditor({
   }
 
   return (
-    <section className="mp-note-panel" aria-label="Personal note">
+    <section
+      className="mp-note-panel"
+      aria-label={contextLabel ? `Personal note for ${contextLabel}` : 'Personal note'}
+    >
       <div className="mp-note-panel__head">
         <label className="mp-note-panel__label" htmlFor={textareaId}>
-          Your note
+          Your note{contextLabel ? <span className="sr-only"> for {contextLabel}</span> : null}
         </label>
         <span className="mp-note-panel__count ui-num" id={counterId}>
           {draft.length} / {MAX_QUESTION_NOTE_LENGTH}
@@ -139,12 +145,20 @@ export function QuestionNoteEditor({
             size="md"
             loading={busy}
             disabled={!isDirty}
+            aria-label={contextLabel ? `Save & close note for ${contextLabel}` : undefined}
             onClick={() => void handleSave()}
           >
             Save &amp; close
           </Button>
           {onClose ? (
-            <Button type="button" variant="ghost" size="md" disabled={busy} onClick={handleCancel}>
+            <Button
+              type="button"
+              variant="ghost"
+              size="md"
+              disabled={busy}
+              aria-label={contextLabel ? `Cancel note for ${contextLabel}` : undefined}
+              onClick={handleCancel}
+            >
               Cancel
             </Button>
           ) : null}
@@ -154,6 +168,7 @@ export function QuestionNoteEditor({
           variant="ghost"
           size="md"
           disabled={busy || (draft.length === 0 && !hasSavedNote)}
+          aria-label={contextLabel ? `Clear for ${contextLabel}` : undefined}
           onClick={() => void handleClear()}
         >
           Clear
@@ -201,17 +216,28 @@ export function QuestionNoteEditor({
  */
 export function QuestionNotePreview({
   note,
+  itemLabel,
   onEdit,
 }: {
   note: string;
+  itemLabel?: string;
   onEdit?: () => void;
 }) {
+  const contextLabel = itemLabel?.trim() || undefined;
   return (
-    <section className="mp-note-preview" aria-label="Personal note">
+    <section
+      className="mp-note-preview"
+      aria-label={contextLabel ? `Personal note for ${contextLabel}` : 'Personal note'}
+    >
       <div className="mp-note-preview__head">
         <span className="mp-note-panel__label">Your note</span>
         {onEdit ? (
-          <button type="button" className="mp-note-preview__edit" onClick={onEdit}>
+          <button
+            type="button"
+            className="mp-note-preview__edit"
+            aria-label={contextLabel ? `Edit note for ${contextLabel}` : undefined}
+            onClick={onEdit}
+          >
             Edit note
           </button>
         ) : null}

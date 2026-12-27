@@ -1,11 +1,12 @@
 'use client';
 
 import {useEffect, useMemo, useRef, useState} from 'react';
+import {BookmarkButton} from '../ui/BookmarkButton';
 import {Chip} from '../ui/Chip';
 import {LinkButton} from '../ui/Button';
 import {OptionButton} from '../ui/OptionButton';
 import {useAnnouncer} from '../ui/LiveRegion';
-import {Bookmark, ChevronRight, StickyNote} from 'lucide-react';
+import {ChevronRight, StickyNote} from 'lucide-react';
 import {previewActions, realActions, type StudentActions} from './actions';
 import {QuestionIssueForm} from './QuestionIssueForm';
 import {QuestionNoteEditor, QuestionNotePreview} from './QuestionNoteEditor';
@@ -298,6 +299,7 @@ export function MockReviewClient({
                   !it.selectedIndices.includes(index) &&
                   rationale.length > 0,
               );
+            const itemLabel = `Q${it.itemIndex + 1}, ${it.title}`;
             return (
               <li
                 key={it.itemIndex}
@@ -390,20 +392,17 @@ export function MockReviewClient({
                 <hr className="mp-review-card__rule" />
                 <div className="mp-review-card__actions">
                   <div className="mp-review-card__primary-actions">
-                    <button
-                      type="button"
-                      className="mp-save-btn"
-                      aria-pressed={isSaved}
-                      disabled={saveBusy}
+                    <BookmarkButton
+                      saved={isSaved}
+                      busy={saveBusy}
+                      itemLabel={itemLabel}
                       onClick={() => void handleToggleSave(it.itemId)}
-                    >
-                      <Bookmark size={16} strokeWidth={1.8} fill={isSaved ? 'currentColor' : 'none'} aria-hidden="true" />
-                      <span>{isSaved ? 'Saved' : 'Save'}</span>
-                    </button>
+                    />
                     <button
                       type="button"
                       className="mp-note-btn"
                       aria-expanded={isNoteOpen}
+                      aria-label={`Note for ${itemLabel}`}
                       onClick={() => handleToggleNote(it.itemId)}
                     >
                       <StickyNote size={16} strokeWidth={1.7} aria-hidden="true" />
@@ -426,11 +425,16 @@ export function MockReviewClient({
                     note={noteText}
                     busy={noteBusy}
                     error={noteError}
+                    itemLabel={itemLabel}
                     onSave={(text) => handleSaveNote(it.itemId, text)}
                     onClose={() => handleToggleNote(it.itemId)}
                   />
                 ) : noteText ? (
-                  <QuestionNotePreview note={noteText} onEdit={() => handleToggleNote(it.itemId)} />
+                  <QuestionNotePreview
+                    note={noteText}
+                    itemLabel={itemLabel}
+                    onEdit={() => handleToggleNote(it.itemId)}
+                  />
                 ) : null}
               </li>
             );

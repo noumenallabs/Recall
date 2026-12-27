@@ -1,4 +1,5 @@
 export {Button, LinkButton} from './Button';
+export {BookmarkButton} from './BookmarkButton';
 export {FileUploadButton} from './FileUploadButton';
 export {PendingLink} from './PendingLink';
 export {Skeleton, SkeletonContainer} from './Skeleton';

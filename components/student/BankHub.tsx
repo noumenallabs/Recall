@@ -547,6 +547,7 @@ export function BankHub({
                               type="button"
                               className="rd-saved-note-toggle"
                               aria-expanded={isEditing}
+                              aria-label={`${noteText ? 'Edit note' : 'Add note'} for ${item.title}`}
                               onClick={() => {
                                 setEditingNoteId(isEditing ? null : item.itemId);
                                 setNoteErrorByItemId((prev) => ({...prev, [item.itemId]: null}));
@@ -576,12 +577,14 @@ export function BankHub({
                             note={noteText}
                             busy={noteBusyId === item.itemId}
                             error={noteErrorByItemId[item.itemId] ?? null}
+                            itemLabel={item.title}
                             onSave={(text) => handleSaveNote(item.itemId, text)}
                             onClose={() => setEditingNoteId(null)}
                           />
                         ) : noteText ? (
                           <QuestionNotePreview
                             note={noteText}
+                            itemLabel={item.title}
                             onEdit={() => setEditingNoteId(item.itemId)}
                           />
                         ) : null}
