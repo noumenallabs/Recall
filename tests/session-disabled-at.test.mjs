@@ -33,6 +33,11 @@ async function runAsRole(role, searchPath, sql, params, recordAuth) {
     }
     const text = typeof sql === 'string' ? sql : sql.text;
     const values = typeof sql === 'string' ? params : sql.values;
+    if (!values?.length && /^(commit|rollback)$/i.test(text.trim())) {
+      const res = await db.query(text);
+      await db.exec('reset role; reset search_path;').catch(() => {});
+      return {rows: res.rows ?? [], rowCount: res.rows?.length ?? res.affectedRows ?? 0};
+    }
     // Simple-protocol multi-statement batches (used by asVerifiedOnce / beginAs)
     // do not take bind parameters; execute them via db.exec after setting role.
     const isMulti = !values?.length && text.includes(';');
@@ -270,4 +275,135 @@ test('verifiedUser checks disabledAt in 1 authDb query, revokes immediately, and
   assert.ok(timing, 'expected recall_rpc_timing log when RECALL_PERF_LOGS=1');
   assert.equal(timing.ok, true);
   assert.equal(typeof timing.authMs, 'number');
+
+  // Verify recall_rpc_timing for asVerifiedPipelined, asVerifiedPipelinedBatch, and asVerifiedOnceBatch
+  // across success, error, null-user, and disabled/omitted-timing paths.
+  const captureTimingLogs = async (fn) => {
+    const captured = [];
+    const prevInfo = console.info;
+    console.info = (...args) => captured.push(args.join(' '));
+    try {
+      await fn();
+    } finally {
+      console.info = prevInfo;
+    }
+    return captured
+      .map((line) => {
+        try { return JSON.parse(line); } catch { return null; }
+      })
+      .filter((entry) => entry?.event === 'recall_rpc_timing');
+  };
+
+  const assertTimingEntry = (entry, expected) => {
+    assert.ok(entry, 'expected a recall_rpc_timing log entry');
+    const expectedKeys = ['event', 'op', 'ok'];
+    if (expected.pipelined) expectedKeys.push('pipelined');
+    if (expected.single) expectedKeys.push('single');
+    if (expected.batch) expectedKeys.push('batch');
+    expectedKeys.push('authMs', 'poolMs', 'dbMs', 'totalMs');
+    assert.deepEqual(Object.keys(entry), expectedKeys);
+    assert.equal(entry.event, 'recall_rpc_timing');
+    assert.equal(entry.op, expected.op);
+    assert.equal(entry.ok, expected.ok);
+    if (expected.pipelined) assert.equal(entry.pipelined, true);
+    if (expected.single) assert.equal(entry.single, true);
+    if (expected.batch) assert.equal(entry.batch, true);
+    for (const field of ['authMs', 'poolMs', 'dbMs', 'totalMs']) {
+      assert.equal(typeof entry[field], 'number', `expected numeric ${field}`);
+      assert.ok(entry[field] >= 0, `expected non-negative ${field}`);
+    }
+    if (expected.zeroPoolAndDb) {
+      assert.equal(entry.poolMs, 0);
+      assert.equal(entry.dbMs, 0);
+    }
+  };
+
+  // Success paths
+  {
+    const logs = await captureTimingLogs(async () => {
+      const r1 = await sessionMod.asVerifiedPipelined('select $1::int as ok', [7], 'rpc');
+      assert.deepEqual(r1, {rows: [{ok: 7}]});
+
+      const r2 = await sessionMod.asVerifiedPipelinedBatch(
+        [
+          {sql: 'select $1::int as a', args: [1]},
+          {sql: 'select $1::int as b', args: [2]},
+        ],
+        'bank-subject',
+      );
+      assert.deepEqual(r2, [{rows: [{a: 1}]}, {rows: [{b: 2}]}]);
+
+      const r3 = await sessionMod.asVerifiedOnceBatch(['select 1 as a', 'select 2 as b'], 'home');
+      assert.deepEqual(r3, [{rows: [{a: 1}]}, {rows: [{b: 2}]}]);
+    });
+    assert.equal(logs.length, 3);
+    assertTimingEntry(logs[0], {op: 'rpc', ok: true, pipelined: true});
+    assertTimingEntry(logs[1], {op: 'bank-subject', ok: true, pipelined: true, batch: true});
+    assertTimingEntry(logs[2], {op: 'home', ok: true, single: true, batch: true});
+  }
+
+  // Error paths
+  {
+    const logs = await captureTimingLogs(async () => {
+      await assert.rejects(
+        () => sessionMod.asVerifiedPipelined('select $1::int as bad', ['not-an-int'], 'answer'),
+      );
+      await assert.rejects(
+        () => sessionMod.asVerifiedPipelinedBatch([{sql: 'select $1::int as bad', args: ['not-an-int']}], 'bank-practice'),
+      );
+      await assert.rejects(
+        () => sessionMod.asVerifiedOnceBatch(['select 1/0 as bad'], 'progress'),
+      );
+    });
+    assert.equal(logs.length, 3);
+    assertTimingEntry(logs[0], {op: 'answer', ok: false, pipelined: true});
+    assertTimingEntry(logs[1], {op: 'bank-practice', ok: false, pipelined: true, batch: true});
+    assertTimingEntry(logs[2], {op: 'progress', ok: false, single: true, batch: true});
+  }
+
+  // Null-user paths
+  {
+    const savedHeaders = harness.headers;
+    harness.headers = new Headers();
+    try {
+      const logs = await captureTimingLogs(async () => {
+        assert.equal(await sessionMod.asVerifiedPipelined('select $1::int as ok', [1], 'rpc'), null);
+        assert.equal(
+          await sessionMod.asVerifiedPipelinedBatch([{sql: 'select $1::int as a', args: [1]}], 'bank-subject'),
+          null,
+        );
+        assert.equal(await sessionMod.asVerifiedOnceBatch(['select 1 as a'], 'home'), null);
+      });
+      assert.equal(logs.length, 3);
+      assertTimingEntry(logs[0], {op: 'rpc', ok: false, pipelined: true, zeroPoolAndDb: true});
+      assertTimingEntry(logs[1], {op: 'bank-subject', ok: false, pipelined: true, batch: true, zeroPoolAndDb: true});
+      assertTimingEntry(logs[2], {op: 'home', ok: false, single: true, batch: true, zeroPoolAndDb: true});
+    } finally {
+      harness.headers = savedHeaders;
+    }
+  }
+
+  // Omitted timing and RECALL_PERF_LOGS !== '1' emit no recall_rpc_timing logs
+  {
+    const logsNoTiming = await captureTimingLogs(async () => {
+      assert.deepEqual(await sessionMod.asVerifiedPipelined('select $1::int as ok', [3]), {rows: [{ok: 3}]});
+      assert.deepEqual(
+        await sessionMod.asVerifiedPipelinedBatch([{sql: 'select $1::int as a', args: [4]}]),
+        [{rows: [{a: 4}]}],
+      );
+      assert.deepEqual(await sessionMod.asVerifiedOnceBatch(['select 5 as a']), [{rows: [{a: 5}]}]);
+    });
+    assert.equal(logsNoTiming.length, 0, 'omitted timing should not emit recall_rpc_timing logs');
+
+    process.env.RECALL_PERF_LOGS = '0';
+    const logsDisabled = await captureTimingLogs(async () => {
+      assert.deepEqual(await sessionMod.asVerifiedPipelined('select $1::int as ok', [3], 'rpc'), {rows: [{ok: 3}]});
+      assert.deepEqual(
+        await sessionMod.asVerifiedPipelinedBatch([{sql: 'select $1::int as a', args: [4]}], 'bank-subject'),
+        [{rows: [{a: 4}]}],
+      );
+      assert.deepEqual(await sessionMod.asVerifiedOnceBatch(['select 5 as a'], 'home'), [{rows: [{a: 5}]}]);
+    });
+    assert.equal(logsDisabled.length, 0, 'RECALL_PERF_LOGS=0 should not emit recall_rpc_timing logs');
+  }
 });
