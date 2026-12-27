@@ -21,6 +21,7 @@ import Landing from '../../../../components/Landing';
 import {ProgressView} from '../../../../components/student/ProgressView';
 import OnboardingFlow from '../../../../components/student/OnboardingFlow';
 import {GuideView} from '../../../../components/student/GuideView';
+import {SupportCenter} from '../../../../components/student/SupportCenter';
 import {
   BankSkeleton,
   HomeSkeleton,
@@ -39,6 +40,7 @@ import type {
   BankConcept,
   BankSourceCounts,
   BankSubject,
+  BugReportRow,
   ConceptClearance,
   ContrastCard,
   CustomRun,
@@ -776,8 +778,58 @@ function screen(name: string, query: Record<string, string | string[] | undefine
           <SuspendedItemsList initialItems={q('state') === 'empty' ? [] : PAUSED_ITEMS} preview />
         </div>
       );
-    case 'reports':
-      return <ReportsView issues={REPORT_ISSUES} preview />;
+    case 'reports': {
+      const fixtureBugReports: BugReportRow[] = [
+        {
+          id: '00000000-0000-4000-8000-000000000301',
+          category: 'sync_offline',
+          description: 'Two offline answers stayed in the pending queue after reconnecting on mobile data.',
+          status: 'in_review',
+          context: {route: '/practice', examMode: 'neetpg', appVersion: '0.1.0', online: true},
+          createdAt: '2026-12-09T09:15:00Z',
+          resolvedAt: null,
+          resolutionNote: null,
+        },
+        {
+          id: '00000000-0000-4000-8000-000000000302',
+          category: 'ui_bug',
+          description: 'Long subject titles wrapped onto three lines in the compact filter bar.',
+          status: 'fixed',
+          context: {route: '/bank', examMode: 'neetpg', appVersion: '0.1.0', online: true},
+          createdAt: '2026-12-03T14:20:00Z',
+          resolvedAt: '2026-12-05T11:00:00Z',
+          resolutionNote: 'Tightened filter chip wrapping on narrow screens.',
+        },
+      ];
+      const empty = q('state') === 'empty';
+      return (
+        <ReportsView
+          issues={empty ? [] : REPORT_ISSUES}
+          bugReports={empty ? [] : fixtureBugReports}
+          initialTab={q('tab') === 'app' ? 'app' : 'questions'}
+          preview
+        />
+      );
+    }
+    case 'support':
+      return (
+        <div className="student-stack">
+          <AppBar
+            as="p"
+            title=""
+            backHref="/settings"
+            backLabel="Settings"
+            className="rd-settings-subbar"
+          />
+          <header className="student-section">
+            <h1 className="rd-h1">Help and Support</h1>
+            <p className="ui-small student-muted">
+              Find quick answers or report an app, sync, or account issue.
+            </p>
+          </header>
+          <SupportCenter examMode="neetpg" sourceRoute="/settings" preview />
+        </div>
+      );
     default:
       return null;
   }

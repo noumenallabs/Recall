@@ -1683,7 +1683,7 @@ export function SettingsForm({
                 autoComplete="off"
                 value={confirm}
                 onChange={(e) => setConfirm(e.target.value)}
-                hint="Erases your answers, review schedule, baseline and recheck, logged tests and mistakes, concept progress, question reports and settings. This cannot be undone."
+                hint="Erases your answers, review schedule, baseline and recheck, logged tests and mistakes, concept progress, question and app reports, and settings. This cannot be undone."
               />
               <Button
                 variant="danger-ghost"
@@ -1771,6 +1771,16 @@ export function SettingsForm({
               </p>
             </div>
           ) : null}
+
+          <Link href="/support?from=/settings" className="rd-set-row rd-set-row--rule">
+            <span className="rd-set-row__main">
+              <span className="rd-set-row__title">Help and Support</span>
+              <span className="rd-set-meta rd-set-row__sub">
+                Troubleshooting answers and bug reports.
+              </span>
+            </span>
+            <Chevron />
+          </Link>
 
           {showOnboarding ? (
             <>
