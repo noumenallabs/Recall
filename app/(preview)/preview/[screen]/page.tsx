@@ -29,6 +29,7 @@ import {
   StudentFallbackSkeleton,
 } from '../../../../components/student/LoadingSkeletons';
 import {SubjectPracticeShell} from '../../../../components/student/SubjectPracticeShell';
+import {PreviewActionsProvider} from '../../../../components/student/PreviewActionsProvider';
 import {FocusHeader} from '../../../../components/student/FocusHeader';
 import {ChartTip} from '../../../../components/student/charts/ChartTip';
 import {CoverageBar, CoverageLegend} from '../../../../components/student/charts/CoverageBar';
@@ -777,10 +778,10 @@ export default async function PreviewPage({params, searchParams}: {params: Promi
   const content = screen(name, await searchParams);
   if (!route || !content) notFound();
   return (
-    <>
+    <PreviewActionsProvider>
       <StudentAppBar pathnameOverride={route.pathname} showGuide />
       <main id="main-content" tabIndex={-1} className={route.mainClassName ?? 'student-main'}>{content}</main>
       {route.focus ? null : <BottomNav activePath={route.pathname} />}
-    </>
+    </PreviewActionsProvider>
   );
 }

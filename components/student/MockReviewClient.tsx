@@ -7,7 +7,8 @@ import {LinkButton} from '../ui/Button';
 import {OptionButton} from '../ui/OptionButton';
 import {useAnnouncer} from '../ui/LiveRegion';
 import {ChevronRight, StickyNote} from 'lucide-react';
-import {previewActions, realActions, type StudentActions} from './actions';
+import type {StudentActions} from './actions';
+import {useStudentActions} from './actions-context';
 import {QuestionIssueForm} from './QuestionIssueForm';
 import {QuestionNoteEditor, QuestionNotePreview} from './QuestionNoteEditor';
 import {useShortcutsEnabled} from './shortcuts-pref';
@@ -57,7 +58,8 @@ export function MockReviewClient({
   preview?: boolean;
   actions?: MockReviewActions;
 }) {
-  const act: MockReviewActions = actions ?? (preview ? previewActions : realActions);
+  const {actions: ctxActions} = useStudentActions();
+  const act: MockReviewActions = actions ?? ctxActions;
   const {announceAssertive, announcePolite} = useAnnouncer();
   const [shortcutsEnabled] = useShortcutsEnabled();
   const [filter, setFilter] = useState<ReviewFilter>('all');

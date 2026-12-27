@@ -7,7 +7,7 @@ import type {SetSize} from '../../lib/paged-run';
 import {practiceHref} from '../../lib/bank-links';
 import {Button, LinkButton} from '../ui/Button';
 import {useAnnouncer} from '../ui/LiveRegion';
-import {previewActions, realActions} from './actions';
+import {useStudentActions} from './actions-context';
 import {SetSizePicker} from './SetSizePicker';
 import {ConceptExplorer} from './charts/ConceptExplorer';
 
@@ -29,7 +29,7 @@ export function SubjectPracticeShell({
   preview?: boolean;
 }) {
   const router = useRouter();
-  const act = preview ? previewActions : realActions;
+  const {actions: act} = useStudentActions();
   const {announceAssertive, announcePolite} = useAnnouncer();
 
   const [setSize, setSetSize] = useState<SetSize>(initialSetSize);

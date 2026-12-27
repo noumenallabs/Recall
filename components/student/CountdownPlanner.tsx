@@ -18,7 +18,7 @@ import { TimelineBar } from '../svg/Charts';
 import {Chip} from '../ui/Chip';
 import {ExamDateField} from './ExamDateField';
 import {SegmentedTabs} from '../ui/SegmentedTabs';
-import { previewActions, realActions } from './actions';
+import {useStudentActions} from './actions-context';
 
 const DEFAULT_HORIZON_DAYS = 90;
 const DEFAULT_DAILY_MINUTES = 60;
@@ -59,7 +59,7 @@ export function CountdownPlanner({
   preview = false,
 }: CountdownPlannerProps) {
   const router = useRouter();
-  const act = preview ? previewActions : realActions;
+  const { actions: act } = useStudentActions();
   const defaultExamDate = useMemo(
     () => addDaysIso(today, DEFAULT_HORIZON_DAYS),
     [today]

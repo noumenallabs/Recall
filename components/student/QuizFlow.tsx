@@ -38,7 +38,8 @@ import {
 } from '../../lib/practice-session';
 import {applyOptionElimination, applyOptionSelection, type TextRange} from '../../lib/question-tools';
 import {clampElapsedMs, createActiveQuestionTimer, type ActiveQuestionTimer} from '../../lib/pacing';
-import {newRequestKey, previewActions, realActions} from './actions';
+import {newRequestKey} from './actions';
+import {useStudentActions} from './actions-context';
 import {useReviewShortcuts} from './useReviewShortcuts';
 import {report as reportPerf} from '../../lib/perf-client';
 import {FocusHeader} from './FocusHeader';
@@ -196,7 +197,7 @@ export function QuizFlow({
 }) {
   const {announcePolite} = useAnnouncer();
   const router = useRouter();
-  const act = preview ? previewActions : realActions;
+  const {actions: act} = useStudentActions();
   const [items, setItems] = useState<QuizItem[]>(() => (pagedRun ? pagedRun.initialItems : initialItems));
   const [answeredBefore, setAnsweredBefore] = useState(initialAnsweredBefore);
   const [index, setIndex] = useState(0);
@@ -467,7 +468,7 @@ export function QuizFlow({
   useEffect(() => {
     if (!finished || !diagnosticMode || preview) return;
     let current = true;
-    void realActions.diagnosticSummaryAction(mode === 'recheck' ? 'recheck' : 'baseline').then((r) => {
+    void act.diagnosticSummaryAction(mode === 'recheck' ? 'recheck' : 'baseline').then((r) => {
       if (!current) return;
       if (r.ok) setDiagnostic(r.data);
       else setSummaryError(r.message);
@@ -475,7 +476,7 @@ export function QuizFlow({
     return () => {
       current = false;
     };
-  }, [diagnosticMode, finished, mode, preview, summaryRetry]);
+  }, [act, diagnosticMode, finished, mode, preview, summaryRetry]);
 
   const onRevealPainted = useCallback(() => {
     const start = checkStartedAt.current;

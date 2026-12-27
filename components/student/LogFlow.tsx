@@ -31,7 +31,7 @@ import {
   type MatchedImportRow,
   type ParsedImportRow,
 } from '../../lib/bulk-import';
-import {PREVIEW_INDEX, previewActions, realActions} from './actions';
+import {useStudentActions} from './actions-context';
 import {BulkImportReview, type RowSaveState} from './BulkImportReview';
 import {loadConceptIndex} from './concept-index';
 import {formatDraftTime, plural, todayLocal} from './format';
@@ -103,7 +103,7 @@ export function LogFlow({
   preview?: boolean;
   tipSlot?: ReactNode;
 }) {
-  const act = preview ? previewActions : realActions;
+  const {actions: act, previewIndex} = useStudentActions();
   const router = useRouter();
   const {announceAssertive, announcePolite} = useAnnouncer();
 
@@ -185,7 +185,7 @@ export function LogFlow({
   // Restore an in-progress log from this phone, or start a fresh one.
   useEffect(() => {
     if (preview) {
-      setIndex(PREVIEW_INDEX);
+      setIndex(previewIndex ?? []);
       setForm((f) => ({...f, takenOn: todayLocal()}));
       setReady(true);
       return;
@@ -207,7 +207,7 @@ export function LogFlow({
       setForm((f) => ({...f, platform: lastPlatform, takenOn: todayLocal()}));
     }
     setReady(true);
-  }, [preview]);
+  }, [preview, previewIndex]);
 
   // Load the concept index once the traps step is shown.
   useEffect(() => {
@@ -648,7 +648,7 @@ export function LogFlow({
     deckName: string,
     truncatedInfo: {shown: number; total: number} | null,
   ) {
-    let currentIndex = preview ? PREVIEW_INDEX : index;
+    let currentIndex = preview ? previewIndex : index;
     if (!currentIndex) {
       try {
         currentIndex = await loadConceptIndex();

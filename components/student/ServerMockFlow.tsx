@@ -26,7 +26,7 @@ import {
   getTargetSeconds,
   type ActiveQuestionTimer,
 } from '../../lib/pacing';
-import {previewActions, realActions} from './actions';
+import {useStudentActions} from './actions-context';
 import {formatDay} from './format';
 import {ExamTools} from './ExamTools';
 import {FocusHeader} from './FocusHeader';
@@ -222,7 +222,7 @@ export function ServerMockFlow({
   recent?: ReadonlyArray<RecentMockRow>;
   preview?: boolean;
 }) {
-  const act = preview ? previewActions : realActions;
+  const {actions: act} = useStudentActions();
   const {announceAssertive} = useAnnouncer();
   const [shortcutsEnabled] = useShortcutsEnabled();
   const [profile, setProfile] = useState<MockProfileId>(initialSession?.profileId ?? defaultProfile);
