@@ -249,6 +249,15 @@ export async function bankSourceCountsAction(subjects:string[]|null,difficulty:t
   return traps.bankSourceCounts(clean);
  });
 }
+export async function searchBankQuestionsAction(query:string,limit=8){
+ if(typeof query!=='string')return {ok:false,message:'Enter a search query.'} as const;
+ const trimmed=query.trim();
+ if(trimmed.length<2||trimmed.length>120)
+  return {ok:false,message:'Enter between 2 and 120 characters to search.'} as const;
+ if(!Number.isInteger(limit)||limit<1||limit>20)
+  return {ok:false,message:'Invalid search limit.'} as const;
+ return run(()=>traps.searchBankQuestions(trimmed,limit));
+}
 const hex32=/^[0-9a-f]{32}$/;
 export async function bankPageAction(input:{
  subjects?:string[]|null;

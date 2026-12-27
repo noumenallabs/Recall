@@ -310,6 +310,42 @@
   font-weight: 500;
 }
 
+.rd-bank-question-row {
+  align-items: flex-start;
+}
+
+.rd-bank-question-row__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rd-bank-question-row__stem {
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.rd-bank-question-row__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.rd-bank-question-row__concept {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .rd-bank-chips {
   display: flex;
   gap: 8px;

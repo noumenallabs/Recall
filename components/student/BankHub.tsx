@@ -29,7 +29,7 @@ export type BankHubActions = Pick<
   StudentActions,
   'bankPageAction' | 'toggleSavedItemAction' | 'createCustomRunAction' | 'dismissCustomRunAction'
 > &
-  Partial<Pick<StudentActions, 'getQuestionNotesAction' | 'saveQuestionNoteAction'>>;
+  Partial<Pick<StudentActions, 'getQuestionNotesAction' | 'saveQuestionNoteAction' | 'searchBankQuestionsAction'>>;
 
 export function BankHub({
   subjects,
@@ -390,7 +390,7 @@ export function BankHub({
                 <SetBuilder subjects={subjects} initialCounts={poolCounts} initialSetSize={savedSize} defaultProfile={defaultProfile} preview={preview} />
                 <RecentCustomSets initialRuns={recentRuns} nowMs={nowMs} preview={preview} actions={act} />
               </div>
-              <BankFilterList subjects={subjects} total={total} initialFilter={initialFilter} />
+              <BankFilterList subjects={subjects} total={total} initialFilter={initialFilter} preview={preview} actions={actions} />
             </div>
           )}
         </section>
