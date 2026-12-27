@@ -401,6 +401,7 @@ export function HuntFlow({
       saved={session.savedIds.has(item.itemId)}
       onToggleSave={() => void session.toggleSave(item.itemId)}
       saveBusy={session.saveBusy}
+      saveError={session.saveError}
       queuedCount={session.queuedCount}
       queuedVersionChanged={session.queuedVersionChanged}
       sessionExpired={session.sessionExpired}

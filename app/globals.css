@@ -5770,11 +5770,63 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   justify-content: space-between;
   gap: var(--space-2);
 }
+.mp-note-panel__footer .ui-btn {
+  padding-inline: var(--space-3);
+}
+.mp-note-panel__footer .ui-btn--ghost {
+  padding-inline: var(--space-2);
+}
 .mp-note-panel__primary-actions {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
+  gap: var(--space-1);
+}
+.mp-note-panel__guard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-s);
+  background: var(--stem-highlight);
+}
+.mp-note-panel__guard-text {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--ink);
+}
+.mp-note-panel__guard-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+.mp-note-panel__guard-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+.mp-note-panel__guard-btn:hover {
+  background: var(--surface);
+}
+.mp-note-panel__guard-btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.mp-note-panel__guard-btn--danger {
+  color: var(--trap);
 }
 .mp-note-panel__error {
   margin: 0;

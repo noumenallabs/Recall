@@ -159,6 +159,7 @@ export type PracticeSessionShellProps = {
   saved: boolean;
   onToggleSave: () => void;
   saveBusy: boolean;
+  saveError?: string | null;
   queuedCount: number;
   queuedVersionChanged: number;
   sessionExpired: boolean;
@@ -250,6 +251,7 @@ export function PracticeSessionShell({
   saved,
   onToggleSave,
   saveBusy,
+  saveError = null,
   queuedCount,
   queuedVersionChanged,
   sessionExpired,
@@ -404,6 +406,7 @@ export function PracticeSessionShell({
           saved={saved}
           onToggleSave={onToggleSave}
           saveBusy={saveBusy}
+          saveError={saveError}
           syncState={syncState}
           reveal={reveal}
           externalMetaControls
