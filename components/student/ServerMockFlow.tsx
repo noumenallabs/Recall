@@ -324,25 +324,42 @@ export function ServerMockFlow({
   const isDeadlineError = (msg?: string) =>
     msg === 'The time limit for this mock has passed.' || msg === 'The time limit for this section has passed.';
 
-  const finishMock = useCallback(async (reason: 'manual' | 'timer' = 'manual') => {
-    if (!session || transitionInFlightRef.current) return;
-    transitionInFlightRef.current = true;
-    setBusy(true);
-    setError(null);
-    commitElapsedForIndex(prevIndexRef.current, {keepRunning: false, markDirty: true});
-    const flushed = await flusherRef.current?.drain();
-    if (flushed && !flushed.ok) {
-      if (reason === 'manual' || !isDeadlineError(flushed.message)) {
-        transitionInFlightRef.current = false;
+  const runTransition = useCallback(
+    async <T,>(
+      reason: 'manual' | 'timer',
+      action: (activeSession: ServerMockSession) => Promise<T>,
+    ): Promise<{session: ServerMockSession; result: T} | null> => {
+      if (!session || transitionInFlightRef.current) return null;
+      const activeSession = session;
+      transitionInFlightRef.current = true;
+      setBusy(true);
+      setError(null);
+      try {
+        commitElapsedForIndex(prevIndexRef.current, {keepRunning: false, markDirty: true});
+        const flushed = await flusherRef.current?.drain();
+        if (flushed && !flushed.ok) {
+          if (reason === 'manual' || !isDeadlineError(flushed.message)) {
+            getQuestionTimer().reset(typeof document === 'undefined' || document.visibilityState !== 'hidden');
+            setError(flushed.message || 'Could not save your latest answers. Check your connection and try again.');
+            return null;
+          }
+        }
+        const result = await action(activeSession);
+        return {session: activeSession, result};
+      } finally {
         setBusy(false);
-        getQuestionTimer().reset(typeof document === 'undefined' || document.visibilityState !== 'hidden');
-        setError(flushed.message || 'Could not save your latest answers. Check your connection and try again.');
-        return;
+        transitionInFlightRef.current = false;
       }
-    }
-    const r = await realActions.submitMockAction(session.sessionId);
-    setBusy(false);
-    transitionInFlightRef.current = false;
+    },
+    [commitElapsedForIndex, getQuestionTimer, session],
+  );
+
+  const finishMock = useCallback(async (reason: 'manual' | 'timer' = 'manual') => {
+    const transition = await runTransition(reason, (activeSession) =>
+      realActions.submitMockAction(activeSession.sessionId),
+    );
+    if (!transition) return;
+    const {session: activeSession, result: r} = transition;
     if (!r.ok || !r.data) {
       const msg = r.ok ? 'Could not submit mock.' : r.message;
       getQuestionTimer().reset(typeof document === 'undefined' || document.visibilityState !== 'hidden');
@@ -353,7 +370,7 @@ export function ServerMockFlow({
     flusherRef.current?.dispose();
     flusherRef.current = null;
     if (typeof window !== 'undefined') {
-      clearMockSessionAnnotations(window.sessionStorage, session.sessionId);
+      clearMockSessionAnnotations(window.sessionStorage, activeSession.sessionId);
     }
     setAnnotations({eliminated: [], highlights: []});
     const submitted = r.data;
@@ -362,8 +379,8 @@ export function ServerMockFlow({
       const nextRow: RecentMockRow = {
         sessionId: submitted.sessionId,
         profileId: submitted.profileId,
-        customBlock: submitted.customBlock ?? session.customBlock ?? null,
-        startedAt: session.startedAt,
+        customBlock: submitted.customBlock ?? activeSession.customBlock ?? null,
+        startedAt: activeSession.startedAt,
         submittedAt: submitted.submittedAt,
         score: submitted.score,
         maxScore: submitted.maxScore,
@@ -377,34 +394,21 @@ export function ServerMockFlow({
     setSession(null);
     setConfirmAdvance(false);
     setConfirmSubmit(false);
-  }, [announceAssertive, commitElapsedForIndex, getQuestionTimer, session]);
+  }, [announceAssertive, getQuestionTimer, runTransition]);
 
   const advanceSection = useCallback(async (reason: 'manual' | 'timer' = 'manual') => {
-    if (!session || transitionInFlightRef.current) return;
-    transitionInFlightRef.current = true;
-    setBusy(true);
-    setError(null);
-    commitElapsedForIndex(prevIndexRef.current, {keepRunning: false, markDirty: true});
-    const flushed = await flusherRef.current?.drain();
-    if (flushed && !flushed.ok) {
-      if (reason === 'manual' || !isDeadlineError(flushed.message)) {
-        transitionInFlightRef.current = false;
-        setBusy(false);
-        getQuestionTimer().reset(typeof document === 'undefined' || document.visibilityState !== 'hidden');
-        setError(flushed.message || 'Could not save your latest answers. Check your connection and try again.');
-        return;
-      }
-    }
-    const r = await realActions.advanceMockSectionAction(session.sessionId, session.activeSectionIndex);
-    setBusy(false);
-    transitionInFlightRef.current = false;
+    const transition = await runTransition(reason, (activeSession) =>
+      realActions.advanceMockSectionAction(activeSession.sessionId, activeSession.activeSectionIndex),
+    );
+    if (!transition) return;
+    const {result: r} = transition;
     if (!r.ok || !r.data) {
       getQuestionTimer().reset(typeof document === 'undefined' || document.visibilityState !== 'hidden');
       setError(r.ok ? 'Could not advance to the next section.' : r.message);
       return;
     }
     applySession(r.data);
-  }, [applySession, commitElapsedForIndex, getQuestionTimer, session]);
+  }, [applySession, getQuestionTimer, runTransition]);
 
   const activeSection = useMemo(() => (session ? getActiveSection(session) : null), [session]);
   const activeItem = session ? (items[currentIndex] ?? null) : null;
