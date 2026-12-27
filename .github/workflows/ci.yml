@@ -312,3 +312,117 @@ jobs:
           else
             npm run check:medmcqa-review -- --no-git
           fi
+
+  dependency-audit:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Audit root dependencies
+        id: root-audit
+        continue-on-error: true
+        run: npm audit --audit-level=high
+      - name: Audit video dependencies
+        id: video-audit
+        continue-on-error: true
+        run: npm --prefix video audit --audit-level=high
+      - name: Write dependency audit summary
+        if: always()
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          node - <<'EOF'
+          const { spawnSync } = require('node:child_process');
+          const fs = require('node:fs');
+
+          const targets = [
+            { label: 'Root (`/`)', args: ['audit', '--json'] },
+            { label: 'Video (`/video`)', args: ['--prefix', 'video', 'audit', '--json'] },
+          ];
+
+          const lines = [
+            '## Dependency audit summary',
+            '',
+            '| Package | Critical | High | Moderate | Low | Info | Total |',
+            '| --- | ---: | ---: | ---: | ---: | ---: | ---: |',
+          ];
+
+          const details = [];
+
+          for (const target of targets) {
+            const res = spawnSync('npm', target.args, { encoding: 'utf8' });
+            let parsed;
+            try {
+              parsed = JSON.parse(res.stdout || '{}');
+            } catch {
+              lines.push(`| ${target.label} | error | error | error | error | error | error |`);
+              details.push(`### ${target.label}`, '', 'Failed to parse `npm audit --json` output.', '');
+              continue;
+            }
+
+            const counts = parsed?.metadata?.vulnerabilities;
+            if (!counts) {
+              const errMsg = parsed?.error?.summary || 'Unknown audit error';
+              lines.push(`| ${target.label} | error | error | error | error | error | error |`);
+              details.push(`### ${target.label}`, '', `Audit error: ${errMsg}`, '');
+              continue;
+            }
+
+            lines.push(
+              `| ${target.label} | ${counts.critical ?? 0} | ${counts.high ?? 0} | ${counts.moderate ?? 0} | ${counts.low ?? 0} | ${counts.info ?? 0} | ${counts.total ?? 0} |`
+            );
+
+            const advisories = new Map();
+            for (const [pkg, info] of Object.entries(parsed.vulnerabilities || {})) {
+              for (const via of info.via || []) {
+                if (typeof via === 'object' && via !== null) {
+                  const key = via.url || String(via.source || via.title);
+                  if (!advisories.has(key)) {
+                    advisories.set(key, {
+                      severity: via.severity || info.severity || 'unknown',
+                      title: via.title || pkg,
+                      url: via.url || '',
+                      packages: new Set(),
+                    });
+                  }
+                  advisories.get(key).packages.add(via.name || pkg);
+                }
+              }
+            }
+
+            if (advisories.size > 0) {
+              details.push(`### ${target.label} advisories`, '');
+              for (const adv of advisories.values()) {
+                const pkgs = Array.from(adv.packages).sort().join(', ');
+                const link = adv.url ? `[${adv.title}](${adv.url})` : adv.title;
+                details.push(`- **${adv.severity}** (\`${pkgs}\`): ${link}`);
+              }
+              details.push('');
+            }
+          }
+
+          const output = [...lines, '', ...details].join('\n');
+          if (process.env.GITHUB_STEP_SUMMARY) {
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${output}\n`);
+          } else {
+            process.stdout.write(`${output}\n`);
+          }
+          EOF
+      - name: Verify dependency audits passed
+        if: >-
+          steps.root-audit.outcome != 'success' ||
+          steps.video-audit.outcome != 'success'
+        env:
+          ROOT_AUDIT: ${{ steps.root-audit.outcome }}
+          VIDEO_AUDIT: ${{ steps.video-audit.outcome }}
+        run: |
+          set -euo pipefail
+          echo "root-audit: $ROOT_AUDIT"
+          echo "video-audit: $VIDEO_AUDIT"
+          exit 1

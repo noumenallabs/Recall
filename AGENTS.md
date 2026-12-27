@@ -106,3 +106,16 @@ npm run check:medmcqa-review                                          # validate
 npm run check:medmcqa-review -- --no-git                              # skip git commit-order checks (matches non-PR CI runs)
 npm run check:medmcqa-review -- --git-since main                      # check commit order only for reviews added after main (matches PR CI runs)
 ```
+
+### Dependency audit
+
+The `dependency-audit` job in `.github/workflows/ci.yml` audits both `package-lock.json` and `video/package-lock.json` for `high` and `critical` advisories and writes full severity summaries (including `moderate` and `low` findings) to the job summary. Run the same checks locally:
+
+```sh
+npm audit --audit-level=high
+npm --prefix video audit --audit-level=high
+```
+
+Notes:
+- To inspect all advisories (including `moderate` and `low`), omit `--audit-level=high` (`npm audit` and `npm --prefix video audit`).
+- Do not run `npm audit fix --force` in `video/` without verifying Remotion version alignment, as forced fixes can break pinned `@remotion/*` packages.
