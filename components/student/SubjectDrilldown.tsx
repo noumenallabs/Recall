@@ -12,6 +12,7 @@ import {
 } from 'react';
 import Link from 'next/link';
 import {ArrowRight, ChevronDown} from 'lucide-react';
+import {Button} from '../ui/Button';
 import {Skeleton} from '../ui/Skeleton';
 import {useStudentActions} from './actions-context';
 import type {BankConcept, Home, SubjectPacingRow, SubjectScore} from '../../lib/traps';
@@ -182,13 +183,13 @@ export function SubjectDrilldownDrawer({
       ) : entry.status === 'error' ? (
         <div className="ms2-drill-error" role="alert">
           <p className="ms2-drill-error__msg">{entry.error}</p>
-          <button
-            type="button"
-            className="ui-btn ui-btn--secondary ms2-drill-retry"
+          <Button
+            variant="secondary"
+            className="ms2-drill-retry"
             onClick={() => loadSubject(subject, true)}
           >
             Retry
-          </button>
+          </Button>
         </div>
       ) : visibleConcepts.length === 0 ? (
         <p className="ms2-meta ms2-drill-empty">No concepts available for {subject} yet.</p>

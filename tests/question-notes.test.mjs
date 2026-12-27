@@ -475,18 +475,18 @@ test('QuestionNoteEditor uses Save & close, Cancel dirty-draft guard, server-con
   assert.match(editor, /announceAssertive\(error\)/);
 });
 
-test('BankHub keeps notesLoaded false on fetch failure, shows Retry notes alert, and guards Has note filter', () => {
+test('BankHub marks a saved question\'s note as known only after a successful fetch and offers Retry notes', () => {
   const bankHub = readFileSync(new URL('../components/student/BankHub.tsx', import.meta.url), 'utf8');
-  // setNotesLoaded(true) must only run after !res.ok check
-  const notesEffect = bankHub.match(/fetchNotes\(null\)[\s\S]*?return \(\) => \{/);
+  const notesEffect = bankHub.match(/void fetchNotes\(missingIds\)[\s\S]*?return \(\) => \{/);
   assert.ok(notesEffect, 'fetchNotes effect should exist in BankHub');
   const okCheckIdx = notesEffect[0].indexOf('if (!res.ok)');
-  const loadedIdx = notesEffect[0].indexOf('setNotesLoaded(true)');
-  assert.ok(okCheckIdx > 0 && loadedIdx > okCheckIdx, 'setNotesLoaded(true) must happen only after checking res.ok');
+  const knownIdx = notesEffect[0].indexOf('fetchedNoteIdsRef.current.add(id)');
+  assert.ok(okCheckIdx > 0 && knownIdx > okCheckIdx, 'a note must be marked fetched only after checking res.ok');
 
   assert.match(bankHub, /Retry notes/);
-  assert.match(bankHub, /disabled=\{!notesLoaded\}/);
-  assert.match(bankHub, /if \(!hasNoteOnly \|\| !notesLoaded\) return savedItems;/);
+  // Editing before the note is known would overwrite an existing note with a blank one.
+  assert.match(bankHub, /const noteKnown = item\.itemId in notesByItemId;/);
+  assert.match(bankHub, /disabled=\{!noteKnown\}/);
 });
 
 test('usePracticeSession surfaces toggleSavedItemAction errors and wires saveError to QuestionView across practice modes', () => {

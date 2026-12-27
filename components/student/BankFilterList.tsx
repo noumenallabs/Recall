@@ -7,6 +7,7 @@ import {searchConcepts} from '../../lib/concept-search';
 import type {ConceptEntry} from '../../lib/concept-search';
 import type {BankQuestionMatch, BankSubject} from '../../lib/traps';
 import {practiceHref} from '../../lib/bank-links';
+import {Button} from '../ui/Button';
 import {Chip} from '../ui/Chip';
 import {useAnnouncer} from '../ui/LiveRegion';
 import {SubjectMark} from '../ui/SubjectMark';
@@ -306,13 +307,12 @@ export function BankFilterList({
           <p className="student-error ui-small">
             Could not load concept search. Check your connection and try again.
           </p>
-          <button
-            type="button"
-            className="ui-btn ui-btn--secondary"
+          <Button
+            variant="secondary"
             onClick={requestConceptIndex}
           >
             Retry
-          </button>
+          </Button>
         </div>
       ) : null}
 
@@ -341,13 +341,12 @@ export function BankFilterList({
           <p className="student-error ui-small">
             Could not search questions. Check your connection and try again.
           </p>
-          <button
-            type="button"
-            className="ui-btn ui-btn--secondary"
+          <Button
+            variant="secondary"
             onClick={retryQuestionSearch}
           >
             Retry
-          </button>
+          </Button>
         </div>
       ) : null}
 

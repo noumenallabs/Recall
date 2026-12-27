@@ -373,7 +373,7 @@ test('mock review routes enable ExamTools on FocusHeader', () => {
 
 test('MockReviewClient renders unselected distractor rationales via an accessible disclosure and handles empty rationales safely', () => {
   const reviewClient = src('components/student/MockReviewClient.tsx');
-  assert.match(reviewClient, /\bothersOpenByItemId\b/);
+  assert.match(reviewClient, /const \[othersOpen, setOthersOpen\] = useState\(false\)/);
   assert.match(reviewClient, /o\.rationale\?\.trim\(\)/);
   assert.match(reviewClient, /!it\.answerIndices\.includes\(index\)/);
   assert.match(reviewClient, /!it\.selectedIndices\.includes\(index\)/);

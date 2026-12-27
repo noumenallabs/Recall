@@ -798,14 +798,14 @@ main.rd-bank-page {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 12px;
   border-radius: 999px;
   border: 1px dashed var(--control-border);
   background: transparent;
   color: var(--ink-2);
   font-family: var(--font-ui);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -849,14 +849,14 @@ main.rd-bank-page {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  min-height: 28px;
+  min-height: 44px;
   padding: 0 10px;
   border-radius: 999px;
   border: 1px dashed var(--control-border);
   background: transparent;
   color: var(--ink-2);
   font-family: var(--font-ui);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -901,8 +901,8 @@ main.rd-bank-page {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 44px;
+  height: 44px;
   border-radius: 999px;
   border: 1px solid transparent;
   background: transparent;
@@ -927,14 +927,14 @@ main.rd-bank-page {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  min-height: 32px;
+  min-height: 44px;
   padding: 0 11px;
   border-radius: 999px;
   border: 1px solid var(--control-border);
   background: var(--surface);
   color: var(--ink-2);
   font-family: var(--font-ui);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -970,7 +970,7 @@ main.rd-bank-page {
 .mp-tag-bar__input,
 .rd-manage-tags__input {
   flex: 1 1 180px;
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 10px;
   border-radius: var(--radius-s);
   border: 1px solid var(--control-border);

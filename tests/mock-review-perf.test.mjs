@@ -390,6 +390,9 @@ test('MockReviewClient paginates 200 items to 25, expands via Show more, resets 
   const actions = {
     toggleSavedItemAction: async () => ({ok: true, data: {saved: true}}),
     saveQuestionNoteAction: async (_itemId, text) => ({ok: true, data: {note: text || null}}),
+    listBookmarkTagsAction: async () => ({ok: true, data: {tags: [{key: 'custom', label: 'Custom', isPreset: false, count: 0}]}}),
+    createBookmarkTagAction: async (label) => ({ok: true, data: {key: label, label, isPreset: false, count: 0}}),
+    toggleSavedItemTagAction: async (_itemId, key) => ({ok: true, data: {tags: [key]}}),
   };
 
   await React.act(async () => {
