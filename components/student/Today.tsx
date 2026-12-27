@@ -4,7 +4,7 @@ import { PendingLink } from "../ui/PendingLink";
 import type {
   ActivityDay,
   Home,
-  Progress,
+  HomeProgress,
   QueueCounts,
   TodayTrapSummary,
 } from "../../lib/traps";
@@ -36,7 +36,7 @@ export default function Today({
   preview = false,
 }: {
   trapSummary?: TodayTrapSummary | null;
-  progress: Progress;
+  progress: HomeProgress;
   home: Home;
   activityDays?: ActivityDay[] | null;
   firstWeek?: { items: FirstWeekProgress; dismissed: boolean } | null;

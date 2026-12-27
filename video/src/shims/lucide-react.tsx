@@ -38,6 +38,9 @@ const make = (body: string): LucideIcon => {
 export const ArrowLeft = make(
   '<path d="m12 19-7-7 7-7" /> <path d="M19 12H5" />',
 );
+export const ArrowRight = make(
+  '<path d="M5 12h14" /> <path d="m12 5 7 7-7 7" />',
+);
 export const Baby = make(
   '<path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5" /> <path d="M15 12h.01" /> <path d="M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1" /> <path d="M9 12h.01" />',
 );
@@ -57,6 +60,7 @@ export const Calculator = make(
   '<rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" />',
 );
 export const Check = make('<path d="M20 6 9 17l-5-5" />');
+export const ChevronDown = make('<path d="m6 9 6 6 6-6" />');
 export const ChevronLeft = make('<path d="m15 18-6-6 6-6" />');
 export const ChevronRight = make('<path d="m9 18 6-6-6-6" />');
 export const ClipboardList = make(

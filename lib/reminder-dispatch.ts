@@ -9,6 +9,7 @@ export interface ReminderCandidate {
   lastRemindedOn: string | null;
   targetSitting: string | null;
   dailyMinutes: number;
+  weeklySchedule?: number[] | null;
   dailySize: number;
   dailyDoneToday: number;
   dueNow: number;
@@ -122,6 +123,8 @@ export interface ReminderDispatchOptions {
   budgetMs?: number;
 }
 
+export const MAX_PUSH_SUBSCRIPTIONS_PER_STUDENT = 5;
+
 const DEFAULT_WINDOW_MINUTES = 60;
 const DEFAULT_BATCH_LIMIT = 250;
 const DEFAULT_CONCURRENCY = 8;
@@ -147,9 +150,11 @@ type DeliveryTask =
 /**
  * Core reminder dispatch pipeline:
  *  - Fetches window-filtered candidates in 1 reviewDb query
- *  - Fetches all due email recipients in 1 batched authDb query
+ *  - Fetches all due push & email recipients in 1 batched authDb query
+ *    (skipping disabled or anonymous accounts for both channels)
  *  - Delivers email & Web Push notifications with bounded concurrency,
- *    explicit AbortSignal.timeout per push request, and a soft execution budget guard
+ *    per-student subscription cap, explicit AbortSignal.timeout per push request,
+ *    and a soft execution budget guard checked before each outbound request
  *  - Marks all successful deliveries in 1 batched reviewDb update
  */
 export async function runReminderDispatch(
@@ -192,7 +197,12 @@ export async function runReminderDispatch(
   );
   const candidates = Array.isArray(rows[0]?.r) ? rows[0].r : [];
 
-  const pushTasks: DeliveryTask[] = [];
+  const pushCandidates: {
+    candidate: ReminderCandidate;
+    localDate: string;
+    subscriptions: ReminderCandidate["pushSubscriptions"];
+    msg: ReturnType<typeof buildReminderMessage>;
+  }[] = [];
   const emailCandidates: {
     candidate: ReminderCandidate;
     localDate: string;
@@ -210,12 +220,17 @@ export async function runReminderDispatch(
     const msg = buildReminderMessage(candidate, deps.origin);
 
     if (candidate.reminderChannel === "push") {
-      if (deps.pushWebhookUrl && candidate.pushSubscriptions.length > 0) {
-        pushTasks.push({
-          kind: "push",
-          studentId: candidate.studentId,
+      const boundedSubs = Array.isArray(candidate.pushSubscriptions)
+        ? candidate.pushSubscriptions.slice(
+            0,
+            MAX_PUSH_SUBSCRIPTIONS_PER_STUDENT,
+          )
+        : [];
+      if (deps.pushWebhookUrl && boundedSubs.length > 0) {
+        pushCandidates.push({
+          candidate,
           localDate: decision.localDate,
-          subscriptions: candidate.pushSubscriptions,
+          subscriptions: boundedSubs,
           msg,
         });
       } else {
@@ -230,10 +245,14 @@ export async function runReminderDispatch(
     }
   }
 
+  const pushTasks: DeliveryTask[] = [];
   const emailTasks: DeliveryTask[] = [];
-  if (emailCandidates.length > 0) {
+  if (pushCandidates.length > 0 || emailCandidates.length > 0) {
     const studentIds = [
-      ...new Set(emailCandidates.map((item) => item.candidate.studentId)),
+      ...new Set([
+        ...pushCandidates.map((item) => item.candidate.studentId),
+        ...emailCandidates.map((item) => item.candidate.studentId),
+      ]),
     ];
     const userRows = await deps.authDb.query<{
       id: string;
@@ -245,11 +264,29 @@ export async function runReminderDispatch(
       [studentIds],
     );
 
+    const activePushIds = new Set<string>();
     const emailById = new Map<string, string>();
     for (const user of userRows.rows) {
-      if (!user.isAnonymous && user.emailVerified && user.email) {
-        emailById.set(user.id, user.email);
+      if (!user.isAnonymous) {
+        activePushIds.add(user.id);
+        if (user.emailVerified && user.email) {
+          emailById.set(user.id, user.email);
+        }
       }
+    }
+
+    for (const item of pushCandidates) {
+      if (!activePushIds.has(item.candidate.studentId)) {
+        skipped += 1;
+        continue;
+      }
+      pushTasks.push({
+        kind: "push",
+        studentId: item.candidate.studentId,
+        localDate: item.localDate,
+        subscriptions: item.subscriptions,
+        msg: item.msg,
+      });
     }
 
     for (const item of emailCandidates) {
@@ -268,7 +305,13 @@ export async function runReminderDispatch(
     }
   }
 
-  const tasks: DeliveryTask[] = [...pushTasks, ...emailTasks];
+  // Interleave email and push tasks so neither channel can starve the other under tight budgets
+  const tasks: DeliveryTask[] = [];
+  const maxChannelLen = Math.max(emailTasks.length, pushTasks.length);
+  for (let i = 0; i < maxChannelLen; i += 1) {
+    if (i < emailTasks.length) tasks.push(emailTasks[i]);
+    if (i < pushTasks.length) tasks.push(pushTasks[i]);
+  }
   const delivered: { studentId: string; localDate: string }[] = [];
 
   if (tasks.length > 0) {
@@ -289,33 +332,34 @@ export async function runReminderDispatch(
 
         if (task.kind === "push") {
           let ok = false;
-          await Promise.all(
-            task.subscriptions.map(async (sub) => {
-              try {
-                const res = await fetchFn(deps.pushWebhookUrl!, {
-                  method: "POST",
-                  headers: {
-                    "content-type": "application/json",
-                    ...(deps.pushWebhookToken
-                      ? { authorization: `Bearer ${deps.pushWebhookToken}` }
-                      : {}),
+          for (const sub of task.subscriptions) {
+            if (nowMs() - startedAt >= budgetMs) {
+              break;
+            }
+            try {
+              const res = await fetchFn(deps.pushWebhookUrl!, {
+                method: "POST",
+                headers: {
+                  "content-type": "application/json",
+                  ...(deps.pushWebhookToken
+                    ? { authorization: `Bearer ${deps.pushWebhookToken}` }
+                    : {}),
+                },
+                body: JSON.stringify({
+                  subscription: sub,
+                  payload: {
+                    title: task.msg.title,
+                    body: task.msg.body,
+                    url: task.msg.url,
                   },
-                  body: JSON.stringify({
-                    subscription: sub,
-                    payload: {
-                      title: task.msg.title,
-                      body: task.msg.body,
-                      url: task.msg.url,
-                    },
-                  }),
-                  signal: AbortSignal.timeout(pushTimeoutMs),
-                });
-                if (res.ok) ok = true;
-              } catch {
-                errors += 1;
-              }
-            }),
-          );
+                }),
+                signal: AbortSignal.timeout(pushTimeoutMs),
+              });
+              if (res.ok) ok = true;
+            } catch {
+              errors += 1;
+            }
+          }
           if (ok) {
             delivered.push({
               studentId: task.studentId,

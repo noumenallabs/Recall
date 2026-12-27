@@ -35,6 +35,7 @@ import {
   shouldFetchIntervalPreview,
   type FetchedIntervalPreview,
 } from "../../lib/interval-preview";
+import { shouldPersistCustomRunAfterAnswer } from "../../lib/custom-runs";
 import { readOfflineSyncReceipt } from "../../lib/offline-queue";
 import {
   clearOfflineDailyPack,
@@ -123,6 +124,7 @@ export type PagedRunConfig = {
     concept: string | null;
     sources: BankSource[];
     difficulty: BankDifficulty;
+    savedTags?: string[] | null;
   };
   scopeName: string;
   filter: "unseen" | "wrong" | "all";
@@ -432,6 +434,7 @@ export function QuizFlow({
         concept: pagedRun.scope.concept,
         sources: pagedRun.scope.sources,
         difficulty: pagedRun.scope.difficulty,
+        savedTags: pagedRun.scope.savedTags ?? null,
         seed: pagedRun.seed,
         afterHash: parsed.hash,
         afterId: parsed.id,
@@ -844,6 +847,13 @@ export function QuizFlow({
     setBusy(true);
     setError(null);
     requestKey.current ??= newRequestKey();
+    const currentPaged = pagedRun?.runId ? (item as PagedQuizItem) : null;
+    const nextCursor = currentPaged
+      ? currentPaged.posHash
+        ? formatCursor(currentPaged.posHash, currentPaged.itemId)
+        : resumeCursorRef.current
+      : null;
+    const parsedCursor = nextCursor ? parseCursor(nextCursor) : null;
     const payload = {
       itemId: item.itemId,
       versionId: item.versionId,
@@ -852,6 +862,15 @@ export function QuizFlow({
       mode: ANSWER_MODE[mode],
       requestKey: requestKey.current,
       elapsedMs,
+      ...(pagedRun?.runId && !preview
+        ? {
+            customRun: {
+              runId: pagedRun.runId,
+              resumeHash: parsedCursor?.hash ?? null,
+              resumeItemId: parsedCursor?.id ?? null,
+            },
+          }
+        : {}),
     };
 
     const r = await act.answerAction(payload);
@@ -869,6 +888,7 @@ export function QuizFlow({
     session.hydrateRevealMeta(item.itemId, {
       saved: r.data.saved,
       note: r.data.note,
+      tags: r.data.tags,
     });
     setReveal(r.data);
     setCanUndo(allowDeferAndUndo);
@@ -886,11 +906,12 @@ export function QuizFlow({
       if (r.data.correct) runCorrectRef.current += 1;
       lastAnswerCorrectRef.current = r.data.correct;
       setRunAnswered(runAnsweredRef.current);
-      if (pagedRun.runId) {
-        const currentPaged = item as PagedQuizItem;
-        const nextCursor = currentPaged.posHash
-          ? formatCursor(currentPaged.posHash, currentPaged.itemId)
-          : resumeCursorRef.current;
+      if (
+        shouldPersistCustomRunAfterAnswer(
+          pagedRun.runId,
+          r.data.customRunUpdated,
+        )
+      ) {
         void persistCustomRun({
           cursor: nextCursor,
           answered: runAnsweredRef.current,
@@ -1502,6 +1523,12 @@ export function QuizFlow({
       onToggleSave={() => void session.toggleSave(item.itemId)}
       saveBusy={session.saveBusy}
       saveError={session.saveError}
+      bookmarkTags={session.bookmarkTags}
+      assignedTags={session.itemTagsByItemId[item.itemId] ?? reveal?.tags ?? []}
+      tagBusyByKey={session.tagBusyByKey}
+      tagError={session.tagError}
+      onToggleTag={(tagKey) => session.toggleItemTag(item.itemId, tagKey)}
+      onCreateTag={(label) => session.createAndAttachTag(item.itemId, label)}
       queuedCount={session.queuedCount}
       queuedVersionChanged={session.queuedVersionChanged}
       sessionExpired={session.sessionExpired}
@@ -1545,24 +1572,6 @@ export function QuizFlow({
               correct={Boolean(reveal?.correct)}
               confidence={confidence}
             />
-          ) : null}
-
-          {reveal?.leech ? (
-            <div className="q2-leech-notice" role="status">
-              {reveal.leech.status === "suspended" ? (
-                <>
-                  <strong>Leech paused</strong> after {reveal.leech.lapses}{" "}
-                  review lapses — hidden from future sets.{" "}
-                  <Link href="/settings/paused">Manage in Paused cards</Link>.
-                </>
-              ) : (
-                <>
-                  <strong>Leech warning:</strong> {reveal.leech.lapses} review
-                  lapses on this question. Consider revisiting the core concept
-                  before the next review.
-                </>
-              )}
-            </div>
           ) : null}
 
           {reveal &&

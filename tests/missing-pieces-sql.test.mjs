@@ -528,6 +528,143 @@ test("missing-pieces SQL migrations (Phases 1-4)", async (t) => {
       assert.ok(med.projectedRecall >= 80);
       assert.equal(phr.band, "insufficient");
       assert.equal(phr.projectedRecall, null);
+
+      // Regression check: function uses double-precision sqrt instead of arbitrary-precision power(
+      const fnDef = (
+        await db.query(
+          "select pg_get_functiondef('traps.subject_readiness()'::regprocedure) as def",
+        )
+      ).rows[0].def;
+      assert.match(
+        fnDef,
+        /\bsqrt\s*\(/i,
+        "traps.subject_readiness() should use sqrt(",
+      );
+      assert.doesNotMatch(
+        fnDef,
+        /\bpower\s*\(/i,
+        "traps.subject_readiness() should not invoke power(",
+      );
+
+      // Reference numeric power(..., -0.5) computation for parity checks
+      const refNumericRecall = async (studentId) => {
+        const { rows: refRows } = await db.query(
+          `with ctx as (
+           select traps.today() as v_today,
+            case
+             when p.target_sitting is not null and p.target_sitting > traps.today()
+              then least((p.target_sitting - traps.today())::int, 365)
+             else 30
+            end as v_horizon
+           from (select $1::uuid as student_id) u
+           left join traps.prefs p on p.student_id = u.student_id
+         ),
+         per_item as (
+           select c.subject,
+            power(
+             1.0 + (19.0 / 81.0)
+              * (greatest(0, (ctx.v_today - (s.last_at at time zone 'Asia/Kolkata')::date)) + ctx.v_horizon)::numeric
+              / greatest(s.interval_days, 1)::numeric,
+             -0.5
+            ) as projected_r
+           from traps.published pub
+           join traps.concepts c on c.concept_id = pub.concept_id
+           join traps.item_schedule s on s.item_id = pub.item_id and s.student_id = $1
+           cross join ctx
+           where pub.kind = 'question'
+         )
+         select subject, round(avg(projected_r) * 100)::int as projected_recall
+         from per_item
+         group by subject`,
+          [studentId],
+        );
+        return new Map(refRows.map((r) => [r.subject, r.projected_recall]));
+      };
+
+      // Exact parity across varied intervals, elapsed days, and horizons (default 30d, 7d, >365d clamped)
+      const variedIntervals = [1, 2, 4, 7, 12, 18, 28, 45, 75, 120];
+      for (let i = 0; i < 10; i++) {
+        await db.query(
+          `update traps.item_schedule
+         set interval_days = $3, last_at = clock_timestamp() - ($4::text || ' days')::interval
+         where student_id = $1 and item_id = $2`,
+          [who, medQs[i].item_id, variedIntervals[i], String(i)],
+        );
+      }
+      for (const targetOffset of [null, 7, 30, 180, 500]) {
+        if (targetOffset === null) {
+          await db.query("delete from traps.prefs where student_id = $1", [
+            who,
+          ]);
+        } else {
+          await db.query(
+            `insert into traps.prefs (student_id, target_sitting)
+           values ($1, traps.today() + $2::int)
+           on conflict (student_id) do update set target_sitting = excluded.target_sitting`,
+            [who, targetOffset],
+          );
+        }
+        const actual = (await call(who, "traps.subject_readiness()")).find(
+          (r) => r.subject === "Medicine",
+        );
+        const expected = (await refNumericRecall(who)).get("Medicine");
+        assert.equal(
+          actual.projectedRecall,
+          expected,
+          `parity mismatch for targetOffset=${targetOffset}`,
+        );
+      }
+
+      // Band threshold boundary checks: 59 (weak), 60 (close), 79 (close), 80 (ready)
+      const boundaryCases = [
+        {
+          intervalDays: 4,
+          targetOffset: 32,
+          expectedRecall: 59,
+          expectedBand: "weak",
+        },
+        {
+          intervalDays: 4,
+          targetOffset: 31,
+          expectedRecall: 60,
+          expectedBand: "close",
+        },
+        {
+          intervalDays: 12,
+          targetOffset: 30,
+          expectedRecall: 79,
+          expectedBand: "close",
+        },
+        {
+          intervalDays: 12,
+          targetOffset: 29,
+          expectedRecall: 80,
+          expectedBand: "ready",
+        },
+      ];
+      for (const tc of boundaryCases) {
+        await db.query(
+          "update traps.item_schedule set interval_days = $2, last_at = clock_timestamp() where student_id = $1",
+          [who, tc.intervalDays],
+        );
+        await db.query(
+          `insert into traps.prefs (student_id, target_sitting)
+         values ($1, traps.today() + $2::int)
+         on conflict (student_id) do update set target_sitting = excluded.target_sitting`,
+          [who, tc.targetOffset],
+        );
+        const actual = (await call(who, "traps.subject_readiness()")).find(
+          (r) => r.subject === "Medicine",
+        );
+        const expected = (await refNumericRecall(who)).get("Medicine");
+        assert.equal(
+          actual.projectedRecall,
+          expected,
+          `numeric parity mismatch at threshold ${tc.expectedRecall}`,
+        );
+        assert.equal(actual.projectedRecall, tc.expectedRecall);
+        assert.equal(actual.band, tc.expectedBand);
+      }
     },
   );
 

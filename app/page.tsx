@@ -7,6 +7,8 @@ import { authConfig } from "../lib/session";
 import { homeBundle, myRole } from "../lib/traps";
 import { onboardingEnabled } from "../lib/onboarding";
 import { StudentShell } from "../components/student/StudentShell";
+import { buttonClassName } from "../components/ui/Button";
+import { buildSupportHref } from "../lib/support";
 import { AccessShell } from "./shell";
 
 export const dynamic = "force-dynamic";
@@ -86,12 +88,23 @@ export default async function Home({ searchParams }: { searchParams: Search }) {
     );
   }
   if (role !== "reviewer" && role !== "lead_reviewer") {
+    const supportHref = buildSupportHref({
+      subject: "Recall account access request",
+    });
     return (
       <AccessShell title="Access required">
         <p>Your account isn’t set up for Recall yet. Contact the pilot team.</p>
-        <form action={(await import("./actions")).signOut} className="signout">
-          <button>Sign out</button>
-        </form>
+        <div className="access-actions">
+          <a href={supportHref} className={buttonClassName("primary")}>
+            Contact support
+          </a>
+          <form
+            action={(await import("./actions")).signOut}
+            className="signout"
+          >
+            <button>Sign out</button>
+          </form>
+        </div>
       </AccessShell>
     );
   }

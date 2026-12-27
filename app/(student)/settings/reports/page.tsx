@@ -1,13 +1,27 @@
 import type { Metadata } from "next";
-import { myQuestionIssues, requireStudent } from "../../../../lib/traps";
+import {
+  myBugReports,
+  myQuestionIssues,
+  requireStudent,
+} from "../../../../lib/traps";
 import { ReportsView } from "../../../../components/student/ReportsView";
 
-export const metadata: Metadata = { title: "Your question reports" };
+export const metadata: Metadata = { title: "Your reports" };
 export const dynamic = "force-dynamic";
 
-export default async function ReportsPage() {
+type Search = Promise<Record<string, string | string[] | undefined>>;
+
+export default async function ReportsPage({
+  searchParams,
+}: {
+  searchParams: Search;
+}) {
   await requireStudent();
-  const issues = (await myQuestionIssues()) ?? [];
+  const [issues, bugReports, params] = await Promise.all([
+    myQuestionIssues(),
+    myBugReports(),
+    searchParams,
+  ]);
 
   return (
     <main
@@ -15,7 +29,11 @@ export default async function ReportsPage() {
       tabIndex={-1}
       className="student-main rd-settings-page"
     >
-      <ReportsView issues={issues} />
+      <ReportsView
+        issues={issues ?? []}
+        bugReports={bugReports ?? []}
+        initialTab={params.tab === "app" ? "app" : "questions"}
+      />
     </main>
   );
 }

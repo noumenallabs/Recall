@@ -21,7 +21,7 @@ import {
   MAX_CSV_TSV_BYTES,
   MAX_IMPORT_ROWS,
   deterministicRequestKey,
-  fetchReleasedConceptLabels,
+  fetchReleasedConceptLabelsBatch,
   matchImportRows,
   parseAnkiTsv,
   parseGtBulkInput,
@@ -636,7 +636,7 @@ export function LogFlow({
       if (!preview) {
         matched = await supplementUnmatchedWithReleased(
           matched,
-          fetchReleasedConceptLabels,
+          fetchReleasedConceptLabelsBatch,
         );
       }
       setBulkRows(matched);
@@ -742,24 +742,27 @@ export function LogFlow({
       keyDisputed: row.keyDisputed,
     }));
 
-    const settled = await submitBatchEntries(batchInputs, act.addEntryAction, {
-      concurrency: 3,
-      onRowSettled: (res) => {
-        setBulkRowStatus((prev) => ({
-          ...prev,
-          [res.id]: { state: res.ok ? "saved" : "failed", error: res.error },
-        }));
-        setEntries((list) =>
-          list.map((e) =>
-            e.key === res.requestKey
-              ? res.ok
-                ? { ...e, status: "saved", serverId: res.serverId }
-                : { ...e, status: "failed" }
-              : e,
-          ),
-        );
+    const settled = await submitBatchEntries(
+      batchInputs,
+      act.addEntriesBatchAction,
+      {
+        onRowSettled: (res) => {
+          setBulkRowStatus((prev) => ({
+            ...prev,
+            [res.id]: { state: res.ok ? "saved" : "failed", error: res.error },
+          }));
+          setEntries((list) =>
+            list.map((e) =>
+              e.key === res.requestKey
+                ? res.ok
+                  ? { ...e, status: "saved", serverId: res.serverId }
+                  : { ...e, status: "failed" }
+                : e,
+            ),
+          );
+        },
       },
-    });
+    );
 
     setBulkSubmitting(false);
     const failed = settled.filter((r) => !r.ok).length;
@@ -805,7 +808,7 @@ export function LogFlow({
     if (!preview) {
       matched = await supplementUnmatchedWithReleased(
         matched,
-        fetchReleasedConceptLabels,
+        fetchReleasedConceptLabelsBatch,
       );
     }
     setAnkiDeckName(deckName.slice(0, 60) || "Anki import");
@@ -983,15 +986,18 @@ export function LogFlow({
       keyDisputed: false,
     }));
 
-    const settled = await submitBatchEntries(batchInputs, act.addEntryAction, {
-      concurrency: 3,
-      onRowSettled: (res) => {
-        setAnkiRowStatus((prev) => ({
-          ...prev,
-          [res.id]: { state: res.ok ? "saved" : "failed", error: res.error },
-        }));
+    const settled = await submitBatchEntries(
+      batchInputs,
+      act.addEntriesBatchAction,
+      {
+        onRowSettled: (res) => {
+          setAnkiRowStatus((prev) => ({
+            ...prev,
+            [res.id]: { state: res.ok ? "saved" : "failed", error: res.error },
+          }));
+        },
       },
-    });
+    );
 
     setAnkiSaving(false);
     const failed = settled.filter((r) => !r.ok).length;

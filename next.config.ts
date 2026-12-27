@@ -2,6 +2,11 @@ import type { NextConfig } from "next";
 import conceptCatalog from "./lib/concept-catalog-current.json";
 const settings: NextConfig = {
   poweredByHeader: false,
+  outputFileTracingIncludes: {
+    "/api/anki/parse": ["./lib/anki-apkg-worker.mjs"],
+    "/api/anki/export": ["./lib/anki-apkg-worker.mjs"],
+    "/settings/export/anki": ["./lib/anki-apkg-worker.mjs"],
+  },
   async headers() {
     return [
       {

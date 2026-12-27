@@ -120,6 +120,7 @@ test("BANK_SOURCES and BANK_DIFFICULTIES expose the canonical bank filter values
     "confident_miss",
     "due_week",
     "saved",
+    "noted",
     "all",
   ]);
   assert.deepEqual(BANK_DIFFICULTIES, ["any", "easy", "medium", "hard"]);

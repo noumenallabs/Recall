@@ -10,10 +10,18 @@ import {
   type RuntimeTiming,
 } from "./session";
 import type { BankDifficulty, BankSource, SetSize } from "./paged-run";
+import type { BookmarkTag, BookmarkTagSummary } from "./bookmark-tags";
 import type { CustomRun, CustomRunStatus } from "./custom-runs";
 import type { TextSizePref, ThemePref } from "./reading-prefs";
+import type { MockPracticeScope } from "./mock-practice-scope";
 
-export type { TextSizePref, ThemePref };
+export type {
+  BookmarkTag,
+  BookmarkTagSummary,
+  MockPracticeScope,
+  TextSizePref,
+  ThemePref,
+};
 
 // Typed wrappers over the traps.* RPCs. Identity always comes from the server
 // session (asVerified sets request.jwt.claims); nothing here trusts the client.
@@ -114,6 +122,7 @@ export type StudyProfile = {
   textSize?: TextSizePref;
   targetSitting: string | null;
   dailyMinutes: number;
+  weeklySchedule?: number[] | null;
   reminderTz: string;
   reminderEnabled: boolean;
   reminderChannel: ReminderChannel;
@@ -131,6 +140,7 @@ export type StudyProfile = {
 export type SavedPlanner = {
   targetSitting: string | null;
   dailyMinutes: number;
+  weeklySchedule?: number[] | null;
   dailyTarget: number;
   missedDays: number;
 };
@@ -187,6 +197,14 @@ export type Graded = {
   leech?: LeechNotice | null;
   saved?: boolean;
   note?: string | null;
+  tags?: string[];
+  contrastCard?: ContrastCard | null;
+  customRunUpdated?: boolean;
+};
+export type AnswerCustomRunInput = {
+  runId: string;
+  resumeHash?: string | null;
+  resumeItemId?: string | null;
 };
 export type AnswerBatchInput = {
   itemId: string;
@@ -212,6 +230,16 @@ export type AnswerBatchItemResult =
       stop?: boolean;
       error?: string;
     };
+export type AddEntriesBatchInput = {
+  conceptId: string | null;
+  notListedSubject: string | null;
+  questionNo: string | null;
+  keyDisputed: boolean;
+  requestKey: string | null;
+};
+export type AddEntriesBatchItemResult =
+  | { requestKey: string | null; ok: true; id: string }
+  | { requestKey: string | null; ok: false; error: string };
 export type HuntItem = {
   itemId: string;
   versionId: string;
@@ -235,13 +263,20 @@ export type QuizItem = HuntItem & {
   subject: string | null;
   intervalPreview?: IntervalPreview | null;
 };
+export type DailyEmptyReason =
+  | "daily_target_done"
+  | "cap_reached"
+  | "no_items_available";
 export type Daily = {
   items: QuizItem[];
   due: number;
   fresh: number;
   doneToday: number;
+  doneReviewsToday?: number;
+  doneNewToday?: number;
   size: number;
   extra: boolean;
+  emptyReason?: DailyEmptyReason | null;
 };
 export type Diagnostic = {
   kind: "baseline" | "recheck";
@@ -309,6 +344,30 @@ export type ProgressPacing = {
   };
   bySubject: SubjectPacingRow[];
 };
+export type HomeBaselineSummary = {
+  finishedAt: string | null;
+  total: number;
+  answered: number;
+};
+export type HomeProgress = {
+  dailySize: number;
+  answered: number;
+  recheckOpen: boolean;
+  baseline: HomeBaselineSummary | null;
+};
+export type AnswerChangeKind =
+  | "right_to_wrong"
+  | "wrong_to_right"
+  | "wrong_to_wrong";
+export type ProgressAnswerChangesSummary = {
+  mocksTracked: number;
+  trackedCount: number;
+  totalChanged: number;
+  rightToWrong: number;
+  wrongToRight: number;
+  wrongToWrong: number;
+  netMarks: number;
+};
 export type Progress = {
   streak: number;
   answered: number;
@@ -320,6 +379,7 @@ export type Progress = {
   subjects: SubjectScore[];
   retention: { answered: number; correct: number };
   pacing?: ProgressPacing | null;
+  answerChanges?: ProgressAnswerChangesSummary | null;
   baseline: DiagnosticResult | null;
   recheck: DiagnosticResult | null;
   comparison: DiagnosticComparison | null;
@@ -448,6 +508,21 @@ export type QuestionIssueRow = {
   conceptTitle: string | null;
   subject: string | null;
 };
+export type BugReportRow = {
+  id: string;
+  category: "sync_offline" | "account_access" | "ui_bug" | "other";
+  description: string;
+  status: QuestionIssueStatus;
+  context: {
+    route?: string;
+    examMode?: "neetpg" | "inicet";
+    appVersion?: string;
+    online?: boolean;
+  };
+  createdAt: string;
+  resolvedAt: string | null;
+  resolutionNote: string | null;
+};
 export type ContrastCard = {
   cardId: string;
   versionId: string;
@@ -467,6 +542,7 @@ export type CustomMockConfig = {
   subjectSummary: string;
   sources: BankSource[];
   difficulty: BankDifficulty;
+  savedTags?: string[] | null;
   requestedCount: number;
   durationMinutes: number;
 };
@@ -475,6 +551,7 @@ export type StartCustomBlockInput = {
   subjects: string[] | null;
   sources: BankSource[];
   difficulty: BankDifficulty;
+  savedTags?: string[] | null;
   count: number;
   durationMinutes: number;
 };
@@ -498,6 +575,8 @@ export type ServerMockItem = {
   stem: string;
   options: string[];
   selectedIndices: number[];
+  initialSelectedIndices?: number[] | null;
+  changeCount?: number;
   confidence: "sure" | "unsure" | "guess" | null;
   marked: boolean;
   visited: boolean;
@@ -542,6 +621,16 @@ export type MockTimingSummary = {
   rushedWrongCount: number;
   bySection: MockSectionTiming[];
 };
+export type MockAnswerChangesSummary = {
+  trackedCount: number;
+  totalChanged: number;
+  rightToWrong: number;
+  wrongToRight: number;
+  wrongToWrong: number;
+  rightToWrongMarks: number;
+  wrongToRightMarks: number;
+  netMarks: number;
+};
 export type ServerMockResult = {
   sessionId: string;
   profileId: MockProfileId;
@@ -556,6 +645,7 @@ export type ServerMockResult = {
   markCorrect: number;
   markWrong: number;
   timing?: MockTimingSummary | null;
+  answerChanges?: MockAnswerChangesSummary | null;
   byConfidence: {
     sure: MockConfidenceStat;
     unsure: MockConfidenceStat;
@@ -704,11 +794,23 @@ export type BankConcept = {
   correct: number;
   wrong: number;
 };
+export type BankQuestionMatch = {
+  itemId: string;
+  conceptId: string;
+  title: string;
+  subject: string;
+  stemPreview: string;
+};
 export type BankFilter = "unseen" | "wrong" | "all";
 export const bankSubjects = () =>
   rpc<BankSubject[]>("select traps.bank_subjects() as r");
 export const bankConcepts = (subject: string) =>
   rpc<BankConcept[]>("select traps.bank_concepts($1) as r", [subject]);
+export const searchBankQuestions = (query: string, limit = 8) =>
+  rpc<BankQuestionMatch[]>("select traps.search_bank_questions($1,$2) as r", [
+    query,
+    limit,
+  ]);
 export type ActivityDay = { day: string; answered: number; correct: number };
 async function activity(days = 14): Promise<ActivityDay[] | null> {
   return optionalRpc<ActivityDay[]>("select traps.activity($1) as r", [days]);
@@ -748,8 +850,21 @@ export const suspendedItems = () =>
   optionalRpc<SuspendedItemRow[]>("select traps.suspended_items() as r");
 const queueCounts = () =>
   optionalRpc<QueueCounts>("select traps.queue_counts() as r");
-export const queueSet = (queue: QueueName, limit = 10) =>
-  optionalRpc<QuizItem[]>("select traps.queue_set($1,$2) as r", [queue, limit]);
+export const queueSet = (
+  queue: QueueName,
+  limit = 10,
+  subject: string | null = null,
+) =>
+  subject === null
+    ? optionalRpc<QuizItem[]>("select traps.queue_set($1,$2) as r", [
+        queue,
+        limit,
+      ])
+    : optionalRpc<QuizItem[]>("select traps.queue_set($1,$2,$3) as r", [
+        queue,
+        limit,
+        subject,
+      ]);
 export const conceptClearance = (conceptId: string) =>
   optionalRpc<ConceptClearance>("select traps.concept_clearance($1) as r", [
     conceptId,
@@ -761,10 +876,70 @@ export const toggleSavedItem = (itemId: string) =>
     "select traps.toggle_saved_item($1::uuid) as r",
     [itemId],
   );
+export type ToggleSavedItemTagResult = {
+  itemId: string;
+  tagKey: string;
+  attached: boolean;
+  tags: string[];
+};
+export const listBookmarkTags = (
+  subjects: string[] | null = null,
+  difficulty: BankDifficulty = "any",
+) =>
+  optionalRpc<BookmarkTagSummary>(
+    "select traps.list_bookmark_tags($1::text[],$2) as r",
+    [subjects, difficulty],
+  );
+export const getSavedItemTags = (itemIds: string[] | null = null) =>
+  optionalRpc<Record<string, string[]>>(
+    "select traps.get_saved_item_tags($1::uuid[]) as r",
+    [itemIds],
+  );
+export const createBookmarkTag = (label: string) =>
+  optionalRpc<BookmarkTag>("select traps.create_bookmark_tag($1) as r", [
+    label,
+  ]);
+export const renameBookmarkTag = (tagId: string, label: string) =>
+  optionalRpc<BookmarkTag>(
+    "select traps.rename_bookmark_tag($1::uuid,$2) as r",
+    [tagId, label],
+  );
+export const deleteBookmarkTag = (tagId: string) =>
+  optionalRpc<boolean>("select traps.delete_bookmark_tag($1::uuid) as r", [
+    tagId,
+  ]);
+export const toggleSavedItemTag = (itemId: string, tagKey: string) =>
+  optionalRpc<ToggleSavedItemTagResult>(
+    "select traps.toggle_saved_item_tag($1::uuid,$2) as r",
+    [itemId, tagKey],
+  );
+export const setSavedItemTags = (itemId: string, tags: string[]) =>
+  optionalRpc<{ itemId: string; tags: string[] }>(
+    "select traps.set_saved_item_tags($1::uuid,$2::text[]) as r",
+    [itemId, tags],
+  );
 export type QuestionNoteEntry = {
   note: string;
   createdAt: string;
   updatedAt: string;
+};
+export type QuestionNoteListItem = {
+  itemId: string;
+  conceptId: string;
+  title: string;
+  subject: string | null;
+  stem: string;
+  note: string;
+  createdAt: string;
+  updatedAt: string;
+};
+export type QuestionNoteCursor = { updatedAt: string; itemId: string };
+export type QuestionNoteSearchPage = {
+  items: QuestionNoteListItem[];
+  totalMatching: number;
+  totalNotes: number;
+  hasMore: boolean;
+  nextCursor: QuestionNoteCursor | null;
 };
 export type SaveQuestionNoteResult = {
   itemId: string;
@@ -780,6 +955,25 @@ export const getQuestionNotes = (itemIds: string[] | null = null) =>
   optionalRpc<Record<string, QuestionNoteEntry>>(
     "select traps.get_question_notes($1::uuid[]) as r",
     [itemIds],
+  );
+export const searchQuestionNotes = (
+  input: {
+    query?: string | null;
+    subject?: string | null;
+    afterUpdatedAt?: string | null;
+    afterItemId?: string | null;
+    limit?: number;
+  } = {},
+) =>
+  optionalRpc<QuestionNoteSearchPage>(
+    "select traps.search_question_notes($1,$2,$3::timestamptz,$4::uuid,$5) as r",
+    [
+      input.query ?? null,
+      input.subject ?? null,
+      input.afterUpdatedAt ?? null,
+      input.afterItemId ?? null,
+      input.limit ?? 10,
+    ],
   );
 export const bankSourceCounts = (subjects: string[] | null = null) =>
   optionalRpc<BankSourceCounts>(
@@ -800,13 +994,14 @@ export const bankPage = (input: {
   concept?: string | null;
   sources?: BankSource[];
   difficulty?: BankDifficulty;
+  savedTags?: string[] | null;
   seed: string;
   afterHash?: string | null;
   afterId?: string | null;
   limit?: number;
 }) =>
   optionalRpc<BankPage>(
-    "select traps.bank_page($1::text[],$2,$3::text[],$4,$5,$6,$7::uuid,$8) as r",
+    "select traps.bank_page($1::text[],$2,$3::text[],$4,$5,$6,$7::uuid,$8,$9::text[]) as r",
     [
       input.subjects ?? null,
       input.concept ?? null,
@@ -816,32 +1011,41 @@ export const bankPage = (input: {
       input.afterHash ?? null,
       input.afterId ?? null,
       input.limit ?? 10,
+      input.savedTags && input.savedTags.length > 0 ? input.savedTags : null,
     ],
   );
 export const bankPoolSourceCounts = (
   subjects: string[] | null = null,
   concept: string | null = null,
   difficulty: BankDifficulty = "any",
+  savedTags: string[] | null = null,
 ) =>
   optionalRpc<BankSourceCounts>(
-    "select traps.bank_pool_source_counts($1::text[],$2,$3) as r",
-    [subjects, concept, difficulty],
+    "select traps.bank_pool_source_counts($1::text[],$2,$3,$4::text[]) as r",
+    [
+      subjects,
+      concept,
+      difficulty,
+      savedTags && savedTags.length > 0 ? savedTags : null,
+    ],
   );
 export const createCustomRun = (input: {
   subjects?: string[] | null;
   sources?: BankSource[];
   difficulty?: BankDifficulty;
+  savedTags?: string[] | null;
   checkpointSize?: SetSize;
   seed?: string | null;
 }) =>
   optionalRpc<CustomRun>(
-    "select traps.create_custom_run($1::text[],$2::text[],$3,$4,$5) as r",
+    "select traps.create_custom_run($1::text[],$2::text[],$3,$4,$5,$6::text[]) as r",
     [
       input.subjects && input.subjects.length > 0 ? input.subjects : null,
       input.sources && input.sources.length > 0 ? input.sources : ["all"],
       input.difficulty ?? "any",
       input.checkpointSize ?? 20,
       input.seed ?? null,
+      input.savedTags && input.savedTags.length > 0 ? input.savedTags : null,
     ],
   );
 export const getCustomRun = (runId: string) =>
@@ -875,6 +1079,8 @@ const subjectReadiness = () =>
   optionalRpc<SubjectReadinessRow[]>("select traps.subject_readiness() as r");
 export const myQuestionIssues = () =>
   optionalRpc<QuestionIssueRow[]>("select traps.my_question_issues() as r");
+export const myBugReports = () =>
+  optionalRpc<BugReportRow[]>("select traps.my_bug_reports() as r");
 const resolvedIssuesCount = () =>
   optionalRpc<number>("select traps.resolved_issues_count() as r");
 
@@ -901,6 +1107,8 @@ export const contrastSet = (cardId: string, limit = 5) =>
 export type MockAnswerInput = {
   itemIndex: number;
   selectedIndices: number[];
+  initialSelectedIndices?: number[] | null;
+  changeCount?: number;
   confidence: "sure" | "unsure" | "guess" | null;
   marked: boolean;
   visited: boolean;
@@ -915,6 +1123,8 @@ export const startCustomBlock = (input: StartCustomBlockInput) =>
       subjects: input.subjects,
       sources: input.sources,
       difficulty: input.difficulty,
+      savedTags:
+        input.savedTags && input.savedTags.length > 0 ? input.savedTags : null,
       count: input.count,
       durationMinutes: input.durationMinutes,
     }),
@@ -973,6 +1183,9 @@ export type MockReviewItem = {
   stem: string;
   options: { text: string; rationale: string | null }[];
   selectedIndices: number[];
+  initialSelectedIndices?: number[] | null;
+  changeCount?: number;
+  answerChange?: AnswerChangeKind | null;
   answerIndices: number[];
   confidence: "sure" | "unsure" | "guess" | null;
   marked: boolean;
@@ -981,17 +1194,23 @@ export type MockReviewItem = {
   targetSeconds?: number;
   saved?: boolean;
   note?: string | null;
+  tags?: string[];
 };
 /** All items in a submitted mock with outcomes, keys, and rationales. Refused before submission. */
 export const mockReview = (sessionId: string) =>
   optionalRpc<MockReviewItem[]>("select traps.mock_review($1::uuid) as r", [
     sessionId,
   ]);
-/** The mock's Sure-and-wrong questions as a practice set (no keys). */
-export const mockMissesSet = (sessionId: string, limit = 20) =>
-  optionalRpc<QuizItem[]>("select traps.mock_misses_set($1::uuid,$2) as r", [
+/** Matching questions from a submitted mock as a practice set (no keys). Defaults to Sure-and-wrong. */
+export const mockMissesSet = (
+  sessionId: string,
+  limit = 200,
+  scope: MockPracticeScope = "sure_wrong",
+) =>
+  optionalRpc<QuizItem[]>("select traps.mock_misses_set($1::uuid,$2,$3) as r", [
     sessionId,
     limit,
+    scope,
   ]);
 /** Questions answered Sure at baseline and missed on the day-30 recheck (same version), as a practice set. */
 export const recheckDroppedSet = (limit = 20) =>
@@ -1062,6 +1281,15 @@ export async function addEntry(input: {
     ],
   );
 }
+export async function addEntriesBatch(
+  gtId: string,
+  entries: AddEntriesBatchInput[],
+): Promise<AddEntriesBatchItemResult[] | null> {
+  return rpc<AddEntriesBatchItemResult[]>(
+    "select traps.add_entries_batch($1::uuid,$2::jsonb) as r",
+    [gtId, JSON.stringify(entries)],
+  );
+}
 export const removeEntry = (id: string) =>
   exec("select traps.remove_entry($1::uuid) as r", [id]);
 export async function answer(input: {
@@ -1072,24 +1300,47 @@ export async function answer(input: {
   mode: Mode;
   requestKey: string | null;
   elapsedMs?: number | null;
+  customRun?: AnswerCustomRunInput | null;
 }) {
   const elapsedMs =
     typeof input.elapsedMs === "number" && Number.isFinite(input.elapsedMs)
       ? Math.min(600_000, Math.max(0, Math.round(input.elapsedMs)))
       : null;
-  const graded = await rpc<Graded>(
-    "select traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,$6::uuid,$7::int) as r",
-    [
-      input.itemId,
-      input.versionId,
-      input.selectedIndices,
-      input.confidence,
-      input.mode,
-      input.requestKey,
-      elapsedMs,
-    ],
-    "answer",
-  );
+  const customRun = input.customRun ?? null;
+  let graded: Graded | null;
+  try {
+    graded = await rpc<Graded>(
+      "select traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,$6::uuid,$7::int,$8::uuid,$9,$10::uuid) as r",
+      [
+        input.itemId,
+        input.versionId,
+        input.selectedIndices,
+        input.confidence,
+        input.mode,
+        input.requestKey,
+        elapsedMs,
+        customRun?.runId ?? null,
+        customRun?.resumeHash ?? null,
+        customRun?.resumeItemId ?? null,
+      ],
+      "answer",
+    );
+  } catch (e) {
+    if (errorCode(e) !== "42883") throw e;
+    graded = await rpc<Graded>(
+      "select traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,$6::uuid,$7::int) as r",
+      [
+        input.itemId,
+        input.versionId,
+        input.selectedIndices,
+        input.confidence,
+        input.mode,
+        input.requestKey,
+        elapsedMs,
+      ],
+      "answer",
+    );
+  }
   if (!graded) return null;
   const sources = graded.sources.flatMap((s) => {
     try {
@@ -1153,11 +1404,12 @@ export const studyProfile = () =>
 export const savePlanner = (
   targetSitting: string | null,
   dailyMinutes: number,
+  weeklySchedule: number[] | null = null,
 ) =>
-  rpc<SavedPlanner>("select traps.save_planner($1::date,$2) as r", [
-    targetSitting,
-    dailyMinutes,
-  ]);
+  rpc<SavedPlanner>(
+    "select traps.save_planner($1::date,$2,$3::smallint[]) as r",
+    [targetSitting, dailyMinutes, weeklySchedule],
+  );
 export const savePushSubscription = (input: {
   endpoint: string;
   p256dh: string;
@@ -1201,7 +1453,7 @@ function unwrapRow<T>(result: { rows: unknown[] } | undefined): T | null {
 
 export type HomeBundle = {
   trapSummary: TodayTrapSummary | null;
-  progress: Progress | null;
+  progress: HomeProgress | null;
   home: Home | null;
   activity: ActivityDay[] | null;
   onboarding: import("./onboarding").OnboardingState | null;
@@ -1311,6 +1563,7 @@ export type ProgressBundle = {
   activity: ActivityDay[] | null;
   readiness: SubjectReadinessRow[] | null;
   profile: StudyProfile | null;
+  recentMocks?: RecentMockRow[] | null;
 };
 
 /** Loads all Mark sheet datasets in one reviewDb checkout and round trip, sharing one adaptive plan and falling back on 42883. */
@@ -1333,6 +1586,7 @@ export async function progressBundle(): Promise<ProgressBundle | null> {
     "select traps.activity(60) as r",
     "select traps.subject_readiness() as r",
     "select traps.study_profile() as r",
+    "select traps.recent_mocks(10) as r",
   ];
   try {
     const res = await asVerifiedOnceBatch(sqls, "progress");
@@ -1345,18 +1599,21 @@ export async function progressBundle(): Promise<ProgressBundle | null> {
       activity: unwrapRow<ActivityDay[]>(res[4]),
       readiness: unwrapRow<SubjectReadinessRow[]>(res[5]),
       profile: unwrapRow<StudyProfile>(res[6]),
+      recentMocks: unwrapRow<RecentMockRow[]>(res[7]),
     };
   } catch (e) {
     if (errorCode(e) !== "42883") throw e;
-    const [prog, h, ob, ov, act, readiness, profile] = await Promise.all([
-      progress(),
-      home(),
-      onboardingState(),
-      overview(),
-      activity(60),
-      subjectReadiness(),
-      studyProfile(),
-    ]);
+    const [prog, h, ob, ov, act, readiness, profile, recent] =
+      await Promise.all([
+        progress(),
+        home(),
+        onboardingState(),
+        overview(),
+        activity(60),
+        subjectReadiness(),
+        studyProfile(),
+        recentMocks(10),
+      ]);
     return {
       progress: prog,
       home: h,
@@ -1365,6 +1622,7 @@ export async function progressBundle(): Promise<ProgressBundle | null> {
       activity: act,
       readiness,
       profile,
+      recentMocks: recent,
     };
   }
 }
@@ -1452,7 +1710,7 @@ export async function mockBundle(): Promise<MockBundle | null> {
   const sqls = [
     "select traps.student_prefs() as r",
     "select traps.active_mock() as r",
-    "select traps.recent_mocks(5) as r",
+    "select traps.recent_mocks(10) as r",
   ];
   try {
     const res = await asVerifiedOnceBatch(sqls, "mock");
@@ -1466,7 +1724,7 @@ export async function mockBundle(): Promise<MockBundle | null> {
     if (errorCode(e) !== "42883") throw e;
     // Resolve activeMock first so any expired session auto-submits before recentMocks is read.
     const [prefs, active] = await Promise.all([studentPrefs(), activeMock()]);
-    const recent = await recentMocks(5);
+    const recent = await recentMocks(10);
     return { prefs, activeMock: active, recentMocks: recent };
   }
 }
@@ -1564,6 +1822,7 @@ export type BankPracticeBundleInput = {
   concept?: string | null;
   sources?: BankSource[];
   difficulty?: BankDifficulty;
+  savedTags?: string[] | null;
   seed: string;
   afterHash?: string | null;
   afterId?: string | null;
@@ -1584,7 +1843,7 @@ export async function bankPracticeBundle(
   const statements: { sql: string; args?: unknown[] }[] = [
     { sql: "select traps.get_set_size() as r" },
     {
-      sql: "select traps.bank_page($1::text[],$2,$3::text[],$4,$5,$6,$7::uuid,$8) as r",
+      sql: "select traps.bank_page($1::text[],$2,$3::text[],$4,$5,$6,$7::uuid,$8,$9::text[]) as r",
       args: [
         input.subjects ?? null,
         input.concept ?? null,
@@ -1594,6 +1853,7 @@ export async function bankPracticeBundle(
         input.afterHash ?? null,
         input.afterId ?? null,
         input.limit ?? 10,
+        input.savedTags && input.savedTags.length > 0 ? input.savedTags : null,
       ],
     },
     ...(input.conceptsSubject

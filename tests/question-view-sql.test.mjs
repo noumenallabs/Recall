@@ -546,3 +546,381 @@ test("SQL question_view and next_interval match PL/pgSQL output across new, sche
   ).rows[0];
   assert.deepEqual(sWrong, { interval_days: 1, diff: 1, reps: 0, lapses: 1 });
 });
+
+test("traps.question_views contract, byte-for-byte parity with question_view, and batch RPC callers", async (t) => {
+  const { db, as, call, student, qRows, versionByItem } = await setupDb(true);
+  t.after(async () => {
+    await db.close();
+  });
+
+  // 1. Verify pg_proc contract and revoked permissions on traps.question_views(uuid[]).
+  const qvs = (
+    await db.query(
+      `select l.lanname, p.prosecdef, p.provolatile, p.proconfig, p.proretset
+       from pg_proc p join pg_language l on l.oid = p.prolang
+       where p.oid = 'traps.question_views(uuid[])'::regprocedure`,
+    )
+  ).rows[0];
+  assert.equal(qvs.lanname, "sql", "traps.question_views must be language sql");
+  assert.equal(
+    qvs.prosecdef,
+    true,
+    "traps.question_views must be security definer",
+  );
+  assert.equal(qvs.provolatile, "s", "traps.question_views must be stable");
+  assert.equal(
+    qvs.proretset,
+    true,
+    "traps.question_views must be a table-valued (set-returning) function",
+  );
+  assert.ok(
+    (qvs.proconfig ?? []).includes("plan_cache_mode=auto"),
+    "traps.question_views must set plan_cache_mode=auto",
+  );
+  assert.ok(
+    (qvs.proconfig ?? []).some((c) => c.startsWith("search_path=")),
+    "traps.question_views must pin search_path",
+  );
+
+  const openRoles = (
+    await db.query(
+      `select r.rolname
+       from (values ('recall_web'), ('recall_student'), ('recall_agent'), ('recall_lead'), ('recall_auth_runtime')) r(rolname)
+       where has_function_privilege(r.rolname, 'traps.question_views(uuid[])'::regprocedure, 'execute')`,
+    )
+  ).rows;
+  assert.deepEqual(
+    openRoles,
+    [],
+    "traps.question_views must stay closed to non-owner roles",
+  );
+
+  // 2. Verify updated multi-item RPCs invoke traps.question_views and keep caller plan_cache_mode.
+  const batchRpcs = [
+    "daily_set",
+    "bank_page",
+    "queue_set",
+    "recheck_dropped_set",
+    "mock_misses_set",
+    "start_diagnostic",
+  ];
+  const defs = (
+    await db.query(
+      `select p.proname, pg_get_functiondef(p.oid) as def
+       from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+       where n.nspname = 'traps' and p.proname = any($1::text[])`,
+      [batchRpcs],
+    )
+  ).rows;
+  assert.equal(
+    defs.length,
+    batchRpcs.length,
+    "all target batch RPCs must exist",
+  );
+  for (const row of defs) {
+    assert.match(
+      row.def,
+      /traps\.question_views\s*\(/,
+      `${row.proname} must call traps.question_views`,
+    );
+    assert.doesNotMatch(
+      row.def,
+      /traps\.question_view\s*\(/,
+      `${row.proname} must not call per-row traps.question_view`,
+    );
+  }
+
+  // 3. Publish an additional multi-select question so both single-select and multi-select are covered.
+  const multiBody = {
+    itemId: "MED-qv-multi-1",
+    conceptId: "MED-qv-1",
+    title: "Multi Select Q",
+    stem: "Select all true statements about this condition.",
+    options: [0, 1, 2, 3].map((i) => ({
+      text: `Multi option ${i}`,
+      rationale: `Rationale ${i}`,
+    })),
+    formatVersion: 1,
+    selectionKind: "multiple",
+    answerIndices: [0, 2],
+    anchors: [],
+  };
+  const agent = (
+    await db.query(
+      "select user_id from gate.members where role = 'agent_service' limit 1",
+    )
+  ).rows[0].user_id;
+  const reviewers = (
+    await db.query("select user_id from gate.members where role = 'reviewer'")
+  ).rows.map((r) => r.user_id);
+  const lead = (
+    await db.query(
+      "select user_id from gate.members where role = 'lead_reviewer' limit 1",
+    )
+  ).rows[0].user_id;
+  await as(
+    agent,
+    "recall_agent",
+    "select * from study_api.import_draft_packet($1, $2::jsonb)",
+    [
+      "qv-multi-fixture",
+      JSON.stringify([{ kind: "question", tier: "C", body: multiBody }]),
+    ],
+  );
+  const prevVersions = [...versionByItem.values()];
+  const multiVersion = (
+    await db.query(
+      "select version_id from gate.draft_packet_entries where version_id <> all($1::uuid[])",
+      [prevVersions],
+    )
+  ).rows[0].version_id;
+  for (const r of reviewers) {
+    await as(
+      r,
+      "recall_web",
+      "select study_api.submit_review($1, $2, $3, array[true,true,true], 14)",
+      [multiVersion, "approve", "Reviewed"],
+    );
+  }
+  await as(lead, "recall_lead", "select study_api.attest_rights($1, $2)", [
+    multiVersion,
+    "Rights verified",
+  ]);
+  await as(lead, "recall_lead", "select study_api.release($1::uuid[])", [
+    [...prevVersions, multiVersion],
+  ]);
+
+  const allQRows = (
+    await db.query(
+      "select item_id, version_id, concept_id, body from traps.published where kind = 'question' order by concept_id, body->>'itemId'",
+    )
+  ).rows;
+  const multiRow = allQRows.find((r) => r.body.selectionKind === "multiple");
+  assert.ok(multiRow, "multi-select question must be published");
+
+  // Seed diverse schedule states: new (qRows[0]), lapsed (qRows[1]), aged (qRows[2]),
+  // capped (qRows[3]), same-day (qRows[4]), and multi-select aged (multiRow).
+  await db.query(
+    `insert into traps.item_schedule (student_id, item_id, concept_id, interval_days, due_on, reps, lapses, last_at)
+     values
+      ($1, $2, $3, 1, traps.today() - 1, 0, 1, clock_timestamp() - interval '2 days'),
+      ($1, $4, $5, 8, traps.today() - 1, 2, 0, clock_timestamp() - interval '2 days'),
+      ($1, $6, $7, 150, traps.today() - 1, 5, 0, clock_timestamp() - interval '5 days'),
+      ($1, $8, $9, 10, traps.today() + 10, 2, 0, clock_timestamp()),
+      ($1, $10, $11, 6, traps.today() - 1, 2, 0, clock_timestamp() - interval '3 days')`,
+    [
+      student,
+      qRows[1].item_id,
+      qRows[1].concept_id,
+      qRows[2].item_id,
+      qRows[2].concept_id,
+      qRows[3].item_id,
+      qRows[3].concept_id,
+      qRows[4].item_id,
+      qRows[4].concept_id,
+      multiRow.item_id,
+      multiRow.concept_id,
+    ],
+  );
+
+  const fetchBatchAndSingle = async (who, rows) =>
+    db.transaction(async (tx) => {
+      if (who === null) {
+        await tx.query("select set_config('request.jwt.claims', '', true)");
+      } else {
+        await tx.query("select set_config('request.jwt.claims', $1, true)", [
+          JSON.stringify({ sub: who }),
+        ]);
+      }
+      const ids = rows.map((r) => r.item_id);
+      const batchRows = (
+        await tx.query(
+          "select item_id, view from traps.question_views($1::uuid[])",
+          [ids],
+        )
+      ).rows;
+      const batchMap = new Map(batchRows.map((r) => [r.item_id, r.view]));
+      const singleMap = new Map();
+      for (const r of rows) {
+        const single = (
+          await tx.query(
+            "select traps.question_view($1::uuid, $2, $3::jsonb) as v",
+            [r.item_id, r.concept_id, JSON.stringify(r.body)],
+          )
+        ).rows[0].v;
+        singleMap.set(r.item_id, single);
+      }
+      return { batchMap, singleMap };
+    });
+
+  // 4. Verify byte-for-byte parity at default retention (90), custom retentions (80, 95), and null actor.
+  const testRows = [qRows[0], qRows[1], qRows[2], qRows[3], qRows[4], multiRow];
+  for (const retention of [90, 80, 95]) {
+    await call(
+      student,
+      "traps.set_prefs($1, $2, $3, p_desired_retention => $4)",
+      ["neetpg", true, null, retention],
+    );
+    const { batchMap, singleMap } = await fetchBatchAndSingle(
+      student,
+      testRows,
+    );
+    assert.equal(batchMap.size, testRows.length);
+    for (const r of testRows) {
+      assert.equal(
+        JSON.stringify(batchMap.get(r.item_id)),
+        JSON.stringify(singleMap.get(r.item_id)),
+        `byte-for-byte mismatch for item ${r.item_id} at desired_retention=${retention}`,
+      );
+    }
+  }
+
+  // Null actor parity
+  const nullActorRes = await fetchBatchAndSingle(null, testRows);
+  for (const r of testRows) {
+    assert.equal(
+      JSON.stringify(nullActorRes.batchMap.get(r.item_id)),
+      JSON.stringify(nullActorRes.singleMap.get(r.item_id)),
+      `null-actor mismatch for item ${r.item_id}`,
+    );
+    assert.equal(nullActorRes.batchMap.get(r.item_id).intervalPreview, null);
+  }
+
+  // Empty and missing IDs return zero rows cleanly
+  const emptyRes = (
+    await db.query("select * from traps.question_views($1::uuid[])", [[]])
+  ).rows;
+  assert.deepEqual(emptyRes, []);
+  const missingRes = (
+    await db.query("select * from traps.question_views($1::uuid[])", [
+      [crypto.randomUUID()],
+    ])
+  ).rows;
+  assert.deepEqual(missingRes, []);
+
+  // 5. Verify live RPC outputs (daily_set, bank_page, queue_set, recheck_dropped_set) match traps.question_view.
+  await call(
+    student,
+    "traps.set_prefs($1, $2, $3, p_desired_retention => $4)",
+    ["neetpg", true, null, 85],
+  );
+  const verifyItemsMatchQuestionView = async (items, label, stripKeys = []) => {
+    assert.ok(items.length > 0, `${label} must return at least one item`);
+    const { singleMap } = await fetchBatchAndSingle(
+      student,
+      items.map((it) => allQRows.find((r) => r.item_id === it.itemId)),
+    );
+    for (const it of items) {
+      const actual = { ...it };
+      for (const k of stripKeys) delete actual[k];
+      assert.equal(
+        JSON.stringify(actual),
+        JSON.stringify(singleMap.get(it.itemId)),
+        `${label} payload mismatch for ${it.itemId}`,
+      );
+    }
+  };
+
+  const dailyRes = await call(student, "traps.daily_set(false)");
+  await verifyItemsMatchQuestionView(dailyRes.items, "daily_set(false)");
+
+  const seedHex = "0123456789abcdef0123456789abcdef";
+  const bankRes = await call(
+    student,
+    "traps.bank_page(null, null, array['all'], 'any', $1, null, null, 10)",
+    [seedHex],
+  );
+  await verifyItemsMatchQuestionView(bankRes.items, "bank_page", ["posHash"]);
+
+  // Trigger a recent mistake so queue_set('recent_mistakes') returns an item
+  await call(
+    student,
+    "traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,$6::uuid)",
+    [
+      qRows[5].item_id,
+      versionByItem.get(qRows[5].item_id),
+      [0],
+      "sure",
+      "practice",
+      null,
+    ],
+  );
+  const queueRes = await call(
+    student,
+    "traps.queue_set('recent_mistakes', 10)",
+  );
+  await verifyItemsMatchQuestionView(queueRes, "queue_set(recent_mistakes)");
+
+  // Complete a baseline + 30-day recheck with a Sure-at-baseline / missed-at-recheck item
+  const diagStudent = crypto.randomUUID();
+  await db.query(
+    "insert into gate.members (user_id, role, credential_verified_at) values ($1, 'student', now())",
+    [diagStudent],
+  );
+  const baseDiag = await call(
+    diagStudent,
+    "traps.start_diagnostic('baseline')",
+  );
+  assert.ok(
+    baseDiag.items.length > 0,
+    "start_diagnostic(baseline) must return items",
+  );
+  for (const it of baseDiag.items) {
+    const row = allQRows.find((r) => r.item_id === it.itemId);
+    const ans = row.body.answerIndices ?? [row.body.answerIndex];
+    await call(
+      diagStudent,
+      "traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,$6::uuid)",
+      [it.itemId, it.versionId, ans, "sure", "diagnostic", null],
+    );
+  }
+  await db.query(
+    "update traps.attempts set created_at = created_at - interval '31 days' where student_id = $1 and mode = 'diagnostic'",
+    [diagStudent],
+  );
+  await db.query(
+    "update traps.diagnostics set started_at = started_at - interval '31 days', finished_at = finished_at - interval '31 days' where student_id = $1 and kind = 'baseline'",
+    [diagStudent],
+  );
+  const recheckDiag = await call(
+    diagStudent,
+    "traps.start_diagnostic('recheck')",
+  );
+  assert.ok(
+    recheckDiag.items.length > 0,
+    "start_diagnostic(recheck) must return items",
+  );
+  for (let i = 0; i < recheckDiag.items.length; i++) {
+    const it = recheckDiag.items[i];
+    const row = allQRows.find((r) => r.item_id === it.itemId);
+    const correctAns = row.body.answerIndices ?? [row.body.answerIndex];
+    const wrongAns = row.body.selectionKind === "multiple" ? [1, 3] : [0];
+    await call(
+      diagStudent,
+      "traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,$6::uuid)",
+      [
+        it.itemId,
+        it.versionId,
+        i === 0 ? wrongAns : correctAns,
+        "sure",
+        "recheck",
+        null,
+      ],
+    );
+  }
+  const droppedRes = await call(diagStudent, "traps.recheck_dropped_set(20)");
+  assert.equal(
+    droppedRes.length,
+    1,
+    "recheck_dropped_set must return the dropped item",
+  );
+  const { singleMap: droppedSingle } = await fetchBatchAndSingle(
+    diagStudent,
+    droppedRes.map((it) => allQRows.find((r) => r.item_id === it.itemId)),
+  );
+  assert.equal(
+    JSON.stringify(droppedRes[0]),
+    JSON.stringify(droppedSingle.get(droppedRes[0].itemId)),
+    "recheck_dropped_set payload must match traps.question_view",
+  );
+});

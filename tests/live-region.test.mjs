@@ -103,6 +103,9 @@ test("BankFilterList and Palette announce updated filter counts and empty states
   assert.match(bank, /announcePolite\(message,\s*debounceMs\)/);
   assert.match(bank, /300/);
   assert.match(bank, /No subjects in this filter yet\./);
+  assert.match(bank, /Searching questions…/);
+  assert.match(bank, /Could not search questions\./);
+  assert.match(bank, /No subjects, concepts, or questions match/);
 
   const palette = src("components/ui/Palette.tsx");
   assert.match(palette, /useAnnouncer/);

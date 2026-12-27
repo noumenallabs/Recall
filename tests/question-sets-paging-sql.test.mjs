@@ -447,6 +447,10 @@ test("question-sets paging SQL (docs/QUESTION-SETS-PAGING.md)", async (t) => {
       await answer(who, c, 0, "sure"); // confident miss (and wrong)
       await answer(who, d, 1, "sure"); // right, scheduled
       await call(who, "traps.toggle_saved_item($1::uuid)", [e]);
+      await call(who, "traps.save_question_note($1::uuid, $2)", [
+        a,
+        "Mnemonic for question A",
+      ]);
       const counts = await call(
         who,
         "traps.bank_pool_source_counts($1::text[],$2,$3)",
@@ -459,6 +463,7 @@ test("question-sets paging SQL (docs/QUESTION-SETS-PAGING.md)", async (t) => {
         "confident_miss",
         "due_week",
         "saved",
+        "noted",
         "all",
       ]) {
         const served = await drainAll(who, { sources: [source], seed });
@@ -468,6 +473,7 @@ test("question-sets paging SQL (docs/QUESTION-SETS-PAGING.md)", async (t) => {
       assert.equal(counts.guessed_right, 1);
       assert.equal(counts.confident_miss, 1);
       assert.equal(counts.saved, 1);
+      assert.equal(counts.noted, 1);
       assert.equal(counts.unseen, 31 - 4);
       // "all" takes the fast path; it must serve exactly the shared definition's unheld rows.
       const flagged = (

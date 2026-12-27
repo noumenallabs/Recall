@@ -5,15 +5,20 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { searchConcepts } from "../../lib/concept-search";
 import type { ConceptEntry } from "../../lib/concept-search";
-import type { BankSubject } from "../../lib/traps";
+import type { BankQuestionMatch, BankSubject } from "../../lib/traps";
 import { practiceHref } from "../../lib/bank-links";
+import { Button } from "../ui/Button";
 import { Chip } from "../ui/Chip";
 import { useAnnouncer } from "../ui/LiveRegion";
 import { SubjectMark } from "../ui/SubjectMark";
+import type { StudentActions } from "./actions";
+import { useStudentActions } from "./actions-context";
 import { Chevron } from "./Chevron";
 
 export type BankChipFilter = "all" | "fix" | "started" | "new";
+type SearchStatus = "idle" | "loading" | "ready" | "error";
 
+const QUESTION_SEARCH_DEBOUNCE_MS = 250;
 const n = (x: number) => x.toLocaleString("en-IN");
 
 let conceptIndexPromise: Promise<ConceptEntry[]> | null = null;
@@ -35,21 +40,30 @@ export function BankFilterList({
   subjects,
   total,
   initialFilter = "all",
+  actions,
 }: {
   subjects: BankSubject[];
   total: number;
   initialFilter?: BankChipFilter;
+  actions?: Partial<Pick<StudentActions, "searchBankQuestionsAction">>;
 }) {
+  const { actions: ctxActions } = useStudentActions();
+  const searchBankQuestions =
+    actions?.searchBankQuestionsAction ?? ctxActions.searchBankQuestionsAction;
   const { announcePolite } = useAnnouncer();
   const [filter, setFilter] = useState<BankChipFilter>(initialFilter);
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState<ConceptEntry[] | null>(null);
-  const [indexStatus, setIndexStatus] = useState<
-    "idle" | "loading" | "ready" | "error"
-  >("idle");
+  const [indexStatus, setIndexStatus] = useState<SearchStatus>("idle");
+  const [questionMatches, setQuestionMatches] = useState<BankQuestionMatch[]>(
+    [],
+  );
+  const [questionStatus, setQuestionStatus] = useState<SearchStatus>("idle");
+  const [questionRetry, setQuestionRetry] = useState(0);
   const mountedRef = useRef(true);
   const hasInteractedRef = useRef(false);
   const announceModeRef = useRef<"immediate" | "debounced">("debounced");
+  const questionSeqRef = useRef(0);
 
   const term = query.trim();
 
@@ -80,6 +94,40 @@ export function BankFilterList({
     if (term.length < 2 || indexStatus !== "idle") return;
     requestConceptIndex();
   }, [term.length, indexStatus, requestConceptIndex]);
+
+  const retryQuestionSearch = useCallback(() => {
+    setQuestionRetry((count) => count + 1);
+  }, []);
+
+  // Debounced server-backed question stem search when the query has at least 3 characters.
+  useEffect(() => {
+    const seq = ++questionSeqRef.current;
+    if (term.length < 3) {
+      setQuestionMatches([]);
+      setQuestionStatus("idle");
+      return;
+    }
+    setQuestionStatus("loading");
+    const timer = setTimeout(() => {
+      searchBankQuestions(term, 8)
+        .then((res) => {
+          if (!mountedRef.current || questionSeqRef.current !== seq) return;
+          if (res.ok) {
+            setQuestionMatches(res.data);
+            setQuestionStatus("ready");
+          } else {
+            setQuestionMatches([]);
+            setQuestionStatus("error");
+          }
+        })
+        .catch(() => {
+          if (!mountedRef.current || questionSeqRef.current !== seq) return;
+          setQuestionMatches([]);
+          setQuestionStatus("error");
+        });
+    }, QUESTION_SEARCH_DEBOUNCE_MS);
+    return () => clearTimeout(timer);
+  }, [term, questionRetry, searchBankQuestions]);
 
   function selectFilter(next: BankChipFilter) {
     hasInteractedRef.current = true;
@@ -142,24 +190,60 @@ export function BankFilterList({
     if (!hasInteractedRef.current) return;
     const subjectCount = visibleSubjects.length;
     const conceptCount = conceptMatches.length;
+    const questionCount = questionMatches.length;
+    const conceptsLoading = term.length >= 2 && indexStatus === "loading";
+    const questionsLoading = term.length >= 3 && questionStatus === "loading";
+    const conceptsError = term.length >= 2 && indexStatus === "error";
+    const questionsError = term.length >= 3 && questionStatus === "error";
+
     let message: string;
     if (subjectCount === 0) {
       if (term) {
-        if (term.length >= 2 && indexStatus === "error") {
-          message = `No subjects match “${term}”. Could not load concept search.`;
-        } else if (term.length >= 2 && indexStatus === "loading") {
+        if (conceptCount > 0 || questionCount > 0) {
+          const matchedParts: string[] = [];
+          if (conceptCount > 0) {
+            matchedParts.push(
+              `${conceptCount} matching ${conceptCount === 1 ? "concept" : "concepts"}`,
+            );
+          }
+          if (questionCount > 0) {
+            matchedParts.push(
+              `${questionCount} matching ${questionCount === 1 ? "question" : "questions"}`,
+            );
+          }
+          message = `${matchedParts.join(" and ")}. No subjects match “${term}”.`;
+        } else if (conceptsLoading) {
           message = "Searching concepts…";
+        } else if (questionsLoading) {
+          message = "Searching questions…";
+        } else if (conceptsError && questionsError) {
+          message = `No subjects match “${term}”. Could not load concept or question search.`;
+        } else if (conceptsError) {
+          message = `No subjects match “${term}”. Could not load concept search.`;
+        } else if (questionsError) {
+          message = `No subjects match “${term}”. Could not search questions.`;
         } else {
-          message =
-            conceptCount > 0
-              ? `${conceptCount} matching ${conceptCount === 1 ? "concept" : "concepts"}. No subjects match “${term}”.`
-              : `No subjects or concepts match “${term}”.`;
+          message = `No subjects, concepts, or questions match “${term}”.`;
         }
       } else {
         message = "No subjects in this filter yet.";
       }
-    } else if (term && conceptCount > 0) {
-      message = `${subjectCount} ${subjectCount === 1 ? "subject" : "subjects"} and ${conceptCount} ${conceptCount === 1 ? "concept" : "concepts"} shown.`;
+    } else if (term && (conceptCount > 0 || questionCount > 0)) {
+      const parts = [
+        `${subjectCount} ${subjectCount === 1 ? "subject" : "subjects"}`,
+      ];
+      if (conceptCount > 0)
+        parts.push(
+          `${conceptCount} ${conceptCount === 1 ? "concept" : "concepts"}`,
+        );
+      if (questionCount > 0)
+        parts.push(
+          `${questionCount} ${questionCount === 1 ? "question" : "questions"}`,
+        );
+      message =
+        parts.length === 2
+          ? `${parts[0]} and ${parts[1]} shown.`
+          : `${parts[0]}, ${parts[1]}, and ${parts[2]} shown.`;
     } else {
       message = `${subjectCount} ${subjectCount === 1 ? "subject" : "subjects"} shown.`;
     }
@@ -168,9 +252,11 @@ export function BankFilterList({
   }, [
     visibleSubjects.length,
     conceptMatches.length,
+    questionMatches.length,
     filter,
     term,
     indexStatus,
+    questionStatus,
     announcePolite,
   ]);
 
@@ -236,13 +322,9 @@ export function BankFilterList({
           <p className="student-error ui-small">
             Could not load concept search. Check your connection and try again.
           </p>
-          <button
-            type="button"
-            className="ui-btn ui-btn--secondary"
-            onClick={requestConceptIndex}
-          >
+          <Button variant="secondary" onClick={requestConceptIndex}>
             Retry
-          </button>
+          </Button>
         </div>
       ) : null}
 
@@ -258,6 +340,52 @@ export function BankFilterList({
                 >
                   <span className="rd-bank-concept-row__title">{c.t}</span>
                   <span className="rd-pill">{c.s}</span>
+                  <Chevron />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {term.length >= 3 && questionStatus === "error" ? (
+        <div className="rd-bank-concepts-error" role="alert">
+          <p className="student-error ui-small">
+            Could not search questions. Check your connection and try again.
+          </p>
+          <Button variant="secondary" onClick={retryQuestionSearch}>
+            Retry
+          </Button>
+        </div>
+      ) : null}
+
+      {questionMatches.length > 0 ? (
+        <section
+          className="rd-bank-concepts rd-bank-questions"
+          aria-label="Matching questions"
+        >
+          <p className="rd-caps rd-bank-concepts__label">QUESTIONS</p>
+          <ul className="rd-bank-concepts__list">
+            {questionMatches.map((q) => (
+              <li key={q.itemId}>
+                <Link
+                  href={practiceHref(
+                    { subject: q.subject, concept: q.conceptId },
+                    "all",
+                  )}
+                  className="rd-bank-concept-row rd-bank-question-row"
+                >
+                  <span className="rd-bank-question-row__body">
+                    <span className="rd-bank-question-row__stem">
+                      {q.stemPreview}
+                    </span>
+                    <span className="rd-bank-question-row__meta">
+                      <span className="rd-pill">{q.subject}</span>
+                      <span className="rd-meta rd-bank-question-row__concept">
+                        {q.title}
+                      </span>
+                    </span>
+                  </span>
                   <Chevron />
                 </Link>
               </li>
@@ -285,18 +413,26 @@ export function BankFilterList({
       </div>
 
       {visibleSubjects.length === 0 ? (
-        term.length >= 2 && indexStatus === "error" ? (
-          <p className="rd-meta rd-bank-empty">No subjects match “{term}”.</p>
+        term && (conceptMatches.length > 0 || questionMatches.length > 0) ? (
+          <p className="rd-meta rd-bank-empty">
+            No subjects match that name. Tap a concept or question above to
+            practise it.
+          </p>
         ) : term.length >= 2 && indexStatus === "loading" ? (
           <p className="rd-meta rd-bank-empty" role="status">
             Searching concepts…
           </p>
+        ) : term.length >= 3 && questionStatus === "loading" ? (
+          <p className="rd-meta rd-bank-empty" role="status">
+            Searching questions…
+          </p>
+        ) : (term.length >= 2 && indexStatus === "error") ||
+          (term.length >= 3 && questionStatus === "error") ? (
+          <p className="rd-meta rd-bank-empty">No subjects match “{term}”.</p>
         ) : (
           <p className="rd-meta rd-bank-empty">
             {term
-              ? conceptMatches.length > 0
-                ? "No subjects match that name. Tap a concept above to practise it."
-                : `No subjects or concepts match “${term}”.`
+              ? `No subjects, concepts, or questions match “${term}”.`
               : "No subjects in this filter yet."}
           </p>
         )

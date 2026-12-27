@@ -3,6 +3,7 @@ import { readdir, readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { describe, it, test } from "node:test";
 import { buildCountdownPlan } from "../lib/countdown-planner.mjs";
+import { createSettingsSaveCoordinator } from "../lib/settings-save.mjs";
 
 async function loadMigrations(db) {
   await db.exec(await readFile("postgres/bootstrap-roles.sql", "utf8"));
@@ -486,4 +487,390 @@ test("SQL: prefs persistence, daily_set explicit caps, desired_retention scaling
       (await tx.query("select traps.suspended_items() as r")).rows[0].r,
   );
   assert.equal(pausedAfterUndo.length, 0);
+});
+
+test("SQL: daily_set enforces per-cap counts across reloads and reports emptyReason accurately", async (t) => {
+  const db = new PGlite();
+  t.after(() => db.close());
+  await loadMigrations(db);
+
+  const mkStudent = async () => {
+    const id = crypto.randomUUID();
+    await db.query(
+      "insert into gate.members(user_id, role, credential_verified_at) values($1, $2, now())",
+      [id, "student"],
+    );
+    return id;
+  };
+
+  const items = await seedQuestions(db, 30);
+  const today = (await db.query("select traps.today() as d")).rows[0].d;
+
+  // Scenario A: daily_review_cap = 5, daily_new_cap = 0 with 15 due reviews and 15 unseen
+  const sA = await mkStudent();
+  const dueA = items.slice(0, 15);
+  for (const item of dueA) {
+    await db.query(
+      `insert into traps.item_schedule(student_id, item_id, concept_id, interval_days, due_on, reps, lapses, last_at)
+       values($1, $2, $3, 10, $4::date, 2, 0, now() - interval '10 days')`,
+      [sA, item.itemId, item.conceptId, today],
+    );
+  }
+  await asStudent(db, sA, (tx) =>
+    tx.query(
+      `select traps.set_prefs('neetpg', false, null, 'Asia/Kolkata', false, 'email', 0, 5, 90, 8, 'suspend', true)`,
+    ),
+  );
+
+  const setA1 = await asStudent(
+    db,
+    sA,
+    async (tx) =>
+      (await tx.query("select traps.daily_set(false) as r")).rows[0].r,
+  );
+  assert.equal(setA1.due, 5);
+  assert.equal(setA1.fresh, 0);
+  assert.equal(setA1.items.length, 5);
+  assert.equal(setA1.emptyReason, null);
+
+  // Answer all 5 due reviews in daily mode
+  for (const q of setA1.items) {
+    await asStudent(db, sA, (tx) =>
+      tx.query(
+        `select traps.answer($1::uuid, $2::uuid, array[1]::int[], 'sure', 'daily', $3::uuid)`,
+        [q.itemId, q.versionId, crypto.randomUUID()],
+      ),
+    );
+  }
+
+  // Reloading /practice returns zero items with emptyReason = 'cap_reached'
+  const setA2 = await asStudent(
+    db,
+    sA,
+    async (tx) =>
+      (await tx.query("select traps.daily_set(false) as r")).rows[0].r,
+  );
+  assert.equal(setA2.items.length, 0);
+  assert.equal(setA2.due, 0);
+  assert.equal(setA2.fresh, 0);
+  assert.equal(setA2.doneToday, 5);
+  assert.equal(setA2.doneReviewsToday, 5);
+  assert.equal(setA2.doneNewToday, 0);
+  assert.equal(setA2.emptyReason, "cap_reached");
+
+  // Extra practice remains exempt from explicit daily caps
+  const extraA = await asStudent(
+    db,
+    sA,
+    async (tx) =>
+      (await tx.query("select traps.daily_set(true) as r")).rows[0].r,
+  );
+  assert.ok(
+    extraA.items.length > 0,
+    "extra practice should still serve items after daily cap is reached",
+  );
+  assert.equal(extraA.emptyReason, null);
+
+  // Scenario B: daily_review_cap = 3, daily_new_cap = 2 with 15 due reviews and 15 unseen
+  // Answering 3 reviews and reloading must serve 0 more reviews and 2 new items (not 2 more reviews!)
+  const sB = await mkStudent();
+  for (const item of items.slice(0, 15)) {
+    await db.query(
+      `insert into traps.item_schedule(student_id, item_id, concept_id, interval_days, due_on, reps, lapses, last_at)
+       values($1, $2, $3, 10, $4::date, 2, 0, now() - interval '10 days')`,
+      [sB, item.itemId, item.conceptId, today],
+    );
+  }
+  await asStudent(db, sB, (tx) =>
+    tx.query(
+      `select traps.set_prefs('neetpg', false, null, 'Asia/Kolkata', false, 'email', 2, 3, 90, 8, 'suspend', true)`,
+    ),
+  );
+  const setB1 = await asStudent(
+    db,
+    sB,
+    async (tx) =>
+      (await tx.query("select traps.daily_set(false) as r")).rows[0].r,
+  );
+  assert.equal(setB1.due, 3);
+  assert.equal(setB1.fresh, 2);
+
+  // Answer the 3 due reviews (first 3 items)
+  for (const q of setB1.items.slice(0, 3)) {
+    await asStudent(db, sB, (tx) =>
+      tx.query(
+        `select traps.answer($1::uuid, $2::uuid, array[1]::int[], 'sure', 'daily', $3::uuid)`,
+        [q.itemId, q.versionId, crypto.randomUUID()],
+      ),
+    );
+  }
+  const setB2 = await asStudent(
+    db,
+    sB,
+    async (tx) =>
+      (await tx.query("select traps.daily_set(false) as r")).rows[0].r,
+  );
+  assert.equal(
+    setB2.due,
+    0,
+    "reloading after reaching review cap must serve 0 additional reviews",
+  );
+  assert.equal(
+    setB2.fresh,
+    2,
+    "reloading after reaching review cap must still serve remaining new cap",
+  );
+  assert.equal(setB2.doneReviewsToday, 3);
+  assert.equal(setB2.doneNewToday, 0);
+
+  // Answer the 2 fresh items and reload -> cap_reached
+  for (const q of setB2.items) {
+    await asStudent(db, sB, (tx) =>
+      tx.query(
+        `select traps.answer($1::uuid, $2::uuid, array[1]::int[], 'sure', 'daily', $3::uuid)`,
+        [q.itemId, q.versionId, crypto.randomUUID()],
+      ),
+    );
+  }
+  const setB3 = await asStudent(
+    db,
+    sB,
+    async (tx) =>
+      (await tx.query("select traps.daily_set(false) as r")).rows[0].r,
+  );
+  assert.equal(setB3.items.length, 0);
+  assert.equal(setB3.doneReviewsToday, 3);
+  assert.equal(setB3.doneNewToday, 2);
+  assert.equal(setB3.emptyReason, "cap_reached");
+
+  // Scenario C: daily_review_cap = 5, daily_new_cap = 0 with only 2 due reviews and 28 unseen
+  // After answering the 2 due reviews, doneToday (2) < size (5), emptyReason must still be 'cap_reached'
+  const sC = await mkStudent();
+  for (const item of items.slice(0, 2)) {
+    await db.query(
+      `insert into traps.item_schedule(student_id, item_id, concept_id, interval_days, due_on, reps, lapses, last_at)
+       values($1, $2, $3, 10, $4::date, 2, 0, now() - interval '10 days')`,
+      [sC, item.itemId, item.conceptId, today],
+    );
+  }
+  await asStudent(db, sC, (tx) =>
+    tx.query(
+      `select traps.set_prefs('neetpg', false, null, 'Asia/Kolkata', false, 'email', 0, 5, 90, 8, 'suspend', true)`,
+    ),
+  );
+  const setC1 = await asStudent(
+    db,
+    sC,
+    async (tx) =>
+      (await tx.query("select traps.daily_set(false) as r")).rows[0].r,
+  );
+  assert.equal(setC1.items.length, 2);
+  for (const q of setC1.items) {
+    await asStudent(db, sC, (tx) =>
+      tx.query(
+        `select traps.answer($1::uuid, $2::uuid, array[1]::int[], 'sure', 'daily', $3::uuid)`,
+        [q.itemId, q.versionId, crypto.randomUUID()],
+      ),
+    );
+  }
+  const setC2 = await asStudent(
+    db,
+    sC,
+    async (tx) =>
+      (await tx.query("select traps.daily_set(false) as r")).rows[0].r,
+  );
+  assert.equal(setC2.items.length, 0);
+  assert.equal(setC2.doneToday, 2);
+  assert.equal(setC2.size, 5);
+  assert.equal(setC2.emptyReason, "cap_reached");
+
+  // Scenario D: default caps (null) completing daily target -> 'daily_target_done'
+  const sD = await mkStudent();
+  const setD1 = await asStudent(
+    db,
+    sD,
+    async (tx) =>
+      (await tx.query("select traps.daily_set(false) as r")).rows[0].r,
+  );
+  assert.equal(setD1.items.length, 20);
+  for (const q of setD1.items) {
+    await asStudent(db, sD, (tx) =>
+      tx.query(
+        `select traps.answer($1::uuid, $2::uuid, array[1]::int[], 'sure', 'daily', $3::uuid)`,
+        [q.itemId, q.versionId, crypto.randomUUID()],
+      ),
+    );
+  }
+  const setD2 = await asStudent(
+    db,
+    sD,
+    async (tx) =>
+      (await tx.query("select traps.daily_set(false) as r")).rows[0].r,
+  );
+  assert.equal(setD2.items.length, 0);
+  assert.equal(setD2.emptyReason, "daily_target_done");
+});
+
+describe("createSettingsSaveCoordinator", () => {
+  function makeClock() {
+    let nextId = 1;
+    const timers = new Map();
+    return {
+      setTimer(fn) {
+        const id = nextId++;
+        timers.set(id, fn);
+        return id;
+      },
+      clearTimer(id) {
+        timers.delete(id);
+      },
+      runAll() {
+        const fns = [...timers.values()];
+        timers.clear();
+        for (const fn of fns) fn();
+      },
+      pendingCount() {
+        return timers.size;
+      },
+    };
+  }
+
+  it("rolls back to the last server-confirmed snapshot after rapid keystrokes and a failed save", async () => {
+    const clock = makeClock();
+    const sent = [];
+    const rollbacks = [];
+    const coord = createSettingsSaveCoordinator({
+      initialConfirmed: {
+        dailyNewCap: 10,
+        dailyReviewCap: 40,
+        leechThreshold: 8,
+      },
+      save: async (next) => {
+        sent.push(next);
+        return { ok: false, message: "Server error" };
+      },
+      onFailure: ({ confirmed }) => rollbacks.push(confirmed),
+      setTimer: clock.setTimer,
+      clearTimer: clock.clearTimer,
+    });
+
+    // Rapid two-digit typing: '2' then '25'
+    coord.scheduleDebounced({
+      dailyNewCap: 2,
+      dailyReviewCap: 40,
+      leechThreshold: 8,
+    });
+    coord.scheduleDebounced({
+      dailyNewCap: 25,
+      dailyReviewCap: 40,
+      leechThreshold: 8,
+    });
+
+    assert.equal(clock.pendingCount(), 1);
+    clock.runAll();
+    await Promise.resolve();
+    await Promise.resolve();
+
+    assert.equal(sent.length, 1);
+    assert.equal(sent[0].dailyNewCap, 25);
+    assert.equal(rollbacks.length, 1);
+    assert.deepEqual(rollbacks[0], {
+      dailyNewCap: 10,
+      dailyReviewCap: 40,
+      leechThreshold: 8,
+    });
+  });
+
+  it("flushes a pending debounced two-digit edit immediately on blur/pagehide/unmount without double-sending", async () => {
+    const clock = makeClock();
+    const sent = [];
+    const coord = createSettingsSaveCoordinator({
+      initialConfirmed: {
+        dailyNewCap: null,
+        dailyReviewCap: null,
+        leechThreshold: 8,
+      },
+      save: async (next) => {
+        sent.push(next);
+        return { ok: true };
+      },
+      setTimer: clock.setTimer,
+      clearTimer: clock.clearTimer,
+    });
+
+    coord.scheduleDebounced({
+      dailyNewCap: 1,
+      dailyReviewCap: null,
+      leechThreshold: 8,
+    });
+    coord.scheduleDebounced({
+      dailyNewCap: 15,
+      dailyReviewCap: null,
+      leechThreshold: 8,
+    });
+    assert.equal(coord.hasPending(), true);
+
+    // Flush before the 350ms debounce timer fires (e.g. blur or unmount)
+    const p = coord.flushPending();
+    assert.ok(p !== null);
+    assert.equal(await p, true);
+    assert.equal(clock.pendingCount(), 0);
+    assert.equal(coord.hasPending(), false);
+
+    // Second flush (e.g. unmount after blur) is a no-op
+    assert.equal(coord.flushPending(), null);
+    assert.equal(sent.length, 1);
+    assert.equal(sent[0].dailyNewCap, 15);
+    assert.deepEqual(coord.getConfirmed(), {
+      dailyNewCap: 15,
+      dailyReviewCap: null,
+      leechThreshold: 8,
+    });
+  });
+
+  it("cancels pending debounced saves when invalidated or superseded by an immediate save", async () => {
+    const clock = makeClock();
+    const sent = [];
+    const coord = createSettingsSaveCoordinator({
+      initialConfirmed: {
+        dailyNewCap: 10,
+        dailyReviewCap: 40,
+        leechThreshold: 8,
+        leechAction: "suspend",
+      },
+      save: async (next) => {
+        sent.push(next);
+        return { ok: true };
+      },
+      setTimer: clock.setTimer,
+      clearTimer: clock.clearTimer,
+    });
+
+    coord.scheduleDebounced({
+      dailyNewCap: 25,
+      dailyReviewCap: 40,
+      leechThreshold: 8,
+      leechAction: "suspend",
+    });
+    coord.cancelPending();
+    assert.equal(coord.hasPending(), false);
+    assert.equal(clock.pendingCount(), 0);
+
+    coord.scheduleDebounced({
+      dailyNewCap: 25,
+      dailyReviewCap: 40,
+      leechThreshold: 8,
+      leechAction: "suspend",
+    });
+    await coord.saveImmediate({
+      dailyNewCap: 25,
+      dailyReviewCap: 40,
+      leechThreshold: 8,
+      leechAction: "warn",
+    });
+    assert.equal(clock.pendingCount(), 0);
+    assert.equal(sent.length, 1);
+    assert.equal(sent[0].leechAction, "warn");
+    assert.equal(sent[0].dailyNewCap, 25);
+  });
 });

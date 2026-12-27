@@ -236,7 +236,7 @@ test("every app/(student)/**/page.tsx route is registered in /preview/[screen]",
 
   const registered = new Map();
   for (const m of registrySrc.matchAll(
-    /slug:\s*["']([^"']+)["'][^}]*routePattern:\s*["']([^"']+)["']/g,
+    /slug:\s*['"]([^'"]+)['"][^}]*routePattern:\s*['"]([^'"]+)['"]/g,
   )) {
     registered.set(m[2], m[1]);
   }
@@ -252,7 +252,7 @@ test("every app/(student)/**/page.tsx route is registered in /preview/[screen]",
 
   const missingFromSwitch = studentPages.filter((route) => {
     const slug = registered.get(route);
-    return !new RegExp(`case\\s+["']${slug}["']\\s*:`).test(previewSrc);
+    return !new RegExp(`case\\s+['"]${slug}['"]\\s*:`).test(previewSrc);
   });
   assert.deepEqual(
     missingFromSwitch,
@@ -394,7 +394,7 @@ test("DESIGN.md documents every BottomNav NAV_ITEMS tab label and FOCUS_PATHS en
     "Expected NAV_ITEMS declaration in components/ui/BottomNav.tsx",
   );
   const navLabels = [
-    ...navItemsBlock[1].matchAll(/label:\s*["']([^"']+)["']/g),
+    ...navItemsBlock[1].matchAll(/label:\s*['"]([^'"]+)['"]/g),
   ].map((m) => m[1]);
   assert.ok(
     navLabels.length > 0,
@@ -408,7 +408,7 @@ test("DESIGN.md documents every BottomNav NAV_ITEMS tab label and FOCUS_PATHS en
     focusPathsBlock,
     "Expected FOCUS_PATHS declaration in components/ui/BottomNav.tsx",
   );
-  const focusPaths = [...focusPathsBlock[1].matchAll(/["']([^"']+)["']/g)].map(
+  const focusPaths = [...focusPathsBlock[1].matchAll(/['"]([^'"]+)['"]/g)].map(
     (m) => m[1],
   );
   assert.ok(focusPaths.length > 0, "Expected at least one path in FOCUS_PATHS");
@@ -1153,10 +1153,10 @@ test("public/help-tour/index.html declares color-scheme and dark-mode background
 test("forced-colors stylesheet is imported last, scoped to @media (forced-colors: active), and covers interactive cues", () => {
   const layoutSrc = readFileSync(join(ROOT, "app/layout.tsx"), "utf8");
   const screensIdx = layoutSrc.search(
-    /import\s+["']\.\/styles\/redesign-screens\.css["'];/,
+    /import\s+['"]\.\/styles\/redesign-screens\.css['"];/,
   );
   const forcedIdx = layoutSrc.search(
-    /import\s+["']\.\/styles\/forced-colors\.css["'];/,
+    /import\s+['"]\.\/styles\/forced-colors\.css['"];/,
   );
   assert.ok(
     screensIdx !== -1,
@@ -1275,7 +1275,6 @@ const ZERO_RAW_UI_BUTTON_FILES = [
 
 // Frozen legacy counts for untouched files; never add new entries or raise counts.
 const LEGACY_RAW_UI_BUTTON_MAX = new Map([
-  ["components/student/BankFilterList.tsx", 1],
   ["components/student/BankHub.tsx", 1],
   ["components/student/CalibrationCoach.tsx", 2],
   ["components/student/MockExamFlow.tsx", 9],

@@ -13,6 +13,7 @@ export const BANK_SOURCES = [
   "confident_miss",
   "due_week",
   "saved",
+  "noted",
   "all",
 ] as const;
 export type BankSource = (typeof BANK_SOURCES)[number];

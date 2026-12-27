@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { QuizFlow } from "./QuizFlow";
 import { FocusHeader } from "./FocusHeader";
 import { PracticeSkeleton } from "./LoadingSkeletons";
-import { Button } from "../ui/Button";
+import { Button, buttonClassName } from "../ui/Button";
 import { EmptyState } from "../ui/EmptyState";
 import { PwaManager } from "../ui/PwaManager";
 import {
@@ -13,6 +13,7 @@ import {
   type OfflineDailyPackRecord,
 } from "../../lib/offline-pack";
 import { readOfflineQueue } from "../../lib/offline-queue";
+import { buildSupportHref } from "../../lib/support";
 
 function readProfileScope(): string {
   try {
@@ -125,9 +126,19 @@ export function OfflinePracticeShell() {
                   : "Save Today’s paper offline from Home, or open it once while online to cache the current set on this device."
               }
               action={
-                <Button size="lg" onClick={() => window.location.reload()}>
-                  Try again
-                </Button>
+                <div className="error-view__actions">
+                  <Button size="lg" onClick={() => window.location.reload()}>
+                    Try again
+                  </Button>
+                  <a
+                    href={buildSupportHref({
+                      subject: "Recall offline sync issue",
+                    })}
+                    className={buttonClassName("secondary", "lg")}
+                  >
+                    Contact support
+                  </a>
+                </div>
               }
             />
           </div>

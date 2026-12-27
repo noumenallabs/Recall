@@ -4,28 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { buttonClassName } from "../ui/Button";
 import { MakerMark } from "../brand/MakerMark";
-
-const DEFAULT_SUPPORT_EMAIL = "support@noumenallabs.com";
-
-function buildSupportHref(digest: string | null): string {
-  const configuredUrl = process.env.NEXT_PUBLIC_SUPPORT_URL?.trim();
-  if (configuredUrl && /^(https?:\/\/|mailto:|\/)/i.test(configuredUrl)) {
-    if (digest && configuredUrl.startsWith("mailto:")) {
-      const sep = configuredUrl.includes("?") ? "&" : "?";
-      return `${configuredUrl}${sep}subject=${encodeURIComponent(`Recall error (${digest})`)}&body=${encodeURIComponent(`Error reference: ${digest}\n\nWhat happened:\n`)}`;
-    }
-    return configuredUrl;
-  }
-  const email =
-    process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() || DEFAULT_SUPPORT_EMAIL;
-  const subject = digest
-    ? `Recall error (${digest})`
-    : "Recall support request";
-  const body = digest
-    ? `Error reference: ${digest}\n\nWhat happened:\n`
-    : "What happened:\n";
-  return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
+import { buildSupportHref } from "../../lib/support";
 
 /**
  * Shared body of the error pages. Server errors arrive with a generic message and a digest that

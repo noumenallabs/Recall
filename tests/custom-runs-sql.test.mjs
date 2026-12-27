@@ -411,3 +411,426 @@ test("server-backed custom runs SQL: lifecycle, ownership, validation, and pagin
     s2Run.runId,
   );
 });
+
+test("traps.answer consolidates custom run progress and wrong-answer contrast card lookup", async (t) => {
+  const db = new PGlite();
+  t.after(async () => {
+    await db.close();
+  });
+
+  await db.exec(await readFile("postgres/bootstrap-roles.sql", "utf8"));
+  for (const file of (await readdir("postgres/migrations"))
+    .filter((f) => f.endsWith(".sql"))
+    .sort()) {
+    await db.exec(await readFile(`postgres/migrations/${file}`, "utf8"));
+  }
+
+  const as = (who, role, sql, args = []) =>
+    db.transaction(async (tx) => {
+      await tx.exec(`set local role ${role}`);
+      await tx.query("select set_config('request.jwt.claims', $1, true)", [
+        JSON.stringify({ sub: who }),
+      ]);
+      return tx.query(sql, args);
+    });
+  const call = async (who, expr, args = [], role = "recall_web") =>
+    (await as(who, role, `select ${expr} as r`, args)).rows[0].r;
+  const newId = async (role) => {
+    const id = crypto.randomUUID();
+    await db.query(
+      "insert into gate.members (user_id, role, credential_verified_at) values ($1, $2, now())",
+      [id, role],
+    );
+    return id;
+  };
+
+  const agent = await newId("agent_service");
+  const rev1 = await newId("reviewer");
+  const rev2 = await newId("reviewer");
+  const lead = await newId("lead_reviewer");
+  const s1 = await newId("student");
+  const s2 = await newId("student");
+
+  await as(agent, "recall_agent", "select traps.upsert_concepts($1::jsonb)", [
+    JSON.stringify(CONCEPTS),
+  ]);
+  await as(
+    agent,
+    "recall_agent",
+    "select * from study_api.import_draft_packet($1, $2::jsonb)",
+    ["custom-runs-answer-fixture", JSON.stringify(ENTRIES)],
+  );
+  const entries = (
+    await db.query("select item_id, version_id from gate.draft_packet_entries")
+  ).rows;
+  const versions = entries.map((r) => r.version_id);
+
+  // Seed a released contrast card pairing MED-cr-1 and PHR-cr-1
+  const contrastBody = {
+    conceptA: "MED-cr-1",
+    conceptB: "PHR-cr-1",
+    titleA: "Medicine Custom Run 1",
+    titleB: "Pharmacology Custom Run 1",
+    subject: "Medicine",
+    rows: [
+      { feature: "Mechanism", a: "Mechanism A", b: "Mechanism B" },
+      { feature: "Key finding", a: "Finding A", b: "Finding B" },
+      { feature: "First-line", a: "Drug A", b: "Drug B" },
+      { feature: "Trap", a: "Trap A", b: "Trap B" },
+    ],
+    tell: "Distinguish by mechanism A vs B.",
+    sources: [],
+  };
+  const cardItemId = (
+    await as(
+      agent,
+      "recall_agent",
+      "select study_api.draft($1, $2, $3, $4::jsonb)",
+      ["contrast", "C", "normal", JSON.stringify(contrastBody)],
+    )
+  ).rows[0].draft;
+  const cardVerId = (
+    await db.query("select current_version_id from gate.items where id = $1", [
+      cardItemId,
+    ])
+  ).rows[0].current_version_id;
+
+  const allVersions = [...versions, cardVerId];
+  for (const v of allVersions) {
+    for (const r of [rev1, rev2]) {
+      await as(
+        r,
+        "recall_web",
+        "select study_api.submit_review($1, $2, $3, array[true,true,true], 14)",
+        [v, "approve", "Reviewed"],
+      );
+    }
+    await as(lead, "recall_lead", "select study_api.attest_rights($1, $2)", [
+      v,
+      "Rights verified",
+    ]);
+  }
+  await as(lead, "recall_lead", "select study_api.release($1::uuid[])", [
+    allVersions,
+  ]);
+
+  const run1 = await call(
+    s1,
+    "traps.create_custom_run($1::text[],$2::text[],$3,$4,$5)",
+    [["Medicine", "Pharmacology"], ["unseen"], "any", 20, null],
+  );
+  const page = await call(
+    s1,
+    "traps.bank_page($1::text[],$2,$3::text[],$4,$5,$6,$7::uuid,$8)",
+    [
+      run1.subjects,
+      null,
+      run1.sources,
+      run1.difficulty,
+      run1.seed,
+      null,
+      null,
+      8,
+    ],
+  );
+  assert.equal(page.items.length, 8);
+  const [q0, q1, q2, q3, q4, q5, q6, q7] = page.items;
+
+  // 1. Correct answer atomically updates custom_runs and returns contrastCard: null, customRunUpdated: true
+  const key0 = crypto.randomUUID();
+  const r0 = await call(
+    s1,
+    "traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,$6::uuid,$7::int,$8::uuid,$9,$10::uuid)",
+    [
+      q0.itemId,
+      q0.versionId,
+      [1],
+      "sure",
+      "practice",
+      key0,
+      12000,
+      run1.runId,
+      q0.posHash,
+      q0.itemId,
+    ],
+  );
+  assert.equal(r0.correct, true);
+  assert.equal(r0.contrastCard, null);
+  assert.equal(r0.customRunUpdated, true);
+
+  let runState = await call(s1, "traps.get_custom_run($1::uuid)", [run1.runId]);
+  assert.equal(runState.answeredCount, 1);
+  assert.equal(runState.correctCount, 1);
+  assert.equal(runState.resumeHash, q0.posHash);
+  assert.equal(runState.resumeItemId, q0.itemId);
+
+  // 2. Idempotent requestKey replay does not double-count answered_count or correct_count
+  const r0Replay = await call(
+    s1,
+    "traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,$6::uuid,$7::int,$8::uuid,$9,$10::uuid)",
+    [
+      q0.itemId,
+      q0.versionId,
+      [1],
+      "sure",
+      "practice",
+      key0,
+      12000,
+      run1.runId,
+      q0.posHash,
+      q0.itemId,
+    ],
+  );
+  assert.equal(r0Replay.correct, true);
+  assert.equal(r0Replay.contrastCard, null);
+  assert.equal(r0Replay.customRunUpdated, true);
+
+  runState = await call(s1, "traps.get_custom_run($1::uuid)", [run1.runId]);
+  assert.equal(runState.answeredCount, 1);
+  assert.equal(runState.correctCount, 1);
+
+  // 3. First wrong answer: contrastCard is null (< 2 misses in 30 days), counters increment
+  const r1 = await call(
+    s1,
+    "traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,$6::uuid,$7::int,$8::uuid,$9,$10::uuid)",
+    [
+      q1.itemId,
+      q1.versionId,
+      [0],
+      "unsure",
+      "practice",
+      crypto.randomUUID(),
+      9500,
+      run1.runId,
+      q1.posHash,
+      q1.itemId,
+    ],
+  );
+  assert.equal(r1.correct, false);
+  assert.equal(r1.contrastCard, null);
+  assert.equal(r1.customRunUpdated, true);
+
+  runState = await call(s1, "traps.get_custom_run($1::uuid)", [run1.runId]);
+  assert.equal(runState.answeredCount, 2);
+  assert.equal(runState.correctCount, 1);
+  assert.equal(runState.resumeHash, q1.posHash);
+  assert.equal(runState.resumeItemId, q1.itemId);
+
+  // 4. Second wrong answer within 30 days projects contrastCard in the same RPC
+  const r2 = await call(
+    s1,
+    "traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,$6::uuid,$7::int,$8::uuid,$9,$10::uuid)",
+    [
+      q2.itemId,
+      q2.versionId,
+      [0],
+      "guess",
+      "practice",
+      crypto.randomUUID(),
+      8000,
+      run1.runId,
+      q2.posHash,
+      q2.itemId,
+    ],
+  );
+  assert.equal(r2.correct, false);
+  assert.equal(r2.contrastCard?.cardId, cardItemId);
+  assert.equal(r2.contrastCard?.titleA, "Medicine Custom Run 1");
+  assert.equal(r2.contrastCard?.titleB, "Pharmacology Custom Run 1");
+  assert.equal(r2.customRunUpdated, true);
+
+  runState = await call(s1, "traps.get_custom_run($1::uuid)", [run1.runId]);
+  assert.equal(runState.answeredCount, 3);
+  assert.equal(runState.correctCount, 1);
+
+  // 5. Correct answer after 2 misses still returns contrastCard: null (never runs lookup on correct answers)
+  const r3 = await call(
+    s1,
+    "traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,$6::uuid,$7::int,$8::uuid,$9,$10::uuid)",
+    [
+      q3.itemId,
+      q3.versionId,
+      [1],
+      "sure",
+      "practice",
+      crypto.randomUUID(),
+      7000,
+      run1.runId,
+      q3.posHash,
+      q3.itemId,
+    ],
+  );
+  assert.equal(r3.correct, true);
+  assert.equal(r3.contrastCard, null);
+  assert.equal(r3.customRunUpdated, true);
+
+  runState = await call(s1, "traps.get_custom_run($1::uuid)", [run1.runId]);
+  assert.equal(runState.answeredCount, 4);
+  assert.equal(runState.correctCount, 2);
+
+  // 6. Dismissed, completed, nonexistent, or cross-student custom run does not fail grading
+  await call(s1, "traps.update_custom_run($1::uuid,$2,$3::uuid,$4,$5,$6)", [
+    run1.runId,
+    q3.posHash,
+    q3.itemId,
+    4,
+    2,
+    "completed",
+  ]);
+  const rCompleted = await call(
+    s1,
+    "traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,$6::uuid,$7::int,$8::uuid,$9,$10::uuid)",
+    [
+      q4.itemId,
+      q4.versionId,
+      [1],
+      "sure",
+      "practice",
+      crypto.randomUUID(),
+      5000,
+      run1.runId,
+      q4.posHash,
+      q4.itemId,
+    ],
+  );
+  assert.equal(rCompleted.correct, true);
+  assert.equal(rCompleted.customRunUpdated, false);
+
+  const s2Run = await call(
+    s2,
+    "traps.create_custom_run($1::text[],$2::text[],$3,$4,$5)",
+    [null, ["all"], "any", 20, null],
+  );
+  const rOtherOwner = await call(
+    s1,
+    "traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,$6::uuid,$7::int,$8::uuid,$9,$10::uuid)",
+    [
+      q5.itemId,
+      q5.versionId,
+      [1],
+      "sure",
+      "practice",
+      crypto.randomUUID(),
+      5000,
+      s2Run.runId,
+      q5.posHash,
+      q5.itemId,
+    ],
+  );
+  assert.equal(rOtherOwner.correct, true);
+  assert.equal(rOtherOwner.customRunUpdated, false);
+  assert.equal(
+    (await call(s2, "traps.get_custom_run($1::uuid)", [s2Run.runId]))
+      .answeredCount,
+    0,
+  );
+
+  // 7. Rolling-deploy 6-arg and 7-arg wrappers preserve compatibility and project contrastCard
+  const r6 = await call(
+    s1,
+    "traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,$6::uuid)",
+    [q6.itemId, q6.versionId, [0], "unsure", "practice", crypto.randomUUID()],
+  );
+  assert.equal(r6.correct, false);
+  assert.equal(r6.contrastCard?.cardId, cardItemId);
+  assert.equal(r6.customRunUpdated, false);
+
+  const r7 = await call(
+    s1,
+    "traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,$6::uuid,$7::int)",
+    [
+      q7.itemId,
+      q7.versionId,
+      [1],
+      "sure",
+      "practice",
+      crypto.randomUUID(),
+      6000,
+    ],
+  );
+  assert.equal(r7.correct, true);
+  assert.equal(r7.contrastCard, null);
+  assert.equal(r7.customRunUpdated, false);
+
+  // 8. Validation rejects malformed custom run cursors and non-student callers
+  await assert.rejects(
+    () =>
+      call(
+        s1,
+        "traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,$6::uuid,$7::int,$8::uuid,$9,$10::uuid)",
+        [
+          q0.itemId,
+          q0.versionId,
+          [1],
+          "sure",
+          "practice",
+          crypto.randomUUID(),
+          5000,
+          s2Run.runId,
+          "not-hex",
+          q0.itemId,
+        ],
+      ),
+    INVALID,
+  );
+  await assert.rejects(
+    () =>
+      call(
+        s1,
+        "traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,$6::uuid,$7::int,$8::uuid,$9,$10::uuid)",
+        [
+          q0.itemId,
+          q0.versionId,
+          [1],
+          "sure",
+          "practice",
+          crypto.randomUUID(),
+          5000,
+          s2Run.runId,
+          q0.posHash,
+          null,
+        ],
+      ),
+    INVALID,
+  );
+  await assert.rejects(
+    () =>
+      call(
+        s1,
+        "traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,$6::uuid,$7::int,$8::uuid,$9,$10::uuid)",
+        [
+          q0.itemId,
+          q0.versionId,
+          [1],
+          "sure",
+          "practice",
+          crypto.randomUUID(),
+          5000,
+          null,
+          q0.posHash,
+          q0.itemId,
+        ],
+      ),
+    INVALID,
+  );
+  await assert.rejects(
+    () =>
+      call(
+        rev1,
+        "traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,$6::uuid,$7::int,$8::uuid,$9,$10::uuid)",
+        [
+          q0.itemId,
+          q0.versionId,
+          [1],
+          "sure",
+          "practice",
+          crypto.randomUUID(),
+          5000,
+          null,
+          null,
+          null,
+        ],
+      ),
+    DENIED,
+  );
+});

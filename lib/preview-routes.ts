@@ -210,10 +210,19 @@ export const PREVIEW_ROUTES: ReadonlyArray<PreviewRouteEntry> = [
     slug: "reports",
     routePattern: "/settings/reports",
     pathname: "/settings/reports",
-    label: "Question reports",
+    label: "Your reports",
     group: "Review & settings",
     focus: false,
     mainClassName: "student-main rd-settings-page",
+  },
+  {
+    slug: "support",
+    routePattern: "/support",
+    pathname: "/support",
+    label: "Help and Support",
+    group: "Review & settings",
+    focus: false,
+    mainClassName: "student-main support-page",
   },
 ];
 

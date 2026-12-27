@@ -78,7 +78,7 @@ test.describe("WCAG 2.2 SC 1.4.10 reflow at 320x640", () => {
     const tabs = page.locator(
       ".rd-bank-hub > .ui-segmented .ui-segmented__item",
     );
-    await expect(tabs).toHaveCount(3);
+    await expect(tabs).toHaveCount(4);
 
     for (const tab of await tabs.all()) {
       await expect(tab).toBeVisible();

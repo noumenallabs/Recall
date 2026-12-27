@@ -1,4 +1,5 @@
-import type { QuestionIssueRow } from "../../lib/traps";
+import type { BugReportRow, QuestionIssueRow } from "../../lib/traps";
+import { BUG_REPORT_CATEGORY_LABEL } from "../../lib/support";
 import { AppBar } from "../ui/AppBar";
 import { LinkButton } from "../ui/Button";
 import { Card } from "../ui/Card";
@@ -6,6 +7,7 @@ import { Tag } from "../ui/Chip";
 import { EmptyState } from "../ui/EmptyState";
 import { Timeline, type TimelineStep } from "../ui/Timeline";
 import { formatDay } from "./format";
+import { ReportsTabs, type ReportsTab } from "./ReportsTabs";
 
 const KIND_LABEL: Record<string, string> = {
   answer_key: "Answer key",
@@ -83,13 +85,177 @@ function buildSteps(issue: QuestionIssueRow): TimelineStep[] {
   ];
 }
 
+function buildBugSteps(report: BugReportRow): TimelineStep[] {
+  const receivedTime = formatDay(report.createdAt.slice(0, 10));
+  const resolvedTime = report.resolvedAt
+    ? formatDay(report.resolvedAt.slice(0, 10))
+    : null;
+
+  if (report.status === "received") {
+    return [
+      {
+        id: "received",
+        label: "Received",
+        timestamp: receivedTime,
+        state: "done",
+      },
+      {
+        id: "in_review",
+        label: "With support",
+        detail: "Queued for the Recall team.",
+        state: "current",
+      },
+      { id: "outcome", label: "Fixed or closed", state: "pending" },
+    ];
+  }
+  if (report.status === "in_review") {
+    return [
+      {
+        id: "received",
+        label: "Received",
+        timestamp: receivedTime,
+        state: "done",
+      },
+      {
+        id: "in_review",
+        label: "With support",
+        detail: "The Recall team is investigating.",
+        state: "current",
+      },
+      { id: "outcome", label: "Fixed or closed", state: "pending" },
+    ];
+  }
+  const finalLabel = report.status === "fixed" ? "Fixed" : "Closed";
+  return [
+    {
+      id: "received",
+      label: "Received",
+      timestamp: receivedTime,
+      state: "done",
+    },
+    { id: "in_review", label: "Reviewed by support", state: "done" },
+    {
+      id: "outcome",
+      label: finalLabel,
+      timestamp: resolvedTime,
+      detail:
+        report.resolutionNote ??
+        (report.status === "fixed"
+          ? "Fix shipped in Recall."
+          : "Reviewed and closed."),
+      state: "done",
+    },
+  ];
+}
+
+function formatBugContext(context: BugReportRow["context"]): string | null {
+  if (!context) return null;
+  const parts: string[] = [];
+  if (context.route) parts.push(context.route);
+  if (context.examMode)
+    parts.push(context.examMode === "inicet" ? "INI-CET" : "NEET-PG");
+  if (context.appVersion) parts.push(`v${context.appVersion}`);
+  if (typeof context.online === "boolean")
+    parts.push(context.online ? "Online" : "Offline");
+  return parts.length > 0 ? parts.join(" · ") : null;
+}
+
 export function ReportsView({
   issues,
+  bugReports,
+  initialTab = "questions",
   preview = false,
 }: {
   issues: ReadonlyArray<QuestionIssueRow>;
+  bugReports: ReadonlyArray<BugReportRow>;
+  initialTab?: ReportsTab;
   preview?: boolean;
 }) {
+  const questionsPanel =
+    issues.length === 0 ? (
+      <EmptyState
+        title="No question reports yet."
+        body="If an answer key, wording, or source looks wrong after you check an answer, tap Report and you can follow it here."
+        action={
+          <LinkButton href="/practice" variant="secondary">
+            Back to practice
+          </LinkButton>
+        }
+      />
+    ) : (
+      issues.map((issue) => (
+        <Card as="article" key={issue.id} className="student-section">
+          <div className="student-card-head">
+            <div className="student-card-tags">
+              <Tag>{KIND_LABEL[issue.kind] ?? issue.kind}</Tag>
+              {issue.subject ? <Tag>{issue.subject}</Tag> : null}
+            </div>
+            <span className="ui-small student-muted">
+              {formatDay(issue.createdAt.slice(0, 10))}
+            </span>
+          </div>
+          {issue.conceptTitle ? (
+            <p className="student-row__title">{issue.conceptTitle}</p>
+          ) : null}
+          <p className="ui-small student-muted">{issue.stemPreview}</p>
+          {issue.note ? (
+            <p className="ui-small">Your note: {issue.note}</p>
+          ) : null}
+          <Timeline steps={buildSteps(issue)} label="Report status" />
+          {issue.status === "fixed" ? (
+            <div>
+              <LinkButton
+                href={
+                  preview
+                    ? "/preview/practice"
+                    : `/practice?item=${issue.itemId}`
+                }
+                variant="secondary"
+                size="md"
+              >
+                Practise updated question
+              </LinkButton>
+            </div>
+          ) : null}
+        </Card>
+      ))
+    );
+
+  const appPanel =
+    bugReports.length === 0 ? (
+      <EmptyState
+        title="No app reports yet."
+        body="If something doesn’t sync, sign in, or display properly, send a report from Help and Support and follow it here."
+        action={
+          <LinkButton href="/support" variant="secondary">
+            Open Help and Support
+          </LinkButton>
+        }
+      />
+    ) : (
+      bugReports.map((report) => {
+        const ctxSummary = formatBugContext(report.context);
+        return (
+          <Card as="article" key={report.id} className="student-section">
+            <div className="student-card-head">
+              <div className="student-card-tags">
+                <Tag>
+                  {BUG_REPORT_CATEGORY_LABEL[report.category] ??
+                    report.category}
+                </Tag>
+              </div>
+              <span className="ui-small student-muted">
+                {formatDay(report.createdAt.slice(0, 10))}
+              </span>
+            </div>
+            <p className="ui-small">{report.description}</p>
+            {ctxSummary ? <p className="rd-set-meta">{ctxSummary}</p> : null}
+            <Timeline steps={buildBugSteps(report)} label="App report status" />
+          </Card>
+        );
+      })
+    );
+
   return (
     <div className="student-stack">
       <AppBar
@@ -100,63 +266,19 @@ export function ReportsView({
         className="rd-settings-subbar"
       />
       <header className="student-section">
-        <h1 className="rd-h1">Your question reports</h1>
+        <h1 className="rd-h1">Your reports</h1>
         <p className="ui-small student-muted">
-          Your earlier answer stays as recorded. When a question is fixed, the
-          corrected version comes back in your queue.
+          Follow question errata and app bug reports you’ve sent to Recall.
         </p>
       </header>
 
-      {issues.length === 0 ? (
-        <EmptyState
-          title="No reports yet."
-          body="If an answer key, wording, or source looks wrong after you check an answer, tap Report and you can follow it here."
-          action={
-            <LinkButton href="/practice" variant="secondary">
-              Back to practice
-            </LinkButton>
-          }
-        />
-      ) : (
-        <div className="student-section">
-          {issues.map((issue) => (
-            <Card as="article" key={issue.id} className="student-section">
-              <div className="student-card-head">
-                <div className="student-card-tags">
-                  <Tag>{KIND_LABEL[issue.kind] ?? issue.kind}</Tag>
-                  {issue.subject ? <Tag>{issue.subject}</Tag> : null}
-                </div>
-                <span className="ui-small student-muted">
-                  {formatDay(issue.createdAt.slice(0, 10))}
-                </span>
-              </div>
-              {issue.conceptTitle ? (
-                <p className="student-row__title">{issue.conceptTitle}</p>
-              ) : null}
-              <p className="ui-small student-muted">{issue.stemPreview}</p>
-              {issue.note ? (
-                <p className="ui-small">Your note: {issue.note}</p>
-              ) : null}
-              <Timeline steps={buildSteps(issue)} label="Report status" />
-              {issue.status === "fixed" ? (
-                <div>
-                  <LinkButton
-                    href={
-                      preview
-                        ? "/preview/practice"
-                        : `/practice?item=${issue.itemId}`
-                    }
-                    variant="secondary"
-                    size="md"
-                  >
-                    Practise updated question
-                  </LinkButton>
-                </div>
-              ) : null}
-            </Card>
-          ))}
-        </div>
-      )}
+      <ReportsTabs
+        questionCount={issues.length}
+        appCount={bugReports.length}
+        initialTab={initialTab}
+        questionsPanel={questionsPanel}
+        appPanel={appPanel}
+      />
     </div>
   );
 }

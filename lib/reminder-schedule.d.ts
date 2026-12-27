@@ -9,6 +9,7 @@ export interface ReminderCandidateSchedule {
   dailySize: number;
   dueNow: number;
   targetSitting?: string | null;
+  weeklySchedule?: readonly number[] | null;
 }
 
 export function isValidTimeZone(tz: string): boolean;

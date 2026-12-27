@@ -54,6 +54,7 @@ export default async function SettingsPage() {
         initialTargetSitting={profile?.targetSitting ?? null}
         dailyMinutes={profile?.dailyMinutes ?? 60}
         today={new Date().toISOString().slice(0, 10)}
+        weeklySchedule={profile?.weeklySchedule ?? null}
         pausedCount={pausedCount}
         resolvedReportsCount={resolved ?? 0}
         hasPushSubscription={profile?.hasPushSubscription ?? false}

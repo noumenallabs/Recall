@@ -32,15 +32,15 @@
     "test:bench": "RECALL_BENCH=1 node --test --test-concurrency=1 tests/anki-apkg.test.mjs tests/bulk-import.test.mjs tests/concept-search.test.mjs tests/exam-tools.test.mjs tests/missing-pieces-sql.test.mjs tests/practice.test.mjs tests/reminder-dispatch.test.mjs tests/settings-counts-export.test.mjs tests/traps.test.mjs"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.18.0",
+    "@anthropic-ai/sdk": "^1.25.0",
     "@fontsource-variable/source-serif-4": "^5.3.2",
     "@fontsource/caveat": "^5.3.1",
-    "@neon/config": "^1.14.18",
+    "@neon/config": "^1.19.0",
     "@vercel/analytics": "^2.0.1",
-    "better-auth": "1.7.29",
-    "lucide-react": "^1.88.0",
-    "next": "16.5.0",
-    "nodemailer": "10.6.3",
+    "better-auth": "1.7.32",
+    "lucide-react": "^1.96.0",
+    "next": "16.5.3",
+    "nodemailer": "11.1.0",
     "pg": "8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -48,15 +48,15 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "@electric-sql/pglite": "0.6.1",
-    "@playwright/test": "1.65.2",
-    "@types/node": "26.6.11",
+    "@electric-sql/pglite": "0.6.4",
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
     "@types/nodemailer": "8.0.2",
     "@types/pg": "8.23.1",
-    "@types/react": "19.3.3",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "lefthook": "^2.3.3",
     "prettier": "3.8.1",
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   }
 }

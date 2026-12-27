@@ -294,6 +294,232 @@ test("question notes CRUD, scoping, reveal/mock_review projection, and export/de
   );
 
   await t.test(
+    "search_question_notes searches across note/title/stem, filters by subject, paginates beyond 10, and isolates students",
+    async () => {
+      // Non-student denied
+      await assert.rejects(
+        call(
+          rev1,
+          "traps.search_question_notes($1,$2,$3::timestamptz,$4::uuid,$5)",
+          [null, null, null, null, 10],
+        ),
+        DENIED,
+      );
+      // Unpaired cursor rejected
+      await assert.rejects(
+        call(
+          studentA,
+          "traps.search_question_notes($1,$2,$3::timestamptz,$4::uuid,$5)",
+          [null, null, new Date().toISOString(), null, 10],
+        ),
+        INVALID,
+      );
+
+      // Seed 12 additional questions (14 total) so we test pagination beyond 10 items.
+      const extraEntries = [];
+      for (let i = 2; i <= 13; i++) {
+        const conceptId = i % 2 === 0 ? "MED-note-1" : "PHR-note-2";
+        extraEntries.push(mkQ(`EXTRA-note-q${i}`, conceptId));
+      }
+      await as(
+        agent,
+        "recall_agent",
+        "select * from study_api.import_draft_packet($1, $2::jsonb)",
+        ["note-fixture-extra", JSON.stringify(extraEntries)],
+      );
+      const extraVersions = (
+        await db.query(
+          "select version_id from gate.draft_packet_entries where version_id <> all($1::uuid[])",
+          [versions],
+        )
+      ).rows.map((r) => r.version_id);
+      for (const v of extraVersions) {
+        for (const r of [rev1, rev2]) {
+          await as(
+            r,
+            "recall_web",
+            "select study_api.submit_review($1, $2, $3, array[true,true,true], 14)",
+            [v, "approve", "Reviewed"],
+          );
+        }
+        await as(
+          lead,
+          "recall_lead",
+          "select study_api.attest_rights($1, $2)",
+          [v, "Rights verified"],
+        );
+      }
+      await as(lead, "recall_lead", "select study_api.release($1::uuid[])", [
+        extraVersions,
+      ]);
+
+      const allQs = (
+        await db.query(
+          "select p.item_id, p.concept_id, c.subject from traps.published p join traps.concepts c on c.concept_id = p.concept_id where p.kind = 'question' order by p.item_id",
+        )
+      ).rows;
+      assert.ok(
+        allQs.length >= 12,
+        `expected at least 12 questions, got ${allQs.length}`,
+      );
+
+      // Fresh student C writes 12 notes WITHOUT bookmarking any question.
+      const studentC = await newId("student");
+      const notedQs = allQs.slice(0, 12);
+      for (let i = 0; i < notedQs.length; i++) {
+        const q = notedQs[i];
+        const text =
+          i === 11
+            ? "Deep-page glucagon mnemonic 100%_literal_match"
+            : `Personal pearl #${i + 1} for ${q.subject}`;
+        await call(studentC, "traps.save_question_note($1::uuid, $2)", [
+          q.item_id,
+          text,
+        ]);
+      }
+
+      // 1. Cursor pagination beyond 10 items returns all 12 without duplicates or skips.
+      const seen = [];
+      let cursor = null;
+      let pages = 0;
+      while (true) {
+        const page = await call(
+          studentC,
+          "traps.search_question_notes($1,$2,$3::timestamptz,$4::uuid,$5)",
+          [null, null, cursor?.updatedAt ?? null, cursor?.itemId ?? null, 5],
+        );
+        pages++;
+        assert.equal(page.totalNotes, 12);
+        assert.equal(page.totalMatching, 12);
+        for (const row of page.items) {
+          seen.push(row);
+          assert.equal(row.answerIndex, undefined);
+          assert.equal(row.answerIndices, undefined);
+          assert.equal(row.rationale, undefined);
+        }
+        if (!page.hasMore) break;
+        assert.ok(
+          page.nextCursor &&
+            page.nextCursor.updatedAt &&
+            page.nextCursor.itemId,
+        );
+        cursor = page.nextCursor;
+        assert.ok(pages < 10);
+      }
+      assert.equal(pages, 3);
+      assert.equal(seen.length, 12);
+      assert.equal(new Set(seen.map((r) => r.itemId)).size, 12);
+      // Most recently updated note is first.
+      assert.equal(seen[0].itemId, notedQs[11].item_id);
+
+      // 2. Search matches notes beyond page 1 and escapes LIKE wildcards.
+      const hit = await call(
+        studentC,
+        "traps.search_question_notes($1,$2,$3::timestamptz,$4::uuid,$5)",
+        ["100%_literal", null, null, null, 10],
+      );
+      assert.equal(hit.totalMatching, 1);
+      assert.equal(hit.totalNotes, 12);
+      assert.equal(hit.items[0].itemId, notedQs[11].item_id);
+
+      // Non-matching escaped literal should not match as wildcard.
+      const missWildcard = await call(
+        studentC,
+        "traps.search_question_notes($1,$2,$3::timestamptz,$4::uuid,$5)",
+        ["100X_literal", null, null, null, 10],
+      );
+      assert.equal(missWildcard.totalMatching, 0);
+
+      // 3. Subject filter scopes results accurately.
+      const medExpected = notedQs.filter(
+        (q) => q.subject === "Medicine",
+      ).length;
+      const medPage = await call(
+        studentC,
+        "traps.search_question_notes($1,$2,$3::timestamptz,$4::uuid,$5)",
+        [null, "Medicine", null, null, 20],
+      );
+      assert.equal(medPage.totalMatching, medExpected);
+      assert.equal(medPage.totalNotes, 12);
+      assert.ok(medPage.items.every((r) => r.subject === "Medicine"));
+
+      // 4. Student B cannot see student C's notes.
+      const bSearch = await call(
+        studentB,
+        "traps.search_question_notes($1,$2,$3::timestamptz,$4::uuid,$5)",
+        ["glucagon", null, null, null, 10],
+      );
+      assert.equal(bSearch.totalMatching, 0);
+
+      // 5. noted source works in bank_pool_source_counts, bank_source_counts, bank_page, create_custom_run, and start_mock.
+      const poolCounts = await call(
+        studentC,
+        "traps.bank_pool_source_counts(null, null, $1)",
+        ["any"],
+      );
+      assert.equal(poolCounts.noted, 12);
+      assert.equal(poolCounts.saved, 0);
+      const legacyCounts = await call(
+        studentC,
+        "traps.bank_source_counts(null)",
+      );
+      assert.equal(legacyCounts.noted, 12);
+
+      const seed = "0123456789abcdef0123456789abcdef";
+      const notedPage = await call(
+        studentC,
+        "traps.bank_page($1::text[],$2,$3::text[],$4,$5,$6,$7::uuid,$8)",
+        [["Medicine"], null, ["noted"], "any", seed, null, null, 10],
+      );
+      assert.equal(notedPage.remainingFromPosition, medExpected);
+      assert.ok(notedPage.items.every((it) => it.subject === "Medicine"));
+
+      const customRun = await call(
+        studentC,
+        "traps.create_custom_run($1::text[],$2::text[],$3,$4,$5)",
+        [["Medicine"], ["noted"], "any", 10, null],
+      );
+      assert.deepEqual(customRun.sources, ["noted"]);
+
+      const timedBlock = await call(
+        studentC,
+        "traps.start_mock($1, $2::jsonb)",
+        [
+          "neet-pg",
+          JSON.stringify({
+            subjects: ["Medicine"],
+            sources: ["noted"],
+            difficulty: "any",
+            count: 5,
+            durationMinutes: 10,
+          }),
+        ],
+      );
+      assert.ok(timedBlock && timedBlock.sessionId);
+      const medNotedIds = new Set(
+        notedQs.filter((q) => q.subject === "Medicine").map((q) => q.item_id),
+      );
+      assert.ok(timedBlock.items.length > 0 && timedBlock.items.length <= 5);
+      assert.ok(timedBlock.items.every((it) => medNotedIds.has(it.itemId)));
+      await call(studentC, "traps.submit_mock($1::uuid)", [
+        timedBlock.sessionId,
+      ]);
+
+      // Clearing a note updates noted count and removes it from search results.
+      await call(studentC, "traps.save_question_note($1::uuid, $2)", [
+        notedQs[11].item_id,
+        "",
+      ]);
+      const afterClearCounts = await call(
+        studentC,
+        "traps.bank_pool_source_counts(null, null, $1)",
+        ["any"],
+      );
+      assert.equal(afterClearCounts.noted, 11);
+    },
+  );
+
+  await t.test(
     "export_my_data includes questionNotes and delete_my_data removes them for that student only",
     async () => {
       const exported = await call(studentA, "traps.export_my_data()");
@@ -404,7 +630,10 @@ test("UI components wire Note controls across PracticeSessionShell, QuestionView
     new URL("../components/student/PracticeStickyFooter.tsx", import.meta.url),
     "utf8",
   );
-  assert.match(footer, /hasNote \? ['"]Edit note['"] : ['"]Add note['"]/);
+  assert.match(
+    footer,
+    /hasNote\s*\?\s*['"]Edit note['"]\s*:\s*['"]Add note['"]/,
+  );
 
   const qv = readFileSync(
     new URL("../components/student/QuestionView.tsx", import.meta.url),
@@ -421,16 +650,23 @@ test("UI components wire Note controls across PracticeSessionShell, QuestionView
   assert.match(mockReview, /saveQuestionNoteAction/);
   assert.match(
     mockReview,
-    /<QuestionIssueForm\s+itemId=\{it\.itemId\}\s+versionId=\{it\.versionId\}\s*\/>/,
+    /<QuestionIssueForm itemId=\{it\.itemId\} versionId=\{it\.versionId\} \/>/,
   );
 
   const bankHub = readFileSync(
     new URL("../components/student/BankHub.tsx", import.meta.url),
     "utf8",
   );
-  assert.match(bankHub, /Has note/);
+  assert.match(bankHub, /id:\s*['"]notes['"],\s*label:\s*['"]Notes['"]/);
+  assert.match(bankHub, /searchQuestionNotesAction/);
   assert.match(bankHub, /QuestionNoteEditor/);
   assert.match(bankHub, /QuestionNotePreview/);
+
+  const setBuilder = readFileSync(
+    new URL("../components/student/SetBuilder.tsx", import.meta.url),
+    "utf8",
+  );
+  assert.match(setBuilder, /id:\s*['"]noted['"],\s*label:\s*['"]Has note['"]/);
 });
 
 test("QuestionNoteEditor uses Save & close, Cancel dirty-draft guard, server-confirmed Clear, and assertive error announcements", () => {
@@ -462,13 +698,13 @@ test("QuestionNoteEditor uses Save & close, Cancel dirty-draft guard, server-con
   );
   assert.ok(clearBlock, "handleClear function should exist");
   const clearBody = clearBlock[0];
-  const awaitIdx = clearBody.search(/await onSave\(["']["']\)/);
-  const clearDraftAfterAwaitIdx =
-    awaitIdx >= 0
-      ? awaitIdx + clearBody.slice(awaitIdx).search(/setDraft\(["']["']\)/)
+  const awaitIdx = clearBody.search(/await onSave\(['"]['"]\)/);
+  const clearDraftAfterAwaitOffset =
+    awaitIdx > 0
+      ? clearBody.slice(awaitIdx).search(/setDraft\(['"]['"]\)/)
       : -1;
   assert.ok(
-    awaitIdx > 0 && clearDraftAfterAwaitIdx > awaitIdx,
+    awaitIdx > 0 && clearDraftAfterAwaitOffset > 0,
     'handleClear must await onSave("") before clearing draft for saved notes',
   );
 
@@ -477,29 +713,26 @@ test("QuestionNoteEditor uses Save & close, Cancel dirty-draft guard, server-con
   assert.match(editor, /announceAssertive\(error\)/);
 });
 
-test("BankHub keeps notesLoaded false on fetch failure, shows Retry notes alert, and guards Has note filter", () => {
+test("BankHub marks a saved question's note as known only after a successful fetch and offers Retry notes", () => {
   const bankHub = readFileSync(
     new URL("../components/student/BankHub.tsx", import.meta.url),
     "utf8",
   );
-  // setNotesLoaded(true) must only run after !res.ok check
   const notesEffect = bankHub.match(
-    /fetchNotes\(null\)[\s\S]*?return \(\) => \{/,
+    /void fetchNotes\(missingIds\)[\s\S]*?return \(\) => \{/,
   );
   assert.ok(notesEffect, "fetchNotes effect should exist in BankHub");
   const okCheckIdx = notesEffect[0].indexOf("if (!res.ok)");
-  const loadedIdx = notesEffect[0].indexOf("setNotesLoaded(true)");
+  const knownIdx = notesEffect[0].indexOf("fetchedNoteIdsRef.current.add(id)");
   assert.ok(
-    okCheckIdx > 0 && loadedIdx > okCheckIdx,
-    "setNotesLoaded(true) must happen only after checking res.ok",
+    okCheckIdx > 0 && knownIdx > okCheckIdx,
+    "a note must be marked fetched only after checking res.ok",
   );
 
   assert.match(bankHub, /Retry notes/);
-  assert.match(bankHub, /disabled=\{!notesLoaded\}/);
-  assert.match(
-    bankHub,
-    /if \(!hasNoteOnly \|\| !notesLoaded\) return savedItems;/,
-  );
+  // Editing before the note is known would overwrite an existing note with a blank one.
+  assert.match(bankHub, /const noteKnown = item\.itemId in notesByItemId;/);
+  assert.match(bankHub, /disabled=\{!noteKnown\}/);
 });
 
 test("usePracticeSession surfaces toggleSavedItemAction errors and wires saveError to QuestionView across practice modes", () => {

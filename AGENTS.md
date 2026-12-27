@@ -118,7 +118,7 @@ Root `tsconfig.json` excludes `video/`, so root `npm run check` does not verify 
 npm ci
 npm --prefix video ci
 npm --prefix video run format:check                                   # prettier --check src
-npm --prefix video run lint                                           # eslint src && tsc
+npm --prefix video run lint                                           # eslint src && tsc -p tsconfig.typecheck.json
 npm --prefix video run build                                          # remotion bundle
 (cd video && node scripts/build-player.mjs /tmp/help-tour-check)      # verify help-tour player build without modifying public/help-tour/
 ```

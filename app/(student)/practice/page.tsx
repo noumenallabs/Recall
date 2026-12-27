@@ -9,8 +9,13 @@ import {
   queueSet,
   recheckDroppedSet,
   requireStudent,
+  SUBJECTS,
   type QueueName,
 } from "../../../lib/traps";
+import {
+  MOCK_SCOPE_TITLES,
+  parseMockPracticeScope,
+} from "../../../lib/mock-practice-scope";
 import { authConfig } from "../../../lib/session";
 import { QuizFlow } from "../../../components/student/QuizFlow";
 import { ClearOfflineDailyPack } from "../../../components/student/ClearOfflineDailyPack";
@@ -46,7 +51,10 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 type PracticeParams = {
   extra?: string;
   queue?: string;
+  subject?: string;
   mock?: string;
+  scope?: string;
+  from?: string;
   recheck?: string;
   item?: string;
 };
@@ -88,15 +96,20 @@ async function PracticeContent({ params }: { params: PracticeParams }) {
 
   const fromMock = params.mock && UUID.test(params.mock) ? params.mock : null;
   if (fromMock || params.recheck === "dropped") {
+    const mockScope = fromMock ? parseMockPracticeScope(params.scope) : null;
     // A mock set is refused while the mock is unsubmitted or not this student's: treat it as empty.
-    const items = fromMock
-      ? ((await mockMissesSet(fromMock, 20).catch(() => null)) ?? [])
-      : ((await recheckDroppedSet(20)) ?? []);
-    const title = fromMock
-      ? "Confident misses from your mock"
+    const items =
+      fromMock && mockScope
+        ? ((await mockMissesSet(fromMock, 200, mockScope).catch(() => null)) ??
+          [])
+        : ((await recheckDroppedSet(20)) ?? []);
+    const title = mockScope
+      ? MOCK_SCOPE_TITLES[mockScope]
       : "Sure at baseline, missed on day 30";
     const back = fromMock
-      ? { href: "/mock", label: "Back to Timed mock" }
+      ? params.from === "review"
+        ? { href: `/mock/review/${fromMock}`, label: "Back to Mock review" }
+        : { href: "/mock", label: "Back to Timed mock" }
       : { href: "/progress", label: "Back to Mark sheet" };
     if (items.length === 0) {
       return (
@@ -124,25 +137,41 @@ async function PracticeContent({ params }: { params: PracticeParams }) {
   }
 
   if (queue) {
-    const items = (await queueSet(queue, 10)) ?? [];
+    const subject =
+      params.subject && (SUBJECTS as readonly string[]).includes(params.subject)
+        ? params.subject
+        : null;
+    const queueTitle = subject
+      ? `${subject} · ${QUEUE_TITLES[queue]}`
+      : QUEUE_TITLES[queue];
+    const items = (await queueSet(queue, 10, subject)) ?? [];
     if (items.length === 0) {
       return (
         <EmptyFocusScreen
           bare
-          label={QUEUE_TITLES[queue]}
-          title="Nothing in this queue right now."
+          label={queueTitle}
+          title={
+            subject
+              ? `Nothing in ${subject} right now.`
+              : "Nothing in this queue right now."
+          }
           body="Questions enter this queue as you answer them and come due for review."
-          actionHref="/"
-          actionLabel="Back to home"
+          actionHref={subject ? "/progress" : "/"}
+          actionLabel={subject ? "Back to Mark sheet" : "Back to home"}
         />
       );
     }
     return (
       <QuizFlow
         mode={queue === "confident_misses" ? "blind" : "daily"}
-        title={QUEUE_TITLES[queue]}
+        title={queueTitle}
         items={items}
         answeredBefore={0}
+        origin={
+          subject
+            ? { href: "/progress", label: "Back to Mark sheet" }
+            : undefined
+        }
         guestMode={guestMode}
         allowSignIn={allowSignIn}
       />
@@ -152,7 +181,68 @@ async function PracticeContent({ params }: { params: PracticeParams }) {
   const extra = params.extra === "1";
   const set = extra ? await dailyExtra() : await daily();
   if (!set) throw new Error("Failed to load practice set.");
-  if (set.items.length === 0 && !extra && set.doneToday >= set.size) {
+  if (set.items.length === 0 && !extra && set.emptyReason === "cap_reached") {
+    const h = await home();
+    const nextDays = (h?.forecast ?? [])
+      .filter((f) => f.day > (h?.today ?? ""))
+      .slice(0, 3);
+    const next = nextDays.find((f) => f.count > 0) ?? null;
+    return (
+      <div className="student-stack focus-session">
+        <ClearOfflineDailyPack />
+        <FocusHeader label="Today’s paper" />
+        <StoredReconnectSyncSummary />
+        <h1 className="student-h1">Daily cap reached.</h1>
+        <p>
+          {set.doneToday > 0
+            ? `${plural(set.doneToday, "question", "questions")} checked today — you’ve reached your daily limit for today’s paper.`
+            : "Your daily cap leaves no more questions in today’s paper."}
+        </p>
+        <p className="student-muted">
+          {h && h.dueNow > 0
+            ? `${plural(h.dueNow, "review is", "reviews are")} still due; adjust your daily caps in Settings or use extra practice.`
+            : next
+              ? `Nothing is due now. Next review: ${plural(next.count, "question", "questions")} on ${formatDay(next.day)}.`
+              : "You can raise your daily caps in Settings or keep going with extra practice."}
+        </p>
+        {nextDays.length > 0 ? (
+          <ul className="student-list">
+            {nextDays.map((f) => (
+              <li key={f.day} className="student-row">
+                <span className="student-row__title">{formatDay(f.day)}</span>
+                <span className="ui-small ui-num">
+                  {plural(f.count, "review", "reviews")}
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        <p className="ui-small student-muted">
+          Extra questions bypass today’s caps and never move tomorrow’s reviews
+          earlier.
+        </p>
+        <div className="student-cta-group">
+          <LinkButton href="/settings" size="lg" className="student-cta">
+            Adjust daily caps
+          </LinkButton>
+          <LinkButton
+            href="/practice?extra=1"
+            variant="secondary"
+            size="lg"
+            className="student-cta"
+          >
+            Extra practice
+          </LinkButton>
+        </div>
+      </div>
+    );
+  }
+  if (
+    set.items.length === 0 &&
+    !extra &&
+    (set.emptyReason === "daily_target_done" ||
+      (!set.emptyReason && set.doneToday >= set.size))
+  ) {
     const h = await home();
     const nextDays = (h?.forecast ?? [])
       .filter((f) => f.day > (h?.today ?? ""))
@@ -203,7 +293,7 @@ async function PracticeContent({ params }: { params: PracticeParams }) {
       </div>
     );
   }
-  if (set.items.length === 0 && (extra || set.doneToday === 0)) {
+  if (set.items.length === 0) {
     return (
       <>
         {!extra ? <ClearOfflineDailyPack /> : null}

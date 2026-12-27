@@ -3,7 +3,11 @@ import assert from "node:assert/strict";
 import {
   addDaysIso,
   buildCountdownPlan,
+  computeMissedDays,
+  formatRestDaysSummary,
+  normalizeWeeklySchedule,
   replanAfterMissedDays,
+  WEEKLY_PRESET_LIGHT_WEEKDAYS,
 } from "../lib/countdown-planner.mjs";
 
 const SAMPLE_REGISTER = [
@@ -272,5 +276,117 @@ describe("countdown-planner", () => {
       dueNow: 7,
     });
     assert.equal(some.dailyReviewTarget, 7);
+  });
+
+  it("counts only scheduled study days before the buffer and handles rest days cleanly", () => {
+    // 2027-03-01 is a Monday; exam 28 days later -> 21 calendar days before 7-day buffer (3 full weeks)
+    const monday = "2027-03-01";
+    const examDate = addDaysIso(monday, 28);
+    // Rest on Wed (index 2) and Sun (index 6): 5 study days/week => 15 effective study days in 21 days
+    const schedule = [60, 60, 0, 60, 60, 90, 0];
+
+    const monPlan = buildCountdownPlan({
+      examDate,
+      today: monday,
+      dailyMinutes: 60,
+      weeklySchedule: schedule,
+      register: SAMPLE_REGISTER,
+    });
+    assert.equal(monPlan.isRestDay, false);
+    assert.equal(monPlan.todayMinutes, 60);
+    assert.equal(monPlan.effectiveStudyDays, 15);
+    assert.equal(monPlan.restDaysRemaining, 6);
+    assert.equal(monPlan.weeklyMinutesCapacity, 330);
+    assert.equal(monPlan.weeklyQuestionCapacity, 40 * 4 + 60); // 220 q/week
+
+    // On Wednesday (scheduled rest day): zero mandatory targets, nextStudyDay is Thursday
+    const wednesday = "2027-03-03";
+    const wedPlan = buildCountdownPlan({
+      examDate,
+      today: wednesday,
+      dailyMinutes: 60,
+      weeklySchedule: schedule,
+      register: SAMPLE_REGISTER,
+    });
+    assert.equal(wedPlan.isRestDay, true);
+    assert.equal(wedPlan.todayMinutes, 0);
+    assert.equal(wedPlan.dailyTotalTarget, 0);
+    assert.equal(wedPlan.dailyReviewTarget, 0);
+    assert.equal(wedPlan.dailyNewTarget, 0);
+    assert.deepEqual(wedPlan.nextStudyDay, {
+      weekdayIndex: 3,
+      label: "Thu",
+      minutes: 60,
+      questionBudget: 40,
+    });
+  });
+
+  it("uses total weekly capacity across light weekdays + heavy weekends to determine onTrack", () => {
+    const monday = "2027-03-01";
+    const examDate = addDaysIso(monday, 35); // 28 days before buffer = 4 full weeks
+    const register = [
+      {
+        subject: "Anatomy",
+        total: 600,
+        unseen: 500,
+        slipping: 0,
+        solid: 100,
+        holding: 0,
+      },
+    ];
+    // Light weekdays (45*5 + 120*2 = 465 min/wk -> 30*5 + 80*2 = 310 q/wk -> 1240 in 4 wks) -> onTrack
+    const plan = buildCountdownPlan({
+      examDate,
+      today: monday,
+      dailyMinutes: 45,
+      weeklySchedule: WEEKLY_PRESET_LIGHT_WEEKDAYS,
+      register,
+    });
+    assert.equal(plan.todayMinutes, 45);
+    assert.equal(plan.weeklyMinutesCapacity, 465);
+    assert.equal(plan.weeklyQuestionCapacity, 310);
+    assert.equal(plan.onTrack, true);
+  });
+
+  it("ignores scheduled rest days in computeMissedDays and formats rest-day summaries", () => {
+    // 2027-03-08 is Monday. Student last studied Friday 2027-03-05.
+    // Saturday (5) and Sunday (6) are scheduled rest days -> 0 missed study days.
+    const weekendRest = [60, 60, 60, 60, 60, 0, 0];
+    assert.equal(
+      computeMissedDays(
+        [{ day: "2027-03-05", answered: 12 }],
+        "2027-03-08",
+        weekendRest,
+      ),
+      0,
+    );
+
+    // Without rest days, Sat & Sun count as 2 missed days
+    assert.equal(
+      computeMissedDays(
+        [{ day: "2027-03-05", answered: 12 }],
+        "2027-03-08",
+        null,
+      ),
+      2,
+    );
+
+    // If student also missed Friday (last studied Thu 2027-03-04), only Friday counts as 1 missed day
+    assert.equal(
+      computeMissedDays(
+        [{ day: "2027-03-04", answered: 12 }],
+        "2027-03-08",
+        weekendRest,
+      ),
+      1,
+    );
+
+    // Normalization falls back to uniform active schedule when given all-zero schedule
+    assert.deepEqual(
+      normalizeWeeklySchedule([0, 0, 0, 0, 0, 0, 0], 60),
+      [60, 60, 60, 60, 60, 60, 60],
+    );
+    assert.equal(formatRestDaysSummary(weekendRest), "Sat, Sun");
+    assert.equal(formatRestDaysSummary(null), null);
   });
 });

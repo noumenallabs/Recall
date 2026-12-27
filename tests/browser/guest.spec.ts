@@ -254,7 +254,7 @@ test("baseline check, then daily practice and progress; keys stay on the server"
   });
   await expect(examDate).toHaveValue("");
   await expect(page.getByRole("img", { name: /^Exam runway/ })).toHaveCount(0);
-  await page.getByRole("button", { name: "45 min" }).click();
+  await page.getByRole("button", { name: "45 min", exact: true }).click();
   await expect(page.getByText("Plan saved across devices.")).toBeVisible();
   await page.reload();
   await expect(examDate).toHaveValue("");
@@ -274,10 +274,9 @@ test("baseline check, then daily practice and progress; keys stay on the server"
   await expect(page.getByText("Plan saved across devices.")).toBeVisible();
   await page.reload();
   await expect(countdownRow).toContainText(/\d+ days left/);
-  await expect(page.getByRole("button", { name: "45 min" })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
+  await expect(
+    page.getByRole("button", { name: "45 min", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
   await page.goto("/");
   await expect(
     page.getByRole("heading", { name: "The bank, by subject" }),
@@ -827,23 +826,21 @@ test("new guest sets exam target on the setup screen and sees it hydrated and pe
 
   await page.goto("/progress");
   await expect(page.getByLabel("Exam date")).toHaveValue(examDate);
-  await expect(page.getByRole("button", { name: "90 min" })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
+  await expect(
+    page.getByRole("button", { name: "90 min", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
   await expect(
     page.getByRole("link", { name: /Exam countdown/ }),
   ).toContainText(/days left/);
 
   // Edit daily minutes in CountdownPlanner and reload to verify server persistence.
-  await page.getByRole("button", { name: "45 min" }).click();
+  await page.getByRole("button", { name: "45 min", exact: true }).click();
   await expect(page.getByText("Plan saved across devices.")).toBeVisible();
   await page.reload();
   await expect(page.getByLabel("Exam date")).toHaveValue(examDate);
-  await expect(page.getByRole("button", { name: "45 min" })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
+  await expect(
+    page.getByRole("button", { name: "45 min", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
 });
 
 test("HomeTour traps keyboard focus, marks background landmarks inert, and restores focus on Escape and Done", async ({

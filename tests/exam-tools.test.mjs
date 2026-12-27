@@ -486,11 +486,9 @@ test("mock review routes enable ExamTools on FocusHeader", () => {
   );
 
   const previewPage = src("app/(preview)/preview/[screen]/page.tsx");
-  const mockReviewCaseStart = previewPage.search(/case\s+["']mock-review["']:/);
-  const onboardingCaseStart = previewPage.search(/case\s+["']onboarding["']:/);
   const mockReviewCase = previewPage.slice(
-    mockReviewCaseStart,
-    onboardingCaseStart,
+    previewPage.search(/case\s+['"]mock-review['"]:/),
+    previewPage.search(/case\s+['"]onboarding['"]:/),
   );
   assert.match(
     mockReviewCase,
@@ -500,7 +498,10 @@ test("mock review routes enable ExamTools on FocusHeader", () => {
 
 test("MockReviewClient renders unselected distractor rationales via an accessible disclosure and handles empty rationales safely", () => {
   const reviewClient = src("components/student/MockReviewClient.tsx");
-  assert.match(reviewClient, /\bothersOpenByItemId\b/);
+  assert.match(
+    reviewClient,
+    /const \[othersOpen, setOthersOpen\] = useState\(false\)/,
+  );
   assert.match(reviewClient, /o\.rationale\?\.trim\(\)/);
   assert.match(reviewClient, /!it\.answerIndices\.includes\(index\)/);
   assert.match(reviewClient, /!it\.selectedIndices\.includes\(index\)/);
@@ -508,7 +509,7 @@ test("MockReviewClient renders unselected distractor rationales via an accessibl
   assert.match(reviewClient, /className="q2-others"/);
   assert.match(reviewClient, /className="q2-others__toggle"/);
   assert.match(reviewClient, /aria-expanded=\{othersOpen\}/);
-  assert.match(reviewClient, /Why not(?:\{" "\}|\s)+\{joinLetters\(/);
+  assert.match(reviewClient, /Why not \{joinLetters\(/);
   assert.match(reviewClient, /className="q2-others__list"/);
   assert.match(reviewClient, /className="q2-why q2-why--other"/);
 });
@@ -543,7 +544,7 @@ test("ExamTools lazy-loads panels on demand and panels short-circuit while close
 
   const labPanelSrc = src("components/student/LabReferencePanel.tsx");
   const labGuardIdx = labPanelSrc.search(
-    /if \(!open\) return \{\s*groups:\s*\[\],\s*matchCount:\s*0\s*\};/,
+    /if\s*\(!open\)\s*return\s*\{\s*groups:\s*\[\],\s*matchCount:\s*0\s*\};/,
   );
   const filterCallIdx = labPanelSrc.indexOf("filterLabValues(query)");
   assert.ok(

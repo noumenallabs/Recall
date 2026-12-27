@@ -85,6 +85,20 @@ export type AddEntryFn = (input: {
   requestKey: string;
 }) => Promise<{ ok: true; data: string } | { ok: false; message: string }>;
 
+export type AddEntriesBatchFn = (input: {
+  gtId: string;
+  entries: Array<{
+    id: string;
+    conceptId: string | null;
+    notListedSubject: string | null;
+    questionNo: string | null;
+    keyDisputed: boolean;
+    requestKey: string;
+  }>;
+}) => Promise<
+  { ok: true; data: BatchEntryResult[] } | { ok: false; message: string }
+>;
+
 const HTML_ENTITIES: Record<string, string> = {
   amp: "&",
   lt: "<",
@@ -793,14 +807,16 @@ export function matchImportRows(
 }
 
 export type ReleasedConceptFetcher = (query: string) => Promise<ConceptEntry[]>;
+export type ReleasedConceptBatchFetcher = (
+  queries: string[],
+) => Promise<ConceptEntry[][]>;
 
 /**
- * Supplements unmatched or low-confidence rows with results from /api/released-concept-labels.
+ * Supplements unmatched or low-confidence rows with batch results from /api/released-concept-labels.
  */
 export async function supplementUnmatchedWithReleased(
   rows: readonly MatchedImportRow[],
-  fetcher: ReleasedConceptFetcher,
-  concurrency = 4,
+  fetcher: ReleasedConceptBatchFetcher = fetchReleasedConceptLabelsBatch,
 ): Promise<MatchedImportRow[]> {
   const needsLookup = rows.filter(
     (r) => r.confidence === "unmatched" || r.confidence === "low",
@@ -822,24 +838,20 @@ export async function supplementUnmatchedWithReleased(
     }
   }
 
-  let cursor = 0;
-  const worker = async () => {
-    while (cursor < uniqueQueries.length) {
-      const q = uniqueQueries[cursor++];
-      try {
-        const matches = await fetcher(q);
-        queryMap.set(q, Array.isArray(matches) ? matches : []);
-      } catch {
+  for (let start = 0; start < uniqueQueries.length; start += MAX_IMPORT_ROWS) {
+    const chunk = uniqueQueries.slice(start, start + MAX_IMPORT_ROWS);
+    try {
+      const batchMatches = await fetcher(chunk);
+      for (let i = 0; i < chunk.length; i++) {
+        const matches = Array.isArray(batchMatches) ? batchMatches[i] : [];
+        queryMap.set(chunk[i], Array.isArray(matches) ? matches : []);
+      }
+    } catch {
+      for (const q of chunk) {
         queryMap.set(q, []);
       }
     }
-  };
-
-  const workers = Array.from(
-    { length: Math.min(concurrency, uniqueQueries.length) },
-    () => worker(),
-  );
-  await Promise.all(workers);
+  }
 
   return rows.map((row) => {
     if (row.confidence !== "unmatched" && row.confidence !== "low") return row;
@@ -870,7 +882,7 @@ export async function supplementUnmatchedWithReleased(
 }
 
 /**
- * Default browser fetcher for /api/released-concept-labels.
+ * Default browser fetcher for single-query /api/released-concept-labels lookups.
  */
 export async function fetchReleasedConceptLabels(
   query: string,
@@ -887,66 +899,108 @@ export async function fetchReleasedConceptLabels(
 }
 
 /**
- * Submits confirmed entries idempotently via addEntryAction with bounded concurrency,
- * preserving per-row results for partial-failure feedback and safe retries.
+ * Batch browser fetcher for /api/released-concept-labels.
+ */
+export async function fetchReleasedConceptLabelsBatch(
+  queries: string[],
+): Promise<ConceptEntry[][]> {
+  if (queries.length === 0) return [];
+  const res = await fetch("/api/released-concept-labels", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    cache: "no-store",
+    body: JSON.stringify({ queries }),
+  });
+  if (!res.ok) return queries.map(() => []);
+  const data = (await res.json()) as { results?: ConceptEntry[][] };
+  if (!Array.isArray(data.results)) return queries.map(() => []);
+  return queries.map((_, i) =>
+    Array.isArray(data.results![i]) ? data.results![i] : [],
+  );
+}
+
+/**
+ * Submits confirmed entries idempotently via addEntriesBatchAction in batches of up to 60 rows,
+ * preserving ordered per-row results for partial-failure feedback and safe retries.
  */
 export async function submitBatchEntries(
   items: readonly BatchEntryInput[],
-  addEntry: AddEntryFn,
-  options: {
-    concurrency?: number;
-    onRowSettled?: (result: BatchEntryResult) => void;
-  } = {},
+  addEntriesBatch: AddEntriesBatchFn,
+  options: { onRowSettled?: (result: BatchEntryResult) => void } = {},
 ): Promise<BatchEntryResult[]> {
-  const concurrency = Math.max(1, Math.min(options.concurrency ?? 3, 6));
+  if (items.length === 0) return [];
   const results: BatchEntryResult[] = new Array(items.length);
-  let cursor = 0;
 
-  const worker = async () => {
-    while (cursor < items.length) {
-      const idx = cursor++;
-      const item = items[idx];
-      let settled: BatchEntryResult;
-      try {
-        const res = await addEntry({
-          gtId: item.gtId,
+  // Partition into chunks of at most MAX_IMPORT_ROWS sharing the same gtId.
+  const chunks: Array<{ gtId: string; indices: number[] }> = [];
+  for (let i = 0; i < items.length; i++) {
+    const gtId = items[i].gtId;
+    let target = chunks.find(
+      (c) => c.gtId === gtId && c.indices.length < MAX_IMPORT_ROWS,
+    );
+    if (!target) {
+      target = { gtId, indices: [] };
+      chunks.push(target);
+    }
+    target.indices.push(i);
+  }
+
+  for (const chunk of chunks) {
+    const chunkItems = chunk.indices.map((idx) => items[idx]);
+    let chunkSettled: BatchEntryResult[];
+    try {
+      const res = await addEntriesBatch({
+        gtId: chunk.gtId,
+        entries: chunkItems.map((item) => ({
+          id: item.id,
+          requestKey: item.requestKey,
           conceptId: item.conceptId,
           notListedSubject: item.notListedSubject,
           questionNo: item.questionNo,
           keyDisputed: item.keyDisputed,
-          requestKey: item.requestKey,
-        });
-        settled = res.ok
-          ? {
-              id: item.id,
-              requestKey: item.requestKey,
-              ok: true,
-              serverId: res.data,
-              error: null,
-            }
-          : {
+        })),
+      });
+      if (res.ok) {
+        chunkSettled = chunkItems.map((item, i) => {
+          const row = res.data[i];
+          if (!row) {
+            return {
               id: item.id,
               requestKey: item.requestKey,
               ok: false,
               serverId: null,
-              error: res.message,
+              error: "Failed to save entry.",
             };
-      } catch (err) {
-        settled = {
+          }
+          return row;
+        });
+      } else {
+        chunkSettled = chunkItems.map((item) => ({
           id: item.id,
           requestKey: item.requestKey,
           ok: false,
           serverId: null,
-          error: err instanceof Error ? err.message : "Failed to save entry.",
-        };
+          error: res.message,
+        }));
       }
-      results[idx] = settled;
+    } catch (err) {
+      const message =
+        err instanceof Error ? err.message : "Failed to save entry.";
+      chunkSettled = chunkItems.map((item) => ({
+        id: item.id,
+        requestKey: item.requestKey,
+        ok: false,
+        serverId: null,
+        error: message,
+      }));
+    }
+
+    for (let i = 0; i < chunk.indices.length; i++) {
+      const settled = chunkSettled[i];
+      results[chunk.indices[i]] = settled;
       options.onRowSettled?.(settled);
     }
-  };
+  }
 
-  await Promise.all(
-    Array.from({ length: Math.min(concurrency, items.length) }, () => worker()),
-  );
   return results;
 }

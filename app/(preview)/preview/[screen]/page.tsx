@@ -26,6 +26,7 @@ import Landing from "../../../../components/Landing";
 import { ProgressView } from "../../../../components/student/ProgressView";
 import OnboardingFlow from "../../../../components/student/OnboardingFlow";
 import { GuideView } from "../../../../components/student/GuideView";
+import { SupportCenter } from "../../../../components/student/SupportCenter";
 import {
   BankSkeleton,
   HomeSkeleton,
@@ -47,6 +48,7 @@ import type {
   BankConcept,
   BankSourceCounts,
   BankSubject,
+  BugReportRow,
   ConceptClearance,
   ContrastCard,
   CustomRun,
@@ -144,28 +146,90 @@ const RECENT_MOCKS: RecentMockRow[] = [
   {
     sessionId: "00000000-0000-4000-8000-000000000011",
     profileId: "neet-pg",
-    startedAt: "2026-12-12T06:00:00Z",
-    submittedAt: "2026-12-12T09:00:00Z",
-    score: 480,
+    startedAt: "2026-12-18T06:00:00Z",
+    submittedAt: "2026-12-18T09:00:00Z",
+    score: 511,
     maxScore: 720,
-    correct: 128,
-    wrong: 32,
-    skipped: 20,
+    correct: 136,
+    wrong: 33,
+    skipped: 11,
     totalItems: 180,
   },
   {
     sessionId: "00000000-0000-4000-8000-000000000012",
-    profileId: "ini-cet",
-    startedAt: "2026-12-04T06:00:00Z",
-    submittedAt: "2026-12-04T09:00:00Z",
-    score: 129.33,
-    maxScore: 200,
-    correct: 142,
-    wrong: 38,
+    profileId: "neet-pg",
+    startedAt: "2026-12-07T06:00:00Z",
+    submittedAt: "2026-12-07T09:00:00Z",
+    score: 490,
+    maxScore: 720,
+    correct: 130,
+    wrong: 30,
     skipped: 20,
+    totalItems: 180,
+  },
+  {
+    sessionId: "00000000-0000-4000-8000-000000000013",
+    profileId: "ini-cet",
+    startedAt: "2026-11-24T06:00:00Z",
+    submittedAt: "2026-11-24T09:00:00Z",
+    score: 126,
+    maxScore: 200,
+    correct: 138,
+    wrong: 36,
+    skipped: 26,
     totalItems: 200,
   },
+  {
+    sessionId: "00000000-0000-4000-8000-000000000014",
+    profileId: "neet-pg",
+    startedAt: "2026-11-11T06:00:00Z",
+    submittedAt: "2026-11-11T09:00:00Z",
+    score: 461,
+    maxScore: 720,
+    correct: 124,
+    wrong: 35,
+    skipped: 21,
+    totalItems: 180,
+  },
+  {
+    sessionId: "00000000-0000-4000-8000-000000000015",
+    profileId: "ini-cet",
+    startedAt: "2026-10-28T06:00:00Z",
+    submittedAt: "2026-10-28T09:00:00Z",
+    score: 122,
+    maxScore: 200,
+    correct: 134,
+    wrong: 36,
+    skipped: 30,
+    totalItems: 200,
+  },
+  {
+    sessionId: "00000000-0000-4000-8000-000000000016",
+    profileId: "neet-pg",
+    startedAt: "2026-10-14T06:00:00Z",
+    submittedAt: "2026-10-14T09:00:00Z",
+    score: 418,
+    maxScore: 720,
+    correct: 114,
+    wrong: 38,
+    skipped: 28,
+    totalItems: 180,
+  },
 ];
+
+const PREVIEW_ACTIVITY_DAYS: ReadonlyArray<{
+  day: string;
+  answered: number;
+  correct: number;
+}> = Array.from({ length: 60 }, (_, i) => {
+  const d = new Date(Date.UTC(2026, 11, 10) - (59 - i) * 86_400_000);
+  const iso = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
+  if (i % 9 === 4) return { day: iso, answered: 0, correct: 0 };
+  const answered = 18 + ((i * 7) % 24);
+  const rate = 0.56 + (i / 59) * 0.19;
+  const correct = Math.min(answered, Math.max(0, Math.round(answered * rate)));
+  return { day: iso, answered, correct };
+});
 
 const PROGRESS: Progress = {
   streak: 4,
@@ -234,6 +298,15 @@ const PROGRESS: Progress = {
       },
     ],
   },
+  answerChanges: {
+    mocksTracked: 3,
+    trackedCount: 540,
+    totalChanged: 32,
+    rightToWrong: 17,
+    wrongToRight: 9,
+    wrongToWrong: 6,
+    netMarks: -40,
+  },
   baseline: {
     startedAt: "2026-11-20T00:00:00Z",
     finishedAt: "2026-11-20T00:00:00Z",
@@ -258,6 +331,7 @@ const FIRST_PROGRESS: Progress = {
   subjects: [],
   retention: { answered: 0, correct: 0 },
   pacing: null,
+  answerChanges: null,
   baseline: null,
   recheckOpensOn: null,
   recheckOpensAt: null,
@@ -457,6 +531,7 @@ const BANK_POOL_COUNTS: BankSourceCounts = {
   confident_miss: 14,
   due_week: 32,
   saved: 9,
+  noted: 3,
   all: 3059,
 };
 
@@ -556,6 +631,9 @@ const MOCK_REVIEW_ITEMS: MockReviewItem[] = [
       },
     ],
     selectedIndices: [1],
+    initialSelectedIndices: [0],
+    changeCount: 1,
+    answerChange: "right_to_wrong",
     answerIndices: [0],
     confidence: "sure",
     marked: true,
@@ -902,6 +980,7 @@ function screen(
             confident_miss: 2,
             due_week: 4,
             saved: 1,
+            noted: 2,
             all: total,
           }}
           initialSetSize={20}
@@ -949,6 +1028,10 @@ function screen(
           }
           dailyMinutes={60}
           missedDays={q("state") === "first" ? 0 : 2}
+          activityDays={
+            q("state") === "first" ? [] : [...PREVIEW_ACTIVITY_DAYS]
+          }
+          recentMocks={q("state") === "first" ? [] : RECENT_MOCKS}
           concepts={q("state") === "first" ? [] : OVERVIEW.concepts}
           preview
         />
@@ -1114,8 +1197,70 @@ function screen(
           />
         </div>
       );
-    case "reports":
-      return <ReportsView issues={REPORT_ISSUES} preview />;
+    case "reports": {
+      const fixtureBugReports: BugReportRow[] = [
+        {
+          id: "00000000-0000-4000-8000-000000000301",
+          category: "sync_offline",
+          description:
+            "Two offline answers stayed in the pending queue after reconnecting on mobile data.",
+          status: "in_review",
+          context: {
+            route: "/practice",
+            examMode: "neetpg",
+            appVersion: "0.1.0",
+            online: true,
+          },
+          createdAt: "2026-12-09T09:15:00Z",
+          resolvedAt: null,
+          resolutionNote: null,
+        },
+        {
+          id: "00000000-0000-4000-8000-000000000302",
+          category: "ui_bug",
+          description:
+            "Long subject titles wrapped onto three lines in the compact filter bar.",
+          status: "fixed",
+          context: {
+            route: "/bank",
+            examMode: "neetpg",
+            appVersion: "0.1.0",
+            online: true,
+          },
+          createdAt: "2026-12-03T14:20:00Z",
+          resolvedAt: "2026-12-05T11:00:00Z",
+          resolutionNote: "Tightened filter chip wrapping on narrow screens.",
+        },
+      ];
+      const empty = q("state") === "empty";
+      return (
+        <ReportsView
+          issues={empty ? [] : REPORT_ISSUES}
+          bugReports={empty ? [] : fixtureBugReports}
+          initialTab={q("tab") === "app" ? "app" : "questions"}
+          preview
+        />
+      );
+    }
+    case "support":
+      return (
+        <div className="student-stack">
+          <AppBar
+            as="p"
+            title=""
+            backHref="/settings"
+            backLabel="Settings"
+            className="rd-settings-subbar"
+          />
+          <header className="student-section">
+            <h1 className="rd-h1">Help and Support</h1>
+            <p className="ui-small student-muted">
+              Find quick answers or report an app, sync, or account issue.
+            </p>
+          </header>
+          <SupportCenter examMode="neetpg" sourceRoute="/settings" preview />
+        </div>
+      );
     default:
       return null;
   }

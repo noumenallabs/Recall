@@ -2,6 +2,11 @@ import { ChevronRight, Download } from "lucide-react";
 import { LinkButton } from "../ui/Button";
 import { CountdownLinkMeta, CountdownPlanner } from "./CountdownPlanner";
 import { ProgressTabs } from "./ProgressTabs";
+import {
+  InteractivePaceBySubject,
+  InteractiveSubjectRows,
+  SubjectDrilldownProvider,
+} from "./SubjectDrilldown";
 import type {
   ActivityDay,
   ConceptRow,
@@ -11,17 +16,21 @@ import type {
   MissReason,
   Progress,
   ProgressPacing,
-  SubjectPacingRow,
-  SubjectReadinessRow,
-  SubjectScore,
+  RecentMockRow,
+  ProgressAnswerChangesSummary,
 } from "../../lib/traps";
 import { getTargetSeconds } from "../../lib/pacing";
+import {
+  formatSignedMarks,
+  progressSwitchTakeaway,
+} from "../../lib/answer-changes";
 import { formatDay, formatOpensAt } from "./format";
 import { PairedRecall } from "./PairedRecall";
 import { CalibrationCoach } from "./CalibrationCoach";
 import { EditorialArrow } from "../svg/Charts";
 import { simulateNegativeMarking } from "../../lib/calibration";
 import { MissReasonGlyph } from "../svg/ExamPrimitives";
+import type { SubjectReadinessRow } from "../../lib/traps";
 
 const pctN = (correct: number, answered: number) =>
   answered > 0 ? Math.round((correct * 100) / answered) : null;
@@ -137,55 +146,6 @@ function Scores({
   );
 }
 
-function SubjectRows({ rows, home }: { rows: SubjectScore[]; home: Home }) {
-  const due = new Map(home.register.map((r) => [r.subject, r.slipping]));
-  const sorted = [...rows].sort(
-    (a, b) =>
-      a.correct / a.answered - b.correct / b.answered ||
-      a.subject.localeCompare(b.subject),
-  );
-  return (
-    <ul className="ms2-subjects" aria-label="By subject, weakest first">
-      {sorted.map((s) => {
-        const p = pctN(s.correct, s.answered) ?? 0;
-        const d = due.get(s.subject) ?? 0;
-        const isLow = p < 50;
-        return (
-          <li key={s.subject} className="ms2-subj-row">
-            <span className="ms2-subj-row__name">{s.subject}</span>
-            <span className="ms2-subj-row__frac ms2-meta ui-num">
-              {s.correct}/{s.answered}
-            </span>
-            <span
-              className="ms2-subj-row__pct ui-num"
-              data-low={isLow ? "true" : "false"}
-            >
-              {p}%
-            </span>
-            <span
-              className="ms2-subj-row__bar"
-              role="img"
-              aria-label={`${s.subject} ${p}% right`}
-            >
-              <span
-                className="ms2-subj-row__fill"
-                data-low={isLow ? "true" : "false"}
-                style={{ width: `${p}%` }}
-              />
-            </span>
-            <span
-              className="ms2-subj-row__due ui-num"
-              data-empty={d === 0 ? "true" : undefined}
-            >
-              {d > 0 ? `${d} due` : "–"}
-            </span>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
-
 function Reasons({ home }: { home: Home }) {
   const max = Math.max(1, ...REASONS.map((r) => home.missReasons[r.key] ?? 0));
   return (
@@ -211,95 +171,6 @@ function Reasons({ home }: { home: Home }) {
               />
             </span>
             <span className="ms2-reason-row__count ui-num">{n}</span>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
-
-function PaceBySubject({
-  rows,
-  targetSec,
-}: {
-  rows: SubjectPacingRow[];
-  targetSec: number;
-}) {
-  const sorted = [...rows].sort(
-    (a, b) => b.avgSec - a.avgSec || a.subject.localeCompare(b.subject),
-  );
-  const maxScale = Math.max(
-    100,
-    Math.ceil(Math.max(targetSec, ...sorted.map((r) => r.avgSec)) / 10) * 10,
-  );
-  const targetX = Math.max(4, Math.min(96, (targetSec / maxScale) * 100));
-
-  return (
-    <ul className="ms2-pace-list" aria-label="Pace by subject, slowest first">
-      {sorted.map((row) => {
-        const rounded = Math.round(row.avgSec);
-        const isOver = row.avgSec > targetSec;
-        const fillW = Math.max(2, Math.min(100, (row.avgSec / maxScale) * 100));
-        const statusParts: string[] = [];
-        if (row.overtimeCount > 0)
-          statusParts.push(`${row.overtimeCount} overtime`);
-        if (row.rushedWrongCount > 0)
-          statusParts.push(`${row.rushedWrongCount} rushed wrong`);
-        const statusText =
-          statusParts.length > 0
-            ? statusParts.join(" · ")
-            : isOver
-              ? "Over target"
-              : "On pace";
-        return (
-          <li key={row.subject} className="ms2-pace-row">
-            <span className="ms2-pace-row__name">{row.subject}</span>
-            <span className="ms2-pace-row__avg ui-num">{rounded}s avg</span>
-            <span className="ms2-pace-row__bar">
-              <svg
-                width="100%"
-                height="14"
-                viewBox="0 0 100 14"
-                preserveAspectRatio="none"
-                role="img"
-                aria-label={`${row.subject}: ${rounded} seconds average against ${targetSec} second target, ${isOver ? "over target" : "on pace"}`}
-                className="ms2-pace-row__svg"
-              >
-                <rect
-                  x="0"
-                  y="4"
-                  width="100"
-                  height="6"
-                  rx="3"
-                  className="ms2-pace-track"
-                />
-                <rect
-                  x="0"
-                  y="4"
-                  width={fillW}
-                  height="6"
-                  rx="3"
-                  className={
-                    isOver
-                      ? "ms2-pace-fill ms2-pace-fill--over"
-                      : "ms2-pace-fill"
-                  }
-                />
-                <line
-                  x1={targetX}
-                  y1="0"
-                  x2={targetX}
-                  y2="14"
-                  className="ms2-pace-tick"
-                />
-              </svg>
-            </span>
-            <span
-              className="ms2-pace-row__meta ui-num"
-              data-over={isOver ? "true" : "false"}
-            >
-              {statusText}
-            </span>
           </li>
         );
       })}
@@ -393,6 +264,91 @@ function WhereTimeGoes({
   );
 }
 
+function AnswerSwitching({
+  answerChanges,
+}: {
+  answerChanges: ProgressAnswerChangesSummary | null | undefined;
+}) {
+  if (!answerChanges || answerChanges.mocksTracked === 0) {
+    return (
+      <section
+        id="answer-switching"
+        className="ms2-card ms2-time-card"
+        aria-labelledby="answer-switching-h"
+      >
+        <div className="ms2-time-card__head">
+          <h2 id="answer-switching-h" className="ms2-h2">
+            Answer switching
+          </h2>
+        </div>
+        <p className="ms2-meta ms2-time-card__empty">
+          No answer-change data yet. Submit a timed mock or custom block to see
+          whether second-guessing helps or costs marks.
+        </p>
+      </section>
+    );
+  }
+
+  const netTone =
+    answerChanges.netMarks < 0
+      ? "trap"
+      : answerChanges.netMarks > 0
+        ? "ok"
+        : "muted";
+  const rows = [
+    {
+      key: "rightToWrong",
+      title: "Right to wrong",
+      count: answerChanges.rightToWrong,
+      tone:
+        answerChanges.rightToWrong > 0 ? ("trap" as const) : ("muted" as const),
+    },
+    {
+      key: "wrongToRight",
+      title: "Wrong to right",
+      count: answerChanges.wrongToRight,
+      tone:
+        answerChanges.wrongToRight > 0 ? ("ok" as const) : ("muted" as const),
+    },
+    {
+      key: "wrongToWrong",
+      title: "Wrong to wrong",
+      count: answerChanges.wrongToWrong,
+      tone: "muted" as const,
+    },
+  ];
+
+  return (
+    <section
+      id="answer-switching"
+      className="ms2-card ms2-time-card"
+      aria-labelledby="answer-switching-h"
+    >
+      <div className="ms2-time-card__head ms2-switch-head">
+        <h2 id="answer-switching-h" className="ms2-h2">
+          Answer switching
+        </h2>
+        <span className="ms2-time-row__acc ui-num" data-tone={netTone}>
+          {formatSignedMarks(answerChanges.netMarks)} net marks
+        </span>
+      </div>
+      <ul className="ms2-time-rows">
+        {rows.map((r) => (
+          <li key={r.key} className="ms2-time-row">
+            <span className="ms2-time-row__title">{r.title}</span>
+            <span className="ms2-time-row__acc ui-num" data-tone={r.tone}>
+              {r.count}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className="ms2-meta ms2-switch-foot">
+        {progressSwitchTakeaway(answerChanges)}
+      </p>
+    </section>
+  );
+}
+
 function marksText(n: number): string {
   const shown = Number.isInteger(n)
     ? String(n)
@@ -407,11 +363,13 @@ export function ProgressView({
   showMarks = true,
   examDate = null,
   dailyMinutes = 60,
+  weeklySchedule = null,
   missedDays = 0,
   dailyNewCap = null,
   dailyReviewCap = null,
   activityDays = null,
   readiness = null,
+  recentMocks = null,
   preview = false,
   concepts = [],
 }: {
@@ -421,11 +379,13 @@ export function ProgressView({
   showMarks?: boolean;
   examDate?: string | null;
   dailyMinutes?: number;
+  weeklySchedule?: number[] | null;
   missedDays?: number;
   dailyNewCap?: number | null;
   dailyReviewCap?: number | null;
   activityDays?: ActivityDay[] | null;
   readiness?: SubjectReadinessRow[] | null;
+  recentMocks?: RecentMockRow[] | null;
   preview?: boolean;
   concepts?: ConceptRow[];
 }) {
@@ -445,6 +405,10 @@ export function ProgressView({
       ? Math.round(pacing.avgSecPerQuestion)
       : null;
 
+  const sureWrongBySubject = Object.fromEntries(
+    home.blindSpots.subjects.map((s) => [s.subject, s.count]),
+  );
+
   const subjectsBlock = (
     <section className="ms2-section" aria-labelledby="subjects-h">
       <div className="ms2-section__head">
@@ -454,7 +418,7 @@ export function ProgressView({
         <span className="ms2-meta">weakest first</span>
       </div>
       {progress.subjects.length > 0 ? (
-        <SubjectRows rows={progress.subjects} home={home} />
+        <InteractiveSubjectRows rows={progress.subjects} home={home} />
       ) : (
         <p className="ms2-meta">
           Answer some questions and your subjects show up here, weakest first.
@@ -472,7 +436,10 @@ export function ProgressView({
         <span className="ms2-meta">slowest first · mocks and practice</span>
       </div>
       {pacing && pacing.bySubject.length > 0 ? (
-        <PaceBySubject rows={pacing.bySubject} targetSec={targetSec} />
+        <InteractivePaceBySubject
+          rows={pacing.bySubject}
+          targetSec={targetSec}
+        />
       ) : (
         <p className="ms2-meta">
           Finish a practice set or timed mock to see your pace by subject.
@@ -482,191 +449,205 @@ export function ProgressView({
   );
 
   return (
-    <div className="ms2">
-      <div className="ms2-grid">
-        <div className="ms2-col ms2-col--primary">
-          <header className="ms2-header">
-            <div className="ms2-header__main">
-              <h1 className="ms2-h1">Mark sheet</h1>
-              <p className="ms2-meta ui-num">
-                {progress.answered > 0
-                  ? `${progress.answered.toLocaleString("en-IN")} answered · ${targetSec}s ${examLabel} target`
-                  : "Answer some questions and your marks show up here."}
-              </p>
-            </div>
-            <a
-              href="/settings/export"
-              download
-              className="ms2-export"
-              aria-label="Export my study history"
-            >
-              <Download size={16} aria-hidden="true" focusable="false" />
-              <span>Export</span>
-            </a>
-          </header>
+    <SubjectDrilldownProvider sureWrongBySubject={sureWrongBySubject}>
+      <div className="ms2">
+        <div className="ms2-grid">
+          <div className="ms2-col ms2-col--primary">
+            <header className="ms2-header">
+              <div className="ms2-header__main">
+                <h1 className="ms2-h1">Mark sheet</h1>
+                <p className="ms2-meta ui-num">
+                  {progress.answered > 0
+                    ? `${progress.answered.toLocaleString("en-IN")} answered · ${targetSec}s ${examLabel} target`
+                    : "Answer some questions and your marks show up here."}
+                </p>
+              </div>
+              <a
+                href="/settings/export"
+                download
+                className="ms2-export"
+                aria-label="Export my study history"
+              >
+                <Download size={16} aria-hidden="true" focusable="false" />
+                <span>Export</span>
+              </a>
+            </header>
 
-          <div className="ms2-tiles">
-            <div className="ms2-tile">
-              <div className="ms2-tile__oval">
-                <svg
-                  width="64"
-                  height="38"
-                  viewBox="0 0 100 60"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                  className="ms2-tile__svg"
-                >
-                  <path
-                    d="M62 6C38 2 8 10 5 30c-3 19 26 27 52 25 26-2 40-12 38-27C93 14 74 6 50 7"
-                    fill="none"
-                    stroke="var(--ink-blue)"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    vectorEffect="non-scaling-stroke"
-                  />
-                </svg>
-                <span className="ms2-tile__hand ui-num">
-                  {total === null ? (
+            <div className="ms2-tiles">
+              <div className="ms2-tile">
+                <div className="ms2-tile__oval">
+                  <svg
+                    width="64"
+                    height="38"
+                    viewBox="0 0 100 60"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                    className="ms2-tile__svg"
+                  >
+                    <path
+                      d="M62 6C38 2 8 10 5 30c-3 19 26 27 52 25 26-2 40-12 38-27C93 14 74 6 50 7"
+                      fill="none"
+                      stroke="var(--ink-blue)"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      vectorEffect="non-scaling-stroke"
+                    />
+                  </svg>
+                  <span className="ms2-tile__hand ui-num">
+                    {total === null ? (
+                      <>
+                        <span aria-hidden="true">–</span>
+                        <span className="sr-only">No total yet</span>
+                      </>
+                    ) : (
+                      `${total}%`
+                    )}
+                  </span>
+                </div>
+                <p className="ms2-tile__label">right overall</p>
+              </div>
+
+              <div className="ms2-tile">
+                <p className="ms2-tile__num ms2-tile__num--trap ui-num">
+                  {blindCount}
+                </p>
+                <p className="ms2-tile__label">sure, and wrong</p>
+              </div>
+
+              <div className="ms2-tile">
+                <p className="ms2-tile__num ui-num">
+                  {avgSec === null ? (
                     <>
                       <span aria-hidden="true">–</span>
-                      <span className="sr-only">No total yet</span>
+                      <span className="sr-only">No timing data yet</span>
                     </>
                   ) : (
-                    `${total}%`
+                    `${avgSec}s`
                   )}
-                </span>
+                </p>
+                <p className="ms2-tile__label">avg per question</p>
               </div>
-              <p className="ms2-tile__label">right overall</p>
             </div>
 
-            <div className="ms2-tile">
-              <p className="ms2-tile__num ms2-tile__num--trap ui-num">
-                {blindCount}
+            {showMarks && marksLost > 0 ? (
+              <p className="ms2-meta ms2-cost">
+                Sure-and-wrong answers cost you{" "}
+                <strong className="ms2-cost__num">
+                  {marksText(marksLost)}
+                </strong>{" "}
+                against skipping them.
               </p>
-              <p className="ms2-tile__label">sure, and wrong</p>
-            </div>
+            ) : null}
 
-            <div className="ms2-tile">
-              <p className="ms2-tile__num ui-num">
-                {avgSec === null ? (
-                  <>
-                    <span aria-hidden="true">–</span>
-                    <span className="sr-only">No timing data yet</span>
-                  </>
-                ) : (
-                  `${avgSec}s`
-                )}
-              </p>
-              <p className="ms2-tile__label">avg per question</p>
-            </div>
+            <ProgressTabs
+              subjectsSlot={subjectsBlock}
+              pacingSlot={pacingBlock}
+              readiness={readiness}
+              activityDays={activityDays}
+              recentMocks={recentMocks}
+              today={home.today}
+            />
           </div>
 
-          {showMarks && marksLost > 0 ? (
-            <p className="ms2-meta ms2-cost">
-              Sure-and-wrong answers cost you{" "}
-              <strong className="ms2-cost__num">{marksText(marksLost)}</strong>{" "}
-              against skipping them.
-            </p>
-          ) : null}
+          <div className="ms2-col ms2-col--secondary">
+            <WhereTimeGoes pacing={pacing} targetSec={targetSec} />
 
-          <ProgressTabs
-            subjectsSlot={subjectsBlock}
-            pacingSlot={pacingBlock}
-            readiness={readiness}
-            activityDays={activityDays}
-            today={home.today}
-          />
-        </div>
+            <AnswerSwitching answerChanges={progress.answerChanges} />
 
-        <div className="ms2-col ms2-col--secondary">
-          <WhereTimeGoes pacing={pacing} targetSec={targetSec} />
+            <section className="ms2-section" aria-labelledby="reasons-h">
+              <h2 id="reasons-h" className="ms2-h2">
+                Why you missed
+              </h2>
+              <Reasons home={home} />
+            </section>
 
-          <section className="ms2-section" aria-labelledby="reasons-h">
-            <h2 id="reasons-h" className="ms2-h2">
-              Why you missed
-            </h2>
-            <Reasons home={home} />
-          </section>
-
-          <div className="ms2-links">
-            <a href="#coach" className="ms2-link-row">
-              <span className="ms2-link-row__title">Sure-but-wrong coach</span>
-              <span className="ms2-meta">{blindCount} open</span>
-              <ChevronRight size={18} className="ms2-chev" aria-hidden="true" />
-            </a>
-            {home.register.some((r) => r.total > 0) ? (
-              <a href="#planner" className="ms2-link-row">
-                <span className="ms2-link-row__title">Exam countdown</span>
-                <CountdownLinkMeta today={home.today} examDate={examDate} />
+            <div className="ms2-links">
+              <a href="#coach" className="ms2-link-row">
+                <span className="ms2-link-row__title">
+                  Sure-but-wrong coach
+                </span>
+                <span className="ms2-meta">{blindCount} open</span>
                 <ChevronRight
                   size={18}
                   className="ms2-chev"
                   aria-hidden="true"
                 />
               </a>
-            ) : null}
+              {home.register.some((r) => r.total > 0) ? (
+                <a href="#planner" className="ms2-link-row">
+                  <span className="ms2-link-row__title">Exam countdown</span>
+                  <CountdownLinkMeta today={home.today} examDate={examDate} />
+                  <ChevronRight
+                    size={18}
+                    className="ms2-chev"
+                    aria-hidden="true"
+                  />
+                </a>
+              ) : null}
+            </div>
           </div>
         </div>
-      </div>
 
-      <div className="ms2-details">
-        <Scores
-          baseline={progress.baseline}
-          recheck={progress.recheck}
-          comparison={progress.comparison}
-          opensAt={progress.recheckOpensAt}
-          open={progress.recheckOpen}
-        />
-
-        <section className="ms2-card ms2-retention" aria-label="Retention">
-          <div className="ms2-retention__row">
-            <span className="ms2-retention__pct ui-num">
-              {pct(progress.retention.correct, progress.retention.answered)}
-            </span>
-            <p className="ms2-meta">
-              <strong className="ms2-retention__title">7-day recall.</strong>{" "}
-              {progress.retention.answered > 0
-                ? `${progress.retention.correct} of ${progress.retention.answered} questions answered again 7 or more days later were right.`
-                : "Answer a question again after 7 days to see how well it stuck."}
-            </p>
-          </div>
-        </section>
-
-        <section
-          id="coach"
-          className="ms2-section"
-          aria-labelledby="calibration-h"
-        >
-          <h2 id="calibration-h" className="ms2-h2">
-            Sure-but-wrong coach
-          </h2>
-          <CalibrationCoach
-            subjects={progress.subjects}
-            blindSpots={home.blindSpots}
-            totalAnswered={progress.answered}
-            exam={exam}
-            showMarks={showMarks}
-            concepts={concepts}
+        <div className="ms2-details">
+          <Scores
+            baseline={progress.baseline}
+            recheck={progress.recheck}
+            comparison={progress.comparison}
+            opensAt={progress.recheckOpensAt}
+            open={progress.recheckOpen}
           />
-        </section>
 
-        {home.register.some((r) => r.total > 0) ? (
-          <div id="planner" className="ms2-section">
-            <CountdownPlanner
-              today={home.today}
-              register={home.register}
-              dueNow={home.dueNow}
-              initialExam={exam}
-              initialExamDate={examDate}
-              initialDailyMinutes={dailyMinutes}
-              missedDays={missedDays}
-              dailyNewCap={dailyNewCap}
-              dailyReviewCap={dailyReviewCap}
-              preview={preview}
+          <section className="ms2-card ms2-retention" aria-label="Retention">
+            <div className="ms2-retention__row">
+              <span className="ms2-retention__pct ui-num">
+                {pct(progress.retention.correct, progress.retention.answered)}
+              </span>
+              <p className="ms2-meta">
+                <strong className="ms2-retention__title">7-day recall.</strong>{" "}
+                {progress.retention.answered > 0
+                  ? `${progress.retention.correct} of ${progress.retention.answered} questions answered again 7 or more days later were right.`
+                  : "Answer a question again after 7 days to see how well it stuck."}
+              </p>
+            </div>
+          </section>
+
+          <section
+            id="coach"
+            className="ms2-section"
+            aria-labelledby="calibration-h"
+          >
+            <h2 id="calibration-h" className="ms2-h2">
+              Sure-but-wrong coach
+            </h2>
+            <CalibrationCoach
+              subjects={progress.subjects}
+              blindSpots={home.blindSpots}
+              totalAnswered={progress.answered}
+              exam={exam}
+              showMarks={showMarks}
+              concepts={concepts}
             />
-          </div>
-        ) : null}
+          </section>
+
+          {home.register.some((r) => r.total > 0) ? (
+            <div id="planner" className="ms2-section">
+              <CountdownPlanner
+                today={home.today}
+                register={home.register}
+                dueNow={home.dueNow}
+                initialExam={exam}
+                initialExamDate={examDate}
+                initialDailyMinutes={dailyMinutes}
+                initialWeeklySchedule={weeklySchedule}
+                missedDays={missedDays}
+                dailyNewCap={dailyNewCap}
+                dailyReviewCap={dailyReviewCap}
+                preview={preview}
+              />
+            </div>
+          ) : null}
+        </div>
       </div>
-    </div>
+    </SubjectDrilldownProvider>
   );
 }

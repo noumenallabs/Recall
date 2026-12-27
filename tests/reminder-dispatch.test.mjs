@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
+import { createServer } from "node:http";
 import { describe, it, test } from "node:test";
 import { PGlite } from "@electric-sql/pglite";
 import {
+  MAX_PUSH_SUBSCRIPTIONS_PER_STUDENT,
   createReminderRuntimeCache,
   runReminderDispatch,
 } from "../lib/reminder-dispatch.ts";
@@ -339,6 +341,102 @@ describe("SQL traps.reminder_candidates and traps.mark_reminded_batch", () => {
     );
   });
 
+  test("suppresses email and push reminders on scheduled rest days in learner local timezone", async (t) => {
+    const { isReminderDue } = await import("../lib/reminder-schedule.mjs");
+
+    // 2027-03-10 is Wednesday (ISO weekday index 2, 1-based ISODOW = 3)
+    // 2027-03-10T03:15:00Z -> Asia/Kolkata is 2027-03-10 (Wed) 08:45; America/New_York is 2027-03-09 (Tue) 22:15
+    const nowUtc = new Date("2027-03-10T03:15:00Z");
+    const wedRestSchedule = [60, 60, 0, 60, 60, 90, 90];
+
+    // In Asia/Kolkata it's Wednesday -> suppressed with reason 'rest_day'
+    const istRes = isReminderDue(
+      {
+        exam: "neetpg",
+        reminder: "08:30",
+        reminderTz: "Asia/Kolkata",
+        lastRemindedOn: null,
+        dailyDoneToday: 0,
+        dailySize: 20,
+        dueNow: 5,
+        weeklySchedule: wedRestSchedule,
+      },
+      nowUtc,
+      60,
+    );
+    assert.deepEqual(istRes, {
+      due: false,
+      localDate: "2027-03-10",
+      reason: "rest_day",
+    });
+
+    // In America/New_York it's still Tuesday (index 1, 60 min) -> NOT suppressed as rest_day
+    const nyRes = isReminderDue(
+      {
+        exam: "neetpg",
+        reminder: "22:00",
+        reminderTz: "America/New_York",
+        lastRemindedOn: null,
+        dailyDoneToday: 0,
+        dailySize: 20,
+        dueNow: 5,
+        weeklySchedule: wedRestSchedule,
+      },
+      nowUtc,
+      60,
+    );
+    assert.deepEqual(nyRes, {
+      due: true,
+      localDate: "2027-03-09",
+      reason: "due",
+    });
+
+    // SQL traps.reminder_candidates also suppresses the Wednesday rest-day student in Asia/Kolkata
+    const db = new PGlite();
+    t.after(() => db.close());
+    await loadMigrations(db);
+
+    const { itemIds, conceptIds } = await seedPublishedQuestions(db, 10);
+    const today = (await db.query("select traps.today()::text as d")).rows[0].d;
+    const sRestWed = await mkStudent(db);
+    const sStudyWed = await mkStudent(db);
+
+    await db.query(
+      `insert into traps.prefs(student_id, exam, reminder, reminder_tz, reminder_enabled, reminder_channel, target_sitting, daily_minutes, weekly_schedule)
+       values
+         ($1, 'neetpg', '08:30', 'Asia/Kolkata', true, 'email', $3::date, 60, $4::smallint[]),
+         ($2, 'neetpg', '08:30', 'Asia/Kolkata', true, 'email', $3::date, 60, $5::smallint[])`,
+      [
+        sRestWed,
+        sStudyWed,
+        addDaysIso(today, 30),
+        wedRestSchedule,
+        [60, 60, 60, 60, 60, 60, 0],
+      ],
+    );
+    for (const sid of [sRestWed, sStudyWed]) {
+      await db.query(
+        `insert into traps.item_schedule(student_id, item_id, concept_id, interval_days, due_on, reps, lapses, last_at)
+         values ($1, $2, $3, 1, $4::date, 0, 1, now() - interval '2 days')`,
+        [sid, itemIds[0], conceptIds[0], today],
+      );
+    }
+
+    const candidates = (
+      await db.transaction(async (tx) => {
+        await tx.exec("set local role recall_web");
+        return tx.query(
+          "select traps.reminder_candidates($1::timestamptz, 60, 50) as res",
+          ["2027-03-10T03:15:00Z"],
+        );
+      })
+    ).rows[0].res;
+    assert.deepEqual(
+      candidates.map((c) => c.studentId),
+      [sStudyWed],
+    );
+  });
+
   test("EXPLAIN (ANALYZE, BUFFERS) confirms dailyDoneToday uses attempts_student_created_idx", async (t) => {
     const db = new PGlite();
     t.after(() => db.close());
@@ -588,6 +686,12 @@ describe("dispatchDueReminders batching, timeouts, concurrency, budget, and pool
               isAnonymous: true,
               emailVerified: true,
             },
+            {
+              id: sPush,
+              email: "spush@example.com",
+              isAnonymous: false,
+              emailVerified: true,
+            },
           ],
         };
       },
@@ -671,7 +775,22 @@ describe("dispatchDueReminders batching, timeouts, concurrency, budget, and pool
     };
     const authDb = {
       async query() {
-        throw new Error("authDb should not be queried for push-only batch");
+        return {
+          rows: [
+            {
+              id: sSlow,
+              email: "slow@example.com",
+              isAnonymous: false,
+              emailVerified: true,
+            },
+            {
+              id: sFast,
+              email: "fast@example.com",
+              isAnonymous: false,
+              emailVerified: true,
+            },
+          ],
+        };
       },
     };
 
@@ -828,5 +947,326 @@ describe("dispatchDueReminders batching, timeouts, concurrency, budget, and pool
       /\.end\(\)/,
       "lib/reminders.ts must not close reusable pools per invocation",
     );
+  });
+
+  it("skips disabled and anonymous accounts for push reminders via a single batched authDb query", async () => {
+    const now = new Date("2027-03-10T03:15:00Z");
+    const sActive = crypto.randomUUID();
+    const sAnon = crypto.randomUUID();
+    const sDisabled = crypto.randomUUID();
+
+    const candidates = [
+      makeCandidate(sActive, {
+        reminderChannel: "push",
+        pushSubscriptions: [
+          { endpoint: "https://push.example/active", p256dh: "k1", auth: "a1" },
+        ],
+      }),
+      makeCandidate(sAnon, {
+        reminderChannel: "push",
+        pushSubscriptions: [
+          { endpoint: "https://push.example/anon", p256dh: "k2", auth: "a2" },
+        ],
+      }),
+      makeCandidate(sDisabled, {
+        reminderChannel: "push",
+        pushSubscriptions: [
+          {
+            endpoint: "https://push.example/disabled",
+            p256dh: "k3",
+            auth: "a3",
+          },
+        ],
+      }),
+    ];
+
+    const authQueries = [];
+    const sentEndpoints = [];
+    const marked = [];
+
+    const reviewDb = {
+      async query(sql, params) {
+        if (sql.includes("traps.reminder_candidates"))
+          return { rows: [{ r: candidates }] };
+        if (sql.includes("traps.mark_reminded_batch")) {
+          marked.push(...params[0]);
+          return { rows: [{ updated: params[0].length }] };
+        }
+        return { rows: [] };
+      },
+    };
+    const authDb = {
+      async query(sql, params) {
+        authQueries.push({ sql, params });
+        // sDisabled is filtered out by `"disabledAt" is null`
+        return {
+          rows: [
+            {
+              id: sActive,
+              email: "active@example.com",
+              isAnonymous: false,
+              emailVerified: false,
+            },
+            {
+              id: sAnon,
+              email: "anon@guest.recall.invalid",
+              isAnonymous: true,
+              emailVerified: true,
+            },
+          ],
+        };
+      },
+    };
+    const fetchFn = async (_url, init) => {
+      sentEndpoints.push(JSON.parse(init.body).subscription.endpoint);
+      return new Response("ok", { status: 200 });
+    };
+
+    const summary = await runReminderDispatch(
+      {
+        authDb,
+        reviewDb,
+        mailer: null,
+        from: null,
+        origin: "https://recall.example",
+        pushWebhookUrl: "https://webhook.example/push",
+        fetchFn,
+      },
+      { now, windowMinutes: 60 },
+    );
+
+    assert.equal(authQueries.length, 1);
+    assert.deepEqual(
+      authQueries[0].params[0].sort(),
+      [sActive, sAnon, sDisabled].sort(),
+    );
+    assert.deepEqual(sentEndpoints, ["https://push.example/active"]);
+    assert.deepEqual(marked, [sActive]);
+    assert.deepEqual(summary, { checked: 3, sent: 1, skipped: 2, errors: 0 });
+  });
+
+  it("truncates oversized pushSubscriptions, bounds peak in-flight webhook concurrency, and checks budgetMs before each push POST", async () => {
+    const now = new Date("2027-03-10T03:15:00Z");
+    const sPush = crypto.randomUUID();
+    const oversizedSubs = Array.from({ length: 50 }, (_, i) => ({
+      endpoint: `https://push.example/sub/${i + 1}`,
+      p256dh: `key-${i + 1}`,
+      auth: `auth-${i + 1}`,
+    }));
+
+    const candidates = [
+      makeCandidate(sPush, {
+        reminderChannel: "push",
+        pushSubscriptions: oversizedSubs,
+      }),
+    ];
+
+    let inFlight = 0;
+    let peakInFlight = 0;
+    let totalCalls = 0;
+    let fakeClock = 0;
+
+    const reviewDb = {
+      async query(sql, params) {
+        if (sql.includes("traps.reminder_candidates"))
+          return { rows: [{ r: candidates }] };
+        if (sql.includes("traps.mark_reminded_batch"))
+          return { rows: [{ updated: params[0].length }] };
+        return { rows: [] };
+      },
+    };
+    const authDb = {
+      async query() {
+        return {
+          rows: [
+            {
+              id: sPush,
+              email: "push@example.com",
+              isAnonymous: false,
+              emailVerified: true,
+            },
+          ],
+        };
+      },
+    };
+    const fetchFn = async () => {
+      inFlight += 1;
+      peakInFlight = Math.max(peakInFlight, inFlight);
+      totalCalls += 1;
+      await new Promise((r) => setTimeout(r, 5));
+      fakeClock += 40;
+      inFlight -= 1;
+      return new Response("ok", { status: 200 });
+    };
+
+    // With budgetMs=100 and 40ms per call, at most 3 calls fit before budget exhaustion, and never more than MAX_PUSH_SUBSCRIPTIONS_PER_STUDENT
+    const summary = await runReminderDispatch(
+      {
+        authDb,
+        reviewDb,
+        mailer: null,
+        from: null,
+        origin: "https://recall.example",
+        pushWebhookUrl: "https://webhook.example/push",
+        fetchFn,
+        nowMs: () => fakeClock,
+      },
+      { now, windowMinutes: 60, concurrency: 1, budgetMs: 100 },
+    );
+
+    assert.equal(
+      peakInFlight,
+      1,
+      "push webhook fan-out must stay within concurrency=1",
+    );
+    assert.equal(
+      totalCalls,
+      3,
+      "budgetMs must halt remaining push POSTs mid-student",
+    );
+    assert.ok(totalCalls <= MAX_PUSH_SUBSCRIPTIONS_PER_STUDENT);
+    assert.deepEqual(summary, { checked: 1, sent: 1, skipped: 0, errors: 0 });
+  });
+
+  it("PGlite + loopback webhook end-to-end: 200 push registrations stay capped, peakInFlight <= concurrency, and victim email is delivered", async (t) => {
+    const db = new PGlite();
+    t.after(() => db.close());
+    await loadMigrations(db);
+
+    const { itemIds, conceptIds } = await seedPublishedQuestions(db, 10);
+    const today = (await db.query("select traps.today()::text as d")).rows[0].d;
+    const now = new Date("2027-03-10T03:15:00Z"); // 08:45 IST
+
+    const attackerId = await mkStudent(db);
+    const victimId = await mkStudent(db);
+
+    const asStudent = async (userId, expr, args = []) =>
+      db.transaction(async (tx) => {
+        await tx.exec("set local role recall_web");
+        await tx.query("select set_config('request.jwt.claims', $1, true)", [
+          JSON.stringify({ sub: userId }),
+        ]);
+        return tx.query(`select ${expr} as res`, args);
+      });
+
+    for (let i = 1; i <= 200; i++) {
+      await asStudent(attackerId, "traps.save_push_subscription($1, $2, $3)", [
+        `https://example.invalid/push/${i}`,
+        "BEl62iUYgUivxIkv69yViEuiBIa-Ib9-SkvMeAtA3LFg",
+        "tBHItJI5svbpC7-H2_a0qw",
+      ]);
+    }
+
+    const storedCount = (
+      await db.query(
+        "select count(*)::int as c from traps.push_subscriptions where student_id = $1",
+        [attackerId],
+      )
+    ).rows[0].c;
+    assert.ok(
+      storedCount <= MAX_PUSH_SUBSCRIPTIONS_PER_STUDENT,
+      `Expected storedCount <= ${MAX_PUSH_SUBSCRIPTIONS_PER_STUDENT}, got ${storedCount}`,
+    );
+
+    await db.query(
+      `insert into traps.prefs(student_id, exam, reminder, reminder_tz, reminder_enabled, reminder_channel)
+       values
+         ($1, 'neetpg', '08:30', 'Asia/Kolkata', true, 'push'),
+         ($2, 'neetpg', '08:30', 'Asia/Kolkata', true, 'email')`,
+      [attackerId, victimId],
+    );
+    for (const sid of [attackerId, victimId]) {
+      await db.query(
+        `insert into traps.item_schedule(student_id, item_id, concept_id, interval_days, due_on, reps, lapses, last_at)
+         values($1, $2, $3, 1, $4::date, 0, 1, now() - interval '2 days')`,
+        [sid, itemIds[0], conceptIds[0], today],
+      );
+    }
+
+    let inFlight = 0;
+    let peakInFlight = 0;
+    let pushRequests = 0;
+    const server = createServer((req, res) => {
+      inFlight += 1;
+      peakInFlight = Math.max(peakInFlight, inFlight);
+      pushRequests += 1;
+      req.resume();
+      req.on("end", () => {
+        setTimeout(() => {
+          inFlight -= 1;
+          res.writeHead(200, { "content-type": "application/json" });
+          res.end('{"ok":true}');
+        }, 5);
+      });
+    });
+    await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+    t.after(() => new Promise((resolve) => server.close(resolve)));
+    const { port } = server.address();
+    const loopbackUrl = `http://127.0.0.1:${port}/push`;
+
+    const reviewDb = {
+      query: (sql, params) =>
+        db.transaction(async (tx) => {
+          await tx.exec("set local role recall_web");
+          return tx.query(sql, params);
+        }),
+    };
+    const authDb = {
+      async query() {
+        return {
+          rows: [
+            {
+              id: attackerId,
+              email: "attacker@example.com",
+              isAnonymous: false,
+              emailVerified: true,
+            },
+            {
+              id: victimId,
+              email: "victim@example.com",
+              isAnonymous: false,
+              emailVerified: true,
+            },
+          ],
+        };
+      },
+    };
+    const sentEmails = [];
+    const mailer = {
+      async sendMail(msg) {
+        sentEmails.push(msg.to);
+      },
+    };
+
+    const summary = await runReminderDispatch(
+      {
+        authDb,
+        reviewDb,
+        mailer,
+        from: "noreply@recall.example",
+        origin: "https://recall.example",
+        pushWebhookUrl: loopbackUrl,
+      },
+      {
+        now,
+        windowMinutes: 60,
+        concurrency: 1,
+        budgetMs: 120,
+        pushTimeoutMs: 5000,
+      },
+    );
+
+    assert.equal(storedCount, MAX_PUSH_SUBSCRIPTIONS_PER_STUDENT);
+    assert.ok(
+      peakInFlight <= 1,
+      `Expected peakInFlight <= 1, got ${peakInFlight}`,
+    );
+    assert.ok(
+      pushRequests <= MAX_PUSH_SUBSCRIPTIONS_PER_STUDENT,
+      `Expected pushRequests <= ${MAX_PUSH_SUBSCRIPTIONS_PER_STUDENT}, got ${pushRequests}`,
+    );
+    assert.deepEqual(sentEmails, ["victim@example.com"]);
+    assert.equal(summary.sent, 2);
+    assert.equal(summary.errors, 0);
   });
 });

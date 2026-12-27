@@ -391,7 +391,7 @@ test("daily pack pruning and clearing are wired across QuizFlow, usePracticeSess
   );
   assert.match(
     quizFlow,
-    /isDailyPackSession\s*=\s*!preview\s*&&\s*mode === ["']daily["']\s*&&\s*!extra\s*&&\s*!title\s*&&\s*!pagedRun/,
+    /isDailyPackSession\s*=\s*!preview\s*&&\s*mode\s*===\s*['"]daily['"]\s*&&\s*!extra\s*&&\s*!title\s*&&\s*!pagedRun/,
   );
   assert.match(
     quizFlow,
@@ -413,7 +413,7 @@ test("daily pack pruning and clearing are wired across QuizFlow, usePracticeSess
   );
   assert.match(
     sessionHook,
-    /if \(pruneDailyPackOnQueue\)\s*\{\s*void pruneOfflineDailyPackItem\(payload\.itemId,\s*\{\s*answered:\s*true,\s*scopeKey:\s*scope,?\s*\}\);/,
+    /if \(pruneDailyPackOnQueue\)\s*\{\s*void pruneOfflineDailyPackItem\(\s*payload\.itemId,\s*\{\s*answered:\s*true,\s*scopeKey:\s*scope,?\s*\},?\s*\);/,
   );
 
   const practicePage = readFileSync(
@@ -459,7 +459,7 @@ test("service worker keeps API/auth routes network-only and serves offline pract
       `sw.js must keep ${prefix} network-only`,
     );
   }
-  assert.match(sw, /OFFLINE_PRACTICE_URL\s*=\s*["']\/offline-practice["']/);
+  assert.match(sw, /OFFLINE_PRACTICE_URL\s*=\s*['"]\/offline-practice['"]/);
   assert.match(sw, /caches\.match\(OFFLINE_PRACTICE_URL\)/);
 });
 
@@ -476,7 +476,7 @@ test("recovery UIs wire copy-digest/support, targeted report practice, and mock 
     new URL("../app/(student)/settings/reports/page.tsx", import.meta.url),
     "utf8",
   );
-  assert.match(reportsPage, /<ReportsView issues=\{issues\} \/>/);
+  assert.match(reportsPage, /<ReportsView\s+issues=\{issues \?\? \[\]\}/);
 
   const reportsView = readFileSync(
     new URL("../components/student/ReportsView.tsx", import.meta.url),
@@ -499,7 +499,7 @@ test("recovery UIs wire copy-digest/support, targeted report practice, and mock 
   );
   assert.match(
     mockReviewClient,
-    /<QuestionIssueForm[\s\S]*?itemId=\{it\.itemId\}[\s\S]*?versionId=\{it\.versionId\}[\s\S]*?\/>/,
+    /<QuestionIssueForm itemId=\{it\.itemId\} versionId=\{it\.versionId\} \/>/,
   );
 
   const startRoute = readFileSync(
@@ -507,8 +507,8 @@ test("recovery UIs wire copy-digest/support, targeted report practice, and mock 
     "utf8",
   );
   // No gates: Start always lands on Home, never on setup or the baseline.
-  assert.doesNotMatch(startRoute, /["']\/onboarding["']/);
-  assert.doesNotMatch(startRoute, /["']\/diagnostic/);
+  assert.doesNotMatch(startRoute, /['"]\/onboarding['"]/);
+  assert.doesNotMatch(startRoute, /['"]\/diagnostic/);
 });
 
 test("prefetchDailyPackAction returns daily items without answer keys and OfflinePackControl is wired on Home", () => {
@@ -540,7 +540,7 @@ test("prefetchDailyPackAction returns daily items without answer keys and Offlin
   assert.match(control, /^['"]use client['"];/m);
   assert.match(
     control,
-    /window\.localStorage\.getItem\(["']recall\.profile["']\)/,
+    /window\.localStorage\.getItem\(['"]recall\.profile['"]\)/,
   );
   assert.match(control, /readOfflinePackMeta\(window\.localStorage,\s*scope\)/);
   assert.match(control, /saveOfflineDailyPack\(/);
@@ -551,19 +551,19 @@ test("prefetchDailyPackAction returns daily items without answer keys and Offlin
   );
   assert.match(
     control,
-    /window\.addEventListener\(["']storage["'],\s*syncState\)/,
+    /window\.addEventListener\(['"]storage['"],\s*syncState\)/,
   );
   assert.match(
     control,
-    /window\.addEventListener\(["']online["'],\s*syncState\)/,
+    /window\.addEventListener\(['"]online['"],\s*syncState\)/,
   );
   assert.match(
     control,
-    /window\.addEventListener\(["']offline["'],\s*syncState\)/,
+    /window\.addEventListener\(['"]offline['"],\s*syncState\)/,
   );
   assert.match(
     control,
-    /fetch\(["']\/offline-practice["'],\s*\{\s*cache:\s*["']no-cache["']/,
+    /fetch\(['"]\/offline-practice['"],\s*\{\s*cache:\s*['"]no-cache['"]/,
   );
   assert.match(control, /useAnnouncer\(\)/);
   assert.match(control, /Saved offline ·/);
@@ -576,7 +576,7 @@ test("prefetchDailyPackAction returns daily items without answer keys and Offlin
   );
   assert.match(
     today,
-    /import \{\s*OfflinePackControl\s*\} from ["']\.\/OfflinePackControl["'];/,
+    /import\s*\{\s*OfflinePackControl\s*\}\s*from\s*['"]\.\/OfflinePackControl['"];/,
   );
   assert.match(
     today,
@@ -598,6 +598,6 @@ test("prefetchDailyPackAction returns daily items without answer keys and Offlin
   );
   assert.match(
     pwa,
-    /if \(\s*!isOffline &&\s*effectivePendingCount === 0 &&\s*!showSyncedBanner &&\s*!isInstall\s*\)\s*return null;/,
+    /if\s*\(\s*!isOffline\s*&&\s*effectivePendingCount === 0\s*&&\s*!showSyncedBanner\s*&&\s*!isInstall\s*\)\s*return null;/,
   );
 });

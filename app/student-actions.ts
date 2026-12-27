@@ -2,9 +2,15 @@
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 import * as traps from "../lib/traps";
+import type { BatchEntryResult } from "../lib/bulk-import";
 import { isValidTimeZone } from "../lib/reminder-schedule";
 import { isValidSittingDate, type ExamKey } from "../lib/onboarding";
 import { BANK_DIFFICULTIES, BANK_SOURCES } from "../lib/paged-run";
+import {
+  isAssignableBookmarkTagKey,
+  sanitizeSavedTagFilter,
+  validateBookmarkTagLabel,
+} from "../lib/bookmark-tags";
 import { isCustomBlockSize, isValidCustomDuration } from "../lib/custom-block";
 import {
   isTextSizePref,
@@ -29,6 +35,7 @@ type Result<T> =
       versionChanged?: boolean;
       activeMockConflict?: boolean;
     };
+const hex32 = /^[0-9a-f]{32}$/;
 const uuid = /^[a-f\d]{8}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{12}$/i;
 const conceptId = /^[A-Z]{3}-[a-z0-9-]{1,72}$/;
 const date = /^\d{4}-\d{2}-\d{2}$/;
@@ -105,6 +112,12 @@ function fail(error: unknown): {
       "no matching questions":
         "No questions match those filters. Try widening your sources or subjects.",
       "custom run not found": "That custom set could not be found.",
+      "custom tag limit reached":
+        "You can create up to 20 custom tags. Delete or rename an existing tag first.",
+      "tag already exists": "You already have a tag with that name.",
+      "tag not found": "That tag could not be found.",
+      "label already used by a built-in tag":
+        "That name is already used by a built-in label.",
     };
     return {
       ok: false,
@@ -243,6 +256,144 @@ export async function addEntryAction(input: {
     traps.addEntry({ ...input, requestKey: optKey(input.requestKey) }),
   );
 }
+const MAX_ENTRIES_BATCH = 60;
+export type AddEntriesBatchRowInput = {
+  id: string;
+  conceptId: string | null;
+  notListedSubject: string | null;
+  questionNo: string | null;
+  keyDisputed: boolean;
+  requestKey: string;
+};
+function batchEntryErrorMessage(err: string): string {
+  if (err === "too many entries for this GT")
+    return "This test already has the maximum of 60 logged traps.";
+  if (
+    err === "give exactly one of concept or not-listed subject" ||
+    err === "unknown subject" ||
+    err === "unknown concept" ||
+    err === "invalid concept" ||
+    err === "invalid question number" ||
+    err === "invalid entry"
+  )
+    return "Check the entry.";
+  return "Could not save this entry. Please try again.";
+}
+export async function addEntriesBatchAction(input: {
+  gtId: string;
+  entries: AddEntriesBatchRowInput[];
+}): Promise<Result<BatchEntryResult[]>> {
+  if (
+    !input ||
+    !uuid.test(input.gtId) ||
+    !Array.isArray(input.entries) ||
+    input.entries.length < 1 ||
+    input.entries.length > MAX_ENTRIES_BATCH
+  )
+    return { ok: false, message: "Check the entries." } as const;
+  const seen = new Set<string>();
+  const slots = input.entries.map(
+    (
+      e,
+    ): {
+      id: string;
+      requestKey: string;
+      payload: traps.AddEntriesBatchInput | null;
+    } => {
+      const id = typeof e?.id === "string" ? e.id : "";
+      const rawKey = typeof e?.requestKey === "string" ? e.requestKey : "";
+      const validKey = uuid.test(rawKey) ? rawKey : null;
+      if (
+        !e ||
+        typeof e.keyDisputed !== "boolean" ||
+        (e.conceptId === null) === (e.notListedSubject === null) ||
+        (e.conceptId !== null &&
+          (typeof e.conceptId !== "string" || !conceptId.test(e.conceptId))) ||
+        (e.notListedSubject !== null &&
+          (typeof e.notListedSubject !== "string" ||
+            !(traps.SUBJECTS as readonly string[]).includes(
+              e.notListedSubject,
+            ))) ||
+        (e.questionNo !== null &&
+          (typeof e.questionNo !== "string" || e.questionNo.length > 12)) ||
+        !validKey ||
+        seen.has(validKey)
+      ) {
+        return { id, requestKey: rawKey, payload: null };
+      }
+      seen.add(validKey);
+      return {
+        id,
+        requestKey: validKey,
+        payload: {
+          conceptId: e.conceptId,
+          notListedSubject: e.notListedSubject,
+          questionNo: e.questionNo,
+          keyDisputed: e.keyDisputed,
+          requestKey: validKey,
+        },
+      };
+    },
+  );
+  const valid = slots.flatMap((s) => (s.payload ? [s.payload] : []));
+  if (!valid.length) {
+    return {
+      ok: true,
+      data: slots.map((s) => ({
+        id: s.id,
+        requestKey: s.requestKey,
+        ok: false,
+        serverId: null,
+        error: "Check the entry.",
+      })),
+    };
+  }
+  const r = await run(() => traps.addEntriesBatch(input.gtId, valid));
+  if (!r.ok) return r;
+  const data: BatchEntryResult[] = [];
+  let next = 0;
+  for (const slot of slots) {
+    if (!slot.payload) {
+      data.push({
+        id: slot.id,
+        requestKey: slot.requestKey,
+        ok: false,
+        serverId: null,
+        error: "Check the entry.",
+      });
+      continue;
+    }
+    const res = r.data[next++];
+    if (!res) {
+      data.push({
+        id: slot.id,
+        requestKey: slot.requestKey,
+        ok: false,
+        serverId: null,
+        error: "Could not save this entry. Please try again.",
+      });
+      continue;
+    }
+    data.push(
+      res.ok
+        ? {
+            id: slot.id,
+            requestKey: slot.requestKey,
+            ok: true,
+            serverId: res.id,
+            error: null,
+          }
+        : {
+            id: slot.id,
+            requestKey: slot.requestKey,
+            ok: false,
+            serverId: null,
+            error: batchEntryErrorMessage(res.error),
+          },
+    );
+  }
+  return { ok: true, data };
+}
 export async function removeEntryAction(id: string) {
   if (!uuid.test(id))
     return { ok: false, message: "Check the entry." } as const;
@@ -288,6 +439,7 @@ export async function answerAction(input: {
   mode: traps.Mode;
   requestKey?: string | null;
   elapsedMs?: number | null;
+  customRun?: traps.AnswerCustomRunInput | null;
 }) {
   const elapsedMs = optElapsedMs(input?.elapsedMs);
   if (
@@ -313,8 +465,41 @@ export async function answerAction(input: {
       ok: false,
       message: "Recall was updated. Refresh the page to keep practising.",
     } as const;
+  let customRun: traps.AnswerCustomRunInput | null = null;
+  if (input.customRun !== undefined && input.customRun !== null) {
+    if (
+      typeof input.customRun !== "object" ||
+      typeof input.customRun.runId !== "string" ||
+      !uuid.test(input.customRun.runId)
+    )
+      return { ok: false, message: "Check your answer." } as const;
+    const hasHash =
+      typeof input.customRun.resumeHash === "string" &&
+      input.customRun.resumeHash.length > 0;
+    const hasId =
+      typeof input.customRun.resumeItemId === "string" &&
+      input.customRun.resumeItemId.length > 0;
+    if (hasHash !== hasId)
+      return { ok: false, message: "Check your answer." } as const;
+    if (
+      hasHash &&
+      (!hex32.test(input.customRun.resumeHash!) ||
+        !uuid.test(input.customRun.resumeItemId!))
+    )
+      return { ok: false, message: "Check your answer." } as const;
+    customRun = {
+      runId: input.customRun.runId,
+      resumeHash: hasHash ? input.customRun.resumeHash! : null,
+      resumeItemId: hasId ? input.customRun.resumeItemId! : null,
+    };
+  }
   const r = await run(() =>
-    traps.answer({ ...input, requestKey: optKey(input.requestKey), elapsedMs }),
+    traps.answer({
+      ...input,
+      requestKey: optKey(input.requestKey),
+      elapsedMs,
+      customRun,
+    }),
   );
   if (r.ok && !["daily", "diagnostic", "recheck"].includes(input.mode))
     revalidatePath("/");
@@ -494,6 +679,61 @@ export async function toggleSavedItemAction(itemId: string) {
     return { ok: false, message: "Invalid item." } as const;
   return run(() => traps.toggleSavedItem(itemId));
 }
+export async function listBookmarkTagsAction(
+  subjects: string[] | null = null,
+  difficulty: traps.BankDifficulty = "any",
+) {
+  const clean =
+    Array.isArray(subjects) && subjects.length > 0
+      ? subjects.filter((s) =>
+          (traps.SUBJECTS as readonly string[]).includes(s),
+        )
+      : null;
+  const diff: traps.BankDifficulty = BANK_DIFFICULTIES.includes(difficulty)
+    ? difficulty
+    : "any";
+  return run(() => traps.listBookmarkTags(clean, diff));
+}
+export async function getSavedItemTagsAction(itemIds: string[] | null = null) {
+  if (itemIds !== null) {
+    if (
+      !Array.isArray(itemIds) ||
+      itemIds.length > 200 ||
+      itemIds.some((id) => typeof id !== "string" || !uuid.test(id))
+    )
+      return { ok: false, message: "Invalid items." } as const;
+  }
+  return run(() => traps.getSavedItemTags(itemIds));
+}
+export async function createBookmarkTagAction(label: string) {
+  if (typeof label !== "string")
+    return { ok: false, message: "Enter a tag name." } as const;
+  const checked = validateBookmarkTagLabel(label);
+  if (!checked.ok) return { ok: false, message: checked.message } as const;
+  const r = await run(() => traps.createBookmarkTag(checked.label));
+  if (r.ok) revalidatePath("/bank");
+  return r;
+}
+export async function renameBookmarkTagAction(tagId: string, label: string) {
+  if (!uuid.test(tagId) || typeof label !== "string")
+    return { ok: false, message: "Check the tag details." } as const;
+  const checked = validateBookmarkTagLabel(label);
+  if (!checked.ok) return { ok: false, message: checked.message } as const;
+  const r = await run(() => traps.renameBookmarkTag(tagId, checked.label));
+  if (r.ok) revalidatePath("/bank");
+  return r;
+}
+export async function deleteBookmarkTagAction(tagId: string) {
+  if (!uuid.test(tagId)) return { ok: false, message: "Invalid tag." } as const;
+  const r = await run(() => traps.deleteBookmarkTag(tagId));
+  if (r.ok) revalidatePath("/bank");
+  return r;
+}
+export async function toggleSavedItemTagAction(itemId: string, tagKey: string) {
+  if (!uuid.test(itemId) || !isAssignableBookmarkTagKey(tagKey))
+    return { ok: false, message: "Invalid tag." } as const;
+  return run(() => traps.toggleSavedItemTag(itemId, tagKey));
+}
 export async function saveQuestionNoteAction(itemId: string, note: string) {
   if (!uuid.test(itemId) || typeof note !== "string")
     return { ok: false, message: "Invalid note." } as const;
@@ -516,9 +756,68 @@ export async function getQuestionNotesAction(itemIds: string[] | null = null) {
   }
   return run(() => traps.getQuestionNotes(itemIds));
 }
+export async function bankConceptsAction(subject: string) {
+  if (
+    typeof subject !== "string" ||
+    !(traps.SUBJECTS as readonly string[]).includes(subject)
+  )
+    return { ok: false, message: "Pick a subject." } as const;
+  return run(() => traps.bankConcepts(subject));
+}
+export async function searchQuestionNotesAction(
+  input: {
+    query?: string | null;
+    subject?: string | null;
+    afterUpdatedAt?: string | null;
+    afterItemId?: string | null;
+    limit?: number;
+  } = {},
+) {
+  const rawQuery = typeof input?.query === "string" ? input.query.trim() : "";
+  if (rawQuery.length > 200)
+    return {
+      ok: false,
+      message: "Keep search queries to 200 characters or fewer.",
+    } as const;
+  const rawSubject =
+    typeof input?.subject === "string" ? input.subject.trim() : "";
+  const cleanSubject = rawSubject
+    ? (traps.SUBJECTS as readonly string[]).includes(rawSubject)
+      ? rawSubject
+      : null
+    : null;
+  if (rawSubject && !cleanSubject)
+    return { ok: false, message: "Invalid subject." } as const;
+  const hasCursorTime =
+    typeof input?.afterUpdatedAt === "string" &&
+    input.afterUpdatedAt.length > 0;
+  const hasCursorId =
+    typeof input?.afterItemId === "string" && input.afterItemId.length > 0;
+  if (hasCursorTime !== hasCursorId)
+    return { ok: false, message: "Invalid cursor." } as const;
+  if (
+    hasCursorTime &&
+    (Number.isNaN(Date.parse(input.afterUpdatedAt!)) ||
+      !uuid.test(input.afterItemId!))
+  )
+    return { ok: false, message: "Invalid cursor." } as const;
+  const limit = input?.limit ?? 10;
+  if (!Number.isInteger(limit) || limit < 1 || limit > 50)
+    return { ok: false, message: "Invalid page size." } as const;
+  return run(() =>
+    traps.searchQuestionNotes({
+      query: rawQuery || null,
+      subject: cleanSubject,
+      afterUpdatedAt: hasCursorTime ? input.afterUpdatedAt! : null,
+      afterItemId: hasCursorId ? input.afterItemId! : null,
+      limit,
+    }),
+  );
+}
 export async function bankSourceCountsAction(
   subjects: string[] | null,
   difficulty: traps.BankDifficulty = "any",
+  savedTags: string[] | null = null,
 ) {
   const clean =
     Array.isArray(subjects) && subjects.length > 0
@@ -529,18 +828,37 @@ export async function bankSourceCountsAction(
   const diff: traps.BankDifficulty = BANK_DIFFICULTIES.includes(difficulty)
     ? difficulty
     : "any";
+  const cleanSavedTags = sanitizeSavedTagFilter(savedTags);
   return run(async () => {
-    const fresh = await traps.bankPoolSourceCounts(clean, null, diff);
+    const fresh = await traps.bankPoolSourceCounts(
+      clean,
+      null,
+      diff,
+      cleanSavedTags,
+    );
     if (fresh !== null) return fresh;
     return traps.bankSourceCounts(clean);
   });
 }
-const hex32 = /^[0-9a-f]{32}$/;
+export async function searchBankQuestionsAction(query: string, limit = 8) {
+  if (typeof query !== "string")
+    return { ok: false, message: "Enter a search query." } as const;
+  const trimmed = query.trim();
+  if (trimmed.length < 2 || trimmed.length > 120)
+    return {
+      ok: false,
+      message: "Enter between 2 and 120 characters to search.",
+    } as const;
+  if (!Number.isInteger(limit) || limit < 1 || limit > 20)
+    return { ok: false, message: "Invalid search limit." } as const;
+  return run(() => traps.searchBankQuestions(trimmed, limit));
+}
 export async function bankPageAction(input: {
   subjects?: string[] | null;
   concept?: string | null;
   sources?: traps.BankSource[];
   difficulty?: traps.BankDifficulty;
+  savedTags?: string[] | null;
   seed: string;
   afterHash?: string | null;
   afterId?: string | null;
@@ -580,12 +898,14 @@ export async function bankPageAction(input: {
     input.difficulty && BANK_DIFFICULTIES.includes(input.difficulty)
       ? input.difficulty
       : "any";
+  const cleanSavedTags = sanitizeSavedTagFilter(input.savedTags);
   return run(() =>
     traps.bankPage({
       subjects: cleanSubjects,
       concept: cleanConcept,
       sources: cleanSources.length > 0 ? cleanSources : ["all"],
       difficulty: cleanDiff,
+      savedTags: cleanSavedTags,
       seed: input.seed,
       afterHash: hasHash ? input.afterHash! : null,
       afterId: hasId ? input.afterId! : null,
@@ -602,6 +922,7 @@ export async function createCustomRunAction(input: {
   subjects?: string[] | null;
   sources?: traps.BankSource[];
   difficulty?: traps.BankDifficulty;
+  savedTags?: string[] | null;
   checkpointSize?: 10 | 20 | 50;
   seed?: string | null;
 }) {
@@ -635,6 +956,7 @@ export async function createCustomRunAction(input: {
     input.difficulty && BANK_DIFFICULTIES.includes(input.difficulty)
       ? input.difficulty
       : "any";
+  const cleanSavedTags = sanitizeSavedTagFilter(input.savedTags);
   const checkpointSize: 10 | 20 | 50 =
     input.checkpointSize === 10 || input.checkpointSize === 50
       ? input.checkpointSize
@@ -644,6 +966,7 @@ export async function createCustomRunAction(input: {
       subjects: cleanSubjects,
       sources: cleanSources.length > 0 ? cleanSources : ["all"],
       difficulty: cleanDiff,
+      savedTags: cleanSavedTags,
       checkpointSize,
       seed: input.seed ?? null,
     }),
@@ -738,6 +1061,7 @@ export async function startCustomBlockAction(input: {
   subjects: string[] | null;
   sources: traps.BankSource[];
   difficulty: traps.BankDifficulty;
+  savedTags?: string[] | null;
   count: number;
   durationMinutes: number;
 }) {
@@ -773,12 +1097,14 @@ export async function startCustomBlockAction(input: {
     input.difficulty && BANK_DIFFICULTIES.includes(input.difficulty)
       ? input.difficulty
       : "any";
+  const cleanSavedTags = sanitizeSavedTagFilter(input.savedTags);
   const r = await run(() =>
     traps.startCustomBlock({
       profile: input.profile,
       subjects: cleanSubjects,
       sources: cleanSources.length > 0 ? cleanSources : ["all"],
       difficulty: cleanDiff,
+      savedTags: cleanSavedTags,
       count: input.count,
       durationMinutes: input.durationMinutes,
     }),
@@ -837,6 +1163,23 @@ export async function saveMockAnswersAction(input: {
   for (const a of input.answers) {
     const elapsedMs =
       a?.elapsedMs === undefined ? undefined : optElapsedMs(a.elapsedMs);
+    const hasInit =
+      a?.initialSelectedIndices !== undefined &&
+      a.initialSelectedIndices !== null;
+    const badInit =
+      hasInit &&
+      (!Array.isArray(a.initialSelectedIndices) ||
+        a.initialSelectedIndices.length > 12 ||
+        a.initialSelectedIndices.some(
+          (i) => !Number.isInteger(i) || i < 0 || i > 11,
+        ));
+    const hasChangeCount =
+      a?.changeCount !== undefined && a.changeCount !== null;
+    const badChangeCount =
+      hasChangeCount &&
+      (!Number.isInteger(a.changeCount) ||
+        a.changeCount! < 0 ||
+        a.changeCount! > 1000);
     if (
       !a ||
       !Number.isInteger(a.itemIndex) ||
@@ -845,6 +1188,8 @@ export async function saveMockAnswersAction(input: {
       !Array.isArray(a.selectedIndices) ||
       a.selectedIndices.length > 12 ||
       a.selectedIndices.some((i) => !Number.isInteger(i) || i < 0 || i > 11) ||
+      badInit ||
+      badChangeCount ||
       !(
         a.confidence === null ||
         ["sure", "unsure", "guess"].includes(a.confidence)
@@ -1019,6 +1364,7 @@ function isValidPlannerDate(iso: string): boolean {
 export async function savePlannerAction(input: {
   examDate: string | null;
   dailyMinutes: number;
+  weeklySchedule?: number[] | null;
 }) {
   if (
     !input ||
@@ -1035,11 +1381,41 @@ export async function savePlannerAction(input: {
     (typeof input.examDate !== "string" || !isValidPlannerDate(input.examDate))
   )
     return { ok: false, message: "Pick a valid upcoming exam date." } as const;
+  let cleanSchedule: number[] | null = null;
+  if (input.weeklySchedule !== undefined && input.weeklySchedule !== null) {
+    if (
+      !Array.isArray(input.weeklySchedule) ||
+      input.weeklySchedule.length !== 7
+    )
+      return {
+        ok: false,
+        message: "Provide a 7-day weekly study schedule.",
+      } as const;
+    let activeDays = 0;
+    const parsed: number[] = [];
+    for (const raw of input.weeklySchedule) {
+      if (!Number.isInteger(raw) || (raw !== 0 && (raw < 15 || raw > 360)))
+        return {
+          ok: false,
+          message:
+            "Each weekday must be Rest (0 min) or between 15 and 360 minutes.",
+        } as const;
+      if (raw > 0) activeDays += 1;
+      parsed.push(raw);
+    }
+    if (activeDays < 1)
+      return {
+        ok: false,
+        message: "Keep at least one active study day per week.",
+      } as const;
+    cleanSchedule = parsed;
+  }
   const r = await run(() =>
-    traps.savePlanner(input.examDate, input.dailyMinutes),
+    traps.savePlanner(input.examDate, input.dailyMinutes, cleanSchedule),
   );
   if (r.ok) {
     revalidatePath("/");
+    revalidatePath("/practice");
     revalidatePath("/progress");
     revalidatePath("/settings");
   }

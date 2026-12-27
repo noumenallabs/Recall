@@ -65,10 +65,12 @@ const SAMPLE_CARDS = [
   },
 ];
 
-test("parseBankTab accepts saved and contrast, defaults everything else to subjects", () => {
+test("parseBankTab accepts saved, notes, and contrast, defaults everything else to subjects", () => {
   assert.equal(parseBankTab("saved"), "saved");
+  assert.equal(parseBankTab("notes"), "notes");
   assert.equal(parseBankTab("contrast"), "contrast");
   assert.equal(parseBankTab(["saved", "contrast"]), "saved");
+  assert.equal(parseBankTab(["notes", "saved"]), "notes");
   assert.equal(parseBankTab("subjects"), "subjects");
   assert.equal(parseBankTab("unknown"), "subjects");
   assert.equal(parseBankTab(undefined), "subjects");
@@ -125,10 +127,13 @@ test("Questions hub Saved and Contrast tab contracts", () => {
   assert.match(bankPage, /<BankHub/);
 
   const bankHub = src("components/student/BankHub.tsx");
-  assert.match(bankHub, /sources:\s*\[["']saved["']\]/);
+  assert.match(bankHub, /sources:\s*\[['"]saved['"]\]/);
   assert.match(bankHub, /bankPageAction/);
+  assert.match(bankHub, /searchQuestionNotesAction/);
   assert.match(bankHub, /toggleSavedItemAction/);
   assert.match(bankHub, /\/bank\/practice\?custom=1&sources=saved/);
+  assert.match(bankHub, /\/bank\/practice\?custom=1&sources=noted/);
+  assert.match(bankHub, /id:\s*['"]notes['"],\s*label:\s*['"]Notes['"]/);
   assert.match(
     bankHub,
     /<Button[\s\S]*?variant="danger-ghost"[\s\S]*?size="md"[\s\S]*?loading=\{busy\}[\s\S]*?Unsave/,
