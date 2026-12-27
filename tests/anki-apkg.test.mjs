@@ -1,16 +1,16 @@
 import {describe, it} from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtemp, rm, writeFile} from 'node:fs/promises';
+import {access, mkdtemp, rm, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {performance} from 'node:perf_hooks';
+import {monitorEventLoopDelay, performance} from 'node:perf_hooks';
 import {DatabaseSync} from 'node:sqlite';
 import {promisify} from 'node:util';
 import {inflateRaw} from 'node:zlib';
 
 const inflateRawAsync = promisify(inflateRaw);
 
-const {ApkgError, buildApkgBuffer, createZipBuffer, parseApkgBuffer} = await import('../lib/anki-apkg.ts');
+const {ApkgError, buildApkgBuffer, createAnkiWorkerPool, createZipBuffer, parseApkgBuffer} = await import('../lib/anki-apkg.ts');
 const {MAX_APKG_BYTES, MAX_IMPORT_ROWS} = await import('../lib/bulk-import.ts');
 
 const SAMPLE_CONCEPTS = [
@@ -247,5 +247,131 @@ describe('Anki .apkg writer & reader', () => {
       () => parseApkgBuffer(zstdFallbackApkg),
       (err) => err instanceof ApkgError && err.code === 'UNSUPPORTED_COMPRESSION',
     );
+  });
+
+  it('keeps main-thread event loop responsive (<30ms delay) during 5,000-concept export and parse without detaching caller buffers', async () => {
+    // Warm up the worker pool before measuring steady-state event-loop delay.
+    await buildApkgBuffer(SAMPLE_CONCEPTS, {deckName: 'Warmup'});
+
+    const concepts = Array.from({length: 5000}, (_, i) => ({
+      conceptId: `BENCH-${i + 1}`,
+      title: `High-yield clinical trap ${i + 1}`,
+      subject: ['Medicine', 'Surgery', 'Pharmacology', 'Pathology'][i % 4],
+      timesLogged: (i % 5) + 1,
+      sureCorrect: i % 3,
+      clearedAt: i % 4 === 0 ? '2026-11-10T00:00:00Z' : null,
+      rationale: `Classic presentation and exam distinction for trap ${i + 1}.`,
+    }));
+
+    const histogram = monitorEventLoopDelay({resolution: 1});
+    histogram.enable();
+    try {
+      const apkg = await buildApkgBuffer(concepts, {deckName: 'Recall 5000 Deck'});
+      assert.ok(Buffer.isBuffer(apkg));
+      assert.ok(apkg.length > 100_000);
+
+      // Parse twice with the same Buffer to verify ArrayBuffer transfer does not detach the caller's Buffer.
+      const [parsedA, parsedB] = await Promise.all([
+        parseApkgBuffer(apkg, MAX_IMPORT_ROWS),
+        parseApkgBuffer(apkg, MAX_IMPORT_ROWS),
+      ]);
+      assert.equal(apkg.readUInt32LE(0), 0x04034b50);
+      assert.equal(parsedA.deckName, 'Recall 5000 Deck');
+      assert.equal(parsedA.totalFound, 5000);
+      assert.equal(parsedA.cards.length, MAX_IMPORT_ROWS);
+      assert.equal(parsedA.truncated, true);
+      assert.equal(parsedB.totalFound, 5000);
+      assert.equal(parsedB.cards.length, MAX_IMPORT_ROWS);
+    } finally {
+      histogram.disable();
+    }
+
+    const maxDelayMs = histogram.max / 1e6;
+    assert.ok(
+      maxDelayMs < 30,
+      `Expected peak main-thread event-loop delay < 30ms during 5,000-concept build & parse, got ${maxDelayMs.toFixed(2)}ms`,
+    );
+  });
+
+  it('bounds active workers, queues overflow jobs in FIFO order, and shuts down idle workers', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'recall-apkg-pool-test-'));
+    const scriptPath = join(dir, 'fifo-worker.mjs');
+    await writeFile(
+      scriptPath,
+      `import {parentPort} from 'node:worker_threads';
+       parentPort.on('message', async (msg) => {
+         await new Promise((r) => setTimeout(r, msg.delayMs));
+         parentPort.postMessage({type: 'result', id: msg.id, ok: true, data: {seq: msg.seq}});
+       });\n`,
+      'utf8',
+    );
+
+    const pool = createAnkiWorkerPool({maxWorkers: 1, idleTimeoutMs: 40, workerScriptPath: scriptPath});
+    try {
+      const completionOrder = [];
+      const jobs = [1, 2, 3, 4].map((seq) =>
+        pool.run({seq, delayMs: 15}).then((res) => {
+          completionOrder.push(res.seq);
+          return res;
+        }),
+      );
+
+      // With maxWorkers=1, 1 worker is busy and 3 jobs are queued.
+      const midStats = pool.stats();
+      assert.equal(midStats.activeWorkers, 1);
+      assert.equal(midStats.busyWorkers, 1);
+      assert.equal(midStats.queuedJobs, 3);
+
+      await Promise.all(jobs);
+      assert.deepEqual(completionOrder, [1, 2, 3, 4]);
+
+      // Idle worker shuts down automatically after idleTimeoutMs.
+      await new Promise((r) => setTimeout(r, 120));
+      assert.equal(pool.stats().activeWorkers, 0);
+    } finally {
+      await pool.shutdown();
+      await rm(dir, {recursive: true, force: true});
+    }
+  });
+
+  it('recovers from unexpected worker crashes by rejecting only the in-flight job, cleaning temp dirs, and running queued jobs', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'recall-apkg-crash-test-'));
+    const scriptPath = join(dir, 'crash-worker.mjs');
+    const leakedTempMarker = join(dir, 'worker-work-dir');
+    await writeFile(
+      scriptPath,
+      `import {mkdir, writeFile} from 'node:fs/promises';
+       import {join} from 'node:path';
+       import {parentPort} from 'node:worker_threads';
+       parentPort.on('message', async (msg) => {
+         if (msg.op === 'crash') {
+           await mkdir(msg.workDir, {recursive: true});
+           await writeFile(join(msg.workDir, 'partial.sqlite'), 'partial');
+           parentPort.postMessage({type: 'workDir', id: msg.id, workDir: msg.workDir});
+           setTimeout(() => process.exit(1), 15);
+           return;
+         }
+         parentPort.postMessage({type: 'result', id: msg.id, ok: true, data: {recovered: msg.label}});
+       });\n`,
+      'utf8',
+    );
+
+    const pool = createAnkiWorkerPool({maxWorkers: 1, idleTimeoutMs: 500, workerScriptPath: scriptPath});
+    try {
+      const crashingJob = pool.run({op: 'crash', workDir: leakedTempMarker});
+      const queuedJob = pool.run({op: 'ok', label: 'queued-after-crash'});
+
+      await assert.rejects(() => crashingJob, /exited unexpectedly/i);
+
+      // Temp directory reported by the crashed worker must be cleaned up.
+      await assert.rejects(() => access(leakedTempMarker), {code: 'ENOENT'});
+
+      // Queued job must still succeed on a freshly spawned replacement worker.
+      const res = await queuedJob;
+      assert.deepEqual(res, {recovered: 'queued-after-crash'});
+    } finally {
+      await pool.shutdown();
+      await rm(dir, {recursive: true, force: true});
+    }
   });
 });
