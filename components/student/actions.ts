@@ -22,6 +22,7 @@ import {
   huntAction,
   logGtAction,
   nextCardAction,
+  prefetchDailyPackAction,
   previewIntervalsAction,
   removeEntryAction,
   replayOnboardingAction,
@@ -59,6 +60,7 @@ const serverActions = {
   addEntryAction,
   removeEntryAction,
   answerAction,
+  prefetchDailyPackAction,
   previewIntervalsAction,
   undoLastAttemptAction,
   buryItemAction,
@@ -223,6 +225,7 @@ export const previewActions: StudentActions = {
       },
     };
   },
+  prefetchDailyPackAction: async () => ({ok: true, data: {items: [], doneToday: 0, size: 20}}),
   previewIntervalsAction: async () => ({ok: true, data: {sure: 3, unsure: 2, guess: 1, wrong: 1, sameDay: false}}),
   undoLastAttemptAction: async (input) => {
     await wait();

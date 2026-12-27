@@ -92,11 +92,113 @@ main:has(.h2-home) {
 }
 
 /* Primary card */
+.h2-primary-card {
+  overflow: hidden;
+}
+
 .h2-primary {
   display: flex;
   align-items: center;
   gap: 14px;
   padding: 14px 14px 14px 12px;
+}
+
+.h2-offline-bar {
+  border-top: 1px solid var(--line);
+  padding: 4px 14px;
+  background: var(--surface);
+  display: grid;
+  gap: 4px;
+}
+
+.h2-offline-bar__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.h2-offline-bar__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+.h2-offline-bar__status--ready {
+  color: var(--ok);
+}
+
+.h2-offline-bar__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.h2-offline-bar__icon {
+  flex: none;
+}
+
+.h2-offline-bar__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  flex: none;
+}
+
+.h2-offline-bar__btn--save {
+  color: var(--accent);
+  margin-left: -10px;
+}
+
+.h2-offline-bar__btn--save:hover:not(:disabled) {
+  background: var(--accent-soft);
+}
+
+.h2-offline-bar__btn--refresh {
+  color: var(--ink-2);
+  margin-right: -10px;
+}
+
+.h2-offline-bar__btn--refresh:hover:not(:disabled) {
+  color: var(--ink);
+  background: var(--surface-2);
+}
+
+.h2-offline-bar__btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.h2-offline-bar__btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.h2-offline-bar__msg {
+  margin: 0 0 6px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-2);
+}
+
+.h2-offline-bar__msg--error {
+  color: var(--trap);
 }
 
 .h2-primary__body {
