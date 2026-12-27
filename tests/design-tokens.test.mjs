@@ -692,3 +692,65 @@ test('public/help-tour/index.html declares color-scheme and dark-mode background
     'public/help-tour/index.html must define a prefers-color-scheme: dark background rule',
   );
 });
+
+test('forced-colors stylesheet is imported last, scoped to @media (forced-colors: active), and covers interactive cues', () => {
+  const layoutSrc = readFileSync(join(ROOT, 'app/layout.tsx'), 'utf8');
+  const screensIdx = layoutSrc.indexOf("import './styles/redesign-screens.css';");
+  const forcedIdx = layoutSrc.indexOf("import './styles/forced-colors.css';");
+  assert.ok(screensIdx !== -1, 'app/layout.tsx imports ./styles/redesign-screens.css');
+  assert.ok(forcedIdx !== -1, 'app/layout.tsx imports ./styles/forced-colors.css');
+  assert.ok(forcedIdx > screensIdx, 'app/styles/forced-colors.css must be imported after app/styles/redesign-screens.css');
+
+  const forcedCss = stripComments(readFileSync(join(ROOT, 'app/styles/forced-colors.css'), 'utf8')).trim();
+  const topBlocks = parseTopLevelBlocks(forcedCss);
+  assert.ok(topBlocks.length > 0, 'app/styles/forced-colors.css must define at least one @media (forced-colors: active) block');
+  for (const {prelude} of topBlocks) {
+    assert.match(
+      prelude,
+      /^@media\s*\(\s*forced-colors\s*:\s*active\s*\)$/,
+      `All rules in app/styles/forced-colors.css must be wrapped in @media (forced-colors: active) (found: ${prelude})`,
+    );
+  }
+  assert.equal(/!important\b/i.test(forcedCss), false, 'app/styles/forced-colors.css must not use !important');
+
+  const forcedBody = topBlocks.map((b) => b.body).join('\n');
+  const requiredSelectors = [
+    // Switches
+    '.rd-switch',
+    '.rd-switch--on',
+    '.rd-switch__thumb',
+    '.student-switch input',
+    '.student-switch input:checked',
+    '.student-switch input::after',
+    // Active navigation
+    '.ui-topnav__link[aria-current="page"]',
+    // Selection, graded, focus, and matrix states
+    '.onboard-card[data-selected="true"]',
+    '.ui-option[data-state="selected"]',
+    '.ui-option[data-state="correct"]',
+    '.ui-option[data-state="wrong"][data-ringed-wrong="true"]',
+    '.mp-palette__cell[data-marked="true"]',
+    '.student-result[data-active="true"]',
+    '.rd-log-input:focus-visible',
+    '.rd-bulk-textarea:focus-visible',
+    '.key[data-s="wrong"]',
+    '.key[data-s="unseen"]',
+    '.concepts__sq[data-s="unseen"]',
+    '.sk-bank-tab--active',
+    '.h2-treemap__link:hover .h2-treemap__tile',
+    // Progress indicators and due tiles
+    '.ui-progress',
+    '.ui-progress__bar',
+    '.q2-header__bar',
+    '.q2-header__bar-fill',
+    '.q2-header__seg',
+    '.h2-treemap__tile',
+    '.h2-treemap__tile--due',
+  ];
+  const missingSelectors = requiredSelectors.filter((sel) => !forcedBody.includes(sel));
+  assert.deepEqual(
+    missingSelectors,
+    [],
+    `app/styles/forced-colors.css is missing @media (forced-colors: active) coverage for:\n${missingSelectors.join('\n')}`,
+  );
+});
