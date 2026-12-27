@@ -969,7 +969,7 @@ export function SettingsForm({
       <section aria-labelledby="prefs-heading">
         <p id="prefs-heading" className="rd-set-group-label">STUDY</p>
         <Card padding="none" className="rd-set-card">
-          <div className="rd-set-row rd-set-row--static">
+          <div className="rd-set-row rd-set-row--static rd-set-row--stack-mobile">
             <div className="rd-set-row__main">
               <p className="rd-set-row__title">Exam</p>
             </div>
@@ -986,7 +986,7 @@ export function SettingsForm({
             />
           </div>
 
-          <div className="rd-set-row rd-set-row--static rd-set-row--rule">
+          <div className="rd-set-row rd-set-row--static rd-set-row--rule rd-set-row--stack-mobile">
             <div className="rd-set-row__main">
               <label htmlFor="settings-target-sitting" className="rd-set-row__title">
                 Target sitting
@@ -1007,7 +1007,7 @@ export function SettingsForm({
             </select>
           </div>
 
-          <div className="rd-set-row rd-set-row--static rd-set-row--rule">
+          <div className="rd-set-row rd-set-row--static rd-set-row--rule rd-set-row--stack-mobile">
             <div className="rd-set-row__main">
               <p className="rd-set-row__title">Theme</p>
             </div>
@@ -1192,7 +1192,7 @@ export function SettingsForm({
 
                 {reminder && !guest ? (
                   <>
-                    <div className="rd-set-row rd-set-row--static rd-set-row--nested">
+                    <div className="rd-set-row rd-set-row--static rd-set-row--nested rd-set-row--stack-mobile">
                       <div className="rd-set-row__main">
                         <p className="rd-set-row__title">Delivery channel</p>
                       </div>
