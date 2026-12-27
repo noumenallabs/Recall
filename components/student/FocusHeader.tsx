@@ -115,8 +115,10 @@ export function FocusHeader({
           </span>
         </>
       ) : null}
-      <ReadingControlsButton />
-      {toolsVisible ? <ExamTools /> : null}
+      <div className="q2-header__actions">
+        <ReadingControlsButton />
+        {toolsVisible ? <ExamTools /> : null}
+      </div>
     </header>
   );
 }

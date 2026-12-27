@@ -7,7 +7,7 @@ import {useShortcutsEnabled} from './usePracticeSession';
 
 export type ReviewShortcutOptions = {
   enabled: boolean;
-  phase: 'read' | 'test' | 'reveal';
+  phase: 'read' | 'test' | 'reveal' | 'mock';
   optionCount: number;
   hasSelection: boolean;
   locked?: boolean;
@@ -21,6 +21,9 @@ export type ReviewShortcutOptions = {
   onSelectConfidence?: (value: Confidence) => void;
   onSubmit?: () => void;
   onNext?: () => void;
+  onPrev?: () => void;
+  onToggleMark?: () => void;
+  onClear?: () => void;
   onUndo?: () => void;
   onBury?: () => void;
   onSuspend?: () => void;
@@ -35,11 +38,12 @@ function isEditableElement(target: HTMLElement | null): boolean {
 function isExamToolFocused(target: HTMLElement | null): boolean {
   const active = target ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
   if (!active) return false;
-  return Boolean(active.closest('[data-exam-tool="calculator"],[data-exam-tool="labs-search"]'));
+  return Boolean(active.closest('[data-exam-tool="calculator"],[data-exam-tool="labs"]'));
 }
 
 /**
- * Unified keyboard-shortcut hook shared by QuizFlow and StudyFlow across read, test, and reveal phases.
+ * Unified keyboard-shortcut hook shared by QuizFlow, StudyFlow, and ServerMockFlow
+ * across read, test, reveal, and mock phases.
  */
 export function useReviewShortcuts(options: ReviewShortcutOptions) {
   const [shortcutsEnabled] = useShortcutsEnabled();
@@ -50,11 +54,18 @@ export function useReviewShortcuts(options: ReviewShortcutOptions) {
     function onKeyDown(event: KeyboardEvent) {
       if (document.querySelector('[data-reading-popover="true"]')) return;
       const target = event.target instanceof HTMLElement ? event.target : null;
+      const examCalcCoexists =
+        event.shiftKey &&
+        !event.metaKey &&
+        !event.ctrlKey &&
+        !event.altKey &&
+        event.key.toLowerCase() === 'c' &&
+        Boolean(document.querySelector('[aria-keyshortcuts="Shift+C"]'));
       const intent = resolveReviewShortcut(
         {
           key: event.key,
           code: event.code,
-          defaultPrevented: event.defaultPrevented,
+          defaultPrevented: event.defaultPrevented || examCalcCoexists,
           metaKey: event.metaKey,
           ctrlKey: event.ctrlKey,
           altKey: event.altKey,
@@ -98,6 +109,15 @@ export function useReviewShortcuts(options: ReviewShortcutOptions) {
           break;
         case 'next':
           options.onNext?.();
+          break;
+        case 'prev':
+          options.onPrev?.();
+          break;
+        case 'toggle_mark':
+          options.onToggleMark?.();
+          break;
+        case 'clear':
+          options.onClear?.();
           break;
         case 'undo':
           options.onUndo?.();

@@ -62,7 +62,7 @@ test('normalise strips diacritics, punctuation and case', () => {
   assert.equal(normalise('  Café-Au   LAIT! '), 'cafe au lait');
 });
 
-test('1,000 searches retain the standalone 500 ms benchmark', {skip: process.env.CONCEPT_SEARCH_BENCH !== '1'}, () => {
+test('1,000 searches retain the standalone 500 ms benchmark', {skip: process.env.RECALL_BENCH !== '1' && process.env.CONCEPT_SEARCH_BENCH !== '1'}, () => {
   const queries = ['wenck', 'pheo', 'hco3', 'cardiac arrest', 'pheochromocytma', 'ana', 'cpr', 'left lat', 'dka', 'x'];
   const run = () => {
     const start = performance.now();

@@ -6,7 +6,7 @@ import {ClipboardList, FileCheck2, HelpCircle, Home, Library, Settings, type Luc
 import {cx} from './cx';
 import {useTabWarmup} from './useTabWarmup';
 
-export const NAV_ITEMS: ReadonlyArray<{href: string; label: string; icon: LucideIcon}> = [
+const NAV_ITEMS: ReadonlyArray<{href: string; label: string; icon: LucideIcon}> = [
   {href: '/', label: 'Home', icon: Home},
   {href: '/bank', label: 'Questions', icon: Library},
   {href: '/traps', label: 'My tests', icon: ClipboardList},
@@ -21,7 +21,7 @@ const TOP_NAV_ITEMS: ReadonlyArray<{href: string; label: string; icon: LucideIco
 ];
 
 /** Question sessions and setup are focus mode: the navigation hides so the session has one job. */
-const FOCUS_PATHS = ['/study', '/hunt', '/practice', '/diagnostic', '/recheck', '/blind', '/bank/practice', '/onboarding', '/mock/review'];
+const FOCUS_PATHS = ['/study', '/hunt', '/practice', '/diagnostic', '/recheck', '/blind', '/bank/practice', '/onboarding', '/mock', '/mock/review'];
 
 /**
  * Lives inside each nav Link: marks the tapped tab as loading the moment it is pressed, so a slow
