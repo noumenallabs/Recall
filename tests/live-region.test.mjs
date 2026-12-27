@@ -99,6 +99,9 @@ test('BankFilterList and Palette announce updated filter counts and empty states
   assert.match(palette, /useAnnouncer/);
   assert.match(palette, /announcePolite\('No questions match this filter\.'\)/);
   assert.match(palette, /announcePolite\(`Showing \$\{count\}/);
+  assert.match(palette, /'not-visited':\s*'not visited'/);
+  assert.match(palette, /'not-answered':\s*'not answered'/);
+  assert.match(palette, /'answered-marked':\s*'answered and marked'/);
 });
 
 test('ReconnectSyncSummary preserves region landmark, wires aria-controls, and usePracticeSession announces sync outcomes via useAnnouncer', () => {

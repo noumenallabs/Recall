@@ -123,14 +123,14 @@ const ALL_SUBJECTS: ReadonlyArray<string> = [
 ];
 
 const PALETTE_ITEMS: ReadonlyArray<PaletteItem> = [
-  {index: 0, answered: true, marked: false},
-  {index: 1, answered: true, marked: true},
-  {index: 2, answered: false, marked: false},
-  {index: 3, answered: false, marked: true},
-  {index: 4, answered: true, marked: false},
-  {index: 5, answered: false, marked: false},
-  {index: 6, answered: true, marked: false},
-  {index: 7, answered: false, marked: false},
+  {index: 0, answered: true, marked: false, visited: true},
+  {index: 1, answered: true, marked: true, visited: true},
+  {index: 2, answered: false, marked: false, visited: true},
+  {index: 3, answered: false, marked: true, visited: true},
+  {index: 4, answered: true, marked: false, visited: true},
+  {index: 5, answered: false, marked: false, visited: false},
+  {index: 6, answered: true, marked: false, visited: true},
+  {index: 7, answered: false, marked: false, visited: false},
 ];
 
 const TIMELINE_STEPS: ReadonlyArray<TimelineStep> = [
