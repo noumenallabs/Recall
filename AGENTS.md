@@ -32,16 +32,24 @@ This repository uses [Lefthook](lefthook.yml) to run fast static checks in paral
 Run these before committing UI, library, or TypeScript changes:
 
 ```sh
+npm run format:check
 node --test tests/design-tokens.test.mjs
 node --test tests/ux-contracts.test.mjs
 npm run typecheck
 ```
 
+Auto-format tracked files with Prettier before committing:
+
+```sh
+npm run format
+```
+
 For quick staged/format checks under `video/src/` (when `video/node_modules` is installed):
 
 ```sh
-cd video && npm run lint
-cd video && ./node_modules/.bin/prettier --check src
+npm --prefix video run format:check
+npm --prefix video run format
+npm --prefix video run lint
 ```
 
 ### Root app checks
@@ -50,10 +58,12 @@ Install root dependencies and run the standard verification gate:
 
 ```sh
 npm ci
+npm run format:check      # prettier --check . (checks root and video/ source files)
+npm run format            # prettier --write .
 npm test                  # node --test tests/*.test.mjs (database checks use PGlite)
 npm run typecheck         # tsc --noEmit (excludes video/)
 npm run build             # next build
-npm run check             # npm test && npm run build && npm run typecheck
+npm run check             # npm run format:check && npm test && npm run build && npm run typecheck
 ```
 
 Additional browser and native PostgreSQL suites (run in `.github/workflows/ci.yml` `local-gate` alongside `check-and-build`, `video-checks`, and `medmcqa-checks`):
@@ -87,6 +97,7 @@ Root `tsconfig.json` excludes `video/`, so root `npm run check` does not verify 
 ```sh
 npm ci
 npm --prefix video ci
+npm --prefix video run format:check                                   # prettier --check src
 npm --prefix video run lint                                           # eslint src && tsc
 npm --prefix video run build                                          # remotion bundle
 (cd video && node scripts/build-player.mjs /tmp/help-tour-check)      # verify help-tour player build without modifying public/help-tour/

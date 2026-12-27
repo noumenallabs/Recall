@@ -31,7 +31,9 @@
     "dev": "remotion studio",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
-    "lint": "eslint src && tsc"
+    "lint": "eslint src && tsc",
+    "format": "prettier --write src",
+    "format:check": "prettier --check src"
   },
   "allowScripts": {
     "esbuild": false

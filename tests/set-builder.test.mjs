@@ -1,20 +1,35 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 
-const setBuilderSrc = readFileSync(new URL('../components/student/SetBuilder.tsx', import.meta.url), 'utf8');
-const bankPageSrc = readFileSync(new URL('../app/(student)/bank/page.tsx', import.meta.url), 'utf8');
-const bankHubSrc = readFileSync(new URL('../components/student/BankHub.tsx', import.meta.url), 'utf8');
+const setBuilderSrc = readFileSync(
+  new URL("../components/student/SetBuilder.tsx", import.meta.url),
+  "utf8",
+);
+const bankPageSrc = readFileSync(
+  new URL("../app/(student)/bank/page.tsx", import.meta.url),
+  "utf8",
+);
+const bankHubSrc = readFileSync(
+  new URL("../components/student/BankHub.tsx", import.meta.url),
+  "utf8",
+);
 
-test('SetBuilder seeds a filter-key cache from initialCounts and skips redundant mount fetch', () => {
+test("SetBuilder seeds a filter-key cache from initialCounts and skips redundant mount fetch", () => {
   // BankPage computes default counts on SSR and threads them through BankHub as initialCounts.
-  assert.match(bankPageSrc, /bankPoolSourceCounts\(null,\s*null,\s*'any'\)/);
+  assert.match(
+    bankPageSrc,
+    /bankPoolSourceCounts\(null,\s*null,\s*['"]any['"]\)/,
+  );
   assert.match(bankPageSrc, /<BankHub[\s\S]*?poolCounts=\{poolCounts\}/);
   assert.match(bankHubSrc, /<SetBuilder[^>]*initialCounts=\{poolCounts\}/);
 
   // SetBuilder builds a canonical filter key from sorted selectedSubjects (or 'all') and difficulty.
-  assert.match(setBuilderSrc, /const DEFAULT_FILTER_KEY = 'all\|any'/);
-  assert.match(setBuilderSrc, /allSelected \? 'all' : \[\.\.\.selectedSubjects\]\.sort\(\)\.join\(','\)/);
+  assert.match(setBuilderSrc, /const DEFAULT_FILTER_KEY = ['"]all\|any['"]/);
+  assert.match(
+    setBuilderSrc,
+    /allSelected\s*\?\s*['"]all['"]\s*:\s*\[\.\.\.selectedSubjects\]\.sort\(\)\.join\(['"],['"]\)/,
+  );
 
   // Cache ref is seeded only when initialCounts is non-null (so null still fetches on hydration).
   assert.match(
@@ -29,7 +44,7 @@ test('SetBuilder seeds a filter-key cache from initialCounts and skips redundant
   );
 });
 
-test('SetBuilder resets loadingCounts when clearing subjects and syncs initialCounts on soft refresh', () => {
+test("SetBuilder resets loadingCounts when clearing subjects and syncs initialCounts on soft refresh", () => {
   // Empty-subjects branch clears loadingCounts so the CTA never stays stuck disabled.
   assert.match(
     setBuilderSrc,
@@ -45,5 +60,5 @@ test('SetBuilder resets loadingCounts when clearing subjects and syncs initialCo
   // Late response cancellation flag stays intact.
   assert.match(setBuilderSrc, /let alive = true;/);
   assert.match(setBuilderSrc, /if \(!alive\) return;/);
-  assert.match(setBuilderSrc, /return \(\) => \{ alive = false; \};/);
+  assert.match(setBuilderSrc, /return \(\) => \{\s*alive = false;\s*\};/);
 });

@@ -1,6 +1,6 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import {
   OFFLINE_PACK_TTL_MS,
   OFFLINE_STATE_EVENT,
@@ -11,8 +11,8 @@ import {
   readOfflinePackMeta,
   sanitizePackItem,
   saveOfflineDailyPack,
-} from '../lib/offline-pack.mjs';
-import {OFFLINE_QUEUE_TTL_MS} from '../lib/offline-queue.mjs';
+} from "../lib/offline-pack.mjs";
+import { OFFLINE_QUEUE_TTL_MS } from "../lib/offline-queue.mjs";
 
 function memoryStorage() {
   const map = new Map();
@@ -56,9 +56,15 @@ function memoryIndexedDB() {
                 queueMicrotask(() => tx.oncomplete?.());
               },
               get: (key) => {
-                const getReq = {result: undefined, onsuccess: null, onerror: null};
+                const getReq = {
+                  result: undefined,
+                  onsuccess: null,
+                  onerror: null,
+                };
                 queueMicrotask(() => {
-                  getReq.result = store.has(key) ? structuredClone(store.get(key)) : undefined;
+                  getReq.result = store.has(key)
+                    ? structuredClone(store.get(key))
+                    : undefined;
                   getReq.onsuccess?.();
                 });
                 return getReq;
@@ -87,45 +93,45 @@ function memoryIndexedDB() {
   };
 }
 
-test('sanitizePackItem strips answer keys and grading rationales while preserving study fields', () => {
+test("sanitizePackItem strips answer keys and grading rationales while preserving study fields", () => {
   const cleaned = sanitizePackItem({
-    itemId: 'item-1',
-    versionId: 'ver-1',
-    conceptId: 'MED-1',
-    title: 'Mitral stenosis',
-    subject: 'Medicine',
-    stem: 'A 28-year-old presents with opening snap and mid-diastolic murmur.',
+    itemId: "item-1",
+    versionId: "ver-1",
+    conceptId: "MED-1",
+    title: "Mitral stenosis",
+    subject: "Medicine",
+    stem: "A 28-year-old presents with opening snap and mid-diastolic murmur.",
     options: [
-      {text: 'Mitral stenosis', rationale: 'Correct because...'},
-      {text: 'Aortic stenosis', rationale: 'Wrong because...'},
+      { text: "Mitral stenosis", rationale: "Correct because..." },
+      { text: "Aortic stenosis", rationale: "Wrong because..." },
     ],
-    selectionKind: 'single',
-    reviewBasis: 'clinician',
-    reviewedAt: '2026-12-01T00:00:00Z',
+    selectionKind: "single",
+    reviewBasis: "clinician",
+    reviewedAt: "2026-12-01T00:00:00Z",
     answerIndex: 0,
     answerIndices: [0],
-    rationale: 'Top-level rationale',
-    sources: [{label: 'Harrison', url: 'https://example.com'}],
+    rationale: "Top-level rationale",
+    sources: [{ label: "Harrison", url: "https://example.com" }],
   });
 
   assert.deepEqual(cleaned, {
-    itemId: 'item-1',
-    versionId: 'ver-1',
-    conceptId: 'MED-1',
-    title: 'Mitral stenosis',
-    subject: 'Medicine',
-    stem: 'A 28-year-old presents with opening snap and mid-diastolic murmur.',
-    options: ['Mitral stenosis', 'Aortic stenosis'],
-    selectionKind: 'single',
-    reviewBasis: 'clinician',
-    reviewedAt: '2026-12-01T00:00:00Z',
+    itemId: "item-1",
+    versionId: "ver-1",
+    conceptId: "MED-1",
+    title: "Mitral stenosis",
+    subject: "Medicine",
+    stem: "A 28-year-old presents with opening snap and mid-diastolic murmur.",
+    options: ["Mitral stenosis", "Aortic stenosis"],
+    selectionKind: "single",
+    reviewBasis: "clinician",
+    reviewedAt: "2026-12-01T00:00:00Z",
   });
-  assert.equal('answerIndex' in cleaned, false);
-  assert.equal('answerIndices' in cleaned, false);
-  assert.equal('rationale' in cleaned, false);
+  assert.equal("answerIndex" in cleaned, false);
+  assert.equal("answerIndices" in cleaned, false);
+  assert.equal("rationale" in cleaned, false);
 });
 
-test('offline daily pack is profile-scoped, expires after 7 days, and purges on sign-out', async () => {
+test("offline daily pack is profile-scoped, expires after 7 days, and purges on sign-out", async () => {
   assert.equal(OFFLINE_PACK_TTL_MS, OFFLINE_QUEUE_TTL_MS);
   const idb = memoryIndexedDB();
   const storage = memoryStorage();
@@ -133,63 +139,90 @@ test('offline daily pack is profile-scoped, expires after 7 days, and purges on 
 
   const sampleItems = [
     {
-      itemId: '00000000-0000-4000-8000-000000000001',
-      versionId: '11111111-0000-4000-8000-000000000001',
-      conceptId: 'MED-1',
-      title: 'Concept 1',
-      subject: 'Medicine',
-      stem: 'Question 1 stem',
-      options: ['A', 'B', 'C', 'D'],
-      selectionKind: 'single',
-      reviewBasis: 'ai',
+      itemId: "00000000-0000-4000-8000-000000000001",
+      versionId: "11111111-0000-4000-8000-000000000001",
+      conceptId: "MED-1",
+      title: "Concept 1",
+      subject: "Medicine",
+      stem: "Question 1 stem",
+      options: ["A", "B", "C", "D"],
+      selectionKind: "single",
+      reviewBasis: "ai",
       reviewedAt: null,
       answerIndex: 1, // must be stripped
     },
   ];
 
   await saveOfflineDailyPack(
-    {items: sampleItems, answeredBefore: 2, cachedAt: now},
-    {scopeKey: 'profile-a', idb, storage},
+    { items: sampleItems, answeredBefore: 2, cachedAt: now },
+    { scopeKey: "profile-a", idb, storage },
   );
 
   // Profile A can read its pack; Profile B cannot.
-  const packA = await readOfflineDailyPack({scopeKey: 'profile-a', idb, storage, now: now + 1000});
+  const packA = await readOfflineDailyPack({
+    scopeKey: "profile-a",
+    idb,
+    storage,
+    now: now + 1000,
+  });
   assert.equal(packA?.items.length, 1);
   assert.equal(packA?.answeredBefore, 2);
-  assert.equal('answerIndex' in packA.items[0], false);
-  assert.deepEqual(readOfflinePackMeta(storage, 'profile-a', now + 1000), {
+  assert.equal("answerIndex" in packA.items[0], false);
+  assert.deepEqual(readOfflinePackMeta(storage, "profile-a", now + 1000), {
     count: 1,
     cachedAt: now,
     answeredBefore: 2,
   });
 
-  const packB = await readOfflineDailyPack({scopeKey: 'profile-b', idb, storage, now: now + 1000});
+  const packB = await readOfflineDailyPack({
+    scopeKey: "profile-b",
+    idb,
+    storage,
+    now: now + 1000,
+  });
   assert.equal(packB, null);
-  assert.equal(readOfflinePackMeta(storage, 'profile-b', now + 1000), null);
+  assert.equal(readOfflinePackMeta(storage, "profile-b", now + 1000), null);
 
   // Expired after 7 days.
   const expired = await readOfflineDailyPack({
-    scopeKey: 'profile-a',
+    scopeKey: "profile-a",
     idb,
     storage,
     now: now + OFFLINE_PACK_TTL_MS + 1,
   });
   assert.equal(expired, null);
-  assert.equal(readOfflinePackMeta(storage, 'profile-a', now + OFFLINE_PACK_TTL_MS + 1), null);
+  assert.equal(
+    readOfflinePackMeta(storage, "profile-a", now + OFFLINE_PACK_TTL_MS + 1),
+    null,
+  );
 
   // Save two profiles and purge all on sign-out.
-  await saveOfflineDailyPack({items: sampleItems, cachedAt: now}, {scopeKey: 'profile-a', idb, storage});
-  await saveOfflineDailyPack({items: sampleItems, cachedAt: now}, {scopeKey: 'profile-b', idb, storage});
-  await clearOfflineDailyPack({scopeKey: 'profile-b', idb, storage});
-  assert.equal(await readOfflineDailyPack({scopeKey: 'profile-b', idb, storage, now}), null);
-  assert.ok(await readOfflineDailyPack({scopeKey: 'profile-a', idb, storage, now}));
+  await saveOfflineDailyPack(
+    { items: sampleItems, cachedAt: now },
+    { scopeKey: "profile-a", idb, storage },
+  );
+  await saveOfflineDailyPack(
+    { items: sampleItems, cachedAt: now },
+    { scopeKey: "profile-b", idb, storage },
+  );
+  await clearOfflineDailyPack({ scopeKey: "profile-b", idb, storage });
+  assert.equal(
+    await readOfflineDailyPack({ scopeKey: "profile-b", idb, storage, now }),
+    null,
+  );
+  assert.ok(
+    await readOfflineDailyPack({ scopeKey: "profile-a", idb, storage, now }),
+  );
 
-  await purgeAllOfflineDailyPacks({idb, storage});
-  assert.equal(await readOfflineDailyPack({scopeKey: 'profile-a', idb, storage, now}), null);
-  assert.equal(readOfflinePackMeta(storage, 'profile-a', now), null);
+  await purgeAllOfflineDailyPacks({ idb, storage });
+  assert.equal(
+    await readOfflineDailyPack({ scopeKey: "profile-a", idb, storage, now }),
+    null,
+  );
+  assert.equal(readOfflinePackMeta(storage, "profile-a", now), null);
 });
 
-test('pruneOfflineDailyPackItem removes target itemId, updates metadata and answeredBefore, dispatches OFFLINE_STATE_EVENT, and clears when empty', async () => {
+test("pruneOfflineDailyPackItem removes target itemId, updates metadata and answeredBefore, dispatches OFFLINE_STATE_EVENT, and clears when empty", async () => {
   const idb = memoryIndexedDB();
   const storage = memoryStorage();
   const now = 1_700_000_000_000;
@@ -198,11 +231,11 @@ test('pruneOfflineDailyPackItem removes target itemId, updates metadata and answ
     versionId: `11111111-0000-4000-8000-00000000000${n}`,
     conceptId: `MED-${n}`,
     title: `Concept ${n}`,
-    subject: 'Medicine',
+    subject: "Medicine",
     stem: `Question ${n} stem`,
-    options: ['A', 'B', 'C', 'D'],
-    selectionKind: 'single',
-    reviewBasis: 'ai',
+    options: ["A", "B", "C", "D"],
+    selectionKind: "single",
+    reviewBasis: "ai",
     reviewedAt: null,
   });
 
@@ -217,50 +250,66 @@ test('pruneOfflineDailyPackItem removes target itemId, updates metadata and answ
 
   try {
     await saveOfflineDailyPack(
-      {items: [makeItem(1), makeItem(2), makeItem(3)], answeredBefore: 1, cachedAt: now},
-      {scopeKey: 'profile-prune', idb, storage},
+      {
+        items: [makeItem(1), makeItem(2), makeItem(3)],
+        answeredBefore: 1,
+        cachedAt: now,
+      },
+      { scopeKey: "profile-prune", idb, storage },
     );
     assert.equal(events.filter((e) => e === OFFLINE_STATE_EVENT).length, 1);
 
     // Pruning an answered question removes it and increments answeredBefore.
     const afterAnswered = await pruneOfflineDailyPackItem(makeItem(1).itemId, {
       answered: true,
-      scopeKey: 'profile-prune',
+      scopeKey: "profile-prune",
       idb,
       storage,
       now: now + 1000,
     });
-    assert.deepEqual(afterAnswered?.items.map((x) => x.itemId), [makeItem(2).itemId, makeItem(3).itemId]);
+    assert.deepEqual(
+      afterAnswered?.items.map((x) => x.itemId),
+      [makeItem(2).itemId, makeItem(3).itemId],
+    );
     assert.equal(afterAnswered?.answeredBefore, 2);
     assert.equal(afterAnswered?.cachedAt, now);
-    assert.deepEqual(readOfflinePackMeta(storage, 'profile-prune', now + 1000), {
-      count: 2,
-      cachedAt: now,
-      answeredBefore: 2,
-    });
+    assert.deepEqual(
+      readOfflinePackMeta(storage, "profile-prune", now + 1000),
+      {
+        count: 2,
+        cachedAt: now,
+        answeredBefore: 2,
+      },
+    );
     assert.equal(events.filter((e) => e === OFFLINE_STATE_EVENT).length, 2);
 
     // Pruning a buried/suspended question removes it without incrementing answeredBefore.
     const afterBury = await pruneOfflineDailyPackItem(makeItem(2).itemId, {
       answered: false,
-      scopeKey: 'profile-prune',
+      scopeKey: "profile-prune",
       idb,
       storage,
       now: now + 2000,
     });
-    assert.deepEqual(afterBury?.items.map((x) => x.itemId), [makeItem(3).itemId]);
+    assert.deepEqual(
+      afterBury?.items.map((x) => x.itemId),
+      [makeItem(3).itemId],
+    );
     assert.equal(afterBury?.answeredBefore, 2);
-    assert.deepEqual(readOfflinePackMeta(storage, 'profile-prune', now + 2000), {
-      count: 1,
-      cachedAt: now,
-      answeredBefore: 2,
-    });
+    assert.deepEqual(
+      readOfflinePackMeta(storage, "profile-prune", now + 2000),
+      {
+        count: 1,
+        cachedAt: now,
+        answeredBefore: 2,
+      },
+    );
     assert.equal(events.filter((e) => e === OFFLINE_STATE_EVENT).length, 3);
 
     // Pruning an absent itemId is a no-op and does not increment answeredBefore or emit events.
-    const afterMissing = await pruneOfflineDailyPackItem('missing-item-id', {
+    const afterMissing = await pruneOfflineDailyPackItem("missing-item-id", {
       answered: true,
-      scopeKey: 'profile-prune',
+      scopeKey: "profile-prune",
       idb,
       storage,
       now: now + 3000,
@@ -272,27 +321,62 @@ test('pruneOfflineDailyPackItem removes target itemId, updates metadata and answ
     // Pruning the last remaining item deletes the IndexedDB record and metadata.
     const afterLast = await pruneOfflineDailyPackItem(makeItem(3).itemId, {
       answered: true,
-      scopeKey: 'profile-prune',
+      scopeKey: "profile-prune",
       idb,
       storage,
       now: now + 4000,
     });
     assert.equal(afterLast, null);
-    assert.equal(await readOfflineDailyPack({scopeKey: 'profile-prune', idb, storage, now: now + 4000}), null);
-    assert.equal(readOfflinePackMeta(storage, 'profile-prune', now + 4000), null);
+    assert.equal(
+      await readOfflineDailyPack({
+        scopeKey: "profile-prune",
+        idb,
+        storage,
+        now: now + 4000,
+      }),
+      null,
+    );
+    assert.equal(
+      readOfflinePackMeta(storage, "profile-prune", now + 4000),
+      null,
+    );
     assert.equal(events.filter((e) => e === OFFLINE_STATE_EVENT).length, 4);
 
     // Concurrent prunes on the same scope serialize cleanly without clobbering each other.
     await saveOfflineDailyPack(
-      {items: [makeItem(1), makeItem(2), makeItem(3)], answeredBefore: 0, cachedAt: now},
-      {scopeKey: 'profile-race', idb, storage},
+      {
+        items: [makeItem(1), makeItem(2), makeItem(3)],
+        answeredBefore: 0,
+        cachedAt: now,
+      },
+      { scopeKey: "profile-race", idb, storage },
     );
     await Promise.all([
-      pruneOfflineDailyPackItem(makeItem(1).itemId, {answered: true, scopeKey: 'profile-race', idb, storage, now}),
-      pruneOfflineDailyPackItem(makeItem(2).itemId, {answered: false, scopeKey: 'profile-race', idb, storage, now}),
+      pruneOfflineDailyPackItem(makeItem(1).itemId, {
+        answered: true,
+        scopeKey: "profile-race",
+        idb,
+        storage,
+        now,
+      }),
+      pruneOfflineDailyPackItem(makeItem(2).itemId, {
+        answered: false,
+        scopeKey: "profile-race",
+        idb,
+        storage,
+        now,
+      }),
     ]);
-    const remaining = await readOfflineDailyPack({scopeKey: 'profile-race', idb, storage, now});
-    assert.deepEqual(remaining?.items.map((x) => x.itemId), [makeItem(3).itemId]);
+    const remaining = await readOfflineDailyPack({
+      scopeKey: "profile-race",
+      idb,
+      storage,
+      now,
+    });
+    assert.deepEqual(
+      remaining?.items.map((x) => x.itemId),
+      [makeItem(3).itemId],
+    );
     assert.equal(remaining?.answeredBefore, 1);
   } finally {
     if (prevWindow === undefined) delete globalThis.window;
@@ -300,56 +384,123 @@ test('pruneOfflineDailyPackItem removes target itemId, updates metadata and answ
   }
 });
 
-test('daily pack pruning and clearing are wired across QuizFlow, usePracticeSession, practice page, OfflinePracticeShell, and SettingsForm', () => {
-  const quizFlow = readFileSync(new URL('../components/student/QuizFlow.tsx', import.meta.url), 'utf8');
-  assert.match(quizFlow, /isDailyPackSession\s*=\s*!preview\s*&&\s*mode === 'daily'\s*&&\s*!extra\s*&&\s*!title\s*&&\s*!pagedRun/);
-  assert.match(quizFlow, /pruneOfflineDailyPackItem\(leavingItem\.itemId,\s*\{answered:\s*false/);
-  assert.match(quizFlow, /pruneOfflineDailyPackItem\(leavingItem\.itemId,\s*\{answered:\s*true/);
-  assert.match(quizFlow, /clearOfflineDailyPack\(\{scopeKey:\s*scope\}\)/);
+test("daily pack pruning and clearing are wired across QuizFlow, usePracticeSession, practice page, OfflinePracticeShell, and SettingsForm", () => {
+  const quizFlow = readFileSync(
+    new URL("../components/student/QuizFlow.tsx", import.meta.url),
+    "utf8",
+  );
+  assert.match(
+    quizFlow,
+    /isDailyPackSession\s*=\s*!preview\s*&&\s*mode === ['"]daily['"]\s*&&\s*!extra\s*&&\s*!title\s*&&\s*!pagedRun/,
+  );
+  assert.match(
+    quizFlow,
+    /pruneOfflineDailyPackItem\(\s*leavingItem\.itemId,\s*\{\s*answered:\s*false/,
+  );
+  assert.match(
+    quizFlow,
+    /pruneOfflineDailyPackItem\(\s*leavingItem\.itemId,\s*\{\s*answered:\s*true/,
+  );
+  assert.match(
+    quizFlow,
+    /clearOfflineDailyPack\(\{\s*scopeKey:\s*scope\s*\}\)/,
+  );
   assert.match(quizFlow, /pruneDailyPackOnQueue:\s*isDailyPackSession/);
 
-  const sessionHook = readFileSync(new URL('../components/student/usePracticeSession.ts', import.meta.url), 'utf8');
-  assert.match(sessionHook, /if \(pruneDailyPackOnQueue\)\s*\{\s*void pruneOfflineDailyPackItem\(payload\.itemId,\s*\{answered:\s*true,\s*scopeKey:\s*scope\}\);/);
+  const sessionHook = readFileSync(
+    new URL("../components/student/usePracticeSession.ts", import.meta.url),
+    "utf8",
+  );
+  assert.match(
+    sessionHook,
+    /if \(pruneDailyPackOnQueue\)\s*\{\s*void pruneOfflineDailyPackItem\(\s*payload\.itemId,\s*\{\s*answered:\s*true,\s*scopeKey:\s*scope,?\s*\},?\s*\);/,
+  );
 
-  const practicePage = readFileSync(new URL('../app/(student)/practice/page.tsx', import.meta.url), 'utf8');
-  assert.doesNotMatch(practicePage, /^['"]use client['"]/m, 'practice/page.tsx must remain a Server Component');
+  const practicePage = readFileSync(
+    new URL("../app/(student)/practice/page.tsx", import.meta.url),
+    "utf8",
+  );
+  assert.doesNotMatch(
+    practicePage,
+    /^['"]use client['"]/m,
+    "practice/page.tsx must remain a Server Component",
+  );
   assert.match(practicePage, /<ClearOfflineDailyPack \/>/);
   assert.match(practicePage, /\{!extra \? <ClearOfflineDailyPack \/> : null\}/);
 
-  const offlineShell = readFileSync(new URL('../components/student/OfflinePracticeShell.tsx', import.meta.url), 'utf8');
-  assert.match(offlineShell, /readOfflineQueue\(window\.localStorage,\s*scope\)/);
-  assert.match(offlineShell, /loaded\.items\.filter\(\(item\)\s*=>\s*!queuedItemIds\.has\(item\.itemId\)\)/);
+  const offlineShell = readFileSync(
+    new URL("../components/student/OfflinePracticeShell.tsx", import.meta.url),
+    "utf8",
+  );
+  assert.match(
+    offlineShell,
+    /readOfflineQueue\(window\.localStorage,\s*scope\)/,
+  );
+  assert.match(
+    offlineShell,
+    /loaded\.items\.filter\(\s*\(item\)\s*=>\s*!queuedItemIds\.has\(item\.itemId\),?\s*\)/,
+  );
 
-  const settingsForm = readFileSync(new URL('../components/student/SettingsForm.tsx', import.meta.url), 'utf8');
-  assert.match(settingsForm, /handleExam[\s\S]*?savePrefs\(\{\.\.\.prev,\s*exam:\s*nextExam\},\s*prev\)\.then\([\s\S]*?clearOfflineDailyPack\(/);
+  const settingsForm = readFileSync(
+    new URL("../components/student/SettingsForm.tsx", import.meta.url),
+    "utf8",
+  );
+  assert.match(
+    settingsForm,
+    /handleExam[\s\S]*?savePrefs\(\{\s*\.\.\.prev,\s*exam:\s*nextExam\s*\},\s*prev\)\.then\([\s\S]*?clearOfflineDailyPack\(/,
+  );
 });
 
-test('service worker keeps API/auth routes network-only and serves offline practice shell', () => {
-  const sw = readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8');
-  for (const prefix of ['/api/', '/start', '/sign-in', '/settings/export']) {
-    assert.ok(sw.includes(`'${prefix}'`), `sw.js must keep ${prefix} network-only`);
+test("service worker keeps API/auth routes network-only and serves offline practice shell", () => {
+  const sw = readFileSync(new URL("../public/sw.js", import.meta.url), "utf8");
+  for (const prefix of ["/api/", "/start", "/sign-in", "/settings/export"]) {
+    assert.ok(
+      sw.includes(`'${prefix}'`) || sw.includes(`"${prefix}"`),
+      `sw.js must keep ${prefix} network-only`,
+    );
   }
-  assert.match(sw, /OFFLINE_PRACTICE_URL\s*=\s*'\/offline-practice'/);
+  assert.match(sw, /OFFLINE_PRACTICE_URL\s*=\s*['"]\/offline-practice['"]/);
   assert.match(sw, /caches\.match\(OFFLINE_PRACTICE_URL\)/);
 });
 
-test('recovery UIs wire copy-digest/support, targeted report practice, and mock review reporting', () => {
-  const errView = readFileSync(new URL('../components/errors/ErrorView.tsx', import.meta.url), 'utf8');
+test("recovery UIs wire copy-digest/support, targeted report practice, and mock review reporting", () => {
+  const errView = readFileSync(
+    new URL("../components/errors/ErrorView.tsx", import.meta.url),
+    "utf8",
+  );
   assert.match(errView, /navigator\.clipboard\.writeText/);
   assert.match(errView, /Copy reference/);
   assert.match(errView, /Contact support/);
 
-  const reports = readFileSync(new URL('../app/(student)/settings/reports/page.tsx', import.meta.url), 'utf8');
+  const reports = readFileSync(
+    new URL("../app/(student)/settings/reports/page.tsx", import.meta.url),
+    "utf8",
+  );
   assert.match(reports, /\/practice\?item=\$\{issue\.itemId\}/);
 
-  const mockReviewPage = readFileSync(new URL('../app/(student)/mock/review/[session]/page.tsx', import.meta.url), 'utf8');
-  assert.match(mockReviewPage, /<MockReviewClient sessionId=\{session\} items=\{items\} \/>/);
+  const mockReviewPage = readFileSync(
+    new URL("../app/(student)/mock/review/[session]/page.tsx", import.meta.url),
+    "utf8",
+  );
+  assert.match(
+    mockReviewPage,
+    /<MockReviewClient sessionId=\{session\} items=\{items\} \/>/,
+  );
 
-  const mockReviewClient = readFileSync(new URL('../components/student/MockReviewClient.tsx', import.meta.url), 'utf8');
-  assert.match(mockReviewClient, /<QuestionIssueForm itemId=\{it\.itemId\} versionId=\{it\.versionId\} \/>/);
+  const mockReviewClient = readFileSync(
+    new URL("../components/student/MockReviewClient.tsx", import.meta.url),
+    "utf8",
+  );
+  assert.match(
+    mockReviewClient,
+    /<QuestionIssueForm\s+itemId=\{it\.itemId\}\s+versionId=\{it\.versionId\}\s*\/>/,
+  );
 
-  const startRoute = readFileSync(new URL('../app/start/route.ts', import.meta.url), 'utf8');
+  const startRoute = readFileSync(
+    new URL("../app/start/route.ts", import.meta.url),
+    "utf8",
+  );
   // No gates: Start always lands on Home, never on setup or the baseline.
-  assert.doesNotMatch(startRoute, /'\/onboarding'/);
-  assert.doesNotMatch(startRoute, /'\/diagnostic/);
+  assert.doesNotMatch(startRoute, /['"]\/onboarding['"]/);
+  assert.doesNotMatch(startRoute, /['"]\/diagnostic/);
 });

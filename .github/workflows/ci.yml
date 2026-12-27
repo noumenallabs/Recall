@@ -21,6 +21,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm run format:check
       - name: Cache Next.js build
         uses: actions/cache@v6
         with:
@@ -246,6 +247,7 @@ jobs:
             video/package-lock.json
       - run: npm ci
       - run: npm --prefix video ci
+      - run: npm --prefix video run format:check
       - run: npm --prefix video run lint
       - run: npm --prefix video run build
       - name: Build help-tour player

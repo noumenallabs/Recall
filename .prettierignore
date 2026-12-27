@@ -1,0 +1,17 @@
+.next/
+node_modules/
+next-env.d.ts
+tsconfig.tsbuildinfo
+package-lock.json
+video/package-lock.json
+playwright-report/
+test-results/
+*-test-results/
+.recall-data/
+.artifacts/
+video/build/
+video/out/
+public/help-tour/
+public/concept-catalog/
+video/public/concept-catalog/
+data/content/
