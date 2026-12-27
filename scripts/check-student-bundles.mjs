@@ -38,6 +38,9 @@ const EXAM_TOOL_RULES = [
   {label: 'BasicCalculator (Calculator keypad)', pattern: 'Calculator keypad'},
 ];
 
+// Routes that open the exam tools but have no First Load budget of their own.
+const EXTRA_EXAM_TOOL_ROUTES = ['/study', '/diagnostic', '/recheck', '/contrast/[cardId]', '/preview/[screen]'];
+
 const ROUTE_PURITY_RULES = {
   '/settings': [
     {label: 'lib/bulk-import (parseAnkiTsv)', pattern: 'parseAnkiTsv'},
@@ -52,10 +55,13 @@ const ROUTE_PURITY_RULES = {
   ],
 };
 
-const PURITY_RULES = STUDENT_ROUTES.map((route) => ({
-  route,
-  forbidden: [PREVIEW_FIXTURE_RULE, ...EXAM_TOOL_RULES, ...(ROUTE_PURITY_RULES[route] ?? [])],
-}));
+const PURITY_RULES = [
+  ...STUDENT_ROUTES.map((route) => ({
+    route,
+    forbidden: [PREVIEW_FIXTURE_RULE, ...EXAM_TOOL_RULES, ...(ROUTE_PURITY_RULES[route] ?? [])],
+  })),
+  ...EXTRA_EXAM_TOOL_ROUTES.map((route) => ({route, forbidden: EXAM_TOOL_RULES})),
+];
 
 function parseArgs(argv) {
   const args = {statsPath: DEFAULT_STATS_PATH, comparePath: null, writeSnapshotPath: null, json: false, strict: false};

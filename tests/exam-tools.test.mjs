@@ -409,7 +409,7 @@ test('ExamTools lazy-loads panels on demand and panels short-circuit while close
   assert.match(examToolsSrc, /requestIdleCallback/);
 
   const labPanelSrc = src('components/student/LabReferencePanel.tsx');
-  const labGuardIdx = labPanelSrc.indexOf('if (!open) return [];');
+  const labGuardIdx = labPanelSrc.indexOf('if (!open) return {groups: [], matchCount: 0};');
   const filterCallIdx = labPanelSrc.indexOf('filterLabValues(query)');
   assert.ok(labGuardIdx !== -1 && filterCallIdx !== -1 && labGuardIdx < filterCallIdx,
     'LabReferencePanel must short-circuit when !open before calling filterLabValues');

@@ -3,6 +3,13 @@ export type TextRange = {
   end: number;
 };
 
+export type StemWordToken = {
+  index: number;
+  start: number;
+  end: number;
+  text: string;
+};
+
 export type StemSegment = {
   start: number;
   end: number;
@@ -37,6 +44,14 @@ export function segmentStemText(
   userHighlights?: readonly TextRange[] | null,
   serverFindings?: readonly TextRange[] | null,
 ): StemSegment[];
+
+export function tokenizeStemWords(stem: string): StemWordToken[];
+
+export function buildWordSelectionRange(
+  tokens: readonly StemWordToken[],
+  anchorIndex: number,
+  targetIndex: number,
+): TextRange | null;
 
 export function toggleEliminatedOption(
   eliminated: readonly number[],
