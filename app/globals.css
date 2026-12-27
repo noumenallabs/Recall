@@ -661,6 +661,13 @@ main:has(.workspace) {
   border-radius: var(--radius-s);
 }
 
+@media (pointer: coarse), (max-width: 639px) {
+  .ui-segmented--compact .ui-segmented__item {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
 .ui-segmented__count {
   color: var(--ink-3);
   font-weight: 500;
@@ -4103,6 +4110,12 @@ body:has(main .msheet) .ui-appbar__inner { padding-inline: calc(max(0px, 50% - 5
   font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
+}
+
+@media (pointer: coarse), (max-width: 639px) {
+  .planner-segmented__btn {
+    min-height: 44px;
+  }
 }
 
 .planner-segmented__btn:hover:not(:disabled) {

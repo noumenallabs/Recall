@@ -533,3 +533,140 @@ test.describe('LogFlow Step 2 omits Anki deck tab and Step 1 hides Log source ta
   });
 });
 
+test.describe('pointer-aware touch targets and planner measure cap', () => {
+  for (const viewport of [
+    {width: 360, height: 780},
+    {width: 390, height: 844},
+  ]) {
+    test(`mobile ${viewport.width}x${viewport.height}: 44px touch targets and zero horizontal overflow across affected routes`, async ({
+      page,
+    }, testInfo) => {
+      test.skip(testInfo.project.name !== 'mobile', 'Mobile touch-target contract runs on the mobile project');
+      await page.setViewportSize(viewport);
+
+      const compactRoutes = ['/preview/settings', '/preview/log', '/preview/bank-subject', '/kit'];
+      for (const route of compactRoutes) {
+        await page.goto(route);
+        const items = page.locator('.ui-segmented--compact .ui-segmented__item');
+        const count = await items.count();
+        expect(count, `${route} should render compact SegmentedTabs items`).toBeGreaterThan(0);
+
+        let visibleCount = 0;
+        for (let i = 0; i < count; i += 1) {
+          const item = items.nth(i);
+          if (!(await item.isVisible())) continue;
+          visibleCount += 1;
+          const box = await item.boundingBox();
+          expect(box, `${route} compact item #${i} should have a bounding box`).not.toBeNull();
+          expect(box!.width, `${route} compact item #${i} width >= 44px`).toBeGreaterThanOrEqual(44);
+          expect(box!.height, `${route} compact item #${i} height >= 44px`).toBeGreaterThanOrEqual(44);
+        }
+        expect(visibleCount, `${route} should have visible compact SegmentedTabs items`).toBeGreaterThan(0);
+
+        if (route === '/preview/settings') {
+          const select = page.locator('.rd-set-select').first();
+          await expect(select).toBeVisible();
+          const selectBox = await select.boundingBox();
+          expect(selectBox).not.toBeNull();
+          expect(selectBox!.height, '/preview/settings .rd-set-select height >= 44px').toBeGreaterThanOrEqual(44);
+        }
+
+        if (route !== '/kit') {
+          const overflow = await page.evaluate(
+            () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          );
+          expect(overflow, `${route} at ${viewport.width}px should have zero horizontal overflow`).toBeLessThanOrEqual(0);
+        }
+      }
+
+      // Mark sheet (/preview/progress): exam toggles & priority subject links >= 44px tall, zero overflow.
+      await page.goto('/preview/progress');
+      const plannerBtns = page.locator('.planner-segmented__btn');
+      const plannerBtnCount = await plannerBtns.count();
+      expect(plannerBtnCount, '/preview/progress should render .planner-segmented__btn').toBeGreaterThan(0);
+      for (let i = 0; i < plannerBtnCount; i += 1) {
+        const box = await plannerBtns.nth(i).boundingBox();
+        expect(box).not.toBeNull();
+        expect(box!.height, `.planner-segmented__btn #${i} height >= 44px`).toBeGreaterThanOrEqual(44);
+      }
+
+      const subjectLinks = page.locator('.ms2-planner__subject-link');
+      const subjectLinkCount = await subjectLinks.count();
+      expect(subjectLinkCount, '/preview/progress should render .ms2-planner__subject-link').toBeGreaterThan(0);
+      for (let i = 0; i < subjectLinkCount; i += 1) {
+        const box = await subjectLinks.nth(i).boundingBox();
+        expect(box).not.toBeNull();
+        expect(box!.height, `.ms2-planner__subject-link #${i} height >= 44px`).toBeGreaterThanOrEqual(44);
+      }
+
+      const progressOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(progressOverflow, `/preview/progress at ${viewport.width}px should have zero horizontal overflow`).toBeLessThanOrEqual(0);
+
+      // Traps (/preview/traps): Delete test buttons >= 44px tall, zero overflow.
+      await page.goto('/preview/traps');
+      const deleteBtns = page.locator('.mt2-row-delete');
+      const deleteBtnCount = await deleteBtns.count();
+      expect(deleteBtnCount, '/preview/traps should render .mt2-row-delete').toBeGreaterThan(0);
+      for (let i = 0; i < deleteBtnCount; i += 1) {
+        const box = await deleteBtns.nth(i).boundingBox();
+        expect(box).not.toBeNull();
+        expect(box!.height, `.mt2-row-delete #${i} height >= 44px`).toBeGreaterThanOrEqual(44);
+      }
+
+      const trapsOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(trapsOverflow, `/preview/traps at ${viewport.width}px should have zero horizontal overflow`).toBeLessThanOrEqual(0);
+    });
+  }
+
+  for (const viewport of [
+    {width: 1280, height: 800},
+    {width: 1440, height: 900},
+  ]) {
+    test(`desktop ${viewport.width}x${viewport.height}: compact SegmentedTabs stay 32px tall and planner note caps at 65ch`, async ({
+      page,
+    }, testInfo) => {
+      test.skip(testInfo.project.name !== 'desktop', 'Desktop fine-pointer contract runs on the desktop project');
+      await page.setViewportSize(viewport);
+
+      await page.goto('/preview/settings');
+      const compactItems = page.locator('.ui-segmented--compact .ui-segmented__item');
+      const count = await compactItems.count();
+      expect(count).toBeGreaterThan(0);
+      for (let i = 0; i < count; i += 1) {
+        const item = compactItems.nth(i);
+        if (!(await item.isVisible())) continue;
+        const box = await item.boundingBox();
+        expect(box).not.toBeNull();
+        expect(box!.height, `desktop compact item #${i} remains 32px tall`).toBeCloseTo(32, 0);
+      }
+
+      await page.goto('/preview/progress');
+      const note = page.locator('.ms2-planner__note').first();
+      await expect(note).toBeVisible();
+      const noteMeasure = await note.evaluate((el) => {
+        const cs = getComputedStyle(el);
+        const probe = document.createElement('span');
+        probe.style.position = 'absolute';
+        probe.style.visibility = 'hidden';
+        probe.style.width = '65ch';
+        probe.style.font = cs.font;
+        probe.style.letterSpacing = cs.letterSpacing;
+        el.parentElement?.appendChild(probe);
+        const capPx = probe.getBoundingClientRect().width;
+        probe.remove();
+        return {
+          renderedWidth: el.getBoundingClientRect().width,
+          capPx,
+        };
+      });
+      expect(
+        noteMeasure.renderedWidth,
+        `.ms2-planner__note width (${noteMeasure.renderedWidth}px) should not exceed 65ch (${noteMeasure.capPx}px)`,
+      ).toBeLessThanOrEqual(noteMeasure.capPx + 1);
+    });
+  }
+});

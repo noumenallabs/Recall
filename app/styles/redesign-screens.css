@@ -1144,6 +1144,34 @@ main:has(.rd-set-wrap) {
   cursor: pointer;
 }
 
+@media (pointer: coarse), (max-width: 639px) {
+  .rd-set-select {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 639px) {
+  .rd-set-row--stack-mobile {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2);
+  }
+
+  .rd-set-row--stack-mobile > .ui-segmented {
+    display: flex;
+    width: 100%;
+  }
+
+  .rd-set-row--stack-mobile > .ui-segmented .ui-segmented__item {
+    flex: 1 1 0;
+    min-width: 44px;
+  }
+
+  .rd-set-row--stack-mobile > .rd-set-select {
+    width: 100%;
+  }
+}
+
 .rd-set-select:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 1px;

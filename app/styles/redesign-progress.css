@@ -984,6 +984,10 @@ main:has(.ms2) {
   margin: 0;
 }
 
+.ms2-planner__note {
+  max-width: 65ch;
+}
+
 .ms2-planner__priority {
   display: grid;
   gap: var(--space-2);
@@ -1029,6 +1033,14 @@ main:has(.ms2) {
 
 .ms2-planner__subject-link:hover {
   text-decoration: underline;
+}
+
+@media (pointer: coarse), (max-width: 639px) {
+  .ms2-planner__subject-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }
 
 .ms2-planner__share {
@@ -1317,4 +1329,10 @@ main:has(.mt2) {
   min-height: 36px;
   padding: 6px 10px;
   font-size: 13px;
+}
+
+@media (pointer: coarse), (max-width: 639px) {
+  .mt2-row-delete {
+    min-height: 44px;
+  }
 }
