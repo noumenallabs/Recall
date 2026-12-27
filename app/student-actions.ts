@@ -172,6 +172,13 @@ export async function answerBatchAction(input:{answers:AnswerBatchEntryInput[]})
  }
  return {ok:true,data};
 }
+export async function prefetchDailyPackAction(){
+ return run(async()=>{
+  const daily=await traps.daily();
+  if(!daily)return null;
+  return {items:daily.items,doneToday:daily.doneToday,size:daily.size};
+ });
+}
 export async function previewIntervalsAction(itemId:string){
  if(!uuid.test(itemId))return {ok:false,message:'Invalid item.'} as const;
  return run(()=>traps.previewIntervals(itemId));

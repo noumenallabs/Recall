@@ -1733,7 +1733,7 @@ function BankSummary({
   backHref = '/bank',
   bank,
   customReplay,
-  onCreateCustomRun = realActions.createCustomRunAction,
+  onCreateCustomRun,
 }: {
   answers: Answer[];
   runAnswered?: number;
@@ -1746,7 +1746,7 @@ function BankSummary({
   bank?: BankContext;
   /** Custom-set replay scope when creating a new tracked server run instead of following a stateless link. */
   customReplay?: CustomReplayConfig;
-  onCreateCustomRun?: StudentActions['createCustomRunAction'];
+  onCreateCustomRun: StudentActions['createCustomRunAction'];
 }) {
   const router = useRouter();
   const [replaying, setReplaying] = useState(false);
