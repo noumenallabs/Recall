@@ -178,7 +178,7 @@ test('Explanations and personal notes scale proportionally across S/M/L without 
   expect(mockWhyS / mockWhyM).toBeCloseTo(0.9, 1);
   expect(mockWhyL / mockWhyM).toBeCloseTo(1.15, 1);
 
-  await page.getByRole('button', {name: /^Note$/}).first().click();
+  await page.getByRole('button', {name: /^Note\b/}).first().click();
   const noteInput = page.locator('.mp-note-panel__input').first();
   await expect(noteInput).toBeVisible();
 
@@ -189,8 +189,7 @@ test('Explanations and personal notes scale proportionally across S/M/L without 
   expect(inputL / inputM).toBeCloseTo(1.15, 1);
 
   await noteInput.fill('Check serum potassium and ECG changes before insulin.');
-  await page.getByRole('button', {name: /Save note/i}).first().click();
-  await page.getByRole('button', {name: /^Note$/}).first().click();
+  await page.getByRole('button', {name: /^Save & close/}).first().click();
   const notePreview = page.locator('.mp-note-preview__text').first();
   await expect(notePreview).toBeVisible();
 

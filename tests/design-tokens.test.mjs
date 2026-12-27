@@ -837,19 +837,19 @@ test('form controls use --control-border instead of low-contrast --line tokens',
     '.rd-bank-search:focus-within declares outline: 2px solid var(--focus)',
   );
 
-  // Verify .mp-palette__cell[data-state="current"] does not duplicate global :focus-visible outline.
+  // Verify .mp-palette__cell[data-current="true"] does not duplicate global :focus-visible outline.
   const globalsCss = stripComments(readFileSync(join(ROOT, 'app/globals.css'), 'utf8'));
-  const currentCellBlock = globalsCss.match(/\.mp-palette__cell\[data-state="current"\]\s*\{([^}]*)\}/);
-  assert.ok(currentCellBlock, 'Found .mp-palette__cell[data-state="current"] rule');
+  const currentCellBlock = globalsCss.match(/\.mp-palette__cell\[data-current="true"\]\s*\{([^}]*)\}/);
+  assert.ok(currentCellBlock, 'Found .mp-palette__cell[data-current="true"] rule');
   assert.doesNotMatch(
     currentCellBlock[1],
     /\boutline\s*:/i,
-    '.mp-palette__cell[data-state="current"] must not declare outline (reserved for :focus-visible)',
+    '.mp-palette__cell[data-current="true"] must not declare outline (reserved for :focus-visible)',
   );
   assert.match(
     currentCellBlock[1],
-    /border\s*:\s*2px solid var\(--accent\)/,
-    '.mp-palette__cell[data-state="current"] declares border: 2px solid var(--accent)',
+    /box-shadow\s*:\s*var\(--ring-current\)/,
+    '.mp-palette__cell[data-current="true"] declares an ink ring',
   );
 });
 

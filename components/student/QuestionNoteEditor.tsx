@@ -19,6 +19,8 @@ export function QuestionNoteEditor({
   onClose,
   autoFocus = false,
   label = 'Your note',
+  initialDraft = null,
+  onDraftChange,
 }: {
   note: string | null;
   busy?: boolean;
@@ -28,19 +30,26 @@ export function QuestionNoteEditor({
   onClose?: () => void;
   autoFocus?: boolean;
   label?: string;
+  /** Unsaved text from an editor that was closed without saving. */
+  initialDraft?: string | null;
+  /** Reports unsaved text as it changes, and null once it is saved, cleared or discarded. */
+  onDraftChange?: (draft: string | null) => void;
 }) {
   const contextLabel = itemLabel?.trim() || undefined;
   const textareaId = useId();
   const counterId = useId();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const {announceAssertive, announcePolite} = useAnnouncer();
-  const [draft, setDraft] = useState(note ?? '');
+  const [draft, setDraft] = useState(initialDraft ?? note ?? '');
+  const shownNoteRef = useRef(note);
   const [status, setStatus] = useState<string | null>(null);
   const [confirmDiscard, setConfirmDiscard] = useState(false);
   const [failedAttempt, setFailedAttempt] = useState(0);
   const announcedAttemptRef = useRef(0);
 
   useEffect(() => {
+    if (shownNoteRef.current === note) return;
+    shownNoteRef.current = note;
     setDraft(note ?? '');
     setConfirmDiscard(false);
   }, [note]);
@@ -68,6 +77,7 @@ export function QuestionNoteEditor({
     setConfirmDiscard(false);
     const ok = await onSave(trimmed);
     if (ok) {
+      onDraftChange?.(null);
       const msg = trimmed ? 'Note saved.' : 'Note cleared.';
       setStatus(msg);
       announcePolite(msg);
@@ -83,10 +93,12 @@ export function QuestionNoteEditor({
     setConfirmDiscard(false);
     if (!hasSavedNote) {
       setDraft('');
+      onDraftChange?.(null);
       return;
     }
     const ok = await onSave('');
     if (ok) {
+      onDraftChange?.(null);
       setDraft('');
       setStatus('Note cleared.');
       announcePolite('Note cleared.');
@@ -113,6 +125,7 @@ export function QuestionNoteEditor({
   function handleDiscard() {
     setConfirmDiscard(false);
     setDraft(note ?? '');
+    onDraftChange?.(null);
     setStatus(null);
     onClose?.();
   }
@@ -141,6 +154,7 @@ export function QuestionNoteEditor({
         value={draft}
         onChange={(event) => {
           setDraft(event.target.value);
+          onDraftChange?.(event.target.value);
           if (status) setStatus(null);
           if (confirmDiscard) setConfirmDiscard(false);
         }}

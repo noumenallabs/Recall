@@ -973,6 +973,18 @@
   }
 }
 
+/* With Lab values open there is no room beside the question for the palette, so it moves below. */
+@media (min-width: 960px) and (max-width: 1399px) {
+  main.student-main:has(.et-drawer) .mp-mock-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  main.student-main:has(.et-drawer) .mp-mock-shell__rail {
+    position: static;
+    max-height: none;
+  }
+}
+
 .et-labs-body {
   display: flex;
   flex-direction: column;

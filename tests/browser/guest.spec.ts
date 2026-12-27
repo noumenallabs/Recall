@@ -813,7 +813,7 @@ test('Home points back to an open mock, and submitting one says what is left',as
  expect(await axeViolations(page)).toEqual([]);
  await page.getByRole('link',{name:'Resume test'}).click();
  await page.getByRole('button',{name:'Submit mock'}).click();
- await expect(page.getByText(/^Submit the whole paper now\? .*(\d+) of \1 questions (is|are) unanswered\. \d+ sections? ha(sn|ven)’t been opened\.$/)).toBeVisible();
+ await expect(page.getByText(/^Submit the whole paper now\? .*(\d+) of \1 questions (is|are) unanswered\. \d+ not visited\. \d+ sections? ha(sn|ven)’t been opened\.$/)).toBeVisible();
  await page.getByRole('button',{name:'Yes, grade my paper'}).click();
  await expect(page.getByRole('heading',{name:'Where the marks went'})).toBeVisible();
  // Submitting also refreshes the page behind the result; scan once that redraw is done.

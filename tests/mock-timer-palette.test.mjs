@@ -161,7 +161,7 @@ test('Palette exposes 5 mutually exclusive CBT states, legend entries, filter ch
     assert.match(css, new RegExp(`\\.mp-palette__dot\\[data-state="${state}"\\]`));
     assert.match(css, new RegExp(`\\.mp-palette__cell\\[data-state="${state}"\\]`));
   }
-  assert.match(css, /\.mp-palette__cell\[data-current="true"\]\s*\{[^}]*outline:\s*2px solid var\(--focus\);/);
+  assert.match(css, /\.mp-palette__cell\[data-current="true"\]\s*\{[^}]*box-shadow:\s*var\(--ring-current\);/);
 
   const kit = src('app/kit/KitLab.tsx');
   assert.match(kit, /visited:\s*true/);

@@ -264,12 +264,8 @@ test.describe('WCAG 2.2 live-region, Field validation, and focus handoff', () =>
     await expect(page.getByRole('button', {name: /Highlight text/i})).toHaveCount(0);
   });
 
-  test('HighlightableStem works in MockExamFlow (/preview/mock) with Shift+H', async ({page}) => {
-    await page.goto('/preview/mock');
-    const startBtn = page.getByRole('button', {name: /Start|Begin/i}).first();
-    if (await startBtn.isVisible().catch(() => false)) {
-      await startBtn.click();
-    }
+  test('HighlightableStem works in a timed mock (/preview/mock) with Shift+H', async ({page}) => {
+    await page.goto('/preview/mock?mode=server');
     const toggleBtn = page.getByRole('button', {name: /Highlight text/i});
     await expect(toggleBtn).toBeVisible();
     await page.keyboard.press('Shift+H');

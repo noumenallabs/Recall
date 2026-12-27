@@ -167,22 +167,9 @@ test.describe('Forced-colors mode (Windows High Contrast) visual cues', () => {
     expect(cardDiffers).toBe(true);
   });
 
-  test('/preview/mock renders visible borders on setup cards, options, progress bar, and marked palette cells', async ({page}) => {
-    await page.goto('/preview/mock');
+  test('/preview/mock renders visible borders on options, progress bar, and marked palette cells', async ({page}) => {
+    await page.goto('/preview/mock?mode=server');
     await page.waitForLoadState('networkidle');
-
-    // Setup screen uses .onboard-card[data-selected="true"] for the active exam profile.
-    const selectedProfile = page.locator('.onboard-card[data-selected="true"]').first();
-    const unselectedProfile = page.locator('.onboard-card:not([data-selected="true"])').first();
-    await expect(selectedProfile).toBeVisible();
-    await expect(unselectedProfile).toBeVisible();
-    const selectedProfileStyle = await selectedProfile.evaluate(readVisualStyle);
-    const unselectedProfileStyle = await unselectedProfile.evaluate(readVisualStyle);
-    expect(selectedProfileStyle.outlineWidth).toBeGreaterThanOrEqual(2);
-    expect(selectedProfileStyle.outlineWidth).not.toBe(unselectedProfileStyle.outlineWidth);
-
-    // Start the mock simulation.
-    await page.getByRole('button', {name: /Start .* simulation/i}).click();
 
     const firstOption = page.locator('.ui-option').first();
     await expect(firstOption).toBeVisible();

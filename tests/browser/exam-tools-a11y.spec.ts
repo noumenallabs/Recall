@@ -220,9 +220,8 @@ test.describe('ExamTools keyboard and WCAG 2.2 accessibility contract', () => {
     await searchInput.fill('');
     await expect(polite).toHaveText(/Showing all \d+ lab values\./);
 
-    // Tabbing from search input reaches .et-lab-list (search -> Conventional -> SI -> .et-lab-list).
+    // Tabbing from search input reaches .et-lab-list (search -> unit radio group -> .et-lab-list).
     await searchInput.focus();
-    await page.keyboard.press('Tab');
     await page.keyboard.press('Tab');
     await page.keyboard.press('Tab');
     await expect(labList).toBeFocused();

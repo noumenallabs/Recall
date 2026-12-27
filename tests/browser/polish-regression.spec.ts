@@ -564,11 +564,11 @@ test.describe('pointer-aware touch targets and planner measure cap', () => {
         expect(visibleCount, `${route} should have visible compact SegmentedTabs items`).toBeGreaterThan(0);
 
         if (route === '/preview/settings') {
-          const select = page.locator('.rd-set-select').first();
+          const select = page.locator('.rd-set-exam-date .ui-input');
           await expect(select).toBeVisible();
           const selectBox = await select.boundingBox();
           expect(selectBox).not.toBeNull();
-          expect(selectBox!.height, '/preview/settings .rd-set-select height >= 44px').toBeGreaterThanOrEqual(44);
+          expect(selectBox!.height, '/preview/settings exam date height >= 44px').toBeGreaterThanOrEqual(44);
         }
 
         if (route !== '/kit') {
@@ -934,13 +934,12 @@ test.describe('exam-tools shell layout, footer clearance, header chrome, and uni
       expect(studyMetrics.docOverflow).toBeLessThanOrEqual(0);
 
       // Mock active phase
-      await page.goto('/preview/mock');
-      await page.getByRole('button', {name: /Start .* simulation/}).click();
+      await page.goto('/preview/mock?mode=server');
       await page.getByRole('button', {name: 'Labs'}).click();
       await expect(page.getByRole('region', {name: 'Lab values'})).toBeVisible();
 
       const mockMetrics = await page.evaluate(() => {
-        const card = document.querySelector('.mock-card');
+        const card = document.querySelector('.mp-mock-shell__main');
         return {
           contentWidth: card ? card.getBoundingClientRect().width : 0,
           docOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -1112,13 +1111,16 @@ test.describe('Card info panels inside the More sheet', () => {
     await expect(moreDialog).toBeVisible();
     await expect(moreDialog.getByRole('button', {name: 'Sources'})).toBeFocused();
 
-    // 4. Save a personal note and tap Done: sheet closes, focus returns to More, scroll is unchanged, inline preview shows.
+    // 4. Unsaved text survives closing the sheet; Save & close then closes it, focus returns to More, scroll is unchanged, inline preview shows.
     await moreDialog.getByRole('button', {name: 'Add note'}).click();
     await expect(noteDialog).toBeVisible();
     await textarea.fill('Remember: B is the placeholder rule.');
-    await noteDialog.getByRole('button', {name: 'Save note'}).click();
-    await expect(noteDialog.getByText('Note saved.')).toBeVisible();
-    await noteDialog.getByRole('button', {name: 'Done'}).click();
+    await page.keyboard.press('Escape');
+    await expect(noteDialog).toBeHidden();
+    await page.mouse.click(moreBox!.x + moreBox!.width / 2, moreBox!.y + moreBox!.height / 2);
+    await moreDialog.getByRole('button', {name: 'Add note'}).click();
+    await expect(textarea).toHaveValue('Remember: B is the placeholder rule.');
+    await noteDialog.getByRole('button', {name: 'Save & close'}).click();
     await expect(noteDialog).toBeHidden();
     await expect(moreBtn).toBeFocused();
     expect(await page.evaluate(() => window.scrollY)).toBe(scrollBefore);

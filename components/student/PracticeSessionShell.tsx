@@ -1,6 +1,6 @@
 'use client';
 
-import {useEffect, useState, type MouseEvent, type ReactNode, type Ref, type RefObject} from 'react';
+import {useEffect, useRef, useState, type MouseEvent, type ReactNode, type Ref, type RefObject} from 'react';
 import Link from 'next/link';
 import {Button, LinkButton} from '../ui/Button';
 import {useAnnouncer} from '../ui/LiveRegion';
@@ -311,6 +311,8 @@ export function PracticeSessionShell({
     confidence,
     checkLabel,
   });
+  // Closing the More sheet unmounts the note editor; keep what was typed so reopening restores it.
+  const noteDraftRef = useRef<{itemId: string; text: string} | null>(null);
   const revealSources = reviewSources(reveal?.sources);
   const reviewed = localDate(reviewedAt);
   const shownVersion = reveal?.versionId ?? (preview ? undefined : versionId);
@@ -328,6 +330,10 @@ export function PracticeSessionShell({
         onClose={onToggleNote}
         autoFocus
         label="Personal note"
+        initialDraft={noteDraftRef.current?.itemId === itemId ? noteDraftRef.current.text : null}
+        onDraftChange={(text) => {
+          noteDraftRef.current = text === null ? null : {itemId, text};
+        }}
       />
     ) : null;
   const sourcesPanel = reveal ? (

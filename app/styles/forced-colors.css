@@ -115,6 +115,11 @@
     outline-offset: -4px;
   }
 
+  .mp-palette__cell[data-current="true"] {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
+
   /* Active search / log result row (replaces stripped --ring-ink) */
   .student-result[data-active="true"] {
     border-color: Highlight;
