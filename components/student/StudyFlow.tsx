@@ -459,6 +459,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
       saved={session.savedIds.has(card.itemId)}
       onToggleSave={() => void session.toggleSave(card.itemId)}
       saveBusy={session.saveBusy}
+      saveError={session.saveError}
       queuedCount={session.queuedCount}
       queuedVersionChanged={session.queuedVersionChanged}
       sessionExpired={session.sessionExpired}

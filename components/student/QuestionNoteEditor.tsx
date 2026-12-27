@@ -1,6 +1,6 @@
 'use client';
 
-import {useEffect, useId, useState} from 'react';
+import {useEffect, useId, useRef, useState} from 'react';
 import {Button} from '../ui/Button';
 import {useAnnouncer} from '../ui/LiveRegion';
 
@@ -25,13 +25,25 @@ export function QuestionNoteEditor({
 }) {
   const textareaId = useId();
   const counterId = useId();
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
   const {announceAssertive, announcePolite} = useAnnouncer();
   const [draft, setDraft] = useState(note ?? '');
   const [status, setStatus] = useState<string | null>(null);
+  const [confirmDiscard, setConfirmDiscard] = useState(false);
+  const [failedAttempt, setFailedAttempt] = useState(0);
+  const announcedAttemptRef = useRef(0);
 
   useEffect(() => {
     setDraft(note ?? '');
+    setConfirmDiscard(false);
   }, [note]);
+
+  useEffect(() => {
+    if (failedAttempt > announcedAttemptRef.current && error) {
+      announcedAttemptRef.current = failedAttempt;
+      announceAssertive(error);
+    }
+  }, [failedAttempt, error, announceAssertive]);
 
   const trimmed = draft.trim();
   const savedTrimmed = (note ?? '').trim();
@@ -41,27 +53,56 @@ export function QuestionNoteEditor({
   async function handleSave() {
     if (busy) return;
     setStatus(null);
+    setConfirmDiscard(false);
     const ok = await onSave(trimmed);
     if (ok) {
       const msg = trimmed ? 'Note saved.' : 'Note cleared.';
       setStatus(msg);
       announcePolite(msg);
-    } else if (error) {
-      announceAssertive(error);
+      onClose?.();
+    } else {
+      setFailedAttempt((n) => n + 1);
     }
   }
 
   async function handleClear() {
     if (busy) return;
-    setDraft('');
     setStatus(null);
-    if (hasSavedNote) {
-      const ok = await onSave('');
-      if (ok) {
-        setStatus('Note cleared.');
-        announcePolite('Note cleared.');
-      }
+    setConfirmDiscard(false);
+    if (!hasSavedNote) {
+      setDraft('');
+      return;
     }
+    const ok = await onSave('');
+    if (ok) {
+      setDraft('');
+      setStatus('Note cleared.');
+      announcePolite('Note cleared.');
+    } else {
+      setFailedAttempt((n) => n + 1);
+    }
+  }
+
+  function handleCancel() {
+    if (busy) return;
+    if (isDirty) {
+      setConfirmDiscard(true);
+      return;
+    }
+    setConfirmDiscard(false);
+    onClose?.();
+  }
+
+  function handleKeepEditing() {
+    setConfirmDiscard(false);
+    textareaRef.current?.focus();
+  }
+
+  function handleDiscard() {
+    setConfirmDiscard(false);
+    setDraft(note ?? '');
+    setStatus(null);
+    onClose?.();
   }
 
   return (
@@ -75,6 +116,7 @@ export function QuestionNoteEditor({
         </span>
       </div>
       <textarea
+        ref={textareaRef}
         id={textareaId}
         className="mp-note-panel__input"
         rows={3}
@@ -84,6 +126,7 @@ export function QuestionNoteEditor({
         onChange={(event) => {
           setDraft(event.target.value);
           if (status) setStatus(null);
+          if (confirmDiscard) setConfirmDiscard(false);
         }}
         placeholder="Add a short mnemonic or rule to remember next time…"
         disabled={busy}
@@ -95,14 +138,14 @@ export function QuestionNoteEditor({
             variant="primary"
             size="md"
             loading={busy}
-            disabled={!isDirty && (hasSavedNote || trimmed.length === 0)}
+            disabled={!isDirty}
             onClick={() => void handleSave()}
           >
-            Save note
+            Save &amp; close
           </Button>
           {onClose ? (
-            <Button type="button" variant="ghost" size="md" disabled={busy} onClick={onClose}>
-              Done
+            <Button type="button" variant="ghost" size="md" disabled={busy} onClick={handleCancel}>
+              Cancel
             </Button>
           ) : null}
         </div>
@@ -116,6 +159,29 @@ export function QuestionNoteEditor({
           Clear
         </Button>
       </div>
+      {confirmDiscard ? (
+        <div className="mp-note-panel__guard" role="status" aria-live="polite">
+          <span className="mp-note-panel__guard-text">Unsaved changes</span>
+          <div className="mp-note-panel__guard-actions">
+            <button
+              type="button"
+              className="mp-note-panel__guard-btn"
+              disabled={busy}
+              onClick={handleKeepEditing}
+            >
+              Keep editing
+            </button>
+            <button
+              type="button"
+              className="mp-note-panel__guard-btn mp-note-panel__guard-btn--danger"
+              disabled={busy}
+              onClick={handleDiscard}
+            >
+              Discard
+            </button>
+          </div>
+        </div>
+      ) : null}
       {error ? (
         <p className="mp-note-panel__error ui-small" role="alert">
           {error}
