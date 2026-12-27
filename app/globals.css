@@ -120,6 +120,9 @@
   --gutter: max(var(--space-4), calc(50% - 280px));
   --container-narrow: 760px;
   --container-wide: 1040px;
+  --page-max: 560px;
+  --page-pad: var(--space-4);
+  --page-gutter: max(var(--page-pad), calc(50% - var(--page-max) / 2));
   --nav-h: 56px;
   --sticky-footer-h: 132px;
   --ease-out: cubic-bezier(.2,.7,.2,1);
@@ -339,6 +342,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
+  --page-gutter: max(var(--page-pad), calc(50% - var(--page-max) / 2));
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-ui);
@@ -729,6 +733,10 @@ a[aria-busy="true"]:not(.ui-btn) {
   gap: var(--space-2);
   min-height: var(--nav-h);
   padding: var(--space-2) var(--gutter);
+}
+
+.student-bar .ui-appbar__inner {
+  padding-inline: var(--page-gutter);
 }
 
 .ui-appbar__back {
@@ -3235,7 +3243,6 @@ html:has(.student-sticky) { scroll-padding-bottom: var(--sticky-footer-h, 132px)
 
 /* ---------- Home ---------- */
 
-.home { width: min(1200px, 100%); margin: 0 auto; padding: var(--space-6) max(var(--space-4), 4vw) var(--space-8); display: grid; gap: var(--space-8); }
 .home-top, .home-mid { display: grid; gap: var(--space-7); align-items: start; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
 .home-lead { display: grid; gap: var(--space-4); align-content: start; }
 .home-date { font-size: 15px; color: var(--ink-2); }
@@ -3298,7 +3305,6 @@ html:has(.student-sticky) { scroll-padding-bottom: var(--sticky-footer-h, 132px)
 .home-callout { display: grid; gap: var(--space-3); border: 1.5px solid var(--ink-blue); border-radius: var(--radius-s); padding: var(--space-4) var(--space-5); }
 
 /* Mark sheet (Progress) */
-.msheet { width: min(1100px, 100%); margin: 0 auto; padding: var(--space-6) max(var(--space-4), 4vw) var(--space-8); display: grid; gap: var(--space-7); }
 .msheet-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--space-5); }
 .msheet-total { display: grid; justify-items: center; align-content: center; width: 148px; height: 148px; border: 3px solid var(--pen); border-radius: 50%; transform: rotate(-6deg); color: var(--pen); }
 .msheet-total__n { font-family: var(--font-hand); font-weight: 700; font-size: 52px; line-height: 1; }
@@ -3355,9 +3361,6 @@ html:has(.student-sticky) { scroll-padding-bottom: var(--sticky-footer-h, 132px)
   .msheet-acc__bar { width: 60px; }
 }
 
-/* Home and the mark sheet use the full desktop width; their own padding keeps the edges. */
-main:has(.home), main:has(.msheet) { max-width: none; padding-left: 0; padding-right: 0; }
-
 /* Landing (signed out, guest mode) */
 main.land { --font-hand: "Segoe Print", "Bradley Hand", cursive; max-width: none; padding: 0 0 var(--space-8); }
 .land-bar { border-bottom: 1px solid var(--line); }
@@ -3410,12 +3413,9 @@ main.land { --font-hand: "Segoe Print", "Bradley Hand", cursive; max-width: none
 .student-trap__label { font-family: var(--font-hand); font-weight: 700; font-size: 24px; letter-spacing: 0; text-transform: none; color: var(--pen); }
 .student-cleared { font-family: var(--font-hand); font-weight: 700; font-size: 26px; color: var(--ink-blue); }
 
-/* On the wide pages the app bar lines up with the page content. */
-body:has(main .home) .ui-appbar__inner { padding-inline: calc(max(0px, 50% - 600px) + max(var(--space-4), 4vw)); }
-body:has(main .msheet) .ui-appbar__inner { padding-inline: calc(max(0px, 50% - 550px) + max(var(--space-4), 4vw)); }
-/* Desktop: the bar spans the page on every screen, so the wordmark and five tabs never squeeze into the reading column. */
+/* Desktop: keep at least the narrow container width on legacy 560px views and /kit so the wordmark and five tabs never squeeze. */
 @media (min-width: 960px) {
-  .student-bar .ui-appbar__inner { padding-inline: max(var(--space-4), 4vw, calc(50% - var(--container-wide) / 2)); }
+  .student-bar .ui-appbar__inner { padding-inline: max(var(--page-pad), calc(50% - max(var(--page-max), var(--container-narrow)) / 2)); }
 }
 .student-bar .ui-appbar__title { flex: 0 0 auto; white-space: nowrap; }
 .ui-topnav__link { white-space: nowrap; }
@@ -4120,11 +4120,20 @@ body:has(main .msheet) .ui-appbar__inner { padding-inline: calc(max(0px, 50% - 5
    Canonical tokens only — zero hardcoded hex.
    ========================================================================== */
 
-main:has(.onboard),
-main:has(.guide) {
+main:has(.onboard) {
   max-width: none;
   padding-left: 0;
   padding-right: 0;
+}
+
+body:has(main .guide) {
+  --page-max: var(--container-wide);
+  --page-pad: max(var(--space-4), 4vw);
+}
+
+main:has(.guide) {
+  max-width: none;
+  padding-inline: var(--page-pad);
 }
 
 .onboard {
@@ -4529,9 +4538,9 @@ main:has(.guide) {
 /* ---------- Guide (/guide) ---------- */
 
 .guide {
-  width: min(1040px, 100%);
+  width: min(var(--page-max), 100%);
   margin: 0 auto;
-  padding: var(--space-6) max(var(--space-4), 4vw) var(--space-8);
+  padding: var(--space-6) 0 var(--space-8);
   display: grid;
   gap: var(--space-6);
 }

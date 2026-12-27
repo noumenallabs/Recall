@@ -448,3 +448,82 @@ test.describe('plain-language skip/pause labels and inline undo banner', () => {
     await expect(page.getByText(/Suspended questions/i)).toHaveCount(0);
   });
 });
+
+test.describe('tablet & desktop StudentAppBar container alignment', () => {
+  const REDESIGNED_ROUTES = [
+    {name: 'Home', path: '/preview/today', contentSelector: '.h2-home'},
+    {name: 'Mark sheet', path: '/preview/progress', contentSelector: '.ms2'},
+    {name: 'My tests', path: '/preview/traps', contentSelector: '.mt2'},
+    {name: 'Settings', path: '/preview/settings', contentSelector: '.rd-set-wrap'},
+    {name: 'Log a miss', path: '/preview/log', contentSelector: '.rd-log-form'},
+    {name: 'Guide', path: '/preview/guide', contentSelector: '.guide'},
+    {name: 'Questions', path: '/preview/bank', contentSelector: '.rd-bank-head'},
+  ] as const;
+
+  const measureAlignment = async (page: Page, contentSelector: string) =>
+    page.evaluate((selector) => {
+      const inner = document.querySelector<HTMLElement>('.student-bar .ui-appbar__inner');
+      const content = document.querySelector<HTMLElement>(selector);
+      if (!inner || !content) return null;
+      const innerRect = inner.getBoundingClientRect();
+      const innerCs = getComputedStyle(inner);
+      const barLeft = innerRect.left + parseFloat(innerCs.paddingLeft);
+      const barRight = innerRect.right - parseFloat(innerCs.paddingRight);
+      const contentRect = content.getBoundingClientRect();
+      return {
+        barLeft,
+        barRight,
+        contentLeft: contentRect.left,
+        contentRight: contentRect.right,
+        contentWidth: contentRect.width,
+        leftDelta: Math.abs(barLeft - contentRect.left),
+        rightDelta: Math.abs(barRight - contentRect.right),
+        scrollWidth: document.documentElement.scrollWidth,
+        clientWidth: document.documentElement.clientWidth,
+      };
+    }, contentSelector);
+
+  for (const width of [768, 900, 960]) {
+    test(`0px StudentAppBar inset delta across redesigned routes at ${width}px`, async ({page}) => {
+      await page.setViewportSize({width, height: 900});
+      const widths = new Map<string, number>();
+
+      for (const route of REDESIGNED_ROUTES) {
+        await page.goto(route.path);
+        const m = await measureAlignment(page, route.contentSelector);
+        expect(m, `${route.name} (${route.path}) should render .student-bar and ${route.contentSelector}`).not.toBeNull();
+        expect(m!.leftDelta, `${route.name} @ ${width}px left delta (${m!.barLeft} vs ${m!.contentLeft})`).toBeLessThanOrEqual(0.5);
+        expect(m!.rightDelta, `${route.name} @ ${width}px right delta (${m!.barRight} vs ${m!.contentRight})`).toBeLessThanOrEqual(0.5);
+        expect(m!.scrollWidth, `${route.name} @ ${width}px horizontal overflow`).toBeLessThanOrEqual(m!.clientWidth);
+        widths.set(route.path, m!.contentWidth);
+      }
+
+      if (width < 960) {
+        // Peer narrow tabs (Questions, Mark sheet, My tests) share identical tablet width (>560px).
+        const bankWidth = widths.get('/preview/bank')!;
+        const progressWidth = widths.get('/preview/progress')!;
+        const trapsWidth = widths.get('/preview/traps')!;
+        expect(bankWidth).toBeGreaterThan(700);
+        expect(Math.abs(bankWidth - progressWidth)).toBeLessThanOrEqual(0.5);
+        expect(Math.abs(bankWidth - trapsWidth)).toBeLessThanOrEqual(0.5);
+      }
+    });
+  }
+
+  for (const vp of [
+    {label: '390px mobile', width: 390, height: 844},
+    {label: '1280px desktop', width: 1280, height: 800},
+  ]) {
+    test(`no horizontal overflow across redesigned routes and /kit at ${vp.label}`, async ({page}) => {
+      await page.setViewportSize({width: vp.width, height: vp.height});
+      for (const route of [...REDESIGNED_ROUTES.map((r) => r.path), '/kit']) {
+        await page.goto(route);
+        const metrics = await page.evaluate(() => ({
+          scrollWidth: document.documentElement.scrollWidth,
+          clientWidth: document.documentElement.clientWidth,
+        }));
+        expect(metrics.scrollWidth, `${route} @ ${vp.label} overflowed`).toBeLessThanOrEqual(metrics.clientWidth);
+      }
+    });
+  }
+});

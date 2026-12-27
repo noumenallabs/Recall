@@ -27,8 +27,14 @@
 }
 
 /* ── Questions (/bank) ─────────────────────────────────────────── */
-.rd-bank-page {
+body:has(main.rd-bank-page) {
+  --page-max: var(--container-narrow);
+}
+
+main.rd-bank-page {
+  max-width: none;
   padding-top: 18px;
+  padding-inline: var(--page-gutter);
 }
 
 .rd-bank-head {
@@ -170,9 +176,13 @@
 }
 
 @media (min-width: 960px) {
+  body:has(main.rd-bank-page) {
+    --page-max: var(--container-wide);
+    --page-pad: max(var(--space-4), 4vw);
+  }
   main.rd-bank-page {
     max-width: none;
-    padding: 28px max(var(--space-4), 4vw, calc(50% - var(--container-wide) / 2)) var(--space-8);
+    padding: 28px var(--page-gutter) var(--space-8);
   }
   .rd-bank-grid {
     display: grid;
@@ -731,9 +741,15 @@
 }
 
 /* ── Log a miss (/log) ─────────────────────────────────────────── */
+body:has(main.rd-log-page),
+body:has(main .rd-log-form) {
+  --page-max: var(--container-narrow);
+}
+
 main.rd-log-page,
 main:has(.rd-log-form) {
-  max-width: var(--container-narrow);
+  max-width: none;
+  padding-inline: var(--page-gutter);
 }
 
 .rd-log-page {
@@ -1010,9 +1026,15 @@ main:has(.rd-log-form) {
 }
 
 /* ── Settings (/settings) ──────────────────────────────────────── */
+body:has(main.rd-settings-page),
+body:has(main .rd-set-wrap) {
+  --page-max: var(--container-narrow);
+}
+
 main.rd-settings-page,
 main:has(.rd-set-wrap) {
-  max-width: var(--container-narrow);
+  max-width: none;
+  padding-inline: var(--page-gutter);
 }
 
 .rd-settings-page {
