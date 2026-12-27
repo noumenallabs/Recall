@@ -1,6 +1,6 @@
 'use client';
 
-import {memo, useCallback, useEffect, useMemo, useRef, useState} from 'react';
+import {createContext, memo, useCallback, useContext, useEffect, useMemo, useRef, useState} from 'react';
 import {BookmarkButton} from '../ui/BookmarkButton';
 import {Chip} from '../ui/Chip';
 import {Button, LinkButton} from '../ui/Button';
@@ -9,10 +9,12 @@ import {useAnnouncer} from '../ui/LiveRegion';
 import {ChevronRight, StickyNote} from 'lucide-react';
 import type {StudentActions} from './actions';
 import {useStudentActions} from './actions-context';
+import {BookmarkTagBar} from './BookmarkTagBar';
 import {QuestionIssueForm} from './QuestionIssueForm';
 import {QuestionNoteEditor, QuestionNotePreview} from './QuestionNoteEditor';
 import {useShortcutsEnabled} from './shortcuts-pref';
 import type {MockReviewItem, AnswerChangeKind} from '../../lib/traps';
+import {PRESET_BOOKMARK_TAGS, type BookmarkTag} from '../../lib/bookmark-tags';
 import {NEET_PG_TARGET_SEC, classifyPace, formatQuestionDuration} from '../../lib/pacing';
 import {
   resolveReviewPracticeAction,
@@ -20,7 +22,8 @@ import {
 } from '../../lib/mock-practice-scope';
 import {classifyReviewAnswerChange, formatOptionLetters, isChangedReviewItem} from '../../lib/answer-changes';
 
-type MockReviewActions = Pick<StudentActions, 'toggleSavedItemAction' | 'saveQuestionNoteAction'>;
+type TagActions = Pick<StudentActions, 'listBookmarkTagsAction' | 'createBookmarkTagAction' | 'toggleSavedItemTagAction'>;
+type MockReviewActions = Pick<StudentActions, 'toggleSavedItemAction' | 'saveQuestionNoteAction'> & Partial<TagActions>;
 
 const letter = (i: number) => String.fromCharCode(65 + i);
 
@@ -69,7 +72,101 @@ function isEditableOrFormTarget(target: HTMLElement | null): boolean {
 export const REVIEW_PAGE_SIZE = 25;
 
 /** What the student changed on this page, kept by the parent so a card shows it again after a filter hides it. */
-type ReviewEdits = Map<string, {saved?: boolean; note?: string | null}>;
+type ReviewEdits = Map<string, {saved?: boolean; note?: string | null; tags?: string[]}>;
+
+type ReviewTags = {
+  tags: BookmarkTag[];
+  /** Fetches the student's own tags the first time a saved question needs them. */
+  load: () => void;
+  add: (tag: BookmarkTag) => void;
+  actions: TagActions;
+};
+
+// Read only by the tag bars, so loading or adding a tag does not re-render every review card.
+const ReviewTagsContext = createContext<ReviewTags | null>(null);
+
+function useReviewTags(actions: MockReviewActions, fallback: TagActions): ReviewTags {
+  const list = actions.listBookmarkTagsAction ?? fallback.listBookmarkTagsAction;
+  const create = actions.createBookmarkTagAction ?? fallback.createBookmarkTagAction;
+  const toggle = actions.toggleSavedItemTagAction ?? fallback.toggleSavedItemTagAction;
+  const [tags, setTags] = useState<BookmarkTag[]>(() =>
+    PRESET_BOOKMARK_TAGS.map((p) => ({key: p.key, label: p.label, isPreset: true, count: 0})),
+  );
+  const requestedRef = useRef(false);
+  const load = useCallback(() => {
+    if (requestedRef.current) return;
+    requestedRef.current = true;
+    void list(null, 'any').then((r) => {
+      if (r.ok && r.data.tags.length > 0) setTags(r.data.tags);
+      else requestedRef.current = false;
+    });
+  }, [list]);
+  const add = useCallback((tag: BookmarkTag) => {
+    setTags((prev) => (prev.some((t) => t.key === tag.key) ? prev : [...prev, tag]));
+  }, []);
+  return useMemo(
+    () => ({
+      tags,
+      load,
+      add,
+      actions: {listBookmarkTagsAction: list, createBookmarkTagAction: create, toggleSavedItemTagAction: toggle},
+    }),
+    [tags, load, add, list, create, toggle],
+  );
+}
+
+function ReviewCardTags({item, edits}: {item: MockReviewItem; edits: ReviewEdits}) {
+  const shared = useContext(ReviewTagsContext);
+  const [assigned, setAssigned] = useState<string[]>(() => edits.get(item.itemId)?.tags ?? item.tags ?? []);
+  const [busyTags, setBusyTags] = useState<Record<string, boolean>>({});
+  const [error, setError] = useState<string | null>(null);
+  const load = shared?.load;
+
+  useEffect(() => {
+    load?.();
+  }, [load]);
+
+  if (!shared) return null;
+  const {tags, add, actions} = shared;
+
+  async function toggle(tagKey: string): Promise<boolean> {
+    if (busyTags[tagKey]) return false;
+    setError(null);
+    setBusyTags((prev) => ({...prev, [tagKey]: true}));
+    try {
+      const r = await actions.toggleSavedItemTagAction(item.itemId, tagKey);
+      if (!r.ok) {
+        setError(r.message);
+        return false;
+      }
+      edits.set(item.itemId, {...edits.get(item.itemId), tags: r.data.tags});
+      setAssigned(r.data.tags);
+      return true;
+    } finally {
+      setBusyTags((prev) => ({...prev, [tagKey]: false}));
+    }
+  }
+
+  async function create(label: string): Promise<{ok: true; tag: BookmarkTag} | {ok: false; message: string}> {
+    setError(null);
+    const created = await actions.createBookmarkTagAction(label);
+    if (!created.ok) return {ok: false, message: created.message};
+    add(created.data);
+    await toggle(created.data.key);
+    return {ok: true, tag: created.data};
+  }
+
+  return (
+    <BookmarkTagBar
+      assignedTags={assigned}
+      availableTags={tags}
+      busyTags={busyTags}
+      error={error}
+      onToggleTag={toggle}
+      onCreateTag={create}
+    />
+  );
+}
 
 export const MockReviewCard = memo(function MockReviewCard({
   item: it,
@@ -116,7 +213,8 @@ export const MockReviewCard = memo(function MockReviewCard({
   const itemLabel = `Q${it.itemIndex + 1}, ${it.title}`;
 
   function showSaved(saved: boolean) {
-    edits.set(it.itemId, {...edits.get(it.itemId), saved});
+    // Unsaving a question also removes its tags on the server.
+    edits.set(it.itemId, {...edits.get(it.itemId), saved, ...(saved ? {} : {tags: []})});
     setIsSaved(saved);
     announcePolite(saved ? 'Question saved.' : 'Removed from saved.');
   }
@@ -294,6 +392,7 @@ export const MockReviewCard = memo(function MockReviewCard({
           {saveError}
         </p>
       ) : null}
+      {isSaved ? <ReviewCardTags item={it} edits={edits} /> : null}
       {isNoteOpen ? (
         <QuestionNoteEditor
           note={noteText}
@@ -327,6 +426,7 @@ export function MockReviewClient({
 }) {
   const {actions: ctxActions} = useStudentActions();
   const act: MockReviewActions = actions ?? ctxActions;
+  const reviewTags = useReviewTags(act, ctxActions);
   const {announcePolite} = useAnnouncer();
   const [shortcutsEnabled] = useShortcutsEnabled();
   const [filter, setFilter] = useState<ReviewFilter>('all');
@@ -514,19 +614,21 @@ export function MockReviewClient({
         </section>
       ) : (
         <>
-          <ol className="mp-review-list" aria-label="Mock review questions">
-            {shown.map((it, position) => (
-              <MockReviewCard
-                key={it.itemIndex}
-                item={it}
-                position={position}
-                edits={editsRef.current}
-                registerCard={registerCard}
-                actions={act}
-                preview={preview}
-              />
-            ))}
-          </ol>
+          <ReviewTagsContext.Provider value={reviewTags}>
+            <ol className="mp-review-list" aria-label="Mock review questions">
+              {shown.map((it, position) => (
+                <MockReviewCard
+                  key={it.itemIndex}
+                  item={it}
+                  position={position}
+                  edits={editsRef.current}
+                  registerCard={registerCard}
+                  actions={act}
+                  preview={preview}
+                />
+              ))}
+            </ol>
+          </ReviewTagsContext.Provider>
           {visible.length > shown.length ? (
             <Button
               variant="secondary"

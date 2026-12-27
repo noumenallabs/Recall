@@ -94,6 +94,7 @@ export type PagedRunConfig = {
     concept: string | null;
     sources: BankSource[];
     difficulty: BankDifficulty;
+    savedTags?: string[] | null;
   };
   scopeName: string;
   filter: 'unseen' | 'wrong' | 'all';
@@ -344,6 +345,7 @@ export function QuizFlow({
         concept: pagedRun.scope.concept,
         sources: pagedRun.scope.sources,
         difficulty: pagedRun.scope.difficulty,
+        savedTags: pagedRun.scope.savedTags ?? null,
         seed: pagedRun.seed,
         afterHash: parsed.hash,
         afterId: parsed.id,
@@ -705,7 +707,7 @@ export function QuizFlow({
     }
     requestKey.current = null;
     session.setSyncState('saved');
-    session.hydrateRevealMeta(item.itemId, {saved: r.data.saved, note: r.data.note});
+    session.hydrateRevealMeta(item.itemId, {saved: r.data.saved, note: r.data.note, tags: r.data.tags});
     setReveal(r.data);
     setCanUndo(allowDeferAndUndo);
     setActionBanner(null);
@@ -1219,6 +1221,12 @@ export function QuizFlow({
       onToggleSave={() => void session.toggleSave(item.itemId)}
       saveBusy={session.saveBusy}
       saveError={session.saveError}
+      bookmarkTags={session.bookmarkTags}
+      assignedTags={session.itemTagsByItemId[item.itemId] ?? reveal?.tags ?? []}
+      tagBusyByKey={session.tagBusyByKey}
+      tagError={session.tagError}
+      onToggleTag={(tagKey) => session.toggleItemTag(item.itemId, tagKey)}
+      onCreateTag={(label) => session.createAndAttachTag(item.itemId, label)}
       queuedCount={session.queuedCount}
       queuedVersionChanged={session.queuedVersionChanged}
       sessionExpired={session.sessionExpired}

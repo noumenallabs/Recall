@@ -2,6 +2,14 @@
 // Kept separate from ./actions so production student routes never bundle preview fixtures.
 import type {ConceptEntry} from '../../lib/concept-search';
 import type {HuntItem, StudyCard} from '../../lib/traps';
+import {
+  MAX_CUSTOM_BOOKMARK_TAGS,
+  PRESET_BOOKMARK_TAGS,
+  UNTAGGED_TAG_KEY,
+  validateBookmarkTagLabel,
+  type BookmarkTag,
+  type BookmarkTagSummary,
+} from '../../lib/bookmark-tags';
 import type {StudentActions} from './actions';
 
 const PREVIEW_DELAY_MS = 350;
@@ -27,6 +35,79 @@ const PREVIEW_HUNT: HuntItem[] = [1, 2, 3, 4, 5].map((n) => ({
   options: ['Fixture option one', 'Fixture option two', 'Fixture option three', 'Fixture option four'],
   reviewBasis: 'ai',
 }));
+
+const PREVIEW_SAVED_ITEMS = [
+  {
+    itemId: '00000000-0000-4000-8000-0000000000a1',
+    versionId: '11111111-0000-4000-8000-0000000000a1',
+    selectionKind: 'single' as const,
+    reviewedAt: null,
+    conceptId: 'FIX-a',
+    title: 'Fixture concept A',
+    subject: 'Medicine',
+    stem: 'Fixture saved question 1: a placeholder clinical vignette demonstrating how a bookmarked stem appears in the Saved tab without exposing any answer key.',
+    options: ['Option A', 'Option B', 'Option C', 'Option D'],
+    reviewBasis: 'clinician' as const,
+    posHash: '00000000000000000000000000000001',
+  },
+  {
+    itemId: '00000000-0000-4000-8000-0000000000a2',
+    versionId: '11111111-0000-4000-8000-0000000000a2',
+    selectionKind: 'single' as const,
+    reviewedAt: null,
+    conceptId: 'FIX-b',
+    title: 'Fixture concept B',
+    subject: 'Pathology',
+    stem: 'Fixture saved question 2: placeholder stem saved for last-minute exam revision.',
+    options: ['Option A', 'Option B', 'Option C', 'Option D'],
+    reviewBasis: 'ai' as const,
+    posHash: '00000000000000000000000000000002',
+  },
+  {
+    itemId: '00000000-0000-4000-8000-0000000000a3',
+    versionId: '11111111-0000-4000-8000-0000000000a3',
+    selectionKind: 'single' as const,
+    reviewedAt: null,
+    conceptId: 'FIX-c',
+    title: 'Fixture concept C',
+    subject: 'Pharmacology',
+    stem: 'Fixture saved question 3: placeholder stem for quick pre-exam review.',
+    options: ['Option A', 'Option B', 'Option C', 'Option D'],
+    reviewBasis: 'clinician' as const,
+    posHash: '00000000000000000000000000000003',
+  },
+];
+
+const previewCustomTags: Array<{key: string; label: string}> = [
+  {key: '00000000-0000-4000-8000-000000000101', label: 'Pharma drugs'},
+  {key: '00000000-0000-4000-8000-000000000102', label: 'Endocrine pearls'},
+];
+
+const previewItemTags: Record<string, string[]> = {
+  '00000000-0000-4000-8000-0000000000a1': ['preset:high_yield', '00000000-0000-4000-8000-000000000102'],
+  '00000000-0000-4000-8000-0000000000a2': ['preset:confusing'],
+  '00000000-0000-4000-8000-0000000000a3': ['preset:high_yield', '00000000-0000-4000-8000-000000000101'],
+};
+
+function buildPreviewTagSummary(subjects?: string[] | null): BookmarkTagSummary {
+  const scoped = subjects && subjects.length > 0
+    ? PREVIEW_SAVED_ITEMS.filter((item) => item.subject && subjects.includes(item.subject))
+    : PREVIEW_SAVED_ITEMS;
+  const countFor = (key: string) =>
+    scoped.filter((item) => (previewItemTags[item.itemId] ?? []).includes(key)).length;
+  const tags: BookmarkTag[] = [
+    ...PRESET_BOOKMARK_TAGS.map((p) => ({key: p.key, label: p.label, isPreset: true, count: countFor(p.key)})),
+    ...previewCustomTags.map((c) => ({key: c.key, label: c.label, isPreset: false, count: countFor(c.key)})),
+  ];
+  const untaggedCount = scoped.filter((item) => (previewItemTags[item.itemId] ?? []).length === 0).length;
+  return {
+    tags,
+    totalSaved: scoped.length,
+    untaggedCount,
+    customCount: previewCustomTags.length,
+    maxCustomTags: MAX_CUSTOM_BOOKMARK_TAGS,
+  };
+}
 
 export const previewActions: StudentActions = {
   logGtAction: async () => {
@@ -119,6 +200,52 @@ export const previewActions: StudentActions = {
   },
   suspendedItemsAction: async () => ({ok: true, data: []}),
   toggleSavedItemAction: async () => ({ok: true, data: {saved: false}}),
+  listBookmarkTagsAction: async (subjects) => ({ok: true, data: buildPreviewTagSummary(subjects)}),
+  getSavedItemTagsAction: async (itemIds) => {
+    const out: Record<string, string[]> = {};
+    const ids = itemIds ?? Object.keys(previewItemTags);
+    for (const id of ids) {
+      if (previewItemTags[id]?.length) out[id] = [...previewItemTags[id]];
+    }
+    return {ok: true, data: out};
+  },
+  createBookmarkTagAction: async (label) => {
+    const checked = validateBookmarkTagLabel(label);
+    if (!checked.ok) return {ok: false, message: checked.message};
+    if (previewCustomTags.length >= MAX_CUSTOM_BOOKMARK_TAGS) {
+      return {ok: false, message: 'You can create up to 20 custom tags. Delete or rename an existing tag first.'};
+    }
+    if (previewCustomTags.some((t) => t.label.toLowerCase() === checked.label.toLowerCase())) {
+      return {ok: false, message: 'You already have a tag with that name.'};
+    }
+    const key = `00000000-0000-4000-8000-${String(1000 + previewCustomTags.length).padStart(12, '0')}`;
+    previewCustomTags.push({key, label: checked.label});
+    return {ok: true, data: {key, label: checked.label, isPreset: false, count: 0}};
+  },
+  renameBookmarkTagAction: async (tagId, label) => {
+    const checked = validateBookmarkTagLabel(label);
+    if (!checked.ok) return {ok: false, message: checked.message};
+    const tag = previewCustomTags.find((t) => t.key === tagId);
+    if (!tag) return {ok: false, message: 'That tag could not be found.'};
+    tag.label = checked.label;
+    return {ok: true, data: {key: tag.key, label: tag.label, isPreset: false, count: 0}};
+  },
+  deleteBookmarkTagAction: async (tagId) => {
+    const idx = previewCustomTags.findIndex((t) => t.key === tagId);
+    if (idx < 0) return {ok: true, data: false};
+    previewCustomTags.splice(idx, 1);
+    for (const id of Object.keys(previewItemTags)) {
+      previewItemTags[id] = previewItemTags[id].filter((k) => k !== tagId);
+    }
+    return {ok: true, data: true};
+  },
+  toggleSavedItemTagAction: async (itemId, tagKey) => {
+    const curr = previewItemTags[itemId] ?? [];
+    const attached = !curr.includes(tagKey);
+    const next = attached ? [...curr, tagKey] : curr.filter((k) => k !== tagKey);
+    previewItemTags[itemId] = next;
+    return {ok: true, data: {itemId, tagKey, attached, tags: next}};
+  },
   saveQuestionNoteAction: async (itemId, note) => ({
     ok: true,
     data: {itemId, note: note.trim() ? note.trim() : null, updatedAt: note.trim() ? new Date().toISOString() : null},
@@ -219,50 +346,15 @@ export const previewActions: StudentActions = {
   },
   bankPageAction: async (input) => {
     if (input.sources?.includes('saved')) {
-      const allSaved = [
-        {
-          itemId: '00000000-0000-4000-8000-0000000000a1',
-          versionId: '11111111-0000-4000-8000-0000000000a1',
-          selectionKind: 'single' as const,
-          reviewedAt: null,
-          conceptId: 'FIX-a',
-          title: 'Fixture concept A',
-          subject: 'Medicine',
-          stem: 'Fixture saved question 1: a placeholder clinical vignette demonstrating how a bookmarked stem appears in the Saved tab without exposing any answer key.',
-          options: ['Option A', 'Option B', 'Option C', 'Option D'],
-          reviewBasis: 'clinician' as const,
-          posHash: '00000000000000000000000000000001',
-        },
-        {
-          itemId: '00000000-0000-4000-8000-0000000000a2',
-          versionId: '11111111-0000-4000-8000-0000000000a2',
-          selectionKind: 'single' as const,
-          reviewedAt: null,
-          conceptId: 'FIX-b',
-          title: 'Fixture concept B',
-          subject: 'Pathology',
-          stem: 'Fixture saved question 2: placeholder stem saved for last-minute exam revision.',
-          options: ['Option A', 'Option B', 'Option C', 'Option D'],
-          reviewBasis: 'ai' as const,
-          posHash: '00000000000000000000000000000002',
-        },
-        {
-          itemId: '00000000-0000-4000-8000-0000000000a3',
-          versionId: '11111111-0000-4000-8000-0000000000a3',
-          selectionKind: 'single' as const,
-          reviewedAt: null,
-          conceptId: 'FIX-c',
-          title: 'Fixture concept C',
-          subject: 'Pharmacology',
-          stem: 'Fixture saved question 3: placeholder stem for quick pre-exam review.',
-          options: ['Option A', 'Option B', 'Option C', 'Option D'],
-          reviewBasis: 'clinician' as const,
-          posHash: '00000000000000000000000000000003',
-        },
-      ];
-      const filtered = input.subjects && input.subjects.length > 0
-        ? allSaved.filter((item) => item.subject && input.subjects!.includes(item.subject))
-        : allSaved;
+      const bySubject = input.subjects && input.subjects.length > 0
+        ? PREVIEW_SAVED_ITEMS.filter((item) => item.subject && input.subjects!.includes(item.subject))
+        : PREVIEW_SAVED_ITEMS;
+      const filtered = input.savedTags && input.savedTags.length > 0
+        ? bySubject.filter((item) => {
+            const assigned = previewItemTags[item.itemId] ?? [];
+            return input.savedTags!.some((k) => (k === UNTAGGED_TAG_KEY ? assigned.length === 0 : assigned.includes(k)));
+          })
+        : bySubject;
       return {
         ok: true,
         data: {

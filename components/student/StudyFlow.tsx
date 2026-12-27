@@ -81,7 +81,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
       return;
     }
     session.setSyncState('saved');
-    session.hydrateRevealMeta(card.itemId, {saved: r.data.saved, note: r.data.note});
+    session.hydrateRevealMeta(card.itemId, {saved: r.data.saved, note: r.data.note, tags: r.data.tags});
     setGraded(r.data);
     setCanUndo(true);
   }
@@ -461,6 +461,12 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
       onToggleSave={() => void session.toggleSave(card.itemId)}
       saveBusy={session.saveBusy}
       saveError={session.saveError}
+      bookmarkTags={session.bookmarkTags}
+      assignedTags={session.itemTagsByItemId[card.itemId] ?? graded?.tags ?? []}
+      tagBusyByKey={session.tagBusyByKey}
+      tagError={session.tagError}
+      onToggleTag={(tagKey) => session.toggleItemTag(card.itemId, tagKey)}
+      onCreateTag={(label) => session.createAndAttachTag(card.itemId, label)}
       queuedCount={session.queuedCount}
       queuedVersionChanged={session.queuedVersionChanged}
       sessionExpired={session.sessionExpired}
