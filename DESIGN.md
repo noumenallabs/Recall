@@ -147,7 +147,7 @@ Live specimens for every primitive and chart live in `/kit`, and all 21 student 
 | `ShareBar` | `ShareBar` | Horizontal percentage bar (`percent`, `isCorrect`, `isPicked`) showing peer option distribution. |
 | `Sheet` | `Sheet` | Modal bottom sheet (`open`, `onClose`, `title`) with `--scrim` backdrop and `--shadow-sheet`. |
 | `Stat` | `Stat` | Tabular display numeral (`label`, `value`, `delta`, `tone`: `default`/`trap`). |
-| `SubjectMark` | `SubjectMark`, `hasSubjectMark` | Decorative Lucide glyph + pen stroke in `--subject-*` colour (`size`: 18, 34, 56). |
+| `SubjectMark` | `SubjectMark` | Decorative Lucide glyph + pen stroke in `--subject-*` colour (`size`: 18, 34, 56). |
 | `Timeline` | `Timeline` | Vertical status list (`steps` with `done`, `current`, `pending` states, `timestamp`, `detail`). |
 | `Toast` | `ToastProvider`, `useToast` | Transient polite status toast (`ui-rise` 150ms). |
 

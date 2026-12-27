@@ -38,10 +38,6 @@ export function segmentStemText(
   serverFindings?: readonly TextRange[] | null,
 ): StemSegment[];
 
-export function normalizeOptionIndices(
-  indices: readonly number[] | null | undefined,
-): number[];
-
 export function toggleEliminatedOption(
   eliminated: readonly number[],
   index: number,

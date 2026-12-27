@@ -1,7 +1,5 @@
 import type {MockAnswerInput} from './traps';
 
-export const DEFAULT_MOCK_FLUSH_DEBOUNCE_MS: number;
-
 export type MockFlushResult = {ok: true} | {ok: false; message: string};
 
 export interface MockAnswerFlusher {

@@ -6,7 +6,7 @@ export type TreemapSubjectRow = {
   slipping: number;
 };
 
-export const SHORT_SUBJECT: Record<string, string> = {
+const SHORT_SUBJECT: Record<string, string> = {
   'Community Medicine': 'Community Med',
   'Obstetrics & Gynaecology': 'OBG',
   'Obstetrics and Gynaecology': 'OBG',
@@ -16,7 +16,7 @@ export const SHORT_SUBJECT: Record<string, string> = {
   'General Surgery': 'Surgery',
 };
 
-export const COMPACT_SUBJECT: Record<string, string> = {
+const COMPACT_SUBJECT: Record<string, string> = {
   Pharmacology: 'Pharmac',
   Physiology: 'Physio',
   Ophthalmology: 'Ophthal',

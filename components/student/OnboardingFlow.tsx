@@ -10,8 +10,8 @@ import type {ExamKey} from '../../lib/onboarding';
 /** Where the one setup screen can send a new student. */
 export type OnboardingDestination = '/' | '/log';
 
-export const PRACTICE_DESTINATION: OnboardingDestination = '/';
-export const LOG_DESTINATION: OnboardingDestination = '/log';
+const PRACTICE_DESTINATION: OnboardingDestination = '/';
+const LOG_DESTINATION: OnboardingDestination = '/log';
 
 export type SetupResult = {ok: false; message: string; field?: 'sitting'} | void;
 
@@ -32,7 +32,7 @@ export type OnboardingFlowProps = {
   setupAction: (formData: FormData) => Promise<SetupResult>;
 };
 
-export const ONBOARDING_DRAFT_KEY = 'recall:onboarding:v1';
+const ONBOARDING_DRAFT_KEY = 'recall:onboarding:v1';
 const SAVE_ERROR_COPY = 'Couldn’t save. Check your connection and try again.';
 const SITTING_RANGE_ERROR_COPY = 'Pick a date from this month to two years ahead.';
 const DAILY_MINUTE_OPTIONS: readonly number[] = [30, 45, 60, 90, 120];

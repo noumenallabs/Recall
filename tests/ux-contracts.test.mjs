@@ -372,7 +372,7 @@ test('CountdownPlanner uses Mark sheet card classes, DateField, swatch legends, 
 
 test('primary nav consolidates to four tabs, LogFlow owns Anki import, and Settings streamlines sub-pages and sitting selector', () => {
   const nav = src('components/ui/BottomNav.tsx');
-  const navMatch = nav.match(/export const NAV_ITEMS[\s\S]*?=\s*\[([\s\S]*?)\];/);
+  const navMatch = nav.match(/const NAV_ITEMS[\s\S]*?=\s*\[([\s\S]*?)\];/);
   assert.ok(navMatch, 'NAV_ITEMS array exists');
   const navHrefs = [...navMatch[1].matchAll(/href:\s*'([^']+)'/g)].map((m) => m[1]);
   assert.deepEqual(navHrefs, ['/', '/bank', '/traps', '/progress']);

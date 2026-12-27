@@ -4,7 +4,7 @@ import {useEffect, useId, useState} from 'react';
 import {Button} from '../ui/Button';
 import {useAnnouncer} from '../ui/LiveRegion';
 
-export const MAX_QUESTION_NOTE_LENGTH = 1000;
+const MAX_QUESTION_NOTE_LENGTH = 1000;
 
 /**
  * Inline plain-text personal note editor (up to 1,000 characters) shared across
