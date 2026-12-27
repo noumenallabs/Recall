@@ -7,6 +7,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {DatabaseSync} from 'node:sqlite';
 import {promisify} from 'node:util';
+import {Worker} from 'node:worker_threads';
 import {deflateRaw, inflateRaw} from 'node:zlib';
 import {MAX_APKG_BYTES, MAX_IMPORT_ROWS, stripHtmlAndMarkup} from './bulk-import.ts';
 import type {ParsedImportRow} from './bulk-import.ts';
@@ -264,11 +265,487 @@ export async function createZipBuffer(files: {name: string; data: Buffer}[]): Pr
 // ---------- .apkg Parser ----------
 
 const SQLITE_HEADER = 'SQLite format 3\0';
+const MAX_SCHEMA_OBJECTS = 256;
+const NOTE_SCAN_MIN = 500;
+const NOTE_SCAN_MAX = 1000;
+const MAX_CARD_SCAN_ROWS = 2000;
+const DEFAULT_PARSE_TIMEOUT_MS = 4000;
+
+export type ParseApkgOptions = {
+  isolate?: boolean;
+  timeoutMs?: number;
+};
+
+type RawNoteRow = {
+  nid: number;
+  flds: string;
+  sfld: string | number | null;
+  tags: string;
+};
+
+type RawCardAggregate = {
+  nid: number;
+  due: number | null;
+  ivl: number | null;
+  reps: number | null;
+  lapses: number | null;
+};
+
+type SqliteReadResult = {
+  colDecks: string | null;
+  noteRows: RawNoteRow[];
+  cardStats: Record<string, RawCardAggregate>;
+};
+
+function hasLeadingIndexOnColumn(db: DatabaseSync, tableName: string, columnName: string): boolean {
+  const targetCol = columnName.toLowerCase();
+  const tableInfo = db.prepare(`PRAGMA table_info("${tableName}")`).all() as Array<{
+    name?: string;
+    type?: string;
+    pk?: number;
+  }>;
+  const pkCols = tableInfo.filter((col) => Number(col.pk ?? 0) > 0);
+  if (
+    pkCols.length === 1 &&
+    String(pkCols[0].name ?? '').toLowerCase() === targetCol &&
+    String(pkCols[0].type ?? '').toUpperCase() === 'INTEGER'
+  ) {
+    return true;
+  }
+
+  const indexes = db.prepare(`PRAGMA index_list("${tableName}")`).all() as Array<{
+    name?: string;
+    partial?: number;
+  }>;
+  for (const idx of indexes) {
+    if (Number(idx.partial ?? 0) !== 0) continue;
+    const idxName = String(idx.name ?? '');
+    if (!idxName) continue;
+    const escapedIdx = idxName.replace(/"/g, '""');
+    const cols = db.prepare(`PRAGMA index_info("${escapedIdx}")`).all() as Array<{
+      seqno?: number;
+      name?: string;
+    }>;
+    const leading = cols.find((c) => Number(c.seqno ?? -1) === 0);
+    if (leading && String(leading.name ?? '').toLowerCase() === targetCol) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function readAnkiSqliteSync(dbPath: string, noteScanLimit: number, cardScanLimit: number): SqliteReadResult {
+  let db: DatabaseSync | null = null;
+  try {
+    db = new DatabaseSync(dbPath, {readOnly: true});
+    db.exec('PRAGMA query_only = ON; PRAGMA trusted_schema = OFF;');
+
+    const schemaRows = db
+      .prepare('SELECT type, name, sql FROM sqlite_master LIMIT ?')
+      .all(MAX_SCHEMA_OBJECTS) as Array<{type?: string; name?: string; sql?: string | null}>;
+
+    if (schemaRows.length >= MAX_SCHEMA_OBJECTS) {
+      throw new ApkgError(
+        'INVALID_DATABASE',
+        'The Anki database inside this .apkg has an unexpectedly large schema.',
+        'Re-export the deck from Anki with "Support older Anki versions" checked, or export as a .tsv text file.',
+      );
+    }
+
+    const tableNames = new Set<string>();
+    for (const entry of schemaRows) {
+      const type = String(entry.type ?? '').toLowerCase();
+      const name = String(entry.name ?? '').toLowerCase();
+      const sql = String(entry.sql ?? '');
+
+      if (type === 'view' || type === 'trigger') {
+        throw new ApkgError(
+          'INVALID_DATABASE',
+          'The Anki database inside this .apkg contains unsupported views or triggers.',
+          'Re-export the deck from Anki with "Support older Anki versions" checked, or export as a .tsv text file.',
+        );
+      }
+      if (type === 'table' && /^\s*create\s+virtual\s+table\b/i.test(sql)) {
+        throw new ApkgError(
+          'INVALID_DATABASE',
+          'The Anki database inside this .apkg contains unsupported virtual tables.',
+          'Re-export the deck from Anki with "Support older Anki versions" checked, or export as a .tsv text file.',
+        );
+      }
+      if ((name === 'notes' || name === 'cards' || name === 'col') && type !== 'table') {
+        throw new ApkgError(
+          'INVALID_DATABASE',
+          'The Anki database inside this .apkg has an invalid table structure.',
+          'Re-export the deck from Anki with "Support older Anki versions" checked, or export as a .tsv text file.',
+        );
+      }
+      if (type === 'table') {
+        tableNames.add(name);
+      }
+    }
+
+    if (!tableNames.has('notes')) {
+      throw new ApkgError(
+        'INVALID_DATABASE',
+        'The Anki database inside this .apkg is missing the required notes table.',
+        'Re-export the deck from Anki with "Support older Anki versions" checked, or export as a .tsv text file.',
+      );
+    }
+
+    const hasColTable = tableNames.has('col');
+    const hasCardsTable = tableNames.has('cards');
+
+    let colDecks: string | null = null;
+    if (hasColTable) {
+      try {
+        const colRow = db.prepare('SELECT decks FROM col LIMIT 1').get() as {decks?: string} | undefined;
+        if (typeof colRow?.decks === 'string') {
+          colDecks = colRow.decks;
+        }
+      } catch {
+        // Deck metadata is optional; fall back to default name.
+      }
+    }
+
+    const notesIndexedOnId = hasLeadingIndexOnColumn(db, 'notes', 'id');
+    const noteSql = notesIndexedOnId
+      ? 'SELECT id AS nid, flds, sfld, tags FROM notes ORDER BY id ASC LIMIT ?'
+      : 'SELECT id AS nid, flds, sfld, tags FROM notes LIMIT ?';
+
+    const noteRows: RawNoteRow[] = [];
+    for (const raw of db.prepare(noteSql).iterate(noteScanLimit + 1)) {
+      const r = raw as {nid: number; flds: string; sfld: string | number | null; tags: string};
+      noteRows.push({
+        nid: Number(r.nid),
+        flds: String(r.flds ?? ''),
+        sfld: r.sfld ?? null,
+        tags: String(r.tags ?? ''),
+      });
+    }
+    if (!notesIndexedOnId && noteRows.length > 1) {
+      noteRows.sort((a, b) => a.nid - b.nid);
+    }
+
+    const cardStats: Record<string, RawCardAggregate> = {};
+    if (hasCardsTable && noteRows.length > 0) {
+      try {
+        const noteIds = Array.from(new Set(noteRows.map((r) => r.nid).filter((id) => Number.isFinite(id))));
+        if (noteIds.length > 0) {
+          const placeholders = noteIds.map(() => '?').join(', ');
+          const cardsIndexedOnNid = hasLeadingIndexOnColumn(db, 'cards', 'nid');
+          const effectiveCardLimit = Math.min(cardScanLimit, Math.max(noteIds.length * 10, 500));
+          const cardSql = cardsIndexedOnNid
+            ? `SELECT nid, MIN(due) AS due, MAX(ivl) AS ivl, MAX(reps) AS reps, MAX(lapses) AS lapses
+               FROM (
+                 SELECT nid, due, ivl, reps, lapses
+                 FROM cards
+                 WHERE nid IN (${placeholders})
+                 LIMIT ?
+               )
+               GROUP BY nid`
+            : `SELECT nid, MIN(due) AS due, MAX(ivl) AS ivl, MAX(reps) AS reps, MAX(lapses) AS lapses
+               FROM (
+                 SELECT nid, due, ivl, reps, lapses
+                 FROM cards
+                 LIMIT ?
+               )
+               WHERE nid IN (${placeholders})
+               GROUP BY nid`;
+          const params = cardsIndexedOnNid ? [...noteIds, effectiveCardLimit] : [effectiveCardLimit, ...noteIds];
+          for (const raw of db.prepare(cardSql).iterate(...params)) {
+            const c = raw as {
+              nid: number;
+              due: number | null;
+              ivl: number | null;
+              reps: number | null;
+              lapses: number | null;
+            };
+            cardStats[String(c.nid)] = {
+              nid: Number(c.nid),
+              due: typeof c.due === 'number' ? c.due : null,
+              ivl: typeof c.ivl === 'number' ? c.ivl : null,
+              reps: typeof c.reps === 'number' ? c.reps : null,
+              lapses: typeof c.lapses === 'number' ? c.lapses : null,
+            };
+          }
+        }
+      } catch {
+        // Card review metadata is optional; fall back to null reviewMeta values.
+      }
+    }
+
+    return {colDecks, noteRows, cardStats};
+  } finally {
+    try {
+      db?.close();
+    } catch {
+      // ignore close errors
+    }
+  }
+}
+
+const SQLITE_WORKER_SCRIPT = `
+'use strict';
+const {parentPort, workerData} = require('node:worker_threads');
+const {DatabaseSync} = require('node:sqlite');
+
+const RECOVERY = 'Re-export the deck from Anki with "Support older Anki versions" checked, or export as a .tsv text file.';
+
+function hasLeadingIndexOnColumn(db, tableName, columnName) {
+  const targetCol = columnName.toLowerCase();
+  const tableInfo = db.prepare('PRAGMA table_info("' + tableName + '")').all();
+  const pkCols = tableInfo.filter((col) => Number(col.pk ?? 0) > 0);
+  if (
+    pkCols.length === 1 &&
+    String(pkCols[0].name ?? '').toLowerCase() === targetCol &&
+    String(pkCols[0].type ?? '').toUpperCase() === 'INTEGER'
+  ) {
+    return true;
+  }
+  const indexes = db.prepare('PRAGMA index_list("' + tableName + '")').all();
+  for (const idx of indexes) {
+    if (Number(idx.partial ?? 0) !== 0) continue;
+    const idxName = String(idx.name ?? '');
+    if (!idxName) continue;
+    const escapedIdx = idxName.replace(/"/g, '""');
+    const cols = db.prepare('PRAGMA index_info("' + escapedIdx + '")').all();
+    const leading = cols.find((c) => Number(c.seqno ?? -1) === 0);
+    if (leading && String(leading.name ?? '').toLowerCase() === targetCol) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function run() {
+  let db = null;
+  try {
+    const {dbPath, noteScanLimit, cardScanLimit, maxSchemaObjects} = workerData;
+    db = new DatabaseSync(dbPath, {readOnly: true});
+    db.exec('PRAGMA query_only = ON; PRAGMA trusted_schema = OFF;');
+
+    const schemaRows = db.prepare('SELECT type, name, sql FROM sqlite_master LIMIT ?').all(maxSchemaObjects);
+    if (schemaRows.length >= maxSchemaObjects) {
+      parentPort.postMessage({
+        ok: false,
+        code: 'INVALID_DATABASE',
+        message: 'The Anki database inside this .apkg has an unexpectedly large schema.',
+        recovery: RECOVERY,
+      });
+      return;
+    }
+
+    const tableNames = new Set();
+    for (const entry of schemaRows) {
+      const type = String(entry.type ?? '').toLowerCase();
+      const name = String(entry.name ?? '').toLowerCase();
+      const sql = String(entry.sql ?? '');
+      if (type === 'view' || type === 'trigger') {
+        parentPort.postMessage({
+          ok: false,
+          code: 'INVALID_DATABASE',
+          message: 'The Anki database inside this .apkg contains unsupported views or triggers.',
+          recovery: RECOVERY,
+        });
+        return;
+      }
+      if (type === 'table' && /^\\s*create\\s+virtual\\s+table\\b/i.test(sql)) {
+        parentPort.postMessage({
+          ok: false,
+          code: 'INVALID_DATABASE',
+          message: 'The Anki database inside this .apkg contains unsupported virtual tables.',
+          recovery: RECOVERY,
+        });
+        return;
+      }
+      if ((name === 'notes' || name === 'cards' || name === 'col') && type !== 'table') {
+        parentPort.postMessage({
+          ok: false,
+          code: 'INVALID_DATABASE',
+          message: 'The Anki database inside this .apkg has an invalid table structure.',
+          recovery: RECOVERY,
+        });
+        return;
+      }
+      if (type === 'table') {
+        tableNames.add(name);
+      }
+    }
+
+    if (!tableNames.has('notes')) {
+      parentPort.postMessage({
+        ok: false,
+        code: 'INVALID_DATABASE',
+        message: 'The Anki database inside this .apkg is missing the required notes table.',
+        recovery: RECOVERY,
+      });
+      return;
+    }
+
+    let colDecks = null;
+    if (tableNames.has('col')) {
+      try {
+        const colRow = db.prepare('SELECT decks FROM col LIMIT 1').get();
+        if (typeof colRow?.decks === 'string') {
+          colDecks = colRow.decks;
+        }
+      } catch {}
+    }
+
+    const notesIndexedOnId = hasLeadingIndexOnColumn(db, 'notes', 'id');
+    const noteSql = notesIndexedOnId
+      ? 'SELECT id AS nid, flds, sfld, tags FROM notes ORDER BY id ASC LIMIT ?'
+      : 'SELECT id AS nid, flds, sfld, tags FROM notes LIMIT ?';
+    const noteRows = [];
+    for (const raw of db.prepare(noteSql).iterate(noteScanLimit + 1)) {
+      noteRows.push({
+        nid: Number(raw.nid),
+        flds: String(raw.flds ?? ''),
+        sfld: raw.sfld ?? null,
+        tags: String(raw.tags ?? ''),
+      });
+    }
+    if (!notesIndexedOnId && noteRows.length > 1) {
+      noteRows.sort((a, b) => a.nid - b.nid);
+    }
+
+    const cardStats = {};
+    if (tableNames.has('cards') && noteRows.length > 0) {
+      try {
+        const noteIds = Array.from(new Set(noteRows.map((r) => r.nid).filter((id) => Number.isFinite(id))));
+        if (noteIds.length > 0) {
+          const placeholders = noteIds.map(() => '?').join(', ');
+          const cardsIndexedOnNid = hasLeadingIndexOnColumn(db, 'cards', 'nid');
+          const effectiveCardLimit = Math.min(cardScanLimit, Math.max(noteIds.length * 10, 500));
+          const cardSql = cardsIndexedOnNid
+            ? 'SELECT nid, MIN(due) AS due, MAX(ivl) AS ivl, MAX(reps) AS reps, MAX(lapses) AS lapses FROM (SELECT nid, due, ivl, reps, lapses FROM cards WHERE nid IN (' + placeholders + ') LIMIT ?) GROUP BY nid'
+            : 'SELECT nid, MIN(due) AS due, MAX(ivl) AS ivl, MAX(reps) AS reps, MAX(lapses) AS lapses FROM (SELECT nid, due, ivl, reps, lapses FROM cards LIMIT ?) WHERE nid IN (' + placeholders + ') GROUP BY nid';
+          const params = cardsIndexedOnNid ? [...noteIds, effectiveCardLimit] : [effectiveCardLimit, ...noteIds];
+          for (const c of db.prepare(cardSql).iterate(...params)) {
+            cardStats[String(c.nid)] = {
+              nid: Number(c.nid),
+              due: typeof c.due === 'number' ? c.due : null,
+              ivl: typeof c.ivl === 'number' ? c.ivl : null,
+              reps: typeof c.reps === 'number' ? c.reps : null,
+              lapses: typeof c.lapses === 'number' ? c.lapses : null,
+            };
+          }
+        }
+      } catch {}
+    }
+
+    parentPort.postMessage({ok: true, result: {colDecks, noteRows, cardStats}});
+  } catch {
+    parentPort.postMessage({
+      ok: false,
+      code: 'INVALID_DATABASE',
+      message: 'Could not read the Anki database inside this .apkg file.',
+      recovery: RECOVERY,
+    });
+  } finally {
+    try {
+      db?.close();
+    } catch {}
+  }
+}
+
+run();
+`;
+
+function readAnkiSqliteInWorker(
+  dbPath: string,
+  noteScanLimit: number,
+  cardScanLimit: number,
+  timeoutMs: number,
+): Promise<SqliteReadResult> {
+  return new Promise((resolve, reject) => {
+    const worker = new Worker(SQLITE_WORKER_SCRIPT, {
+      eval: true,
+      workerData: {
+        dbPath,
+        noteScanLimit,
+        cardScanLimit,
+        maxSchemaObjects: MAX_SCHEMA_OBJECTS,
+      },
+    });
+
+    let settled = false;
+    const finish = (fn: () => void) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      fn();
+    };
+
+    const timer = setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      void worker.terminate().finally(() => {
+        reject(
+          new ApkgError(
+            'INVALID_DATABASE',
+            'Parsing this .apkg database took too long and was stopped.',
+            'Export a smaller deck from Anki or export notes as a .tsv text file.',
+          ),
+        );
+      });
+    }, Math.max(1, timeoutMs));
+
+    worker.on(
+      'message',
+      (
+        msg:
+          | {ok: true; result: SqliteReadResult}
+          | {ok: false; code: ApkgErrorCode; message: string; recovery: string},
+      ) => {
+        finish(() => {
+          if (msg.ok) {
+            resolve(msg.result);
+          } else {
+            reject(new ApkgError(msg.code, msg.message, msg.recovery));
+          }
+        });
+      },
+    );
+
+    worker.on('error', () => {
+      finish(() => {
+        reject(
+          new ApkgError(
+            'INVALID_DATABASE',
+            'Could not read the Anki database inside this .apkg file.',
+            'Re-export the deck from Anki with "Support older Anki versions" checked, or export as a .tsv text file.',
+          ),
+        );
+      });
+    });
+
+    worker.on('exit', (code) => {
+      if (!settled) {
+        finish(() => {
+          reject(
+            new ApkgError(
+              'INVALID_DATABASE',
+              code === 0
+                ? 'Could not read the Anki database inside this .apkg file.'
+                : 'The Anki database parser stopped unexpectedly.',
+              'Re-export the deck from Anki with "Support older Anki versions" checked, or export as a .tsv text file.',
+            ),
+          );
+        });
+      }
+    });
+  });
+}
 
 /**
  * Parses an Anki .apkg archive buffer into sanitized card rows with tags and optional review metadata.
  */
-export async function parseApkgBuffer(buffer: Buffer, maxRows = MAX_IMPORT_ROWS): Promise<ParsedApkgDeck> {
+export async function parseApkgBuffer(
+  buffer: Buffer,
+  maxRows = MAX_IMPORT_ROWS,
+  options: ParseApkgOptions = {},
+): Promise<ParsedApkgDeck> {
   if (!Buffer.isBuffer(buffer) || buffer.length === 0) {
     throw new ApkgError(
       'INVALID_ZIP',
@@ -325,53 +802,42 @@ export async function parseApkgBuffer(buffer: Buffer, maxRows = MAX_IMPORT_ROWS)
 
   const workDir = await mkdtemp(join(tmpdir(), 'recall-apkg-read-'));
   const dbPath = join(workDir, 'collection.anki2');
-  let db: DatabaseSync | null = null;
 
   try {
     await writeFile(dbPath, dbBytes);
-    db = new DatabaseSync(dbPath, {readOnly: true});
+
+    const cap = Math.max(0, Math.floor(maxRows));
+    const noteScanLimit = Math.min(NOTE_SCAN_MAX, Math.max(cap + 1, cap * 5, NOTE_SCAN_MIN));
+    const {colDecks, noteRows, cardStats} = options.isolate
+      ? await readAnkiSqliteInWorker(
+          dbPath,
+          noteScanLimit,
+          MAX_CARD_SCAN_ROWS,
+          options.timeoutMs ?? DEFAULT_PARSE_TIMEOUT_MS,
+        )
+      : readAnkiSqliteSync(dbPath, noteScanLimit, MAX_CARD_SCAN_ROWS);
 
     let deckName = 'Anki import';
-    try {
-      const colRow = db.prepare('SELECT decks FROM col LIMIT 1').get() as {decks?: string} | undefined;
-      if (colRow?.decks) {
-        const decksObj = JSON.parse(colRow.decks) as Record<string, {name?: string}>;
+    if (colDecks) {
+      try {
+        const decksObj = JSON.parse(colDecks) as Record<string, {name?: string}>;
         const names = Object.values(decksObj)
           .map((d) => (typeof d?.name === 'string' ? d.name.trim() : ''))
           .filter((n) => n && n.toLowerCase() !== 'default');
         if (names[0]) deckName = stripHtmlAndMarkup(names[0]).slice(0, 60) || 'Anki import';
+      } catch {
+        // Deck metadata is optional; fall back to default name.
       }
-    } catch {
-      // Deck metadata is optional; fall back to default name.
     }
 
-    const noteStmt = db.prepare(
-      `SELECT n.id AS nid, n.flds AS flds, n.sfld AS sfld, n.tags AS tags,
-              MIN(c.due) AS due, MAX(c.ivl) AS ivl, MAX(c.reps) AS reps, MAX(c.lapses) AS lapses
-       FROM notes n
-       LEFT JOIN cards c ON c.nid = n.id
-       GROUP BY n.id
-       ORDER BY n.id ASC`,
-    );
-
-    const cap = Math.max(0, maxRows);
     const cards: ParsedImportRow[] = [];
     let totalFound = 0;
     let rowIdx = 0;
+    const hasMoreBeyondScan = noteRows.length > noteScanLimit;
 
-    for (const rawRow of noteStmt.iterate()) {
+    for (const row of noteRows) {
       rowIdx++;
-      const row = rawRow as {
-        nid: number;
-        flds: string;
-        sfld: string | number | null;
-        tags: string;
-        due: number | null;
-        ivl: number | null;
-        reps: number | null;
-        lapses: number | null;
-      };
-      const rawFlds = String(row.flds ?? '');
+      const rawFlds = row.flds;
       const sepIdx = rawFlds.indexOf('\x1f');
       const rawFront = sepIdx === -1 ? rawFlds : rawFlds.slice(0, sepIdx);
 
@@ -409,10 +875,11 @@ export async function parseApkgBuffer(buffer: Buffer, maxRows = MAX_IMPORT_ROWS)
       const sortField = stripHtmlAndMarkup(String(row.sfld ?? ''));
       const rawBack = sepIdx === -1 ? '' : rawFlds.slice(sepIdx + 1).replace(/\x1f/g, ' ');
       const back = stripHtmlAndMarkup(rawBack);
-      const tags = String(row.tags ?? '')
+      const tags = row.tags
         .trim()
         .split(/\s+/)
         .filter(Boolean);
+      const stats = cardStats[String(row.nid)];
 
       cards.push({
         rowIndex: rowIdx,
@@ -424,10 +891,10 @@ export async function parseApkgBuffer(buffer: Buffer, maxRows = MAX_IMPORT_ROWS)
         keyDisputed: false,
         tags,
         reviewMeta: {
-          due: typeof row.due === 'number' ? row.due : null,
-          intervalDays: typeof row.ivl === 'number' && row.ivl > 0 ? row.ivl : null,
-          reps: typeof row.reps === 'number' ? row.reps : null,
-          lapses: typeof row.lapses === 'number' ? row.lapses : null,
+          due: typeof stats?.due === 'number' ? stats.due : null,
+          intervalDays: typeof stats?.ivl === 'number' && stats.ivl > 0 ? stats.ivl : null,
+          reps: typeof stats?.reps === 'number' ? stats.reps : null,
+          lapses: typeof stats?.lapses === 'number' ? stats.lapses : null,
         },
       });
     }
@@ -444,7 +911,7 @@ export async function parseApkgBuffer(buffer: Buffer, maxRows = MAX_IMPORT_ROWS)
       deckName,
       cards,
       totalFound,
-      truncated: totalFound > cap,
+      truncated: totalFound > cap || hasMoreBeyondScan,
     };
   } catch (err) {
     if (err instanceof ApkgError) throw err;
@@ -454,11 +921,6 @@ export async function parseApkgBuffer(buffer: Buffer, maxRows = MAX_IMPORT_ROWS)
       'Re-export the deck from Anki with "Support older Anki versions" checked, or export as a .tsv text file.',
     );
   } finally {
-    try {
-      db?.close();
-    } catch {
-      // ignore close errors
-    }
     await rm(workDir, {recursive: true, force: true});
   }
 }
