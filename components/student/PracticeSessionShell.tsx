@@ -417,6 +417,21 @@ export function PracticeSessionShell({
           onSaveNote={onSaveNote}
         />
 
+        {reveal?.leech ? (
+          <div className="q2-leech-notice" role="status">
+            {reveal.leech.status === 'suspended' ? (
+              <>
+                <strong>Leech paused</strong> after {reveal.leech.lapses} review lapses — hidden from future sets.{' '}
+                <Link href="/settings/paused">Manage in Paused cards</Link>.
+              </>
+            ) : (
+              <>
+                <strong>Leech warning:</strong> {reveal.leech.lapses} review lapses on this question. Consider revisiting the core concept before the next review.
+              </>
+            )}
+          </div>
+        ) : null}
+
         {afterQuestion}
 
         {reveal && !reveal.correct ? (

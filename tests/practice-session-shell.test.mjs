@@ -259,3 +259,26 @@ test('globals.css defines --sticky-footer-h fallback and uses var(--surface) for
   assert.match(css, /--sticky-footer-h:\s*132px;/);
   assert.doesNotMatch(css, /\.student-sticky\s*\{\s*background:\s*var\(--bg\);\s*\}/);
 });
+
+test('PracticeSessionShell owns .q2-leech-notice so QuizFlow, StudyFlow, and HuntFlow share it', () => {
+  const shell = src('components/student/PracticeSessionShell.tsx');
+  const quiz = src('components/student/QuizFlow.tsx');
+  assert.match(shell, /className="q2-leech-notice"/);
+  assert.match(shell, /href="\/settings\/paused"/);
+  assert.doesNotMatch(quiz, /className="q2-leech-notice"/);
+});
+
+test('practice page distinguishes cap_reached with links to /settings and /practice?extra=1', () => {
+  const practice = src('app/(student)/practice/page.tsx');
+  assert.match(practice, /set\.emptyReason === 'cap_reached'/);
+  assert.match(practice, /href="\/settings"/);
+  assert.match(practice, /href="\/practice\?extra=1"/);
+});
+
+test('SettingsForm flushes pending numeric saves on blur, pagehide, visibilitychange, and unmount', () => {
+  const settings = src('components/student/SettingsForm.tsx');
+  assert.match(settings, /createSettingsSaveCoordinator/);
+  assert.match(settings, /onBlur=\{flushPendingNumericSave\}/);
+  assert.match(settings, /addEventListener\('pagehide'/);
+  assert.match(settings, /addEventListener\('visibilitychange'/);
+});
