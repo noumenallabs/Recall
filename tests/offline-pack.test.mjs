@@ -339,8 +339,11 @@ test('recovery UIs wire copy-digest/support, targeted report practice, and mock 
   assert.match(errView, /Copy reference/);
   assert.match(errView, /Contact support/);
 
-  const reports = readFileSync(new URL('../app/(student)/settings/reports/page.tsx', import.meta.url), 'utf8');
-  assert.match(reports, /\/practice\?item=\$\{issue\.itemId\}/);
+  const reportsPage = readFileSync(new URL('../app/(student)/settings/reports/page.tsx', import.meta.url), 'utf8');
+  assert.match(reportsPage, /<ReportsView issues=\{issues\} \/>/);
+
+  const reportsView = readFileSync(new URL('../components/student/ReportsView.tsx', import.meta.url), 'utf8');
+  assert.match(reportsView, /\/practice\?item=\$\{issue\.itemId\}/);
 
   const mockReviewPage = readFileSync(new URL('../app/(student)/mock/review/[session]/page.tsx', import.meta.url), 'utf8');
   assert.match(mockReviewPage, /<MockReviewClient sessionId=\{session\} items=\{items\} \/>/);
@@ -353,3 +356,47 @@ test('recovery UIs wire copy-digest/support, targeted report practice, and mock 
   assert.doesNotMatch(startRoute, /'\/onboarding'/);
   assert.doesNotMatch(startRoute, /'\/diagnostic/);
 });
+
+test('prefetchDailyPackAction returns daily items without answer keys and OfflinePackControl is wired on Home', () => {
+  const actions = readFileSync(new URL('../app/student-actions.ts', import.meta.url), 'utf8');
+  assert.match(
+    actions,
+    /export async function prefetchDailyPackAction\(\)\s*\{\s*return run\(async\(\)=>\s*\{\s*const daily=await traps\.daily\(\);\s*if\(!daily\)return null;\s*return \{items:daily\.items,doneToday:daily\.doneToday,size:daily\.size\};\s*\}\);\s*\}/,
+  );
+  // traps.daily() returns QuizItem[] before grading; verify no answer key fields are exposed in prefetchDailyPackAction.
+  const prefetchBlock = actions.slice(
+    actions.indexOf('export async function prefetchDailyPackAction'),
+    actions.indexOf('export async function previewIntervalsAction'),
+  );
+  assert.doesNotMatch(prefetchBlock, /answerIndex|answerIndices|rationale/);
+
+  const clientActions = readFileSync(new URL('../components/student/actions.ts', import.meta.url), 'utf8');
+  assert.match(clientActions, /prefetchDailyPackAction/);
+
+  const control = readFileSync(new URL('../components/student/OfflinePackControl.tsx', import.meta.url), 'utf8');
+  assert.match(control, /^['"]use client['"];/m);
+  assert.match(control, /window\.localStorage\.getItem\('recall\.profile'\)/);
+  assert.match(control, /readOfflinePackMeta\(window\.localStorage,\s*scope\)/);
+  assert.match(control, /saveOfflineDailyPack\(/);
+  assert.match(control, /clearOfflineDailyPack\(\{scopeKey:\s*scope\}\)/);
+  assert.match(control, /window\.addEventListener\(OFFLINE_STATE_EVENT,\s*syncState\)/);
+  assert.match(control, /window\.addEventListener\('storage',\s*syncState\)/);
+  assert.match(control, /window\.addEventListener\('online',\s*syncState\)/);
+  assert.match(control, /window\.addEventListener\('offline',\s*syncState\)/);
+  assert.match(control, /fetch\('\/offline-practice',\s*\{cache:\s*'no-cache'/);
+  assert.match(control, /useAnnouncer\(\)/);
+  assert.match(control, /Saved offline ·/);
+  assert.match(control, /Save offline/);
+  assert.match(control, /Refresh/);
+
+  const today = readFileSync(new URL('../components/student/Today.tsx', import.meta.url), 'utf8');
+  assert.match(today, /import \{OfflinePackControl\} from '\.\/OfflinePackControl';/);
+  assert.match(today, /\{!preview && paperLeft > 0 \? <OfflinePackControl \/> : null\}/);
+
+  const offlineShell = readFileSync(new URL('../components/student/OfflinePracticeShell.tsx', import.meta.url), 'utf8');
+  assert.match(offlineShell, /Save Today’s paper offline from Home, or open it once while online/);
+
+  const pwa = readFileSync(new URL('../components/ui/PwaManager.tsx', import.meta.url), 'utf8');
+  assert.match(pwa, /if \(!isOffline && effectivePendingCount === 0 && !showSyncedBanner && !isInstall\) return null;/);
+});
+

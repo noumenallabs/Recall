@@ -16,12 +16,9 @@
 // A question is touched only if its stored text is the bank text the reviewer saw, or already the corrected
 // text (a rerun). Each step is its own transaction, so a rerun picks up whatever a dropped connection left.
 // Output: one JSON summary of counts. Never prints question text.
-import pg from 'pg';
-import {ownerUrl} from './staging-owner.mjs';
-import {reviewerModel} from './ai-review.mjs';
 import {
-  UUID_RE, fail, sameQuestion, heldTarget, readRows, loadBank,
-  patchBank, parseArgs, runPool, finishHold, applyItem, runCli,
+  sameQuestion, heldTarget, readRows, loadBank, patchBank, finishHold,
+  formatReviewSummary, runReviewApply, runReviewCli,
 } from './review-apply-lib.mjs';
 
 export {heldTarget};
@@ -48,55 +45,34 @@ export function planHeld(row, cur, bankEntry) {
   return {action: 'revise_finish', body: heldTarget(cur.body, row.fix), answer: row.answer};
 }
 
-const summary = (decision, note) => `model: external-1\nheld review: ${decision}\nnote: ${String(note ?? '').trim().slice(0, 300) || '(none)'}`;
-
 export async function run({db = process.env.STAGING_OWNER_DATABASE_URL, reviewer, admin, dir = 'reviews/held', dryRun = false, concurrency = 6}) {
-  if (!UUID_RE.test(reviewer ?? '') || !UUID_RE.test(admin ?? '')) throw fail('--reviewer and --admin must be member uuids');
-  const [{question: rows}, bank] = await Promise.all([readRows(dir), loadBank()]);
-  const pool = new pg.Pool({connectionString: ownerUrl(db), max: concurrency});
-  pool.on('error', () => {});
-  const out = {planned: {}, skipped: {}, done: {approved: 0, revised: 0, cleared: 0, quarantined: 0, stillHeld: 0, failed: 0}};
-  const count = (o, k) => { o[k] = (o[k] ?? 0) + 1; };
-  try {
-    await reviewerModel(pool, reviewer);
-    const {rows: cur} = await pool.query(`select i.id as item_id, v.id as version_id, v.body, s.status
-      from gate.items i join gate.versions v on v.id = i.current_version_id join gate.status s on s.id = i.id
-      where i.kind = 'question' and i.purpose = 'normal' and i.quarantined_at is null and i.retired_at is null
-        and s.status in ('in_review', 'approved')`);
-    const byId = new Map(cur.map((r) => [r.body.itemId, r]));
-    const work = [];
-    for (const row of rows) {
-      const c = byId.get(row.id);
-      const p = planHeld(row, c, bank.byId.get(row.id));
-      if (p.skip) { count(out.skipped, p.skip); continue; }
-      count(out.planned, p.action);
-      work.push({...p, row, cur: c});
-    }
-    if (dryRun) return out;
-
-    await runPool(work, concurrency, (item) => applyItem({
+  return runReviewApply({
+    db,
+    reviewer,
+    admin,
+    dir,
+    dryRun,
+    concurrency,
+    statuses: ['in_review', 'approved'],
+    kindFilter: 'question',
+    kinds: ['question'],
+    prefixCounters: false,
+    done: {approved: 0, revised: 0, cleared: 0, quarantined: 0, stillHeld: 0, failed: 0},
+    plan: (_kind, row, cur, bankEntry) => planHeld(row, cur, bankEntry),
+    reviseAction: 'revise_finish',
+    reviseFn: (w) => (w.cur.status === 'approved' ? 'revise_approved' : 'revise_in_review'),
+    reviseNote: (w) => `held review fix: ${String(w.row.note ?? '').trim().slice(0, 900) || 'corrected'}`,
+    afterRevise: ({pool, admin: lead, reviewer: rev, item: w, versionId, done}) => finishHold({
       pool,
-      admin,
-      item,
-      done: out.done,
-      reviseAction: 'revise_finish',
-      reviseFn: (w) => (w.cur.status === 'approved' ? 'revise_approved' : 'revise_in_review'),
-      reviseNote: (w) => `held review fix: ${String(w.row.note ?? '').trim().slice(0, 900) || 'corrected'}`,
-      afterRevise: (w, versionId) => finishHold({
-        pool,
-        admin,
-        reviewer,
-        item: w,
-        versionId,
-        done: out.done,
-        holdNote: (r) => `${r.decision}: ${String(r.note ?? '').trim().slice(0, 900) || '(no note)'}`,
-        reviewSummary: (r) => summary(r.decision, r.note),
-      }),
-    }), {onError: () => { out.done.failed += 1; }});
-    return out;
-  } finally {
-    await pool.end();
-  }
+      admin: lead,
+      reviewer: rev,
+      item: w,
+      versionId,
+      done,
+      holdNote: (r) => `${r.decision}: ${String(r.note ?? '').trim().slice(0, 900) || '(no note)'}`,
+      reviewSummary: (r) => formatReviewSummary({label: 'held review', decision: r.decision, note: r.note}),
+    }),
+  });
 }
 
 // Brings the bank files in line with the decisions: fixes applied, image_ref dropped where the stem was
@@ -107,7 +83,4 @@ export async function writeBank({dir = 'reviews/held'} = {}) {
   return patchBank({rows, bank, transformQuestion: heldTarget, dropKey: 'questionsDropped', updateCards: false});
 }
 
-await runCli(import.meta.url, (argv) => {
-  const o = parseArgs(argv);
-  return o.writeBank ? writeBank(o) : run(o);
-});
+await runReviewCli(import.meta.url, {run, writeBank});

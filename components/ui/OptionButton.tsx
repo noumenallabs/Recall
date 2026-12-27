@@ -107,7 +107,7 @@ export function OptionButton({
     return button;
   }
 
-  const strikeLabel = isEliminated ? `Restore option ${letter}` : `Cross out option ${letter}`;
+  const strikeLabel = `Cross out option ${letter}`;
 
   return (
     <div className="ui-option-row" data-state={effectiveState}>

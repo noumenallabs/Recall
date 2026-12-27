@@ -8,12 +8,17 @@ import {
   buildCountdownPlan,
   replanAfterMissedDays,
 } from '../../lib/countdown-planner';
-import type { ExamKey } from '../../lib/onboarding';
+import {
+  isValidSittingDate,
+  SITTING_DATE_RANGE_ERROR,
+  type ExamKey,
+} from '../../lib/onboarding';
 import type { RegisterRow } from '../../lib/traps';
 import { TimelineBar } from '../svg/Charts';
 import {Chip} from '../ui/Chip';
-import {DateField} from '../ui/Field';
-import { previewActions, realActions } from './actions';
+import {ExamDateField} from './ExamDateField';
+import {SegmentedTabs} from '../ui/SegmentedTabs';
+import {useStudentActions} from './actions-context';
 
 const DEFAULT_HORIZON_DAYS = 90;
 const DEFAULT_DAILY_MINUTES = 60;
@@ -54,7 +59,7 @@ export function CountdownPlanner({
   preview = false,
 }: CountdownPlannerProps) {
   const router = useRouter();
-  const act = preview ? previewActions : realActions;
+  const { actions: act } = useStudentActions();
   const defaultExamDate = useMemo(
     () => addDaysIso(today, DEFAULT_HORIZON_DAYS),
     [today]
@@ -65,6 +70,8 @@ export function CountdownPlanner({
   const [examDate, setExamDate] = useState<string>(
     hasInitialDate ? initialExamDate! : defaultExamDate
   );
+  const [inputDate, setInputDate] = useState<string>(hasInitialDate ? initialExamDate! : '');
+  const [dateError, setDateError] = useState<string | null>(null);
   // No invented exam date: until the learner sets one, the planner only asks for it.
   const [dateSet, setDateSet] = useState<boolean>(hasInitialDate);
   const [dailyMinutes, setDailyMinutes] = useState<number>(
@@ -107,12 +114,18 @@ export function CountdownPlanner({
   }
 
   function handleExamDateChange(nextDate: string): void {
+    setInputDate(nextDate);
     if (nextDate === '') {
+      setDateError(null);
       setDateSet(false);
       void persist(null, dailyMinutes);
       return;
     }
-    if (!ISO_DATE_PATTERN.test(nextDate)) return;
+    if (!isValidSittingDate(nextDate, today)) {
+      setDateError(SITTING_DATE_RANGE_ERROR);
+      return;
+    }
+    setDateError(null);
     setExamDate(nextDate);
     setDateSet(true);
     void persist(nextDate, dailyMinutes);
@@ -324,36 +337,25 @@ export function CountdownPlanner({
       <div className="ms2-planner__controls">
         <div className="planner-exam-field">
           <span id="countdown-exam-label" className="ms2-meta">Exam</span>
-          <div className="planner-segmented" role="group" aria-labelledby="countdown-exam-label">
-            <button
-              type="button"
-              className="planner-segmented__btn"
-              aria-pressed={exam === 'neetpg'}
-              data-selected={exam === 'neetpg' ? 'true' : 'false'}
-              onClick={() => void handleExamChange('neetpg')}
-              disabled={saving}
-            >
-              NEET-PG
-            </button>
-            <button
-              type="button"
-              className="planner-segmented__btn"
-              aria-pressed={exam === 'inicet'}
-              data-selected={exam === 'inicet' ? 'true' : 'false'}
-              onClick={() => void handleExamChange('inicet')}
-              disabled={saving}
-            >
-              INI-CET
-            </button>
-          </div>
+          <SegmentedTabs
+            mode="radiogroup"
+            aria-labelledby="countdown-exam-label"
+            value={exam}
+            onChange={(nextExam) => void handleExamChange(nextExam)}
+            items={[
+              {id: 'neetpg', label: 'NEET-PG', disabled: saving},
+              {id: 'inicet', label: 'INI-CET', disabled: saving},
+            ]}
+          />
         </div>
 
-        <DateField
+        <ExamDateField
           id="countdown-exam-date"
           label="Exam date"
-          value={dateSet ? examDate : ''}
-          min={today}
-          onChange={(event) => handleExamDateChange(event.target.value)}
+          value={inputDate}
+          today={today}
+          onChange={handleExamDateChange}
+          error={dateError}
           className="ms2-planner__date"
         />
 

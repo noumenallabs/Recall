@@ -12,7 +12,7 @@ import {
 import {redirect} from 'next/navigation';
 import {revalidatePath} from 'next/cache';
 
-type SignInState={step:'email'|'code';email?:string;message?:string};
+export type SignInState={step:'email'|'code';email?:string;message?:string;tone?:'ok'|'error'};
 export type GuestUpgradeState={
  step:'email'|'code'|'conflict'|'done';
  email?:string;
@@ -31,17 +31,17 @@ export async function signIn(state:SignInState,form:FormData):Promise<SignInStat
  const step=state.step==='code'?'code':'email';
  if(form.get('different')==='1')return {step:'email'};
  const email=String(form.get('email')??'').trim().toLowerCase();
- if(email.length>254||!emailValid.test(email))return {step,message:'Enter your invited email address.'};
+ if(email.length>254||!emailValid.test(email))return {step:'email',tone:'error',message:'Enter your invited email address.'};
  if(step==='email'){
   // Generic response avoids exposing invite membership or mail delivery.
   try{await otpRequest(email);}catch{/* Do not expose provider internals. */}
-  return {step:'code',email,message:'If this address is invited, a code will arrive shortly.'};
+  return {step:'code',email,tone:'ok',message:'If this address is invited, a code will arrive shortly.'};
  }
  const token=String(form.get('token')??'').trim();
- if(!/^\d{6,10}$/.test(token))return {step,email,message:'Enter the numeric code from your email.'};
+ if(!/^\d{6,10}$/.test(token))return {step,email,tone:'error',message:'Enter the 6 to 10 digit numeric code from your email.'};
  let ok=false;
  try{ok=await otpVerify(email,token);}catch{/* Show only the generic failure below. */}
- if(!ok)return {step,email,message:'That code is invalid or expired. Try again or request a new code.'};
+ if(!ok)return {step,email,tone:'error',message:'That code is invalid or expired. Try again or request a new code.'};
  redirect('/');
 }
 export async function upgradeGuestEmail(state:GuestUpgradeState,form:FormData):Promise<GuestUpgradeState>{

@@ -143,3 +143,32 @@ test('50-question custom run (40% miss rate) drops from 120 baseline Server Acti
   assert.equal(postFix.contrastAfterMisses, 0);
   assert.equal(postFix.total, 50);
 });
+
+test('BankPracticePage distinguishes custom runs and keys QuizFlow by runId or seed', () => {
+  const page = src('app/(student)/bank/practice/page.tsx');
+  assert.match(page, /<QuizFlow[\s\S]*key=\{savedRun\?\.runId \?\? seed\}/);
+  assert.match(page, /pagedRun=\{\{[\s\S]*runId:\s*savedRun\?\.runId,[\s\S]*isCustom,/);
+  // Preview fallback and standard subject/concept replay links remain intact
+  assert.match(page, /againHref = `\/bank\/practice\?\$\{replayParams\.toString\(\)\}`;/);
+  assert.match(page, /againHref = concept \|\| subject \? practiceHref\(\{subject, concept\}, 'all', checkpointSize\) : null;/);
+});
+
+test('QuizFlow BankSummary creates tracked custom runs on replay, guards double-clicks, handles errors, and preserves preview/standard links', () => {
+  const quizFlow = src('components/student/QuizFlow.tsx');
+  assert.match(quizFlow, /import \{customRunHref\} from '\.\.\/\.\.\/lib\/custom-runs';/);
+  assert.match(quizFlow, /isCustom\?:\s*boolean;/);
+  assert.match(
+    quizFlow,
+    /customReplay=\{\s*pagedRun\.isCustom && !preview\s*\?\s*\{\s*subjects:\s*pagedRun\.scope\.subjects,\s*sources:\s*pagedRun\.scope\.sources,\s*difficulty:\s*pagedRun\.scope\.difficulty,\s*checkpointSize:\s*pagedRun\.checkpointSize,\s*\}\s*:\s*undefined\s*\}/,
+  );
+  assert.match(quizFlow, /onCreateCustomRun=\{act\.createCustomRunAction\}/);
+  assert.match(quizFlow, /if \(!customReplay \|\| !onCreateCustomRun \|\| replayingRef\.current \|\| replaying \|\| isReplayPending\) return;/);
+  assert.match(quizFlow, /router\.push\(customRunHref\(res\.data\.runId\)\);/);
+  assert.match(
+    quizFlow,
+    /\{left === 0 && customReplay \? \(\s*<Button[\s\S]*loading=\{replayBusy\}[\s\S]*disabled=\{replayBusy\}[\s\S]*onClick=\{\(\) => void handleCustomReplay\(\)\}[\s\S]*Practise \{scope\} again[\s\S]*<\/Button>\s*\) : left === 0 && again \? \(\s*<a href=\{again\}/,
+  );
+  // Both empty-answers and normal BankSummary branches render inline role="alert" error messages
+  const alertMatches = quizFlow.match(/\{replayError \? \(\s*<p className="student-error" role="alert">\s*\{replayError\}\s*<\/p>\s*\) : null\}/g);
+  assert.equal(alertMatches?.length, 2, 'BankSummary should render replayError alert in both summary branches');
+});

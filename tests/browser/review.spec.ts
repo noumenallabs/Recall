@@ -12,14 +12,14 @@ test('review fixture: checklist, scoped decision, queue and accessibility',async
  expect(report.violations.map(v=>v.id)).toEqual([]);
  // Submit-on-click validation: approving without checklist or rationale shows inline errors and focuses first missing control.
  await page.getByRole('button',{name:'Approve fixture'}).click();
- await expect(page.locator('form [role="alert"]')).toContainText('Complete all 3 checklist items and enter a decision rationale before approving.');
+ await expect(page.locator('form .notice[role="alert"]')).toContainText('Complete all 3 checklist items and enter a decision rationale before approving.');
  await expect(page.getByRole('checkbox').first()).toBeFocused();
  await expect(page.getByRole('textbox',{name:'Decision rationale'})).toHaveAttribute('aria-invalid','true');
  await expect(page.getByRole('textbox',{name:'Decision rationale'})).toHaveAttribute('aria-required','true');
  // Request changes without rationale focuses #reason.
  await page.getByRole('button',{name:'Request changes'}).click();
  await expect(page.getByRole('textbox',{name:'Decision rationale'})).toBeFocused();
- await expect(page.locator('form [role="alert"]')).toContainText('Enter a decision rationale explaining what needs to change.');
+ await expect(page.locator('form .notice[role="alert"]')).toContainText('Enter a decision rationale explaining what needs to change.');
  for(const checkbox of await page.getByRole('checkbox').all())await checkbox.check();
  await page.getByRole('textbox',{name:'Decision rationale'}).fill('Fictional workflow fixture.');
  await page.getByRole('button',{name:'Approve fixture'}).click();
