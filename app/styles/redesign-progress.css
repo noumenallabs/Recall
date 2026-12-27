@@ -537,6 +537,19 @@ main:has(.ms2) {
   color: var(--ink-3);
 }
 
+.ms2-switch-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ms2-switch-foot {
+  padding: 12px 16px;
+  border-top: 1px solid var(--rule);
+}
+
 /* Why you missed rows */
 .ms2-reasons {
   list-style: none;

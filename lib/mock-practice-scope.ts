@@ -15,7 +15,8 @@ export type MockReviewFilter =
   | 'marked'
   | 'correct'
   | 'slow'
-  | 'rushed_wrong';
+  | 'rushed_wrong'
+  | 'changed';
 
 export const MOCK_PRACTICE_SCOPES: ReadonlyArray<MockPracticeScope> = [
   'sure_wrong',
@@ -82,6 +83,9 @@ export function resolveReviewPracticeAction(
   counts: MockReviewCounts,
 ): ReviewPracticeAction | null {
   switch (filter) {
+    // Changed answers are for reading back, so this view has no matching practice set.
+    case 'changed':
+      return null;
     case 'all': {
       if (counts.needsReview <= 0) return null;
       const n = counts.needsReview;

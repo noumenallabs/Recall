@@ -12,12 +12,13 @@ import {useStudentActions} from './actions-context';
 import {QuestionIssueForm} from './QuestionIssueForm';
 import {QuestionNoteEditor, QuestionNotePreview} from './QuestionNoteEditor';
 import {useShortcutsEnabled} from './shortcuts-pref';
-import type {MockReviewItem} from '../../lib/traps';
+import type {MockReviewItem, AnswerChangeKind} from '../../lib/traps';
 import {NEET_PG_TARGET_SEC, classifyPace, formatQuestionDuration} from '../../lib/pacing';
 import {
   resolveReviewPracticeAction,
   type MockReviewFilter as ReviewFilter,
 } from '../../lib/mock-practice-scope';
+import {classifyReviewAnswerChange, formatOptionLetters, isChangedReviewItem} from '../../lib/answer-changes';
 
 type MockReviewActions = Pick<StudentActions, 'toggleSavedItemAction' | 'saveQuestionNoteAction'>;
 
@@ -35,6 +36,21 @@ const OUTCOME_LABEL: Record<MockReviewItem['outcome'], string> = {
   skipped: 'Skipped',
   correct: 'Correct',
 };
+const CHANGE_LABEL: Record<AnswerChangeKind, string> = {
+  right_to_wrong: 'Right to wrong',
+  wrong_to_right: 'Wrong to right',
+  wrong_to_wrong: 'Wrong to wrong',
+};
+const VALID_FILTERS: ReadonlySet<ReviewFilter> = new Set([
+  'all',
+  'wrong',
+  'skipped',
+  'marked',
+  'correct',
+  'slow',
+  'rushed_wrong',
+  'changed',
+]);
 
 function itemPace(it: MockReviewItem) {
   return classifyPace(it.elapsedMs, it.targetSeconds ?? NEET_PG_TARGET_SEC, it.outcome);
@@ -84,6 +100,7 @@ export const MockReviewCard = memo(function MockReviewCard({
   const [othersOpen, setOthersOpen] = useState(false);
 
   const pace = itemPace(it);
+  const changeKind = classifyReviewAnswerChange(it);
   const hasTime = typeof it.elapsedMs === 'number' && Number.isFinite(it.elapsedMs);
   const durationText = hasTime ? formatQuestionDuration(it.elapsedMs) : null;
   const paceSuffix =
@@ -172,6 +189,11 @@ export const MockReviewCard = memo(function MockReviewCard({
           <span className="mp-review-badge ui-small" data-outcome={it.outcome}>
             {OUTCOME_LABEL[it.outcome]}
           </span>
+          {changeKind && it.initialSelectedIndices && it.initialSelectedIndices.length > 0 ? (
+            <span className="mp-review-badge ui-small ui-num" data-change={changeKind}>
+              First {formatOptionLetters(it.initialSelectedIndices)}, final {formatOptionLetters(it.selectedIndices)} · {CHANGE_LABEL[changeKind]}
+            </span>
+          ) : null}
           {durationText ? (
             <span
               className="mp-review-badge ui-small ui-num"
@@ -317,6 +339,14 @@ export function MockReviewClient({
     cardRefs.current[position] = node;
   }, []);
 
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const raw = new URLSearchParams(window.location.search).get('filter') as ReviewFilter | null;
+    if (raw && VALID_FILTERS.has(raw)) {
+      setFilter(raw);
+    }
+  }, []);
+
   const counts = useMemo(() => {
     let wrong = 0;
     let skipped = 0;
@@ -326,6 +356,7 @@ export function MockReviewClient({
     let slow = 0;
     let rushedWrong = 0;
     let needsReview = 0;
+    let changed = 0;
     for (const it of items) {
       if (it.outcome === 'wrong') {
         wrong += 1;
@@ -340,8 +371,9 @@ export function MockReviewClient({
       const pace = itemPace(it);
       if (pace === 'overtime') slow += 1;
       if (pace === 'rushed_wrong') rushedWrong += 1;
+      if (isChangedReviewItem(it)) changed += 1;
     }
-    return {all: items.length, wrong, skipped, marked, correct, sureMisses, slow, rushedWrong, needsReview};
+    return {all: items.length, wrong, skipped, marked, correct, sureMisses, slow, rushedWrong, needsReview, changed};
   }, [items]);
 
   const visible = useMemo(() => {
@@ -358,6 +390,8 @@ export function MockReviewClient({
         return items.filter((it) => itemPace(it) === 'overtime');
       case 'rushed_wrong':
         return items.filter((it) => itemPace(it) === 'rushed_wrong');
+      case 'changed':
+        return items.filter((it) => isChangedReviewItem(it));
       default:
         return items;
     }
@@ -431,6 +465,7 @@ export function MockReviewClient({
     {id: 'correct', label: 'Correct', count: counts.correct},
     {id: 'slow', label: 'Slow', count: counts.slow},
     {id: 'rushed_wrong', label: 'Rushed wrong', count: counts.rushedWrong},
+    {id: 'changed', label: 'Changed', count: counts.changed},
   ];
 
   return (

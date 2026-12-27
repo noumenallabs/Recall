@@ -73,8 +73,11 @@ export type ProgressPacing={targetSec:number;measuredCount:number;avgSecPerQuest
  bySubject:SubjectPacingRow[]};
 export type HomeBaselineSummary={finishedAt:string|null;total:number;answered:number};
 export type HomeProgress={dailySize:number;answered:number;recheckOpen:boolean;baseline:HomeBaselineSummary|null};
+export type AnswerChangeKind='right_to_wrong'|'wrong_to_right'|'wrong_to_wrong';
+export type ProgressAnswerChangesSummary={mocksTracked:number;trackedCount:number;totalChanged:number;
+ rightToWrong:number;wrongToRight:number;wrongToWrong:number;netMarks:number};
 export type Progress={streak:number;answered:number;answeredToday:number;dailyDoneToday:number;dueToday:number;dailySize:number;missedDays?:number;
- subjects:SubjectScore[];retention:{answered:number;correct:number};pacing?:ProgressPacing|null;baseline:DiagnosticResult|null;recheck:DiagnosticResult|null;comparison:DiagnosticComparison|null;recheckOpensOn:string|null;recheckOpensAt:string|null;recheckOpen:boolean};
+ subjects:SubjectScore[];retention:{answered:number;correct:number};pacing?:ProgressPacing|null;answerChanges?:ProgressAnswerChangesSummary|null;baseline:DiagnosticResult|null;recheck:DiagnosticResult|null;comparison:DiagnosticComparison|null;recheckOpensOn:string|null;recheckOpensAt:string|null;recheckOpen:boolean};
 
 export type MissReason='didnt_know'|'mixed_up'|'misread'|'trap';
 export type RegisterRow={subject:string;total:number;unseen:number;slipping:number;solid:number;holding:number};
@@ -115,7 +118,7 @@ export type StartCustomBlockInput={profile:MockProfileId;subjects:string[]|null;
 export type ServerMockSection={index:number;label:string;startIndex:number;endIndex:number;durationSeconds?:number;
  startedAt?:string|null;deadlineAt?:string|null;locked?:boolean;lockedAt?:string|null};
 export type ServerMockItem={itemIndex:number;itemId:string;versionId:string;subject:string|null;selectionKind:'single'|'multiple';
- stem:string;options:string[];selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;marked:boolean;visited:boolean;elapsedMs?:number|null};
+ stem:string;options:string[];selectedIndices:number[];initialSelectedIndices?:number[]|null;changeCount?:number;confidence:'sure'|'unsure'|'guess'|null;marked:boolean;visited:boolean;elapsedMs?:number|null};
 export type ServerMockSession={sessionId:string;profileId:MockProfileId;startedAt:string;deadlineAt:string;serverNow:string;
  totalItems:number;activeSectionIndex:number;lastVisitedIndex?:number;sections:ServerMockSection[];items:ServerMockItem[];
  customBlock?:CustomMockConfig|null};
@@ -124,9 +127,12 @@ export type MockSectionTiming={index:number;label:string;totalItems:number;answe
  elapsedMs:number|null;allottedSeconds:number|null;avgSecPerQuestion:number|null;overtimeCount:number;rushedWrongCount:number};
 export type MockTimingSummary={measuredCount:number;totalElapsedMs:number|null;avgSecPerQuestion:number|null;
  targetSecPerQuestion:number;overtimeCount:number;rushedWrongCount:number;bySection:MockSectionTiming[]};
+export type MockAnswerChangesSummary={trackedCount:number;totalChanged:number;rightToWrong:number;wrongToRight:number;
+ wrongToWrong:number;rightToWrongMarks:number;wrongToRightMarks:number;netMarks:number};
 export type ServerMockResult={sessionId:string;profileId:MockProfileId;submittedAt:string;totalItems:number;answered:number;
  correct:number;wrong:number;skipped:number;score:number;maxScore:number;markCorrect:number;markWrong:number;
  timing?:MockTimingSummary|null;
+ answerChanges?:MockAnswerChangesSummary|null;
  byConfidence:{sure:MockConfidenceStat;unsure:MockConfidenceStat;guess:MockConfidenceStat;unmarked:MockConfidenceStat};
  confidentMisses:{count:number;marksLost:number;items:{itemId:string;conceptId:string;title:string;subject:string}[]};
  guessAccuracy:{answered:number;correct:number;rate:number|null;breakEvenRate:number};
@@ -288,7 +294,7 @@ export const contrastCardAfterMisses=(conceptId:string)=>optionalRpc<ContrastCar
 export const contrastSet=(cardId:string,limit=5)=>optionalRpc<QuizItem[]>('select traps.contrast_set($1::uuid,$2) as r',[cardId,limit]);
 
 // Phase 4 RPCs (server-graded timed mock)
-export type MockAnswerInput={itemIndex:number;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;marked:boolean;visited:boolean;elapsedMs?:number|null};
+export type MockAnswerInput={itemIndex:number;selectedIndices:number[];initialSelectedIndices?:number[]|null;changeCount?:number;confidence:'sure'|'unsure'|'guess'|null;marked:boolean;visited:boolean;elapsedMs?:number|null};
 export const startMock=(profile:MockProfileId='neet-pg')=>optionalRpc<ServerMockSession>('select traps.start_mock($1) as r',[profile]);
 export const startCustomBlock=(input:StartCustomBlockInput)=>
  optionalRpc<ServerMockSession>('select traps.start_mock($1,$2::jsonb) as r',[
@@ -314,7 +320,7 @@ export const submitMock=(sessionId:string)=>optionalRpc<ServerMockResult>('selec
 const recentMocks=(limit=10)=>optionalRpc<RecentMockRow[]>('select traps.recent_mocks($1) as r',[limit]);
 export type MockReviewOutcome='wrong'|'skipped'|'correct';
 export type MockReviewItem={itemIndex:number;itemId:string;versionId:string;sectionIndex:number;title:string;subject:string;stem:string;
- options:{text:string;rationale:string|null}[];selectedIndices:number[];answerIndices:number[];confidence:'sure'|'unsure'|'guess'|null;
+ options:{text:string;rationale:string|null}[];selectedIndices:number[];initialSelectedIndices?:number[]|null;changeCount?:number;answerChange?:AnswerChangeKind|null;answerIndices:number[];confidence:'sure'|'unsure'|'guess'|null;
  marked:boolean;outcome:MockReviewOutcome;elapsedMs?:number|null;targetSeconds?:number;saved?:boolean;note?:string|null};
 /** All items in a submitted mock with outcomes, keys, and rationales. Refused before submission. */
 export const mockReview=(sessionId:string)=>optionalRpc<MockReviewItem[]>('select traps.mock_review($1::uuid) as r',[sessionId]);
