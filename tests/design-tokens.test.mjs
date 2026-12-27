@@ -1003,7 +1003,6 @@ const ZERO_RAW_UI_BUTTON_FILES = [
 
 // Frozen legacy counts for untouched files; never add new entries or raise counts.
 const LEGACY_RAW_UI_BUTTON_MAX = new Map([
-  ['components/student/BankFilterList.tsx', 1],
   ['components/student/BankHub.tsx', 1],
   ['components/student/CalibrationCoach.tsx', 2],
   ['components/student/MockExamFlow.tsx', 9],

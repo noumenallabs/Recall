@@ -17,7 +17,9 @@ import {
   type CustomBlockSize,
 } from '../../lib/custom-block';
 import {customRunHref} from '../../lib/custom-runs';
+import {UNTAGGED_TAG_KEY, type BookmarkTagSummary} from '../../lib/bookmark-tags';
 import {realActions} from './actions';
+import {useStudentActions} from './actions-context';
 
 const DEFAULT_FILTER_KEY = 'all|any';
 
@@ -28,6 +30,7 @@ const EMPTY_COUNTS: BankSourceCounts = {
   confident_miss: 0,
   due_week: 0,
   saved: 0,
+  noted: 0,
   all: 0,
 };
 
@@ -35,9 +38,11 @@ function makeFilterKey(
   allSelected: boolean,
   selectedSubjects: ReadonlyArray<string>,
   difficulty: BankDifficulty,
+  savedTags: ReadonlyArray<string> | null,
 ): string {
   const subjectKey = allSelected ? 'all' : [...selectedSubjects].sort().join(',');
-  return `${subjectKey}|${difficulty}`;
+  const base = `${subjectKey}|${difficulty}`;
+  return savedTags && savedTags.length > 0 ? `${base}|${[...savedTags].sort().join(',')}` : base;
 }
 
 type BuilderMode = 'practice' | 'timed';
@@ -61,6 +66,7 @@ const SOURCES: ReadonlyArray<{id: BankSource; label: string}> = [
   {id: 'confident_miss', label: 'Sure but wrong'},
   {id: 'due_week', label: 'Due this week'},
   {id: 'saved', label: 'Saved'},
+  {id: 'noted', label: 'Has note'},
   {id: 'all', label: 'All'},
 ];
 
@@ -100,6 +106,8 @@ export function SetBuilder({
   const [mode, setMode] = useState<BuilderMode>('practice');
   const [selectedSubjects, setSelectedSubjects] = useState<string[]>(() => sortedSubjects.map((s) => s.subject));
   const [sources, setSources] = useState<BankSource[]>(['unseen']);
+  const [selectedSavedTags, setSelectedSavedTags] = useState<string[]>([]);
+  const [savedTagSummary, setSavedTagSummary] = useState<BookmarkTagSummary | null>(null);
   const [difficulty, setDifficulty] = useState<BankDifficulty>('any');
   const [checkpointSize, setCheckpointSize] = useState<SetSize>(initialSetSize);
   const [blockSize, setBlockSize] = useState<CustomBlockSize>(DEFAULT_CUSTOM_BLOCK_SIZE);
@@ -112,10 +120,12 @@ export function SetBuilder({
   const [startError, setStartError] = useState<string | null>(null);
   const [activeMockConflict, setActiveMockConflict] = useState(false);
 
+  const savedSourceActive = sources.includes('saved');
+  const activeSavedTags = savedSourceActive && selectedSavedTags.length > 0 ? selectedSavedTags : null;
   const allSelected = sortedSubjects.length > 0 && selectedSubjects.length === sortedSubjects.length;
   const filterKey = useMemo(
-    () => makeFilterKey(allSelected, selectedSubjects, difficulty),
-    [allSelected, difficulty, selectedSubjects],
+    () => makeFilterKey(allSelected, selectedSubjects, difficulty, activeSavedTags),
+    [activeSavedTags, allSelected, difficulty, selectedSubjects],
   );
 
   const freshnessEpoch = useSyncExternalStore(subscribeFreshness, refreshEpoch, () => 0);
@@ -136,6 +146,21 @@ export function SetBuilder({
     }
   }, [initialCounts, freshnessEpoch]);
 
+  const {listBookmarkTagsAction} = useStudentActions().actions;
+  // Load live bookmark tag counts whenever Saved is an active source.
+  useEffect(() => {
+    if (!savedSourceActive || selectedSubjects.length === 0) return;
+    let alive = true;
+    const arg = allSelected ? null : selectedSubjects;
+    void listBookmarkTagsAction(arg, difficulty).then((r) => {
+      if (!alive || !r.ok || !r.data) return;
+      setSavedTagSummary(r.data);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [allSelected, difficulty, freshnessEpoch, listBookmarkTagsAction, savedSourceActive, selectedSubjects]);
+
   useEffect(() => {
     setCountsError(null);
     if (preview) return;
@@ -154,7 +179,7 @@ export function SetBuilder({
     setLoadingCounts(true);
     const arg = allSelected ? null : selectedSubjects;
     void realActions
-      .bankSourceCountsAction(arg, difficulty)
+      .bankSourceCountsAction(arg, difficulty, activeSavedTags)
       .then((r) => {
         if (r.ok && r.data) {
           countsCacheRef.current.set(filterKey, r.data);
@@ -176,7 +201,7 @@ export function SetBuilder({
         setCountsError('Could not load question counts. Check your connection and try again.');
       });
     return () => { alive = false; };
-  }, [allSelected, countsRetry, difficulty, filterKey, freshnessEpoch, preview, selectedSubjects]);
+  }, [activeSavedTags, allSelected, countsRetry, difficulty, filterKey, freshnessEpoch, preview, selectedSubjects]);
 
   function toggleSource(id: BankSource) {
     setStartError(null);
@@ -221,6 +246,14 @@ export function SetBuilder({
     setActiveMockConflict(false);
   }
 
+  function toggleSavedTag(tagKey: string) {
+    setStartError(null);
+    setActiveMockConflict(false);
+    setSelectedSavedTags((prev) =>
+      prev.includes(tagKey) ? prev.filter((k) => k !== tagKey) : [...prev, tagKey],
+    );
+  }
+
   function startSet() {
     if (selectedSubjects.length === 0 || isPending) return;
     setStartError(null);
@@ -237,6 +270,7 @@ export function SetBuilder({
           subjects: allSelected ? null : selectedSubjects,
           sources,
           difficulty,
+          savedTags: activeSavedTags,
           count: blockSize,
           durationMinutes: timeBudget,
         });
@@ -257,6 +291,9 @@ export function SetBuilder({
       if (!allSelected) params.set('subjects', selectedSubjects.join(','));
       params.set('sources', sources.join(','));
       params.set('difficulty', difficulty);
+      if (activeSavedTags && activeSavedTags.length > 0) {
+        params.set('tags', activeSavedTags.join(','));
+      }
       params.set('size', String(checkpointSize));
       startTransition(() => {
         router.push(`/bank/practice?${params.toString()}`);
@@ -269,6 +306,7 @@ export function SetBuilder({
         subjects: allSelected ? null : selectedSubjects,
         sources,
         difficulty,
+        savedTags: activeSavedTags,
         checkpointSize,
       });
       if (!res.ok) {
@@ -358,6 +396,46 @@ export function SetBuilder({
             })}
           </div>
         </div>
+
+        {savedSourceActive && savedTagSummary ? (
+          <div className="student-section rd-builder-saved-tags">
+            <p className="ui-small"><strong>Saved tags</strong></p>
+            <div className="student-chips" role="group" aria-label="Filter saved questions by tag">
+              <Chip
+                size="compact"
+                showCheck={false}
+                selected={selectedSavedTags.length === 0}
+                count={`(${fmt(savedTagSummary.totalSaved)})`}
+                onClick={() => setSelectedSavedTags([])}
+              >
+                All saved
+              </Chip>
+              {savedTagSummary.tags.map((tag) => (
+                <Chip
+                  key={tag.key}
+                  size="compact"
+                  showCheck={false}
+                  selected={selectedSavedTags.includes(tag.key)}
+                  count={`(${fmt(tag.count)})`}
+                  onClick={() => toggleSavedTag(tag.key)}
+                >
+                  {tag.label}
+                </Chip>
+              ))}
+              {savedTagSummary.untaggedCount > 0 || selectedSavedTags.includes(UNTAGGED_TAG_KEY) ? (
+                <Chip
+                  size="compact"
+                  showCheck={false}
+                  selected={selectedSavedTags.includes(UNTAGGED_TAG_KEY)}
+                  count={`(${fmt(savedTagSummary.untaggedCount)})`}
+                  onClick={() => toggleSavedTag(UNTAGGED_TAG_KEY)}
+                >
+                  Untagged
+                </Chip>
+              ) : null}
+            </div>
+          </div>
+        ) : null}
 
         <div className="student-section">
           <p className="ui-small"><strong>Difficulty</strong></p>

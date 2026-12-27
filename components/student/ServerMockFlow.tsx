@@ -1,6 +1,7 @@
 'use client';
 
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
+import Link from 'next/link';
 import {Lock} from 'lucide-react';
 import {Button, LinkButton} from '../ui/Button';
 import {ConfidenceStrip, type Confidence} from '../ui/ConfidenceStrip';
@@ -26,6 +27,11 @@ import {
   getTargetSeconds,
   type ActiveQuestionTimer,
 } from '../../lib/pacing';
+import {
+  formatSignedMarks,
+  mockSwitchTakeaway,
+  trackAnswerSelection,
+} from '../../lib/answer-changes';
 import {useStudentActions} from './actions-context';
 import {formatDay} from './format';
 import {ExamTools} from './ExamTools';
@@ -34,6 +40,7 @@ import {HighlightableStem} from './HighlightableStem';
 import {ReadingControlsButton} from './ReadingControlsButton';
 import {useShortcutsEnabled} from './shortcuts-pref';
 import {useReviewShortcuts} from './useReviewShortcuts';
+import {MockScoreTrend} from './charts/MockScoreTrend';
 
 const PROFILES: ReadonlyArray<{id: MockProfileId; title: string; meta: string}> = [
   {id: 'neet-pg', title: 'NEET-PG', meta: 'Up to 180 questions · 5 sections · +4 / −1 · break-even 20%'},
@@ -242,6 +249,19 @@ export function ServerMockFlow({
   const [confirmSubmit, setConfirmSubmit] = useState(false);
   const [annotations, setAnnotations] = useState<MockItemAnnotations>({eliminated: [], highlights: []});
   const itemsRef = useRef<ServerMockItem[]>(initialSession?.items ?? []);
+  const lastNonEmptyRef = useRef<Map<number, number[]>>(
+    new Map(
+      (initialSession?.items ?? [])
+        .map((it): [number, number[]] | null => {
+          if (it.selectedIndices.length > 0) return [it.itemIndex, [...it.selectedIndices]];
+          if (it.initialSelectedIndices && it.initialSelectedIndices.length > 0) {
+            return [it.itemIndex, [...it.initialSelectedIndices]];
+          }
+          return null;
+        })
+        .filter((entry): entry is [number, number[]] => entry !== null),
+    ),
+  );
   const flusherRef = useRef<MockAnswerFlusher | null>(null);
   const transitionInFlightRef = useRef(false);
   const prevIndexRef = useRef<number | null>(initialSession ? initialIndexForSession(initialSession) : null);
@@ -268,6 +288,10 @@ export function ServerMockFlow({
         flusherRef.current?.markDirty({
           itemIndex: nextItem.itemIndex,
           selectedIndices: nextItem.selectedIndices,
+          ...(nextItem.initialSelectedIndices !== undefined
+            ? {initialSelectedIndices: nextItem.initialSelectedIndices}
+            : {}),
+          ...(nextItem.changeCount !== undefined ? {changeCount: nextItem.changeCount} : {}),
           confidence: nextItem.confidence,
           marked: nextItem.marked,
           visited: true,
@@ -305,6 +329,15 @@ export function ServerMockFlow({
     const nextIdx = initialIndexForSession(s);
     initFlusher(s.sessionId);
     itemsRef.current = s.items;
+    const nextLastNonEmpty = new Map<number, number[]>();
+    for (const it of s.items) {
+      if (it.selectedIndices.length > 0) {
+        nextLastNonEmpty.set(it.itemIndex, [...it.selectedIndices]);
+      } else if (it.initialSelectedIndices && it.initialSelectedIndices.length > 0) {
+        nextLastNonEmpty.set(it.itemIndex, [...it.initialSelectedIndices]);
+      }
+    }
+    lastNonEmptyRef.current = nextLastNonEmpty;
     prevIndexRef.current = nextIdx;
     getQuestionTimer().reset(typeof document === 'undefined' || document.visibilityState !== 'hidden');
     setTimerConfig({deadlineEpoch: Date.now() + left, initialRemainingMs: left});
@@ -459,6 +492,10 @@ export function ServerMockFlow({
         flusherRef.current?.markDirty({
           itemIndex: visitedTarget.itemIndex,
           selectedIndices: visitedTarget.selectedIndices,
+          ...(visitedTarget.initialSelectedIndices !== undefined
+            ? {initialSelectedIndices: visitedTarget.initialSelectedIndices}
+            : {}),
+          ...(visitedTarget.changeCount !== undefined ? {changeCount: visitedTarget.changeCount} : {}),
           confidence: visitedTarget.confidence,
           marked: visitedTarget.marked,
           visited: true,
@@ -533,9 +570,31 @@ export function ServerMockFlow({
       delta > 0 || current.elapsedMs != null
         ? Math.min(MAX_QUESTION_ELAPSED_MS, Math.max(0, baseElapsed + delta))
         : undefined;
+    let selectionFields: Partial<ServerMockItem> = {};
+    // Each tick on a multiple-answer question is part of one answer, not a change of mind.
+    if (patch.selectedIndices !== undefined && current.selectionKind === 'single') {
+      const tracked = trackAnswerSelection(
+        {
+          selectedIndices: current.selectedIndices,
+          initialSelectedIndices: current.initialSelectedIndices ?? null,
+          lastNonEmptySelectedIndices: lastNonEmptyRef.current.get(current.itemIndex) ?? null,
+          changeCount: current.changeCount ?? 0,
+        },
+        patch.selectedIndices,
+      );
+      if (tracked.lastNonEmptySelectedIndices !== null) {
+        lastNonEmptyRef.current.set(current.itemIndex, tracked.lastNonEmptySelectedIndices);
+      }
+      selectionFields = {
+        selectedIndices: tracked.selectedIndices,
+        initialSelectedIndices: tracked.initialSelectedIndices,
+        changeCount: tracked.changeCount,
+      };
+    }
     const next: ServerMockItem = {
       ...current,
       ...patch,
+      ...selectionFields,
       visited: true,
       ...(nextElapsedMs !== undefined ? {elapsedMs: nextElapsedMs} : {}),
     };
@@ -545,6 +604,10 @@ export function ServerMockFlow({
     flusherRef.current?.markDirty({
       itemIndex: next.itemIndex,
       selectedIndices: next.selectedIndices,
+      ...(next.initialSelectedIndices !== undefined
+        ? {initialSelectedIndices: next.initialSelectedIndices}
+        : {}),
+      ...(next.changeCount !== undefined ? {changeCount: next.changeCount} : {}),
       confidence: next.confidence,
       marked: next.marked,
       visited: true,
@@ -626,6 +689,15 @@ export function ServerMockFlow({
     const timing = result.timing ?? null;
     const hasTiming = Boolean(timing && timing.measuredCount > 0 && timing.avgSecPerQuestion !== null);
     const targetSec = timing?.targetSecPerQuestion ?? getTargetSeconds(result.profileId);
+    const answerChanges = result.answerChanges ?? null;
+    const hasAnswerChanges = Boolean(answerChanges && answerChanges.trackedCount > 0);
+    const netTone = answerChanges
+      ? answerChanges.netMarks < 0
+        ? 'trap'
+        : answerChanges.netMarks > 0
+          ? 'ok'
+          : 'muted'
+      : 'muted';
 
     return (
       <div className="student-stack focus-session">
@@ -680,6 +752,67 @@ export function ServerMockFlow({
           </section>
         ) : null}
 
+        {hasAnswerChanges && answerChanges ? (
+          <section className="ui-card student-section mp-changes-card" aria-label="Answer changes">
+            <div className="mp-changes-card__head">
+              <h2 className="ui-heading">Answer changes</h2>
+              <span className="mp-changes-card__net ui-num" data-tone={netTone}>
+                {formatSignedMarks(answerChanges.netMarks)} net marks from switching
+              </span>
+            </div>
+            <div className="msheet-table-wrap" role="group" tabIndex={0} aria-label="Answer changes breakdown, scrollable table">
+              <table className="msheet-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Switch type</th>
+                    <th scope="col" className="msheet-num">Questions</th>
+                    <th scope="col" className="msheet-num">Mark impact</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Right to wrong</th>
+                    <td className="msheet-num ui-num" data-tone={answerChanges.rightToWrong > 0 ? 'trap' : 'muted'}>
+                      {answerChanges.rightToWrong}
+                    </td>
+                    <td className="msheet-num ui-num" data-tone={answerChanges.rightToWrongMarks < 0 ? 'trap' : 'muted'}>
+                      {formatSignedMarks(answerChanges.rightToWrongMarks)}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Wrong to right</th>
+                    <td className="msheet-num ui-num" data-tone={answerChanges.wrongToRight > 0 ? 'ok' : 'muted'}>
+                      {answerChanges.wrongToRight}
+                    </td>
+                    <td className="msheet-num ui-num" data-tone={answerChanges.wrongToRightMarks > 0 ? 'ok' : 'muted'}>
+                      {formatSignedMarks(answerChanges.wrongToRightMarks)}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Wrong to wrong</th>
+                    <td className="msheet-num ui-num student-muted">{answerChanges.wrongToWrong}</td>
+                    <td className="msheet-num ui-num student-muted">0</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="ui-small student-muted">{mockSwitchTakeaway(answerChanges)}</p>
+            <div className="mp-changes-card__links">
+              {answerChanges.totalChanged > 0 ? (
+                <Link
+                  href={`/mock/review/${result.sessionId}?filter=changed`}
+                  className="mp-changes-card__link mp-changes-card__link--primary"
+                >
+                  Review {answerChanges.totalChanged} changed {answerChanges.totalChanged === 1 ? 'answer' : 'answers'}
+                </Link>
+              ) : null}
+              <Link href="/progress#answer-switching" className="mp-changes-card__link">
+                See lifetime trend on Mark sheet
+              </Link>
+            </div>
+          </section>
+        ) : null}
+
         <section className="ui-card student-section" aria-label="Marks by confidence">
           <h2 className="ui-heading">By confidence</h2>
           <div className="msheet-table-wrap" role="group" tabIndex={0} aria-label="Marks by confidence, scrollable table">
@@ -708,9 +841,30 @@ export function ServerMockFlow({
           </div>
         </section>
 
-        <LinkButton href={`/mock/review/${result.sessionId}`} variant="secondary">
-          Review paper
-        </LinkButton>
+        <div className="student-cta-group">
+          {result.wrong > 0 ? (
+            <LinkButton
+              href={`/practice?mock=${result.sessionId}&scope=wrong`}
+              size="lg"
+              className="student-cta"
+            >
+              Practise {result.wrong} wrong {result.wrong === 1 ? 'question' : 'questions'}
+            </LinkButton>
+          ) : null}
+          {result.skipped > 0 ? (
+            <LinkButton
+              href={`/practice?mock=${result.sessionId}&scope=needs_review`}
+              variant={result.wrong > 0 ? 'secondary' : 'primary'}
+              size="lg"
+              className="student-cta"
+            >
+              Practise wrong &amp; skipped ({result.wrong + result.skipped})
+            </LinkButton>
+          ) : null}
+          <LinkButton href={`/mock/review/${result.sessionId}`} variant="secondary">
+            Review paper
+          </LinkButton>
+        </div>
 
         {result.confidentMisses.count > 0 ? (
           <section className="ui-card student-section" aria-label="Confident misses">
@@ -727,7 +881,7 @@ export function ServerMockFlow({
                 </li>
               ))}
             </ul>
-            <LinkButton href={`/practice?mock=${result.sessionId}`} size="lg" className="student-cta">
+            <LinkButton href={`/practice?mock=${result.sessionId}&scope=sure_wrong`} size="lg" className="student-cta">
               Practise these misses
             </LinkButton>
           </section>
@@ -1121,6 +1275,10 @@ export function ServerMockFlow({
           Start timed mock
         </Button>
       </section>
+
+      {recentList.length >= 2 ? (
+        <MockScoreTrend mocks={recentList} showEmptyState={false} className="ui-card" />
+      ) : null}
 
       {recentList.length > 0 ? (
         <section className="student-section" aria-label="Recent mocks">

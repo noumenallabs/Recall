@@ -235,14 +235,21 @@ test('TipSlip renders immediately without a reveal delay timer and collapses its
   assert.match(redesignCss, /\.rd-log-tip:empty\s*\{\s*display:\s*none;\s*\}/);
 });
 
-test('BankFilterList surfaces concept index load failures with Retry instead of swallowing errors', () => {
+test('BankFilterList surfaces concept index and question search failures with Retry and debounced stem search', () => {
   const bank = src('components/student/BankFilterList.tsx');
   assert.match(bank, /'idle' \| 'loading' \| 'ready' \| 'error'/);
   assert.doesNotMatch(bank, /\.catch\(\(\) => \{\}\)/);
   assert.match(bank, /role="alert"/);
   assert.match(bank, /onClick=\{requestConceptIndex\}/);
+  assert.match(bank, /onClick=\{retryQuestionSearch\}/);
   assert.match(bank, />[\s\n]*Retry[\s\n]*</);
   assert.match(bank, /Searching concepts…/);
+  assert.match(bank, /Searching questions…/);
+  assert.match(bank, /QUESTION_SEARCH_DEBOUNCE_MS = 250/);
+  assert.match(bank, /questionSeqRef/);
+  assert.match(bank, /aria-label="Matching questions"/);
+  assert.match(bank, />QUESTIONS</);
+  assert.match(bank, /practiceHref\(\{subject: q\.subject, concept: q\.conceptId\}, 'all'\)/);
 });
 
 test('SetBuilder clears stale counts and shows an inline Retry button on count fetch failure', () => {
@@ -323,8 +330,8 @@ test('targeted QuizFlow callers supply explicit origin metadata and BankSummary 
   );
   assert.match(
     practicePage,
-    /const back = fromMock \? \{href: '\/mock', label: 'Back to Timed mock'\} : \{href: '\/progress', label: 'Back to Mark sheet'\};[\s\S]*<QuizFlow[\s\S]*origin=\{back\}/,
-    'Mock confident misses (?mock=<id>) and day-30 recheck drops (?recheck=dropped) must pass origin={back}',
+    /const back = fromMock[\s\S]*href:\s*`\/mock\/review\/\$\{fromMock\}`[\s\S]*href:\s*'\/mock'[\s\S]*href:\s*'\/progress'[\s\S]*<QuizFlow[\s\S]*origin=\{back\}/,
+    'Mock drill sets (?mock=<id>) and day-30 recheck drops (?recheck=dropped) must pass origin={back}',
   );
 
   const quizFlow = src('components/student/QuizFlow.tsx');

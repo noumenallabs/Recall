@@ -82,8 +82,8 @@ test('overlapping function changes stay combined after all migrations', async (t
        from pg_proc p join pg_namespace n on n.oid = p.pronamespace
        where n.nspname = 'traps' group by p.proname having count(*) > 1 order by 1`,
     )).rows;
-    // Long-standing overloads for older callers, plus answer() with and without timing.
-    assert.deepEqual(rows, [{proname: 'add_entry', n: 2}, {proname: 'answer', n: 4}, {proname: 'log_gt', n: 2}]);
+    // Long-standing overloads for older callers, plus answer() with timing and custom run progress.
+    assert.deepEqual(rows, [{proname: 'add_entry', n: 2}, {proname: 'answer', n: 5}, {proname: 'log_gt', n: 2}]);
   });
 
   await t.test('internal helpers stay closed to every application role', async () => {
@@ -93,7 +93,7 @@ test('overlapping function changes stay combined after all migrations', async (t
        cross join (values ('recall_web'), ('recall_student'), ('recall_agent'), ('recall_lead'), ('recall_auth_runtime')) r(rolname)
        where n.nspname = 'traps'
          and p.proname in ('_grade_answer', 'next_interval', 'reschedule', 'adaptive_plan_core', 'adaptive_daily_plan',
-           'student_daily_size_fast', 'progress_with_plan', 'study_profile_with_plan', 'onboarding_state_with_plan')
+           'student_daily_size_fast', 'progress_with_plan', 'home_progress_with_plan', 'study_profile_with_plan', 'onboarding_state_with_plan')
          and has_function_privilege(r.rolname, p.oid, 'execute')`,
     )).rows;
     assert.deepEqual(rows, []);
@@ -185,7 +185,18 @@ test('overlapping function changes stay combined after all migrations', async (t
     for (const [k, v] of Object.entries(want)) assert.equal(profile[k], v, k);
     const home = await call(who, 'traps.home_bundle(true)');
     assert.deepEqual(home.profile, profile);
-    assert.equal(home.progress.pacing.measuredCount, 0);
+    assert.deepEqual(home.progress, {
+      dailySize: profile.dailyTarget,
+      answered: 0,
+      recheckOpen: false,
+      baseline: null,
+    });
+    for (const omitted of ['pacing', 'subjects', 'retention', 'streak', 'dueToday', 'recheck', 'comparison']) {
+      assert.equal(omitted in home.progress, false, `home_bundle(true).progress must omit ${omitted}`);
+    }
+    await assert.rejects(call(who, 'traps.home_progress_with_plan($1::uuid, 20)', [who]), {code: '42501'});
+    const progBundle = await call(who, 'traps.progress_bundle()');
+    assert.equal(progBundle.progress.pacing.measuredCount, 0);
   });
 
   await t.test('delete_my_data leaves no row in any per-student table', async () => {

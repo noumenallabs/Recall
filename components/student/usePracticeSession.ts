@@ -4,6 +4,7 @@ import {useCallback, useEffect, useRef, useState} from 'react';
 import {useAnnouncer} from '../ui/LiveRegion';
 import type {Confidence, ConfidencePreview} from '../ui/ConfidenceStrip';
 import type {Mode} from '../../lib/traps';
+import {PRESET_BOOKMARK_TAGS, type BookmarkTag} from '../../lib/bookmark-tags';
 import {
   clearGuestRenewalCookie,
   clearOfflineSyncReceipt,
@@ -153,6 +154,13 @@ export function usePracticeSession({
   const [savedIds, setSavedIds] = useState<Set<string>>(() => new Set());
   const [saveBusy, setSaveBusy] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
+  const [bookmarkTags, setBookmarkTags] = useState<BookmarkTag[]>(() =>
+    PRESET_BOOKMARK_TAGS.map((p) => ({key: p.key, label: p.label, isPreset: true, count: 0})),
+  );
+  const bookmarkTagsLoadedRef = useRef(false);
+  const [itemTagsByItemId, setItemTagsByItemId] = useState<Record<string, string[]>>({});
+  const [tagBusyByKey, setTagBusyByKey] = useState<Record<string, boolean>>({});
+  const [tagError, setTagError] = useState<string | null>(null);
   const [notesByItemId, setNotesByItemId] = useState<Record<string, string | null>>({});
   const [noteBusy, setNoteBusy] = useState(false);
   const [noteError, setNoteError] = useState<string | null>(null);
@@ -416,6 +424,54 @@ export function usePracticeSession({
     return () => window.removeEventListener('keydown', onKey);
   }, [active, askConfidence, disableShortcuts, locked, optionCount, revealed, selectedCount, shortcutsEnabled]);
 
+  const ensureBookmarkTagsLoaded = useCallback(async () => {
+    if (bookmarkTagsLoadedRef.current) return;
+    bookmarkTagsLoadedRef.current = true;
+    const r = await act.listBookmarkTagsAction(null, 'any');
+    if (r.ok && r.data?.tags?.length) {
+      setBookmarkTags(r.data.tags);
+    } else {
+      bookmarkTagsLoadedRef.current = false;
+    }
+  }, [act]);
+
+  const toggleItemTag = useCallback(
+    async (targetItemId: string, tagKey: string): Promise<boolean> => {
+      if (tagBusyByKey[tagKey]) return false;
+      setTagError(null);
+      setTagBusyByKey((prev) => ({...prev, [tagKey]: true}));
+      try {
+        const r = await act.toggleSavedItemTagAction(targetItemId, tagKey);
+        if (!r.ok) {
+          setTagError(r.message);
+          return false;
+        }
+        setItemTagsByItemId((prev) => ({...prev, [targetItemId]: r.data.tags}));
+        return true;
+      } finally {
+        setTagBusyByKey((prev) => ({...prev, [tagKey]: false}));
+      }
+    },
+    [act, tagBusyByKey],
+  );
+
+  const createAndAttachTag = useCallback(
+    async (targetItemId: string, label: string): Promise<{ok: true; tag: BookmarkTag} | {ok: false; message: string}> => {
+      setTagError(null);
+      const created = await act.createBookmarkTagAction(label);
+      if (!created.ok) return {ok: false, message: created.message};
+      setBookmarkTags((prev) => (prev.some((t) => t.key === created.data.key) ? prev : [...prev, created.data]));
+      const attached = await act.toggleSavedItemTagAction(targetItemId, created.data.key);
+      if (attached.ok) {
+        setItemTagsByItemId((prev) => ({...prev, [targetItemId]: attached.data.tags}));
+      } else {
+        setTagError(attached.message);
+      }
+      return {ok: true, tag: created.data};
+    },
+    [act],
+  );
+
   const toggleSave = useCallback(
     async (targetItemId: string) => {
       if (saveBusy) return;
@@ -424,8 +480,13 @@ export function usePracticeSession({
         setSavedIds((prev) => {
           const next = new Set(prev);
           const nextSaved = !next.has(targetItemId);
-          if (nextSaved) next.add(targetItemId);
-          else next.delete(targetItemId);
+          if (nextSaved) {
+            next.add(targetItemId);
+            void ensureBookmarkTagsLoaded();
+          } else {
+            next.delete(targetItemId);
+            setItemTagsByItemId((tags) => ({...tags, [targetItemId]: []}));
+          }
           announcePolite(nextSaved ? 'Question saved.' : 'Removed from saved.');
           return next;
         });
@@ -445,12 +506,18 @@ export function usePracticeSession({
           else next.delete(targetItemId);
           return next;
         });
+        if (r.data.saved) {
+          void ensureBookmarkTagsLoaded();
+        } else {
+          setItemTagsByItemId((prev) => ({...prev, [targetItemId]: []}));
+          setTagError(null);
+        }
         announcePolite(r.data.saved ? 'Question saved.' : 'Removed from saved.');
       } finally {
         setSaveBusy(false);
       }
     },
-    [act, announceAssertive, announcePolite, preview, saveBusy],
+    [act, announceAssertive, announcePolite, ensureBookmarkTagsLoaded, preview, saveBusy],
   );
 
   const enqueueOfflineAnswer = useCallback(
@@ -528,19 +595,28 @@ export function usePracticeSession({
     [act, noteBusy, preview],
   );
 
-  const hydrateRevealMeta = useCallback((targetItemId: string, meta: {saved?: boolean; note?: string | null}) => {
-    if (typeof meta.saved === 'boolean') {
-      setSavedIds((prev) => {
-        const next = new Set(prev);
-        if (meta.saved) next.add(targetItemId);
-        else next.delete(targetItemId);
-        return next;
-      });
-    }
-    if (meta.note !== undefined) {
-      setNotesByItemId((prev) => ({...prev, [targetItemId]: meta.note ?? null}));
-    }
-  }, []);
+  const hydrateRevealMeta = useCallback(
+    (targetItemId: string, meta: {saved?: boolean; note?: string | null; tags?: string[]}) => {
+      if (typeof meta.saved === 'boolean') {
+        setSavedIds((prev) => {
+          const next = new Set(prev);
+          if (meta.saved) next.add(targetItemId);
+          else next.delete(targetItemId);
+          return next;
+        });
+        if (meta.saved) {
+          void ensureBookmarkTagsLoaded();
+        }
+      }
+      if (meta.note !== undefined) {
+        setNotesByItemId((prev) => ({...prev, [targetItemId]: meta.note ?? null}));
+      }
+      if (Array.isArray(meta.tags)) {
+        setItemTagsByItemId((prev) => ({...prev, [targetItemId]: meta.tags!}));
+      }
+    },
+    [ensureBookmarkTagsLoaded],
+  );
 
   const toggleSources = useCallback(() => {
     setSourcesOpen((v) => !v);
@@ -567,6 +643,7 @@ export function usePracticeSession({
     setNoteOpen(false);
     setNoteError(null);
     setSaveError(null);
+    setTagError(null);
     setSyncState(null);
     setDeferredLocal(false);
   }, []);
@@ -579,6 +656,12 @@ export function usePracticeSession({
     saveBusy,
     saveError,
     toggleSave,
+    bookmarkTags,
+    itemTagsByItemId,
+    tagBusyByKey,
+    tagError,
+    toggleItemTag,
+    createAndAttachTag,
     notesByItemId,
     noteBusy,
     noteError,

@@ -2,14 +2,17 @@ import {ChevronRight, Download} from 'lucide-react';
 import {LinkButton} from '../ui/Button';
 import {CountdownLinkMeta, CountdownPlanner} from './CountdownPlanner';
 import {ProgressTabs} from './ProgressTabs';
-import type {ActivityDay, ConceptRow, DiagnosticComparison, DiagnosticResult, Home, MissReason, Progress, ProgressPacing, SubjectPacingRow, SubjectReadinessRow, SubjectScore} from '../../lib/traps';
+import {InteractivePaceBySubject, InteractiveSubjectRows, SubjectDrilldownProvider} from './SubjectDrilldown';
+import type {ActivityDay, ConceptRow, DiagnosticComparison, DiagnosticResult, Home, MissReason, Progress, ProgressPacing, RecentMockRow, ProgressAnswerChangesSummary} from '../../lib/traps';
 import {getTargetSeconds} from '../../lib/pacing';
+import {formatSignedMarks, progressSwitchTakeaway} from '../../lib/answer-changes';
 import {formatDay, formatOpensAt} from './format';
 import {PairedRecall} from './PairedRecall';
 import {CalibrationCoach} from './CalibrationCoach';
 import {EditorialArrow} from '../svg/Charts';
 import {simulateNegativeMarking} from '../../lib/calibration';
 import {MissReasonGlyph} from '../svg/ExamPrimitives';
+import type {SubjectReadinessRow} from '../../lib/traps';
 
 const pctN = (correct: number, answered: number) => (answered > 0 ? Math.round((correct * 100) / answered) : null);
 const pct = (correct: number, answered: number) => {
@@ -80,35 +83,6 @@ function Scores({baseline, recheck, comparison, opensAt, open}: {
   );
 }
 
-function SubjectRows({rows, home}: {rows: SubjectScore[]; home: Home}) {
-  const due = new Map(home.register.map((r) => [r.subject, r.slipping]));
-  const sorted = [...rows].sort((a, b) => a.correct / a.answered - b.correct / b.answered || a.subject.localeCompare(b.subject));
-  return (
-    <ul className="ms2-subjects" aria-label="By subject, weakest first">
-      {sorted.map((s) => {
-        const p = pctN(s.correct, s.answered) ?? 0;
-        const d = due.get(s.subject) ?? 0;
-        const isLow = p < 50;
-        return (
-          <li key={s.subject} className="ms2-subj-row">
-            <span className="ms2-subj-row__name">{s.subject}</span>
-            <span className="ms2-subj-row__frac ms2-meta ui-num">{s.correct}/{s.answered}</span>
-            <span className="ms2-subj-row__pct ui-num" data-low={isLow ? 'true' : 'false'}>
-              {p}%
-            </span>
-            <span className="ms2-subj-row__bar" role="img" aria-label={`${s.subject} ${p}% right`}>
-              <span className="ms2-subj-row__fill" data-low={isLow ? 'true' : 'false'} style={{width: `${p}%`}} />
-            </span>
-            <span className="ms2-subj-row__due ui-num" data-empty={d === 0 ? 'true' : undefined}>
-              {d > 0 ? `${d} due` : '–'}
-            </span>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
-
 function Reasons({home}: {home: Home}) {
   const max = Math.max(1, ...REASONS.map((r) => home.missReasons[r.key] ?? 0));
   return (
@@ -127,57 +101,6 @@ function Reasons({home}: {home: Home}) {
               <span className="ms2-reason-row__fill" style={{width: `${pctW.toFixed(1)}%`}} />
             </span>
             <span className="ms2-reason-row__count ui-num">{n}</span>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
-
-function PaceBySubject({rows, targetSec}: {rows: SubjectPacingRow[]; targetSec: number}) {
-  const sorted = [...rows].sort((a, b) => b.avgSec - a.avgSec || a.subject.localeCompare(b.subject));
-  const maxScale = Math.max(100, Math.ceil(Math.max(targetSec, ...sorted.map((r) => r.avgSec)) / 10) * 10);
-  const targetX = Math.max(4, Math.min(96, (targetSec / maxScale) * 100));
-
-  return (
-    <ul className="ms2-pace-list" aria-label="Pace by subject, slowest first">
-      {sorted.map((row) => {
-        const rounded = Math.round(row.avgSec);
-        const isOver = row.avgSec > targetSec;
-        const fillW = Math.max(2, Math.min(100, (row.avgSec / maxScale) * 100));
-        const statusParts: string[] = [];
-        if (row.overtimeCount > 0) statusParts.push(`${row.overtimeCount} overtime`);
-        if (row.rushedWrongCount > 0) statusParts.push(`${row.rushedWrongCount} rushed wrong`);
-        const statusText = statusParts.length > 0 ? statusParts.join(' · ') : isOver ? 'Over target' : 'On pace';
-        return (
-          <li key={row.subject} className="ms2-pace-row">
-            <span className="ms2-pace-row__name">{row.subject}</span>
-            <span className="ms2-pace-row__avg ui-num">{rounded}s avg</span>
-            <span className="ms2-pace-row__bar">
-              <svg
-                width="100%"
-                height="14"
-                viewBox="0 0 100 14"
-                preserveAspectRatio="none"
-                role="img"
-                aria-label={`${row.subject}: ${rounded} seconds average against ${targetSec} second target, ${isOver ? 'over target' : 'on pace'}`}
-                className="ms2-pace-row__svg"
-              >
-                <rect x="0" y="4" width="100" height="6" rx="3" className="ms2-pace-track" />
-                <rect
-                  x="0"
-                  y="4"
-                  width={fillW}
-                  height="6"
-                  rx="3"
-                  className={isOver ? 'ms2-pace-fill ms2-pace-fill--over' : 'ms2-pace-fill'}
-                />
-                <line x1={targetX} y1="0" x2={targetX} y2="14" className="ms2-pace-tick" />
-              </svg>
-            </span>
-            <span className="ms2-pace-row__meta ui-num" data-over={isOver ? 'true' : 'false'}>
-              {statusText}
-            </span>
           </li>
         );
       })}
@@ -257,6 +180,65 @@ function WhereTimeGoes({pacing, targetSec}: {pacing: ProgressPacing | null | und
   );
 }
 
+function AnswerSwitching({answerChanges}: {answerChanges: ProgressAnswerChangesSummary | null | undefined}) {
+  if (!answerChanges || answerChanges.mocksTracked === 0) {
+    return (
+      <section id="answer-switching" className="ms2-card ms2-time-card" aria-labelledby="answer-switching-h">
+        <div className="ms2-time-card__head">
+          <h2 id="answer-switching-h" className="ms2-h2">Answer switching</h2>
+        </div>
+        <p className="ms2-meta ms2-time-card__empty">
+          No answer-change data yet. Submit a timed mock or custom block to see whether second-guessing helps or costs marks.
+        </p>
+      </section>
+    );
+  }
+
+  const netTone = answerChanges.netMarks < 0 ? 'trap' : answerChanges.netMarks > 0 ? 'ok' : 'muted';
+  const rows = [
+    {
+      key: 'rightToWrong',
+      title: 'Right to wrong',
+      count: answerChanges.rightToWrong,
+      tone: answerChanges.rightToWrong > 0 ? ('trap' as const) : ('muted' as const),
+    },
+    {
+      key: 'wrongToRight',
+      title: 'Wrong to right',
+      count: answerChanges.wrongToRight,
+      tone: answerChanges.wrongToRight > 0 ? ('ok' as const) : ('muted' as const),
+    },
+    {
+      key: 'wrongToWrong',
+      title: 'Wrong to wrong',
+      count: answerChanges.wrongToWrong,
+      tone: 'muted' as const,
+    },
+  ];
+
+  return (
+    <section id="answer-switching" className="ms2-card ms2-time-card" aria-labelledby="answer-switching-h">
+      <div className="ms2-time-card__head ms2-switch-head">
+        <h2 id="answer-switching-h" className="ms2-h2">Answer switching</h2>
+        <span className="ms2-time-row__acc ui-num" data-tone={netTone}>
+          {formatSignedMarks(answerChanges.netMarks)} net marks
+        </span>
+      </div>
+      <ul className="ms2-time-rows">
+        {rows.map((r) => (
+          <li key={r.key} className="ms2-time-row">
+            <span className="ms2-time-row__title">{r.title}</span>
+            <span className="ms2-time-row__acc ui-num" data-tone={r.tone}>
+              {r.count}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className="ms2-meta ms2-switch-foot">{progressSwitchTakeaway(answerChanges)}</p>
+    </section>
+  );
+}
+
 function marksText(n: number): string {
   const shown = Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
   return `${shown} ${n === 1 ? 'mark' : 'marks'}`;
@@ -269,11 +251,13 @@ export function ProgressView({
   showMarks = true,
   examDate = null,
   dailyMinutes = 60,
+  weeklySchedule = null,
   missedDays = 0,
   dailyNewCap = null,
   dailyReviewCap = null,
   activityDays = null,
   readiness = null,
+  recentMocks = null,
   preview = false,
   concepts = [],
 }: {
@@ -283,11 +267,13 @@ export function ProgressView({
   showMarks?: boolean;
   examDate?: string | null;
   dailyMinutes?: number;
+  weeklySchedule?: number[] | null;
   missedDays?: number;
   dailyNewCap?: number | null;
   dailyReviewCap?: number | null;
   activityDays?: ActivityDay[] | null;
   readiness?: SubjectReadinessRow[] | null;
+  recentMocks?: RecentMockRow[] | null;
   preview?: boolean;
   concepts?: ConceptRow[];
 }) {
@@ -303,6 +289,8 @@ export function ProgressView({
     ? Math.round(pacing.avgSecPerQuestion)
     : null;
 
+  const sureWrongBySubject = Object.fromEntries(home.blindSpots.subjects.map((s) => [s.subject, s.count]));
+
   const subjectsBlock = (
     <section className="ms2-section" aria-labelledby="subjects-h">
       <div className="ms2-section__head">
@@ -310,7 +298,7 @@ export function ProgressView({
         <span className="ms2-meta">weakest first</span>
       </div>
       {progress.subjects.length > 0 ? (
-        <SubjectRows rows={progress.subjects} home={home} />
+        <InteractiveSubjectRows rows={progress.subjects} home={home} />
       ) : (
         <p className="ms2-meta">Answer some questions and your subjects show up here, weakest first.</p>
       )}
@@ -324,7 +312,7 @@ export function ProgressView({
         <span className="ms2-meta">slowest first · mocks and practice</span>
       </div>
       {pacing && pacing.bySubject.length > 0 ? (
-        <PaceBySubject rows={pacing.bySubject} targetSec={targetSec} />
+        <InteractivePaceBySubject rows={pacing.bySubject} targetSec={targetSec} />
       ) : (
         <p className="ms2-meta">Finish a practice set or timed mock to see your pace by subject.</p>
       )}
@@ -332,7 +320,8 @@ export function ProgressView({
   );
 
   return (
-    <div className="ms2">
+    <SubjectDrilldownProvider sureWrongBySubject={sureWrongBySubject}>
+      <div className="ms2">
       <div className="ms2-grid">
         <div className="ms2-col ms2-col--primary">
           <header className="ms2-header">
@@ -413,12 +402,15 @@ export function ProgressView({
             pacingSlot={pacingBlock}
             readiness={readiness}
             activityDays={activityDays}
+            recentMocks={recentMocks}
             today={home.today}
           />
         </div>
 
         <div className="ms2-col ms2-col--secondary">
           <WhereTimeGoes pacing={pacing} targetSec={targetSec} />
+
+          <AnswerSwitching answerChanges={progress.answerChanges} />
 
           <section className="ms2-section" aria-labelledby="reasons-h">
             <h2 id="reasons-h" className="ms2-h2">Why you missed</h2>
@@ -486,6 +478,7 @@ export function ProgressView({
               initialExam={exam}
               initialExamDate={examDate}
               initialDailyMinutes={dailyMinutes}
+              initialWeeklySchedule={weeklySchedule}
               missedDays={missedDays}
               dailyNewCap={dailyNewCap}
               dailyReviewCap={dailyReviewCap}
@@ -495,5 +488,6 @@ export function ProgressView({
         ) : null}
       </div>
     </div>
+    </SubjectDrilldownProvider>
   );
 }

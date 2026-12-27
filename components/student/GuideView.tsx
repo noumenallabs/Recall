@@ -111,9 +111,14 @@ export function GuideView({
       </div>
 
       <div className="guide__footer">
-        <LinkButton href={returnHref} variant="secondary" size="lg">
-          {returnLabel}
-        </LinkButton>
+        <div className="guide__footer-actions">
+          <LinkButton href={returnHref} variant="secondary" size="lg">
+            {returnLabel}
+          </LinkButton>
+          <LinkButton href="/support?from=/guide" variant="ghost" size="lg">
+            Need more help?
+          </LinkButton>
+        </div>
       </div>
     </div>
   );

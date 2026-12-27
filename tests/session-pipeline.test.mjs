@@ -324,12 +324,12 @@ test('pool configuration and single-statement caller routing contracts', () => {
   assert.match(bankPracticeSrc, /\bbankPracticeBundle\(/);
   assert.doesNotMatch(bankPracticeSrc, /\b(getSetSize|bankPage)\s*\(/);
 
-  // Verify mockBundle runs active_mock before recent_mocks(5) inside one transaction.
+  // Verify mockBundle runs active_mock before recent_mocks(10) inside one transaction.
   const mockBundleMatch = trapsSrc.match(/export async function mockBundle\([\s\S]*?\n\}/);
   assert.ok(mockBundleMatch, 'mockBundle should exist in lib/traps.ts');
   const activeIdx = mockBundleMatch[0].indexOf('traps.active_mock()');
-  const recentIdx = mockBundleMatch[0].indexOf('traps.recent_mocks(5)');
-  assert.ok(activeIdx > 0 && recentIdx > activeIdx, 'mockBundle must run active_mock before recent_mocks(5)');
+  const recentIdx = mockBundleMatch[0].indexOf('traps.recent_mocks(10)');
+  assert.ok(activeIdx > 0 && recentIdx > activeIdx, 'mockBundle must run active_mock before recent_mocks(10)');
 
   // Parameterized bundles must use asVerifiedPipelinedBatch (never asVerifiedOnceBatch).
   assert.match(trapsSrc, /\basVerifiedPipelinedBatch\b/);
@@ -818,7 +818,7 @@ test('new student route bundles run in 1 checkout against real Recall migrations
   assert.ok(Array.isArray(trapsRes[1].rows[0]?.r));
   assert.equal(typeof trapsRes[2].rows[0]?.r?.exam, 'string');
 
-  // 3. mockBundle (1 checkout via runVerifiedOnceBatch, active_mock before recent_mocks(5))
+  // 3. mockBundle (1 checkout via runVerifiedOnceBatch, active_mock before recent_mocks(10))
   let mockConnects = 0;
   const mockRes = await runVerifiedOnceBatch(
     async () => {
@@ -829,7 +829,7 @@ test('new student route bundles run in 1 checkout against real Recall migrations
     [
       'select traps.student_prefs() as r',
       'select traps.active_mock() as r',
-      'select traps.recent_mocks(5) as r',
+      'select traps.recent_mocks(10) as r',
     ],
   );
   assert.equal(mockConnects, 1);

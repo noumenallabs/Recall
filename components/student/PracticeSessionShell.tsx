@@ -6,10 +6,12 @@ import {Button, LinkButton} from '../ui/Button';
 import {useAnnouncer} from '../ui/LiveRegion';
 import type {Confidence, ConfidencePreview} from '../ui/ConfidenceStrip';
 import type {ContrastCard, Graded} from '../../lib/traps';
+import type {BookmarkTag} from '../../lib/bookmark-tags';
 import type {TextRange} from '../../lib/question-tools';
 import type {SessionMode} from '../svg/ExamPrimitives';
 import {MissReasonGlyph} from '../svg/ExamPrimitives';
 import {formatReviewDue, getSubmitButtonLabel} from '../../lib/practice-session';
+import {shouldFetchContrastAfterMisses} from '../../lib/custom-runs';
 import {todayLocal} from './format';
 import {FocusHeader} from './FocusHeader';
 import {PracticeStickyFooter} from './PracticeStickyFooter';
@@ -36,20 +38,22 @@ export function MissPicker({
   itemId,
   conceptId,
   act,
+  initialContrastCard,
 }: {
   itemId: string;
   conceptId?: string;
   act: StudentActions;
   confidence?: Confidence | null;
+  initialContrastCard?: ContrastCard | null;
 }) {
   const {announceAssertive, announcePolite} = useAnnouncer();
   const [picked, setPicked] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
-  const [contrast, setContrast] = useState<ContrastCard | null>(null);
+  const [contrast, setContrast] = useState<ContrastCard | null>(() => initialContrastCard ?? null);
 
-  // A second miss on either look-alike concept within 30 days offers the card without a tag.
+  // Rolling-deploy fallback: only fetch when the reveal payload omitted contrastCard.
   useEffect(() => {
-    if (!conceptId) return;
+    if (!shouldFetchContrastAfterMisses(initialContrastCard, conceptId) || !conceptId) return;
     let alive = true;
     void act.contrastCardAfterMissesAction(conceptId).then((c) => {
       if (alive && c.ok && c.data) setContrast((prev) => prev ?? c.data);
@@ -57,7 +61,7 @@ export function MissPicker({
     return () => {
       alive = false;
     };
-  }, [act, conceptId]);
+  }, [act, conceptId, initialContrastCard]);
 
   async function pick(reason: (typeof REASONS)[number]['value']) {
     if (picked === reason) return;
@@ -166,6 +170,12 @@ export type PracticeSessionShellProps = {
   onToggleSave: () => void;
   saveBusy: boolean;
   saveError?: string | null;
+  bookmarkTags?: readonly BookmarkTag[];
+  assignedTags?: readonly string[];
+  tagBusyByKey?: Readonly<Record<string, boolean>>;
+  tagError?: string | null;
+  onToggleTag?: (tagKey: string) => Promise<boolean>;
+  onCreateTag?: (label: string) => Promise<{ok: true; tag: BookmarkTag} | {ok: false; message: string}>;
   queuedCount: number;
   queuedVersionChanged: number;
   sessionExpired: boolean;
@@ -258,6 +268,12 @@ export function PracticeSessionShell({
   onToggleSave,
   saveBusy,
   saveError = null,
+  bookmarkTags,
+  assignedTags,
+  tagBusyByKey,
+  tagError,
+  onToggleTag,
+  onCreateTag,
   queuedCount,
   queuedVersionChanged,
   sessionExpired,
@@ -458,6 +474,12 @@ export function PracticeSessionShell({
           onToggleSave={onToggleSave}
           saveBusy={saveBusy}
           saveError={saveError}
+          bookmarkTags={bookmarkTags}
+          assignedTags={assignedTags}
+          tagBusyByKey={tagBusyByKey}
+          tagError={tagError}
+          onToggleTag={onToggleTag}
+          onCreateTag={onCreateTag}
           syncState={syncState}
           reveal={reveal}
           externalMetaControls
@@ -471,6 +493,21 @@ export function PracticeSessionShell({
           onSaveNote={onSaveNote}
         />
 
+        {reveal?.leech ? (
+          <div className="q2-leech-notice" role="status">
+            {reveal.leech.status === 'suspended' ? (
+              <>
+                <strong>Leech paused</strong> after {reveal.leech.lapses} review lapses — hidden from future sets.{' '}
+                <Link href="/settings/paused">Manage in Paused cards</Link>.
+              </>
+            ) : (
+              <>
+                <strong>Leech warning:</strong> {reveal.leech.lapses} review lapses on this question. Consider revisiting the core concept before the next review.
+              </>
+            )}
+          </div>
+        ) : null}
+
         {afterQuestion}
 
         {reveal && !reveal.correct ? (
@@ -480,6 +517,7 @@ export function PracticeSessionShell({
             conceptId={reveal.conceptId ?? conceptId}
             act={act}
             confidence={confidence}
+            initialContrastCard={reveal.contrastCard}
           />
         ) : null}
       </div>

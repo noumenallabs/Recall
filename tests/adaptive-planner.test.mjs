@@ -373,6 +373,7 @@ test('inverted planner queries, composite bundles, EXPLAIN plans, and bounded bu
   await assert.rejects(as(reviewer, 'traps.home_bundle(true)'), {code: '42501'});
   await assert.rejects(as(reviewer, 'traps.progress_bundle()'), {code: '42501'});
   await assert.rejects(as(student, 'traps.progress_with_plan($1::uuid, 20, 0)', [student]), {code: '42501'});
+  await assert.rejects(as(student, 'traps.home_progress_with_plan($1::uuid, 20)', [student]), {code: '42501'});
   await assert.rejects(as(student, 'traps.study_profile_with_plan($1::uuid, 20, 20, 20, 0)', [student]), {code: '42501'});
   await assert.rejects(as(student, 'traps.onboarding_state_with_plan($1::uuid, 20)', [student]), {code: '42501'});
 
@@ -447,6 +448,7 @@ test('inverted planner queries, composite bundles, EXPLAIN plans, and bounded bu
       overview,
       readiness,
       profile,
+      recentMocks,
     ] = await Promise.all([
       as(student, 'traps.home_bundle(true)').then((r) => r.rows[0].res),
       as(student, 'traps.home_bundle(false)').then((r) => r.rows[0].res),
@@ -462,11 +464,28 @@ test('inverted planner queries, composite bundles, EXPLAIN plans, and bounded bu
       as(student, 'traps.overview()').then((r) => r.rows[0].res),
       as(student, 'traps.subject_readiness()').then((r) => r.rows[0].res),
       as(student, 'traps.study_profile()').then((r) => r.rows[0].res),
+      as(student, 'traps.recent_mocks(10)').then((r) => r.rows[0].res),
     ]);
 
-    assert.deepEqual(homeTrue, {trapSummary, progress: prog, home, activity: act7, onboarding: ob, queues, resolvedIssues, profile}, `${label}: home_bundle(true) mismatch`);
-    assert.deepEqual(homeFalse, {trapSummary, progress: prog, home, activity: act7, onboarding: null, queues, resolvedIssues, profile}, `${label}: home_bundle(false) mismatch`);
-    assert.deepEqual(progBundle, {progress: prog, home, onboarding: ob, overview, activity: act60, readiness, profile}, `${label}: progress_bundle() mismatch`);
+    const slimProg = {
+      dailySize: prog.dailySize,
+      answered: prog.answered > 0 ? 1 : 0,
+      recheckOpen: prog.recheckOpen,
+      baseline: prog.baseline
+        ? {
+            finishedAt: prog.baseline.finishedAt,
+            total: prog.baseline.total,
+            answered: prog.baseline.finishedAt ? prog.baseline.total : prog.baseline.answered,
+          }
+        : null,
+    };
+
+    assert.deepEqual(homeTrue, {trapSummary, progress: slimProg, home, activity: act7, onboarding: ob, queues, resolvedIssues, profile}, `${label}: home_bundle(true) mismatch`);
+    assert.deepEqual(homeFalse, {trapSummary, progress: slimProg, home, activity: act7, onboarding: null, queues, resolvedIssues, profile}, `${label}: home_bundle(false) mismatch`);
+    for (const omitted of ['pacing', 'subjects', 'retention', 'streak', 'dueToday', 'recheck', 'comparison']) {
+      assert.equal(omitted in homeTrue.progress, false, `${label}: home_bundle(true).progress must omit ${omitted}`);
+    }
+    assert.deepEqual(progBundle, {progress: prog, home, onboarding: ob, overview, activity: act60, readiness, profile, recentMocks}, `${label}: progress_bundle() mismatch`);
   };
 
   // 1. Parity with null target_sitting
@@ -591,4 +610,299 @@ test('inverted planner queries, composite bundles, EXPLAIN plans, and bounded bu
   } catch (err) {
     if (!(err instanceof RollbackSentinel)) throw err;
   }
+});
+
+test('traps.save_push_subscription caps stored endpoints per student and traps.reminder_candidates truncates oversized legacy rows', async (t) => {
+  const db = new PGlite();
+  t.after(() => db.close());
+  await loadMigrations(db);
+
+  const mkStudent = async () => {
+    const id = crypto.randomUUID();
+    await db.query(
+      "insert into gate.members(user_id, role, credential_verified_at) values($1, 'student', now())",
+      [id],
+    );
+    return id;
+  };
+
+  const s1 = await mkStudent();
+  const s2 = await mkStudent();
+  const sLegacy = await mkStudent();
+
+  const asStudent = async (userId, expression, args = []) =>
+    db.transaction(async (tx) => {
+      await tx.exec('set local role recall_web');
+      await tx.query("select set_config('request.jwt.claims', $1, true)", [
+        JSON.stringify({sub: userId}),
+      ]);
+      return tx.query(`select ${expression} as res`, args);
+    });
+
+  const asCron = async (expression, args = []) =>
+    db.transaction(async (tx) => {
+      await tx.exec('set local role recall_web');
+      return tx.query(`select ${expression} as res`, args);
+    });
+
+  // Register a subscription for s2 first to ensure eviction is strictly scoped per student
+  await asStudent(s2, 'traps.save_push_subscription($1, $2, $3)', [
+    'https://push.example/other-student',
+    'p256dh-other-1234',
+    'auth-other-1234',
+  ]);
+
+  // Register 12 distinct endpoints for s1; only the 5 newest should remain
+  for (let i = 1; i <= 12; i++) {
+    await asStudent(s1, 'traps.save_push_subscription($1, $2, $3)', [
+      `https://push.example/s1/${String(i).padStart(2, '0')}`,
+      `p256dh-key-${i}-1234`,
+      `auth-key-${i}-1234`,
+    ]);
+  }
+
+  const s1Rows = (
+    await db.query(
+      'select endpoint, p256dh from traps.push_subscriptions where student_id = $1 order by created_at desc, endpoint desc',
+      [s1],
+    )
+  ).rows;
+  assert.equal(s1Rows.length, 5, 's1 must be capped at 5 stored push subscriptions');
+  assert.deepEqual(
+    s1Rows.map((r) => r.endpoint).sort(),
+    [
+      'https://push.example/s1/08',
+      'https://push.example/s1/09',
+      'https://push.example/s1/10',
+      'https://push.example/s1/11',
+      'https://push.example/s1/12',
+    ],
+  );
+
+  // Refreshing the oldest retained endpoint (08) updates its keys and keeps it when a lexicographically smaller new endpoint arrives
+  await asStudent(s1, 'traps.save_push_subscription($1, $2, $3)', [
+    'https://push.example/s1/08',
+    'p256dh-refreshed-08',
+    'auth-refreshed-08',
+  ]);
+  await asStudent(s1, 'traps.save_push_subscription($1, $2, $3)', [
+    'https://aaa.example/new-device',
+    'p256dh-new-device',
+    'auth-new-device',
+  ]);
+
+  const s1AfterRefresh = (
+    await db.query(
+      'select endpoint, p256dh from traps.push_subscriptions where student_id = $1 order by endpoint',
+      [s1],
+    )
+  ).rows;
+  assert.equal(s1AfterRefresh.length, 5);
+  assert.ok(
+    s1AfterRefresh.some((r) => r.endpoint === 'https://aaa.example/new-device'),
+    'newly registered endpoint must be retained even if lexicographically smaller',
+  );
+  assert.ok(
+    s1AfterRefresh.some(
+      (r) => r.endpoint === 'https://push.example/s1/08' && r.p256dh === 'p256dh-refreshed-08',
+    ),
+    'refreshed endpoint must keep updated credentials and avoid eviction',
+  );
+
+  // s2's subscription is completely unaffected
+  const s2Count = (
+    await db.query('select count(*)::int as c from traps.push_subscriptions where student_id = $1', [s2])
+  ).rows[0].c;
+  assert.equal(s2Count, 1);
+
+  // Pre-existing oversized rows (inserted directly as superuser) are safely truncated to newest 5 by traps.reminder_candidates
+  const conceptId = 'MED-push-cap';
+  const itemId = crypto.randomUUID();
+  const versionId = crypto.randomUUID();
+  await db.query(
+    "insert into traps.concepts(concept_id, subject, title) values($1, 'Medicine', 'Push cap concept')",
+    [conceptId],
+  );
+  await db.query("insert into gate.items(id, kind, tier, purpose) values($1, 'question', 'C', 'normal')", [itemId]);
+  await db.query(
+    `insert into gate.versions(id, item_id, body)
+     values($1::uuid, $2::uuid, jsonb_build_object('itemId', $2::uuid::text, 'conceptId', $3::text, 'title', 'Q', 'stem', 'S?', 'answerIndex', 0, 'options', jsonb_build_array(jsonb_build_object('text', 'A', 'rationale', 'R'))))`,
+    [versionId, itemId, conceptId],
+  );
+  await db.query(
+    `insert into traps.published(item_id, version_id, kind, concept_id, body)
+     values($1::uuid, $2::uuid, 'question', $3::text, jsonb_build_object('itemId', $1::uuid::text, 'conceptId', $3::text, 'title', 'Q', 'stem', 'S?', 'answerIndex', 0, 'options', jsonb_build_array(jsonb_build_object('text', 'A', 'rationale', 'R'))))`,
+    [itemId, versionId, conceptId],
+  );
+  const today = (await db.query('select traps.today()::text as d')).rows[0].d;
+  await db.query(
+    `insert into traps.prefs(student_id, exam, reminder, reminder_tz, reminder_enabled, reminder_channel)
+     values($1, 'neetpg', '08:30', 'Asia/Kolkata', true, 'push')`,
+    [sLegacy],
+  );
+  await db.query(
+    `insert into traps.item_schedule(student_id, item_id, concept_id, interval_days, due_on, reps, lapses, last_at)
+     values($1, $2, $3, 1, $4::date, 0, 1, now() - interval '2 days')`,
+    [sLegacy, itemId, conceptId, today],
+  );
+  for (let i = 1; i <= 12; i++) {
+    await db.query(
+      `insert into traps.push_subscriptions(student_id, endpoint, p256dh, auth, created_at)
+       values($1, $2, 'p256dh-legacy-key', 'auth-legacy-key', '2027-03-01T00:00:00Z'::timestamptz + ($3 * interval '1 minute'))`,
+      [sLegacy, `https://push.example/legacy/${String(i).padStart(2, '0')}`, i],
+    );
+  }
+
+  const candidates = (await asCron('traps.reminder_candidates()')).rows[0].res;
+  const legacyCand = candidates.find((c) => c.studentId === sLegacy);
+  assert.ok(legacyCand, 'sLegacy must appear in reminder_candidates');
+  assert.equal(legacyCand.pushSubscriptions.length, 5, 'reminder_candidates must truncate pushSubscriptions to 5');
+  assert.deepEqual(
+    legacyCand.pushSubscriptions.map((s) => s.endpoint),
+    [
+      'https://push.example/legacy/12',
+      'https://push.example/legacy/11',
+      'https://push.example/legacy/10',
+      'https://push.example/legacy/09',
+      'https://push.example/legacy/08',
+    ],
+  );
+});
+
+test('SQL weekly_schedule: save_planner validation, parity with buildCountdownPlan, rest-day zero target, and missed-day exclusion', async (t) => {
+  const db = new PGlite();
+  t.after(() => db.close());
+  await loadMigrations(db);
+
+  // Seed 200 published questions across 2 subjects
+  await db.query(
+    `insert into traps.concepts(concept_id, subject, title, aliases)
+     values ('ANA-w1', 'Anatomy', 'Upper limb', '{}'),
+            ('PHY-w1', 'Physiology', 'Renal', '{}')`,
+  );
+  const itemIds = [];
+  const verIds = [];
+  const concepts = [];
+  for (let i = 0; i < 200; i++) {
+    itemIds.push(crypto.randomUUID());
+    verIds.push(crypto.randomUUID());
+    concepts.push(i % 2 === 0 ? 'ANA-w1' : 'PHY-w1');
+  }
+  await db.query(
+    `insert into gate.items(id, kind, tier, purpose)
+     select u.id, 'question', 'C', 'normal' from unnest($1::uuid[]) as u(id)`,
+    [itemIds],
+  );
+  await db.query(
+    `insert into gate.versions(id, item_id, body)
+     select u.v, u.i, jsonb_build_object('itemId', u.i::text, 'conceptId', u.c, 'title', 'Q', 'stem', 'S?', 'answerIndex', 0, 'options', jsonb_build_array(jsonb_build_object('text', 'A', 'rationale', 'R')))
+     from unnest($1::uuid[], $2::uuid[], $3::text[]) as u(i, v, c)`,
+    [itemIds, verIds, concepts],
+  );
+  await db.query(
+    `insert into traps.published(item_id, version_id, kind, concept_id, body)
+     select u.i, u.v, 'question', u.c, jsonb_build_object('itemId', u.i::text, 'conceptId', u.c, 'title', 'Q', 'stem', 'S?', 'answerIndex', 0, 'options', jsonb_build_array(jsonb_build_object('text', 'A', 'rationale', 'R')))
+     from unnest($1::uuid[], $2::uuid[], $3::text[]) as u(i, v, c)`,
+    [itemIds, verIds, concepts],
+  );
+
+  const student = crypto.randomUUID();
+  await db.query(
+    "insert into gate.members(user_id, role, credential_verified_at) values($1, 'student', now())",
+    [student],
+  );
+
+  const asStudent = async (expr, args = []) =>
+    db.transaction(async (tx) => {
+      await tx.exec('set local role recall_web');
+      await tx.query("select set_config('request.jwt.claims', $1, true)", [
+        JSON.stringify({sub: student}),
+      ]);
+      return tx.query(`select ${expr} as res`, args);
+    });
+
+  const today = (await db.query('select traps.today()::text as d')).rows[0].d;
+  const target60 = addDaysIso(today, 60);
+  const todayDow = (await db.query('select extract(isodow from traps.today())::int as d')).rows[0].d; // 1..7
+  const yesterdayDow = ((todayDow + 5) % 7) + 1;
+  const twoDaysAgoDow = ((todayDow + 4) % 7) + 1;
+
+  // 1. All-rest schedule is rejected with 22023
+  await assert.rejects(
+    asStudent('traps.save_planner($1::date, $2::int, $3::smallint[])', [
+      target60,
+      60,
+      [0, 0, 0, 0, 0, 0, 0],
+    ]),
+    {code: '22023'},
+  );
+
+  // 2. Schedule where yesterday & 2 days ago are rest days, today is active (90 min)
+  const schedule = [60, 60, 60, 60, 60, 60, 60];
+  schedule[yesterdayDow - 1] = 0;
+  schedule[twoDaysAgoDow - 1] = 0;
+  schedule[todayDow - 1] = 90;
+
+  const saved = (
+    await asStudent('traps.save_planner($1::date, $2::int, $3::smallint[])', [
+      target60,
+      60,
+      schedule,
+    ])
+  ).rows[0].res;
+  assert.deepEqual(saved.weeklySchedule, schedule);
+
+  // Study profile and export_my_data both expose weeklySchedule
+  const profile = (await asStudent('traps.study_profile()')).rows[0].res;
+  assert.deepEqual(profile.weeklySchedule, schedule);
+  const exported = (await asStudent('traps.export_my_data()')).rows[0].res;
+  assert.deepEqual(exported.prefs.weeklySchedule, schedule);
+
+  // 3. Last attempt was 3 days ago; since yesterday & 2 days ago are rest days, missed_days = 0
+  await db.query(
+    `insert into traps.attempts(student_id, concept_id, item_id, version_id, chosen, choice_indices, correct, confidence, mode, result_cleared, created_at)
+     values ($1, $2, $3, $4, 0, array[0], true, 'sure', 'daily', false, ((traps.today() - 3)::timestamp + interval '10 hours') at time zone 'Asia/Kolkata')`,
+    [student, concepts[0], itemIds[0], verIds[0]],
+  );
+  const missed = (await db.query('select traps.recent_missed_days($1) as m', [student])).rows[0].m;
+  assert.equal(missed, 0, 'scheduled rest days must not count as missed days');
+
+  // 4. Parity check: adaptive_daily_plan matches buildCountdownPlan for today (90 min -> 60 q budget)
+  const {buildCountdownPlan} = await import('../lib/countdown-planner.mjs');
+  const sqlPlan = (await db.query('select * from traps.adaptive_daily_plan($1)', [student])).rows[0];
+  const jsPlan = buildCountdownPlan({
+    examDate: target60,
+    today,
+    dailyMinutes: 60,
+    weeklySchedule: schedule,
+    register: [
+      {subject: 'Anatomy', total: 100, unseen: 100, slipping: 0, solid: 0, holding: 0},
+      {subject: 'Physiology', total: 100, unseen: 100, slipping: 0, solid: 0, holding: 0},
+    ],
+    dueNow: 0,
+  });
+  assert.equal(sqlPlan.daily_target, jsPlan.dailyTotalTarget);
+  assert.equal(sqlPlan.review_target, jsPlan.dailyReviewTarget);
+  assert.equal(sqlPlan.new_target, jsPlan.dailyNewTarget);
+  assert.equal(sqlPlan.missed_days, 0);
+
+  // 5. Legacy 2-arg save_planner preserves existing weekly_schedule
+  const saved2Arg = (
+    await asStudent('traps.save_planner($1::date, $2::int)', [target60, 45])
+  ).rows[0].res;
+  assert.deepEqual(saved2Arg.weeklySchedule, schedule);
+
+  // 6. Setting today as a rest day yields daily_target = 0, review_target = 0, new_target = 0
+  const todayRest = [60, 60, 60, 60, 60, 60, 60];
+  todayRest[todayDow - 1] = 0;
+  await asStudent('traps.save_planner($1::date, $2::int, $3::smallint[])', [
+    target60,
+    60,
+    todayRest,
+  ]);
+  const restPlan = (await db.query('select * from traps.adaptive_daily_plan($1)', [student])).rows[0];
+  assert.equal(restPlan.daily_target, 0);
+  assert.equal(restPlan.review_target, 0);
+  assert.equal(restPlan.new_target, 0);
+  assert.equal(restPlan.has_plan, true);
 });

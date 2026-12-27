@@ -1,9 +1,30 @@
 import type { RegisterRow } from './traps';
 
+export const WEEKDAY_LABELS: readonly string[];
+export const WEEKLY_PRESET_LIGHT_WEEKDAYS: readonly number[];
+
+export interface WeekDaySummary {
+  weekdayIndex: number;
+  label: string;
+  minutes: number;
+  questionBudget: number;
+  isRest: boolean;
+  isToday: boolean;
+}
+
+export interface NextStudyDay {
+  weekdayIndex: number;
+  label: string;
+  minutes: number;
+  questionBudget: number;
+}
+
 export interface CountdownPlanInput {
   examDate: string;
   today: string;
   dailyMinutes: number;
+  /** Optional 7-element Mon..Sun study minutes array (0 = rest day, 15..360 = active). */
+  weeklySchedule?: readonly number[] | null;
   register: readonly RegisterRow[];
   minutesPerQuestion?: number;
   bufferDays?: number;
@@ -28,7 +49,16 @@ export interface PrioritySubject {
 export interface CountdownPlan {
   examDate: string;
   today: string;
+  todayWeekdayIndex: number;
+  todayMinutes: number;
+  isRestDay: boolean;
   dailyMinutes: number;
+  weeklySchedule: number[];
+  weeklyMinutesCapacity: number;
+  weeklyQuestionCapacity: number;
+  restDaysRemaining: number;
+  weekSummary: WeekDaySummary[];
+  nextStudyDay: NextStudyDay | null;
   minutesPerQuestion: number;
   bufferDays: number;
   missedDays: number;
@@ -56,11 +86,28 @@ export interface CountdownPlan {
 
 export function addDaysIso(isoDate: string, days: number): string;
 
+export function isoWeekdayIndex(value: string | Date): number;
+
+export function questionBudgetForMinutes(
+  minutes: number,
+  minutesPerQuestion?: number
+): number;
+
+export function normalizeWeeklySchedule(
+  weeklySchedule: readonly number[] | null | undefined,
+  fallbackDailyMinutes: number
+): number[];
+
+export function formatRestDaysSummary(
+  weeklySchedule: readonly number[] | null | undefined
+): string | null;
+
 export function buildCountdownPlan(input: CountdownPlanInput): CountdownPlan;
 
 export function computeMissedDays(
   activityDays: readonly { day: string; answered: number }[] | null | undefined,
-  today: string
+  today: string,
+  weeklySchedule?: readonly number[] | null
 ): number;
 
 export function replanAfterMissedDays(

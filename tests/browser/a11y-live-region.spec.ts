@@ -93,6 +93,34 @@ test.describe('WCAG 2.2 live-region, Field validation, and focus handoff', () =>
     await expect(polite).toHaveText('2 contrast cards shown.');
   });
 
+  test('BankHub Notes tab loads personal notes, searches, edits, and hands off focus on Clear', async ({page}) => {
+    await page.goto('/preview/bank?tab=notes');
+
+    const polite = page.locator('[data-live-region="polite"]');
+    const editButtons = page.getByRole('button', {name: /^Edit note for /});
+    await expect(editButtons.first()).toBeVisible();
+    await expect(polite).toContainText(/Loaded \d+ of \d+ personal note/);
+
+    // Search filters server-backed notes list.
+    const search = page.getByRole('searchbox', {name: 'Search personal notes'});
+    await search.fill('Glucagon');
+    await expect(editButtons).toHaveCount(1);
+    await expect(page.getByText('Beta-blocker vs calcium channel blocker overdose')).toBeVisible();
+
+    // Clear search restores full list.
+    await page.getByRole('button', {name: 'Clear search'}).click();
+    await expect(editButtons).toHaveCount(3);
+
+    // Edit and clear first note -> removes row, announces clearance, and moves focus to next Edit note button.
+    const secondLabel = await editButtons.nth(1).getAttribute('aria-label');
+    await editButtons.nth(0).click();
+    await page.getByRole('button', {name: 'Clear'}).click();
+    await expect(polite).toContainText(/Note cleared\.|Cleared note for /);
+    await expect(editButtons).toHaveCount(2);
+    await expect(editButtons.first()).toHaveAttribute('aria-label', secondLabel!);
+    await expect(editButtons.first()).toBeFocused();
+  });
+
   test('BulkImportReview links unmatched subject select via aria-invalid and aria-describedby and announces assertively', async ({page}) => {
     await page.goto('/preview/log');
 
