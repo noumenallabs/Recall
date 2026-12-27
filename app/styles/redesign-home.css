@@ -182,8 +182,8 @@ main:has(.h2-home) {
 }
 
 .h2-ring__sub {
-  font-size: 10.5px;
-  line-height: 1.2;
+  font-size: var(--text-xs);
+  line-height: 1.15;
   color: var(--ink-3);
 }
 
@@ -225,10 +225,233 @@ main:has(.h2-home) {
   padding: 0 14px;
 }
 
-.h2-tw__svg {
-  display: block;
+@media (max-width: 479px) {
+  .h2-tw__chart {
+    padding: 0 10px;
+  }
+}
+
+.h2-tw__bands {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
   width: 100%;
-  height: auto;
+  min-width: 0;
+}
+
+.h2-tw__band {
+  flex: 7 1 0%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 8px 8px;
+}
+
+.h2-tw__bands--two .h2-tw__band {
+  padding: 8px 4px;
+}
+
+@media (max-width: 479px) {
+  .h2-tw__bands--two {
+    gap: 4px;
+  }
+  .h2-tw__bands--two .h2-tw__band {
+    padding: 8px 2px;
+  }
+  .h2-tw__bands--two .h2-tw__axis--today .h2-tw__day {
+    letter-spacing: -0.03em;
+  }
+}
+
+.h2-tw__band[data-cols="1"] { flex-grow: 1; }
+.h2-tw__band[data-cols="2"] { flex-grow: 2; }
+.h2-tw__band[data-cols="3"] { flex-grow: 3; }
+.h2-tw__band[data-cols="4"] { flex-grow: 4; }
+.h2-tw__band[data-cols="5"] { flex-grow: 5; }
+.h2-tw__band[data-cols="6"] { flex-grow: 6; }
+.h2-tw__band[data-cols="7"] { flex-grow: 7; }
+
+.h2-tw__band--future {
+  background: var(--surface-2);
+  border-radius: var(--radius-s);
+}
+
+.h2-tw__band-label {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.05em;
+  color: var(--ink-2);
+  padding: 0 2px 6px;
+  white-space: nowrap;
+}
+
+.h2-tw__cols {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  width: 100%;
+  min-width: 0;
+}
+
+.h2-tw__cols[data-cols="1"] { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.h2-tw__cols[data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.h2-tw__cols[data-cols="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.h2-tw__cols[data-cols="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.h2-tw__cols[data-cols="5"] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.h2-tw__cols[data-cols="6"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.h2-tw__cols[data-cols="7"] { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+
+.h2-tw__col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.h2-tw__plot {
+  height: 88px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  padding-bottom: 1px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.h2-tw__count {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.h2-tw__bands--two .h2-tw__count {
+  font-size: var(--text-xs);
+}
+
+@media (min-width: 640px) {
+  .h2-tw__bands--two .h2-tw__count {
+    font-size: var(--text-sm);
+  }
+}
+
+.h2-tw__count--past {
+  color: var(--ink);
+}
+
+.h2-tw__count--future {
+  color: var(--accent);
+}
+
+.h2-tw__bars {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.h2-tw__bar {
+  display: block;
+  width: clamp(10px, 46%, 20px);
+  border-radius: 2px 2px 0 0;
+  box-sizing: border-box;
+}
+
+.h2-tw__bands--two .h2-tw__bar {
+  width: clamp(8px, 56%, 14px);
+}
+
+.h2-tw__bar--right {
+  background: var(--chart-right);
+}
+
+.h2-tw__bar--wrong {
+  background-color: var(--trap-soft);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 2px,
+    var(--chart-wrong) 2px 3.5px
+  );
+  border: 1px solid var(--chart-wrong);
+}
+
+.h2-tw__bar--due {
+  background: var(--chart-hold);
+}
+
+.h2-tw__zero {
+  display: block;
+  width: 4px;
+  height: 2px;
+  background: var(--line);
+}
+
+.h2-tw__axis {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 6px;
+  gap: 2px;
+  color: var(--ink-3);
+}
+
+.h2-tw__axis--today {
+  color: var(--ink);
+}
+
+.h2-tw__day {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.h2-tw__axis--today .h2-tw__day,
+.h2-tw__axis--today .h2-tw__date {
+  font-weight: 700;
+}
+
+.h2-tw__date {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+@media (forced-colors: active) {
+  .h2-tw__band--future {
+    border: 1px solid CanvasText;
+  }
+  .h2-tw__bar--right {
+    forced-color-adjust: none;
+    background: CanvasText;
+    border: 1px solid CanvasText;
+  }
+  .h2-tw__bar--wrong {
+    forced-color-adjust: none;
+    background-color: Canvas;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent 0 2px,
+      CanvasText 2px 3.5px
+    );
+    border: 1.5px solid CanvasText;
+  }
+  .h2-tw__bar--due {
+    forced-color-adjust: none;
+    background: Highlight;
+    border: 1px solid Highlight;
+  }
+  .h2-tw__zero {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
 }
 
 .h2-tw__legend {
@@ -243,7 +466,7 @@ main:has(.h2-home) {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 11px;
+  font-size: var(--text-xs);
   line-height: 16px;
   color: var(--ink-2);
   white-space: nowrap;
@@ -384,12 +607,12 @@ main:has(.h2-home) {
 }
 
 .h2-treemap__name--sm {
-  font-size: 10px;
+  font-size: var(--text-xs);
   letter-spacing: -0.03em;
 }
 
 .h2-treemap__count {
-  font-size: 10.5px;
+  font-size: var(--text-xs);
   line-height: 1.2;
   color: var(--ink-3);
 }
@@ -411,7 +634,7 @@ main:has(.h2-home) {
   justify-content: space-between;
   gap: 8px;
   flex-wrap: wrap;
-  font-size: 11.5px;
+  font-size: var(--text-xs);
 }
 
 .h2-treemap__legend-item {
@@ -425,12 +648,13 @@ main:has(.h2-home) {
 .h2-treemap__overflow {
   display: inline-flex;
   align-items: center;
-  min-height: 24px;
-  padding: 3px 10px;
-  border: 1px solid var(--line);
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--control-border);
   border-radius: 999px;
   background: var(--surface);
   color: var(--ink-2);
+  font-size: var(--text-sm);
   font-weight: 500;
   line-height: 1.3;
   text-decoration: none;
@@ -504,16 +728,16 @@ main:has(.h2-home) {
   color: var(--ink-blue);
 }
 
-/* The count shows whenever the tile, as drawn, has room for a second line; the layout is computed
-   at phone size, so on wider screens most tiles fit it. */
-@container (max-height: 28px) or (max-width: 34px) {
+/* The count shows whenever the tile, as drawn, has room for two 12px lines without clipping;
+   the layout is computed at phone size, so on wider screens most tiles fit it. */
+@container (max-height: 38px) or (max-width: 38px) {
   .h2-treemap__count { display: none; }
 }
-/* The subject mark (DESIGN.md, Subject marks) needs room above the name and count. */
-@container (max-height: 47px) or (max-width: 30px) {
+/* The subject mark (DESIGN.md, Subject marks) needs room above the 12px name and count. */
+@container (max-height: 58px) or (max-width: 30px) {
   .h2-treemap__mark { display: none; }
 }
-@container (max-height: 12px) or (max-width: 24px) {
+@container (max-height: 22px) or (max-width: 24px) {
   .h2-treemap__name { display: none; }
 }
 

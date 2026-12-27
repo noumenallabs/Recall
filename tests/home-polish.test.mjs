@@ -36,11 +36,14 @@ describe('TwoWeeks single-band and two-band headers', () => {
     assert.equal(labels.showComingUpBandLabel, false);
   });
 
-  it('TwoWeeks component gates DONE and COMING UP through twoWeeksBandLabels', () => {
+  it('TwoWeeks component gates DONE and COMING UP through twoWeeksBandLabels and renders HTML typography', () => {
     const file = src('components/student/charts/TwoWeeks.tsx');
-    assert.match(file, /twoWeeksBandLabels\(hasPast,\s*future\.length > 0\)/);
+    assert.match(file, /twoWeeksBandLabels\(hasPast,\s*hasFuture\)/);
     assert.match(file, /\{labels\.showComingUpBandLabel \?/);
     assert.match(file, /\{labels\.showDoneBandLabel \?/);
+    assert.doesNotMatch(file, /viewBox=/);
+    assert.match(file, /role="img"/);
+    assert.match(file, /aria-describedby=\{tableSummaryId\}/);
   });
 });
 
@@ -93,30 +96,47 @@ describe('SubjectTreemap responsive labels and sliver overflow grouping', () => 
     });
   });
 
-  it('fits Anatomy cleanly without clipping on 390px and 360px phones', () => {
-    // 390px viewport -> 350px treemap container (steps down to 10px so Anatomy never clips)
+  it('fits Anatomy cleanly at 12px without clipping on desktop, 390px, and 360px phones', () => {
+    const desktop = layoutSubjectTreemap(SAMPLE_BANK, 506, 266);
+    const anatDesktop = desktop.rects.find((r) => r.id === 'Anatomy');
+    assert.ok(anatDesktop);
+    assert.deepEqual(pickLabel('Anatomy', anatDesktop.width, anatDesktop.height), {
+      text: 'Anatomy',
+      small: false,
+    });
+
+    // 390px viewport -> 350px treemap container (uses 12px compact label instead of 10px fallback)
     const mobile390 = layoutSubjectTreemap(SAMPLE_BANK, 350, 224);
     const anat390 = mobile390.rects.find((r) => r.id === 'Anatomy');
     assert.ok(anat390);
-    const label390 = pickLabel('Anatomy', anat390.width, anat390.height);
-    assert.equal(label390.text, 'Anatomy');
-    assert.equal(label390.small, true);
+    assert.deepEqual(pickLabel('Anatomy', anat390.width, anat390.height), {
+      text: 'Anat',
+      small: false,
+    });
 
-    // 360px viewport -> 320px treemap container (steps down to 10px so it does not clip)
+    // 360px viewport -> 320px treemap container (uses 12px compact label instead of 10px fallback)
     const mobile360 = layoutSubjectTreemap(SAMPLE_BANK, 320, 205);
     const anat360 = mobile360.rects.find((r) => r.id === 'Anatomy');
     assert.ok(anat360);
-    const label360 = pickLabel('Anatomy', anat360.width, anat360.height);
-    assert.equal(label360.text, 'Anatomy');
-    assert.equal(label360.small, true);
+    assert.deepEqual(pickLabel('Anatomy', anat360.width, anat360.height), {
+      text: 'Anat',
+      small: false,
+    });
   });
 
-  it('preserves full subject names for screen readers and links overflow pill to /bank', () => {
+  it('preserves full subject names for screen readers and enforces 12px/14px/44px Home chart floors', () => {
     const file = src('components/student/charts/SubjectTreemap.tsx');
     assert.match(file, /ResizeObserver/);
     assert.match(file, /label && label\.text !== row\.subject \? row\.subject : null/);
     assert.match(file, /href="\/bank"/);
     assert.match(file, /className="h2-treemap__overflow"/);
+
+    const css = src('app/styles/redesign-home.css');
+    for (const cls of ['h2-ring__sub', 'h2-tw__key', 'h2-treemap__name--sm', 'h2-treemap__count', 'h2-treemap__footer']) {
+      assert.match(css, new RegExp(`\\.${cls} \\{[^}]*font-size: var\\(--text-xs\\);`), `${cls} uses --text-xs (12px)`);
+    }
+    assert.match(css, /\.h2-treemap__overflow \{[^}]*min-height: 44px;/);
+    assert.match(css, /\.h2-treemap__overflow \{[^}]*font-size: var\(--text-sm\);/);
   });
 });
 

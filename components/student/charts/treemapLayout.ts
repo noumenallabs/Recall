@@ -17,6 +17,10 @@ const SHORT_SUBJECT: Record<string, string> = {
 };
 
 const COMPACT_SUBJECT: Record<string, string> = {
+  Anatomy: 'Anat',
+  Pathology: 'Path',
+  Medicine: 'Med',
+  Surgery: 'Surg',
   Pharmacology: 'Pharmac',
   Physiology: 'Physio',
   Ophthalmology: 'Ophthal',
@@ -36,8 +40,8 @@ const COMPACT_SUBJECT: Record<string, string> = {
   'Obstetrics & Gynaecology': 'OBG',
   'Obstetrics and Gynaecology': 'OBG',
   'Otorhinolaryngology': 'ENT',
-  'General Medicine': 'Medicine',
-  'General Surgery': 'Surgery',
+  'General Medicine': 'Med',
+  'General Surgery': 'Surg',
 };
 
 export const REF_W = 350;
@@ -54,16 +58,10 @@ export function pickLabel(subject: string, tileW: number, _tileH: number): {text
     (v, idx, arr): v is string => Boolean(v) && arr.indexOf(v) === idx,
   );
   const avail = Math.max(0, tileW - TILE_H_INSET);
-  // First try 12px font
+  // Measure all candidates at 12px (--text-xs floor; never step below 12px).
   for (const cand of candidates) {
     if (cand.length * 12 * GLYPH_WIDTH_EM <= avail) {
       return {text: cand, small: false};
-    }
-  }
-  // Then try 10px font
-  for (const cand of candidates) {
-    if (cand.length * 10 * GLYPH_WIDTH_EM <= avail) {
-      return {text: cand, small: true};
     }
   }
   return {text: candidates[candidates.length - 1], small: true};
