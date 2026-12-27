@@ -53,7 +53,8 @@ export type HuntItem={itemId:string;versionId:string;selectionKind:'single'|'mul
 export type Mode='practice'|'retest'|'hunt'|'daily'|'diagnostic'|'recheck';
 /** A question before it is answered: no key, no rationales. */
 export type QuizItem=HuntItem&{subject:string|null;intervalPreview?:IntervalPreview|null};
-export type Daily={items:QuizItem[];due:number;fresh:number;doneToday:number;size:number;extra:boolean};
+export type DailyEmptyReason='daily_target_done'|'cap_reached'|'no_items_available';
+export type Daily={items:QuizItem[];due:number;fresh:number;doneToday:number;doneReviewsToday?:number;doneNewToday?:number;size:number;extra:boolean;emptyReason?:DailyEmptyReason|null};
 export type Diagnostic={kind:'baseline'|'recheck';total:number;answeredBefore:number;items:QuizItem[]};
 export type SubjectScore={subject:string;answered:number;correct:number};
 export type ConfidenceCounts={right:number;wrong:number};

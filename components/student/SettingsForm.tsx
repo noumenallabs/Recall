@@ -35,6 +35,7 @@ import {
   getReminderRowSummary,
   isValidTimeZone,
 } from '../../lib/reminder-schedule';
+import {createSettingsSaveCoordinator, type SettingsSaveCoordinator} from '../../lib/settings-save';
 import {useStudentActions} from './actions-context';
 import {HOME_TOUR_KEY} from './home-tour-key';
 import {clearRecallStorage} from './ProfileScope';
@@ -258,13 +259,19 @@ export function SettingsForm({
   const [deleting, setDeleting] = useState(false);
   const [deleted, setDeleted] = useState(false);
   const saveSeqRef = useRef(0);
-  const srTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const mountedRef = useRef(true);
+  const coordinatorRef = useRef<SettingsSaveCoordinator<PrefsSnapshot> | null>(null);
+  const actRef = useRef(act);
+  actRef.current = act;
+  const restorePrefsRef = useRef<(prev: PrefsSnapshot) => void>(() => {});
+  const announcePoliteRef = useRef(announcePolite);
+  announcePoliteRef.current = announcePolite;
+  const announceAssertiveRef = useRef(announceAssertive);
+  announceAssertiveRef.current = announceAssertive;
 
-  useEffect(() => {
-    return () => {
-      if (srTimerRef.current) clearTimeout(srTimerRef.current);
-    };
-  }, []);
+  // True while Settings itself writes the theme or text size, so the listener below can tell
+  // its own changes from ones made elsewhere (another tab, the reading menu).
+  const ownReadingWriteRef = useRef(false);
 
   const examDateSummary = targetSitting
     ? `${formatExamDateCountdown(targetSitting, today)} · Synced with Home and Mark sheet`
@@ -285,6 +292,108 @@ export function SettingsForm({
     leechThreshold: number;
     leechAction: LeechAction;
   };
+
+  function getCoordinator(): SettingsSaveCoordinator<PrefsSnapshot> {
+    if (!coordinatorRef.current) {
+      coordinatorRef.current = createSettingsSaveCoordinator<PrefsSnapshot>({
+        initialConfirmed: {
+          exam: initial.exam,
+          showMarks: initial.showMarks,
+          reminder: initial.reminder ?? '',
+          reminderTz: initial.reminderTz ?? 'Asia/Kolkata',
+          reminderEnabled: Boolean(initial.reminder && initial.reminderEnabled),
+          reminderChannel: initial.reminderChannel ?? (guest ? 'push' : 'email'),
+          theme: initial.theme ?? 'system',
+          textSize: initial.textSize ?? 'm',
+          dailyNewCap: initial.dailyNewCap ?? null,
+          dailyReviewCap: initial.dailyReviewCap ?? null,
+          desiredRetention: initial.desiredRetention ?? 90,
+          leechThreshold: initial.leechThreshold ?? 8,
+          leechAction: initial.leechAction ?? 'suspend',
+        },
+        save: (next) =>
+          actRef.current.setPrefsAction({
+            exam: next.exam,
+            showMarks: next.showMarks,
+            reminder: next.reminder === '' ? null : next.reminder,
+            reminderTz: next.reminderTz,
+            reminderEnabled: next.reminder === '' ? false : next.reminderEnabled,
+            reminderChannel: next.reminderChannel,
+            theme: readThemePref(),
+            textSize: readTextSizePref(),
+            dailyNewCap: next.dailyNewCap,
+            dailyReviewCap: next.dailyReviewCap,
+            desiredRetention: next.desiredRetention,
+            leechThreshold: next.leechThreshold,
+            leechAction: next.leechAction,
+          }),
+        onStart: () => {
+          if (!mountedRef.current) return;
+          setSaving(true);
+          setStatus(null);
+        },
+        onSuccess: () => {
+          if (!mountedRef.current) return;
+          setStatus({tone: 'ok', text: 'Saved.'});
+          announcePoliteRef.current('Saved.');
+        },
+        onFailure: ({confirmed, message}) => {
+          if (!mountedRef.current) return;
+          restorePrefsRef.current(confirmed);
+          setStatus({tone: 'error', text: message});
+          announceAssertiveRef.current(message);
+        },
+        onSettled: () => {
+          if (!mountedRef.current) return;
+          setSaving(false);
+        },
+      });
+    }
+    return coordinatorRef.current;
+  }
+
+  function flushPendingNumericSave() {
+    void coordinatorRef.current?.flushPending();
+  }
+
+  useEffect(() => {
+    mountedRef.current = true;
+    const onPageHide = () => {
+      void coordinatorRef.current?.flushPending();
+    };
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+        void coordinatorRef.current?.flushPending();
+      }
+    };
+    window.addEventListener('pagehide', onPageHide);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => {
+      window.removeEventListener('pagehide', onPageHide);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      mountedRef.current = false;
+      void coordinatorRef.current?.flushPending();
+    };
+  }, []);
+
+  // Theme and text size live on the device. A change made elsewhere is the value to keep if a later save fails.
+  useEffect(() => {
+    const sync = () => {
+      if (ownReadingWriteRef.current) return;
+      getCoordinator().patchConfirmed({theme: readThemePref(), textSize: readTextSizePref()});
+    };
+    sync();
+    return subscribeReadingPrefs(sync);
+  }, []);
+
+  function writeReadingPref(write: () => void) {
+    ownReadingWriteRef.current = true;
+    try {
+      write();
+    } finally {
+      ownReadingWriteRef.current = false;
+    }
+  }
 
   function currentPrefs(): PrefsSnapshot {
     return {
@@ -311,8 +420,8 @@ export function SettingsForm({
     setReminderTz(prev.reminderTz);
     setReminderEnabled(prev.reminderEnabled);
     setReminderChannel(prev.reminderChannel);
-    if (readThemePref() !== prev.theme) writeThemePref(prev.theme);
-    if (readTextSizePref() !== prev.textSize) writeTextSizePref(prev.textSize);
+    if (readThemePref() !== prev.theme) writeReadingPref(() => writeThemePref(prev.theme));
+    if (readTextSizePref() !== prev.textSize) writeReadingPref(() => writeTextSizePref(prev.textSize));
     setDailyNewCap(prev.dailyNewCap);
     setDailyReviewCap(prev.dailyReviewCap);
     setNewCapInput(prev.dailyNewCap === null ? '' : String(prev.dailyNewCap));
@@ -321,64 +430,18 @@ export function SettingsForm({
     setLeechThreshold(prev.leechThreshold);
     setLeechThresholdInput(String(prev.leechThreshold));
     setLeechAction(prev.leechAction);
+    setNewCapError(null);
+    setReviewCapError(null);
+    setLeechThresholdError(null);
   }
+  restorePrefsRef.current = restorePrefs;
 
   const tzOptions = COMMON_TIMEZONES.includes(reminderTz)
     ? COMMON_TIMEZONES
     : [reminderTz, ...COMMON_TIMEZONES];
 
-  async function savePrefs(next: PrefsSnapshot, prev: PrefsSnapshot): Promise<boolean> {
-    const seq = ++saveSeqRef.current;
-    const themeChanged = next.theme !== prev.theme;
-    const textSizeChanged = next.textSize !== prev.textSize;
-    const liveTheme = themeChanged ? next.theme : readThemePref();
-    const liveTextSize = textSizeChanged ? next.textSize : readTextSizePref();
-    setSaving(true);
-    setStatus(null);
-    try {
-      const r = await act.setPrefsAction({
-        exam: next.exam,
-        showMarks: next.showMarks,
-        reminder: next.reminder === '' ? null : next.reminder,
-        reminderTz: next.reminderTz,
-        reminderEnabled: next.reminder === '' ? false : next.reminderEnabled,
-        reminderChannel: next.reminderChannel,
-        theme: liveTheme,
-        textSize: liveTextSize,
-        dailyNewCap: next.dailyNewCap,
-        dailyReviewCap: next.dailyReviewCap,
-        desiredRetention: next.desiredRetention,
-        leechThreshold: next.leechThreshold,
-        leechAction: next.leechAction,
-      });
-      if (seq !== saveSeqRef.current) return false;
-      if (r.ok) {
-        setStatus({tone: 'ok', text: 'Saved.'});
-        announcePolite('Saved.');
-        return true;
-      }
-      restorePrefs({
-        ...prev,
-        theme: themeChanged ? prev.theme : readThemePref(),
-        textSize: textSizeChanged ? prev.textSize : readTextSizePref(),
-      });
-      setStatus({tone: 'error', text: r.message});
-      announceAssertive(r.message);
-      return false;
-    } catch {
-      if (seq !== saveSeqRef.current) return false;
-      const msg = 'Could not save settings. Check your connection and try again.';
-      restorePrefs({
-        ...prev,
-        theme: themeChanged ? prev.theme : readThemePref(),
-        textSize: textSizeChanged ? prev.textSize : readTextSizePref(),
-      });
-      setStatus({tone: 'error', text: msg});
-      announceAssertive(msg);
-      return false;
-    } finally {
-      if (seq === saveSeqRef.current) setSaving(false);
-    }
+  async function savePrefs(next: PrefsSnapshot, _prev?: PrefsSnapshot): Promise<boolean> {
+    return getCoordinator().saveImmediate(next);
   }
 
   function handleExam(nextExam: Prefs['exam']) {
@@ -439,14 +502,14 @@ export function SettingsForm({
   function handleTheme(nextTheme: ThemePref) {
     if (nextTheme === theme) return;
     const prev = currentPrefs();
-    writeThemePref(nextTheme);
+    writeReadingPref(() => writeThemePref(nextTheme));
     void savePrefs({...prev, theme: nextTheme}, prev);
   }
 
   function handleTextSize(nextSize: TextSizePref) {
     if (nextSize === textSize) return;
     const prev = currentPrefs();
-    writeTextSizePref(nextSize);
+    writeReadingPref(() => writeTextSizePref(nextSize));
     void savePrefs({...prev, textSize: nextSize}, prev);
   }
 
@@ -512,100 +575,98 @@ export function SettingsForm({
     }
   }
 
-  function scheduleNumericSave(next: PrefsSnapshot, prev: PrefsSnapshot) {
-    if (srTimerRef.current) clearTimeout(srTimerRef.current);
-    srTimerRef.current = setTimeout(() => {
-      srTimerRef.current = null;
-      void savePrefs(next, prev);
-    }, 350);
+  function scheduleNumericSave(next: PrefsSnapshot) {
+    getCoordinator().scheduleDebounced(next);
   }
 
   function handleNewCapChange(raw: string) {
     setNewCapInput(raw);
+    const coordinator = getCoordinator();
     const trimmed = raw.trim();
     if (trimmed === '') {
       setNewCapError(null);
-      if (dailyNewCap === null) return;
-      const prev = currentPrefs();
+      if (dailyNewCap === null && coordinator.getConfirmed().dailyNewCap === null && !coordinator.hasPending()) return;
       setDailyNewCap(null);
-      scheduleNumericSave({...prev, dailyNewCap: null}, prev);
+      scheduleNumericSave({...currentPrefs(), dailyNewCap: null});
       return;
     }
     if (!/^\d+$/.test(trimmed)) {
+      coordinator.cancelPending();
       setNewCapError('New questions per day must be a whole number between 0 and 200.');
       return;
     }
     const parsed = Number(trimmed);
     if (parsed < 0 || parsed > 200) {
+      coordinator.cancelPending();
       setNewCapError('New questions per day must be between 0 and 200.');
       return;
     }
     setNewCapError(null);
-    if (parsed === dailyNewCap) return;
-    const prev = currentPrefs();
+    if (parsed === dailyNewCap && parsed === coordinator.getConfirmed().dailyNewCap && !coordinator.hasPending()) return;
     setDailyNewCap(parsed);
-    scheduleNumericSave({...prev, dailyNewCap: parsed}, prev);
+    scheduleNumericSave({...currentPrefs(), dailyNewCap: parsed});
   }
 
   function handleReviewCapChange(raw: string) {
     setReviewCapInput(raw);
+    const coordinator = getCoordinator();
     const trimmed = raw.trim();
     if (trimmed === '') {
       setReviewCapError(null);
-      if (dailyReviewCap === null) return;
-      const prev = currentPrefs();
+      if (dailyReviewCap === null && coordinator.getConfirmed().dailyReviewCap === null && !coordinator.hasPending()) return;
       setDailyReviewCap(null);
-      scheduleNumericSave({...prev, dailyReviewCap: null}, prev);
+      scheduleNumericSave({...currentPrefs(), dailyReviewCap: null});
       return;
     }
     if (!/^\d+$/.test(trimmed)) {
+      coordinator.cancelPending();
       setReviewCapError('Maximum reviews per day must be a whole number between 1 and 500.');
       return;
     }
     const parsed = Number(trimmed);
     if (parsed < 1 || parsed > 500) {
+      coordinator.cancelPending();
       setReviewCapError('Maximum reviews per day must be between 1 and 500.');
       return;
     }
     setReviewCapError(null);
-    if (parsed === dailyReviewCap) return;
-    const prev = currentPrefs();
+    if (parsed === dailyReviewCap && parsed === coordinator.getConfirmed().dailyReviewCap && !coordinator.hasPending()) return;
     setDailyReviewCap(parsed);
-    scheduleNumericSave({...prev, dailyReviewCap: parsed}, prev);
+    scheduleNumericSave({...currentPrefs(), dailyReviewCap: parsed});
   }
 
   function handleDesiredRetention(nextStr: string) {
     const parsed = Number(nextStr);
     if (!Number.isInteger(parsed) || parsed < 75 || parsed > 95 || parsed === desiredRetention) return;
-    const prev = currentPrefs();
     setDesiredRetention(parsed);
-    void savePrefs({...prev, desiredRetention: parsed}, prev);
+    void savePrefs({...currentPrefs(), desiredRetention: parsed});
   }
 
   function handleLeechThresholdChange(raw: string) {
     setLeechThresholdInput(raw);
+    const coordinator = getCoordinator();
     const trimmed = raw.trim();
     if (!/^\d+$/.test(trimmed)) {
+      coordinator.cancelPending();
       setLeechThresholdError('Leech threshold must be between 2 and 20 lapses.');
       return;
     }
     const parsed = Number(trimmed);
     if (parsed < 2 || parsed > 20) {
+      coordinator.cancelPending();
       setLeechThresholdError('Leech threshold must be between 2 and 20 lapses.');
       return;
     }
     setLeechThresholdError(null);
-    if (parsed === leechThreshold) return;
-    const prev = currentPrefs();
+    if (parsed === leechThreshold && parsed === coordinator.getConfirmed().leechThreshold && !coordinator.hasPending()) return;
     setLeechThreshold(parsed);
-    scheduleNumericSave({...prev, leechThreshold: parsed}, prev);
+    scheduleNumericSave({...currentPrefs(), leechThreshold: parsed});
   }
 
   function handleLeechAction(nextAction: LeechAction) {
     if (nextAction === leechAction) return;
-    const prev = currentPrefs();
     setLeechAction(nextAction);
-    void savePrefs({...prev, leechAction: nextAction}, prev);
+    void savePrefs({...currentPrefs(), leechAction: nextAction});
   }
 
   const srSummary = `${
@@ -1314,6 +1375,7 @@ export function SettingsForm({
                     placeholder="Auto"
                     value={newCapInput}
                     onChange={(e) => handleNewCapChange(e.target.value)}
+                    onBlur={flushPendingNumericSave}
                     error={newCapError}
                     aria-describedby="sr-caps-hint"
                     className="rd-set-sr-field"
@@ -1326,6 +1388,7 @@ export function SettingsForm({
                     placeholder="Auto"
                     value={reviewCapInput}
                     onChange={(e) => handleReviewCapChange(e.target.value)}
+                    onBlur={flushPendingNumericSave}
                     error={reviewCapError}
                     aria-describedby="sr-caps-hint"
                     className="rd-set-sr-field"
@@ -1368,6 +1431,7 @@ export function SettingsForm({
                     max={20}
                     value={leechThresholdInput}
                     onChange={(e) => handleLeechThresholdChange(e.target.value)}
+                    onBlur={flushPendingNumericSave}
                     error={leechThresholdError}
                     aria-describedby="leech-threshold-desc leech-threshold-unit"
                     className="rd-set-sr-field rd-set-sr-field--compact"
