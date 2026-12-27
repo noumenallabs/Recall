@@ -24,7 +24,7 @@ async function expectQueueHints(page: Page, bury: string | null, suspend: string
 }
 
 test('disabling Keyboard shortcuts in Settings persists and blocks single-character keys in QuizFlow while keeping Enter and arrow keys active', async ({page}, info) => {
-  await page.goto('/preview/settings');
+  await page.goto('/preview/settings', {waitUntil: 'networkidle'});
   const toggle = page.getByRole('switch', {name: 'Keyboard shortcuts'});
   await expect(toggle).toBeVisible();
   await expect(toggle).toHaveAttribute('aria-checked', 'true');
@@ -46,7 +46,7 @@ test('disabling Keyboard shortcuts in Settings persists and blocks single-charac
   await expect(page.getByRole('switch', {name: 'Keyboard shortcuts'})).toHaveAttribute('aria-checked', 'false');
 
   // In QuizFlow, single-character keys (1-9, A-H, S/U/G, Shift+B, Shift+S) must not fire when shortcuts are off.
-  await page.goto('/preview/practice');
+  await page.goto('/preview/practice', {waitUntil: 'networkidle'});
   const firstOption = page.getByRole('radio', {name: /Fixture option one/});
   const secondOption = page.getByRole('radio', {name: /Fixture option two/});
   await expect(firstOption).toBeVisible();
@@ -98,12 +98,12 @@ test('disabling Keyboard shortcuts in Settings persists and blocks single-charac
   await expect(page.getByText('Fixture question 2:')).toBeVisible();
 
   // Re-enable shortcuts in Settings and verify 1/A/S and review action shortcuts work again.
-  await page.goto('/preview/settings');
+  await page.goto('/preview/settings', {waitUntil: 'networkidle'});
   await page.getByRole('switch', {name: 'Keyboard shortcuts'}).click();
   await expect(page.getByRole('switch', {name: 'Keyboard shortcuts'})).toHaveAttribute('aria-checked', 'true');
   expect(await page.evaluate((k) => window.localStorage.getItem(k), STORAGE_KEY)).toBe('true');
 
-  await page.goto('/preview/practice');
+  await page.goto('/preview/practice', {waitUntil: 'networkidle'});
   await expect(page.getByRole('radio', {name: /Fixture option one/})).toHaveAttribute('aria-keyshortcuts', 'A');
   await expectQueueHints(page, 'Shift+B', 'Shift+S');
   await page.keyboard.press('1');
@@ -123,7 +123,7 @@ test('disabling Keyboard shortcuts in Settings persists and blocks single-charac
 
 test('StudyFlow and HuntFlow respect the Keyboard shortcuts toggle via usePracticeSession and useReviewShortcuts', async ({page}) => {
   // Enabled by default: StudyFlow read-phase hints and Space shortcut work, and test-phase shortcuts work.
-  await page.goto('/preview/study');
+  await page.goto('/preview/study', {waitUntil: 'networkidle'});
   const testMeBtn = page.getByRole('button', {name: /Test me/});
   await expectQueueHints(page, 'b', 'Shift+S');
   await expect(testMeBtn).toHaveAttribute('aria-keyshortcuts', 'Space Enter');
@@ -136,7 +136,7 @@ test('StudyFlow and HuntFlow respect the Keyboard shortcuts toggle via usePracti
   await expect(page.getByRole('radio', {name: /Fixture option two/})).toHaveAttribute('aria-checked', 'true');
 
   // HuntFlow option shortcut also works when enabled.
-  await page.goto('/preview/hunt');
+  await page.goto('/preview/hunt', {waitUntil: 'networkidle'});
   await page.getByRole('button', {name: /Start 5 questions/}).click();
   await expect(page.locator('.q2-question')).toBeVisible();
   await expect(page.getByRole('radio', {name: /Fixture option one/})).toHaveAttribute('aria-keyshortcuts', 'A');
@@ -145,7 +145,7 @@ test('StudyFlow and HuntFlow respect the Keyboard shortcuts toggle via usePracti
 
   // Disable shortcuts and verify StudyFlow (read, test, reveal) and HuntFlow block single-key shortcuts and hide hints.
   await page.evaluate((k) => window.localStorage.setItem(k, 'false'), STORAGE_KEY);
-  await page.goto('/preview/study');
+  await page.goto('/preview/study', {waitUntil: 'networkidle'});
 
   const disabledTestMe = page.getByRole('button', {name: /Test me/});
   await expectQueueHints(page, null, null);
@@ -181,7 +181,7 @@ test('StudyFlow and HuntFlow respect the Keyboard shortcuts toggle via usePracti
   await page.keyboard.press('Shift+S');
   await expect(page.locator('.student-reveal__verdict')).toBeVisible();
 
-  await page.goto('/preview/hunt');
+  await page.goto('/preview/hunt', {waitUntil: 'networkidle'});
   await page.getByRole('button', {name: /Start 5 questions/}).click();
   await expect(page.getByRole('radio', {name: /Fixture option one/})).not.toHaveAttribute('aria-keyshortcuts');
   await page.keyboard.press('1');
@@ -189,7 +189,7 @@ test('StudyFlow and HuntFlow respect the Keyboard shortcuts toggle via usePracti
 });
 
 test('Delete everything in Settings clears recall.shortcuts.v1 from localStorage', async ({page}) => {
-  await page.goto('/preview/settings');
+  await page.goto('/preview/settings', {waitUntil: 'networkidle'});
   await page.getByRole('switch', {name: 'Keyboard shortcuts'}).click();
   expect(await page.evaluate((k) => window.localStorage.getItem(k), STORAGE_KEY)).toBe('false');
 
@@ -201,7 +201,7 @@ test('Delete everything in Settings clears recall.shortcuts.v1 from localStorage
 });
 
 test('Lab values drawer suppresses single-key shortcuts on unit toggles and close button while keeping Escape and Shift+L active', async ({page}, info) => {
-  await page.goto('/preview/practice');
+  await page.goto('/preview/practice', {waitUntil: 'networkidle'});
   const firstOption = page.getByRole('radio', {name: /Fixture option one/});
   const secondOption = page.getByRole('radio', {name: /Fixture option two/});
   const sureRadio = page.getByRole('radio', {name: /^Sure/});
@@ -284,7 +284,7 @@ test('Lab values drawer suppresses single-key shortcuts on unit toggles and clos
   }
 
   // Also verify HuntFlow (usePracticeSession) suppresses shortcuts when focused on unit toggle or close button.
-  await page.goto('/preview/hunt');
+  await page.goto('/preview/hunt', {waitUntil: 'networkidle'});
   await page.getByRole('button', {name: /Start 5 questions/}).click();
   const huntFirstOption = page.getByRole('radio', {name: /Fixture option one/});
   await expect(huntFirstOption).toBeVisible();
@@ -306,7 +306,7 @@ test('Lab values drawer suppresses single-key shortcuts on unit toggles and clos
 });
 
 test('ServerMockFlow supports keyboard-only answering, strikeout, mark, clear, navigation, ExamTools Shift+C coexistence, and Settings suppression', async ({page}, info) => {
-  await page.goto('/preview/mock?mode=server');
+  await page.goto('/preview/mock?mode=server', {waitUntil: 'networkidle'});
   await expect(page.getByText('Fixture question 1:')).toBeVisible();
 
   const optA = page.getByRole('radio', {name: /Fixture option one/});
@@ -384,11 +384,11 @@ test('ServerMockFlow supports keyboard-only answering, strikeout, mark, clear, n
   await expect(page.getByText('Fixture question 2:')).toBeVisible();
 
   // Disable shortcuts in Settings and verify single-character shortcuts and hints are suppressed while Enter stays active.
-  await page.goto('/preview/settings');
+  await page.goto('/preview/settings', {waitUntil: 'networkidle'});
   await page.getByRole('switch', {name: 'Keyboard shortcuts'}).click();
   await expect(page.getByRole('switch', {name: 'Keyboard shortcuts'})).toHaveAttribute('aria-checked', 'false');
 
-  await page.goto('/preview/mock?mode=server');
+  await page.goto('/preview/mock?mode=server', {waitUntil: 'networkidle'});
   await expect(page.getByText('Fixture question 1:')).toBeVisible();
   await expect(optA).not.toHaveAttribute('aria-keyshortcuts');
   await expect(sureRadio).not.toHaveAttribute('aria-keyshortcuts');
@@ -412,7 +412,7 @@ test('ServerMockFlow supports keyboard-only answering, strikeout, mark, clear, n
 });
 
 test('MockReviewClient supports J/N and K/P card navigation and respects note editor focus and Settings toggle', async ({page}, info) => {
-  await page.goto('/preview/mock-review');
+  await page.goto('/preview/mock-review', {waitUntil: 'networkidle'});
   const cards = page.locator('.mp-review-list > .mp-review-card');
   await expect(cards).toHaveCount(2);
 
@@ -440,7 +440,7 @@ test('MockReviewClient supports J/N and K/P card navigation and respects note ed
 
   // Disable shortcuts and verify j/n do not move focus.
   await page.evaluate((k) => window.localStorage.setItem(k, 'false'), STORAGE_KEY);
-  await page.goto('/preview/mock-review');
+  await page.goto('/preview/mock-review', {waitUntil: 'networkidle'});
   await expect(cards).toHaveCount(2);
   await page.keyboard.press('j');
   await expect(cards.nth(0)).not.toBeFocused();
