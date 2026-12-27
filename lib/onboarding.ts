@@ -41,7 +41,7 @@ export interface SittingMonthOption {
   label: string;
 }
 
-export const ALLOWED_STUDENT_ROUTES = [
+const ALLOWED_STUDENT_ROUTES = [
   '/',
   '/diagnostic',
   '/log',

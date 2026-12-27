@@ -6,7 +6,7 @@ const src = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 
 test('shared RadioGroup primitive and hook are exported from components/ui', () => {
   const radioGroup = src('components/ui/RadioGroup.tsx');
-  assert.match(radioGroup, /export function useRovingRadioGroup/);
+  assert.match(radioGroup, /function useRovingRadioGroup/);
   assert.match(radioGroup, /export function RadioGroup/);
   assert.match(radioGroup, /ArrowRight/);
   assert.match(radioGroup, /ArrowDown/);
@@ -18,7 +18,7 @@ test('shared RadioGroup primitive and hook are exported from components/ui', () 
   assert.match(radioGroup, /tabIndex:\s*index === rovingIndex \? 0 : -1/);
 
   const uiIndex = src('components/ui/index.ts');
-  assert.match(uiIndex, /export \{RadioGroup, useRovingRadioGroup\} from '\.\/RadioGroup'/);
+  assert.match(uiIndex, /export \{RadioGroup\} from '\.\/RadioGroup'/);
 });
 
 test('all five student flows use shared RadioGroup and preserve multi-select checkboxes', () => {

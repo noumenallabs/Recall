@@ -6,7 +6,7 @@ import {ClipboardList, FileCheck2, HelpCircle, Home, Library, Settings, type Luc
 import {cx} from './cx';
 import {useTabWarmup} from './useTabWarmup';
 
-export const NAV_ITEMS: ReadonlyArray<{href: string; label: string; icon: LucideIcon}> = [
+const NAV_ITEMS: ReadonlyArray<{href: string; label: string; icon: LucideIcon}> = [
   {href: '/', label: 'Home', icon: Home},
   {href: '/bank', label: 'Questions', icon: Library},
   {href: '/traps', label: 'My tests', icon: ClipboardList},

@@ -1,9 +1,7 @@
-export const OFFLINE_QUEUE_KEY: string;
 export const OFFLINE_QUEUE_TTL_MS: number;
 export const GUEST_RENEWAL_COOKIE: string;
 export const OFFLINE_SYNC_RECEIPT_KEY: string;
 export const OFFLINE_SYNC_RECEIPT_TTL_MS: number;
-export const MAX_QUEUE_ITEMS: number;
 
 export interface OfflineAction {
   idempotencyKey: string;

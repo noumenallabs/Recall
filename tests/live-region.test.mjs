@@ -21,7 +21,7 @@ test('LiveRegion exports LiveRegionProvider and useAnnouncer with polite and ass
   assert.match(live, /NOOP_ANNOUNCER/);
 
   const uiIndex = src('components/ui/index.ts');
-  assert.match(uiIndex, /export \{LiveRegionProvider, useAnnouncer\} from '\.\/LiveRegion'/);
+  assert.match(uiIndex, /export \{useAnnouncer\} from '\.\/LiveRegion'/);
 
   const rootLayout = src('app/layout.tsx');
   assert.match(rootLayout, /LiveRegionProvider/);

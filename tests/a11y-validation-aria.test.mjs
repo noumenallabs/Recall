@@ -11,7 +11,6 @@ test('Field.tsx supports required indicator, aria-required, and TextareaField', 
   assert.match(field, /ui-field__req/);
   assert.match(field, /aria-required=\{required \|\| undefined\}/);
   assert.match(field, /export function TextareaField/);
-  assert.match(src('components/ui/index.ts'), /TextareaField/);
 });
 
 test('LogFlow Step 1 enables submit-on-click validation with required cues and auto-expansion', () => {
