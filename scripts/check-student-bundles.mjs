@@ -26,10 +26,17 @@ export const STUDENT_ROUTES = [
   '/settings',
   '/traps',
   '/mock',
+  '/mock/review/[session]',
   '/offline-practice',
 ];
 
 const PREVIEW_FIXTURE_RULE = {label: 'PREVIEW_INDEX / previewActions', pattern: 'Fixture concept A'};
+
+const EXAM_TOOL_RULES = [
+  {label: 'lib/lab-values (electrolytes-abg)', pattern: 'electrolytes-abg'},
+  {label: 'LabReferencePanel (Search lab values)', pattern: 'Search lab values'},
+  {label: 'BasicCalculator (Calculator keypad)', pattern: 'Calculator keypad'},
+];
 
 const ROUTE_PURITY_RULES = {
   '/settings': [
@@ -47,7 +54,7 @@ const ROUTE_PURITY_RULES = {
 
 const PURITY_RULES = STUDENT_ROUTES.map((route) => ({
   route,
-  forbidden: [PREVIEW_FIXTURE_RULE, ...(ROUTE_PURITY_RULES[route] ?? [])],
+  forbidden: [PREVIEW_FIXTURE_RULE, ...EXAM_TOOL_RULES, ...(ROUTE_PURITY_RULES[route] ?? [])],
 }));
 
 function parseArgs(argv) {

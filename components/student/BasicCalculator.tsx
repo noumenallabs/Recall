@@ -24,11 +24,34 @@ export type BasicCalculatorProps = {
   open: boolean;
   isDesktop: boolean;
   onClose: () => void;
+  initialState?: CalculatorState | null;
+  onStateChange?: (state: CalculatorState) => void;
 };
 
-export function BasicCalculator({open, isDesktop, onClose}: BasicCalculatorProps) {
-  const [state, setState] = useState<CalculatorState>(() => createCalculatorState());
+export function BasicCalculator({
+  open,
+  isDesktop,
+  onClose,
+  initialState = null,
+  onStateChange,
+}: BasicCalculatorProps) {
+  const [state, setState] = useState<CalculatorState>(() => initialState ?? createCalculatorState());
   const containerRef = useRef<HTMLDivElement>(null);
+  const stateRef = useRef(state);
+  const onStateChangeRef = useRef(onStateChange);
+
+  stateRef.current = state;
+  onStateChangeRef.current = onStateChange;
+
+  useEffect(() => {
+    onStateChangeRef.current?.(state);
+  }, [state]);
+
+  useEffect(() => {
+    return () => {
+      onStateChangeRef.current?.(stateRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -84,6 +107,8 @@ export function BasicCalculator({open, isDesktop, onClose}: BasicCalculatorProps
     },
     [onClose],
   );
+
+  if (!open) return null;
 
   const hasMemory = state.memory !== 0;
 
@@ -331,8 +356,6 @@ export function BasicCalculator({open, isDesktop, onClose}: BasicCalculatorProps
       </Sheet>
     );
   }
-
-  if (!open) return null;
 
   return (
     <section

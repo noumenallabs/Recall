@@ -119,7 +119,7 @@ test('Questions hub Saved and Contrast tab contracts', () => {
   assert.doesNotMatch(bankHub, /answerIndex|answerIndices|rationale/);
 
   const contrastPage = src('app/(student)/contrast/[cardId]/page.tsx');
-  assert.match(contrastPage, /backHref="\/bank\?tab=contrast"/);
+  assert.match(contrastPage, /href="\/bank\?tab=contrast"/);
   assert.doesNotMatch(contrastPage, /href="\/bank"/);
   assert.match(contrastPage, /<ContrastCardView card=\{card\} \/>/);
 

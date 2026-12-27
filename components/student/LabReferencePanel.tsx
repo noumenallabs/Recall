@@ -24,22 +24,35 @@ export type LabReferencePanelProps = {
   open: boolean;
   isDesktop: boolean;
   onClose: () => void;
+  initialQuery?: string;
+  initialUnits?: LabUnitSystem;
+  onQueryChange?: (query: string) => void;
+  onUnitsChange?: (units: LabUnitSystem) => void;
 };
 
-export function LabReferencePanel({open, isDesktop, onClose}: LabReferencePanelProps) {
-  const [query, setQuery] = useState('');
-  const [units, setUnits] = useState<LabUnitSystem>('conventional');
+export function LabReferencePanel({
+  open,
+  isDesktop,
+  onClose,
+  initialQuery = '',
+  initialUnits = 'conventional',
+  onQueryChange,
+  onUnitsChange,
+}: LabReferencePanelProps) {
+  const [query, setQuery] = useState(initialQuery);
+  const [units, setUnits] = useState<LabUnitSystem>(initialUnits);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const lastAnnouncedQueryRef = useRef(query);
   const {announcePolite} = useAnnouncer();
 
   const {groups, matchCount} = useMemo(() => {
+    if (!open) return {groups: [], matchCount: 0};
     const filtered = filterLabValues(query);
     return {
       groups: groupLabValuesByPanel(filtered),
       matchCount: filtered.length,
     };
-  }, [query]);
+  }, [open, query]);
 
   useEffect(() => {
     if (!open) {
@@ -62,6 +75,18 @@ export function LabReferencePanel({open, isDesktop, onClose}: LabReferencePanelP
     return () => cancelAnimationFrame(frame);
   }, [open, isDesktop]);
 
+  if (!open) return null;
+
+  const handleQueryChange = (next: string) => {
+    setQuery(next);
+    onQueryChange?.(next);
+  };
+
+  const handleUnitsChange = (next: LabUnitSystem) => {
+    setUnits(next);
+    onUnitsChange?.(next);
+  };
+
   const body = (
     <div className="et-labs-body" data-exam-tool="labs">
       <div className="et-labs-controls">
@@ -77,7 +102,7 @@ export function LabReferencePanel({open, isDesktop, onClose}: LabReferencePanelP
             ref={searchInputRef}
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => handleQueryChange(e.target.value)}
             placeholder="Search labs (e.g. HCO3, Na+, albumin)"
             aria-label="Search lab values"
             data-exam-tool="labs-search"
@@ -90,7 +115,7 @@ export function LabReferencePanel({open, isDesktop, onClose}: LabReferencePanelP
           size="compact"
           label="Unit system"
           value={units}
-          onChange={setUnits}
+          onChange={handleUnitsChange}
           items={UNIT_ITEMS}
         />
       </div>
@@ -132,8 +157,6 @@ export function LabReferencePanel({open, isDesktop, onClose}: LabReferencePanelP
       </Sheet>
     );
   }
-
-  if (!open) return null;
 
   return (
     <aside

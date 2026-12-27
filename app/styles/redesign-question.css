@@ -904,6 +904,37 @@
   color: var(--ink);
 }
 
+.et-tool-fallback {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.et-tool-fallback__msg {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.et-tool-fallback__retry {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-s);
+  border: 1px solid var(--control-border);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.et-tool-fallback__retry:hover {
+  background: var(--surface);
+}
+
 /* Desktop right-side non-blocking Lab Reference drawer */
 .et-drawer {
   position: fixed;
