@@ -22,7 +22,7 @@ export default async function MockReviewPage({params}: {params: Promise<{session
   if (items === null) notFound();
 
   return (
-    <main id="main-content" tabIndex={-1} className="student-main">
+    <main id="main-content" tabIndex={-1} className="student-main mp-mock-page">
       <div className="student-stack focus-session">
         <FocusHeader label="Mock review" exitHref="/mock" />
         <h1 className="student-h1">Mock review</h1>

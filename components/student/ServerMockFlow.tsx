@@ -29,6 +29,7 @@ import {
 import {realActions} from './actions';
 import {formatDay} from './format';
 import {ExamTools} from './ExamTools';
+import {FocusHeader} from './FocusHeader';
 import {HighlightableStem} from './HighlightableStem';
 import {ReadingControlsButton} from './ReadingControlsButton';
 
@@ -508,7 +509,8 @@ export function ServerMockFlow({
     const targetSec = timing?.targetSecPerQuestion ?? getTargetSeconds(result.profileId);
 
     return (
-      <div className="student-stack">
+      <div className="student-stack focus-session">
+        <FocusHeader label="Mock results" exitHref="/traps" />
         <header className="student-section">
           <p className="ui-small student-muted">
             {result.customBlock ? 'Custom block · ' : ''}
@@ -991,7 +993,8 @@ export function ServerMockFlow({
 
   // Pre-start screen
   return (
-    <div className="student-stack">
+    <div className="student-stack focus-session">
+      <FocusHeader label="Timed mock" exitHref="/traps" />
       <header className="student-section">
         <h1 className="student-h1">Timed mock</h1>
         <p className="ui-small student-muted">

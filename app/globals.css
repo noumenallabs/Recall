@@ -3981,6 +3981,7 @@ body:has(main .msheet) .ui-appbar__inner { padding-inline: calc(max(0px, 50% - 5
   margin: 0;
   line-height: 1.6;
   font-size: var(--text-base);
+  max-width: 65ch;
 }
 
 .mock-options {
@@ -5457,12 +5458,13 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
 }
 
 /* Mock exam header bar & responsive shell (Phase 4 §7.1) */
+main.mp-mock-page {
+  max-width: var(--container-narrow);
+}
 .mp-mock-bar {
   position: sticky;
   top: 0;
   z-index: var(--z-sticky);
-
-  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;

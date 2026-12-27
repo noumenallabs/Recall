@@ -85,10 +85,39 @@ test('ServerMockFlow uses sticky telemetry bar, .q2-stem, sticky desktop palette
   assert.match(flow, /className="msheet-num"/);
 
   const css = src('app/globals.css');
+  const strippedCss = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  const mockBarBlocks = [...strippedCss.matchAll(/(?:^|[}\s])\.mp-mock-bar\s*\{([^}]*)\}/g)].map((m) => m[1]);
+  assert.ok(mockBarBlocks.length > 0, '.mp-mock-bar rule must exist in app/globals.css');
+  const positionDecls = mockBarBlocks.flatMap((block) =>
+    [...block.matchAll(/(?:^|;)\s*position\s*:\s*([^;]+)/g)].map((m) => m[1].trim()),
+  );
+  assert.deepEqual(
+    positionDecls,
+    ['sticky'],
+    `.mp-mock-bar must declare position: sticky exactly once with no duplicate/overriding position declaration (found: ${JSON.stringify(positionDecls)})`,
+  );
   assert.match(css, /\.mp-mock-bar\s*\{[^}]*position:\s*sticky;[^}]*top:\s*0;[^}]*z-index:\s*var\(--z-sticky\);/);
   assert.match(css, /\.mp-mock-bar__title\s*\{[^}]*font-family:\s*var\(--font-ui\);[^}]*letter-spacing:\s*0;/);
+  assert.match(css, /main\.mp-mock-page\s*\{[^}]*max-width:\s*var\(--container-narrow\);/);
+  assert.match(css, /@media\s*\(min-width:\s*960px\)\s*\{[\s\S]*?main:has\(\.mp-mock-shell\)\s*\{[^}]*--container-wide/);
   assert.match(css, /@media\s*\(min-width:\s*960px\)\s*\{[\s\S]*?\.mp-mock-shell__rail\s*\{[^}]*position:\s*sticky;/);
   assert.match(css, /\.focus-session\[data-mock-active="true"\][^{]*\{[^}]*scroll-margin-top:/);
+});
+
+test('timed mock routes use focus mode, FocusHeader exit links, and unified width scale', () => {
+  const bottomNav = src('components/ui/BottomNav.tsx');
+  assert.match(bottomNav, /const FOCUS_PATHS = \[[^\]]*'\/mock'[^\]]*\]/);
+
+  const serverMock = src('components/student/ServerMockFlow.tsx');
+  assert.equal((serverMock.match(/<FocusHeader\b/g) ?? []).length, 2, 'ServerMockFlow renders FocusHeader on pre-start and results');
+
+  const clientMock = src('components/student/MockExamFlow.tsx');
+  assert.equal((clientMock.match(/<FocusHeader\b/g) ?? []).length, 2, 'MockExamFlow renders FocusHeader on pre-start and results');
+  assert.match(clientMock, /className="student-stack focus-session"\s+data-mock-active="true"/);
+  assert.match(clientMock, /<header className="mp-mock-bar">/);
+
+  assert.match(src('app/(student)/mock/page.tsx'), /className="student-main mp-mock-page"/);
+  assert.match(src('app/(student)/mock/review/[session]/page.tsx'), /className="student-main mp-mock-page"/);
 });
 
 test('MockReviewClient pins filter bar, separates cards with content-visibility, and uses compact 6px option gaps', () => {
