@@ -15,7 +15,6 @@ import {isTextSizePref,isThemePref,TEXT_SIZE_COOKIE,THEME_COOKIE,type TextSizePr
 // skippable: this question cannot be answered now; the flow may move past it.
 type Result<T>={ok:true;data:T}|{ok:false;message:string;skippable?:boolean;sessionExpired?:boolean;versionChanged?:boolean;activeMockConflict?:boolean};
 const uuid=/^[a-f\d]{8}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{12}$/i;
-const hex32=/^[0-9a-f]{32}$/;
 const conceptId=/^[A-Z]{3}-[a-z0-9-]{1,72}$/;
 const date=/^\d{4}-\d{2}-\d{2}$/;
 const text=(v:unknown,max:number)=>typeof v==='string'&&v.trim().length>0&&v.length<=max;
@@ -337,6 +336,15 @@ export async function bankSourceCountsAction(subjects:string[]|null,difficulty:t
   if(fresh!==null)return fresh;
   return traps.bankSourceCounts(clean);
  });
+}
+export async function searchBankQuestionsAction(query:string,limit=8){
+ if(typeof query!=='string')return {ok:false,message:'Enter a search query.'} as const;
+ const trimmed=query.trim();
+ if(trimmed.length<2||trimmed.length>120)
+  return {ok:false,message:'Enter between 2 and 120 characters to search.'} as const;
+ if(!Number.isInteger(limit)||limit<1||limit>20)
+  return {ok:false,message:'Invalid search limit.'} as const;
+ return run(()=>traps.searchBankQuestions(trimmed,limit));
 }
 export async function bankPageAction(input:{
  subjects?:string[]|null;

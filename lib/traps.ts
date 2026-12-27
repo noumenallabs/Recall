@@ -176,9 +176,12 @@ export const home=()=>rpc<Home>('select traps.home() as r',[],'home');
 export const tagMiss=(itemId:string,reason:MissReason)=>exec('select traps.tag_miss($1::uuid,$2) as r',[itemId,reason]);
 export type BankSubject={subject:string;total:number;answered:number;correct:number;wrong:number;concepts:number};
 export type BankConcept={conceptId:string;title:string;total:number;answered:number;correct:number;wrong:number};
+export type BankQuestionMatch={itemId:string;conceptId:string;title:string;subject:string;stemPreview:string};
 export type BankFilter='unseen'|'wrong'|'all';
 export const bankSubjects=()=>rpc<BankSubject[]>('select traps.bank_subjects() as r');
 export const bankConcepts=(subject:string)=>rpc<BankConcept[]>('select traps.bank_concepts($1) as r',[subject]);
+export const searchBankQuestions=(query:string,limit=8)=>
+ rpc<BankQuestionMatch[]>('select traps.search_bank_questions($1,$2) as r',[query,limit]);
 export type ActivityDay={day:string;answered:number;correct:number};
 async function activity(days=14):Promise<ActivityDay[]|null>{
  return optionalRpc<ActivityDay[]>('select traps.activity($1) as r',[days]);

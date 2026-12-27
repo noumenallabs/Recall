@@ -108,6 +108,7 @@ export const bankSourceCountsAction = async () => ok(SOURCE_COUNTS);
 export const bankConceptsAction = async (subject: string) => ok([
   {conceptId: `${subject.slice(0, 3).toUpperCase()}-1`, title: `${subject}: High-yield concept`, total: 6, answered: 5, correct: 2, wrong: 3},
 ]);
+export const searchBankQuestionsAction = async () => ok([]);
 
 const paged = (qs: SampleQuestion[]): PagedQuizItem[] => qs.map((q, i) => ({...asQuiz(q), posHash: String(i).padStart(32, '0')}));
 export const bankPageAction = async () =>

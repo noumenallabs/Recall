@@ -219,6 +219,40 @@ export const previewActions: StudentActions = {
     ok: true,
     data: {unseen: 12, wrong: 4, guessed_right: 2, confident_miss: 1, due_week: 5, saved: 3, all: 20},
   }),
+  searchBankQuestionsAction: async (query, limit = 8) => {
+    await wait();
+    const trimmed = query.trim().toLowerCase();
+    if (trimmed.length < 2) return {ok: true, data: []};
+    const tokens = trimmed.split(/\s+/).filter(Boolean);
+    const fixtures = [
+      {
+        itemId: '00000000-0000-4000-8000-0000000000a1',
+        conceptId: 'FIX-a',
+        title: 'Fixture concept A',
+        subject: 'Medicine',
+        stemPreview: 'A 28-year-old with diabetic ketoacidosis has serum potassium 3.1 mEq/L before insulin infusion. Which step comes first?',
+      },
+      {
+        itemId: '00000000-0000-4000-8000-0000000000a2',
+        conceptId: 'FIX-b',
+        title: 'Fixture concept B',
+        subject: 'Pathology',
+        stemPreview: 'Biopsy of a painless cervical lymph node shows binucleate Reed-Sternberg cells in an inflammatory background.',
+      },
+      {
+        itemId: '00000000-0000-4000-8000-0000000000a3',
+        conceptId: 'FIX-c',
+        title: 'Fixture concept C',
+        subject: 'Pharmacology',
+        stemPreview: 'A patient started on vancomycin develops flushing over the upper trunk and neck during rapid infusion.',
+      },
+    ];
+    const matches = fixtures.filter((item) => {
+      const hay = `${item.stemPreview} ${item.title} ${item.subject}`.toLowerCase();
+      return tokens.every((tok) => hay.includes(tok));
+    });
+    return {ok: true, data: matches.slice(0, Math.min(Math.max(limit, 1), 20))};
+  },
   createCustomRunAction: async (input) => ({
     ok: true,
     data: {

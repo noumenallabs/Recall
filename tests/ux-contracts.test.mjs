@@ -235,14 +235,21 @@ test('TipSlip renders immediately without a reveal delay timer and collapses its
   assert.match(redesignCss, /\.rd-log-tip:empty\s*\{\s*display:\s*none;\s*\}/);
 });
 
-test('BankFilterList surfaces concept index load failures with Retry instead of swallowing errors', () => {
+test('BankFilterList surfaces concept index and question search failures with Retry and debounced stem search', () => {
   const bank = src('components/student/BankFilterList.tsx');
   assert.match(bank, /'idle' \| 'loading' \| 'ready' \| 'error'/);
   assert.doesNotMatch(bank, /\.catch\(\(\) => \{\}\)/);
   assert.match(bank, /role="alert"/);
   assert.match(bank, /onClick=\{requestConceptIndex\}/);
+  assert.match(bank, /onClick=\{retryQuestionSearch\}/);
   assert.match(bank, />[\s\n]*Retry[\s\n]*</);
   assert.match(bank, /Searching concepts…/);
+  assert.match(bank, /Searching questions…/);
+  assert.match(bank, /QUESTION_SEARCH_DEBOUNCE_MS = 250/);
+  assert.match(bank, /questionSeqRef/);
+  assert.match(bank, /aria-label="Matching questions"/);
+  assert.match(bank, />QUESTIONS</);
+  assert.match(bank, /practiceHref\(\{subject: q\.subject, concept: q\.conceptId\}, 'all'\)/);
 });
 
 test('SetBuilder clears stale counts and shows an inline Retry button on count fetch failure', () => {
