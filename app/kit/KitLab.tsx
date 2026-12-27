@@ -20,6 +20,7 @@ import {
   Button,
   Card,
   DateField,
+  DetailShell,
   EmptyState,
   FileUploadButton,
   LinkButton,
@@ -350,6 +351,25 @@ export function KitLab() {
                 <Card as="section" padding="sm"><p className="ui-small">Small padding (12 px).</p></Card>
                 <Card as="article" padding="lg"><p className="ui-small">Large padding (24 px).</p></Card>
                 <Card padding="none"><p className="ui-small" style={{padding: 16}}>No padding on the card itself.</p></Card>
+              </div>
+
+              <div className="kit-section kit-stack">
+                <h3 className="ui-heading">Detail shell</h3>
+                <p className="kit-note">Shared Round 2 drill-down shell with 44px back link, SubjectMark, status tags, and narrow (760px) or wide (1040px) desktop width.</p>
+                <DetailShell
+                  backHref="/bank?tab=contrast"
+                  backLabel="Back to Contrast cards"
+                  subject="Pathology"
+                  tags={<ReviewBadge />}
+                  title="Crohn disease vs Ulcerative colitis"
+                  action={<LinkButton href="/preview/contrast" size="md">Test just this difference</LinkButton>}
+                  width="wide"
+                  headingLevel={2}
+                >
+                  <Card padding="sm">
+                    <p className="ui-small">Detail content renders inside the shell body with consistent Round 2 rhythm.</p>
+                  </Card>
+                </DetailShell>
               </div>
 
               <div className="kit-section kit-stack">

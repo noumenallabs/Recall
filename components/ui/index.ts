@@ -16,6 +16,8 @@ export {BottomNav, TopNav} from './BottomNav';
 export type {BottomNavProps} from './BottomNav';
 export {Card} from './Card';
 export type {CardProps} from './Card';
+export {DetailShell} from './DetailShell';
+export type {DetailShellProps, DetailShellWidth} from './DetailShell';
 export {Stat} from './Stat';
 export type {StatProps} from './Stat';
 export {TextField, NumberField, DateField, SelectField, TextareaField} from './Field';

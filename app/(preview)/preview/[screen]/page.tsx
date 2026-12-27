@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
-import {AppBar, BottomNav, Card, EmptyState, LinkButton, OptionButton, StudentAppBar, SubjectMark, Tag, Timeline} from '../../../../components/ui';
+import {AppBar, BottomNav, Card, DetailShell, EmptyState, LinkButton, OptionButton, StudentAppBar, SubjectMark, Tag, Timeline} from '../../../../components/ui';
 import type {TimelineStep} from '../../../../components/ui';
 import Today from '../../../../components/student/Today';
 import {HuntFlow} from '../../../../components/student/HuntFlow';
@@ -574,20 +574,24 @@ function screen(name: string, query: Record<string, string | string[] | undefine
       return <QuizFlow mode="blind" items={QUIZ} preview />;
     case 'contrast':
       return (
-        <div className="student-stack">
-          <p className="ui-small"><Link className="student-back" href="/bank">Back to Questions</Link></p>
-          <header className="student-section">
-            <div className="student-card-tags">
-              {CONTRAST_CARD.subject ? <Tag>{CONTRAST_CARD.subject}</Tag> : null}
-              <ReviewProvenance basis={CONTRAST_CARD.reviewBasis} />
-            </div>
-            <h1 className="student-h1">{CONTRAST_CARD.titleA} vs {CONTRAST_CARD.titleB}</h1>
-          </header>
-          <div className="mp-contrast-tell">
-            <p className="ui-caption student-muted">The tell</p>
-            <p>{CONTRAST_CARD.tell}</p>
-          </div>
-          <section className="student-section" aria-label="Feature comparison">
+        <DetailShell
+          width="wide"
+          backHref="/bank?tab=contrast"
+          backLabel="Back to Contrast cards"
+          subject={CONTRAST_CARD.subject}
+          tags={<ReviewProvenance basis={CONTRAST_CARD.reviewBasis} />}
+          title={`${CONTRAST_CARD.titleA} vs ${CONTRAST_CARD.titleB}`}
+          action={
+            <LinkButton href="/preview/bank-practice" size="md" className="detail-header-cta">
+              Test just this difference
+            </LinkButton>
+          }
+        >
+          <section className="mp-contrast-tell" aria-label="The tell">
+            <p className="mp-contrast-tell__label">The tell</p>
+            <p className="mp-contrast-tell__body">{CONTRAST_CARD.tell}</p>
+          </section>
+          <Card as="section" padding="none" className="detail-table-card" aria-label="Feature comparison">
             <div className="msheet-table-wrap">
               <table className="mp-contrast-table">
                 <thead>
@@ -608,11 +612,20 @@ function screen(name: string, query: Record<string, string | string[] | undefine
                 </tbody>
               </table>
             </div>
-          </section>
-          <LinkButton href="/preview/bank-practice" size="lg" className="student-cta">
-            Test just this difference
-          </LinkButton>
-        </div>
+          </Card>
+          {CONTRAST_CARD.sources.length > 0 ? (
+            <details className="student-review-details">
+              <summary>Sources</summary>
+              <ul>
+                {CONTRAST_CARD.sources.map((s, idx) => (
+                  <li key={idx}>
+                    <a href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ) : null}
+        </DetailShell>
       );
     case 'practice':
       return <QuizFlow mode="daily" items={QUIZ} answeredBefore={7} preview />;
@@ -649,56 +662,66 @@ function screen(name: string, query: Record<string, string | string[] | undefine
     case 'trap-concept': {
       const doneCount = Math.min(1, CONCEPT_CLEARANCE.sureCorrect.length);
       return (
-        <div className="student-stack">
-          <p className="ui-small"><Link className="student-back" href="/traps">Back to My tests</Link></p>
-          <header className="student-section">
-            <p className="ui-small student-muted">{CONCEPT_CLEARANCE.subject}</p>
-            <h1 className="student-h1">{CONCEPT_CLEARANCE.title}</h1>
-            <div className="student-actions-row">
-              <Tag>{doneCount} of 2 to clear</Tag>
-            </div>
-          </header>
-          <section className="ui-card student-section" aria-label="Clearance rule">
-            <h2 className="ui-heading">How this clears</h2>
-            <p className="ui-num">
-              <strong>{doneCount} of 2</strong> Sure-and-right answers, on different questions, 7 days apart.
+        <DetailShell
+          width="narrow"
+          backHref="/traps"
+          backLabel="Back to My tests"
+          subject={CONCEPT_CLEARANCE.subject}
+          title={CONCEPT_CLEARANCE.title}
+          tags={
+            <Tag>
+              <span className="ui-num">{doneCount}</span> of <span className="ui-num">2</span> to clear
+            </Tag>
+          }
+        >
+          <Card as="section" className="detail-section" aria-label="Clearance rule">
+            <h2 className="detail-section-heading">How this clears</h2>
+            <p>
+              <strong className="ui-num">{doneCount} of 2</strong> Sure-and-right answers, on different questions, 7 days apart.
             </p>
             {CONCEPT_CLEARANCE.nextEligibleOn ? (
               <p className="ui-small student-muted">
-                Next clearing answer counts from <time dateTime={CONCEPT_CLEARANCE.nextEligibleOn}>{formatDay(CONCEPT_CLEARANCE.nextEligibleOn)}</time>.
+                Next clearing answer counts from{' '}
+                <time className="ui-num" dateTime={CONCEPT_CLEARANCE.nextEligibleOn}>{formatDay(CONCEPT_CLEARANCE.nextEligibleOn)}</time>.
               </p>
             ) : null}
-            <LinkButton href="/preview/bank-practice" size="lg" className="student-cta">
-              Retry now
-            </LinkButton>
-          </section>
-          <section className="student-section" aria-label="Why you missed it">
-            <h2 className="ui-heading">Why you missed it</h2>
+            <div className="detail-actions">
+              <LinkButton href="/preview/bank-practice" size="md">
+                Retry now
+              </LinkButton>
+            </div>
+          </Card>
+          <Card as="section" className="detail-section" aria-label="Why you missed it">
+            <h2 className="detail-section-heading">Why you missed it</h2>
             <div className="student-chips">
               {Object.entries(CONCEPT_CLEARANCE.missReasons).map(([key, count]) => (
-                <Tag key={key}>{REASON_LABEL[key] ?? key}: {count}</Tag>
+                <Tag key={key}>
+                  {REASON_LABEL[key] ?? key}: <span className="ui-num">{count}</span>
+                </Tag>
               ))}
             </div>
-          </section>
-          <section className="student-section" aria-label="Attempt history">
-            <h2 className="ui-heading">Recent attempts</h2>
+          </Card>
+          <Card as="section" className="detail-section" aria-label="Attempt history">
+            <h2 className="detail-section-heading">Recent attempts</h2>
             <ul className="student-list">
               {CONCEPT_CLEARANCE.attempts.map((a, idx) => (
                 <li key={`${a.itemId}-${idx}`} className="student-row">
                   <div className="student-row__main">
                     <span className="student-row__title">
-                      {a.correct ? 'Right' : 'Wrong'}{a.confidence ? ` · ${a.confidence}` : ''}
+                      {a.correct ? 'Right' : 'Wrong'}
+                      {a.confidence ? ` · ${CONFIDENCE_LABEL[a.confidence] ?? a.confidence}` : ''}
                     </span>
                     <span className="ui-small student-muted">
-                      {formatDay(a.answeredAt.slice(0, 10))} · {MODE_LABEL[a.mode] ?? a.mode}
+                      <time className="ui-num" dateTime={a.answeredAt.slice(0, 10)}>{formatDay(a.answeredAt.slice(0, 10))}</time> ·{' '}
+                      {MODE_LABEL[a.mode] ?? a.mode}
                       {a.missReason ? ` · ${REASON_LABEL[a.missReason] ?? a.missReason}` : ''}
                     </span>
                   </div>
                 </li>
               ))}
             </ul>
-          </section>
-        </div>
+          </Card>
+        </DetailShell>
       );
     }
     case 'hunt':
