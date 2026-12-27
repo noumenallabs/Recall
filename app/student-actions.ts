@@ -238,6 +238,35 @@ export async function getQuestionNotesAction(itemIds:string[]|null=null){
  }
  return run(()=>traps.getQuestionNotes(itemIds));
 }
+export async function searchQuestionNotesAction(input:{
+ query?:string|null;
+ subject?:string|null;
+ afterUpdatedAt?:string|null;
+ afterItemId?:string|null;
+ limit?:number;
+}={}){
+ const rawQuery=typeof input?.query==='string'?input.query.trim():'';
+ if(rawQuery.length>200)return {ok:false,message:'Keep search queries to 200 characters or fewer.'} as const;
+ const rawSubject=typeof input?.subject==='string'?input.subject.trim():'';
+ const cleanSubject=rawSubject
+  ?((traps.SUBJECTS as readonly string[]).includes(rawSubject)?rawSubject:null)
+  :null;
+ if(rawSubject&&!cleanSubject)return {ok:false,message:'Invalid subject.'} as const;
+ const hasCursorTime=typeof input?.afterUpdatedAt==='string'&&input.afterUpdatedAt.length>0;
+ const hasCursorId=typeof input?.afterItemId==='string'&&input.afterItemId.length>0;
+ if(hasCursorTime!==hasCursorId)return {ok:false,message:'Invalid cursor.'} as const;
+ if(hasCursorTime&&(Number.isNaN(Date.parse(input.afterUpdatedAt!))||!uuid.test(input.afterItemId!)))
+  return {ok:false,message:'Invalid cursor.'} as const;
+ const limit=input?.limit??10;
+ if(!Number.isInteger(limit)||limit<1||limit>50)return {ok:false,message:'Invalid page size.'} as const;
+ return run(()=>traps.searchQuestionNotes({
+  query:rawQuery||null,
+  subject:cleanSubject,
+  afterUpdatedAt:hasCursorTime?input.afterUpdatedAt!:null,
+  afterItemId:hasCursorId?input.afterItemId!:null,
+  limit,
+ }));
+}
 export async function bankSourceCountsAction(subjects:string[]|null,difficulty:traps.BankDifficulty='any'){
  const clean=Array.isArray(subjects)&&subjects.length>0
   ?subjects.filter(s=>(traps.SUBJECTS as readonly string[]).includes(s))

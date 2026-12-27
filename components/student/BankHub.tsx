@@ -7,8 +7,18 @@ import {Chip} from '../ui/Chip';
 import {EmptyState} from '../ui/EmptyState';
 import {SegmentedTabs} from '../ui/SegmentedTabs';
 import {useAnnouncer} from '../ui/LiveRegion';
-import type {BankSourceCounts, BankSubject, ContrastCard, CustomRun, MockProfileId, PagedQuizItem} from '../../lib/traps';
+import type {
+  BankSourceCounts,
+  BankSubject,
+  ContrastCard,
+  CustomRun,
+  MockProfileId,
+  PagedQuizItem,
+  QuestionNoteCursor,
+  QuestionNoteListItem,
+} from '../../lib/traps';
 import {PAGE_FETCH_SIZE, parseCursor, type SetSize} from '../../lib/paged-run';
+import {formatRelativeTime} from '../../lib/custom-runs';
 import {
   contrastSubjects,
   filterContrastCards,
@@ -25,11 +35,18 @@ import {SetBuilder} from './SetBuilder';
 
 const n = (x: number) => x.toLocaleString('en-IN');
 
+function formatNoteUpdated(iso: string, nowMs?: number): string {
+  const rel = formatRelativeTime(iso, nowMs);
+  if (!rel) return '';
+  if (rel === 'Yesterday') return 'Updated yesterday';
+  return `Updated ${rel}`;
+}
+
 export type BankHubActions = Pick<
   StudentActions,
   'bankPageAction' | 'toggleSavedItemAction' | 'createCustomRunAction' | 'dismissCustomRunAction'
 > &
-  Partial<Pick<StudentActions, 'getQuestionNotesAction' | 'saveQuestionNoteAction'>>;
+  Partial<Pick<StudentActions, 'getQuestionNotesAction' | 'saveQuestionNoteAction' | 'searchQuestionNotesAction'>>;
 
 export function BankHub({
   subjects,
@@ -64,6 +81,7 @@ export function BankHub({
   const {announcePolite} = useAnnouncer();
   const [tab, setTab] = useState<BankTab>(initialTab);
   const [savedCount, setSavedCount] = useState<number>(poolCounts?.saved ?? 0);
+  const [notesCount, setNotesCount] = useState<number>(poolCounts?.noted ?? 0);
 
   // Saved tab state (loaded lazily in pages via bankPageAction)
   const [savedSubject, setSavedSubject] = useState<string>('');
@@ -75,18 +93,36 @@ export function BankHub({
   const [savedLoadingMore, setSavedLoadingMore] = useState(false);
   const [savedError, setSavedError] = useState<string | null>(null);
   const [unsavingIds, setUnsavingIds] = useState<Record<string, boolean>>({});
-  const [hasNoteOnly, setHasNoteOnly] = useState(false);
   const [notesByItemId, setNotesByItemId] = useState<Record<string, string | null>>({});
-  const [notesLoaded, setNotesLoaded] = useState(false);
   const [editingNoteId, setEditingNoteId] = useState<string | null>(null);
   const [noteBusyId, setNoteBusyId] = useState<string | null>(null);
   const [noteErrorByItemId, setNoteErrorByItemId] = useState<Record<string, string | null>>({});
+  const fetchedNoteIdsRef = useRef<Set<string>>(new Set());
   const savedRequestRef = useRef(0);
   const savedItemsRef = useRef<PagedQuizItem[]>(savedItems);
   savedItemsRef.current = savedItems;
   const savedPanelRef = useRef<HTMLElement | null>(null);
   const savedItemBtnRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
   const pendingSavedFocusRef = useRef<{type: 'item'; itemId: string} | {type: 'empty'} | null>(null);
+
+  // Notes tab state (server-searched and cursor-paginated via searchQuestionNotesAction)
+  const [notesSubject, setNotesSubject] = useState<string>('');
+  const [notesQuery, setNotesQuery] = useState<string>('');
+  const [notesDebouncedQuery, setNotesDebouncedQuery] = useState<string>('');
+  const [notesItems, setNotesItems] = useState<QuestionNoteListItem[]>([]);
+  const [notesTotalMatching, setNotesTotalMatching] = useState<number>(poolCounts?.noted ?? 0);
+  const [notesNextCursor, setNotesNextCursor] = useState<QuestionNoteCursor | null>(null);
+  const [notesHasMore, setNotesHasMore] = useState(false);
+  const [notesLoadedScope, setNotesLoadedScope] = useState<string | null>(null);
+  const [notesLoading, setNotesLoading] = useState(false);
+  const [notesLoadingMore, setNotesLoadingMore] = useState(false);
+  const [notesError, setNotesError] = useState<string | null>(null);
+  const notesRequestRef = useRef(0);
+  const notesItemsRef = useRef<QuestionNoteListItem[]>(notesItems);
+  notesItemsRef.current = notesItems;
+  const notesPanelRef = useRef<HTMLElement | null>(null);
+  const notesEditBtnRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
+  const pendingNotesFocusRef = useRef<{type: 'item'; itemId: string} | {type: 'empty'} | null>(null);
 
   // Contrast cards tab state
   const [contrastSubject, setContrastSubject] = useState<string | null>(null);
@@ -106,6 +142,7 @@ export function BankHub({
 
   function selectTab(next: BankTab) {
     setTab(next);
+    setEditingNoteId(null);
     if (typeof window === 'undefined') return;
     const url = new URL(window.location.href);
     if (next === 'subjects') {
@@ -182,18 +219,24 @@ export function BankHub({
     fallback?.focus();
   }, [savedItems, savedCount, savedSubject, savedHasMore]);
 
-  // Load personal notes once when the Saved tab is active.
+  // Load personal notes for the currently visible Saved page items (bounded batch).
   useEffect(() => {
-    if (tab !== 'saved' || notesLoaded || savedCount === 0) return;
-    const fetchNotes = act.getQuestionNotesAction ?? (preview ? previewActions.getQuestionNotesAction : realActions.getQuestionNotesAction);
+    if (tab !== 'saved' || savedItems.length === 0) return;
+    const missingIds = savedItems
+      .map((item) => item.itemId)
+      .filter((id) => !fetchedNoteIdsRef.current.has(id));
+    if (missingIds.length === 0) return;
+    for (const id of missingIds) fetchedNoteIdsRef.current.add(id);
+    const fetchNotes =
+      act.getQuestionNotesAction ??
+      (preview ? previewActions.getQuestionNotesAction : realActions.getQuestionNotesAction);
     let alive = true;
-    void fetchNotes(null).then((res) => {
+    void fetchNotes(missingIds).then((res) => {
       if (!alive) return;
-      setNotesLoaded(true);
       if (res.ok && res.data) {
         const next: Record<string, string | null> = {};
-        for (const [id, entry] of Object.entries(res.data)) {
-          next[id] = entry.note;
+        for (const id of missingIds) {
+          next[id] = res.data[id]?.note ?? null;
         }
         setNotesByItemId((prev) => ({...next, ...prev}));
       }
@@ -201,7 +244,98 @@ export function BankHub({
     return () => {
       alive = false;
     };
-  }, [tab, notesLoaded, savedCount, act, preview]);
+  }, [tab, savedItems, act, preview]);
+
+  // Debounce keyword search input in the Notes tab before hitting the server.
+  useEffect(() => {
+    const trimmed = notesQuery.trim();
+    if (trimmed === notesDebouncedQuery) return;
+    const timer = window.setTimeout(() => {
+      setNotesDebouncedQuery(trimmed);
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [notesQuery, notesDebouncedQuery]);
+
+  // Lazy-load and server-search the first page of personal notes when the Notes tab is active.
+  useEffect(() => {
+    if (tab !== 'notes') return;
+    const scopeKey = `${notesSubject}\0${notesDebouncedQuery}`;
+    if (notesCount === 0 && !notesSubject && !notesDebouncedQuery) {
+      setNotesItems([]);
+      setNotesTotalMatching(0);
+      setNotesNextCursor(null);
+      setNotesHasMore(false);
+      setNotesLoadedScope(scopeKey);
+      return;
+    }
+    if (notesLoadedScope === scopeKey) return;
+
+    const searchNotes =
+      act.searchQuestionNotesAction ??
+      (preview ? previewActions.searchQuestionNotesAction : realActions.searchQuestionNotesAction);
+    const reqId = ++notesRequestRef.current;
+    setNotesLoading(true);
+    setNotesError(null);
+    announcePolite(notesDebouncedQuery ? 'Searching personal notes…' : 'Loading personal notes…');
+
+    void searchNotes({
+      query: notesDebouncedQuery || null,
+      subject: notesSubject || null,
+      limit: PAGE_FETCH_SIZE,
+    }).then((res) => {
+      if (reqId !== notesRequestRef.current) return;
+      setNotesLoading(false);
+      if (!res.ok) {
+        setNotesError(res.message);
+        return;
+      }
+      setNotesItems(res.data.items);
+      setNotesTotalMatching(res.data.totalMatching);
+      setNotesCount(res.data.totalNotes);
+      setNotesNextCursor(res.data.nextCursor);
+      setNotesHasMore(res.data.hasMore);
+      setNotesLoadedScope(scopeKey);
+      setNotesByItemId((prev) => {
+        const merged = {...prev};
+        for (const item of res.data.items) {
+          merged[item.itemId] = item.note;
+          fetchedNoteIdsRef.current.add(item.itemId);
+        }
+        return merged;
+      });
+      if (res.data.items.length === 0) {
+        if (notesDebouncedQuery) {
+          announcePolite(`No personal notes match “${notesDebouncedQuery}”.`);
+        } else if (notesSubject) {
+          announcePolite(`No personal notes in ${notesSubject}.`);
+        } else {
+          announcePolite('No personal notes found.');
+        }
+      } else {
+        announcePolite(
+          `Loaded ${res.data.items.length} of ${res.data.totalMatching} personal ${res.data.totalMatching === 1 ? 'note' : 'notes'}.`,
+        );
+      }
+    });
+  }, [tab, notesSubject, notesDebouncedQuery, notesLoadedScope, notesCount, act, preview, announcePolite]);
+
+  // Restore focus cleanly after clearing a note in the Notes tab.
+  useEffect(() => {
+    const target = pendingNotesFocusRef.current;
+    if (!target) return;
+    pendingNotesFocusRef.current = null;
+    if (target.type === 'item') {
+      const btn = notesEditBtnRefs.current.get(target.itemId);
+      if (btn) {
+        btn.focus();
+        return;
+      }
+    }
+    const fallback = notesPanelRef.current?.querySelector<HTMLElement>(
+      '.ui-empty__action button, .ui-empty__action a, .rd-bank-empty button, .rd-saved-more button, .rd-notes-toolbar a, .rd-notes-toolbar button, .rd-notes-toolbar input',
+    );
+    fallback?.focus();
+  }, [notesItems, notesCount, notesSubject, notesHasMore]);
 
   async function loadMoreSaved() {
     if (!savedHasMore || !savedNextCursor || savedLoadingMore) return;
@@ -284,38 +418,130 @@ export function BankHub({
     }
   }
 
-  async function handleSaveNote(itemId: string, text: string): Promise<boolean> {
-    if (noteBusyId === itemId) return false;
-    const trimmed = text.trim();
-    setNoteErrorByItemId((prev) => ({...prev, [itemId]: null}));
-    if (preview) {
-      setNotesByItemId((prev) => ({...prev, [itemId]: trimmed || null}));
-      return true;
+  async function loadMoreNotes() {
+    if (!notesHasMore || !notesNextCursor || notesLoadingMore) return;
+    const searchNotes =
+      act.searchQuestionNotesAction ??
+      (preview ? previewActions.searchQuestionNotesAction : realActions.searchQuestionNotesAction);
+
+    const reqId = ++notesRequestRef.current;
+    setNotesLoadingMore(true);
+    setNotesError(null);
+    announcePolite('Loading more personal notes…');
+
+    const res = await searchNotes({
+      query: notesDebouncedQuery || null,
+      subject: notesSubject || null,
+      afterUpdatedAt: notesNextCursor.updatedAt,
+      afterItemId: notesNextCursor.itemId,
+      limit: PAGE_FETCH_SIZE,
+    });
+
+    if (reqId !== notesRequestRef.current) return;
+    setNotesLoadingMore(false);
+    if (!res.ok) {
+      setNotesError(res.message);
+      return;
     }
-    const saveNote = act.saveQuestionNoteAction ?? realActions.saveQuestionNoteAction;
-    setNoteBusyId(itemId);
-    try {
-      const res = await saveNote(itemId, trimmed);
-      if (!res.ok) {
-        setNoteErrorByItemId((prev) => ({...prev, [itemId]: res.message}));
-        return false;
+
+    const seen = new Set(notesItemsRef.current.map((item) => item.itemId));
+    const addedCount = res.data.items.filter((item) => !seen.has(item.itemId)).length;
+    setNotesItems((prev) => {
+      const prevSeen = new Set(prev.map((item) => item.itemId));
+      const added = res.data.items.filter((item) => !prevSeen.has(item.itemId));
+      return [...prev, ...added];
+    });
+    setNotesTotalMatching(res.data.totalMatching);
+    setNotesCount(res.data.totalNotes);
+    setNotesNextCursor(res.data.nextCursor);
+    setNotesHasMore(res.data.hasMore);
+    setNotesByItemId((prev) => {
+      const merged = {...prev};
+      for (const item of res.data.items) {
+        merged[item.itemId] = item.note;
+        fetchedNoteIdsRef.current.add(item.itemId);
       }
-      setNotesByItemId((prev) => ({...prev, [itemId]: res.data.note}));
-      return true;
-    } finally {
-      setNoteBusyId(null);
-    }
+      return merged;
+    });
+    announcePolite(
+      addedCount > 0
+        ? `Loaded ${addedCount} more personal ${addedCount === 1 ? 'note' : 'notes'}.`
+        : 'No more personal notes to load.',
+    );
   }
 
-  const visibleSavedItems = useMemo(() => {
-    if (!hasNoteOnly) return savedItems;
-    return savedItems.filter((item) => Boolean(notesByItemId[item.itemId]?.trim()));
-  }, [hasNoteOnly, notesByItemId, savedItems]);
+  async function handleSaveNote(itemId: string, text: string, origin: 'saved' | 'notes' = 'saved'): Promise<boolean> {
+    if (noteBusyId === itemId) return false;
+    const trimmed = text.trim();
+    const hadNote = Boolean(notesByItemId[itemId]?.trim());
+    setNoteErrorByItemId((prev) => ({...prev, [itemId]: null}));
 
-  const notedCount = useMemo(
-    () => savedItems.filter((item) => Boolean(notesByItemId[item.itemId]?.trim())).length,
-    [notesByItemId, savedItems],
-  );
+    let savedNote: string | null = trimmed || null;
+    let savedUpdatedAt: string | null = trimmed ? new Date().toISOString() : null;
+
+    if (!preview) {
+      const saveNote = act.saveQuestionNoteAction ?? realActions.saveQuestionNoteAction;
+      setNoteBusyId(itemId);
+      try {
+        const res = await saveNote(itemId, trimmed);
+        if (!res.ok) {
+          setNoteErrorByItemId((prev) => ({...prev, [itemId]: res.message}));
+          return false;
+        }
+        savedNote = res.data.note;
+        savedUpdatedAt = res.data.updatedAt;
+      } finally {
+        setNoteBusyId(null);
+      }
+    }
+
+    setNotesByItemId((prev) => ({...prev, [itemId]: savedNote}));
+    fetchedNoteIdsRef.current.add(itemId);
+
+    if (origin === 'notes') {
+      if (!savedNote) {
+        const current = notesItemsRef.current;
+        const idx = current.findIndex((item) => item.itemId === itemId);
+        const removedItem = idx >= 0 ? current[idx] : null;
+        const remaining = current.filter((item) => item.itemId !== itemId);
+        if (remaining.length > 0) {
+          const nextFocusItem = remaining[idx] ?? remaining[remaining.length - 1];
+          pendingNotesFocusRef.current = {type: 'item', itemId: nextFocusItem.itemId};
+        } else {
+          pendingNotesFocusRef.current = {type: 'empty'};
+        }
+        setNotesItems(remaining);
+        setNotesCount((prev) => Math.max(0, prev - 1));
+        setNotesTotalMatching((prev) => Math.max(0, prev - 1));
+        setEditingNoteId(null);
+        announcePolite(
+          removedItem ? `Cleared note for ${removedItem.title}.` : 'Personal note cleared.',
+        );
+      } else {
+        setNotesItems((prev) => {
+          const existing = prev.find((item) => item.itemId === itemId);
+          if (!existing) return prev;
+          const updated: QuestionNoteListItem = {
+            ...existing,
+            note: savedNote!,
+            updatedAt: savedUpdatedAt ?? existing.updatedAt,
+          };
+          return [updated, ...prev.filter((item) => item.itemId !== itemId)];
+        });
+        setEditingNoteId(null);
+      }
+    } else {
+      // Saved tab edit: keep Notes tab badge and list freshness in sync.
+      if (!hadNote && savedNote) {
+        setNotesCount((prev) => prev + 1);
+      } else if (hadNote && !savedNote) {
+        setNotesCount((prev) => Math.max(0, prev - 1));
+      }
+      setNotesLoadedScope(null);
+    }
+
+    return true;
+  }
 
   const contrastSubjectList = useMemo(() => contrastSubjects(contrasts), [contrasts]);
   const visibleContrasts = useMemo(
@@ -347,9 +573,14 @@ export function BankHub({
     ? `/bank/practice?custom=1&sources=saved&subjects=${encodeURIComponent(savedSubject)}`
     : '/bank/practice?custom=1&sources=saved';
 
+  const notesPracticeHref = notesSubject
+    ? `/bank/practice?custom=1&sources=noted&subjects=${encodeURIComponent(notesSubject)}`
+    : '/bank/practice?custom=1&sources=noted';
+
   const tabs: {id: BankTab; label: string; count: number}[] = [
     {id: 'subjects', label: 'Subjects', count: subjects.length},
     {id: 'saved', label: 'Saved', count: savedCount},
+    {id: 'notes', label: 'Notes', count: notesCount},
     {id: 'contrast', label: 'Contrast cards', count: contrasts.length},
   ];
 
@@ -423,14 +654,11 @@ export function BankHub({
                   {savedSubject ? `Practise saved in ${savedSubject}` : `Practise saved (${n(savedCount)})`}
                 </LinkButton>
                 <div className="rd-saved-toolbar__filters">
-                  <button
-                    type="button"
-                    className="ui-chip"
-                    aria-pressed={hasNoteOnly}
-                    onClick={() => setHasNoteOnly((v) => !v)}
-                  >
-                    Has note{notedCount > 0 ? <span className="ui-num"> ({n(notedCount)})</span> : null}
-                  </button>
+                  {notesCount > 0 ? (
+                    <Button variant="ghost" size="md" onClick={() => selectTab('notes')}>
+                      View all notes <span className="ui-num">({n(notesCount)})</span>
+                    </Button>
+                  ) : null}
                   {subjects.length > 1 ? (
                     <label className="rd-saved-filter">
                       <span className="sr-only">Filter saved questions by subject</span>
@@ -463,22 +691,16 @@ export function BankHub({
 
               {savedLoading && savedItems.length === 0 ? (
                 <p className="rd-meta rd-bank-empty">Loading saved questions…</p>
-              ) : visibleSavedItems.length === 0 ? (
+              ) : savedItems.length === 0 ? (
                 <div className="rd-bank-empty">
                   <p className="rd-meta">
-                    {hasNoteOnly
-                      ? 'No saved questions with a personal note in this view.'
-                      : savedSubject
-                        ? `No saved questions in ${savedSubject}.`
-                        : savedHasMore
-                          ? 'All items on this page were removed.'
-                          : 'No saved questions found.'}
+                    {savedSubject
+                      ? `No saved questions in ${savedSubject}.`
+                      : savedHasMore
+                        ? 'All items on this page were removed.'
+                        : 'No saved questions found.'}
                   </p>
-                  {hasNoteOnly ? (
-                    <Button variant="ghost" onClick={() => setHasNoteOnly(false)}>
-                      Show all saved
-                    </Button>
-                  ) : savedSubject ? (
+                  {savedSubject ? (
                     <Button
                       variant="ghost"
                       onClick={() => {
@@ -492,7 +714,7 @@ export function BankHub({
                 </div>
               ) : (
                 <ul className="rd-saved-list" aria-label="Saved questions">
-                  {visibleSavedItems.map((item) => {
+                  {savedItems.map((item) => {
                     const busy = Boolean(unsavingIds[item.itemId]);
                     const noteText = notesByItemId[item.itemId] ?? null;
                     const isEditing = editingNoteId === item.itemId;
@@ -537,7 +759,7 @@ export function BankHub({
                             note={noteText}
                             busy={noteBusyId === item.itemId}
                             error={noteErrorByItemId[item.itemId] ?? null}
-                            onSave={(text) => handleSaveNote(item.itemId, text)}
+                            onSave={(text) => handleSaveNote(item.itemId, text, 'saved')}
                             onClose={() => setEditingNoteId(null)}
                           />
                         ) : noteText ? (
@@ -560,6 +782,195 @@ export function BankHub({
                     onClick={() => void loadMoreSaved()}
                   >
                     {savedLoadingMore ? 'Loading more…' : 'Load more'}
+                  </Button>
+                </div>
+              ) : null}
+            </div>
+          )}
+        </section>
+      ) : null}
+
+      {tab === 'notes' ? (
+        <section
+          ref={notesPanelRef}
+          id="bank-panel-notes"
+          role="tabpanel"
+          aria-labelledby="bank-tab-notes"
+          className="rd-bank-panel"
+        >
+          {notesCount === 0 && !notesSubject && !notesDebouncedQuery ? (
+            <div className="student-stack rd-saved-wrap">
+              <EmptyState
+                title="No personal notes yet."
+                body="Add a short mnemonic or rule on any question during practice or mock review to build your searchable revision notebook here."
+                action={
+                  <Button variant="secondary" onClick={() => selectTab('subjects')}>
+                    Browse subjects
+                  </Button>
+                }
+              />
+            </div>
+          ) : (
+            <div className="rd-saved-wrap">
+              <div className="rd-notes-toolbar">
+                <LinkButton href={notesPracticeHref} variant="primary" size="md">
+                  {notesSubject ? `Practise noted in ${notesSubject}` : `Practise noted (${n(notesCount)})`}
+                </LinkButton>
+                <div className="rd-bank-search rd-notes-toolbar__search">
+                  <svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="rd-bank-search__icon"
+                    aria-hidden="true"
+                  >
+                    <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z" />
+                    <path d="M20 20l-4-4" />
+                  </svg>
+                  <input
+                    type="search"
+                    className="rd-bank-search__input"
+                    value={notesQuery}
+                    onChange={(e) => setNotesQuery(e.target.value)}
+                    placeholder="Search notes, concepts, or stems"
+                    aria-label="Search personal notes"
+                    autoComplete="off"
+                  />
+                  {notesQuery ? (
+                    <button
+                      type="button"
+                      className="rd-bank-search__clear"
+                      onClick={() => {
+                        setNotesQuery('');
+                        setNotesDebouncedQuery('');
+                      }}
+                      aria-label="Clear search"
+                    >
+                      ×
+                    </button>
+                  ) : null}
+                </div>
+                {subjects.length > 1 ? (
+                  <label className="rd-saved-filter">
+                    <span className="sr-only">Filter personal notes by subject</span>
+                    <select
+                      className="rd-saved-filter__select"
+                      value={notesSubject}
+                      onChange={(e) => {
+                        setNotesSubject(e.target.value);
+                        setNotesLoadedScope(null);
+                      }}
+                      aria-label="Filter personal notes by subject"
+                    >
+                      <option value="">All subjects</option>
+                      {subjects.map((s) => (
+                        <option key={s.subject} value={s.subject}>
+                          {s.subject}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                ) : null}
+              </div>
+
+              {notesError ? (
+                <p className="ui-small rd-saved-error" role="alert">
+                  {notesError}
+                </p>
+              ) : null}
+
+              {notesLoading && notesItems.length === 0 ? (
+                <p className="rd-meta rd-bank-empty">
+                  {notesDebouncedQuery ? 'Searching personal notes…' : 'Loading personal notes…'}
+                </p>
+              ) : notesItems.length === 0 ? (
+                <div className="rd-bank-empty">
+                  <p className="rd-meta">
+                    {notesDebouncedQuery
+                      ? `No personal notes match “${notesDebouncedQuery}”.`
+                      : notesSubject
+                        ? `No personal notes in ${notesSubject}.`
+                        : 'No personal notes found.'}
+                  </p>
+                  {notesDebouncedQuery || notesSubject ? (
+                    <Button
+                      variant="ghost"
+                      onClick={() => {
+                        setNotesQuery('');
+                        setNotesDebouncedQuery('');
+                        setNotesSubject('');
+                        setNotesLoadedScope(null);
+                      }}
+                    >
+                      Clear filters
+                    </Button>
+                  ) : null}
+                </div>
+              ) : (
+                <ul className="rd-saved-list" aria-label="Personal notes">
+                  {notesItems.map((item) => {
+                    const isEditing = editingNoteId === item.itemId;
+                    const updatedLabel = formatNoteUpdated(item.updatedAt, nowMs);
+                    return (
+                      <li key={item.itemId} className="rd-saved-row">
+                        <div className="rd-saved-row__head">
+                          <div className="rd-saved-row__meta">
+                            {item.subject ? <span className="rd-pill">{item.subject}</span> : null}
+                            <span className="rd-saved-row__concept">{item.title}</span>
+                          </div>
+                          <div className="rd-saved-row__actions">
+                            {updatedLabel ? (
+                              <span className="rd-note-row__updated">{updatedLabel}</span>
+                            ) : null}
+                            <button
+                              ref={(el) => {
+                                if (el) notesEditBtnRefs.current.set(item.itemId, el);
+                                else notesEditBtnRefs.current.delete(item.itemId);
+                              }}
+                              type="button"
+                              className="rd-saved-note-toggle"
+                              aria-expanded={isEditing}
+                              aria-label={`Edit note for ${item.title}`}
+                              onClick={() => {
+                                setEditingNoteId(isEditing ? null : item.itemId);
+                                setNoteErrorByItemId((prev) => ({...prev, [item.itemId]: null}));
+                              }}
+                            >
+                              Edit note
+                            </button>
+                          </div>
+                        </div>
+                        <p className="rd-saved-row__stem">{formatStemPreview(item.stem)}</p>
+                        {isEditing ? (
+                          <QuestionNoteEditor
+                            note={item.note}
+                            busy={noteBusyId === item.itemId}
+                            error={noteErrorByItemId[item.itemId] ?? null}
+                            onSave={(text) => handleSaveNote(item.itemId, text, 'notes')}
+                            onClose={() => setEditingNoteId(null)}
+                          />
+                        ) : (
+                          <QuestionNotePreview note={item.note} />
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+
+              {notesHasMore && notesNextCursor ? (
+                <div className="rd-saved-more">
+                  <Button
+                    variant="secondary"
+                    disabled={notesLoadingMore}
+                    onClick={() => void loadMoreNotes()}
+                  >
+                    {notesLoadingMore ? 'Loading more…' : `Load more (${n(Math.max(0, notesTotalMatching - notesItems.length))} left)`}
                   </Button>
                 </div>
               ) : null}

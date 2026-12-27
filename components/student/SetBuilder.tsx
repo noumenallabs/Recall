@@ -28,6 +28,7 @@ const EMPTY_COUNTS: BankSourceCounts = {
   confident_miss: 0,
   due_week: 0,
   saved: 0,
+  noted: 0,
   all: 0,
 };
 
@@ -61,6 +62,7 @@ const SOURCES: ReadonlyArray<{id: BankSource; label: string}> = [
   {id: 'confident_miss', label: 'Sure but wrong'},
   {id: 'due_week', label: 'Due this week'},
   {id: 'saved', label: 'Saved'},
+  {id: 'noted', label: 'Has note'},
   {id: 'all', label: 'All'},
 ];
 

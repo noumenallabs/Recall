@@ -6,7 +6,7 @@ export const DEFAULT_SET_SIZE: SetSize = 20;
 export const PAGE_FETCH_SIZE = 10;
 export const LOAD_AHEAD_THRESHOLD = 3;
 
-export const BANK_SOURCES = ['unseen', 'wrong', 'guessed_right', 'confident_miss', 'due_week', 'saved', 'all'] as const;
+export const BANK_SOURCES = ['unseen', 'wrong', 'guessed_right', 'confident_miss', 'due_week', 'saved', 'noted', 'all'] as const;
 export type BankSource = (typeof BANK_SOURCES)[number];
 export const BANK_DIFFICULTIES = ['any', 'easy', 'medium', 'hard'] as const;
 export type BankDifficulty = (typeof BANK_DIFFICULTIES)[number];

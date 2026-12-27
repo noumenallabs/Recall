@@ -56,6 +56,7 @@ export const toggleSavedItemAction = async () => ok({saved: true});
 export const saveQuestionNoteAction = async (itemId: string, note: string) =>
   ok({itemId, note: note.trim() ? note.trim() : null, updatedAt: note.trim() ? '2026-12-10T07:30:00.000Z' : null});
 export const getQuestionNotesAction = async () => ok({});
+export const searchQuestionNotesAction = async () => ok({items: [], totalMatching: 0, totalNotes: 0, hasMore: false, nextCursor: null});
 export const setSetSizeAction = async (size: number) => ok(size);
 export const createCustomRunAction = async () => ok({
   runId: '00000000-0000-4000-8000-0000000000c1',
@@ -91,7 +92,7 @@ export const updateCustomRunAction = async () => ok({
 });
 export const dismissCustomRunAction = async () => ok(true);
 
-export const SOURCE_COUNTS: BankSourceCounts = {unseen: 2214, wrong: 41, guessed_right: 17, confident_miss: 9, due_week: 63, saved: 6, all: 2412};
+export const SOURCE_COUNTS: BankSourceCounts = {unseen: 2214, wrong: 41, guessed_right: 17, confident_miss: 9, due_week: 63, saved: 6, noted: 4, all: 2412};
 export const bankSourceCountsAction = async () => ok(SOURCE_COUNTS);
 
 const paged = (qs: SampleQuestion[]): PagedQuizItem[] => qs.map((q, i) => ({...asQuiz(q), posHash: String(i).padStart(32, '0')}));

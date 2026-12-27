@@ -228,6 +228,7 @@ const BANK_POOL_COUNTS: BankSourceCounts = {
   confident_miss: 14,
   due_week: 32,
   saved: 9,
+  noted: 3,
   all: 3059,
 };
 
@@ -561,7 +562,7 @@ function screen(name: string, query: Record<string, string | string[] | undefine
           <SubjectPracticeShell
             subject={subject}
             concepts={displayConcepts}
-            poolCounts={{unseen: isDone ? 0 : 14, wrong: 5, guessed_right: 3, confident_miss: 2, due_week: 4, saved: 1, all: total}}
+            poolCounts={{unseen: isDone ? 0 : 14, wrong: 5, guessed_right: 3, confident_miss: 2, due_week: 4, saved: 1, noted: 2, all: total}}
             initialSetSize={20}
             preview
           />
