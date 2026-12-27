@@ -17,6 +17,8 @@ export function QuestionNoteEditor({
   itemLabel,
   onSave,
   onClose,
+  autoFocus = false,
+  label = 'Your note',
 }: {
   note: string | null;
   busy?: boolean;
@@ -24,6 +26,8 @@ export function QuestionNoteEditor({
   itemLabel?: string;
   onSave: (nextNote: string) => Promise<boolean> | boolean;
   onClose?: () => void;
+  autoFocus?: boolean;
+  label?: string;
 }) {
   const contextLabel = itemLabel?.trim() || undefined;
   const textareaId = useId();
@@ -47,6 +51,11 @@ export function QuestionNoteEditor({
       announceAssertive(error);
     }
   }, [failedAttempt, error, announceAssertive]);
+
+  useEffect(() => {
+    if (!autoFocus) return;
+    textareaRef.current?.focus({preventScroll: true});
+  }, [autoFocus]);
 
   const trimmed = draft.trim();
   const savedTrimmed = (note ?? '').trim();
@@ -115,7 +124,7 @@ export function QuestionNoteEditor({
     >
       <div className="mp-note-panel__head">
         <label className="mp-note-panel__label" htmlFor={textareaId}>
-          Your note{contextLabel ? <span className="sr-only"> for {contextLabel}</span> : null}
+          {label}{contextLabel ? <span className="sr-only"> for {contextLabel}</span> : null}
         </label>
         <span className="mp-note-panel__count ui-num" id={counterId}>
           {draft.length} / {MAX_QUESTION_NOTE_LENGTH}
@@ -128,6 +137,7 @@ export function QuestionNoteEditor({
         rows={3}
         maxLength={MAX_QUESTION_NOTE_LENGTH}
         aria-describedby={counterId}
+        autoFocus={autoFocus}
         value={draft}
         onChange={(event) => {
           setDraft(event.target.value);

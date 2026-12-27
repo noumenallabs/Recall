@@ -337,3 +337,28 @@ test('globals.css defines --sticky-footer-h fallback and uses var(--surface) for
   assert.match(css, /--sticky-footer-h:\s*132px;/);
   assert.doesNotMatch(css, /\.student-sticky\s*\{\s*background:\s*var\(--bg\);\s*\}/);
 });
+
+test('PracticeSessionShell and PracticeStickyFooter render Card info sub-views inside Sheet while QuestionView keeps QuestionNotePreview inline', () => {
+  const shell = src('components/student/PracticeSessionShell.tsx');
+  const footer = src('components/student/PracticeStickyFooter.tsx');
+  const qv = src('components/student/QuestionView.tsx');
+  const sheet = src('components/ui/Sheet.tsx');
+
+  assert.match(sheet, /leading\?: ReactNode/);
+  assert.match(sheet, /ui-sheet__head-main/);
+
+  assert.match(footer, /note:\s*'Your note'/);
+  assert.match(footer, /sources:\s*'Sources'/);
+  assert.match(footer, /report:\s*'Report an issue'/);
+  assert.match(footer, /aria-label="Back to More options"/);
+  assert.match(footer, /sheetResetKey/);
+
+  assert.match(shell, /notePanel=\{notePanel\}/);
+  assert.match(shell, /sourcesPanel=\{sourcesPanel\}/);
+  assert.match(shell, /reportPanel=\{reportPanel\}/);
+  assert.match(shell, /sheetResetKey=\{itemId\}/);
+
+  assert.match(qv, /!externalMetaControls && noteOpen && onSaveNote/);
+  assert.match(qv, /QuestionNotePreview note=\{note\} onEdit=\{onToggleNote\}/);
+  assert.doesNotMatch(qv, /q2-meta-panel/);
+});

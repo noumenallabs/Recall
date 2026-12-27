@@ -542,9 +542,11 @@ export function HighlightableStem({
             <path d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L7.5 20.5H3v-4.5L16.732 3.732z" />
           </svg>
           <span>Highlight text</span>
-          <kbd className="mp-stem-tool-kbd" aria-hidden="true">
-            Shift+H
-          </kbd>
+          {shortcutsEnabled ? (
+            <kbd className="mp-stem-tool-kbd" aria-hidden="true">
+              Shift+H
+            </kbd>
+          ) : null}
         </button>
         {normalizedHighlights.length > 0 ? (
           <button

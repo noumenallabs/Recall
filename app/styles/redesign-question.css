@@ -1345,6 +1345,49 @@
   gap: var(--space-2);
 }
 
+.q2-more-sheet__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+  min-height: 44px;
+  padding: 0 var(--space-2) 0 2px;
+  margin-left: calc(var(--space-2) * -1);
+  border: 0;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.q2-more-sheet__back:hover {
+  color: var(--ink);
+  background: var(--surface-2);
+}
+
+.q2-more-sheet__subview {
+  padding-top: var(--space-1);
+}
+
+.q2-more-sheet__panel {
+  font-size: var(--text-meta);
+}
+
+.q2-more-sheet .mp-note-panel {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  gap: var(--space-3);
+}
+
+.q2-more-sheet .mp-note-panel__input {
+  min-height: 112px;
+}
+
 /* Inline post-action undo banner */
 .q2-action-banner {
   display: flex;

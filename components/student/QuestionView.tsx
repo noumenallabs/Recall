@@ -523,7 +523,7 @@ export function QuestionView({
               ) : null}
             </section>
 
-            {noteOpen && onSaveNote ? (
+            {!externalMetaControls && noteOpen && onSaveNote ? (
               <QuestionNoteEditor
                 key={itemId ?? stem}
                 note={note}
@@ -556,29 +556,7 @@ export function QuestionView({
                   <QuestionIssueForm key={versionId} itemId={itemId} versionId={versionId} />
                 ) : null}
               </>
-            ) : (
-              <>
-                {sourcesOpen ? (
-                  <section className="q2-meta-panel" aria-label="Review and sources">
-                    <SourcesList
-                      reviewBasis={reviewBasis}
-                      reviewed={reviewed}
-                      shownVersion={shownVersion}
-                      sources={sources}
-                    />
-                  </section>
-                ) : null}
-                {reportOpen ? (
-                  <section className="q2-meta-panel" aria-label="Report question issue">
-                    {canReport && itemId && versionId ? (
-                      <QuestionIssueForm key={versionId} itemId={itemId} versionId={versionId} inline />
-                    ) : (
-                      <p className="ui-small student-muted">Question issue reporting is available in live sessions.</p>
-                    )}
-                  </section>
-                ) : null}
-              </>
-            )}
+            ) : null}
           </div>
         ) : null}
       </div>
@@ -586,7 +564,7 @@ export function QuestionView({
   );
 }
 
-function SourcesList({
+export function SourcesList({
   reviewBasis,
   reviewed,
   shownVersion,
