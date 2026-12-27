@@ -41,6 +41,27 @@ test('ServerMockFlow passes a stable onSelect callback to a memoized Palette', (
   assert.match(uiIndex, /export \{Palette\} from '\.\/Palette'/);
 });
 
+test('ServerMockFlow defines palette answered state strictly by selected options and marks confidence optional', () => {
+  const flowFile = src('components/student/ServerMockFlow.tsx');
+  const paletteItemsMatch = flowFile.match(/const paletteItems = useMemo\(\(\) => \{[\s\S]*?\}, \[activeSection, items\]\);/);
+  assert.ok(paletteItemsMatch, 'paletteItems memo must exist in ServerMockFlow');
+  const paletteItemsBlock = paletteItemsMatch[0];
+
+  assert.match(paletteItemsBlock, /answered:\s*it\.selectedIndices\.length > 0,/);
+  assert.doesNotMatch(paletteItemsBlock, /confidence\s*!==\s*null/);
+
+  // Section lock and paper submit warnings share the same selected-option rule.
+  assert.match(flowFile, /const unansweredInSection = paletteItems\.filter\(\(p\) => !p\.answered\)\.length;/);
+  assert.match(flowFile, /const unansweredInPaper = items\.filter\(\(it\) => it\.selectedIndices\.length === 0\)\.length;/);
+
+  // Timed mock confidence heading and strip label communicate that confidence is optional.
+  assert.match(flowFile, /<strong>How sure are you\? \(optional\)<\/strong>/);
+  assert.match(
+    flowFile,
+    /<ConfidenceStrip[\s\S]*?label="How sure are you\? \(optional\)"[\s\S]*?disabled=\{item\.selectedIndices\.length === 0\}/,
+  );
+});
+
 test('ServerMockFlow uses sticky telemetry bar, .q2-stem, sticky desktop palette rail, and .msheet-table results', () => {
   const flow = src('components/student/ServerMockFlow.tsx');
   assert.match(flow, /<h2 className="q2-stem">\s*<HighlightableStem\s+stem=\{item\.stem\}/);
