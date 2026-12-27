@@ -448,3 +448,52 @@ test.describe('plain-language skip/pause labels and inline undo banner', () => {
     await expect(page.getByText(/Suspended questions/i)).toHaveCount(0);
   });
 });
+
+test.describe('LogFlow Step 2 omits Anki deck tab and Step 1 hides Log source tabs while editing an active draft', () => {
+  test('Step 1 keeps Anki deck tab fresh, Step 2 shows only One by one and Bulk import, Edit details hides Log source tabs, and Discard restores them', async ({page}) => {
+    await page.goto('/preview/log');
+
+    // Fresh Step 1 shows Log source tabs (Grand test and Anki deck).
+    const logSourceTabs = page.getByRole('tablist', {name: 'Log source'});
+    await expect(logSourceTabs).toBeVisible();
+    await expect(logSourceTabs.getByRole('tab')).toHaveCount(2);
+    await expect(logSourceTabs.getByRole('tab', {name: 'Grand test'})).toBeVisible();
+    await expect(logSourceTabs.getByRole('tab', {name: 'Anki deck'})).toBeVisible();
+
+    // Complete Step 1 to enter Step 2.
+    await page.getByRole('radio', {name: 'Marrow'}).click();
+    await page.locator('#log-test-name').fill('Marrow GT 14');
+    await page.getByRole('button', {name: 'Next: mark the questions you missed'}).click();
+
+    // Step 2 Entry method renders only One by one and Bulk import.
+    const entryTabs = page.getByRole('tablist', {name: 'Entry method'});
+    await expect(entryTabs).toBeVisible();
+    await expect(entryTabs.getByRole('tab')).toHaveCount(2);
+    await expect(entryTabs.getByRole('tab', {name: 'One by one'})).toBeVisible();
+    await expect(entryTabs.getByRole('tab', {name: 'Bulk import'})).toBeVisible();
+    await expect(entryTabs.getByRole('tab', {name: 'Anki deck'})).toHaveCount(0);
+
+    // Done button starts disabled and enables once a trap is added.
+    const doneBtn = page.getByRole('button', {name: 'Done'});
+    await expect(doneBtn).toBeDisabled();
+    await page.locator('#concept-search').fill('Fixture concept');
+    await page.locator('#concept-results [role="option"]').first().click();
+    await expect(doneBtn).toBeEnabled();
+
+    // Clicking Edit details returns to Step 1 with Log source tabs hidden while gtId is active.
+    await page.getByRole('button', {name: 'Edit details'}).click();
+    await expect(page.getByRole('tablist', {name: 'Log source'})).toHaveCount(0);
+    await expect(page.getByRole('button', {name: 'Save details and continue'})).toBeVisible();
+
+    // Saving details returns to Step 2 with the same active draft.
+    await page.getByRole('button', {name: 'Save details and continue'}).click();
+    await expect(page.getByRole('tablist', {name: 'Entry method'})).toBeVisible();
+
+    // Discarding the draft returns to a fresh Step 1 with both Log source tabs available again.
+    await page.getByRole('button', {name: 'Discard draft'}).click();
+    await page.locator('dialog').getByRole('button', {name: 'Discard draft'}).click();
+    await expect(page.getByRole('tablist', {name: 'Log source'})).toBeVisible();
+    await expect(page.getByRole('tablist', {name: 'Log source'}).getByRole('tab', {name: 'Anki deck'})).toBeVisible();
+  });
+});
+

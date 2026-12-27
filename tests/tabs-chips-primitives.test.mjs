@@ -45,6 +45,10 @@ test('LogFlow, BankHub, and SetSizePicker use SegmentedTabs with proper ARIA', (
   assert.match(logFlow, /<SegmentedTabs[\s\S]*mode="tablist"[\s\S]*label="Entry method"/);
   assert.match(logFlow, /controls:\s*'log-mode-panel-single'/);
   assert.match(logFlow, /controls:\s*'log-mode-panel-bulk'/);
+  assert.doesNotMatch(logFlow, /log-mode-tab-anki|log-mode-panel-anki/);
+  assert.match(logFlow, /\{!gtId \? \(\s*<SegmentedTabs[\s\S]*label="Log source"/);
+  assert.match(logFlow, /tabId:\s*'log-source-tab-gt'/);
+  assert.match(logFlow, /tabId:\s*'log-source-tab-anki'/);
 
   const bankHub = src('components/student/BankHub.tsx');
   assert.match(bankHub, /<SegmentedTabs[\s\S]*mode="tablist"[\s\S]*label="Questions views"/);
