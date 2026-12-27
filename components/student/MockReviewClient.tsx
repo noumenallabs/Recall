@@ -1,9 +1,9 @@
 'use client';
 
-import {useEffect, useMemo, useRef, useState} from 'react';
+import {memo, useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {BookmarkButton} from '../ui/BookmarkButton';
 import {Chip} from '../ui/Chip';
-import {LinkButton} from '../ui/Button';
+import {Button, LinkButton} from '../ui/Button';
 import {OptionButton} from '../ui/OptionButton';
 import {useAnnouncer} from '../ui/LiveRegion';
 import {ChevronRight, StickyNote} from 'lucide-react';
@@ -47,6 +47,248 @@ function isEditableOrFormTarget(target: HTMLElement | null): boolean {
   );
 }
 
+export const REVIEW_PAGE_SIZE = 25;
+
+/** What the student changed on this page, kept by the parent so a card shows it again after a filter hides it. */
+type ReviewEdits = Map<string, {saved?: boolean; note?: string | null}>;
+
+export const MockReviewCard = memo(function MockReviewCard({
+  item: it,
+  position,
+  edits,
+  registerCard,
+  actions,
+  preview,
+}: {
+  item: MockReviewItem;
+  position: number;
+  edits: ReviewEdits;
+  registerCard: (position: number, node: HTMLLIElement | null) => void;
+  actions: MockReviewActions;
+  preview: boolean;
+}) {
+  const {announceAssertive, announcePolite} = useAnnouncer();
+  const [isSaved, setIsSaved] = useState(() => edits.get(it.itemId)?.saved ?? Boolean(it.saved));
+  const [saveBusy, setSaveBusy] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const [noteText, setNoteText] = useState<string | null>(() => {
+    const edited = edits.get(it.itemId)?.note;
+    return edited !== undefined ? edited : it.note ?? null;
+  });
+  const [isNoteOpen, setIsNoteOpen] = useState(false);
+  const [noteBusy, setNoteBusy] = useState(false);
+  const [noteError, setNoteError] = useState<string | null>(null);
+  const [othersOpen, setOthersOpen] = useState(false);
+
+  const pace = itemPace(it);
+  const hasTime = typeof it.elapsedMs === 'number' && Number.isFinite(it.elapsedMs);
+  const durationText = hasTime ? formatQuestionDuration(it.elapsedMs) : null;
+  const paceSuffix =
+    pace === 'overtime' ? ' · Slow' : pace === 'rushed_wrong' ? ' · Rushed' : '';
+  const otherDistractors = it.options
+    .map((o, index) => ({index, rationale: o.rationale?.trim() ?? ''}))
+    .filter(
+      ({index, rationale}) =>
+        !it.answerIndices.includes(index) &&
+        !it.selectedIndices.includes(index) &&
+        rationale.length > 0,
+    );
+  const itemLabel = `Q${it.itemIndex + 1}, ${it.title}`;
+
+  function showSaved(saved: boolean) {
+    edits.set(it.itemId, {...edits.get(it.itemId), saved});
+    setIsSaved(saved);
+    announcePolite(saved ? 'Question saved.' : 'Removed from saved.');
+  }
+
+  function showNote(note: string | null) {
+    edits.set(it.itemId, {...edits.get(it.itemId), note});
+    setNoteText(note);
+  }
+
+  async function handleToggleSave() {
+    if (saveBusy) return;
+    setSaveError(null);
+    if (preview) {
+      showSaved(!isSaved);
+      return;
+    }
+    setSaveBusy(true);
+    try {
+      const r = await actions.toggleSavedItemAction(it.itemId);
+      if (!r.ok) {
+        setSaveError(r.message);
+        announceAssertive(r.message);
+        return;
+      }
+      showSaved(r.data.saved);
+    } finally {
+      setSaveBusy(false);
+    }
+  }
+
+  function handleToggleNote() {
+    setIsNoteOpen((prev) => !prev);
+    setNoteError(null);
+  }
+
+  async function handleSaveNote(text: string): Promise<boolean> {
+    if (noteBusy) return false;
+    const trimmed = text.trim();
+    setNoteError(null);
+    if (preview) {
+      showNote(trimmed || null);
+      return true;
+    }
+    setNoteBusy(true);
+    try {
+      const r = await actions.saveQuestionNoteAction(it.itemId, trimmed);
+      if (!r.ok) {
+        setNoteError(r.message);
+        return false;
+      }
+      showNote(r.data.note);
+      return true;
+    } finally {
+      setNoteBusy(false);
+    }
+  }
+
+  return (
+    <li
+      ref={(node) => registerCard(position, node)}
+      tabIndex={-1}
+      className="ui-card student-section mp-review-card"
+    >
+      <div className="mp-review-card__meta">
+        <p className="ui-small student-muted ui-num">
+          Q{it.itemIndex + 1} · Section {it.sectionIndex + 1} · {it.subject} · {it.title}
+          {it.confidence ? ` · ${CONFIDENCE[it.confidence]}` : ''}
+        </p>
+        <div className="mp-review-card__badges">
+          <span className="mp-review-badge ui-small" data-outcome={it.outcome}>
+            {OUTCOME_LABEL[it.outcome]}
+          </span>
+          {durationText ? (
+            <span
+              className="mp-review-badge ui-small ui-num"
+              data-pace={pace === 'overtime' ? 'slow' : pace === 'rushed_wrong' ? 'rushed' : 'ok'}
+            >
+              {durationText}{paceSuffix}
+            </span>
+          ) : null}
+          {it.marked ? (
+            <span className="mp-review-badge ui-small" data-outcome="marked">
+              Marked
+            </span>
+          ) : null}
+        </div>
+      </div>
+      <p className="q2-stem">{it.stem}</p>
+      <div className="q2-options q2-options--compact" role="list">
+        {it.options.map((o, i) => {
+          const isKey = it.answerIndices.includes(i);
+          const picked = it.selectedIndices.includes(i);
+          return (
+            <div role="listitem" key={i}>
+              <OptionButton
+                letter={letter(i)}
+                state={isKey ? 'correct' : picked ? 'wrong' : 'dimmed'}
+                disabled
+                compact
+              >
+                {o.text}
+              </OptionButton>
+              {o.rationale && (isKey || picked) ? (
+                <section className={isKey ? 'q2-why q2-why--ok' : 'q2-why q2-why--wrong'}>
+                  <p>
+                    <strong>{isKey ? `Why ${letter(i)}.` : `Why not ${letter(i)}.`}</strong> {o.rationale}
+                  </p>
+                </section>
+              ) : null}
+            </div>
+          );
+        })}
+      </div>
+      {otherDistractors.length > 0 ? (
+        <div className="q2-others">
+          <button
+            type="button"
+            className="q2-others__toggle"
+            aria-expanded={othersOpen}
+            onClick={() => setOthersOpen((prev) => !prev)}
+          >
+            <ChevronRight
+              size={15}
+              className={`q2-others__chev${othersOpen ? ' q2-others__chev--open' : ''}`}
+              aria-hidden="true"
+            />
+            <span>Why not {joinLetters(otherDistractors.map((d) => d.index))}</span>
+          </button>
+          {othersOpen ? (
+            <div className="q2-others__list">
+              {otherDistractors.map(({index, rationale}) => (
+                <section key={`other-${index}`} className="q2-why q2-why--other">
+                  <p>
+                    <strong>Why not {letter(index)}.</strong> {rationale}
+                  </p>
+                </section>
+              ))}
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+      <hr className="mp-review-card__rule" />
+      <div className="mp-review-card__actions">
+        <div className="mp-review-card__primary-actions">
+          <BookmarkButton
+            saved={isSaved}
+            busy={saveBusy}
+            itemLabel={itemLabel}
+            onClick={() => void handleToggleSave()}
+          />
+          <button
+            type="button"
+            className="mp-note-btn"
+            aria-expanded={isNoteOpen}
+            aria-label={`Note for ${itemLabel}`}
+            onClick={handleToggleNote}
+          >
+            <StickyNote size={16} strokeWidth={1.7} aria-hidden="true" />
+            <span>Note</span>
+          </button>
+        </div>
+        {it.versionId ? (
+          <div className="mp-review-card__report">
+            <QuestionIssueForm itemId={it.itemId} versionId={it.versionId} />
+          </div>
+        ) : null}
+      </div>
+      {saveError ? (
+        <p className="mp-note-panel__error ui-small" role="alert">
+          {saveError}
+        </p>
+      ) : null}
+      {isNoteOpen ? (
+        <QuestionNoteEditor
+          note={noteText}
+          busy={noteBusy}
+          error={noteError}
+          itemLabel={itemLabel}
+          onSave={handleSaveNote}
+          onClose={handleToggleNote}
+        />
+      ) : noteText ? (
+        <QuestionNotePreview
+          note={noteText}
+          itemLabel={itemLabel}
+          onEdit={handleToggleNote}
+        />
+      ) : null}
+    </li>
+  );
+});
+
 export function MockReviewClient({
   sessionId,
   items,
@@ -60,29 +302,17 @@ export function MockReviewClient({
 }) {
   const {actions: ctxActions} = useStudentActions();
   const act: MockReviewActions = actions ?? ctxActions;
-  const {announceAssertive, announcePolite} = useAnnouncer();
+  const {announcePolite} = useAnnouncer();
   const [shortcutsEnabled] = useShortcutsEnabled();
   const [filter, setFilter] = useState<ReviewFilter>('all');
   const hasInteractedRef = useRef(false);
   const cardRefs = useRef<Array<HTMLLIElement | null>>([]);
 
-  const [savedByItemId, setSavedByItemId] = useState<Record<string, boolean>>(() => {
-    const map: Record<string, boolean> = {};
-    for (const it of items) map[it.itemId] = Boolean(it.saved);
-    return map;
-  });
-  const [saveBusyByItemId, setSaveBusyByItemId] = useState<Record<string, boolean>>({});
-  const [saveErrorByItemId, setSaveErrorByItemId] = useState<Record<string, string | null>>({});
-
-  const [notesByItemId, setNotesByItemId] = useState<Record<string, string | null>>(() => {
-    const map: Record<string, string | null> = {};
-    for (const it of items) map[it.itemId] = it.note ?? null;
-    return map;
-  });
-  const [noteOpenByItemId, setNoteOpenByItemId] = useState<Record<string, boolean>>({});
-  const [noteBusyByItemId, setNoteBusyByItemId] = useState<Record<string, boolean>>({});
-  const [noteErrorByItemId, setNoteErrorByItemId] = useState<Record<string, string | null>>({});
-  const [othersOpenByItemId, setOthersOpenByItemId] = useState<Record<string, boolean>>({});
+  const editsRef = useRef<ReviewEdits>(new Map());
+  const [visibleLimit, setVisibleLimit] = useState(REVIEW_PAGE_SIZE);
+  const registerCard = useCallback((position: number, node: HTMLLIElement | null) => {
+    cardRefs.current[position] = node;
+  }, []);
 
   const counts = useMemo(() => {
     let wrong = 0;
@@ -128,12 +358,14 @@ export function MockReviewClient({
     }
   }, [filter, items]);
 
-  useEffect(() => {
-    cardRefs.current.length = visible.length;
-  }, [visible.length]);
+  const shown = useMemo(() => visible.slice(0, visibleLimit), [visible, visibleLimit]);
 
   useEffect(() => {
-    if (!shortcutsEnabled || visible.length === 0) return;
+    cardRefs.current.length = shown.length;
+  }, [shown.length]);
+
+  useEffect(() => {
+    if (!shortcutsEnabled || shown.length === 0) return;
 
     function onKeyDown(event: KeyboardEvent) {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
@@ -145,7 +377,7 @@ export function MockReviewClient({
       const direction = lower === 'j' || lower === 'n' ? 1 : lower === 'k' || lower === 'p' ? -1 : 0;
       if (direction === 0) return;
 
-      const cards = cardRefs.current.slice(0, visible.length);
+      const cards = cardRefs.current.slice(0, shown.length);
       const activeEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       const currentIdx = activeEl
         ? cards.findIndex((card) => Boolean(card && (card === activeEl || card.contains(activeEl))))
@@ -155,8 +387,8 @@ export function MockReviewClient({
         currentIdx === -1
           ? direction > 0
             ? 0
-            : visible.length - 1
-          : Math.max(0, Math.min(visible.length - 1, currentIdx + direction));
+            : shown.length - 1
+          : Math.max(0, Math.min(shown.length - 1, currentIdx + direction));
 
       const nextCard = cards[nextIdx];
       if (!nextCard) return;
@@ -170,7 +402,7 @@ export function MockReviewClient({
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [shortcutsEnabled, visible.length]);
+  }, [shortcutsEnabled, shown.length]);
 
   useEffect(() => {
     if (!hasInteractedRef.current) return;
@@ -180,58 +412,6 @@ export function MockReviewClient({
       announcePolite(`Showing ${visible.length} ${visible.length === 1 ? 'question' : 'questions'}.`);
     }
   }, [filter, visible.length, announcePolite]);
-  async function handleToggleSave(itemId: string) {
-    if (saveBusyByItemId[itemId]) return;
-    setSaveErrorByItemId((prev) => ({...prev, [itemId]: null}));
-    if (preview) {
-      setSavedByItemId((prev) => {
-        const next = !prev[itemId];
-        announcePolite(next ? 'Question saved.' : 'Removed from saved.');
-        return {...prev, [itemId]: next};
-      });
-      return;
-    }
-    setSaveBusyByItemId((prev) => ({...prev, [itemId]: true}));
-    try {
-      const r = await act.toggleSavedItemAction(itemId);
-      if (!r.ok) {
-        setSaveErrorByItemId((prev) => ({...prev, [itemId]: r.message}));
-        announceAssertive(r.message);
-        return;
-      }
-      setSavedByItemId((prev) => ({...prev, [itemId]: r.data.saved}));
-      announcePolite(r.data.saved ? 'Question saved.' : 'Removed from saved.');
-    } finally {
-      setSaveBusyByItemId((prev) => ({...prev, [itemId]: false}));
-    }
-  }
-
-  function handleToggleNote(itemId: string) {
-    setNoteOpenByItemId((prev) => ({...prev, [itemId]: !prev[itemId]}));
-    setNoteErrorByItemId((prev) => ({...prev, [itemId]: null}));
-  }
-
-  async function handleSaveNote(itemId: string, text: string): Promise<boolean> {
-    if (noteBusyByItemId[itemId]) return false;
-    const trimmed = text.trim();
-    setNoteErrorByItemId((prev) => ({...prev, [itemId]: null}));
-    if (preview) {
-      setNotesByItemId((prev) => ({...prev, [itemId]: trimmed || null}));
-      return true;
-    }
-    setNoteBusyByItemId((prev) => ({...prev, [itemId]: true}));
-    try {
-      const r = await act.saveQuestionNoteAction(itemId, trimmed);
-      if (!r.ok) {
-        setNoteErrorByItemId((prev) => ({...prev, [itemId]: r.message}));
-        return false;
-      }
-      setNotesByItemId((prev) => ({...prev, [itemId]: r.data.note}));
-      return true;
-    } finally {
-      setNoteBusyByItemId((prev) => ({...prev, [itemId]: false}));
-    }
-  }
 
   const filters: ReadonlyArray<{id: ReviewFilter; label: string; count: number}> = [
     {id: 'all', label: 'All', count: counts.all},
@@ -260,6 +440,7 @@ export function MockReviewClient({
             onClick={() => {
               hasInteractedRef.current = true;
               setFilter(f.id);
+              setVisibleLimit(REVIEW_PAGE_SIZE);
             }}
           >
             {f.label}
@@ -278,170 +459,29 @@ export function MockReviewClient({
           <p className="ui-small student-muted">No questions match this filter.</p>
         </section>
       ) : (
-        <ol className="mp-review-list" aria-label="Mock review questions">
-          {visible.map((it, idx) => {
-            const pace = itemPace(it);
-            const hasTime = typeof it.elapsedMs === 'number' && Number.isFinite(it.elapsedMs);
-            const durationText = hasTime ? formatQuestionDuration(it.elapsedMs) : null;
-            const paceSuffix =
-              pace === 'overtime' ? ' · Slow' : pace === 'rushed_wrong' ? ' · Rushed' : '';
-            const isSaved = Boolean(savedByItemId[it.itemId]);
-            const saveBusy = Boolean(saveBusyByItemId[it.itemId]);
-            const saveError = saveErrorByItemId[it.itemId] ?? null;
-            const noteText = notesByItemId[it.itemId] ?? null;
-            const isNoteOpen = Boolean(noteOpenByItemId[it.itemId]);
-            const noteBusy = Boolean(noteBusyByItemId[it.itemId]);
-            const noteError = noteErrorByItemId[it.itemId] ?? null;
-            const othersOpen = Boolean(othersOpenByItemId[it.itemId]);
-            const otherDistractors = it.options
-              .map((o, index) => ({index, rationale: o.rationale?.trim() ?? ''}))
-              .filter(
-                ({index, rationale}) =>
-                  !it.answerIndices.includes(index) &&
-                  !it.selectedIndices.includes(index) &&
-                  rationale.length > 0,
-              );
-            const itemLabel = `Q${it.itemIndex + 1}, ${it.title}`;
-            return (
-              <li
+        <>
+          <ol className="mp-review-list" aria-label="Mock review questions">
+            {shown.map((it, position) => (
+              <MockReviewCard
                 key={it.itemIndex}
-                ref={(node) => {
-                  cardRefs.current[idx] = node;
-                }}
-                tabIndex={-1}
-                className="ui-card student-section mp-review-card"
-              >
-                <div className="mp-review-card__meta">
-                  <p className="ui-small student-muted ui-num">
-                    Q{it.itemIndex + 1} · Section {it.sectionIndex + 1} · {it.subject} · {it.title}
-                    {it.confidence ? ` · ${CONFIDENCE[it.confidence]}` : ''}
-                  </p>
-                  <div className="mp-review-card__badges">
-                    <span className="mp-review-badge ui-small" data-outcome={it.outcome}>
-                      {OUTCOME_LABEL[it.outcome]}
-                    </span>
-                    {durationText ? (
-                      <span
-                        className="mp-review-badge ui-small ui-num"
-                        data-pace={pace === 'overtime' ? 'slow' : pace === 'rushed_wrong' ? 'rushed' : 'ok'}
-                      >
-                        {durationText}{paceSuffix}
-                      </span>
-                    ) : null}
-                    {it.marked ? (
-                      <span className="mp-review-badge ui-small" data-outcome="marked">
-                        Marked
-                      </span>
-                    ) : null}
-                  </div>
-                </div>
-                <p className="q2-stem">{it.stem}</p>
-                <div className="q2-options q2-options--compact" role="list">
-                  {it.options.map((o, i) => {
-                    const isKey = it.answerIndices.includes(i);
-                    const picked = it.selectedIndices.includes(i);
-                    return (
-                      <div role="listitem" key={i}>
-                        <OptionButton
-                          letter={letter(i)}
-                          state={isKey ? 'correct' : picked ? 'wrong' : 'dimmed'}
-                          disabled
-                          compact
-                        >
-                          {o.text}
-                        </OptionButton>
-                        {o.rationale && (isKey || picked) ? (
-                          <section className={isKey ? 'q2-why q2-why--ok' : 'q2-why q2-why--wrong'}>
-                            <p>
-                              <strong>{isKey ? `Why ${letter(i)}.` : `Why not ${letter(i)}.`}</strong> {o.rationale}
-                            </p>
-                          </section>
-                        ) : null}
-                      </div>
-                    );
-                  })}
-                </div>
-                {otherDistractors.length > 0 ? (
-                  <div className="q2-others">
-                    <button
-                      type="button"
-                      className="q2-others__toggle"
-                      aria-expanded={othersOpen}
-                      onClick={() =>
-                        setOthersOpenByItemId((prev) => ({...prev, [it.itemId]: !prev[it.itemId]}))
-                      }
-                    >
-                      <ChevronRight
-                        size={15}
-                        className={`q2-others__chev${othersOpen ? ' q2-others__chev--open' : ''}`}
-                        aria-hidden="true"
-                      />
-                      <span>Why not {joinLetters(otherDistractors.map((d) => d.index))}</span>
-                    </button>
-                    {othersOpen ? (
-                      <div className="q2-others__list">
-                        {otherDistractors.map(({index, rationale}) => (
-                          <section key={`other-${index}`} className="q2-why q2-why--other">
-                            <p>
-                              <strong>Why not {letter(index)}.</strong> {rationale}
-                            </p>
-                          </section>
-                        ))}
-                      </div>
-                    ) : null}
-                  </div>
-                ) : null}
-                <hr className="mp-review-card__rule" />
-                <div className="mp-review-card__actions">
-                  <div className="mp-review-card__primary-actions">
-                    <BookmarkButton
-                      saved={isSaved}
-                      busy={saveBusy}
-                      itemLabel={itemLabel}
-                      onClick={() => void handleToggleSave(it.itemId)}
-                    />
-                    <button
-                      type="button"
-                      className="mp-note-btn"
-                      aria-expanded={isNoteOpen}
-                      aria-label={`Note for ${itemLabel}`}
-                      onClick={() => handleToggleNote(it.itemId)}
-                    >
-                      <StickyNote size={16} strokeWidth={1.7} aria-hidden="true" />
-                      <span>Note</span>
-                    </button>
-                  </div>
-                  {it.versionId ? (
-                    <div className="mp-review-card__report">
-                      <QuestionIssueForm itemId={it.itemId} versionId={it.versionId} />
-                    </div>
-                  ) : null}
-                </div>
-                {saveError ? (
-                  <p className="mp-note-panel__error ui-small" role="alert">
-                    {saveError}
-                  </p>
-                ) : null}
-                {isNoteOpen ? (
-                  <QuestionNoteEditor
-                    note={noteText}
-                    busy={noteBusy}
-                    error={noteError}
-                    itemLabel={itemLabel}
-                    onSave={(text) => handleSaveNote(it.itemId, text)}
-                    onClose={() => handleToggleNote(it.itemId)}
-                  />
-                ) : noteText ? (
-                  <QuestionNotePreview
-                    note={noteText}
-                    itemLabel={itemLabel}
-                    onEdit={() => handleToggleNote(it.itemId)}
-                  />
-                ) : null}
-              </li>
-            );
-          })}
-        </ol>
+                item={it}
+                position={position}
+                edits={editsRef.current}
+                registerCard={registerCard}
+                actions={act}
+                preview={preview}
+              />
+            ))}
+          </ol>
+          {visible.length > shown.length ? (
+            <Button
+              variant="secondary"
+              onClick={() => setVisibleLimit((prev) => prev + REVIEW_PAGE_SIZE)}
+            >
+              Show more
+            </Button>
+          ) : null}
+        </>
       )}
 
       <LinkButton href="/mock" variant="secondary">Back to Timed mock</LinkButton>

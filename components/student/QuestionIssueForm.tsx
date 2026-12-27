@@ -13,11 +13,7 @@ const categories = [
   ['explanation', 'Source or explanation'],
 ] as const;
 
-/**
- * `inline` drops the disclosure: used when the sticky bar's Report button has already
- * opened the panel, so the student isn't asked to open it a second time.
- */
-export function QuestionIssueForm({itemId, versionId, inline = false}: {itemId: string; versionId: string; inline?: boolean}) {
+function QuestionIssueFormBody({itemId, versionId}: {itemId: string; versionId: string}) {
   const {announceAssertive, announcePolite} = useAnnouncer();
   const [kind, setKind] = useState('');
   const [note, setNote] = useState('');
@@ -25,7 +21,7 @@ export function QuestionIssueForm({itemId, versionId, inline = false}: {itemId: 
   const [saved, setSaved] = useState(false);
   const [message, setMessage] = useState('');
 
-  const form = (
+  return (
     <form
       className="student-section"
       onSubmit={async (event) => {
@@ -102,12 +98,25 @@ export function QuestionIssueForm({itemId, versionId, inline = false}: {itemId: 
       {message ? <p className="ui-small">{message}</p> : null}
     </form>
   );
+}
 
-  if (inline) return form;
+/**
+ * `inline` drops the disclosure: used when the sticky bar's Report button has already
+ * opened the panel, so the student isn't asked to open it a second time.
+ */
+export function QuestionIssueForm({itemId, versionId, inline = false}: {itemId: string; versionId: string; inline?: boolean}) {
+  const [opened, setOpened] = useState(false);
+
+  if (inline) return <QuestionIssueFormBody itemId={itemId} versionId={versionId} />;
   return (
-    <details className="student-section">
+    <details
+      className="student-section"
+      onToggle={(event) => {
+        if (event.currentTarget.open) setOpened(true);
+      }}
+    >
       <summary>Report an issue with this question</summary>
-      {form}
+      {opened ? <QuestionIssueFormBody itemId={itemId} versionId={versionId} /> : null}
     </details>
   );
 }
