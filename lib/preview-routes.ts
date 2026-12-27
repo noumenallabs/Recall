@@ -47,7 +47,7 @@ export const PREVIEW_ROUTES: ReadonlyArray<PreviewRouteEntry> = [
   {slug: 'guide', routePattern: '/guide', pathname: '/guide', label: 'How Recall works', group: 'Review & settings', focus: false},
   {slug: 'settings', routePattern: '/settings', pathname: '/settings', label: 'Settings', group: 'Review & settings', focus: false},
   {slug: 'paused', routePattern: '/settings/paused', pathname: '/settings/paused', label: 'Paused cards', group: 'Review & settings', focus: false},
-  {slug: 'reports', routePattern: '/settings/reports', pathname: '/settings/reports', label: 'Question reports', group: 'Review & settings', focus: false},
+  {slug: 'reports', routePattern: '/settings/reports', pathname: '/settings/reports', label: 'Question reports', group: 'Review & settings', focus: false, mainClassName: 'student-main rd-settings-page'},
 ];
 
 export const PREVIEW_ROUTE_BY_SLUG: ReadonlyMap<string, PreviewRouteEntry> = new Map(

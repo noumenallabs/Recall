@@ -339,8 +339,11 @@ test('recovery UIs wire copy-digest/support, targeted report practice, and mock 
   assert.match(errView, /Copy reference/);
   assert.match(errView, /Contact support/);
 
-  const reports = readFileSync(new URL('../app/(student)/settings/reports/page.tsx', import.meta.url), 'utf8');
-  assert.match(reports, /\/practice\?item=\$\{issue\.itemId\}/);
+  const reportsPage = readFileSync(new URL('../app/(student)/settings/reports/page.tsx', import.meta.url), 'utf8');
+  assert.match(reportsPage, /<ReportsView issues=\{issues\} \/>/);
+
+  const reportsView = readFileSync(new URL('../components/student/ReportsView.tsx', import.meta.url), 'utf8');
+  assert.match(reportsView, /\/practice\?item=\$\{issue\.itemId\}/);
 
   const mockReviewPage = readFileSync(new URL('../app/(student)/mock/review/[session]/page.tsx', import.meta.url), 'utf8');
   assert.match(mockReviewPage, /<MockReviewClient sessionId=\{session\} items=\{items\} \/>/);
