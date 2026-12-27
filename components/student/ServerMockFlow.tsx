@@ -112,7 +112,10 @@ export function MockCountdownTimer({
 
   useEffect(() => {
     expiredRef.current = false;
+    announcedMilestonesRef.current.clear();
     const initialLeft = Math.max(0, deadlineEpoch - Date.now());
+    prevRemainingMsRef.current = initialLeft;
+    setLowTimeAnnounced(false);
     setRemainingMs(initialLeft);
     if (initialRemainingMs <= 0 || initialLeft === 0) {
       setRemainingMs(0);
@@ -767,7 +770,7 @@ export function ServerMockFlow({
           </h1>
           <div className="et-mock-controls">
             <MockCountdownTimer
-              key={session.sessionId}
+              key={`${session.sessionId}-${activeSection.index}`}
               deadlineEpoch={timerConfig.deadlineEpoch}
               initialRemainingMs={timerConfig.initialRemainingMs}
               onExpire={handleTimerExpire}

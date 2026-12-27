@@ -14,7 +14,7 @@ test('ServerMockFlow isolates 1 Hz countdown state in MockCountdownTimer', () =>
   const timerSrc = file.slice(timerStart, flowStart);
   const flowSrc = file.slice(flowStart);
 
-  // Countdown state, interval, urgent threshold, and timer markup live in MockCountdownTimer.
+  // Countdown state, interval, urgent threshold, alert resets, and timer markup live in MockCountdownTimer.
   assert.match(timerSrc, /const \[remainingMs, setRemainingMs\] = useState\(/);
   assert.match(timerSrc, /window\.setInterval/);
   assert.match(timerSrc, /onExpireRef/);
@@ -22,10 +22,20 @@ test('ServerMockFlow isolates 1 Hz countdown state in MockCountdownTimer', () =>
   assert.match(timerSrc, /className="mp-mock-timer ui-num"/);
   assert.match(timerSrc, /data-urgent=\{urgent \? 'true' : undefined\}/);
 
+  // Deadline updates must reset milestone and low-time alert state so later sections still announce warnings.
+  const deadlineEffectMatch = timerSrc.match(
+    /useEffect\(\(\) => \{[\s\S]*?\}, \[deadlineEpoch, initialRemainingMs, announceAssertive\]\);/,
+  );
+  assert.ok(deadlineEffectMatch, 'MockCountdownTimer must define a deadlineEpoch effect');
+  const deadlineEffect = deadlineEffectMatch[0];
+  assert.match(deadlineEffect, /announcedMilestonesRef\.current\.clear\(\);/);
+  assert.match(deadlineEffect, /prevRemainingMsRef\.current = initialLeft;/);
+  assert.match(deadlineEffect, /setLowTimeAnnounced\(false\);/);
+
   // ServerMockFlow must not hold remainingMs state or run setInterval directly.
   assert.doesNotMatch(flowSrc, /\bsetRemainingMs\b/);
   assert.doesNotMatch(flowSrc, /\bsetInterval\b/);
-  assert.match(flowSrc, /<MockCountdownTimer[\s\S]*key=\{session\.sessionId\}/);
+  assert.match(flowSrc, /<MockCountdownTimer[\s\S]*key=\{`\$\{session\.sessionId\}-\$\{activeSection\.index\}`\}/);
 });
 
 test('ServerMockFlow passes a stable onSelect callback to a memoized Palette', () => {
