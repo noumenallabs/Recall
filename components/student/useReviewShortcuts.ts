@@ -35,7 +35,7 @@ function isEditableElement(target: HTMLElement | null): boolean {
 function isExamToolFocused(target: HTMLElement | null): boolean {
   const active = target ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
   if (!active) return false;
-  return Boolean(active.closest('[data-exam-tool="calculator"],[data-exam-tool="labs-search"]'));
+  return Boolean(active.closest('[data-exam-tool="calculator"],[data-exam-tool="labs"]'));
 }
 
 /**

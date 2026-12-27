@@ -199,3 +199,108 @@ test('Delete everything in Settings clears recall.shortcuts.v1 from localStorage
   await expect(page.getByRole('heading', {name: 'Your study data was deleted.'})).toBeVisible();
   expect(await page.evaluate((k) => window.localStorage.getItem(k), STORAGE_KEY)).toBeNull();
 });
+
+test('Lab values drawer suppresses single-key shortcuts on unit toggles and close button while keeping Escape and Shift+L active', async ({page}, info) => {
+  await page.goto('/preview/practice');
+  const firstOption = page.getByRole('radio', {name: /Fixture option one/});
+  const secondOption = page.getByRole('radio', {name: /Fixture option two/});
+  const sureRadio = page.getByRole('radio', {name: /^Sure/});
+  await expect(firstOption).toBeVisible();
+
+  const isMobile = info.project.name === 'mobile';
+  const labsTrigger = page.getByRole('button', {name: 'Labs'});
+
+  // Open Lab values drawer via trigger button.
+  await labsTrigger.click();
+  const labsContainer = isMobile
+    ? page.getByRole('dialog', {name: 'Lab values'})
+    : page.getByRole('region', {name: 'Lab values'});
+  await expect(labsContainer).toBeVisible();
+  await expect(labsContainer).toHaveAttribute('data-exam-tool', 'labs');
+
+  const siButton = labsContainer.getByRole('button', {name: 'SI', exact: true});
+  const closeButton = isMobile
+    ? labsContainer.getByRole('button', {name: 'Close', exact: true})
+    : labsContainer.getByRole('button', {name: 'Close lab values'});
+
+  // Focus the SI unit toggle and verify single-key shortcuts do not mutate the quiz.
+  await siButton.focus();
+  await expect(siButton).toBeFocused();
+  for (const key of ['a', '1', 's', 'Shift+B', 'Shift+S']) {
+    await page.keyboard.press(key);
+  }
+  await expect(page.getByText('Fixture question 1:')).toBeVisible();
+  await expect(firstOption).toHaveAttribute('aria-checked', 'false');
+  await expect(secondOption).toHaveAttribute('aria-checked', 'false');
+  await expect(sureRadio).toHaveAttribute('aria-checked', 'false');
+
+  // Focus the drawer/sheet close button and verify single-key shortcuts remain suppressed.
+  await closeButton.focus();
+  await expect(closeButton).toBeFocused();
+  for (const key of ['a', '1', 's', 'Shift+B', 'Shift+S']) {
+    await page.keyboard.press(key);
+  }
+  await expect(page.getByText('Fixture question 1:')).toBeVisible();
+  await expect(firstOption).toHaveAttribute('aria-checked', 'false');
+  await expect(secondOption).toHaveAttribute('aria-checked', 'false');
+  await expect(sureRadio).toHaveAttribute('aria-checked', 'false');
+
+  // Escape closes the drawer.
+  await page.keyboard.press('Escape');
+  await expect(labsContainer).toBeHidden();
+
+  // Select option 1, then re-open Labs via Shift+L and verify 's' does not select Sure while focused inside Labs.
+  await page.keyboard.press('1');
+  await expect(firstOption).toHaveAttribute('aria-checked', 'true');
+  await expect(sureRadio).toBeEnabled();
+
+  await page.keyboard.press('Shift+L');
+  await expect(labsContainer).toBeVisible();
+
+  await siButton.focus();
+  await page.keyboard.press('s');
+  await page.keyboard.press('2');
+  await expect(firstOption).toHaveAttribute('aria-checked', 'true');
+  await expect(secondOption).toHaveAttribute('aria-checked', 'false');
+  await expect(sureRadio).toHaveAttribute('aria-checked', 'false');
+
+  await closeButton.focus();
+  await page.keyboard.press('s');
+  await expect(sureRadio).toHaveAttribute('aria-checked', 'false');
+
+  // Shift+L closes the drawer when focus is on a non-editable drawer control.
+  await page.keyboard.press('Shift+L');
+  await expect(labsContainer).toBeHidden();
+
+  // On desktop, clicking back into the question while Labs is open re-enables quiz shortcuts.
+  if (!isMobile) {
+    await page.keyboard.press('Shift+L');
+    await expect(labsContainer).toBeVisible();
+    await page.locator('.q2-question').click();
+    await page.keyboard.press('s');
+    await expect(sureRadio).toHaveAttribute('aria-checked', 'true');
+    await page.keyboard.press('Escape');
+    await expect(labsContainer).toBeHidden();
+  }
+
+  // Also verify HuntFlow (usePracticeSession) suppresses shortcuts when focused on unit toggle or close button.
+  await page.goto('/preview/hunt');
+  await page.getByRole('button', {name: /Start 5 questions/}).click();
+  const huntFirstOption = page.getByRole('radio', {name: /Fixture option one/});
+  await expect(huntFirstOption).toBeVisible();
+
+  await page.getByRole('button', {name: 'Labs'}).click();
+  await expect(labsContainer).toBeVisible();
+  await siButton.focus();
+  await page.keyboard.press('a');
+  await page.keyboard.press('1');
+  await expect(huntFirstOption).toHaveAttribute('aria-checked', 'false');
+
+  await closeButton.focus();
+  await page.keyboard.press('a');
+  await page.keyboard.press('1');
+  await expect(huntFirstOption).toHaveAttribute('aria-checked', 'false');
+
+  await page.keyboard.press('Escape');
+  await expect(labsContainer).toBeHidden();
+});

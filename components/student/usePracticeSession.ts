@@ -371,8 +371,9 @@ export function usePracticeSession({
     function onKey(event: KeyboardEvent) {
       if (document.querySelector('[data-reading-popover="true"]')) return;
       const target = event.target instanceof HTMLElement ? event.target : null;
+      const active = target ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
       const isTextField = Boolean(target?.closest('input,select,textarea,[contenteditable=true]'));
-      const isToolFocused = Boolean(target?.closest('[data-exam-tool="calculator"],[data-exam-tool="labs-search"]'));
+      const isToolFocused = Boolean(active?.closest('[data-exam-tool="calculator"],[data-exam-tool="labs"]'));
       const isInteractive = Boolean(target?.closest('button,a,summary'));
       const isRadio = target?.getAttribute('role') === 'radio';
 

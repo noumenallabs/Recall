@@ -14,6 +14,7 @@ export type SheetProps = {
   title: ReactNode;
   children?: ReactNode;
   className?: string;
+  dataExamTool?: string;
   fallbackFocusSelector?: string | readonly string[];
 };
 
@@ -24,6 +25,7 @@ export function Sheet({
   title,
   children,
   className,
+  dataExamTool,
   fallbackFocusSelector = DEFAULT_FALLBACK_SELECTORS,
 }: SheetProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -100,6 +102,7 @@ export function Sheet({
     <dialog
       ref={dialogRef}
       className={cx('ui-sheet', className)}
+      data-exam-tool={dataExamTool}
       aria-labelledby={titleId}
       aria-modal={fallbackTrap ? 'true' : undefined}
       onClose={handleClose}
