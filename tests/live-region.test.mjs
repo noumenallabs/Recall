@@ -21,7 +21,7 @@ test('LiveRegion exports LiveRegionProvider and useAnnouncer with polite and ass
   assert.match(live, /NOOP_ANNOUNCER/);
 
   const uiIndex = src('components/ui/index.ts');
-  assert.match(uiIndex, /export \{LiveRegionProvider, useAnnouncer\} from '\.\/LiveRegion'/);
+  assert.match(uiIndex, /export \{useAnnouncer\} from '\.\/LiveRegion'/);
 
   const rootLayout = src('app/layout.tsx');
   assert.match(rootLayout, /LiveRegionProvider/);
@@ -75,8 +75,8 @@ test('QuestionView, QuizFlow, QuestionIssueForm, and LogFlow emit updates via us
   assert.match(log, /announceAssertive\(r\.message\)/);
 });
 
-test('MockExamFlow and ServerMockFlow keep timers aria-live="off" and announce 5m, 1m, and expiry milestones', () => {
-  for (const file of ['components/student/MockExamFlow.tsx', 'components/student/ServerMockFlow.tsx']) {
+test('ServerMockFlow keeps timers aria-live="off" and announces 5m, 1m, and expiry milestones', () => {
+  for (const file of ['components/student/ServerMockFlow.tsx']) {
     const code = src(file);
     assert.match(code, /useAnnouncer/, file);
     assert.match(code, /aria-live="off"/, file);
@@ -99,6 +99,9 @@ test('BankFilterList and Palette announce updated filter counts and empty states
   assert.match(palette, /useAnnouncer/);
   assert.match(palette, /announcePolite\('No questions match this filter\.'\)/);
   assert.match(palette, /announcePolite\(`Showing \$\{count\}/);
+  assert.match(palette, /'not-visited':\s*'not visited'/);
+  assert.match(palette, /'not-answered':\s*'not answered'/);
+  assert.match(palette, /'answered-marked':\s*'answered and marked'/);
 });
 
 test('ReconnectSyncSummary preserves region landmark, wires aria-controls, and usePracticeSession announces sync outcomes via useAnnouncer', () => {
@@ -115,7 +118,7 @@ test('ReconnectSyncSummary preserves region landmark, wires aria-controls, and u
 
   const sessionHook = src('components/student/usePracticeSession.ts');
   assert.match(sessionHook, /import \{[^}]*\buseAnnouncer\b[^}]*\} from '\.\.\/ui\/LiveRegion'/);
-  assert.match(sessionHook, /const \{announcePolite\} = useAnnouncer\(\);/);
+  assert.match(sessionHook, /const \{[^}]*\bannouncePolite\b[^}]*\} = useAnnouncer\(\);/);
   assert.match(sessionHook, /formatReconnectSyncAnnouncement/);
   assert.match(sessionHook, /announcePolite\(announcement\)/);
   assert.match(sessionHook, /\}, \[announcePolite, preview\]\);/);

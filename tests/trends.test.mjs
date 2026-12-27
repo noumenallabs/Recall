@@ -120,7 +120,7 @@ test('Trends tab and charts satisfy accessibility, linking, and integration cont
 
   const acc = src('components/student/charts/AccuracyTrend.tsx');
   assert.match(acc, /defaultWindow\s*=\s*30/);
-  assert.match(acc, /aria-pressed=\{windowDays === w\}/);
+  assert.match(acc, /<Chip\b[\s\S]*selected=\{windowDays === w\}/);
   assert.match(acc, /<details className="chart-table/);
   assert.match(acc, /<summary id=\{tableSummaryId\}>Show as table<\/summary>/);
   assert.match(acc, /tabIndex=\{0\}/);

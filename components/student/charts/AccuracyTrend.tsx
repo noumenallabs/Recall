@@ -1,6 +1,7 @@
 'use client';
 
 import {useId, useMemo, useState} from 'react';
+import {Chip} from '../../ui/Chip';
 import type {ActivityDay} from '../../../lib/traps';
 import {
   buildAccuracySeries,
@@ -123,18 +124,19 @@ export function AccuracyTrend({
         <h2 id={headingId} className="ms2-h2">Accuracy over time</h2>
         <div className="ms2-trend__chips" role="group" aria-label="Timeframe">
           {TREND_WINDOWS.map((w) => (
-            <button
+            <Chip
               key={w}
-              type="button"
-              aria-pressed={windowDays === w}
-              className="ms2-trend__chip ui-num"
+              selected={windowDays === w}
+              size="compact"
+              showCheck={false}
+              className="ui-num"
               onClick={() => {
                 setWindowDays(w);
                 setSelectedDay(null);
               }}
             >
               {w}d
-            </button>
+            </Chip>
           ))}
         </div>
       </div>

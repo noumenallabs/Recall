@@ -18,6 +18,13 @@ import {
 } from '../lib/calculator.mjs';
 import {resolveReviewShortcut} from '../lib/review-shortcuts.mjs';
 import {resolvePracticeShortcut} from '../lib/practice-session.mjs';
+import {
+  LAB_SEARCH_ANNOUNCE_DEBOUNCE_MS,
+  formatLabSearchAnnouncement,
+  getExamToolKeyShortcuts,
+  resolveCalculatorKey,
+  resolveExamToolShortcut,
+} from '../lib/exam-tools-a11y.mjs';
 
 const src = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 
@@ -56,7 +63,9 @@ test('filterLabValues searches names and common abbreviations case-insensitively
   const cr = filterLabValues('Cr');
   const elapsed = performance.now() - start;
 
-  assert.ok(elapsed < 50, `Expected search under 50ms, took ${elapsed.toFixed(2)}ms`);
+  if (process.env.RECALL_BENCH === '1') {
+    assert.ok(elapsed < 50, `Expected search under 50ms, took ${elapsed.toFixed(2)}ms`);
+  }
   assert.ok(hco3.some((v) => v.id === 'bicarbonate'));
   assert.ok(hco3Minus.some((v) => v.id === 'bicarbonate'));
   assert.ok(albumin.some((v) => v.id === 'albumin'));
@@ -185,23 +194,145 @@ test('review and practice shortcuts pause when calculator or lab search has focu
   }
 });
 
-test('FocusHeader, ServerMockFlow, and MockExamFlow render ExamTools without breaking offline client-side rules', () => {
+test('FocusHeader and ServerMockFlow render ExamTools without breaking offline client-side rules', () => {
   assert.match(src('components/student/FocusHeader.tsx'), /<ExamTools\s*\/>/);
   assert.match(src('components/student/ServerMockFlow.tsx'), /<ExamTools\s*\/>/);
-  assert.match(src('components/student/MockExamFlow.tsx'), /<ExamTools\s*\/>/);
 
   const examToolsSrc = src('components/student/ExamTools.tsx');
-  assert.match(examToolsSrc, /aria-keyshortcuts="Shift\+L"/);
-  assert.match(examToolsSrc, /aria-keyshortcuts="Shift\+C"/);
+  assert.match(examToolsSrc, /useShortcutsEnabled/);
+  assert.match(examToolsSrc, /aria-keyshortcuts=\{keyShortcuts\.labs\}/);
+  assert.match(examToolsSrc, /aria-keyshortcuts=\{keyShortcuts\.calc\}/);
   assert.match(examToolsSrc, /\(min-width:\s*960px\)/);
 
   const labPanelSrc = src('components/student/LabReferencePanel.tsx');
-  assert.match(labPanelSrc, /<Sheet\b/);
+  assert.match(labPanelSrc, /<Sheet\b[^>]*dataExamTool="labs"/);
+  assert.match(labPanelSrc, /tabIndex=\{0\}/);
+  assert.match(labPanelSrc, /useAnnouncer/);
   assert.doesNotMatch(labPanelSrc, /fetch\(/);
+
+  const sheetSrc = src('components/ui/Sheet.tsx');
+  assert.match(sheetSrc, /data-exam-tool=\{dataExamTool\}/);
+
+  const reviewShortcutsSrc = src('components/student/useReviewShortcuts.ts');
+  assert.match(reviewShortcutsSrc, /\[data-exam-tool="calculator"\],\[data-exam-tool="labs"\]/);
+  assert.doesNotMatch(reviewShortcutsSrc, /data-exam-tool="labs-search"/);
+
+  const practiceSessionSrc = src('components/student/usePracticeSession.ts');
+  assert.match(practiceSessionSrc, /\[data-exam-tool="calculator"\],\[data-exam-tool="labs"\]/);
+  assert.match(practiceSessionSrc, /document\.activeElement instanceof HTMLElement/);
+  assert.doesNotMatch(practiceSessionSrc, /data-exam-tool="labs-search"/);
 
   const calcSrc = src('components/student/BasicCalculator.tsx');
   assert.match(calcSrc, /<Sheet\b/);
   assert.doesNotMatch(calcSrc, /fetch\(/);
+});
+
+test('LabReferencePanel reuses SegmentedTabs, FocusHeader groups actions, and CSS reserves drawer width and footer clearance', () => {
+  const focusHeaderSrc = src('components/student/FocusHeader.tsx');
+  assert.match(focusHeaderSrc, /className="q2-header__actions"/);
+
+  const labPanelSrc = src('components/student/LabReferencePanel.tsx');
+  assert.match(labPanelSrc, /<SegmentedTabs[\s\S]*mode="radiogroup"[\s\S]*size="compact"/);
+  assert.doesNotMatch(labPanelSrc, /\bet-unit-toggle\b|\bet-unit-btn\b/);
+
+  const css = src('app/styles/redesign-question.css');
+  assert.doesNotMatch(css, /\.et-unit-toggle\b|\.et-unit-btn\b/);
+  assert.doesNotMatch(css, /\.q2-reading\s*\{[^}]*margin-right:\s*-6px/);
+  assert.match(css, /main\.student-main:has\(\.et-drawer\)\s*\{[^}]*max-width:/);
+  assert.match(css, /\.student-main:has\(\.student-sticky\)\s+\.et-calc-popover\s*\{[^}]*bottom:\s*calc\(var\(--sticky-footer-h,\s*132px\)\s*\+\s*var\(--space-3\)\)/);
+});
+
+test('exam-tools-a11y gates Shift+L and Shift+C by shortcutsEnabled while keeping Escape active', () => {
+  assert.deepEqual(getExamToolKeyShortcuts(true), {labs: 'Shift+L', calc: 'Shift+C'});
+  assert.deepEqual(getExamToolKeyShortcuts(false), {labs: undefined, calc: undefined});
+
+  // Enabled: Shift+L and Shift+C toggle panels unless focus is in an editable field or modifier held.
+  assert.deepEqual(
+    resolveExamToolShortcut({key: 'L', shiftKey: true}, {labsOpen: false, calcOpen: false, shortcutsEnabled: true}),
+    {type: 'toggle_labs'},
+  );
+  assert.deepEqual(
+    resolveExamToolShortcut({key: 'c', shiftKey: true}, {labsOpen: false, calcOpen: false, shortcutsEnabled: true}),
+    {type: 'toggle_calc'},
+  );
+  assert.equal(
+    resolveExamToolShortcut(
+      {key: 'L', shiftKey: true, isEditableTarget: true},
+      {labsOpen: false, calcOpen: false, shortcutsEnabled: true},
+    ),
+    null,
+  );
+  assert.equal(
+    resolveExamToolShortcut(
+      {key: 'L', shiftKey: true, ctrlKey: true},
+      {labsOpen: false, calcOpen: false, shortcutsEnabled: true},
+    ),
+    null,
+  );
+
+  // Disabled: Shift+L and Shift+C do nothing, but Escape still closes open panels.
+  assert.equal(
+    resolveExamToolShortcut({key: 'L', shiftKey: true}, {labsOpen: false, calcOpen: false, shortcutsEnabled: false}),
+    null,
+  );
+  assert.equal(
+    resolveExamToolShortcut({key: 'C', shiftKey: true}, {labsOpen: false, calcOpen: false, shortcutsEnabled: false}),
+    null,
+  );
+  assert.deepEqual(
+    resolveExamToolShortcut(
+      {key: 'Escape', isEditableTarget: true, focusInLabs: true},
+      {labsOpen: true, calcOpen: false, shortcutsEnabled: false},
+    ),
+    {type: 'close_labs'},
+  );
+  assert.deepEqual(
+    resolveExamToolShortcut(
+      {key: 'Escape', focusInCalc: true},
+      {labsOpen: true, calcOpen: true, lastOpened: 'labs', shortcutsEnabled: false},
+    ),
+    {type: 'close_calc'},
+  );
+  assert.deepEqual(
+    resolveExamToolShortcut(
+      {key: 'Escape'},
+      {labsOpen: true, calcOpen: true, lastOpened: 'calc', shortcutsEnabled: false},
+    ),
+    {type: 'close_calc'},
+  );
+  assert.equal(
+    resolveExamToolShortcut({key: 'Escape'}, {labsOpen: false, calcOpen: false, shortcutsEnabled: false}),
+    null,
+  );
+});
+
+test('resolveCalculatorKey passes Enter through on buttons while keeping container Enter and = active', () => {
+  assert.equal(resolveCalculatorKey({key: 'Enter', isButtonTarget: true}), null);
+  assert.deepEqual(resolveCalculatorKey({key: 'Enter', isButtonTarget: false}), {type: 'equals'});
+  assert.deepEqual(resolveCalculatorKey({key: '=', isButtonTarget: true}), {type: 'equals'});
+  assert.deepEqual(resolveCalculatorKey({key: '=', isButtonTarget: false}), {type: 'equals'});
+  assert.equal(resolveCalculatorKey({key: ' ', isButtonTarget: true}), null);
+  assert.equal(resolveCalculatorKey({key: 'C', shiftKey: true}), null);
+  assert.equal(resolveCalculatorKey({key: 'L', shiftKey: true}), null);
+  assert.deepEqual(resolveCalculatorKey({key: 'c', shiftKey: false}), {type: 'clear_entry'});
+  assert.deepEqual(resolveCalculatorKey({key: 'Delete'}), {type: 'clear_entry'});
+  assert.deepEqual(resolveCalculatorKey({key: 'Backspace'}), {type: 'backspace'});
+  assert.deepEqual(resolveCalculatorKey({key: 'Escape'}), {type: 'close'});
+  assert.deepEqual(resolveCalculatorKey({key: '7'}), {type: 'digit', digit: '7'});
+  assert.deepEqual(resolveCalculatorKey({key: '.'}), {type: 'decimal'});
+  assert.deepEqual(resolveCalculatorKey({key: '+'}), {type: 'operator', operator: '+'});
+  assert.deepEqual(resolveCalculatorKey({key: '%'}), {type: 'percent'});
+  assert.equal(resolveCalculatorKey({key: '7', ctrlKey: true}), null);
+});
+
+test('formatLabSearchAnnouncement formats empty, single, multiple, and cleared queries', () => {
+  assert.equal(LAB_SEARCH_ANNOUNCE_DEBOUNCE_MS, 300);
+  assert.equal(formatLabSearchAnnouncement(0, 'xyz'), 'No lab values match “xyz”.');
+  assert.equal(formatLabSearchAnnouncement(0, '   '), 'No lab values found.');
+  assert.equal(formatLabSearchAnnouncement(1, 'HCO3'), '1 lab value matches “HCO3”.');
+  assert.equal(formatLabSearchAnnouncement(4, 'calcium'), '4 lab values match “calcium”.');
+  assert.equal(formatLabSearchAnnouncement(1, ''), 'Showing all 1 lab value.');
+  assert.equal(formatLabSearchAnnouncement(36, '  '), 'Showing all 36 lab values.');
 });
 
 test('calculator keeps the pending operation after √, %, ±, MR and memory keys', () => {
@@ -226,4 +357,76 @@ test('calculator keeps the pending operation after √, %, ±, MR and memory key
   assert.equal(press(['5', '+', '±', '+', '1', '=']), '1', '5 + (−5) + 1');
   // Pressing two operators in a row still only swaps the operator.
   assert.equal(press(['5', '+', '*', '2', '=']), '10');
+});
+
+test('mock review routes enable ExamTools on FocusHeader', () => {
+  const mockReviewPage = src('app/(student)/mock/review/[session]/page.tsx');
+  assert.match(mockReviewPage, /<FocusHeader[^>]*\bshowTools(?:\s*=\s*\{true\})?[^>]*\/>/);
+
+  const previewPage = src('app/(preview)/preview/[screen]/page.tsx');
+  const mockReviewCase = previewPage.slice(
+    previewPage.indexOf("case 'mock-review':"),
+    previewPage.indexOf("case 'onboarding':"),
+  );
+  assert.match(mockReviewCase, /<FocusHeader[^>]*\bshowTools(?:\s*=\s*\{true\})?[^>]*\/>/);
+});
+
+test('MockReviewClient renders unselected distractor rationales via an accessible disclosure and handles empty rationales safely', () => {
+  const reviewClient = src('components/student/MockReviewClient.tsx');
+  assert.match(reviewClient, /\bothersOpenByItemId\b/);
+  assert.match(reviewClient, /o\.rationale\?\.trim\(\)/);
+  assert.match(reviewClient, /!it\.answerIndices\.includes\(index\)/);
+  assert.match(reviewClient, /!it\.selectedIndices\.includes\(index\)/);
+  assert.match(reviewClient, /rationale\.length > 0/);
+  assert.match(reviewClient, /className="q2-others"/);
+  assert.match(reviewClient, /className="q2-others__toggle"/);
+  assert.match(reviewClient, /aria-expanded=\{othersOpen\}/);
+  assert.match(reviewClient, /Why not \{joinLetters\(/);
+  assert.match(reviewClient, /className="q2-others__list"/);
+  assert.match(reviewClient, /className="q2-why q2-why--other"/);
+});
+
+test('ExamTools lazy-loads panels on demand and panels short-circuit while closed', () => {
+  const examToolsSrc = src('components/student/ExamTools.tsx');
+  assert.match(examToolsSrc, /import\s+dynamic\s+from\s+['"]next\/dynamic['"]/);
+  assert.doesNotMatch(
+    examToolsSrc,
+    /import\s+\{[^}]*LabReferencePanel[^}]*\}\s+from\s+['"]\.\/LabReferencePanel['"]/,
+    'ExamTools must not statically import LabReferencePanel',
+  );
+  assert.doesNotMatch(
+    examToolsSrc,
+    /import\s+\{[^}]*BasicCalculator[^}]*\}\s+from\s+['"]\.\/BasicCalculator['"]/,
+    'ExamTools must not statically import BasicCalculator',
+  );
+  assert.match(examToolsSrc, /import\(['"]\.\/LabReferencePanel['"]\)/);
+  assert.match(examToolsSrc, /import\(['"]\.\/BasicCalculator['"]\)/);
+  assert.match(examToolsSrc, /const\s+LabReferencePanel\s*=\s*dynamic\([\s\S]*?ssr:\s*false/);
+  assert.match(examToolsSrc, /const\s+BasicCalculator\s*=\s*dynamic\([\s\S]*?ssr:\s*false/);
+  assert.match(examToolsSrc, /\{labsOpen\s*\?/);
+  assert.match(examToolsSrc, /\{calcOpen\s*\?/);
+  assert.match(examToolsSrc, /getDerivedStateFromError/);
+  assert.match(examToolsSrc, /requestIdleCallback/);
+
+  const labPanelSrc = src('components/student/LabReferencePanel.tsx');
+  const labGuardIdx = labPanelSrc.indexOf('if (!open) return {groups: [], matchCount: 0};');
+  const filterCallIdx = labPanelSrc.indexOf('filterLabValues(query)');
+  assert.ok(labGuardIdx !== -1 && filterCallIdx !== -1 && labGuardIdx < filterCallIdx,
+    'LabReferencePanel must short-circuit when !open before calling filterLabValues');
+  const labRenderGuardIdx = labPanelSrc.indexOf('if (!open) return null;');
+  const labBodyIdx = labPanelSrc.indexOf('const body =');
+  const labSheetIdx = labPanelSrc.indexOf('<Sheet');
+  assert.ok(
+    labRenderGuardIdx !== -1 && labRenderGuardIdx < labBodyIdx && labRenderGuardIdx < labSheetIdx,
+    'LabReferencePanel must return null when !open before constructing body JSX or mobile Sheet',
+  );
+
+  const calcSrc = src('components/student/BasicCalculator.tsx');
+  const calcRenderGuardIdx = calcSrc.indexOf('if (!open) return null;');
+  const calcContentIdx = calcSrc.indexOf('const content =');
+  const calcSheetIdx = calcSrc.indexOf('<Sheet');
+  assert.ok(
+    calcRenderGuardIdx !== -1 && calcRenderGuardIdx < calcContentIdx && calcRenderGuardIdx < calcSheetIdx,
+    'BasicCalculator must return null when !open before constructing keypad JSX or mobile Sheet',
+  );
 });

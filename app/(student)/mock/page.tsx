@@ -16,7 +16,7 @@ export default async function MockExamPage() {
   const recent = bundle?.recentMocks ?? null;
   const defaultProfile = prefs?.exam === 'inicet' ? 'ini-cet' : 'neet-pg';
   return (
-    <main id="main-content" tabIndex={-1} className="student-main">
+    <main id="main-content" tabIndex={-1} className="student-main mp-mock-page">
       <ServerMockFlow defaultProfile={defaultProfile} initialSession={active} recent={recent ?? []} />
     </main>
   );

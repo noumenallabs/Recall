@@ -2,12 +2,17 @@
 
 /* ---------- Mark sheet (/progress) ---------- */
 
+body:has(main .ms2) {
+  --page-max: var(--container-narrow);
+}
+
 main:has(.ms2) {
   max-width: none;
+  padding-inline: var(--page-pad);
 }
 
 .ms2 {
-  width: min(var(--container-narrow), 100%);
+  width: min(var(--page-max), 100%);
   margin: 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -29,11 +34,15 @@ main:has(.ms2) {
 }
 
 @media (min-width: 960px) {
+  body:has(main .ms2) {
+    --page-max: var(--container-wide);
+    --page-pad: max(var(--space-4), 4vw);
+  }
   main:has(.ms2) {
-    padding: 28px max(var(--space-4), 4vw, calc(50% - var(--container-wide) / 2)) var(--space-8);
+    padding: 28px var(--page-gutter) var(--space-8);
   }
   .ms2 {
-    width: min(var(--container-wide), 100%);
+    width: min(var(--page-max), 100%);
     gap: 24px;
   }
   .ms2-grid {
@@ -984,6 +993,10 @@ main:has(.ms2) {
   margin: 0;
 }
 
+.ms2-planner__note {
+  max-width: 65ch;
+}
+
 .ms2-planner__priority {
   display: grid;
   gap: var(--space-2);
@@ -1031,6 +1044,14 @@ main:has(.ms2) {
   text-decoration: underline;
 }
 
+@media (pointer: coarse), (max-width: 639px) {
+  .ms2-planner__subject-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
 .ms2-planner__share {
   flex: none;
   font-size: var(--text-sm);
@@ -1051,8 +1072,13 @@ main:has(.ms2) {
 
 /* ---------- My tests (/traps) ---------- */
 
+body:has(main .mt2) {
+  --page-max: var(--container-narrow);
+}
+
 main:has(.mt2) {
-  max-width: var(--container-narrow);
+  max-width: none;
+  padding-inline: var(--page-gutter);
 }
 
 .mt2 {
@@ -1319,6 +1345,12 @@ main:has(.mt2) {
   font-size: 13px;
 }
 
+@media (pointer: coarse), (max-width: 639px) {
+  .mt2-row-delete {
+    min-height: 44px;
+  }
+}
+
 /* ---------- Trends tab & longitudinal charts ---------- */
 
 .ms2-trends {
@@ -1353,36 +1385,6 @@ main:has(.mt2) {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-}
-
-.ms2-trend__chip {
-  min-height: 30px;
-  padding: 0 10px;
-  border-radius: var(--radius-s);
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  color: var(--ink-2);
-  font-family: var(--font-ui);
-  font-size: var(--text-xs);
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.ms2-trend__chip:hover {
-  color: var(--ink);
-  background: var(--surface-2);
-}
-
-.ms2-trend__chip[aria-pressed="true"] {
-  border-color: var(--ink-blue);
-  background: var(--accent-soft);
-  color: var(--ink-blue);
-  font-weight: 600;
-}
-
-.ms2-trend__chip:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
 }
 
 .ms2-trend__summary {
@@ -1547,4 +1549,3 @@ main:has(.mt2) {
 .ms2-trend__table-link:hover {
   text-decoration: underline;
 }
-

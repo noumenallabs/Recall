@@ -8,7 +8,7 @@ import {ProfileScope} from './ProfileScope';
 import {OfflineQueueFlusher} from './OfflineQueueFlusher';
 
 // An opaque, stable key for this account. The raw user id never reaches the browser.
-export const profileKey = (userId: string) =>
+const profileKey = (userId: string) =>
   createHash('sha256').update('recall-profile:' + userId).digest('hex').slice(0, 24);
 
 export async function StudentShell({children, showGuide}: {children: ReactNode; showGuide: boolean}) {
