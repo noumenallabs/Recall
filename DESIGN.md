@@ -58,6 +58,8 @@ All colours come from CSS variables in `app/globals.css`. No hard-coded hex, `rg
 
 High-contrast overrides are defined in `app/globals.css` under `@media (prefers-contrast: more)`.
 
+Forced-colors and Windows High Contrast overrides live in `app/styles/forced-colors.css`, imported last in `app/layout.tsx` (after `app/styles/redesign-screens.css`) so rules win via natural cascade without `!important`. All rules are wrapped inside `@media (forced-colors: active)` and use only standard CSS system color keywords (`Canvas`, `CanvasText`, `Highlight`, `HighlightText`, `ButtonText`, `ButtonBorder`, `LinkText`) to preserve toggle switches, active navigation underlines, selected/graded cards and options, progress bars, and due treemap tiles while keeping default light, dark, and `prefers-contrast: more` themes unchanged. Avoid `forced-color-adjust: none` on containers or text elements.
+
 ## Subject marks
 
 Each subject has one mark: a Lucide glyph in the subject's own colour with a short pen stroke under it, like a margin note on an answer sheet (`components/ui/SubjectMark.tsx`). It is decorative (`aria-hidden`): the subject's name is always written beside it. Sizes: 34px in list rows (`/bank`), 56px beside a subject page H1, 18px at the top of a Home treemap tile (hidden on tiles too small for it; the treemap is drawn a little taller on phones to make room).
