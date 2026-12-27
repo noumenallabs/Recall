@@ -31,6 +31,16 @@ This repository uses [Lefthook](lefthook.yml) to run fast static checks in paral
 
 ## Local verification commands
 
+### Path-gated CI behavior
+
+`.github/workflows/ci.yml` runs a lightweight `changes` job first using native `git diff --name-only` and gates heavy downstream jobs without using workflow-level `paths`/`paths-ignore` filters, so the required `local-gate` status check always runs and reports `success` or `failure`:
+
+- **`app` gate** (`check-and-build`, `native-pg`, `e2e-fixture`, `e2e-pg`): enabled unless every changed file is in a non-runtime path (`docs/`, root `*.md`, `.claude/`, `analysis/`, `reviews/`, `.github/workflows/deploy.yml`, or `video/`). Match locally with the **Root app checks** below.
+- **`video` gate** (`video-checks`): enabled when any changed file matches `video/`, `components/`, `lib/`, `app/**/*.css`, `package.json`, `package-lock.json`, `tsconfig.json`, or `.github/workflows/ci.yml`. Match locally with **`video/` and help-tour player checks** below.
+- **`medmcqa_concepts` and `medmcqa_review` gates** (`medmcqa-checks`): enabled only when MedMCQA concept or review paths change; otherwise `medmcqa-checks` is skipped cleanly. Match locally with **MedMCQA checks** below.
+- **Fail-open safety**: `workflow_dispatch`, empty or unresolvable diff bases (e.g. rebased pushes to `main`), and edits to `.github/workflows/ci.yml` set `app=true` and `video=true` so full verification runs unconditionally.
+- **`local-gate`**: runs with `if: always()` and fails if `changes` did not succeed or if any job failed, was cancelled, or was skipped while its gate output was `true`.
+
 ### Fast static checks
 
 Run these before committing UI, library, TypeScript, or workflow changes:
