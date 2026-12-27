@@ -225,10 +225,11 @@ test('study modes consolidate onto Question Bank and unified confident-miss queu
   assert.match(today, /href:\s*'\/practice\?queue=confident_misses'/);
 
   // TrapsView and TipSlip no longer warn that subject practice doesn't count,
-  // while historical hunt labels remain in traps/[concept]/page.tsx.
+  // while historical hunt labels remain in ConceptClearanceView used by traps/[concept]/page.tsx.
   assert.doesNotMatch(src('components/student/TrapsView.tsx'), /Subject practice doesn’t count/);
   assert.doesNotMatch(src('components/student/TipSlip.tsx'), /Subject practice doesn’t count/);
-  assert.match(src('app/(student)/traps/[concept]/page.tsx'), /hunt:\s*'Hunt \(doesn’t count to clear\)'/);
+  assert.match(src('app/(student)/traps/[concept]/page.tsx'), /<ConceptClearanceView data=\{data\} \/>/);
+  assert.match(src('components/student/ConceptClearanceView.tsx'), /hunt:\s*'Hunt \(doesn’t count to clear\)'/);
 });
 
 test('TipSlip renders immediately without a reveal delay timer and collapses its /log wrapper when dismissed', () => {

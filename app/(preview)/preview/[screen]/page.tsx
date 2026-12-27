@@ -1,11 +1,13 @@
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
-import {AppBar, BottomNav, Card, EmptyState, LinkButton, OptionButton, StudentAppBar, SubjectMark, Tag, Timeline} from '../../../../components/ui';
-import type {TimelineStep} from '../../../../components/ui';
+import {AppBar, BottomNav, StudentAppBar, SubjectMark} from '../../../../components/ui';
 import Today from '../../../../components/student/Today';
+import {ConceptClearanceView} from '../../../../components/student/ConceptClearanceView';
+import {ContrastCardView} from '../../../../components/student/ContrastCardView';
 import {HuntFlow} from '../../../../components/student/HuntFlow';
 import {LogFlow} from '../../../../components/student/LogFlow';
 import {ReceiptView} from '../../../../components/student/ReceiptView';
+import {ReportsView} from '../../../../components/student/ReportsView';
 import {SettingsForm} from '../../../../components/student/SettingsForm';
 import {SuspendedItemsList} from '../../../../components/student/SuspendedItemsList';
 import {StudyFlow} from '../../../../components/student/StudyFlow';
@@ -28,10 +30,8 @@ import {
 } from '../../../../components/student/LoadingSkeletons';
 import {SubjectPracticeShell} from '../../../../components/student/SubjectPracticeShell';
 import {FocusHeader} from '../../../../components/student/FocusHeader';
-import {ReviewProvenance} from '../../../../components/student/ReviewProvenance';
 import {ChartTip} from '../../../../components/student/charts/ChartTip';
 import {CoverageBar, CoverageLegend} from '../../../../components/student/charts/CoverageBar';
-import {formatDay} from '../../../../components/student/format';
 import {examMeta, sittingMonthOptions} from '../../../../lib/onboarding';
 import {PREVIEW_ROUTE_BY_SLUG} from '../../../../lib/preview-routes';
 import type {
@@ -60,7 +60,6 @@ export const dynamic = 'force-dynamic';
 
 const UUID = '00000000-0000-4000-8000-000000000001';
 const n = (x: number) => x.toLocaleString('en-IN');
-const letter = (i: number) => String.fromCharCode(65 + i);
 
 const OVERVIEW: Overview = {
   concepts: [
@@ -355,59 +354,6 @@ const CONCEPT_CLEARANCE: ConceptClearance = {
   answeredToday: false,
 };
 
-const KIND_LABEL: Record<string, string> = {
-  answer_key: 'Answer key',
-  wording: 'Question wording',
-  media: 'Missing or unclear image',
-  explanation: 'Source or explanation',
-};
-
-const REASON_LABEL: Record<string, string> = {
-  didnt_know: 'Didn’t know',
-  mixed_up: 'Mixed it up',
-  misread: 'Misread',
-  trap: 'Fell for a trap',
-};
-
-const MODE_LABEL: Record<string, string> = {
-  daily: 'Today’s paper',
-  practice: 'Practice',
-  retest: 'Retest',
-  hunt: 'Hunt (doesn’t count to clear)',
-  diagnostic: 'Baseline',
-  recheck: 'Recheck',
-};
-
-const CONFIDENCE_LABEL: Record<'sure' | 'unsure' | 'guess', string> = {
-  sure: 'Sure',
-  unsure: 'Unsure',
-  guess: 'Guess',
-};
-
-function buildReportSteps(issue: QuestionIssueRow): TimelineStep[] {
-  const receivedTime = formatDay(issue.createdAt.slice(0, 10));
-  const resolvedTime = issue.resolvedAt ? formatDay(issue.resolvedAt.slice(0, 10)) : null;
-  const reviewerText = issue.reviewerRole ?? 'A subject reviewer';
-  if (issue.status === 'in_review') {
-    return [
-      {id: 'received', label: 'Received', timestamp: receivedTime, state: 'done'},
-      {id: 'in_review', label: 'With a reviewer', detail: `${reviewerText} is checking this version.`, state: 'current'},
-      {id: 'outcome', label: 'Fixed or no change', state: 'pending'},
-    ];
-  }
-  return [
-    {id: 'received', label: 'Received', timestamp: receivedTime, state: 'done'},
-    {id: 'in_review', label: 'Checked by reviewer', detail: reviewerText, state: 'done'},
-    {
-      id: 'outcome',
-      label: issue.status === 'fixed' ? 'Fixed' : 'No change',
-      timestamp: resolvedTime,
-      detail: issue.resolutionNote ?? 'Updated version released.',
-      state: 'done',
-    },
-  ];
-}
-
 type Search = Promise<Record<string, string | string[] | undefined>>;
 
 function screen(name: string, query: Record<string, string | string[] | undefined>) {
@@ -573,47 +519,7 @@ function screen(name: string, query: Record<string, string | string[] | undefine
     case 'blind':
       return <QuizFlow mode="blind" items={QUIZ} preview />;
     case 'contrast':
-      return (
-        <div className="student-stack">
-          <p className="ui-small"><Link className="student-back" href="/bank">Back to Questions</Link></p>
-          <header className="student-section">
-            <div className="student-card-tags">
-              {CONTRAST_CARD.subject ? <Tag>{CONTRAST_CARD.subject}</Tag> : null}
-              <ReviewProvenance basis={CONTRAST_CARD.reviewBasis} />
-            </div>
-            <h1 className="student-h1">{CONTRAST_CARD.titleA} vs {CONTRAST_CARD.titleB}</h1>
-          </header>
-          <div className="mp-contrast-tell">
-            <p className="ui-caption student-muted">The tell</p>
-            <p>{CONTRAST_CARD.tell}</p>
-          </div>
-          <section className="student-section" aria-label="Feature comparison">
-            <div className="msheet-table-wrap">
-              <table className="mp-contrast-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Feature</th>
-                    <th scope="col">{CONTRAST_CARD.titleA}</th>
-                    <th scope="col">{CONTRAST_CARD.titleB}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {CONTRAST_CARD.rows.map((row, idx) => (
-                    <tr key={idx}>
-                      <th scope="row">{row.feature}</th>
-                      <td>{row.a}</td>
-                      <td>{row.b}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-          <LinkButton href="/preview/bank-practice" size="lg" className="student-cta">
-            Test just this difference
-          </LinkButton>
-        </div>
-      );
+      return <ContrastCardView card={CONTRAST_CARD} preview />;
     case 'practice':
       return <QuizFlow mode="daily" items={QUIZ} answeredBefore={7} preview />;
     case 'diagnostic':
@@ -646,61 +552,8 @@ function screen(name: string, query: Record<string, string | string[] | undefine
       return <ReceiptView receipt={RECEIPT} preview />;
     case 'traps':
       return <TrapsView overview={OVERVIEW} recentMocks={RECENT_MOCKS} tab={parseTab(q('tab'))} preview />;
-    case 'trap-concept': {
-      const doneCount = Math.min(1, CONCEPT_CLEARANCE.sureCorrect.length);
-      return (
-        <div className="student-stack">
-          <p className="ui-small"><Link className="student-back" href="/traps">Back to My tests</Link></p>
-          <header className="student-section">
-            <p className="ui-small student-muted">{CONCEPT_CLEARANCE.subject}</p>
-            <h1 className="student-h1">{CONCEPT_CLEARANCE.title}</h1>
-            <div className="student-actions-row">
-              <Tag>{doneCount} of 2 to clear</Tag>
-            </div>
-          </header>
-          <section className="ui-card student-section" aria-label="Clearance rule">
-            <h2 className="ui-heading">How this clears</h2>
-            <p className="ui-num">
-              <strong>{doneCount} of 2</strong> Sure-and-right answers, on different questions, 7 days apart.
-            </p>
-            {CONCEPT_CLEARANCE.nextEligibleOn ? (
-              <p className="ui-small student-muted">
-                Next clearing answer counts from <time dateTime={CONCEPT_CLEARANCE.nextEligibleOn}>{formatDay(CONCEPT_CLEARANCE.nextEligibleOn)}</time>.
-              </p>
-            ) : null}
-            <LinkButton href="/preview/bank-practice" size="lg" className="student-cta">
-              Retry now
-            </LinkButton>
-          </section>
-          <section className="student-section" aria-label="Why you missed it">
-            <h2 className="ui-heading">Why you missed it</h2>
-            <div className="student-chips">
-              {Object.entries(CONCEPT_CLEARANCE.missReasons).map(([key, count]) => (
-                <Tag key={key}>{REASON_LABEL[key] ?? key}: {count}</Tag>
-              ))}
-            </div>
-          </section>
-          <section className="student-section" aria-label="Attempt history">
-            <h2 className="ui-heading">Recent attempts</h2>
-            <ul className="student-list">
-              {CONCEPT_CLEARANCE.attempts.map((a, idx) => (
-                <li key={`${a.itemId}-${idx}`} className="student-row">
-                  <div className="student-row__main">
-                    <span className="student-row__title">
-                      {a.correct ? 'Right' : 'Wrong'}{a.confidence ? ` · ${a.confidence}` : ''}
-                    </span>
-                    <span className="ui-small student-muted">
-                      {formatDay(a.answeredAt.slice(0, 10))} · {MODE_LABEL[a.mode] ?? a.mode}
-                      {a.missReason ? ` · ${REASON_LABEL[a.missReason] ?? a.missReason}` : ''}
-                    </span>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </section>
-        </div>
-      );
-    }
+    case 'trap-concept':
+      return <ConceptClearanceView data={CONCEPT_CLEARANCE} preview />;
     case 'hunt':
       return <HuntFlow subjects={SUBJECTS} defaultSubject="Anatomy" preview />;
     case 'mock':
@@ -800,48 +653,7 @@ function screen(name: string, query: Record<string, string | string[] | undefine
         </div>
       );
     case 'reports':
-      return (
-        <div className="student-stack rd-settings-page">
-          <AppBar
-            as="p"
-            title=""
-            backHref="/settings"
-            backLabel="Settings"
-            className="rd-settings-subbar"
-          />
-          <header className="student-section">
-            <h1 className="rd-h1">Your question reports</h1>
-            <p className="ui-small student-muted">
-              Your earlier answer stays as recorded. When a question is fixed, the corrected version comes back in your queue.
-            </p>
-          </header>
-          {REPORT_ISSUES.length === 0 ? (
-            <EmptyState
-              title="No reports yet."
-              body="If an answer key, wording, or source looks wrong after you check an answer, tap Report and you can follow it here."
-              action={<LinkButton href="/practice" variant="secondary">Back to practice</LinkButton>}
-            />
-          ) : (
-            <div className="student-section">
-              {REPORT_ISSUES.map((issue) => (
-                <Card as="article" key={issue.id} className="student-section">
-                  <div className="student-card-head">
-                    <div className="student-card-tags">
-                      <Tag>{KIND_LABEL[issue.kind] ?? issue.kind}</Tag>
-                      {issue.subject ? <Tag>{issue.subject}</Tag> : null}
-                    </div>
-                    <span className="ui-small student-muted">{formatDay(issue.createdAt.slice(0, 10))}</span>
-                  </div>
-                  {issue.conceptTitle ? <p className="student-row__title">{issue.conceptTitle}</p> : null}
-                  <p className="ui-small student-muted">{issue.stemPreview}</p>
-                  {issue.note ? <p className="ui-small">Your note: {issue.note}</p> : null}
-                  <Timeline steps={buildReportSteps(issue)} label="Report status" />
-                </Card>
-              ))}
-            </div>
-          )}
-        </div>
-      );
+      return <ReportsView issues={REPORT_ISSUES} preview />;
     default:
       return null;
   }
