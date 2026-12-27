@@ -94,6 +94,9 @@ export type QuestionIssueStatus='received'|'in_review'|'fixed'|'no_change';
 export type QuestionIssueRow={id:string;itemId:string;versionId:string;kind:string;status:QuestionIssueStatus;note:string|null;
  createdAt:string;resolvedAt:string|null;resolutionNote:string|null;fixedVersionId:string|null;reviewerRole:string|null;
  stemPreview:string;conceptTitle:string|null;subject:string|null};
+export type BugReportRow={id:string;category:'sync_offline'|'account_access'|'ui_bug'|'other';description:string;
+ status:QuestionIssueStatus;context:{route?:string;examMode?:'neetpg'|'inicet';appVersion?:string;online?:boolean};
+ createdAt:string;resolvedAt:string|null;resolutionNote:string|null};
 export type ContrastCard={cardId:string;versionId:string;conceptA:string;conceptB:string;titleA:string;titleB:string;subject:string|null;
  rows:{feature:string;a:string;b:string}[];tell:string;sources:{label:string;url:string}[];reviewBasis:'ai'|'clinician'|null};
 export type MockProfileId='neet-pg'|'ini-cet';
@@ -249,6 +252,7 @@ export const dismissCustomRun=(runId:string)=>
  optionalRpc<boolean>('select traps.dismiss_custom_run($1::uuid) as r',[runId]);
 export const subjectReadiness=()=>optionalRpc<SubjectReadinessRow[]>('select traps.subject_readiness() as r');
 export const myQuestionIssues=()=>optionalRpc<QuestionIssueRow[]>('select traps.my_question_issues() as r');
+export const myBugReports=()=>optionalRpc<BugReportRow[]>('select traps.my_bug_reports() as r');
 export const resolvedIssuesCount=()=>optionalRpc<number>('select traps.resolved_issues_count() as r');
 
 // Phase 3 RPCs (reviewed content gates)

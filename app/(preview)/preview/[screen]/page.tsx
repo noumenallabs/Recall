@@ -19,6 +19,8 @@ import Landing from '../../../../components/Landing';
 import {ProgressView} from '../../../../components/student/ProgressView';
 import OnboardingFlow from '../../../../components/student/OnboardingFlow';
 import {GuideView} from '../../../../components/student/GuideView';
+import {SupportCenter} from '../../../../components/student/SupportCenter';
+import {ReportsView} from '../../../../components/student/ReportsView';
 import {
   BankSkeleton,
   HomeSkeleton,
@@ -38,6 +40,7 @@ import type {
   BankConcept,
   BankSourceCounts,
   BankSubject,
+  BugReportRow,
   ConceptClearance,
   ContrastCard,
   CustomRun,
@@ -799,7 +802,29 @@ function screen(name: string, query: Record<string, string | string[] | undefine
           <SuspendedItemsList initialItems={q('state') === 'empty' ? [] : PAUSED_ITEMS} preview />
         </div>
       );
-    case 'reports':
+    case 'reports': {
+      const fixtureBugReports: BugReportRow[] = [
+        {
+          id: '00000000-0000-4000-8000-000000000301',
+          category: 'sync_offline',
+          description: 'Two offline answers stayed in the pending queue after reconnecting on mobile data.',
+          status: 'in_review',
+          context: {route: '/practice', examMode: 'neetpg', appVersion: '0.1.0', online: true},
+          createdAt: '2026-12-09T09:15:00Z',
+          resolvedAt: null,
+          resolutionNote: null,
+        },
+        {
+          id: '00000000-0000-4000-8000-000000000302',
+          category: 'ui_bug',
+          description: 'Long subject titles wrapped onto three lines in the compact filter bar.',
+          status: 'fixed',
+          context: {route: '/bank', examMode: 'neetpg', appVersion: '0.1.0', online: true},
+          createdAt: '2026-12-03T14:20:00Z',
+          resolvedAt: '2026-12-05T11:00:00Z',
+          resolutionNote: 'Tightened filter chip wrapping on narrow screens.',
+        },
+      ];
       return (
         <div className="student-stack rd-settings-page">
           <AppBar
@@ -810,36 +835,36 @@ function screen(name: string, query: Record<string, string | string[] | undefine
             className="rd-settings-subbar"
           />
           <header className="student-section">
-            <h1 className="rd-h1">Your question reports</h1>
+            <h1 className="rd-h1">Your reports</h1>
             <p className="ui-small student-muted">
-              Your earlier answer stays as recorded. When a question is fixed, the corrected version comes back in your queue.
+              Follow question errata and app bug reports you’ve sent to Recall.
             </p>
           </header>
-          {REPORT_ISSUES.length === 0 ? (
-            <EmptyState
-              title="No reports yet."
-              body="If an answer key, wording, or source looks wrong after you check an answer, tap Report and you can follow it here."
-              action={<LinkButton href="/practice" variant="secondary">Back to practice</LinkButton>}
-            />
-          ) : (
-            <div className="student-section">
-              {REPORT_ISSUES.map((issue) => (
-                <Card as="article" key={issue.id} className="student-section">
-                  <div className="student-card-head">
-                    <div className="student-card-tags">
-                      <Tag>{KIND_LABEL[issue.kind] ?? issue.kind}</Tag>
-                      {issue.subject ? <Tag>{issue.subject}</Tag> : null}
-                    </div>
-                    <span className="ui-small student-muted">{formatDay(issue.createdAt.slice(0, 10))}</span>
-                  </div>
-                  {issue.conceptTitle ? <p className="student-row__title">{issue.conceptTitle}</p> : null}
-                  <p className="ui-small student-muted">{issue.stemPreview}</p>
-                  {issue.note ? <p className="ui-small">Your note: {issue.note}</p> : null}
-                  <Timeline steps={buildReportSteps(issue)} label="Report status" />
-                </Card>
-              ))}
-            </div>
-          )}
+          <ReportsView
+            questionIssues={q('state') === 'empty' ? [] : REPORT_ISSUES}
+            bugReports={q('state') === 'empty' ? [] : fixtureBugReports}
+            initialTab={q('tab') === 'app' ? 'app' : 'questions'}
+          />
+        </div>
+      );
+    }
+    case 'support':
+      return (
+        <div className="student-stack">
+          <AppBar
+            as="p"
+            title=""
+            backHref="/settings"
+            backLabel="Settings"
+            className="rd-settings-subbar"
+          />
+          <header className="student-section">
+            <h1 className="rd-h1">Help and Support</h1>
+            <p className="ui-small student-muted">
+              Find quick answers or report an app, sync, or account issue.
+            </p>
+          </header>
+          <SupportCenter examMode="neetpg" sourceRoute="/settings" preview />
         </div>
       );
     default:
