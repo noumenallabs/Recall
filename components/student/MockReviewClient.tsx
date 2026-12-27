@@ -11,8 +11,11 @@ import {QuestionIssueForm} from './QuestionIssueForm';
 import {QuestionNoteEditor, QuestionNotePreview} from './QuestionNoteEditor';
 import type {MockReviewItem} from '../../lib/traps';
 import {NEET_PG_TARGET_SEC, classifyPace, formatQuestionDuration} from '../../lib/pacing';
+import {
+  resolveReviewPracticeAction,
+  type MockReviewFilter as ReviewFilter,
+} from '../../lib/mock-practice-scope';
 
-type ReviewFilter = 'all' | 'wrong' | 'skipped' | 'marked' | 'correct' | 'slow' | 'rushed_wrong';
 type MockReviewActions = Pick<StudentActions, 'toggleSavedItemAction' | 'saveQuestionNoteAction'>;
 
 const letter = (i: number) => String.fromCharCode(65 + i);
@@ -68,6 +71,7 @@ export function MockReviewClient({
     let sureMisses = 0;
     let slow = 0;
     let rushedWrong = 0;
+    let needsReview = 0;
     for (const it of items) {
       if (it.outcome === 'wrong') {
         wrong += 1;
@@ -78,11 +82,12 @@ export function MockReviewClient({
         correct += 1;
       }
       if (it.marked) marked += 1;
+      if (it.outcome === 'wrong' || it.outcome === 'skipped' || it.marked) needsReview += 1;
       const pace = itemPace(it);
       if (pace === 'overtime') slow += 1;
       if (pace === 'rushed_wrong') rushedWrong += 1;
     }
-    return {all: items.length, wrong, skipped, marked, correct, sureMisses, slow, rushedWrong};
+    return {all: items.length, wrong, skipped, marked, correct, sureMisses, slow, rushedWrong, needsReview};
   }, [items]);
 
   const visible = useMemo(() => {
@@ -165,6 +170,11 @@ export function MockReviewClient({
     }
   }
 
+  const practiceAction = useMemo(
+    () => (visible.length > 0 ? resolveReviewPracticeAction(filter, counts) : null),
+    [filter, counts, visible.length],
+  );
+
   const filters: ReadonlyArray<{id: ReviewFilter; label: string; count: number}> = [
     {id: 'all', label: 'All', count: counts.all},
     {id: 'wrong', label: 'Wrong', count: counts.wrong},
@@ -199,10 +209,19 @@ export function MockReviewClient({
         ))}
       </div>
 
-      {counts.sureMisses > 0 ? (
-        <LinkButton href={`/practice?mock=${sessionId}`} size="lg" className="student-cta">
-          Practise the Sure misses
-        </LinkButton>
+      {practiceAction ? (
+        <div className="mp-review-cta">
+          <LinkButton
+            href={`/practice?mock=${sessionId}&scope=${practiceAction.scope}&from=review`}
+            size="lg"
+            className="student-cta"
+          >
+            {practiceAction.label}
+          </LinkButton>
+          <p className="ui-small student-muted ui-num mp-review-cta__helper">
+            {practiceAction.helper}
+          </p>
+        </div>
       ) : null}
 
       {visible.length === 0 ? (

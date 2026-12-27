@@ -4,8 +4,9 @@ import {asVerifiedOnce,asVerifiedOnceBatch,asVerifiedPipelined,asVerifiedPipelin
 import type {BankDifficulty,BankSource,SetSize} from './paged-run';
 import type {CustomRun,CustomRunStatus} from './custom-runs';
 import type {TextSizePref,ThemePref} from './reading-prefs';
+import type {MockPracticeScope} from './mock-practice-scope';
 
-export type {TextSizePref,ThemePref};
+export type {MockPracticeScope,TextSizePref,ThemePref};
 
 // Typed wrappers over the traps.* RPCs. Identity always comes from the server
 // session (asVerified sets request.jwt.claims); nothing here trusts the client.
@@ -289,8 +290,9 @@ export type MockReviewItem={itemIndex:number;itemId:string;versionId:string;sect
  marked:boolean;outcome:MockReviewOutcome;elapsedMs?:number|null;targetSeconds?:number;saved?:boolean;note?:string|null};
 /** All items in a submitted mock with outcomes, keys, and rationales. Refused before submission. */
 export const mockReview=(sessionId:string)=>optionalRpc<MockReviewItem[]>('select traps.mock_review($1::uuid) as r',[sessionId]);
-/** The mock's Sure-and-wrong questions as a practice set (no keys). */
-export const mockMissesSet=(sessionId:string,limit=20)=>optionalRpc<QuizItem[]>('select traps.mock_misses_set($1::uuid,$2) as r',[sessionId,limit]);
+/** Matching questions from a submitted mock as a practice set (no keys). Defaults to Sure-and-wrong. */
+export const mockMissesSet=(sessionId:string,limit=200,scope:MockPracticeScope='sure_wrong')=>
+ optionalRpc<QuizItem[]>('select traps.mock_misses_set($1::uuid,$2,$3) as r',[sessionId,limit,scope]);
 /** Questions answered Sure at baseline and missed on the day-30 recheck (same version), as a practice set. */
 export const recheckDroppedSet=(limit=20)=>optionalRpc<QuizItem[]>('select traps.recheck_dropped_set($1) as r',[limit]);
 /** A single currently released question for targeted practice (e.g. from a fixed question report). */

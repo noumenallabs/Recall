@@ -580,9 +580,30 @@ export function ServerMockFlow({
           </div>
         </section>
 
-        <LinkButton href={`/mock/review/${result.sessionId}`} variant="secondary">
-          Review paper
-        </LinkButton>
+        <div className="student-cta-group">
+          {result.wrong > 0 ? (
+            <LinkButton
+              href={`/practice?mock=${result.sessionId}&scope=wrong`}
+              size="lg"
+              className="student-cta"
+            >
+              Practise {result.wrong} wrong {result.wrong === 1 ? 'question' : 'questions'}
+            </LinkButton>
+          ) : null}
+          {result.skipped > 0 ? (
+            <LinkButton
+              href={`/practice?mock=${result.sessionId}&scope=needs_review`}
+              variant={result.wrong > 0 ? 'secondary' : 'primary'}
+              size="lg"
+              className="student-cta"
+            >
+              Practise wrong &amp; skipped ({result.wrong + result.skipped})
+            </LinkButton>
+          ) : null}
+          <LinkButton href={`/mock/review/${result.sessionId}`} variant="secondary">
+            Review paper
+          </LinkButton>
+        </div>
 
         {result.confidentMisses.count > 0 ? (
           <section className="ui-card student-section" aria-label="Confident misses">
@@ -599,7 +620,7 @@ export function ServerMockFlow({
                 </li>
               ))}
             </ul>
-            <LinkButton href={`/practice?mock=${result.sessionId}`} size="lg" className="student-cta">
+            <LinkButton href={`/practice?mock=${result.sessionId}&scope=sure_wrong`} size="lg" className="student-cta">
               Practise these misses
             </LinkButton>
           </section>

@@ -330,8 +330,8 @@ test('targeted QuizFlow callers supply explicit origin metadata and BankSummary 
   );
   assert.match(
     practicePage,
-    /const back = fromMock \? \{href: '\/mock', label: 'Back to Timed mock'\} : \{href: '\/progress', label: 'Back to Mark sheet'\};[\s\S]*<QuizFlow[\s\S]*origin=\{back\}/,
-    'Mock confident misses (?mock=<id>) and day-30 recheck drops (?recheck=dropped) must pass origin={back}',
+    /const back = fromMock[\s\S]*href:\s*`\/mock\/review\/\$\{fromMock\}`[\s\S]*href:\s*'\/mock'[\s\S]*href:\s*'\/progress'[\s\S]*<QuizFlow[\s\S]*origin=\{back\}/,
+    'Mock drill sets (?mock=<id>) and day-30 recheck drops (?recheck=dropped) must pass origin={back}',
   );
 
   const quizFlow = src('components/student/QuizFlow.tsx');
