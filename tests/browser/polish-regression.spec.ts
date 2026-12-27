@@ -669,4 +669,162 @@ test.describe('pointer-aware touch targets and planner measure cap', () => {
       ).toBeLessThanOrEqual(noteMeasure.capPx + 1);
     });
   }
+test.describe('log screen sticky footer focus clearance (WCAG 2.4.11)', () => {
+  for (const viewport of [
+    {width: 375, height: 667},
+    {width: 390, height: 844},
+  ]) {
+    test(`mobile ${viewport.width}x${viewport.height}: keyboard Tab and Shift+Tab keep every log form control visible above .rd-log-sticky and .ui-nav`, async ({page}) => {
+      await page.setViewportSize(viewport);
+      await page.goto('/preview/log');
+
+      // Verify document scroll-padding-bottom reserves >= 148px on mobile when .rd-log-sticky is present.
+      const mobileScrollPadding = await page.evaluate(() =>
+        Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom),
+      );
+      expect(mobileScrollPadding).toBeGreaterThanOrEqual(148);
+
+      // Select Other platform and expand both Date and Score disclosures to maximize form height.
+      await page.getByRole('radio', {name: 'Other'}).click();
+      await expect(page.locator('#log-platform-name')).toBeVisible();
+
+      const dateToggle = page.locator('button.rd-log-row', {hasText: 'Date'});
+      await dateToggle.click();
+      await expect(dateToggle).toHaveAttribute('aria-expanded', 'true');
+      await expect(page.locator('#log-next-on')).toBeVisible();
+
+      const scoreToggle = page.locator('button.rd-log-row', {hasText: 'Score'});
+      await scoreToggle.click();
+      await expect(scoreToggle).toHaveAttribute('aria-expanded', 'true');
+      await expect(page.locator('#log-answered')).toBeVisible();
+      await expect(page.locator('#log-flagged')).toBeVisible();
+
+      const assertFocusedControlNotObscured = async (direction: 'forward' | 'backward') => {
+        const check = await page.evaluate(() => {
+          const active = document.activeElement as HTMLElement | null;
+          if (!active) return {inFormAboveSticky: false as const, key: ''};
+          const form = active.closest('form');
+          const inSticky = Boolean(active.closest('.rd-log-sticky'));
+          if (!form || inSticky) return {inFormAboveSticky: false as const, key: active.id || active.tagName};
+
+          const rect = active.getBoundingClientRect();
+          const stickyEl = document.querySelector('.rd-log-sticky');
+          const navEl = document.querySelector('.ui-nav');
+          const stickyRect = stickyEl?.getBoundingClientRect() ?? null;
+          const navRect = navEl?.getBoundingClientRect() ?? null;
+
+          const overlayTop = Math.min(
+            stickyRect && stickyRect.height > 0 ? stickyRect.top : window.innerHeight,
+            navRect && navRect.height > 0 ? navRect.top : window.innerHeight,
+          );
+
+          // Sample 3 horizontal points along the vertical center of the control to verify zero full occlusion.
+          const centerY = Math.min(Math.max(rect.top + rect.height / 2, 1), window.innerHeight - 1);
+          const sampleXs = [
+            rect.left + rect.width * 0.25,
+            rect.left + rect.width * 0.5,
+            rect.left + rect.width * 0.75,
+          ].map((x) => Math.min(Math.max(x, 1), window.innerWidth - 1));
+
+          const hitStates = sampleXs.map((x) => {
+            const topEl = document.elementFromPoint(x, centerY);
+            const blockedByOverlay = Boolean(topEl?.closest('.rd-log-sticky, .ui-nav'));
+            return {x, y: centerY, blockedByOverlay};
+          });
+
+          const key = active.id || `${active.tagName.toLowerCase()}:${(active.textContent ?? '').trim().slice(0, 24)}`;
+          return {
+            inFormAboveSticky: true as const,
+            key,
+            rectBottom: rect.bottom,
+            rectTop: rect.top,
+            overlayTop,
+            allPointsBlocked: hitStates.every((h) => h.blockedByOverlay),
+            anyPointBlocked: hitStates.some((h) => h.blockedByOverlay),
+          };
+        });
+
+        if (!check.inFormAboveSticky) return null;
+
+        expect(
+          check.rectBottom,
+          `${direction} focus on ${check.key} bottom (${check.rectBottom}) must sit above sticky/nav overlay top (${check.overlayTop})`,
+        ).toBeLessThanOrEqual(check.overlayTop + 1);
+        expect(
+          check.rectTop,
+          `${direction} focus on ${check.key} top (${check.rectTop}) must be within viewport`,
+        ).toBeGreaterThanOrEqual(0);
+        expect(
+          check.allPointsBlocked,
+          `${direction} focus on ${check.key} must not be fully obscured by .rd-log-sticky or .ui-nav`,
+        ).toBe(false);
+        expect(
+          check.anyPointBlocked,
+          `${direction} focus on ${check.key} center hit points must not be blocked by .rd-log-sticky or .ui-nav`,
+        ).toBe(false);
+
+        return check.key;
+      };
+
+      const expectedKeys = [
+        'log-platform-name',
+        'log-test-name',
+        'log-taken-on',
+        'log-next-on',
+        'log-answered',
+        'log-flagged',
+      ];
+
+      // Start from the Other platform radio and Tab forward through every control in the form.
+      await page.getByRole('radio', {name: 'Other'}).focus();
+      const forwardSeen = new Set<string>();
+      for (let step = 0; step < 50; step += 1) {
+        await page.keyboard.press('Tab');
+        const key = await assertFocusedControlNotObscured('forward');
+        if (key) {
+          forwardSeen.add(key);
+        } else if (forwardSeen.has('log-flagged')) {
+          break;
+        }
+      }
+
+      for (const expected of expectedKeys) {
+        expect(forwardSeen.has(expected), `forward Tab should visit #${expected}`).toBe(true);
+      }
+      expect(
+        [...forwardSeen].some((k) => k.startsWith('button:Score')),
+        'forward Tab should visit Score disclosure button',
+      ).toBe(true);
+
+      // Now Shift+Tab backward from the bottom of the form back up to the top controls.
+      const backwardSeen = new Set<string>();
+      for (let step = 0; step < 50; step += 1) {
+        await page.keyboard.press('Shift+Tab');
+        const key = await assertFocusedControlNotObscured('backward');
+        if (key) {
+          backwardSeen.add(key);
+        }
+        if (backwardSeen.has('log-platform-name') && key === 'button:Other') {
+          break;
+        }
+      }
+
+      for (const expected of expectedKeys) {
+        expect(backwardSeen.has(expected), `backward Shift+Tab should visit #${expected}`).toBe(true);
+      }
+      expect(
+        [...backwardSeen].some((k) => k.startsWith('button:Score')),
+        'backward Shift+Tab should visit Score disclosure button',
+      ).toBe(true);
+    });
+  }
+
+  test('desktop 1280x800 restores base scroll-padding-bottom when .rd-log-sticky is static', async ({page}) => {
+    await page.setViewportSize({width: 1280, height: 800});
+    await page.goto('/preview/log');
+    const desktopScrollPadding = await page.evaluate(() =>
+      Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom),
+    );
+    expect(desktopScrollPadding).toBe(16);
+  });
 });
