@@ -100,8 +100,10 @@ test('formatStemPreview normalizes whitespace and truncates cleanly', () => {
 
 test('Questions hub Saved and Contrast tab contracts', () => {
   const bankPage = src('app/(student)/bank/page.tsx');
-  assert.match(bankPage, /listReleasedContrasts/);
-  assert.match(bankPage, /bankPoolSourceCounts/);
+  assert.match(bankPage, /\bbankBundle\s*\(/);
+  const bankBundleSrc = src('lib/traps.ts').match(/export async function bankBundle[\s\S]*?\n\}\n/)[0];
+  assert.match(bankBundleSrc, /list_released_contrasts/);
+  assert.match(bankBundleSrc, /bank_pool_source_counts/);
   assert.match(bankPage, /parseBankTab/);
   assert.match(bankPage, /<BankHub/);
 
