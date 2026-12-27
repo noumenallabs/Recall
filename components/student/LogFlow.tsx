@@ -21,7 +21,7 @@ import {
   MAX_CSV_TSV_BYTES,
   MAX_IMPORT_ROWS,
   deterministicRequestKey,
-  fetchReleasedConceptLabels,
+  fetchReleasedConceptLabelsBatch,
   matchImportRows,
   parseAnkiTsv,
   parseGtBulkInput,
@@ -511,7 +511,7 @@ export function LogFlow({
         namespace: gtId ?? 'gt-bulk',
       });
       if (!preview) {
-        matched = await supplementUnmatchedWithReleased(matched, fetchReleasedConceptLabels);
+        matched = await supplementUnmatchedWithReleased(matched, fetchReleasedConceptLabelsBatch);
       }
       setBulkRows(matched);
       setBulkTruncated(parsed.truncated ? {shown: parsed.rows.length, total: parsed.totalFound} : null);
@@ -603,8 +603,7 @@ export function LogFlow({
       keyDisputed: row.keyDisputed,
     }));
 
-    const settled = await submitBatchEntries(batchInputs, act.addEntryAction, {
-      concurrency: 3,
+    const settled = await submitBatchEntries(batchInputs, act.addEntriesBatchAction, {
       onRowSettled: (res) => {
         setBulkRowStatus((prev) => ({
           ...prev,
@@ -660,7 +659,7 @@ export function LogFlow({
     const batchNs = `anki-${deckName}-${todayLocal()}`;
     let matched = matchImportRows(cards, currentIndex, subjects, {namespace: batchNs});
     if (!preview) {
-      matched = await supplementUnmatchedWithReleased(matched, fetchReleasedConceptLabels);
+      matched = await supplementUnmatchedWithReleased(matched, fetchReleasedConceptLabelsBatch);
     }
     setAnkiDeckName(deckName.slice(0, 60) || 'Anki import');
     setAnkiBatchKey(deterministicRequestKey(batchNs, `${cards.length}:${cards[0]?.rawText ?? ''}`));
@@ -811,8 +810,7 @@ export function LogFlow({
       keyDisputed: false,
     }));
 
-    const settled = await submitBatchEntries(batchInputs, act.addEntryAction, {
-      concurrency: 3,
+    const settled = await submitBatchEntries(batchInputs, act.addEntriesBatchAction, {
       onRowSettled: (res) => {
         setAnkiRowStatus((prev) => ({
           ...prev,

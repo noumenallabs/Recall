@@ -1,6 +1,7 @@
 // The student server actions, plus local stand-ins for the visual preview.
 // Preview pages cannot reach the database, so the flows take `preview` and use these.
 import {
+  addEntriesBatchAction,
   addEntryAction,
   answerAction,
   bankPageAction,
@@ -57,6 +58,7 @@ const serverActions = {
   updateGtAction,
   deleteGtAction,
   addEntryAction,
+  addEntriesBatchAction,
   removeEntryAction,
   answerAction,
   previewIntervalsAction,
@@ -116,6 +118,7 @@ const CHANGES_DATA = new Set([
   'updateGtAction',
   'deleteGtAction',
   'addEntryAction',
+  'addEntriesBatchAction',
   'removeEntryAction',
   'answerAction',
   'huntAction',
@@ -196,6 +199,19 @@ export const previewActions: StudentActions = {
   addEntryAction: async () => {
     await wait();
     return {ok: true, data: '00000000-0000-4000-8000-0000000000bb'};
+  },
+  addEntriesBatchAction: async (input) => {
+    await wait();
+    return {
+      ok: true,
+      data: input.entries.map((entry, idx) => ({
+        id: entry.id,
+        requestKey: entry.requestKey,
+        ok: true,
+        serverId: `00000000-0000-4000-8000-${String(idx + 1).padStart(12, '0')}`,
+        error: null,
+      })),
+    };
   },
   removeEntryAction: async () => {
     await wait();
