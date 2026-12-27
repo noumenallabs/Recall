@@ -15,6 +15,10 @@ This repository uses [Lefthook](lefthook.yml) to run fast static checks in paral
   ```sh
   npm install
   ```
+- Install `video/` dependencies before committing changes under `video/src/` (required by the `video-lint` pre-commit hook):
+  ```sh
+  npm --prefix video ci
+  ```
 - Install or repair hooks manually:
   ```sh
   npx lefthook install
@@ -37,7 +41,7 @@ node --test tests/ux-contracts.test.mjs
 npm run typecheck
 ```
 
-For quick staged/format checks under `video/src/` (when `video/node_modules` is installed):
+For quick lint/format checks under `video/src/` (requires `npm --prefix video ci`, which is also required by the `video-lint` pre-commit hook):
 
 ```sh
 cd video && npm run lint
@@ -80,7 +84,7 @@ npx playwright show-trace <output-dir>/<test-run>/trace.zip
 
 ### `video/` and help-tour player checks
 
-Root `tsconfig.json` excludes `video/`, so root `npm run check` does not verify `video/`. The `video-checks` CI job is required by `local-gate`; whenever you change shared components, types, stylesheets, or files under `video/`, run the same checks locally.
+Root `tsconfig.json` excludes `video/`, so root `npm run check` does not verify `video/`. The `video-checks` CI job is required by `local-gate`, and the `video-lint` pre-commit hook requires `npm --prefix video ci` before committing changes under `video/src/`; whenever you change shared components, types, stylesheets, or files under `video/`, run the same checks locally.
 
 **Prerequisite:** Install root dependencies (`npm ci`) before installing or linting `video/` dependencies so `video/` TypeScript checking can resolve root type declarations.
 
