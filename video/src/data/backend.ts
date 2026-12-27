@@ -105,6 +105,9 @@ export const dismissCustomRunAction = async () => ok(true);
 
 export const SOURCE_COUNTS: BankSourceCounts = {unseen: 2214, wrong: 41, guessed_right: 17, confident_miss: 9, due_week: 63, saved: 6, all: 2412};
 export const bankSourceCountsAction = async () => ok(SOURCE_COUNTS);
+export const bankConceptsAction = async (subject: string) => ok([
+  {conceptId: `${subject.slice(0, 3).toUpperCase()}-1`, title: `${subject}: High-yield concept`, total: 6, answered: 5, correct: 2, wrong: 3},
+]);
 
 const paged = (qs: SampleQuestion[]): PagedQuizItem[] => qs.map((q, i) => ({...asQuiz(q), posHash: String(i).padStart(32, '0')}));
 export const bankPageAction = async () =>

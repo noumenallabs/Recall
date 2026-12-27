@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { ChevronDown } from 'lucide-react';
 import type { ConceptRow, SubjectScore } from '../../lib/traps';
 import {
   analyzeCalibration,
@@ -11,6 +12,7 @@ import {
 } from '../../lib/calibration';
 import { CalibrationGauge, SubjectBulletBar } from '../svg/Charts';
 import {Chip} from '../ui/Chip';
+import { SubjectDrilldownDrawer, useExpandedSubject } from './SubjectDrilldown';
 
 export interface CalibrationCoachProps {
   subjects: SubjectScore[];
@@ -42,6 +44,7 @@ export function CalibrationCoach({
   const [exportNotice, setExportNotice] = useState<string | null>(null);
   const [exportError, setExportError] = useState<string | null>(null);
   const [exportingApkg, setExportingApkg] = useState(false);
+  const { expanded, toggle, panelIdFor } = useExpandedSubject();
 
   useEffect(() => {
     setExam(toCalibrationExam(savedExam));
@@ -185,34 +188,60 @@ export function CalibrationCoach({
             {topSubjects.map((item) => {
               // A rate needs answers to divide by: a subject known only from logged traps gets the count alone.
               const overPct = item.answered > 0 ? Math.round((item.sureWrongCount / item.answered) * 100) : null;
+              const isOpen = expanded === item.subject;
+              const panelId = panelIdFor(item.subject);
               return (
-                <li key={item.subject} className="ms2-coach-subj">
-                  <div className="ms2-coach-subj__main">
-                    <span className="ms2-coach-subj__name">{item.subject}</span>
-                    <span className="ms2-meta ms2-coach-subj__meta ui-num">
-                      {item.answered > 0
-                        ? `· ${item.answered} answered · ${item.accuracyPct}% accuracy`
-                        : '· From logged traps only'}
-                    </span>
-                  </div>
-                  {overPct !== null ? (
-                    <div className="ms2-coach-subj__meter">
-                      <span className="ms2-coach-subj__bar">
-                        <SubjectBulletBar
-                          value={overPct}
-                          max={100}
-                          marker={10}
-                          tone={overPct >= 10 ? 'pen' : 'blue'}
-                          height={14}
-                          label={`${item.subject} confident error rate ${overPct}% (10% alert threshold)`}
-                        />
+                <li key={item.subject} className="ms2-coach-subj-item" data-expanded={isOpen ? 'true' : undefined}>
+                  <button
+                    type="button"
+                    className="ms2-coach-subj ms2-coach-subj-trigger"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => toggle(item.subject)}
+                  >
+                    <div className="ms2-coach-subj__main">
+                      <span className="ms2-coach-subj__name">{item.subject}</span>
+                      <span className="ms2-meta ms2-coach-subj__meta ui-num">
+                        {item.answered > 0
+                          ? `· ${item.answered} answered · ${item.accuracyPct}% accuracy`
+                          : '· From logged traps only'}
                       </span>
-                      <span className="ms2-coach-subj__pct ui-num">{overPct}%</span>
                     </div>
+                    {overPct !== null ? (
+                      <div className="ms2-coach-subj__meter">
+                        <span className="ms2-coach-subj__bar">
+                          <SubjectBulletBar
+                            value={overPct}
+                            max={100}
+                            marker={10}
+                            tone={overPct >= 10 ? 'pen' : 'blue'}
+                            height={14}
+                            label={`${item.subject} confident error rate ${overPct}% (10% alert threshold)`}
+                          />
+                        </span>
+                        <span className="ms2-coach-subj__pct ui-num">{overPct}%</span>
+                      </div>
+                    ) : null}
+                    <span className="ms2-coach-subj__count-wrap">
+                      <span className="ms2-coach-subj__count ui-num">
+                        {item.sureWrongCount} sure-wrong
+                      </span>
+                      <ChevronDown
+                        size={18}
+                        className="ms2-drill-chev"
+                        data-open={isOpen ? 'true' : undefined}
+                        aria-hidden="true"
+                        focusable="false"
+                      />
+                    </span>
+                  </button>
+                  {isOpen ? (
+                    <SubjectDrilldownDrawer
+                      subject={item.subject}
+                      panelId={panelId}
+                      sureWrongCountOverride={item.sureWrongCount}
+                    />
                   ) : null}
-                  <span className="ms2-coach-subj__count ui-num">
-                    {item.sureWrongCount} sure-wrong
-                  </span>
                 </li>
               );
             })}

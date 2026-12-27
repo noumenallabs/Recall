@@ -138,6 +138,20 @@ export const previewActions: StudentActions = {
       },
     },
   }),
+  bankConceptsAction: async (subject) => {
+    await wait();
+    const prefix = subject.slice(0, 3).toUpperCase();
+    return {
+      ok: true,
+      data: [
+        {conceptId: `${prefix}-concept-1`, title: `${subject}: Autonomic cholinergic agonists`, total: 6, answered: 5, correct: 1, wrong: 4},
+        {conceptId: `${prefix}-concept-2`, title: `${subject}: Beta-lactam resistance mechanisms`, total: 8, answered: 6, correct: 2, wrong: 4},
+        {conceptId: `${prefix}-concept-3`, title: `${subject}: Antiarrhythmic Vaughan Williams classes`, total: 6, answered: 5, correct: 2, wrong: 3},
+        {conceptId: `${prefix}-concept-4`, title: `${subject}: Opioid receptor subtypes`, total: 7, answered: 6, correct: 3, wrong: 3},
+        {conceptId: `${prefix}-concept-5`, title: `${subject}: Loop vs thiazide diuretic sites`, total: 5, answered: 4, correct: 3, wrong: 1},
+      ],
+    };
+  },
   bankPageAction: async (input) => {
     if (input.sources?.includes('saved')) {
       const allSaved = [

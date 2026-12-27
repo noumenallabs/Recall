@@ -1,9 +1,11 @@
 'use client';
 
 import type {ReactNode} from 'react';
+import {ChevronDown} from 'lucide-react';
 import type {ActivityDay, ReadinessBand, SubjectReadinessRow} from '../../lib/traps';
 import {Tabs, type TabItem} from '../ui/Tabs';
 import {ActivityCalendar} from './ActivityCalendar';
+import {SubjectDrilldownDrawer, useExpandedSubject} from './SubjectDrilldown';
 
 const BAND_LABEL: Record<ReadinessBand, string> = {
   ready: 'Strong',
@@ -25,6 +27,7 @@ export function ProgressTabs({
   activityDays: ReadonlyArray<ActivityDay> | null;
   today: string;
 }) {
+  const {expanded, toggle, panelIdFor} = useExpandedSubject();
   const items: ReadonlyArray<TabItem<'subjects' | 'pacing' | 'calendar'>> = [
     {
       id: 'subjects',
@@ -38,25 +41,45 @@ export function ProgressTabs({
                 <span className="ms2-meta">weakest first · min 10 studied</span>
               </div>
               <ul className="student-list" aria-labelledby="readiness-h">
-                {readiness.map((row) => (
-                  <li key={row.subject} className="student-row">
-                    <div className="student-row__main">
-                      <span className="student-row__title">{row.subject}</span>
-                      <span className="ui-small student-muted ui-num">
-                        {row.studied} of {row.total} studied
-                        {row.dueNow > 0 ? ` · ${row.dueNow} due` : ''}
-                      </span>
-                    </div>
-                    <div className="student-actions-row">
-                      {row.projectedRecall !== null ? (
-                        <span className="ui-small ui-num">{Math.round(row.projectedRecall * 100)}%</span>
-                      ) : null}
-                      <span className="mp-band" data-band={row.band}>
-                        {BAND_LABEL[row.band]}
-                      </span>
-                    </div>
-                  </li>
-                ))}
+                {readiness.map((row) => {
+                  const isOpen = expanded === row.subject;
+                  const panelId = panelIdFor(row.subject);
+                  return (
+                    <li key={row.subject} className="ms2-recall-item" data-expanded={isOpen ? 'true' : undefined}>
+                      <button
+                        type="button"
+                        className="student-row ms2-recall-trigger"
+                        aria-expanded={isOpen}
+                        aria-controls={panelId}
+                        onClick={() => toggle(row.subject)}
+                      >
+                        <div className="student-row__main">
+                          <span className="student-row__title">{row.subject}</span>
+                          <span className="ui-small student-muted ui-num">
+                            {row.studied} of {row.total} studied
+                            {row.dueNow > 0 ? ` · ${row.dueNow} due` : ''}
+                          </span>
+                        </div>
+                        <div className="student-actions-row">
+                          {row.projectedRecall !== null ? (
+                            <span className="ui-small ui-num">{Math.round(row.projectedRecall * 100)}%</span>
+                          ) : null}
+                          <span className="mp-band" data-band={row.band}>
+                            {BAND_LABEL[row.band]}
+                          </span>
+                          <ChevronDown
+                            size={18}
+                            className="ms2-drill-chev"
+                            data-open={isOpen ? 'true' : undefined}
+                            aria-hidden="true"
+                            focusable="false"
+                          />
+                        </div>
+                      </button>
+                      {isOpen ? <SubjectDrilldownDrawer subject={row.subject} panelId={panelId} /> : null}
+                    </li>
+                  );
+                })}
               </ul>
               <p className="ui-small student-muted">
                 Strong ≥ 80%, Fair 60–79%, Weak &lt; 60%. An estimate of what you’ll still remember at your exam sitting, from your own answers here. Not a measure of exam readiness.
