@@ -267,8 +267,8 @@ const MOCK_REVIEW_ITEMS: MockReviewItem[] = [
     options: [
       {text: 'Fixture option one', rationale: 'Placeholder rationale explaining why option A is the key.'},
       {text: 'Fixture option two', rationale: 'Placeholder rationale explaining why option B is a trap.'},
-      {text: 'Fixture option three', rationale: null},
-      {text: 'Fixture option four', rationale: null},
+      {text: 'Fixture option three', rationale: 'Placeholder rationale explaining why option C does not match the presentation.'},
+      {text: 'Fixture option four', rationale: 'Placeholder rationale explaining why option D is ruled out by the stem.'},
     ],
     selectedIndices: [1],
     answerIndices: [0],
@@ -565,7 +565,7 @@ function screen(name: string, query: Record<string, string | string[] | undefine
     case 'mock-review':
       return (
         <div className="student-stack focus-session">
-          <FocusHeader label="Mock review" exitHref="/mock" />
+          <FocusHeader label="Mock review" exitHref="/mock" showTools={true} />
           <h1 className="student-h1">Mock review</h1>
           <MockReviewClient
             sessionId="00000000-0000-4000-8000-000000000001"

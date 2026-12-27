@@ -241,3 +241,30 @@ test('calculator keeps the pending operation after √, %, ±, MR and memory key
   // Pressing two operators in a row still only swaps the operator.
   assert.equal(press(['5', '+', '*', '2', '=']), '10');
 });
+
+test('mock review routes enable ExamTools on FocusHeader', () => {
+  const mockReviewPage = src('app/(student)/mock/review/[session]/page.tsx');
+  assert.match(mockReviewPage, /<FocusHeader[^>]*\bshowTools(?:\s*=\s*\{true\})?[^>]*\/>/);
+
+  const previewPage = src('app/(preview)/preview/[screen]/page.tsx');
+  const mockReviewCase = previewPage.slice(
+    previewPage.indexOf("case 'mock-review':"),
+    previewPage.indexOf("case 'onboarding':"),
+  );
+  assert.match(mockReviewCase, /<FocusHeader[^>]*\bshowTools(?:\s*=\s*\{true\})?[^>]*\/>/);
+});
+
+test('MockReviewClient renders unselected distractor rationales via an accessible disclosure and handles empty rationales safely', () => {
+  const reviewClient = src('components/student/MockReviewClient.tsx');
+  assert.match(reviewClient, /\bothersOpenByItemId\b/);
+  assert.match(reviewClient, /o\.rationale\?\.trim\(\)/);
+  assert.match(reviewClient, /!it\.answerIndices\.includes\(index\)/);
+  assert.match(reviewClient, /!it\.selectedIndices\.includes\(index\)/);
+  assert.match(reviewClient, /rationale\.length > 0/);
+  assert.match(reviewClient, /className="q2-others"/);
+  assert.match(reviewClient, /className="q2-others__toggle"/);
+  assert.match(reviewClient, /aria-expanded=\{othersOpen\}/);
+  assert.match(reviewClient, /Why not \{joinLetters\(/);
+  assert.match(reviewClient, /className="q2-others__list"/);
+  assert.match(reviewClient, /className="q2-why q2-why--other"/);
+});
