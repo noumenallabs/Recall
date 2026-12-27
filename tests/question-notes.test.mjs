@@ -444,3 +444,60 @@ test('UI components wire Note controls across PracticeSessionShell, QuestionView
   const setBuilder = readFileSync(new URL('../components/student/SetBuilder.tsx', import.meta.url), 'utf8');
   assert.match(setBuilder, /id:\s*'noted',\s*label:\s*'Has note'/);
 });
+
+test('QuestionNoteEditor uses Save & close, Cancel dirty-draft guard, server-confirmed Clear, and assertive error announcements', () => {
+  const editor = readFileSync(new URL('../components/student/QuestionNoteEditor.tsx', import.meta.url), 'utf8');
+  // Save & close + Cancel replace Save note + Done
+  assert.match(editor, /Save &amp; close/);
+  assert.match(editor, /\bCancel\b/);
+  assert.doesNotMatch(editor, />\s*Done\s*</);
+  assert.doesNotMatch(editor, />\s*Save note\s*</);
+
+  // Save & close closes only after server confirms success
+  assert.match(editor, /const ok = await onSave\(trimmed\);[\s\S]*if \(ok\)[\s\S]*onClose\?\.\(\);/);
+
+  // Dirty-draft confirmation strip with Keep editing (restoring focus) and Discard
+  assert.match(editor, /Unsaved changes/);
+  assert.match(editor, /Keep editing/);
+  assert.match(editor, /Discard/);
+  assert.match(editor, /textareaRef\.current\?\.focus\(\)/);
+
+  // handleClear awaits server confirmation before clearing draft when hasSavedNote
+  const clearBlock = editor.match(/async function handleClear\(\)\s*\{[\s\S]*?\n  \}/);
+  assert.ok(clearBlock, 'handleClear function should exist');
+  const clearBody = clearBlock[0];
+  const awaitIdx = clearBody.indexOf("await onSave('')");
+  const clearDraftAfterAwaitIdx = clearBody.indexOf("setDraft('')", awaitIdx);
+  assert.ok(awaitIdx > 0 && clearDraftAfterAwaitIdx > awaitIdx, 'handleClear must await onSave("") before clearing draft for saved notes');
+
+  // Assertive error announcements fire via reactive effect rather than stale closure
+  assert.match(editor, /failedAttempt > announcedAttemptRef\.current && error/);
+  assert.match(editor, /announceAssertive\(error\)/);
+});
+
+test('BankHub clears failed bounded note fetches for retry and shows Retry notes alert', () => {
+  const bankHub = readFileSync(new URL('../components/student/BankHub.tsx', import.meta.url), 'utf8');
+  const notesEffect = bankHub.match(/fetchNotes\(missingIds\)[\s\S]*?return \(\) => \{/);
+  assert.ok(notesEffect, 'bounded fetchNotes(missingIds) effect should exist in BankHub');
+  assert.match(notesEffect[0], /if \(!res\.ok\)/);
+  assert.match(notesEffect[0], /fetchedNoteIdsRef\.current\.delete\(id\)/);
+  assert.match(notesEffect[0], /announceAssertive\(msg\)/);
+  assert.match(bankHub, /Retry notes/);
+});
+
+test('usePracticeSession surfaces toggleSavedItemAction errors and wires saveError to QuestionView across practice modes', () => {
+  const hook = readFileSync(new URL('../components/student/usePracticeSession.ts', import.meta.url), 'utf8');
+  assert.match(hook, /const \[saveError, setSaveError\] = useState<string \| null>\(null\)/);
+  assert.match(hook, /if \(!r\.ok\) \{\s*setSaveError\(r\.message\);\s*announceAssertive\(r\.message\);\s*return;\s*\}/);
+
+  const shell = readFileSync(new URL('../components/student/PracticeSessionShell.tsx', import.meta.url), 'utf8');
+  assert.match(shell, /saveError=\{saveError\}/);
+
+  const qv = readFileSync(new URL('../components/student/QuestionView.tsx', import.meta.url), 'utf8');
+  assert.match(qv, /saveError \? \(\s*<p className="mp-note-panel__error ui-small" role="alert">\s*\{saveError\}\s*<\/p>/);
+
+  for (const flow of ['QuizFlow.tsx', 'StudyFlow.tsx', 'HuntFlow.tsx']) {
+    const content = readFileSync(new URL(`../components/student/${flow}`, import.meta.url), 'utf8');
+    assert.match(content, /saveError=\{session\.saveError\}/, `${flow} must pass session.saveError`);
+  }
+});

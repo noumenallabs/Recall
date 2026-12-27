@@ -10,6 +10,7 @@ import {SubjectTreemap} from './charts/SubjectTreemap';
 import {FirstWeekList} from './FirstWeekList';
 import {HomeExamSetup} from './HomeExamSetup';
 import {HomeTour, type TourStep} from './HomeTour';
+import {OfflinePackControl} from './OfflinePackControl';
 import type {ExamKey, FirstWeekProgress} from '../../lib/onboarding';
 
 /** Round 2 Home: same Recall, less reading. One screen above the nav on mobile. */
@@ -211,23 +212,26 @@ export default function Today({
             </div>
           </section>
         ) : (
-          <section className="h2-card h2-primary" aria-label="Today’s primary action" data-tour="primary">
-            <div className="h2-primary__ring">
-              <BaselineRing
-                done={ringDone}
-                total={Math.max(1, ringTotal)}
-                label={`Today’s paper: ${ringDone} of ${Math.max(1, ringTotal)} answered`}
-              />
-              <span className="h2-ring__caption" aria-hidden="true">Today’s paper</span>
+          <section className="h2-card h2-primary-card" aria-label="Today’s primary action" data-tour="primary">
+            <div className="h2-primary">
+              <div className="h2-primary__ring">
+                <BaselineRing
+                  done={ringDone}
+                  total={Math.max(1, ringTotal)}
+                  label={`Today’s paper: ${ringDone} of ${Math.max(1, ringTotal)} answered`}
+                />
+                <span className="h2-ring__caption" aria-hidden="true">Today’s paper</span>
+              </div>
+              <div className="h2-primary__body">
+                <LinkButton href={primary.href} className="h2-primary__btn">
+                  {primary.label}
+                </LinkButton>
+                <p className="h2-primary__sub h2-meta">
+                  <PendingLink href="/bank" className="h2-link ui-link-inline" compact>Browse Question Bank</PendingLink>
+                </p>
+              </div>
             </div>
-            <div className="h2-primary__body">
-              <LinkButton href={primary.href} className="h2-primary__btn">
-                {primary.label}
-              </LinkButton>
-              <p className="h2-primary__sub h2-meta">
-                <PendingLink href="/bank" className="h2-link ui-link-inline" compact>Browse Question Bank</PendingLink>
-              </p>
-            </div>
+            {!preview && paperLeft > 0 ? <OfflinePackControl /> : null}
           </section>
         )}
 

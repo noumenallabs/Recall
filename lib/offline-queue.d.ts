@@ -1,9 +1,7 @@
-export const OFFLINE_QUEUE_KEY: string;
 export const OFFLINE_QUEUE_TTL_MS: number;
 export const GUEST_RENEWAL_COOKIE: string;
 export const OFFLINE_SYNC_RECEIPT_KEY: string;
 export const OFFLINE_SYNC_RECEIPT_TTL_MS: number;
-export const MAX_QUEUE_ITEMS: number;
 
 export interface OfflineAction {
   idempotencyKey: string;
@@ -134,11 +132,6 @@ export function getOfflineSyncReceiptCount(
   scopeKey?: string | null,
   now?: number,
 ): number;
-export function flushOfflineQueue(
-  sender: (item: OfflineAction) => Promise<FlushSenderOutcome>,
-  storage?: StorageLike | null,
-  scopeKey?: string | null,
-): Promise<FlushResult>;
 export function flushOfflineQueueBatch(
   batchSender: (items: OfflineAction[]) => Promise<FlushBatchSenderOutcome>,
   storage?: StorageLike | null,

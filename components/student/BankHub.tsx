@@ -26,7 +26,8 @@ import {
   parseBankTab,
   type BankTab,
 } from '../../lib/bank-tabs';
-import {previewActions, realActions, type StudentActions} from './actions';
+import type {StudentActions} from './actions';
+import {useStudentActions} from './actions-context';
 import {BankFilterList, type BankChipFilter} from './BankFilterList';
 import {RecentCustomSets} from './RecentCustomSets';
 import {QuestionNoteEditor, QuestionNotePreview} from './QuestionNoteEditor';
@@ -77,8 +78,9 @@ export function BankHub({
   preview?: boolean;
   actions?: BankHubActions;
 }) {
-  const act: BankHubActions = actions ?? (preview ? previewActions : realActions);
-  const {announcePolite} = useAnnouncer();
+  const {actions: ctxActions} = useStudentActions();
+  const act: BankHubActions = actions ?? ctxActions;
+  const {announceAssertive, announcePolite} = useAnnouncer();
   const [tab, setTab] = useState<BankTab>(initialTab);
   const [savedCount, setSavedCount] = useState<number>(poolCounts?.saved ?? 0);
   const [notesCount, setNotesCount] = useState<number>(poolCounts?.noted ?? 0);
@@ -94,6 +96,9 @@ export function BankHub({
   const [savedError, setSavedError] = useState<string | null>(null);
   const [unsavingIds, setUnsavingIds] = useState<Record<string, boolean>>({});
   const [notesByItemId, setNotesByItemId] = useState<Record<string, string | null>>({});
+  const [savedNotesLoading, setSavedNotesLoading] = useState(false);
+  const [savedNotesError, setSavedNotesError] = useState<string | null>(null);
+  const [savedNotesRetryCount, setSavedNotesRetryCount] = useState(0);
   const [editingNoteId, setEditingNoteId] = useState<string | null>(null);
   const [noteBusyId, setNoteBusyId] = useState<string | null>(null);
   const [noteErrorByItemId, setNoteErrorByItemId] = useState<Record<string, string | null>>({});
@@ -227,24 +232,41 @@ export function BankHub({
       .filter((id) => !fetchedNoteIdsRef.current.has(id));
     if (missingIds.length === 0) return;
     for (const id of missingIds) fetchedNoteIdsRef.current.add(id);
-    const fetchNotes =
-      act.getQuestionNotesAction ??
-      (preview ? previewActions.getQuestionNotesAction : realActions.getQuestionNotesAction);
+    const fetchNotes = act.getQuestionNotesAction ?? ctxActions.getQuestionNotesAction;
     let alive = true;
-    void fetchNotes(missingIds).then((res) => {
-      if (!alive) return;
-      if (res.ok && res.data) {
-        const next: Record<string, string | null> = {};
-        for (const id of missingIds) {
-          next[id] = res.data[id]?.note ?? null;
+    setSavedNotesLoading(true);
+    setSavedNotesError(null);
+    void fetchNotes(missingIds)
+      .then((res) => {
+        if (!alive) return;
+        setSavedNotesLoading(false);
+        if (!res.ok) {
+          for (const id of missingIds) fetchedNoteIdsRef.current.delete(id);
+          const msg = res.message || 'Could not load personal notes. Try again.';
+          setSavedNotesError(msg);
+          announceAssertive(msg);
+          return;
         }
-        setNotesByItemId((prev) => ({...next, ...prev}));
-      }
-    });
+        if (res.data) {
+          const next: Record<string, string | null> = {};
+          for (const id of missingIds) {
+            next[id] = res.data[id]?.note ?? null;
+          }
+          setNotesByItemId((prev) => ({...next, ...prev}));
+        }
+      })
+      .catch(() => {
+        if (!alive) return;
+        setSavedNotesLoading(false);
+        for (const id of missingIds) fetchedNoteIdsRef.current.delete(id);
+        const msg = 'Could not load personal notes. Try again.';
+        setSavedNotesError(msg);
+        announceAssertive(msg);
+      });
     return () => {
       alive = false;
     };
-  }, [tab, savedItems, act, preview]);
+  }, [tab, savedItems, savedNotesRetryCount, act, ctxActions, announceAssertive]);
 
   // Debounce keyword search input in the Notes tab before hitting the server.
   useEffect(() => {
@@ -270,9 +292,7 @@ export function BankHub({
     }
     if (notesLoadedScope === scopeKey) return;
 
-    const searchNotes =
-      act.searchQuestionNotesAction ??
-      (preview ? previewActions.searchQuestionNotesAction : realActions.searchQuestionNotesAction);
+    const searchNotes = act.searchQuestionNotesAction ?? ctxActions.searchQuestionNotesAction;
     const reqId = ++notesRequestRef.current;
     setNotesLoading(true);
     setNotesError(null);
@@ -317,7 +337,7 @@ export function BankHub({
         );
       }
     });
-  }, [tab, notesSubject, notesDebouncedQuery, notesLoadedScope, notesCount, act, preview, announcePolite]);
+  }, [tab, notesSubject, notesDebouncedQuery, notesLoadedScope, notesCount, act, ctxActions, announcePolite]);
 
   // Restore focus cleanly after clearing a note in the Notes tab.
   useEffect(() => {
@@ -420,9 +440,7 @@ export function BankHub({
 
   async function loadMoreNotes() {
     if (!notesHasMore || !notesNextCursor || notesLoadingMore) return;
-    const searchNotes =
-      act.searchQuestionNotesAction ??
-      (preview ? previewActions.searchQuestionNotesAction : realActions.searchQuestionNotesAction);
+    const searchNotes = act.searchQuestionNotesAction ?? ctxActions.searchQuestionNotesAction;
 
     const reqId = ++notesRequestRef.current;
     setNotesLoadingMore(true);
@@ -480,7 +498,7 @@ export function BankHub({
     let savedUpdatedAt: string | null = trimmed ? new Date().toISOString() : null;
 
     if (!preview) {
-      const saveNote = act.saveQuestionNoteAction ?? realActions.saveQuestionNoteAction;
+      const saveNote = act.saveQuestionNoteAction ?? ctxActions.saveQuestionNoteAction;
       setNoteBusyId(itemId);
       try {
         const res = await saveNote(itemId, trimmed);
@@ -689,6 +707,24 @@ export function BankHub({
                 </p>
               ) : null}
 
+              {savedNotesError ? (
+                <div className="rd-saved-notes-error" role="alert">
+                  <p className="ui-small rd-saved-notes-error__text">{savedNotesError}</p>
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="md"
+                    loading={savedNotesLoading}
+                    onClick={() => {
+                      setSavedNotesError(null);
+                      setSavedNotesRetryCount((c) => c + 1);
+                    }}
+                  >
+                    Retry notes
+                  </Button>
+                </div>
+              ) : null}
+
               {savedLoading && savedItems.length === 0 ? (
                 <p className="rd-meta rd-bank-empty">Loading saved questions…</p>
               ) : savedItems.length === 0 ? (
@@ -730,6 +766,7 @@ export function BankHub({
                               type="button"
                               className="rd-saved-note-toggle"
                               aria-expanded={isEditing}
+                              aria-label={`${noteText ? 'Edit note' : 'Add note'} for ${item.title}`}
                               onClick={() => {
                                 setEditingNoteId(isEditing ? null : item.itemId);
                                 setNoteErrorByItemId((prev) => ({...prev, [item.itemId]: null}));
@@ -759,12 +796,14 @@ export function BankHub({
                             note={noteText}
                             busy={noteBusyId === item.itemId}
                             error={noteErrorByItemId[item.itemId] ?? null}
+                            itemLabel={item.title}
                             onSave={(text) => handleSaveNote(item.itemId, text, 'saved')}
                             onClose={() => setEditingNoteId(null)}
                           />
                         ) : noteText ? (
                           <QuestionNotePreview
                             note={noteText}
+                            itemLabel={item.title}
                             onEdit={() => setEditingNoteId(item.itemId)}
                           />
                         ) : null}
@@ -951,11 +990,12 @@ export function BankHub({
                             note={item.note}
                             busy={noteBusyId === item.itemId}
                             error={noteErrorByItemId[item.itemId] ?? null}
+                            itemLabel={item.title}
                             onSave={(text) => handleSaveNote(item.itemId, text, 'notes')}
                             onClose={() => setEditingNoteId(null)}
                           />
                         ) : (
-                          <QuestionNotePreview note={item.note} />
+                          <QuestionNotePreview note={item.note} itemLabel={item.title} />
                         )}
                       </li>
                     );

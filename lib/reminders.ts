@@ -1,6 +1,6 @@
 import 'server-only';
 import {Pool} from 'pg';
-import {createTransport} from 'nodemailer';
+import {createSmtpTransport} from './smtp';
 import {authConfig} from './session';
 import {
   createReminderRuntimeCache,
@@ -15,26 +15,12 @@ export type {DispatchSummary, ReminderCandidate};
 const runtimeCache = createReminderRuntimeCache({
   createAuthPool: (connectionString) => new Pool({connectionString, max: 4}),
   createReviewPool: (connectionString) => new Pool({connectionString, max: 4}),
-  createMailer: ({smtp, localMail}) => {
-    const endpoint = new URL(smtp);
-    const secure = endpoint.protocol === 'smtps:';
-    return createTransport({
+  createMailer: ({smtp, localMail}) =>
+    createSmtpTransport(smtp, localMail, {
       pool: true,
       maxConnections: 5,
       maxMessages: 100,
-      host: endpoint.hostname,
-      port: Number(endpoint.port || (secure ? 465 : 587)),
-      secure,
-      auth: endpoint.username
-        ? {user: decodeURIComponent(endpoint.username), pass: decodeURIComponent(endpoint.password)}
-        : undefined,
-      requireTLS: !secure && !localMail,
-      tls: {rejectUnauthorized: true},
-      connectionTimeout: 5000,
-      greetingTimeout: 5000,
-      socketTimeout: 10000,
-    });
-  },
+    }),
 });
 
 /**

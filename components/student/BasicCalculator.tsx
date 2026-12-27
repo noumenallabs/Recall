@@ -2,6 +2,7 @@
 
 import {useCallback, useEffect, useRef, useState, type KeyboardEvent} from 'react';
 import {X} from 'lucide-react';
+import {resolveCalculatorKey} from '../../lib/exam-tools-a11y.mjs';
 import {Sheet} from '../ui/Sheet';
 import {
   allClear,
@@ -23,11 +24,34 @@ export type BasicCalculatorProps = {
   open: boolean;
   isDesktop: boolean;
   onClose: () => void;
+  initialState?: CalculatorState | null;
+  onStateChange?: (state: CalculatorState) => void;
 };
 
-export function BasicCalculator({open, isDesktop, onClose}: BasicCalculatorProps) {
-  const [state, setState] = useState<CalculatorState>(() => createCalculatorState());
+export function BasicCalculator({
+  open,
+  isDesktop,
+  onClose,
+  initialState = null,
+  onStateChange,
+}: BasicCalculatorProps) {
+  const [state, setState] = useState<CalculatorState>(() => initialState ?? createCalculatorState());
   const containerRef = useRef<HTMLDivElement>(null);
+  const stateRef = useRef(state);
+  const onStateChangeRef = useRef(onStateChange);
+
+  stateRef.current = state;
+  onStateChangeRef.current = onStateChange;
+
+  useEffect(() => {
+    onStateChangeRef.current?.(state);
+  }, [state]);
+
+  useEffect(() => {
+    return () => {
+      onStateChangeRef.current?.(stateRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -39,72 +63,52 @@ export function BasicCalculator({open, isDesktop, onClose}: BasicCalculatorProps
 
   const handleKeyDown = useCallback(
     (event: KeyboardEvent<HTMLDivElement>) => {
-      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      const isButtonTarget = event.target instanceof Element && Boolean(event.target.closest('button'));
+      const intent = resolveCalculatorKey({
+        key: event.key,
+        metaKey: event.metaKey,
+        ctrlKey: event.ctrlKey,
+        altKey: event.altKey,
+        shiftKey: event.shiftKey,
+        isButtonTarget,
+      });
 
-      const {key, shiftKey} = event;
+      if (!intent) return;
 
-      if (key === 'Escape') {
-        event.preventDefault();
-        event.stopPropagation();
-        onClose();
-        return;
-      }
+      event.preventDefault();
+      event.stopPropagation();
 
-      // Let Shift+L / Shift+C bubble to the global ExamTools toggle handler.
-      if (shiftKey && (key.toLowerCase() === 'c' || key.toLowerCase() === 'l')) {
-        return;
-      }
-
-      if (/^[0-9]$/.test(key)) {
-        event.preventDefault();
-        event.stopPropagation();
-        setState((prev) => inputDigit(prev, key));
-        return;
-      }
-
-      if (key === '.') {
-        event.preventDefault();
-        event.stopPropagation();
-        setState((prev) => inputDecimal(prev));
-        return;
-      }
-
-      if (key === '+' || key === '-' || key === '*' || key === '/') {
-        event.preventDefault();
-        event.stopPropagation();
-        setState((prev) => inputOperator(prev, key));
-        return;
-      }
-
-      if (key === '%') {
-        event.preventDefault();
-        event.stopPropagation();
-        setState((prev) => applyPercent(prev));
-        return;
-      }
-
-      if (key === 'Enter' || key === '=') {
-        event.preventDefault();
-        event.stopPropagation();
-        setState((prev) => evaluateEquals(prev));
-        return;
-      }
-
-      if (key === 'Backspace') {
-        event.preventDefault();
-        event.stopPropagation();
-        setState((prev) => inputBackspace(prev));
-        return;
-      }
-
-      if (key === 'Delete' || (!shiftKey && key.toLowerCase() === 'c')) {
-        event.preventDefault();
-        event.stopPropagation();
-        setState((prev) => clearEntry(prev));
+      switch (intent.type) {
+        case 'close':
+          onClose();
+          break;
+        case 'digit':
+          setState((prev) => inputDigit(prev, intent.digit));
+          break;
+        case 'decimal':
+          setState((prev) => inputDecimal(prev));
+          break;
+        case 'operator':
+          setState((prev) => inputOperator(prev, intent.operator));
+          break;
+        case 'percent':
+          setState((prev) => applyPercent(prev));
+          break;
+        case 'equals':
+          setState((prev) => evaluateEquals(prev));
+          break;
+        case 'backspace':
+          setState((prev) => inputBackspace(prev));
+          break;
+        case 'clear_entry':
+          setState((prev) => clearEntry(prev));
+          break;
       }
     },
     [onClose],
   );
+
+  if (!open) return null;
 
   const hasMemory = state.memory !== 0;
 
@@ -138,7 +142,7 @@ export function BasicCalculator({open, isDesktop, onClose}: BasicCalculatorProps
         <button
           type="button"
           className="et-calc-key et-calc-key--mem"
-          aria-label="Memory clear"
+          aria-label="MC, Memory clear"
           onClick={() => setState((prev) => applyMemory(prev, 'MC'))}
         >
           MC
@@ -146,7 +150,7 @@ export function BasicCalculator({open, isDesktop, onClose}: BasicCalculatorProps
         <button
           type="button"
           className="et-calc-key et-calc-key--mem"
-          aria-label="Memory recall"
+          aria-label="MR, Memory recall"
           onClick={() => setState((prev) => applyMemory(prev, 'MR'))}
         >
           MR
@@ -154,7 +158,7 @@ export function BasicCalculator({open, isDesktop, onClose}: BasicCalculatorProps
         <button
           type="button"
           className="et-calc-key et-calc-key--mem"
-          aria-label="Memory add"
+          aria-label="M+, Memory add"
           onClick={() => setState((prev) => applyMemory(prev, 'M+'))}
         >
           M+
@@ -162,7 +166,7 @@ export function BasicCalculator({open, isDesktop, onClose}: BasicCalculatorProps
         <button
           type="button"
           className="et-calc-key et-calc-key--mem"
-          aria-label="Memory subtract"
+          aria-label="M−, Memory subtract"
           onClick={() => setState((prev) => applyMemory(prev, 'M-'))}
         >
           M−
@@ -172,7 +176,7 @@ export function BasicCalculator({open, isDesktop, onClose}: BasicCalculatorProps
         <button
           type="button"
           className="et-calc-key et-calc-key--fn"
-          aria-label="All clear"
+          aria-label="AC, All clear"
           onClick={() => setState((prev) => allClear(prev))}
         >
           AC
@@ -352,8 +356,6 @@ export function BasicCalculator({open, isDesktop, onClose}: BasicCalculatorProps
       </Sheet>
     );
   }
-
-  if (!open) return null;
 
   return (
     <section

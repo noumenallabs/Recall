@@ -26,28 +26,41 @@ export const STUDENT_ROUTES = [
   '/settings',
   '/traps',
   '/mock',
+  '/mock/review/[session]',
   '/offline-practice',
 ];
 
+const PREVIEW_FIXTURE_RULE = {label: 'PREVIEW_INDEX / previewActions', pattern: 'Fixture concept A'};
+
+const EXAM_TOOL_RULES = [
+  {label: 'lib/lab-values (electrolytes-abg)', pattern: 'electrolytes-abg'},
+  {label: 'LabReferencePanel (Search lab values)', pattern: 'Search lab values'},
+  {label: 'BasicCalculator (Calculator keypad)', pattern: 'Calculator keypad'},
+];
+
+// Routes that open the exam tools but have no First Load budget of their own.
+const EXTRA_EXAM_TOOL_ROUTES = ['/study', '/diagnostic', '/recheck', '/contrast/[cardId]', '/preview/[screen]'];
+
+const ROUTE_PURITY_RULES = {
+  '/settings': [
+    {label: 'lib/bulk-import (parseAnkiTsv)', pattern: 'parseAnkiTsv'},
+    {label: 'BulkImportReview', pattern: 'Review imported traps before saving'},
+    {label: 'HomeTour (HOME_TOUR_KEY)', pattern: 'tour-offer'},
+    {label: 'usePracticeSession (resolvePracticeShortcut)', pattern: 'resolvePracticeShortcut'},
+  ],
+  '/traps': [
+    {label: 'Palette', pattern: 'Palette'},
+    {label: 'ConfidenceStrip', pattern: 'ConfidenceStrip'},
+    {label: 'useDialogFocusTrap', pattern: 'useDialogFocusTrap'},
+  ],
+};
+
 const PURITY_RULES = [
-  {
-    route: '/settings',
-    forbidden: [
-      {label: 'lib/bulk-import (parseAnkiTsv)', pattern: 'parseAnkiTsv'},
-      {label: 'BulkImportReview', pattern: 'Review imported traps before saving'},
-      {label: 'HomeTour (HOME_TOUR_KEY)', pattern: 'tour-offer'},
-      {label: 'usePracticeSession (resolvePracticeShortcut)', pattern: 'resolvePracticeShortcut'},
-    ],
-  },
-  {
-    route: '/traps',
-    forbidden: [
-      {label: 'PREVIEW_INDEX / previewActions', pattern: 'Fixture concept A'},
-      {label: 'Palette', pattern: 'Palette'},
-      {label: 'ConfidenceStrip', pattern: 'ConfidenceStrip'},
-      {label: 'useDialogFocusTrap', pattern: 'useDialogFocusTrap'},
-    ],
-  },
+  ...STUDENT_ROUTES.map((route) => ({
+    route,
+    forbidden: [PREVIEW_FIXTURE_RULE, ...EXAM_TOOL_RULES, ...(ROUTE_PURITY_RULES[route] ?? [])],
+  })),
+  ...EXTRA_EXAM_TOOL_ROUTES.map((route) => ({route, forbidden: EXAM_TOOL_RULES})),
 ];
 
 function parseArgs(argv) {
