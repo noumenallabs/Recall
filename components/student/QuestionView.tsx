@@ -359,7 +359,7 @@ export function QuestionView({
               <div className="student-actions-row">
                 {syncState ? (
                   <span className="mp-sync-pill" data-state={syncState}>
-                    {syncState === 'local' ? 'On this phone' : 'Saved'}
+                    {syncState === 'local' ? 'On this phone' : 'Synced'}
                   </span>
                 ) : null}
                 {onToggleSave ? (
@@ -370,7 +370,7 @@ export function QuestionView({
                     disabled={saveBusy}
                     onClick={onToggleSave}
                   >
-                    <Bookmark size={16} strokeWidth={1.8} aria-hidden="true" />
+                    <Bookmark size={16} strokeWidth={1.8} fill={saved ? 'currentColor' : 'none'} aria-hidden="true" />
                     <span>{saved ? 'Saved' : 'Save'}</span>
                   </button>
                 ) : null}
