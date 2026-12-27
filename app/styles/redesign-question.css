@@ -1322,37 +1322,22 @@
 .q2-action-banner__controls {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
+  gap: 4px;
   flex: none;
   margin-left: auto;
 }
 
 .q2-action-banner__undo {
-  display: inline-flex;
-  align-items: center;
   gap: 5px;
-  padding: 2px 0;
-  border: 0;
-  background: transparent;
+  padding: 0 var(--space-3);
   color: var(--accent);
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.q2-action-banner__undo:hover {
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.q2-action-banner__undo:disabled {
-  opacity: 0.6;
-  cursor: default;
+  font-size: 14px;
 }
 
 .q2-action-banner__link {
+  padding: 0 var(--space-3);
   color: var(--ink-2);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -1363,20 +1348,11 @@
 }
 
 .q2-action-banner__dismiss {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
+  min-width: 44px;
   padding: 0;
-  border: 0;
-  border-radius: var(--radius-s);
-  background: transparent;
   color: var(--ink-3);
-  cursor: pointer;
 }
 
 .q2-action-banner__dismiss:hover {
   color: var(--ink);
-  background: var(--line);
 }

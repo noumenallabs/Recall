@@ -185,10 +185,12 @@ describe('HomeExamSetup inline card and FirstWeekList checklist', () => {
     assert.match(setup, /const \[open, setOpen\] = useState\(false\);/);
     assert.match(setup, /aria-expanded=\{open\}/);
     assert.match(setup, /dailyQuestionBudget\(dailyMinutes\)/);
+    assert.match(setup, /from '\.\.\/ui\/Button'/);
+    assert.match(setup, /from '\.\.\/ui\/SegmentedTabs'/);
+    assert.match(setup, /from '\.\.\/ui\/Field'/);
+    assert.match(setup, /from '\.\.\/ui\/Chip'/);
     const css = src('app/styles/redesign-home.css');
-    for (const cls of ['h2-link', 'h2-exam-setup__dismiss', 'h2-exam-setup__seg-btn', 'h2-exam-setup__select', 'h2-exam-setup__chip', 'h2-exam-setup__save']) {
-      assert.match(css, new RegExp(`\\.${cls} \\{[^}]*min-height: 44px;`), `${cls} is at least 44px tall`);
-    }
+    assert.match(css, /\.h2-link \{[^}]*min-height: 44px;/, 'h2-link is at least 44px tall');
   });
 
   it('FirstWeekList leaves out exam setup and the baseline, which have their own cards on Home', () => {

@@ -8,7 +8,7 @@ import {useRouter} from 'next/navigation';
 import {Button, LinkButton} from '../ui/Button';
 import {Card} from '../ui/Card';
 import {SegmentedTabs} from '../ui/SegmentedTabs';
-import {SelectField, TextField} from '../ui/Field';
+import {NumberField, SelectField, TextField} from '../ui/Field';
 import {useAnnouncer} from '../ui/LiveRegion';
 import type {BankSubject, ConceptRow, LeechAction, Prefs, ReminderChannel, Subject, TextSizePref, ThemePref} from '../../lib/traps';
 import {examMeta, sittingMonthOptions, type SittingMonthOption} from '../../lib/onboarding';
@@ -1313,38 +1313,26 @@ export function SettingsForm({
             <>
               <div className="rd-set-row--rule rd-set-sr-caps">
                 <div className="rd-set-sr-grid">
-                  <div className="rd-set-sr-field">
-                    <label htmlFor="new-questions-per-day" className="rd-set-sr-label">
-                      New questions / day
-                    </label>
-                    <input
-                      id="new-questions-per-day"
-                      type="number"
-                      inputMode="numeric"
-                      min={0}
-                      max={200}
-                      placeholder="Auto"
-                      value={newCapInput}
-                      onChange={(e) => handleNewCapChange(e.target.value)}
-                      className="rd-set-sr-input"
-                    />
-                  </div>
-                  <div className="rd-set-sr-field">
-                    <label htmlFor="max-reviews-per-day" className="rd-set-sr-label">
-                      Max reviews / day
-                    </label>
-                    <input
-                      id="max-reviews-per-day"
-                      type="number"
-                      inputMode="numeric"
-                      min={1}
-                      max={500}
-                      placeholder="Auto"
-                      value={reviewCapInput}
-                      onChange={(e) => handleReviewCapChange(e.target.value)}
-                      className="rd-set-sr-input"
-                    />
-                  </div>
+                  <NumberField
+                    id="new-questions-per-day"
+                    label="New questions / day"
+                    min={0}
+                    max={200}
+                    placeholder="Auto"
+                    value={newCapInput}
+                    onChange={(e) => handleNewCapChange(e.target.value)}
+                    className="rd-set-sr-field"
+                  />
+                  <NumberField
+                    id="max-reviews-per-day"
+                    label="Max reviews / day"
+                    min={1}
+                    max={500}
+                    placeholder="Auto"
+                    value={reviewCapInput}
+                    onChange={(e) => handleReviewCapChange(e.target.value)}
+                    className="rd-set-sr-field"
+                  />
                 </div>
                 <p className="rd-set-meta rd-set-row__sub">
                   Leave blank to follow your countdown plan.
@@ -1375,23 +1363,20 @@ export function SettingsForm({
 
               <div className="rd-set-row rd-set-row--static rd-set-row--rule rd-set-sr-row-wrap">
                 <div className="rd-set-row__main">
-                  <label htmlFor="leech-threshold" className="rd-set-row__title">
-                    Leech threshold
-                  </label>
+                  <p className="rd-set-row__title">Leech threshold</p>
                   <p className="rd-set-meta rd-set-row__sub">
                     Flag or pause a question after repeated review lapses.
                   </p>
                 </div>
                 <div className="rd-set-sr-unit">
-                  <input
+                  <NumberField
                     id="leech-threshold"
-                    type="number"
-                    inputMode="numeric"
+                    label="Leech threshold"
                     min={2}
                     max={20}
                     value={leechThresholdInput}
                     onChange={(e) => handleLeechThresholdChange(e.target.value)}
-                    className="rd-set-sr-input rd-set-sr-input--compact"
+                    className="rd-set-sr-field rd-set-sr-field--compact"
                   />
                   <span className="rd-set-meta">lapses</span>
                 </div>
