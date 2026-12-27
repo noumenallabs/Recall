@@ -57,12 +57,12 @@ test('no raw colours outside the token block', () => {
 const RADIUS_OK = /^(?:0|50%|999px|9999px|var\(--radius-[sm]\)(?: var\(--radius-[sm]\) 0 0)?|inherit)$/;
 const SIZE_OK = new Set(['39px', '25px', '24px', '20px', '18.5px', '16.5px', '16px', '14px', '13px', '28px', 'inherit', '1em', '100%']);
 // Ratchet: today's counts of off-system values. Lower these when you clean up; never raise them.
-const MAX_RAW_RADIUS = 67;
-const MAX_RAW_FONT_SIZE = 100;
+const MAX_RAW_RADIUS = 27;
+const MAX_RAW_FONT_SIZE = 64;
 
 const Z_INDEX_OK = /^(?:0|auto|var\(--z-[a-z0-9-]+\))$/;
 const SHADOW_OK = /^(?:none(?:\s*!important)?|var\(--(?:shadow|ring)-[a-z0-9-]+\))$/;
-const MAX_INLINE_STYLES = 92;
+const MAX_INLINE_STYLES = 87;
 const INLINE_STYLE_ALLOW = new Set(['app/opengraph-image.tsx']);
 const ZERO_INLINE_STYLE_FILES = [
   'components/student/MockExamFlow.tsx',
@@ -116,11 +116,21 @@ function count(prop, ok) {
 test('raw border-radius values do not grow', () => {
   const n = count('border-radius', (v) => RADIUS_OK.test(v));
   assert.ok(n <= MAX_RAW_RADIUS, `${n} raw border-radius values (limit ${MAX_RAW_RADIUS}). Use var(--radius-s), var(--radius-m), 999px or 50%.`);
+  assert.equal(
+    n,
+    MAX_RAW_RADIUS,
+    `${n} raw border-radius values is below MAX_RAW_RADIUS (${MAX_RAW_RADIUS}). Lower MAX_RAW_RADIUS to ${n} in tests/design-tokens.test.mjs so ratchet slack never reopens.`,
+  );
 });
 
 test('raw font-size values do not grow', () => {
   const n = count('font-size', (v) => SIZE_OK.has(v) || v.startsWith('var('));
   assert.ok(n <= MAX_RAW_FONT_SIZE, `${n} off-scale font sizes (limit ${MAX_RAW_FONT_SIZE}). Use a type style from DESIGN.md.`);
+  assert.equal(
+    n,
+    MAX_RAW_FONT_SIZE,
+    `${n} off-scale font sizes is below MAX_RAW_FONT_SIZE (${MAX_RAW_FONT_SIZE}). Lower MAX_RAW_FONT_SIZE to ${n} in tests/design-tokens.test.mjs so ratchet slack never reopens.`,
+  );
 });
 
 // Parity checks: every UI primitive, student chart, and student route stays registered in /kit or /preview/[screen].
@@ -201,6 +211,164 @@ test('every app/(student)/**/page.tsx route is registered in /preview/[screen]',
 test('DESIGN.md stays in-repo with no external Claude artifact links', () => {
   const doc = readFileSync(join(ROOT, 'DESIGN.md'), 'utf8');
   assert.equal(/claude\.ai\/artifact/i.test(doc), false, 'DESIGN.md must not delegate component reference to external Claude artifacts.');
+});
+
+function extractMarkdownSection(doc, headingLine) {
+  const levelMatch = headingLine.match(/^(#+)\s+/);
+  assert.ok(levelMatch, `Invalid markdown heading: ${headingLine}`);
+  const level = levelMatch[1].length;
+  const lines = doc.split('\n');
+  const startIdx = lines.findIndex((line) => line.trim() === headingLine.trim());
+  assert.ok(startIdx !== -1, `Expected heading "${headingLine}" in DESIGN.md`);
+  let endIdx = lines.length;
+  const nextHeadingRe = new RegExp(`^#{1,${level}}\\s+`);
+  for (let i = startIdx + 1; i < lines.length; i++) {
+    if (nextHeadingRe.test(lines[i])) {
+      endIdx = i;
+      break;
+    }
+  }
+  return lines.slice(startIdx + 1, endIdx).join('\n');
+}
+
+function extractTableFirstColumnIds(section) {
+  const ids = [];
+  for (const line of section.split('\n')) {
+    const trimmed = line.trim();
+    if (!trimmed.startsWith('|')) continue;
+    const cells = trimmed.split('|').slice(1, -1).map((c) => c.trim());
+    if (cells.length === 0) continue;
+    const match = cells[0].match(/^`([^`]+)`$/);
+    if (match) ids.push(match[1]);
+  }
+  return ids;
+}
+
+function extractTableRowByFirstColumnId(section, id) {
+  for (const line of section.split('\n')) {
+    const trimmed = line.trim();
+    if (!trimmed.startsWith('|')) continue;
+    const cells = trimmed.split('|').slice(1, -1).map((c) => c.trim());
+    if (cells[0] === `\`${id}\``) return trimmed;
+  }
+  return null;
+}
+
+test('DESIGN.md UI primitives table matches components/ui/*.tsx modules', () => {
+  const doc = readFileSync(join(ROOT, 'DESIGN.md'), 'utf8');
+  const section = extractMarkdownSection(doc, '### UI primitives (`components/ui/*`)');
+  const documented = extractTableFirstColumnIds(section);
+  const documentedSet = new Set(documented);
+
+  const diskModules = readdirSync(join(ROOT, 'components/ui'))
+    .filter((f) => f.endsWith('.tsx') && f !== 'KitInteractive.tsx')
+    .map((f) => f.replace(/\.tsx$/, ''))
+    .sort();
+  const diskSet = new Set(diskModules);
+
+  const missing = diskModules.filter((mod) => !documentedSet.has(mod));
+  const stale = documented.filter((mod) => !diskSet.has(mod));
+
+  assert.deepEqual(
+    missing,
+    [],
+    `Undocumented components/ui/* module(s) missing from DESIGN.md UI primitives table: ${missing.join(', ')}.`,
+  );
+  assert.deepEqual(
+    stale,
+    [],
+    `Stale or removed module(s) still listed in DESIGN.md UI primitives table: ${stale.join(', ')}.`,
+  );
+});
+
+test('DESIGN.md student charts table matches components/student/charts/*.tsx modules', () => {
+  const doc = readFileSync(join(ROOT, 'DESIGN.md'), 'utf8');
+  const section = extractMarkdownSection(doc, '### Student charts (`components/student/charts/*`)');
+  const documented = extractTableFirstColumnIds(section);
+  const documentedSet = new Set(documented);
+
+  const diskCharts = readdirSync(join(ROOT, 'components/student/charts'))
+    .filter((f) => f.endsWith('.tsx'))
+    .map((f) => f.replace(/\.tsx$/, ''))
+    .sort();
+  const diskSet = new Set(diskCharts);
+
+  const missing = diskCharts.filter((mod) => !documentedSet.has(mod));
+  const stale = documented.filter((mod) => !diskSet.has(mod));
+
+  assert.deepEqual(
+    missing,
+    [],
+    `Undocumented components/student/charts/* module(s) missing from DESIGN.md student charts table: ${missing.join(', ')}.`,
+  );
+  assert.deepEqual(
+    stale,
+    [],
+    `Stale or removed chart module(s) still listed in DESIGN.md student charts table: ${stale.join(', ')}.`,
+  );
+});
+
+test('DESIGN.md documents every BottomNav NAV_ITEMS tab label and FOCUS_PATHS entry', () => {
+  const doc = readFileSync(join(ROOT, 'DESIGN.md'), 'utf8');
+  const bottomNavSrc = readFileSync(join(ROOT, 'components/ui/BottomNav.tsx'), 'utf8');
+
+  const navItemsBlock = bottomNavSrc.match(/export const NAV_ITEMS[\s\S]*?=\s*\[([\s\S]*?)\];/);
+  assert.ok(navItemsBlock, 'Expected NAV_ITEMS declaration in components/ui/BottomNav.tsx');
+  const navLabels = [...navItemsBlock[1].matchAll(/label:\s*'([^']+)'/g)].map((m) => m[1]);
+  assert.ok(navLabels.length > 0, 'Expected at least one tab label in NAV_ITEMS');
+
+  const focusPathsBlock = bottomNavSrc.match(/const FOCUS_PATHS\s*=\s*\[([\s\S]*?)\];/);
+  assert.ok(focusPathsBlock, 'Expected FOCUS_PATHS declaration in components/ui/BottomNav.tsx');
+  const focusPaths = [...focusPathsBlock[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+  assert.ok(focusPaths.length > 0, 'Expected at least one path in FOCUS_PATHS');
+
+  const rulesSection = extractMarkdownSection(doc, '## The five rules');
+  const uiSection = extractMarkdownSection(doc, '### UI primitives (`components/ui/*`)');
+  const bottomNavRow = extractTableRowByFirstColumnId(uiSection, 'BottomNav');
+  const studentAppBarRow = extractTableRowByFirstColumnId(uiSection, 'StudentAppBar');
+  assert.ok(bottomNavRow, 'Expected `BottomNav` row in DESIGN.md UI primitives table');
+  assert.ok(studentAppBarRow, 'Expected `StudentAppBar` row in DESIGN.md UI primitives table');
+
+  const missingTabsInRules = navLabels.filter((label) => !rulesSection.includes(`\`${label}\``));
+  const missingTabsInTable = navLabels.filter((label) => !bottomNavRow.includes(`\`${label}\``));
+  assert.deepEqual(
+    missingTabsInRules,
+    [],
+    `BottomNav NAV_ITEMS tab label(s) missing from DESIGN.md "The five rules": ${missingTabsInRules.join(', ')}.`,
+  );
+  assert.deepEqual(
+    missingTabsInTable,
+    [],
+    `BottomNav NAV_ITEMS tab label(s) missing from DESIGN.md BottomNav row: ${missingTabsInTable.join(', ')}.`,
+  );
+
+  const missingFocusInRules = focusPaths.filter((path) => !rulesSection.includes(`\`${path}\``));
+  const missingFocusInTable = focusPaths.filter((path) => !studentAppBarRow.includes(`\`${path}\``));
+  assert.deepEqual(
+    missingFocusInRules,
+    [],
+    `BottomNav FOCUS_PATHS entry/entries missing from DESIGN.md "The five rules": ${missingFocusInRules.join(', ')}.`,
+  );
+  assert.deepEqual(
+    missingFocusInTable,
+    [],
+    `BottomNav FOCUS_PATHS entry/entries missing from DESIGN.md StudentAppBar row: ${missingFocusInTable.join(', ')}.`,
+  );
+});
+
+test('DESIGN.md student route count matches app/(student)/**/page.tsx', () => {
+  const doc = readFileSync(join(ROOT, 'DESIGN.md'), 'utf8');
+  const section = extractMarkdownSection(doc, '## Component specs & states');
+  const intro = section.split('\n### ')[0];
+  const match = intro.match(/\b(\d+)\s+student\s+routes\b/i);
+  assert.ok(match, 'Expected "<N> student routes" count in DESIGN.md "Component specs & states" section');
+
+  const studentPages = walk('app/(student)', ['.tsx']).filter((rel) => rel.endsWith('/page.tsx'));
+  assert.equal(
+    Number(match[1]),
+    studentPages.length,
+    `DESIGN.md documents ${match[1]} student routes, but app/(student)/**/page.tsx has ${studentPages.length}. Update DESIGN.md to match.`,
+  );
 });
 
 const COMPOSITED_PROPS = new Set(['transform', 'opacity', 'none']);
@@ -420,6 +588,11 @@ test('TSX inline style overrides do not grow and migrated views have zero', () =
     }
   }
   assert.ok(total <= MAX_INLINE_STYLES, `${total} TSX inline style={{...}} overrides (limit ${MAX_INLINE_STYLES}). Move static styles to CSS classes.`);
+  assert.equal(
+    total,
+    MAX_INLINE_STYLES,
+    `${total} TSX inline style={{...}} overrides is below MAX_INLINE_STYLES (${MAX_INLINE_STYLES}). Lower MAX_INLINE_STYLES to ${total} in tests/design-tokens.test.mjs so ratchet slack never reopens.`,
+  );
 });
 
 test('no undefined var(--...) token references in CSS or TSX', () => {
