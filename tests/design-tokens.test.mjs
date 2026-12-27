@@ -58,11 +58,11 @@ const RADIUS_OK = /^(?:0|50%|999px|9999px|var\(--radius-[sm]\)(?: var\(--radius-
 const SIZE_OK = new Set(['39px', '25px', '24px', '20px', '18.5px', '16.5px', '16px', '14px', '13px', '28px', 'inherit', '1em', '100%']);
 // Ratchet: today's counts of off-system values. Lower these when you clean up; never raise them.
 const MAX_RAW_RADIUS = 27;
-const MAX_RAW_FONT_SIZE = 64;
+const MAX_RAW_FONT_SIZE = 63;
 
 const Z_INDEX_OK = /^(?:0|auto|var\(--z-[a-z0-9-]+\))$/;
 const SHADOW_OK = /^(?:none(?:\s*!important)?|var\(--(?:shadow|ring)-[a-z0-9-]+\))$/;
-const MAX_INLINE_STYLES = 87;
+const MAX_INLINE_STYLES = 70;
 const INLINE_STYLE_ALLOW = new Set(['app/opengraph-image.tsx']);
 const ZERO_INLINE_STYLE_FILES = [
   'components/student/CountdownPlanner.tsx',
@@ -73,6 +73,8 @@ const ZERO_INLINE_STYLE_FILES = [
   'components/student/SignOutForm.tsx',
   'app/(student)/settings/page.tsx',
   'components/student/charts/ConceptExplorer.tsx',
+  'components/student/LogFlow.tsx',
+  'components/student/BulkImportReview.tsx',
 ];
 
 function tokenBlock() {
