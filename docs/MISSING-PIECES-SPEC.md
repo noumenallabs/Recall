@@ -33,7 +33,7 @@ These apply to every item below.
 | 2 | After Check: the reveal | `QuizFlow.tsx` reveal | S now, M for shares, L for underlines | 1, 2, 3 |
 | 3 | Build a set: from where | `/bank/practice`, `bankSet(subject, concept, 'unseen' \| 'wrong' \| 'all')` | M | 2 |
 | 4 | One mistake: when it leaves | Clearance rule exists in `traps.answer`; not shown to students | S | 1 |
-| 5 | Mark sheet: readiness by subject | `/progress` (`ProgressView.tsx`); `lib/fsrs.mjs` `projectSubjectMemory` | M | 2 |
+| 5 | Mark sheet: readiness by subject | `/progress` (`ProgressView.tsx`); `traps.subject_readiness()` in PostgreSQL (replaced `projectSubjectMemory` in `lib/fsrs.mjs`) | M | 2 |
 | 6 | Grand test: where marks went | `/mock` is switched off; `/receipt/[gt]` covers grand tests taken on other platforms | L | 4 |
 | 7 | Before Check: confidence shows the next review | `ConfidenceStrip.tsx`; Check is already disabled until a confidence is chosen | S | 1 |
 | 8 | Look-alike card | `MissReason` `mixed_up` exists; no cards | L (content) | 3 |
@@ -229,7 +229,7 @@ Sizes: S is up to 1 day, M is 2 to 4 days, L is a week or more, or blocked on co
 
 ### 5.3 Readiness by subject (screen 5)
 
-- **Definition:** for each subject, the share of studied questions expected to be recalled on exam day. Use `projectSubjectMemory(rows, daysUntilExam)` from `lib/fsrs.mjs`, fed from `item_schedule`.
+- **Definition:** for each subject, the share of studied questions expected to be recalled on exam day. Computed in PostgreSQL by `traps.subject_readiness()` from `item_schedule` (replacing `projectSubjectMemory` in `lib/fsrs.mjs`).
 - **Labels and thresholds:** Ready, Close and Weak, each always shown as a word. The thresholds are a decision for the owner (D4); proposed: Ready ≥ 80%, Close 60–79%, Weak < 60%.
 - **Minimum data:** a subject with fewer than 10 questions studied shows "Not enough answers yet", not a label.
 - **Server:** add `traps.subject_readiness()` so the server and the client compute the same thing. Port the projection to SQL, or compute it in a server action from one query. One implementation only.

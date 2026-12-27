@@ -31,14 +31,6 @@ test('the timed mock is graded on the server with no client answer keys', () => 
   assert.match(bottomNav, /'\/mock\/review'/);
 });
 
-test('MockExamFlow keeps solid primary button for CTA only and tints selected cards/options', () => {
-  const clientMock = src('components/student/MockExamFlow.tsx');
-  assert.match(clientMock, /className="onboard-card"/);
-  assert.match(clientMock, /data-selected=\{isSelected \? 'true' : undefined\}/);
-  assert.match(clientMock, /<OptionButton/);
-  assert.doesNotMatch(clientMock, /isSelected \? 'ui-btn ui-btn--primary'/);
-});
-
 test('writes without a session report failure, not success', () => {
   const actions = src('app/student-actions.ts');
   assert.doesNotMatch(actions, /await traps\.\w+\([^)]*\);return true;/);
@@ -225,10 +217,11 @@ test('study modes consolidate onto Question Bank and unified confident-miss queu
   assert.match(today, /href:\s*'\/practice\?queue=confident_misses'/);
 
   // TrapsView and TipSlip no longer warn that subject practice doesn't count,
-  // while historical hunt labels remain in traps/[concept]/page.tsx.
+  // while historical hunt labels remain in ConceptClearanceView used by traps/[concept]/page.tsx.
   assert.doesNotMatch(src('components/student/TrapsView.tsx'), /Subject practice doesn’t count/);
   assert.doesNotMatch(src('components/student/TipSlip.tsx'), /Subject practice doesn’t count/);
-  assert.match(src('app/(student)/traps/[concept]/page.tsx'), /hunt:\s*'Hunt \(doesn’t count to clear\)'/);
+  assert.match(src('app/(student)/traps/[concept]/page.tsx'), /<ConceptClearanceView data=\{data\} \/>/);
+  assert.match(src('components/student/ConceptClearanceView.tsx'), /hunt:\s*'Hunt \(doesn’t count to clear\)'/);
 });
 
 test('TipSlip renders immediately without a reveal delay timer and collapses its /log wrapper when dismissed', () => {
@@ -356,7 +349,7 @@ test('CountdownPlanner uses Mark sheet card classes, DateField, swatch legends, 
   assert.doesNotMatch(planner, /Today&apos;s split:/);
   assert.match(planner, /className="ms2-card ms2-planner"/);
   assert.match(planner, /className="ms2-h2"/);
-  assert.match(planner, /<DateField[\s\S]*id="countdown-exam-date"[\s\S]*label="Exam date"/);
+  assert.match(planner, /<ExamDateField[\s\S]*id="countdown-exam-date"[\s\S]*label="Exam date"/);
   assert.match(planner, /Exam runway/);
   assert.match(planner, /Today&apos;s split/);
   assert.match(planner, /of \{plan\.dailyQuestionBudget\}\/day budget/);
@@ -372,7 +365,7 @@ test('CountdownPlanner uses Mark sheet card classes, DateField, swatch legends, 
 
 test('primary nav consolidates to four tabs, LogFlow owns Anki import, and Settings streamlines sub-pages and sitting selector', () => {
   const nav = src('components/ui/BottomNav.tsx');
-  const navMatch = nav.match(/export const NAV_ITEMS[\s\S]*?=\s*\[([\s\S]*?)\];/);
+  const navMatch = nav.match(/const NAV_ITEMS[\s\S]*?=\s*\[([\s\S]*?)\];/);
   assert.ok(navMatch, 'NAV_ITEMS array exists');
   const navHrefs = [...navMatch[1].matchAll(/href:\s*'([^']+)'/g)].map((m) => m[1]);
   assert.deepEqual(navHrefs, ['/', '/bank', '/traps', '/progress']);
@@ -452,10 +445,20 @@ test('RootLayout hydrates theme and text-size cookies without FOUC and practice/
   assert.match(globals, /\[data-text-size="l"\]\s*\{\s*--reading-scale:\s*1\.15;/);
   assert.match(globals, /\.student-stem\s*\{[^}]*font-size:\s*var\(--text-stem-scaled\)/);
   assert.match(globals, /\.ui-option\s*\{[^}]*font-size:\s*var\(--text-option-scaled\)/);
+  assert.match(globals, /\.mp-note-panel__input\s*\{[^}]*font-size:\s*var\(--text-body-scaled\)/);
+  assert.match(globals, /\.mp-note-preview__text\s*\{[^}]*font-size:\s*var\(--text-body-scaled\)/);
 
   const qCss = src('app/styles/redesign-question.css');
   assert.match(qCss, /\.q2-stem\s*\{[^}]*font-size:\s*var\(--text-stem-scaled\)/);
   assert.match(qCss, /\.q2-option__text\s*\{[^}]*font-size:\s*var\(--text-option-scaled\)/);
+  assert.match(qCss, /\.q2-why\s*\{[^}]*font-size:\s*var\(--text-body-scaled\)/);
+  assert.match(qCss, /\.q2-why\s*\{[^}]*max-width:\s*65ch/);
+
+  const settingsForm = src('components/student/SettingsForm.tsx');
+  assert.match(settingsForm, /useSyncExternalStore\(\s*subscribeReadingPrefs,\s*readThemePref,/);
+  assert.match(settingsForm, /useSyncExternalStore\(\s*subscribeReadingPrefs,\s*readTextSizePref,/);
+  assert.match(settingsForm, /theme:\s*readThemePref\(\)/);
+  assert.match(settingsForm, /textSize:\s*readTextSizePref\(\)/);
 
   assert.match(src('components/student/FocusHeader.tsx'), /<ReadingControlsButton/);
   assert.match(src('components/student/ServerMockFlow.tsx'), /<ReadingControlsButton/);

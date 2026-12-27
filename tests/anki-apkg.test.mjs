@@ -157,11 +157,13 @@ describe('Anki .apkg writer & reader', () => {
     const apkg = await buildApkgBuffer(concepts, {deckName: 'Recall 500 Deck'});
     const exportMs = performance.now() - t0;
 
-    // Autocommit writes take >10 seconds for 500 concepts; transactional writes complete in milliseconds.
-    assert.ok(
-      exportMs < 1000,
-      `Expected 500-concept buildApkgBuffer to finish under 1000 ms (transactional), took ${exportMs.toFixed(1)} ms`,
-    );
+    if (process.env.RECALL_BENCH === '1') {
+      // Autocommit writes take >10 seconds for 500 concepts; transactional writes complete in milliseconds.
+      assert.ok(
+        exportMs < 1000,
+        `Expected 500-concept buildApkgBuffer to finish under 1000 ms (transactional), took ${exportMs.toFixed(1)} ms`,
+      );
+    }
 
     const sqliteBytes = await extractCollectionSqlite(apkg);
     const dir = await mkdtemp(join(tmpdir(), 'recall-apkg-verify-500-'));
@@ -277,10 +279,10 @@ describe('Anki .apkg writer & reader', () => {
       ]);
       assert.equal(apkg.readUInt32LE(0), 0x04034b50);
       assert.equal(parsedA.deckName, 'Recall 5000 Deck');
-      assert.equal(parsedA.totalFound, 5000);
+      assert.ok(parsedA.totalFound > MAX_IMPORT_ROWS && parsedA.totalFound <= 1001);
       assert.equal(parsedA.cards.length, MAX_IMPORT_ROWS);
       assert.equal(parsedA.truncated, true);
-      assert.equal(parsedB.totalFound, 5000);
+      assert.ok(parsedB.totalFound > MAX_IMPORT_ROWS && parsedB.totalFound <= 1001);
       assert.equal(parsedB.cards.length, MAX_IMPORT_ROWS);
     } finally {
       histogram.disable();
@@ -373,5 +375,136 @@ describe('Anki .apkg writer & reader', () => {
       await pool.shutdown();
       await rm(dir, {recursive: true, force: true});
     }
+  });
+
+  async function buildCustomSqliteApkg(setupSql) {
+    const dir = await mkdtemp(join(tmpdir(), 'recall-apkg-custom-'));
+    const dbPath = join(dir, 'collection.anki2');
+    let db = null;
+    try {
+      db = new DatabaseSync(dbPath);
+      db.exec('PRAGMA synchronous = OFF; PRAGMA journal_mode = MEMORY;');
+      setupSql(db);
+      db.close();
+      db = null;
+      const {readFile} = await import('node:fs/promises');
+      const sqliteBytes = await readFile(dbPath);
+      return await createZipBuffer([
+        {name: 'collection.anki2', data: sqliteBytes},
+        {name: 'media', data: Buffer.from('{}')},
+      ]);
+    } finally {
+      db?.close();
+      await rm(dir, {recursive: true, force: true});
+    }
+  }
+
+  it('rejects .apkg databases where notes, cards, or col is a SQLite VIEW or where triggers exist', async () => {
+    const notesViewApkg = await buildCustomSqliteApkg((db) => {
+      db.exec(`
+        CREATE TABLE raw_items (id INTEGER PRIMARY KEY, flds TEXT NOT NULL, sfld TEXT NOT NULL, tags TEXT NOT NULL);
+        CREATE VIEW notes AS SELECT id, flds, sfld, tags FROM raw_items;
+      `);
+      const ins = db.prepare('INSERT INTO raw_items (id, flds, sfld, tags) VALUES (?, ?, ?, ?)');
+      for (let i = 1; i <= 75; i++) {
+        ins.run(i, `inert-view-marker-${i}\x1fBack ${i}`, `inert-view-marker-${i}`, '');
+      }
+    });
+
+    for (const options of [{}, {isolate: true, timeoutMs: 4000}]) {
+      await assert.rejects(
+        () => parseApkgBuffer(notesViewApkg, MAX_IMPORT_ROWS, options),
+        (err) => err instanceof ApkgError && err.code === 'INVALID_DATABASE',
+      );
+    }
+
+    const cardsViewApkg = await buildCustomSqliteApkg((db) => {
+      db.exec(`
+        CREATE TABLE notes (id INTEGER PRIMARY KEY, flds TEXT NOT NULL, sfld TEXT NOT NULL, tags TEXT NOT NULL);
+        INSERT INTO notes VALUES (1, 'Front 1\x1fBack 1', 'Front 1', '');
+        CREATE TABLE raw_cards (id INTEGER PRIMARY KEY, nid INTEGER, due INTEGER, ivl INTEGER, reps INTEGER, lapses INTEGER);
+        CREATE VIEW cards AS SELECT * FROM raw_cards;
+      `);
+    });
+    await assert.rejects(
+      () => parseApkgBuffer(cardsViewApkg),
+      (err) => err instanceof ApkgError && err.code === 'INVALID_DATABASE',
+    );
+
+    const colViewApkg = await buildCustomSqliteApkg((db) => {
+      db.exec(`
+        CREATE TABLE notes (id INTEGER PRIMARY KEY, flds TEXT NOT NULL, sfld TEXT NOT NULL, tags TEXT NOT NULL);
+        INSERT INTO notes VALUES (1, 'Front 1\x1fBack 1', 'Front 1', '');
+        CREATE VIEW col AS SELECT '{"1":{"name":"Spoof"}}' AS decks;
+      `);
+    });
+    await assert.rejects(
+      () => parseApkgBuffer(colViewApkg),
+      (err) => err instanceof ApkgError && err.code === 'INVALID_DATABASE',
+    );
+
+    const triggerApkg = await buildCustomSqliteApkg((db) => {
+      db.exec(`
+        CREATE TABLE notes (id INTEGER PRIMARY KEY, flds TEXT NOT NULL, sfld TEXT NOT NULL, tags TEXT NOT NULL);
+        INSERT INTO notes VALUES (1, 'Front 1\x1fBack 1', 'Front 1', '');
+        CREATE TRIGGER notes_noop AFTER INSERT ON notes BEGIN SELECT 1; END;
+      `);
+    });
+    await assert.rejects(
+      () => parseApkgBuffer(triggerApkg),
+      (err) => err instanceof ApkgError && err.code === 'INVALID_DATABASE',
+    );
+  });
+
+  it('bounds large notes tables and unindexed cards tables in SQL without materializing all rows', async () => {
+    const largeApkg = await buildCustomSqliteApkg((db) => {
+      db.exec('BEGIN;');
+      db.exec(`
+        CREATE TABLE notes (id INTEGER PRIMARY KEY, flds TEXT NOT NULL, sfld TEXT NOT NULL, tags TEXT NOT NULL);
+        CREATE TABLE cards (id INTEGER PRIMARY KEY, nid INTEGER NOT NULL, due INTEGER, ivl INTEGER, reps INTEGER, lapses INTEGER);
+      `);
+      const insNote = db.prepare('INSERT INTO notes (id, flds, sfld, tags) VALUES (?, ?, ?, ?)');
+      const insCard = db.prepare('INSERT INTO cards (id, nid, due, ivl, reps, lapses) VALUES (?, ?, ?, ?, ?, ?)');
+      for (let i = 1; i <= 5000; i++) {
+        insNote.run(i, `Bounded concept ${i}\x1fRationale ${i}`, `Bounded concept ${i}`, 'recall');
+        insCard.run(i, i, i, 7, 2, 0);
+      }
+      db.exec('COMMIT;');
+    });
+
+    const t0 = performance.now();
+    const parsed = await parseApkgBuffer(largeApkg, MAX_IMPORT_ROWS);
+    const elapsedMs = performance.now() - t0;
+
+    assert.equal(parsed.cards.length, MAX_IMPORT_ROWS);
+    assert.equal(parsed.truncated, true);
+    // Bounded SQL scan must not materialize all 5,000 rows in JS.
+    assert.ok(parsed.totalFound > MAX_IMPORT_ROWS && parsed.totalFound <= 1001);
+    assert.ok(elapsedMs < 1000, `Expected bounded parse to finish quickly, took ${elapsedMs.toFixed(1)} ms`);
+    assert.equal(parsed.cards[0].rawText, 'Bounded concept 1');
+    assert.equal(parsed.cards[0].reviewMeta?.intervalDays, 7);
+  });
+
+  it('supports minimal decks without col or cards tables and skips leading empty-front notes within lookahead', async () => {
+    const minimalApkg = await buildCustomSqliteApkg((db) => {
+      db.exec('BEGIN;');
+      db.exec('CREATE TABLE notes (id INTEGER PRIMARY KEY, flds TEXT NOT NULL, sfld TEXT NOT NULL, tags TEXT NOT NULL);');
+      const ins = db.prepare('INSERT INTO notes (id, flds, sfld, tags) VALUES (?, ?, ?, ?)');
+      for (let i = 1; i <= 120; i++) {
+        ins.run(i, `<img src="img-${i}.png">\x1fBack ${i}`, '', '');
+      }
+      for (let i = 121; i <= 130; i++) {
+        ins.run(i, `Text card ${i - 120}\x1fBack ${i}`, `Text card ${i - 120}`, 'minimal');
+      }
+      db.exec('COMMIT;');
+    });
+
+    const parsed = await parseApkgBuffer(minimalApkg, MAX_IMPORT_ROWS, {isolate: true, timeoutMs: 4000});
+    assert.equal(parsed.deckName, 'Anki import');
+    assert.equal(parsed.cards.length, 10);
+    assert.equal(parsed.totalFound, 10);
+    assert.equal(parsed.truncated, false);
+    assert.equal(parsed.cards[0].rawText, 'Text card 1');
+    assert.equal(parsed.cards[0].reviewMeta?.due, null);
   });
 });

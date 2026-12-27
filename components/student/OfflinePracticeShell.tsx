@@ -110,7 +110,7 @@ export function OfflinePracticeShell() {
               body={
                 pendingCount > 0
                   ? `You have ${pendingCount} ${pendingCount === 1 ? 'answer' : 'answers'} saved locally and waiting to sync. Reconnect once to load Today’s paper and sync your answers.`
-                  : 'Open Today’s paper once while online to cache the current set on this device for offline study.'
+                  : 'Save Today’s paper offline from Home, or open it once while online to cache the current set on this device.'
               }
               action={
                 <Button size="lg" onClick={() => window.location.reload()}>

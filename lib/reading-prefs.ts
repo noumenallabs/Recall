@@ -7,7 +7,7 @@ export const THEME_COOKIE = 'recall_theme';
 export const TEXT_SIZE_COOKIE = 'recall_text_size';
 export const THEME_STORAGE_KEY = 'recall.theme';
 export const TEXT_SIZE_STORAGE_KEY = 'recall.textSize';
-export const READING_PREFS_CHANGE_EVENT = 'recall:reading-prefs-change';
+const READING_PREFS_CHANGE_EVENT = 'recall:reading-prefs-change';
 
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
@@ -45,7 +45,7 @@ function writeCookie(name: string, value: string): void {
   document.cookie = `${name}=${encodeURIComponent(value)}; Path=/; Max-Age=${COOKIE_MAX_AGE}; SameSite=Lax${secure}`;
 }
 
-export function applyThemeToDocument(theme: ThemePref): void {
+function applyThemeToDocument(theme: ThemePref): void {
   if (typeof document === 'undefined') return;
   if (theme === 'system') {
     document.documentElement.removeAttribute('data-theme');
@@ -54,7 +54,7 @@ export function applyThemeToDocument(theme: ThemePref): void {
   }
 }
 
-export function applyTextSizeToDocument(size: TextSizePref): void {
+function applyTextSizeToDocument(size: TextSizePref): void {
   if (typeof document === 'undefined') return;
   document.documentElement.setAttribute('data-text-size', size);
 }

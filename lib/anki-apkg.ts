@@ -51,6 +51,11 @@ export type ParsedApkgDeck = {
   truncated: boolean;
 };
 
+export type ParseApkgOptions = {
+  isolate?: boolean;
+  timeoutMs?: number;
+};
+
 // ---------- Minimal standard ZIP writer (STORE + DEFLATE) ----------
 
 const CRC_TABLE = (() => {
@@ -142,6 +147,7 @@ export async function createZipBuffer(files: {name: string; data: Buffer}[]): Pr
 
 const WORKER_FILENAME = 'anki-apkg-worker.mjs';
 const DEFAULT_IDLE_TIMEOUT_MS = 30_000;
+const DEFAULT_PARSE_TIMEOUT_MS = 4000;
 
 function defaultMaxWorkers(): number {
   const cpus = typeof availableParallelism === 'function' ? availableParallelism() : 2;
@@ -170,10 +176,18 @@ type WorkerMessage =
   | {type: 'result'; id: number; ok: true; data: unknown}
   | {type: 'result'; id: number; ok: false; error: WorkerErrorPayload};
 
+export type AnkiWorkerRunOptions = {
+  timeoutMs?: number;
+  timeoutError?: () => Error;
+};
+
 type PendingJob = {
   id: number;
   payload: Record<string, unknown>;
   transferList?: readonly Transferable[];
+  timeoutMs?: number;
+  timeoutError?: () => Error;
+  timer: ReturnType<typeof setTimeout> | null;
   workDir: string | null;
   resolve: (value: unknown) => void;
   reject: (reason: unknown) => void;
@@ -207,12 +221,19 @@ export class AnkiWorkerPool {
     this.workerScriptPath = options.workerScriptPath ?? null;
   }
 
-  run<T>(payload: Record<string, unknown>, transferList?: readonly Transferable[]): Promise<T> {
+  run<T>(
+    payload: Record<string, unknown>,
+    transferList?: readonly Transferable[],
+    options?: AnkiWorkerRunOptions,
+  ): Promise<T> {
     return new Promise<T>((resolve, reject) => {
       this.queue.push({
         id: this.nextJobId++,
         payload,
         transferList,
+        timeoutMs: options?.timeoutMs,
+        timeoutError: options?.timeoutError,
+        timer: null,
         workDir: null,
         resolve: resolve as (value: unknown) => void,
         reject,
@@ -242,11 +263,19 @@ export class AnkiWorkerPool {
         clearTimeout(entry.idleTimer);
         entry.idleTimer = null;
       }
+      if (entry.activeJob?.timer) {
+        clearTimeout(entry.activeJob.timer);
+        entry.activeJob.timer = null;
+      }
       terminations.push(entry.worker.terminate());
     }
     this.workers.clear();
     while (this.queue.length > 0) {
       const job = this.queue.shift()!;
+      if (job.timer) {
+        clearTimeout(job.timer);
+        job.timer = null;
+      }
       job.reject(new Error('Anki worker pool shut down before job started.'));
     }
     await Promise.allSettled(terminations);
@@ -296,6 +325,10 @@ export class AnkiWorkerPool {
       if (msg.type === 'result') {
         const job = entry.activeJob;
         if (!job || job.id !== msg.id) return;
+        if (job.timer) {
+          clearTimeout(job.timer);
+          job.timer = null;
+        }
         entry.activeJob = null;
         entry.busy = false;
 
@@ -336,9 +369,19 @@ export class AnkiWorkerPool {
     entry.activeJob = job;
     entry.worker.ref();
 
+    if (job.timeoutMs !== undefined) {
+      job.timer = setTimeout(() => {
+        void this.handleJobTimeout(entry, job);
+      }, Math.max(1, job.timeoutMs));
+    }
+
     try {
       entry.worker.postMessage({id: job.id, ...job.payload}, job.transferList);
     } catch (err) {
+      if (job.timer) {
+        clearTimeout(job.timer);
+        job.timer = null;
+      }
       entry.activeJob = null;
       entry.busy = false;
       if (this.queue.length > 0) {
@@ -364,6 +407,31 @@ export class AnkiWorkerPool {
     entry.idleTimer.unref();
   }
 
+  private async handleJobTimeout(entry: WorkerEntry, job: PendingJob): Promise<void> {
+    if (entry.closing || entry.activeJob !== job) return;
+    entry.closing = true;
+    if (entry.idleTimer) {
+      clearTimeout(entry.idleTimer);
+      entry.idleTimer = null;
+    }
+    if (job.timer) {
+      clearTimeout(job.timer);
+      job.timer = null;
+    }
+    this.workers.delete(entry);
+    entry.activeJob = null;
+    entry.busy = false;
+
+    // Spawn a replacement worker for any queued jobs while terminating the timed-out worker.
+    this.drainQueue();
+
+    await entry.worker.terminate().catch(() => {});
+    if (job.workDir) {
+      await rm(job.workDir, {recursive: true, force: true}).catch(() => {});
+    }
+    job.reject(job.timeoutError ? job.timeoutError() : new Error('Anki worker job timed out.'));
+  }
+
   private async handleWorkerCrash(entry: WorkerEntry, err: Error): Promise<void> {
     if (entry.closing) return;
     entry.closing = true;
@@ -376,6 +444,10 @@ export class AnkiWorkerPool {
     const job = entry.activeJob;
     entry.activeJob = null;
     entry.busy = false;
+    if (job?.timer) {
+      clearTimeout(job.timer);
+      job.timer = null;
+    }
 
     // Spawn a replacement worker immediately for any queued jobs.
     this.drainQueue();
@@ -406,9 +478,14 @@ function getDefaultPool(): AnkiWorkerPool {
 
 /**
  * Parses an Anki .apkg archive buffer into sanitized card rows with tags and optional review metadata.
- * Offloads ZIP inspection, SQLite queries, HTML stripping, and note counting to a bounded worker thread pool.
+ * Offloads ZIP inspection, SQLite schema validation, bounded SQLite queries, HTML stripping, and note counting
+ * to a bounded worker thread pool.
  */
-export async function parseApkgBuffer(buffer: Buffer, maxRows = MAX_IMPORT_ROWS): Promise<ParsedApkgDeck> {
+export async function parseApkgBuffer(
+  buffer: Buffer,
+  maxRows = MAX_IMPORT_ROWS,
+  options: ParseApkgOptions = {},
+): Promise<ParsedApkgDeck> {
   if (!Buffer.isBuffer(buffer) || buffer.length === 0) {
     throw new ApkgError(
       'INVALID_ZIP',
@@ -428,9 +505,24 @@ export async function parseApkgBuffer(buffer: Buffer, maxRows = MAX_IMPORT_ROWS)
   const copy = new Uint8Array(buffer.byteLength);
   copy.set(buffer);
 
+  const timeoutMs = options.timeoutMs ?? (options.isolate ? DEFAULT_PARSE_TIMEOUT_MS : undefined);
+  const runOptions: AnkiWorkerRunOptions | undefined =
+    timeoutMs !== undefined
+      ? {
+          timeoutMs,
+          timeoutError: () =>
+            new ApkgError(
+              'INVALID_DATABASE',
+              'Parsing this .apkg database took too long and was stopped.',
+              'Export a smaller deck from Anki or export notes as a .tsv text file.',
+            ),
+        }
+      : undefined;
+
   return await getDefaultPool().run<ParsedApkgDeck>(
     {op: 'parse', buffer: copy.buffer, maxRows},
     [copy.buffer],
+    runOptions,
   );
 }
 

@@ -6,7 +6,7 @@ import {formatReconnectSyncAnnouncement, shouldEnqueueAnswerFailure} from '../li
 import {
   clearOfflineSyncReceipt,
   enqueueOfflineAction,
-  flushOfflineQueue,
+  flushOfflineQueueBatch,
   getOfflineSyncReceiptCount,
   readOfflineSyncReceipt,
   syncReceiptStorageKey,
@@ -225,45 +225,47 @@ test('concurrent OfflineQueueFlusher and usePracticeSession flushes coalesce wit
   let practiceSessionCalls = 0;
 
   // OfflineQueueFlusher acquires the single-flight lock first (as in StudentShell)
-  const flusherPromise = flushOfflineQueue(
-    async (entry) => {
+  const flusherPromise = flushOfflineQueueBatch(
+    async (items) => {
       flusherCalls += 1;
-      if (entry.idempotencyKey === 'ans-1') {
-        await gate;
-        return {
-          ok: true,
-          summary: {
-            itemId: entry.payload.itemId,
-            title: entry.payload.title,
-            correct: true,
-            confidence: entry.payload.confidence,
-            dueOn: '2026-12-28',
-          },
-        };
-      }
-      if (entry.idempotencyKey === 'ans-2') {
-        return {
-          ok: true,
-          summary: {
-            itemId: entry.payload.itemId,
-            title: entry.payload.title,
-            correct: false,
-            confidence: entry.payload.confidence,
-            dueOn: '2026-12-24',
-          },
-        };
-      }
-      return {ok: false, versionChanged: true};
+      await gate;
+      return items.map((entry) => {
+        if (entry.idempotencyKey === 'ans-1') {
+          return {
+            ok: true,
+            summary: {
+              itemId: entry.payload.itemId,
+              title: entry.payload.title,
+              correct: true,
+              confidence: entry.payload.confidence,
+              dueOn: '2026-12-28',
+            },
+          };
+        }
+        if (entry.idempotencyKey === 'ans-2') {
+          return {
+            ok: true,
+            summary: {
+              itemId: entry.payload.itemId,
+              title: entry.payload.title,
+              correct: false,
+              confidence: entry.payload.confidence,
+              dueOn: '2026-12-24',
+            },
+          };
+        }
+        return {ok: false, versionChanged: true};
+      });
     },
     storage,
     scope,
   );
 
-  // usePracticeSession triggers flushOfflineQueue concurrently while flusherPromise is in flight
-  const practiceSessionPromise = flushOfflineQueue(
-    async () => {
+  // usePracticeSession triggers flushOfflineQueueBatch concurrently while flusherPromise is in flight
+  const practiceSessionPromise = flushOfflineQueueBatch(
+    async (items) => {
       practiceSessionCalls += 1;
-      return {ok: true};
+      return items.map(() => ({ok: true}));
     },
     storage,
     scope,
@@ -274,7 +276,7 @@ test('concurrent OfflineQueueFlusher and usePracticeSession flushes coalesce wit
   releaseFlusher();
   const [flusherResult, practiceResult] = await Promise.all([flusherPromise, practiceSessionPromise]);
 
-  assert.equal(flusherCalls, 3);
+  assert.equal(flusherCalls, 1);
   assert.equal(practiceSessionCalls, 0, 'coalesced caller sender is skipped, so results must come from persisted receipt');
   assert.equal(flusherResult.sent, 2);
   assert.equal(flusherResult.versionChanged.length, 1);

@@ -1,11 +1,11 @@
 import type {Metadata} from 'next';
 import Link from 'next/link';
+import {ChevronLeft} from 'lucide-react';
 import {contrastSet, listReleasedContrasts, requireStudent} from '../../../../lib/traps';
 import {EmptyState} from '../../../../components/ui/EmptyState';
 import {LinkButton} from '../../../../components/ui/Button';
-import {Tag} from '../../../../components/ui/Chip';
+import {ContrastCardView} from '../../../../components/student/ContrastCardView';
 import {QuizFlow} from '../../../../components/student/QuizFlow';
-import {ReviewProvenance} from '../../../../components/student/ReviewProvenance';
 
 export const metadata: Metadata = {title: 'Look-alike comparison'};
 export const dynamic = 'force-dynamic';
@@ -26,8 +26,13 @@ export default async function ContrastCardPage({
   if (!card) {
     return (
       <main id="main-content" tabIndex={-1} className="student-main">
-        <div className="student-stack">
-          <p className="ui-small"><Link className="student-back" href="/bank?tab=contrast">Back to Contrast cards</Link></p>
+        <div className="detail-shell detail-shell--narrow">
+          <nav aria-label="Back navigation" className="detail-nav">
+            <Link className="detail-back" href="/bank?tab=contrast">
+              <ChevronLeft size={18} strokeWidth={2} aria-hidden="true" focusable="false" />
+              <span>Back to Contrast cards</span>
+            </Link>
+          </nav>
           <EmptyState
             headingLevel={1}
             title="Look-alike card not available."
@@ -44,8 +49,13 @@ export default async function ContrastCardPage({
     if (items.length === 0) {
       return (
         <main id="main-content" tabIndex={-1} className="student-main">
-          <div className="student-stack">
-            <p className="ui-small"><Link className="student-back" href={`/contrast/${card.cardId}`}>Back to comparison</Link></p>
+          <div className="detail-shell detail-shell--narrow">
+            <nav aria-label="Back navigation" className="detail-nav">
+              <Link className="detail-back" href={`/contrast/${card.cardId}`}>
+                <ChevronLeft size={18} strokeWidth={2} aria-hidden="true" focusable="false" />
+                <span>Back to comparison</span>
+              </Link>
+            </nav>
             <EmptyState
               headingLevel={1}
               title="No practice questions available for this pair yet."
@@ -75,64 +85,7 @@ export default async function ContrastCardPage({
 
   return (
     <main id="main-content" tabIndex={-1} className="student-main">
-      <div className="student-stack">
-        <p className="ui-small"><Link className="student-back" href="/bank?tab=contrast">Back to Contrast cards</Link></p>
-
-        <header className="student-section">
-          <div className="student-card-tags">
-            {card.subject ? <Tag>{card.subject}</Tag> : null}
-            <ReviewProvenance basis={card.reviewBasis} />
-          </div>
-          <h1 className="student-h1">
-            {card.titleA} vs {card.titleB}
-          </h1>
-        </header>
-
-        <div className="mp-contrast-tell">
-          <p className="ui-caption student-muted">The tell</p>
-          <p>{card.tell}</p>
-        </div>
-
-        <section className="student-section" aria-label="Feature comparison">
-          <div className="msheet-table-wrap">
-            <table className="mp-contrast-table">
-              <thead>
-                <tr>
-                  <th scope="col">Feature</th>
-                  <th scope="col">{card.titleA}</th>
-                  <th scope="col">{card.titleB}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {card.rows.map((row, idx) => (
-                  <tr key={idx}>
-                    <th scope="row">{row.feature}</th>
-                    <td>{row.a}</td>
-                    <td>{row.b}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        {card.sources.length > 0 ? (
-          <details className="student-review-details">
-            <summary>Sources</summary>
-            <ul>
-              {card.sources.map((s, idx) => (
-                <li key={idx}>
-                  <a href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a>
-                </li>
-              ))}
-            </ul>
-          </details>
-        ) : null}
-
-        <LinkButton href={`/contrast/${card.cardId}?practice=1`} size="lg" className="student-cta">
-          Test just this difference
-        </LinkButton>
-      </div>
+      <ContrastCardView card={card} />
     </main>
   );
 }

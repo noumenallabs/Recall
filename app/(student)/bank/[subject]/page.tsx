@@ -34,29 +34,34 @@ export default async function BankSubjectPage({params}: {params: Promise<{subjec
   const answered = concepts.reduce((s, c) => s + c.answered, 0);
   const correct = concepts.reduce((s, c) => s + c.correct, 0);
   const wrong = concepts.reduce((s, c) => s + c.wrong, 0);
-  return (
-    <main id="main-content" tabIndex={-1} className="student-main">
-      <div className="student-stack">
-        <p className="ui-caption"><Link className="student-back" href="/bank">All questions</Link></p>
-        <div className="subject-head">
-          <SubjectMark subject={subject} size={56} />
-          <h1 className="student-h1">{subject}</h1>
-        </div>
-        <p className="student-muted">
-          {n(total)} {total === 1 ? 'question' : 'questions'} in {n(concepts.length)} {concepts.length === 1 ? 'concept' : 'concepts'}.{' '}
-          {answered === 0 ? 'None answered yet.' : `${n(answered)} answered${wrong > 0 ? `, ${n(wrong)} to fix` : ''}.`}
-        </p>
+  const overview = (
+    <>
+      <p className="ui-caption"><Link className="student-back" href="/bank">All questions</Link></p>
+      <div className="subject-head">
+        <SubjectMark subject={subject} size={56} />
+        <h1 className="rd-h1">{subject}</h1>
+      </div>
+      <p className="student-muted">
+        {n(total)} {total === 1 ? 'question' : 'questions'} in {n(concepts.length)} {concepts.length === 1 ? 'concept' : 'concepts'}.{' '}
+        {answered === 0 ? 'None answered yet.' : `${n(answered)} answered${wrong > 0 ? `, ${n(wrong)} to fix` : ''}.`}
+      </p>
+      <div className="rd-subject-coverage">
         <ChartTip>
           <CoverageBar right={correct} wrong={wrong} total={total} label={subject} />
         </ChartTip>
         <CoverageLegend />
-        <SubjectPracticeShell
-          subject={subject}
-          concepts={concepts}
-          poolCounts={poolCounts}
-          initialSetSize={savedSize}
-        />
       </div>
+    </>
+  );
+  return (
+    <main id="main-content" tabIndex={-1} className="student-main rd-bank-page">
+      <SubjectPracticeShell
+        subject={subject}
+        concepts={concepts}
+        poolCounts={poolCounts}
+        initialSetSize={savedSize}
+        overview={overview}
+      />
     </main>
   );
 }
