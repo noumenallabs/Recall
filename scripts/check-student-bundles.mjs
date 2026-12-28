@@ -41,7 +41,22 @@ const EXAM_TOOL_RULES = [
 // Routes that open the exam tools but have no First Load budget of their own.
 const EXTRA_EXAM_TOOL_ROUTES = ['/study', '/diagnostic', '/recheck', '/contrast/[cardId]', '/preview/[screen]'];
 
+const PRACTICE_ROUTE_PURITY_RULES = [
+  {label: 'Charts (CalibrationGauge ms2-coach-gauge)', pattern: 'ms2-coach-gauge'},
+  {label: 'lib/mock-exam (NEET-PG profile)', pattern: 'NEET-PG (5×36, +4/-1)'},
+  {label: 'lib/mock-exam (INI-CET profile)', pattern: 'INI-CET (4×50, +1/-⅓)'},
+  {label: 'QuestionIssueForm (Report an issue with this question)', pattern: 'Report an issue with this question'},
+  {label: 'QuestionNoteEditor (Add a short mnemonic)', pattern: 'Add a short mnemonic or rule to remember next time'},
+  {label: 'BookmarkTagBar (Revision labels and tags)', pattern: 'Revision labels and tags'},
+  {label: 'PairedRecall (Repeat accuracy by baseline confidence)', pattern: 'Repeat accuracy by baseline confidence'},
+  {label: 'AnswerStrip (Your answers in this set)', pattern: 'Your answers in this set'},
+  {label: 'FirstQuestionNote (First question guide)', pattern: 'First question guide'},
+];
+
 const ROUTE_PURITY_RULES = {
+  '/practice': PRACTICE_ROUTE_PURITY_RULES,
+  '/bank/practice': PRACTICE_ROUTE_PURITY_RULES,
+  '/offline-practice': PRACTICE_ROUTE_PURITY_RULES,
   '/settings': [
     {label: 'lib/bulk-import (parseAnkiTsv)', pattern: 'parseAnkiTsv'},
     {label: 'BulkImportReview', pattern: 'Review imported traps before saving'},

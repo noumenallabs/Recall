@@ -1,6 +1,7 @@
 'use client';
 
 import {useCallback, useEffect, useRef, useState, useTransition, type MouseEvent} from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import {useRouter} from 'next/navigation';
 import {Button, LinkButton, buttonClassName} from '../ui/Button';
@@ -45,15 +46,32 @@ import {customRunHref} from '../../lib/custom-runs';
 import {useReviewShortcuts} from './useReviewShortcuts';
 import {report as reportPerf} from '../../lib/perf-client';
 import {FocusHeader} from './FocusHeader';
-import {ReconnectSyncSummary} from './ReconnectSyncSummary';
+import {LazyPanelBoundary, preloadWhenOnline} from './LazyPanelBoundary';
 import {ReviewProvenance} from './ReviewProvenance';
-import {AnswerStrip} from './charts/AnswerStrip';
-import {PairedRecall} from './PairedRecall';
-import {ExaminerScoreMark} from '../svg/Charts';
-import {FirstQuestionNote} from './FirstQuestionNote';
 import {MissPicker, PracticeSessionShell, PracticeSessionSummary} from './PracticeSessionShell';
 import {SessionActionBanner, type SessionActionBannerData} from './SessionActionBanner';
 import {usePracticeSession, type SyncedAnswerSummary, type SyncedVersionNotice} from './usePracticeSession';
+
+const loadReconnectSyncSummary = () =>
+  import('./ReconnectSyncSummary').then((mod) => mod.ReconnectSyncSummary);
+
+const loadAnswerStrip = () =>
+  import('./charts/AnswerStrip').then((mod) => mod.AnswerStrip);
+
+const loadPairedRecall = () =>
+  import('./PairedRecall').then((mod) => mod.PairedRecall);
+
+const loadExaminerScoreMark = () =>
+  import('../svg/ExaminerScoreMark').then((mod) => mod.ExaminerScoreMark);
+
+const loadFirstQuestionNote = () =>
+  import('./FirstQuestionNote').then((mod) => mod.FirstQuestionNote);
+
+const ReconnectSyncSummary = dynamic(loadReconnectSyncSummary, {ssr: false});
+const AnswerStrip = dynamic(loadAnswerStrip, {ssr: false});
+const PairedRecall = dynamic(loadPairedRecall, {ssr: false});
+const ExaminerScoreMark = dynamic(loadExaminerScoreMark, {ssr: false});
+const FirstQuestionNote = dynamic(loadFirstQuestionNote, {ssr: false});
 
 export {MissPicker};
 export type {SessionOrigin, SessionSecondaryAction};
@@ -236,6 +254,25 @@ export function QuizFlow({
   const [previewReload, setPreviewReload] = useState(0);
   const [exitNotice, setExitNotice] = useState<string | null>(null);
   const [finishingSet, setFinishingSet] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+
+    const warm = () => {
+      preloadWhenOnline(loadExaminerScoreMark);
+      preloadWhenOnline(loadAnswerStrip);
+      if (mode === 'recheck') preloadWhenOnline(loadPairedRecall);
+    };
+
+    if (typeof window.requestIdleCallback === 'function') {
+      const id = window.requestIdleCallback(warm, {timeout: 3000});
+      return () => window.cancelIdleCallback?.(id);
+    }
+
+    const timer = window.setTimeout(warm, 1500);
+    return () => window.clearTimeout(timer);
+  }, [mode]);
 
   // Paged run state: fetch cursor stays in memory only; resume cursor goes in the URL and server run.
   const [hasMore, setHasMore] = useState<boolean>(() => Boolean(pagedRun?.initialHasMore));
@@ -1239,11 +1276,13 @@ export function QuizFlow({
       }}
       syncSummary={
         session.syncedResults.length > 0 || session.syncedVersionChanged.length > 0 ? (
-          <ReconnectSyncSummary
-            syncedResults={session.syncedResults}
-            versionChanged={session.syncedVersionChanged}
-            onDismiss={session.dismissSyncSummary}
-          />
+          <LazyPanelBoundary label="Sync summary">
+            <ReconnectSyncSummary
+              syncedResults={session.syncedResults}
+              versionChanged={session.syncedVersionChanged}
+              onDismiss={session.dismissSyncSummary}
+            />
+          </LazyPanelBoundary>
         ) : undefined
       }
       deferredLocal={session.deferredLocal}
@@ -1263,12 +1302,14 @@ export function QuizFlow({
       afterQuestion={
         <>
           {showFirstNote && mode === 'diagnostic' && position === 0 ? (
-            <FirstQuestionNote
-              picked={selected.length > 0}
-              revealed={Boolean(reveal)}
-              correct={Boolean(reveal?.correct)}
-              confidence={confidence}
-            />
+            <LazyPanelBoundary silent>
+              <FirstQuestionNote
+                picked={selected.length > 0}
+                revealed={Boolean(reveal)}
+                correct={Boolean(reveal?.correct)}
+                confidence={confidence}
+              />
+            </LazyPanelBoundary>
           ) : null}
 
           {reveal && mode === 'diagnostic' && !preview && position === 2 && total > 3 ? (
@@ -1346,7 +1387,11 @@ function PagedCheckpointSummary({
       onExitClick={onExitClick}
       exitNotice={exitNotice}
       mode="bank"
-      mark={<ExaminerScoreMark score={right} total={answers.length} />}
+      mark={
+        <LazyPanelBoundary silent>
+          <ExaminerScoreMark score={right} total={answers.length} />
+        </LazyPanelBoundary>
+      }
       heading={
         <>
           {right} of {answers.length} right.
@@ -1378,7 +1423,9 @@ function PagedCheckpointSummary({
       <p className="student-muted ui-num">
         {fmt(runAnswered)} answered in this run · {fmt(leftInScope)} left in {scopeName}.
       </p>
-      <AnswerStrip answers={answers} />
+      <LazyPanelBoundary silent>
+        <AnswerStrip answers={answers} />
+      </LazyPanelBoundary>
       {sureWrong.length > 0 ? (
         <p>
           {sureWrong.length === 1 ? '1 trap' : `${sureWrong.length} traps`}: you were sure but wrong on {sureWrong.join(', ')}.{' '}
@@ -1502,11 +1549,13 @@ function Summary({
           </div>
         ) : null}
         {(syncedResults.length > 0 || syncedVersionChanged.length > 0) && onDismissSyncSummary ? (
-          <ReconnectSyncSummary
-            syncedResults={syncedResults}
-            versionChanged={syncedVersionChanged}
-            onDismiss={onDismissSyncSummary}
-          />
+          <LazyPanelBoundary label="Sync summary">
+            <ReconnectSyncSummary
+              syncedResults={syncedResults}
+              versionChanged={syncedVersionChanged}
+              onDismiss={onDismissSyncSummary}
+            />
+          </LazyPanelBoundary>
         ) : null}
       </PracticeSessionSummary>
     );
@@ -1553,7 +1602,13 @@ function Summary({
     <PracticeSessionSummary
       headerLabel={LABEL[mode]}
       mode={mode}
-      mark={shownTotal > 0 ? <ExaminerScoreMark score={shownRight} total={shownTotal} /> : null}
+      mark={
+        shownTotal > 0 ? (
+          <LazyPanelBoundary silent>
+            <ExaminerScoreMark score={shownRight} total={shownTotal} />
+          </LazyPanelBoundary>
+        ) : null
+      }
       eyebrow={mode === 'daily' && !extra ? <p className="ui-caption student-muted">Today’s paper is done.</p> : null}
       heading={heading}
       actions={
@@ -1637,12 +1692,18 @@ function Summary({
       ) : mode === 'recheck' ? (
         <>
           <p>{shownRight} of {shownTotal} checked answers right across all sittings.</p>
-          <PairedRecall comparison={diagnostic?.comparison ?? null} />
+          <LazyPanelBoundary label="Recheck comparison">
+            <PairedRecall comparison={diagnostic?.comparison ?? null} />
+          </LazyPanelBoundary>
         </>
       ) : (
         <p className="student-muted">Missed questions come back tomorrow. Ones you knew come back later, further apart.</p>
       )}
-      {answers.length > 0 ? <AnswerStrip answers={answers} /> : null}
+      {answers.length > 0 ? (
+        <LazyPanelBoundary silent>
+          <AnswerStrip answers={answers} />
+        </LazyPanelBoundary>
+      ) : null}
       {sureWrong.length > 0 ? (
         <p>
           {sureWrong.length === 1 ? '1 trap' : `${sureWrong.length} traps`}: you were sure but wrong on {sureWrong.join(', ')}.{' '}
@@ -1675,7 +1736,13 @@ function TargetedSummary({
       headerLabel={sessionTitle}
       exitHref={origin.href}
       mode={mode}
-      mark={answers.length > 0 ? <ExaminerScoreMark score={right} total={answers.length} /> : null}
+      mark={
+        answers.length > 0 ? (
+          <LazyPanelBoundary silent>
+            <ExaminerScoreMark score={right} total={answers.length} />
+          </LazyPanelBoundary>
+        ) : null
+      }
       eyebrow={title ? <p className="ui-caption student-muted">{title}</p> : null}
       heading={
         answers.length > 0 ? (
@@ -1708,7 +1775,9 @@ function TargetedSummary({
       {answers.length > 0 ? (
         <>
           <p className="student-muted">Missed questions come back tomorrow. Ones you knew come back later, further apart.</p>
-          <AnswerStrip answers={answers} />
+          <LazyPanelBoundary silent>
+            <AnswerStrip answers={answers} />
+          </LazyPanelBoundary>
           {sureWrong.length > 0 ? (
             <p>
               {sureWrong.length === 1 ? '1 trap' : `${sureWrong.length} traps`}: you were sure but wrong on {sureWrong.join(', ')}.{' '}
@@ -1880,7 +1949,11 @@ function BankSummary({
       headerLabel={LABEL.bank}
       exitHref={back}
       mode="bank"
-      mark={<ExaminerScoreMark score={right} total={answers.length} />}
+      mark={
+        <LazyPanelBoundary silent>
+          <ExaminerScoreMark score={right} total={answers.length} />
+        </LazyPanelBoundary>
+      }
       heading={
         <>
           {right} of {answers.length} right.
@@ -1891,7 +1964,9 @@ function BankSummary({
       {runAnswered && runAnswered > answers.length ? (
         <p className="student-muted ui-num">{fmt(runAnswered)} answered in this run.</p>
       ) : null}
-      <AnswerStrip answers={answers} />
+      <LazyPanelBoundary silent>
+        <AnswerStrip answers={answers} />
+      </LazyPanelBoundary>
       <p className="student-muted">
         {left === 0
           ? filter === 'wrong'

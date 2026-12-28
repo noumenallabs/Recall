@@ -1,6 +1,7 @@
 'use client';
 
-import {useEffect, useRef, useState, type MouseEvent, type ReactNode, type Ref, type RefObject} from 'react';
+import {useCallback, useEffect, useRef, useState, type MouseEvent, type ReactNode, type Ref, type RefObject} from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import {Button, LinkButton} from '../ui/Button';
 import {useAnnouncer} from '../ui/LiveRegion';
@@ -14,13 +15,34 @@ import {formatReviewDue, getSubmitButtonLabel} from '../../lib/practice-session'
 import {shouldFetchContrastAfterMisses} from '../../lib/custom-runs';
 import {todayLocal} from './format';
 import {FocusHeader} from './FocusHeader';
+import {LazyPanelBoundary, preloadWhenOnline} from './LazyPanelBoundary';
 import {PracticeStickyFooter} from './PracticeStickyFooter';
-import {QuestionIssueForm} from './QuestionIssueForm';
-import {QuestionNoteEditor} from './QuestionNoteEditor';
 import {QuestionView, SourcesList, reviewSources} from './QuestionView';
 import {useShortcutsEnabled} from './shortcuts-pref';
 import {SessionActionBanner, type SessionActionBannerData} from './SessionActionBanner';
 import type {StudentActions} from './actions';
+
+const loadQuestionIssueForm = () =>
+  import('./QuestionIssueForm').then((mod) => mod.QuestionIssueForm);
+
+const loadQuestionNoteEditor = () =>
+  import('./QuestionNoteEditor').then((mod) => mod.QuestionNoteEditor);
+
+const PanelLoading = () => (
+  <p className="ui-small student-muted">
+    Loading…
+  </p>
+);
+
+const LazyQuestionIssueForm = dynamic(loadQuestionIssueForm, {
+  ssr: false,
+  loading: PanelLoading,
+});
+
+const LazyQuestionNoteEditor = dynamic(loadQuestionNoteEditor, {
+  ssr: false,
+  loading: PanelLoading,
+});
 
 const UUID_RE = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
 const localDate = (date?: string | null) =>
@@ -329,28 +351,46 @@ export function PracticeSessionShell({
   });
   // Closing the More sheet unmounts the note editor; keep what was typed so reopening restores it.
   const noteDraftRef = useRef<{itemId: string; text: string} | null>(null);
+  const [NoteEditor, setNoteEditor] = useState(() => LazyQuestionNoteEditor);
+  const [IssueForm, setIssueForm] = useState(() => LazyQuestionIssueForm);
+  const retryNoteEditor = useCallback(() => {
+    setNoteEditor(() => dynamic(loadQuestionNoteEditor, {ssr: false, loading: PanelLoading}));
+  }, []);
+  const retryIssueForm = useCallback(() => {
+    setIssueForm(() => dynamic(loadQuestionIssueForm, {ssr: false, loading: PanelLoading}));
+  }, []);
+
   const revealSources = reviewSources(reveal?.sources);
   const reviewed = localDate(reviewedAt);
   const shownVersion = reveal?.versionId ?? (preview ? undefined : versionId);
   const canReport = Boolean(
     reveal && !preview && itemId && versionId && UUID_RE.test(itemId) && UUID_RE.test(versionId) && reveal.versionId === versionId,
   );
+
+  useEffect(() => {
+    if (!reveal) return;
+    if (onSaveNote) preloadWhenOnline(loadQuestionNoteEditor);
+    if (canReport) preloadWhenOnline(loadQuestionIssueForm);
+  }, [reveal, onSaveNote, canReport]);
+
   const notePanel =
     reveal && onSaveNote ? (
-      <QuestionNoteEditor
-        key={itemId}
-        note={note}
-        busy={noteBusy}
-        error={noteError}
-        onSave={onSaveNote}
-        onClose={onToggleNote}
-        autoFocus
-        label="Personal note"
-        initialDraft={noteDraftRef.current?.itemId === itemId ? noteDraftRef.current.text : null}
-        onDraftChange={(text) => {
-          noteDraftRef.current = text === null ? null : {itemId, text};
-        }}
-      />
+      <LazyPanelBoundary label="Personal note" onRetry={retryNoteEditor}>
+        <NoteEditor
+          key={itemId}
+          note={note}
+          busy={noteBusy}
+          error={noteError}
+          onSave={onSaveNote}
+          onClose={onToggleNote}
+          autoFocus
+          label="Personal note"
+          initialDraft={noteDraftRef.current?.itemId === itemId ? noteDraftRef.current.text : null}
+          onDraftChange={(text) => {
+            noteDraftRef.current = text === null ? null : {itemId, text};
+          }}
+        />
+      </LazyPanelBoundary>
     ) : null;
   const sourcesPanel = reveal ? (
     <section className="q2-more-sheet__panel" aria-label="Review and sources">
@@ -366,7 +406,9 @@ export function PracticeSessionShell({
     reveal && !preview ? (
       <section className="q2-more-sheet__panel" aria-label="Report question issue">
         {canReport ? (
-          <QuestionIssueForm key={versionId} itemId={itemId} versionId={versionId} inline />
+          <LazyPanelBoundary label="Issue report form" onRetry={retryIssueForm}>
+            <IssueForm key={versionId} itemId={itemId} versionId={versionId} inline />
+          </LazyPanelBoundary>
         ) : (
           <p className="ui-small student-muted">Question issue reporting is available in live sessions.</p>
         )}
