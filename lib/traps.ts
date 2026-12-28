@@ -349,8 +349,16 @@ export type MockReviewItem={itemIndex:number;itemId:string;versionId:string;sect
 /** All items in a submitted mock with outcomes, keys, and rationales. Refused before submission. */
 export const mockReview=(sessionId:string)=>optionalRpc<MockReviewItem[]>('select traps.mock_review($1::uuid) as r',[sessionId]);
 /** Matching questions from a submitted mock as a practice set (no keys). Defaults to Sure-and-wrong. */
-export const mockMissesSet=(sessionId:string,limit=200,scope:MockPracticeScope='sure_wrong')=>
- optionalRpc<QuizItem[]>('select traps.mock_misses_set($1::uuid,$2,$3) as r',[sessionId,limit,scope]);
+export const mockMissesSet=(
+ sessionId:string,
+ limit=200,
+ scope:MockPracticeScope='sure_wrong',
+ subject:string|null=null,
+ sectionIndex:number|null=null,
+)=>optionalRpc<QuizItem[]>(
+ 'select traps.mock_misses_set($1::uuid,$2,$3,$4,$5) as r',
+ [sessionId,limit,scope,subject,sectionIndex],
+);
 /** Questions answered Sure at baseline and missed on the day-30 recheck (same version), as a practice set. */
 export const recheckDroppedSet=(limit=20)=>optionalRpc<QuizItem[]>('select traps.recheck_dropped_set($1) as r',[limit]);
 /** A single currently released question for targeted practice (e.g. from a fixed question report). */

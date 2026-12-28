@@ -1,7 +1,13 @@
 import {Suspense} from 'react';
 import type {Metadata} from 'next';
 import {daily, dailyExtra, home, mockMissesSet, practiceItem, queueSet, recheckDroppedSet, requireStudent, SUBJECTS, type QueueName} from '../../../lib/traps';
-import {MOCK_SCOPE_TITLES, parseMockPracticeScope} from '../../../lib/mock-practice-scope';
+import {
+  buildMockReviewQuery,
+  formatMockPracticeTitle,
+  parseMockPracticeScope,
+  parseMockSectionParam,
+  type MockReviewFilter,
+} from '../../../lib/mock-practice-scope';
 import {authConfig} from '../../../lib/session';
 import {QuizFlow} from '../../../components/student/QuizFlow';
 import {ClearOfflineDailyPack} from '../../../components/student/ClearOfflineDailyPack';
@@ -29,7 +35,30 @@ function parseQueue(raw?: string): QueueName | null {
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-type PracticeParams = {extra?: string; queue?: string; subject?: string; mock?: string; scope?: string; from?: string; recheck?: string; item?: string};
+type PracticeParams = {
+  extra?: string;
+  queue?: string;
+  subject?: string;
+  section?: string;
+  filter?: string;
+  q?: string;
+  mock?: string;
+  scope?: string;
+  from?: string;
+  recheck?: string;
+  item?: string;
+};
+
+const VALID_REVIEW_FILTERS: ReadonlySet<MockReviewFilter> = new Set([
+  'all',
+  'wrong',
+  'skipped',
+  'marked',
+  'correct',
+  'slow',
+  'rushed_wrong',
+  'changed',
+]);
 
 async function PracticeContent({params}: {params: PracticeParams}) {
   const cfg = authConfig();
@@ -68,14 +97,36 @@ async function PracticeContent({params}: {params: PracticeParams}) {
   const fromMock = params.mock && UUID.test(params.mock) ? params.mock : null;
   if (fromMock || params.recheck === 'dropped') {
     const mockScope = fromMock ? parseMockPracticeScope(params.scope) : null;
+    const mockSubject = fromMock && params.subject?.trim() ? params.subject.trim() : null;
+    const mockSectionIndex = fromMock ? parseMockSectionParam(params.section) : null;
+    const reviewFilter =
+      params.filter && VALID_REVIEW_FILTERS.has(params.filter as MockReviewFilter)
+        ? (params.filter as MockReviewFilter)
+        : null;
+    const reviewQ =
+      params.q && /^\d+$/.test(params.q.trim()) && Number(params.q.trim()) >= 1
+        ? Number(params.q.trim())
+        : null;
+    const reviewReturnQuery = fromMock && params.from === 'review'
+      ? buildMockReviewQuery({
+          filter: reviewFilter,
+          sectionIndex: mockSectionIndex,
+          subject: mockSubject,
+          q: reviewQ,
+        })
+      : '';
     // A mock set is refused while the mock is unsubmitted or not this student's: treat it as empty.
     const items = fromMock && mockScope
-      ? ((await mockMissesSet(fromMock, 200, mockScope).catch(() => null)) ?? [])
+      ? ((await mockMissesSet(fromMock, 200, mockScope, mockSubject, mockSectionIndex).catch(() => null)) ?? [])
       : ((await recheckDroppedSet(20)) ?? []);
-    const title = mockScope ? MOCK_SCOPE_TITLES[mockScope] : 'Sure at baseline, missed on day 30';
+    const title = mockScope
+      ? formatMockPracticeTitle(mockScope, {subject: mockSubject, sectionIndex: mockSectionIndex})
+      : 'Sure at baseline, missed on day 30';
     const back = fromMock
       ? params.from === 'review'
-        ? {href: `/mock/review/${fromMock}`, label: 'Back to Mock review'}
+        ? reviewReturnQuery
+          ? {href: `/mock/review/${fromMock}?${reviewReturnQuery}`, label: 'Back to Mock review'}
+          : {href: `/mock/review/${fromMock}`, label: 'Back to Mock review'}
         : {href: '/mock', label: 'Back to Timed mock'}
       : {href: '/progress', label: 'Back to Mark sheet'};
     if (items.length === 0) {
