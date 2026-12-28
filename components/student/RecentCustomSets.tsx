@@ -3,6 +3,7 @@
 import {useState, useTransition} from 'react';
 import {useRouter} from 'next/navigation';
 import {Button, LinkButton} from '../ui/Button';
+import type {BookmarkTag} from '../../lib/bookmark-tags';
 import {
   customRunAccuracyPct,
   customRunHref,
@@ -19,11 +20,13 @@ export type RecentCustomSetsActions = Pick<StudentActions, 'createCustomRunActio
 
 export function RecentCustomSets({
   initialRuns,
+  tags,
   nowMs,
   preview = false,
   actions,
 }: {
   initialRuns: ReadonlyArray<CustomRun>;
+  tags?: ReadonlyArray<Pick<BookmarkTag, 'key' | 'label'>>;
   nowMs?: number;
   preview?: boolean;
   actions?: RecentCustomSetsActions;
@@ -64,6 +67,7 @@ export function RecentCustomSets({
       subjects: run.subjects,
       sources: run.sources,
       difficulty: run.difficulty,
+      savedTags: run.savedTags ?? null,
       checkpointSize: run.checkpointSize,
     });
     if (!res.ok) {
@@ -96,7 +100,7 @@ export function RecentCustomSets({
 
       <ul className="rd-recent-runs__list">
         {runs.map((run) => {
-          const title = formatCustomRunTitle(run);
+          const title = formatCustomRunTitle(run, tags);
           const rel = formatRelativeTime(run.completedAt ?? run.updatedAt, nowMs);
           const dismissing = Boolean(dismissingIds[run.runId]);
           const restarting = restartingId === run.runId;

@@ -58,11 +58,11 @@ const RADIUS_OK = /^(?:0|50%|999px|9999px|var\(--radius-[sm]\)(?: var\(--radius-
 const SIZE_OK = new Set(['39px', '25px', '24px', '20px', '18.5px', '16.5px', '16px', '14px', '13px', '28px', 'inherit', '1em', '100%']);
 // Ratchet: today's counts of off-system values. Lower these when you clean up; never raise them.
 const MAX_RAW_RADIUS = 18;
-const MAX_RAW_FONT_SIZE = 40;
+const MAX_RAW_FONT_SIZE = 28;
 
 const Z_INDEX_OK = /^(?:0|auto|var\(--z-[a-z0-9-]+\))$/;
 const SHADOW_OK = /^(?:none(?:\s*!important)?|var\(--(?:shadow|ring)-[a-z0-9-]+\))$/;
-const MAX_INLINE_STYLES = 57;
+const MAX_INLINE_STYLES = 20;
 const INLINE_STYLE_ALLOW = new Set(['app/opengraph-image.tsx']);
 const ZERO_INLINE_STYLE_FILES = [
   'components/student/CountdownPlanner.tsx',
@@ -78,6 +78,13 @@ const ZERO_INLINE_STYLE_FILES = [
   'components/student/BulkImportReview.tsx',
   'components/Landing.tsx',
   'app/sign-in/page.tsx',
+  'components/student/BankHub.tsx',
+  'components/student/HuntFlow.tsx',
+  'components/student/StudyFlow.tsx',
+  'components/student/charts/CoverageBar.tsx',
+  'components/ui/KitInteractive.tsx',
+  'components/svg/EditorialArt.tsx',
+  'components/svg/ExamPrimitives.tsx',
 ];
 
 function tokenBlock() {
@@ -374,6 +381,143 @@ test('DESIGN.md student route count matches app/(student)/**/page.tsx', () => {
     studentPages.length,
     `DESIGN.md documents ${match[1]} student routes, but app/(student)/**/page.tsx has ${studentPages.length}. Update DESIGN.md to match.`,
   );
+});
+
+// Aliases documented alongside their canonical colour token in DESIGN.md (e.g. `--trap` / `--pen` / `--chart-wrong`).
+const COLOUR_TOKEN_ALIASES = new Set(['--pen', '--ink-blue', '--chart-right', '--chart-wrong']);
+const INTERNAL_COLOUR_PREFIXES = ['--subject-', '--skeleton-'];
+const INTERNAL_MOTION_TOKENS = new Set(['--dur-shimmer']);
+
+function extractDesignSystemTokens(tokenCss) {
+  const blocks = parseTopLevelBlocks(tokenCss);
+  const rootVars = {};
+  for (const {prelude, body} of blocks) {
+    if (prelude.startsWith('@media')) continue;
+    if (!/(^|,)\s*(:root|\[data-theme="light"\])\s*(,|$)/.test(prelude)) continue;
+    Object.assign(rootVars, parseVars(body));
+  }
+
+  const isColourValue = (val, seen = new Set()) => {
+    if (COLOUR.test(val)) return true;
+    const m = val.match(/^var\(\s*(--[\w-]+)\s*\)$/);
+    if (!m || seen.has(m[1])) return false;
+    seen.add(m[1]);
+    return rootVars[m[1]] ? isColourValue(rootVars[m[1]], seen) : false;
+  };
+
+  const semanticColours = [];
+  const elevations = [];
+  const motion = [];
+
+  for (const [name, value] of Object.entries(rootVars)) {
+    if (name.startsWith('--shadow-')) {
+      elevations.push(name);
+    } else if ((name.startsWith('--dur-') && !INTERNAL_MOTION_TOKENS.has(name)) || name === '--ease-out') {
+      motion.push(name);
+    } else if (
+      !INTERNAL_COLOUR_PREFIXES.some((prefix) => name.startsWith(prefix)) &&
+      !name.startsWith('--ring-') &&
+      isColourValue(value)
+    ) {
+      semanticColours.push(name);
+    }
+  }
+
+  return {
+    semanticColours: semanticColours.sort(),
+    elevations: elevations.sort(),
+    motion: motion.sort(),
+  };
+}
+
+function checkTokenParity(tokenCss, kitSrc, designDoc) {
+  const {semanticColours, elevations, motion} = extractDesignSystemTokens(tokenCss);
+  const colourSection = extractMarkdownSection(designDoc, '## Colour tokens');
+  const shapeSection = extractMarkdownSection(designDoc, '## Shape, spacing, elevation');
+
+  const colourArrayMatch = kitSrc.match(/const COLOUR_TOKENS[\s\S]*?=\s*\[([\s\S]*?)\];/);
+  const kitColourEntries = colourArrayMatch
+    ? [...colourArrayMatch[1].matchAll(/\{\s*token:\s*'(--[\w-]+)'\s*,\s*role:\s*'([^']+)'\s*\}/g)].map((m) => ({
+        token: m[1],
+        role: m[2],
+      }))
+    : [];
+  const kitColourSet = new Set(kitColourEntries.map((e) => e.token));
+
+  const missingColourInDesign = semanticColours.filter((t) => !colourSection.includes(`\`${t}\``));
+  const missingColourInKit = semanticColours.filter((t) => !COLOUR_TOKEN_ALIASES.has(t) && !kitColourSet.has(t));
+  const missingElevationInDesign = elevations.filter((t) => !shapeSection.includes(`\`${t}\``));
+  const missingElevationInKit = elevations.filter((t) => !kitSrc.includes(t));
+  const missingMotionInDesign = motion.filter((t) => !shapeSection.includes(`\`${t}\``));
+  const missingMotionInKit = motion.filter((t) => !kitSrc.includes(t));
+
+  const lineStrongEntry = kitColourEntries.find((e) => e.token === '--line-strong');
+  const lineStrongMislabeled = !lineStrongEntry || /control/i.test(lineStrongEntry.role);
+
+  return {
+    missingColourInDesign,
+    missingColourInKit,
+    missingElevationInDesign,
+    missingElevationInKit,
+    missingMotionInDesign,
+    missingMotionInKit,
+    lineStrongMislabeled,
+    lineStrongRole: lineStrongEntry?.role ?? null,
+  };
+}
+
+test('semantic colour, elevation, and motion tokens stay in parity across globals.css, KitLab.tsx, and DESIGN.md', () => {
+  const kitSrc = readFileSync(join(ROOT, 'app/kit/KitLab.tsx'), 'utf8');
+  const designDoc = readFileSync(join(ROOT, 'DESIGN.md'), 'utf8');
+  const result = checkTokenParity(tokenBlock(), kitSrc, designDoc);
+
+  assert.deepEqual(
+    result.missingColourInDesign,
+    [],
+    `Semantic colour token(s) in app/globals.css missing from DESIGN.md ## Colour tokens: ${result.missingColourInDesign.join(', ')}.`,
+  );
+  assert.deepEqual(
+    result.missingColourInKit,
+    [],
+    `Semantic colour token(s) in app/globals.css missing from COLOUR_TOKENS in app/kit/KitLab.tsx: ${result.missingColourInKit.join(', ')}.`,
+  );
+  assert.deepEqual(
+    result.missingElevationInDesign,
+    [],
+    `Elevation token(s) in app/globals.css missing from DESIGN.md ## Shape, spacing, elevation: ${result.missingElevationInDesign.join(', ')}.`,
+  );
+  assert.deepEqual(
+    result.missingElevationInKit,
+    [],
+    `Elevation token(s) in app/globals.css missing from app/kit/KitLab.tsx: ${result.missingElevationInKit.join(', ')}.`,
+  );
+  assert.deepEqual(
+    result.missingMotionInDesign,
+    [],
+    `Motion token(s) in app/globals.css missing from DESIGN.md ## Shape, spacing, elevation: ${result.missingMotionInDesign.join(', ')}.`,
+  );
+  assert.deepEqual(
+    result.missingMotionInKit,
+    [],
+    `Motion token(s) in app/globals.css missing from app/kit/KitLab.tsx: ${result.missingMotionInKit.join(', ')}.`,
+  );
+  assert.equal(
+    result.lineStrongMislabeled,
+    false,
+    `--line-strong in app/kit/KitLab.tsx must describe decorative dividers, not controls (got: ${JSON.stringify(result.lineStrongRole)}). Use --control-border for interactive controls.`,
+  );
+
+  // Verify the parity guard catches an undocumented new token and a mislabeled --line-strong.
+  const regressionCss = `${tokenBlock()}\n:root { --warning-surface: #FFFBEB; --shadow-toast: 0 2px 6px rgb(0 0 0 / .2); --dur-extra: 300ms; }`;
+  const regressionKit = kitSrc.replace("{token: '--line-strong', role: 'Decorative dividers'}", "{token: '--line-strong', role: 'Control outlines'}");
+  const regression = checkTokenParity(regressionCss, regressionKit, designDoc);
+  assert.deepEqual(regression.missingColourInDesign, ['--warning-surface']);
+  assert.deepEqual(regression.missingColourInKit, ['--warning-surface']);
+  assert.deepEqual(regression.missingElevationInDesign, ['--shadow-toast']);
+  assert.deepEqual(regression.missingElevationInKit, ['--shadow-toast']);
+  assert.deepEqual(regression.missingMotionInDesign, ['--dur-extra']);
+  assert.deepEqual(regression.missingMotionInKit, ['--dur-extra']);
+  assert.equal(regression.lineStrongMislabeled, true);
 });
 
 const COMPOSITED_PROPS = new Set(['transform', 'opacity', 'none']);
@@ -726,9 +870,9 @@ test('control border and chart tokens meet WCAG 2.2 1.4.11 (3:1 non-text contras
   }
   // Verify .rd-switch off-state track uses --control-border and thumb uses --surface.
   const screensCss = stripComments(readFileSync(join(ROOT, 'app/styles/redesign-screens.css'), 'utf8'));
-  const switchBlock = screensCss.match(/\.rd-switch\s*\{([^}]*)\}/);
+  const trackBlock = screensCss.match(/\.rd-switch__track\s*\{([^}]*)\}/);
   const thumbBlock = screensCss.match(/\.rd-switch__thumb\s*\{([^}]*)\}/);
-  assert.ok(switchBlock && /background\s*:\s*var\(--control-border\)/.test(switchBlock[1]), '.rd-switch uses var(--control-border) for off-state track');
+  assert.ok(trackBlock && /background\s*:\s*var\(--control-border\)/.test(trackBlock[1]), '.rd-switch__track uses var(--control-border) for off-state track');
   assert.ok(thumbBlock && /background\s*:\s*var\(--surface\)/.test(thumbBlock[1]), '.rd-switch__thumb uses var(--surface)');
 });
 
@@ -965,9 +1109,17 @@ test('forced-colors stylesheet is imported last, scoped to @media (forced-colors
 });
 
 const INTERACTIVE_CONTROL_SELECTOR =
-  /(?:^|[\s>+~,(])(?:button|input|select|textarea)(?=$|[\s>+~,.#:\[])|(?:^|[._-])(?:btn|button|chip|seg-btn|segmented__item|dismiss|undo|select|input|textarea|action-banner__link)(?=$|[\s>+~,.#:\[_-])/i;
+  /(?:^|[\s>+~,(])(?:button|input|select|textarea)(?=$|[\s>+~,.#:\[])|(?:^|[._-])(?:btn|button|chip|seg-btn|segmented__item|dismiss|undo|select|input|textarea|action-banner__link|switch|toggle|footer-link)(?=$|[\s>+~,.#:\[_-])/i;
+const INPUT_SELECT_SELECTOR =
+  /(?:^|[\s>+~,(])(?:input|select)(?=$|[\s>+~,.#:\[])|(?:^|[._-])(?:input|select)(?=$|[\s>+~,.#:\[_-])/i;
 const NON_INTERACTIVE_SUBELEMENT =
-  /(?:__)(?:label|hint|error|icon|count|sub|meta|head|row|grid|field|unit|controls|message)\b/i;
+  /(?:__)(?:label|hint|error|icon|count|sub|meta|head|row|grid|field|unit|controls|message|track|thumb)\b/i;
+
+// Frozen legacy exceptions for untouched <input>/<select> controls below 16px; never add new entries, remove as migrated.
+const LEGACY_SUB16_INPUT_SELECT_ALLOW = new Set([
+  'app/styles/redesign-question.css::.et-search-input',
+  'app/styles/redesign-screens.css::.rd-bulk-field--select .ui-input',
+]);
 
 // Frozen legacy exceptions outside the four migrated surfaces; never add new entries, remove as migrated.
 const LEGACY_SMALL_CONTROL_FONT_ALLOW = new Set([
@@ -987,25 +1139,51 @@ const LEGACY_SHORT_CONTROL_HEIGHT_ALLOW = new Set([
   'app/globals.css::.kit-swatch__chip',
   'app/globals.css::.student-switch input',
   'app/globals.css::.miss__chip',
+  'app/styles/redesign-question.css::.q2-others__toggle',
   'app/styles/redesign-screens.css::.rd-log-summary__btn',
   'app/styles/redesign-screens.css::.rd-set-select',
+  'app/styles/redesign-screens.css::.rd-switch',
   'app/styles/redesign-screens.css::.rd-reset-check input',
   'app/styles/redesign-screens.css::.rd-bulk-field--select .ui-input',
   'app/styles/redesign-screens.css::.rd-bulk-select',
 ]);
 
+// Compact desktop controls in LEGACY_SHORT_CONTROL_HEIGHT_ALLOW that MUST have a matching
+// @media (pointer: coarse), (max-width: 639px) >= 44px height/min-height override.
+const COMPACT_DESKTOP_COARSE_44PX_REQUIRED = new Set([
+  'app/globals.css::.ui-segmented--compact .ui-segmented__item',
+  'app/globals.css::.ui-chip--compact',
+  'app/styles/redesign-question.css::.q2-others__toggle',
+  'app/styles/redesign-screens.css::.rd-set-select',
+  'app/styles/redesign-screens.css::.rd-switch',
+]);
+
 const ZERO_RAW_UI_BUTTON_FILES = [
+  'components/student/BankHub.tsx',
+  'components/student/BookmarkTagBar.tsx',
+  'components/student/CountdownPlanner.tsx',
   'components/student/HomeExamSetup.tsx',
+  'components/student/ManageTagsSheet.tsx',
+  'components/student/OfflinePackControl.tsx',
   'components/student/SessionActionBanner.tsx',
   'components/student/SettingsForm.tsx',
   'components/student/SetBuilder.tsx',
+  'components/student/SubjectDrilldown.tsx',
 ];
 
 // Frozen legacy counts for untouched files; never add new entries or raise counts.
 const LEGACY_RAW_UI_BUTTON_MAX = new Map([
-  ['components/student/BankHub.tsx', 1],
   ['components/student/CalibrationCoach.tsx', 2],
   ['components/student/MockExamFlow.tsx', 9],
+]);
+
+const ZERO_RAW_UI_LINK_FILES = [
+  'components/student/SubjectDrilldown.tsx',
+];
+
+// Frozen legacy counts for untouched files; never add new entries or raise counts.
+const LEGACY_RAW_UI_LINK_MAX = new Map([
+  ['components/student/CalibrationCoach.tsx', 1],
 ]);
 
 function isInteractiveControlSelector(sel) {
@@ -1034,6 +1212,35 @@ function findUndersizedControlFontSizes(css, rel, allowlist = new Set()) {
   return hits;
 }
 
+function findCoarsePointer44pxSelectors(css) {
+  const covered = new Set();
+  for (const {prelude, body} of parseTopLevelBlocks(stripComments(css))) {
+    if (!/^@media\b/i.test(prelude)) continue;
+    if (!/\bpointer\s*:\s*coarse\b/i.test(prelude) || !/\bmax-width\s*:\s*639px\b/i.test(prelude)) continue;
+    for (const {selectors, body: ruleBody} of extractCssRules(body)) {
+      const heightMatches = [...ruleBody.matchAll(/(?:^|[;\s])(?:min-)?height\s*:\s*(\d+(?:\.\d+)?)px/gi)];
+      if (heightMatches.some((m) => parseFloat(m[1]) >= 44)) {
+        for (const sel of selectors) covered.add(sel);
+      }
+    }
+  }
+  return covered;
+}
+
+function findMissingCoarsePointer44pxOverrides(css, rel, requiredSet) {
+  const covered = findCoarsePointer44pxSelectors(css);
+  const missing = [];
+  const prefix = `${rel}::`;
+  for (const entry of requiredSet) {
+    if (!entry.startsWith(prefix)) continue;
+    const sel = entry.slice(prefix.length);
+    if (!covered.has(sel)) {
+      missing.push(`${rel}: ${sel} is missing a @media (pointer: coarse), (max-width: 639px) >= 44px height/min-height override`);
+    }
+  }
+  return missing;
+}
+
 function findUndersizedControlHeights(css, rel, allowlist = new Set()) {
   const hits = [];
   for (const {selectors, body} of extractCssRules(stripComments(css))) {
@@ -1049,9 +1256,45 @@ function findUndersizedControlHeights(css, rel, allowlist = new Set()) {
   return hits;
 }
 
+function isInputSelectSelector(sel) {
+  return (
+    INPUT_SELECT_SELECTOR.test(sel) &&
+    !sel.includes('::') &&
+    !NON_INTERACTIVE_SUBELEMENT.test(sel)
+  );
+}
+
+function findUndersizedInputSelectFontSizes(css, rel, allowlist = new Set()) {
+  const hits = [];
+  for (const {selectors, body} of extractCssRules(stripComments(css))) {
+    const fsMatch = body.match(/(?:^|[;\s])font-size\s*:\s*([^;}]+)/i);
+    if (!fsMatch) continue;
+    const val = fsMatch[1].trim();
+    const px = val.match(/^(\d+(?:\.\d+)?)px$/);
+    const isSub16 = (px && parseFloat(px[1]) < 16) || /^var\(\s*--text-(?:xs|meta|caption|2xs|sm|base)\s*\)$/.test(val);
+    if (!isSub16) continue;
+    for (const sel of selectors) {
+      if (!isInputSelectSelector(sel)) continue;
+      if (allowlist.has(`${rel}::${sel}`)) continue;
+      hits.push(`${rel}: ${sel} { font-size: ${val} }`);
+    }
+  }
+  return hits;
+}
+
 function findRawUiPrimitiveButtons(tsx, rel) {
   const hits = [];
   const re = /<button\b[^>]*className=(?:"[^"]*\bui-(?:btn|chip)\b[^"]*"|\{[^}]*\bui-(?:btn|chip)\b[^}]*\})/gs;
+  for (const m of tsx.matchAll(re)) {
+    const line = tsx.slice(0, m.index).split('\n').length;
+    hits.push(`${rel}:${line}: ${m[0].replace(/\s+/g, ' ')}`);
+  }
+  return hits;
+}
+
+function findRawUiPrimitiveLinks(tsx, rel) {
+  const hits = [];
+  const re = /<Link\b[^>]*className=(?:"[^"]*\bui-btn\b[^"]*"|\{[^}]*\bui-btn\b[^}]*\})/gs;
   for (const m of tsx.matchAll(re)) {
     const line = tsx.slice(0, m.index).split('\n').length;
     hits.push(`${rel}:${line}: ${m[0].replace(/\s+/g, ' ')}`);
@@ -1075,15 +1318,26 @@ test('interactive controls keep >= 14px font-size floor (DESIGN.md)', () => {
 
 test('interactive controls keep >= 44px target height floor (DESIGN.md)', () => {
   const hits = [];
+  const missingCoarseOverrides = [];
   for (const rel of CSS) {
     if (CSS_COLOUR_ALLOW.has(rel)) continue;
-    hits.push(...findUndersizedControlHeights(cssBody(rel), rel, LEGACY_SHORT_CONTROL_HEIGHT_ALLOW));
+    const body = cssBody(rel);
+    hits.push(...findUndersizedControlHeights(body, rel, LEGACY_SHORT_CONTROL_HEIGHT_ALLOW));
+    missingCoarseOverrides.push(
+      ...findMissingCoarsePointer44pxOverrides(body, rel, COMPACT_DESKTOP_COARSE_44PX_REQUIRED),
+    );
   }
   assert.deepEqual(
     hits,
     [],
     'Interactive controls must keep >= 44px height/min-height (DESIGN.md). Migrate to components/ui/ primitives instead:\n' +
       hits.join('\n'),
+  );
+  assert.deepEqual(
+    missingCoarseOverrides,
+    [],
+    'Compact desktop controls must define a @media (pointer: coarse), (max-width: 639px) >= 44px override:\n' +
+      missingCoarseOverrides.join('\n'),
   );
 });
 
@@ -1114,6 +1368,47 @@ test('no new raw .ui-btn or .ui-chip <button> elements outside components/ui/', 
   );
 });
 
+test('text inputs and selects keep >= 16px font-size to prevent iOS Safari auto-zoom', () => {
+  const hits = [];
+  for (const rel of CSS) {
+    if (CSS_COLOUR_ALLOW.has(rel)) continue;
+    hits.push(...findUndersizedInputSelectFontSizes(cssBody(rel), rel, LEGACY_SUB16_INPUT_SELECT_ALLOW));
+  }
+  assert.deepEqual(
+    hits,
+    [],
+    'Text inputs and selects must use >= 16px font-size (.ui-input / TextField / SelectField) to prevent iOS Safari auto-zoom:\n' +
+      hits.join('\n'),
+  );
+});
+
+test('no new raw .ui-btn <Link> elements outside components/ui/', () => {
+  const violations = [];
+  for (const rel of TSX) {
+    if (rel.startsWith('components/ui/')) continue;
+    const text = readFileSync(join(ROOT, rel), 'utf8');
+    const hits = findRawUiPrimitiveLinks(text, rel);
+    if (ZERO_RAW_UI_LINK_FILES.includes(rel)) {
+      assert.equal(
+        hits.length,
+        0,
+        `${rel} must have 0 raw .ui-btn <Link> elements (found ${hits.length}):\n${hits.join('\n')}`,
+      );
+      continue;
+    }
+    const max = LEGACY_RAW_UI_LINK_MAX.get(rel) ?? 0;
+    if (hits.length > max) {
+      violations.push(`${rel}: found ${hits.length} raw .ui-btn <Link> element(s) (limit ${max}):\n${hits.join('\n')}`);
+    }
+  }
+  assert.deepEqual(
+    violations,
+    [],
+    'Use LinkButton from components/ui/Button instead of raw <Link className="ui-btn...">:\n' +
+      violations.join('\n'),
+  );
+});
+
 test('interactive control floor and primitive-adoption guards pass valid fixtures and reject regressions', () => {
   const validCss = `
     .my-btn { font-size: 14px; min-height: 44px; }
@@ -1136,9 +1431,35 @@ test('interactive control floor and primitive-adoption guards pass valid fixture
     .custom-dismiss { width: 24px; height: 24px; }
     .custom-input { height: 38px; }
     .custom-btn { min-height: 36px; }
+    .custom-switch { height: 28px; }
+    .custom-toggle { min-height: 36px; }
+    .custom-footer-link { height: 24px; }
+    .custom-switch__track { height: 28px; }
+    .custom-switch__thumb { height: 22px; }
   `;
   const heightHits = findUndersizedControlHeights(badHeightCss, 'bad-height.css');
-  assert.equal(heightHits.length, 3, `Expected 3 sub-44px height violations, got: ${heightHits.join(', ')}`);
+  assert.equal(heightHits.length, 6, `Expected 6 sub-44px height violations, got: ${heightHits.join(', ')}`);
+
+  const coarsePassCss = `
+    .compact-ctrl { min-height: 36px; }
+    @media (pointer: coarse), (max-width: 639px) {
+      .compact-ctrl { min-height: 44px; }
+    }
+  `;
+  const coarseFailCss = `
+    .compact-ctrl { min-height: 36px; }
+  `;
+  const requiredFixture = new Set(['fixture.css::.compact-ctrl']);
+  assert.deepEqual(
+    findMissingCoarsePointer44pxOverrides(coarsePassCss, 'fixture.css', requiredFixture),
+    [],
+    'Accepts compact control with @media (pointer: coarse), (max-width: 639px) 44px override',
+  );
+  assert.equal(
+    findMissingCoarsePointer44pxOverrides(coarseFailCss, 'fixture.css', requiredFixture).length,
+    1,
+    'Rejects compact control missing coarse-pointer 44px override',
+  );
 
   const validTsx = `
     export function Good() {
@@ -1170,11 +1491,36 @@ test('interactive control floor and primitive-adoption guards pass valid fixture
   `;
   const rawHits = findRawUiPrimitiveButtons(badTsx, 'Bad.tsx');
   assert.equal(rawHits.length, 2, `Expected 2 raw primitive button violations, got: ${rawHits.join(', ')}`);
+
+  const badInputCss = `
+    .my-tag-input { font-size: 14px; }
+    .my-filter-select { font-size: var(--text-sm); }
+    .my-good-input { font-size: 16px; }
+  `;
+  const sub16Hits = findUndersizedInputSelectFontSizes(badInputCss, 'bad-input.css');
+  assert.equal(sub16Hits.length, 2, `Expected 2 sub-16px input/select violations, got: ${sub16Hits.join(', ')}`);
+
+  const badLinkTsx = `
+    export function BadLink() {
+      return (
+        <div>
+          <LinkButton href="/practice" variant="primary">Good</LinkButton>
+          <Link href="/practice" className="ui-btn ui-btn--primary">Bad</Link>
+        </div>
+      );
+    }
+  `;
+  const rawLinkHits = findRawUiPrimitiveLinks(badLinkTsx, 'BadLink.tsx');
+  assert.equal(rawLinkHits.length, 1, `Expected 1 raw primitive Link violation, got: ${rawLinkHits.join(', ')}`);
 });
 
-const DYNAMIC_CLASS_PREFIXES = ['ui-btn--', 'ui-card--pad-', 'detail-shell--'];
+const DYNAMIC_CLASS_PREFIXES = ['ui-btn--', 'ui-card--pad-', 'detail-shell--', 'rd-bulk-badge--'];
 const SELECTOR_SCAN_DIRS = ['app', 'components', 'lib', 'tests', 'scripts', 'video/src'];
 const SELECTOR_SCAN_EXTS = ['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs', '.html'];
+const STUDENT_ORPHAN_STYLESHEETS = [
+  'app/globals.css',
+  ...walk('app/styles', ['.css']).sort(),
+];
 
 function extractCssClassNames(css) {
   const classes = new Set();
@@ -1200,16 +1546,22 @@ function findOrphanedCssClasses(css, corpus, allowPrefixes = DYNAMIC_CLASS_PREFI
   return orphaned;
 }
 
-test('every CSS class selector in app/globals.css is referenced in active source or test files', () => {
-  const globalsCss = readFileSync(join(ROOT, 'app/globals.css'), 'utf8');
+test('every CSS class selector in app/globals.css and app/styles/*.css is referenced in active source or test files', () => {
   const files = SELECTOR_SCAN_DIRS.flatMap((dir) => walk(dir, SELECTOR_SCAN_EXTS));
   const corpus = files.map((rel) => readFileSync(join(ROOT, rel), 'utf8')).join('\n');
-  const orphaned = findOrphanedCssClasses(globalsCss, corpus);
+  const orphaned = [];
+  for (const rel of STUDENT_ORPHAN_STYLESHEETS) {
+    if (CSS_COLOUR_ALLOW.has(rel)) continue;
+    const css = readFileSync(join(ROOT, rel), 'utf8');
+    for (const cls of findOrphanedCssClasses(css, corpus)) {
+      orphaned.push(`${rel}: .${cls}`);
+    }
+  }
   assert.deepEqual(
     orphaned,
     [],
-    `Unreferenced CSS class selector(s) in app/globals.css (${orphaned.length}). Remove dead rules or reference them in active code:\n` +
-      orphaned.map((c) => `  .${c}`).join('\n'),
+    `Unreferenced CSS class selector(s) in student stylesheets (${orphaned.length}). Remove dead rules or reference them in active code:\n` +
+      orphaned.map((c) => `  ${c}`).join('\n'),
   );
 
   // Verify the guard catches dead selectors while honoring the explicit dynamic prefix allowlist.
@@ -1218,11 +1570,124 @@ test('every CSS class selector in app/globals.css is referenced in active source
     .dead-fixture-class { color: var(--pen); }
     .ui-btn--dynamic-variant { color: var(--ink); }
     .ui-card--pad-custom { padding: 0; }
+    .rd-bulk-badge--high { color: var(--ok); }
   `;
   const fixtureOrphans = findOrphanedCssClasses(fixtureCss, '<div className="active-class" />');
   assert.deepEqual(fixtureOrphans, ['dead-fixture-class']);
 });
 
+
+// Non-printable internal dark-mode tokens that do not need @media print light-paper resets.
+const PRINT_TOKEN_ALLOWLIST = new Set([
+  '--scrim',
+  '--skeleton-base',
+  '--skeleton-shine',
+  '--skeleton-inner',
+]);
+
+// Sticky/fixed selectors intentionally excluded from @media print display: none !important.
+const PRINT_STICKY_FIXED_ALLOWLIST = new Set([
+  // Zero-size holder for shared SVG gradients; display: none would break the charts that use them.
+  '.svg-defs',
+  // Desktop split-view question stem column (intentionally printable study content).
+  '.mp-quiz-split__left',
+  // Desktop mock question-palette side rail inside @media (min-width: 960px).
+  '.mp-mock-shell__rail',
+  // Internal reviewer-desk / readiness top bar (non-student route; student pages use .ui-appbar).
+  '.top',
+  // Descendants of .tour, which is already hidden via .tour { display: none !important }.
+  '.tour__spot',
+  '.tour__card',
+]);
+
+function splitSelectorList(prelude) {
+  const selectors = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < prelude.length; i++) {
+    const ch = prelude[i];
+    if (ch === '(' || ch === '[') depth++;
+    else if (ch === ')' || ch === ']') depth = Math.max(0, depth - 1);
+    else if (ch === ',' && depth === 0) {
+      const sel = prelude.slice(start, i).trim().replace(/\s+/g, ' ');
+      if (sel) selectors.push(sel);
+      start = i + 1;
+    }
+  }
+  const tail = prelude.slice(start).trim().replace(/\s+/g, ' ');
+  if (tail) selectors.push(tail);
+  return selectors;
+}
+
+function collectDarkModeTokens(tokenCss) {
+  const darkTokens = new Set();
+  function walkBlocks(css) {
+    for (const block of parseTopLevelBlocks(css)) {
+      if (block.prelude.startsWith('@media')) {
+        walkBlocks(block.body);
+      } else if (/\[data-theme="dark"\]|:root:not\(\[data-theme="light"\]\)/.test(block.prelude)) {
+        for (const prop of declaredCustomProps(block.body)) darkTokens.add(prop);
+      }
+    }
+  }
+  walkBlocks(tokenCss);
+  return darkTokens;
+}
+
+function findPrintTokenResetBlock(printBody) {
+  return parseTopLevelBlocks(printBody).find(
+    (b) =>
+      /:root\b/.test(b.prelude) &&
+      /\[data-theme="dark"\]/.test(b.prelude) &&
+      /:root:not\(\[data-theme="light"\]\)/.test(b.prelude),
+  );
+}
+
+function findMissingPrintTokens(tokenCss, printBody, allowlist = PRINT_TOKEN_ALLOWLIST) {
+  const darkTokens = collectDarkModeTokens(tokenCss);
+  const resetBlock = findPrintTokenResetBlock(printBody);
+  const printTokens = new Set(resetBlock ? declaredCustomProps(resetBlock.body) : []);
+  return [...darkTokens].filter((prop) => !allowlist.has(prop) && !printTokens.has(prop));
+}
+
+function extractPrintHiddenSelectors(printBody) {
+  const hidden = new Set();
+  for (const block of parseTopLevelBlocks(printBody)) {
+    if (/(?:^|;)\s*display\s*:\s*none\s*!important\b/i.test(block.body)) {
+      for (const sel of splitSelectorList(block.prelude)) hidden.add(sel);
+    }
+  }
+  return hidden;
+}
+
+function collectStickyFixedSelectors(css) {
+  const found = new Set();
+  function walkBlocks(source) {
+    for (const block of parseTopLevelBlocks(source)) {
+      if (/^@media\s+print\b/i.test(block.prelude) || /^@keyframes\b/i.test(block.prelude)) continue;
+      if (block.prelude.startsWith('@media') || block.prelude.startsWith('@supports')) {
+        walkBlocks(block.body);
+      } else if (/(?:^|;)\s*position\s*:\s*(?:sticky|fixed)\b/i.test(block.body)) {
+        for (const sel of splitSelectorList(block.prelude)) found.add(sel);
+      }
+    }
+  }
+  walkBlocks(css);
+  return found;
+}
+
+function findMissingPrintStickyFixedSelectors(cssByFile, printBody, allowlist = PRINT_STICKY_FIXED_ALLOWLIST) {
+  const hidden = extractPrintHiddenSelectors(printBody);
+  const missing = [];
+  for (const [rel, css] of Object.entries(cssByFile)) {
+    for (const sel of collectStickyFixedSelectors(css)) {
+      if (!allowlist.has(sel) && !hidden.has(sel)) {
+        missing.push(`${rel}: ${sel}`);
+      }
+    }
+  }
+  return missing;
+}
 
 test('@media print consolidates ink-safe light-paper tokens and hides navigation chrome', () => {
   const globals = stripComments(readFileSync(join(ROOT, 'app/globals.css'), 'utf8'));
@@ -1231,14 +1696,49 @@ test('@media print consolidates ink-safe light-paper tokens and hides navigation
   const printBody = printBlocks[0].body;
 
   // Resets dark-mode tokens for both explicit [data-theme="dark"] and OS prefers-color-scheme: dark.
-  assert.match(printBody, /\[data-theme="dark"\]/, '@media print resets [data-theme="dark"] tokens');
-  assert.match(printBody, /:root:not\(\[data-theme="light"\]\)/, '@media print resets OS dark-mode tokens');
-  assert.match(printBody, /--bg\s*:\s*#FFFFFF\s*;/i, '@media print resets --bg to white');
-  assert.match(printBody, /--surface\s*:\s*#FFFFFF\s*;/i, '@media print resets --surface to white');
-  assert.match(printBody, /--ink\s*:\s*#15171C\s*;/i, '@media print resets --ink to dark ink');
+  const resetBlock = findPrintTokenResetBlock(printBody);
+  assert.ok(resetBlock, '@media print defines a token reset block for :root, [data-theme="dark"], and :root:not([data-theme="light"])');
+  const printVars = parseVars(resetBlock.body);
+  assert.equal(printVars['--bg']?.toUpperCase(), '#FFFFFF', '@media print resets --bg to white');
+  assert.equal(printVars['--surface']?.toUpperCase(), '#FFFFFF', '@media print resets --surface to white');
+  assert.equal(printVars['--ink']?.toUpperCase(), '#15171C', '@media print resets --ink to dark ink');
+  assert.equal(printVars['--stem-highlight']?.toUpperCase(), '#FEF3C7', '@media print resets --stem-highlight to pale amber');
+  assert.ok(
+    contrastRatio(printVars['--ink'], printVars['--stem-highlight']) >= 16,
+    'Printed --ink on --stem-highlight must meet >= 16:1 contrast',
+  );
+  assert.match(printBody, /print-color-adjust\s*:\s*exact/, '@media print preserves print-color-adjust: exact');
 
-  // Hides core navigation chrome, action bars, and guide-only selectors.
+  // Dynamic dark-token parity: every non-exempt custom property overridden in dark or high-contrast dark blocks is reset in @media print.
+  const missingTokens = findMissingPrintTokens(tokenBlock(), printBody);
+  assert.deepEqual(
+    missingTokens,
+    [],
+    `Dark-mode token(s) missing from @media print reset block (reset them or document in PRINT_TOKEN_ALLOWLIST):\n${missingTokens.join('\n')}`,
+  );
+
+  // Structural sticky/fixed selector parity across app/globals.css and app/styles/*.css.
+  const printScanFiles = [
+    'app/globals.css',
+    ...readdirSync(join(ROOT, 'app/styles'))
+      .filter((name) => name.endsWith('.css'))
+      .sort()
+      .map((name) => join('app/styles', name)),
+  ];
+  const cssByFile = Object.fromEntries(
+    printScanFiles.map((rel) => [rel, stripComments(readFileSync(join(ROOT, rel), 'utf8'))]),
+  );
+  const missingStickyFixed = findMissingPrintStickyFixedSelectors(cssByFile, printBody);
+  assert.deepEqual(
+    missingStickyFixed,
+    [],
+    `Sticky/fixed selector(s) missing from @media print display: none !important (hide them or document in PRINT_STICKY_FIXED_ALLOWLIST):\n${missingStickyFixed.join('\n')}`,
+  );
+
+  // Hides all 14 legacy selectors and all 16 newly audited chrome/overlay/toolbar selectors.
+  const hiddenSelectors = extractPrintHiddenSelectors(printBody);
   for (const sel of [
+    // Legacy 14 selectors
     '.ui-appbar',
     '.ui-nav',
     '.pwa-banner',
@@ -1246,13 +1746,335 @@ test('@media print consolidates ink-safe light-paper tokens and hides navigation
     '.home-actions',
     '.student-cta',
     '.detail-back',
+    '.detail-actions',
+    '.detail-header__action',
     '.tip-slip',
     '.first-q-note',
     '.onboard__topbar',
     '.onboard__actions',
     '.guide__footer',
+    // Focus question chrome
+    '.q2-header',
+    '.q2-sticky',
+    '.et-drawer',
+    '.et-calc-popover',
+    // Shared overlays and sticky bars
+    '.ui-sheet',
+    '.ui-toast-region',
+    '.student-sticky',
+    '.mp-mock-bar',
+    '.mp-review-filters',
+    // Bank, saved, notes, and log toolbars
+    '.rd-bank-search',
+    '.rd-saved-toolbar',
+    '.rd-notes-toolbar',
+    '.rd-log-sticky',
+    // Mark sheet controls and onboarding overlay
+    '.ms2-drill-actions',
+    '.ms2-trend__chips',
+    '.tour',
   ]) {
-    assert.ok(printBody.includes(sel), `@media print must hide ${sel}`);
+    assert.ok(hiddenSelectors.has(sel), `@media print must hide ${sel} with display: none !important`);
   }
   assert.match(printBody, /max-width\s*:\s*none\s*!important/, '@media print removes main max-width cap');
 });
+
+test('@media print parity guards catch missing dark tokens and unhidden sticky/fixed selectors in negative fixtures', () => {
+  const fixtureTokenCss = `
+    [data-theme="dark"] {
+      --bg: #111318;
+      --stem-highlight: #423718;
+      --scrim: rgb(0 0 0 / .6);
+    }
+    @media (prefers-contrast: more) {
+      [data-theme="dark"] {
+        --stem-highlight: #5C4B16;
+      }
+    }
+  `;
+  const incompletePrintBody = `
+    :root,
+    [data-theme="dark"],
+    :root:not([data-theme="light"]) {
+      --bg: #FFFFFF;
+    }
+    .ui-nav {
+      display: none !important;
+    }
+  `;
+  assert.deepEqual(
+    findMissingPrintTokens(fixtureTokenCss, incompletePrintBody),
+    ['--stem-highlight'],
+    'Token parity guard must flag dark-mode --stem-highlight when omitted from @media print',
+  );
+
+  const fixtureCssByFile = {
+    'app/globals.css': `
+      .ui-nav { position: fixed; bottom: 0; }
+      .mp-quiz-split__left { position: sticky; top: 0; }
+    `,
+    'app/styles/redesign-screens.css': `
+      .rd-log-sticky { position: sticky; bottom: 0; }
+    `,
+  };
+  assert.deepEqual(
+    findMissingPrintStickyFixedSelectors(fixtureCssByFile, incompletePrintBody),
+    ['app/styles/redesign-screens.css: .rd-log-sticky'],
+    'Sticky/fixed selector guard must flag unhidden sticky/fixed chrome while respecting the allowlist',
+  );
+});
+
+test('.ui-sheet hardens mobile viewport sizing, safe-area padding, scroll containment, and close-button feedback', () => {
+  const globals = stripComments(readFileSync(join(ROOT, 'app/globals.css'), 'utf8'));
+  const sheetBlock = globals.match(/\.ui-sheet\s*\{([^}]*)\}/)?.[1] ?? '';
+  assert.ok(sheetBlock, 'Expected .ui-sheet rule in app/globals.css');
+  assert.match(
+    sheetBlock,
+    /max-height\s*:\s*85vh\s*;\s*max-height\s*:\s*85dvh\s*;/,
+    '.ui-sheet must declare max-height: 85vh followed by max-height: 85dvh',
+  );
+  assert.match(
+    sheetBlock,
+    /overscroll-behavior\s*:\s*contain\s*;/,
+    '.ui-sheet must declare overscroll-behavior: contain',
+  );
+
+  const bodyBlock = globals.match(/\.ui-sheet__body\s*\{([^}]*)\}/)?.[1] ?? '';
+  assert.ok(bodyBlock, 'Expected .ui-sheet__body rule in app/globals.css');
+  assert.match(
+    bodyBlock,
+    /padding\s*:\s*0\s+var\(--space-5\)\s+calc\(var\(--space-5\)\s*\+\s*env\(safe-area-inset-bottom,\s*0px\)\)\s*;/,
+    '.ui-sheet__body must include env(safe-area-inset-bottom, 0px) in bottom padding',
+  );
+  assert.match(
+    bodyBlock,
+    /overscroll-behavior\s*:\s*contain\s*;/,
+    '.ui-sheet__body must declare overscroll-behavior: contain',
+  );
+
+  const closeHoverBlock = globals.match(/\.ui-sheet__close:hover\s*\{([^}]*)\}/)?.[1] ?? '';
+  assert.ok(closeHoverBlock, 'Expected .ui-sheet__close:hover rule in app/globals.css');
+  assert.match(closeHoverBlock, /background\s*:\s*var\(--surface-2\)\s*;/);
+  assert.match(closeHoverBlock, /color\s*:\s*var\(--ink\)\s*;/);
+
+  const closeActiveBlock = globals.match(/\.ui-sheet__close:active\s*\{([^}]*)\}/)?.[1] ?? '';
+  assert.ok(closeActiveBlock, 'Expected .ui-sheet__close:active rule in app/globals.css');
+  assert.match(closeActiveBlock, /transform\s*:\s*translateY\(1px\)\s*;/);
+});
+
+const AUDITED_FEATURE_CSS = [
+  'app/styles/redesign-screens.css',
+  'app/styles/redesign-progress.css',
+  'app/styles/redesign-question.css',
+];
+
+function findFastChevronTransitions(css, rel = '<inline>') {
+  const hits = [];
+  const transRe = /(?:^|[;{\s])(transition(?:-duration)?)\s*:\s*([^;}]+)/g;
+  for (const {selectors, body} of extractCssRules(stripComments(css))) {
+    const chevSelectors = selectors.filter((sel) => /chev/i.test(sel));
+    if (chevSelectors.length === 0) continue;
+    for (const m of body.matchAll(transRe)) {
+      if (/\bvar\(\s*--dur-fast\s*\)/.test(m[2])) {
+        hits.push(`${rel} (${chevSelectors.join(', ')}): ${m[1]}: ${m[2].trim()}`);
+      }
+    }
+  }
+  return hits;
+}
+
+function findDeadTransitions(css, rel = '<inline>', props = ['transform']) {
+  const rules = extractCssRules(stripComments(css));
+  const transRe = /(?:^|[;{\s])(transition(?:-property)?)\s*:\s*([^;}]+)/g;
+  const hits = [];
+
+  for (const {selectors, body} of rules) {
+    const baseClasses = selectors.filter((sel) => /^\.[a-zA-Z_-][a-zA-Z0-9_-]*$/.test(sel));
+    if (baseClasses.length === 0) continue;
+
+    const transitionedProps = new Set();
+    for (const m of body.matchAll(transRe)) {
+      for (const item of splitTopLevel(m[2].trim())) {
+        const target = item.split(/\s+/)[0];
+        if (props.includes(target)) transitionedProps.add(target);
+      }
+    }
+    if (transitionedProps.size === 0) continue;
+
+    for (const baseClass of baseClasses) {
+      const escaped = baseClass.slice(1).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const refRe = new RegExp(`(?:^|[\\s>+~,(])\\.${escaped}(?:--[a-zA-Z0-9_-]+)?(?=$|[\\s>+~,.#:\\[])`);
+      for (const prop of transitionedProps) {
+        const propRe = new RegExp(`(?:^|[;\\s])${prop}\\s*:`, 'i');
+        const mutated = rules.some(
+          (r) =>
+            propRe.test(r.body) &&
+            r.selectors.some((s) => s !== baseClass && refRe.test(s)),
+        );
+        if (!mutated) {
+          hits.push(`${rel}: ${baseClass} transitions ${prop} without any state rule mutating ${prop}`);
+        }
+      }
+    }
+  }
+
+  return hits;
+}
+
+function findStylesheetsMissingActiveStates(entries) {
+  const hits = [];
+  for (const {rel, css} of entries) {
+    const rules = extractCssRules(stripComments(css));
+    const hasHover = rules.some((r) => r.selectors.some((s) => /:hover\b/.test(s)));
+    const hasActive = rules.some((r) => r.selectors.some((s) => /:active\b/.test(s)));
+    if (hasHover && !hasActive) {
+      hits.push(`${rel}: defines :hover rules without any :active press feedback`);
+    }
+  }
+  return hits;
+}
+
+test('chevron rotations use --dur-base (150ms) rather than --dur-fast', () => {
+  const hits = [];
+  for (const rel of CSS) {
+    if (CSS_COLOUR_ALLOW.has(rel)) continue;
+    hits.push(...findFastChevronTransitions(cssBody(rel), rel));
+  }
+  assert.deepEqual(
+    hits,
+    [],
+    'Chevron rotations must use var(--dur-base) (150ms) instead of var(--dur-fast) (DESIGN.md):\n' + hits.join('\n'),
+  );
+
+  // Verify the guard catches --dur-fast chevron regressions and accepts --dur-base.
+  assert.equal(
+    findFastChevronTransitions('.demo-chev { transition: transform var(--dur-fast) var(--ease-out); }').length,
+    1,
+    'Rejects --dur-fast chevron rotation',
+  );
+  assert.equal(
+    findFastChevronTransitions('.demo-chev { transition: transform var(--dur-base) var(--ease-out); }').length,
+    0,
+    'Accepts --dur-base chevron rotation',
+  );
+});
+
+test('student feature stylesheets have no dead transform transitions and redesign-progress.css has no dead opacity transitions', () => {
+  const hits = [];
+  for (const rel of AUDITED_FEATURE_CSS) {
+    const props = rel === 'app/styles/redesign-progress.css' ? ['transform', 'opacity'] : ['transform'];
+    hits.push(...findDeadTransitions(cssBody(rel), rel, props));
+  }
+  assert.deepEqual(
+    hits,
+    [],
+    'Remove unused transitions or pair them with a state mutation:\n' + hits.join('\n'),
+  );
+
+  // Verify the guard catches dead transform/opacity transitions and accepts paired :active mutations.
+  assert.equal(
+    findDeadTransitions('.dead-btn { transition: transform var(--dur-fast) var(--ease-out); }', 'fixture.css', ['transform']).length,
+    1,
+    'Rejects dead transform transition without state mutation',
+  );
+  assert.equal(
+    findDeadTransitions(
+      '.live-btn { transition: transform var(--dur-fast) var(--ease-out); } .live-btn:active:not(:disabled) { transform: scale(0.97); }',
+      'fixture.css',
+      ['transform', 'opacity'],
+    ).length,
+    0,
+    'Accepts transform transition paired with :active:not(:disabled) mutation',
+  );
+  assert.equal(
+    findDeadTransitions(
+      '.dead-op { transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out); } .dead-op:active:not(:disabled) { transform: scale(0.98); }',
+      'fixture.css',
+      ['transform', 'opacity'],
+    ).length,
+    1,
+    'Rejects unmutated opacity transition when checking transform and opacity',
+  );
+});
+
+test('audited student feature stylesheets define disclosure motion, --dur-base transitions, and :active press feedback', () => {
+  const missingActive = findStylesheetsMissingActiveStates(
+    AUDITED_FEATURE_CSS.map((rel) => ({rel, css: cssBody(rel)})),
+  );
+  assert.deepEqual(missingActive, [], 'Student feature stylesheets with :hover rules must also define :active feedback');
+
+  // Verify the stylesheet-level :active omission guard rejects hover-only fixtures.
+  assert.equal(
+    findStylesheetsMissingActiveStates([{rel: 'fixture.css', css: '.x:hover { color: var(--ink); }'}]).length,
+    1,
+    'Rejects hover-only stylesheet with zero :active rules',
+  );
+
+  const byFile = Object.fromEntries(AUDITED_FEATURE_CSS.map((rel) => [rel, extractCssRules(stripComments(cssBody(rel)))]));
+  const findRule = (rel, selector) =>
+    byFile[rel].find((r) => r.selectors.includes(selector));
+
+  // 1. Five audited disclosures animate on mount with ui-rise at --dur-base.
+  const disclosures = [
+    ['app/styles/redesign-screens.css', '.support-faq-panel'],
+    ['app/styles/redesign-screens.css', '.mp-tag-bar'],
+    ['app/styles/redesign-screens.css', '.mp-tag-bar__form'],
+    ['app/styles/redesign-progress.css', '.ms2-drill-drawer'],
+    ['app/styles/redesign-question.css', '.q2-more-sheet__subview'],
+  ];
+  for (const [rel, selector] of disclosures) {
+    const rule = findRule(rel, selector);
+    assert.ok(rule, `Expected ${selector} in ${rel}`);
+    assert.match(
+      rule.body,
+      /animation\s*:\s*ui-rise\s+var\(--dur-base\)\s+var\(--ease-out\)\s+both\b/,
+      `${selector} in ${rel} must animate with ui-rise var(--dur-base) var(--ease-out) both`,
+    );
+  }
+
+  // 2. Chevrons and contrast card transition over --dur-base with --ease-out.
+  const baseDurationTargets = [
+    ['app/styles/redesign-screens.css', '.support-faq-chevron'],
+    ['app/styles/redesign-screens.css', '.rd-contrast-card'],
+    ['app/styles/redesign-progress.css', '.ms2-drill-chev'],
+  ];
+  for (const [rel, selector] of baseDurationTargets) {
+    const rule = findRule(rel, selector);
+    assert.ok(rule, `Expected ${selector} in ${rel}`);
+    assert.match(
+      rule.body,
+      /transition\s*:\s*transform\s+var\(--dur-base\)\s+var\(--ease-out\)/,
+      `${selector} in ${rel} must transition transform with var(--dur-base) var(--ease-out)`,
+    );
+  }
+
+  // 3. Audited interactive controls define --dur-fast composited transitions + :active:not(:disabled) press states.
+  // Tag, manage-tag and planner preset controls are Chips, so .ui-chip carries their feedback.
+  byFile['app/globals.css'] = extractCssRules(stripComments(cssBody('app/globals.css')));
+  const activeControls = [
+    ['app/globals.css', '.ui-chip'],
+    ['app/styles/redesign-screens.css', '.mp-tag-bar__close'],
+    ['app/styles/redesign-screens.css', '.support-faq-trigger'],
+    ['app/styles/redesign-progress.css', '.ms2-subj-trigger'],
+    ['app/styles/redesign-progress.css', '.ms2-pace-trigger'],
+    ['app/styles/redesign-progress.css', '.ms2-coach-subj-trigger'],
+    ['app/styles/redesign-progress.css', '.ms2-recall-trigger'],
+    ['app/styles/redesign-progress.css', '.ms2-planner__day-cell'],
+  ];
+  for (const [rel, selector] of activeControls) {
+    const baseRule = findRule(rel, selector);
+    assert.ok(baseRule, `Expected base rule ${selector} in ${rel}`);
+    assert.match(baseRule.body, /touch-action\s*:\s*manipulation\b/, `${selector} in ${rel} must set touch-action: manipulation`);
+    assert.match(baseRule.body, /-webkit-tap-highlight-color\s*:\s*transparent\b/, `${selector} in ${rel} must set -webkit-tap-highlight-color: transparent`);
+    assert.match(baseRule.body, /transition\s*:[^;]*\bvar\(--dur-fast\)/, `${selector} in ${rel} must declare a var(--dur-fast) transition`);
+
+    const activeRule = findRule(rel, `${selector}:active:not(:disabled)`);
+    assert.ok(activeRule, `Expected ${selector}:active:not(:disabled) in ${rel}`);
+    assert.match(
+      activeRule.body,
+      /(?:^|[;\s])(?:transform|opacity)\s*:/,
+      `${selector}:active:not(:disabled) in ${rel} must mutate transform or opacity`,
+    );
+  }
+});
+

@@ -1,5 +1,5 @@
 import type {Metadata} from 'next';
-import {requireStudent, settingsBundle, SUBJECTS} from '../../../lib/traps';
+import {runAsStudent, settingsBundle, SUBJECTS} from '../../../lib/traps';
 import {SettingsForm} from '../../../components/student/SettingsForm';
 import {onboardingEnabled} from '../../../lib/onboarding';
 import {signOut} from '../../actions';
@@ -11,9 +11,8 @@ export const metadata: Metadata = {title: 'Settings'};
 export const dynamic = 'force-dynamic';
 
 export default async function SettingsPage() {
-  await requireStudent();
   const [bundle, user] = await Promise.all([
-    settingsBundle(),
+    runAsStudent(() => settingsBundle()),
     verifiedUser(),
   ]);
   const counts = bundle?.counts ?? null;
@@ -55,6 +54,9 @@ export default async function SettingsPage() {
         hasPushSubscription={profile?.hasPushSubscription ?? false}
         vapidPublicKey={process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? null}
         conceptCount={conceptCount}
+        ankiPools={counts?.ankiPools}
+        bookmarkTags={counts?.bookmarkTags ?? []}
+        untaggedSavedCount={counts?.untaggedSavedCount ?? 0}
         subjects={SUBJECTS}
         bankSubjects={bundle.bankSubjects ?? []}
         showOnboarding={onboardingEnabled()}

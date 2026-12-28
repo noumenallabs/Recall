@@ -1,9 +1,11 @@
 'use client';
 
-import {useCallback, useEffect, useRef, useState} from 'react';
+import {useCallback, useEffect, useMemo, useRef, useState, type RefObject} from 'react';
 import {useAnnouncer} from '../ui/LiveRegion';
 import type {Confidence, ConfidencePreview} from '../ui/ConfidenceStrip';
-import type {Mode} from '../../lib/traps';
+import type {Mode, QuestionHighlights} from '../../lib/traps';
+import {appendNoteSnippet, MAX_QUESTION_NOTE_LENGTH} from '../../lib/question-tools';
+import {useQuestionHighlights} from './useQuestionHighlights';
 import {PRESET_BOOKMARK_TAGS, type BookmarkTag} from '../../lib/bookmark-tags';
 import {
   clearGuestRenewalCookie,
@@ -15,9 +17,22 @@ import {
   readOfflineSyncReceipt,
 } from '../../lib/offline-queue';
 import {OFFLINE_STATE_EVENT, notifyOfflineStateChange, pruneOfflineDailyPackItem} from '../../lib/offline-pack';
-import {formatReconnectSyncAnnouncement, resolvePracticeShortcut, shouldEnqueueAnswerFailure} from '../../lib/practice-session';
+import {
+  deferPracticeItem,
+  formatReconnectSyncAnnouncement,
+  resolvePracticeShortcut,
+  shouldEnqueueAnswerFailure,
+} from '../../lib/practice-session';
+import {isReadingPopoverFocused} from '../../lib/reading-prefs';
 import type {ActionFailure, StudentActions} from './actions';
 import {replayQueuedAnswers} from './replay-answer';
+import {
+  hasOpenModal,
+  isEditableTarget,
+  isExamToolTarget,
+  isHighlightModeActive,
+  isQuestionNavigatorOpen,
+} from './shortcut-guards';
 import {
   SHORTCUTS_STORAGE_KEY,
   SHORTCUTS_CHANGE_EVENT,
@@ -32,6 +47,44 @@ export {
   readShortcutsEnabled,
   writeShortcutsEnabled,
   useShortcutsEnabled,
+  deferPracticeItem,
+};
+
+export type DeferActionKind = 'bury' | 'suspend';
+
+export type PracticeSessionShellBundle = {
+  questionRoot: RefObject<HTMLDivElement | null>;
+  saved: boolean;
+  onToggleSave: () => void;
+  saveBusy: boolean;
+  saveError?: string | null;
+  bookmarkTags?: readonly BookmarkTag[];
+  assignedTags?: readonly string[];
+  tagBusyByKey?: Readonly<Record<string, boolean>>;
+  tagError?: string | null;
+  onToggleTag?: (tagKey: string) => Promise<boolean>;
+  onCreateTag?: (label: string) => Promise<{ok: true; tag: BookmarkTag} | {ok: false; message: string}>;
+  queuedCount: number;
+  queuedVersionChanged: number;
+  sessionExpired: boolean;
+  useGuestRenewal?: boolean;
+  renewBusy?: boolean;
+  renewError?: string | null;
+  onRenewGuest?: () => void;
+  deferredLocal?: boolean;
+  syncState: 'saved' | 'local' | null;
+  flushing: boolean;
+  onFlushQueued: () => void;
+  sourcesOpen: boolean;
+  reportOpen: boolean;
+  noteOpen?: boolean;
+  note?: string | null;
+  noteBusy?: boolean;
+  noteError?: string | null;
+  onToggleSources: () => void;
+  onToggleReport: () => void;
+  onToggleNote?: () => void;
+  onSaveNote?: (text: string) => Promise<boolean> | boolean;
 };
 
 export type OfflineAnswerPayload = {
@@ -89,6 +142,7 @@ export type UsePracticeSessionOptions = {
   preview?: boolean;
   active: boolean;
   itemId: string | null;
+  versionId?: string | null;
   optionCount: number;
   askConfidence: boolean;
   selectedCount: number;
@@ -121,6 +175,8 @@ export type UsePracticeSessionOptions = {
   onQueuedAnswersSettled?: (itemIds: string[]) => void;
   /** When true, immediately prunes the queued item from the cached IndexedDB daily pack. */
   pruneDailyPackOnQueue?: boolean;
+  /** Optional callback invoked right before renewing a guest session from the offline banner. */
+  onRenewGuestStart?: () => void;
 };
 
 export function usePracticeSession({
@@ -128,6 +184,7 @@ export function usePracticeSession({
   preview = false,
   active,
   itemId,
+  versionId = null,
   optionCount,
   askConfidence,
   selectedCount,
@@ -149,6 +206,7 @@ export function usePracticeSession({
   onAnswerQueued,
   onQueuedAnswersSettled,
   pruneDailyPackOnQueue = false,
+  onRenewGuestStart,
 }: UsePracticeSessionOptions) {
   const [intervalPreview, setIntervalPreview] = useState<ConfidencePreview | null>(null);
   const [savedIds, setSavedIds] = useState<Set<string>>(() => new Set());
@@ -165,6 +223,21 @@ export function usePracticeSession({
   const [noteBusy, setNoteBusy] = useState(false);
   const [noteError, setNoteError] = useState<string | null>(null);
   const [noteOpen, setNoteOpen] = useState(false);
+  const [noteCaptureNotice, setNoteCaptureNotice] = useState<string | null>(null);
+  const [noteAppendRequest, setNoteAppendRequest] = useState<{
+    id: number;
+    itemId: string;
+    text: string;
+    message?: string | null;
+  } | null>(null);
+  const noteAppendSeqRef = useRef(0);
+  const questionHighlights = useQuestionHighlights({
+    act,
+    active,
+    itemId,
+    versionId,
+    preview,
+  });
   const [queuedCount, setQueuedCount] = useState(0);
   const [queuedVersionChanged, setQueuedVersionChanged] = useState(0);
   const [syncedResults, setSyncedResults] = useState<SyncedAnswerSummary[]>([]);
@@ -223,6 +296,8 @@ export function usePracticeSession({
 
   const onQueuedAnswersSettledRef = useRef(onQueuedAnswersSettled);
   onQueuedAnswersSettledRef.current = onQueuedAnswersSettled;
+  const onRenewGuestStartRef = useRef(onRenewGuestStart);
+  onRenewGuestStartRef.current = onRenewGuestStart;
 
   // Flush any previously queued offline answers on mount and when reconnecting.
   const flushQueued = useCallback(async () => {
@@ -378,11 +453,11 @@ export function usePracticeSession({
   useEffect(() => {
     if (!active || disableShortcuts) return;
     function onKey(event: KeyboardEvent) {
-      if (document.querySelector('[data-reading-popover="true"]')) return;
       const target = event.target instanceof HTMLElement ? event.target : null;
-      const active = target ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
-      const isTextField = Boolean(target?.closest('input,select,textarea,[contenteditable=true]'));
-      const isToolFocused = Boolean(active?.closest('[data-exam-tool="calculator"],[data-exam-tool="labs"]'));
+      // The reading popover only blocks shortcuts while focus is inside it.
+      if (hasOpenModal() || isReadingPopoverFocused(target) || isHighlightModeActive() || isQuestionNavigatorOpen()) return;
+      const isTextField = isEditableTarget(target);
+      const isToolFocused = isExamToolTarget(target);
       const isInteractive = Boolean(target?.closest('button,a,summary'));
       const isRadio = target?.getAttribute('role') === 'radio';
 
@@ -595,8 +670,71 @@ export function usePracticeSession({
     [act, noteBusy, preview],
   );
 
+  const appendToNote = useCallback(
+    async (targetItemId: string, snippet: string, currentDraft?: string | null) => {
+      const existing = currentDraft ?? notesByItemId[targetItemId] ?? '';
+      const result = appendNoteSnippet(existing, snippet, MAX_QUESTION_NOTE_LENGTH);
+      if (result.status === 'empty') return;
+
+      if (result.status === 'full') {
+        const msg = 'Note is at the 1,000-character limit. Edit or shorten it before adding more.';
+        setNoteCaptureNotice(msg);
+        setNoteOpen(true);
+        setSourcesOpen(false);
+        setReportOpen(false);
+        announcePolite(msg);
+        return;
+      }
+
+      const msg =
+        result.status === 'truncated'
+          ? 'Added to note (trimmed to 1,000 characters).'
+          : 'Added to note.';
+
+      if (noteOpen) {
+        noteAppendSeqRef.current += 1;
+        setNoteAppendRequest({
+          id: noteAppendSeqRef.current,
+          itemId: targetItemId,
+          text: result.nextNote,
+          message: msg,
+        });
+        setNoteCaptureNotice(msg);
+        announcePolite(msg);
+        return;
+      }
+
+      const ok = await saveNote(targetItemId, result.nextNote);
+      if (ok) {
+        setNoteCaptureNotice(msg);
+        announcePolite(msg);
+      } else {
+        noteAppendSeqRef.current += 1;
+        setNoteAppendRequest({
+          id: noteAppendSeqRef.current,
+          itemId: targetItemId,
+          text: result.nextNote,
+          message: 'Could not save automatically. Save your note below.',
+        });
+        setNoteOpen(true);
+        setSourcesOpen(false);
+        setReportOpen(false);
+      }
+    },
+    [announcePolite, noteOpen, notesByItemId, saveNote],
+  );
+
   const hydrateRevealMeta = useCallback(
-    (targetItemId: string, meta: {saved?: boolean; note?: string | null; tags?: string[]}) => {
+    (
+      targetItemId: string,
+      meta: {
+        versionId?: string;
+        saved?: boolean;
+        note?: string | null;
+        tags?: string[];
+        highlights?: QuestionHighlights | null;
+      },
+    ) => {
       if (typeof meta.saved === 'boolean') {
         setSavedIds((prev) => {
           const next = new Set(prev);
@@ -614,8 +752,11 @@ export function usePracticeSession({
       if (Array.isArray(meta.tags)) {
         setItemTagsByItemId((prev) => ({...prev, [targetItemId]: meta.tags!}));
       }
+      if (meta.versionId && meta.highlights) {
+        questionHighlights.hydrateHighlights(targetItemId, meta.versionId, meta.highlights);
+      }
     },
-    [ensureBookmarkTagsLoaded],
+    [ensureBookmarkTagsLoaded, questionHighlights],
   );
 
   const toggleSources = useCallback(() => {
@@ -638,15 +779,155 @@ export function usePracticeSession({
   }, []);
 
   const resetForNextQuestion = useCallback(() => {
+    questionHighlights.flushAllPending();
     setSourcesOpen(false);
     setReportOpen(false);
     setNoteOpen(false);
     setNoteError(null);
+    setNoteCaptureNotice(null);
+    setNoteAppendRequest(null);
     setSaveError(null);
     setTagError(null);
     setSyncState(null);
     setDeferredLocal(false);
-  }, []);
+  }, [questionHighlights]);
+
+  const applyAnswerResult = useCallback(
+    <T extends {saved?: boolean; note?: string | null; tags?: string[]; highlights?: QuestionHighlights | null}>(
+      payload: OfflineAnswerPayload,
+      result: {ok: true; data: T} | (ActionFailure & {skippable?: boolean}),
+      {
+        setError,
+        setSkippable,
+      }: {
+        setError: (error: string | null) => void;
+        setSkippable: (skippable: boolean) => void;
+      },
+    ): boolean => {
+      if (!result.ok) {
+        const msg = handleAnswerFailure(payload, result);
+        setError(msg || null);
+        setSkippable('skippable' in result && Boolean(result.skippable));
+        return false;
+      }
+      setSyncState('saved');
+      hydrateRevealMeta(payload.itemId, {
+        versionId: payload.versionId,
+        saved: result.data.saved,
+        note: result.data.note,
+        tags: result.data.tags,
+        highlights: result.data.highlights,
+      });
+      return true;
+    },
+    [handleAnswerFailure, hydrateRevealMeta],
+  );
+
+  const onToggleSave = useCallback(() => {
+    if (itemId) void toggleSave(itemId);
+  }, [itemId, toggleSave]);
+
+  const onToggleTag = useCallback(
+    (tagKey: string) => (itemId ? toggleItemTag(itemId, tagKey) : Promise.resolve(false)),
+    [itemId, toggleItemTag],
+  );
+
+  const onCreateTag = useCallback(
+    (label: string) =>
+      itemId
+        ? createAndAttachTag(itemId, label)
+        : Promise.resolve({ok: false as const, message: 'No active question.'}),
+    [createAndAttachTag, itemId],
+  );
+
+  const onRenewGuest = useCallback(() => {
+    onRenewGuestStartRef.current?.();
+    void renewGuestAndFlush();
+  }, [renewGuestAndFlush]);
+
+  const onFlushQueued = useCallback(() => {
+    void flushQueued();
+  }, [flushQueued]);
+
+  const onSaveNote = useCallback(
+    (text: string) => (itemId ? saveNote(itemId, text) : Promise.resolve(false)),
+    [itemId, saveNote],
+  );
+
+  const saved = Boolean(itemId && savedIds.has(itemId));
+  const assignedTags = itemId ? itemTagsByItemId[itemId] : undefined;
+  const note = itemId ? notesByItemId[itemId] : undefined;
+  const useGuestRenewal = canRenewGuest || !canEmailSignIn;
+
+  const shellProps = useMemo<PracticeSessionShellBundle>(
+    () => ({
+      questionRoot,
+      saved,
+      onToggleSave,
+      saveBusy,
+      saveError,
+      bookmarkTags,
+      assignedTags,
+      tagBusyByKey,
+      tagError,
+      onToggleTag,
+      onCreateTag,
+      queuedCount,
+      queuedVersionChanged,
+      sessionExpired,
+      useGuestRenewal,
+      renewBusy,
+      renewError,
+      onRenewGuest,
+      deferredLocal,
+      syncState,
+      flushing,
+      onFlushQueued,
+      sourcesOpen,
+      reportOpen,
+      noteOpen,
+      note,
+      noteBusy,
+      noteError,
+      onToggleSources: toggleSources,
+      onToggleReport: toggleReport,
+      onToggleNote: toggleNote,
+      onSaveNote,
+    }),
+    [
+      assignedTags,
+      bookmarkTags,
+      deferredLocal,
+      flushing,
+      note,
+      noteBusy,
+      noteError,
+      noteOpen,
+      onCreateTag,
+      onFlushQueued,
+      onRenewGuest,
+      onSaveNote,
+      onToggleSave,
+      onToggleTag,
+      queuedCount,
+      queuedVersionChanged,
+      renewBusy,
+      renewError,
+      reportOpen,
+      saveBusy,
+      saveError,
+      saved,
+      sessionExpired,
+      sourcesOpen,
+      syncState,
+      tagBusyByKey,
+      tagError,
+      toggleNote,
+      toggleReport,
+      toggleSources,
+      useGuestRenewal,
+    ],
+  );
 
   return {
     questionRoot,
@@ -666,8 +947,15 @@ export function usePracticeSession({
     noteBusy,
     noteError,
     noteOpen,
+    noteCaptureNotice,
+    noteAppendRequest,
     toggleNote,
     saveNote,
+    appendToNote,
+    highlights: questionHighlights.highlights,
+    highlightSyncStatus: questionHighlights.syncStatus,
+    updateStemHighlights: questionHighlights.updateStemHighlights,
+    updateRationaleHighlights: questionHighlights.updateRationaleHighlights,
     hydrateRevealMeta,
     queuedCount,
     queuedVersionChanged,
@@ -688,10 +976,12 @@ export function usePracticeSession({
     renewGuestAndFlush,
     enqueueOfflineAnswer,
     handleAnswerFailure,
+    applyAnswerResult,
     sourcesOpen,
     reportOpen,
     toggleSources,
     toggleReport,
     resetForNextQuestion,
+    shellProps,
   };
 }

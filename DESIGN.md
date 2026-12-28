@@ -15,7 +15,7 @@ Single source of truth for the student app and the review desk. Matches `app/glo
 1. **One job per screen**, and its primary button above the fold.
 2. **Numbers before sentences.** A count, ring, or bar says it faster than a paragraph.
 3. **Red and the red pen mean marks lost. Wins get the blue pen.**
-4. **A paper hides the app.** No brand bar or bottom tabs while answering or on focus paths (`/study`, `/hunt`, `/practice`, `/diagnostic`, `/recheck`, `/blind`, `/bank/practice`, `/onboarding`, `/mock`, `/mock/review`).
+4. **A paper hides the app.** No brand bar or bottom tabs while answering or on focus paths (`/study`, `/hunt`, `/practice`, `/diagnostic`, `/recheck`, `/blind`, `/bank/practice`, `/onboarding`, `/mock`, `/mock/result`, `/mock/review`).
 5. **One name per place.** The bottom-nav tab label and the page H1 match (`Home`, `Questions`, `My tests`, `Mark sheet`).
 
 ## Typography
@@ -51,6 +51,7 @@ All colours come from CSS variables in `app/globals.css`. No hard-coded hex, `rg
 | `--trap-soft` | `#FDECEE` | `#3A1A20` | wrong option / trap pill fill |
 | `--ok` / `--chart-right` | `#1F7A4D` | `#7CD3A4` | right answers (always paired with word or icon) |
 | `--ok-soft` | `#E4F3EA` | `#17301F` | right option fill |
+| `--stem-highlight` | `#FEF3C7` | `#423718` | stem text highlight in practice and review |
 | `--ink-blue-soft` | `#A9B7E8` | `#3C4A85` | soft blue-pen decorative marks |
 | `--chart-hold` | `#5A73CC` | `#6D82D4` | upcoming scheduled review bars (≥ 3:1 on `--bg`, `--surface`, `--surface-2`) |
 | `--chart-unseen` | `var(--control-border)` | `var(--control-border)` | unseen concept matrix cells and legend swatches (≥ 3:1 on `--surface`) |
@@ -126,16 +127,16 @@ Each subject has one mark: a Lucide glyph in the subject's own colour with a sho
 
 ## Component specs & states
 
-Live specimens for every primitive and chart live in `/kit`, and all 23 student routes live in `/preview/[screen]` (both gated behind `LOCAL_KIT=1`). `tests/design-tokens.test.mjs` fails the build if any `components/ui/*`, `components/student/charts/*`, or `app/(student)/**/page.tsx` file is unregistered or missing from `DESIGN.md`.
+Live specimens for every primitive and chart live in `/kit`, and all 24 student routes live in `/preview/[screen]` (both gated behind `LOCAL_KIT=1`). `tests/design-tokens.test.mjs` fails the build if any `components/ui/*`, `components/student/charts/*`, or `app/(student)/**/page.tsx` file is unregistered or missing from `DESIGN.md`.
 
 ### UI primitives (`components/ui/*`)
 
 | Module | Exports | Key props & states |
 |---|---|---|
 | `AppBar` | `AppBar` | `title`, `as`, `backHref`, `backLabel`, `lead`, `right`; 52px mobile bar. |
-| `StudentAppBar` | `StudentAppBar` | Production chrome bar; hides on all 10 focus paths (`/study`, `/hunt`, `/practice`, `/diagnostic`, `/recheck`, `/blind`, `/bank/practice`, `/onboarding`, `/mock`, `/mock/review`); renders mobile Settings gear on every non-focus route plus optional Guide (`showGuide`); supports `pathnameOverride` and `inline` for QA. |
+| `StudentAppBar` | `StudentAppBar` | Production chrome bar; hides on all 11 focus paths (`/study`, `/hunt`, `/practice`, `/diagnostic`, `/recheck`, `/blind`, `/bank/practice`, `/onboarding`, `/mock`, `/mock/result`, `/mock/review`); renders mobile Settings gear on every non-focus route plus optional Guide (`showGuide`); supports `pathnameOverride` and `inline` for QA. |
 | `BookmarkButton` | `BookmarkButton` | Save toggle for a question: a constant `Save` label with `aria-pressed`, and a filled icon when saved. `itemLabel` names the question in lists. |
-| `BottomNav` | `BottomNav`, `TopNav`, `isFocusPath`, `isActivePath` | 4 tabs (`Home`, `Questions`, `My tests`, `Mark sheet`); `TopNav` adds `Settings` (+ optional `Guide` via `showGuide`); hides on all 10 focus paths; supports `inline` and `activePath`. |
+| `BottomNav` | `BottomNav`, `TopNav`, `isFocusPath`, `isActivePath` | 4 tabs (`Home`, `Questions`, `My tests`, `Mark sheet`); `TopNav` adds `Settings` (+ optional `Guide` via `showGuide`); hides on all 11 focus paths; supports `inline` and `activePath`. |
 | `Button` | `Button`, `LinkButton`, `buttonClassName` | `variant`: `primary`, `secondary`, `ghost`, `danger-ghost`; `size`: `md` (44px), `lg` (52px full-width); `loading`, `disabled`. |
 | `Card` | `Card` | `as` (`div`/`section`/`article`), `padding`: `none`, `sm` (12px), `md` (20px), `lg` (24px). |
 | `Chip` | `Chip`, `Tag` | Interactive filter `Chip` (`selected`, `aria-pressed`, 44px target) and non-interactive pill `Tag`. |
@@ -172,8 +173,9 @@ Live specimens for every primitive and chart live in `/kit`, and all 23 student 
 | `CoverageBar` | Stacked percentage-width SVG bar (`right`, `wrong` hatch, `unseen`) + `CoverageLegend`; `role="img"` with `aria-label`. |
 | `AnswerStrip` | Answer-order glyph strip pairing shape (check, dashed circle, cross, ringed cross) with colour + `ChartTip`. |
 | `ChartTip` | Shared hover and keyboard-focus tooltip wrapper reading `data-tip` and `data-tip-label`. |
-| `AccuracyTrend` | Daily accuracy line with 14, 30 and 60 day chips, keyboard-focusable points and a **Show as table** disclosure; draws a line only after enough active days. |
-| `MockScoreTrend` | Submitted mock marks over time; each point links to that mock's review, with a **Show as table** disclosure. |
+| `TrendChartFrame` | Shared longitudinal trend chart frame separating a decorative `role="img"` SVG (linked via `aria-describedby`) from native HTML controls and a **Show as table** disclosure. |
+| `AccuracyTrend` | Daily accuracy line inside `TrendChartFrame` with 14, 30 and 60 day chips, pointer scrubbing, a native day slider with Previous and Next buttons, and a **Show as table** disclosure; draws a line only after enough active days. |
+| `MockScoreTrend` | Submitted mock marks over time inside `TrendChartFrame`. Full mocks and custom blocks can be shown apart and use solid and hollow points. Previous and Next buttons and native links open each score report, with a **Show as table** disclosure. |
 | `ConceptExplorer` | Filterable, keyboard-navigable `role="group"` button grid with roving `tabIndex`, per-cell SVG state marks, docked inspector strip, search input, and `CoverageBar` list. |
 
 ## Accessibility & craft rules

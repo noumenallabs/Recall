@@ -9,6 +9,7 @@ import {BANK_DIFFICULTIES,BANK_SOURCES} from '../lib/paged-run';
 import {isAssignableBookmarkTagKey,sanitizeSavedTagFilter,validateBookmarkTagLabel} from '../lib/bookmark-tags';
 import {isCustomBlockSize,isValidCustomDuration} from '../lib/custom-block';
 import {isTextSizePref,isThemePref,TEXT_SIZE_COOKIE,THEME_COOKIE,type TextSizePref,type ThemePref} from '../lib/reading-prefs';
+import {normalizeQuestionHighlights,type QuestionHighlights} from '../lib/question-tools';
 
 // Every server action validates its input shape before any database call.
 // The database re-checks ownership, ranges and rate limits.
@@ -43,6 +44,8 @@ function fail(error:unknown):{ok:false;message:string;skippable?:boolean;session
    'recheck not open yet':'The recheck opens 30 days after your baseline.',
    'mock session not found':'That mock session could not be found.',
    'mock already submitted':'This mock has already been submitted.',
+   'mock already discarded':'This mock session has already been discarded.',
+   'mock is paused':'This mock is currently paused. Resume it before continuing.',
    'mock deadline passed':'The time limit for this mock has passed.',
    'undo not allowed in assessment mode':'Undo is disabled during baseline and recheck assessments.',
    'not allowed in assessment mode':'Skipping and pausing cards are disabled during baseline and recheck assessments.',
@@ -258,7 +261,7 @@ export async function prefetchDailyPackAction(){
  return run(async()=>{
   const daily=await traps.daily();
   if(!daily)return null;
-  return {items:daily.items,doneToday:daily.doneToday,size:daily.size};
+  return {items:daily.items,doneToday:daily.doneToday,size:daily.size,emptyReason:daily.emptyReason??null};
  });
 }
 export async function previewIntervalsAction(itemId:string){
@@ -368,6 +371,23 @@ export async function getQuestionNotesAction(itemIds:string[]|null=null){
  }
  return run(()=>traps.getQuestionNotes(itemIds));
 }
+export async function saveQuestionHighlightsAction(itemId:string,versionId:string,highlights:QuestionHighlights){
+ if(!uuid.test(itemId)||!uuid.test(versionId)||!highlights||typeof highlights!=='object')
+  return {ok:false,message:'Invalid highlights.'} as const;
+ const clean=normalizeQuestionHighlights(highlights);
+ if(clean.stem.length>100)return {ok:false,message:'Too many stem highlights.'} as const;
+ for(const ranges of Object.values(clean.rationales)){
+  if(ranges.length>100)return {ok:false,message:'Too many explanation highlights.'} as const;
+ }
+ return run(()=>traps.saveQuestionHighlights(itemId,versionId,clean));
+}
+export async function getQuestionHighlightsAction(itemIds:string[]|null=null){
+ if(itemIds!==null){
+  if(!Array.isArray(itemIds)||itemIds.length>200||itemIds.some(id=>typeof id!=='string'||!uuid.test(id)))
+   return {ok:false,message:'Invalid items.'} as const;
+ }
+ return run(()=>traps.getQuestionHighlights(itemIds));
+}
 export async function bankConceptsAction(subject:string){
  if(typeof subject!=='string'||!(traps.SUBJECTS as readonly string[]).includes(subject))
   return {ok:false,message:'Pick a subject.'} as const;
@@ -413,6 +433,28 @@ export async function bankSourceCountsAction(subjects:string[]|null,difficulty:t
   if(fresh!==null)return fresh;
   return traps.bankSourceCounts(clean);
  });
+}
+export async function bankBuilderCountsAction(input:{
+ subjects?:string[]|null;
+ difficulty?:traps.BankDifficulty;
+ savedTags?:string[]|null;
+ includeCounts?:boolean;
+ includeSavedTags?:boolean;
+}={}){
+ const clean=Array.isArray(input?.subjects)&&input.subjects.length>0
+  ?input.subjects.filter(s=>(traps.SUBJECTS as readonly string[]).includes(s))
+  :null;
+ const diff:traps.BankDifficulty=input?.difficulty&&BANK_DIFFICULTIES.includes(input.difficulty)?input.difficulty:'any';
+ const cleanSavedTags=sanitizeSavedTagFilter(input?.savedTags??null);
+ const includeCounts=input?.includeCounts!==false;
+ const includeSavedTags=Boolean(input?.includeSavedTags);
+ return run(()=>traps.bankBuilderCounts({
+  subjects:clean,
+  difficulty:diff,
+  savedTags:cleanSavedTags,
+  includeCounts,
+  includeSavedTags,
+ }));
 }
 export async function searchBankQuestionsAction(query:string,limit=8){
  if(typeof query!=='string')return {ok:false,message:'Enter a search query.'} as const;
@@ -541,6 +583,12 @@ export async function dismissCustomRunAction(runId:string){
  if(r.ok)revalidatePath('/bank');
  return r;
 }
+export async function listReleasedContrastSummariesAction(){
+ try{
+  const cards=await traps.listReleasedContrastSummaries();
+  return {ok:true as const,data:cards??[]};
+ }catch(e){return fail(e);}
+}
 export async function contrastCardForConceptAction(conceptIdVal:string){
  if(typeof conceptIdVal!=='string'||!conceptIdVal.trim())return {ok:false,message:'Invalid concept.'} as const;
  try{
@@ -638,6 +686,28 @@ export async function submitMockAction(sessionId:string){
  if(!uuid.test(sessionId))return {ok:false,message:'Invalid mock session.'} as const;
  const r=await run(()=>traps.submitMock(sessionId));
  if(r.ok)revalidatePath('/mock');
+ return r;
+}
+export async function pauseMockAction(sessionId:string){
+ if(!uuid.test(sessionId))return {ok:false,message:'Invalid mock session.'} as const;
+ const r=await run(()=>traps.pauseMock(sessionId));
+ if(r.ok)revalidatePath('/mock');
+ return r;
+}
+export async function resumeMockAction(sessionId:string){
+ if(!uuid.test(sessionId))return {ok:false,message:'Invalid mock session.'} as const;
+ const r=await run(()=>traps.resumeMock(sessionId));
+ if(r.ok)revalidatePath('/mock');
+ return r;
+}
+export async function discardMockAction(sessionId:string|null=null){
+ if(sessionId!==null&&!uuid.test(sessionId))return {ok:false,message:'Invalid mock session.'} as const;
+ const r=await run(()=>traps.discardMock(sessionId));
+ if(r.ok){
+  revalidatePath('/mock');
+  revalidatePath('/bank');
+  revalidatePath('/progress');
+ }
  return r;
 }
 export async function diagnosticSummaryAction(kind:'baseline'|'recheck'){

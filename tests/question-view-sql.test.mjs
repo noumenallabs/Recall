@@ -523,3 +523,158 @@ test('traps.question_views contract, byte-for-byte parity with question_view, an
     'recheck_dropped_set payload must match traps.question_view',
   );
 });
+
+test('traps.question_views and traps.question_view read cached review metadata without touching gate.status or gate.reviews', async (t) => {
+  const {db} = await setupDb(true);
+  t.after(async () => {
+    await db.close();
+  });
+
+  const qvsDef = (
+    await db.query("select pg_get_functiondef('traps.question_views(uuid[])'::regprocedure) as def")
+  ).rows[0].def;
+  assert.doesNotMatch(qvsDef, /gate\.status\b/i, 'traps.question_views must not reference gate.status');
+  assert.doesNotMatch(qvsDef, /gate\.reviews\b/i, 'traps.question_views must not reference gate.reviews');
+
+  const qvDef = (
+    await db.query("select pg_get_functiondef('traps.question_view(uuid,text,jsonb)'::regprocedure) as def")
+  ).rows[0].def;
+  assert.doesNotMatch(qvDef, /gate\.status\b/i, 'traps.question_view must not reference gate.status');
+  assert.doesNotMatch(qvDef, /gate\.reviews\b/i, 'traps.question_view must not reference gate.reviews');
+});
+
+test('traps.published review_basis and reviewed_at update atomically across AI-to-clinician upgrades, later approvals, policy changes, disables, rejections, and release switches', async (t) => {
+  const {db, as, student, qRows} = await setupDb(true);
+  t.after(async () => {
+    assert.equal(Number((await db.query('select traps.published_drift() as n')).rows[0].n), 0, 'traps.published must stay at 0 drift');
+    await db.close();
+  });
+
+  const drift = async () => Number((await db.query('select traps.published_drift() as n')).rows[0].n);
+  const member = async ({role, model = null}) => {
+    const id = crypto.randomUUID();
+    await db.query('insert into recall_auth."user" (id, name, email) values ($1, $2, $3)', [id, role, `${id}@example.test`]);
+    await db.query(
+      'insert into gate.members (user_id, role, model, credential_verified_at) values ($1, $2, $3, now())',
+      [id, role, model],
+    );
+    return id;
+  };
+
+  const agent = (await db.query("select user_id from gate.members where role = 'agent_service' limit 1")).rows[0].user_id;
+  const rev1 = (await db.query("select user_id from gate.members where role = 'reviewer' order by user_id limit 1")).rows[0].user_id;
+  const rev2 = (await db.query("select user_id from gate.members where role = 'reviewer' order by user_id offset 1 limit 1")).rows[0].user_id;
+  const rev3 = await member({role: 'reviewer'});
+  const lead = (await db.query("select user_id from gate.members where role = 'lead_reviewer' limit 1")).rows[0].user_id;
+  const admin = await member({role: 'admin'});
+  const ai1 = await member({role: 'ai_reviewer', model: 'claude-opus-5-5'});
+  const ai2 = await member({role: 'ai_reviewer', model: 'claude-sonnet-5-5'});
+
+  // Import a fresh question and approve it via two AI model families first.
+  const aiBody = mkQ('MED-qv-ai-upgrade', 'MED-qv-1');
+  await as(agent, 'recall_agent', 'select * from study_api.import_draft_packet($1, $2::jsonb)', [
+    'qv-ai-upgrade',
+    JSON.stringify([aiBody]),
+  ]);
+  const {item_id: itemId, version_id: versionId} = (
+    await db.query("select item_id, version_id from gate.draft_packet_entries where record_key = 'MED-qv-ai-upgrade'")
+  ).rows[0];
+
+  await as(ai1, 'recall_ai_reviewer', 'select study_api.submit_ai_review($1, $2, $3, $4)', [versionId, 'approve', 'AI 1 ok', 1]);
+  await as(ai2, 'recall_ai_reviewer', 'select study_api.submit_ai_review($1, $2, $3, $4)', [versionId, 'approve', 'AI 2 ok', 1]);
+  await as(lead, 'recall_lead', 'select study_api.attest_rights($1, $2)', [versionId, 'Rights ok']);
+
+  const allVersions = (await db.query('select version_id from gate.draft_packet_entries')).rows.map((r) => r.version_id);
+  await as(admin, 'recall_lead', 'select study_api.release($1::uuid[])', [allVersions]);
+  assert.equal(await drift(), 0, 'drift must be 0 after initial AI release');
+
+  const readPublishedAndView = async (id) => {
+    const pub = (await db.query('select review_basis, reviewed_at, concept_id, body from traps.published where item_id = $1', [id])).rows[0] ?? null;
+    const views = await db.transaction(async (tx) => {
+      await tx.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({sub: student})]);
+      const batch = (await tx.query('select view from traps.question_views($1::uuid[])', [[id]])).rows[0]?.view ?? null;
+      const single = pub
+        ? (await tx.query('select traps.question_view($1::uuid, $2, $3::jsonb) as v', [id, pub.concept_id, JSON.stringify(pub.body)])).rows[0]?.v ?? null
+        : (await tx.query("select traps.question_view($1::uuid, 'MED-qv-1', '{}'::jsonb) as v", [id])).rows[0]?.v ?? null;
+      return {batch, single};
+    });
+    assert.equal(JSON.stringify(views.batch), JSON.stringify(views.single), 'batch and single question view must match');
+    return {pub, view: views.batch};
+  };
+
+  const afterAi = await readPublishedAndView(itemId);
+  assert.equal(afterAi.pub.review_basis, 'ai');
+  assert.equal(afterAi.view.reviewBasis, 'ai');
+  const aiReviewedAt = new Date(afterAi.pub.reviewed_at).getTime();
+  assert.ok(Number.isFinite(aiReviewedAt), 'AI-approved item must have a non-null reviewed_at');
+  assert.equal(new Date(afterAi.view.reviewedAt).getTime(), aiReviewedAt);
+
+  // 1. Clinician approvals upgrade review_basis from 'ai' to 'clinician' and advance reviewed_at atomically.
+  await db.query(
+    `insert into gate.reviews (version_id, reviewer_id, lead_at_review, decision, rationale, created_at)
+     values ($1, $2, false, 'approve', 'Clinician 1 ok', now() + interval '1 minute')`,
+    [versionId, rev1],
+  );
+  assert.equal(await drift(), 0, 'drift must be 0 after first clinician approval');
+  const afterFirstClinician = await readPublishedAndView(itemId);
+  assert.equal(afterFirstClinician.pub.review_basis, 'ai', 'single clinician review keeps basis as ai');
+  const firstClinicianAt = new Date(afterFirstClinician.pub.reviewed_at).getTime();
+  assert.ok(firstClinicianAt > aiReviewedAt, 'later approval must advance reviewed_at immediately');
+  assert.equal(new Date(afterFirstClinician.view.reviewedAt).getTime(), firstClinicianAt);
+
+  await db.query(
+    `insert into gate.reviews (version_id, reviewer_id, lead_at_review, decision, rationale, created_at)
+     values ($1, $2, false, 'approve', 'Clinician 2 ok', now() + interval '2 minutes')`,
+    [versionId, rev2],
+  );
+  assert.equal(await drift(), 0, 'drift must be 0 after second clinician approval');
+  const afterClinicianUpgrade = await readPublishedAndView(itemId);
+  assert.equal(afterClinicianUpgrade.pub.review_basis, 'clinician', 'two clinician approvals must upgrade review_basis to clinician');
+  assert.equal(afterClinicianUpgrade.view.reviewBasis, 'clinician');
+  const clinicianAt = new Date(afterClinicianUpgrade.pub.reviewed_at).getTime();
+  assert.ok(clinicianAt > firstClinicianAt, 'reviewed_at must reflect the latest approval');
+
+  // 2. Adding an even later approval timestamp updates reviewed_at atomically.
+  await db.query(
+    `insert into gate.reviews (version_id, reviewer_id, lead_at_review, decision, rationale, created_at)
+     values ($1, $2, false, 'approve', 'Clinician 3 ok', now() + interval '5 minutes')`,
+    [versionId, rev3],
+  );
+  assert.equal(await drift(), 0, 'drift must be 0 after third approval timestamp advance');
+  const afterLaterApproval = await readPublishedAndView(itemId);
+  assert.ok(
+    new Date(afterLaterApproval.pub.reviewed_at).getTime() > clinicianAt,
+    'later approval timestamp must update traps.published.reviewed_at',
+  );
+  assert.equal(
+    new Date(afterLaterApproval.view.reviewedAt).getTime(),
+    new Date(afterLaterApproval.pub.reviewed_at).getTime(),
+  );
+
+  // 3. AI policy tightening, AI reviewer disable, rejection, and release switch all preserve 0 drift.
+  await db.query('update gate.ai_policy set min_families = 3');
+  assert.equal(await drift(), 0, 'drift must be 0 after AI policy update');
+  await db.query('update gate.ai_policy set min_families = 2');
+  assert.equal(await drift(), 0, 'drift must be 0 after AI policy restore');
+
+  await db.query('update recall_auth."user" set "disabledAt" = now() where id = $1', [ai1]);
+  assert.equal(await drift(), 0, 'drift must be 0 after disabling AI reviewer');
+
+  // Rejecting the item removes it from traps.published with 0 drift.
+  const rev4 = await member({role: 'reviewer'});
+  await db.query(
+    `insert into gate.reviews (version_id, reviewer_id, lead_at_review, decision, rationale, created_at)
+     values ($1, $2, false, 'reject', 'Needs revision', now() + interval '6 minutes')`,
+    [versionId, rev4],
+  );
+  assert.equal(await drift(), 0, 'drift must be 0 after rejection');
+  const afterReject = await readPublishedAndView(itemId);
+  assert.equal(afterReject.pub, null, 'rejected item must be removed from traps.published');
+  assert.equal(afterReject.view, null);
+
+  // Release switch back to original versions keeps 0 drift.
+  const originalVersions = qRows.map((r) => r.version_id);
+  await as(lead, 'recall_lead', 'select study_api.release($1::uuid[])', [originalVersions]);
+  assert.equal(await drift(), 0, 'drift must be 0 after release switch');
+});
+

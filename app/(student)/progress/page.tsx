@@ -1,6 +1,6 @@
 import {Suspense} from 'react';
 import type {Metadata} from 'next';
-import {progressBundle, requireStudent} from '../../../lib/traps';
+import {progressBundle, runAsStudent} from '../../../lib/traps';
 import {onboardingEnabled} from '../../../lib/onboarding';
 import {computeMissedDays} from '../../../lib/countdown-planner';
 import {ProgressView} from '../../../components/student/ProgressView';
@@ -13,7 +13,7 @@ export const dynamic = 'force-dynamic';
 
 async function ProgressContent() {
   const obOn = onboardingEnabled();
-  const bundle = await progressBundle();
+  const bundle = await runAsStudent(() => progressBundle());
   const data = bundle?.progress ?? null;
   const h = bundle?.home ?? null;
   const ob = bundle?.onboarding ?? null;
@@ -45,14 +45,13 @@ async function ProgressContent() {
         activityDays={act}
         readiness={readiness}
         recentMocks={recentMocks}
-        concepts={ov?.concepts ?? []}
+        conceptCount={bundle?.conceptCount ?? ov?.concepts?.length ?? 0}
       />
     </>
   );
 }
 
-export default async function ProgressPage() {
-  await requireStudent();
+export default function ProgressPage() {
   return (
     <main id="main-content" tabIndex={-1} className="student-main">
       <Suspense fallback={<ProgressSkeleton />}>

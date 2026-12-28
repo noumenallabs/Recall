@@ -6,7 +6,10 @@ import {test} from 'node:test';
 import {
   conceptPracticeHref,
   MAX_INLINE_CONCEPTS,
+  parsePracticeOrigin,
+  practiceHref,
   rankWeakConcepts,
+  resolveSubjectPracticeAction,
   subjectConceptMapHref,
   subjectConfidentMissesHref,
   subjectFixMistakesHref,
@@ -49,10 +52,108 @@ test('drilldown link helpers build canonical practice and bank URLs', () => {
   );
   assert.equal(subjectFixMistakesHref('Obstetrics & Gynaecology'), '/bank/practice?subject=Obstetrics+%26+Gynaecology&filter=wrong');
   assert.equal(
+    subjectFixMistakesHref('Obstetrics & Gynaecology', 'progress'),
+    '/bank/practice?subject=Obstetrics+%26+Gynaecology&filter=wrong&from=progress',
+  );
+  assert.equal(
+    conceptPracticeHref('Pharmacology', {conceptId: 'PHR-cholin', total: 5, answered: 5, correct: 1, wrong: 4}, 'progress'),
+    '/bank/practice?subject=Pharmacology&concept=PHR-cholin&filter=wrong&from=progress',
+  );
+  assert.equal(
+    practiceHref({subject: 'Medicine'}, 'unseen', 20, 'progress'),
+    '/bank/practice?subject=Medicine&filter=unseen&size=20&from=progress',
+  );
+  assert.equal(
+    practiceHref({subject: 'Medicine'}, 'unseen', 20),
+    '/bank/practice?subject=Medicine&filter=unseen&size=20',
+  );
+  assert.equal(
     subjectConfidentMissesHref('Obstetrics & Gynaecology'),
     '/practice?queue=confident_misses&subject=Obstetrics%20%26%20Gynaecology',
   );
   assert.equal(subjectConceptMapHref('Obstetrics & Gynaecology'), '/bank/Obstetrics%20%26%20Gynaecology');
+});
+
+test('resolveSubjectPracticeAction adapts to wrong, unseen, all, and empty states with optional origin', () => {
+  // Wrong answers exist -> Fix mistakes (N)
+  assert.deepEqual(
+    resolveSubjectPracticeAction(
+      'Pharmacology',
+      [
+        {total: 5, answered: 5, wrong: 2},
+        {total: 4, answered: 1, wrong: 1},
+      ],
+      'progress',
+    ),
+    {
+      filter: 'wrong',
+      count: 3,
+      label: 'Fix mistakes (3)',
+      href: '/bank/practice?subject=Pharmacology&filter=wrong&from=progress',
+    },
+  );
+
+  // Zero wrong and unseen questions exist -> New questions (N)
+  assert.deepEqual(
+    resolveSubjectPracticeAction(
+      'Anatomy',
+      [
+        {total: 5, answered: 5, wrong: 0},
+        {total: 6, answered: 2, wrong: 0},
+      ],
+      'progress',
+    ),
+    {
+      filter: 'unseen',
+      count: 4,
+      label: 'New questions (4)',
+      href: '/bank/practice?subject=Anatomy&filter=unseen&from=progress',
+    },
+  );
+
+  // Zero wrong and zero unseen -> Practise all (N)
+  assert.deepEqual(
+    resolveSubjectPracticeAction(
+      'Biochemistry',
+      [
+        {total: 5, answered: 5, wrong: 0},
+        {total: 3, answered: 3, wrong: 0},
+      ],
+      'progress',
+    ),
+    {
+      filter: 'all',
+      count: 8,
+      label: 'Practise all (8)',
+      href: '/bank/practice?subject=Biochemistry&filter=all&from=progress',
+    },
+  );
+
+  // Omitting origin omits from=progress
+  assert.deepEqual(
+    resolveSubjectPracticeAction('Biochemistry', [{total: 5, answered: 2, wrong: 0}]),
+    {
+      filter: 'unseen',
+      count: 3,
+      label: 'New questions (3)',
+      href: '/bank/practice?subject=Biochemistry&filter=unseen',
+    },
+  );
+
+  // Empty concepts or zero total questions -> null
+  assert.equal(resolveSubjectPracticeAction('Pathology', [], 'progress'), null);
+  assert.equal(resolveSubjectPracticeAction('Pathology', [{total: 0, answered: 0, wrong: 0}], 'progress'), null);
+});
+
+test('parsePracticeOrigin strictly allowlists progress and rejects unknown or external values', () => {
+  assert.equal(parsePracticeOrigin('progress'), 'progress');
+  assert.equal(parsePracticeOrigin(undefined), null);
+  assert.equal(parsePracticeOrigin(null), null);
+  assert.equal(parsePracticeOrigin(''), null);
+  assert.equal(parsePracticeOrigin('review'), null);
+  assert.equal(parsePracticeOrigin('/progress'), null);
+  assert.equal(parsePracticeOrigin('https://evil.example'), null);
+  assert.equal(parsePracticeOrigin('//evil.example'), null);
 });
 
 test('Mark sheet drilldown preserves on-demand loading, ARIA disclosure attributes, and 44px targets', () => {
@@ -71,6 +172,16 @@ test('Mark sheet drilldown preserves on-demand loading, ARIA disclosure attribut
   assert.match(drilldown, /role="alert"/);
   assert.match(drilldown, />[\s\n]*Retry[\s\n]*</);
   assert.match(drilldown, /slice\(0,\s*MAX_INLINE_CONCEPTS\)/);
+  assert.match(drilldown, /resolveSubjectPracticeAction\(subject,\s*entry\.concepts,\s*'progress'\)/);
+  assert.match(drilldown, /conceptPracticeHref\(subject,\s*c,\s*'progress'\)/);
+  assert.doesNotMatch(drilldown, /subjectFixMistakesHref/);
+  assert.match(drilldown, /isLoading \?\s*\(\s*<Skeleton/);
+
+  const bankPracticePage = src('app/(student)/bank/practice/page.tsx');
+  assert.match(bankPracticePage, /parsePracticeOrigin\(one\(q\.from\)\)/);
+  assert.match(bankPracticePage, /origin === 'progress' \? '\/progress' : subjectHref/);
+  assert.match(bankPracticePage, /origin === 'progress' \? 'Back to Mark sheet'/);
+  assert.match(bankPracticePage, /origin \?\? undefined/);
 
   const progressTabs = src('components/student/ProgressTabs.tsx');
   assert.match(progressTabs, /aria-expanded=\{isOpen\}/);

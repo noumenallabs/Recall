@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {
+  deferPracticeItem,
   formatReviewDue,
   getSubmitButtonLabel,
   resolveBankSummaryNextBatch,
@@ -319,6 +320,7 @@ test('PracticeSessionShell and StudyFlow share PracticeStickyFooter without dupl
   const shell = src('components/student/PracticeSessionShell.tsx');
   const study = src('components/student/StudyFlow.tsx');
   const footer = src('components/student/PracticeStickyFooter.tsx');
+  const stickyHook = src('components/student/useStickyFooterHeight.ts');
 
   assert.match(shell, /<PracticeStickyFooter\b/);
   assert.doesNotMatch(shell, /className="student-sticky q2-sticky"/);
@@ -327,9 +329,10 @@ test('PracticeSessionShell and StudyFlow share PracticeStickyFooter without dupl
   assert.doesNotMatch(study, /className="student-sticky q2-sticky"/);
 
   assert.match(footer, /<Sheet\b/);
-  assert.match(footer, /ResizeObserver/);
-  assert.match(footer, /--sticky-footer-h/);
+  assert.match(footer, /useStickyFooterHeight/);
   assert.match(footer, /getFooterShortcuts/);
+  assert.match(stickyHook, /ResizeObserver/);
+  assert.match(stickyHook, /--sticky-footer-h/);
 });
 
 test('globals.css defines --sticky-footer-h fallback and uses var(--surface) for .student-sticky in dark mode', () => {
@@ -384,4 +387,266 @@ test('SettingsForm flushes pending numeric saves on blur, pagehide, visibilitych
   assert.match(settings, /onBlur=\{flushPendingNumericSave\}/);
   assert.match(settings, /addEventListener\('pagehide'/);
   assert.match(settings, /addEventListener\('visibilitychange'/);
+});
+
+test('practice live stopwatch and reveal pace badge wire ReadingControlsButton, QuizFlow, PracticeSessionShell, FocusHeader, and QuestionView', () => {
+  const readingBtn = src('components/student/ReadingControlsButton.tsx');
+  assert.match(readingBtn, /useSyncExternalStore\(subscribeReadingPrefs,\s*readShowTimerPref,/);
+  assert.match(readingBtn, /<p className="q2-reading__label">Timer<\/p>/);
+  assert.match(readingBtn, /label="Timer"/);
+  assert.match(readingBtn, /writeShowTimerPref/);
+
+  const quiz = src('components/student/QuizFlow.tsx');
+  assert.match(quiz, /useSyncExternalStore\(subscribeReadingPrefs,\s*readShowTimerPref,/);
+  assert.match(quiz, /const \[liveElapsedMs,\s*setLiveElapsedMs\] = useState\(0\)/);
+  assert.match(quiz, /const \[revealedElapsedMs,\s*setRevealedElapsedMs\] = useState<number \| null>\(null\)/);
+  assert.match(quiz, /if \(!questionActive \|\| !showTimer\) return;/);
+  assert.match(quiz, /document\.visibilityState === 'hidden'/);
+  assert.match(quiz, /setRevealedElapsedMs\(elapsedMs\)/);
+  assert.match(quiz, /elapsedMs=\{showTimer \? \(reveal \? \(revealedElapsedMs \?\? liveElapsedMs\) : liveElapsedMs\) : null\}/);
+  assert.match(quiz, /targetSeconds=\{getTargetSeconds\(exam\)\}/);
+  assert.match(quiz, /revealedElapsedMs=\{revealedElapsedMs\}/);
+
+  const shell = src('components/student/PracticeSessionShell.tsx');
+  assert.match(shell, /elapsedMs\?:\s*number \| null/);
+  assert.match(shell, /targetSeconds\?:\s*number/);
+  assert.match(shell, /revealedElapsedMs\?:\s*number \| null/);
+  assert.match(shell, /<FocusHeader[\s\S]*elapsedMs=\{elapsedMs\}[\s\S]*targetSeconds=\{targetSeconds\}/);
+  assert.match(shell, /<QuestionView[\s\S]*elapsedMs=\{revealedElapsedMs\}/);
+
+  const header = src('components/student/FocusHeader.tsx');
+  assert.match(header, /formatQuestionDuration/);
+  assert.match(header, /className="q2-header__timer ui-num"/);
+  assert.match(header, /data-overtime=\{isOvertime \? 'true' : undefined\}/);
+
+  const qv = src('components/student/QuestionView.tsx');
+  assert.match(qv, /formatPaceBadge\(elapsedMs,\s*getTargetSeconds\(exam\)/);
+  assert.match(qv, /className="mp-review-badge q2-pace-badge ui-small ui-num"/);
+  assert.match(qv, /data-pace=\{paceBadge\.pace\}/);
+});
+
+test('Sheet supports cancelable beforeClose on closeDialog and native dialog onCancel', () => {
+  const sheet = src('components/ui/Sheet.tsx');
+  assert.match(sheet, /beforeClose\?:\s*\(\)\s*=>\s*boolean/);
+  assert.match(sheet, /if\s*\(beforeClose && beforeClose\(\) === false\)\s*return;/);
+  assert.match(sheet, /function onCancel\(/);
+  assert.match(sheet, /if\s*\(beforeClose && beforeClose\(\) === false\)\s*\{\s*event\.preventDefault\(\);/);
+  assert.match(sheet, /onCancel=\{onCancel\}/);
+});
+
+test('PracticeSessionShell and PracticeStickyFooter persist note/report drafts, show unsaved badges, and guard Back, sheet close, and Next exits', () => {
+  const shell = src('components/student/PracticeSessionShell.tsx');
+  const footer = src('components/student/PracticeStickyFooter.tsx');
+  const issueForm = src('components/student/QuestionIssueForm.tsx');
+
+  // Reactive note and report drafts scoped to itemId/versionId replace noteDraftRef
+  assert.doesNotMatch(shell, /\bnoteDraftRef\b/);
+  assert.match(shell, /const \[noteDraft, setNoteDraft\] = useState<\{itemId: string; text: string\} \| null>\(null\)/);
+  assert.match(shell, /const \[reportDraft, setReportDraft\] = useState<\{itemId: string; versionId: string; draft: QuestionIssueDraft\} \| null>\(null\)/);
+  assert.match(shell, /hasUnsavedNote=\{hasUnsavedNote\}/);
+  assert.match(shell, /hasUnsavedReport=\{hasUnsavedReport\}/);
+  assert.match(shell, /onDiscardNoteDraft=\{\(\) => setNoteDraft\(null\)\}/);
+  assert.match(shell, /onDiscardReportDraft=\{\(\) => setReportDraft\(null\)\}/);
+  assert.match(shell, /initialDraft=\{activeReportDraft\}/);
+
+  // QuestionIssueForm lifts draft state and clears it on successful submission
+  assert.match(issueForm, /export type QuestionIssueDraft/);
+  assert.match(issueForm, /initialDraft\?:\s*QuestionIssueDraft \| null/);
+  assert.match(issueForm, /onDraftChange\?:\s*\(draft: QuestionIssueDraft \| null\) => void/);
+  assert.match(issueForm, /if\s*\(result\.ok\)\s*\{[\s\S]*onDraftChange\?\.\(null\);/);
+
+  // PracticeStickyFooter shows unsaved badges on More button, note row, and report row
+  assert.match(footer, /q2-sticky__more-dot/);
+  assert.match(footer, /More options, unsaved draft/);
+  assert.match(footer, /\{noteDirty \? <span className="q2-more-sheet__badge">Unsaved<\/span> : null\}/);
+  assert.match(footer, /\{reportDirty \? <span className="q2-more-sheet__badge">Unsaved<\/span> : null\}/);
+
+  // Back and Sheet beforeClose guard active dirty subviews with Keep editing / Keep draft / Discard
+  assert.match(footer, /beforeClose=\{handleBeforeSheetClose\}/);
+  assert.match(footer, /setPendingSubviewExit\('close'\)/);
+  assert.match(footer, /setPendingSubviewExit\('back'\)/);
+  assert.match(footer, /Keep editing/);
+  assert.match(footer, /Keep draft/);
+  assert.match(footer, /Discard/);
+
+  // Primary Next button and reveal Enter shortcut guard unsaved drafts with Review draft / Discard & continue
+  assert.match(footer, /onClick=\{handlePrimaryClick\}/);
+  assert.match(footer, /setConfirmNextWithDraft\(true\)/);
+  assert.match(footer, /Review draft/);
+  assert.match(footer, /Discard &amp; continue/);
+  assert.match(footer, /window\.addEventListener\('keydown', onKeyDown, true\)/);
+});
+
+test('all three practice flows pass session.shellProps to PracticeSessionShell without manual flat forwarding', () => {
+  for (const f of ['components/student/QuizFlow.tsx', 'components/student/StudyFlow.tsx', 'components/student/HuntFlow.tsx']) {
+    const content = src(f);
+    assert.match(content, /<PracticeSessionShell[\s\S]*?session=\{session\.shellProps\}/, `${f} should pass session={session.shellProps}`);
+    assert.doesNotMatch(content, /questionRoot=\{session\.questionRoot\}/, `${f} should not forward flat questionRoot`);
+    assert.doesNotMatch(content, /onToggleSources=\{session\.toggleSources\}/, `${f} should not forward flat onToggleSources`);
+    assert.doesNotMatch(content, /onToggleReport=\{session\.toggleReport\}/, `${f} should not forward flat onToggleReport`);
+  }
+});
+
+test('deferPracticeItem handles bury/suspend, guards concurrent locks, surfaces errors, and releases lock before advancing', async () => {
+  // 1. Bury releases sending.current and actionBusy before awaiting onSuccess (StudyFlow async next semantics)
+  const sending = {current: false};
+  let busyState = null;
+  let errorState = 'stale error';
+  const announced = [];
+  let lockInsideOnSuccess = null;
+  let bannerInsideOnSuccess = null;
+
+  const buried = await deferPracticeItem({
+    kind: 'bury',
+    itemId: 'item-1',
+    mode: 'daily',
+    act: {
+      buryItemAction: async () => ({ok: true}),
+      suspendItemAction: async () => { throw new Error('unexpected'); },
+    },
+    sending,
+    actionBusy: busyState,
+    setActionBusy: (v) => { busyState = v; },
+    setError: (v) => { errorState = v; },
+    announcePolite: (msg) => announced.push(msg),
+    onSuccess: async (meta) => {
+      lockInsideOnSuccess = {sending: sending.current, actionBusy: busyState};
+      bannerInsideOnSuccess = meta;
+    },
+  });
+
+  assert.equal(buried, true);
+  assert.equal(errorState, null);
+  assert.deepEqual(lockInsideOnSuccess, {sending: false, actionBusy: null});
+  assert.equal(bannerInsideOnSuccess.action, 'bury');
+  assert.equal(bannerInsideOnSuccess.bannerKind, 'skipped');
+  assert.equal(bannerInsideOnSuccess.banner.canUndo, true);
+  assert.equal(bannerInsideOnSuccess.banner.showPausedLink, undefined);
+  assert.deepEqual(announced, ['Skipped until tomorrow.']);
+  assert.equal(sending.current, false);
+  assert.equal(busyState, null);
+
+  // 2. Suspend sets paused banner with showPausedLink and surfaces failure errors cleanly
+  let suspendError = null;
+  let onSuccessCalled = false;
+  const failed = await deferPracticeItem({
+    kind: 'suspend',
+    itemId: 'item-2',
+    mode: 'daily',
+    act: {
+      buryItemAction: async () => ({ok: true}),
+      suspendItemAction: async () => ({ok: false, message: 'Could not pause card.'}),
+    },
+    sending,
+    actionBusy: null,
+    setActionBusy: (v) => { busyState = v; },
+    setError: (v) => { suspendError = v; },
+    announcePolite: () => { throw new Error('should not announce on failure'); },
+    onSuccess: () => { onSuccessCalled = true; },
+  });
+
+  assert.equal(failed, false);
+  assert.equal(suspendError, 'Could not pause card.');
+  assert.equal(onSuccessCalled, false);
+  assert.equal(sending.current, false);
+  assert.equal(busyState, null);
+
+  // 3. Guarded when sending.current is already true
+  sending.current = true;
+  let actionCalled = false;
+  const skipped = await deferPracticeItem({
+    kind: 'suspend',
+    itemId: 'item-3',
+    mode: 'daily',
+    act: {
+      buryItemAction: async () => ({ok: true}),
+      suspendItemAction: async () => { actionCalled = true; return {ok: true}; },
+    },
+    sending,
+    actionBusy: null,
+    setActionBusy: () => {},
+    setError: () => {},
+    announcePolite: () => {},
+    onSuccess: () => {},
+  });
+  assert.equal(skipped, false);
+  assert.equal(actionCalled, false);
+  sending.current = false;
+
+  // 4. Always resets lock in finally even if onSuccess throws
+  await assert.rejects(
+    deferPracticeItem({
+      kind: 'suspend',
+      itemId: 'item-4',
+      mode: 'daily',
+      act: {
+        buryItemAction: async () => ({ok: true}),
+        suspendItemAction: async () => ({ok: true}),
+      },
+      sending,
+      actionBusy: null,
+      setActionBusy: (v) => { busyState = v; },
+      setError: () => {},
+      announcePolite: () => {},
+      onSuccess: () => {
+        sending.current = true;
+        busyState = 'suspend';
+        throw new Error('boom');
+      },
+    }),
+    /boom/,
+  );
+  assert.equal(sending.current, false);
+  assert.equal(busyState, null);
+});
+
+test('resolveReviewShortcut maps P to prev in test and reveal phases while respecting shortcutsEnabled, shift, and locked guards', () => {
+  assert.deepEqual(resolveReviewShortcut({key: 'p'}, {phase: 'test', optionCount: 4, hasSelection: false}), {type: 'prev'});
+  assert.deepEqual(resolveReviewShortcut({key: 'P'}, {phase: 'test', optionCount: 4, hasSelection: true}), {type: 'prev'});
+  assert.deepEqual(resolveReviewShortcut({key: 'p'}, {phase: 'reveal', optionCount: 4, hasSelection: true}), {type: 'prev'});
+  assert.deepEqual(resolveReviewShortcut({key: 'P'}, {phase: 'reveal', optionCount: 4, hasSelection: true}), {type: 'prev'});
+
+  // Shift+P, shortcutsEnabled: false, locked (test), and editable targets do not trigger prev
+  assert.equal(resolveReviewShortcut({key: 'P', shiftKey: true}, {phase: 'test', optionCount: 4, hasSelection: false}), null);
+  assert.equal(resolveReviewShortcut({key: 'P', shiftKey: true}, {phase: 'reveal', optionCount: 4, hasSelection: true}), null);
+  assert.equal(resolveReviewShortcut({key: 'p'}, {phase: 'test', optionCount: 4, hasSelection: false, shortcutsEnabled: false}), null);
+  assert.equal(resolveReviewShortcut({key: 'p'}, {phase: 'reveal', optionCount: 4, hasSelection: true, shortcutsEnabled: false}), null);
+  assert.equal(resolveReviewShortcut({key: 'p'}, {phase: 'test', optionCount: 4, hasSelection: false, locked: true}), null);
+  assert.equal(resolveReviewShortcut({key: 'p', isEditableTarget: true}, {phase: 'reveal', optionCount: 4, hasSelection: true}), null);
+});
+
+test('QuizFlow, PracticeSessionShell, FocusHeader, PracticeStickyFooter, and Palette wire in-set question navigation and Previous controls', () => {
+  const quiz = src('components/student/QuizFlow.tsx');
+  assert.match(quiz, /const \[furthestIndex, setFurthestIndex\] = useState\(0\)/);
+  assert.match(quiz, /const \[snapshots, setSnapshots\] = useState<Record<string, AnsweredSnapshot>>\(\{\}\)/);
+  assert.match(quiz, /function goToIndex\(targetIndex: number\)/);
+  assert.match(quiz, /if \(index < furthestIndex && !reason\)\s*\{\s*goToIndex\(index \+ 1\);\s*return;\s*\}/);
+  assert.match(quiz, /latestAnsweredItemId/);
+  assert.match(quiz, /onPrev:\s*\(\)\s*=>\s*\{\s*if \(canPrev\) goToIndex\(index - 1\);\s*\}/);
+  assert.match(quiz, /navigableCount=\{navigableCount\}/);
+  assert.match(quiz, /segmentStates=\{segmentStates\}/);
+  assert.match(quiz, /onSelectQuestion=\{handleSelectQuestion\}/);
+
+  const shell = src('components/student/PracticeSessionShell.tsx');
+  assert.match(shell, /navigableCount\?: number/);
+  assert.match(shell, /segmentStates\?: ReadonlyArray<FocusSegmentState>/);
+  assert.match(shell, /onSelectQuestion\?: \(index: number\) => void/);
+  assert.match(shell, /canPrev\?: boolean/);
+  assert.match(shell, /onPrev\?: \(\) => void/);
+
+  const header = src('components/student/FocusHeader.tsx');
+  assert.match(header, /aria-current=\{isCurrent \? 'step' : undefined\}/);
+  assert.match(header, /<Sheet\b/);
+  assert.match(header, /<Palette\b/);
+  assert.match(header, /useContinuousBar = segmented && total > 25/);
+
+  const footer = src('components/student/PracticeStickyFooter.tsx');
+  assert.match(footer, /canPrev\?: boolean/);
+  assert.match(footer, /onPrev\?: \(\) => void/);
+  assert.match(footer, /className="q2-sticky__prev"/);
+  assert.match(footer, /aria-keyshortcuts=\{showShortcuts \? 'p' : undefined\}/);
+
+  const palette = src('components/ui/Palette.tsx');
+  assert.match(palette, /disabled\?: boolean/);
+  assert.match(palette, /disabled=\{Boolean\(item\.disabled\)\}/);
 });

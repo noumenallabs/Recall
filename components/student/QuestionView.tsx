@@ -1,20 +1,44 @@
-import {Fragment, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode, type Ref} from 'react';
+import {useEffect, useId, useRef, useState, type KeyboardEvent, type Ref} from 'react';
+import dynamic from 'next/dynamic';
 import {ChevronRight} from 'lucide-react';
 import {BookmarkButton} from '../ui/BookmarkButton';
 import {ConfidenceStrip} from '../ui/ConfidenceStrip';
 import {OptionButton} from '../ui/OptionButton';
-import {ShareBar} from '../ui/ShareBar';
 import {useAnnouncer} from '../ui/LiveRegion';
 import type {Confidence, ConfidencePreview} from '../ui/ConfidenceStrip';
 import type {OptionState} from '../ui/OptionButton';
-import type {Graded, StemFinding} from '../../lib/traps';
+import type {Graded} from '../../lib/traps';
 import type {BookmarkTag} from '../../lib/bookmark-tags';
-import {segmentStemText, type TextRange} from '../../lib/question-tools';
-import {BookmarkTagBar} from './BookmarkTagBar';
+import {formatPaceBadge, getTargetSeconds} from '../../lib/pacing';
+import type {TextRange} from '../../lib/question-tools';
 import {formatDay} from './format';
 import {HighlightableStem} from './HighlightableStem';
-import {QuestionIssueForm} from './QuestionIssueForm';
-import {QuestionNoteEditor, QuestionNotePreview} from './QuestionNoteEditor';
+import {LazyPanelBoundary, preloadWhenOnline} from './LazyPanelBoundary';
+import {QuestionNotePreview} from './QuestionNotePreview';
+import type {HighlightSyncStatus} from './useQuestionHighlights';
+
+const loadShareBar = () =>
+  import('../ui/ShareBar').then((mod) => mod.ShareBar);
+
+const loadBookmarkTagBar = () =>
+  import('./BookmarkTagBar').then((mod) => mod.BookmarkTagBar);
+
+const loadQuestionIssueForm = () =>
+  import('./QuestionIssueForm').then((mod) => mod.QuestionIssueForm);
+
+const loadQuestionNoteEditor = () =>
+  import('./QuestionNoteEditor').then((mod) => mod.QuestionNoteEditor);
+
+const PanelLoading = () => (
+  <p className="ui-small student-muted">
+    Loading…
+  </p>
+);
+
+const ShareBar = dynamic(loadShareBar, {ssr: false});
+const BookmarkTagBar = dynamic(loadBookmarkTagBar, {ssr: false});
+const QuestionIssueForm = dynamic(loadQuestionIssueForm, {ssr: false, loading: PanelLoading});
+const QuestionNoteEditor = dynamic(loadQuestionNoteEditor, {ssr: false, loading: PanelLoading});
 
 type GradeFeedback = Graded & {
   versionId?: string;
@@ -33,6 +57,11 @@ type QuestionViewProps = {
   onToggleEliminate?: (index: number) => void;
   highlights?: readonly TextRange[];
   onChangeHighlights?: (next: TextRange[]) => void;
+  rationaleHighlights?: Readonly<Record<string, readonly TextRange[]>>;
+  onChangeRationaleHighlights?: (optionIndex: number, next: TextRange[]) => void;
+  highlightSyncStatus?: HighlightSyncStatus;
+  onAddToNote?: (selectedText: string) => void;
+  noteCaptureNotice?: string | null;
   multiple?: boolean;
   stemRef?: Ref<HTMLHeadingElement>;
   stemLabel?: string;
@@ -62,6 +91,8 @@ type QuestionViewProps = {
   onCreateTag?: (label: string) => Promise<{ok: true; tag: BookmarkTag} | {ok: false; message: string}>;
   /** Sync badge for offline-queued vs saved answers (Phase 1 §4.11). */
   syncState?: 'saved' | 'local' | null;
+  /** Final active question time in ms for the reveal pace badge. */
+  elapsedMs?: number | null;
   /** Set after the answer is checked. Shows the verdict and the rationales. */
   reveal: GradeFeedback | null;
   /** When true, QuizFlow renders the sticky-bar Sources / Report controls and toggles open panels via props. */
@@ -164,45 +195,6 @@ function optionState(
   return 'idle';
 }
 
-export function renderStemWithFindings(
-  stem: string,
-  findings?: readonly StemFinding[] | null,
-  userHighlights?: readonly TextRange[] | null,
-): ReactNode {
-  const hasFindings = Boolean(findings && findings.length > 0);
-  const hasHighlights = Boolean(userHighlights && userHighlights.length > 0);
-  if (!hasFindings && !hasHighlights) return stem;
-  const segments = segmentStemText(stem, userHighlights, findings);
-  if (segments.length === 1 && !segments[0].isFinding && segments[0].userHighlightIndex === null) {
-    return stem;
-  }
-
-  return segments.map((seg, i) => {
-    if (seg.isFinding && seg.userHighlightIndex !== null) {
-      return (
-        <mark key={`fm-${i}`} className="mp-finding mp-stem-highlight--revealed">
-          {seg.text}
-        </mark>
-      );
-    }
-    if (seg.isFinding) {
-      return (
-        <mark key={`m-${i}`} className="mp-finding">
-          {seg.text}
-        </mark>
-      );
-    }
-    if (seg.userHighlightIndex !== null) {
-      return (
-        <mark key={`h-${i}`} className="mp-stem-highlight mp-stem-highlight--revealed">
-          {seg.text}
-        </mark>
-      );
-    }
-    return <Fragment key={`t-${i}`}>{seg.text}</Fragment>;
-  });
-}
-
 export function reviewSources(raw?: GradeFeedback['sources']) {
   return (raw ?? []).filter((source) => {
     try {
@@ -224,6 +216,11 @@ export function QuestionView({
   onToggleEliminate,
   highlights = [],
   onChangeHighlights,
+  rationaleHighlights,
+  onChangeRationaleHighlights,
+  highlightSyncStatus = 'idle',
+  onAddToNote,
+  noteCaptureNotice = null,
   multiple = false,
   stemRef,
   stemLabel,
@@ -248,6 +245,7 @@ export function QuestionView({
   onToggleTag,
   onCreateTag,
   syncState = null,
+  elapsedMs = null,
   reveal,
   externalMetaControls = false,
   sourcesOpen = false,
@@ -351,6 +349,17 @@ export function QuestionView({
   const optionShares = reveal?.optionShares && reveal.optionShares.attempts >= 50 ? reveal.optionShares : null;
   const shareByIndex = new Map((optionShares?.shares ?? []).map((s) => [s.optionIndex, s.pct]));
   const findings = reveal?.findings && reveal.findings.length > 0 ? reveal.findings : null;
+  const paceBadge = reveal
+    ? formatPaceBadge(elapsedMs, getTargetSeconds(exam), reveal.correct ? 'correct' : 'wrong')
+    : null;
+
+  useEffect(() => {
+    if (!reveal) return;
+    if (optionShares) preloadWhenOnline(loadShareBar);
+    if (onToggleTag) preloadWhenOnline(loadBookmarkTagBar);
+    if (!externalMetaControls && onSaveNote) preloadWhenOnline(loadQuestionNoteEditor);
+    if (!externalMetaControls && canReport) preloadWhenOnline(loadQuestionIssueForm);
+  }, [reveal, optionShares, onToggleTag, externalMetaControls, onSaveNote, canReport]);
 
   return (
     <div className={`q2-question mp-quiz-split${reveal ? ' q2-question--revealed' : ''}`}>
@@ -374,6 +383,11 @@ export function QuestionView({
                 </span>
               </p>
               <div className="student-actions-row">
+                {paceBadge ? (
+                  <span className="mp-review-badge q2-pace-badge ui-small ui-num" data-pace={paceBadge.pace}>
+                    {paceBadge.label}
+                  </span>
+                ) : null}
                 {syncState ? (
                   <span className="mp-sync-pill" data-state={syncState}>
                     {syncState === 'local' ? 'On this phone' : 'Synced'}
@@ -397,31 +411,33 @@ export function QuestionView({
               </p>
             ) : null}
             {saved && onToggleTag ? (
-              <BookmarkTagBar
-                assignedTags={assignedTags}
-                availableTags={bookmarkTags}
-                busyTags={tagBusyByKey}
-                error={tagError}
-                onToggleTag={onToggleTag}
-                onCreateTag={onCreateTag}
-              />
+              <LazyPanelBoundary label="Bookmark tags">
+                <BookmarkTagBar
+                  assignedTags={assignedTags}
+                  availableTags={bookmarkTags}
+                  busyTags={tagBusyByKey}
+                  error={tagError}
+                  onToggleTag={onToggleTag}
+                  onCreateTag={onCreateTag}
+                />
+              </LazyPanelBoundary>
             ) : null}
           </div>
         ) : null}
 
-        <h2 className="student-stem q2-stem" tabIndex={-1} ref={stemRef}>
-          {stemLabel ? <span className="sr-only">{stemLabel}{'. '}</span> : null}
-          {reveal ? (
-            renderStemWithFindings(stem, findings, highlights)
-          ) : (
-            <HighlightableStem
-              stem={stem}
-              highlights={highlights}
-              onChangeHighlights={onChangeHighlights}
-              interactive={Boolean(onChangeHighlights)}
-            />
-          )}
-        </h2>
+        <HighlightableStem
+          stem={stem}
+          highlights={highlights}
+          onChangeHighlights={onChangeHighlights}
+          findings={reveal ? findings : null}
+          interactive={Boolean(onChangeHighlights)}
+          syncStatus={highlightSyncStatus}
+          onAddToNote={reveal ? onAddToNote : undefined}
+          headingClassName="student-stem q2-stem"
+          headingRef={stemRef}
+          headingTabIndex={-1}
+          stemLabel={stemLabel}
+        />
         {findings ? (
           <p className="ui-small student-muted">Underlined: the findings that decide it.</p>
         ) : null}
@@ -459,12 +475,14 @@ export function QuestionView({
                   {option}
                 </OptionButton>
                 {optionShares && pct !== undefined ? (
-                  <ShareBar
-                    percent={pct}
-                    isCorrect={isCorrectOpt}
-                    isPicked={isPickedOpt && !isCorrectOpt}
-                    label={`${pct}% picked option ${letter(index)}`}
-                  />
+                  <LazyPanelBoundary silent>
+                    <ShareBar
+                      percent={pct}
+                      isCorrect={isCorrectOpt}
+                      isPicked={isPickedOpt && !isCorrectOpt}
+                      label={`${pct}% picked option ${letter(index)}`}
+                    />
+                  </LazyPanelBoundary>
                 ) : null}
               </div>
             );
@@ -502,7 +520,19 @@ export function QuestionView({
                 <section key={`ok-${index}`} className="q2-why q2-why--ok">
                   <p>
                     <strong>Why {letter(index)}.</strong>{' '}
-                    {cleanRationale(reveal.options[index].rationale)}
+                    <HighlightableStem
+                      variant="rationale"
+                      stem={cleanRationale(reveal.options[index].rationale)}
+                      highlights={rationaleHighlights?.[String(index)]}
+                      onChangeHighlights={
+                        onChangeRationaleHighlights
+                          ? (next) => onChangeRationaleHighlights(index, next)
+                          : undefined
+                      }
+                      interactive={Boolean(onChangeRationaleHighlights)}
+                      toolbarLabel={`Explanation highlight tools for option ${letter(index)}`}
+                      onAddToNote={onAddToNote}
+                    />
                   </p>
                 </section>
               ))}
@@ -511,7 +541,19 @@ export function QuestionView({
                 <section key={`wrong-${index}`} className="q2-why q2-why--wrong">
                   <p>
                     <strong>Why not {letter(index)}.</strong>{' '}
-                    {reveal.options[index].rationale}
+                    <HighlightableStem
+                      variant="rationale"
+                      stem={reveal.options[index].rationale}
+                      highlights={rationaleHighlights?.[String(index)]}
+                      onChangeHighlights={
+                        onChangeRationaleHighlights
+                          ? (next) => onChangeRationaleHighlights(index, next)
+                          : undefined
+                      }
+                      interactive={Boolean(onChangeRationaleHighlights)}
+                      toolbarLabel={`Explanation highlight tools for option ${letter(index)}`}
+                      onAddToNote={onAddToNote}
+                    />
                   </p>
                 </section>
               ))}
@@ -537,7 +579,19 @@ export function QuestionView({
                         <section key={`other-${index}`} className="q2-why q2-why--other">
                           <p>
                             <strong>Why not {letter(index)}.</strong>{' '}
-                            {reveal.options[index].rationale}
+                            <HighlightableStem
+                              variant="rationale"
+                              stem={reveal.options[index].rationale}
+                              highlights={rationaleHighlights?.[String(index)]}
+                              onChangeHighlights={
+                                onChangeRationaleHighlights
+                                  ? (next) => onChangeRationaleHighlights(index, next)
+                                  : undefined
+                              }
+                              interactive={Boolean(onChangeRationaleHighlights)}
+                              toolbarLabel={`Explanation highlight tools for option ${letter(index)}`}
+                              onAddToNote={onAddToNote}
+                            />
                           </p>
                         </section>
                       ))}
@@ -548,16 +602,24 @@ export function QuestionView({
             </section>
 
             {!externalMetaControls && noteOpen && onSaveNote ? (
-              <QuestionNoteEditor
-                key={itemId ?? stem}
-                note={note}
-                busy={noteBusy}
-                error={noteError}
-                onSave={onSaveNote}
-                onClose={onToggleNote}
-              />
+              <LazyPanelBoundary label="Personal note">
+                <QuestionNoteEditor
+                  key={itemId ?? stem}
+                  note={note}
+                  busy={noteBusy}
+                  error={noteError}
+                  externalStatus={noteCaptureNotice}
+                  onSave={onSaveNote}
+                  onClose={onToggleNote}
+                />
+              </LazyPanelBoundary>
             ) : note ? (
               <QuestionNotePreview note={note} onEdit={onToggleNote} />
+            ) : null}
+            {noteCaptureNotice && !noteOpen ? (
+              <p className="mp-note-capture-notice">
+                {noteCaptureNotice}
+              </p>
             ) : null}
 
             {!externalMetaControls ? (
@@ -577,7 +639,9 @@ export function QuestionView({
                   />
                 </details>
                 {canReport && itemId && versionId ? (
-                  <QuestionIssueForm key={versionId} itemId={itemId} versionId={versionId} />
+                  <LazyPanelBoundary label="Issue report form">
+                    <QuestionIssueForm key={versionId} itemId={itemId} versionId={versionId} />
+                  </LazyPanelBoundary>
                 ) : null}
               </>
             ) : null}

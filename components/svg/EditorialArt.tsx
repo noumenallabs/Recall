@@ -8,7 +8,7 @@ export function OmrSheetHero({ className }: { className?: string }) {
   const cols = [62, 102, 142, 182];
 
   return (
-    <figure className={className} style={{ position: 'relative', display: 'inline-block', margin: 0 }}>
+    <figure className={className ? `omr-hero ${className}` : 'omr-hero'}>
       <svg
         width={280}
         height={180}
@@ -16,7 +16,7 @@ export function OmrSheetHero({ className }: { className?: string }) {
         fill="none"
         role="img"
         aria-label="Marked OMR answer sheet showing a trap on question 2 corrected in red pen"
-        style={{ display: 'block', maxWidth: '100%', height: 'auto' }}
+        className="omr-hero__svg"
       >
         <rect x="6" y="6" width="268" height="168" rx="8" fill="var(--surface)" stroke="var(--line-strong)" strokeWidth="1.5" />
         <line x1="42" y1="6" x2="42" y2="174" stroke="var(--line-strong)" strokeWidth="1.2" />
@@ -57,8 +57,7 @@ export function OmrSheetHero({ className }: { className?: string }) {
         ))}
       </svg>
       <span
-        className="svg-hand-note"
-        style={{ position: 'absolute', right: 16, top: 62, transform: 'rotate(-4deg)' }}
+        className="svg-hand-note omr-hero__note"
         aria-hidden="true"
       >
         trap! &minus;1
@@ -79,8 +78,7 @@ export function ForecastChartHero({ className }: { className?: string }) {
       fill="none"
       role="img"
       aria-label="Seven-day review forecast showing a red-hatched peak day and smooth load curve"
-      className={className}
-      style={{ maxWidth: '100%', height: 'auto' }}
+      className={className ? `svg-responsive ${className}` : 'svg-responsive'}
     >
       <rect x="6" y="6" width="248" height="144" rx="8" fill="var(--surface)" stroke="var(--line-strong)" strokeWidth="1.5" />
       <line x1="22" y1="68" x2="238" y2="68" stroke="var(--ink-2)" strokeWidth="1" strokeDasharray="3 3" />
@@ -124,8 +122,7 @@ export function BlueprintEmptyPreview({ className }: { className?: string }) {
       fill="none"
       role="img"
       aria-label="Preview of your seven-day forecast and subject register once you answer your first cards"
-      className={className}
-      style={{ display: 'block', maxWidth: '100%', height: 'auto', opacity: 0.55 }}
+      className={className ? `svg-blueprint ${className}` : 'svg-blueprint'}
     >
       <rect x="2" y="2" width="316" height="128" rx="8" stroke="var(--line-strong)" strokeWidth="1.4" strokeDasharray="4 4" />
       <line x1="18" y1="74" x2="150" y2="74" stroke="var(--line-strong)" strokeWidth="1" />
@@ -206,7 +203,7 @@ export function StepCircle({ step, className }: { step: number; className?: stri
         height={28}
         viewBox="0 0 28 28"
         fill="none"
-        style={{ position: 'absolute', inset: 0 }}
+        className="step-circle__ring"
       >
         <path
           d="M15 2.4 C21.8 2.1 26 7.4 25.6 14.3 C25.2 21.1 20 25.8 13.4 25.6 C6.5 25.4 2.1 20.1 2.4 13.5 C2.7 7.1 7.6 2.8 13.4 2.6"
@@ -215,7 +212,7 @@ export function StepCircle({ step, className }: { step: number; className?: stri
           strokeLinecap="round"
         />
       </svg>
-      <span style={{ position: 'relative', fontFamily: 'var(--font-serif)', fontWeight: 600, fontSize: '0.875rem', color: 'var(--ink-blue)' }}>
+      <span className="step-circle__num">
         {step}
       </span>
     </span>

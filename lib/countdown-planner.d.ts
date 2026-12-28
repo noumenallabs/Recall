@@ -102,6 +102,12 @@ export function formatRestDaysSummary(
   weeklySchedule: readonly number[] | null | undefined
 ): string | null;
 
+export function findNextStudyDay(
+  today: string,
+  forecast: readonly { day: string; count: number }[] | null | undefined,
+  weeklySchedule?: readonly number[] | null
+): { day: string; reviews: number } | null;
+
 export function buildCountdownPlan(input: CountdownPlanInput): CountdownPlan;
 
 export function computeMissedDays(

@@ -445,3 +445,443 @@ test('MockReviewClient supports J/N and K/P card navigation and respects note ed
   await page.keyboard.press('j');
   await expect(cards.nth(0)).not.toBeFocused();
 });
+
+test('open Sheet dialogs, reading popover, highlight mode, and mobile Calculator Sheet guard background shortcuts and Escape', async ({page}, info) => {
+  await page.goto('/preview/practice', {waitUntil: 'networkidle'});
+  const isMobile = info.project.name === 'mobile';
+  const firstOption = page.getByRole('radio', {name: /Fixture option one/});
+  const secondOption = page.getByRole('radio', {name: /Fixture option two/});
+  await expect(firstOption).toBeVisible();
+
+  // 1. On desktop, open Labs drawer first, then open More actions Sheet.
+  const labsTrigger = page.getByRole('button', {name: 'Labs', exact: true});
+  if (!isMobile) {
+    await labsTrigger.click();
+    await expect(page.getByRole('region', {name: 'Lab values'})).toBeVisible();
+  }
+
+  await page.getByRole('button', {name: /^More/}).click();
+  const moreSheet = page.getByRole('dialog');
+  await expect(moreSheet).toBeVisible();
+
+  // While More sheet is open, review shortcuts, Shift+H, Shift+L, and Shift+C perform no action.
+  for (const key of ['1', 'a', 'Shift+B', 'Shift+S', 'Shift+H', 'Shift+C']) {
+    await page.keyboard.press(key);
+  }
+  await expect(page.getByText('Fixture question 1:')).toBeVisible();
+  await expect(firstOption).toHaveAttribute('aria-checked', 'false');
+  await expect(page.locator('[data-highlight-mode="true"]')).toHaveCount(0);
+  await expect(page.locator('.et-calc-body')).toHaveCount(0);
+
+  // Escape closes ONLY the foreground More sheet and leaves desktop Labs open.
+  await page.keyboard.press('Escape');
+  await expect(moreSheet).toHaveCount(0);
+  if (!isMobile) {
+    await expect(page.getByRole('region', {name: 'Lab values'})).toBeVisible();
+  }
+
+  // 2. Reading controls popover blocks review shortcuts, Shift+H, Shift+C, and Escape leaves desktop Labs open.
+  const readingBtn = page.getByRole('button', {name: 'Reading controls'});
+  await readingBtn.click();
+  const readingPopover = page.locator('[data-reading-popover="true"]');
+  await expect(readingPopover).toBeVisible();
+
+  for (const key of ['1', 'a', 'Shift+B', 'Shift+S', 'Shift+H', 'Shift+C']) {
+    await page.keyboard.press(key);
+  }
+  await expect(firstOption).toHaveAttribute('aria-checked', 'false');
+  await expect(page.locator('[data-highlight-mode="true"]')).toHaveCount(0);
+  await expect(page.locator('.et-calc-body')).toHaveCount(0);
+
+  await page.keyboard.press('Escape');
+  await expect(readingPopover).toHaveCount(0);
+  if (!isMobile) {
+    await expect(page.getByRole('region', {name: 'Lab values'})).toBeVisible();
+  }
+
+  // 3. Stem highlight mode blocks review shortcuts and resolves Escape before ExamTools.
+  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+  await page.keyboard.press('Shift+H');
+  const highlightRegion = page.locator('[data-highlight-mode="true"]');
+  await expect(highlightRegion).toBeVisible();
+
+  for (const key of ['1', 'a', 'b', 'Shift+B', 'Shift+S', 'Shift+C']) {
+    await page.keyboard.press(key);
+  }
+  await expect(page.getByText('Fixture question 1:')).toBeVisible();
+  await expect(firstOption).toHaveAttribute('aria-checked', 'false');
+  await expect(secondOption).toHaveAttribute('aria-checked', 'false');
+  await expect(page.locator('.et-calc-body')).toHaveCount(0);
+
+  // Pressing Escape exits highlight mode without closing desktop Labs.
+  await page.keyboard.press('Escape');
+  await expect(highlightRegion).toHaveCount(0);
+  if (!isMobile) {
+    await expect(page.getByRole('region', {name: 'Lab values'})).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('region', {name: 'Lab values'})).toBeHidden();
+  }
+
+  // 4. On mobile, Calculator Sheet renders data-exam-tool="calculator" and blocks shortcuts on its Close button.
+  if (isMobile) {
+    await page.getByRole('button', {name: 'Calc', exact: true}).click();
+    const calcSheet = page.getByRole('dialog', {name: 'Calculator'});
+    await expect(calcSheet).toBeVisible();
+    await expect(calcSheet).toHaveAttribute('data-exam-tool', 'calculator');
+
+    const closeBtn = calcSheet.getByRole('button', {name: 'Close', exact: true});
+    await closeBtn.focus();
+    await expect(closeBtn).toBeFocused();
+    for (const key of ['1', 'a', 'b', 'Shift+B', 'Shift+S', 'Shift+H']) {
+      await page.keyboard.press(key);
+    }
+    await expect(page.getByText('Fixture question 1:')).toBeVisible();
+    await expect(firstOption).toHaveAttribute('aria-checked', 'false');
+    await expect(secondOption).toHaveAttribute('aria-checked', 'false');
+    await expect(page.locator('[data-highlight-mode="true"]')).toHaveCount(0);
+
+    await page.keyboard.press('Escape');
+    await expect(calcSheet).toBeHidden();
+  }
+});
+
+test('open <Sheet> modals block background session, highlight, and exam-tool shortcuts in practice, study, hunt, and fallback dialog mode', async ({page}, info) => {
+  await page.goto('/preview/practice', {waitUntil: 'networkidle'});
+  const firstOption = page.getByRole('radio', {name: /Fixture option one/});
+  const secondOption = page.getByRole('radio', {name: /Fixture option two/});
+  const sureRadio = page.getByRole('radio', {name: /^Sure/});
+  const highlightBtn = page.getByRole('button', {name: /Highlight/});
+  const labsTrigger = page.getByRole('button', {name: 'Labs', exact: true});
+  const calcTrigger = page.getByRole('button', {name: 'Calc', exact: true});
+  await expect(firstOption).toBeVisible();
+
+  // On desktop, open Labs first to verify a foreground More <Sheet> blocks background ExamTools Escape/Shift+L/Shift+C.
+  const isDesktop = info.project.name === 'desktop';
+  if (isDesktop) {
+    await page.keyboard.press('Shift+L');
+    await expect(labsTrigger).toHaveAttribute('aria-pressed', 'true');
+  }
+
+  // Open the More actions <Sheet>.
+  await page.getByRole('button', {name: /^More/}).click();
+  const sheet = page.locator('dialog.q2-more-sheet[open]');
+  await expect(sheet).toBeVisible();
+
+  if (isDesktop) {
+    await page.screenshot({path: '/tmp/modal-shortcut-guard-more-sheet-desktop.png', fullPage: true});
+  }
+
+  // Focus the dialog itself (not a button) so Enter and single-key shortcuts would otherwise leak to background handlers.
+  await sheet.evaluate((el) => {
+    el.setAttribute('tabindex', '-1');
+    (el as HTMLElement).focus();
+  });
+
+  for (const key of ['1', '2', 'a', 'b', 'Shift+A', 's', 'u', 'g', 'Enter', 'Shift+H', 'Shift+L', 'Shift+C']) {
+    await page.keyboard.press(key);
+  }
+
+  await expect(sheet).toBeVisible();
+  await expect(page.getByText('Fixture question 1:')).toBeVisible();
+  await expect(firstOption).toHaveAttribute('aria-checked', 'false');
+  await expect(secondOption).toHaveAttribute('aria-checked', 'false');
+  await expect(firstOption).toHaveAttribute('data-state', 'idle');
+  await expect(sureRadio).toHaveAttribute('aria-checked', 'false');
+  await expect(highlightBtn).toHaveAttribute('aria-pressed', 'false');
+  await expect(calcTrigger).toHaveAttribute('aria-pressed', 'false');
+  if (isDesktop) {
+    await expect(labsTrigger).toHaveAttribute('aria-pressed', 'true');
+  } else {
+    await expect(labsTrigger).toHaveAttribute('aria-pressed', 'false');
+  }
+
+  // Focus remains inside the open sheet.
+  expect(
+    await page.evaluate(() => {
+      const dialog = document.querySelector('dialog.q2-more-sheet[open]');
+      return Boolean(dialog && document.activeElement && dialog.contains(document.activeElement));
+    }),
+  ).toBe(true);
+
+  // Escape closes only the More sheet (leaving desktop Labs open).
+  await page.keyboard.press('Escape');
+  await expect(sheet).toHaveCount(0);
+  if (isDesktop) {
+    await expect(labsTrigger).toHaveAttribute('aria-pressed', 'true');
+    // Now that no <dialog open> is present on desktop, Escape closes Labs and Shift+C toggles Calc.
+    await page.keyboard.press('Escape');
+    await expect(labsTrigger).toHaveAttribute('aria-pressed', 'false');
+    await page.keyboard.press('Shift+C');
+    await expect(calcTrigger).toHaveAttribute('aria-pressed', 'true');
+    await page.keyboard.press('Shift+C');
+    await expect(calcTrigger).toHaveAttribute('aria-pressed', 'false');
+  }
+
+  // Verify HuntFlow (usePracticeSession) blocks shortcuts when a native modal <dialog open> is active.
+  await page.goto('/preview/hunt', {waitUntil: 'networkidle'});
+  await page.getByRole('button', {name: /Start 5 questions/}).click();
+  const huntFirst = page.getByRole('radio', {name: /Fixture option one/});
+  await expect(huntFirst).toBeVisible();
+  await page.evaluate(() => {
+    const dialog = document.createElement('dialog');
+    dialog.id = 'test-hunt-modal';
+    dialog.setAttribute('tabindex', '-1');
+    dialog.textContent = 'Modal sheet';
+    document.body.appendChild(dialog);
+    dialog.showModal();
+    dialog.focus();
+  });
+  const huntDialog = page.locator('#test-hunt-modal[open]');
+  await expect(huntDialog).toBeVisible();
+  for (const key of ['1', 'a', 'Shift+A', 's', 'Enter', 'Shift+H', 'Shift+L', 'Shift+C']) {
+    await page.keyboard.press(key);
+  }
+  await expect(huntFirst).toHaveAttribute('aria-checked', 'false');
+  await expect(huntFirst).toHaveAttribute('data-state', 'idle');
+  await page.evaluate(() => {
+    const dialog = document.getElementById('test-hunt-modal') as HTMLDialogElement | null;
+    dialog?.close();
+    dialog?.remove();
+  });
+
+  // Verify ServerMockFlow blocks shortcuts when a native modal <dialog open> is active.
+  await page.goto('/preview/mock?mode=server', {waitUntil: 'networkidle'});
+  const mockFirst = page.getByRole('radio', {name: /Fixture option one/});
+  await expect(mockFirst).toBeVisible();
+  await page.evaluate(() => {
+    const dialog = document.createElement('dialog');
+    dialog.id = 'test-mock-modal';
+    dialog.setAttribute('tabindex', '-1');
+    dialog.textContent = 'Modal sheet';
+    document.body.appendChild(dialog);
+    dialog.showModal();
+    dialog.focus();
+  });
+  for (const key of ['1', 'a', 'Shift+A', 's', 'm', 'n', 'Enter', 'Shift+H', 'Shift+L', 'Shift+C']) {
+    await page.keyboard.press(key);
+  }
+  await expect(page.getByText('Fixture question 1:')).toBeVisible();
+  await expect(mockFirst).toHaveAttribute('aria-checked', 'false');
+  await expect(mockFirst).toHaveAttribute('data-state', 'idle');
+  await page.evaluate(() => {
+    const dialog = document.getElementById('test-mock-modal') as HTMLDialogElement | null;
+    dialog?.close();
+    dialog?.remove();
+  });
+
+  // Verify fallback modal mode (when HTMLDialogElement.prototype.showModal is unavailable) still blocks shortcuts.
+  await page.addInitScript(() => {
+    Object.defineProperty(HTMLDialogElement.prototype, 'showModal', {
+      value: undefined,
+      configurable: true,
+      writable: true,
+    });
+  });
+  await page.goto('/preview/study', {waitUntil: 'networkidle'});
+  await page.getByRole('button', {name: /Test me/}).click();
+  const studyFirst = page.getByRole('radio', {name: /Fixture option one/});
+  await expect(studyFirst).toBeVisible();
+  await page.getByRole('button', {name: /^More/}).click();
+  const fallbackSheet = page.locator('dialog.q2-more-sheet[open][aria-modal="true"]');
+  await expect(fallbackSheet).toBeVisible();
+  for (const key of ['1', 'a', 'Shift+A', 's', 'Shift+H', 'Shift+L', 'Shift+C']) {
+    await page.keyboard.press(key);
+  }
+  await expect(fallbackSheet).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(fallbackSheet).toHaveCount(0);
+  await expect(studyFirst).toHaveAttribute('aria-checked', 'false');
+  await expect(studyFirst).toHaveAttribute('data-state', 'idle');
+});
+
+test('MockReviewClient keeps focus inside open modal <dialog> when pressing J, K, N, or P', async ({page}, info) => {
+  await page.goto('/preview/mock-review', {waitUntil: 'networkidle'});
+  const cards = page.locator('.mp-review-list > .mp-review-card');
+  await expect(cards).toHaveCount(2);
+
+  if (info.project.name === 'mobile') {
+    // Open the real mobile Labs <Sheet> on MockReviewClient and verify J/K/N/P keep focus inside the sheet.
+    await page.getByRole('button', {name: 'Labs', exact: true}).click();
+    const labsSheet = page.locator('dialog[open][data-exam-tool="labs"]');
+    await expect(labsSheet).toBeVisible();
+    const closeBtn = labsSheet.getByRole('button', {name: 'Close', exact: true});
+    await closeBtn.focus();
+    await expect(closeBtn).toBeFocused();
+
+    for (const key of ['j', 'k', 'n', 'p']) {
+      await page.keyboard.press(key);
+      await expect(closeBtn).toBeFocused();
+    }
+    await page.keyboard.press('Escape');
+    await expect(labsSheet).toHaveCount(0);
+  } else {
+    // On desktop, open a native modal <dialog> via showModal() and verify J/K/N/P do not pull focus to background cards.
+    await page.evaluate(() => {
+      const dialog = document.createElement('dialog');
+      dialog.id = 'test-mock-review-sheet';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'test-mock-review-sheet-close';
+      btn.textContent = 'Close';
+      dialog.appendChild(btn);
+      document.body.appendChild(dialog);
+      dialog.showModal();
+      btn.focus();
+    });
+
+    const closeBtn = page.locator('#test-mock-review-sheet-close');
+    await expect(closeBtn).toBeFocused();
+    for (const key of ['j', 'k', 'n', 'p']) {
+      await page.keyboard.press(key);
+      await expect(closeBtn).toBeFocused();
+    }
+    await page.evaluate(() => {
+      const dialog = document.getElementById('test-mock-review-sheet') as HTMLDialogElement | null;
+      dialog?.close();
+      dialog?.remove();
+    });
+  }
+});
+
+test('mobile BasicCalculator <Sheet> exposes data-exam-tool="calculator", blocks background shortcuts on Close button, and restores focus on Escape', async ({page}, info) => {
+  test.skip(info.project.name !== 'mobile', 'Mobile BasicCalculator Sheet test runs on mobile viewport');
+
+  await page.goto('/preview/practice', {waitUntil: 'networkidle'});
+  const firstOption = page.getByRole('radio', {name: /Fixture option one/});
+  const sureRadio = page.getByRole('radio', {name: /^Sure/});
+  const highlightBtn = page.getByRole('button', {name: /Highlight/});
+  const calcTrigger = page.getByRole('button', {name: 'Calc', exact: true});
+  await expect(firstOption).toBeVisible();
+
+  await calcTrigger.click();
+  const calcDialog = page.locator('dialog[open][data-exam-tool="calculator"]');
+  await expect(calcDialog).toBeVisible();
+
+  await page.screenshot({path: '/tmp/mobile-calculator-sheet-marker.png', fullPage: true});
+
+  const closeBtn = calcDialog.getByRole('button', {name: 'Close', exact: true});
+  await closeBtn.focus();
+  await expect(closeBtn).toBeFocused();
+
+  // Verify focus on the sheet Close button is recognized as calculator focus.
+  expect(
+    await page.evaluate(() => Boolean(document.activeElement?.closest('[data-exam-tool="calculator"]'))),
+  ).toBe(true);
+
+  for (const key of ['1', 'a', 'Shift+A', 's', 'Shift+B', 'Shift+S', 'Shift+H']) {
+    await page.keyboard.press(key);
+  }
+  await expect(firstOption).toHaveAttribute('aria-checked', 'false');
+  await expect(firstOption).toHaveAttribute('data-state', 'idle');
+  await expect(sureRadio).toHaveAttribute('aria-checked', 'false');
+  await expect(highlightBtn).toHaveAttribute('aria-pressed', 'false');
+
+  // Escape closes the sheet and restores focus to the Calc trigger.
+  await page.keyboard.press('Escape');
+  await expect(calcDialog).toHaveCount(0);
+  await expect(calcTrigger).toBeFocused();
+});
+
+test('QuizFlow supports in-set question navigator, Previous button and P shortcut, note/bookmark edits on revisited cards, and >25 item navigator sheet', async ({page}, info) => {
+  await page.goto('/preview/practice', {waitUntil: 'networkidle'});
+  await expect(page.getByText('Fixture question 1:')).toBeVisible();
+
+  // Previous is disabled on the first question of this session.
+  const prevBtn = page.getByRole('button', {name: /^Previous/});
+  await expect(prevBtn).toBeDisabled();
+  await expect(prevBtn).toHaveAttribute('aria-keyshortcuts', 'p');
+
+  // Answer Q1 (8/10) and advance to Q2 (9/10).
+  await page.keyboard.press('1');
+  await page.keyboard.press('s');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.student-reveal__verdict')).toBeVisible();
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('Fixture question 2:')).toBeVisible();
+  await expect(prevBtn).toBeEnabled();
+
+  // Answer Q2 (9/10).
+  await page.keyboard.press('2');
+  await page.keyboard.press('u');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.student-reveal__verdict')).toBeVisible();
+  await expect(page.getByRole('button', {name: /Undo/})).toBeVisible();
+
+  // Jump back to Q1 using the P shortcut: Q1's revealed explanation is restored, and Undo is disabled/hidden because Q2 is the latest answered card.
+  await page.keyboard.press('p');
+  await expect(page.getByText('Fixture question 1:')).toBeVisible();
+  await expect(page.locator('.student-reveal__verdict')).toBeVisible();
+  await expect(page.getByRole('button', {name: /Undo/})).toHaveCount(0);
+
+  // Edit bookmark and note on revisited Q1.
+  const saveBtn = page.getByRole('button', {name: /Save/});
+  await saveBtn.click();
+  await expect(saveBtn).toHaveAttribute('aria-pressed', 'true');
+
+  await page.getByRole('button', {name: /^More/}).click();
+  const moreDialog = page.getByRole('dialog');
+  await moreDialog.getByRole('button', {name: /Add note/}).click();
+  const noteInput = moreDialog.locator('textarea');
+  await noteInput.fill('Revisited Q1 personal note');
+  await moreDialog.getByRole('button', {name: /Save & close/}).click();
+  await expect(moreDialog).toHaveCount(0);
+  await expect(page.getByText('Revisited Q1 personal note')).toBeVisible();
+  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+
+  // Jump forward to Q2 via Next question (Enter) and confirm Undo is back on Q2.
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('Fixture question 2:')).toBeVisible();
+  await expect(page.locator('.student-reveal__verdict')).toBeVisible();
+  await expect(page.getByRole('button', {name: /Undo/})).toBeVisible();
+
+  // Jump back to Q1 via the header navigator trigger and verify bookmark + note persisted.
+  const navTrigger = page.getByRole('button', {name: /open question navigator/i});
+  await navTrigger.click();
+  const navDialog = page.getByRole('dialog', {name: 'Question navigator'});
+  await expect(navDialog).toBeVisible();
+
+  // Upcoming Q10 is disabled in the navigator.
+  await expect(navDialog.getByRole('button', {name: /Question 10/})).toBeDisabled();
+
+  // Capture desktop & mobile screenshots with the navigator open.
+  await page.screenshot({path: `/tmp/quizflow-navigator-${info.project.name}.png`, fullPage: false});
+
+  // Verify accessibility with the navigator open.
+  const navAxe = await new AxeBuilder({page}).analyze();
+  expect(navAxe.violations.map((v) => v.id)).toEqual([]);
+
+  // Click Question 8 (Q1) in the navigator.
+  await navDialog.getByRole('button', {name: /Question 8/}).click();
+  await expect(navDialog).toBeHidden();
+  await expect(page.getByText('Fixture question 1:')).toBeVisible();
+  await expect(page.getByRole('button', {name: /Save/})).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByText('Revisited Q1 personal note')).toBeVisible();
+
+  // Clicking a visited progress segment jumps forward to Q2 (Question 9).
+  await page.getByRole('button', {name: /Question 9, answered/}).click();
+  await expect(page.getByText('Fixture question 2:')).toBeVisible();
+
+  // Verify >25-item set uses the continuous bar and opens the navigator Sheet with Palette.
+  await page.goto('/preview/practice?size=30', {waitUntil: 'networkidle'});
+  await expect(page.locator('.q2-header__bar')).toBeVisible();
+  await expect(page.locator('.q2-header__segments')).toHaveCount(0);
+
+  // Answer Q1 and advance to Q2.
+  await page.keyboard.press('1');
+  await page.keyboard.press('s');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.student-reveal__verdict')).toBeVisible();
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('Fixture question 2:')).toBeVisible();
+
+  // Open the >25 navigator Sheet and jump back to Q1 via Palette.
+  await page.getByRole('button', {name: /open question navigator/i}).click();
+  const sheetDialog = page.getByRole('dialog', {name: 'Question navigator'});
+  await expect(sheetDialog).toBeVisible();
+  await expect(sheetDialog.locator('.mp-palette')).toBeVisible();
+  await expect(sheetDialog.getByRole('button', {name: /Question 30,/})).toBeDisabled();
+  await sheetDialog.getByRole('button', {name: /Question 1,/}).click();
+  await expect(sheetDialog).toBeHidden();
+  await expect(page.getByText('Fixture question 1:')).toBeVisible();
+  await expect(page.locator('.student-reveal__verdict')).toBeVisible();
+});

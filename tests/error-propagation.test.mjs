@@ -116,7 +116,7 @@ registerHooks({
     }
     if (specifier === 'pg') return {url: 'virtual:pg', shortCircuit: true};
     if (
-      (specifier === './session-policy' || specifier === './session-pipeline' || specifier === './smtp' || specifier === './session' || specifier === './paged-run') &&
+      (specifier === './db-pools' || specifier === './session-policy' || specifier === './session-pipeline' || specifier === './smtp' || specifier === './session' || specifier === './paged-run') &&
       (context.parentURL?.endsWith('/lib/session.ts') || context.parentURL?.endsWith('/lib/traps.ts'))
     ) {
       return nextResolve(`${specifier}.ts`, context);
@@ -178,7 +178,7 @@ test('verifiedUser and requireStudent propagate reviewDb outages while preservin
   const sessionMod = await import('../lib/session.ts');
   const trapsMod = await import('../lib/traps.ts');
 
-  // 1. Signed-out visitor: requireStudent redirects to '/'.
+  // 1. Signed-out visitor: requireStudent and runAsStudent redirect to '/'.
   harness.cookies.clear();
   harness.headers = new Headers();
   harness.redirects = [];
@@ -187,19 +187,27 @@ test('verifiedUser and requireStudent propagate reviewDb outages while preservin
     (err) => err instanceof RedirectSentinel && err.url === '/',
   );
   assert.deepEqual(harness.redirects, ['/']);
+  harness.redirects = [];
+  await assert.rejects(
+    () => trapsMod.runAsStudent(() => trapsMod.overview()),
+    (err) => err instanceof RedirectSentinel && err.url === '/',
+  );
+  assert.deepEqual(harness.redirects, ['/']);
 
-  // 2. Active guest student: requireStudent succeeds when DB is healthy.
+  // 2. Active guest student: requireStudent and runAsStudent succeed when DB is healthy.
   assert.equal((await sessionMod.startGuestSession()).status, 'guest');
   setSessionCookieFromMap();
   harness.redirects = [];
   await trapsMod.requireStudent();
+  assert.ok(await trapsMod.runAsStudent(() => trapsMod.overview()));
   assert.deepEqual(harness.redirects, []);
 
-  // 3. Active guest student during reviewDb outage: requireStudent rejects instead of redirecting.
+  // 3. Active guest student during reviewDb outage: requireStudent and runAsStudent reject instead of redirecting.
   harness.reviewDbFailure = new Error('simulated reviewDb outage');
   harness.redirects = [];
   await assert.rejects(() => trapsMod.requireStudent(), /simulated reviewDb outage/);
-  assert.deepEqual(harness.redirects, [], 'requireStudent must not redirect on backend outage');
+  await assert.rejects(() => trapsMod.runAsStudent(() => trapsMod.overview()), /simulated reviewDb outage/);
+  assert.deepEqual(harness.redirects, [], 'student guards must not redirect on backend outage');
   harness.reviewDbFailure = null;
 
   // 4. Aged non-guest session (> 8h): roleForUser checks reviewDb.
@@ -224,7 +232,7 @@ test('verifiedUser and requireStudent propagate reviewDb outages while preservin
   await assert.rejects(() => sessionMod.verifiedUser(), /reviewDb connection refused/);
   harness.reviewDbFailure = null;
 
-  // 5. Non-student role (reviewer): requireStudent redirects cleanly to '/'.
+  // 5. Non-student role (reviewer): requireStudent and runAsStudent redirect cleanly to '/'.
   await harness.db.query(
     `insert into gate.members (user_id, role) values ($1, 'reviewer')
      on conflict (user_id) do update set role = excluded.role`,
@@ -240,19 +248,28 @@ test('verifiedUser and requireStudent propagate reviewDb outages while preservin
     (err) => err instanceof RedirectSentinel && err.url === '/',
   );
   assert.deepEqual(harness.redirects, ['/']);
+  harness.redirects = [];
+  await assert.rejects(
+    () => trapsMod.runAsStudent(() => trapsMod.overview()),
+    (err) => err instanceof RedirectSentinel && err.url === '/',
+  );
+  assert.deepEqual(harness.redirects, ['/']);
 });
 
 test('student layout, home page, and ten student pages propagate backend failures instead of redirecting or rendering static retry text', () => {
   const src = (rel) => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
 
   // Request-level memoization preserved.
+  assert.match(src('lib/session.ts'), /export const verifiedSession\s*=\s*cache\(/);
   assert.match(src('lib/session.ts'), /export const verifiedUser\s*=\s*cache\(/);
   assert.match(src('lib/traps.ts'), /export const myRole\s*=\s*cache\(/);
 
-  // requireStudent does not swallow myRole errors.
+  // requireStudent and runAsStudent do not swallow backend outages.
   const trapsSrc = src('lib/traps.ts');
   assert.doesNotMatch(trapsSrc, /myRole\(\)\.catch\(/);
   assert.match(trapsSrc, /if\s*\(\s*await myRole\(\)\s*!==\s*'student'\s*\)\s*redirect\('\/'\)/);
+  assert.match(trapsSrc, /export async function runAsStudent</);
+  assert.match(trapsSrc, /if\s*\(\s*errorCode\(error\)\s*===\s*'42501'\s*\)\s*redirect\('\/'\)/);
 
   // StudentLayout does not wrap myRole() in try/catch redirect('/').
   const layoutSrc = src('app/(student)/layout.tsx');
@@ -279,7 +296,7 @@ test('student layout, home page, and ten student pages propagate backend failure
     {rel: 'app/(student)/diagnostic/page.tsx', check: /if \(!set\) throw new Error\(/},
     {rel: 'app/(student)/recheck/page.tsx', check: /if \(!p\) throw new Error\([\s\S]*if \(!set\) throw new Error\(/},
     {rel: 'app/(student)/traps/page.tsx', check: /if \(!data\) throw new Error\(/},
-    {rel: 'app/(student)/receipt/[gt]/page.tsx', check: /if \(!r\) throw new Error\(/},
+    {rel: 'app/(student)/receipt/[gt]/page.tsx', check: /if \(!r\)\s*\{[\s\S]*?throw new Error\(/},
   ];
   for (const {rel, check} of studentPages) {
     const content = src(rel);
@@ -288,7 +305,10 @@ test('student layout, home page, and ten student pages propagate backend failure
 
   // Valid notFound() and EmptyFocusScreen paths remain intact.
   assert.match(src('app/(student)/bank/[subject]/page.tsx'), /if \(found\.length === 0\) notFound\(\);/);
-  assert.match(src('app/(student)/receipt/[gt]/page.tsx'), /if \(errorCode\(error\) === '42501'\) notFound\(\);/);
+  assert.match(
+    src('app/(student)/receipt/[gt]/page.tsx'),
+    /if \(errorCode\(error\) === '42501'\)\s*\{\s*if \(\(await myRole\(\)\) !== 'student'\) redirect\('\/'\);\s*notFound\(\);\s*\}/,
+  );
   assert.match(src('app/(student)/diagnostic/page.tsx'), /if \(errorCode\(e\) !== '55000'\) throw e;[\s\S]*<EmptyFocusScreen/);
   assert.match(src('app/(student)/recheck/page.tsx'), /if \(errorCode\(e\) !== '55000'\) throw e;[\s\S]*<EmptyFocusScreen/);
 

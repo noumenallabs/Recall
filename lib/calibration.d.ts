@@ -1,4 +1,5 @@
 import type { ConceptRow, SubjectScore } from './traps';
+import type { AnkiExportItem } from './anki-export';
 
 export type ExamType = 'neet-pg' | 'ini-cet';
 
@@ -47,4 +48,4 @@ export function simulateNegativeMarking(
   exam?: ExamType
 ): NegativeMarkingSimulation;
 
-export function buildAnkiTsv(concepts?: readonly ConceptRow[]): string;
+export function buildAnkiTsv(concepts?: readonly (ConceptRow | AnkiExportItem)[]): string;

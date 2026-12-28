@@ -1,5 +1,5 @@
 import type {Metadata} from 'next';
-import {errorCode, progress, requireStudent, startDiagnostic} from '../../../lib/traps';
+import {errorCode, progress, runAsStudent, startDiagnostic} from '../../../lib/traps';
 import {QuizFlow} from '../../../components/student/QuizFlow';
 import {EmptyFocusScreen} from '../../../components/student/EmptyFocusScreen';
 import {formatOpensAt} from '../../../components/student/format';
@@ -9,10 +9,9 @@ export const metadata: Metadata = {title: 'Day-30 recheck'};
 export const dynamic = 'force-dynamic';
 
 export default async function RecheckPage() {
-  await requireStudent();
   let set;
   try {
-    set = await startDiagnostic('recheck');
+    set = await runAsStudent(() => startDiagnostic('recheck'));
   } catch (e) {
     if (errorCode(e) !== '55000') throw e;
     const p = await progress();

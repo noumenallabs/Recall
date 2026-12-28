@@ -74,15 +74,19 @@ test('ServerMockFlow defines palette answered state strictly by selected options
 
 test('ServerMockFlow uses sticky telemetry bar, .q2-stem, sticky desktop palette rail, and .msheet-table results', () => {
   const flow = src('components/student/ServerMockFlow.tsx');
-  assert.match(flow, /<h2 className="q2-stem">\s*<HighlightableStem\s+stem=\{item\.stem\}/);
+  assert.match(flow, /<HighlightableStem[\s\S]*?stem=\{item\.stem\}[\s\S]*?headingClassName="q2-stem"/);
+  assert.doesNotMatch(flow, /<h2[^>]*>\s*<HighlightableStem/);
   assert.doesNotMatch(flow, /className="student-stem"/);
   assert.match(flow, /className="mp-mock-shell"/);
   assert.match(flow, /className="mp-mock-shell__main"/);
   assert.match(flow, /className="ui-card student-section mp-mock-shell__rail"/);
   assert.doesNotMatch(flow, /className="student-table"/);
-  assert.equal((flow.match(/className="msheet-table-wrap"/g) ?? []).length, 4);
-  assert.equal((flow.match(/className="msheet-table"/g) ?? []).length, 4);
-  assert.match(flow, /className="msheet-num"/);
+
+  const report = src('components/student/MockScoreReport.tsx');
+  assert.doesNotMatch(report, /className="student-table"/);
+  assert.equal((report.match(/className="msheet-table-wrap"/g) ?? []).length, 4);
+  assert.equal((report.match(/className="msheet-table"/g) ?? []).length, 4);
+  assert.match(report, /className="msheet-num"/);
 
   const css = src('app/globals.css');
   const strippedCss = css.replace(/\/\*[\s\S]*?\*\//g, '');
@@ -107,12 +111,15 @@ test('ServerMockFlow uses sticky telemetry bar, .q2-stem, sticky desktop palette
 test('timed mock routes use focus mode, FocusHeader exit links, and unified width scale', () => {
   const bottomNav = src('components/ui/BottomNav.tsx');
   assert.match(bottomNav, /const FOCUS_PATHS = \[[^\]]*'\/mock'[^\]]*\]/);
+  assert.match(bottomNav, /const FOCUS_PATHS = \[[^\]]*'\/mock\/result'[^\]]*\]/);
 
   const serverMock = src('components/student/ServerMockFlow.tsx');
-  assert.equal((serverMock.match(/<FocusHeader\b/g) ?? []).length, 2, 'ServerMockFlow renders FocusHeader on pre-start and results');
-
+  assert.equal((serverMock.match(/<FocusHeader\b/g) ?? []).length, 1, 'ServerMockFlow renders FocusHeader on pre-start');
+  const scoreReport = src('components/student/MockScoreReport.tsx');
+  assert.equal((scoreReport.match(/<FocusHeader\b/g) ?? []).length, 1, 'MockScoreReport renders FocusHeader on results');
 
   assert.match(src('app/(student)/mock/page.tsx'), /className="student-main mp-mock-page"/);
+  assert.match(src('app/(student)/mock/result/[session]/page.tsx'), /className="student-main mp-mock-page"/);
   assert.match(src('app/(student)/mock/review/[session]/page.tsx'), /className="student-main mp-mock-page"/);
 });
 
@@ -166,6 +173,26 @@ test('Palette exposes 5 mutually exclusive CBT states, legend entries, filter ch
   const kit = src('app/kit/KitLab.tsx');
   assert.match(kit, /visited:\s*true/);
   assert.match(kit, /visited:\s*false/);
+});
+
+test('Palette uses mini-tile legend swatches, dashed not-answered borders, preserved active borders, and inset badges', () => {
+  const palette = src('components/ui/Palette.tsx');
+  assert.match(palette, /className="mp-palette__dot-flag"/);
+  assert.match(palette, /className="mp-palette__dot-saved"/);
+  assert.match(palette, /className="mp-palette__dot-saved-dot"/);
+
+  const css = src('app/globals.css');
+  assert.match(css, /\.mp-palette__dot\[data-state="not-answered"\]\s*\{[^}]*border-style:\s*dashed;/);
+  assert.match(css, /\.mp-palette__cell\[data-state="not-answered"\]\s*\{[^}]*border-style:\s*dashed;/);
+
+  const currentCell = css.match(/\.mp-palette__cell\[data-current="true"\]\s*\{([^}]*)\}/);
+  assert.ok(currentCell, '.mp-palette__cell[data-current="true"] must exist');
+  assert.doesNotMatch(currentCell[1], /\bborder\s*:/, 'active cell must preserve its state border');
+  assert.match(currentCell[1], /box-shadow:\s*var\(--ring-current\);/);
+
+  const savedFlag = css.match(/\.mp-palette__saved-flag\s*\{([^}]*)\}/);
+  assert.ok(savedFlag, '.mp-palette__saved-flag must exist');
+  assert.doesNotMatch(savedFlag[1], /\b(?:top|right)\s*:\s*-/, '.mp-palette__saved-flag must stay inset inside the tile');
 });
 
 

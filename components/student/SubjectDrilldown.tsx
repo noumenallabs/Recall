@@ -12,17 +12,17 @@ import {
 } from 'react';
 import Link from 'next/link';
 import {ArrowRight, ChevronDown} from 'lucide-react';
-import {Button} from '../ui/Button';
+import {Button, LinkButton} from '../ui/Button';
 import {Skeleton} from '../ui/Skeleton';
 import {useStudentActions} from './actions-context';
-import type {BankConcept, Home, SubjectPacingRow, SubjectScore} from '../../lib/traps';
+import type {BankConcept, SubjectPacingRow, SubjectScore} from '../../lib/traps';
 import {
   conceptPracticeHref,
   MAX_INLINE_CONCEPTS,
   rankWeakConcepts,
+  resolveSubjectPracticeAction,
   subjectConceptMapHref,
   subjectConfidentMissesHref,
-  subjectFixMistakesHref,
 } from '../../lib/bank-links';
 
 type ConceptCacheEntry =
@@ -146,20 +146,25 @@ export function SubjectDrilldownDrawer({
   }, [entry]);
 
   const visibleConcepts = ranked.slice(0, MAX_INLINE_CONCEPTS);
-  const totalWrong = entry?.status === 'ready'
-    ? entry.concepts.reduce((sum, c) => sum + c.wrong, 0)
+  const isLoading = !entry || entry.status === 'loading';
+  const primaryAction = entry?.status === 'ready'
+    ? resolveSubjectPracticeAction(subject, entry.concepts, 'progress')
     : null;
 
   return (
     <div id={panelId} role="region" aria-label={`${subject} concepts`} className="ms2-drill-drawer">
       <div className="ms2-drill-actions">
-        <Link href={subjectFixMistakesHref(subject)} className="ui-btn ui-btn--primary ms2-drill-action-btn">
-          Fix mistakes{totalWrong !== null && totalWrong > 0 ? ` (${totalWrong})` : ''}
-        </Link>
+        {isLoading ? (
+          <Skeleton width={148} height={44} />
+        ) : primaryAction ? (
+          <LinkButton href={primaryAction.href} variant="primary" className="ms2-drill-action-btn ui-num">
+            {primaryAction.label}
+          </LinkButton>
+        ) : null}
         {sureWrongCount > 0 ? (
-          <Link href={subjectConfidentMissesHref(subject)} className="ui-btn ui-btn--secondary ms2-drill-action-btn">
+          <LinkButton href={subjectConfidentMissesHref(subject)} variant="secondary" className="ms2-drill-action-btn ui-num">
             Redo sure-wrong ({sureWrongCount})
-          </Link>
+          </LinkButton>
         ) : null}
         <Link href={subjectConceptMapHref(subject)} className="ms2-drill-map-link">
           <span>Full concept map</span>
@@ -167,7 +172,7 @@ export function SubjectDrilldownDrawer({
         </Link>
       </div>
 
-      {!entry || entry.status === 'loading' ? (
+      {isLoading ? (
         <div className="ms2-drill-skeleton" role="status" aria-label={`Loading ${subject} concepts`}>
           <span className="sr-only">Loading concepts for {subject}</span>
           {[0, 1, 2].map((i) => (
@@ -210,7 +215,7 @@ export function SubjectDrilldownDrawer({
                     <span className="ms2-meta ms2-drill-row__stats ui-num">{stats}</span>
                   </div>
                   <Link
-                    href={conceptPracticeHref(subject, c)}
+                    href={conceptPracticeHref(subject, c, 'progress')}
                     className="ms2-drill-practise"
                     aria-label={`Practise ${c.title}`}
                   >
@@ -221,7 +226,7 @@ export function SubjectDrilldownDrawer({
             })}
           </ul>
           {ranked.length > MAX_INLINE_CONCEPTS ? (
-            <p className="ms2-meta ms2-drill-more">
+            <p className="ms2-meta ms2-drill-more ui-num">
               Showing top {MAX_INLINE_CONCEPTS} of {ranked.length} concepts ·{' '}
               <Link href={subjectConceptMapHref(subject)} className="ms2-drill-more__link">
                 View full concept map
@@ -236,16 +241,21 @@ export function SubjectDrilldownDrawer({
 
 const pctN = (correct: number, answered: number) => (answered > 0 ? Math.round((correct * 100) / answered) : null);
 
-export function InteractiveSubjectRows({rows, home}: {rows: SubjectScore[]; home: Home}) {
+export function InteractiveSubjectRows({
+  rows,
+  slippingBySubject,
+}: {
+  rows: SubjectScore[];
+  slippingBySubject: Record<string, number>;
+}) {
   const {expanded, toggle, panelIdFor} = useExpandedSubject();
-  const due = new Map(home.register.map((r) => [r.subject, r.slipping]));
   const sorted = [...rows].sort((a, b) => a.correct / a.answered - b.correct / b.answered || a.subject.localeCompare(b.subject));
 
   return (
     <ul className="ms2-subjects" aria-label="By subject, weakest first">
       {sorted.map((s) => {
         const p = pctN(s.correct, s.answered) ?? 0;
-        const d = due.get(s.subject) ?? 0;
+        const d = slippingBySubject[s.subject] ?? 0;
         const isLow = p < 50;
         const isOpen = expanded === s.subject;
         const panelId = panelIdFor(s.subject);

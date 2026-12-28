@@ -59,6 +59,7 @@ import {ConceptExplorer} from '../../components/student/charts/ConceptExplorer';
 import {CoverageBar, CoverageLegend} from '../../components/student/charts/CoverageBar';
 import {MockScoreTrend} from '../../components/student/charts/MockScoreTrend';
 import {SubjectTreemap} from '../../components/student/charts/SubjectTreemap';
+import {TrendChartFrame} from '../../components/student/charts/TrendChartFrame';
 import {TwoWeeks} from '../../components/student/charts/TwoWeeks';
 import {PREVIEW_ROUTES} from '../../lib/preview-routes';
 import type {ActivityDay, BankConcept, RecentMockRow, RegisterRow} from '../../lib/traps';
@@ -81,15 +82,35 @@ const COLOUR_TOKENS: ReadonlyArray<{token: string; role: string}> = [
   {token: '--ink-2', role: 'Secondary text'},
   {token: '--ink-3', role: 'Muted text'},
   {token: '--line', role: 'Card borders'},
-  {token: '--line-strong', role: 'Control outlines'},
+  {token: '--line-strong', role: 'Decorative dividers'},
+  {token: '--control-border', role: 'Control borders'},
   {token: '--rule', role: 'Row dividers'},
   {token: '--accent', role: 'Primary action'},
+  {token: '--accent-ink', role: 'Text on accent'},
   {token: '--accent-soft', role: 'Selected fill'},
+  {token: '--focus', role: 'Focus ring'},
   {token: '--trap', role: 'Marks lost / pen'},
+  {token: '--pen-ink', role: 'Text on pen fill'},
   {token: '--trap-soft', role: 'Trap pill fill'},
   {token: '--ok', role: 'Right answer'},
   {token: '--ok-soft', role: 'Right fill'},
+  {token: '--stem-highlight', role: 'Stem highlight'},
+  {token: '--ink-blue-soft', role: 'Soft blue pen'},
   {token: '--chart-hold', role: 'Due review bars'},
+  {token: '--chart-unseen', role: 'Unseen chart cells'},
+  {token: '--scrim', role: 'Sheet & dialog scrim'},
+];
+
+const ELEVATION_TOKENS: ReadonlyArray<{token: string; mod: string; role: string}> = [
+  {token: '--shadow-1', mod: 'kit-elevation-card--shadow-1', role: 'Lifted cards'},
+  {token: '--shadow-sheet', mod: 'kit-elevation-card--shadow-sheet', role: 'Bottom sheets'},
+  {token: '--shadow-pop', mod: 'kit-elevation-card--shadow-pop', role: 'Popovers & tour card'},
+];
+
+const MOTION_TOKENS: ReadonlyArray<{token: string; ms: string; mod: string; role: string}> = [
+  {token: '--dur-fast', ms: '80ms', mod: 'kit-motion-track--fast', role: 'Tactile press feedback'},
+  {token: '--dur-base', ms: '150ms', mod: 'kit-motion-track--base', role: 'Sheets, toggles, fills'},
+  {token: '--dur-slow', ms: '200ms', mod: 'kit-motion-track--slow', role: 'Tour spotlight move'},
 ];
 
 const SPACE_TOKENS: ReadonlyArray<{token: string; px: string}> = [
@@ -206,6 +227,7 @@ export function KitLab() {
   const [segmentedTab, setSegmentedTab] = useState<'all' | 'saved' | 'contrasts'>('all');
   const [radioValue, setRadioValue] = useState<(typeof KIT_RADIO_OPTIONS)[number]>('NEET PG');
   const [kitSaved, setKitSaved] = useState(false);
+  const [motionActive, setMotionActive] = useState(false);
 
   return (
     <ToastProvider>
@@ -359,7 +381,7 @@ export function KitLab() {
                 </Card>
                 <Card as="section" padding="sm"><p className="ui-small">Small padding (12 px).</p></Card>
                 <Card as="article" padding="lg"><p className="ui-small">Large padding (24 px).</p></Card>
-                <Card padding="none"><p className="ui-small" style={{padding: 16}}>No padding on the card itself.</p></Card>
+                <Card padding="none"><p className="ui-small kit-card-none-copy">No padding on the card itself.</p></Card>
               </div>
 
               <div className="kit-section kit-stack">
@@ -510,10 +532,41 @@ export function KitLab() {
                 ))}
               </div>
               <div className="kit-radius-grid">
-                <div className="kit-radius-box" style={{borderRadius: 'var(--radius-s)'}}>--radius-s (8px)</div>
-                <div className="kit-radius-box" style={{borderRadius: 'var(--radius-m)'}}>--radius-m (12px)</div>
-                <div className="kit-radius-box" style={{borderRadius: '999px'}}>Pill (999px)</div>
-                <div className="kit-radius-box" style={{borderRadius: '50%', width: 56, justifySelf: 'center'}}>50%</div>
+                <div className="kit-radius-box kit-radius-box--s">--radius-s (8px)</div>
+                <div className="kit-radius-box kit-radius-box--m">--radius-m (12px)</div>
+                <div className="kit-radius-box kit-radius-box--pill">Pill (999px)</div>
+                <div className="kit-radius-box kit-radius-box--round">50%</div>
+              </div>
+
+              <h3 className="ui-heading">Elevation</h3>
+              <div className="kit-elevation-grid">
+                {ELEVATION_TOKENS.map(({token, mod, role}) => (
+                  <div key={token} className={`kit-elevation-card ${mod}`}>
+                    <span className="kit-swatch__name">{token}</span>
+                    <span className="kit-swatch__role">{role}</span>
+                  </div>
+                ))}
+              </div>
+
+              <h3 className="ui-heading">Motion</h3>
+              <p className="kit-note">Paired with <code className="kit-code">--ease-out</code> (composited transform/opacity only).</p>
+              <div className="kit-row">
+                <Button variant="secondary" onClick={() => setMotionActive((v) => !v)}>
+                  {motionActive ? 'Reset motion demo' : 'Play motion demo'}
+                </Button>
+              </div>
+              <div className="kit-motion-list" data-active={motionActive ? 'true' : 'false'}>
+                {MOTION_TOKENS.map(({token, ms, mod, role}) => (
+                  <div key={token} className="kit-motion-row">
+                    <div className="kit-motion-meta">
+                      <span className="kit-swatch__name">{token} ({ms})</span>
+                      <span className="kit-swatch__role">{role}</span>
+                    </div>
+                    <div className={`kit-motion-track ${mod}`} aria-hidden="true">
+                      <span className="kit-motion-dot" />
+                    </div>
+                  </div>
+                ))}
               </div>
 
               <h3 className="ui-heading">All 19 subject marks</h3>
@@ -533,7 +586,7 @@ export function KitLab() {
               <div className="kit-pair-card">
                 <div className="kit-baseline-row">
                   <BaselineRing done={9} total={20} label="Baseline: 9 of 20 logged, 45 percent" />
-                  <div className="kit-stack" style={{gap: 2}}>
+                  <div className="kit-stack kit-stack--tight">
                     <span className="ui-heading">Baseline</span>
                     <span className="kit-note">45% logged · segmented ring</span>
                   </div>
@@ -542,12 +595,12 @@ export function KitLab() {
               </div>
 
               <div className="kit-chart-card kit-stack">
-                <h3 className="ui-heading" style={{margin: 0}}>SubjectTreemap</h3>
+                <h3 className="ui-heading kit-chart-heading">SubjectTreemap</h3>
                 <SubjectTreemap rows={TREEMAP_ROWS} />
               </div>
 
               <div className="kit-chart-card kit-stack">
-                <h3 className="ui-heading" style={{margin: 0}}>CoverageBar &amp; ChartTip</h3>
+                <h3 className="ui-heading kit-chart-heading">CoverageBar &amp; ChartTip</h3>
                 <ChartTip>
                   <div
                     role="img"
@@ -563,7 +616,7 @@ export function KitLab() {
               </div>
 
               <div className="kit-chart-card kit-stack">
-                <h3 className="ui-heading" style={{margin: 0}}>AnswerStrip</h3>
+                <h3 className="ui-heading kit-chart-heading">AnswerStrip</h3>
                 <div
                   role="img"
                   aria-label="Answer strip showing 6 fixture answers: 2 right and sure, 1 right guessed, 2 sure-but-wrong traps, 1 wrong guessed"
@@ -586,8 +639,8 @@ export function KitLab() {
                     {
                       sessionId: '00000000-0000-4000-8000-000000000101',
                       profileId: 'neet-pg',
-                      startedAt: '2026-12-10T06:00:00Z',
-                      submittedAt: '2026-12-10T09:00:00Z',
+                      startedAt: '2026-12-18T06:00:00Z',
+                      submittedAt: '2026-12-18T09:00:00Z',
                       score: 511,
                       maxScore: 720,
                       correct: 136,
@@ -596,10 +649,48 @@ export function KitLab() {
                       totalItems: 180,
                     },
                     {
+                      sessionId: '00000000-0000-4000-8000-000000000109',
+                      profileId: 'neet-pg',
+                      customBlock: {subjects: ['Anatomy', 'Physiology'], subjectSummary: 'Anatomy, Physiology', sources: [], difficulty: 'any', requestedCount: 25, durationMinutes: 25},
+                      startedAt: '2026-12-14T06:00:00Z',
+                      submittedAt: '2026-12-14T06:25:00Z',
+                      score: 82,
+                      maxScore: 100,
+                      correct: 21,
+                      wrong: 2,
+                      skipped: 2,
+                      totalItems: 25,
+                    },
+                    {
                       sessionId: '00000000-0000-4000-8000-000000000102',
+                      profileId: 'neet-pg',
+                      startedAt: '2026-12-06T06:00:00Z',
+                      submittedAt: '2026-12-06T09:00:00Z',
+                      score: 490,
+                      maxScore: 720,
+                      correct: 130,
+                      wrong: 30,
+                      skipped: 20,
+                      totalItems: 180,
+                    },
+                    {
+                      sessionId: '00000000-0000-4000-8000-000000000108',
                       profileId: 'ini-cet',
-                      startedAt: '2026-11-28T06:00:00Z',
-                      submittedAt: '2026-11-28T09:00:00Z',
+                      customBlock: {subjects: ['Pharmacology'], subjectSummary: 'Pharmacology', sources: [], difficulty: 'any', requestedCount: 20, durationMinutes: 20},
+                      startedAt: '2026-12-01T06:00:00Z',
+                      submittedAt: '2026-12-01T06:20:00Z',
+                      score: 14.33,
+                      maxScore: 20,
+                      correct: 15,
+                      wrong: 2,
+                      skipped: 3,
+                      totalItems: 20,
+                    },
+                    {
+                      sessionId: '00000000-0000-4000-8000-000000000103',
+                      profileId: 'ini-cet',
+                      startedAt: '2026-11-24T06:00:00Z',
+                      submittedAt: '2026-11-24T09:00:00Z',
                       score: 126,
                       maxScore: 200,
                       correct: 138,
@@ -608,19 +699,108 @@ export function KitLab() {
                       totalItems: 200,
                     },
                     {
-                      sessionId: '00000000-0000-4000-8000-000000000103',
+                      sessionId: '00000000-0000-4000-8000-000000000107',
                       profileId: 'neet-pg',
-                      startedAt: '2026-11-12T06:00:00Z',
-                      submittedAt: '2026-11-12T09:00:00Z',
-                      score: 432,
+                      customBlock: {subjects: ['Pathology'], subjectSummary: 'Pathology', sources: [], difficulty: 'any', requestedCount: 30, durationMinutes: 30},
+                      startedAt: '2026-11-18T06:00:00Z',
+                      submittedAt: '2026-11-18T06:30:00Z',
+                      score: 96,
+                      maxScore: 120,
+                      correct: 25,
+                      wrong: 4,
+                      skipped: 1,
+                      totalItems: 30,
+                    },
+                    {
+                      sessionId: '00000000-0000-4000-8000-000000000104',
+                      profileId: 'neet-pg',
+                      startedAt: '2026-11-11T06:00:00Z',
+                      submittedAt: '2026-11-11T09:00:00Z',
+                      score: 461,
                       maxScore: 720,
-                      correct: 118,
-                      wrong: 40,
-                      skipped: 22,
+                      correct: 124,
+                      wrong: 35,
+                      skipped: 21,
+                      totalItems: 180,
+                    },
+                    {
+                      sessionId: '00000000-0000-4000-8000-000000000105',
+                      profileId: 'neet-pg',
+                      startedAt: '2026-10-28T06:00:00Z',
+                      submittedAt: '2026-10-28T09:00:00Z',
+                      score: 439,
+                      maxScore: 720,
+                      correct: 119,
+                      wrong: 37,
+                      skipped: 24,
+                      totalItems: 180,
+                    },
+                    {
+                      sessionId: '00000000-0000-4000-8000-000000000110',
+                      profileId: 'neet-pg',
+                      customBlock: {subjects: ['Medicine'], subjectSummary: 'Medicine', sources: [], difficulty: 'any', requestedCount: 20, durationMinutes: 20},
+                      startedAt: '2026-10-20T06:00:00Z',
+                      submittedAt: '2026-10-20T06:20:00Z',
+                      score: 46,
+                      maxScore: 80,
+                      correct: 13,
+                      wrong: 6,
+                      skipped: 1,
+                      totalItems: 20,
+                    },
+                    {
+                      sessionId: '00000000-0000-4000-8000-000000000106',
+                      profileId: 'neet-pg',
+                      startedAt: '2026-10-14T06:00:00Z',
+                      submittedAt: '2026-10-14T09:00:00Z',
+                      score: 418,
+                      maxScore: 720,
+                      correct: 114,
+                      wrong: 38,
+                      skipped: 28,
                       totalItems: 180,
                     },
                   ] satisfies RecentMockRow[]}
                 />
+              </div>
+
+              <div className="kit-chart-card kit-stack">
+                <TrendChartFrame
+                  heading="TrendChartFrame"
+                  headerAction={<span className="ms2-meta">Shared frame specimen</span>}
+                  viewBox="0 0 580 72"
+                  svgAriaLabel="Decorative trend chart frame specimen showing a 3-point sample line."
+                  controls={
+                    <div className="ms2-trend__bar-controls">
+                      <span className="ms2-trend__readout">Native HTML controls slot outside the SVG</span>
+                    </div>
+                  }
+                  table={
+                    <table>
+                      <caption className="sr-only">TrendChartFrame specimen values</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">Point</th>
+                          <th scope="col">Value</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <th scope="row">Start</th>
+                          <td>58%</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">End</th>
+                          <td>73%</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  }
+                >
+                  <line x1={20} x2={560} y1={56} y2={56} className="ms2-trend__baseline" />
+                  <polyline points="24,46 290,34 556,20" className="ms2-trend__line" />
+                  <circle cx={556} cy={20} r={5} className="ms2-trend__dot ms2-trend__dot--active" />
+                </TrendChartFrame>
               </div>
             </section>
 

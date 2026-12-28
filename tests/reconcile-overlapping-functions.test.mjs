@@ -190,6 +190,7 @@ test('overlapping function changes stay combined after all migrations', async (t
       answered: 0,
       recheckOpen: false,
       baseline: null,
+      isRestDay: false,
     });
     for (const omitted of ['pacing', 'subjects', 'retention', 'streak', 'dueToday', 'recheck', 'comparison']) {
       assert.equal(omitted in home.progress, false, `home_bundle(true).progress must omit ${omitted}`);

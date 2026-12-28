@@ -256,10 +256,78 @@ test('HighlightableStem exposes keyboard and single-pointer highlight controls w
   assert.match(src, /announcePolite/);
   assert.match(src, /ArrowLeft/);
   assert.match(src, /ArrowRight/);
+  assert.match(src, /ArrowUp/);
+  assert.match(src, /ArrowDown/);
   assert.match(src, /'Home'/);
   assert.match(src, /'End'/);
   assert.match(src, /'Escape'/);
   assert.match(src, /aria-describedby=\{instructionsId\}/);
   assert.match(src, /onMouseUp=\{commitSelection\}/);
   assert.match(src, /onTouchEnd=\{commitSelection\}/);
+  assert.match(src, /tap a highlighted word to remove it/);
+  assert.match(src, /<h2\s+className=\{headingClassName\}\s+tabIndex=\{headingTabIndex\}\s+ref=\{headingRef\}/);
+  assert.match(src, /findAdjacentLineTokenIndex/);
+
+  // Toolbar and hint render before the internal <h2> so heading accessible names stay clean.
+  const toolbarIdx = src.indexOf('role="toolbar"');
+  const hintIdx = src.indexOf('className="mp-stem-hint"');
+  const headingIdx = src.indexOf('{withHeading(textBodyNode)}');
+  assert.ok(toolbarIdx > 0 && hintIdx > toolbarIdx && headingIdx > hintIdx);
+
+  // Neither QuestionView nor ServerMockFlow wraps HighlightableStem inside an outer <h2>.
+  const qv = readFileSync(new URL('../components/student/QuestionView.tsx', import.meta.url), 'utf8');
+  const mockFlow = readFileSync(new URL('../components/student/ServerMockFlow.tsx', import.meta.url), 'utf8');
+  assert.doesNotMatch(qv, /<h2[^>]*>(?:(?!<\/h2>)[\s\S])*?<HighlightableStem/);
+  assert.doesNotMatch(mockFlow, /<h2[^>]*>(?:(?!<\/h2>)[\s\S])*?<HighlightableStem/);
+  assert.match(qv, /<HighlightableStem[\s\S]*?headingClassName="student-stem q2-stem"[\s\S]*?headingRef=\{stemRef\}[\s\S]*?headingTabIndex=\{-1\}[\s\S]*?stemLabel=\{stemLabel\}/);
+
+  assert.match(src, /from '\.\/shortcut-guards'/);
+  assert.match(src, /hasOpenModal\(/);
+  assert.match(src, /isReadingPopoverFocused\(/);
+  assert.match(src, /isModalOrToolTarget\(/);
+});
+
+test('open modals and active highlight mode suppress review and practice question shortcuts', () => {
+  const reviewTestState = {
+    phase: 'test',
+    optionCount: 4,
+    hasSelection: true,
+    canAskConfidence: true,
+    canBury: true,
+    canSuspend: true,
+  };
+  const practiceState = {
+    revealed: false,
+    locked: false,
+    optionCount: 4,
+    askConfidence: true,
+    selectedCount: 1,
+  };
+
+  for (const guard of [{isModalOpen: true}, {isReadingPopoverOpen: true}, {isHighlightMode: true}]) {
+    const label = Object.keys(guard)[0];
+    for (const ev of [
+      {key: 'a'},
+      {key: '1'},
+      {key: 'A', shiftKey: true},
+      {key: '!', code: 'Digit1', shiftKey: true},
+      {key: 's'},
+      {key: 'u'},
+      {key: 'g'},
+      {key: 'B', shiftKey: true},
+      {key: 'S', shiftKey: true},
+      {key: 'Enter'},
+    ]) {
+      assert.equal(
+        resolveReviewShortcut({...ev, ...guard}, reviewTestState),
+        null,
+        `resolveReviewShortcut should block ${ev.key} when ${label} is true`,
+      );
+      assert.equal(
+        resolvePracticeShortcut({...practiceState, ...ev, ...guard}),
+        null,
+        `resolvePracticeShortcut should block ${ev.key} when ${label} is true`,
+      );
+    }
+  }
 });

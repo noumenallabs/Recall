@@ -15,7 +15,7 @@ This repository uses [Lefthook](lefthook.yml) to run fast static checks in paral
   ```sh
   npm install
   ```
-- Install `video/` dependencies before committing changes under `video/src/` (required by the `video-lint` pre-commit hook):
+- Install `video/` dependencies before committing changes under `video/src/` or `video/player/` (required by the `video-lint` pre-commit hook):
   ```sh
   npm --prefix video ci
   ```
@@ -35,11 +35,20 @@ This repository uses [Lefthook](lefthook.yml) to run fast static checks in paral
 
 `.github/workflows/ci.yml` runs a lightweight `changes` job first using native `git diff --name-only` and gates heavy downstream jobs without using workflow-level `paths`/`paths-ignore` filters, so the required `local-gate` status check always runs and reports `success` or `failure`:
 
-- **`app` gate** (`build`, `test-and-typecheck`, `native-pg`, `e2e-fixture`, `e2e-pg`): enabled unless every changed file is in a non-runtime path (`docs/`, root `*.md` except `DESIGN.md`, `.claude/`, `analysis/`, `reviews/`, or `video/`). Match locally with the **Root app checks** below.
-- **`video` gate** (`video-checks`): enabled when any changed file matches `video/`, `components/`, `lib/`, `app/**/*.css`, `package.json`, `package-lock.json`, `tsconfig.json`, or `.github/workflows/ci.yml`. Match locally with **`video/` and help-tour player checks** below.
+- **`app` gate** (`build`, 4-shard `test-and-typecheck`, `native-pg`, `e2e-fixture`, `e2e-pg`): enabled unless every changed file is in a non-runtime path (`docs/`, root `*.md` except `DESIGN.md`, `.claude/`, `analysis/`, `reviews/`, or `video/`). Match locally with the **Root app checks** below.
+- **`video` gate** (`video-checks`): enabled when any changed file matches `video/`, `components/`, `lib/`, `app/**/*.css`, `package.json`, `package-lock.json`, `tsconfig.json`, or `.github/workflows/ci.yml`. Runs video lint, Remotion build, help-tour player build, and the root `video/src/` contract tests (`node --test tests/design-tokens.test.mjs tests/bookmark-tags.test.mjs`) so `video/`-only pull requests stay covered when the `app` gate is skipped. Match locally with **`video/` and help-tour player checks** below.
 - **`medmcqa_concepts` and `medmcqa_review` gates** (`medmcqa-checks`): enabled only when MedMCQA concept or review paths change; otherwise `medmcqa-checks` is skipped cleanly. Match locally with **MedMCQA checks** below.
 - **Fail-open safety**: every push to `main` (a green run there allows a deploy), `workflow_dispatch`, empty or unresolvable diff bases (e.g. rebased pushes to `main`), and edits to `.github/workflows/ci.yml` set `app=true` and `video=true` so full verification runs unconditionally.
 - **`local-gate`**: runs with `if: always()` and fails if `changes` did not succeed or if any job failed, was cancelled, or was skipped while its gate output was `true`.
+
+### Production deployment guardrails
+
+`.github/workflows/deploy.yml` runs a pre-deploy `verify` job (without access to the `production` environment or Vercel secrets) before `deploy` (`needs: verify`):
+
+- **Manual `workflow_dispatch` runs**: `verify` fails fast unless `github.ref == 'refs/heads/main'` and `github.sha` has a completed `Recall checks` workflow run on `main` with `conclusion == 'success'`.
+- **Automatic `workflow_run` runs**: `verify` preserves the existing checks requiring a completed `push` run of `Recall checks` from `github.repository` on `main` with `conclusion == 'success'`.
+- **GitHub `production` environment requirement**: Repo Settings → Environments → `production` must enforce a `main`-only `deployment_branch_policy` (`custom_branch_policies: true` with branch pattern `main`) alongside `required_reviewers`, because workflow changes alone cannot prevent a feature branch from altering its own workflow copy before requesting environment secrets.
+- **Permissions**: `.github/workflows/deploy.yml` stays read-only (`contents: read` and `actions: read`).
 
 ### Fast static checks
 
@@ -49,14 +58,15 @@ Run these before committing UI, library, TypeScript, or workflow changes:
 node --test tests/design-tokens.test.mjs
 node --test tests/ux-contracts.test.mjs
 node --test tests/workflow-pinning.test.mjs
+node --test tests/deploy-workflow.test.mjs
 npm run typecheck
 ```
 
-For quick lint/format checks under `video/src/` (requires `npm --prefix video ci`, which is also required by the `video-lint` pre-commit hook):
+For quick lint/format checks under `video/src/` and `video/player/` (requires `npm --prefix video ci`, which is also required by the `video-lint` pre-commit hook):
 
 ```sh
 cd video && npm run lint
-cd video && ./node_modules/.bin/prettier --check src
+cd video && ./node_modules/.bin/prettier --check src player
 ```
 
 ### Root app checks
@@ -65,13 +75,16 @@ Install root dependencies and run the standard verification gate:
 
 ```sh
 npm ci
-npm test                  # node --test tests/*.test.mjs (database checks use PGlite)
-npm run test:bench        # RECALL_BENCH=1 node --test --test-concurrency=1 ... (opt-in wall-clock timing checks)
-npm run typecheck         # tsc --noEmit (excludes video/)
-npm run build             # next build
-npm run check:bundles -- --strict  # check student route First Load JS and chunk purity
-npm run check             # npm test && npm run build && npm run typecheck && npm run check:bundles -- --strict
+npm test                                       # node --test tests/*.test.mjs (full unsharded suite; database checks use PGlite)
+node --test --test-shard=1/4 tests/*.test.mjs  # replay a single CI test-and-typecheck shard locally (1/4..4/4)
+npm run test:bench                             # RECALL_BENCH=1 node --test --test-concurrency=1 ... (opt-in wall-clock timing checks)
+npm run typecheck                              # tsc --noEmit (excludes video/)
+npm run build                                  # next build
+npm run check:bundles -- --strict              # check student route First Load JS and chunk purity
+npm run check                                  # npm test && npm run build && npm run typecheck && npm run check:bundles -- --strict
 ```
+
+In CI, `test-and-typecheck` runs as a 4-shard matrix (`shard: [1, 2, 3, 4]`, `fail-fast: false`): shard `1/4` runs `npm run typecheck` once, and each shard runs `node --test --test-shard=<index>/4 tests/*.test.mjs`. Locally, `npm test` continues to run all test files without sharding; to reproduce a failing CI shard, invoke `node --test --test-shard=<index>/4 tests/*.test.mjs` directly (do not use `npm test -- --test-shard=...`, because Node ignores flags placed after positional test file paths).
 
 Wall-clock latency assertions in `tests/*.test.mjs` are gated behind `RECALL_BENCH=1` so concurrent `npm test` / `npm run check` runs stay deterministic while keeping all query-plan, scan-count, payload-size, cache-identity, and integrity checks active. Run `npm run test:bench` to execute all benchmark-bearing test files sequentially (`--test-concurrency=1`) with `RECALL_BENCH=1`.
 
@@ -80,6 +93,7 @@ Additional browser and native PostgreSQL suites (run in `.github/workflows/ci.ym
 ```sh
 npx playwright install chromium
 npm run test:e2e
+npm run test:e2e -- --shard=1/3          # run a single CI fixture shard (<n>/3: 1/3, 2/3, or 3/3)
 node --test tests/native-migrations.mjs
 npm run test:e2e:staging
 npm run test:e2e:traps
@@ -100,16 +114,17 @@ npx playwright show-trace <output-dir>/<test-run>/trace.zip
 
 ### `video/` and help-tour player checks
 
-Root `tsconfig.json` excludes `video/`, so root `npm run check` does not verify `video/`. The `video-checks` CI job is required by `local-gate`, and the `video-lint` pre-commit hook requires `npm --prefix video ci` before committing changes under `video/src/`; whenever you change shared components, types, stylesheets, or files under `video/`, run the same checks locally.
+Root `tsconfig.json` excludes `video/`, so root `npm run check` does not verify `video/`. The `video-checks` CI job is required by `local-gate` and also runs the root contract tests that inspect `video/src/` (`tests/design-tokens.test.mjs` and `tests/bookmark-tags.test.mjs`), keeping `video/`-only PRs covered when `test-and-typecheck` is skipped. The `video-lint` pre-commit hook runs ESLint, Prettier, and `tsc -p tsconfig.typecheck.json` (requiring `npm --prefix video ci`) before committing changes under `video/src/` or `video/player/`; whenever you change shared components, types, stylesheets, or files under `video/`, run the same checks locally.
 
-**Prerequisite:** Install root dependencies (`npm ci`) before installing or linting `video/` dependencies so `video/` TypeScript checking can resolve root type declarations.
+**Prerequisite:** Install root dependencies (`npm ci`) before installing or linting `video/` dependencies so `video/` TypeScript checking can resolve root type declarations and root contract tests can load `@electric-sql/pglite`.
 
 ```sh
 npm ci
 npm --prefix video ci
-npm --prefix video run lint                                           # eslint src && tsc -p tsconfig.typecheck.json
-npm --prefix video run build                                          # remotion bundle
-(cd video && node scripts/build-player.mjs /tmp/help-tour-check)      # verify help-tour player build without modifying public/help-tour/
+npm --prefix video run lint                                            # eslint src player && tsc -p tsconfig.typecheck.json
+npm --prefix video run build                                           # remotion bundle
+(cd video && node scripts/build-player.mjs /tmp/help-tour-check)       # verify help-tour player build without modifying public/help-tour/
+node --test tests/design-tokens.test.mjs tests/bookmark-tags.test.mjs  # root contract tests that inspect video/src/
 ```
 
 Notes:

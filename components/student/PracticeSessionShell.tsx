@@ -1,26 +1,50 @@
 'use client';
 
-import {useEffect, useRef, useState, type MouseEvent, type ReactNode, type Ref, type RefObject} from 'react';
+import {useCallback, useEffect, useRef, useState, type MouseEvent, type ReactNode, type Ref} from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import {Button, LinkButton} from '../ui/Button';
 import {useAnnouncer} from '../ui/LiveRegion';
 import type {Confidence, ConfidencePreview} from '../ui/ConfidenceStrip';
 import type {ContrastCard, Graded} from '../../lib/traps';
-import type {BookmarkTag} from '../../lib/bookmark-tags';
 import type {TextRange} from '../../lib/question-tools';
 import type {SessionMode} from '../svg/ExamPrimitives';
 import {MissReasonGlyph} from '../svg/ExamPrimitives';
 import {formatReviewDue, getSubmitButtonLabel} from '../../lib/practice-session';
 import {shouldFetchContrastAfterMisses} from '../../lib/custom-runs';
 import {todayLocal} from './format';
-import {FocusHeader} from './FocusHeader';
+import {FocusHeader, type FocusSegmentState} from './FocusHeader';
+import {LazyPanelBoundary, preloadWhenOnline} from './LazyPanelBoundary';
 import {PracticeStickyFooter} from './PracticeStickyFooter';
-import {QuestionIssueForm} from './QuestionIssueForm';
-import {QuestionNoteEditor} from './QuestionNoteEditor';
+import type {QuestionIssueDraft} from './QuestionIssueForm';
 import {QuestionView, SourcesList, reviewSources} from './QuestionView';
+import type {HighlightSyncStatus} from './useQuestionHighlights';
 import {useShortcutsEnabled} from './shortcuts-pref';
 import {SessionActionBanner, type SessionActionBannerData} from './SessionActionBanner';
+import type {PracticeSessionShellBundle} from './usePracticeSession';
 import type {StudentActions} from './actions';
+
+const loadQuestionIssueForm = () =>
+  import('./QuestionIssueForm').then((mod) => mod.QuestionIssueForm);
+
+const loadQuestionNoteEditor = () =>
+  import('./QuestionNoteEditor').then((mod) => mod.QuestionNoteEditor);
+
+const PanelLoading = () => (
+  <p className="ui-small student-muted">
+    Loading…
+  </p>
+);
+
+const LazyQuestionIssueForm = dynamic(loadQuestionIssueForm, {
+  ssr: false,
+  loading: PanelLoading,
+});
+
+const LazyQuestionNoteEditor = dynamic(loadQuestionNoteEditor, {
+  ssr: false,
+  loading: PanelLoading,
+});
 
 const UUID_RE = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
 const localDate = (date?: string | null) =>
@@ -121,16 +145,22 @@ export function MissPicker({
 }
 
 export type PracticeSessionShellProps = {
-  questionRoot: RefObject<HTMLDivElement | null>;
   headerLabel: string;
   done: number;
   current?: number;
   total: number;
+  navigableStart?: number;
+  navigableCount?: number;
+  segmentStates?: ReadonlyArray<FocusSegmentState>;
+  onSelectQuestion?: (index: number) => void;
   exitHref?: string;
   onExitClick?: (e: MouseEvent<HTMLAnchorElement>) => void;
   exitNotice?: string | null;
   mode: SessionMode;
   runStatus?: string;
+  elapsedMs?: number | null;
+  targetSeconds?: number;
+  revealedElapsedMs?: number | null;
   srHeading: string;
 
   /** Compact single-line context bar: subject, optional concept title, and provenance badge. */
@@ -147,6 +177,8 @@ export type PracticeSessionShellProps = {
   selected: number[];
   eliminated?: readonly number[];
   highlights?: readonly TextRange[];
+  rationaleHighlights?: Readonly<Record<string, readonly TextRange[]>>;
+  highlightSyncStatus?: HighlightSyncStatus;
   multiple: boolean;
   stemRef?: Ref<HTMLHeadingElement>;
   stemLabel: string;
@@ -157,6 +189,10 @@ export type PracticeSessionShellProps = {
   onSelect: (index: number) => void;
   onToggleEliminate?: (index: number) => void;
   onChangeHighlights?: (next: TextRange[]) => void;
+  onChangeRationaleHighlights?: (optionIndex: number, next: TextRange[]) => void;
+  onAddToNote?: (selectedText: string, currentDraft?: string | null) => void;
+  noteCaptureNotice?: string | null;
+  noteAppendRequest?: {id: number; itemId: string; text: string; message?: string | null} | null;
   onConfidence: (value: Confidence) => void;
   reveal: Graded | null;
   exam?: 'neetpg' | 'inicet';
@@ -166,38 +202,8 @@ export type PracticeSessionShellProps = {
   /** Shared hook state */
   act: StudentActions;
   intervalPreview: ConfidencePreview | null;
-  saved: boolean;
-  onToggleSave: () => void;
-  saveBusy: boolean;
-  saveError?: string | null;
-  bookmarkTags?: readonly BookmarkTag[];
-  assignedTags?: readonly string[];
-  tagBusyByKey?: Readonly<Record<string, boolean>>;
-  tagError?: string | null;
-  onToggleTag?: (tagKey: string) => Promise<boolean>;
-  onCreateTag?: (label: string) => Promise<{ok: true; tag: BookmarkTag} | {ok: false; message: string}>;
-  queuedCount: number;
-  queuedVersionChanged: number;
-  sessionExpired: boolean;
-  useGuestRenewal?: boolean;
-  renewBusy?: boolean;
-  renewError?: string | null;
-  onRenewGuest?: () => void;
+  session: PracticeSessionShellBundle;
   syncSummary?: ReactNode;
-  deferredLocal?: boolean;
-  syncState: 'saved' | 'local' | null;
-  flushing: boolean;
-  onFlushQueued: () => void;
-  sourcesOpen: boolean;
-  reportOpen: boolean;
-  noteOpen?: boolean;
-  note?: string | null;
-  noteBusy?: boolean;
-  noteError?: string | null;
-  onToggleSources: () => void;
-  onToggleReport: () => void;
-  onToggleNote?: () => void;
-  onSaveNote?: (text: string) => Promise<boolean> | boolean;
 
   /** Mode-specific content rendered below QuestionView and above MissPicker. */
   afterQuestion?: ReactNode;
@@ -218,6 +224,8 @@ export type PracticeSessionShellProps = {
   skippable: boolean;
   skippableActions?: ReactNode;
   busy: boolean;
+  canPrev?: boolean;
+  onPrev?: () => void;
   onCheck: () => void;
   onNext: () => void;
   nextLabel: string;
@@ -225,16 +233,22 @@ export type PracticeSessionShellProps = {
 };
 
 export function PracticeSessionShell({
-  questionRoot,
   headerLabel,
   done,
   current,
   total,
+  navigableStart,
+  navigableCount,
+  segmentStates,
+  onSelectQuestion,
   exitHref,
   onExitClick,
   exitNotice,
   mode,
   runStatus,
+  elapsedMs,
+  targetSeconds,
+  revealedElapsedMs,
   srHeading,
   subject,
   contextTitle,
@@ -247,6 +261,8 @@ export function PracticeSessionShell({
   selected,
   eliminated,
   highlights,
+  rationaleHighlights,
+  highlightSyncStatus = 'idle',
   multiple,
   stemRef,
   stemLabel,
@@ -257,6 +273,10 @@ export function PracticeSessionShell({
   onSelect,
   onToggleEliminate,
   onChangeHighlights,
+  onChangeRationaleHighlights,
+  onAddToNote,
+  noteCaptureNotice = null,
+  noteAppendRequest = null,
   onConfidence,
   reveal,
   exam = 'neetpg',
@@ -264,38 +284,8 @@ export function PracticeSessionShell({
   showShortcuts,
   act,
   intervalPreview,
-  saved,
-  onToggleSave,
-  saveBusy,
-  saveError = null,
-  bookmarkTags,
-  assignedTags,
-  tagBusyByKey,
-  tagError,
-  onToggleTag,
-  onCreateTag,
-  queuedCount,
-  queuedVersionChanged,
-  sessionExpired,
-  useGuestRenewal = false,
-  renewBusy = false,
-  renewError = null,
-  onRenewGuest,
+  session,
   syncSummary,
-  deferredLocal = false,
-  syncState,
-  flushing,
-  onFlushQueued,
-  sourcesOpen,
-  reportOpen,
-  noteOpen = false,
-  note = null,
-  noteBusy = false,
-  noteError = null,
-  onToggleSources,
-  onToggleReport,
-  onToggleNote,
-  onSaveNote,
   afterQuestion,
   error,
   actionNotice,
@@ -312,11 +302,49 @@ export function PracticeSessionShell({
   skippable,
   skippableActions,
   busy,
+  canPrev,
+  onPrev,
   onCheck,
   onNext,
   nextLabel,
   checkLabel = 'Check answer',
 }: PracticeSessionShellProps) {
+  const {
+    questionRoot,
+    saved,
+    onToggleSave,
+    saveBusy,
+    saveError = null,
+    bookmarkTags,
+    assignedTags,
+    tagBusyByKey,
+    tagError,
+    onToggleTag,
+    onCreateTag,
+    queuedCount,
+    queuedVersionChanged,
+    sessionExpired,
+    useGuestRenewal = false,
+    renewBusy = false,
+    renewError = null,
+    onRenewGuest,
+    deferredLocal = false,
+    syncState,
+    flushing,
+    onFlushQueued,
+    sourcesOpen,
+    reportOpen,
+    noteOpen = false,
+    note = null,
+    noteBusy = false,
+    noteError = null,
+    onToggleSources,
+    onToggleReport,
+    onToggleNote,
+    onSaveNote,
+  } = session;
+  const resolvedAssignedTags = assignedTags ?? reveal?.tags ?? [];
+  const resolvedNote = note ?? reveal?.note ?? null;
   const [shortcutsEnabled] = useShortcutsEnabled();
   const effectiveShowShortcuts = showShortcuts ?? shortcutsEnabled;
   const dueText = formatReviewDue(reveal?.dueOn, typeof window !== 'undefined' ? todayLocal() : null);
@@ -327,30 +355,79 @@ export function PracticeSessionShell({
     confidence,
     checkLabel,
   });
-  // Closing the More sheet unmounts the note editor; keep what was typed so reopening restores it.
-  const noteDraftRef = useRef<{itemId: string; text: string} | null>(null);
+  // Closing the More sheet unmounts subview editors; keep unsaved note/report drafts scoped to the active card.
+  const [noteDraft, setNoteDraft] = useState<{itemId: string; text: string} | null>(null);
+  const [reportDraft, setReportDraft] = useState<{itemId: string; versionId: string; draft: QuestionIssueDraft} | null>(null);
+  const appliedAppendIdRef = useRef(0);
+  const [NoteEditor, setNoteEditor] = useState(() => LazyQuestionNoteEditor);
+  const [IssueForm, setIssueForm] = useState(() => LazyQuestionIssueForm);
+  const retryNoteEditor = useCallback(() => {
+    setNoteEditor(() => dynamic(loadQuestionNoteEditor, {ssr: false, loading: PanelLoading}));
+  }, []);
+  const retryIssueForm = useCallback(() => {
+    setIssueForm(() => dynamic(loadQuestionIssueForm, {ssr: false, loading: PanelLoading}));
+  }, []);
+
+  // Undoing an answer drops its drafts. Moving to another question keeps them, so going back restores what was typed.
+  useEffect(() => {
+    if (reveal) return;
+    setNoteDraft((prev) => (prev?.itemId === itemId ? null : prev));
+    setReportDraft((prev) => (prev?.itemId === itemId ? null : prev));
+  }, [reveal, itemId]);
+
+  // Adding a selection to the note can save a draft along with it; that draft is then no longer unsaved.
+  const lastNoteRef = useRef({itemId, note: resolvedNote});
+  useEffect(() => {
+    const before = lastNoteRef.current;
+    lastNoteRef.current = {itemId, note: resolvedNote};
+    if (before.itemId !== itemId || before.note === resolvedNote || !resolvedNote) return;
+    setNoteDraft((prev) =>
+      prev?.itemId === itemId && resolvedNote.startsWith(prev.text.trimEnd()) ? null : prev,
+    );
+  }, [itemId, resolvedNote]);
+
+  const activeNoteDraft = noteDraft?.itemId === itemId ? noteDraft.text : null;
+  const hasUnsavedNote = activeNoteDraft !== null && activeNoteDraft.trim() !== (resolvedNote ?? '').trim();
+  const activeReportDraft =
+    reportDraft?.itemId === itemId && reportDraft?.versionId === versionId ? reportDraft.draft : null;
+  const hasUnsavedReport = Boolean(
+    activeReportDraft && (activeReportDraft.kind || activeReportDraft.note.trim()),
+  );
+
   const revealSources = reviewSources(reveal?.sources);
   const reviewed = localDate(reviewedAt);
   const shownVersion = reveal?.versionId ?? (preview ? undefined : versionId);
   const canReport = Boolean(
     reveal && !preview && itemId && versionId && UUID_RE.test(itemId) && UUID_RE.test(versionId) && reveal.versionId === versionId,
   );
+
+  useEffect(() => {
+    if (!reveal) return;
+    if (onSaveNote) preloadWhenOnline(loadQuestionNoteEditor);
+    if (canReport) preloadWhenOnline(loadQuestionIssueForm);
+  }, [reveal, onSaveNote, canReport]);
+
   const notePanel =
     reveal && onSaveNote ? (
-      <QuestionNoteEditor
-        key={itemId}
-        note={note}
-        busy={noteBusy}
-        error={noteError}
-        onSave={onSaveNote}
-        onClose={onToggleNote}
-        autoFocus
-        label="Personal note"
-        initialDraft={noteDraftRef.current?.itemId === itemId ? noteDraftRef.current.text : null}
-        onDraftChange={(text) => {
-          noteDraftRef.current = text === null ? null : {itemId, text};
-        }}
-      />
+      <LazyPanelBoundary label="Personal note" onRetry={retryNoteEditor}>
+        <NoteEditor
+          key={itemId}
+          note={resolvedNote}
+          busy={noteBusy}
+          error={noteError}
+          externalStatus={noteCaptureNotice}
+          appendRequest={noteAppendRequest && noteAppendRequest.itemId === itemId ? noteAppendRequest : null}
+          appliedAppendIdRef={appliedAppendIdRef}
+          onSave={onSaveNote}
+          onClose={onToggleNote}
+          autoFocus
+          label="Personal note"
+          initialDraft={activeNoteDraft}
+          onDraftChange={(text) => {
+            setNoteDraft(text === null ? null : {itemId, text});
+          }}
+        />
+      </LazyPanelBoundary>
     ) : null;
   const sourcesPanel = reveal ? (
     <section className="q2-more-sheet__panel" aria-label="Review and sources">
@@ -366,7 +443,18 @@ export function PracticeSessionShell({
     reveal && !preview ? (
       <section className="q2-more-sheet__panel" aria-label="Report question issue">
         {canReport ? (
-          <QuestionIssueForm key={versionId} itemId={itemId} versionId={versionId} inline />
+          <LazyPanelBoundary label="Issue report form" onRetry={retryIssueForm}>
+            <IssueForm
+              key={versionId}
+              itemId={itemId}
+              versionId={versionId}
+              inline
+              initialDraft={activeReportDraft}
+              onDraftChange={(draft) => {
+                setReportDraft(draft === null ? null : {itemId, versionId, draft});
+              }}
+            />
+          </LazyPanelBoundary>
         ) : (
           <p className="ui-small student-muted">Question issue reporting is available in live sessions.</p>
         )}
@@ -381,10 +469,16 @@ export function PracticeSessionShell({
           done={done}
           current={current}
           total={total}
+          navigableStart={navigableStart}
+          navigableCount={navigableCount}
+          segmentStates={segmentStates}
+          onSelectQuestion={onSelectQuestion}
           exitHref={exitHref}
           onExitClick={onExitClick}
           mode={mode}
           runStatus={runStatus}
+          elapsedMs={elapsedMs}
+          targetSeconds={targetSeconds}
         />
         {exitNotice ? (
           <p className="ui-small student-muted" role="status" aria-live="polite">
@@ -454,6 +548,8 @@ export function PracticeSessionShell({
           selected={selected}
           eliminated={eliminated}
           highlights={highlights}
+          rationaleHighlights={rationaleHighlights}
+          highlightSyncStatus={highlightSyncStatus}
           multiple={multiple}
           stemRef={stemRef}
           stemLabel={stemLabel}
@@ -464,6 +560,17 @@ export function PracticeSessionShell({
           onSelect={onSelect}
           onToggleEliminate={onToggleEliminate}
           onChangeHighlights={onChangeHighlights}
+          onChangeRationaleHighlights={onChangeRationaleHighlights}
+          onAddToNote={
+            onAddToNote
+              ? (selectedText) =>
+                  onAddToNote(
+                    selectedText,
+                    activeNoteDraft,
+                  )
+              : undefined
+          }
+          noteCaptureNotice={noteCaptureNotice}
           askConfidence={askConfidence}
           confidence={confidence}
           onConfidence={onConfidence}
@@ -475,18 +582,19 @@ export function PracticeSessionShell({
           saveBusy={saveBusy}
           saveError={saveError}
           bookmarkTags={bookmarkTags}
-          assignedTags={assignedTags}
+          assignedTags={resolvedAssignedTags}
           tagBusyByKey={tagBusyByKey}
           tagError={tagError}
           onToggleTag={onToggleTag}
           onCreateTag={onCreateTag}
           syncState={syncState}
+          elapsedMs={revealedElapsedMs}
           reveal={reveal}
           externalMetaControls
           sourcesOpen={sourcesOpen}
           reportOpen={reportOpen}
           noteOpen={noteOpen}
-          note={note}
+          note={resolvedNote}
           noteBusy={noteBusy}
           noteError={noteError}
           onToggleNote={onToggleNote}
@@ -550,7 +658,11 @@ export function PracticeSessionShell({
         sourcesOpen={sourcesOpen}
         reportOpen={reportOpen}
         noteOpen={noteOpen}
-        hasNote={Boolean(note)}
+        hasNote={Boolean(resolvedNote)}
+        hasUnsavedNote={hasUnsavedNote}
+        hasUnsavedReport={hasUnsavedReport}
+        onDiscardNoteDraft={() => setNoteDraft(null)}
+        onDiscardReportDraft={() => setReportDraft(null)}
         onToggleSources={onToggleSources}
         onToggleReport={onToggleReport}
         onToggleNote={onToggleNote}
@@ -559,6 +671,8 @@ export function PracticeSessionShell({
         reportPanel={reportPanel}
         sheetResetKey={itemId}
         preview={preview}
+        canPrev={canPrev}
+        onPrev={onPrev}
         primaryLabel={deferredLocal && !reveal ? nextLabel : reveal ? nextLabel : submitLabel}
         primaryDisabled={!deferredLocal && !reveal && !canSubmit}
         primaryLoading={deferredLocal && !reveal ? false : busy}
@@ -580,6 +694,7 @@ export function PracticeSessionSummary({
   heading,
   children,
   actions,
+  afterActions,
 }: {
   headerLabel: string;
   exitHref?: string;
@@ -591,6 +706,7 @@ export function PracticeSessionSummary({
   heading: ReactNode;
   children?: ReactNode;
   actions?: ReactNode;
+  afterActions?: ReactNode;
 }) {
   return (
     <div className="student-stack focus-session">
@@ -605,6 +721,7 @@ export function PracticeSessionSummary({
       <h1 className="student-h1">{heading}</h1>
       {children}
       {actions ? <div className="student-cta-group">{actions}</div> : null}
+      {afterActions}
     </div>
   );
 }

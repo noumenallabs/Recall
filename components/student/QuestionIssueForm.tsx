@@ -13,13 +13,42 @@ const categories = [
   ['explanation', 'Source or explanation'],
 ] as const;
 
-function QuestionIssueFormBody({itemId, versionId}: {itemId: string; versionId: string}) {
+export type QuestionIssueDraft = {
+  kind: string;
+  note: string;
+};
+
+type QuestionIssueFormProps = {
+  itemId: string;
+  versionId: string;
+  inline?: boolean;
+  /** Unsaved report fields from a form that was closed before submitting. */
+  initialDraft?: QuestionIssueDraft | null;
+  /** Reports unsaved report fields as they change, and null once cleared or submitted. */
+  onDraftChange?: (draft: QuestionIssueDraft | null) => void;
+};
+
+function QuestionIssueFormBody({
+  itemId,
+  versionId,
+  initialDraft = null,
+  onDraftChange,
+}: {
+  itemId: string;
+  versionId: string;
+  initialDraft?: QuestionIssueDraft | null;
+  onDraftChange?: (draft: QuestionIssueDraft | null) => void;
+}) {
   const {announceAssertive, announcePolite} = useAnnouncer();
-  const [kind, setKind] = useState('');
-  const [note, setNote] = useState('');
+  const [kind, setKind] = useState(initialDraft?.kind ?? '');
+  const [note, setNote] = useState(initialDraft?.note ?? '');
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState(false);
   const [message, setMessage] = useState('');
+
+  function emitDraft(nextKind: string, nextNote: string) {
+    onDraftChange?.(nextKind || nextNote.trim() ? {kind: nextKind, note: nextNote} : null);
+  }
 
   return (
     <form
@@ -39,6 +68,7 @@ function QuestionIssueFormBody({itemId, versionId}: {itemId: string; versionId: 
           });
           if (result.ok) {
             const msg = 'Report saved for this question version.';
+            onDraftChange?.(null);
             setSaved(true);
             setMessage(msg);
             announcePolite(msg);
@@ -63,7 +93,11 @@ function QuestionIssueFormBody({itemId, versionId}: {itemId: string; versionId: 
         <select
           className="ui-input"
           value={kind}
-          onChange={(event) => setKind(event.target.value)}
+          onChange={(event) => {
+            const nextKind = event.target.value;
+            setKind(nextKind);
+            emitDraft(nextKind, note);
+          }}
           required
           disabled={saved}
         >
@@ -80,7 +114,11 @@ function QuestionIssueFormBody({itemId, versionId}: {itemId: string; versionId: 
           rows={2}
           maxLength={500}
           value={note}
-          onChange={(event) => setNote(event.target.value)}
+          onChange={(event) => {
+            const nextNote = event.target.value;
+            setNote(nextNote);
+            emitDraft(kind, nextNote);
+          }}
           placeholder="Which option, fact, or wording looks off?"
           disabled={saved}
         />
@@ -104,10 +142,25 @@ function QuestionIssueFormBody({itemId, versionId}: {itemId: string; versionId: 
  * `inline` drops the disclosure: used when the sticky bar's Report button has already
  * opened the panel, so the student isn't asked to open it a second time.
  */
-export function QuestionIssueForm({itemId, versionId, inline = false}: {itemId: string; versionId: string; inline?: boolean}) {
+export function QuestionIssueForm({
+  itemId,
+  versionId,
+  inline = false,
+  initialDraft = null,
+  onDraftChange,
+}: QuestionIssueFormProps) {
   const [opened, setOpened] = useState(false);
 
-  if (inline) return <QuestionIssueFormBody itemId={itemId} versionId={versionId} />;
+  if (inline) {
+    return (
+      <QuestionIssueFormBody
+        itemId={itemId}
+        versionId={versionId}
+        initialDraft={initialDraft}
+        onDraftChange={onDraftChange}
+      />
+    );
+  }
   return (
     <details
       className="student-section"
@@ -116,7 +169,14 @@ export function QuestionIssueForm({itemId, versionId, inline = false}: {itemId: 
       }}
     >
       <summary>Report an issue with this question</summary>
-      {opened ? <QuestionIssueFormBody itemId={itemId} versionId={versionId} /> : null}
+      {opened ? (
+        <QuestionIssueFormBody
+          itemId={itemId}
+          versionId={versionId}
+          initialDraft={initialDraft}
+          onDraftChange={onDraftChange}
+        />
+      ) : null}
     </details>
   );
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import {useCallback, useEffect, useState} from 'react';
-import {Download} from 'lucide-react';
+import {CloudCheck, Download} from 'lucide-react';
 import {
   OFFLINE_STATE_EVENT,
   clearOfflineDailyPack,
@@ -9,9 +9,24 @@ import {
   saveOfflineDailyPack,
   type OfflineDailyPackMeta,
 } from '../../lib/offline-pack';
+import type {DailyEmptyReason} from '../../lib/traps';
+import {Button} from '../ui/Button';
 import {useAnnouncer} from '../ui/LiveRegion';
 import {realActions} from './actions';
 import {plural} from './format';
+
+function emptyPackNotice(emptyReason: DailyEmptyReason | null | undefined, doneToday: number, size: number): string {
+  if (emptyReason === 'cap_reached') {
+    return 'Daily cap reached for today’s paper. Offline copy cleared.';
+  }
+  if (emptyReason === 'no_items_available') {
+    return 'No questions are available in today’s paper right now. Offline copy cleared.';
+  }
+  if (emptyReason === 'daily_target_done' || (!emptyReason && size > 0 && doneToday >= size)) {
+    return 'Today’s paper is already done. Offline copy cleared.';
+  }
+  return 'No questions are available in today’s paper right now. Offline copy cleared.';
+}
 
 function readProfileScope(): string {
   try {
@@ -19,26 +34,6 @@ function readProfileScope(): string {
   } catch {
     return 'default';
   }
-}
-
-function CloudDoneIcon() {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className="h2-offline-bar__icon"
-    >
-      <path d="M17.5 19H7a5 5 0 0 1-.5-9.97A7 7 0 0 1 19.86 11a4 4 0 0 1-2.36 8Z" />
-      <path d="m9.5 13.5 1.8 1.8 3.7-3.8" />
-    </svg>
-  );
 }
 
 /**
@@ -84,8 +79,8 @@ export function OfflinePackControl() {
     const scope = readProfileScope();
     try {
       const res = await realActions.prefetchDailyPackAction();
-      if (!res.ok) {
-        const message = res.message || 'Could not save Today’s paper offline. Try again.';
+      if (!res.ok || !res.data) {
+        const message = (!res.ok && res.message) || 'Could not save Today’s paper offline. Try again.';
         setError(message);
         announceAssertive(message);
         return;
@@ -95,7 +90,7 @@ export function OfflinePackControl() {
       if (items.length === 0) {
         await clearOfflineDailyPack({scopeKey: scope});
         setMeta(null);
-        const message = 'Today’s paper is already done. Offline copy cleared.';
+        const message = emptyPackNotice(res.data.emptyReason, res.data.doneToday, res.data.size);
         setNotice(message);
         announcePolite(message);
         return;
@@ -106,7 +101,9 @@ export function OfflinePackControl() {
         {scopeKey: scope},
       );
       if (!saved) {
-        const message = 'Could not save Today’s paper offline. Try again.';
+        setMeta(null);
+        const message =
+          'Offline storage isn’t available on this device. Check browser storage settings or leave private browsing, then try again.';
         setError(message);
         announceAssertive(message);
         return;
@@ -143,34 +140,36 @@ export function OfflinePackControl() {
         {hasSavedPack && meta ? (
           <>
             <span className="h2-offline-bar__status h2-offline-bar__status--ready">
-              <CloudDoneIcon />
+              <CloudCheck size={18} aria-hidden="true" focusable="false" className="h2-offline-bar__icon" />
               <span className="h2-offline-bar__label ui-num">
                 Saved offline · {plural(meta.count, 'question', 'questions')}
               </span>
             </span>
             {online ? (
-              <button
-                type="button"
+              <Button
+                variant="ghost"
+                size="md"
                 className="h2-offline-bar__btn h2-offline-bar__btn--refresh"
                 onClick={() => void handleSaveOffline()}
                 disabled={busy}
                 aria-busy={busy || undefined}
               >
                 {busy ? 'Refreshing…' : 'Refresh'}
-              </button>
+              </Button>
             ) : null}
           </>
         ) : online ? (
-          <button
-            type="button"
+          <Button
+            variant="ghost"
+            size="md"
             className="h2-offline-bar__btn h2-offline-bar__btn--save"
             onClick={() => void handleSaveOffline()}
             disabled={busy}
             aria-busy={busy || undefined}
           >
-            <Download size={16} aria-hidden="true" className="h2-offline-bar__icon" />
+            <Download size={16} aria-hidden="true" focusable="false" className="h2-offline-bar__icon" />
             <span>{busy ? 'Saving offline…' : 'Save offline'}</span>
-          </button>
+          </Button>
         ) : null}
       </div>
 

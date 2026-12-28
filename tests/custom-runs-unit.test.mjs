@@ -39,6 +39,105 @@ test('formatCustomRunTitle formats subjects, sources, and difficulty cleanly', (
   );
 });
 
+test('formatCustomRunTitle formats preset, untagged, custom, multi-tag, and deleted-tag savedTags cleanly', () => {
+  const customUuid = '00000000-0000-4000-8000-000000000101';
+  const deletedUuid = '00000000-0000-4000-8000-000000000202';
+  const deletedUuid2 = '00000000-0000-4000-8000-000000000203';
+  const tags = [
+    {key: 'preset:high_yield', label: 'High-yield'},
+    {key: 'preset:confusing', label: 'Confusing'},
+    {key: customUuid, label: 'Pharma pearls'},
+  ];
+
+  // Preset key resolves even when tags list is omitted
+  assert.equal(
+    formatCustomRunTitle({
+      subjects: ['Medicine'],
+      sources: ['saved'],
+      difficulty: 'any',
+      savedTags: ['preset:high_yield'],
+    }),
+    'Medicine · Saved (High-yield)',
+  );
+  // Untagged key
+  assert.equal(
+    formatCustomRunTitle(
+      {
+        subjects: null,
+        sources: ['saved'],
+        difficulty: 'hard',
+        savedTags: ['untagged'],
+      },
+      tags,
+    ),
+    'All subjects · Saved (Untagged) · Hard',
+  );
+  // Custom tag resolved from tags list (case-insensitive UUID match)
+  assert.equal(
+    formatCustomRunTitle(
+      {
+        subjects: ['Pharmacology'],
+        sources: ['wrong', 'saved'],
+        difficulty: 'any',
+        savedTags: [customUuid.toUpperCase()],
+      },
+      tags,
+    ),
+    'Pharmacology · Wrong, Saved (Pharma pearls)',
+  );
+  // Multi-tag truncation: up to two tag labels + "+N"
+  assert.equal(
+    formatCustomRunTitle(
+      {
+        subjects: ['Medicine'],
+        sources: ['saved'],
+        difficulty: 'any',
+        savedTags: ['preset:high_yield', 'preset:confusing', customUuid],
+      },
+      tags,
+    ),
+    'Medicine · Saved (High-yield, Confusing +1)',
+  );
+  // Deleted custom tag UUID falls back to "Tagged" without leaking raw UUID
+  const deletedTitle = formatCustomRunTitle(
+    {
+      subjects: ['Medicine'],
+      sources: ['saved'],
+      difficulty: 'any',
+      savedTags: [deletedUuid],
+    },
+    tags,
+  );
+  assert.equal(deletedTitle, 'Medicine · Saved (Tagged)');
+  assert.ok(!deletedTitle.includes(deletedUuid));
+  // Multiple deleted UUIDs collapse cleanly
+  assert.equal(
+    formatCustomRunTitle(
+      {
+        subjects: ['Medicine'],
+        sources: ['saved'],
+        difficulty: 'any',
+        savedTags: [deletedUuid, deletedUuid2],
+      },
+      tags,
+    ),
+    'Medicine · Saved (Tagged)',
+  );
+  // 3+ sources where saved is truncated still displays the tag filter
+  assert.equal(
+    formatCustomRunTitle(
+      {
+        subjects: ['Anatomy', 'Medicine', 'Pathology'],
+        sources: ['unseen', 'wrong', 'saved'],
+        difficulty: 'medium',
+        savedTags: ['preset:high_yield'],
+      },
+      tags,
+    ),
+    'Anatomy, Medicine +1 more · Unseen +2 · Saved (High-yield) · Medium',
+  );
+});
+
 test('formatRelativeTime renders minutes, hours, yesterday, and days accurately', () => {
   const now = Date.parse('2026-12-12T12:00:00Z');
   assert.equal(formatRelativeTime('2026-12-12T11:59:30Z', now), 'just now');
@@ -65,7 +164,7 @@ test('BankPracticePage distinguishes custom runs and keys QuizFlow by runId or s
   assert.match(page, /pagedRun=\{\{[\s\S]*runId:\s*savedRun\?\.runId,[\s\S]*isCustom,/);
   // Preview fallback and standard subject/concept replay links remain intact
   assert.match(page, /againHref = `\/bank\/practice\?\$\{replayParams\.toString\(\)\}`;/);
-  assert.match(page, /againHref = concept \|\| subject \? practiceHref\(\{subject, concept\}, 'all', checkpointSize\) : null;/);
+  assert.match(page, /againHref = concept \|\| subject \? practiceHref\(\{subject, concept\}, 'all', checkpointSize(?:, [^)]+)?\) : null;/);
 });
 
 test('QuizFlow BankSummary creates tracked custom runs on replay, guards double-clicks, handles errors, and preserves preview/standard links', () => {
@@ -74,7 +173,12 @@ test('QuizFlow BankSummary creates tracked custom runs on replay, guards double-
   assert.match(quizFlow, /isCustom\?:\s*boolean;/);
   assert.match(
     quizFlow,
-    /customReplay=\{\s*pagedRun\.isCustom && !preview\s*\?\s*\{\s*subjects:\s*pagedRun\.scope\.subjects,\s*sources:\s*pagedRun\.scope\.sources,\s*difficulty:\s*pagedRun\.scope\.difficulty,\s*checkpointSize:\s*pagedRun\.checkpointSize,\s*\}\s*:\s*undefined\s*\}/,
+    /customReplay=\{\s*pagedRun\.isCustom && !preview\s*\?\s*\{\s*subjects:\s*pagedRun\.scope\.subjects,\s*sources:\s*pagedRun\.scope\.sources,\s*difficulty:\s*pagedRun\.scope\.difficulty,\s*savedTags:\s*pagedRun\.scope\.savedTags \?\? null,\s*checkpointSize:\s*pagedRun\.checkpointSize,\s*\}\s*:\s*undefined\s*\}/,
+  );
+  assert.match(quizFlow, /type CustomReplayConfig = \{[\s\S]*?savedTags:\s*string\[\] \| null;/);
+  assert.match(
+    quizFlow,
+    /onCreateCustomRun\(\{\s*subjects:\s*customReplay\.subjects,\s*sources:\s*customReplay\.sources,\s*difficulty:\s*customReplay\.difficulty,\s*savedTags:\s*customReplay\.savedTags,\s*checkpointSize:\s*customReplay\.checkpointSize,\s*\}\)/,
   );
   assert.match(quizFlow, /onCreateCustomRun=\{act\.createCustomRunAction\}/);
   assert.match(quizFlow, /if \(!customReplay \|\| !onCreateCustomRun \|\| replayingRef\.current \|\| replaying \|\| isReplayPending\) return;/);
@@ -86,6 +190,16 @@ test('QuizFlow BankSummary creates tracked custom runs on replay, guards double-
   // Both empty-answers and normal BankSummary branches render inline role="alert" error messages
   const alertMatches = quizFlow.match(/\{replayError \? \(\s*<p className="student-error" role="alert">\s*\{replayError\}\s*<\/p>\s*\) : null\}/g);
   assert.equal(alertMatches?.length, 2, 'BankSummary should render replayError alert in both summary branches');
+});
+
+test('RecentCustomSets forwards savedTags on Start again and synchronizes tag-aware titles with Dismiss aria-label', () => {
+  const recent = src('components/student/RecentCustomSets.tsx');
+  assert.match(
+    recent,
+    /act\.createCustomRunAction\(\{\s*subjects:\s*run\.subjects,\s*sources:\s*run\.sources,\s*difficulty:\s*run\.difficulty,\s*savedTags:\s*run\.savedTags \?\? null,\s*checkpointSize:\s*run\.checkpointSize,\s*\}\)/,
+  );
+  assert.match(recent, /const title = formatCustomRunTitle\(run, tags\);/);
+  assert.match(recent, /aria-label=\{dismissing \? undefined : `Dismiss \$\{title\}`\}/);
 });
 
 test('shouldPersistCustomRunAfterAnswer skips follow-up updateCustomRunAction when answerAction persisted progress', () => {

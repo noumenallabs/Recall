@@ -1,6 +1,6 @@
 'use client';
 import {useMemo, useRef, useState, type FormEvent, type KeyboardEvent} from 'react';
-import {Check, Plus, X} from 'lucide-react';
+import {Plus, X} from 'lucide-react';
 import {
   MAX_BOOKMARK_TAG_LENGTH,
   MAX_CUSTOM_BOOKMARK_TAGS,
@@ -9,6 +9,8 @@ import {
   type BookmarkTag,
 } from '../../lib/bookmark-tags';
 import {Button} from '../ui/Button';
+import {useFieldIds} from '../ui/Field';
+import {Chip} from '../ui/Chip';
 import {useAnnouncer} from '../ui/LiveRegion';
 
 export type BookmarkTagBarProps = {
@@ -51,6 +53,7 @@ export function BookmarkTagBar({
   const [creating, setCreating] = useState(false);
   const [localError, setLocalError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const fieldIds = useFieldIds(undefined, undefined, localError);
 
   const tags = useMemo<readonly BookmarkTag[]>(() => {
     if (availableTags.length > 0) return availableTags;
@@ -136,37 +139,36 @@ export function BookmarkTagBar({
           const active = assignedSet.has(tag.key);
           const busy = Boolean(busyTags?.[tag.key]);
           return (
-            <button
+            <Chip
               key={tag.key}
-              type="button"
-              className={
-                active
-                  ? 'mp-tag-chip mp-tag-chip--on'
-                  : tag.isPreset
-                    ? 'mp-tag-chip'
-                    : 'mp-tag-chip mp-tag-chip--custom'
-              }
-              aria-pressed={active}
+              size={compact ? 'compact' : 'default'}
+              selected={active}
+              showCheck
+              className={tag.isPreset ? 'mp-tag-chip' : 'mp-tag-chip mp-tag-chip--custom'}
               disabled={busy}
               onClick={() => void handleToggle(tag)}
             >
-              {active ? <Check size={12} aria-hidden="true" focusable="false" /> : null}
-              <span>{tag.label}</span>
-            </button>
+              {tag.label}
+            </Chip>
           );
         })}
 
         {onCreateTag && !adding ? (
-          <button
-            type="button"
+          <Chip
+            size={compact ? 'compact' : 'default'}
+            selected={false}
+            showCheck={false}
+            aria-pressed={undefined}
             className="mp-tag-chip mp-tag-chip--new"
             disabled={atLimit}
             title={atLimit ? `Maximum of ${MAX_CUSTOM_BOOKMARK_TAGS} custom tags reached` : undefined}
             onClick={openAdd}
           >
-            <Plus size={12} aria-hidden="true" focusable="false" />
-            <span>{atLimit ? `${MAX_CUSTOM_BOOKMARK_TAGS}/${MAX_CUSTOM_BOOKMARK_TAGS} tags` : 'New tag'}</span>
-          </button>
+            <span className="rd-chip-action">
+              <Plus size={14} aria-hidden="true" focusable="false" />
+              <span>{atLimit ? `${MAX_CUSTOM_BOOKMARK_TAGS}/${MAX_CUSTOM_BOOKMARK_TAGS} tags` : 'New tag'}</span>
+            </span>
+          </Chip>
         ) : null}
       </div>
 
@@ -175,11 +177,13 @@ export function BookmarkTagBar({
           <input
             ref={inputRef}
             type="text"
-            className="mp-tag-bar__input"
+            className="ui-input mp-tag-bar__input"
             value={draft}
             maxLength={MAX_BOOKMARK_TAG_LENGTH}
             placeholder="e.g. Pharma drugs"
             aria-label="New custom tag name"
+            aria-invalid={fieldIds.invalid || undefined}
+            aria-describedby={fieldIds.describedBy}
             disabled={creating}
             onChange={(e) => {
               setDraft(e.target.value);
@@ -197,7 +201,7 @@ export function BookmarkTagBar({
       ) : null}
 
       {displayError ? (
-        <p className="mp-tag-bar__error" role="alert">
+        <p id={localError ? fieldIds.errorId : undefined} className="mp-tag-bar__error" role="alert">
           {displayError}
         </p>
       ) : null}

@@ -1,7 +1,7 @@
 import type {Metadata} from 'next';
 import Link from 'next/link';
 import {ChevronLeft} from 'lucide-react';
-import {contrastSet, listReleasedContrasts, requireStudent} from '../../../../lib/traps';
+import {contrastSet, listReleasedContrasts, runAsStudent} from '../../../../lib/traps';
 import {EmptyState} from '../../../../components/ui/EmptyState';
 import {LinkButton} from '../../../../components/ui/Button';
 import {ContrastCardView} from '../../../../components/student/ContrastCardView';
@@ -17,10 +17,9 @@ export default async function ContrastCardPage({
   params: Promise<{cardId: string}>;
   searchParams: Promise<{practice?: string}>;
 }) {
-  await requireStudent();
   const {cardId} = await params;
   const {practice} = await searchParams;
-  const cards = (await listReleasedContrasts()) ?? [];
+  const cards = (await runAsStudent(() => listReleasedContrasts())) ?? [];
   const card = cards.find((c) => c.cardId === cardId) ?? null;
 
   if (!card) {

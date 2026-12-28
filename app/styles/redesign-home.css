@@ -152,20 +152,10 @@ main:has(.h2-home) {
 }
 
 .h2-offline-bar__btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   gap: 8px;
-  min-height: 44px;
   padding: 0 10px;
-  border: 0;
-  border-radius: var(--radius-s);
-  background: transparent;
-  font: inherit;
   font-size: var(--text-sm);
   line-height: 18px;
-  font-weight: 600;
-  cursor: pointer;
   flex: none;
 }
 
@@ -188,13 +178,7 @@ main:has(.h2-home) {
   background: var(--surface-2);
 }
 
-.h2-offline-bar__btn:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-}
-
 .h2-offline-bar__btn:disabled {
-  opacity: 0.6;
   cursor: progress;
 }
 
@@ -234,11 +218,6 @@ main:has(.h2-home) {
 .h2-primary__sub {
   font-size: 13px;
   line-height: 18px;
-}
-
-.h2-primary__num {
-  color: var(--ink);
-  font-weight: 700;
 }
 
 /* Ring with its name under it, so the student knows what it counts */
@@ -1039,4 +1018,64 @@ main:has(.h2-home) {
 .h2-exam-setup__error {
   margin: 0;
   font-size: var(--text-meta);
+}
+
+/* Scheduled rest day card */
+.h2-rest-card {
+  padding: var(--space-5);
+  display: grid;
+  gap: var(--space-3);
+}
+
+.h2-rest-card__lead {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.h2-rest-card__rule {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.h2-rest-card__next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.h2-rest-card__next-label {
+  color: var(--ink-2);
+}
+
+.h2-rest-card__day {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.h2-rest-card__reviews {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.h2-rest-card__note {
+  margin: 0;
+  font-size: var(--text-xs);
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.h2-rest-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  padding-top: var(--space-1);
 }

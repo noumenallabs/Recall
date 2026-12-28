@@ -18,6 +18,7 @@ export type PaletteItem = {
   answered: boolean;
   marked: boolean;
   visited?: boolean;
+  disabled?: boolean;
 };
 
 export type PaletteFilter =
@@ -141,9 +142,19 @@ export const Palette = memo(function Palette({items, currentIndex, onSelect, sho
         <span><i className="mp-palette__dot" data-state="not-visited" /> Not visited ({counts['not-visited']})</span>
         <span><i className="mp-palette__dot" data-state="not-answered" /> Not answered ({counts['not-answered']})</span>
         <span><i className="mp-palette__dot" data-state="answered" /> Answered ({counts.answered})</span>
-        <span><i className="mp-palette__dot" data-state="marked" /> Marked ({counts.marked})</span>
+        <span>
+          <i className="mp-palette__dot" data-state="marked">
+            <span className="mp-palette__dot-flag">*</span>
+          </i>
+          Marked ({counts.marked})
+        </span>
         <span className="mp-palette__legend-wide">
-          <i className="mp-palette__dot" data-state="answered-marked" /> Answered &amp; marked ({counts['answered-marked']})
+          <i className="mp-palette__dot" data-state="answered-marked">
+            <span className="mp-palette__dot-saved">
+              *<i className="mp-palette__dot-saved-dot" />
+            </span>
+          </i>
+          Answered &amp; marked ({counts['answered-marked']})
         </span>
       </div>
 
@@ -168,7 +179,10 @@ export const Palette = memo(function Palette({items, currentIndex, onSelect, sho
                   data-marked={item.marked ? 'true' : 'false'}
                   aria-current={isCurrent ? 'true' : undefined}
                   aria-label={`Question ${num}, ${stateWords}`}
-                  onClick={() => onSelect(item.index)}
+                  disabled={Boolean(item.disabled)}
+                  onClick={() => {
+                    if (!item.disabled) onSelect(item.index);
+                  }}
                 >
                   <span>{num}</span>
                   {state === 'answered-marked' ? (

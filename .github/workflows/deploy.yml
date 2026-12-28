@@ -1,13 +1,18 @@
 name: Deploy to production
 # Production deploys wait for an owner's approval.
 # Vercel's own Git deploys from main are off (vercel.json). After "Recall checks" passes on a push
-# to main, this job waits on the "production" environment, whose required reviewer must click
-# Approve in GitHub (Actions run page, or the email/notification). Only then is that exact commit deployed.
+# to main, the pre-deploy `verify` job confirms the trigger and then `deploy` waits on the
+# "production" environment, whose required reviewer must click Approve in GitHub (Actions run page,
+# or the email/notification). Only then is that exact commit deployed.
+# Manual `workflow_dispatch` runs also go through `verify` first (without access to the `production`
+# environment or Vercel secrets) and fail fast unless `github.ref == 'refs/heads/main'` and
+# `github.sha` has a completed `Recall checks` run on `main` with `conclusion == 'success'`.
 # If several merges land before approval, only the newest waiting run is kept.
 #
 # Setup (repo Settings → Environments → production):
 #   - Required reviewers: the owner
-#   - Deployment branches: main only
+#   - Deployment branches: Selected branches → `main` only (`custom_branch_policies: true`, pattern `main`)
+#     (required in GitHub settings because a feature branch could otherwise alter its own workflow copy)
 #   - Secrets: VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID
 on:
   workflow_run:
@@ -17,16 +22,102 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: production-deploy
   cancel-in-progress: false
 jobs:
-  deploy:
+  verify:
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event.workflow_run.conclusion == 'success' &&
        github.event.workflow_run.event == 'push' &&
        github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify main branch and passing Recall checks for manual dispatch
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          TARGET_REF: ${{ github.ref }}
+          TARGET_SHA: ${{ github.sha }}
+          TARGET_REPOSITORY: ${{ github.repository }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          node - <<'EOF'
+          (async () => {
+            const ref = process.env.TARGET_REF || '';
+            const sha = process.env.TARGET_SHA || '';
+            const repo = process.env.TARGET_REPOSITORY || '';
+            const token = process.env.GH_TOKEN || '';
+            const apiBase = (process.env.GITHUB_API_URL || 'https://api.github.com').replace(/\/+$/, '');
+
+            if (ref !== 'refs/heads/main') {
+              console.error(`::error::Manual production deploys are only allowed from refs/heads/main (got "${ref || '<empty>'}").`);
+              process.exit(1);
+            }
+
+            if (!sha || !repo || !token) {
+              console.error('::error::Missing required verification context (TARGET_SHA, TARGET_REPOSITORY, or GH_TOKEN).');
+              process.exit(1);
+            }
+
+            const url = `${apiBase}/repos/${repo}/actions/workflows/ci.yml/runs?head_sha=${encodeURIComponent(sha)}&branch=main&status=completed&per_page=100`;
+            const response = await fetch(url, {
+              headers: {
+                Accept: 'application/vnd.github+json',
+                Authorization: `Bearer ${token}`,
+                'X-GitHub-Api-Version': '2022-11-28',
+                'User-Agent': 'recall-deploy-verify',
+              },
+            });
+
+            if (!response.ok) {
+              const body = await response.text().catch(() => '');
+              console.error(`::error::Failed to query Recall checks runs for ${sha} (HTTP ${response.status}): ${body.slice(0, 300)}`);
+              process.exit(1);
+            }
+
+            const data = await response.json();
+            const runs = Array.isArray(data?.workflow_runs) ? data.workflow_runs : [];
+            const passingRun = runs.find(
+              (run) =>
+                run &&
+                run.name === 'Recall checks' &&
+                run.head_branch === 'main' &&
+                run.head_sha === sha &&
+                run.status === 'completed' &&
+                run.conclusion === 'success' &&
+                (!run.head_repository || run.head_repository.full_name === repo),
+            );
+
+            if (!passingRun) {
+              console.error(`::error::Refusing to deploy ${sha}: no completed "Recall checks" run with conclusion "success" found on main.`);
+              process.exit(1);
+            }
+
+            console.log(`Verified passing Recall checks run #${passingRun.id} on main for ${sha}.`);
+          })().catch((err) => {
+            console.error(`::error::Unexpected verification error: ${err?.message || err}`);
+            process.exit(1);
+          });
+          EOF
+      - name: Confirm Recall checks workflow_run trigger
+        if: github.event_name == 'workflow_run'
+        env:
+          WORKFLOW_RUN_SHA: ${{ github.event.workflow_run.head_sha }}
+          WORKFLOW_RUN_BRANCH: ${{ github.event.workflow_run.head_branch }}
+        run: |
+          set -euo pipefail
+          if [ "$WORKFLOW_RUN_BRANCH" != "main" ]; then
+            echo "::error::Refusing to deploy workflow_run from non-main branch '$WORKFLOW_RUN_BRANCH'." >&2
+            exit 1
+          fi
+          echo "Verified passing Recall checks push run on main for $WORKFLOW_RUN_SHA."
+
+  deploy:
+    needs: verify
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     environment:

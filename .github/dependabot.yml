@@ -37,3 +37,9 @@ updates:
         update-types:
           - "minor"
           - "patch"
+    # @remotion/eslint-config-flat and typescript-eslint require typescript <6.1.0.
+    # Remove this rule once @remotion/eslint-config-flat supports newer TypeScript major releases.
+    ignore:
+      - dependency-name: "typescript"
+        update-types:
+          - "version-update:semver-major"

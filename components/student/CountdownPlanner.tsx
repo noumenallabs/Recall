@@ -516,34 +516,33 @@ export function CountdownPlanner({
         </div>
 
         <div className="ms2-planner__presets" role="group" aria-label="Weekly schedule presets">
-          <button
-            type="button"
-            className="ms2-planner__preset-btn"
-            aria-pressed={uniformActive}
+          <Chip
+            selected={uniformActive}
+            showCheck={false}
             data-selected={uniformActive ? 'true' : 'false'}
             onClick={handlePresetUniform}
             disabled={saving}
           >
             Same every day
-          </button>
-          <button
-            type="button"
-            className="ms2-planner__preset-btn"
-            aria-pressed={lightWeekdaysActive}
+          </Chip>
+          <Chip
+            selected={lightWeekdaysActive}
+            showCheck={false}
             data-selected={lightWeekdaysActive ? 'true' : 'false'}
             onClick={handlePresetLightWeekdays}
             disabled={saving}
           >
             Light weekdays
-          </button>
-          <button
-            type="button"
-            className="ms2-planner__preset-btn"
+          </Chip>
+          <Chip
+            selected={false}
+            showCheck={false}
+            aria-pressed={undefined}
             onClick={handleClearRestDays}
             disabled={saving || restDaysCount === 0}
           >
             Clear rest days
-          </button>
+          </Chip>
         </div>
       </div>
 
@@ -672,16 +671,16 @@ export function CountdownPlanner({
               <ul className="ms2-planner__priority-list">
                 {plan.prioritySubjects.map((item) => (
                   <li key={item.subject} className="ms2-planner__priority-row">
-                    <div className="ms2-planner__priority-main">
-                      <Link
-                        href={`/bank/${encodeURIComponent(item.subject)}`}
-                        className="ms2-planner__subject-link"
-                      >
-                        {item.subject}
-                      </Link>
-                      <span className="ms2-meta ui-num"> · {item.reason}</span>
-                    </div>
-                    <span className="ms2-planner__share ui-num">{item.dailyShare} q/day</span>
+                    <Link
+                      href={`/bank/${encodeURIComponent(item.subject)}`}
+                      className="ms2-planner__subject-link"
+                    >
+                      <span className="ms2-planner__priority-main">
+                        <span className="ms2-planner__subject-name">{item.subject}</span>
+                        <span className="ms2-planner__subject-reason ms2-meta ui-num">{item.reason}</span>
+                      </span>
+                      <span className="ms2-planner__share ui-num">{item.dailyShare} q/day</span>
+                    </Link>
                   </li>
                 ))}
               </ul>

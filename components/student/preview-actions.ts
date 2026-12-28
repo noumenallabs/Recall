@@ -1,7 +1,7 @@
 // Local stand-in actions and fixtures for the visual preview (/preview/[screen]).
 // Kept separate from ./actions so production student routes never bundle preview fixtures.
 import type {ConceptEntry} from '../../lib/concept-search';
-import type {HuntItem, StudyCard} from '../../lib/traps';
+import type {HuntItem, QuestionHighlightsEntry, StudyCard} from '../../lib/traps';
 import {
   MAX_CUSTOM_BOOKMARK_TAGS,
   PRESET_BOOKMARK_TAGS,
@@ -11,6 +11,8 @@ import {
   type BookmarkTagSummary,
 } from '../../lib/bookmark-tags';
 import type {StudentActions} from './actions';
+
+const previewHighlights: Record<string, QuestionHighlightsEntry> = {};
 
 const PREVIEW_DELAY_MS = 350;
 const wait = () => new Promise<void>((resolve) => setTimeout(resolve, PREVIEW_DELAY_MS));
@@ -167,7 +169,7 @@ export const previewActions: StudentActions = {
       },
     };
   },
-  prefetchDailyPackAction: async () => ({ok: true, data: {items: [], doneToday: 0, size: 20}}),
+  prefetchDailyPackAction: async () => ({ok: true, data: {items: [], doneToday: 0, size: 20, emptyReason: null}}),
   previewIntervalsAction: async () => ({ok: true, data: {sure: 3, unsure: 2, guess: 1, wrong: 1, sameDay: false}}),
   undoLastAttemptAction: async (input) => {
     await wait();
@@ -265,6 +267,46 @@ export const previewActions: StudentActions = {
       },
     },
   }),
+  saveQuestionHighlightsAction: async (itemId, versionId, highlights) => {
+    const key = `${itemId}:${versionId}`;
+    const hasStem = Array.isArray(highlights?.stem) && highlights.stem.length > 0;
+    const hasRat = Boolean(
+      highlights?.rationales && Object.values(highlights.rationales).some((r) => Array.isArray(r) && r.length > 0),
+    );
+    const updatedAt = hasStem || hasRat ? new Date().toISOString() : null;
+    if (updatedAt) {
+      previewHighlights[key] = {
+        itemId,
+        versionId,
+        stem: highlights.stem ?? [],
+        rationales: highlights.rationales ?? {},
+        updatedAt,
+      };
+    } else {
+      delete previewHighlights[key];
+    }
+    return {
+      ok: true,
+      data: {
+        itemId,
+        versionId,
+        stem: highlights.stem ?? [],
+        rationales: highlights.rationales ?? {},
+        updatedAt,
+      },
+    };
+  },
+  getQuestionHighlightsAction: async (itemIds) => {
+    if (!itemIds || itemIds.length === 0) {
+      return {ok: true, data: {...previewHighlights}};
+    }
+    const want = new Set(itemIds);
+    const filtered: typeof previewHighlights = {};
+    for (const [k, v] of Object.entries(previewHighlights)) {
+      if (want.has(v.itemId)) filtered[k] = v;
+    }
+    return {ok: true, data: filtered};
+  },
   bankConceptsAction: async (subject) => {
     await wait();
     const prefix = subject.slice(0, 3).toUpperCase();
@@ -376,6 +418,15 @@ export const previewActions: StudentActions = {
     ok: true,
     data: {unseen: 12, wrong: 4, guessed_right: 2, confident_miss: 1, due_week: 5, saved: 3, noted: 3, all: 20},
   }),
+  bankBuilderCountsAction: async (input) => ({
+    ok: true,
+    data: {
+      counts: input?.includeCounts === false
+        ? null
+        : {unseen: 12, wrong: 4, guessed_right: 2, confident_miss: 1, due_week: 5, saved: 3, noted: 3, all: 20},
+      savedTags: input?.includeSavedTags ? buildPreviewTagSummary(input.subjects) : null,
+    },
+  }),
   searchBankQuestionsAction: async (query, limit = 8) => {
     await wait();
     const trimmed = query.trim().toLowerCase();
@@ -452,12 +503,46 @@ export const previewActions: StudentActions = {
   setSetSizeAction: async (size) => ({ok: true, data: size}),
   contrastCardForConceptAction: async () => ({ok: true, data: null}),
   contrastCardAfterMissesAction: async () => ({ok: true, data: null}),
+  listReleasedContrastSummariesAction: async () => ({
+    ok: true,
+    data: [
+      {
+        cardId: '00000000-0000-4000-8000-0000000000c1',
+        titleA: 'Crohn disease',
+        titleB: 'Ulcerative colitis',
+        subject: 'Medicine',
+        rows: [
+          {feature: 'Distribution', a: 'Skip lesions, transmural', b: 'Continuous from rectum, mucosal'},
+          {feature: 'Granulomas', a: 'Non-caseating', b: 'Absent'},
+        ],
+        tell: 'Skip lesions with transmural inflammation point to Crohn; continuous rectal disease points to UC.',
+        reviewBasis: 'clinician',
+      },
+      {
+        cardId: '00000000-0000-4000-8000-0000000000c2',
+        titleA: 'Nephritic syndrome',
+        titleB: 'Nephrotic syndrome',
+        subject: 'Pathology',
+        rows: [{feature: 'Urine sediment', a: 'RBC casts', b: 'Fatty casts, oval fat bodies'}],
+        tell: 'RBC casts with hypertension indicate nephritic; massive proteinuria with edema indicates nephrotic.',
+        reviewBasis: 'clinician',
+      },
+    ],
+  }),
   startCustomBlockAction: async () => ({ok: false, message: 'Preview mode has no live mock session.'}),
   startMockAction: async () => ({ok: false, message: 'Preview mode has no live mock session.'}),
   saveMockAnswerAction: async () => ({ok: true, data: {ok: true, savedAt: new Date().toISOString()}}),
   advanceMockSectionAction: async () => ({ok: false, message: 'Preview mode has no live mock session.'}),
-  saveMockAnswersAction: async (input) => ({ok: true, data: {ok: true, savedCount: input.answers.length, savedAt: new Date().toISOString()}}),
+  saveMockAnswersAction: async (input) => {
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      return {ok: false, message: 'Could not reach Recall. Check your connection and try again.', networkError: true};
+    }
+    return {ok: true, data: {ok: true, savedCount: input.answers.length, savedAt: new Date().toISOString()}};
+  },
   submitMockAction: async () => ({ok: false, message: 'Preview mode has no live mock session.'}),
+  pauseMockAction: async () => ({ok: false, message: 'Preview mode has no live mock session.'}),
+  resumeMockAction: async () => ({ok: false, message: 'Preview mode has no live mock session.'}),
+  discardMockAction: async () => ({ok: true, data: {discarded: true, sessionId: null}}),
   diagnosticSummaryAction: async () => ({ok: true, data: {result: null, comparison: null}}),
   nextCardAction: async () => {
     await wait();

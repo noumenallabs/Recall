@@ -55,7 +55,7 @@ export async function answerBatchAction(input: {
   );
 }
 
-export const prefetchDailyPackAction = async () => ok({items: [] as QuizItem[], doneToday: 0, size: 20});
+export const prefetchDailyPackAction = async () => ok({items: [] as QuizItem[], doneToday: 0, size: 20, emptyReason: null});
 export const previewIntervalsAction = async () => ok(INTERVALS);
 export const undoLastAttemptAction = async (input?: {itemId?: string; mode?: string}) =>
   ok({undone: true, itemId: input?.itemId ?? THORACIC_DUCT.itemId, conceptId: THORACIC_DUCT.conceptId, mode: input?.mode ?? 'daily'});
@@ -78,6 +78,19 @@ export const toggleSavedItemTagAction = async (itemId: string, tagKey: string) =
 export const saveQuestionNoteAction = async (itemId: string, note: string) =>
   ok({itemId, note: note.trim() ? note.trim() : null, updatedAt: note.trim() ? '2026-12-10T07:30:00.000Z' : null});
 export const getQuestionNotesAction = async () => ok({});
+export const saveQuestionHighlightsAction = async (
+  itemId: string,
+  versionId: string,
+  highlights: {stem?: unknown[]; rationales?: Record<string, unknown[]>},
+) =>
+  ok({
+    itemId,
+    versionId,
+    stem: highlights?.stem ?? [],
+    rationales: highlights?.rationales ?? {},
+    updatedAt: '2026-12-10T07:30:00.000Z',
+  });
+export const getQuestionHighlightsAction = async () => ok({});
 export const searchQuestionNotesAction = async () => ok({items: [], totalMatching: 0, totalNotes: 0, hasMore: false, nextCursor: null});
 export const setSetSizeAction = async (size: number) => ok(size);
 export const createCustomRunAction = async () => ok({
@@ -116,6 +129,13 @@ export const dismissCustomRunAction = async () => ok(true);
 
 export const SOURCE_COUNTS: BankSourceCounts = {unseen: 2214, wrong: 41, guessed_right: 17, confident_miss: 9, due_week: 63, saved: 6, noted: 4, all: 2412};
 export const bankSourceCountsAction = async () => ok(SOURCE_COUNTS);
+export const bankBuilderCountsAction = async (input?: {includeCounts?: boolean; includeSavedTags?: boolean}) =>
+  ok({
+    counts: input?.includeCounts === false ? null : SOURCE_COUNTS,
+    savedTags: input?.includeSavedTags
+      ? {tags: [], totalSaved: 0, untaggedCount: 0, customCount: 0, maxCustomTags: 20}
+      : null,
+  });
 export const bankConceptsAction = async (subject: string) => ok([
   {conceptId: `${subject.slice(0, 3).toUpperCase()}-1`, title: `${subject}: High-yield concept`, total: 6, answered: 5, correct: 2, wrong: 3},
 ]);
@@ -218,6 +238,10 @@ export const MOCK_RESULT: ServerMockResult = {
   ].map(([subject, total, correct, wrong, skipped]) => ({subject: subject as string, total: total as number, correct: correct as number, wrong: wrong as number, skipped: skipped as number})),
 };
 export const submitMockAction = async () => ok(MOCK_RESULT);
+export const pauseMockAction = async () =>
+  ok({...MOCK_SESSION, pausedAt: MOCK_STARTED, pausedRemainingMs: 42 * 60 * 1000});
+export const resumeMockAction = async () => ok(MOCK_SESSION);
+export const discardMockAction = async () => ok({discarded: true, sessionId: MOCK_SESSION.sessionId});
 
 export const DIAGNOSTIC_SUMMARY: DiagnosticSummary = {
   result: {startedAt: '2026-11-20T04:00:00Z', finishedAt: '2026-11-20T04:22:00Z', total: 20, answered: 20, correct: 9,
@@ -296,6 +320,7 @@ export const muteTipsAction = async () => ok(true);
 export const dismissFirstWeekAction = async () => ok(true);
 export const replayOnboardingAction = async () => ok(true);
 export const contrastCardForConceptAction = async () => ok(null);
+export const listReleasedContrastSummariesAction = async () => ok([]);
 export const contrastCardAfterMissesAction = async () => ok(null);
 export const reportQuestionIssue = async () => ({ok: true} as const);
 

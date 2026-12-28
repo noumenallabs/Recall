@@ -19,6 +19,8 @@ export interface CalibrationCoachProps {
   blindSpots: { count: number; subjects: { subject: string; count: number }[] };
   totalAnswered: number;
   concepts?: ConceptRow[];
+  conceptCount?: number;
+  preview?: boolean;
   exam?: 'neetpg' | 'inicet' | ExamType;
   showMarks?: boolean;
 }
@@ -37,6 +39,8 @@ export function CalibrationCoach({
   blindSpots,
   totalAnswered,
   concepts = [],
+  conceptCount,
+  preview = false,
   exam: savedExam = 'neet-pg',
   showMarks = true,
 }: CalibrationCoachProps) {
@@ -44,7 +48,9 @@ export function CalibrationCoach({
   const [exportNotice, setExportNotice] = useState<string | null>(null);
   const [exportError, setExportError] = useState<string | null>(null);
   const [exportingApkg, setExportingApkg] = useState(false);
+  const [exportingTsv, setExportingTsv] = useState(false);
   const { expanded, toggle, panelIdFor } = useExpandedSubject();
+  const effectiveConceptCount = conceptCount ?? concepts.length;
 
   useEffect(() => {
     setExam(toCalibrationExam(savedExam));
@@ -73,35 +79,66 @@ export function CalibrationCoach({
     URL.revokeObjectURL(url);
   }
 
-  function handleExportAnkiTsv() {
-    if (concepts.length === 0) return;
+  function exportedCardCount(response: Response, fallback: number): number {
+    const raw = response.headers.get('x-recall-card-count');
+    if (raw === null) return fallback;
+    const parsed = Number.parseInt(raw, 10);
+    return Number.isFinite(parsed) && parsed >= 0 ? parsed : fallback;
+  }
+
+  async function handleExportAnkiTsv() {
+    if (effectiveConceptCount === 0 || exportingTsv) return;
     setExportError(null);
-    const tsv = buildAnkiTsv(concepts);
-    const blob = new Blob([tsv], { type: 'text/tab-separated-values;charset=utf-8' });
-    triggerDownload(blob, 'recall-traps-anki.tsv');
-    setExportNotice(
-      `Exported ${concepts.length} ${concepts.length === 1 ? 'card' : 'cards'} to Anki (.tsv).`
-    );
+    if (preview) {
+      const tsv = buildAnkiTsv(concepts);
+      const blob = new Blob([tsv], { type: 'text/tab-separated-values;charset=utf-8' });
+      triggerDownload(blob, 'recall-traps-anki.tsv');
+      setExportNotice(
+        `Exported ${effectiveConceptCount} ${effectiveConceptCount === 1 ? 'card' : 'cards'} to Anki (.tsv).`
+      );
+      return;
+    }
+    setExportingTsv(true);
+    setExportNotice(null);
+    try {
+      const response = await fetch('/settings/export/anki?format=tsv', { cache: 'no-store' });
+      if (!response.ok) {
+        throw new Error('Could not build .tsv export.');
+      }
+      const blob = await response.blob();
+      triggerDownload(blob, 'recall-traps-anki.tsv');
+      const count = exportedCardCount(response, effectiveConceptCount);
+      setExportNotice(
+        `Exported ${count} ${count === 1 ? 'card' : 'cards'} to Anki (.tsv).`
+      );
+    } catch {
+      setExportError('Could not generate the .tsv export right now. Please try again.');
+    } finally {
+      setExportingTsv(false);
+    }
   }
 
   async function handleExportAnkiApkg() {
-    if (concepts.length === 0 || exportingApkg) return;
+    if (effectiveConceptCount === 0 || exportingApkg) return;
     setExportingApkg(true);
     setExportNotice(null);
     setExportError(null);
     try {
-      const response = await fetch('/api/anki/export', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ concepts, deckName: 'Recall Traps' }),
-      });
+      const response = preview
+        ? await fetch('/api/anki/export', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ concepts, deckName: 'Recall Traps' }),
+          })
+        : await fetch('/settings/export/anki', { cache: 'no-store' });
       if (!response.ok) {
         throw new Error('Could not build .apkg deck.');
       }
       const blob = await response.blob();
       triggerDownload(blob, 'recall-traps.apkg');
+      const count = preview ? effectiveConceptCount : exportedCardCount(response, effectiveConceptCount);
       setExportNotice(
-        `Exported ${concepts.length} ${concepts.length === 1 ? 'card' : 'cards'} as a packaged Anki deck (.apkg).`
+        `Exported ${count} ${count === 1 ? 'card' : 'cards'} as a packaged Anki deck (.apkg).`
       );
     } catch {
       setExportError('Could not generate the .apkg package right now. You can still export as .tsv.');
@@ -253,7 +290,7 @@ export function CalibrationCoach({
         <Link href="/practice?queue=confident_misses" className="ui-btn ui-btn--secondary">
           Redo sure-but-wrong
         </Link>
-        {concepts.length > 0 ? (
+        {effectiveConceptCount > 0 ? (
           <>
             <button
               type="button"
@@ -263,8 +300,13 @@ export function CalibrationCoach({
             >
               {exportingApkg ? 'Building .apkg…' : 'Export to Anki (.apkg)'}
             </button>
-            <button type="button" className="ui-btn ui-btn--ghost" onClick={handleExportAnkiTsv}>
-              Export traps to Anki (.tsv)
+            <button
+              type="button"
+              className="ui-btn ui-btn--ghost"
+              disabled={exportingTsv}
+              onClick={() => void handleExportAnkiTsv()}
+            >
+              {exportingTsv ? 'Exporting .tsv…' : 'Export traps to Anki (.tsv)'}
             </button>
           </>
         ) : null}

@@ -15,10 +15,22 @@ export function classifyPace(
   outcome?: 'wrong' | 'correct' | 'skipped' | null,
 ): PaceCategory | null;
 
+export type PaceBadge = {
+  label: string;
+  pace: 'ok' | 'slow' | 'rushed';
+};
+
+export function formatPaceBadge(
+  elapsedMs: number | null | undefined,
+  targetSec?: number,
+  outcome?: 'wrong' | 'correct' | 'skipped' | null,
+): PaceBadge | null;
+
 export interface ActiveQuestionTimer {
   start(): void;
   pause(): number;
   consume(): number;
+  peek(): number;
   reset(active?: boolean): void;
   isRunning(): boolean;
 }

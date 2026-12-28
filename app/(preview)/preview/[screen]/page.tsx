@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
-import {AppBar, BottomNav, StudentAppBar, SubjectMark} from '../../../../components/ui';
+import {AppBar, BottomNav, LinkButton, StudentAppBar, SubjectMark} from '../../../../components/ui';
 import Today from '../../../../components/student/Today';
 import {ConceptClearanceView} from '../../../../components/student/ConceptClearanceView';
 import {ContrastCardView} from '../../../../components/student/ContrastCardView';
@@ -16,7 +16,9 @@ import {BankHub} from '../../../../components/student/BankHub';
 import {parseBankTab} from '../../../../lib/bank-tabs';
 import {QuizFlow} from '../../../../components/student/QuizFlow';
 import {ServerMockFlow} from '../../../../components/student/ServerMockFlow';
+import {MockScoreReport} from '../../../../components/student/MockScoreReport';
 import {MockReviewClient} from '../../../../components/student/MockReviewClient';
+import {parseMockReviewFilter} from '../../../../lib/mock-practice-scope';
 import Landing from '../../../../components/Landing';
 import {ProgressView} from '../../../../components/student/ProgressView';
 import OnboardingFlow from '../../../../components/student/OnboardingFlow';
@@ -52,6 +54,7 @@ import type {
   QuizItem,
   Receipt,
   RecentMockRow,
+  ServerMockResult,
   ServerMockSession,
   StudyCard,
   SuspendedItemRow,
@@ -330,6 +333,77 @@ const CONTRAST_CARD: ContrastCard = {
   reviewBasis: 'clinician',
 };
 
+const PREVIEW_MOCK_RESULT: ServerMockResult = {
+  sessionId: '00000000-0000-4000-8000-000000000001',
+  profileId: 'neet-pg',
+  submittedAt: '2026-12-24T09:18:00Z',
+  totalItems: 200,
+  answered: 198,
+  correct: 138,
+  wrong: 60,
+  skipped: 2,
+  score: 492,
+  maxScore: 800,
+  markCorrect: 4,
+  markWrong: -1,
+  timing: {
+    measuredCount: 198,
+    totalElapsedMs: 11_880_000,
+    avgSecPerQuestion: 59,
+    targetSecPerQuestion: 63,
+    overtimeCount: 24,
+    rushedWrongCount: 9,
+    bySection: [
+      {index: 0, label: 'Section A', totalItems: 40, answered: 40, measuredCount: 40, elapsedMs: 2_292_000, allottedSeconds: 2520, avgSecPerQuestion: 57, overtimeCount: 0, rushedWrongCount: 1},
+      {index: 1, label: 'Section B', totalItems: 40, answered: 40, measuredCount: 40, elapsedMs: 2_690_000, allottedSeconds: 2520, avgSecPerQuestion: 67, overtimeCount: 10, rushedWrongCount: 3},
+      {index: 2, label: 'Section C', totalItems: 40, answered: 39, measuredCount: 39, elapsedMs: 2_200_000, allottedSeconds: 2520, avgSecPerQuestion: 55, overtimeCount: 0, rushedWrongCount: 1},
+      {index: 3, label: 'Section D', totalItems: 40, answered: 40, measuredCount: 40, elapsedMs: 2_598_000, allottedSeconds: 2520, avgSecPerQuestion: 65, overtimeCount: 14, rushedWrongCount: 2},
+      {index: 4, label: 'Section E', totalItems: 40, answered: 39, measuredCount: 39, elapsedMs: 2_100_000, allottedSeconds: 2520, avgSecPerQuestion: 52, overtimeCount: 0, rushedWrongCount: 2},
+    ],
+  },
+  answerChanges: {
+    trackedCount: 198,
+    totalChanged: 14,
+    rightToWrong: 5,
+    wrongToRight: 2,
+    wrongToWrong: 7,
+    rightToWrongMarks: -25,
+    wrongToRightMarks: 7,
+    netMarks: -18,
+  },
+  byConfidence: {
+    sure: {right: 94, wrong: 11, marks: 365},
+    unsure: {right: 36, wrong: 31, marks: 113},
+    guess: {right: 8, wrong: 18, marks: 14},
+    unmarked: {right: 0, wrong: 0, marks: 0},
+  },
+  confidentMisses: {
+    count: 11,
+    marksLost: 55,
+    items: [
+      {itemId: '00000000-0000-4000-8000-000000000101', conceptId: 'MED-1', title: 'Acute pancreatitis — Ranson vs BISAP criteria', subject: 'Medicine'},
+      {itemId: '00000000-0000-4000-8000-000000000102', conceptId: 'MED-2', title: 'Renal tubular acidosis — Type 1 vs Type 4', subject: 'Medicine'},
+      {itemId: '00000000-0000-4000-8000-000000000103', conceptId: 'ANA-1', title: 'Brachial plexus — Erb-Duchenne palsy', subject: 'Anatomy'},
+    ],
+  },
+  guessAccuracy: {
+    answered: 26,
+    correct: 8,
+    rate: 8 / 26,
+    breakEvenRate: 0.2,
+  },
+  recurringTopics: [
+    {conceptId: 'MED-1', title: 'Acute pancreatitis — Ranson vs BISAP criteria', subject: 'Medicine', mocksMissed: 3},
+    {conceptId: 'PHR-2', title: 'Antiarrhythmic Vaughan-Williams classes', subject: 'Pharmacology', mocksMissed: 2},
+  ],
+  bySubject: [
+    {subject: 'Medicine', total: 45, correct: 31, wrong: 14, skipped: 0, measuredCount: 45, avgSecPerQuestion: 64, overtimeCount: 8},
+    {subject: 'Pathology', total: 35, correct: 26, wrong: 8, skipped: 1, measuredCount: 34, avgSecPerQuestion: 55, overtimeCount: 4},
+    {subject: 'Pharmacology', total: 30, correct: 20, wrong: 10, skipped: 0, measuredCount: 30, avgSecPerQuestion: 61, overtimeCount: 6},
+    {subject: 'Anatomy', total: 25, correct: 18, wrong: 6, skipped: 1, measuredCount: 24, avgSecPerQuestion: 49, overtimeCount: 2},
+  ],
+};
+
 const MOCK_REVIEW_ITEMS: MockReviewItem[] = [
   {
     itemIndex: 3,
@@ -495,12 +569,25 @@ type Search = Promise<Record<string, string | string[] | undefined>>;
 function screen(name: string, query: Record<string, string | string[] | undefined>) {
   const q = (key: string) => (typeof query[key] === 'string' ? (query[key] as string) : undefined);
   switch (name) {
-    case 'today':
+    case 'today': {
+      const guestPreview = q('guest') === '1';
       return q('state') === 'first' ? (
         <Today
           trapSummary={EMPTY_TRAP_SUMMARY}
           progress={FIRST_PROGRESS}
           home={FIRST_HOME}
+          setupDismissed={false}
+          isAnonymous={guestPreview}
+          canUpgradeEmail={guestPreview}
+          preview
+        />
+      ) : q('state') === 'rest' ? (
+        <Today
+          trapSummary={TRAP_SUMMARY}
+          progress={{...PROGRESS, dailySize: 0, isRestDay: true}}
+          home={{...HOME, paper: []}}
+          weeklySchedule={[60, 60, 60, 0, 60, 60, 60]}
+          queues={{slipping: 5, recentMistakes: 8, confidentMisses: 14}}
           setupDismissed={false}
           preview
         />
@@ -510,10 +597,21 @@ function screen(name: string, query: Record<string, string | string[] | undefine
           progress={PROGRESS}
           home={HOME}
           queues={{slipping: 5, recentMistakes: 8, confidentMisses: 14}}
-          setupDismissed={false}
+          firstWeek={
+            guestPreview
+              ? {
+                  items: {dailyDone: false, blindSpotRedone: false, gtLogged: false, baselineDone: false},
+                  dismissed: false,
+                }
+              : null
+          }
+          setupDismissed={guestPreview}
+          isAnonymous={guestPreview}
+          canUpgradeEmail={guestPreview}
           preview
         />
       );
+    }
     case 'bank': {
       const emptySaved = q('state') === 'empty';
       const total = BANK_SUBJECTS.reduce((s, x) => s + x.total, 0);
@@ -661,8 +759,28 @@ function screen(name: string, query: Record<string, string | string[] | undefine
       return <QuizFlow mode="blind" items={QUIZ} preview />;
     case 'contrast':
       return <ContrastCardView card={CONTRAST_CARD} preview />;
-    case 'practice':
+    case 'practice': {
+      if (q('size') === '30') {
+        const longQuiz: QuizItem[] = Array.from({length: 30}, (_, idx) => {
+          const nIdx = idx + 1;
+          const hex = String(nIdx).padStart(2, '0');
+          return {
+            itemId: `00000000-0000-4000-8000-0000000000${hex}`,
+            versionId: `11111111-0000-4000-8000-0000000000${hex}`,
+            selectionKind: 'single',
+            reviewedAt: null,
+            conceptId: `FIX-${nIdx}`,
+            title: `Fixture concept ${nIdx}`,
+            subject: 'Fixture subject',
+            stem: `Fixture question ${nIdx}: which option is the placeholder answer?`,
+            options: ['Fixture option one', 'Fixture option two', 'Fixture option three', 'Fixture option four'],
+            reviewBasis: 'ai',
+          };
+        });
+        return <QuizFlow mode="daily" items={longQuiz} answeredBefore={0} preview />;
+      }
       return <QuizFlow mode="daily" items={QUIZ} answeredBefore={7} preview />;
+    }
     case 'diagnostic':
       return <QuizFlow mode="diagnostic" items={QUIZ} preview />;
     case 'recheck':
@@ -701,14 +819,22 @@ function screen(name: string, query: Record<string, string | string[] | undefine
       return <HuntFlow subjects={SUBJECTS} defaultSubject="Anatomy" preview />;
     case 'mock':
       return <ServerMockFlow initialSession={q('mode') === 'server' ? PREVIEW_SERVER_MOCK_SESSION : null} preview />;
+    case 'mock-result':
+      return <MockScoreReport result={PREVIEW_MOCK_RESULT} />;
     case 'mock-review':
       return (
         <div className="student-stack focus-session">
           <FocusHeader label="Mock review" exitHref="/mock" showTools={true} />
-          <h1 className="student-h1">Mock review</h1>
+          <div className="mp-review-head">
+            <h1 className="student-h1">Mock review</h1>
+            <LinkButton href="/mock/result/00000000-0000-4000-8000-000000000001" variant="secondary">
+              Score report
+            </LinkButton>
+          </div>
           <MockReviewClient
             sessionId="00000000-0000-4000-8000-000000000001"
             items={MOCK_REVIEW_ITEMS}
+            initialFilter={parseMockReviewFilter(q('filter'))}
             preview
           />
         </div>
@@ -733,6 +859,51 @@ function screen(name: string, query: Record<string, string | string[] | undefine
     case 'settings': {
       const isGuest = q('guest') === '1';
       const hasPush = q('push') === '1';
+      const openAnki = q('anki') === '1';
+      const previewAnkiItems = [
+        {
+          kind: 'question' as const,
+          itemId: 'preview-q-1',
+          conceptId: 'MED-pheochromocytoma',
+          title: 'Pheochromocytoma pre-op blockade',
+          subject: 'Medicine',
+          stem: 'A 42-year-old man with episodic headaches, diaphoresis, and BP 210/120 mmHg has elevated plasma metanephrines. Which medication must be started first before surgery?',
+          correctAnswer: 'Phenoxybenzamine (alpha-adrenergic blocker)',
+          explanation: 'Alpha blockade must precede beta blockade to prevent unopposed alpha-mediated vasoconstriction and hypertensive crisis.',
+          personalNote: 'Remember: alpha first, then beta — never beta alone.',
+          sources: ['confident_miss', 'wrong', 'saved', 'noted'],
+          bookmarkTags: ['High-yield'],
+          bookmarkTagKeys: ['preset:high_yield'],
+        },
+        {
+          kind: 'question' as const,
+          itemId: 'preview-q-2',
+          conceptId: 'PHA-digoxin',
+          title: 'Digoxin toxicity triggers',
+          subject: 'Pharmacology',
+          stem: 'A 68-year-old woman on digoxin and furosemide presents with nausea, xanthopsia, and bidirectional ventricular tachycardia. Which electrolyte abnormality precipitates this?',
+          correctAnswer: 'Hypokalemia',
+          explanation: 'Potassium competes with digoxin at the Na+/K+-ATPase binding site, so hypokalemia markedly increases digoxin binding and toxicity.',
+          personalNote: 'Check K+ and Mg2+ together on loop diuretics.',
+          sources: ['wrong', 'noted'],
+          bookmarkTags: [],
+          bookmarkTagKeys: [],
+        },
+        {
+          kind: 'question' as const,
+          itemId: 'preview-q-3',
+          conceptId: 'PAT-nephrotic',
+          title: 'Minimal change disease electron microscopy',
+          subject: 'Pathology',
+          stem: 'A 6-year-old boy presents with periorbital edema, 4+ proteinuria, and hyperlipidemia. Light microscopy of renal biopsy is normal. What is the expected electron microscopy finding?',
+          correctAnswer: 'Diffuse effacement of podocyte foot processes',
+          explanation: 'Minimal change disease shows normal glomeruli on light microscopy and negative immunofluorescence, with podocyte foot process effacement on EM.',
+          personalNote: null,
+          sources: ['saved'],
+          bookmarkTags: ['Revisit before exam'],
+          bookmarkTagKeys: ['preset:revisit_before_exam'],
+        },
+      ];
       return (
         <div className="rd-settings-page">
           <h1 className="rd-h1">Settings</h1>
@@ -763,6 +934,21 @@ function screen(name: string, query: Record<string, string | string[] | undefine
               {subject: 'Medicine', total: 620, answered: 290, correct: 210, wrong: 80, concepts: 62},
             ]}
             concepts={OVERVIEW.concepts}
+            conceptCount={0}
+            ankiPools={{
+              traps: 0,
+              confident_miss: 1,
+              wrong: 2,
+              saved: 2,
+              noted: 2,
+              totalUnique: 3,
+            }}
+            bookmarkTags={[
+              {key: 'preset:high_yield', label: 'High-yield', count: 1},
+              {key: 'preset:revisit_before_exam', label: 'Revisit before exam', count: 1},
+            ]}
+            ankiPreviewItems={previewAnkiItems}
+            defaultAnkiOpen={openAnki}
             guest={isGuest}
             canUpgradeEmail={isGuest && q('upgrade') !== '0'}
             showOnboarding

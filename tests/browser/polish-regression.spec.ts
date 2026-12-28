@@ -573,6 +573,23 @@ test.describe('pointer-aware touch targets and planner measure cap', () => {
           const selectBox = await select.boundingBox();
           expect(selectBox).not.toBeNull();
           expect(selectBox!.height, '/preview/settings exam date height >= 44px').toBeGreaterThanOrEqual(44);
+
+          // Expand Study time & reminders so all three .rd-switch controls (including Send daily study reminders) are visible.
+          const remindersToggle = page.getByRole('button', {name: /Study time & reminders/});
+          await expect(remindersToggle).toBeVisible();
+          await remindersToggle.click();
+
+          const switches = page.locator('.rd-switch');
+          const switchCount = await switches.count();
+          expect(switchCount, '/preview/settings should render all 3 .rd-switch toggles').toBeGreaterThanOrEqual(3);
+          for (let i = 0; i < switchCount; i += 1) {
+            const sw = switches.nth(i);
+            await expect(sw, `/preview/settings .rd-switch #${i} should be visible`).toBeVisible();
+            const swBox = await sw.boundingBox();
+            expect(swBox, `/preview/settings .rd-switch #${i} should have a bounding box`).not.toBeNull();
+            expect(swBox!.width, `/preview/settings .rd-switch #${i} width >= 46px`).toBeGreaterThanOrEqual(46);
+            expect(swBox!.height, `/preview/settings .rd-switch #${i} height >= 44px`).toBeGreaterThanOrEqual(44);
+          }
         }
 
         if (route !== '/kit') {
@@ -594,14 +611,81 @@ test.describe('pointer-aware touch targets and planner measure cap', () => {
         expect(box!.height, `exam toggle #${i} height >= 44px`).toBeGreaterThanOrEqual(44);
       }
 
-      const subjectLinks = page.locator('.ms2-planner__subject-link');
+      const subjectLinks = page.locator('.ms2-planner__priority-row > .ms2-planner__subject-link');
       const subjectLinkCount = await subjectLinks.count();
-      expect(subjectLinkCount, '/preview/progress should render .ms2-planner__subject-link').toBeGreaterThan(0);
+      expect(subjectLinkCount, '/preview/progress should render full-row .ms2-planner__subject-link').toBeGreaterThan(0);
       for (let i = 0; i < subjectLinkCount; i += 1) {
-        const box = await subjectLinks.nth(i).boundingBox();
+        const link = subjectLinks.nth(i);
+        const rowBox = await page.locator('.ms2-planner__priority-row').nth(i).boundingBox();
+        const box = await link.boundingBox();
         expect(box).not.toBeNull();
+        expect(rowBox).not.toBeNull();
         expect(box!.height, `.ms2-planner__subject-link #${i} height >= 44px`).toBeGreaterThanOrEqual(44);
+        expect(
+          Math.abs(box!.width - rowBox!.width),
+          `.ms2-planner__subject-link #${i} should span full row width`,
+        ).toBeLessThanOrEqual(2);
+
+        const nameBox = await link.locator('.ms2-planner__subject-name').boundingBox();
+        const reasonBox = await link.locator('.ms2-planner__subject-reason').boundingBox();
+        expect(nameBox).not.toBeNull();
+        expect(reasonBox).not.toBeNull();
+        const verticalGap = reasonBox!.y - (nameBox!.y + nameBox!.height);
+        expect(
+          verticalGap,
+          `.ms2-planner__priority-row #${i} subject/reason gap (${verticalGap.toFixed(1)}px) should stay compact`,
+        ).toBeGreaterThanOrEqual(0);
+        expect(
+          verticalGap,
+          `.ms2-planner__priority-row #${i} subject/reason gap (${verticalGap.toFixed(1)}px) should not inflate`,
+        ).toBeLessThanOrEqual(6);
       }
+
+      // CountdownPlanner mobile week grid: switch to Light weekdays so 120 min heavy days and
+      // 45 min standard days are both rendered, then assert single-line labels and border hierarchy.
+      await page.locator('.ms2-planner__presets .ui-chip', {hasText: 'Light weekdays'}).click();
+      const dayMetrics = await page.evaluate(() => {
+        const cells = Array.from(document.querySelectorAll<HTMLElement>('.ms2-planner__day-cell'));
+        return cells.map((cell) => {
+          const minEl = cell.querySelector<HTMLElement>('.ms2-planner__day-min');
+          const style = getComputedStyle(cell);
+          const minStyle = minEl ? getComputedStyle(minEl) : null;
+          const range = document.createRange();
+          let minLineCount = 0;
+          if (minEl) {
+            range.selectNodeContents(minEl);
+            minLineCount = range.getClientRects().length;
+          }
+          return {
+            heavy: cell.dataset.heavy === 'true',
+            rest: cell.dataset.rest === 'true',
+            selected: cell.dataset.selected === 'true',
+            overflowX: cell.scrollWidth - cell.clientWidth,
+            borderTopWidth: parseFloat(style.borderTopWidth),
+            borderTopColor: style.borderTopColor,
+            minLineCount,
+            minWhiteSpace: minStyle?.whiteSpace ?? '',
+          };
+        });
+      });
+      expect(dayMetrics.length, '/preview/progress should render 7 weekday cells').toBe(7);
+      for (const [idx, cell] of dayMetrics.entries()) {
+        expect(cell.minLineCount, `day cell #${idx} duration should stay on a single line`).toBe(1);
+        expect(cell.minWhiteSpace, `day cell #${idx} duration should be nowrap`).toBe('nowrap');
+        expect(cell.overflowX, `day cell #${idx} should not overflow horizontally`).toBeLessThanOrEqual(1);
+      }
+      const standardDay = dayMetrics.find((c) => !c.heavy && !c.rest && !c.selected);
+      const heavyDay = dayMetrics.find((c) => c.heavy && !c.rest && !c.selected);
+      expect(standardDay, 'Light weekdays should render a standard study day').toBeDefined();
+      expect(heavyDay, 'Light weekdays should render a heavy study day (>= 90 min)').toBeDefined();
+      expect(
+        heavyDay!.borderTopWidth,
+        'heavy day top border should be thicker than standard day',
+      ).toBeGreaterThan(standardDay!.borderTopWidth);
+      expect(
+        heavyDay!.borderTopColor,
+        'heavy day top border color should differ from standard day',
+      ).not.toBe(standardDay!.borderTopColor);
 
       const progressOverflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -623,6 +707,64 @@ test.describe('pointer-aware touch targets and planner measure cap', () => {
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       );
       expect(trapsOverflow, `/preview/traps at ${viewport.width}px should have zero horizontal overflow`).toBeLessThanOrEqual(0);
+
+      // Bank (/preview/bank & /preview/bank?tab=saved): .ui-chip--compact >= 44px tall, zero overflow.
+      for (const bankRoute of ['/preview/bank', '/preview/bank?tab=saved']) {
+        await page.goto(bankRoute);
+        const chips = page.locator('.ui-chip--compact');
+        // The saved tab is downloaded separately, so wait for it before counting.
+        await expect(chips.first(), `${bankRoute} should render .ui-chip--compact chips`).toBeVisible();
+        const chipCount = await chips.count();
+        let visibleChips = 0;
+        for (let i = 0; i < chipCount; i += 1) {
+          const chip = chips.nth(i);
+          if (!(await chip.isVisible())) continue;
+          visibleChips += 1;
+          const box = await chip.boundingBox();
+          expect(box, `${bankRoute} .ui-chip--compact #${i} should have a bounding box`).not.toBeNull();
+          expect(box!.height, `${bankRoute} .ui-chip--compact #${i} height >= 44px`).toBeGreaterThanOrEqual(44);
+        }
+        expect(visibleChips, `${bankRoute} should have visible .ui-chip--compact chips`).toBeGreaterThan(0);
+        const bankOverflow = await page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        );
+        expect(bankOverflow, `${bankRoute} at ${viewport.width}px should have zero horizontal overflow`).toBeLessThanOrEqual(0);
+      }
+
+      // Mock review (/preview/mock-review): .q2-others__toggle >= 44px tall, zero overflow.
+      await page.goto('/preview/mock-review');
+      const distractorToggles = page.locator('.q2-others__toggle');
+      const toggleCount = await distractorToggles.count();
+      expect(toggleCount, '/preview/mock-review should render .q2-others__toggle').toBeGreaterThan(0);
+      for (let i = 0; i < toggleCount; i += 1) {
+        const toggle = distractorToggles.nth(i);
+        if (!(await toggle.isVisible())) continue;
+        const box = await toggle.boundingBox();
+        expect(box, `/preview/mock-review .q2-others__toggle #${i} should have a bounding box`).not.toBeNull();
+        expect(box!.height, `/preview/mock-review .q2-others__toggle #${i} height >= 44px`).toBeGreaterThanOrEqual(44);
+      }
+      const mockReviewOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(
+        mockReviewOverflow,
+        `/preview/mock-review at ${viewport.width}px should have zero horizontal overflow`,
+      ).toBeLessThanOrEqual(0);
+
+      // Support (/preview/support): .support-footer-link >= 44px tall, zero overflow.
+      await page.goto('/preview/support');
+      const footerLink = page.locator('.support-footer-link');
+      await expect(footerLink).toBeVisible();
+      const footerBox = await footerLink.boundingBox();
+      expect(footerBox, '/preview/support .support-footer-link should have a bounding box').not.toBeNull();
+      expect(footerBox!.height, '/preview/support .support-footer-link height >= 44px').toBeGreaterThanOrEqual(44);
+      const supportOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(
+        supportOverflow,
+        `/preview/support at ${viewport.width}px should have zero horizontal overflow`,
+      ).toBeLessThanOrEqual(0);
     });
   }
 
@@ -630,7 +772,7 @@ test.describe('pointer-aware touch targets and planner measure cap', () => {
     {width: 1280, height: 800},
     {width: 1440, height: 900},
   ]) {
-    test(`desktop ${viewport.width}x${viewport.height}: compact SegmentedTabs stay 32px tall and planner note caps at 65ch`, async ({
+    test(`desktop ${viewport.width}x${viewport.height}: compact SegmentedTabs stay 32px tall, compact chips stay 36px, switches stay 46x28px, and planner note caps at 65ch`, async ({
       page,
     }, testInfo) => {
       test.skip(testInfo.project.name !== 'desktop', 'Desktop fine-pointer contract runs on the desktop project');
@@ -646,6 +788,28 @@ test.describe('pointer-aware touch targets and planner measure cap', () => {
         const box = await item.boundingBox();
         expect(box).not.toBeNull();
         expect(box!.height, `desktop compact item #${i} remains 32px tall`).toBeCloseTo(32, 0);
+      }
+
+      const desktopSwitches = page.locator('.rd-switch__track');
+      const desktopSwitchCount = await desktopSwitches.count();
+      expect(desktopSwitchCount).toBeGreaterThan(0);
+      for (let i = 0; i < desktopSwitchCount; i += 1) {
+        const box = await desktopSwitches.nth(i).boundingBox();
+        expect(box).not.toBeNull();
+        expect(box!.width, `desktop .rd-switch__track #${i} remains 46px wide`).toBeCloseTo(46, 0);
+        expect(box!.height, `desktop .rd-switch__track #${i} remains 28px tall`).toBeCloseTo(28, 0);
+      }
+
+      await page.goto('/preview/bank');
+      const desktopCompactChips = page.locator('.ui-chip--compact');
+      const desktopChipCount = await desktopCompactChips.count();
+      expect(desktopChipCount).toBeGreaterThan(0);
+      for (let i = 0; i < desktopChipCount; i += 1) {
+        const chip = desktopCompactChips.nth(i);
+        if (!(await chip.isVisible())) continue;
+        const box = await chip.boundingBox();
+        expect(box).not.toBeNull();
+        expect(box!.height, `desktop .ui-chip--compact #${i} remains 36px tall`).toBeCloseTo(36, 0);
       }
 
       await page.goto('/preview/progress');
@@ -684,11 +848,45 @@ test.describe('log screen sticky footer focus clearance (WCAG 2.4.11)', () => {
       await page.setViewportSize(viewport);
       await page.goto('/preview/log');
 
-      // Verify document scroll-padding-bottom reserves >= 148px on mobile when .rd-log-sticky is present.
-      const mobileScrollPadding = await page.evaluate(() =>
-        Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom),
+      // Verify --sticky-footer-h is measured and scroll-padding-bottom reserves --nav-h + --sticky-footer-h + --space-4.
+      await expect
+        .poll(() =>
+          page.evaluate(() => document.documentElement.style.getPropertyValue('--sticky-footer-h').trim()),
+        )
+        .toMatch(/^\d+px$/);
+
+      const step1Metrics = await page.evaluate(() => {
+        const root = document.documentElement;
+        const styles = getComputedStyle(root);
+        const stickyEl = document.querySelector('.rd-log-sticky');
+        return {
+          stickyVar: root.style.getPropertyValue('--sticky-footer-h').trim(),
+          stickyH: stickyEl ? Math.ceil(stickyEl.getBoundingClientRect().height) : 0,
+          navH: Number.parseFloat(styles.getPropertyValue('--nav-h')),
+          space4: Number.parseFloat(styles.getPropertyValue('--space-4')),
+          scrollPadding: Number.parseFloat(styles.scrollPaddingBottom),
+        };
+      });
+      expect(step1Metrics.stickyH).toBeGreaterThan(0);
+      expect(step1Metrics.navH).toBe(56);
+      expect(step1Metrics.stickyVar).toBe(`${step1Metrics.stickyH}px`);
+      expect(step1Metrics.scrollPadding).toBeGreaterThanOrEqual(
+        step1Metrics.navH + step1Metrics.stickyH + step1Metrics.space4 - 1,
       );
-      expect(mobileScrollPadding).toBeGreaterThanOrEqual(148);
+
+      // Switching to the Anki tab unmounts .rd-log-sticky and cleans up --sticky-footer-h.
+      await page.getByRole('tab', {name: 'Anki deck'}).click();
+      await expect
+        .poll(() =>
+          page.evaluate(() => document.documentElement.style.getPropertyValue('--sticky-footer-h').trim()),
+        )
+        .toBe('');
+      await page.getByRole('tab', {name: 'Grand test'}).click();
+      await expect
+        .poll(() =>
+          page.evaluate(() => document.documentElement.style.getPropertyValue('--sticky-footer-h').trim()),
+        )
+        .toBe(`${step1Metrics.stickyH}px`);
 
       // Select Other platform and expand both Date and Score disclosures to maximize form height.
       await page.getByRole('radio', {name: 'Other'}).click();
@@ -822,6 +1020,154 @@ test.describe('log screen sticky footer focus clearance (WCAG 2.4.11)', () => {
         [...backwardSeen].some((k) => k.startsWith('button:Score')),
         'backward Shift+Tab should visit Score disclosure button',
       ).toBe(true);
+    });
+
+    test(`mobile ${viewport.width}x${viewport.height}: Step 2 updates --sticky-footer-h when hint expands .rd-log-sticky and keeps controls unobstructed`, async ({page}) => {
+      await page.setViewportSize(viewport);
+      await page.goto('/preview/log');
+
+      await expect
+        .poll(() =>
+          page.evaluate(() => document.documentElement.style.getPropertyValue('--sticky-footer-h').trim()),
+        )
+        .toMatch(/^\d+px$/);
+      const step1StickyH = await page.evaluate(() => {
+        const el = document.querySelector('.rd-log-sticky');
+        return el ? Math.ceil(el.getBoundingClientRect().height) : 0;
+      });
+
+      // Advance to Step 2 where .rd-log-done-hint expands .rd-log-sticky above the Done button.
+      await page.getByRole('radio', {name: 'Marrow'}).click();
+      await page.getByRole('button', {name: /Next: mark the questions you missed/i}).click();
+      await expect(page.getByText('Step 2 of 2')).toBeVisible();
+      await expect(page.locator('.rd-log-done-hint')).toBeVisible();
+
+      await expect
+        .poll(() =>
+          page.evaluate(() => {
+            const stickyEl = document.querySelector('.rd-log-sticky');
+            const measured = stickyEl ? Math.ceil(stickyEl.getBoundingClientRect().height) : 0;
+            const cssVar = document.documentElement.style.getPropertyValue('--sticky-footer-h').trim();
+            return measured > 0 && cssVar === `${measured}px` ? measured : 0;
+          }),
+        )
+        .toBeGreaterThan(step1StickyH);
+
+      const step2Metrics = await page.evaluate(() => {
+        const root = document.documentElement;
+        const styles = getComputedStyle(root);
+        const stickyEl = document.querySelector('.rd-log-sticky');
+        return {
+          stickyVar: root.style.getPropertyValue('--sticky-footer-h').trim(),
+          stickyH: stickyEl ? Math.ceil(stickyEl.getBoundingClientRect().height) : 0,
+          navH: Number.parseFloat(styles.getPropertyValue('--nav-h')),
+          space4: Number.parseFloat(styles.getPropertyValue('--space-4')),
+          scrollPadding: Number.parseFloat(styles.scrollPaddingBottom),
+        };
+      });
+      expect(step2Metrics.stickyH).toBeGreaterThan(step1StickyH);
+      expect(step2Metrics.stickyVar).toBe(`${step2Metrics.stickyH}px`);
+      expect(step2Metrics.scrollPadding).toBeGreaterThanOrEqual(
+        step2Metrics.navH + step2Metrics.stickyH + step2Metrics.space4 - 1,
+      );
+
+      // Expand optional Step 2 fields (Question no. and Key looks wrong) to push controls toward the sticky bar.
+      await page.locator('.student-more > summary').click();
+      await expect(page.getByRole('button', {name: 'Key looks wrong'})).toBeVisible();
+
+      const assertStep2FocusUnobstructed = async (direction: 'forward' | 'backward') => {
+        const check = await page.evaluate(() => {
+          const active = document.activeElement as HTMLElement | null;
+          if (!active) return {inLogAboveSticky: false as const, key: ''};
+          const inLog = Boolean(active.closest('.rd-log-form'));
+          const inSticky = Boolean(active.closest('.rd-log-sticky'));
+          if (!inLog || inSticky) return {inLogAboveSticky: false as const, key: active.id || active.tagName};
+
+          const rect = active.getBoundingClientRect();
+          const stickyEl = document.querySelector('.rd-log-sticky');
+          const navEl = document.querySelector('.ui-nav');
+          const stickyRect = stickyEl?.getBoundingClientRect() ?? null;
+          const navRect = navEl?.getBoundingClientRect() ?? null;
+          const overlayTop = Math.min(
+            stickyRect && stickyRect.height > 0 ? stickyRect.top : window.innerHeight,
+            navRect && navRect.height > 0 ? navRect.top : window.innerHeight,
+          );
+
+          const centerY = Math.min(Math.max(rect.top + rect.height / 2, 1), window.innerHeight - 1);
+          const sampleXs = [
+            rect.left + rect.width * 0.25,
+            rect.left + rect.width * 0.5,
+            rect.left + rect.width * 0.75,
+          ].map((x) => Math.min(Math.max(x, 1), window.innerWidth - 1));
+
+          const hitStates = sampleXs.map((x) => {
+            const topEl = document.elementFromPoint(x, centerY);
+            const blockedByOverlay = Boolean(topEl?.closest('.rd-log-sticky, .ui-nav'));
+            return {blockedByOverlay};
+          });
+
+          const key = active.id || `${active.tagName.toLowerCase()}:${(active.textContent ?? '').trim().slice(0, 24)}`;
+          return {
+            inLogAboveSticky: true as const,
+            key,
+            rectBottom: rect.bottom,
+            rectTop: rect.top,
+            overlayTop,
+            anyPointBlocked: hitStates.some((h) => h.blockedByOverlay),
+          };
+        });
+
+        if (!check.inLogAboveSticky) return null;
+
+        expect(
+          check.rectBottom,
+          `${direction} Step 2 focus on ${check.key} bottom (${check.rectBottom}) must sit above sticky/nav overlay top (${check.overlayTop})`,
+        ).toBeLessThanOrEqual(check.overlayTop + 1);
+        expect(
+          check.rectTop,
+          `${direction} Step 2 focus on ${check.key} top (${check.rectTop}) must be within viewport`,
+        ).toBeGreaterThanOrEqual(0);
+        expect(
+          check.anyPointBlocked,
+          `${direction} Step 2 focus on ${check.key} must not be blocked by .rd-log-sticky or .ui-nav`,
+        ).toBe(false);
+        return check.key;
+      };
+
+      await page.locator('#concept-search').focus();
+      const step2Forward = new Set<string>();
+      for (let step = 0; step < 20; step += 1) {
+        await page.keyboard.press('Tab');
+        const key = await assertStep2FocusUnobstructed('forward');
+        if (key) {
+          step2Forward.add(key);
+        }
+        if (step2Forward.has('button:Key looks wrong')) break;
+      }
+      expect(step2Forward.has('button:Key looks wrong'), 'forward Tab in Step 2 should reach Key looks wrong').toBe(true);
+
+      // Shift+Tab back up to #concept-search and verify clearance.
+      const step2Backward = new Set<string>();
+      for (let step = 0; step < 20; step += 1) {
+        await page.keyboard.press('Shift+Tab');
+        const key = await assertStep2FocusUnobstructed('backward');
+        if (key) {
+          step2Backward.add(key);
+        }
+        if (key === 'concept-search') break;
+      }
+      expect(step2Backward.has('concept-search'), 'backward Shift+Tab in Step 2 should reach #concept-search').toBe(true);
+
+      // Switch to Bulk import, enter a topic to enable Match concepts, and Tab to it to verify clearance above the expanded sticky footer.
+      await page.getByRole('tab', {name: 'Bulk import'}).click();
+      const bulkTextarea = page.locator('#gt-bulk-textarea');
+      await expect(bulkTextarea).toBeVisible();
+      await bulkTextarea.fill('Wenckebach block');
+      await page.keyboard.press('Tab');
+      const matchBtnKey = await assertStep2FocusUnobstructed('forward');
+      expect(matchBtnKey, 'Tab from #gt-bulk-textarea should focus Match concepts above .rd-log-sticky').toBe(
+        'button:Match concepts',
+      );
     });
   }
 
@@ -1115,17 +1461,50 @@ test.describe('Card info panels inside the More sheet', () => {
     await expect(moreDialog).toBeVisible();
     await expect(moreDialog.getByRole('button', {name: 'Sources'})).toBeFocused();
 
-    // 4. Unsaved text survives closing the sheet; Save & close then closes it, focus returns to More, scroll is unchanged, inline preview shows.
+    // 4. Unsaved text triggers the inline guard on Back and Escape, preserves draft via Keep draft with badges, and guards Next.
     await moreDialog.getByRole('button', {name: 'Add note'}).click();
     await expect(noteDialog).toBeVisible();
     await textarea.fill('Remember: B is the placeholder rule.');
+
+    // Back triggers inline guard; Keep editing stays in the editor and restores focus.
+    await noteDialog.getByRole('button', {name: 'Back to More options'}).click();
+    await expect(noteDialog.getByText('Unsaved note draft')).toBeVisible();
+    await noteDialog.getByRole('button', {name: 'Keep editing'}).click();
+    await expect(noteDialog.getByText('Unsaved note draft')).toBeHidden();
+    await expect(textarea).toBeFocused();
+
+    // Escape triggers inline guard; Keep draft closes the sheet while preserving the draft and showing badges.
     await page.keyboard.press('Escape');
+    await expect(noteDialog).toBeVisible();
+    await expect(noteDialog.getByText('Unsaved note draft')).toBeVisible();
+    await noteDialog.getByRole('button', {name: 'Keep draft'}).click();
     await expect(noteDialog).toBeHidden();
-    await page.mouse.click(moreBox!.x + moreBox!.width / 2, moreBox!.y + moreBox!.height / 2);
-    await moreDialog.getByRole('button', {name: 'Add note'}).click();
+    await expect(moreBtn.locator('.q2-sticky__more-dot')).toBeVisible();
+
+    // Clicking Next question (or pressing Enter with focus outside buttons) while a draft is unsaved prompts Review draft / Discard & continue.
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+    await page.keyboard.press('Enter');
+    const nextGuard = page.locator('.q2-sticky__draft-guard');
+    await expect(nextGuard).toBeVisible();
+    await expect(nextGuard).toContainText('Unsaved note draft for this card');
+    const reviewBtnBox = await nextGuard.getByRole('button', {name: 'Review draft'}).boundingBox();
+    expect(reviewBtnBox).not.toBeNull();
+    await page.mouse.click(reviewBtnBox!.x + reviewBtnBox!.width / 2, reviewBtnBox!.y + reviewBtnBox!.height / 2);
+    await expect(noteDialog).toBeVisible();
+    await expect(textarea).toHaveValue('Remember: B is the placeholder rule.');
+
+    // Returning via Back -> Keep draft shows the Unsaved badge on the Add note row.
+    await noteDialog.getByRole('button', {name: 'Back to More options'}).click();
+    await noteDialog.getByRole('button', {name: 'Keep draft'}).click();
+    await expect(moreDialog).toBeVisible();
+    await expect(moreDialog.getByRole('button', {name: /Add note/}).locator('.q2-more-sheet__badge')).toHaveText('Unsaved');
+
+    // Reopen note, Save & close clears badges, closes sheet, restores focus to More, preserves scroll, and shows inline preview.
+    await moreDialog.getByRole('button', {name: /Add note/}).click();
     await expect(textarea).toHaveValue('Remember: B is the placeholder rule.');
     await noteDialog.getByRole('button', {name: 'Save & close'}).click();
     await expect(noteDialog).toBeHidden();
+    await expect(moreBtn.locator('.q2-sticky__more-dot')).toHaveCount(0);
     await expect(moreBtn).toBeFocused();
     expect(await page.evaluate(() => window.scrollY)).toBe(scrollBefore);
 
@@ -1141,4 +1520,112 @@ test.describe('Card info panels inside the More sheet', () => {
     await page.keyboard.press('Escape');
     await expect(noteDialog).toBeHidden();
   });
+});
+
+test.describe('Bank Saved and Notes card header mobile stacking', () => {
+  for (const viewport of [
+    {width: 390, height: 844},
+    {width: 320, height: 568},
+  ]) {
+    for (const tab of [
+      {key: 'saved', listName: 'Saved questions'},
+      {key: 'notes', listName: 'Personal notes'},
+    ] as const) {
+      test(`mobile ${viewport.width}x${viewport.height}: /preview/bank ${tab.key} cards stack header with full-width meta, 44px actions, and 0px overflow`, async ({
+        page,
+      }) => {
+        await page.setViewportSize(viewport);
+        await page.goto(`/preview/bank?tab=${tab.key}`);
+
+        const list = page.getByRole('list', {name: tab.listName});
+        await expect(list).toBeVisible();
+
+        const rows = list.locator('.rd-saved-row');
+        const rowCount = await rows.count();
+        expect(rowCount, `${tab.key} tab should render cards`).toBeGreaterThan(0);
+
+        const metrics = await rows.evaluateAll((nodes) =>
+          nodes.map((row) => {
+            const head = row.querySelector<HTMLElement>('.rd-saved-row__head')!;
+            const meta = row.querySelector<HTMLElement>('.rd-saved-row__meta')!;
+            const actions = row.querySelector<HTMLElement>('.rd-saved-row__actions')!;
+            const updated = actions.querySelector<HTMLElement>('.rd-note-row__updated');
+            const editBtn = actions.querySelector<HTMLElement>('.rd-saved-note-toggle');
+            const buttons = Array.from(
+              actions.querySelectorAll<HTMLElement>('.rd-saved-note-toggle, .rd-saved-row__unsave'),
+            ).map((btn) => {
+              const r = btn.getBoundingClientRect();
+              return {text: (btn.textContent ?? '').trim(), height: r.height, right: r.right};
+            });
+            const headRect = head.getBoundingClientRect();
+            const metaRect = meta.getBoundingClientRect();
+            const actionsRect = actions.getBoundingClientRect();
+            return {
+              headWidth: headRect.width,
+              metaWidth: metaRect.width,
+              metaHeight: metaRect.height,
+              metaBottom: metaRect.bottom,
+              actionsTop: actionsRect.top,
+              actionsLeft: actionsRect.left,
+              actionsRight: actionsRect.right,
+              actionsWidth: actionsRect.width,
+              updatedLeft: updated ? updated.getBoundingClientRect().left : null,
+              updatedTop: updated ? updated.getBoundingClientRect().top : null,
+              editRight: editBtn ? editBtn.getBoundingClientRect().right : null,
+              editTop: editBtn ? editBtn.getBoundingClientRect().top : null,
+              buttons,
+            };
+          }),
+        );
+
+        for (const [index, m] of metrics.entries()) {
+          expect(
+            Math.abs(m.metaWidth - m.headWidth),
+            `${tab.key} row #${index} meta should span full header width (${m.metaWidth} vs ${m.headWidth})`,
+          ).toBeLessThanOrEqual(1);
+          expect(
+            m.metaHeight,
+            `${tab.key} row #${index} meta height should stay compact (not inflated by column flex-basis)`,
+          ).toBeLessThan(120);
+          expect(
+            m.actionsTop,
+            `${tab.key} row #${index} actions (${m.actionsTop}) should stack below meta (${m.metaBottom})`,
+          ).toBeGreaterThanOrEqual(m.metaBottom - 1);
+          expect(
+            Math.abs(m.actionsWidth - m.headWidth),
+            `${tab.key} row #${index} actions should span full header width`,
+          ).toBeLessThanOrEqual(1);
+
+          expect(m.buttons.length, `${tab.key} row #${index} should render action buttons`).toBeGreaterThan(0);
+          for (const btn of m.buttons) {
+            expect(
+              btn.height,
+              `${tab.key} row #${index} button "${btn.text}" height >= 44px`,
+            ).toBeGreaterThanOrEqual(44);
+          }
+
+          if (tab.key === 'notes' && m.updatedLeft !== null && m.editRight !== null) {
+            expect(
+              Math.abs(m.updatedLeft - m.actionsLeft),
+              `notes row #${index} timestamp should align left`,
+            ).toBeLessThanOrEqual(1);
+            if (m.updatedTop !== null && m.editTop !== null && Math.abs(m.updatedTop - m.editTop) < 20) {
+              expect(
+                Math.abs(m.editRight - m.actionsRight),
+                `notes row #${index} Edit note should align right`,
+              ).toBeLessThanOrEqual(1);
+            }
+          }
+        }
+
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        );
+        expect(
+          overflow,
+          `/preview/bank?tab=${tab.key} at ${viewport.width}px should have 0px horizontal overflow`,
+        ).toBeLessThanOrEqual(0);
+      });
+    }
+  }
 });

@@ -436,10 +436,14 @@ test('UI components wire Note controls across PracticeSessionShell, QuestionView
   assert.match(mockReview, /<QuestionIssueForm itemId=\{it\.itemId\} versionId=\{it\.versionId\} \/>/);
 
   const bankHub = readFileSync(new URL('../components/student/BankHub.tsx', import.meta.url), 'utf8');
+  const savedTab = readFileSync(new URL('../components/student/BankSavedTab.tsx', import.meta.url), 'utf8');
+  const notesTab = readFileSync(new URL('../components/student/BankNotesTab.tsx', import.meta.url), 'utf8');
   assert.match(bankHub, /id:\s*'notes',\s*label:\s*'Notes'/);
-  assert.match(bankHub, /searchQuestionNotesAction/);
-  assert.match(bankHub, /QuestionNoteEditor/);
-  assert.match(bankHub, /QuestionNotePreview/);
+  assert.match(notesTab, /searchQuestionNotesAction/);
+  assert.match(savedTab, /QuestionNoteEditor/);
+  assert.match(savedTab, /QuestionNotePreview/);
+  assert.match(notesTab, /QuestionNoteEditor/);
+  assert.match(notesTab, /QuestionNotePreview/);
 
   const setBuilder = readFileSync(new URL('../components/student/SetBuilder.tsx', import.meta.url), 'utf8');
   assert.match(setBuilder, /id:\s*'noted',\s*label:\s*'Has note'/);
@@ -476,17 +480,17 @@ test('QuestionNoteEditor uses Save & close, Cancel dirty-draft guard, server-con
 });
 
 test('BankHub marks a saved question\'s note as known only after a successful fetch and offers Retry notes', () => {
-  const bankHub = readFileSync(new URL('../components/student/BankHub.tsx', import.meta.url), 'utf8');
-  const notesEffect = bankHub.match(/void fetchNotes\(missingIds\)[\s\S]*?return \(\) => \{/);
-  assert.ok(notesEffect, 'fetchNotes effect should exist in BankHub');
+  const savedTab = readFileSync(new URL('../components/student/BankSavedTab.tsx', import.meta.url), 'utf8');
+  const notesEffect = savedTab.match(/void fetchNotes\(missingIds\)[\s\S]*?return \(\) => \{/);
+  assert.ok(notesEffect, 'fetchNotes effect should exist in BankSavedTab');
   const okCheckIdx = notesEffect[0].indexOf('if (!res.ok)');
   const knownIdx = notesEffect[0].indexOf('fetchedNoteIdsRef.current.add(id)');
   assert.ok(okCheckIdx > 0 && knownIdx > okCheckIdx, 'a note must be marked fetched only after checking res.ok');
 
-  assert.match(bankHub, /Retry notes/);
+  assert.match(savedTab, /Retry notes/);
   // Editing before the note is known would overwrite an existing note with a blank one.
-  assert.match(bankHub, /const noteKnown = item\.itemId in notesByItemId;/);
-  assert.match(bankHub, /disabled=\{!noteKnown\}/);
+  assert.match(savedTab, /const noteKnown = item\.itemId in notesByItemId;/);
+  assert.match(savedTab, /disabled=\{!noteKnown\}/);
 });
 
 test('usePracticeSession surfaces toggleSavedItemAction errors and wires saveError to QuestionView across practice modes', () => {
@@ -500,8 +504,20 @@ test('usePracticeSession surfaces toggleSavedItemAction errors and wires saveErr
   const qv = readFileSync(new URL('../components/student/QuestionView.tsx', import.meta.url), 'utf8');
   assert.match(qv, /saveError \? \(\s*<p className="mp-note-panel__error ui-small" role="alert">\s*\{saveError\}\s*<\/p>/);
 
+  assert.match(hook, /const shellProps = useMemo<PracticeSessionShellBundle>\([\s\S]*?saveError,/);
+
   for (const flow of ['QuizFlow.tsx', 'StudyFlow.tsx', 'HuntFlow.tsx']) {
     const content = readFileSync(new URL(`../components/student/${flow}`, import.meta.url), 'utf8');
-    assert.match(content, /saveError=\{session\.saveError\}/, `${flow} must pass session.saveError`);
+    assert.match(content, /session=\{session\.shellProps\}/, `${flow} must pass session.shellProps (including saveError)`);
   }
+});
+
+test('QuestionIssueForm persists drafts via optional initialDraft/onDraftChange while preserving deferred details mounting', () => {
+  const issueForm = readFileSync(new URL('../components/student/QuestionIssueForm.tsx', import.meta.url), 'utf8');
+  assert.match(issueForm, /const \[kind, setKind\] = useState\(initialDraft\?\.kind \?\? ''\)/);
+  assert.match(issueForm, /const \[note, setNote\] = useState\(initialDraft\?\.note \?\? ''\)/);
+  assert.match(issueForm, /function emitDraft\(nextKind: string, nextNote: string\)/);
+  assert.match(issueForm, /if\s*\(result\.ok\)\s*\{[\s\S]*onDraftChange\?\.\(null\);/);
+  // Non-inline callers still defer mounting QuestionIssueFormBody until <details> opens.
+  assert.match(issueForm, /\{opened \? \(\s*<QuestionIssueFormBody/);
 });

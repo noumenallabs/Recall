@@ -14,7 +14,7 @@ import {
   bankSubjects,
   finishOnboarding,
   onboardingState,
-  requireStudent,
+  runAsStudent,
   saveOnboardingPaper,
 } from '../../../lib/traps';
 
@@ -28,10 +28,9 @@ type Search = Promise<Record<string, string | string[] | undefined>>;
 
 export default async function OnboardingPage({searchParams}: {searchParams: Search}) {
   if (!onboardingEnabled()) notFound();
-  await requireStudent();
 
   const query = await searchParams;
-  const [state, subjects] = await Promise.all([onboardingState(), bankSubjects().catch(() => null)]);
+  const [state, subjects] = await Promise.all([runAsStudent(() => onboardingState()), bankSubjects().catch(() => null)]);
   // The baseline takes up to 20 published questions, spread across subjects.
   const bankTotal = (subjects ?? []).reduce((n, s) => n + s.total, 0);
   const baselineCount = subjects && bankTotal > 0 ? Math.min(20, bankTotal) : 20;

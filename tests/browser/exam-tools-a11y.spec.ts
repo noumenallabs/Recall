@@ -241,4 +241,130 @@ test.describe('ExamTools keyboard and WCAG 2.2 accessibility contract', () => {
       .poll(() => labList.evaluate((el) => el.scrollTop))
       .toBeGreaterThan(0);
   });
+
+  test('ExamToolShell renders geometry-matched loading skeletons and keeps the same container mounted when chunks resolve', async ({page}, info) => {
+    const isMobile = info.project.name === 'mobile';
+    let releaseLabs!: () => void;
+    let releaseCalc!: () => void;
+    const labsHold = new Promise<void>((resolve) => {
+      releaseLabs = resolve;
+    });
+    const calcHold = new Promise<void>((resolve) => {
+      releaseCalc = resolve;
+    });
+
+    await page.route('**/_next/static/chunks/*.js', async (route) => {
+      const response = await route.fetch();
+      const body = await response.text();
+      if (body.includes('Search lab values')) {
+        await labsHold;
+      } else if (body.includes('Calculator keypad')) {
+        await calcHold;
+      }
+      await route.fulfill({response, body});
+    });
+
+    await page.goto('/preview/practice');
+    const labsTrigger = page.getByRole('button', {name: 'Labs', exact: true});
+    const calcTrigger = page.getByRole('button', {name: 'Calc', exact: true});
+
+    // Open Labs while chunk is pending: shell + skeleton appear immediately.
+    await labsTrigger.click();
+    const labsShell = isMobile
+      ? page.locator('dialog.et-sheet[data-exam-tool="labs"]')
+      : page.locator('aside.et-drawer[data-exam-tool="labs"]');
+    await expect(labsShell).toBeVisible();
+    const labsSkeleton = labsShell.locator('[role="status"][aria-label="Loading lab values"]');
+    await expect(labsSkeleton).toBeVisible();
+    await expect(labsSkeleton.locator('.ui-skeleton').first()).toBeVisible();
+
+    // Tag the mounted shell node so we can verify it is not unmounted/re-opened on resolve.
+    await labsShell.evaluate((el) => {
+      el.setAttribute('data-shell-instance', 'labs-1');
+    });
+
+    releaseLabs();
+    await expect(labsShell.locator('[data-exam-tool="labs-search"]')).toBeVisible();
+    await expect(labsSkeleton).toHaveCount(0);
+    await expect(labsShell).toHaveAttribute('data-shell-instance', 'labs-1');
+
+    await page.keyboard.press('Escape');
+    await expect(labsShell).not.toBeVisible();
+    await expect(labsTrigger).toBeFocused();
+
+    // Open Calc while chunk is pending: shell + skeleton appear immediately.
+    await calcTrigger.click();
+    const calcShell = isMobile
+      ? page.locator('dialog.et-sheet--calc[data-exam-tool="calculator"]')
+      : page.locator('section.et-calc-popover[data-exam-tool="calculator"]');
+    await expect(calcShell).toBeVisible();
+    const calcSkeleton = calcShell.locator('[role="status"][aria-label="Loading calculator"]');
+    await expect(calcSkeleton).toBeVisible();
+    await expect(calcSkeleton.locator('.ui-skeleton').first()).toBeVisible();
+
+    await calcShell.evaluate((el) => {
+      el.setAttribute('data-shell-instance', 'calc-1');
+    });
+
+    releaseCalc();
+    await expect(calcShell.locator('.et-calc-grid [aria-label="Equals"]')).toBeVisible();
+    await expect(calcSkeleton).toHaveCount(0);
+    await expect(calcShell).toHaveAttribute('data-shell-instance', 'calc-1');
+
+    await page.keyboard.press('Escape');
+    await expect(calcShell).not.toBeVisible();
+    await expect(calcTrigger).toBeFocused();
+  });
+
+  test('chunk load errors on mobile render inside Sheet with Try again focus, backdrop/Escape dismissal, and auto-retry on reopen', async ({page}) => {
+    await page.setViewportSize({width: 390, height: 844});
+
+    let failLabs = true;
+    await page.route('**/_next/static/chunks/*.js', async (route) => {
+      const response = await route.fetch();
+      const body = await response.text();
+      if (body.includes('Search lab values') && failLabs) {
+        await route.abort('failed');
+        return;
+      }
+      await route.fulfill({response, body});
+    });
+
+    await page.goto('/preview/practice');
+    const labsTrigger = page.getByRole('button', {name: 'Labs', exact: true});
+    await labsTrigger.click();
+
+    const sheet = page.locator('dialog.et-sheet[data-exam-tool="labs"]');
+    await expect(sheet).toBeVisible();
+    const alert = sheet.getByRole('alert');
+    await expect(alert).toBeVisible();
+    const retryButton = alert.getByRole('button', {name: 'Try again'});
+    await expect(retryButton).toBeVisible();
+    await expect(retryButton).toBeFocused();
+
+    // Verify modal focus trap is active (native dialog.showModal() sets open + :modal).
+    const isModal = await sheet.evaluate((el) => el.matches(':modal'));
+    expect(isModal).toBe(true);
+
+    // Dismiss via backdrop click (top-left corner above the bottom sheet).
+    await page.mouse.click(10, 10);
+    await expect(sheet).not.toBeVisible();
+    await expect(labsTrigger).toBeFocused();
+
+    // Open again while still failing and dismiss via Escape.
+    await labsTrigger.click();
+    await expect(retryButton).toBeVisible();
+    await expect(retryButton).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(sheet).not.toBeVisible();
+    await expect(labsTrigger).toBeFocused();
+
+    // Restore network and reopen: must load LabReferencePanel directly without clicking Try again.
+    failLabs = false;
+    await page.evaluate(() => window.dispatchEvent(new Event('online')));
+    await labsTrigger.click();
+    await expect(sheet).toBeVisible();
+    await expect(sheet.locator('[data-exam-tool="labs-search"]')).toBeVisible();
+    await expect(sheet.getByRole('button', {name: 'Try again'})).toHaveCount(0);
+  });
 });

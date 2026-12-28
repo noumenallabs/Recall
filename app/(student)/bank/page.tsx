@@ -6,6 +6,7 @@ import {redirect} from 'next/navigation';
 import {
   bankBundle,
   requireStudent,
+  runAsStudent,
 } from '../../../lib/traps';
 import {parseBankTab, type BankTab} from '../../../lib/bank-tabs';
 import type {BankChipFilter} from '../../../components/student/BankFilterList';
@@ -25,13 +26,15 @@ function parseFilter(raw: string | string[] | undefined): BankChipFilter {
 }
 
 async function BankContent({initialFilter, initialTab}: {initialFilter: BankChipFilter; initialTab: BankTab}) {
-  const bundle = await bankBundle();
+  const bundle = await runAsStudent(() => bankBundle({includeContrasts: initialTab === 'contrast'}));
   const subjects = bundle?.subjects ?? null;
   const poolCounts = bundle?.poolCounts ?? null;
   const savedSize = bundle?.savedSize ?? 20;
-  const contrasts = bundle?.contrasts ?? null;
+  const contrastCount = bundle?.contrastCount ?? 0;
+  const initialContrasts = bundle?.contrasts ?? undefined;
   const prefs = bundle?.prefs ?? null;
   const recentRuns = bundle?.recentRuns ?? null;
+  const tagSummary = bundle?.tagSummary ?? null;
   if (!subjects) throw new Error('Failed to load question bank subjects.');
   if (!subjects) redirect('/');
   const defaultProfile = prefs?.exam === 'inicet' ? 'ini-cet' : 'neet-pg';
@@ -62,8 +65,10 @@ async function BankContent({initialFilter, initialTab}: {initialFilter: BankChip
         total={total}
         poolCounts={poolCounts}
         savedSize={savedSize}
-        contrasts={contrasts ?? []}
+        contrastCount={contrastCount}
+        initialContrasts={initialContrasts}
         recentRuns={recentRuns ?? []}
+        initialTagSummary={tagSummary}
         nowMs={nowMs}
         initialFilter={initialFilter}
         initialTab={initialTab}
@@ -80,11 +85,13 @@ export default async function BankPage({
 }: {
   searchParams?: Promise<{f?: string | string[]; subject?: string | string[]; tab?: string | string[]}>;
 }) {
-  await requireStudent();
   const params = searchParams ? await searchParams : {};
   const rawSubject = Array.isArray(params.subject) ? params.subject[0] : params.subject;
   const requestedSubject = typeof rawSubject === 'string' ? rawSubject.trim() : '';
-  if (requestedSubject) redirect(`/bank/${encodeURIComponent(requestedSubject)}`);
+  if (requestedSubject) {
+    await requireStudent();
+    redirect(`/bank/${encodeURIComponent(requestedSubject)}`);
+  }
 
   const initialFilter = parseFilter(params?.f);
   const initialTab = parseBankTab(params?.tab);

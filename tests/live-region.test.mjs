@@ -151,13 +151,16 @@ test('BulkImportReview uses SelectField for unmatched rows and assertive/coalesc
 });
 
 test('BankHub announces Saved loading, load-more, unsave, and Contrast filters with post-removal focus handoff', () => {
-  const hub = src('components/student/BankHub.tsx');
-  assert.match(hub, /useAnnouncer/);
-  assert.match(hub, /announcePolite\('Loading saved questions…'\)/);
-  assert.match(hub, /announcePolite\('Loading more saved questions…'\)/);
-  assert.match(hub, /pendingSavedFocusRef/);
-  assert.match(hub, /contrastAnnounceModeRef/);
-  assert.match(hub, /300/);
+  const savedTab = src('components/student/BankSavedTab.tsx');
+  assert.match(savedTab, /useAnnouncer/);
+  assert.match(savedTab, /announcePolite\('Loading saved questions…'\)/);
+  assert.match(savedTab, /announcePolite\('Loading more saved questions…'\)/);
+  assert.match(savedTab, /pendingSavedFocusRef/);
+
+  const contrastTab = src('components/student/BankContrastTab.tsx');
+  assert.match(contrastTab, /useAnnouncer/);
+  assert.match(contrastTab, /contrastAnnounceModeRef/);
+  assert.match(contrastTab, /300/);
 });
 
 test('MockReviewClient announces filter changes politely while skipping initial mount', () => {
@@ -176,4 +179,23 @@ test('SuspendedItemsList names each Resume button, announces restoration politel
   assert.match(list, /pendingFocusRef/);
   // Existing visible role="alert" handles error without double-announcing via announceAssertive.
   assert.doesNotMatch(list, /announceAssertive/);
+});
+
+test('SupportCenter announces FAQ search counts via useAnnouncer, supports collapsing during search, and uses a named section landmark', () => {
+  const support = src('components/student/SupportCenter.tsx');
+  assert.match(support, /useAnnouncer/);
+  assert.match(support, /hasSearchedRef/);
+  assert.match(support, /announceModeRef/);
+  assert.match(support, /announcePolite\(message,\s*debounceMs\)/);
+  assert.match(support, /300/);
+  assert.doesNotMatch(support, /className="support-faq-empty"[^>]*role="status"/);
+
+  // Accordion must allow collapsing during active search instead of forcing expanded=true.
+  assert.match(support, /collapsedDuringSearch/);
+  assert.doesNotMatch(support, /query\.trim\(\)\.length > 0 \|\| openIds\.has/);
+
+  // Bug report container must be a named section landmark linked to its heading.
+  assert.doesNotMatch(support, /<div[^>]*aria-label="Report a bug"/);
+  assert.match(support, /<section aria-labelledby="support-report-bug-heading" className="support-aside">/);
+  assert.match(support, /<h2 id="support-report-bug-heading" className="support-card__title">Report a bug<\/h2>/);
 });

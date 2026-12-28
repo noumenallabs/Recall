@@ -87,6 +87,7 @@ test('home_progress_with_plan: slim contract, diagnostic states, EXPLAIN plans, 
     answered: 0,
     recheckOpen: false,
     baseline: null,
+    isRestDay: false,
   });
   for (const key of OMITTED_KEYS) {
     assert.equal(key in freshHome.progress, false, `fresh home_bundle.progress must omit ${key}`);
@@ -201,7 +202,7 @@ test('home_progress_with_plan: slim contract, diagnostic states, EXPLAIN plans, 
   assert.match(bundleDef, /traps\.home_progress_with_plan\(/);
   assert.doesNotMatch(bundleDef, /traps\.progress_with_plan\(/);
 
-  const helperDef = (await db.query("select pg_get_functiondef('traps.home_progress_with_plan(uuid,int)'::regprocedure) as def")).rows[0].def;
+  const helperDef = (await db.query("select pg_get_functiondef('traps.home_progress_with_plan(uuid,int,boolean)'::regprocedure) as def")).rows[0].def;
   assert.doesNotMatch(helperDef, /mock_answers|mock_sessions/i, 'home_progress_with_plan must not touch mock tables');
   assert.doesNotMatch(helperDef, /\bover\s*\(/i, 'home_progress_with_plan must not use window functions over attempts');
 
@@ -309,6 +310,7 @@ test('home_progress_with_plan: slim contract, diagnostic states, EXPLAIN plans, 
       total: fullRes.progress.baseline.total,
       answered: fullRes.progress.baseline.total,
     },
+    isRestDay: false,
   });
 
   // Measure 5 alternating iterations of each to avoid ordering bias.

@@ -374,6 +374,7 @@ test('inverted planner queries, composite bundles, EXPLAIN plans, and bounded bu
   await assert.rejects(as(reviewer, 'traps.progress_bundle()'), {code: '42501'});
   await assert.rejects(as(student, 'traps.progress_with_plan($1::uuid, 20, 0)', [student]), {code: '42501'});
   await assert.rejects(as(student, 'traps.home_progress_with_plan($1::uuid, 20)', [student]), {code: '42501'});
+  await assert.rejects(as(student, 'traps.progress_home($1::uuid)', [student]), {code: '42501'});
   await assert.rejects(as(student, 'traps.study_profile_with_plan($1::uuid, 20, 20, 20, 0)', [student]), {code: '42501'});
   await assert.rejects(as(student, 'traps.onboarding_state_with_plan($1::uuid, 20)', [student]), {code: '42501'});
 
@@ -446,6 +447,7 @@ test('inverted planner queries, composite bundles, EXPLAIN plans, and bounded bu
       queues,
       resolvedIssues,
       overview,
+      settingsCounts,
       readiness,
       profile,
       recentMocks,
@@ -462,9 +464,10 @@ test('inverted planner queries, composite bundles, EXPLAIN plans, and bounded bu
       as(student, 'traps.queue_counts()').then((r) => r.rows[0].res),
       as(student, 'traps.resolved_issues_count()').then((r) => r.rows[0].res),
       as(student, 'traps.overview()').then((r) => r.rows[0].res),
+      as(student, 'traps.settings_counts()').then((r) => r.rows[0].res),
       as(student, 'traps.subject_readiness()').then((r) => r.rows[0].res),
       as(student, 'traps.study_profile()').then((r) => r.rows[0].res),
-      as(student, 'traps.recent_mocks(10)').then((r) => r.rows[0].res),
+      as(student, 'traps.recent_mocks(20)').then((r) => r.rows[0].res),
     ]);
 
     const slimProg = {
@@ -478,6 +481,15 @@ test('inverted planner queries, composite bundles, EXPLAIN plans, and bounded bu
             answered: prog.baseline.finishedAt ? prog.baseline.total : prog.baseline.answered,
           }
         : null,
+      isRestDay: false,
+    };
+
+    const slimHome = {
+      today: home.today,
+      dueNow: home.dueNow,
+      register: home.register,
+      blindSpots: home.blindSpots,
+      missReasons: home.missReasons,
     };
 
     assert.deepEqual(homeTrue, {trapSummary, progress: slimProg, home, activity: act7, onboarding: ob, queues, resolvedIssues, profile}, `${label}: home_bundle(true) mismatch`);
@@ -485,8 +497,37 @@ test('inverted planner queries, composite bundles, EXPLAIN plans, and bounded bu
     for (const omitted of ['pacing', 'subjects', 'retention', 'streak', 'dueToday', 'recheck', 'comparison']) {
       assert.equal(omitted in homeTrue.progress, false, `${label}: home_bundle(true).progress must omit ${omitted}`);
     }
-    assert.deepEqual(progBundle, {progress: prog, home, onboarding: ob, overview, activity: act60, readiness, profile, recentMocks}, `${label}: progress_bundle() mismatch`);
+    assert.deepEqual(
+      progBundle,
+      {progress: prog, home: slimHome, onboarding: ob, conceptCount: settingsCounts.conceptCount, activity: act60, readiness, profile, recentMocks},
+      `${label}: progress_bundle() mismatch`,
+    );
+    assert.equal('overview' in progBundle, false, `${label}: progress_bundle() must omit overview`);
+    assert.equal('paper' in progBundle.home, false, `${label}: progress_bundle().home must omit paper`);
+    assert.equal('forecast' in progBundle.home, false, `${label}: progress_bundle().home must omit forecast`);
+    assert.equal(progBundle.conceptCount, overview.concepts.length, `${label}: conceptCount must match overview.concepts.length`);
   };
+
+  // 0. Parity for an empty student account
+  {
+    const [freshProgBundle, freshHome, freshCounts] = await Promise.all([
+      as(freshStudent, 'traps.progress_bundle()').then((r) => r.rows[0].res),
+      as(freshStudent, 'traps.home()').then((r) => r.rows[0].res),
+      as(freshStudent, 'traps.settings_counts()').then((r) => r.rows[0].res),
+    ]);
+    assert.equal(freshProgBundle.conceptCount, freshCounts.conceptCount);
+    assert.equal(freshProgBundle.conceptCount, 0);
+    assert.equal('overview' in freshProgBundle, false);
+    assert.equal('paper' in freshProgBundle.home, false);
+    assert.equal('forecast' in freshProgBundle.home, false);
+    assert.deepEqual(freshProgBundle.home, {
+      today: freshHome.today,
+      dueNow: freshHome.dueNow,
+      register: freshHome.register,
+      blindSpots: freshHome.blindSpots,
+      missReasons: freshHome.missReasons,
+    });
+  }
 
   // 1. Parity with null target_sitting
   await assertBundleParity('null target_sitting');
@@ -506,6 +547,7 @@ test('inverted planner queries, composite bundles, EXPLAIN plans, and bounded bu
     has_plan: true,
     explicit_review_cap: null,
     explicit_new_cap: null,
+    is_rest_day: false,
   });
   await assertBundleParity('active target_sitting');
 
@@ -546,6 +588,13 @@ test('inverted planner queries, composite bundles, EXPLAIN plans, and bounded bu
   const obFnDef = (await db.query("select pg_get_functiondef('traps.onboarding_state_with_plan(uuid,int)'::regprocedure) as def")).rows[0].def;
   assert.doesNotMatch(obFnDef, /having\s+count\(\*\)\s*>=\s*traps\.student_daily_size/i, 'HAVING must use a scalar variable, not call student_daily_size()');
 
+  // Verify progress_bundle() and progress_home() omit overview, gt_logs, entries, gt_rate, studyable_concepts, paper, and forecast
+  const progBundleFnDef = (await db.query("select pg_get_functiondef('traps.progress_bundle()'::regprocedure) as def")).rows[0].def;
+  assert.match(progBundleFnDef, /traps\.progress_home\(v_student\)/);
+  assert.doesNotMatch(progBundleFnDef, /traps\.overview\(|traps\.home\(|gt_logs|traps\.entries|gt_rate|studyable_concepts/);
+  const progHomeFnDef = (await db.query("select pg_get_functiondef('traps.progress_home(uuid)'::regprocedure) as def")).rows[0].def;
+  assert.doesNotMatch(progHomeFnDef, /\bpaper\b|\bforecast\b|generate_series|question_selection_kind|question_answer_indices/);
+
   // Verify bounded shared buffer hits for onboarding_state() and recent_missed_days()
   const parseTopHits = (rows) => {
     const line = rows.map((r) => r['QUERY PLAN']).find((l) => /^\s*Buffers:/.test(l));
@@ -582,12 +631,15 @@ test('inverted planner queries, composite bundles, EXPLAIN plans, and bounded bu
           out review_target int,
           out new_target int,
           out missed_days int,
-          out has_plan boolean
+          out has_plan boolean,
+          out explicit_review_cap int,
+          out explicit_new_cap int,
+          out is_rest_day boolean
         ) returns record
         language plpgsql volatile security definer set search_path = pg_catalog, gate, traps as $wrap$
         begin
           insert into pg_temp._plan_calls values (1);
-          select * into daily_target, review_target, new_target, missed_days, has_plan
+          select * into daily_target, review_target, new_target, missed_days, has_plan, explicit_review_cap, explicit_new_cap, is_rest_day
           from traps.adaptive_daily_plan_impl(p_student);
         end;
         $wrap$;

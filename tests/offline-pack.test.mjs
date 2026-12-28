@@ -346,7 +346,7 @@ test('recovery UIs wire copy-digest/support, targeted report practice, and mock 
   assert.match(reportsView, /\/practice\?item=\$\{issue\.itemId\}/);
 
   const mockReviewPage = readFileSync(new URL('../app/(student)/mock/review/[session]/page.tsx', import.meta.url), 'utf8');
-  assert.match(mockReviewPage, /<MockReviewClient sessionId=\{session\} items=\{items\} \/>/);
+  assert.match(mockReviewPage, /<MockReviewClient sessionId=\{session\} items=\{items\} initialFilter=\{initialFilter\} \/>/);
 
   const mockReviewClient = readFileSync(new URL('../components/student/MockReviewClient.tsx', import.meta.url), 'utf8');
   assert.match(mockReviewClient, /<QuestionIssueForm itemId=\{it\.itemId\} versionId=\{it\.versionId\} \/>/);
@@ -357,11 +357,237 @@ test('recovery UIs wire copy-digest/support, targeted report practice, and mock 
   assert.doesNotMatch(startRoute, /'\/diagnostic/);
 });
 
-test('prefetchDailyPackAction returns daily items without answer keys and OfflinePackControl is wired on Home', () => {
+test('saveOfflineDailyPack fails closed when IndexedDB is unavailable or open/write fails, and clears stale metadata', async () => {
+  const storage = memoryStorage();
+  const now = 1_700_000_000_000;
+  const sampleItems = [
+    {
+      itemId: '00000000-0000-4000-8000-000000000011',
+      versionId: '11111111-0000-4000-8000-000000000011',
+      conceptId: 'MED-11',
+      title: 'Concept 11',
+      subject: 'Medicine',
+      stem: 'Question 11 stem',
+      options: ['A', 'B', 'C', 'D'],
+      selectionKind: 'single',
+      reviewBasis: 'ai',
+      reviewedAt: null,
+    },
+  ];
+
+  const events = [];
+  const prevWindow = globalThis.window;
+  globalThis.window = {
+    dispatchEvent(event) {
+      events.push(event.type);
+      return true;
+    },
+  };
+
+  try {
+    // 1. IndexedDB unavailable (idb: null) -> returns null, writes no metadata, clears stale metadata.
+    const savedNullIdb = await saveOfflineDailyPack(
+      {items: sampleItems, answeredBefore: 1, cachedAt: now},
+      {scopeKey: 'scope-null', idb: null, storage},
+    );
+    assert.equal(savedNullIdb, null);
+    assert.equal(readOfflinePackMeta(storage, 'scope-null', now), null);
+    assert.equal(events.filter((e) => e === OFFLINE_STATE_EVENT).length, 1);
+
+    // 2. indexedDB.open fails asynchronously -> returns null, writes no metadata.
+    const failingOpenIdb = {
+      open() {
+        const req = {onerror: null, onsuccess: null, onupgradeneeded: null, error: new Error('SecurityError')};
+        queueMicrotask(() => req.onerror?.());
+        return req;
+      },
+    };
+    const savedOpenErr = await saveOfflineDailyPack(
+      {items: sampleItems, answeredBefore: 1, cachedAt: now},
+      {scopeKey: 'scope-open-err', idb: failingOpenIdb, storage},
+    );
+    assert.equal(savedOpenErr, null);
+    assert.equal(readOfflinePackMeta(storage, 'scope-open-err', now), null);
+    assert.equal(events.filter((e) => e === OFFLINE_STATE_EVENT).length, 2);
+
+    // 3. indexedDB.open throws synchronously -> returns null, clears stale metadata for scope only.
+    const goodIdb = memoryIndexedDB();
+    await saveOfflineDailyPack({items: sampleItems, cachedAt: now}, {scopeKey: 'scope-stale', idb: goodIdb, storage});
+    await saveOfflineDailyPack({items: sampleItems, cachedAt: now}, {scopeKey: 'scope-other', idb: goodIdb, storage});
+    assert.ok(readOfflinePackMeta(storage, 'scope-stale', now));
+    assert.ok(readOfflinePackMeta(storage, 'scope-other', now));
+    const eventsBeforeThrow = events.filter((e) => e === OFFLINE_STATE_EVENT).length;
+
+    const throwingOpenIdb = {
+      open() {
+        throw new Error('Blocked in private browsing');
+      },
+    };
+    const savedOpenThrow = await saveOfflineDailyPack(
+      {items: sampleItems, cachedAt: now + 1000},
+      {scopeKey: 'scope-stale', idb: throwingOpenIdb, storage},
+    );
+    assert.equal(savedOpenThrow, null);
+    assert.equal(readOfflinePackMeta(storage, 'scope-stale', now + 1000), null);
+    assert.ok(readOfflinePackMeta(storage, 'scope-other', now + 1000));
+    assert.equal(events.filter((e) => e === OFFLINE_STATE_EVENT).length, eventsBeforeThrow + 1);
+
+    // 4. IndexedDB readwrite transaction error -> returns null, clears previous metadata for that scope, notifies listeners.
+    await saveOfflineDailyPack({items: sampleItems, cachedAt: now}, {scopeKey: 'scope-tx-err', idb: goodIdb, storage});
+    assert.ok(readOfflinePackMeta(storage, 'scope-tx-err', now));
+    const eventsBeforeTxErr = events.filter((e) => e === OFFLINE_STATE_EVENT).length;
+
+    const failingTxIdb = {
+      open() {
+        const req = {};
+        const db = {
+          objectStoreNames: {contains: () => true},
+          createObjectStore: () => ({}),
+          transaction: () => {
+            const tx = {
+              error: new Error('QuotaExceededError'),
+              oncomplete: null,
+              onerror: null,
+              onabort: null,
+              objectStore: () => ({
+                put: () => {
+                  queueMicrotask(() => tx.onerror?.());
+                },
+              }),
+            };
+            return tx;
+          },
+          close: () => {},
+        };
+        queueMicrotask(() => {
+          req.result = db;
+          req.onsuccess?.();
+        });
+        return req;
+      },
+    };
+    const savedTxErr = await saveOfflineDailyPack(
+      {items: sampleItems, cachedAt: now + 2000},
+      {scopeKey: 'scope-tx-err', idb: failingTxIdb, storage},
+    );
+    assert.equal(savedTxErr, null);
+    assert.equal(readOfflinePackMeta(storage, 'scope-tx-err', now + 2000), null);
+    assert.ok(readOfflinePackMeta(storage, 'scope-other', now + 2000));
+    assert.equal(events.filter((e) => e === OFFLINE_STATE_EVENT).length, eventsBeforeTxErr + 1);
+
+    // 5. IndexedDB readwrite transaction abort -> returns null, clears previous metadata, notifies listeners.
+    await saveOfflineDailyPack({items: sampleItems, cachedAt: now}, {scopeKey: 'scope-tx-abort', idb: goodIdb, storage});
+    assert.ok(readOfflinePackMeta(storage, 'scope-tx-abort', now));
+    const eventsBeforeTxAbort = events.filter((e) => e === OFFLINE_STATE_EVENT).length;
+
+    const abortingTxIdb = {
+      open() {
+        const req = {};
+        const db = {
+          objectStoreNames: {contains: () => true},
+          createObjectStore: () => ({}),
+          transaction: () => {
+            const tx = {
+              error: new Error('AbortError'),
+              oncomplete: null,
+              onerror: null,
+              onabort: null,
+              objectStore: () => ({
+                put: () => {
+                  queueMicrotask(() => tx.onabort?.());
+                },
+              }),
+            };
+            return tx;
+          },
+          close: () => {},
+        };
+        queueMicrotask(() => {
+          req.result = db;
+          req.onsuccess?.();
+        });
+        return req;
+      },
+    };
+    const savedTxAbort = await saveOfflineDailyPack(
+      {items: sampleItems, cachedAt: now + 3000},
+      {scopeKey: 'scope-tx-abort', idb: abortingTxIdb, storage},
+    );
+    assert.equal(savedTxAbort, null);
+    assert.equal(readOfflinePackMeta(storage, 'scope-tx-abort', now + 3000), null);
+    assert.equal(events.filter((e) => e === OFFLINE_STATE_EVENT).length, eventsBeforeTxAbort + 1);
+  } finally {
+    if (prevWindow === undefined) delete globalThis.window;
+    else globalThis.window = prevWindow;
+  }
+});
+
+test('readOfflineDailyPack clears stale localStorage metadata when IndexedDB cannot open or has no record', async () => {
+  const idb = memoryIndexedDB();
+  const storage = memoryStorage();
+  const now = 1_700_000_000_000;
+  const sampleItems = [
+    {
+      itemId: '00000000-0000-4000-8000-000000000021',
+      versionId: '11111111-0000-4000-8000-000000000021',
+      conceptId: 'MED-21',
+      title: 'Concept 21',
+      subject: 'Medicine',
+      stem: 'Question 21 stem',
+      options: ['A', 'B', 'C', 'D'],
+      selectionKind: 'single',
+      reviewBasis: 'clinician',
+      reviewedAt: null,
+    },
+  ];
+
+  const events = [];
+  const prevWindow = globalThis.window;
+  globalThis.window = {
+    dispatchEvent(event) {
+      events.push(event.type);
+      return true;
+    },
+  };
+
+  try {
+    // Save two profiles, then simulate browser storage eviction of IndexedDB while localStorage remains intact.
+    await saveOfflineDailyPack({items: sampleItems, cachedAt: now}, {scopeKey: 'evicted-scope', idb, storage});
+    await saveOfflineDailyPack({items: sampleItems, cachedAt: now}, {scopeKey: 'intact-scope', idb, storage});
+    assert.ok(readOfflinePackMeta(storage, 'evicted-scope', now));
+    assert.ok(readOfflinePackMeta(storage, 'intact-scope', now));
+
+    const emptyIdb = memoryIndexedDB();
+    const eventsBeforeEvictRead = events.filter((e) => e === OFFLINE_STATE_EVENT).length;
+    const evictedResult = await readOfflineDailyPack({scopeKey: 'evicted-scope', idb: emptyIdb, storage, now: now + 1000});
+    assert.equal(evictedResult, null);
+    assert.equal(readOfflinePackMeta(storage, 'evicted-scope', now + 1000), null);
+    assert.ok(readOfflinePackMeta(storage, 'intact-scope', now + 1000));
+    assert.equal(events.filter((e) => e === OFFLINE_STATE_EVENT).length, eventsBeforeEvictRead + 1);
+
+    // When IndexedDB cannot open, stale metadata for that scope is cleared too.
+    const eventsBeforeNullRead = events.filter((e) => e === OFFLINE_STATE_EVENT).length;
+    const nullIdbResult = await readOfflineDailyPack({scopeKey: 'intact-scope', idb: null, storage, now: now + 2000});
+    assert.equal(nullIdbResult, null);
+    assert.equal(readOfflinePackMeta(storage, 'intact-scope', now + 2000), null);
+    assert.equal(events.filter((e) => e === OFFLINE_STATE_EVENT).length, eventsBeforeNullRead + 1);
+
+    // Reading an empty scope with no stale metadata does not emit unnecessary events.
+    const eventsBeforeCleanRead = events.filter((e) => e === OFFLINE_STATE_EVENT).length;
+    const cleanResult = await readOfflineDailyPack({scopeKey: 'intact-scope', idb: emptyIdb, storage, now: now + 3000});
+    assert.equal(cleanResult, null);
+    assert.equal(events.filter((e) => e === OFFLINE_STATE_EVENT).length, eventsBeforeCleanRead);
+  } finally {
+    if (prevWindow === undefined) delete globalThis.window;
+    else globalThis.window = prevWindow;
+  }
+});
+
+test('prefetchDailyPackAction returns daily items with emptyReason without answer keys and OfflinePackControl is wired on Home', () => {
   const actions = readFileSync(new URL('../app/student-actions.ts', import.meta.url), 'utf8');
   assert.match(
     actions,
-    /export async function prefetchDailyPackAction\(\)\s*\{\s*return run\(async\(\)=>\s*\{\s*const daily=await traps\.daily\(\);\s*if\(!daily\)return null;\s*return \{items:daily\.items,doneToday:daily\.doneToday,size:daily\.size\};\s*\}\);\s*\}/,
+    /export async function prefetchDailyPackAction\(\)\s*\{\s*return run\(async\(\)=>\s*\{\s*const daily=await traps\.daily\(\);\s*if\(!daily\)return null;\s*return \{items:daily\.items,doneToday:daily\.doneToday,size:daily\.size,emptyReason:daily\.emptyReason\?\?null\};\s*\}\);\s*\}/,
   );
   // traps.daily() returns QuizItem[] before grading; verify no answer key fields are exposed in prefetchDailyPackAction.
   const prefetchBlock = actions.slice(
@@ -372,6 +598,12 @@ test('prefetchDailyPackAction returns daily items without answer keys and Offlin
 
   const clientActions = readFileSync(new URL('../components/student/actions.ts', import.meta.url), 'utf8');
   assert.match(clientActions, /prefetchDailyPackAction/);
+
+  const previewActions = readFileSync(new URL('../components/student/preview-actions.ts', import.meta.url), 'utf8');
+  assert.match(previewActions, /prefetchDailyPackAction:\s*async\s*\(\)\s*=>\s*\(\{ok:\s*true,\s*data:\s*\{items:\s*\[\],\s*doneToday:\s*0,\s*size:\s*20,\s*emptyReason:\s*null\}\}\)/);
+
+  const videoBackend = readFileSync(new URL('../video/src/data/backend.ts', import.meta.url), 'utf8');
+  assert.match(videoBackend, /export const prefetchDailyPackAction\s*=\s*async\s*\(\)\s*=>[\s\S]*?emptyReason:\s*null/);
 
   const control = readFileSync(new URL('../components/student/OfflinePackControl.tsx', import.meta.url), 'utf8');
   assert.match(control, /^['"]use client['"];/m);
@@ -385,6 +617,12 @@ test('prefetchDailyPackAction returns daily items without answer keys and Offlin
   assert.match(control, /window\.addEventListener\('offline',\s*syncState\)/);
   assert.match(control, /fetch\('\/offline-practice',\s*\{cache:\s*'no-cache'/);
   assert.match(control, /useAnnouncer\(\)/);
+  assert.match(control, /cap_reached/);
+  assert.match(control, /no_items_available/);
+  assert.match(control, /daily_target_done/);
+  assert.match(control, /res\.data\.emptyReason/);
+  assert.match(control, /Offline storage isn’t available on this device/);
+  assert.match(control, /announceAssertive\(message\)/);
   assert.match(control, /Saved offline ·/);
   assert.match(control, /Save offline/);
   assert.match(control, /Refresh/);

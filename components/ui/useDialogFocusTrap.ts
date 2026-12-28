@@ -84,7 +84,7 @@ function focusWithTemporaryTabIndex(target: HTMLElement): void {
     };
     target.addEventListener('blur', cleanup, {once: true});
   }
-  target.focus();
+  target.focus({preventScroll: true});
 }
 
 /**

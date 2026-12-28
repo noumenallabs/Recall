@@ -2,10 +2,10 @@ import {randomBytes} from 'node:crypto';
 import {Suspense} from 'react';
 import type {Metadata} from 'next';
 import {redirect} from 'next/navigation';
-import {bankConcepts, bankPracticeBundle, getCustomRun, requireStudent} from '../../../../lib/traps';
+import {bankConcepts, bankPracticeBundle, getCustomRun, runAsStudent} from '../../../../lib/traps';
 import type {BankDifficulty, BankFilter, BankSource} from '../../../../lib/traps';
 import {parseSavedTagsParam} from '../../../../lib/bookmark-tags';
-import {byTitle, practiceHref} from '../../../../lib/bank-links';
+import {byTitle, parsePracticeOrigin, practiceHref} from '../../../../lib/bank-links';
 import {
   BANK_DIFFICULTIES,
   BANK_SOURCES,
@@ -50,7 +50,7 @@ async function BankPracticeContent({
   subjectFilter: BankFilter;
 }) {
   const rawRunId = isCustom ? one(q.runId) : null;
-  const savedRun = rawRunId && UUID_RE.test(rawRunId) ? await getCustomRun(rawRunId) : null;
+  const savedRun = rawRunId && UUID_RE.test(rawRunId) ? await runAsStudent(() => getCustomRun(rawRunId)) : null;
 
   const effectiveScope: BankPracticeScope = savedRun
     ? {
@@ -93,14 +93,16 @@ async function BankPracticeContent({
   }
 
   const parsedAt = parseCursor(effectiveRawAt);
-  const bundle = await bankPracticeBundle({
-    ...effectiveScope,
-    seed,
-    afterHash: parsedAt?.hash ?? null,
-    afterId: parsedAt?.id ?? null,
-    limit: PAGE_FETCH_SIZE,
-    conceptsSubject: isCustom ? null : askedSubject,
-  });
+  const bundle = await runAsStudent(() =>
+    bankPracticeBundle({
+      ...effectiveScope,
+      seed,
+      afterHash: parsedAt?.hash ?? null,
+      afterId: parsedAt?.id ?? null,
+      limit: PAGE_FETCH_SIZE,
+      conceptsSubject: isCustom ? null : askedSubject,
+    }),
+  );
   const savedSize = bundle?.savedSize ?? 20;
   const checkpointSize = savedRun
     ? parseSetSize(savedRun.checkpointSize, savedSize)
@@ -161,10 +163,11 @@ async function BankPracticeContent({
       : null;
 
     const subjectHref = subject ? `/bank/${encodeURIComponent(subject)}` : '/bank';
+    const origin = parsePracticeOrigin(one(q.from));
     scopeName = current?.title ?? (concept ? page.items[0]?.title : null) ?? subject ?? 'this set';
     title = `${scopeName} · ${TITLE[subjectFilter]}`;
-    backHref = subjectHref;
-    backLabel = subject ? `Back to ${subject}` : 'Back to all questions';
+    backHref = origin === 'progress' ? '/progress' : subjectHref;
+    backLabel = origin === 'progress' ? 'Back to Mark sheet' : subject ? `Back to ${subject}` : 'Back to all questions';
     filter = subjectFilter;
     nextConcept = next
       ? {
@@ -173,10 +176,11 @@ async function BankPracticeContent({
             {subject, concept: next.conceptId},
             next.wrong > 0 && next.answered >= next.total ? 'wrong' : 'unseen',
             checkpointSize,
+            origin ?? undefined,
           ),
         }
       : null;
-    againHref = concept || subject ? practiceHref({subject, concept}, 'all', checkpointSize) : null;
+    againHref = concept || subject ? practiceHref({subject, concept}, 'all', checkpointSize, origin ?? undefined) : null;
   }
 
   return (
@@ -220,7 +224,6 @@ export default async function BankPracticePage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  await requireStudent();
   const q = await searchParams;
 
   const isCustom = one(q.custom) === '1';

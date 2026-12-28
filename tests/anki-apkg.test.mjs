@@ -6,9 +6,10 @@ import {join} from 'node:path';
 import {monitorEventLoopDelay, performance} from 'node:perf_hooks';
 import {DatabaseSync} from 'node:sqlite';
 import {promisify} from 'node:util';
-import {inflateRaw} from 'node:zlib';
+import {inflateRaw, zstdCompress} from 'node:zlib';
 
 const inflateRawAsync = promisify(inflateRaw);
+const zstdCompressAsync = promisify(zstdCompress);
 
 const {ApkgError, buildApkgBuffer, createAnkiWorkerPool, createZipBuffer, parseApkgBuffer} = await import('../lib/anki-apkg.ts');
 const {MAX_APKG_BYTES, MAX_IMPORT_ROWS} = await import('../lib/bulk-import.ts');
@@ -45,6 +46,59 @@ async function extractCollectionSqlite(apkg) {
   return method === 8 ? await inflateRawAsync(raw) : raw;
 }
 
+function createMethod93Zip(entries) {
+  const localParts = [];
+  const centralParts = [];
+  let offset = 0;
+
+  for (const entry of entries) {
+    const nameBuf = Buffer.from(entry.name, 'utf8');
+    const method = entry.method ?? 93;
+    const payload = entry.compressedData;
+    const uncompressedSize = entry.uncompressedSize ?? payload.length;
+
+    const localHeader = Buffer.alloc(30);
+    localHeader.writeUInt32LE(0x04034b50, 0);
+    localHeader.writeUInt16LE(20, 4);
+    localHeader.writeUInt16LE(0x0800, 6);
+    localHeader.writeUInt16LE(method, 8);
+    localHeader.writeUInt16LE(0, 10);
+    localHeader.writeUInt16LE(0x5421, 12);
+    localHeader.writeUInt32LE(0, 14);
+    localHeader.writeUInt32LE(payload.length, 18);
+    localHeader.writeUInt32LE(uncompressedSize, 22);
+    localHeader.writeUInt16LE(nameBuf.length, 26);
+    localHeader.writeUInt16LE(0, 28);
+    localParts.push(localHeader, nameBuf, payload);
+
+    const centralHeader = Buffer.alloc(46);
+    centralHeader.writeUInt32LE(0x02014b50, 0);
+    centralHeader.writeUInt16LE(20, 4);
+    centralHeader.writeUInt16LE(20, 6);
+    centralHeader.writeUInt16LE(0x0800, 8);
+    centralHeader.writeUInt16LE(method, 10);
+    centralHeader.writeUInt16LE(0, 12);
+    centralHeader.writeUInt16LE(0x5421, 14);
+    centralHeader.writeUInt32LE(0, 16);
+    centralHeader.writeUInt32LE(payload.length, 20);
+    centralHeader.writeUInt32LE(uncompressedSize, 24);
+    centralHeader.writeUInt16LE(nameBuf.length, 28);
+    centralHeader.writeUInt32LE(offset, 42);
+    centralParts.push(centralHeader, nameBuf);
+
+    offset += localHeader.length + nameBuf.length + payload.length;
+  }
+
+  const centralSize = centralParts.reduce((sum, b) => sum + b.length, 0);
+  const eocd = Buffer.alloc(22);
+  eocd.writeUInt32LE(0x06054b50, 0);
+  eocd.writeUInt16LE(entries.length, 8);
+  eocd.writeUInt16LE(entries.length, 10);
+  eocd.writeUInt32LE(centralSize, 12);
+  eocd.writeUInt32LE(offset, 16);
+  return Buffer.concat([...localParts, ...centralParts, eocd]);
+}
+
 describe('Anki .apkg writer & reader', () => {
   it('builds a valid .apkg with SQLite integrity_check=ok, structured prompts, and hierarchical tags, and round-trips via parseApkgBuffer', async () => {
     const apkg = await buildApkgBuffer(SAMPLE_CONCEPTS, {deckName: 'Recall NEET-PG Traps'});
@@ -70,6 +124,84 @@ describe('Anki .apkg writer & reader', () => {
       'subject::obstetrics_gynaecology',
       'status::cleared',
     ]);
+  });
+
+  it('formats QBank question cards with personal notes, source/bookmark tags, and deterministic GUIDs across re-exports', async () => {
+    const unifiedCards = [
+      {
+        kind: 'concept',
+        conceptId: 'MED-pheochromocytoma',
+        title: 'Pheochromocytoma',
+        subject: 'Medicine',
+        timesLogged: 2,
+        sureCorrect: 1,
+        clearedAt: null,
+        rationale: 'Alpha-block before beta-block.',
+        sources: ['traps'],
+        bookmarkTags: [],
+      },
+      {
+        kind: 'question',
+        itemId: '11111111-2222-3333-4444-555555555555',
+        conceptId: 'PHA-digoxin',
+        title: 'Digoxin toxicity',
+        subject: 'Pharmacology',
+        stem: '68-year-old woman on digoxin and furosemide presents with xanthopsia.',
+        correctAnswer: 'Hypokalemia',
+        explanation: 'Low K+ increases digoxin binding to Na+/K+-ATPase.',
+        personalNote: 'Check K+ and Mg2+ on loop diuretics.',
+        sources: ['confident_miss', 'wrong', 'saved', 'noted'],
+        bookmarkTags: ['High-yield', 'Exam Eve'],
+      },
+    ];
+
+    const apkg1 = await buildApkgBuffer(unifiedCards, {deckName: 'Recall Traps', nowMs: 1700000001000});
+    const apkg2 = await buildApkgBuffer([...unifiedCards].reverse(), {deckName: 'Recall Traps', nowMs: 1700000099000});
+
+    const parsed = await parseApkgBuffer(apkg1);
+    assert.equal(parsed.cards.length, 2);
+    assert.deepEqual(parsed.cards[0].tags, [
+      'recall',
+      'subject::medicine',
+      'status::open_trap',
+      'source::traps',
+    ]);
+    assert.match(parsed.cards[1].rawText, /Digoxin toxicity/);
+    assert.match(parsed.cards[1].rawText, /xanthopsia/i);
+    assert.match(parsed.cards[1].backText ?? '', /Hypokalemia/);
+    assert.match(parsed.cards[1].backText ?? '', /Na\+\/K\+-ATPase/);
+    assert.match(parsed.cards[1].backText ?? '', /Check K\+ and Mg2\+/);
+    assert.deepEqual(parsed.cards[1].tags, [
+      'recall',
+      'subject::pharmacology',
+      'source::confident_miss',
+      'source::wrong',
+      'source::saved',
+      'source::noted',
+      'bookmark::high-yield',
+      'bookmark::exam_eve',
+    ]);
+
+    // Verify deterministic GUIDs across re-exports regardless of timestamp or card order
+    const readGuids = async (apkg) => {
+      const sqliteBytes = await extractCollectionSqlite(apkg);
+      const dir = await mkdtemp(join(tmpdir(), 'recall-apkg-guid-'));
+      const dbPath = join(dir, 'collection.anki2');
+      let db = null;
+      try {
+        await writeFile(dbPath, sqliteBytes);
+        db = new DatabaseSync(dbPath, {readOnly: true});
+        return db.prepare('SELECT sfld, guid FROM notes').all();
+      } finally {
+        db?.close();
+        await rm(dir, {recursive: true, force: true});
+      }
+    };
+    const rows1 = await readGuids(apkg1);
+    const rows2 = await readGuids(apkg2);
+    const map1 = Object.fromEntries(rows1.map((r) => [r.sfld, r.guid]));
+    const map2 = Object.fromEntries(rows2.map((r) => [r.sfld, r.guid]));
+    assert.deepEqual(map1, map2);
   });
 
   it('passes SQLite PRAGMA integrity_check on the embedded collection.anki2 database', async () => {
@@ -110,21 +242,164 @@ describe('Anki .apkg writer & reader', () => {
     assert.match(parsed.cards[0].rawText, /Wenckebach/);
   });
 
-  it('detects zstd-only collection.anki21b archives and suggests TSV or legacy .apkg recovery', async () => {
-    const zstdFake = Buffer.from([0x28, 0xb5, 0x2f, 0xfd, 0x00, 0x01, 0x02, 0x03]);
+  it('parses zstd-only collection.anki21b archives natively using node:zlib', async () => {
+    const baseApkg = await buildApkgBuffer(SAMPLE_CONCEPTS, {deckName: 'Modern Zstd Deck'});
+    const sqliteBytes = await extractCollectionSqlite(baseApkg);
+    const zstdBytes = await zstdCompressAsync(sqliteBytes);
     const zstdApkg = await createZipBuffer([
-      {name: 'collection.anki21b', data: zstdFake},
+      {name: 'collection.anki21b', data: zstdBytes},
       {name: 'media', data: Buffer.from('{}')},
     ]);
 
-    await assert.rejects(
-      () => parseApkgBuffer(zstdApkg),
-      (err) => {
-        assert.ok(err instanceof ApkgError);
-        assert.equal(err.code, 'UNSUPPORTED_COMPRESSION');
-        assert.match(err.recovery, /older Anki versions|\.tsv/i);
-        return true;
+    const parsed = await parseApkgBuffer(zstdApkg);
+    assert.equal(parsed.deckName, 'Modern Zstd Deck');
+    assert.equal(parsed.totalFound, 2);
+    assert.equal(parsed.truncated, false);
+    assert.equal(parsed.cards.length, 2);
+    assert.match(parsed.cards[0].rawText, /Pheochromocytoma/);
+    assert.match(parsed.cards[1].rawText, /Preeclampsia vs Gestational Hypertension/);
+  });
+
+  it('prefers zstd collection.anki21b over collection.anki2 update stubs and rejects stub-only archives', async () => {
+    const realApkg = await buildApkgBuffer(SAMPLE_CONCEPTS, {deckName: 'Real Anki21b Deck'});
+    const realSqlite = await extractCollectionSqlite(realApkg);
+    const zstdReal = await zstdCompressAsync(realSqlite);
+
+    const stubApkgBase = await buildApkgBuffer([
+      {
+        title: 'Please update to the latest Anki version.',
+        subject: 'General',
+        timesLogged: 1,
+        sureCorrect: 0,
+        clearedAt: null,
       },
+    ]);
+    const stubSqlite = await extractCollectionSqlite(stubApkgBase);
+
+    const modernApkg = await createZipBuffer([
+      {name: 'collection.anki2', data: stubSqlite},
+      {name: 'collection.anki21b', data: zstdReal},
+      {name: 'media', data: Buffer.from('{}')},
+    ]);
+    const parsed = await parseApkgBuffer(modernApkg);
+    assert.equal(parsed.deckName, 'Real Anki21b Deck');
+    assert.equal(parsed.totalFound, 2);
+    assert.match(parsed.cards[0].rawText, /Pheochromocytoma/);
+
+    // Archive containing only the update stub without collection.anki21b must be rejected.
+    const stubOnlyApkg = await createZipBuffer([
+      {name: 'collection.anki2', data: stubSqlite},
+      {name: 'media', data: Buffer.from('{}')},
+    ]);
+    await assert.rejects(
+      () => parseApkgBuffer(stubOnlyApkg),
+      (err) => err instanceof ApkgError && err.code === 'INVALID_DATABASE',
+    );
+  });
+
+  it('decompresses ZIP method 93 (zstd) entries inside .apkg archives', async () => {
+    const baseApkg = await buildApkgBuffer(SAMPLE_CONCEPTS, {deckName: 'ZIP Method 93 Deck'});
+    const sqliteBytes = await extractCollectionSqlite(baseApkg);
+    const zstdSqlite = await zstdCompressAsync(sqliteBytes);
+    const method93Apkg = createMethod93Zip([
+      {
+        name: 'collection.anki21b',
+        method: 93,
+        compressedData: zstdSqlite,
+        uncompressedSize: sqliteBytes.length,
+      },
+      {
+        name: 'media',
+        method: 0,
+        compressedData: Buffer.from('{}'),
+        uncompressedSize: 2,
+      },
+    ]);
+
+    const parsed = await parseApkgBuffer(method93Apkg);
+    assert.equal(parsed.deckName, 'ZIP Method 93 Deck');
+    assert.equal(parsed.totalFound, 2);
+    assert.match(parsed.cards[0].rawText, /Pheochromocytoma/);
+  });
+
+  it('reads Anki v18 decks table names with hierarchy separators and falls back to col.decks when empty', async () => {
+    const v18Apkg = await buildCustomSqliteApkg((db) => {
+      db.exec(`
+        CREATE TABLE decks (id INTEGER PRIMARY KEY, name TEXT NOT NULL);
+        INSERT INTO decks (id, name) VALUES (1, 'Default'), (2, 'NEET-PG\x1fMedicine\x1fCardiology');
+        CREATE TABLE notes (id INTEGER PRIMARY KEY, flds TEXT NOT NULL, sfld TEXT NOT NULL, tags TEXT NOT NULL);
+        INSERT INTO notes VALUES (1, 'Beck triad\x1fCardiac tamponade', 'Beck triad', 'cardio');
+      `);
+    });
+    const v18Sqlite = await extractCollectionSqlite(v18Apkg);
+    const v18ZstdApkg = await createZipBuffer([
+      {name: 'collection.anki21b', data: await zstdCompressAsync(v18Sqlite)},
+      {name: 'media', data: Buffer.from('{}')},
+    ]);
+    const parsedV18 = await parseApkgBuffer(v18ZstdApkg);
+    assert.equal(parsedV18.deckName, 'NEET-PG::Medicine::Cardiology');
+    assert.equal(parsedV18.cards.length, 1);
+    assert.equal(parsedV18.cards[0].rawText, 'Beck triad');
+
+    // When the v18 decks table has only Default, fall back to col.decks JSON.
+    const fallbackApkg = await buildCustomSqliteApkg((db) => {
+      db.exec(`
+        CREATE TABLE decks (id INTEGER PRIMARY KEY, name TEXT NOT NULL);
+        INSERT INTO decks (id, name) VALUES (1, 'Default');
+        CREATE TABLE col (id INTEGER PRIMARY KEY, decks TEXT NOT NULL);
+        INSERT INTO col (id, decks) VALUES (1, '{"1":{"name":"Default"},"2":{"name":"Fallback Col Deck"}}');
+        CREATE TABLE notes (id INTEGER PRIMARY KEY, flds TEXT NOT NULL, sfld TEXT NOT NULL, tags TEXT NOT NULL);
+        INSERT INTO notes VALUES (1, 'Kussmaul sign\x1fConstrictive pericarditis', 'Kussmaul sign', '');
+      `);
+    });
+    const parsedFallback = await parseApkgBuffer(fallbackApkg);
+    assert.equal(parsedFallback.deckName, 'Fallback Col Deck');
+  });
+
+  it('rejects corrupt zstd streams with INVALID_DATABASE and oversized zstd payloads with FILE_TOO_LARGE', async () => {
+    const baseApkg = await buildApkgBuffer(SAMPLE_CONCEPTS);
+    const sqliteBytes = await extractCollectionSqlite(baseApkg);
+    const validZstd = await zstdCompressAsync(sqliteBytes);
+    const corruptZstd = Buffer.from(validZstd);
+    corruptZstd[6] ^= 0xff;
+    corruptZstd[corruptZstd.length - 1] ^= 0xff;
+    corruptZstd[corruptZstd.length - 2] ^= 0xff;
+
+    const corruptApkg = await createZipBuffer([
+      {name: 'collection.anki21b', data: corruptZstd},
+      {name: 'media', data: Buffer.from('{}')},
+    ]);
+    await assert.rejects(
+      () => parseApkgBuffer(corruptApkg),
+      (err) => err instanceof ApkgError && err.code === 'INVALID_DATABASE',
+    );
+
+    // 31 MB of zeros compresses to a few KB with zstd, exercising the 30 MB maxOutputLength zip-bomb guard.
+    const bombRaw = Buffer.alloc(31 * 1024 * 1024, 0);
+    const bombZstd = await zstdCompressAsync(bombRaw);
+    assert.ok(bombZstd.length < MAX_APKG_BYTES);
+
+    const rawBombApkg = await createZipBuffer([
+      {name: 'collection.anki21b', data: bombZstd},
+      {name: 'media', data: Buffer.from('{}')},
+    ]);
+    await assert.rejects(
+      () => parseApkgBuffer(rawBombApkg),
+      (err) => err instanceof ApkgError && err.code === 'FILE_TOO_LARGE',
+    );
+
+    // Forged small uncompressedSize in a ZIP method 93 header must still trip maxOutputLength -> FILE_TOO_LARGE.
+    const method93BombApkg = createMethod93Zip([
+      {
+        name: 'collection.anki21b',
+        method: 93,
+        compressedData: bombZstd,
+        uncompressedSize: 1024,
+      },
+    ]);
+    await assert.rejects(
+      () => parseApkgBuffer(method93BombApkg),
+      (err) => err instanceof ApkgError && err.code === 'FILE_TOO_LARGE',
     );
   });
 
@@ -194,7 +469,7 @@ describe('Anki .apkg writer & reader', () => {
     assert.match(parsed.cards[MAX_IMPORT_ROWS - 1].rawText, new RegExp(`High-yield concept ${MAX_IMPORT_ROWS}`));
   });
 
-  it('counts only non-empty fronts past maxRows and detects zstd anki21b fallback stubs', async () => {
+  it('counts only non-empty fronts past maxRows', async () => {
     const baseApkg = await buildApkgBuffer(SAMPLE_CONCEPTS, {deckName: 'Mixed Deck'});
     const sqliteBytes = await extractCollectionSqlite(baseApkg);
 
@@ -228,27 +503,6 @@ describe('Anki .apkg writer & reader', () => {
       db?.close();
       await rm(dir, {recursive: true, force: true});
     }
-
-    // Zstd fallback: both collection.anki21b and a collection.anki2 with Anki's update stub.
-    const stubApkgBase = await buildApkgBuffer([
-      {
-        title: 'Please update to the latest Anki version.',
-        subject: 'General',
-        timesLogged: 1,
-        sureCorrect: 0,
-        clearedAt: null,
-      },
-    ]);
-    const stubSqlite = await extractCollectionSqlite(stubApkgBase);
-    const zstdFallbackApkg = await createZipBuffer([
-      {name: 'collection.anki2', data: stubSqlite},
-      {name: 'collection.anki21b', data: Buffer.from([0x28, 0xb5, 0x2f, 0xfd, 0x00])},
-      {name: 'media', data: Buffer.from('{}')},
-    ]);
-    await assert.rejects(
-      () => parseApkgBuffer(zstdFallbackApkg),
-      (err) => err instanceof ApkgError && err.code === 'UNSUPPORTED_COMPRESSION',
-    );
   });
 
   it('keeps main-thread event loop responsive (<30ms delay) during 5,000-concept export and parse without detaching caller buffers', async () => {
@@ -443,6 +697,18 @@ describe('Anki .apkg writer & reader', () => {
       (err) => err instanceof ApkgError && err.code === 'INVALID_DATABASE',
     );
 
+    const decksViewApkg = await buildCustomSqliteApkg((db) => {
+      db.exec(`
+        CREATE TABLE notes (id INTEGER PRIMARY KEY, flds TEXT NOT NULL, sfld TEXT NOT NULL, tags TEXT NOT NULL);
+        INSERT INTO notes VALUES (1, 'Front 1\x1fBack 1', 'Front 1', '');
+        CREATE VIEW decks AS SELECT 'Spoof Deck' AS name;
+      `);
+    });
+    await assert.rejects(
+      () => parseApkgBuffer(decksViewApkg),
+      (err) => err instanceof ApkgError && err.code === 'INVALID_DATABASE',
+    );
+
     const triggerApkg = await buildCustomSqliteApkg((db) => {
       db.exec(`
         CREATE TABLE notes (id INTEGER PRIMARY KEY, flds TEXT NOT NULL, sfld TEXT NOT NULL, tags TEXT NOT NULL);
@@ -506,5 +772,256 @@ describe('Anki .apkg writer & reader', () => {
     assert.equal(parsed.truncated, false);
     assert.equal(parsed.cards[0].rawText, 'Text card 1');
     assert.equal(parsed.cards[0].reviewMeta?.due, null);
+  });
+
+  it('rejects overflow jobs with ApkgError(QUEUE_FULL) when maxQueueSize is reached', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'recall-apkg-qsize-test-'));
+    const scriptPath = join(dir, 'slow-worker.mjs');
+    await writeFile(
+      scriptPath,
+      `import {parentPort} from 'node:worker_threads';
+       parentPort.on('message', async (msg) => {
+         await new Promise((r) => setTimeout(r, msg.delayMs));
+         parentPort.postMessage({type: 'result', id: msg.id, ok: true, data: {seq: msg.seq}});
+       });\n`,
+      'utf8',
+    );
+
+    const pool = createAnkiWorkerPool({
+      maxWorkers: 1,
+      maxQueueSize: 2,
+      idleTimeoutMs: 500,
+      workerScriptPath: scriptPath,
+    });
+    try {
+      const running = pool.run({seq: 1, delayMs: 80});
+      const queued1 = pool.run({seq: 2, delayMs: 10});
+      const queued2 = pool.run({seq: 3, delayMs: 10});
+
+      assert.equal(pool.stats().busyWorkers, 1);
+      assert.equal(pool.stats().queuedJobs, 2);
+
+      // 4th job exceeds maxQueueSize=2 and must reject immediately with QUEUE_FULL.
+      await assert.rejects(
+        () => pool.run({seq: 4, delayMs: 10}),
+        (err) => err instanceof ApkgError && err.code === 'QUEUE_FULL',
+      );
+
+      // Accepted jobs still complete in FIFO order.
+      const results = await Promise.all([running, queued1, queued2]);
+      assert.deepEqual(
+        results.map((r) => r.seq),
+        [1, 2, 3],
+      );
+      assert.equal(pool.stats().queuedJobs, 0);
+    } finally {
+      await pool.shutdown();
+      await rm(dir, {recursive: true, force: true});
+    }
+  });
+
+  it('rejects overflow jobs with ApkgError(QUEUE_FULL) when maxQueuedBytes is exceeded', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'recall-apkg-qbytes-test-'));
+    const scriptPath = join(dir, 'bytes-worker.mjs');
+    await writeFile(
+      scriptPath,
+      `import {parentPort} from 'node:worker_threads';
+       parentPort.on('message', async (msg) => {
+         await new Promise((r) => setTimeout(r, msg.delayMs));
+         parentPort.postMessage({type: 'result', id: msg.id, ok: true, data: {bytes: msg.buf?.byteLength ?? 0}});
+       });\n`,
+      'utf8',
+    );
+
+    const pool = createAnkiWorkerPool({
+      maxWorkers: 1,
+      maxQueueSize: 10,
+      maxQueuedBytes: 1024,
+      idleTimeoutMs: 500,
+      workerScriptPath: scriptPath,
+    });
+    try {
+      const activeBuf = new Uint8Array(2048).buffer;
+      const running = pool.run({delayMs: 80, buf: activeBuf}, [activeBuf]);
+      // Active worker job is dispatched immediately and not counted in queuedBytes.
+      assert.equal(pool.stats().queuedBytes, 0);
+
+      const qBuf1 = new Uint8Array(600).buffer;
+      const queued1 = pool.run({delayMs: 10, buf: qBuf1}, [qBuf1]);
+      assert.equal(pool.stats().queuedBytes, 600);
+
+      // Next 600-byte job would push queuedBytes to 1200 > 1024 -> rejected with QUEUE_FULL.
+      const qBufOverflow = new Uint8Array(600).buffer;
+      await assert.rejects(
+        () => pool.run({delayMs: 10, buf: qBufOverflow}, [qBufOverflow]),
+        (err) => err instanceof ApkgError && err.code === 'QUEUE_FULL',
+      );
+      // Rejected job must not have mutated queuedBytes or detached its ArrayBuffer.
+      assert.equal(pool.stats().queuedBytes, 600);
+      assert.equal(qBufOverflow.byteLength, 600);
+
+      // A 400-byte job still fits (600 + 400 <= 1024).
+      const qBuf2 = new Uint8Array(400).buffer;
+      const queued2 = pool.run({delayMs: 10, buf: qBuf2}, [qBuf2]);
+      assert.equal(pool.stats().queuedBytes, 1000);
+
+      const results = await Promise.all([running, queued1, queued2]);
+      assert.deepEqual(
+        results.map((r) => r.bytes),
+        [2048, 600, 400],
+      );
+      assert.equal(pool.stats().queuedBytes, 0);
+    } finally {
+      await pool.shutdown();
+      await rm(dir, {recursive: true, force: true});
+    }
+  });
+
+  it('enforces deadlines from enqueue time and removes expired jobs before they reach a worker', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'recall-apkg-qtimeout-test-'));
+    const scriptPath = join(dir, 'timeout-worker.mjs');
+    await writeFile(
+      scriptPath,
+      `import {parentPort} from 'node:worker_threads';
+       const seen = [];
+       parentPort.on('message', async (msg) => {
+         seen.push(msg.label);
+         await new Promise((r) => setTimeout(r, msg.delayMs));
+         parentPort.postMessage({type: 'result', id: msg.id, ok: true, data: {label: msg.label, seen: [...seen]}});
+       });\n`,
+      'utf8',
+    );
+
+    const pool = createAnkiWorkerPool({
+      maxWorkers: 1,
+      maxQueueSize: 8,
+      maxQueuedBytes: 1024 * 1024,
+      idleTimeoutMs: 500,
+      workerScriptPath: scriptPath,
+    });
+    try {
+      const slowJob = pool.run({label: 'slow', delayMs: 250}, undefined, {timeoutMs: 1000});
+
+      const queuedBuf = new Uint8Array(512).buffer;
+      const t0 = performance.now();
+      const expiringJob = pool.run(
+        {label: 'expiring', delayMs: 10, buf: queuedBuf},
+        [queuedBuf],
+        {
+          timeoutMs: 60,
+          timeoutError: () => new ApkgError('INVALID_DATABASE', 'Queued job timed out.', 'Retry.'),
+        },
+      );
+
+      assert.equal(pool.stats().queuedJobs, 1);
+      assert.equal(pool.stats().queuedBytes, 512);
+
+      await assert.rejects(
+        () => expiringJob,
+        (err) => err instanceof ApkgError && err.code === 'INVALID_DATABASE',
+      );
+      const elapsedMs = performance.now() - t0;
+      // Must expire while queued (~60ms), well before slowJob finishes (~250ms).
+      assert.ok(elapsedMs < 200, `Expected queued job to expire before slowJob completed, took ${elapsedMs.toFixed(1)}ms`);
+      assert.equal(pool.stats().queuedJobs, 0);
+      assert.equal(pool.stats().queuedBytes, 0);
+
+      // Follow-up job verifies the expired job was never dispatched to the worker.
+      const afterJob = pool.run({label: 'after', delayMs: 10}, undefined, {timeoutMs: 1000});
+      await slowJob;
+      const afterRes = await afterJob;
+      assert.deepEqual(afterRes.seen, ['slow', 'after']);
+    } finally {
+      await pool.shutdown();
+      await rm(dir, {recursive: true, force: true});
+    }
+  });
+
+  it('drops aborted queued jobs immediately via AbortSignal and frees queue capacity', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'recall-apkg-abort-test-'));
+    const scriptPath = join(dir, 'abort-worker.mjs');
+    await writeFile(
+      scriptPath,
+      `import {parentPort} from 'node:worker_threads';
+       const seen = [];
+       parentPort.on('message', async (msg) => {
+         seen.push(msg.label);
+         await new Promise((r) => setTimeout(r, msg.delayMs));
+         parentPort.postMessage({type: 'result', id: msg.id, ok: true, data: {label: msg.label, seen: [...seen]}});
+       });\n`,
+      'utf8',
+    );
+
+    const pool = createAnkiWorkerPool({
+      maxWorkers: 1,
+      maxQueueSize: 1,
+      maxQueuedBytes: 1024,
+      idleTimeoutMs: 500,
+      workerScriptPath: scriptPath,
+    });
+    try {
+      // Pre-aborted signal rejects immediately without consuming worker or queue.
+      const preAborted = new AbortController();
+      preAborted.abort();
+      await assert.rejects(
+        () => pool.run({label: 'pre-aborted', delayMs: 10}, undefined, {signal: preAborted.signal}),
+        (err) => err instanceof Error && err.name === 'AbortError',
+      );
+
+      const running = pool.run({label: 'running', delayMs: 120});
+
+      const controller = new AbortController();
+      const queuedBuf = new Uint8Array(800).buffer;
+      const abortedQueued = pool.run(
+        {label: 'aborted-queued', delayMs: 10, buf: queuedBuf},
+        [queuedBuf],
+        {signal: controller.signal},
+      );
+      assert.equal(pool.stats().queuedJobs, 1);
+      assert.equal(pool.stats().queuedBytes, 800);
+
+      controller.abort();
+      await assert.rejects(
+        () => abortedQueued,
+        (err) => err instanceof Error && err.name === 'AbortError',
+      );
+
+      // Queue slot and queued bytes are released immediately so a new job can be enqueued.
+      assert.equal(pool.stats().queuedJobs, 0);
+      assert.equal(pool.stats().queuedBytes, 0);
+
+      const replacement = pool.run({label: 'replacement', delayMs: 10});
+      await running;
+      const res = await replacement;
+      assert.deepEqual(res.seen, ['running', 'replacement']);
+    } finally {
+      await pool.shutdown();
+      await rm(dir, {recursive: true, force: true});
+    }
+  });
+
+  it('strips adversarial unclosed script/style/comment markup in linear time without worker timeout', async () => {
+    const adversarialFront =
+      '<script>'.repeat(25_000) +
+      '<style>'.repeat(10_000) +
+      '<!--'.repeat(10_000) +
+      '[sound:'.repeat(10_000) +
+      '<b>LinearSanitizerOK</b>';
+    const apkg = await buildCustomSqliteApkg((db) => {
+      db.exec('CREATE TABLE notes (id INTEGER PRIMARY KEY, flds TEXT NOT NULL, sfld TEXT NOT NULL, tags TEXT NOT NULL);');
+      db.prepare('INSERT INTO notes (id, flds, sfld, tags) VALUES (1, ?, ?, ?)').run(
+        `${adversarialFront}\x1fBack text`,
+        'LinearSanitizerOK',
+        'recall',
+      );
+    });
+
+    const t0 = performance.now();
+    const parsed = await parseApkgBuffer(apkg, MAX_IMPORT_ROWS, {isolate: true, timeoutMs: 4000});
+    const elapsedMs = performance.now() - t0;
+
+    assert.equal(parsed.cards.length, 1);
+    assert.match(parsed.cards[0].rawText, /LinearSanitizerOK/);
+    assert.ok(elapsedMs < 1500, `Expected linear-time HTML stripping under 1500ms, took ${elapsedMs.toFixed(1)}ms`);
   });
 });

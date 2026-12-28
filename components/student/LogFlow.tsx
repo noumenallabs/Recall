@@ -37,6 +37,7 @@ import {loadConceptIndex} from './concept-index';
 import {formatDraftTime, plural, todayLocal} from './format';
 import {EntryStatusGlyph, TrapTallyBadge} from '../svg/ExamPrimitives';
 import {Chevron} from './Chevron';
+import {useStickyFooterHeight} from './useStickyFooterHeight';
 
 const DRAFT_KEY = 'recall.log.v1';
 const LAST_PLATFORM_KEY = 'recall.log.lastPlatform';
@@ -104,6 +105,7 @@ export function LogFlow({
   tipSlot?: ReactNode;
 }) {
   const {actions: act, previewIndex} = useStudentActions();
+  const stickyFooterRef = useStickyFooterHeight<HTMLDivElement>();
   const router = useRouter();
   const {announceAssertive, announcePolite} = useAnnouncer();
 
@@ -728,7 +730,7 @@ export function LogFlow({
           reportAnkiError(
             (data && 'error' in data && data.error) || 'Could not read this .apkg archive.',
             (data && 'recovery' in data && data.recovery) ||
-              'In Anki Desktop, export with "Support older Anki versions" checked, or export as a .tsv text file.',
+              'Re-export the deck from Anki as an .apkg package or as a .tsv text file.',
           );
           return;
         }
@@ -838,7 +840,7 @@ export function LogFlow({
         {ankiRows === null ? (
           <>
             <p className="ui-small student-muted rd-bulk-copy">
-              Upload a legacy Anki deck (.apkg, up to 10 MB) or tab-separated notes (.tsv / .txt, up to 1 MB).
+              Upload an Anki deck (.apkg, up to 10 MB) or tab-separated notes (.tsv / .txt, up to 1 MB).
               HTML is stripped and nothing is saved until you confirm.
             </p>
             <div className="rd-bulk-upload-row">
@@ -1226,7 +1228,7 @@ export function LogFlow({
 
             {error ? <p className="student-error rd-log-alert">{error}</p> : null}
 
-            <div className="rd-log-sticky">
+            <div ref={stickyFooterRef} className="rd-log-sticky">
               <Button type="submit" size="lg" className="student-cta" disabled={!ready} loading={busy}>
                 {gtId ? 'Save details and continue' : 'Next: mark the questions you missed'}
               </Button>
@@ -1551,7 +1553,7 @@ export function LogFlow({
       </div>
 
       {!(inputMode === 'bulk' && bulkRows !== null) ? (
-        <div className="rd-log-sticky">
+        <div ref={stickyFooterRef} className="rd-log-sticky">
           {unsaved > 0 ? <p className="student-error" role="alert">Retry the {unsaved} unsaved {unsaved === 1 ? 'trap' : 'traps'} before you finish.</p> : null}
           {entries.length === 0 ? (
             <p className="rd-log-done-hint">Add at least one trap to finish, or discard this draft above.</p>

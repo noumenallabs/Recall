@@ -1,6 +1,7 @@
 'use client';
 
-import {useCallback, useEffect, useRef, useState, useTransition, type MouseEvent} from 'react';
+import {useCallback, useEffect, useRef, useState, useSyncExternalStore, useTransition, type MouseEvent} from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import {useRouter} from 'next/navigation';
 import {Button, LinkButton, buttonClassName} from '../ui/Button';
@@ -37,29 +38,66 @@ import {
   type SessionOrigin,
   type SessionSecondaryAction,
 } from '../../lib/practice-session';
-import {applyOptionElimination, applyOptionSelection, type TextRange} from '../../lib/question-tools';
-import {clampElapsedMs, createActiveQuestionTimer, type ActiveQuestionTimer} from '../../lib/pacing';
+import {applyOptionElimination, applyOptionSelection} from '../../lib/question-tools';
+import {clampElapsedMs, createActiveQuestionTimer, getTargetSeconds, type ActiveQuestionTimer} from '../../lib/pacing';
+import {readShowTimerPref, subscribeReadingPrefs} from '../../lib/reading-prefs';
 import {newRequestKey, type StudentActions} from './actions';
 import {useStudentActions} from './actions-context';
 import {customRunHref} from '../../lib/custom-runs';
 import {useReviewShortcuts} from './useReviewShortcuts';
 import {report as reportPerf} from '../../lib/perf-client';
-import {FocusHeader} from './FocusHeader';
-import {ReconnectSyncSummary} from './ReconnectSyncSummary';
+import {FocusHeader, type FocusSegmentState} from './FocusHeader';
+import {LazyPanelBoundary, preloadWhenOnline} from './LazyPanelBoundary';
 import {ReviewProvenance} from './ReviewProvenance';
-import {AnswerStrip} from './charts/AnswerStrip';
-import {PairedRecall} from './PairedRecall';
-import {ExaminerScoreMark} from '../svg/Charts';
-import {FirstQuestionNote} from './FirstQuestionNote';
+import {GuestSaveSummaryStrip} from './GuestSavePrompt';
 import {MissPicker, PracticeSessionShell, PracticeSessionSummary} from './PracticeSessionShell';
 import {SessionActionBanner, type SessionActionBannerData} from './SessionActionBanner';
-import {usePracticeSession, type SyncedAnswerSummary, type SyncedVersionNotice} from './usePracticeSession';
+import {
+  deferPracticeItem,
+  usePracticeSession,
+  type DeferActionKind,
+  type SyncedAnswerSummary,
+  type SyncedVersionNotice,
+} from './usePracticeSession';
+
+const loadReconnectSyncSummary = () =>
+  import('./ReconnectSyncSummary').then((mod) => mod.ReconnectSyncSummary);
+
+const loadAnswerStrip = () =>
+  import('./charts/AnswerStrip').then((mod) => mod.AnswerStrip);
+
+const loadPairedRecall = () =>
+  import('./PairedRecall').then((mod) => mod.PairedRecall);
+
+const loadExaminerScoreMark = () =>
+  import('../svg/ExaminerScoreMark').then((mod) => mod.ExaminerScoreMark);
+
+const loadFirstQuestionNote = () =>
+  import('./FirstQuestionNote').then((mod) => mod.FirstQuestionNote);
+
+const ReconnectSyncSummary = dynamic(loadReconnectSyncSummary, {ssr: false});
+const AnswerStrip = dynamic(loadAnswerStrip, {ssr: false});
+const PairedRecall = dynamic(loadPairedRecall, {ssr: false});
+const ExaminerScoreMark = dynamic(loadExaminerScoreMark, {ssr: false});
+const FirstQuestionNote = dynamic(loadFirstQuestionNote, {ssr: false});
 
 export {MissPicker};
 export type {SessionOrigin, SessionSecondaryAction};
 
 type QuizMode = 'daily' | 'diagnostic' | 'recheck' | 'blind' | 'bank';
 type Answer = {title: string; correct: boolean; sure: boolean};
+const getServerShowTimer = () => true;
+type AnsweredSnapshot = {
+  selected: number[];
+  eliminated: number[];
+  confidence: Confidence | null;
+  reveal: Graded;
+};
+type DraftSnapshot = {
+  selected: number[];
+  eliminated: number[];
+  confidence: Confidence | null;
+};
 
 export type BankContext = {
   filter: 'unseen' | 'wrong' | 'all';
@@ -172,6 +210,8 @@ export function QuizFlow({
   exam = 'neetpg',
   guestMode,
   allowSignIn,
+  isAnonymous = false,
+  canUpgradeEmail = false,
   fromOfflineCache = false,
 }: {
   mode: QuizMode;
@@ -197,6 +237,10 @@ export function QuizFlow({
   guestMode?: boolean;
   /** Whether email invite sign-in (SMTP) is configured on this deployment. */
   allowSignIn?: boolean;
+  /** Whether the current student is an anonymous guest. */
+  isAnonymous?: boolean;
+  /** Whether this guest can link an email address via SMTP verification code. */
+  canUpgradeEmail?: boolean;
   /** True when mounted from the cached offline daily pack shell. */
   fromOfflineCache?: boolean;
 }) {
@@ -206,15 +250,21 @@ export function QuizFlow({
   const [items, setItems] = useState<QuizItem[]>(() => (pagedRun ? pagedRun.initialItems : initialItems));
   const [answeredBefore, setAnsweredBefore] = useState(initialAnsweredBefore);
   const [index, setIndex] = useState(0);
+  const [furthestIndex, setFurthestIndex] = useState(0);
+  const [stretchStartIndex, setStretchStartIndex] = useState(0);
+  const [snapshots, setSnapshots] = useState<Record<string, AnsweredSnapshot>>({});
+  const [latestAnsweredItemId, setLatestAnsweredItemId] = useState<string | null>(null);
+  const draftsRef = useRef<Record<string, DraftSnapshot>>({});
+  // Think-time already spent per question, so going back resumes the clock instead of restarting it.
+  const elapsedByItemRef = useRef<Record<string, number | null>>({});
   const [selected, setSelected] = useState<number[]>([]);
   const [eliminated, setEliminated] = useState<number[]>([]);
-  const [highlights, setHighlights] = useState<TextRange[]>([]);
   const [confidence, setConfidence] = useState<Confidence | null>(null);
   const [reveal, setReveal] = useState<Graded | null>(null);
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [stretchAnswers, setStretchAnswers] = useState<Answer[]>([]);
   const [runAnswered, setRunAnswered] = useState(() => pagedRun?.initialPassed ?? 0);
-  const runOffset = pagedRun?.initialPassed ?? 0;
+  const [runOffset] = useState(() => pagedRun?.initialPassed ?? 0);
   const [checkpointOpen, setCheckpointOpen] = useState(false);
   const [finished, setFinished] = useState(() => (pagedRun ? pagedRun.initialItems.length === 0 : initialItems.length === 0));
   const [busy, setBusy] = useState(false);
@@ -236,6 +286,25 @@ export function QuizFlow({
   const [previewReload, setPreviewReload] = useState(0);
   const [exitNotice, setExitNotice] = useState<string | null>(null);
   const [finishingSet, setFinishingSet] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+
+    const warm = () => {
+      preloadWhenOnline(loadExaminerScoreMark);
+      preloadWhenOnline(loadAnswerStrip);
+      if (mode === 'recheck') preloadWhenOnline(loadPairedRecall);
+    };
+
+    if (typeof window.requestIdleCallback === 'function') {
+      const id = window.requestIdleCallback(warm, {timeout: 3000});
+      return () => window.cancelIdleCallback?.(id);
+    }
+
+    const timer = window.setTimeout(warm, 1500);
+    return () => window.clearTimeout(timer);
+  }, [mode]);
 
   // Paged run state: fetch cursor stays in memory only; resume cursor goes in the URL and server run.
   const [hasMore, setHasMore] = useState<boolean>(() => Boolean(pagedRun?.initialHasMore));
@@ -297,6 +366,9 @@ export function QuizFlow({
   const checkStartedAt = useRef<number | null>(null);
   const questionTimerRef = useRef<ActiveQuestionTimer | null>(null);
   const questionElapsedMsRef = useRef(0);
+  const showTimer = useSyncExternalStore(subscribeReadingPrefs, readShowTimerPref, getServerShowTimer);
+  const [liveElapsedMs, setLiveElapsedMs] = useState(0);
+  const [revealedElapsedMs, setRevealedElapsedMs] = useState<number | null>(null);
   const questionActive = !finished && !checkpointOpen && !reveal && Boolean(items[index]);
 
   const getQuestionTimer = useCallback((): ActiveQuestionTimer => {
@@ -319,13 +391,14 @@ export function QuizFlow({
   );
 
   // Put the run seed into the URL on mount (preserving any existing `at` resume position).
+  const pagedSeed = pagedRun?.seed ?? null;
   useEffect(() => {
-    if (!pagedRun || typeof window === 'undefined') return;
-    const nextUrl = buildRunUrl(window.location.href, pagedRun.seed, resumeCursorRef.current, pagedRun.initialPassed ?? 0);
+    if (!pagedSeed || typeof window === 'undefined') return;
+    const nextUrl = buildRunUrl(window.location.href, pagedSeed, resumeCursorRef.current, runOffset);
     if (nextUrl !== `${window.location.pathname}${window.location.search}`) {
       window.history.replaceState(null, '', nextUrl);
     }
-  }, [pagedRun]);
+  }, [pagedSeed, runOffset]);
 
   // Background load-ahead for paged runs (pages of 10, fetched in memory without touching URL `at`).
   const loadNextPage = useCallback(async () => {
@@ -434,9 +507,12 @@ export function QuizFlow({
     return () => { alive = false; };
   }, [act, checkpointOpen, currentItem, finished, preview, previewReload]);
 
-  // Reset active think-time whenever a new question is displayed.
+  // Restore a question's think-time (zero when it is new) whenever a different one is displayed.
   useEffect(() => {
-    questionElapsedMsRef.current = 0;
+    const spentMs = currentItem ? (elapsedByItemRef.current[currentItem.itemId] ?? null) : null;
+    questionElapsedMsRef.current = spentMs ?? 0;
+    setLiveElapsedMs(spentMs ?? 0);
+    setRevealedElapsedMs(reveal ? spentMs : null);
     const activeNow = !finished && !checkpointOpen && !reveal && Boolean(currentItem);
     const visible = typeof document === 'undefined' || document.visibilityState !== 'hidden';
     getQuestionTimer().reset(activeNow && visible);
@@ -465,6 +541,42 @@ export function QuizFlow({
     return () => document.removeEventListener('visibilitychange', onVisibilityChange);
   }, [getQuestionTimer, questionActive]);
 
+  // Tick the visible stopwatch once per second only while the question is active, visible, and Timer is enabled.
+  useEffect(() => {
+    if (!questionActive || !showTimer) return;
+    const syncLiveElapsed = () => {
+      const clamped = clampElapsedMs(questionElapsedMsRef.current + getQuestionTimer().peek()) ?? 0;
+      setLiveElapsedMs(clamped);
+    };
+    let intervalId: ReturnType<typeof setInterval> | null = null;
+    const startTick = () => {
+      if (intervalId !== null) return;
+      syncLiveElapsed();
+      intervalId = setInterval(syncLiveElapsed, 1000);
+    };
+    const stopTick = () => {
+      if (intervalId !== null) {
+        clearInterval(intervalId);
+        intervalId = null;
+      }
+    };
+    if (typeof document === 'undefined' || document.visibilityState !== 'hidden') {
+      startTick();
+    }
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+        stopTick();
+      } else {
+        startTick();
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => {
+      stopTick();
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+    };
+  }, [getQuestionTimer, questionActive, showTimer]);
+
   useEffect(() => {
     if (!focusNewQuestion.current || checkpointOpen) return;
     focusNewQuestion.current = false;
@@ -492,9 +604,56 @@ export function QuizFlow({
   }, []);
 
   const allowDeferAndUndo = !diagnosticMode;
+  const minNavigableIndex = pagedRun ? stretchStartIndex : 0;
+  const canPrev = index > minNavigableIndex && !busy && !actionBusy;
+  const canUndoCurrent = allowDeferAndUndo && Boolean(reveal) && canUndo && currentItem?.itemId === latestAnsweredItemId;
+
+  function goToIndex(targetIndex: number) {
+    if (targetIndex < minNavigableIndex || targetIndex > furthestIndex || targetIndex === index || sending.current || actionBusy) {
+      return;
+    }
+    const targetItem = items[targetIndex];
+    if (!targetItem) return;
+
+    if (currentItem && !reveal && !session.deferredLocal) {
+      draftsRef.current[currentItem.itemId] = {
+        selected: [...selected],
+        eliminated: [...eliminated],
+        confidence,
+      };
+      elapsedByItemRef.current[currentItem.itemId] = clampElapsedMs(
+        questionElapsedMsRef.current + getQuestionTimer().peek(),
+      );
+    }
+
+    requestKey.current = null;
+    setError(null);
+    setSkippable(false);
+    setActionBanner(null);
+    setDeferredCard(null);
+    session.resetForNextQuestion();
+
+    const cached = snapshots[targetItem.itemId];
+    if (cached) {
+      setSelected([...cached.selected]);
+      setEliminated([...cached.eliminated]);
+      setConfidence(cached.confidence);
+      setReveal(cached.reveal);
+      session.setSyncState('saved');
+    } else {
+      const draft = draftsRef.current[targetItem.itemId];
+      setSelected(draft ? [...draft.selected] : []);
+      setEliminated(draft ? [...draft.eliminated] : []);
+      setConfidence(draft ? draft.confidence : null);
+      setReveal(null);
+    }
+
+    focusNewQuestion.current = true;
+    setIndex(targetIndex);
+  }
 
   async function undo() {
-    if (!allowDeferAndUndo || !reveal || !canUndo || !currentItem || sending.current || actionBusy) return;
+    if (!canUndoCurrent || !currentItem || sending.current || actionBusy) return;
     sending.current = true;
     setActionBusy('undo');
     setError(null);
@@ -507,10 +666,19 @@ export function QuizFlow({
         return;
       }
       requestKey.current = null;
+      delete elapsedByItemRef.current[currentItem.itemId];
       questionElapsedMsRef.current = 0;
+      setLiveElapsedMs(0);
+      setRevealedElapsedMs(null);
       getQuestionTimer().reset(typeof document === 'undefined' || document.visibilityState !== 'hidden');
       setReveal(null);
       setCanUndo(false);
+      setLatestAnsweredItemId(null);
+      setSnapshots((prev) => {
+        const next = {...prev};
+        delete next[currentItem.itemId];
+        return next;
+      });
       session.resetForNextQuestion();
       setAnswers((list) => list.slice(0, -1));
       if (pagedRun) {
@@ -562,6 +730,7 @@ export function QuizFlow({
       setConfidence(deferredCard.confidence);
       setReveal(deferredCard.reveal);
       setCanUndo(Boolean(deferredCard.reveal));
+      setLatestAnsweredItemId(deferredCard.reveal ? deferredCard.item.itemId : null);
       if (pagedRun && typeof window !== 'undefined') {
         resumeCursorRef.current = deferredCard.prevResumeCursor;
         window.history.replaceState(
@@ -588,73 +757,31 @@ export function QuizFlow({
     }
   }
 
-  async function bury() {
-    if (!allowDeferAndUndo || !currentItem || sending.current || actionBusy) return;
-    sending.current = true;
-    setActionBusy('bury');
-    setError(null);
-    try {
-      const r = await act.buryItemAction(currentItem.itemId, ANSWER_MODE[mode]);
-      if (!r.ok) {
-        setError(r.message);
-        return;
-      }
-      const msg = 'Skipped until tomorrow.';
-      const nextBanner: SessionActionBannerData = {
-        kind: 'skipped',
-        message: msg,
-        canUndo: true,
-      };
-      setDeferredCard({
-        kind: 'skipped',
-        item: currentItem,
-        index,
-        selected,
-        confidence,
-        reveal,
-        prevResumeCursor: resumeCursorRef.current,
-      });
-      advanceStep('bury', nextBanner);
-      announcePolite(msg);
-    } finally {
-      sending.current = false;
-      setActionBusy(null);
-    }
-  }
-
-  async function suspend() {
-    if (!allowDeferAndUndo || !currentItem || sending.current || actionBusy) return;
-    sending.current = true;
-    setActionBusy('suspend');
-    setError(null);
-    try {
-      const r = await act.suspendItemAction(currentItem.itemId, ANSWER_MODE[mode]);
-      if (!r.ok) {
-        setError(r.message);
-        return;
-      }
-      const msg = 'Card paused. It will stay out of practice until you resume it.';
-      const nextBanner: SessionActionBannerData = {
-        kind: 'paused',
-        message: msg,
-        canUndo: true,
-        showPausedLink: true,
-      };
-      setDeferredCard({
-        kind: 'paused',
-        item: currentItem,
-        index,
-        selected,
-        confidence,
-        reveal,
-        prevResumeCursor: resumeCursorRef.current,
-      });
-      advanceStep('suspend', nextBanner);
-      announcePolite(msg);
-    } finally {
-      sending.current = false;
-      setActionBusy(null);
-    }
+  async function defer(kind: DeferActionKind) {
+    if (!allowDeferAndUndo || !currentItem) return;
+    await deferPracticeItem({
+      kind,
+      itemId: currentItem.itemId,
+      mode: ANSWER_MODE[mode],
+      act,
+      sending,
+      actionBusy,
+      setActionBusy,
+      setError,
+      announcePolite,
+      onSuccess: ({action, bannerKind, banner}) => {
+        setDeferredCard({
+          kind: bannerKind,
+          item: currentItem,
+          index,
+          selected,
+          confidence,
+          reveal,
+          prevResumeCursor: resumeCursorRef.current,
+        });
+        advanceStep(action, banner);
+      },
+    });
   }
 
   async function check(overrideConfidence?: Confidence) {
@@ -664,6 +791,7 @@ export function QuizFlow({
     sending.current = true;
     questionElapsedMsRef.current += getQuestionTimer().pause();
     const elapsedMs = clampElapsedMs(questionElapsedMsRef.current);
+    setLiveElapsedMs(elapsedMs ?? 0);
     const checkStart = performance.now();
     checkStartedAt.current = checkStart;
     setBusy(true);
@@ -699,15 +827,21 @@ export function QuizFlow({
     sending.current = false;
     setBusy(false);
     reportPerf('answer', location.pathname, performance.now() - checkStart);
-    if (!r.ok) {
-      const msg = session.handleAnswerFailure(payload, r);
-      setError(msg || null);
-      setSkippable('skippable' in r && Boolean(r.skippable));
-      return;
-    }
+    if (!session.applyAnswerResult(payload, r, {setError, setSkippable}) || !r.ok) return;
     requestKey.current = null;
-    session.setSyncState('saved');
-    session.hydrateRevealMeta(item.itemId, {saved: r.data.saved, note: r.data.note, tags: r.data.tags});
+    setRevealedElapsedMs(elapsedMs);
+    setSnapshots((prev) => ({
+      ...prev,
+      [item.itemId]: {
+        selected: [...selected],
+        eliminated: [...eliminated],
+        confidence: effectiveConfidence,
+        reveal: r.data,
+      },
+    }));
+    delete draftsRef.current[item.itemId];
+    elapsedByItemRef.current[item.itemId] = elapsedMs;
+    setLatestAnsweredItemId(item.itemId);
     setReveal(r.data);
     setCanUndo(allowDeferAndUndo);
     setActionBanner(null);
@@ -731,6 +865,11 @@ export function QuizFlow({
   }
 
   function advanceStep(reason?: 'bury' | 'suspend', preservedBanner?: SessionActionBannerData) {
+    if (index < furthestIndex && !reason) {
+      goToIndex(index + 1);
+      return;
+    }
+
     const leavingItem = items[index];
     const wasAnsweredOnline = Boolean(reveal);
     const willFinish = !pagedRun && index + 1 >= items.length;
@@ -755,9 +894,34 @@ export function QuizFlow({
       setActionBanner(null);
       setDeferredCard(null);
     }
-    setCanUndo(false);
+    if (reason === 'bury' || reason === 'suspend') {
+      setCanUndo(false);
+      setLatestAnsweredItemId(null);
+    }
     setSkippable(false);
     session.resetForNextQuestion();
+
+    if (index < furthestIndex) {
+      const nextIndex = index + 1;
+      const targetItem = items[nextIndex];
+      const cached = targetItem ? snapshots[targetItem.itemId] : undefined;
+      if (cached) {
+        setSelected([...cached.selected]);
+        setEliminated([...cached.eliminated]);
+        setConfidence(cached.confidence);
+        setReveal(cached.reveal);
+        session.setSyncState('saved');
+      } else {
+        const draft = targetItem ? draftsRef.current[targetItem.itemId] : undefined;
+        setSelected(draft ? [...draft.selected] : []);
+        setEliminated(draft ? [...draft.eliminated] : []);
+        setConfidence(draft ? draft.confidence : null);
+        setReveal(null);
+      }
+      focusNewQuestion.current = true;
+      setIndex(nextIndex);
+      return;
+    }
 
     if (pagedRun) {
       const wasRevealed = Boolean(reveal);
@@ -770,8 +934,9 @@ export function QuizFlow({
       const moreAhead = index + 1 < items.length || hasMore;
       setSelected([]);
       setEliminated([]);
-      setHighlights([]);
       setConfidence(null);
+      setRevealedElapsedMs(null);
+      setLiveElapsedMs(0);
       setReveal(null);
 
       if (!moreAhead) {
@@ -797,6 +962,7 @@ export function QuizFlow({
 
       const nextIndex = index + 1;
       setIndex(nextIndex);
+      setFurthestIndex((prev) => Math.max(prev, nextIndex));
 
       if (stretchAnswers.length >= pagedRun.checkpointSize) {
         setCheckpointOpen(true);
@@ -808,12 +974,15 @@ export function QuizFlow({
     }
 
     if (index + 1 < items.length) {
+      const nextIndex = index + 1;
       focusNewQuestion.current = true;
-      setIndex(index + 1);
+      setIndex(nextIndex);
+      setFurthestIndex((prev) => Math.max(prev, nextIndex));
       setSelected([]);
       setEliminated([]);
-      setHighlights([]);
       setConfidence(null);
+      setRevealedElapsedMs(null);
+      setLiveElapsedMs(0);
       setReveal(null);
     } else {
       setFinished(true);
@@ -849,13 +1018,26 @@ export function QuizFlow({
       }
     }
     const currentRemoved = next[index]?.itemId !== items[index]?.itemId;
+    const keptIds = new Set(next.map((item) => item.itemId));
+    setSnapshots((prev) => {
+      let changed = false;
+      const pruned: Record<string, AnsweredSnapshot> = {};
+      for (const [id, snap] of Object.entries(prev)) {
+        if (keptIds.has(id)) pruned[id] = snap;
+        else changed = true;
+      }
+      return changed ? pruned : prev;
+    });
+    for (const id of Object.keys(draftsRef.current)) {
+      if (!keptIds.has(id)) delete draftsRef.current[id];
+    }
     setItems(next);
+    setFurthestIndex((prev) => Math.min(prev, Math.max(0, next.length - 1)));
     setAnsweredBefore((n) => n + removed);
     if (!currentRemoved) return;
     requestKey.current = null;
     setSelected([]);
     setEliminated([]);
-    setHighlights([]);
     setConfidence(null);
     setError(null);
     setSkippable(false);
@@ -895,6 +1077,7 @@ export function QuizFlow({
     preview,
     active: !finished && !checkpointOpen && Boolean(currentItem),
     itemId: currentItem?.itemId ?? null,
+    versionId: currentItem?.versionId ?? null,
     itemTitle: currentItem?.title,
     optionCount: currentItem?.options.length ?? 0,
     askConfidence: true,
@@ -919,6 +1102,7 @@ export function QuizFlow({
     onAnswerQueued: clearRequestKeyOnQueued,
     onQueuedAnswersSettled: dropSettledItems,
     pruneDailyPackOnQueue: isDailyPackSession,
+    onRenewGuestStart: () => setError(null),
   });
 
   // Keep an unchecked choice through a reload (this tab only), while the question is unchanged.
@@ -947,7 +1131,7 @@ export function QuizFlow({
     hasSelection: selected.length > 0,
     locked: Boolean(requestKey.current) || session.deferredLocal,
     canAskConfidence: true,
-    canUndo: allowDeferAndUndo && Boolean(reveal) && canUndo && !actionBusy,
+    canUndo: canUndoCurrent && !actionBusy,
     canBury: allowDeferAndUndo && !session.deferredLocal && !actionBusy,
     canSuspend: allowDeferAndUndo && !session.deferredLocal && !actionBusy,
     onSelectOption: (i) => {
@@ -964,13 +1148,17 @@ export function QuizFlow({
     },
     onSubmit: () => { void check(); },
     onNext: () => advance(),
+    onPrev: () => {
+      if (canPrev) goToIndex(index - 1);
+    },
     onUndo: () => { void undo(); },
-    onBury: () => { void bury(); },
-    onSuspend: () => { void suspend(); },
+    onBury: () => { void defer('bury'); },
+    onSuspend: () => { void defer('suspend'); },
   });
 
   function keepGoing() {
     setStretchAnswers([]);
+    setStretchStartIndex(index);
     setCheckpointOpen(false);
     focusNewQuestion.current = true;
   }
@@ -1050,6 +1238,7 @@ export function QuizFlow({
                   subjects: pagedRun.scope.subjects,
                   sources: pagedRun.scope.sources,
                   difficulty: pagedRun.scope.difficulty,
+                  savedTags: pagedRun.scope.savedTags ?? null,
                   checkpointSize: pagedRun.checkpointSize,
                 }
               : undefined
@@ -1108,6 +1297,8 @@ export function QuizFlow({
           syncedResults={session.syncedResults}
           syncedVersionChanged={session.syncedVersionChanged}
           onDismissSyncSummary={session.dismissSyncSummary}
+          isAnonymous={isAnonymous}
+          canUpgradeEmail={canUpgradeEmail}
         />
       </>
     );
@@ -1140,27 +1331,63 @@ export function QuizFlow({
   }
 
   const position = answeredBefore + index;
-  const progressDone = reveal || session.deferredLocal ? position + 1 : position;
+  const furthestItem = items[furthestIndex];
+  const furthestAnswered = Boolean(
+    furthestItem && (snapshots[furthestItem.itemId] || (index === furthestIndex && (reveal || session.deferredLocal))),
+  );
+  const progressDone = answeredBefore + furthestIndex + (furthestAnswered ? 1 : 0);
 
   const pagedLeft = pagedRun ? remainingAfterCurrent(items.length, index, remainingAfterLoaded) : null;
   const pagedStatus = pagedRun && pagedLeft !== null
     ? `Question ${fmt(runOffset + index + 1)} · ${fmt(pagedLeft)} left in ${pagedRun.scopeName}`
     : undefined;
   // A stretch ends at the checkpoint or when the run runs out, whichever comes first.
-  const stretchBefore = pagedRun ? Math.max(0, stretchAnswers.length - (reveal ? 1 : 0)) : 0;
+  const stretchOffset = pagedRun ? Math.max(0, index - stretchStartIndex) : 0;
+  const furthestInStretch = pagedRun ? Math.max(0, furthestIndex - stretchStartIndex) : 0;
+  const pagedLeftFromFurthest = pagedRun ? remainingAfterCurrent(items.length, furthestIndex, remainingAfterLoaded) : 0;
   const pagedStretchDone = pagedRun ? stretchAnswers.length : progressDone;
   const pagedStretchTotal = pagedRun
-    ? Math.max(1, Math.min(pagedRun.checkpointSize, stretchBefore + 1 + (pagedLeft ?? 0)))
+    ? Math.max(1, Math.min(pagedRun.checkpointSize, furthestInStretch + 1 + pagedLeftFromFurthest))
     : total;
-  const pagedStretchCurrent = pagedRun ? Math.min(stretchBefore, pagedStretchTotal - 1) : position;
+  const pagedStretchCurrent = pagedRun ? Math.min(stretchOffset, pagedStretchTotal - 1) : position;
+
+  const navigableStart = pagedRun ? 0 : answeredBefore;
+  const navigableCount = pagedRun
+    ? Math.min(pagedStretchTotal, furthestInStretch + 1)
+    : Math.min(items.length, furthestIndex + 1);
+  const segmentStates: FocusSegmentState[] = pagedRun
+    ? Array.from({length: pagedStretchTotal}, (_, i) => {
+        if (i === pagedStretchCurrent) return 'current';
+        const segItem = items[stretchStartIndex + i];
+        if (segItem && (snapshots[segItem.itemId] || (stretchStartIndex + i === index && (reveal || session.deferredLocal)))) {
+          return 'done';
+        }
+        return 'todo';
+      })
+    : Array.from({length: total}, (_, i) => {
+        if (i === position) return 'current';
+        if (i < answeredBefore) return 'done';
+        const rel = i - answeredBefore;
+        const segItem = items[rel];
+        if (segItem && (snapshots[segItem.itemId] || (rel === index && (reveal || session.deferredLocal)))) {
+          return 'done';
+        }
+        return 'todo';
+      });
+  const handleSelectQuestion = (segmentIndex: number) => {
+    const target = pagedRun ? stretchStartIndex + segmentIndex : segmentIndex - answeredBefore;
+    goToIndex(target);
+  };
 
   const hasMoreAfterCurrent = pagedRun ? (index + 1 < items.length || hasMore) : index + 1 < items.length;
-  const hittingCheckpoint = Boolean(pagedRun && stretchAnswers.length >= pagedRun.checkpointSize && hasMoreAfterCurrent);
-  const nextLabel = hittingCheckpoint
-    ? 'See checkpoint'
-    : hasMoreAfterCurrent
-      ? 'Next question'
-      : 'See result';
+  const hittingCheckpoint = Boolean(pagedRun && index >= furthestIndex && stretchAnswers.length >= pagedRun.checkpointSize && hasMoreAfterCurrent);
+  const nextLabel = index < furthestIndex
+    ? 'Next question'
+    : hittingCheckpoint
+      ? 'See checkpoint'
+      : hasMoreAfterCurrent
+        ? 'Next question'
+        : 'See result';
 
   const exitHref = resolveSessionExitHref({
     originHref: origin?.href,
@@ -1171,16 +1398,22 @@ export function QuizFlow({
 
   return (
     <PracticeSessionShell
-      questionRoot={session.questionRoot}
       headerLabel={`${pagedRun ? pagedRun.scopeName : (origin && title ? title : (extra ? EXTRA_LABEL : LABEL[mode]))} progress`}
       done={pagedStretchDone}
       current={Math.max(0, pagedStretchCurrent)}
       total={pagedStretchTotal}
+      navigableStart={navigableStart}
+      navigableCount={navigableCount}
+      segmentStates={segmentStates}
+      onSelectQuestion={handleSelectQuestion}
       exitHref={exitHref}
       onExitClick={pagedRun?.runId ? handleCustomExit : undefined}
       exitNotice={exitNotice}
       mode={mode}
       runStatus={pagedStatus}
+      elapsedMs={showTimer ? (reveal ? (revealedElapsedMs ?? liveElapsedMs) : liveElapsedMs) : null}
+      targetSeconds={getTargetSeconds(exam)}
+      revealedElapsedMs={revealedElapsedMs}
       srHeading={title ?? (extra ? EXTRA_LABEL : LABEL[mode])}
       subject={item.subject}
       provenance={<ReviewProvenance basis={item.reviewBasis} />}
@@ -1191,7 +1424,9 @@ export function QuizFlow({
       options={item.options}
       selected={selected}
       eliminated={eliminated}
-      highlights={highlights}
+      highlights={session.highlights.stem}
+      rationaleHighlights={session.highlights.rationales}
+      highlightSyncStatus={session.highlightSyncStatus}
       multiple={item.selectionKind === 'multiple'}
       stemRef={stem}
       stemLabel={pagedRun ? `Question ${runOffset + index + 1}` : `Question ${position + 1} of ${total}`}
@@ -1206,8 +1441,16 @@ export function QuizFlow({
         if (!session.deferredLocal && !requestKey.current) toggleEliminate(i);
       }}
       onChangeHighlights={(next) => {
-        if (!reveal && !session.deferredLocal) setHighlights(next);
+        if (!session.deferredLocal) session.updateStemHighlights(item.itemId, item.versionId, next);
       }}
+      onChangeRationaleHighlights={(optionIndex, next) => {
+        if (!session.deferredLocal) session.updateRationaleHighlights(item.itemId, item.versionId, optionIndex, next);
+      }}
+      onAddToNote={(snippet, currentDraft) => {
+        void session.appendToNote(item.itemId, snippet, currentDraft);
+      }}
+      noteCaptureNotice={session.noteCaptureNotice}
+      noteAppendRequest={session.noteAppendRequest}
       onConfidence={(value) => {
         if (reveal || session.deferredLocal || sending.current) return;
         setConfidence(value);
@@ -1217,58 +1460,29 @@ export function QuizFlow({
       preview={preview}
       act={act}
       intervalPreview={intervalPreview}
-      saved={session.savedIds.has(item.itemId)}
-      onToggleSave={() => void session.toggleSave(item.itemId)}
-      saveBusy={session.saveBusy}
-      saveError={session.saveError}
-      bookmarkTags={session.bookmarkTags}
-      assignedTags={session.itemTagsByItemId[item.itemId] ?? reveal?.tags ?? []}
-      tagBusyByKey={session.tagBusyByKey}
-      tagError={session.tagError}
-      onToggleTag={(tagKey) => session.toggleItemTag(item.itemId, tagKey)}
-      onCreateTag={(label) => session.createAndAttachTag(item.itemId, label)}
-      queuedCount={session.queuedCount}
-      queuedVersionChanged={session.queuedVersionChanged}
-      sessionExpired={session.sessionExpired}
-      useGuestRenewal={session.canRenewGuest || !session.canEmailSignIn}
-      renewBusy={session.renewBusy}
-      renewError={session.renewError}
-      onRenewGuest={() => {
-        setError(null);
-        void session.renewGuestAndFlush();
-      }}
+      session={session.shellProps}
       syncSummary={
         session.syncedResults.length > 0 || session.syncedVersionChanged.length > 0 ? (
-          <ReconnectSyncSummary
-            syncedResults={session.syncedResults}
-            versionChanged={session.syncedVersionChanged}
-            onDismiss={session.dismissSyncSummary}
-          />
+          <LazyPanelBoundary label="Sync summary">
+            <ReconnectSyncSummary
+              syncedResults={session.syncedResults}
+              versionChanged={session.syncedVersionChanged}
+              onDismiss={session.dismissSyncSummary}
+            />
+          </LazyPanelBoundary>
         ) : undefined
       }
-      deferredLocal={session.deferredLocal}
-      syncState={session.syncState}
-      flushing={session.flushing}
-      onFlushQueued={() => void session.flushQueued()}
-      sourcesOpen={session.sourcesOpen}
-      reportOpen={session.reportOpen}
-      noteOpen={session.noteOpen}
-      note={session.notesByItemId[item.itemId] ?? reveal?.note ?? null}
-      noteBusy={session.noteBusy}
-      noteError={session.noteError}
-      onToggleSources={session.toggleSources}
-      onToggleReport={session.toggleReport}
-      onToggleNote={session.toggleNote}
-      onSaveNote={(text) => session.saveNote(item.itemId, text)}
       afterQuestion={
         <>
           {showFirstNote && mode === 'diagnostic' && position === 0 ? (
-            <FirstQuestionNote
-              picked={selected.length > 0}
-              revealed={Boolean(reveal)}
-              correct={Boolean(reveal?.correct)}
-              confidence={confidence}
-            />
+            <LazyPanelBoundary silent>
+              <FirstQuestionNote
+                picked={selected.length > 0}
+                revealed={Boolean(reveal)}
+                correct={Boolean(reveal?.correct)}
+                confidence={confidence}
+              />
+            </LazyPanelBoundary>
           ) : null}
 
           {reveal && mode === 'diagnostic' && !preview && position === 2 && total > 3 ? (
@@ -1286,13 +1500,13 @@ export function QuizFlow({
         setActionBanner(null);
         setDeferredCard(null);
       }}
-      canUndo={allowDeferAndUndo && canUndo}
+      canUndo={canUndoCurrent}
       canBury={allowDeferAndUndo}
       canSuspend={allowDeferAndUndo}
       actionBusy={actionBusy}
       onUndo={() => void undo()}
-      onBury={() => void bury()}
-      onSuspend={() => void suspend()}
+      onBury={() => void defer('bury')}
+      onSuspend={() => void defer('suspend')}
       skippable={Boolean(error && skippable)}
       skippableActions={
         <div className="student-cta-group">
@@ -1305,6 +1519,8 @@ export function QuizFlow({
         </div>
       }
       busy={busy}
+      canPrev={canPrev}
+      onPrev={() => goToIndex(index - 1)}
       onCheck={() => void check()}
       onNext={advance}
       nextLabel={nextLabel}
@@ -1346,7 +1562,11 @@ function PagedCheckpointSummary({
       onExitClick={onExitClick}
       exitNotice={exitNotice}
       mode="bank"
-      mark={<ExaminerScoreMark score={right} total={answers.length} />}
+      mark={
+        <LazyPanelBoundary silent>
+          <ExaminerScoreMark score={right} total={answers.length} />
+        </LazyPanelBoundary>
+      }
       heading={
         <>
           {right} of {answers.length} right.
@@ -1378,7 +1598,9 @@ function PagedCheckpointSummary({
       <p className="student-muted ui-num">
         {fmt(runAnswered)} answered in this run · {fmt(leftInScope)} left in {scopeName}.
       </p>
-      <AnswerStrip answers={answers} />
+      <LazyPanelBoundary silent>
+        <AnswerStrip answers={answers} />
+      </LazyPanelBoundary>
       {sureWrong.length > 0 ? (
         <p>
           {sureWrong.length === 1 ? '1 trap' : `${sureWrong.length} traps`}: you were sure but wrong on {sureWrong.join(', ')}.{' '}
@@ -1410,6 +1632,8 @@ function Summary({
   syncedResults = [],
   syncedVersionChanged = [],
   onDismissSyncSummary,
+  isAnonymous = false,
+  canUpgradeEmail = false,
 }: {
   mode: QuizMode;
   extra?: boolean;
@@ -1431,6 +1655,8 @@ function Summary({
   syncedResults?: SyncedAnswerSummary[];
   syncedVersionChanged?: SyncedVersionNotice[];
   onDismissSyncSummary?: () => void;
+  isAnonymous?: boolean;
+  canUpgradeEmail?: boolean;
 }) {
   const right = answers.filter((a) => a.correct).length;
   const sureWrong = [...new Set(answers.filter((a) => !a.correct && a.sure).map((a) => a.title))];
@@ -1502,11 +1728,13 @@ function Summary({
           </div>
         ) : null}
         {(syncedResults.length > 0 || syncedVersionChanged.length > 0) && onDismissSyncSummary ? (
-          <ReconnectSyncSummary
-            syncedResults={syncedResults}
-            versionChanged={syncedVersionChanged}
-            onDismiss={onDismissSyncSummary}
-          />
+          <LazyPanelBoundary label="Sync summary">
+            <ReconnectSyncSummary
+              syncedResults={syncedResults}
+              versionChanged={syncedVersionChanged}
+              onDismiss={onDismissSyncSummary}
+            />
+          </LazyPanelBoundary>
         ) : null}
       </PracticeSessionSummary>
     );
@@ -1553,7 +1781,13 @@ function Summary({
     <PracticeSessionSummary
       headerLabel={LABEL[mode]}
       mode={mode}
-      mark={shownTotal > 0 ? <ExaminerScoreMark score={shownRight} total={shownTotal} /> : null}
+      mark={
+        shownTotal > 0 ? (
+          <LazyPanelBoundary silent>
+            <ExaminerScoreMark score={shownRight} total={shownTotal} />
+          </LazyPanelBoundary>
+        ) : null
+      }
       eyebrow={mode === 'daily' && !extra ? <p className="ui-caption student-muted">Today’s paper is done.</p> : null}
       heading={heading}
       actions={
@@ -1577,6 +1811,11 @@ function Summary({
             <LinkButton href="/bank" variant="secondary" size="lg" className="student-cta">Practise a subject</LinkButton>
           )}
         </>
+      }
+      afterActions={
+        (mode === 'daily' || mode === 'diagnostic') && isAnonymous && canUpgradeEmail && !preview ? (
+          <GuestSaveSummaryStrip />
+        ) : null
       }
     >
       {mode === 'diagnostic' ? (
@@ -1637,12 +1876,18 @@ function Summary({
       ) : mode === 'recheck' ? (
         <>
           <p>{shownRight} of {shownTotal} checked answers right across all sittings.</p>
-          <PairedRecall comparison={diagnostic?.comparison ?? null} />
+          <LazyPanelBoundary label="Recheck comparison">
+            <PairedRecall comparison={diagnostic?.comparison ?? null} />
+          </LazyPanelBoundary>
         </>
       ) : (
         <p className="student-muted">Missed questions come back tomorrow. Ones you knew come back later, further apart.</p>
       )}
-      {answers.length > 0 ? <AnswerStrip answers={answers} /> : null}
+      {answers.length > 0 ? (
+        <LazyPanelBoundary silent>
+          <AnswerStrip answers={answers} />
+        </LazyPanelBoundary>
+      ) : null}
       {sureWrong.length > 0 ? (
         <p>
           {sureWrong.length === 1 ? '1 trap' : `${sureWrong.length} traps`}: you were sure but wrong on {sureWrong.join(', ')}.{' '}
@@ -1675,7 +1920,13 @@ function TargetedSummary({
       headerLabel={sessionTitle}
       exitHref={origin.href}
       mode={mode}
-      mark={answers.length > 0 ? <ExaminerScoreMark score={right} total={answers.length} /> : null}
+      mark={
+        answers.length > 0 ? (
+          <LazyPanelBoundary silent>
+            <ExaminerScoreMark score={right} total={answers.length} />
+          </LazyPanelBoundary>
+        ) : null
+      }
       eyebrow={title ? <p className="ui-caption student-muted">{title}</p> : null}
       heading={
         answers.length > 0 ? (
@@ -1708,7 +1959,9 @@ function TargetedSummary({
       {answers.length > 0 ? (
         <>
           <p className="student-muted">Missed questions come back tomorrow. Ones you knew come back later, further apart.</p>
-          <AnswerStrip answers={answers} />
+          <LazyPanelBoundary silent>
+            <AnswerStrip answers={answers} />
+          </LazyPanelBoundary>
           {sureWrong.length > 0 ? (
             <p>
               {sureWrong.length === 1 ? '1 trap' : `${sureWrong.length} traps`}: you were sure but wrong on {sureWrong.join(', ')}.{' '}
@@ -1727,6 +1980,7 @@ type CustomReplayConfig = {
   subjects: string[] | null;
   sources: BankSource[];
   difficulty: BankDifficulty;
+  savedTags: string[] | null;
   checkpointSize: SetSize;
 };
 
@@ -1788,6 +2042,7 @@ function BankSummary({
         subjects: customReplay.subjects,
         sources: customReplay.sources,
         difficulty: customReplay.difficulty,
+        savedTags: customReplay.savedTags,
         checkpointSize: customReplay.checkpointSize,
       });
       if (!res.ok || !res.data?.runId) {
@@ -1880,7 +2135,11 @@ function BankSummary({
       headerLabel={LABEL.bank}
       exitHref={back}
       mode="bank"
-      mark={<ExaminerScoreMark score={right} total={answers.length} />}
+      mark={
+        <LazyPanelBoundary silent>
+          <ExaminerScoreMark score={right} total={answers.length} />
+        </LazyPanelBoundary>
+      }
       heading={
         <>
           {right} of {answers.length} right.
@@ -1891,7 +2150,9 @@ function BankSummary({
       {runAnswered && runAnswered > answers.length ? (
         <p className="student-muted ui-num">{fmt(runAnswered)} answered in this run.</p>
       ) : null}
-      <AnswerStrip answers={answers} />
+      <LazyPanelBoundary silent>
+        <AnswerStrip answers={answers} />
+      </LazyPanelBoundary>
       <p className="student-muted">
         {left === 0
           ? filter === 'wrong'

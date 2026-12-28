@@ -3,8 +3,8 @@ import {redirect} from 'next/navigation';
 import Today from '../components/student/Today';
 import {HomeSkeleton} from '../components/student/LoadingSkeletons';
 import Landing from '../components/Landing';
-import {authConfig} from '../lib/session';
-import {homeBundle, myRole} from '../lib/traps';
+import {authConfig, verifiedSession} from '../lib/session';
+import {errorCode, homeBundle, myRole, type HomeBundle} from '../lib/traps';
 import {onboardingEnabled} from '../lib/onboarding';
 import {StudentShell} from '../components/student/StudentShell';
 import {buttonClassName} from '../components/ui/Button';
@@ -14,8 +14,12 @@ import {AccessShell} from './shell';
 export const dynamic = 'force-dynamic';
 type Search = Promise<Record<string, string | string[] | undefined>>;
 
-async function StudentHomeContent({obOn}: {obOn: boolean}) {
- const bundle = await homeBundle(obOn);
+function StudentHomeContent({bundle, obOn, isAnonymous, canUpgradeEmail}: {
+ bundle: HomeBundle | null;
+ obOn: boolean;
+ isAnonymous: boolean;
+ canUpgradeEmail: boolean;
+}) {
  const trapSummary = bundle?.trapSummary ?? null;
  const prog = bundle?.progress ?? null;
  const h = bundle?.home ?? null;
@@ -31,6 +35,7 @@ async function StudentHomeContent({obOn}: {obOn: boolean}) {
  const exam = profile?.exam ?? ob?.exam ?? 'neetpg';
  const targetSitting = profile?.targetSitting ?? ob?.targetSitting ?? null;
  const dailyMinutes = profile?.dailyMinutes ?? ob?.dailyMinutes ?? 60;
+ const weeklySchedule = profile?.weeklySchedule ?? null;
  const setupDismissed = Boolean(ob?.completedAt || ob?.skippedAt);
  return (
   <Today
@@ -44,8 +49,11 @@ async function StudentHomeContent({obOn}: {obOn: boolean}) {
    exam={exam}
    targetSitting={targetSitting}
    dailyMinutes={dailyMinutes}
+   weeklySchedule={weeklySchedule}
    setupDismissed={setupDismissed}
    mockActive={bundle?.mockActive ?? false}
+   isAnonymous={isAnonymous}
+   canUpgradeEmail={canUpgradeEmail}
   />
  );
 }
@@ -55,23 +63,40 @@ export default async function Home({searchParams}: {searchParams: Search}) {
  if (process.env.LOCAL_FIXTURE_PREVIEW === '1') redirect('/review');
  const config = authConfig();
  if (!config) return <AccessShell title="Recall isn’t available here"><p>This deployment has no private configuration, so it shows no content.</p></AccessShell>;
- const role = await myRole();
- if (role === undefined) {
+ const session = await verifiedSession();
+ if (!session) {
   if (!config.guest) redirect('/sign-in');
   return <Landing failed={(await searchParams).guest === 'failed'} allowSignIn={Boolean(config.smtp)} />;
  }
- if (role === 'student') {
-  const obOn = onboardingEnabled();
+ const obOn = onboardingEnabled();
+ let bundle: HomeBundle | null = null;
+ let nonStudent = session.role !== undefined && session.role !== 'student';
+ if (!nonStudent) {
+  try {
+   bundle = await homeBundle(obOn);
+  } catch (error) {
+   if (errorCode(error) !== '42501') throw error;
+   nonStudent = true;
+  }
+ }
+ if (!nonStudent) {
+  const isAnonymous = Boolean(config.guest && (session.user as {isAnonymous?: boolean}).isAnonymous === true);
   return (
    <StudentShell showGuide={obOn}>
     <main id="main-content" tabIndex={-1} className="student-main">
      <Suspense fallback={<HomeSkeleton />}>
-      <StudentHomeContent obOn={obOn} />
+      <StudentHomeContent
+       bundle={bundle}
+       obOn={obOn}
+       isAnonymous={isAnonymous}
+       canUpgradeEmail={isAnonymous && Boolean(config.smtp)}
+      />
      </Suspense>
     </main>
    </StudentShell>
   );
  }
+ const role = await myRole();
  if (role !== 'reviewer' && role !== 'lead_reviewer') {
   const supportHref = buildSupportHref({subject: 'Recall account access request'});
   return (

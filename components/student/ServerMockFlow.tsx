@@ -1,20 +1,30 @@
 'use client';
 
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
-import Link from 'next/link';
-import {Lock} from 'lucide-react';
+import {useRouter} from 'next/navigation';
+import {Check, CloudOff, Lock, Pause} from 'lucide-react';
 import {Button, LinkButton} from '../ui/Button';
 import {ConfidenceStrip, type Confidence} from '../ui/ConfidenceStrip';
 import {OptionButton} from '../ui/OptionButton';
 import {Palette} from '../ui/Palette';
 import {RadioGroup} from '../ui/RadioGroup';
 import {useAnnouncer} from '../ui/LiveRegion';
-import type {MockProfileId, RecentMockRow, ServerMockItem, ServerMockResult, ServerMockSection, ServerMockSession} from '../../lib/traps';
-import {createMockAnswerFlusher, type MockAnswerFlusher} from '../../lib/mock-answer-flusher';
+import type {MockProfileId, RecentMockRow, ServerMockItem, ServerMockSection, ServerMockSession} from '../../lib/traps';
+import {
+  clearMockDraftBackup,
+  createMockAnswerFlusher,
+  isMockDeadlineError,
+  mergeMockDraftIntoItems,
+  readMockDraftBackup,
+  type MockAnswerFlusher,
+  type MockSyncState,
+} from '../../lib/mock-answer-flusher';
 import {
   applyOptionElimination,
   applyOptionSelection,
   clearMockSessionAnnotations,
+  highlightVersionKey,
+  mergeQuestionHighlights,
   readMockAnnotations,
   writeMockAnnotations,
   type MockItemAnnotations,
@@ -22,16 +32,10 @@ import {
 import {
   MAX_QUESTION_ELAPSED_MS,
   createActiveQuestionTimer,
-  formatAllottedSeconds,
-  formatTotalDuration,
-  getTargetSeconds,
   type ActiveQuestionTimer,
 } from '../../lib/pacing';
-import {
-  formatSignedMarks,
-  mockSwitchTakeaway,
-  trackAnswerSelection,
-} from '../../lib/answer-changes';
+import {trackAnswerSelection} from '../../lib/answer-changes';
+import type {StudentActions} from './actions';
 import {useStudentActions} from './actions-context';
 import {formatDay} from './format';
 import {ExamTools} from './ExamTools';
@@ -51,6 +55,50 @@ const PROFILE_IDS: readonly MockProfileId[] = PROFILES.map((p) => p.id);
 const letter = (i: number) => String.fromCharCode(65 + i);
 const FIVE_MIN_MS = 5 * 60 * 1000;
 const ONE_MIN_MS = 60 * 1000;
+const INITIAL_SYNC_STATE: MockSyncState = {status: 'synced', pendingCount: 0, lastError: null};
+
+const HIGHLIGHT_FLUSH_WAIT_MS = 3000;
+
+/**
+ * Copy highlights made in the paper to the learner's saved highlights, adding to any they already had.
+ * Waits a few seconds at most, so a slow connection never holds back the score report.
+ */
+async function flushMockHighlights(act: StudentActions, session: ServerMockSession): Promise<void> {
+  const marked = session.items.flatMap((it) => {
+    if (!it.versionId) return [];
+    const {highlights} = readMockAnnotations(window.sessionStorage, session.sessionId, it.itemId, it.stem.length);
+    return highlights.length > 0 ? [{itemId: it.itemId, versionId: it.versionId, highlights}] : [];
+  });
+  if (marked.length === 0) return;
+  const saveAll = async () => {
+    const existing = await act.getQuestionHighlightsAction(marked.map((it) => it.itemId));
+    if (!existing.ok) return;
+    await Promise.allSettled(
+      marked.map((it) => {
+        const mine = {stem: it.highlights, rationales: {}};
+        const saved = existing.data?.[highlightVersionKey(it.itemId, it.versionId)];
+        return act.saveQuestionHighlightsAction(
+          it.itemId,
+          it.versionId,
+          saved ? mergeQuestionHighlights(saved, mine) : mine,
+        );
+      }),
+    );
+  };
+  await Promise.race([
+    saveAll().catch(() => undefined),
+    new Promise<void>((resolve) => setTimeout(resolve, HIGHLIGHT_FLUSH_WAIT_MS)),
+  ]);
+}
+
+function currentProfileScope(): string {
+  if (typeof window === 'undefined') return 'default';
+  try {
+    return window.localStorage.getItem('recall.profile') || 'default';
+  } catch {
+    return 'default';
+  }
+}
 
 function formatClock(ms: number): string {
   const totalSec = Math.max(0, Math.floor(ms / 1000));
@@ -81,6 +129,9 @@ function getActiveSection(s: ServerMockSession): ServerMockSection {
 }
 
 function computeSectionRemainingMs(s: ServerMockSession): number {
+  if (s.pausedAt && typeof s.pausedRemainingMs === 'number' && Number.isFinite(s.pausedRemainingMs)) {
+    return Math.max(0, s.pausedRemainingMs);
+  }
   const sec = getActiveSection(s);
   const deadline = sec.deadlineAt ?? s.deadlineAt;
   const delta = Date.parse(deadline) - Date.parse(s.serverNow);
@@ -230,6 +281,7 @@ export function ServerMockFlow({
   preview?: boolean;
 }) {
   const {actions: act} = useStudentActions();
+  const router = useRouter();
   const {announceAssertive} = useAnnouncer();
   const [shortcutsEnabled] = useShortcutsEnabled();
   const [profile, setProfile] = useState<MockProfileId>(initialSession?.profileId ?? defaultProfile);
@@ -241,12 +293,16 @@ export function ServerMockFlow({
     const left = computeSectionRemainingMs(initialSession);
     return {deadlineEpoch: Date.now() + left, initialRemainingMs: left};
   });
-  const [result, setResult] = useState<ServerMockResult | null>(null);
   const [recentList, setRecentList] = useState<RecentMockRow[]>(() => [...recent]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [submittedId, setSubmittedId] = useState<string | null>(null);
+  const [syncState, setSyncState] = useState<MockSyncState>(INITIAL_SYNC_STATE);
+  const [manualFlushing, setManualFlushing] = useState(false);
   const [confirmAdvance, setConfirmAdvance] = useState(false);
   const [confirmSubmit, setConfirmSubmit] = useState(false);
+  const [confirmSuspend, setConfirmSuspend] = useState(false);
+  const [confirmDiscard, setConfirmDiscard] = useState(false);
   const [annotations, setAnnotations] = useState<MockItemAnnotations>({eliminated: [], highlights: []});
   const itemsRef = useRef<ServerMockItem[]>(initialSession?.items ?? []);
   const lastNonEmptyRef = useRef<Map<number, number[]>>(
@@ -305,16 +361,51 @@ export function ServerMockFlow({
 
   const initFlusher = useCallback((sessionId: string) => {
     flusherRef.current?.dispose();
+    setSyncState(INITIAL_SYNC_STATE);
     flusherRef.current = createMockAnswerFlusher({
       saveBatch: (answers) => act.saveMockAnswersAction({sessionId, answers}),
+      storage: typeof window !== 'undefined' ? window.localStorage : null,
+      sessionId,
+      profileScope: currentProfileScope(),
+      onStateChange: setSyncState,
+      isDeadlineError: isMockDeadlineError,
     });
   }, [act]);
+
+  const hydrateLocalBackup = useCallback((s: ServerMockSession) => {
+    if (typeof window === 'undefined') return;
+    const backup = readMockDraftBackup(window.localStorage, s.sessionId, currentProfileScope());
+    if (backup.length === 0) return;
+    const {items: merged, applied} = mergeMockDraftIntoItems(s.items, backup, getActiveSection(s));
+    if (applied.length === 0) return;
+    itemsRef.current = merged;
+    setItems(merged);
+    for (const entry of applied) {
+      if (entry.selectedIndices.length > 0) {
+        lastNonEmptyRef.current.set(entry.itemIndex, [...entry.selectedIndices]);
+      } else if (entry.initialSelectedIndices && entry.initialSelectedIndices.length > 0) {
+        lastNonEmptyRef.current.set(entry.itemIndex, [...entry.initialSelectedIndices]);
+      }
+      flusherRef.current?.markDirty(entry);
+    }
+    void flusherRef.current?.flushNow();
+  }, []);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined' && recent.length > 0) {
+      const scope = currentProfileScope();
+      for (const row of recent) {
+        clearMockDraftBackup(window.localStorage, row.sessionId, scope);
+      }
+    }
+  }, [recent]);
 
   useEffect(() => {
     if (initialSession && !flusherRef.current) {
       initFlusher(initialSession.sessionId);
+      if (!initialSession.pausedAt) hydrateLocalBackup(initialSession);
     }
-    if (initialSession) {
+    if (initialSession && !initialSession.pausedAt) {
       getQuestionTimer().reset(typeof document === 'undefined' || document.visibilityState !== 'hidden');
     }
     return () => {
@@ -322,7 +413,7 @@ export function ServerMockFlow({
       flusherRef.current?.dispose();
       flusherRef.current = null;
     };
-  }, [getQuestionTimer, initFlusher, initialSession]);
+  }, [getQuestionTimer, hydrateLocalBackup, initFlusher, initialSession]);
 
   const applySession = useCallback((s: ServerMockSession) => {
     const left = computeSectionRemainingMs(s);
@@ -339,15 +430,22 @@ export function ServerMockFlow({
     }
     lastNonEmptyRef.current = nextLastNonEmpty;
     prevIndexRef.current = nextIdx;
-    getQuestionTimer().reset(typeof document === 'undefined' || document.visibilityState !== 'hidden');
+    if (s.pausedAt) {
+      questionTimerRef.current?.pause();
+    } else {
+      getQuestionTimer().reset(typeof document === 'undefined' || document.visibilityState !== 'hidden');
+    }
     setTimerConfig({deadlineEpoch: Date.now() + left, initialRemainingMs: left});
     setSession(s);
     setItems(s.items);
     setCurrentIndex(nextIdx);
-    setResult(null);
     setConfirmAdvance(false);
     setConfirmSubmit(false);
-  }, [getQuestionTimer, initFlusher]);
+    setConfirmSuspend(false);
+    setConfirmDiscard(false);
+    // A paused paper takes no saves; its backup is applied when it resumes.
+    if (!s.pausedAt) hydrateLocalBackup(s);
+  }, [getQuestionTimer, hydrateLocalBackup, initFlusher]);
 
   async function start() {
     if (busy) return;
@@ -410,14 +508,17 @@ export function ServerMockFlow({
       announceAssertive(msg);
       return;
     }
+    flusherRef.current?.clearBackup();
     flusherRef.current?.dispose();
     flusherRef.current = null;
+    setSyncState(INITIAL_SYNC_STATE);
     if (typeof window !== 'undefined') {
+      clearMockDraftBackup(window.localStorage, activeSession.sessionId, currentProfileScope());
+      await flushMockHighlights(act, activeSession);
       clearMockSessionAnnotations(window.sessionStorage, activeSession.sessionId);
     }
     setAnnotations({eliminated: [], highlights: []});
     const submitted = r.data;
-    setResult(submitted);
     setRecentList((prev) => {
       const nextRow: RecentMockRow = {
         sessionId: submitted.sessionId,
@@ -434,10 +535,83 @@ export function ServerMockFlow({
       };
       return [nextRow, ...prev.filter((row) => row.sessionId !== submitted.sessionId)];
     });
-    setSession(null);
     setConfirmAdvance(false);
     setConfirmSubmit(false);
-  }, [act, announceAssertive, getQuestionTimer, runTransition]);
+    setConfirmSuspend(false);
+    setConfirmDiscard(false);
+    // The paper is closed: stop the timer and hide the questions while the report loads.
+    setSession(null);
+    setSubmittedId(submitted.sessionId);
+    router.push(`/mock/result/${submitted.sessionId}`);
+  }, [act, announceAssertive, getQuestionTimer, router, runTransition]);
+
+  const suspendMock = useCallback(async () => {
+    const transition = await runTransition('manual', (activeSession) =>
+      act.pauseMockAction(activeSession.sessionId),
+    );
+    if (!transition) return;
+    const {result: r} = transition;
+    if (!r.ok || !r.data) {
+      const msg = r.ok ? 'Could not suspend session.' : r.message;
+      getQuestionTimer().reset(typeof document === 'undefined' || document.visibilityState !== 'hidden');
+      setError(msg);
+      announceAssertive(msg);
+      return;
+    }
+    applySession(r.data);
+    announceAssertive('Session suspended. Your remaining time and answers are saved.');
+  }, [act, announceAssertive, applySession, getQuestionTimer, runTransition]);
+
+  const resumeMock = useCallback(async () => {
+    if (!session || busy) return;
+    setBusy(true);
+    setError(null);
+    const r = await act.resumeMockAction(session.sessionId);
+    setBusy(false);
+    if (!r.ok || !r.data) {
+      const msg = r.ok ? 'Could not resume session.' : r.message;
+      setError(msg);
+      announceAssertive(msg);
+      return;
+    }
+    applySession(r.data);
+    announceAssertive('Session resumed.');
+  }, [act, announceAssertive, applySession, busy, session]);
+
+  const discardMock = useCallback(async () => {
+    if (!session || busy) return;
+    const targetSession = session;
+    setBusy(true);
+    setError(null);
+    questionTimerRef.current?.pause();
+    const r = await act.discardMockAction(targetSession.sessionId);
+    setBusy(false);
+    if (!r.ok) {
+      if (!targetSession.pausedAt) {
+        getQuestionTimer().reset(typeof document === 'undefined' || document.visibilityState !== 'hidden');
+      }
+      setError(r.message);
+      announceAssertive(r.message);
+      return;
+    }
+    flusherRef.current?.clearBackup();
+    flusherRef.current?.dispose();
+    flusherRef.current = null;
+    setSyncState(INITIAL_SYNC_STATE);
+    if (typeof window !== 'undefined') {
+      clearMockDraftBackup(window.localStorage, targetSession.sessionId, currentProfileScope());
+      clearMockSessionAnnotations(window.sessionStorage, targetSession.sessionId);
+    }
+    setAnnotations({eliminated: [], highlights: []});
+    setSession(null);
+    setItems([]);
+    itemsRef.current = [];
+    setConfirmAdvance(false);
+    setConfirmSubmit(false);
+    setConfirmSuspend(false);
+    setConfirmDiscard(false);
+    announceAssertive('Session discarded.');
+  }, [act, announceAssertive, busy, getQuestionTimer, session]);
 
   const advanceSection = useCallback(async (reason: 'manual' | 'timer' = 'manual') => {
     const transition = await runTransition(reason, (activeSession) =>
@@ -453,21 +627,22 @@ export function ServerMockFlow({
     applySession(r.data);
   }, [act, applySession, getQuestionTimer, runTransition]);
 
+  const isPaused = Boolean(session?.pausedAt);
   const activeSection = useMemo(() => (session ? getActiveSection(session) : null), [session]);
   const activeItem = session ? (items[currentIndex] ?? null) : null;
 
   useEffect(() => {
-    if (!session || !activeItem || typeof window === 'undefined') {
+    if (!session || isPaused || !activeItem || typeof window === 'undefined') {
       setAnnotations({eliminated: [], highlights: []});
       return;
     }
     setAnnotations(
       readMockAnnotations(window.sessionStorage, session.sessionId, activeItem.itemId, activeItem.stem.length),
     );
-  }, [session?.sessionId, activeItem?.itemId, activeItem?.stem.length]);
+  }, [session?.sessionId, isPaused, activeItem?.itemId, activeItem?.stem.length]);
 
   const handleTimerExpire = useCallback(() => {
-    if (!session) return;
+    if (!session || session.pausedAt) return;
     if (session.activeSectionIndex < session.sections.length - 1) {
       void advanceSection('timer');
     } else {
@@ -476,7 +651,7 @@ export function ServerMockFlow({
   }, [advanceSection, finishMock, session]);
 
   useEffect(() => {
-    if (!session || !activeSection) {
+    if (!session || isPaused || !activeSection) {
       prevIndexRef.current = null;
       questionTimerRef.current?.pause();
       return;
@@ -525,10 +700,10 @@ export function ServerMockFlow({
       }
     }
     prevIndexRef.current = currentIndex;
-  }, [activeSection, commitElapsedForIndex, currentIndex, getQuestionTimer, session]);
+  }, [activeSection, commitElapsedForIndex, currentIndex, getQuestionTimer, isPaused, session]);
 
   useEffect(() => {
-    if (!session) return;
+    if (!session || isPaused) return;
     const onVisibilityChange = () => {
       if (document.visibilityState === 'hidden') {
         commitElapsedForIndex(prevIndexRef.current, {keepRunning: false, markDirty: true});
@@ -539,7 +714,38 @@ export function ServerMockFlow({
     };
     document.addEventListener('visibilitychange', onVisibilityChange);
     return () => document.removeEventListener('visibilitychange', onVisibilityChange);
-  }, [commitElapsedForIndex, getQuestionTimer, session]);
+  }, [commitElapsedForIndex, getQuestionTimer, isPaused, session]);
+
+  useEffect(() => {
+    if (!session || typeof window === 'undefined') return;
+    const onOnline = () => {
+      if ((flusherRef.current?.dirtySize() ?? 0) > 0) {
+        void flusherRef.current?.flushNow();
+      }
+    };
+    const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      if ((flusherRef.current?.dirtySize() ?? 0) > 0) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    };
+    window.addEventListener('online', onOnline);
+    window.addEventListener('beforeunload', onBeforeUnload);
+    return () => {
+      window.removeEventListener('online', onOnline);
+      window.removeEventListener('beforeunload', onBeforeUnload);
+    };
+  }, [session]);
+
+  const handleManualFlush = useCallback(async () => {
+    if (manualFlushing || !flusherRef.current) return;
+    setManualFlushing(true);
+    try {
+      await flusherRef.current.flushNow();
+    } finally {
+      setManualFlushing(false);
+    }
+  }, [manualFlushing]);
 
   const paletteItems = useMemo(() => {
     if (!activeSection) return [];
@@ -641,7 +847,7 @@ export function ServerMockFlow({
   }
 
   useReviewShortcuts({
-    enabled: Boolean(session && activeSection && activeItem) && !result && !confirmAdvance && !confirmSubmit,
+    enabled: Boolean(session && !isPaused && activeSection && activeItem) && !confirmAdvance && !confirmSubmit && !confirmSuspend && !confirmDiscard,
     phase: 'mock',
     optionCount: activeItem?.options.length ?? 0,
     hasSelection: (activeItem?.selectedIndices.length ?? 0) > 0,
@@ -675,291 +881,19 @@ export function ServerMockFlow({
     },
   });
 
-  // Result screen: "Where the marks went" (§7.2)
-  if (result) {
-    const confRows = [
-      {label: 'Sure', stat: result.byConfidence.sure},
-      {label: 'Unsure', stat: result.byConfidence.unsure},
-      {label: 'Guess', stat: result.byConfidence.guess},
-      {label: 'Unmarked', stat: result.byConfidence.unmarked},
-    ].filter((r) => r.stat.right + r.stat.wrong > 0);
-    const guessRatePct = result.guessAccuracy.rate !== null ? Math.round(result.guessAccuracy.rate * 100) : null;
-    const breakEvenPct = Math.round(result.guessAccuracy.breakEvenRate * 100);
-
-    const timing = result.timing ?? null;
-    const hasTiming = Boolean(timing && timing.measuredCount > 0 && timing.avgSecPerQuestion !== null);
-    const targetSec = timing?.targetSecPerQuestion ?? getTargetSeconds(result.profileId);
-    const answerChanges = result.answerChanges ?? null;
-    const hasAnswerChanges = Boolean(answerChanges && answerChanges.trackedCount > 0);
-    const netTone = answerChanges
-      ? answerChanges.netMarks < 0
-        ? 'trap'
-        : answerChanges.netMarks > 0
-          ? 'ok'
-          : 'muted'
-      : 'muted';
-
+  if (submittedId) {
     return (
-      <div className="student-stack focus-session">
-        <FocusHeader label="Mock results" exitHref="/traps" />
-        <header className="student-section">
-          <p className="ui-small student-muted">
-            {result.customBlock ? 'Custom block · ' : ''}
-            {result.profileId === 'ini-cet' ? 'INI-CET' : 'NEET-PG'} · Server-graded
-            {result.customBlock?.subjectSummary ? ` · ${result.customBlock.subjectSummary}` : ''}
-          </p>
-          <h1 className="student-h1">Where the marks went</h1>
-          <p className="ui-num">
-            <strong>{fmtMarks(result.score)} / {fmtMarks(result.maxScore)}</strong> · {result.correct} right, {result.wrong} wrong, {result.skipped} skipped.
-          </p>
-        </header>
-
-        {hasTiming && timing ? (
-          <section className="ui-card student-section" aria-label="Mock pacing">
-            <h2 className="ui-heading">Pacing</h2>
-            <p className="ui-small ui-num">
-              <strong>{formatTotalDuration(timing.totalElapsedMs)}</strong> total ·{' '}
-              <strong>{Math.round(timing.avgSecPerQuestion!)}s</strong> avg per question ({targetSec}s target) ·{' '}
-              <strong>{timing.overtimeCount}</strong> slow (&gt;{targetSec}s) ·{' '}
-              <strong className={timing.rushedWrongCount > 0 ? 'msheet-pen' : undefined}>{timing.rushedWrongCount}</strong> rushed wrong (&lt;20s).
-            </p>
-            {timing.bySection.length > 0 ? (
-              <div className="msheet-table-wrap" role="group" tabIndex={0} aria-label="Pacing by section, scrollable table">
-              <table className="msheet-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Section</th>
-                    <th scope="col" className="msheet-num">Time used</th>
-                    <th scope="col" className="msheet-num">Allotted</th>
-                    <th scope="col" className="msheet-num">Avg / Q</th>
-                    <th scope="col" className="msheet-num">Overtime</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {timing.bySection.map((sec) => (
-                    <tr key={sec.index}>
-                      <th scope="row">{sec.label}</th>
-                      <td className="msheet-num ui-num">{sec.elapsedMs !== null ? formatTotalDuration(sec.elapsedMs) : '–'}</td>
-                      <td className="msheet-num ui-num">{formatAllottedSeconds(sec.allottedSeconds)}</td>
-                      <td className="msheet-num ui-num">{sec.avgSecPerQuestion !== null ? `${Math.round(sec.avgSecPerQuestion)}s` : '–'}</td>
-                      <td className={`msheet-num ui-num${sec.overtimeCount > 0 ? ' msheet-pen' : ''}`}>{sec.overtimeCount}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              </div>
-            ) : null}
-          </section>
-        ) : null}
-
-        {hasAnswerChanges && answerChanges ? (
-          <section className="ui-card student-section mp-changes-card" aria-label="Answer changes">
-            <div className="mp-changes-card__head">
-              <h2 className="ui-heading">Answer changes</h2>
-              <span className="mp-changes-card__net ui-num" data-tone={netTone}>
-                {formatSignedMarks(answerChanges.netMarks)} net marks from switching
-              </span>
-            </div>
-            <div className="msheet-table-wrap" role="group" tabIndex={0} aria-label="Answer changes breakdown, scrollable table">
-              <table className="msheet-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Switch type</th>
-                    <th scope="col" className="msheet-num">Questions</th>
-                    <th scope="col" className="msheet-num">Mark impact</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">Right to wrong</th>
-                    <td className="msheet-num ui-num" data-tone={answerChanges.rightToWrong > 0 ? 'trap' : 'muted'}>
-                      {answerChanges.rightToWrong}
-                    </td>
-                    <td className="msheet-num ui-num" data-tone={answerChanges.rightToWrongMarks < 0 ? 'trap' : 'muted'}>
-                      {formatSignedMarks(answerChanges.rightToWrongMarks)}
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Wrong to right</th>
-                    <td className="msheet-num ui-num" data-tone={answerChanges.wrongToRight > 0 ? 'ok' : 'muted'}>
-                      {answerChanges.wrongToRight}
-                    </td>
-                    <td className="msheet-num ui-num" data-tone={answerChanges.wrongToRightMarks > 0 ? 'ok' : 'muted'}>
-                      {formatSignedMarks(answerChanges.wrongToRightMarks)}
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Wrong to wrong</th>
-                    <td className="msheet-num ui-num student-muted">{answerChanges.wrongToWrong}</td>
-                    <td className="msheet-num ui-num student-muted">0</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p className="ui-small student-muted">{mockSwitchTakeaway(answerChanges)}</p>
-            <div className="mp-changes-card__links">
-              {answerChanges.totalChanged > 0 ? (
-                <Link
-                  href={`/mock/review/${result.sessionId}?filter=changed`}
-                  className="mp-changes-card__link mp-changes-card__link--primary"
-                >
-                  Review {answerChanges.totalChanged} changed {answerChanges.totalChanged === 1 ? 'answer' : 'answers'}
-                </Link>
-              ) : null}
-              <Link href="/progress#answer-switching" className="mp-changes-card__link">
-                See lifetime trend on Mark sheet
-              </Link>
-            </div>
-          </section>
-        ) : null}
-
-        <section className="ui-card student-section" aria-label="Marks by confidence">
-          <h2 className="ui-heading">By confidence</h2>
-          <div className="msheet-table-wrap" role="group" tabIndex={0} aria-label="Marks by confidence, scrollable table">
-            <table className="msheet-table">
-              <thead>
-                <tr>
-                  <th scope="col">Confidence</th>
-                  <th scope="col" className="msheet-num">Right</th>
-                  <th scope="col" className="msheet-num">Wrong</th>
-                  <th scope="col" className="msheet-num">Net marks</th>
-                </tr>
-              </thead>
-              <tbody>
-                {confRows.map((row) => (
-                  <tr key={row.label}>
-                    <th scope="row">{row.label}</th>
-                    <td className="msheet-num ui-num">{row.stat.right}</td>
-                    <td className={`msheet-num ui-num${row.label === 'Sure' && row.stat.wrong > 0 ? ' msheet-pen' : ''}`}>
-                      {row.stat.wrong}
-                    </td>
-                    <td className="msheet-num ui-num">{row.stat.marks >= 0 ? `+${fmtMarks(row.stat.marks)}` : fmtMarks(row.stat.marks)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <div className="student-cta-group">
-          {result.wrong > 0 ? (
-            <LinkButton
-              href={`/practice?mock=${result.sessionId}&scope=wrong`}
-              size="lg"
-              className="student-cta"
-            >
-              Practise {result.wrong} wrong {result.wrong === 1 ? 'question' : 'questions'}
-            </LinkButton>
-          ) : null}
-          {result.skipped > 0 ? (
-            <LinkButton
-              href={`/practice?mock=${result.sessionId}&scope=needs_review`}
-              variant={result.wrong > 0 ? 'secondary' : 'primary'}
-              size="lg"
-              className="student-cta"
-            >
-              Practise wrong &amp; skipped ({result.wrong + result.skipped})
-            </LinkButton>
-          ) : null}
-          <LinkButton href={`/mock/review/${result.sessionId}`} variant="secondary">
-            Review paper
-          </LinkButton>
-        </div>
-
-        {result.confidentMisses.count > 0 ? (
-          <section className="ui-card student-section" aria-label="Confident misses">
-            <h2 className="ui-heading">Sure, but wrong</h2>
-            <p className="ui-num">
-              <strong>{result.confidentMisses.count}</strong> {result.confidentMisses.count === 1 ? 'question' : 'questions'} cost{' '}
-              <strong className="msheet-pen">−{fmtMarks(result.confidentMisses.marksLost)}</strong> marks.
-            </p>
-            <ul className="student-list">
-              {result.confidentMisses.items.slice(0, 8).map((it) => (
-                <li key={it.itemId} className="student-row">
-                  <span className="student-row__title">{it.title}</span>
-                  <span className="ui-small student-muted">{it.subject}</span>
-                </li>
-              ))}
-            </ul>
-            <LinkButton href={`/practice?mock=${result.sessionId}&scope=sure_wrong`} size="lg" className="student-cta">
-              Practise these misses
-            </LinkButton>
-          </section>
-        ) : null}
-
-        <section className="ui-card student-section" aria-label="Guessing vs break-even">
-          <h2 className="ui-heading">Guessing vs break-even</h2>
-          {result.guessAccuracy.answered === 0 ? (
-            <p className="ui-small student-muted">You did not mark any answers as Guess.</p>
-          ) : (
-            <p className="ui-small ui-num">
-              <strong>{result.guessAccuracy.correct} of {result.guessAccuracy.answered}</strong> guesses right ({guessRatePct}%).
-              Break-even for {result.profileId === 'ini-cet' ? 'INI-CET' : 'NEET-PG'} is {breakEvenPct}%.
-            </p>
-          )}
-        </section>
-
-        {result.recurringTopics.length > 0 ? (
-          <section className="ui-card student-section" aria-label="Recurring topics missed">
-            <h2 className="ui-heading">Missed across multiple mocks</h2>
-            <ul className="student-list">
-              {result.recurringTopics.map((t) => (
-                <li key={t.conceptId} className="student-row">
-                  <div className="student-row__main">
-                    <span className="student-row__title">{t.title}</span>
-                    <span className="ui-small student-muted">{t.subject}</span>
-                  </div>
-                  <span className="ui-small ui-num">{t.mocksMissed} mocks</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ) : null}
-
-        {result.bySubject.length > 0 ? (
-          <section className="ui-card student-section" aria-label="Per-subject breakdown">
-            <h2 className="ui-heading">By subject</h2>
-            <div className="msheet-table-wrap" role="group" tabIndex={0} aria-label="Marks by subject, scrollable table">
-              <table className="msheet-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Subject</th>
-                    <th scope="col" className="msheet-num">Right</th>
-                    <th scope="col" className="msheet-num">Wrong</th>
-                    <th scope="col" className="msheet-num">Skipped</th>
-                    {hasTiming ? <th scope="col" className="msheet-num">Avg time</th> : null}
-                  </tr>
-                </thead>
-                <tbody>
-                  {result.bySubject.map((s) => (
-                    <tr key={s.subject}>
-                      <th scope="row">{s.subject}</th>
-                      <td className="msheet-num ui-num">{s.correct}</td>
-                      <td className="msheet-num ui-num">{s.wrong}</td>
-                      <td className="msheet-num ui-num">{s.skipped}</td>
-                      {hasTiming ? (
-                        <td className="msheet-num ui-num">
-                          {s.avgSecPerQuestion != null ? `${Math.round(s.avgSecPerQuestion)}s` : '–'}
-                        </td>
-                      ) : null}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-        ) : null}
-
-        <div className="student-actions-row">
-          <Button variant="secondary" onClick={() => setResult(null)}>Back to Timed mock</Button>
-          <LinkButton href="/progress" variant="ghost">See Mark sheet</LinkButton>
-        </div>
-      </div>
+      <section className="ui-card student-section" role="status">
+        <p>Your mock is submitted. Opening your score report…</p>
+        <LinkButton href={`/mock/result/${submittedId}`} variant="secondary">
+          Open score report
+        </LinkButton>
+      </section>
     );
   }
 
   // Active exam screen (§7.1)
-  if (session && activeSection && items[currentIndex]) {
+  if (session && !isPaused && activeSection && items[currentIndex]) {
     const item = items[currentIndex];
     const isCustomBlock = Boolean(session.customBlock);
     const sectionSize = activeSection.endIndex - activeSection.startIndex;
@@ -1006,16 +940,70 @@ export function ServerMockFlow({
             {item.subject ? ` · ${item.subject}` : ''}
           </h1>
           <div className="et-mock-controls">
+            <span
+              className="mp-sync-pill ui-num"
+              data-state={
+                syncState.status === 'unsaved' || syncState.status === 'session_expired'
+                  ? 'local'
+                  : syncState.status === 'saving'
+                    ? 'saving'
+                    : 'saved'
+              }
+            >
+              {syncState.status === 'unsaved' || syncState.status === 'session_expired' ? (
+                <>
+                  <CloudOff size={14} aria-hidden="true" focusable="false" />
+                  <span>{syncState.pendingCount} unsaved</span>
+                </>
+              ) : syncState.status === 'saving' ? (
+                <span>Saving…</span>
+              ) : (
+                <>
+                  <Check size={14} aria-hidden="true" focusable="false" />
+                  <span>Saved</span>
+                </>
+              )}
+            </span>
             <MockCountdownTimer
               key={`${session.sessionId}-${activeSection.index}`}
               deadlineEpoch={timerConfig.deadlineEpoch}
               initialRemainingMs={timerConfig.initialRemainingMs}
               onExpire={handleTimerExpire}
             />
+            <Button
+              variant="secondary"
+              className="mp-suspend-btn"
+              disabled={busy}
+              onClick={() => {
+                setConfirmSuspend((open) => !open);
+                setConfirmAdvance(false);
+                setConfirmSubmit(false);
+                setConfirmDiscard(false);
+              }}
+            >
+              <Pause size={16} aria-hidden="true" focusable="false" />
+              <span>Suspend</span>
+            </Button>
             <ReadingControlsButton />
             <ExamTools />
           </div>
         </header>
+
+        {confirmSuspend ? (
+          <div className="mp-confirm-box" role="alert">
+            <p className="ui-small">
+              Suspend this {isCustomBlock ? 'custom block' : 'mock'}? Your answers and remaining section time will be saved so you can resume later.
+            </p>
+            <div className="student-actions-row">
+              <Button loading={busy} onClick={() => void suspendMock()}>
+                Yes, suspend
+              </Button>
+              <Button variant="secondary" disabled={busy} onClick={() => setConfirmSuspend(false)}>
+                Keep working
+              </Button>
+            </div>
+          </div>
+        ) : null}
 
         {session.sections.length > 1 ? (
           <ol className="mp-section-strip" aria-label="Exam sections">
@@ -1039,17 +1027,49 @@ export function ServerMockFlow({
           </ol>
         ) : null}
 
+        {(syncState.status === 'unsaved' || syncState.status === 'session_expired') && syncState.pendingCount > 0 ? (
+          <div
+            className="mp-offline-banner"
+            role={syncState.status === 'session_expired' ? 'alert' : 'status'}
+            aria-live={syncState.status === 'session_expired' ? 'assertive' : 'polite'}
+          >
+            <div className="mp-offline-banner__row">
+              <p className="ui-small mp-offline-banner__copy">
+                <CloudOff size={16} aria-hidden="true" focusable="false" className="mp-offline-banner__icon" />
+                <span>
+                  {syncState.status === 'session_expired'
+                    ? `Your session ended. ${syncState.pendingCount} ${syncState.pendingCount === 1 ? 'answer is' : 'answers are'} backed up on this device—sign in to save ${syncState.pendingCount === 1 ? 'it' : 'them'}.`
+                    : `${syncState.pendingCount} ${syncState.pendingCount === 1 ? 'answer is' : 'answers are'} backed up on this device. ${syncState.pendingCount === 1 ? 'It' : 'They'} will sync automatically when you reconnect.`}
+                </span>
+              </p>
+              {syncState.status === 'session_expired' ? (
+                <LinkButton href="/sign-in" variant="secondary" size="md">
+                  Sign in and save {syncState.pendingCount} {syncState.pendingCount === 1 ? 'answer' : 'answers'}
+                </LinkButton>
+              ) : (
+                <Button
+                  variant="secondary"
+                  size="md"
+                  loading={manualFlushing}
+                  onClick={() => void handleManualFlush()}
+                >
+                  Save {syncState.pendingCount} {syncState.pendingCount === 1 ? 'answer' : 'answers'} now
+                </Button>
+              )}
+            </div>
+          </div>
+        ) : null}
+
         {error ? <p className="student-error" role="alert">{error}</p> : null}
 
         <div className="mp-mock-shell">
           <div className="mp-mock-shell__main">
-            <h2 className="q2-stem">
-              <HighlightableStem
-                stem={item.stem}
-                highlights={annotations.highlights}
-                onChangeHighlights={(next) => updateAnnotations({...annotations, highlights: next})}
-              />
-            </h2>
+            <HighlightableStem
+              stem={item.stem}
+              highlights={annotations.highlights}
+              onChangeHighlights={(next) => updateAnnotations({...annotations, highlights: next})}
+              headingClassName="q2-stem"
+            />
 
             {item.selectionKind === 'multiple' ? (
               <div
@@ -1179,6 +1199,8 @@ export function ServerMockFlow({
                     onClick={() => {
                       setConfirmAdvance(true);
                       setConfirmSubmit(false);
+                      setConfirmSuspend(false);
+                      setConfirmDiscard(false);
                     }}
                   >
                     Lock &amp; go to {nextSection.label}
@@ -1209,6 +1231,8 @@ export function ServerMockFlow({
                   onClick={() => {
                     setConfirmSubmit(true);
                     setConfirmAdvance(false);
+                    setConfirmSuspend(false);
+                    setConfirmDiscard(false);
                   }}
                 >
                   {isCustomBlock ? 'Submit block' : 'Submit mock'}
@@ -1226,6 +1250,36 @@ export function ServerMockFlow({
                   </div>
                 </div>
               )}
+
+              {!confirmDiscard ? (
+                <Button
+                  variant="danger-ghost"
+                  className="mp-discard-btn"
+                  disabled={busy}
+                  onClick={() => {
+                    setConfirmDiscard(true);
+                    setConfirmAdvance(false);
+                    setConfirmSubmit(false);
+                    setConfirmSuspend(false);
+                  }}
+                >
+                  {isCustomBlock ? 'Discard block' : 'Discard mock'}
+                </Button>
+              ) : (
+                <div className="mp-confirm-box" role="alert">
+                  <p className="ui-small">
+                    Discard this {isCustomBlock ? 'custom block' : 'mock'}? Your progress will be cleared and won’t appear in Recent mocks or score trends.
+                  </p>
+                  <div className="student-actions-row">
+                    <Button variant="danger-ghost" loading={busy} onClick={() => void discardMock()}>
+                      Yes, discard session
+                    </Button>
+                    <Button variant="secondary" disabled={busy} onClick={() => setConfirmDiscard(false)}>
+                      Keep working
+                    </Button>
+                  </div>
+                </div>
+              )}
             </div>
           </aside>
         </div>
@@ -1233,48 +1287,123 @@ export function ServerMockFlow({
     );
   }
 
-  // Pre-start screen
+  // Pre-start & paused session screen
+  const pausedRemainingMs = session && isPaused ? computeSectionRemainingMs(session) : 0;
+  const pausedAnswered = session && isPaused ? items.filter((it) => it.selectedIndices.length > 0).length : 0;
+  const pausedIsCustom = Boolean(session?.customBlock);
+  const pausedSectionSize = activeSection ? activeSection.endIndex - activeSection.startIndex : items.length;
+  const pausedPosInSection = activeSection ? Math.max(1, currentIndex - activeSection.startIndex + 1) : 1;
+
   return (
     <div className="student-stack focus-session">
       <FocusHeader label="Timed mock" exitHref="/traps" />
       <header className="student-section">
-        <h1 className="student-h1">Timed mock</h1>
+        <h1 className="student-h1">{session && isPaused ? 'Session paused' : 'Timed mock'}</h1>
         <p className="ui-small student-muted">
-          Graded on the server after you submit. Section timers lock permanently when time runs out, and answer keys never reach the browser while you take the paper.
+          {session && isPaused
+            ? 'Your timer is frozen on the server and your saved answers are intact. Resume when you are ready, or discard this session to start a new one.'
+            : 'Graded on the server after you submit. Section timers lock permanently when time runs out, and answer keys never reach the browser while you take the paper.'}
         </p>
       </header>
 
-      {error ? <p className="student-error">{error}</p> : null}
+      {error ? <p className="student-error" role="alert">{error}</p> : null}
 
-      <section className="ui-card student-section" aria-label="Choose mock exam">
-        <h2 className="ui-heading">Exam format</h2>
-        <RadioGroup
-          options={PROFILE_IDS}
-          value={profile}
-          onChange={setProfile}
-          className="onboard__choices"
-          aria-label="Exam profile"
-        >
-          {({index, checked, optionProps}) => {
-            const p = PROFILES[index];
-            return (
-              <button
-                key={p.id}
-                type="button"
-                {...optionProps}
-                className="onboard-card"
-                data-selected={checked ? 'true' : undefined}
+      {session && isPaused && activeSection ? (
+        <section className="ui-card student-section mp-paused-card" aria-label="Paused session">
+          <div className="mp-paused-card__head">
+            <p className="ui-small student-muted">
+              {pausedIsCustom ? 'Custom block · ' : ''}
+              {session.profileId === 'ini-cet' ? 'INI-CET' : 'NEET-PG'}
+              {pausedIsCustom && session.customBlock?.subjectSummary
+                ? ` · ${session.customBlock.subjectSummary}`
+                : !pausedIsCustom
+                  ? ` · ${activeSection.label} of ${session.sections.length}`
+                  : ''}
+            </p>
+            <h2 className="ui-heading">
+              {pausedIsCustom ? 'Suspended custom block' : `Suspended ${session.profileId === 'ini-cet' ? 'INI-CET' : 'NEET-PG'} mock`}
+            </h2>
+          </div>
+
+          <dl className="mp-paused-card__stats ui-num">
+            <div className="mp-paused-card__stat">
+              <dt className="ui-small student-muted">Time remaining</dt>
+              <dd className="mp-paused-card__value">{formatClock(pausedRemainingMs)}</dd>
+            </div>
+            <div className="mp-paused-card__stat">
+              <dt className="ui-small student-muted">Answered</dt>
+              <dd className="mp-paused-card__value">
+                {pausedAnswered} / {items.length}
+              </dd>
+            </div>
+            <div className="mp-paused-card__stat">
+              <dt className="ui-small student-muted">Current question</dt>
+              <dd className="mp-paused-card__value">
+                Q {pausedPosInSection} of {pausedSectionSize}
+              </dd>
+            </div>
+          </dl>
+
+          <div className="mp-paused-card__actions">
+            <Button size="lg" className="student-cta" loading={busy} onClick={() => void resumeMock()}>
+              Resume session
+            </Button>
+            {!confirmDiscard ? (
+              <Button
+                variant="danger-ghost"
+                disabled={busy}
+                onClick={() => setConfirmDiscard(true)}
               >
-                <span className="onboard-card__title">{p.title}</span>
-                <span className="onboard-card__meta">{p.meta}</span>
-              </button>
-            );
-          }}
-        </RadioGroup>
-        <Button size="lg" className="student-cta" loading={busy} onClick={() => void start()}>
-          Start timed mock
-        </Button>
-      </section>
+                Discard session
+              </Button>
+            ) : (
+              <div className="mp-confirm-box" role="alert">
+                <p className="ui-small">
+                  Discard this suspended {pausedIsCustom ? 'custom block' : 'mock'}? It will be cleared permanently and won’t appear in Recent mocks or score trends.
+                </p>
+                <div className="student-actions-row">
+                  <Button variant="danger-ghost" loading={busy} onClick={() => void discardMock()}>
+                    Yes, discard session
+                  </Button>
+                  <Button variant="secondary" disabled={busy} onClick={() => setConfirmDiscard(false)}>
+                    Keep paused
+                  </Button>
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+      ) : (
+        <section className="ui-card student-section" aria-label="Choose mock exam">
+          <h2 className="ui-heading">Exam format</h2>
+          <RadioGroup
+            options={PROFILE_IDS}
+            value={profile}
+            onChange={setProfile}
+            className="onboard__choices"
+            aria-label="Exam profile"
+          >
+            {({index, checked, optionProps}) => {
+              const p = PROFILES[index];
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  {...optionProps}
+                  className="onboard-card"
+                  data-selected={checked ? 'true' : undefined}
+                >
+                  <span className="onboard-card__title">{p.title}</span>
+                  <span className="onboard-card__meta">{p.meta}</span>
+                </button>
+              );
+            }}
+          </RadioGroup>
+          <Button size="lg" className="student-cta" loading={busy} onClick={() => void start()}>
+            Start timed mock
+          </Button>
+        </section>
+      )}
 
       {recentList.length >= 2 ? (
         <MockScoreTrend mocks={recentList} showEmptyState={false} className="ui-card" />
@@ -1299,9 +1428,14 @@ export function ServerMockFlow({
                 <span className="ui-num">
                   <strong>{fmtMarks(m.score)}</strong> / {fmtMarks(m.maxScore)}
                 </span>
-                <LinkButton href={`/mock/review/${m.sessionId}`} variant="ghost">
-                  Review
-                </LinkButton>
+                <div className="mp-recent-actions">
+                  <LinkButton href={`/mock/result/${m.sessionId}`} variant="secondary">
+                    Score report
+                  </LinkButton>
+                  <LinkButton href={`/mock/review/${m.sessionId}`} variant="ghost">
+                    Review
+                  </LinkButton>
+                </div>
               </li>
             ))}
           </ul>

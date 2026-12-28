@@ -98,8 +98,14 @@ test('settings wording separates preferences, data and access, omits inert study
   assert.match(src('components/student/SignOutForm.tsx'), /Leave this guest profile/);
   assert.match(page, /<SignOutForm/);
   assert.match(form, /aria-labelledby="prefs-heading"/);
+  assert.match(form, /aria-labelledby="spaced-repetition-heading"/);
   assert.match(form, /aria-labelledby="data-heading"/);
   assert.match(form, /aria-labelledby="access-heading"/);
+  for (const id of ['prefs-heading', 'spaced-repetition-heading', 'data-heading', 'access-heading']) {
+    assert.match(form, new RegExp(`<h2 id="${id}" className="rd-set-group-label">`), `expected semantic h2 for #${id}`);
+  }
+  const screensCss = src('app/styles/redesign-screens.css');
+  assert.match(screensCss, /\.rd-set-group-label\s*\{[^}]*font-family:\s*var\(--font-ui\);/);
   assert.match(form, /Not a sign-in or restore code/);
   assert.match(form, /Preferred study time \(optional\)/);
   assert.doesNotMatch(form, /Saved only\. No reminders yet\./);
@@ -112,17 +118,26 @@ test('settings wording separates preferences, data and access, omits inert study
 
   const progressPage = src('app/(student)/progress/page.tsx');
   assert.match(progressPage, /showMarks=\{profile\?\.showMarks \?\? ov\?\.prefs\?\.showMarks \?\? false\}/);
+  assert.match(progressPage, /conceptCount=\{bundle\?\.conceptCount \?\? ov\?\.concepts\?\.length \?\? 0\}/);
+  assert.doesNotMatch(progressPage, /\bconcepts=\{/);
 
   const progressView = src('components/student/ProgressView.tsx');
   assert.match(progressView, /showMarks && marksLost > 0/);
   assert.match(progressView, /exam=\{exam\}/);
   assert.match(progressView, /showMarks=\{showMarks\}/);
   assert.match(progressView, /<CountdownLinkMeta today=\{home\.today\} examDate=\{examDate\} \/>/);
+  assert.match(progressView, /<InteractiveSubjectRows rows=\{progress\.subjects\} slippingBySubject=\{slippingBySubject\} \/>/);
+  assert.match(progressView, /conceptCount=\{conceptCount \?\? concepts\.length\}/);
+  assert.doesNotMatch(progressView, /home=\{home\}/);
+  assert.doesNotMatch(progressView, /concepts=\{concepts\}/);
 
   const coach = src('components/student/CalibrationCoach.tsx');
   assert.doesNotMatch(coach, /<h2[^>]*>Calibration coach<\/h2>/);
   assert.match(coach, /toCalibrationExam\(savedExam\)/);
   assert.match(coach, /showMarks \? \(/);
+  assert.match(coach, /\/settings\/export\/anki\?format=tsv/);
+  assert.match(coach, /\/settings\/export\/anki'/);
+  assert.match(coach, /x-recall-card-count/);
 });
 
 test('the recheck opens when the server says so, to the minute', () => {
@@ -165,7 +180,7 @@ test('My tests defaults to a unified Tests hub with timed mocks and external GTs
   assert.match(view, /export function parseTab[\s\S]*?return 'gts';/);
   assert.match(view, /href="\/mock"/);
   assert.match(view, /Start timed mock/);
-  assert.match(view, /href=\{`\/mock\/review\/\$\{m\.sessionId\}`\}/);
+  assert.match(view, /href=\{`\/mock\/result\/\$\{m\.sessionId\}`\}/);
   assert.match(view, /href=\{`\/receipt\/\$\{g\.gtId\}`\}/);
 });
 
@@ -330,7 +345,7 @@ test('targeted QuizFlow callers supply explicit origin metadata and BankSummary 
   );
   assert.match(
     practicePage,
-    /const back = fromMock[\s\S]*href:\s*`\/mock\/review\/\$\{fromMock\}`[\s\S]*href:\s*'\/mock'[\s\S]*href:\s*'\/progress'[\s\S]*<QuizFlow[\s\S]*origin=\{back\}/,
+    /const back = fromMock[\s\S]*href:\s*`\/mock\/review\/\$\{fromMock\}\?\$\{reviewReturnQuery\}`[\s\S]*href:\s*'\/mock'[\s\S]*href:\s*'\/progress'[\s\S]*<QuizFlow[\s\S]*origin=\{back\}/,
     'Mock drill sets (?mock=<id>) and day-30 recheck drops (?recheck=dropped) must pass origin={back}',
   );
 
@@ -414,15 +429,17 @@ test('practice, study, and paused-cards screens use plain-language Skip today / 
   assert.doesNotMatch(shell, />Suspend</);
   assert.doesNotMatch(shell, /Burying…|Suspending…/);
 
+  const practiceSessionLib = src('lib/practice-session.mjs');
+  assert.match(practiceSessionLib, /Skipped until tomorrow\./);
+  assert.match(practiceSessionLib, /Card paused\./);
+
   const study = src('components/student/StudyFlow.tsx');
   assert.doesNotMatch(study, /'Bury'|'Suspend'|Burying…|Suspending…/);
-  assert.match(study, /Skipped until tomorrow\./);
-  assert.match(study, /Card paused\./);
+  assert.match(study, /deferPracticeItem\(/);
   assert.match(study, /announcePolite/);
 
   const quiz = src('components/student/QuizFlow.tsx');
-  assert.match(quiz, /Skipped until tomorrow\./);
-  assert.match(quiz, /Card paused\./);
+  assert.match(quiz, /deferPracticeItem\(/);
   assert.match(quiz, /announcePolite/);
 
   const banner = src('components/student/SessionActionBanner.tsx');
@@ -470,6 +487,8 @@ test('RootLayout hydrates theme and text-size cookies without FOUC and practice/
   assert.match(src('components/student/FocusHeader.tsx'), /<ReadingControlsButton/);
   assert.match(src('components/student/ServerMockFlow.tsx'), /<ReadingControlsButton/);
   assert.match(src('components/student/ProfileScope.tsx'), /APPEARANCE_KEYS/);
-  assert.match(src('components/student/usePracticeSession.ts'), /data-reading-popover="true"/);
-  assert.match(src('components/student/useReviewShortcuts.ts'), /data-reading-popover="true"/);
+  assert.match(src('components/student/shortcut-guards.ts'), /data-reading-popover="true"/);
+  assert.match(src('components/student/usePracticeSession.ts'), /isReadingPopoverFocused\(/);
+  assert.match(src('components/student/useReviewShortcuts.ts'), /isReadingPopoverFocused\(/);
+  assert.match(src('components/student/MockReviewClient.tsx'), /hasOpenModal\(/);
 });

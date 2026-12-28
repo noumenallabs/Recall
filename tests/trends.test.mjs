@@ -8,6 +8,8 @@ import {
   MAX_MOCKS_IN_TREND,
   MIN_ACTIVE_DAYS_FOR_TREND,
   MIN_MOCKS_FOR_TREND,
+  MOCK_TREND_MODES,
+  resolveDefaultMockTrendMode,
 } from '../lib/trends.ts';
 
 const src = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
@@ -100,7 +102,7 @@ test('buildMockTrajectory orders chronologically, caps at 10 mocks, and computes
   // Oldest of the 10 most recent is sess-03 (Nov 12), newest is sess-12 (Nov 21)
   assert.equal(pts[0].sessionId, 'sess-03');
   assert.equal(pts[pts.length - 1].sessionId, 'sess-12');
-  assert.equal(pts[0].reviewHref, '/mock/review/sess-03');
+  assert.equal(pts[0].reviewHref, '/mock/result/sess-03');
   assert.ok(pts.length >= MIN_MOCKS_FOR_TREND);
 
   // Negative score clamps plotPercentage to 0 while keeping raw percentage
@@ -111,6 +113,55 @@ test('buildMockTrajectory orders chronologically, caps at 10 mocks, and computes
   assert.equal(formatMockMarks(480), '480');
 });
 
+test('buildMockTrajectory filters full mocks vs custom blocks and assigns distinct modeLabel values', () => {
+  // 20 mixed rows: 10 full mocks interleaved with 10 custom blocks
+  const mixed = Array.from({length: 20}, (_, i) => {
+    const isCustom = i % 2 === 1;
+    return {
+      sessionId: `mix-${String(i + 1).padStart(2, '0')}`,
+      profileId: i % 4 === 0 ? 'ini-cet' : 'neet-pg',
+      customBlock: isCustom
+        ? {subjects: ['Anatomy'], sources: ['all'], count: 20, minutes: 20, subjectSummary: 'Anatomy'}
+        : null,
+      startedAt: `2026-12-${String(1 + i).padStart(2, '0')}T06:00:00Z`,
+      submittedAt: `2026-12-${String(1 + i).padStart(2, '0')}T09:00:00Z`,
+      score: isCustom ? 64 : 480 + i * 5,
+      maxScore: isCustom ? 80 : 720,
+      correct: isCustom ? 17 : 125,
+      wrong: isCustom ? 3 : 20,
+      skipped: 0,
+      totalItems: isCustom ? 20 : 180,
+    };
+  });
+
+  // Full mocks filter retains all 10 full mocks even when interleaved with 10 custom blocks
+  const fullOnly = buildMockTrajectory(mixed, MAX_MOCKS_IN_TREND, 'full');
+  assert.equal(fullOnly.length, 10);
+  assert.ok(fullOnly.every((p) => !p.isCustomBlock));
+  assert.ok(fullOnly.every((p) => p.modeLabel === 'NEET-PG' || p.modeLabel === 'INI-CET'));
+
+  // Custom blocks filter returns only custom blocks with distinct 'Custom' modeLabel
+  const customOnly = buildMockTrajectory(mixed, MAX_MOCKS_IN_TREND, 'custom');
+  assert.equal(customOnly.length, 10);
+  assert.ok(customOnly.every((p) => p.isCustomBlock));
+  assert.ok(customOnly.every((p) => p.modeLabel === 'Custom'));
+  assert.equal(customOnly[0].subjectSummary, 'Anatomy');
+
+  // All filter keeps both modes and never gives custom blocks identical modeLabel as full mocks
+  const all = buildMockTrajectory(mixed, MAX_MOCKS_IN_TREND, 'all');
+  assert.equal(all.length, 10);
+  for (const pt of all) {
+    if (pt.isCustomBlock) assert.equal(pt.modeLabel, 'Custom');
+    else assert.equal(pt.modeLabel, pt.profileLabel);
+  }
+
+  // Default mode resolution: 'full' when >= 2 full mocks exist, otherwise 'all'
+  assert.equal(resolveDefaultMockTrendMode(mixed), 'full');
+  assert.equal(resolveDefaultMockTrendMode([mixed[0], mixed[1], mixed[3]]), 'all');
+  assert.equal(resolveDefaultMockTrendMode([mixed[1], mixed[3]]), 'all');
+  assert.deepEqual(MOCK_TREND_MODES.map((m) => m.id), ['full', 'custom', 'all']);
+});
+
 test('Trends tab and charts satisfy accessibility, linking, and integration contracts', () => {
   const tabs = src('components/student/ProgressTabs.tsx');
   assert.match(tabs, /id:\s*'trends'/);
@@ -118,17 +169,33 @@ test('Trends tab and charts satisfy accessibility, linking, and integration cont
   assert.match(tabs, /<AccuracyTrend\b/);
   assert.match(tabs, /<MockScoreTrend\b/);
 
+  const frame = src('components/student/charts/TrendChartFrame.tsx');
+  assert.match(frame, /role="img"/);
+  assert.match(frame, /aria-describedby=\{table \? tableSummaryId : undefined\}/);
+  assert.match(frame, /<details className="chart-table ms2-trend__table">/);
+  assert.match(frame, /<summary id=\{tableSummaryId\}>\{tableSummaryLabel\}<\/summary>/);
+
   const acc = src('components/student/charts/AccuracyTrend.tsx');
   assert.match(acc, /defaultWindow\s*=\s*30/);
+  assert.match(acc, /<TrendChartFrame\b/);
   assert.match(acc, /<Chip[\s\S]*?selected=\{windowDays === w\}/);
-  assert.match(acc, /<details className="chart-table/);
-  assert.match(acc, /<summary id=\{tableSummaryId\}>Show as table<\/summary>/);
-  assert.match(acc, /tabIndex=\{0\}/);
+  assert.match(acc, /type="range"/);
+  assert.match(acc, /aria-label="Previous day"/);
+  assert.match(acc, /aria-label="Next day"/);
+  assert.match(acc, /useAnnouncer/);
+  assert.doesNotMatch(acc, /tabIndex=\{0\}/, 'AccuracyTrend must not nest focusable SVG nodes');
+  assert.doesNotMatch(acc, /role="button"/, 'AccuracyTrend must not nest role="button" inside SVG');
 
   const mockChart = src('components/student/charts/MockScoreTrend.tsx');
-  assert.match(mockChart, /href=\{pt\.reviewHref\}/);
-  assert.match(mockChart, /<details className="chart-table/);
-  assert.match(mockChart, /<summary id=\{tableSummaryId\}>Show as table<\/summary>/);
+  assert.match(mockChart, /<Chip[\s\S]*?selected=\{activeMode === m\.id\}/);
+  assert.doesNotMatch(mockChart, /role="button"/, 'MockScoreTrend must not nest role="button" inside SVG');
+  assert.match(mockChart, /<TrendChartFrame\b/);
+  assert.match(mockChart, /aria-label="Previous mock"/);
+  assert.match(mockChart, /aria-label="Next mock"/);
+  assert.match(mockChart, /<LinkButton[\s\S]*?href=\{activePoint\.reviewHref\}/);
+  assert.match(mockChart, /<LinkButton[\s\S]*?href=\{pt\.reviewHref\}/);
+  assert.match(mockChart, /useAnnouncer/);
+  assert.doesNotMatch(mockChart, /<a\b[^>]*className="ms2-trend__link"/, 'MockScoreTrend must not nest <a> links inside SVG');
 
   const mockFlow = src('components/student/ServerMockFlow.tsx');
   assert.match(mockFlow, /recentList\.length >= 2/);

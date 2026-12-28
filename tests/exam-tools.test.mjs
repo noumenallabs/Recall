@@ -203,9 +203,11 @@ test('FocusHeader and ServerMockFlow render ExamTools without breaking offline c
   assert.match(examToolsSrc, /aria-keyshortcuts=\{keyShortcuts\.labs\}/);
   assert.match(examToolsSrc, /aria-keyshortcuts=\{keyShortcuts\.calc\}/);
   assert.match(examToolsSrc, /\(min-width:\s*960px\)/);
+  assert.match(examToolsSrc, /function\s+ExamToolShell\b/);
+  assert.match(examToolsSrc, /<Sheet\b[\s\S]*dataExamTool=\{dataTool\}/);
 
   const labPanelSrc = src('components/student/LabReferencePanel.tsx');
-  assert.match(labPanelSrc, /<Sheet\b[^>]*dataExamTool="labs"/);
+  assert.doesNotMatch(labPanelSrc, /<Sheet\b/);
   assert.match(labPanelSrc, /tabIndex=\{0\}/);
   assert.match(labPanelSrc, /useAnnouncer/);
   assert.doesNotMatch(labPanelSrc, /fetch\(/);
@@ -213,17 +215,36 @@ test('FocusHeader and ServerMockFlow render ExamTools without breaking offline c
   const sheetSrc = src('components/ui/Sheet.tsx');
   assert.match(sheetSrc, /data-exam-tool=\{dataExamTool\}/);
 
+  const shortcutGuardsSrc = src('components/student/shortcut-guards.ts');
+  assert.match(shortcutGuardsSrc, /\[data-exam-tool="calculator"\],\[data-exam-tool="labs"\]/);
+  assert.match(shortcutGuardsSrc, /dialog\[open\]/);
+  assert.match(shortcutGuardsSrc, /\[role="dialog"\]\[aria-modal="true"\]/);
+  assert.match(shortcutGuardsSrc, /\[data-reading-popover="true"\]/);
+  assert.match(shortcutGuardsSrc, /\[data-highlight-mode="true"\]/);
+  assert.match(shortcutGuardsSrc, /document\.activeElement instanceof HTMLElement/);
+  assert.doesNotMatch(shortcutGuardsSrc, /data-exam-tool="labs-search"/);
+
   const reviewShortcutsSrc = src('components/student/useReviewShortcuts.ts');
-  assert.match(reviewShortcutsSrc, /\[data-exam-tool="calculator"\],\[data-exam-tool="labs"\]/);
+  assert.match(reviewShortcutsSrc, /from '\.\/shortcut-guards'/);
+  assert.match(reviewShortcutsSrc, /isExamToolTarget\(/);
+  assert.match(reviewShortcutsSrc, /hasOpenModal\(/);
+  assert.match(reviewShortcutsSrc, /isHighlightModeActive\(/);
   assert.doesNotMatch(reviewShortcutsSrc, /data-exam-tool="labs-search"/);
 
   const practiceSessionSrc = src('components/student/usePracticeSession.ts');
-  assert.match(practiceSessionSrc, /\[data-exam-tool="calculator"\],\[data-exam-tool="labs"\]/);
-  assert.match(practiceSessionSrc, /document\.activeElement instanceof HTMLElement/);
+  assert.match(practiceSessionSrc, /from '\.\/shortcut-guards'/);
+  assert.match(practiceSessionSrc, /isExamToolTarget\(/);
+  assert.match(practiceSessionSrc, /hasOpenModal\(/);
+  assert.match(practiceSessionSrc, /isHighlightModeActive\(/);
   assert.doesNotMatch(practiceSessionSrc, /data-exam-tool="labs-search"/);
 
+  assert.match(examToolsSrc, /from '\.\/shortcut-guards'/);
+  assert.match(examToolsSrc, /hasOpenNonToolModal\(/);
+  assert.match(examToolsSrc, /isReadingPopoverFocused\(/);
+  assert.match(examToolsSrc, /isHighlightModeActive\(/);
+
   const calcSrc = src('components/student/BasicCalculator.tsx');
-  assert.match(calcSrc, /<Sheet\b/);
+  assert.doesNotMatch(calcSrc, /<Sheet\b/);
   assert.doesNotMatch(calcSrc, /fetch\(/);
 });
 
@@ -240,6 +261,41 @@ test('LabReferencePanel reuses SegmentedTabs, FocusHeader groups actions, and CS
   assert.doesNotMatch(css, /\.q2-reading\s*\{[^}]*margin-right:\s*-6px/);
   assert.match(css, /main\.student-main:has\(\.et-drawer\)\s*\{[^}]*max-width:/);
   assert.match(css, /\.student-main:has\(\.student-sticky\)\s+\.et-calc-popover\s*\{[^}]*bottom:\s*calc\(var\(--sticky-footer-h,\s*132px\)\s*\+\s*var\(--space-3\)\)/);
+});
+
+test('exam-tool overlays declare dvh height fallbacks, scroll containment, and close-button active feedback', () => {
+  const css = src('app/styles/redesign-question.css');
+
+  const labListBlock = css.match(/(?:^|\n)\.et-lab-list\s*(?:,[^{}]*)?\{([^}]*)\}/)?.[1] ?? '';
+  assert.ok(labListBlock, 'Expected .et-lab-list rule in app/styles/redesign-question.css');
+  assert.match(labListBlock, /overscroll-behavior\s*:\s*contain\s*;/);
+
+  const sheetLabListBlock = css.match(/\.et-sheet\s+\.et-lab-list\s*(?:,[^{}]*)?\{([^}]*)\}/)?.[1] ?? '';
+  assert.ok(sheetLabListBlock, 'Expected .et-sheet .et-lab-list rule in app/styles/redesign-question.css');
+  assert.match(sheetLabListBlock, /max-height\s*:\s*55vh\s*;\s*max-height\s*:\s*55dvh\s*;/);
+
+  const calcPopoverBlock = css.match(/(?:^|\n)\.et-calc-popover\s*\{([^}]*)\}/)?.[1] ?? '';
+  assert.ok(calcPopoverBlock, 'Expected .et-calc-popover rule in app/styles/redesign-question.css');
+  assert.match(
+    calcPopoverBlock,
+    /max-height\s*:\s*calc\(100vh\s*-\s*var\(--nav-h\)\s*-\s*var\(--space-6\)\)\s*;\s*max-height\s*:\s*calc\(100dvh\s*-\s*var\(--nav-h\)\s*-\s*var\(--space-6\)\)\s*;/,
+  );
+
+  const stickyCalcPopoverBlock =
+    css.match(/\.student-main:has\(\.student-sticky\)\s+\.et-calc-popover\s*\{([^}]*)\}/)?.[1] ?? '';
+  assert.ok(stickyCalcPopoverBlock, 'Expected .student-main:has(.student-sticky) .et-calc-popover rule');
+  assert.match(
+    stickyCalcPopoverBlock,
+    /max-height\s*:\s*calc\(100vh\s*-\s*var\(--nav-h\)\s*-\s*var\(--sticky-footer-h,\s*132px\)\s*-\s*var\(--space-5\)\)\s*;\s*max-height\s*:\s*calc\(100dvh\s*-\s*var\(--nav-h\)\s*-\s*var\(--sticky-footer-h,\s*132px\)\s*-\s*var\(--space-5\)\)\s*;/,
+  );
+
+  const calcBodyBlock = css.match(/(?:^|\n)\.et-calc-body\s*(?:,[^{}]*)?\{([^}]*)\}/)?.[1] ?? '';
+  assert.ok(calcBodyBlock, 'Expected .et-calc-body rule in app/styles/redesign-question.css');
+  assert.match(calcBodyBlock, /overscroll-behavior\s*:\s*contain\s*;/);
+
+  const closeActiveBlock = css.match(/\.et-panel-close:active\s*\{([^}]*)\}/)?.[1] ?? '';
+  assert.ok(closeActiveBlock, 'Expected .et-panel-close:active rule in app/styles/redesign-question.css');
+  assert.match(closeActiveBlock, /transform\s*:\s*translateY\(1px\)\s*;/);
 });
 
 test('exam-tools-a11y gates Shift+L and Shift+C by shortcutsEnabled while keeping Escape active', () => {
@@ -304,6 +360,40 @@ test('exam-tools-a11y gates Shift+L and Shift+C by shortcutsEnabled while keepin
     resolveExamToolShortcut({key: 'Escape'}, {labsOpen: false, calcOpen: false, shortcutsEnabled: false}),
     null,
   );
+
+  // Foreground modal, reading popover, highlight mode, or defaultPrevented blocks Escape, Shift+L, and Shift+C.
+  for (const guard of [
+    {isModalOpen: true},
+    {isReadingPopoverOpen: true},
+    {isHighlightMode: true},
+    {defaultPrevented: true},
+  ]) {
+    const label = Object.keys(guard)[0];
+    assert.equal(
+      resolveExamToolShortcut(
+        {key: 'Escape', focusInLabs: true, ...guard},
+        {labsOpen: true, calcOpen: true, lastOpened: 'labs', shortcutsEnabled: true},
+      ),
+      null,
+      `Escape should be ignored when ${label} is true`,
+    );
+    assert.equal(
+      resolveExamToolShortcut(
+        {key: 'L', shiftKey: true, ...guard},
+        {labsOpen: false, calcOpen: false, shortcutsEnabled: true},
+      ),
+      null,
+      `Shift+L should be ignored when ${label} is true`,
+    );
+    assert.equal(
+      resolveExamToolShortcut(
+        {key: 'C', shiftKey: true, ...guard},
+        {labsOpen: false, calcOpen: false, shortcutsEnabled: true},
+      ),
+      null,
+      `Shift+C should be ignored when ${label} is true`,
+    );
+  }
 });
 
 test('resolveCalculatorKey passes Enter through on buttons while keeping container Enter and = active', () => {
@@ -401,12 +491,15 @@ test('ExamTools lazy-loads panels on demand and panels short-circuit while close
   );
   assert.match(examToolsSrc, /import\(['"]\.\/LabReferencePanel['"]\)/);
   assert.match(examToolsSrc, /import\(['"]\.\/BasicCalculator['"]\)/);
-  assert.match(examToolsSrc, /const\s+LabReferencePanel\s*=\s*dynamic\([\s\S]*?ssr:\s*false/);
-  assert.match(examToolsSrc, /const\s+BasicCalculator\s*=\s*dynamic\([\s\S]*?ssr:\s*false/);
+  assert.match(examToolsSrc, /const\s+LabReferencePanel\s*=\s*dynamic\([\s\S]*?ssr:\s*false[\s\S]*?loading:\s*\(\)\s*=>\s*<LabsPanelSkeleton\s*\/>/);
+  assert.match(examToolsSrc, /const\s+BasicCalculator\s*=\s*dynamic\([\s\S]*?ssr:\s*false[\s\S]*?loading:\s*\(\)\s*=>\s*<CalculatorPanelSkeleton\s*\/>/);
+  assert.match(examToolsSrc, /<ExamToolShell[\s\S]*variant="labs"[\s\S]*<ExamToolErrorBoundary/);
+  assert.match(examToolsSrc, /<ExamToolShell[\s\S]*variant="calc"[\s\S]*<ExamToolErrorBoundary/);
   assert.match(examToolsSrc, /\{labsOpen\s*\?/);
   assert.match(examToolsSrc, /\{calcOpen\s*\?/);
   assert.match(examToolsSrc, /getDerivedStateFromError/);
   assert.match(examToolsSrc, /requestIdleCallback/);
+  assert.match(examToolsSrc, /window\.addEventListener\(['"]online['"]/);
 
   const labPanelSrc = src('components/student/LabReferencePanel.tsx');
   const labGuardIdx = labPanelSrc.indexOf('if (!open) return {groups: [], matchCount: 0};');
@@ -415,18 +508,16 @@ test('ExamTools lazy-loads panels on demand and panels short-circuit while close
     'LabReferencePanel must short-circuit when !open before calling filterLabValues');
   const labRenderGuardIdx = labPanelSrc.indexOf('if (!open) return null;');
   const labBodyIdx = labPanelSrc.indexOf('const body =');
-  const labSheetIdx = labPanelSrc.indexOf('<Sheet');
   assert.ok(
-    labRenderGuardIdx !== -1 && labRenderGuardIdx < labBodyIdx && labRenderGuardIdx < labSheetIdx,
-    'LabReferencePanel must return null when !open before constructing body JSX or mobile Sheet',
+    labRenderGuardIdx !== -1 && labRenderGuardIdx < labBodyIdx,
+    'LabReferencePanel must return null when !open before constructing body JSX',
   );
 
   const calcSrc = src('components/student/BasicCalculator.tsx');
   const calcRenderGuardIdx = calcSrc.indexOf('if (!open) return null;');
   const calcContentIdx = calcSrc.indexOf('const content =');
-  const calcSheetIdx = calcSrc.indexOf('<Sheet');
   assert.ok(
-    calcRenderGuardIdx !== -1 && calcRenderGuardIdx < calcContentIdx && calcRenderGuardIdx < calcSheetIdx,
-    'BasicCalculator must return null when !open before constructing keypad JSX or mobile Sheet',
+    calcRenderGuardIdx !== -1 && calcRenderGuardIdx < calcContentIdx,
+    'BasicCalculator must return null when !open before constructing keypad JSX',
   );
 });

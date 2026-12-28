@@ -53,7 +53,7 @@ test('Settings theme and text size controls persist across reload without FOUC a
 test('Practice header reading controls scale .q2-stem across S/M/L, pause shortcuts while open, and dismiss on Escape', async ({page}) => {
   await page.goto('/preview/practice');
 
-  const trigger = page.getByRole('button', {name: 'Reading controls'});
+  const trigger = page.getByRole('button', {name: 'Reading controls', exact: true});
   await expect(trigger).toBeVisible();
   await expect(trigger).toHaveAttribute('aria-expanded', 'false');
 
@@ -115,6 +115,85 @@ test('Practice header reading controls scale .q2-stem across S/M/L, pause shortc
 
   // After closing the popover, single-key answer shortcuts work again.
   await page.keyboard.press('1');
+  await expect(firstOption).toHaveAttribute('aria-checked', 'true');
+});
+
+test('Reading controls popover exposes heading + Close button, restores focus on Close, dismisses on Tab exit without stealing focus, and tolerates Safari pointer focusout', async ({page}) => {
+  await page.goto('/preview/practice');
+
+  const trigger = page.getByRole('button', {name: 'Reading controls', exact: true});
+  const popover = page.getByRole('dialog', {name: 'Reading controls'});
+  const firstOption = page.getByRole('radio', {name: /Fixture option one/});
+
+  // 1. Open popover: heading is linked via aria-labelledby, Close button meets 44x44 touch target, and focus moves inside.
+  await trigger.click();
+  await expect(popover).toBeVisible();
+  const heading = popover.getByRole('heading', {name: 'Reading controls'});
+  await expect(heading).toBeVisible();
+  const labelledBy = await popover.getAttribute('aria-labelledby');
+  expect(labelledBy).toBeTruthy();
+  await expect(heading).toHaveAttribute('id', labelledBy!);
+
+  const closeBtn = popover.getByRole('button', {name: 'Close reading controls'});
+  await expect(closeBtn).toBeVisible();
+  await expect(closeBtn).toBeFocused();
+  const closeBox = await closeBtn.boundingBox();
+  expect(closeBox).not.toBeNull();
+  expect(closeBox!.width).toBeGreaterThanOrEqual(44);
+  expect(closeBox!.height).toBeGreaterThanOrEqual(44);
+
+  // 2. Safari pointer-click quirk: pointerdown inside popover followed by focusout with relatedTarget=null keeps popover open.
+  await page.evaluate(() => {
+    const darkBtn = document.querySelector<HTMLElement>('[data-reading-popover="true"] [role="radio"]');
+    const wrap = document.querySelector<HTMLElement>('.q2-reading');
+    if (!darkBtn || !wrap) throw new Error('Expected reading controls elements');
+    darkBtn.dispatchEvent(new PointerEvent('pointerdown', {bubbles: true}));
+    wrap.dispatchEvent(new FocusEvent('focusout', {bubbles: true, relatedTarget: null}));
+    window.dispatchEvent(new PointerEvent('pointerup', {bubbles: true}));
+  });
+  await expect(popover).toBeVisible();
+
+  // Clicking Dark and L keeps the popover open.
+  await popover.getByRole('radio', {name: 'Dark', exact: true}).click();
+  await expect(popover).toBeVisible();
+  await popover.getByRole('radio', {name: 'L', exact: true}).click();
+  await expect(popover).toBeVisible();
+
+  // 3. Activating Close button closes the popover, restores focus to Aa trigger, and unlocks shortcuts immediately.
+  await closeBtn.click();
+  await expect(popover).toBeHidden();
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  await expect(trigger).toBeFocused();
+
+  await page.keyboard.press('Shift+H');
+  await expect(page.locator('[data-highlight-mode="true"]')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('[data-highlight-mode="true"]')).toHaveCount(0);
+
+  // 4. Tabbing past the last control inside the popover closes it immediately without stealing focus back to Aa.
+  await trigger.click();
+  await expect(popover).toBeVisible();
+  await expect(closeBtn).toBeFocused();
+  // Close -> Theme radiogroup -> Text size radiogroup -> Timer radiogroup -> next page control outside wrapper.
+  await page.keyboard.press('Tab');
+  await expect(popover).toBeVisible();
+  await page.keyboard.press('Tab');
+  await expect(popover).toBeVisible();
+  await page.keyboard.press('Tab');
+  await expect(popover).toBeVisible();
+  await page.keyboard.press('Tab');
+
+  await expect(popover).toBeHidden();
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  await expect(trigger).not.toBeFocused();
+  const activeOutsideWrap = await page.evaluate(() => {
+    const el = document.activeElement;
+    return Boolean(el && el !== document.body && !el.closest('.q2-reading'));
+  });
+  expect(activeOutsideWrap).toBe(true);
+
+  // 5. Session shortcuts work immediately on the next keypress after Tab exit.
+  await page.keyboard.press('a');
   await expect(firstOption).toHaveAttribute('aria-checked', 'true');
 });
 

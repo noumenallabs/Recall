@@ -7,7 +7,7 @@ import {EmptyState} from '../ui/EmptyState';
 import {SelectField} from '../ui/Field';
 import type {Confidence} from '../ui/ConfidenceStrip';
 import type {Graded, HuntItem, Subject} from '../../lib/traps';
-import {applyOptionElimination, applyOptionSelection, type TextRange} from '../../lib/question-tools';
+import {applyOptionElimination, applyOptionSelection} from '../../lib/question-tools';
 import {newRequestKey} from './actions';
 import {useStudentActions} from './actions-context';
 import {FocusHeader} from './FocusHeader';
@@ -15,7 +15,7 @@ import {ReviewProvenance} from './ReviewProvenance';
 import {PracticeSessionShell, PracticeSessionSummary} from './PracticeSessionShell';
 import {usePracticeSession} from './usePracticeSession';
 import {todayLocal} from './format';
-import {ExaminerScoreMark} from '../svg/Charts';
+import {ExaminerScoreMark} from '../svg/ExaminerScoreMark';
 import {EmptyArtwork} from '../svg/EditorialArt';
 import {HuntReticleMark, TrapTransitionGlyph} from '../svg/ExamPrimitives';
 
@@ -40,7 +40,6 @@ export function HuntFlow({
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<number[]>([]);
   const [eliminated, setEliminated] = useState<number[]>([]);
-  const [highlights, setHighlights] = useState<TextRange[]>([]);
   const [confidence, setConfidence] = useState<Confidence | null>(null);
   const [reveal, setReveal] = useState<Graded | null>(null);
   const [answers, setAnswers] = useState<Answer[]>([]);
@@ -96,7 +95,6 @@ export function HuntFlow({
     session.resetForNextQuestion();
     setSelected([]);
     setEliminated([]);
-    setHighlights([]);
     setSkippable(false);
     setConfidence(null);
     setReveal(null);
@@ -121,13 +119,7 @@ export function HuntFlow({
     const r = await act.answerAction(payload);
     sending.current = false;
     setBusy(false);
-    if (!r.ok) {
-      setError(session.handleAnswerFailure(payload, r));
-      setSkippable('skippable' in r && Boolean(r.skippable));
-      return;
-    }
-    session.setSyncState('saved');
-    session.hydrateRevealMeta(item.itemId, {saved: r.data.saved, note: r.data.note, tags: r.data.tags});
+    if (!session.applyAnswerResult(payload, r, {setError, setSkippable}) || !r.ok) return;
     setReveal(r.data);
     setAnswers((list) => [
       ...list,
@@ -164,6 +156,7 @@ export function HuntFlow({
     preview,
     active: phase === 'asking' && Boolean(currentItem),
     itemId: currentItem?.itemId ?? null,
+    versionId: currentItem?.versionId ?? null,
     optionCount: currentItem?.options.length ?? 0,
     askConfidence: true,
     selectedCount: selected.length,
@@ -178,6 +171,7 @@ export function HuntFlow({
       void check();
     },
     onAdvance: advance,
+    onRenewGuestStart: () => setError(null),
   });
 
   async function addToTraps() {
@@ -248,9 +242,9 @@ export function HuntFlow({
     return (
       <div className="student-stack focus-session">
         <FocusHeader label="Subject practice" mode="hunt" />
-        <div style={{display: 'inline-flex', alignItems: 'center', gap: 10}}>
+        <div className="student-heading-row">
           <HuntReticleMark size={28} />
-          <h1 className="student-h1" style={{margin: 0}}>Subject practice</h1>
+          <h1 className="student-h1">Subject practice</h1>
         </div>
         <p className="student-muted">Five questions from one subject. You’ll say how sure you were on each.</p>
         <SelectField label="Subject" value={subject} onChange={(e) => setSubject(e.target.value as Subject)}>
@@ -273,7 +267,7 @@ export function HuntFlow({
       <div className="student-stack focus-session">
         <FocusHeader label="Subject practice" mode="hunt" />
         <h1 className="student-h1">Subject practice</h1>
-        <div style={{margin: '8px 0'}}><EmptyArtwork variant="cleared" /></div>
+        <div className="student-art-slot"><EmptyArtwork variant="cleared" /></div>
         <EmptyState
           title={`No questions to show in ${subject} right now.`}
           body="Subject practice shows reviewed questions you haven’t answered in the last 14 days. Try another subject; questions you missed also come back in today’s paper."
@@ -328,7 +322,7 @@ export function HuntFlow({
                     )
                   }
                 >
-                  <span style={{display: 'inline-flex', alignItems: 'center', gap: 6}}>
+                  <span className="student-chip-inner">
                     <TrapTransitionGlyph size={20} />
                     <span>{a.title}</span>
                   </span>
@@ -362,7 +356,6 @@ export function HuntFlow({
 
   return (
     <PracticeSessionShell
-      questionRoot={session.questionRoot}
       headerLabel="Subject practice progress"
       done={reveal ? index + 1 : index}
       current={index}
@@ -378,7 +371,9 @@ export function HuntFlow({
       options={item.options}
       selected={selected}
       eliminated={eliminated}
-      highlights={highlights}
+      highlights={session.highlights.stem}
+      rationaleHighlights={session.highlights.rationales}
+      highlightSyncStatus={session.highlightSyncStatus}
       multiple={item.selectionKind === 'multiple'}
       stemRef={stem}
       stemLabel={'Question ' + (index + 1) + ' of ' + items.length}
@@ -389,8 +384,16 @@ export function HuntFlow({
       onSelect={selectOption}
       onToggleEliminate={toggleEliminate}
       onChangeHighlights={(next) => {
-        if (!reveal) setHighlights(next);
+        session.updateStemHighlights(item.itemId, item.versionId, next);
       }}
+      onChangeRationaleHighlights={(optionIndex, next) => {
+        session.updateRationaleHighlights(item.itemId, item.versionId, optionIndex, next);
+      }}
+      onAddToNote={(snippet, currentDraft) => {
+        void session.appendToNote(item.itemId, snippet, currentDraft);
+      }}
+      noteCaptureNotice={session.noteCaptureNotice}
+      noteAppendRequest={session.noteAppendRequest}
       onConfidence={(value) => {
         if (answerKey.current) return;
         setConfidence(value);
@@ -399,39 +402,7 @@ export function HuntFlow({
       preview={preview}
       act={act}
       intervalPreview={session.intervalPreview}
-      saved={session.savedIds.has(item.itemId)}
-      onToggleSave={() => void session.toggleSave(item.itemId)}
-      saveBusy={session.saveBusy}
-      saveError={session.saveError}
-      bookmarkTags={session.bookmarkTags}
-      assignedTags={session.itemTagsByItemId[item.itemId] ?? reveal?.tags ?? []}
-      tagBusyByKey={session.tagBusyByKey}
-      tagError={session.tagError}
-      onToggleTag={(tagKey) => session.toggleItemTag(item.itemId, tagKey)}
-      onCreateTag={(label) => session.createAndAttachTag(item.itemId, label)}
-      queuedCount={session.queuedCount}
-      queuedVersionChanged={session.queuedVersionChanged}
-      sessionExpired={session.sessionExpired}
-      useGuestRenewal={session.canRenewGuest || !session.canEmailSignIn}
-      renewBusy={session.renewBusy}
-      renewError={session.renewError}
-      onRenewGuest={() => {
-        setError(null);
-        void session.renewGuestAndFlush();
-      }}
-      syncState={session.syncState}
-      flushing={session.flushing}
-      onFlushQueued={() => void session.flushQueued()}
-      sourcesOpen={session.sourcesOpen}
-      reportOpen={session.reportOpen}
-      noteOpen={session.noteOpen}
-      note={session.notesByItemId[item.itemId] ?? reveal?.note ?? null}
-      noteBusy={session.noteBusy}
-      noteError={session.noteError}
-      onToggleSources={session.toggleSources}
-      onToggleReport={session.toggleReport}
-      onToggleNote={session.toggleNote}
-      onSaveNote={(text) => session.saveNote(item.itemId, text)}
+      session={session.shellProps}
       afterQuestion={reveal ? <p className="ui-small student-muted">This question is about {item.title}.</p> : null}
       error={error}
       skippable={skippable}
