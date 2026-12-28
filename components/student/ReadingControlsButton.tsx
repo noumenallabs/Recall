@@ -1,6 +1,7 @@
 'use client';
 
 import {useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore} from 'react';
+import {X} from 'lucide-react';
 import {SegmentedTabs} from '../ui/SegmentedTabs';
 import {
   readTextSizePref,
@@ -37,37 +38,82 @@ const getServerTextSize = (): TextSizePref => 'm';
 export function ReadingControlsButton({preview = false}: {preview?: boolean}) {
   const [open, setOpen] = useState(false);
   const popoverId = useId();
+  const titleId = useId();
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const popoverRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const pointerDownInsideRef = useRef(false);
 
   const theme = useSyncExternalStore(subscribeReadingPrefs, readThemePref, getServerTheme);
   const textSize = useSyncExternalStore(subscribeReadingPrefs, readTextSizePref, getServerTextSize);
 
+  function closeAndRestoreFocus() {
+    setOpen(false);
+    triggerRef.current?.focus();
+  }
+
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      pointerDownInsideRef.current = false;
+      return;
+    }
+
+    // Move keyboard focus into the popover when it opens.
+    closeBtnRef.current?.focus();
+
+    const wrap = wrapRef.current;
 
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
         event.preventDefault();
         event.stopPropagation();
-        setOpen(false);
-        triggerRef.current?.focus();
+        closeAndRestoreFocus();
       }
     }
 
     function onPointerDown(event: PointerEvent) {
       const target = event.target as Node | null;
-      if (target && wrapRef.current && !wrapRef.current.contains(target)) {
+      if (target && wrapRef.current?.contains(target)) {
+        pointerDownInsideRef.current = true;
+        return;
+      }
+      pointerDownInsideRef.current = false;
+      if (target && wrapRef.current) {
         setOpen(false);
       }
     }
 
+    function onPointerEnd() {
+      pointerDownInsideRef.current = false;
+    }
+
+    function onFocusOut(event: FocusEvent) {
+      const next = event.relatedTarget as Node | null;
+      if (next && wrapRef.current?.contains(next)) {
+        return;
+      }
+      // Guard against Safari pointer-click focus quirks where clicking a button
+      // inside the popover blurs the active element with relatedTarget === null.
+      if (!next && pointerDownInsideRef.current) {
+        return;
+      }
+      // Close without stealing focus back to the trigger so Tab continues naturally.
+      setOpen(false);
+    }
+
     document.addEventListener('keydown', onKeyDown, true);
-    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('pointerdown', onPointerDown, true);
+    window.addEventListener('pointerup', onPointerEnd, true);
+    window.addEventListener('pointercancel', onPointerEnd, true);
+    wrap?.addEventListener('focusout', onFocusOut);
     return () => {
+      pointerDownInsideRef.current = false;
       document.removeEventListener('keydown', onKeyDown, true);
-      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('pointerdown', onPointerDown, true);
+      window.removeEventListener('pointerup', onPointerEnd, true);
+      window.removeEventListener('pointercancel', onPointerEnd, true);
+      wrap?.removeEventListener('focusout', onFocusOut);
     };
   }, [open]);
 
@@ -124,11 +170,25 @@ export function ReadingControlsButton({preview = false}: {preview?: boolean}) {
         <div
           id={popoverId}
           role="dialog"
-          aria-label="Reading controls"
+          aria-labelledby={titleId}
           data-reading-popover="true"
           ref={popoverRef}
           className="q2-reading__popover"
         >
+          <div className="q2-reading__header">
+            <h2 id={titleId} className="q2-reading__title">
+              Reading controls
+            </h2>
+            <button
+              ref={closeBtnRef}
+              type="button"
+              className="q2-reading__close"
+              aria-label="Close reading controls"
+              onClick={closeAndRestoreFocus}
+            >
+              <X size={16} strokeWidth={1.85} aria-hidden="true" focusable="false" />
+            </button>
+          </div>
           <div className="q2-reading__group">
             <p className="q2-reading__label">Theme</p>
             <SegmentedTabs

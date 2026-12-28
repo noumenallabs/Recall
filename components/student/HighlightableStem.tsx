@@ -23,6 +23,7 @@ import {
   type TextRange,
 } from '../../lib/question-tools';
 import {useAnnouncer} from '../ui/LiveRegion';
+import {isReadingPopoverFocused} from '../../lib/reading-prefs';
 import {useShortcutsEnabled} from './shortcuts-pref';
 
 export type HighlightableStemProps = {
@@ -221,7 +222,7 @@ export function HighlightableStem({
 
     function onWindowKeyDown(event: KeyboardEvent) {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
-      if (document.querySelector('[data-reading-popover="true"]')) return;
+      if (isReadingPopoverFocused(event.target)) return;
       if (isEditableTarget(event.target) || isModalOrToolTarget(event.target)) return;
       const activeEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       if (isEditableTarget(activeEl) || isModalOrToolTarget(activeEl)) return;
