@@ -229,7 +229,7 @@ export function FocusHeader({
           onClick={() => setNavOpen((v) => !v)}
         >
           <span className="q2-header__count-pill">
-            <span>
+            <span className="q2-header__count">
               {currentNum}/{total}
             </span>
             <ChevronDown size={14} strokeWidth={2} aria-hidden="true" focusable="false" />
