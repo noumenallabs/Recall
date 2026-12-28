@@ -258,7 +258,7 @@ export async function prefetchDailyPackAction(){
  return run(async()=>{
   const daily=await traps.daily();
   if(!daily)return null;
-  return {items:daily.items,doneToday:daily.doneToday,size:daily.size};
+  return {items:daily.items,doneToday:daily.doneToday,size:daily.size,emptyReason:daily.emptyReason??null};
  });
 }
 export async function previewIntervalsAction(itemId:string){

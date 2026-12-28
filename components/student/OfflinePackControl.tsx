@@ -9,9 +9,23 @@ import {
   saveOfflineDailyPack,
   type OfflineDailyPackMeta,
 } from '../../lib/offline-pack';
+import type {DailyEmptyReason} from '../../lib/traps';
 import {useAnnouncer} from '../ui/LiveRegion';
 import {realActions} from './actions';
 import {plural} from './format';
+
+function emptyPackNotice(emptyReason: DailyEmptyReason | null | undefined, doneToday: number, size: number): string {
+  if (emptyReason === 'cap_reached') {
+    return 'Daily cap reached for today’s paper. Offline copy cleared.';
+  }
+  if (emptyReason === 'no_items_available') {
+    return 'No questions are available in today’s paper right now. Offline copy cleared.';
+  }
+  if (emptyReason === 'daily_target_done' || (!emptyReason && size > 0 && doneToday >= size)) {
+    return 'Today’s paper is already done. Offline copy cleared.';
+  }
+  return 'No questions are available in today’s paper right now. Offline copy cleared.';
+}
 
 function readProfileScope(): string {
   try {
@@ -84,8 +98,8 @@ export function OfflinePackControl() {
     const scope = readProfileScope();
     try {
       const res = await realActions.prefetchDailyPackAction();
-      if (!res.ok) {
-        const message = res.message || 'Could not save Today’s paper offline. Try again.';
+      if (!res.ok || !res.data) {
+        const message = (!res.ok && res.message) || 'Could not save Today’s paper offline. Try again.';
         setError(message);
         announceAssertive(message);
         return;
@@ -95,7 +109,7 @@ export function OfflinePackControl() {
       if (items.length === 0) {
         await clearOfflineDailyPack({scopeKey: scope});
         setMeta(null);
-        const message = 'Today’s paper is already done. Offline copy cleared.';
+        const message = emptyPackNotice(res.data.emptyReason, res.data.doneToday, res.data.size);
         setNotice(message);
         announcePolite(message);
         return;
@@ -106,7 +120,9 @@ export function OfflinePackControl() {
         {scopeKey: scope},
       );
       if (!saved) {
-        const message = 'Could not save Today’s paper offline. Try again.';
+        setMeta(null);
+        const message =
+          'Offline storage isn’t available on this device. Check browser storage settings or leave private browsing, then try again.';
         setError(message);
         announceAssertive(message);
         return;
