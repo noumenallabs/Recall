@@ -286,6 +286,7 @@ jobs:
           persist-credentials: false
           filter: blob:none
           sparse-checkout: |
+            .github/actions/setup-playwright
             content
             lib
             public
@@ -344,6 +345,7 @@ jobs:
           filter: blob:none
           sparse-checkout: |
             .github/actions/setup-pg17
+            .github/actions/setup-playwright
             postgres
             content
             lib
@@ -464,6 +466,10 @@ jobs:
             app
             components
             lib
+            postgres
+            public
+            scripts
+            tests
             video
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:

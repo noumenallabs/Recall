@@ -163,3 +163,22 @@ test('findUnpinnedUses ignores uses lines inside a sequence-item block scalar bo
 
   assert.deepEqual(findUnpinnedUses(validYaml, '.github/workflows/example.yml'), []);
 });
+
+test('jobs with a sparse checkout include every local action they use', () => {
+  const ci = readFileSync(path.join(REPO_ROOT, '.github/workflows/ci.yml'), 'utf8');
+  const jobs = ci.slice(ci.indexOf('\njobs:')).split(/\n(?=  [A-Za-z0-9_-]+:\n)/).slice(1);
+  let checked = 0;
+  for (const job of jobs) {
+    const sparse = job.match(/\n( +)sparse-checkout: \|\n((?:\1 +\S.*\n)+)/);
+    if (!sparse) continue;
+    const dirs = sparse[2].split('\n').map((line) => line.trim().replace(/^\/|\/$/g, '')).filter(Boolean);
+    for (const [, action] of job.matchAll(/uses: \.\/(\.github\/actions\/[^\s'"]+)/g)) {
+      checked += 1;
+      assert.ok(
+        dirs.some((dir) => action === dir || action.startsWith(`${dir}/`)),
+        `${job.split(':')[0].trim()} uses ./${action} but its sparse-checkout leaves it out.`,
+      );
+    }
+  }
+  assert.ok(checked >= 4, `Expected to check at least 4 local action uses, checked ${checked}.`);
+});
