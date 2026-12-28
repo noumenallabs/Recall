@@ -672,16 +672,16 @@ export function CountdownPlanner({
               <ul className="ms2-planner__priority-list">
                 {plan.prioritySubjects.map((item) => (
                   <li key={item.subject} className="ms2-planner__priority-row">
-                    <div className="ms2-planner__priority-main">
-                      <Link
-                        href={`/bank/${encodeURIComponent(item.subject)}`}
-                        className="ms2-planner__subject-link"
-                      >
-                        {item.subject}
-                      </Link>
-                      <span className="ms2-meta ui-num"> · {item.reason}</span>
-                    </div>
-                    <span className="ms2-planner__share ui-num">{item.dailyShare} q/day</span>
+                    <Link
+                      href={`/bank/${encodeURIComponent(item.subject)}`}
+                      className="ms2-planner__subject-link"
+                    >
+                      <span className="ms2-planner__priority-main">
+                        <span className="ms2-planner__subject-name">{item.subject}</span>
+                        <span className="ms2-planner__subject-reason ms2-meta ui-num">{item.reason}</span>
+                      </span>
+                      <span className="ms2-planner__share ui-num">{item.dailyShare} q/day</span>
+                    </Link>
                   </li>
                 ))}
               </ul>
