@@ -19,6 +19,13 @@ import {formatReconnectSyncAnnouncement, resolvePracticeShortcut, shouldEnqueueA
 import type {ActionFailure, StudentActions} from './actions';
 import {replayQueuedAnswers} from './replay-answer';
 import {
+  hasOpenModal,
+  hasOpenReadingPopover,
+  isEditableTarget,
+  isExamToolTarget,
+  isHighlightModeActive,
+} from './shortcut-guards';
+import {
   SHORTCUTS_STORAGE_KEY,
   SHORTCUTS_CHANGE_EVENT,
   readShortcutsEnabled,
@@ -378,11 +385,13 @@ export function usePracticeSession({
   useEffect(() => {
     if (!active || disableShortcuts) return;
     function onKey(event: KeyboardEvent) {
-      if (document.querySelector('[data-reading-popover="true"]')) return;
+      const isModalOpen = hasOpenModal();
+      const isReadingPopoverOpen = hasOpenReadingPopover();
+      const isHighlightMode = isHighlightModeActive();
+      if (isModalOpen || isReadingPopoverOpen || isHighlightMode) return;
       const target = event.target instanceof HTMLElement ? event.target : null;
-      const active = target ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
-      const isTextField = Boolean(target?.closest('input,select,textarea,[contenteditable=true]'));
-      const isToolFocused = Boolean(active?.closest('[data-exam-tool="calculator"],[data-exam-tool="labs"]'));
+      const isTextField = isEditableTarget(target);
+      const isToolFocused = isExamToolTarget(target);
       const isInteractive = Boolean(target?.closest('button,a,summary'));
       const isRadio = target?.getAttribute('role') === 'radio';
 
@@ -396,6 +405,9 @@ export function usePracticeSession({
         defaultPrevented: event.defaultPrevented,
         isTextField,
         isToolFocused,
+        isModalOpen,
+        isReadingPopoverOpen,
+        isHighlightMode,
         isInteractive,
         isRadio,
         revealed,

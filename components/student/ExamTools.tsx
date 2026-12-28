@@ -6,6 +6,12 @@ import {Calculator, FlaskConical, X} from 'lucide-react';
 import type {CalculatorState} from '../../lib/calculator';
 import type {LabUnitSystem} from '../../lib/lab-values';
 import {getExamToolKeyShortcuts, resolveExamToolShortcut} from '../../lib/exam-tools-a11y.mjs';
+import {
+  hasOpenNonToolModal,
+  hasOpenReadingPopover,
+  isEditableTarget,
+  isHighlightModeActive,
+} from './shortcut-guards';
 import {useShortcutsEnabled} from './shortcuts-pref';
 
 const loadLabReferencePanel = () =>
@@ -110,12 +116,6 @@ function useIsDesktop(): boolean {
   }, []);
 
   return isDesktop;
-}
-
-function isEditableTarget(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false;
-  if (target.isContentEditable) return true;
-  return Boolean(target.closest('input,select,textarea,[contenteditable=true],[contenteditable=""]'));
 }
 
 /**
@@ -228,11 +228,15 @@ export function ExamTools() {
       const intent = resolveExamToolShortcut(
         {
           key: event.key,
+          defaultPrevented: event.defaultPrevented,
           metaKey: event.metaKey,
           ctrlKey: event.ctrlKey,
           altKey: event.altKey,
           shiftKey: event.shiftKey,
           isEditableTarget: isEditableTarget(event.target),
+          isModalOpen: hasOpenNonToolModal(),
+          isReadingPopoverOpen: hasOpenReadingPopover(),
+          isHighlightMode: isHighlightModeActive(),
           focusInCalc: Boolean(active?.closest('[data-exam-tool="calculator"]')),
           focusInLabs: Boolean(active?.closest('[data-exam-tool="labs"]')),
         },

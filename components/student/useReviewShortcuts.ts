@@ -3,6 +3,13 @@
 import {useEffect} from 'react';
 import type {Confidence} from '../ui/ConfidenceStrip';
 import {resolveReviewShortcut} from '../../lib/review-shortcuts.mjs';
+import {
+  hasOpenModal,
+  hasOpenReadingPopover,
+  isEditableTarget,
+  isExamToolTarget,
+  isHighlightModeActive,
+} from './shortcut-guards';
 import {useShortcutsEnabled} from './usePracticeSession';
 
 export type ReviewShortcutOptions = {
@@ -29,18 +36,6 @@ export type ReviewShortcutOptions = {
   onSuspend?: () => void;
 };
 
-function isEditableElement(target: HTMLElement | null): boolean {
-  if (!target) return false;
-  if (target.isContentEditable) return true;
-  return Boolean(target.closest('input,select,textarea,[contenteditable=true],[contenteditable=""]'));
-}
-
-function isExamToolFocused(target: HTMLElement | null): boolean {
-  const active = target ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
-  if (!active) return false;
-  return Boolean(active.closest('[data-exam-tool="calculator"],[data-exam-tool="labs"]'));
-}
-
 /**
  * Unified keyboard-shortcut hook shared by QuizFlow, StudyFlow, and ServerMockFlow
  * across read, test, reveal, and mock phases.
@@ -52,8 +47,11 @@ export function useReviewShortcuts(options: ReviewShortcutOptions) {
     if (!options.enabled) return;
 
     function onKeyDown(event: KeyboardEvent) {
-      if (document.querySelector('[data-reading-popover="true"]')) return;
       const target = event.target instanceof HTMLElement ? event.target : null;
+      const isModalOpen = hasOpenModal();
+      const isReadingPopoverOpen = hasOpenReadingPopover();
+      const isHighlightMode = isHighlightModeActive();
+      if (isModalOpen || isReadingPopoverOpen || isHighlightMode) return;
       const examCalcCoexists =
         event.shiftKey &&
         !event.metaKey &&
@@ -70,8 +68,11 @@ export function useReviewShortcuts(options: ReviewShortcutOptions) {
           ctrlKey: event.ctrlKey,
           altKey: event.altKey,
           shiftKey: event.shiftKey,
-          isEditableTarget: isEditableElement(target),
-          isToolFocused: isExamToolFocused(target),
+          isEditableTarget: isEditableTarget(target),
+          isToolFocused: isExamToolTarget(target),
+          isModalOpen,
+          isReadingPopoverOpen,
+          isHighlightMode,
           isInteractiveTarget: Boolean(target?.closest('button,a,summary')),
           isConfidenceRadio: target?.getAttribute('role') === 'radio',
         },

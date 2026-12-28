@@ -445,3 +445,102 @@ test('MockReviewClient supports J/N and K/P card navigation and respects note ed
   await page.keyboard.press('j');
   await expect(cards.nth(0)).not.toBeFocused();
 });
+
+test('open Sheet dialogs, reading popover, highlight mode, and mobile Calculator Sheet guard background shortcuts and Escape', async ({page}, info) => {
+  await page.goto('/preview/practice', {waitUntil: 'networkidle'});
+  const isMobile = info.project.name === 'mobile';
+  const firstOption = page.getByRole('radio', {name: /Fixture option one/});
+  const secondOption = page.getByRole('radio', {name: /Fixture option two/});
+  await expect(firstOption).toBeVisible();
+
+  // 1. On desktop, open Labs drawer first, then open More actions Sheet.
+  const labsTrigger = page.getByRole('button', {name: 'Labs', exact: true});
+  if (!isMobile) {
+    await labsTrigger.click();
+    await expect(page.getByRole('region', {name: 'Lab values'})).toBeVisible();
+  }
+
+  await page.getByRole('button', {name: /^More/}).click();
+  const moreSheet = page.getByRole('dialog');
+  await expect(moreSheet).toBeVisible();
+
+  // While More sheet is open, review shortcuts, Shift+H, Shift+L, and Shift+C perform no action.
+  for (const key of ['1', 'a', 'Shift+B', 'Shift+S', 'Shift+H', 'Shift+C']) {
+    await page.keyboard.press(key);
+  }
+  await expect(page.getByText('Fixture question 1:')).toBeVisible();
+  await expect(firstOption).toHaveAttribute('aria-checked', 'false');
+  await expect(page.locator('[data-highlight-mode="true"]')).toHaveCount(0);
+  await expect(page.locator('.et-calc-body')).toHaveCount(0);
+
+  // Escape closes ONLY the foreground More sheet and leaves desktop Labs open.
+  await page.keyboard.press('Escape');
+  await expect(moreSheet).toHaveCount(0);
+  if (!isMobile) {
+    await expect(page.getByRole('region', {name: 'Lab values'})).toBeVisible();
+  }
+
+  // 2. Reading controls popover blocks review shortcuts, Shift+H, Shift+C, and Escape leaves desktop Labs open.
+  const readingBtn = page.getByRole('button', {name: 'Reading controls'});
+  await readingBtn.click();
+  const readingPopover = page.locator('[data-reading-popover="true"]');
+  await expect(readingPopover).toBeVisible();
+
+  for (const key of ['1', 'a', 'Shift+B', 'Shift+S', 'Shift+H', 'Shift+C']) {
+    await page.keyboard.press(key);
+  }
+  await expect(firstOption).toHaveAttribute('aria-checked', 'false');
+  await expect(page.locator('[data-highlight-mode="true"]')).toHaveCount(0);
+  await expect(page.locator('.et-calc-body')).toHaveCount(0);
+
+  await page.keyboard.press('Escape');
+  await expect(readingPopover).toHaveCount(0);
+  if (!isMobile) {
+    await expect(page.getByRole('region', {name: 'Lab values'})).toBeVisible();
+  }
+
+  // 3. Stem highlight mode blocks review shortcuts and resolves Escape before ExamTools.
+  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+  await page.keyboard.press('Shift+H');
+  const highlightRegion = page.locator('[data-highlight-mode="true"]');
+  await expect(highlightRegion).toBeVisible();
+
+  for (const key of ['1', 'a', 'b', 'Shift+B', 'Shift+S', 'Shift+C']) {
+    await page.keyboard.press(key);
+  }
+  await expect(page.getByText('Fixture question 1:')).toBeVisible();
+  await expect(firstOption).toHaveAttribute('aria-checked', 'false');
+  await expect(secondOption).toHaveAttribute('aria-checked', 'false');
+  await expect(page.locator('.et-calc-body')).toHaveCount(0);
+
+  // Pressing Escape exits highlight mode without closing desktop Labs.
+  await page.keyboard.press('Escape');
+  await expect(highlightRegion).toHaveCount(0);
+  if (!isMobile) {
+    await expect(page.getByRole('region', {name: 'Lab values'})).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('region', {name: 'Lab values'})).toBeHidden();
+  }
+
+  // 4. On mobile, Calculator Sheet renders data-exam-tool="calculator" and blocks shortcuts on its Close button.
+  if (isMobile) {
+    await page.getByRole('button', {name: 'Calc', exact: true}).click();
+    const calcSheet = page.getByRole('dialog', {name: 'Calculator'});
+    await expect(calcSheet).toBeVisible();
+    await expect(calcSheet).toHaveAttribute('data-exam-tool', 'calculator');
+
+    const closeBtn = calcSheet.getByRole('button', {name: 'Close', exact: true});
+    await closeBtn.focus();
+    await expect(closeBtn).toBeFocused();
+    for (const key of ['1', 'a', 'b', 'Shift+B', 'Shift+S', 'Shift+H']) {
+      await page.keyboard.press(key);
+    }
+    await expect(page.getByText('Fixture question 1:')).toBeVisible();
+    await expect(firstOption).toHaveAttribute('aria-checked', 'false');
+    await expect(secondOption).toHaveAttribute('aria-checked', 'false');
+    await expect(page.locator('[data-highlight-mode="true"]')).toHaveCount(0);
+
+    await page.keyboard.press('Escape');
+    await expect(calcSheet).toBeHidden();
+  }
+});
