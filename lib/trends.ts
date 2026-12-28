@@ -2,8 +2,14 @@
 import type {ActivityDay, MockProfileId, RecentMockRow} from './traps';
 
 export type TrendWindow = 14 | 30 | 60;
+export type MockTrendMode = 'full' | 'custom' | 'all';
 
 export const TREND_WINDOWS: ReadonlyArray<TrendWindow> = [14, 30, 60];
+export const MOCK_TREND_MODES: ReadonlyArray<{id: MockTrendMode; label: string}> = [
+  {id: 'full', label: 'Full mocks'},
+  {id: 'custom', label: 'Custom blocks'},
+  {id: 'all', label: 'All'},
+];
 export const MIN_ACTIVE_DAYS_FOR_TREND = 3;
 export const MIN_MOCKS_FOR_TREND = 2;
 export const MAX_MOCKS_IN_TREND = 10;
@@ -47,6 +53,8 @@ export type MockTrendPoint = {
   sessionId: string;
   profileId: MockProfileId;
   profileLabel: string;
+  /** Distinct session mode label ('Custom' for custom blocks, 'NEET-PG' or 'INI-CET' for full mocks). */
+  modeLabel: string;
   isCustomBlock: boolean;
   subjectSummary: string | null;
   submittedAt: string;
@@ -212,26 +220,53 @@ export function formatMockMarks(n: number): string {
 }
 
 /**
+ * Chooses the default mock trajectory filter: 'full' when at least MIN_MOCKS_FOR_TREND
+ * full mocks exist, otherwise 'all'.
+ */
+export function resolveDefaultMockTrendMode(
+  mocks: ReadonlyArray<RecentMockRow>,
+): MockTrendMode {
+  let fullCount = 0;
+  for (const m of mocks) {
+    if (m && m.sessionId && m.submittedAt && !m.customBlock) {
+      fullCount += 1;
+      if (fullCount >= MIN_MOCKS_FOR_TREND) return 'full';
+    }
+  }
+  return 'all';
+}
+
+/**
  * Converts recent submitted mocks (newest-first from traps.recent_mocks) into a chronological
- * oldest-to-newest trajectory of up to `limit` (default 10) sessions.
+ * oldest-to-newest trajectory of up to `limit` (default 10) sessions, optionally filtered by mode.
  */
 export function buildMockTrajectory(
   mocks: ReadonlyArray<RecentMockRow>,
   limit = MAX_MOCKS_IN_TREND,
+  mode: MockTrendMode = 'all',
 ): MockTrendPoint[] {
   return [...mocks]
-    .filter((m) => Boolean(m && m.sessionId && m.submittedAt))
+    .filter((m) => {
+      if (!m || !m.sessionId || !m.submittedAt) return false;
+      const isCustom = Boolean(m.customBlock);
+      if (mode === 'full') return !isCustom;
+      if (mode === 'custom') return isCustom;
+      return true;
+    })
     .sort((a, b) => b.submittedAt.localeCompare(a.submittedAt))
     .slice(0, Math.max(1, limit))
     .reverse()
     .map((m) => {
       const rawPct = m.maxScore > 0 ? Math.round((m.score * 100) / m.maxScore) : 0;
       const plotPercentage = Math.max(0, Math.min(100, rawPct));
+      const profileLabel = m.profileId === 'ini-cet' ? 'INI-CET' : 'NEET-PG';
+      const isCustomBlock = Boolean(m.customBlock);
       return {
         sessionId: m.sessionId,
         profileId: m.profileId,
-        profileLabel: m.profileId === 'ini-cet' ? 'INI-CET' : 'NEET-PG',
-        isCustomBlock: Boolean(m.customBlock),
+        profileLabel,
+        modeLabel: isCustomBlock ? 'Custom' : profileLabel,
+        isCustomBlock,
         subjectSummary: m.customBlock?.subjectSummary ?? null,
         submittedAt: m.submittedAt,
         dateIso: m.submittedAt.slice(0, 10),
