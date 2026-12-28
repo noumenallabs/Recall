@@ -3,6 +3,19 @@
    Uses only standard CSS system color keywords; default light, dark, and prefers-contrast: more themes are untouched. */
 
 @media (forced-colors: active) {
+  :root {
+    --fc-active-bg: Highlight;
+    --fc-active-fg: HighlightText;
+    --fc-active-border: Highlight;
+    --fc-idle-bg: Canvas;
+    --fc-idle-fg: ButtonText;
+    --fc-idle-border: ButtonBorder;
+    --fc-surface-fg: CanvasText;
+    --fc-focus: Highlight;
+    --fc-mark-bg: Mark;
+    --fc-mark-fg: MarkText;
+  }
+
   /* Toggle switches (.rd-switch and legacy .student-switch) */
   .rd-switch {
     border: 2px solid ButtonText;
@@ -221,5 +234,165 @@
     border-color: LinkText;
     outline: 2px solid LinkText;
     outline-offset: -2px;
+  }
+
+  /* Idle baselines for segmented controls, chips, confidence strips, tools, and planner presets */
+  .ui-segmented,
+  .ui-confidence,
+  .q2-confidence {
+    border: 1px solid var(--fc-idle-border);
+    background: var(--fc-idle-bg);
+  }
+
+  .ui-segmented__item {
+    border: 1px solid transparent;
+    background: var(--fc-idle-bg);
+    color: var(--fc-idle-fg);
+  }
+
+  .ui-chip,
+  .ui-confidence__option,
+  .q2-confidence__option,
+  .et-trigger,
+  .et-calc-key--op,
+  .mp-tag-chip,
+  .ms2-planner__preset-btn,
+  .mp-stem-tool-btn {
+    border: 1px solid var(--fc-idle-border);
+    background: var(--fc-idle-bg);
+    color: var(--fc-idle-fg);
+  }
+
+  /* Shared semantic ARIA active states for interactive controls.
+     Uses Canvas background with Highlight text, 2px Highlight border, and an inner
+     Highlight outline so text stays crisp in Chromium forced-colors mode without
+     triggering the white-on-white text backplate bug, while pairing system colors
+     with a clear non-color border/outline thickness cue (WCAG 2.2 SC 1.4.1 / 1.4.11).
+     Specialized controls with custom forced-colors geometry are excluded via :not(...)
+     so existing switches, options, palette cells, onboarding cards, concept cells,
+     planner day cells, and inline stem words preserve their layout. */
+  button:is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"]):where(:not(.rd-switch):not(.student-switch):not([role="switch"]):not(.ui-option):not(.mp-palette__cell):not(.onboard-card):not(.ms2-planner__day-cell):not(.concepts__cell):not(.mp-stem-word)),
+  .ui-segmented__item:is([data-active="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="page"]),
+  .q2-reading__segmented .ui-segmented__item:is([data-active="true"], [aria-checked="true"]),
+  .ui-chip:is([aria-pressed="true"], [aria-checked="true"]),
+  .ui-confidence__option[aria-checked="true"],
+  .q2-confidence__option[aria-checked="true"],
+  .et-trigger[aria-pressed="true"],
+  .et-calc-key--op[aria-pressed="true"],
+  .mp-tag-chip[aria-pressed="true"],
+  .mp-tag-chip--on,
+  .ms2-planner__preset-btn:is([aria-pressed="true"], [data-selected="true"]),
+  .mp-stem-tool-btn[aria-pressed="true"] {
+    background: var(--fc-idle-bg);
+    border: 2px solid var(--fc-active-border);
+    color: var(--fc-active-border);
+    outline: 2px solid var(--fc-active-border);
+    outline-offset: -4px;
+  }
+
+  /* Preserve legibility for nested counts, previews, and shortcut badges inside active controls */
+  .ui-segmented__item:is([data-active="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="page"]) .ui-segmented__count,
+  .ui-chip:is([aria-pressed="true"], [aria-checked="true"]) .ui-chip__count,
+  .ui-confidence__option[aria-checked="true"] .mp-confidence__preview,
+  .q2-confidence__option[aria-checked="true"] .mp-confidence__preview {
+    color: var(--fc-active-border);
+  }
+
+  .mp-stem-tool-btn[aria-pressed="true"] .mp-stem-tool-kbd,
+  .ui-confidence__option[aria-checked="true"] .mp-kbd,
+  .q2-confidence__option[aria-checked="true"] .mp-kbd {
+    border-color: var(--fc-active-border);
+    background: var(--fc-idle-bg);
+    color: var(--fc-active-border);
+  }
+
+  /* CountdownPlanner day cells: preserve non-color structural cues for rest and heavy days when selected */
+  .ms2-planner__day-cell {
+    border: 1px solid var(--fc-idle-border);
+    border-top: 3px solid var(--fc-surface-fg);
+    background: var(--fc-idle-bg);
+    color: var(--fc-surface-fg);
+  }
+
+  .ms2-planner__day-cell[data-heavy="true"] {
+    border-top: 5px double var(--fc-surface-fg);
+  }
+
+  .ms2-planner__day-cell[data-rest="true"] {
+    border: 1px dashed var(--fc-idle-border);
+    border-top: 1px dashed var(--fc-idle-border);
+  }
+
+  .ms2-planner__day-cell[data-selected="true"],
+  .ms2-planner__day-cell[aria-pressed="true"] {
+    border-color: var(--fc-active-border);
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    outline: 2px solid var(--fc-active-border);
+    outline-offset: -3px;
+  }
+
+  /* HighlightableStem marks, active selection range/anchor, and revealed findings */
+  .mp-stem-word--highlighted,
+  .mp-stem-highlight,
+  .mp-stem-highlight--revealed {
+    background: var(--fc-mark-bg);
+    color: var(--fc-mark-fg);
+    border-bottom: 2px solid var(--fc-mark-fg);
+  }
+
+  .mp-stem-word--in-range {
+    background: var(--fc-idle-bg);
+    color: var(--fc-active-border);
+    border-bottom: 2px dashed var(--fc-active-border);
+  }
+
+  .mp-stem-word--anchor {
+    background: var(--fc-idle-bg);
+    color: var(--fc-active-border);
+    border-bottom: 2px solid var(--fc-active-border);
+    outline: 2px solid var(--fc-active-border);
+    outline-offset: 1px;
+  }
+
+  .mp-finding {
+    background: transparent;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-decoration-color: var(--fc-surface-fg);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .mp-finding.mp-stem-highlight--revealed {
+    background: var(--fc-mark-bg);
+    color: var(--fc-mark-fg);
+    border-bottom: 2px solid var(--fc-mark-fg);
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-decoration-color: var(--fc-mark-fg);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  /* Keyboard focus rings stay visibly separated from active borders and inner outlines (WCAG 2.2 SC 1.4.11 G195, F78) */
+  button:is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"]):focus-visible,
+  .ui-segmented__item:focus-visible,
+  .q2-reading__segmented .ui-segmented__item:focus-visible,
+  .ui-chip:focus-visible,
+  .ui-confidence__option:focus-visible,
+  .q2-confidence__option:focus-visible,
+  .et-trigger:focus-visible,
+  .et-calc-key--op:focus-visible,
+  .mp-tag-chip:focus-visible,
+  .ms2-planner__preset-btn:focus-visible,
+  .ms2-planner__day-cell:focus-visible,
+  .mp-stem-tool-btn:focus-visible,
+  .mp-stem-word:focus-visible,
+  .mp-stem-highlight:focus-visible {
+    outline: 3px solid var(--fc-focus);
+    outline-offset: 2px;
   }
 }
