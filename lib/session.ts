@@ -5,6 +5,7 @@ import { nextCookies } from 'better-auth/next-js';
 import { Pool } from 'pg';
 import { createSmtpTransport } from './smtp';
 import { createHmac, randomBytes, randomInt, timingSafeEqual } from 'node:crypto';
+import { isIP } from 'node:net';
 import { headers } from 'next/headers';
 import { cache } from 'react';
 import { INVITED_SESSION_MAX_AGE_SECONDS, invitedSessionIsCurrent, sessionIsCurrentForRole } from './session-policy';
@@ -117,6 +118,41 @@ export type StartGuestResult =
  | {status: 'member'; userId: string; renewed: false}
  | {status: false};
 
+export const GUEST_START_IP_LIMIT = 20;
+export const GUEST_START_GLOBAL_LIMIT = 120;
+export const GUEST_UPGRADE_SEND_IP_LIMIT = 10;
+export const GUEST_UPGRADE_SEND_GLOBAL_LIMIT = 60;
+export const GUEST_UPGRADE_VERIFY_IP_LIMIT = 30;
+export const GUEST_UPGRADE_VERIFY_GLOBAL_LIMIT = 180;
+
+function normalizeIp(raw:string|null|undefined):string|null{
+ if(!raw)return null;
+ let candidate=raw.trim().toLowerCase();
+ if(!candidate||candidate.length>64)return null;
+ if(candidate.startsWith('[')){
+  const close=candidate.indexOf(']');
+  if(close<=1)return null;
+  candidate=candidate.slice(1,close);
+ }else if(candidate.includes('.')&&candidate.indexOf(':')===candidate.lastIndexOf(':')&&candidate.includes(':')){
+  candidate=candidate.slice(0,candidate.indexOf(':'));
+ }
+ if(candidate.startsWith('::ffff:')){
+  const mapped=candidate.slice(7);
+  if(isIP(mapped)===4)candidate=mapped;
+ }
+ return isIP(candidate)?candidate:null;
+}
+
+export function extractClientIp(reqHeaders:Headers):string|null{
+ const realIp=normalizeIp(reqHeaders.get('x-real-ip'));
+ if(realIp)return realIp;
+ const forwarded=reqHeaders.get('x-forwarded-for');
+ if(!forwarded)return null;
+ const hops=forwarded.split(',').map(part=>part.trim()).filter(Boolean);
+ if(!hops.length)return null;
+ return normalizeIp(hops[hops.length-1]);
+}
+
 // Starts a guest: an anonymous account (session cookie set via nextCookies) that joins as a student.
 export async function startGuestSession(): Promise<StartGuestResult>{
  const p=provider();
@@ -127,7 +163,14 @@ export async function startGuestSession(): Promise<StartGuestResult>{
  const existing=await verifiedUser();
  if(existing&&(existing as {isAnonymous?:boolean}).isAnonymous!==true)return {status:'member',userId:existing.id,renewed:false};
  const renewed=!existing;
- const id=existing?.id??(await p.auth.api.signInAnonymous({headers:await headers()}))?.user?.id;
+ let id=existing?.id;
+ if(!id){
+  const reqHeaders=await headers();
+  const ip=extractClientIp(reqHeaders);
+  if(ip&&!await budget(`ip:${ip}`,'guest-start',GUEST_START_IP_LIMIT))return {status:false};
+  if(!await budget('global','guest-start',GUEST_START_GLOBAL_LIMIT))return {status:false};
+  id=(await p.auth.api.signInAnonymous({headers:reqHeaders}))?.user?.id;
+ }
  if(!id)return {status:false};
  if(process.env.RECALL_ONBOARDING!=='1'){
   await onceAs(id,'select traps.join_as_guest()');
@@ -163,8 +206,24 @@ export async function otpVerify(email:string,otp:string){
 export async function endSession(){
  await provider().auth.api.signOut({headers:await headers()});
 }
+const BUDGET_PRUNE_INTERVAL_MS = 10 * 60 * 1000;
+let lastBudgetPruneAt = 0;
+
+async function pruneExpiredAuthRows(authDb:Pool){
+ await authDb.query(
+  `delete from recall_auth.otp_budget
+   where window_base < date_bin(interval '15 minutes',now(),timestamptz '2020-01-01T00:00Z') - interval '1 hour'`
+ );
+ await authDb.query('delete from recall_auth.verification where "expiresAt" < now()');
+}
+
 async function budget(key:string,kind:string,limit:number){
  const p=provider();
+ const now=Date.now();
+ if(now-lastBudgetPruneAt>=BUDGET_PRUNE_INTERVAL_MS){
+  lastBudgetPruneAt=now;
+  try{await pruneExpiredAuthRows(p.authDb);}catch{/* Best-effort cleanup; never block auth. */}
+ }
  const bucket=createHmac('sha256',p.cfg.secret).update(kind+'\0'+key).digest('hex');
  const found=await p.authDb.query(`insert into recall_auth.otp_budget as b(bucket,window_base,used)
   values($1,date_bin(interval '15 minutes',now(),timestamptz '2020-01-01T00:00Z'),1)
@@ -197,7 +256,10 @@ export async function guestUpgradeOtpRequest(rawEmail:string):Promise<boolean>{
  const email=rawEmail.trim().toLowerCase();
  if(!email||email.length>254||email.endsWith('@guest.recall.invalid'))return false;
  const p=provider();
- // Enforce both per-guest and per-email rate limits in recall_auth.otp_budget.
+ // Enforce IP and global rate limits before writing per-guest or per-email rows to recall_auth.otp_budget.
+ const ip=extractClientIp(await headers());
+ if(ip&&!await budget(`ip:${ip}`,'upgrade-send',GUEST_UPGRADE_SEND_IP_LIMIT))return false;
+ if(!await budget('global','upgrade-send',GUEST_UPGRADE_SEND_GLOBAL_LIMIT))return false;
  const guestAllowed=await budget(`guest:${guest.id}`,'upgrade-send',5);
  if(!guestAllowed)return false;
  const emailAllowed=await budget(email,'upgrade-send',3);
@@ -233,7 +295,10 @@ export async function guestUpgradeOtpVerify(rawEmail:string,rawOtp:string):Promi
  const otp=rawOtp.trim();
  if(!email||email.length>254||email.endsWith('@guest.recall.invalid')||!/^\d{6}$/.test(otp))return {status:'invalid'};
  const p=provider();
- // Enforce both per-guest and per-email verification rate limits.
+ // Enforce IP and global verification rate limits before writing per-guest or per-email rows.
+ const ip=extractClientIp(await headers());
+ if(ip&&!await budget(`ip:${ip}`,'upgrade-verify',GUEST_UPGRADE_VERIFY_IP_LIMIT))return {status:'invalid'};
+ if(!await budget('global','upgrade-verify',GUEST_UPGRADE_VERIFY_GLOBAL_LIMIT))return {status:'invalid'};
  const guestAllowed=await budget(`guest:${guest.id}`,'upgrade-verify',9);
  if(!guestAllowed)return {status:'invalid'};
  const emailAllowed=await budget(email,'upgrade-verify',9);
