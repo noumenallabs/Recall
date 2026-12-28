@@ -401,4 +401,29 @@
     outline: 3px solid var(--fc-focus);
     outline-offset: 2px;
   }
+
+  /* Trend chart native range scrubber and selected mock link */
+  .ms2-trend__range::-webkit-slider-runnable-track {
+    background: ButtonText;
+  }
+
+  .ms2-trend__range::-webkit-slider-thumb {
+    border: 2px solid Highlight;
+    background: Highlight;
+  }
+
+  .ms2-trend__range::-moz-range-track {
+    background: ButtonText;
+  }
+
+  .ms2-trend__range::-moz-range-thumb {
+    border: 2px solid Highlight;
+    background: Highlight;
+  }
+
+  .ms2-trend__mock-link[data-selected="true"] {
+    border-color: Highlight;
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
 }

@@ -169,23 +169,33 @@ test('Trends tab and charts satisfy accessibility, linking, and integration cont
   assert.match(tabs, /<AccuracyTrend\b/);
   assert.match(tabs, /<MockScoreTrend\b/);
 
+  const frame = src('components/student/charts/TrendChartFrame.tsx');
+  assert.match(frame, /role="img"/);
+  assert.match(frame, /aria-describedby=\{table \? tableSummaryId : undefined\}/);
+  assert.match(frame, /<details className="chart-table ms2-trend__table">/);
+  assert.match(frame, /<summary id=\{tableSummaryId\}>\{tableSummaryLabel\}<\/summary>/);
+
   const acc = src('components/student/charts/AccuracyTrend.tsx');
   assert.match(acc, /defaultWindow\s*=\s*30/);
+  assert.match(acc, /<TrendChartFrame\b/);
   assert.match(acc, /<Chip[\s\S]*?selected=\{windowDays === w\}/);
-  assert.match(acc, /<details className="chart-table/);
-  assert.match(acc, /<summary id=\{tableSummaryId\}>Show as table<\/summary>/);
-  assert.match(acc, /tabIndex=\{0\}/);
+  assert.match(acc, /type="range"/);
+  assert.match(acc, /aria-label="Previous day"/);
+  assert.match(acc, /aria-label="Next day"/);
+  assert.match(acc, /useAnnouncer/);
+  assert.doesNotMatch(acc, /tabIndex=\{0\}/, 'AccuracyTrend must not nest focusable SVG nodes');
+  assert.doesNotMatch(acc, /role="button"/, 'AccuracyTrend must not nest role="button" inside SVG');
 
   const mockChart = src('components/student/charts/MockScoreTrend.tsx');
   assert.match(mockChart, /<Chip[\s\S]*?selected=\{activeMode === m\.id\}/);
-  assert.match(mockChart, /role="button"/);
-  assert.match(mockChart, /tabIndex=\{0\}/);
-  assert.doesNotMatch(mockChart, /<a[\s\S]*?href=\{pt\.reviewHref\}[\s\S]*?ms2-trend__link/);
-  assert.match(mockChart, /href=\{activePoint\.reviewHref\}/);
-  assert.match(mockChart, /Review mock/);
-  assert.match(mockChart, /href=\{pt\.reviewHref\}/);
-  assert.match(mockChart, /<details className="chart-table/);
-  assert.match(mockChart, /<summary id=\{tableSummaryId\}>Show as table<\/summary>/);
+  assert.doesNotMatch(mockChart, /role="button"/, 'MockScoreTrend must not nest role="button" inside SVG');
+  assert.match(mockChart, /<TrendChartFrame\b/);
+  assert.match(mockChart, /aria-label="Previous mock"/);
+  assert.match(mockChart, /aria-label="Next mock"/);
+  assert.match(mockChart, /<LinkButton[\s\S]*?href=\{activePoint\.reviewHref\}/);
+  assert.match(mockChart, /<LinkButton[\s\S]*?href=\{pt\.reviewHref\}/);
+  assert.match(mockChart, /useAnnouncer/);
+  assert.doesNotMatch(mockChart, /<a\b[^>]*className="ms2-trend__link"/, 'MockScoreTrend must not nest <a> links inside SVG');
 
   const mockFlow = src('components/student/ServerMockFlow.tsx');
   assert.match(mockFlow, /recentList\.length >= 2/);

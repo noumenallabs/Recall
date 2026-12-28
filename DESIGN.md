@@ -173,8 +173,9 @@ Live specimens for every primitive and chart live in `/kit`, and all 24 student 
 | `CoverageBar` | Stacked percentage-width SVG bar (`right`, `wrong` hatch, `unseen`) + `CoverageLegend`; `role="img"` with `aria-label`. |
 | `AnswerStrip` | Answer-order glyph strip pairing shape (check, dashed circle, cross, ringed cross) with colour + `ChartTip`. |
 | `ChartTip` | Shared hover and keyboard-focus tooltip wrapper reading `data-tip` and `data-tip-label`. |
-| `AccuracyTrend` | Daily accuracy line with 14, 30 and 60 day chips, keyboard-focusable points and a **Show as table** disclosure; draws a line only after enough active days. |
-| `MockScoreTrend` | Submitted mock marks over time; each point links to that mock's score report, with a **Show as table** disclosure. |
+| `TrendChartFrame` | Shared longitudinal trend chart frame separating a decorative `role="img"` SVG (linked via `aria-describedby`) from native HTML controls and a **Show as table** disclosure. |
+| `AccuracyTrend` | Daily accuracy line inside `TrendChartFrame` with 14, 30 and 60 day chips, pointer scrubbing, a native day slider with Previous and Next buttons, and a **Show as table** disclosure; draws a line only after enough active days. |
+| `MockScoreTrend` | Submitted mock marks over time inside `TrendChartFrame`. Full mocks and custom blocks can be shown apart and use solid and hollow points. Previous and Next buttons and native links open each score report, with a **Show as table** disclosure. |
 | `ConceptExplorer` | Filterable, keyboard-navigable `role="group"` button grid with roving `tabIndex`, per-cell SVG state marks, docked inspector strip, search input, and `CoverageBar` list. |
 
 ## Accessibility & craft rules
