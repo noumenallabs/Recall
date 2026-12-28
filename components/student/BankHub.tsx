@@ -1024,6 +1024,8 @@ export function BankHub({
                     const noteText = notesByItemId[item.itemId] ?? null;
                     const isEditing = editingNoteId === item.itemId;
                     const noteKnown = item.itemId in notesByItemId;
+                    const trimmedTitle = (item.title ?? '').trim();
+                    const tagAriaLabel = trimmedTitle ? `Tag ${trimmedTitle}` : 'Tag';
                     return (
                       <li key={item.itemId} className="rd-saved-row">
                         <div className="rd-saved-row__head">
@@ -1079,6 +1081,7 @@ export function BankHub({
                             type="button"
                             className="rd-saved-tag-add"
                             aria-expanded={editingTagsItemId === item.itemId}
+                            aria-label={tagAriaLabel}
                             onClick={() => {
                               setEditingTagsItemId((prev) => (prev === item.itemId ? null : item.itemId));
                               setTagErrorByItemId((prev) => ({...prev, [item.itemId]: null}));

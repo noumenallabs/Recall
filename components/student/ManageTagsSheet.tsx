@@ -169,6 +169,9 @@ export function ManageTagsSheet({
                 const isEditing = editingId === tag.key;
                 const isConfirming = confirmDeleteId === tag.key;
                 const busy = busyId === tag.key;
+                const trimmedLabel = (tag.label ?? '').trim();
+                const renameAriaLabel = trimmedLabel ? `Rename ${trimmedLabel}` : 'Rename';
+                const deleteAriaLabel = trimmedLabel ? `Delete ${trimmedLabel}` : 'Delete';
                 return (
                   <li key={tag.key} className="rd-manage-tags__row">
                     {isEditing ? (
@@ -215,6 +218,7 @@ export function ManageTagsSheet({
                             variant="danger-ghost"
                             size="md"
                             loading={busy}
+                            aria-label={deleteAriaLabel}
                             onClick={() => void handleDelete(tag)}
                           >
                             Delete
@@ -244,6 +248,7 @@ export function ManageTagsSheet({
                             variant="ghost"
                             size="md"
                             disabled={Boolean(busyId)}
+                            aria-label={renameAriaLabel}
                             onClick={() => startRename(tag)}
                           >
                             Rename
@@ -253,6 +258,7 @@ export function ManageTagsSheet({
                             variant="danger-ghost"
                             size="md"
                             disabled={Boolean(busyId)}
+                            aria-label={deleteAriaLabel}
                             onClick={() => {
                               setEditingId(null);
                               setError(null);
