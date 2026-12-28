@@ -156,27 +156,38 @@ test.describe('WCAG 2.2 live-region, Field validation, and focus handoff', () =>
     await expect(page.locator('[data-live-region="polite"]')).toContainText(/Added 1 trap from bulk import\./);
   });
 
-  test('HighlightableStem supports keyboard-only highlighting, two-step Escape, focus handoff, and polite announcements', async ({page}) => {
+  test('HighlightableStem supports keyboard-only highlighting, tap/Enter removal, two-step Escape, focus handoff, and clean h2 accessible name', async ({page}) => {
     await page.goto('/preview/practice', {waitUntil: 'networkidle'});
 
     const polite = page.locator('[data-live-region="polite"]');
+    const stemHeading = page.locator('h2.student-stem.q2-stem');
     const toggleBtn = page.getByRole('button', {name: /Highlight text/i});
     await expect(toggleBtn).toBeVisible();
     await expect(toggleBtn).toHaveAttribute('aria-pressed', 'false');
     await expect(toggleBtn).toHaveAttribute('aria-keyshortcuts', 'Shift+H');
     await expect(page.getByRole('button', {name: 'Clear highlights'})).toHaveCount(0);
 
+    // Stem h2 accessible name contains only the optional stem label and stem text (no toolbar or hint text)
+    const cleanStemName = ((await stemHeading.textContent()) ?? '').replace(/\s+/g, ' ').trim();
+    expect(cleanStemName).toContain('Fixture question');
+    expect(cleanStemName).not.toMatch(/Highlight text|Shift\+H|Clear highlights|Select a start/i);
+    await expect(stemHeading).toHaveAccessibleName(cleanStemName);
+    await expect(stemHeading.locator('[role="toolbar"], .mp-stem-hint')).toHaveCount(0);
+
     // Toggle highlight mode via Shift+H
     await page.keyboard.press('Shift+H');
     await expect(toggleBtn).toHaveAttribute('aria-pressed', 'true');
     await expect(polite).toContainText('Highlight mode on.');
+
+    // Stem h2 accessible name stays clean even while highlight mode is active
+    await expect(stemHeading).toHaveAccessibleName(cleanStemName);
 
     // Roving tabIndex composite container with linked helper instructions
     const modeContainer = page.locator('[data-highlight-mode="true"]');
     await expect(modeContainer).toBeVisible();
     const describedBy = await modeContainer.getAttribute('aria-describedby');
     expect(describedBy).toBeTruthy();
-    await expect(page.locator(`#${describedBy}`)).toContainText('Select a start word and an end word');
+    await expect(page.locator(`#${describedBy}`)).toContainText('Select a start word and an end word to highlight, tap a highlighted word to remove it');
 
     // First word token should receive focus and only one word token should have tabIndex="0"
     const words = modeContainer.locator('[data-word-index]');
@@ -202,20 +213,43 @@ test.describe('WCAG 2.2 live-region, Field validation, and focus handoff', () =>
     await expect(polite).toContainText(/Highlighted "Fixture question"\./);
     await expect(page.getByRole('button', {name: 'Clear highlights'})).toBeVisible();
 
-    // Highlight last two words ("placeholder answer") using End + Space + ArrowLeft + Space
+    // Pressing Enter on a highlighted word with no pending anchor removes that single highlight and keeps focus on the word
+    await page.keyboard.press('Enter');
+    await expect(polite).toContainText(/Removed highlight "Fixture question"\./);
+    await expect(modeContainer).toBeVisible();
+    await expect(words.nth(1)).toBeFocused();
+    await expect(words.nth(1)).not.toHaveAttribute('data-highlighted', 'true');
+
+    // Re-highlight first two words and last two words ("placeholder answer")
+    await page.keyboard.press('Home');
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('Enter');
+    await expect(polite).toContainText(/Highlighted "Fixture question"\./);
+
     await page.keyboard.press('End');
     await page.keyboard.press('Space');
     await page.keyboard.press('ArrowLeft');
     await page.keyboard.press('Space');
     await expect(polite).toContainText(/Highlighted "placeholder answer"\./);
 
-    // Set a pending anchor and verify two-step Escape: first cancels anchor, second exits highlight mode & focuses toggle button
-    await page.keyboard.press('Home');
+    // Starting an anchor on an unhighlighted word and ending on a highlighted word extends/merges the highlight
+    await words.nth(wordCount - 3).focus();
     await page.keyboard.press('Enter');
-    await expect(words.nth(0)).toHaveAttribute('data-anchor', 'true');
+    await expect(words.nth(wordCount - 3)).toHaveAttribute('data-anchor', 'true');
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('Enter');
+    await expect(words.nth(wordCount - 3)).toHaveAttribute('data-highlighted', 'true');
+    await expect(words.nth(wordCount - 1)).toHaveAttribute('data-highlighted', 'true');
+
+    // Set a pending anchor on an unhighlighted word and verify two-step Escape:
+    // first cancels anchor, second exits highlight mode & focuses toggle button
+    await words.nth(3).focus();
+    await page.keyboard.press('Enter');
+    await expect(words.nth(3)).toHaveAttribute('data-anchor', 'true');
     await page.keyboard.press('Escape');
     await expect(modeContainer).toBeVisible();
-    await expect(words.nth(0)).not.toHaveAttribute('data-anchor', 'true');
+    await expect(words.nth(3)).not.toHaveAttribute('data-anchor', 'true');
     await expect(polite).toContainText('Highlight start canceled.');
 
     await page.keyboard.press('Escape');
@@ -235,11 +269,11 @@ test.describe('WCAG 2.2 live-region, Field validation, and focus handoff', () =>
     // Removing the last remaining <mark> via keyboard restores focus to the Highlight text button
     await page.keyboard.press('Enter');
     await expect(marks).toHaveCount(0);
-    await expect(polite).toContainText(/Removed highlight "placeholder answer"\./);
+    await expect(polite).toContainText(/Removed highlight /);
     await expect(toggleBtn).toBeFocused();
   });
 
-  test('HighlightableStem supports single-pointer click highlighting, Clear highlights, and passes axe-core', async ({page}) => {
+  test('HighlightableStem supports single-pointer tap-to-remove, Clear highlights, and passes axe-core', async ({page}) => {
     await page.goto('/preview/practice');
 
     const polite = page.locator('[data-live-region="polite"]');
@@ -252,10 +286,21 @@ test.describe('WCAG 2.2 live-region, Field validation, and focus handoff', () =>
     await words.nth(0).click();
     await words.nth(2).click();
     await expect(polite).toContainText(/Highlighted /);
+    await expect(words.nth(1)).toHaveAttribute('data-highlighted', 'true');
 
-    // Run axe-core while highlight mode is active with an existing highlight and active anchor
+    // Tapping a highlighted word with no pending anchor removes that highlight while staying in highlight mode
+    await words.nth(1).click();
+    await expect(polite).toContainText(/Removed highlight /);
+    await expect(modeContainer).toBeVisible();
+    await expect(words.nth(1)).toBeFocused();
+    await expect(words.nth(1)).not.toHaveAttribute('data-highlighted', 'true');
+    await expect(page.getByRole('button', {name: 'Clear highlights'})).toHaveCount(0);
+
+    // Re-create a highlight and set a pending anchor, then run axe-core across the full stem wrapper
+    await words.nth(0).click();
+    await words.nth(2).click();
     await words.nth(4).click();
-    const axe = await new AxeBuilder({page}).include('.student-stem').analyze();
+    const axe = await new AxeBuilder({page}).include('.mp-stem-wrap').analyze();
     expect(axe.violations).toEqual([]);
 
     // Clear all highlights via Clear highlights button
@@ -292,16 +337,78 @@ test.describe('WCAG 2.2 live-region, Field validation, and focus handoff', () =>
     await expect(page.getByRole('button', {name: /Highlight text/i})).toHaveCount(0);
   });
 
-  test('HighlightableStem works in a timed mock (/preview/mock) with Shift+H', async ({page}) => {
+  test('HighlightableStem supports ArrowDown and ArrowUp visual-line navigation with safe clamping', async ({page}) => {
+    await page.setViewportSize({width: 375, height: 812});
+    await page.goto('/preview/practice', {waitUntil: 'networkidle'});
+
+    await page.keyboard.press('Shift+H');
+    const modeContainer = page.locator('[data-highlight-mode="true"]');
+    const words = modeContainer.locator('[data-word-index]');
+    await expect(words.first()).toBeFocused();
+
+    const boxes = await words.evaluateAll((els) =>
+      els.map((el) => {
+        const r = el.getBoundingClientRect();
+        return {
+          index: Number(el.getAttribute('data-word-index')),
+          centerX: r.left + r.width / 2,
+          centerY: r.top + r.height / 2,
+        };
+      }),
+    );
+    const firstLineY = boxes[0].centerY;
+    const secondLineWords = boxes.filter((b) => b.centerY > firstLineY + 8);
+    expect(secondLineWords.length).toBeGreaterThan(0);
+
+    // ArrowUp on first line clamps safely on the current word
+    await page.keyboard.press('ArrowUp');
+    await expect(words.nth(0)).toBeFocused();
+
+    // ArrowDown moves focus to the closest word on the next visual line
+    await page.keyboard.press('ArrowDown');
+    const afterDownIndex = await page.evaluate(() =>
+      Number(document.activeElement?.getAttribute('data-word-index')),
+    );
+    expect(afterDownIndex).toBeGreaterThan(0);
+    expect(boxes[afterDownIndex].centerY).toBeGreaterThan(firstLineY + 8);
+
+    // ArrowUp moves focus back up to the first visual line
+    await page.keyboard.press('ArrowUp');
+    const afterUpIndex = await page.evaluate(() =>
+      Number(document.activeElement?.getAttribute('data-word-index')),
+    );
+    expect(Math.abs(boxes[afterUpIndex].centerY - firstLineY)).toBeLessThanOrEqual(8);
+
+    // ArrowDown on the last word clamps safely on the last line
+    await page.keyboard.press('End');
+    const lastIndex = boxes.length - 1;
+    await expect(words.nth(lastIndex)).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    await expect(words.nth(lastIndex)).toBeFocused();
+  });
+
+  test('HighlightableStem works in a timed mock (/preview/mock) with Shift+H and clean h2 accessible name', async ({page}) => {
     await page.goto('/preview/mock?mode=server', {waitUntil: 'networkidle'});
+    const stemHeading = page.locator('h2.q2-stem');
     const toggleBtn = page.getByRole('button', {name: /Highlight text/i});
     await expect(toggleBtn).toBeVisible();
+
+    const cleanStemName = ((await stemHeading.textContent()) ?? '').replace(/\s+/g, ' ').trim();
+    expect(cleanStemName.length).toBeGreaterThan(0);
+    expect(cleanStemName).not.toMatch(/Highlight text|Shift\+H|Clear highlights|Select a start/i);
+    await expect(stemHeading).toHaveAccessibleName(cleanStemName);
+    await expect(stemHeading.locator('[role="toolbar"], .mp-stem-hint')).toHaveCount(0);
+
     await page.keyboard.press('Shift+H');
     await expect(toggleBtn).toHaveAttribute('aria-pressed', 'true');
+    await expect(stemHeading).toHaveAccessibleName(cleanStemName);
     await expect(page.locator('[data-word-index]').first()).toBeFocused();
     await page.keyboard.press('Enter');
     await page.keyboard.press('ArrowRight');
     await page.keyboard.press('Enter');
     await expect(page.getByRole('button', {name: 'Clear highlights'})).toBeVisible();
+
+    const axe = await new AxeBuilder({page}).include('.mp-stem-wrap').analyze();
+    expect(axe.violations).toEqual([]);
   });
 });

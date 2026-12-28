@@ -4565,7 +4565,7 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
 }
 .mp-stem-hint {
   display: block;
-  margin-bottom: var(--space-2);
+  margin: var(--space-1) 0 var(--space-3);
   font-family: var(--font-ui);
   font-size: var(--text-xs);
   font-weight: 400;
@@ -4592,6 +4592,14 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
 }
 .mp-stem-word--highlighted {
   background: var(--stem-highlight);
+}
+.mp-stem-word--removable:hover,
+.mp-stem-word--removable:focus-visible,
+.mp-stem-word--removable:focus {
+  text-decoration: underline;
+  text-decoration-color: var(--ink);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 2px;
 }
 .mp-stem-word--in-range {
   background: var(--accent-soft);
