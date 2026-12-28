@@ -65,7 +65,7 @@ test('BankPracticePage distinguishes custom runs and keys QuizFlow by runId or s
   assert.match(page, /pagedRun=\{\{[\s\S]*runId:\s*savedRun\?\.runId,[\s\S]*isCustom,/);
   // Preview fallback and standard subject/concept replay links remain intact
   assert.match(page, /againHref = `\/bank\/practice\?\$\{replayParams\.toString\(\)\}`;/);
-  assert.match(page, /againHref = concept \|\| subject \? practiceHref\(\{subject, concept\}, 'all', checkpointSize\) : null;/);
+  assert.match(page, /againHref = concept \|\| subject \? practiceHref\(\{subject, concept\}, 'all', checkpointSize(?:, [^)]+)?\) : null;/);
 });
 
 test('QuizFlow BankSummary creates tracked custom runs on replay, guards double-clicks, handles errors, and preserves preview/standard links', () => {
