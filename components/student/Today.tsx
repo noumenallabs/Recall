@@ -13,6 +13,7 @@ import {HomeExamSetup} from './HomeExamSetup';
 import {HomeTour, type TourStep} from './HomeTour';
 import {OfflinePackControl} from './OfflinePackControl';
 import type {ExamKey, FirstWeekProgress} from '../../lib/onboarding';
+import {findNextStudyDay} from '../../lib/countdown-planner.mjs';
 
 /** Round 2 Home: same Recall, less reading. One screen above the nav on mobile. */
 export default function Today({
@@ -26,6 +27,7 @@ export default function Today({
   exam = 'neetpg',
   targetSitting = null,
   dailyMinutes = 60,
+  weeklySchedule = null,
   setupDismissed = true,
   mockActive = false,
   isAnonymous = false,
@@ -42,6 +44,7 @@ export default function Today({
   exam?: ExamKey;
   targetSitting?: string | null;
   dailyMinutes?: number;
+  weeklySchedule?: number[] | null;
   setupDismissed?: boolean;
   /** True while a timed mock or timed block is open and its clock is running. */
   mockActive?: boolean;
@@ -49,6 +52,7 @@ export default function Today({
   canUpgradeEmail?: boolean;
   preview?: boolean;
 }) {
+  const isRestDay = Boolean(progress.isRestDay);
   const size = progress.dailySize;
   const answeredToday = home.paper.length;
   const hasAnswered = progress.answered > 0 || answeredToday > 0;
@@ -63,15 +67,18 @@ export default function Today({
   const subjectCount = home.register.filter((row) => row.total > 0).length;
   const latestGt = trapSummary?.latestGt ?? null;
   const studyableTraps = trapSummary?.studyableTraps ?? 0;
-  const caughtUp = paperLeft === 0 && home.dueNow === 0;
+  const caughtUp = !isRestDay && paperLeft === 0 && home.dueNow === 0;
   const nextThreeDays = home.forecast.filter((f) => f.day > home.today).slice(0, 3);
+  const nextStudy = isRestDay ? findNextStudyDay(home.today, home.forecast, weeklySchedule) : null;
   const weakestSubjectRow = home.register
     .filter((r) => r.total > 0)
     .slice()
     .sort((a, b) => b.slipping - a.slipping || a.solid - b.solid)[0] ?? null;
 
   let headline: string;
-  if (progress.answered === 0 && paperLeft > 0 && questionCount > 0) {
+  if (isRestDay) {
+    headline = 'Scheduled rest day.';
+  } else if (progress.answered === 0 && paperLeft > 0 && questionCount > 0) {
     headline = 'Your first paper is ready.';
   } else if (caughtUp) {
     headline = 'Nothing due today.';
@@ -187,7 +194,33 @@ export default function Today({
           </div>
         ) : null}
 
-        {caughtUp ? (
+        {isRestDay ? (
+          <section className="h2-card h2-rest-card" aria-label="Scheduled rest day" data-tour="primary">
+            <p className="h2-rest-card__lead">
+              {answeredToday > 0
+                ? `No paper scheduled today — ${plural(answeredToday, 'extra question', 'extra questions')} checked today. Reminders pause on rest days.`
+                : 'No paper scheduled today. Reminders pause on rest days.'}
+            </p>
+            <hr className="h2-rest-card__rule" />
+            {nextStudy ? (
+              <div className="h2-rest-card__next">
+                <span className="h2-rest-card__next-label">
+                  Next study day: <strong className="h2-rest-card__day">{longDay(nextStudy.day)}</strong>
+                </span>
+                <span className="h2-rest-card__reviews ui-num">
+                  {plural(nextStudy.reviews, 'review', 'reviews')}
+                </span>
+              </div>
+            ) : null}
+            <p className="h2-rest-card__note">
+              Extra questions never move tomorrow’s reviews earlier.
+            </p>
+            <div className="h2-rest-card__actions">
+              <LinkButton href="/practice?extra=1" variant="secondary">Extra practice</LinkButton>
+              <Link href="/progress#planner" className="h2-link">Manage schedule</Link>
+            </div>
+          </section>
+        ) : caughtUp ? (
           <section className="h2-card student-section" aria-label="All caught up" data-tour="primary">
             <div className="h2-primary__ring">
               <BaselineRing

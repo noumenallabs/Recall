@@ -1,6 +1,7 @@
 import {Suspense} from 'react';
 import type {Metadata} from 'next';
-import {daily, dailyExtra, home, mockMissesSet, practiceItem, queueSet, recheckDroppedSet, requireStudent, SUBJECTS, type QueueName} from '../../../lib/traps';
+import {daily, dailyExtra, home, mockMissesSet, practiceItem, queueSet, recheckDroppedSet, requireStudent, studyProfile, SUBJECTS, type QueueName} from '../../../lib/traps';
+import {findNextStudyDay} from '../../../lib/countdown-planner.mjs';
 import {MOCK_SCOPE_TITLES, parseMockPracticeScope} from '../../../lib/mock-practice-scope';
 import {authConfig, verifiedUser} from '../../../lib/session';
 import {QuizFlow} from '../../../components/student/QuizFlow';
@@ -176,6 +177,47 @@ async function PracticeContent({params}: {params: PracticeParams}) {
         <div className="student-cta-group">
           <LinkButton href="/settings" size="lg" className="student-cta">Adjust daily caps</LinkButton>
           <LinkButton href="/practice?extra=1" variant="secondary" size="lg" className="student-cta">Extra practice</LinkButton>
+        </div>
+      </div>
+    );
+  }
+  if (set.items.length === 0 && !extra && set.emptyReason === 'rest_day') {
+    const [h, prof] = await Promise.all([home(), studyProfile()]);
+    const nextDays = (h?.forecast ?? []).filter((f) => f.day > (h?.today ?? '')).slice(0, 3);
+    const nextStudy = h ? findNextStudyDay(h.today, h.forecast, prof?.weeklySchedule ?? null) : null;
+    return (
+      <div className="student-stack focus-session">
+        <ClearOfflineDailyPack />
+        <FocusHeader label="Today’s paper" />
+        <StoredReconnectSyncSummary />
+        <h1 className="student-h1">Scheduled rest day.</h1>
+        <p>
+          {set.doneToday > 0
+            ? `No paper scheduled today — ${plural(set.doneToday, 'extra question', 'extra questions')} checked today. Reminders pause on rest days.`
+            : 'No paper scheduled today. Reminders pause on rest days.'}
+        </p>
+        <p className="student-muted">
+          {nextStudy
+            ? `Next study day: ${formatDay(nextStudy.day)} (${plural(nextStudy.reviews, 'review', 'reviews')}).`
+            : h && h.dueNow > 0
+              ? `${plural(h.dueNow, 'review is', 'reviews are')} due when you’re ready for extra practice.`
+              : 'No reviews scheduled for the next few days.'}
+        </p>
+        {nextDays.length > 0 ? (
+          <ul className="student-list">
+            {nextDays.map((f) => (
+              <li key={f.day} className="student-row">
+                <span className="student-row__title">{formatDay(f.day)}</span>
+                <span className="ui-small ui-num">{plural(f.count, 'review', 'reviews')}</span>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        <p className="ui-small student-muted">Extra questions never move tomorrow’s reviews earlier.</p>
+        <div className="student-cta-group">
+          <LinkButton href="/" size="lg" className="student-cta">Back to home</LinkButton>
+          <LinkButton href="/practice?extra=1" variant="secondary" size="lg" className="student-cta">Extra practice</LinkButton>
+          <LinkButton href="/progress#planner" variant="ghost" size="lg" className="student-cta">Manage schedule</LinkButton>
         </div>
       </div>
     );
