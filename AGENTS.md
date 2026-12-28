@@ -80,6 +80,7 @@ Additional browser and native PostgreSQL suites (run in `.github/workflows/ci.ym
 ```sh
 npx playwright install chromium
 npm run test:e2e
+npm run test:e2e -- --shard=1/3          # run a single CI fixture shard (<n>/3: 1/3, 2/3, or 3/3)
 node --test tests/native-migrations.mjs
 npm run test:e2e:staging
 npm run test:e2e:traps
