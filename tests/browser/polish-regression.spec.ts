@@ -1142,3 +1142,111 @@ test.describe('Card info panels inside the More sheet', () => {
     await expect(noteDialog).toBeHidden();
   });
 });
+
+test.describe('Bank Saved and Notes card header mobile stacking', () => {
+  for (const viewport of [
+    {width: 390, height: 844},
+    {width: 320, height: 568},
+  ]) {
+    for (const tab of [
+      {key: 'saved', listName: 'Saved questions'},
+      {key: 'notes', listName: 'Personal notes'},
+    ] as const) {
+      test(`mobile ${viewport.width}x${viewport.height}: /preview/bank ${tab.key} cards stack header with full-width meta, 44px actions, and 0px overflow`, async ({
+        page,
+      }) => {
+        await page.setViewportSize(viewport);
+        await page.goto(`/preview/bank?tab=${tab.key}`);
+
+        const list = page.getByRole('list', {name: tab.listName});
+        await expect(list).toBeVisible();
+
+        const rows = list.locator('.rd-saved-row');
+        const rowCount = await rows.count();
+        expect(rowCount, `${tab.key} tab should render cards`).toBeGreaterThan(0);
+
+        const metrics = await rows.evaluateAll((nodes) =>
+          nodes.map((row) => {
+            const head = row.querySelector<HTMLElement>('.rd-saved-row__head')!;
+            const meta = row.querySelector<HTMLElement>('.rd-saved-row__meta')!;
+            const actions = row.querySelector<HTMLElement>('.rd-saved-row__actions')!;
+            const updated = actions.querySelector<HTMLElement>('.rd-note-row__updated');
+            const editBtn = actions.querySelector<HTMLElement>('.rd-saved-note-toggle');
+            const buttons = Array.from(
+              actions.querySelectorAll<HTMLElement>('.rd-saved-note-toggle, .rd-saved-row__unsave'),
+            ).map((btn) => {
+              const r = btn.getBoundingClientRect();
+              return {text: (btn.textContent ?? '').trim(), height: r.height, right: r.right};
+            });
+            const headRect = head.getBoundingClientRect();
+            const metaRect = meta.getBoundingClientRect();
+            const actionsRect = actions.getBoundingClientRect();
+            return {
+              headWidth: headRect.width,
+              metaWidth: metaRect.width,
+              metaHeight: metaRect.height,
+              metaBottom: metaRect.bottom,
+              actionsTop: actionsRect.top,
+              actionsLeft: actionsRect.left,
+              actionsRight: actionsRect.right,
+              actionsWidth: actionsRect.width,
+              updatedLeft: updated ? updated.getBoundingClientRect().left : null,
+              updatedTop: updated ? updated.getBoundingClientRect().top : null,
+              editRight: editBtn ? editBtn.getBoundingClientRect().right : null,
+              editTop: editBtn ? editBtn.getBoundingClientRect().top : null,
+              buttons,
+            };
+          }),
+        );
+
+        for (const [index, m] of metrics.entries()) {
+          expect(
+            Math.abs(m.metaWidth - m.headWidth),
+            `${tab.key} row #${index} meta should span full header width (${m.metaWidth} vs ${m.headWidth})`,
+          ).toBeLessThanOrEqual(1);
+          expect(
+            m.metaHeight,
+            `${tab.key} row #${index} meta height should stay compact (not inflated by column flex-basis)`,
+          ).toBeLessThan(120);
+          expect(
+            m.actionsTop,
+            `${tab.key} row #${index} actions (${m.actionsTop}) should stack below meta (${m.metaBottom})`,
+          ).toBeGreaterThanOrEqual(m.metaBottom - 1);
+          expect(
+            Math.abs(m.actionsWidth - m.headWidth),
+            `${tab.key} row #${index} actions should span full header width`,
+          ).toBeLessThanOrEqual(1);
+
+          expect(m.buttons.length, `${tab.key} row #${index} should render action buttons`).toBeGreaterThan(0);
+          for (const btn of m.buttons) {
+            expect(
+              btn.height,
+              `${tab.key} row #${index} button "${btn.text}" height >= 44px`,
+            ).toBeGreaterThanOrEqual(44);
+          }
+
+          if (tab.key === 'notes' && m.updatedLeft !== null && m.editRight !== null) {
+            expect(
+              Math.abs(m.updatedLeft - m.actionsLeft),
+              `notes row #${index} timestamp should align left`,
+            ).toBeLessThanOrEqual(1);
+            if (m.updatedTop !== null && m.editTop !== null && Math.abs(m.updatedTop - m.editTop) < 20) {
+              expect(
+                Math.abs(m.editRight - m.actionsRight),
+                `notes row #${index} Edit note should align right`,
+              ).toBeLessThanOrEqual(1);
+            }
+          }
+        }
+
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        );
+        expect(
+          overflow,
+          `/preview/bank?tab=${tab.key} at ${viewport.width}px should have 0px horizontal overflow`,
+        ).toBeLessThanOrEqual(0);
+      });
+    }
+  }
+});
