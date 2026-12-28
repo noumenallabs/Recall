@@ -733,6 +733,51 @@ function screen(name: string, query: Record<string, string | string[] | undefine
     case 'settings': {
       const isGuest = q('guest') === '1';
       const hasPush = q('push') === '1';
+      const openAnki = q('anki') === '1';
+      const previewAnkiItems = [
+        {
+          kind: 'question' as const,
+          itemId: 'preview-q-1',
+          conceptId: 'MED-pheochromocytoma',
+          title: 'Pheochromocytoma pre-op blockade',
+          subject: 'Medicine',
+          stem: 'A 42-year-old man with episodic headaches, diaphoresis, and BP 210/120 mmHg has elevated plasma metanephrines. Which medication must be started first before surgery?',
+          correctAnswer: 'Phenoxybenzamine (alpha-adrenergic blocker)',
+          explanation: 'Alpha blockade must precede beta blockade to prevent unopposed alpha-mediated vasoconstriction and hypertensive crisis.',
+          personalNote: 'Remember: alpha first, then beta — never beta alone.',
+          sources: ['confident_miss', 'wrong', 'saved', 'noted'],
+          bookmarkTags: ['High-yield'],
+          bookmarkTagKeys: ['preset:high_yield'],
+        },
+        {
+          kind: 'question' as const,
+          itemId: 'preview-q-2',
+          conceptId: 'PHA-digoxin',
+          title: 'Digoxin toxicity triggers',
+          subject: 'Pharmacology',
+          stem: 'A 68-year-old woman on digoxin and furosemide presents with nausea, xanthopsia, and bidirectional ventricular tachycardia. Which electrolyte abnormality precipitates this?',
+          correctAnswer: 'Hypokalemia',
+          explanation: 'Potassium competes with digoxin at the Na+/K+-ATPase binding site, so hypokalemia markedly increases digoxin binding and toxicity.',
+          personalNote: 'Check K+ and Mg2+ together on loop diuretics.',
+          sources: ['wrong', 'noted'],
+          bookmarkTags: [],
+          bookmarkTagKeys: [],
+        },
+        {
+          kind: 'question' as const,
+          itemId: 'preview-q-3',
+          conceptId: 'PAT-nephrotic',
+          title: 'Minimal change disease electron microscopy',
+          subject: 'Pathology',
+          stem: 'A 6-year-old boy presents with periorbital edema, 4+ proteinuria, and hyperlipidemia. Light microscopy of renal biopsy is normal. What is the expected electron microscopy finding?',
+          correctAnswer: 'Diffuse effacement of podocyte foot processes',
+          explanation: 'Minimal change disease shows normal glomeruli on light microscopy and negative immunofluorescence, with podocyte foot process effacement on EM.',
+          personalNote: null,
+          sources: ['saved'],
+          bookmarkTags: ['Revisit before exam'],
+          bookmarkTagKeys: ['preset:revisit_before_exam'],
+        },
+      ];
       return (
         <div className="rd-settings-page">
           <h1 className="rd-h1">Settings</h1>
@@ -763,6 +808,21 @@ function screen(name: string, query: Record<string, string | string[] | undefine
               {subject: 'Medicine', total: 620, answered: 290, correct: 210, wrong: 80, concepts: 62},
             ]}
             concepts={OVERVIEW.concepts}
+            conceptCount={0}
+            ankiPools={{
+              traps: 0,
+              confident_miss: 1,
+              wrong: 2,
+              saved: 2,
+              noted: 2,
+              totalUnique: 3,
+            }}
+            bookmarkTags={[
+              {key: 'preset:high_yield', label: 'High-yield', count: 1},
+              {key: 'preset:revisit_before_exam', label: 'Revisit before exam', count: 1},
+            ]}
+            ankiPreviewItems={previewAnkiItems}
+            defaultAnkiOpen={openAnki}
             guest={isGuest}
             canUpgradeEmail={isGuest && q('upgrade') !== '0'}
             showOnboarding

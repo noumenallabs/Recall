@@ -6,8 +6,9 @@ import type {BookmarkTag,BookmarkTagSummary} from './bookmark-tags';
 import type {CustomRun,CustomRunStatus} from './custom-runs';
 import type {TextSizePref,ThemePref} from './reading-prefs';
 import type {MockPracticeScope} from './mock-practice-scope';
+import type {AnkiBookmarkTagOption,AnkiExportItem,AnkiExportPool,AnkiPoolCounts} from './anki-export';
 
-export type {BookmarkTag,BookmarkTagSummary,MockPracticeScope,TextSizePref,ThemePref};
+export type {AnkiBookmarkTagOption,AnkiExportItem,AnkiExportPool,AnkiPoolCounts,BookmarkTag,BookmarkTagSummary,MockPracticeScope,TextSizePref,ThemePref};
 
 // Typed wrappers over the traps.* RPCs. Identity always comes from the server
 // session (asVerified sets request.jwt.claims); nothing here trusts the client.
@@ -32,7 +33,7 @@ export type StudyProfile={exam:'neetpg'|'inicet';showMarks:boolean;reminder:stri
 export type SavedPlanner={targetSitting:string|null;dailyMinutes:number;weeklySchedule?:number[]|null;dailyTarget:number;missedDays:number};
 export type LatestGtSummary={gtId:string;name:string;traps:number};
 export type TodayTrapSummary={studyableTraps:number;latestGt:LatestGtSummary|null};
-export type SettingsCounts={conceptCount:number;pausedCount:number};
+export type SettingsCounts={conceptCount:number;pausedCount:number;ankiPools?:AnkiPoolCounts;bookmarkTags?:AnkiBookmarkTagOption[];untaggedSavedCount?:number};
 export type Overview={concepts:ConceptRow[];gts:GtRow[];prefs:Prefs|null};
 export type StudyCard={conceptId:string;title:string;subject:string;card:{core:string;trap:string;itemId?:string;reviewBasis?:'ai'|'clinician'|null};mode:'practice'|'retest';
  itemId:string;versionId:string;selectionKind:'single'|'multiple';reviewedAt:string|null;stem:string;options:string[];askConfidence:boolean;queueRemaining:number;reviewBasis:'ai'|'clinician'|null};
@@ -175,6 +176,11 @@ export const overview=()=>rpc<Overview>('select traps.overview() as r');
 export const studentPrefs=()=>optionalRpc<Prefs>('select traps.student_prefs() as r');
 const todayTrapSummary=()=>optionalRpc<TodayTrapSummary>('select traps.today_trap_summary() as r');
 const settingsCounts=()=>optionalRpc<SettingsCounts>('select traps.settings_counts() as r');
+export const ankiExportItems=(opts?:{sources?:readonly AnkiExportPool[]|null;subjects?:readonly string[]|null;savedTags?:readonly string[]|null;limit?:number})=>
+ optionalRpc<AnkiExportItem[]>(
+  'select traps.anki_export_items($1::text[],$2::text[],$3::text[],$4::int) as r',
+  [opts?.sources??null,opts?.subjects??null,opts?.savedTags??null,opts?.limit??2000],
+ );
 export const receipt=(gt:string)=>rpc<Receipt>('select traps.receipt($1::uuid) as r',[gt]);
 export const nextCard=()=>rpcBox<StudyCard>('select traps.next_card() as r');
 export const hunt=(subject:string,limit=5)=>rpc<HuntItem[]>('select traps.hunt($1,$2) as r',[subject,limit]);

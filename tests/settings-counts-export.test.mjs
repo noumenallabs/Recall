@@ -10,7 +10,8 @@ const DENIED = {code: '42501'};
 
 const routeMockState = {
   role: 'student',
-  overviewData: null,
+  exportItems: null,
+  lastArgs: null,
   roleThrows: false,
 };
 
@@ -19,11 +20,14 @@ globalThis.__RECALL_ANKI_ROUTE_TEST__ = {
     if (routeMockState.roleThrows) throw new Error('auth error');
     return routeMockState.role;
   },
-  overview: async () => routeMockState.overviewData,
+  ankiExportItems: async (opts) => {
+    routeMockState.lastArgs = opts;
+    return routeMockState.exportItems;
+  },
 };
 
 const VIRTUAL_MODULES = {
-  'virtual:anki-route-traps': 'export const {myRole, overview} = globalThis.__RECALL_ANKI_ROUTE_TEST__;',
+  'virtual:anki-route-traps': 'export const {myRole, ankiExportItems} = globalThis.__RECALL_ANKI_ROUTE_TEST__;',
 };
 
 registerHooks({
@@ -32,7 +36,11 @@ registerHooks({
       if (specifier === '../../../../../lib/traps') {
         return {url: 'virtual:anki-route-traps', shortCircuit: true};
       }
-      if (specifier === '../../../../../lib/anki-apkg') {
+      if (
+        specifier === '../../../../../lib/anki-apkg' ||
+        specifier === '../../../../../lib/anki-export' ||
+        specifier === '../../../../../lib/bookmark-tags'
+      ) {
         return nextResolve(`${specifier}.ts`, context);
       }
       if (specifier === '../../../../../lib/calibration') {
@@ -77,11 +85,12 @@ const SAMPLE_CONCEPTS = [
   },
 ];
 
-test('/settings/export/anki route serves TSV and APKG with auth guards and x-recall-card-count', async (t) => {
+test('/settings/export/anki route serves TSV, APKG, and count with pool/subject/tag filters and auth guards', async (t) => {
   t.beforeEach(() => {
     routeMockState.role = 'student';
     routeMockState.roleThrows = false;
-    routeMockState.overviewData = {concepts: SAMPLE_CONCEPTS, gts: [], prefs: null};
+    routeMockState.lastArgs = null;
+    routeMockState.exportItems = SAMPLE_CONCEPTS;
   });
 
   await t.test('returns TSV with headers, card count, and exact buildAnkiTsv output for format=tsv', async () => {
@@ -105,13 +114,34 @@ test('/settings/export/anki route serves TSV and APKG with auth guards and x-rec
     assert.equal(buf.readUInt32LE(0), 0x04034b50);
   });
 
-  await t.test('rejects unsupported formats with 400', async () => {
+  await t.test('parses sources, subjects, tags, and supports format=count', async () => {
+    const res = await getAnkiExport(
+      new Request(
+        'http://localhost/settings/export/anki?format=count&sources=confident_miss,noted,saved&subjects=Medicine&tags=preset:high_yield',
+      ),
+    );
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get('x-recall-card-count'), '2');
+    assert.deepEqual(await res.json(), {count: 2});
+    assert.deepEqual(routeMockState.lastArgs, {
+      sources: ['confident_miss', 'noted', 'saved'],
+      subjects: ['Medicine'],
+      savedTags: ['preset:high_yield'],
+      limit: 2000,
+    });
+  });
+
+  await t.test('rejects unsupported formats and invalid sources with 400', async () => {
     const res = await getAnkiExport(new Request('http://localhost/settings/export/anki?format=xml'));
     assert.equal(res.status, 400);
     assert.equal(res.headers.get('cache-control'), 'no-store');
+
+    const badSrc = await getAnkiExport(new Request('http://localhost/settings/export/anki?sources=unseen'));
+    assert.equal(badSrc.status, 400);
+    assert.equal(badSrc.headers.get('cache-control'), 'no-store');
   });
 
-  await t.test('returns 404 for non-students, auth errors, or missing overview data', async () => {
+  await t.test('returns 404 for non-students, auth errors, or missing export items', async () => {
     routeMockState.role = 'reviewer';
     const rRev = await getAnkiExport(new Request('http://localhost/settings/export/anki?format=tsv'));
     assert.equal(rRev.status, 404);
@@ -127,7 +157,7 @@ test('/settings/export/anki route serves TSV and APKG with auth guards and x-rec
     assert.equal(rErr.status, 404);
 
     routeMockState.roleThrows = false;
-    routeMockState.overviewData = null;
+    routeMockState.exportItems = null;
     const rNull = await getAnkiExport(new Request('http://localhost/settings/export/anki?format=tsv'));
     assert.equal(rNull.status, 404);
   });
@@ -233,20 +263,103 @@ test('traps.settings_counts() parity, role guards, and PGlite payload/latency be
   const qRows = (await db.query("select item_id, body->>'itemId' as ext from traps.published where kind = 'question'")).rows;
   const itemIds = Object.fromEntries(qRows.map((r) => [r.ext, r.item_id]));
 
-  await t.test('matches overview().concepts.length and suspended_items().length across states', async () => {
+  await t.test('matches overview().concepts.length, suspended_items().length, and QBank pool counts across states', async () => {
     const assertParity = async (who, expected) => {
       const counts = await call(who, 'traps.settings_counts()');
       const ov = await call(who, 'traps.overview()');
       const paused = await call(who, 'traps.suspended_items()');
-      assert.deepEqual(counts, expected);
+      assert.equal(counts.conceptCount, expected.conceptCount);
+      assert.equal(counts.pausedCount, expected.pausedCount);
       assert.equal(counts.conceptCount, ov.concepts.length);
       assert.equal(counts.pausedCount, paused.length);
+      if (expected.ankiPools) {
+        assert.deepEqual(counts.ankiPools, expected.ankiPools);
+      }
+      if (expected.bookmarkTags) {
+        assert.deepEqual(counts.bookmarkTags, expected.bookmarkTags);
+      }
+      if (expected.untaggedSavedCount !== undefined) {
+        assert.equal(counts.untaggedSavedCount, expected.untaggedSavedCount);
+      }
     };
 
     // Empty state
-    await assertParity(student, {conceptCount: 0, pausedCount: 0});
+    await assertParity(student, {
+      conceptCount: 0,
+      pausedCount: 0,
+      ankiPools: {traps: 0, confident_miss: 0, wrong: 0, saved: 0, noted: 0, totalUnique: 0},
+      bookmarkTags: [],
+      untaggedSavedCount: 0,
+    });
 
-    // Log 2 concepts
+    // QBank-only activity before logging any traps: confident miss, wrong, bookmark + tag, personal note
+    const q1Ver = (await db.query("select version_id from traps.published where item_id = $1::uuid", [itemIds['SC-Q1']])).rows[0].version_id;
+    const q2Ver = (await db.query("select version_id from traps.published where item_id = $1::uuid", [itemIds['SC-Q2']])).rows[0].version_id;
+    await call(
+      student,
+      'traps.answer($1::uuid, $2::uuid, array[0], $3, $4, null::uuid)',
+      [itemIds['SC-Q1'], q1Ver, 'sure', 'practice'],
+    );
+    await call(
+      student,
+      'traps.answer($1::uuid, $2::uuid, array[0], $3, $4, null::uuid)',
+      [itemIds['SC-Q2'], q2Ver, 'unsure', 'practice'],
+    );
+    await call(student, 'traps.toggle_saved_item($1::uuid)', [itemIds['SC-Q1']]);
+    await call(student, 'traps.toggle_saved_item($1::uuid)', [itemIds['SC-Q3']]);
+    await call(student, 'traps.toggle_saved_item_tag($1::uuid, $2)', [itemIds['SC-Q1'], 'preset:high_yield']);
+    const customTag = await call(student, 'traps.create_bookmark_tag($1)', ['Exam Eve']);
+    await call(student, 'traps.toggle_saved_item_tag($1::uuid, $2)', [itemIds['SC-Q1'], customTag.key]);
+    await call(student, 'traps.save_question_note($1::uuid, $2)', [itemIds['SC-Q1'], 'Always check serum potassium first.']);
+
+    await assertParity(student, {
+      conceptCount: 0,
+      pausedCount: 0,
+      ankiPools: {traps: 0, confident_miss: 1, wrong: 2, saved: 2, noted: 1, totalUnique: 3},
+      bookmarkTags: [
+        {key: 'preset:high_yield', label: 'High-yield', count: 1},
+        {key: customTag.key, label: 'Exam Eve', count: 1},
+      ],
+      untaggedSavedCount: 1,
+    });
+
+    // traps.anki_export_items for QBank-only student
+    const allQbankItems = await call(student, 'traps.anki_export_items()');
+    assert.equal(allQbankItems.length, 3);
+    const q1Card = allQbankItems.find((x) => x.itemId === itemIds['SC-Q1']);
+    assert.ok(q1Card);
+    assert.equal(q1Card.kind, 'question');
+    assert.equal(q1Card.subject, 'Medicine');
+    assert.equal(q1Card.correctAnswer, 'Option 1 for SC-Q1');
+    assert.equal(q1Card.explanation, 'Rationale 1');
+    assert.equal(q1Card.personalNote, 'Always check serum potassium first.');
+    assert.deepEqual(q1Card.sources, ['confident_miss', 'wrong', 'saved', 'noted']);
+    assert.deepEqual(q1Card.bookmarkTags, ['High-yield', 'Exam Eve']);
+
+    // Filter by subject and bookmark tag
+    const surgeryOnly = await call(student, 'traps.anki_export_items($1::text[], $2::text[], $3::text[], 2000)', [
+      ['saved'],
+      ['Surgery'],
+      ['untagged'],
+    ]);
+    assert.equal(surgeryOnly.length, 1);
+    assert.equal(surgeryOnly[0].itemId, itemIds['SC-Q3']);
+
+    // Empty sources returns [] and invalid source raises 22023
+    assert.deepEqual(
+      await call(student, 'traps.anki_export_items($1::text[], null, null, 2000)', [[]]),
+      [],
+    );
+    await assert.rejects(
+      call(student, 'traps.anki_export_items($1::text[], null, null, 2000)', [['unseen']]),
+      {code: '22023'},
+    );
+
+    // Another student sees zero items (row-level isolation)
+    const otherStudent = await newId('student');
+    assert.deepEqual(await call(otherStudent, 'traps.anki_export_items()'), []);
+
+    // Log 2 concepts (hybrid student)
     const today = (await db.query('select traps.today()::text as d')).rows[0].d;
     const gtId = await call(
       student,
@@ -255,7 +368,18 @@ test('traps.settings_counts() parity, role guards, and PGlite payload/latency be
     );
     await call(student, 'traps.add_entry($1::uuid, $2, null, null, false)', [gtId, 'MED-sc-1']);
     await call(student, 'traps.add_entry($1::uuid, $2, null, null, false)', [gtId, 'MED-sc-2']);
-    await assertParity(student, {conceptCount: 2, pausedCount: 0});
+    await assertParity(student, {
+      conceptCount: 2,
+      pausedCount: 0,
+      ankiPools: {traps: 2, confident_miss: 1, wrong: 2, saved: 2, noted: 1, totalUnique: 5},
+    });
+
+    const hybridItems = await call(student, 'traps.anki_export_items($1::text[], null, null, 2000)', [
+      ['traps', 'noted'],
+    ]);
+    assert.equal(hybridItems.length, 3);
+    assert.equal(hybridItems.filter((x) => x.kind === 'concept').length, 2);
+    assert.equal(hybridItems.filter((x) => x.kind === 'question').length, 1);
 
     // Buried item must NOT count as paused
     await call(student, 'traps.bury_item($1::uuid, $2)', [itemIds['SC-Q1'], 'daily']);
@@ -270,11 +394,13 @@ test('traps.settings_counts() parity, role guards, and PGlite payload/latency be
     await call(student, 'traps.unsuspend_item($1::uuid)', [itemIds['SC-Q2']]);
     await assertParity(student, {conceptCount: 2, pausedCount: 1});
 
-    // Non-students and wrong pg role are denied
+    // Non-students and wrong pg role are denied for both settings_counts and anki_export_items
     for (const who of [agent, rev1, lead, null]) {
       await assert.rejects(call(who, 'traps.settings_counts()'), DENIED);
+      await assert.rejects(call(who, 'traps.anki_export_items()'), DENIED);
     }
     await assert.rejects(call(student, 'traps.settings_counts()', [], 'recall_agent'), DENIED);
+    await assert.rejects(call(student, 'traps.anki_export_items()', [], 'recall_agent'), DENIED);
   });
 
   await t.test('benchmark: settings_counts beats overview + suspended_items on 200 concepts, 20 GTs, 40 paused cards', async () => {
@@ -377,7 +503,16 @@ test('traps.settings_counts() parity, role guards, and PGlite payload/latency be
       `(${(before.bytes / after.bytes).toFixed(1)}x smaller, ${(before.ms / after.ms).toFixed(1)}x faster)`,
     );
 
-    assert.deepEqual(after.res, {conceptCount: 200, pausedCount: 40});
+    assert.equal(after.res.conceptCount, 200);
+    assert.equal(after.res.pausedCount, 40);
+    assert.deepEqual(after.res.ankiPools, {
+      traps: 200,
+      confident_miss: 0,
+      wrong: 0,
+      saved: 0,
+      noted: 0,
+      totalUnique: 200,
+    });
     assert.equal(before.ov.concepts.length, 200);
     assert.equal(before.paused.length, 40);
     assert.ok(after.bytes < before.bytes, `expected settings_counts bytes (${after.bytes}) < before (${before.bytes})`);
