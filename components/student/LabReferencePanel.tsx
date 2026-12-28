@@ -1,13 +1,12 @@
 'use client';
 
 import {useEffect, useMemo, useRef, useState} from 'react';
-import {Search, X} from 'lucide-react';
+import {Search} from 'lucide-react';
 import {
   LAB_SEARCH_ANNOUNCE_DEBOUNCE_MS,
   formatLabSearchAnnouncement,
 } from '../../lib/exam-tools-a11y.mjs';
 import {useAnnouncer} from '../ui/LiveRegion';
-import {Sheet} from '../ui/Sheet';
 import {SegmentedTabs} from '../ui/SegmentedTabs';
 import {
   filterLabValues,
@@ -23,7 +22,7 @@ const UNIT_ITEMS: ReadonlyArray<{id: LabUnitSystem; label: string}> = [
 export type LabReferencePanelProps = {
   open: boolean;
   isDesktop: boolean;
-  onClose: () => void;
+  onClose?: () => void;
   initialQuery?: string;
   initialUnits?: LabUnitSystem;
   onQueryChange?: (query: string) => void;
@@ -33,7 +32,6 @@ export type LabReferencePanelProps = {
 export function LabReferencePanel({
   open,
   isDesktop,
-  onClose,
   initialQuery = '',
   initialUnits = 'conventional',
   onQueryChange,
@@ -150,33 +148,5 @@ export function LabReferencePanel({
     </div>
   );
 
-  if (!isDesktop) {
-    return (
-      <Sheet open={open} onClose={onClose} title="Lab values" className="et-sheet" dataExamTool="labs">
-        {body}
-      </Sheet>
-    );
-  }
-
-  return (
-    <aside
-      className="et-drawer"
-      role="region"
-      aria-label="Lab values"
-      data-exam-tool="labs"
-    >
-      <div className="et-panel-head">
-        <h2 className="et-panel-title">Lab values</h2>
-        <button
-          type="button"
-          className="et-panel-close"
-          aria-label="Close lab values"
-          onClick={onClose}
-        >
-          <X size={18} strokeWidth={1.75} aria-hidden="true" focusable="false" />
-        </button>
-      </div>
-      {body}
-    </aside>
-  );
+  return body;
 }

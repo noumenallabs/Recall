@@ -1,9 +1,7 @@
 'use client';
 
 import {useCallback, useEffect, useRef, useState, type KeyboardEvent} from 'react';
-import {X} from 'lucide-react';
 import {resolveCalculatorKey} from '../../lib/exam-tools-a11y.mjs';
-import {Sheet} from '../ui/Sheet';
 import {
   allClear,
   applyMemory,
@@ -349,33 +347,5 @@ export function BasicCalculator({
     </div>
   );
 
-  if (!isDesktop) {
-    return (
-      <Sheet open={open} onClose={onClose} title="Calculator" className="et-sheet et-sheet--calc">
-        {content}
-      </Sheet>
-    );
-  }
-
-  return (
-    <section
-      className="et-calc-popover"
-      role="region"
-      aria-label="Calculator"
-      data-exam-tool="calculator"
-    >
-      <div className="et-panel-head et-panel-head--compact">
-        <h2 className="et-panel-title">Calculator</h2>
-        <button
-          type="button"
-          className="et-panel-close"
-          aria-label="Close calculator"
-          onClick={onClose}
-        >
-          <X size={18} strokeWidth={1.75} aria-hidden="true" focusable="false" />
-        </button>
-      </div>
-      {content}
-    </section>
-  );
+  return content;
 }

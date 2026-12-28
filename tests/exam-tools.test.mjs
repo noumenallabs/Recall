@@ -203,9 +203,11 @@ test('FocusHeader and ServerMockFlow render ExamTools without breaking offline c
   assert.match(examToolsSrc, /aria-keyshortcuts=\{keyShortcuts\.labs\}/);
   assert.match(examToolsSrc, /aria-keyshortcuts=\{keyShortcuts\.calc\}/);
   assert.match(examToolsSrc, /\(min-width:\s*960px\)/);
+  assert.match(examToolsSrc, /function\s+ExamToolShell\b/);
+  assert.match(examToolsSrc, /<Sheet\b[\s\S]*dataExamTool=\{dataTool\}/);
 
   const labPanelSrc = src('components/student/LabReferencePanel.tsx');
-  assert.match(labPanelSrc, /<Sheet\b[^>]*dataExamTool="labs"/);
+  assert.doesNotMatch(labPanelSrc, /<Sheet\b/);
   assert.match(labPanelSrc, /tabIndex=\{0\}/);
   assert.match(labPanelSrc, /useAnnouncer/);
   assert.doesNotMatch(labPanelSrc, /fetch\(/);
@@ -223,7 +225,7 @@ test('FocusHeader and ServerMockFlow render ExamTools without breaking offline c
   assert.doesNotMatch(practiceSessionSrc, /data-exam-tool="labs-search"/);
 
   const calcSrc = src('components/student/BasicCalculator.tsx');
-  assert.match(calcSrc, /<Sheet\b/);
+  assert.doesNotMatch(calcSrc, /<Sheet\b/);
   assert.doesNotMatch(calcSrc, /fetch\(/);
 });
 
@@ -401,12 +403,15 @@ test('ExamTools lazy-loads panels on demand and panels short-circuit while close
   );
   assert.match(examToolsSrc, /import\(['"]\.\/LabReferencePanel['"]\)/);
   assert.match(examToolsSrc, /import\(['"]\.\/BasicCalculator['"]\)/);
-  assert.match(examToolsSrc, /const\s+LabReferencePanel\s*=\s*dynamic\([\s\S]*?ssr:\s*false/);
-  assert.match(examToolsSrc, /const\s+BasicCalculator\s*=\s*dynamic\([\s\S]*?ssr:\s*false/);
+  assert.match(examToolsSrc, /const\s+LabReferencePanel\s*=\s*dynamic\([\s\S]*?ssr:\s*false[\s\S]*?loading:\s*\(\)\s*=>\s*<LabsPanelSkeleton\s*\/>/);
+  assert.match(examToolsSrc, /const\s+BasicCalculator\s*=\s*dynamic\([\s\S]*?ssr:\s*false[\s\S]*?loading:\s*\(\)\s*=>\s*<CalculatorPanelSkeleton\s*\/>/);
+  assert.match(examToolsSrc, /<ExamToolShell[\s\S]*variant="labs"[\s\S]*<ExamToolErrorBoundary/);
+  assert.match(examToolsSrc, /<ExamToolShell[\s\S]*variant="calc"[\s\S]*<ExamToolErrorBoundary/);
   assert.match(examToolsSrc, /\{labsOpen\s*\?/);
   assert.match(examToolsSrc, /\{calcOpen\s*\?/);
   assert.match(examToolsSrc, /getDerivedStateFromError/);
   assert.match(examToolsSrc, /requestIdleCallback/);
+  assert.match(examToolsSrc, /window\.addEventListener\(['"]online['"]/);
 
   const labPanelSrc = src('components/student/LabReferencePanel.tsx');
   const labGuardIdx = labPanelSrc.indexOf('if (!open) return {groups: [], matchCount: 0};');
@@ -415,18 +420,16 @@ test('ExamTools lazy-loads panels on demand and panels short-circuit while close
     'LabReferencePanel must short-circuit when !open before calling filterLabValues');
   const labRenderGuardIdx = labPanelSrc.indexOf('if (!open) return null;');
   const labBodyIdx = labPanelSrc.indexOf('const body =');
-  const labSheetIdx = labPanelSrc.indexOf('<Sheet');
   assert.ok(
-    labRenderGuardIdx !== -1 && labRenderGuardIdx < labBodyIdx && labRenderGuardIdx < labSheetIdx,
-    'LabReferencePanel must return null when !open before constructing body JSX or mobile Sheet',
+    labRenderGuardIdx !== -1 && labRenderGuardIdx < labBodyIdx,
+    'LabReferencePanel must return null when !open before constructing body JSX',
   );
 
   const calcSrc = src('components/student/BasicCalculator.tsx');
   const calcRenderGuardIdx = calcSrc.indexOf('if (!open) return null;');
   const calcContentIdx = calcSrc.indexOf('const content =');
-  const calcSheetIdx = calcSrc.indexOf('<Sheet');
   assert.ok(
-    calcRenderGuardIdx !== -1 && calcRenderGuardIdx < calcContentIdx && calcRenderGuardIdx < calcSheetIdx,
-    'BasicCalculator must return null when !open before constructing keypad JSX or mobile Sheet',
+    calcRenderGuardIdx !== -1 && calcRenderGuardIdx < calcContentIdx,
+    'BasicCalculator must return null when !open before constructing keypad JSX',
   );
 });
