@@ -31,9 +31,11 @@ pre-commit:
       glob:
         - "video/src/*.{ts,tsx}"
         - "video/src/**/*.{ts,tsx}"
+        - "video/player/*.{ts,tsx}"
+        - "video/player/**/*.{ts,tsx}"
       run: |
-        if [ ! -x ./node_modules/.bin/eslint ] || [ ! -x ./node_modules/.bin/prettier ]; then
+        if [ ! -x ./node_modules/.bin/eslint ] || [ ! -x ./node_modules/.bin/prettier ] || [ ! -x ./node_modules/.bin/tsc ]; then
           echo "video-lint: missing video dependencies (run 'npm --prefix video ci' first)." >&2
           exit 1
         fi
-        ./node_modules/.bin/eslint {staged_files} && ./node_modules/.bin/prettier --check {staged_files}
+        ./node_modules/.bin/eslint {staged_files} && ./node_modules/.bin/prettier --check {staged_files} && ./node_modules/.bin/tsc -p tsconfig.typecheck.json
