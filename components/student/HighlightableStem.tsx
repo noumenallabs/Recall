@@ -23,6 +23,7 @@ import {
   type TextRange,
 } from '../../lib/question-tools';
 import {useAnnouncer} from '../ui/LiveRegion';
+import {hasOpenBlockingModal, isInsideModalDialog} from '../../lib/shortcut-guards';
 import {useShortcutsEnabled} from './shortcuts-pref';
 
 export type HighlightableStemProps = {
@@ -40,9 +41,10 @@ function isEditableTarget(target: EventTarget | null): boolean {
 }
 
 function isModalOrToolTarget(target: EventTarget | null): boolean {
+  if (isInsideModalDialog(target)) return true;
   if (!(target instanceof HTMLElement)) return false;
   return Boolean(
-    target.closest('[data-exam-tool="calculator"],[data-exam-tool="labs"],[data-reading-popover="true"],[role="dialog"]'),
+    target.closest('[data-exam-tool="calculator"],[data-exam-tool="labs"],[data-reading-popover="true"]'),
   );
 }
 
@@ -221,7 +223,7 @@ export function HighlightableStem({
 
     function onWindowKeyDown(event: KeyboardEvent) {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
-      if (document.querySelector('[data-reading-popover="true"]')) return;
+      if (hasOpenBlockingModal(event.target)) return;
       if (isEditableTarget(event.target) || isModalOrToolTarget(event.target)) return;
       const activeEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       if (isEditableTarget(activeEl) || isModalOrToolTarget(activeEl)) return;

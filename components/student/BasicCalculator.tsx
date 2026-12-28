@@ -351,7 +351,7 @@ export function BasicCalculator({
 
   if (!isDesktop) {
     return (
-      <Sheet open={open} onClose={onClose} title="Calculator" className="et-sheet et-sheet--calc">
+      <Sheet open={open} onClose={onClose} title="Calculator" className="et-sheet et-sheet--calc" dataExamTool="calculator">
         {content}
       </Sheet>
     );

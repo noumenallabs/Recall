@@ -16,6 +16,7 @@ import {
 } from '../../lib/offline-queue';
 import {OFFLINE_STATE_EVENT, notifyOfflineStateChange, pruneOfflineDailyPackItem} from '../../lib/offline-pack';
 import {formatReconnectSyncAnnouncement, resolvePracticeShortcut, shouldEnqueueAnswerFailure} from '../../lib/practice-session';
+import {hasOpenBlockingModal} from '../../lib/shortcut-guards';
 import type {ActionFailure, StudentActions} from './actions';
 import {replayQueuedAnswers} from './replay-answer';
 import {
@@ -378,7 +379,7 @@ export function usePracticeSession({
   useEffect(() => {
     if (!active || disableShortcuts) return;
     function onKey(event: KeyboardEvent) {
-      if (document.querySelector('[data-reading-popover="true"]')) return;
+      if (hasOpenBlockingModal(event.target)) return;
       const target = event.target instanceof HTMLElement ? event.target : null;
       const active = target ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
       const isTextField = Boolean(target?.closest('input,select,textarea,[contenteditable=true]'));

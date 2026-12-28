@@ -470,6 +470,7 @@ test('RootLayout hydrates theme and text-size cookies without FOUC and practice/
   assert.match(src('components/student/FocusHeader.tsx'), /<ReadingControlsButton/);
   assert.match(src('components/student/ServerMockFlow.tsx'), /<ReadingControlsButton/);
   assert.match(src('components/student/ProfileScope.tsx'), /APPEARANCE_KEYS/);
-  assert.match(src('components/student/usePracticeSession.ts'), /data-reading-popover="true"/);
-  assert.match(src('components/student/useReviewShortcuts.ts'), /data-reading-popover="true"/);
+  assert.match(src('lib/shortcut-guards.ts'), /data-reading-popover="true"/);
+  assert.match(src('components/student/usePracticeSession.ts'), /hasOpenBlockingModal/);
+  assert.match(src('components/student/useReviewShortcuts.ts'), /hasOpenBlockingModal/);
 });

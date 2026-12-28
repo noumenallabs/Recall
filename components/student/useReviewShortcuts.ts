@@ -3,6 +3,7 @@
 import {useEffect} from 'react';
 import type {Confidence} from '../ui/ConfidenceStrip';
 import {resolveReviewShortcut} from '../../lib/review-shortcuts.mjs';
+import {hasOpenBlockingModal} from '../../lib/shortcut-guards';
 import {useShortcutsEnabled} from './usePracticeSession';
 
 export type ReviewShortcutOptions = {
@@ -52,7 +53,7 @@ export function useReviewShortcuts(options: ReviewShortcutOptions) {
     if (!options.enabled) return;
 
     function onKeyDown(event: KeyboardEvent) {
-      if (document.querySelector('[data-reading-popover="true"]')) return;
+      if (hasOpenBlockingModal(event.target)) return;
       const target = event.target instanceof HTMLElement ? event.target : null;
       const examCalcCoexists =
         event.shiftKey &&

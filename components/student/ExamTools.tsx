@@ -6,6 +6,7 @@ import {Calculator, FlaskConical, X} from 'lucide-react';
 import type {CalculatorState} from '../../lib/calculator';
 import type {LabUnitSystem} from '../../lib/lab-values';
 import {getExamToolKeyShortcuts, resolveExamToolShortcut} from '../../lib/exam-tools-a11y.mjs';
+import {hasOpenBlockingModal} from '../../lib/shortcut-guards';
 import {useShortcutsEnabled} from './shortcuts-pref';
 
 const loadLabReferencePanel = () =>
@@ -224,6 +225,7 @@ export function ExamTools() {
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
+      if (hasOpenBlockingModal(event.target, {ignoreExamToolDialogs: true})) return;
       const active = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       const intent = resolveExamToolShortcut(
         {
