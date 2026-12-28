@@ -6195,6 +6195,7 @@ main.student-main:has(.detail-shell--wide) {
     --trap-soft: #FDECEE;
     --ok: #1F7A4D;
     --ok-soft: #E4F3EA;
+    --stem-highlight: #FEF3C7;
     --pen: #C81E33;
     --pen-ink: #FFFFFF;
     --ink-blue: #2340C8;
@@ -6202,6 +6203,7 @@ main.student-main:has(.detail-shell--wide) {
     --chart-right: #1F7A4D;
     --chart-wrong: #C81E33;
     --chart-hold: #5A73CC;
+    --chart-unseen: var(--control-border);
     --shadow-1: none;
     --shadow-sheet: none;
     --shadow-pop: none;
@@ -6239,10 +6241,13 @@ main.student-main:has(.detail-shell--wide) {
 
   .ui-appbar,
   .ui-nav,
+  .ui-sheet,
+  .ui-toast-region,
   .pwa-banner,
   .skip,
   .home-actions,
   .student-cta,
+  .student-sticky,
   .detail-back,
   .detail-actions,
   .detail-header__action,
@@ -6250,7 +6255,20 @@ main.student-main:has(.detail-shell--wide) {
   .first-q-note,
   .onboard__topbar,
   .onboard__actions,
-  .guide__footer {
+  .guide__footer,
+  .q2-header,
+  .q2-sticky,
+  .et-drawer,
+  .et-calc-popover,
+  .mp-mock-bar,
+  .mp-review-filters,
+  .rd-bank-search,
+  .rd-saved-toolbar,
+  .rd-notes-toolbar,
+  .rd-log-sticky,
+  .ms2-drill-actions,
+  .ms2-trend__chips,
+  .tour {
     display: none !important;
   }
 
