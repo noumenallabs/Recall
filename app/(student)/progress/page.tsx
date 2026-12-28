@@ -45,7 +45,7 @@ async function ProgressContent() {
         activityDays={act}
         readiness={readiness}
         recentMocks={recentMocks}
-        concepts={ov?.concepts ?? []}
+        conceptCount={bundle?.conceptCount ?? ov?.concepts?.length ?? 0}
       />
     </>
   );

@@ -112,17 +112,26 @@ test('settings wording separates preferences, data and access, omits inert study
 
   const progressPage = src('app/(student)/progress/page.tsx');
   assert.match(progressPage, /showMarks=\{profile\?\.showMarks \?\? ov\?\.prefs\?\.showMarks \?\? false\}/);
+  assert.match(progressPage, /conceptCount=\{bundle\?\.conceptCount \?\? ov\?\.concepts\?\.length \?\? 0\}/);
+  assert.doesNotMatch(progressPage, /\bconcepts=\{/);
 
   const progressView = src('components/student/ProgressView.tsx');
   assert.match(progressView, /showMarks && marksLost > 0/);
   assert.match(progressView, /exam=\{exam\}/);
   assert.match(progressView, /showMarks=\{showMarks\}/);
   assert.match(progressView, /<CountdownLinkMeta today=\{home\.today\} examDate=\{examDate\} \/>/);
+  assert.match(progressView, /<InteractiveSubjectRows rows=\{progress\.subjects\} slippingBySubject=\{slippingBySubject\} \/>/);
+  assert.match(progressView, /conceptCount=\{conceptCount \?\? concepts\.length\}/);
+  assert.doesNotMatch(progressView, /home=\{home\}/);
+  assert.doesNotMatch(progressView, /concepts=\{concepts\}/);
 
   const coach = src('components/student/CalibrationCoach.tsx');
   assert.doesNotMatch(coach, /<h2[^>]*>Calibration coach<\/h2>/);
   assert.match(coach, /toCalibrationExam\(savedExam\)/);
   assert.match(coach, /showMarks \? \(/);
+  assert.match(coach, /\/settings\/export\/anki\?format=tsv/);
+  assert.match(coach, /\/settings\/export\/anki'/);
+  assert.match(coach, /x-recall-card-count/);
 });
 
 test('the recheck opens when the server says so, to the minute', () => {

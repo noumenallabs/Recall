@@ -3,7 +3,7 @@ import {LinkButton} from '../ui/Button';
 import {CountdownLinkMeta, CountdownPlanner} from './CountdownPlanner';
 import {ProgressTabs} from './ProgressTabs';
 import {InteractivePaceBySubject, InteractiveSubjectRows, SubjectDrilldownProvider} from './SubjectDrilldown';
-import type {ActivityDay, ConceptRow, DiagnosticComparison, DiagnosticResult, Home, MissReason, Progress, ProgressPacing, RecentMockRow, ProgressAnswerChangesSummary} from '../../lib/traps';
+import type {ActivityDay, ConceptRow, DiagnosticComparison, DiagnosticResult, MissReason, Progress, ProgressHome, ProgressPacing, RecentMockRow, ProgressAnswerChangesSummary} from '../../lib/traps';
 import {getTargetSeconds} from '../../lib/pacing';
 import {formatSignedMarks, progressSwitchTakeaway} from '../../lib/answer-changes';
 import {formatDay, formatOpensAt} from './format';
@@ -83,12 +83,12 @@ function Scores({baseline, recheck, comparison, opensAt, open}: {
   );
 }
 
-function Reasons({home}: {home: Home}) {
-  const max = Math.max(1, ...REASONS.map((r) => home.missReasons[r.key] ?? 0));
+function Reasons({missReasons}: {missReasons: ProgressHome['missReasons']}) {
+  const max = Math.max(1, ...REASONS.map((r) => missReasons[r.key] ?? 0));
   return (
     <ul className="ms2-reasons" aria-label="Why you missed">
       {REASONS.map((r) => {
-        const n = home.missReasons[r.key] ?? 0;
+        const n = missReasons[r.key] ?? 0;
         const pctW = (n * 100) / max;
         const muted = n === 0;
         return (
@@ -260,9 +260,10 @@ export function ProgressView({
   recentMocks = null,
   preview = false,
   concepts = [],
+  conceptCount,
 }: {
   progress: Progress;
-  home: Home;
+  home: ProgressHome;
   exam?: 'neetpg' | 'inicet';
   showMarks?: boolean;
   examDate?: string | null;
@@ -276,6 +277,7 @@ export function ProgressView({
   recentMocks?: RecentMockRow[] | null;
   preview?: boolean;
   concepts?: ConceptRow[];
+  conceptCount?: number;
 }) {
   const correct = progress.subjects.reduce((n, s) => n + s.correct, 0);
   const total = pctN(correct, progress.answered);
@@ -290,6 +292,7 @@ export function ProgressView({
     : null;
 
   const sureWrongBySubject = Object.fromEntries(home.blindSpots.subjects.map((s) => [s.subject, s.count]));
+  const slippingBySubject = Object.fromEntries(home.register.map((r) => [r.subject, r.slipping]));
 
   const subjectsBlock = (
     <section className="ms2-section" aria-labelledby="subjects-h">
@@ -298,7 +301,7 @@ export function ProgressView({
         <span className="ms2-meta">weakest first</span>
       </div>
       {progress.subjects.length > 0 ? (
-        <InteractiveSubjectRows rows={progress.subjects} home={home} />
+        <InteractiveSubjectRows rows={progress.subjects} slippingBySubject={slippingBySubject} />
       ) : (
         <p className="ms2-meta">Answer some questions and your subjects show up here, weakest first.</p>
       )}
@@ -414,7 +417,7 @@ export function ProgressView({
 
           <section className="ms2-section" aria-labelledby="reasons-h">
             <h2 id="reasons-h" className="ms2-h2">Why you missed</h2>
-            <Reasons home={home} />
+            <Reasons missReasons={home.missReasons} />
           </section>
 
           <div className="ms2-links">
@@ -465,7 +468,9 @@ export function ProgressView({
             totalAnswered={progress.answered}
             exam={exam}
             showMarks={showMarks}
-            concepts={concepts}
+            conceptCount={conceptCount ?? concepts.length}
+            preview={preview}
+            concepts={preview ? concepts : undefined}
           />
         </section>
 

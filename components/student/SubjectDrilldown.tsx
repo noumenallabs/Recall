@@ -15,7 +15,7 @@ import {ArrowRight, ChevronDown} from 'lucide-react';
 import {Button} from '../ui/Button';
 import {Skeleton} from '../ui/Skeleton';
 import {useStudentActions} from './actions-context';
-import type {BankConcept, Home, SubjectPacingRow, SubjectScore} from '../../lib/traps';
+import type {BankConcept, SubjectPacingRow, SubjectScore} from '../../lib/traps';
 import {
   conceptPracticeHref,
   MAX_INLINE_CONCEPTS,
@@ -241,16 +241,21 @@ export function SubjectDrilldownDrawer({
 
 const pctN = (correct: number, answered: number) => (answered > 0 ? Math.round((correct * 100) / answered) : null);
 
-export function InteractiveSubjectRows({rows, home}: {rows: SubjectScore[]; home: Home}) {
+export function InteractiveSubjectRows({
+  rows,
+  slippingBySubject,
+}: {
+  rows: SubjectScore[];
+  slippingBySubject: Record<string, number>;
+}) {
   const {expanded, toggle, panelIdFor} = useExpandedSubject();
-  const due = new Map(home.register.map((r) => [r.subject, r.slipping]));
   const sorted = [...rows].sort((a, b) => a.correct / a.answered - b.correct / b.answered || a.subject.localeCompare(b.subject));
 
   return (
     <ul className="ms2-subjects" aria-label="By subject, weakest first">
       {sorted.map((s) => {
         const p = pctN(s.correct, s.answered) ?? 0;
-        const d = due.get(s.subject) ?? 0;
+        const d = slippingBySubject[s.subject] ?? 0;
         const isLow = p < 50;
         const isOpen = expanded === s.subject;
         const panelId = panelIdFor(s.subject);
