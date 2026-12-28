@@ -573,6 +573,23 @@ test.describe('pointer-aware touch targets and planner measure cap', () => {
           const selectBox = await select.boundingBox();
           expect(selectBox).not.toBeNull();
           expect(selectBox!.height, '/preview/settings exam date height >= 44px').toBeGreaterThanOrEqual(44);
+
+          // Expand Study time & reminders so all three .rd-switch controls (including Send daily study reminders) are visible.
+          const remindersToggle = page.getByRole('button', {name: /Study time & reminders/});
+          await expect(remindersToggle).toBeVisible();
+          await remindersToggle.click();
+
+          const switches = page.locator('.rd-switch');
+          const switchCount = await switches.count();
+          expect(switchCount, '/preview/settings should render all 3 .rd-switch toggles').toBeGreaterThanOrEqual(3);
+          for (let i = 0; i < switchCount; i += 1) {
+            const sw = switches.nth(i);
+            await expect(sw, `/preview/settings .rd-switch #${i} should be visible`).toBeVisible();
+            const swBox = await sw.boundingBox();
+            expect(swBox, `/preview/settings .rd-switch #${i} should have a bounding box`).not.toBeNull();
+            expect(swBox!.width, `/preview/settings .rd-switch #${i} width >= 46px`).toBeGreaterThanOrEqual(46);
+            expect(swBox!.height, `/preview/settings .rd-switch #${i} height >= 44px`).toBeGreaterThanOrEqual(44);
+          }
         }
 
         if (route !== '/kit') {
@@ -623,6 +640,63 @@ test.describe('pointer-aware touch targets and planner measure cap', () => {
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       );
       expect(trapsOverflow, `/preview/traps at ${viewport.width}px should have zero horizontal overflow`).toBeLessThanOrEqual(0);
+
+      // Bank (/preview/bank & /preview/bank?tab=saved): .ui-chip--compact >= 44px tall, zero overflow.
+      for (const bankRoute of ['/preview/bank', '/preview/bank?tab=saved']) {
+        await page.goto(bankRoute);
+        const chips = page.locator('.ui-chip--compact');
+        const chipCount = await chips.count();
+        expect(chipCount, `${bankRoute} should render .ui-chip--compact chips`).toBeGreaterThan(0);
+        let visibleChips = 0;
+        for (let i = 0; i < chipCount; i += 1) {
+          const chip = chips.nth(i);
+          if (!(await chip.isVisible())) continue;
+          visibleChips += 1;
+          const box = await chip.boundingBox();
+          expect(box, `${bankRoute} .ui-chip--compact #${i} should have a bounding box`).not.toBeNull();
+          expect(box!.height, `${bankRoute} .ui-chip--compact #${i} height >= 44px`).toBeGreaterThanOrEqual(44);
+        }
+        expect(visibleChips, `${bankRoute} should have visible .ui-chip--compact chips`).toBeGreaterThan(0);
+        const bankOverflow = await page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        );
+        expect(bankOverflow, `${bankRoute} at ${viewport.width}px should have zero horizontal overflow`).toBeLessThanOrEqual(0);
+      }
+
+      // Mock review (/preview/mock-review): .q2-others__toggle >= 44px tall, zero overflow.
+      await page.goto('/preview/mock-review');
+      const distractorToggles = page.locator('.q2-others__toggle');
+      const toggleCount = await distractorToggles.count();
+      expect(toggleCount, '/preview/mock-review should render .q2-others__toggle').toBeGreaterThan(0);
+      for (let i = 0; i < toggleCount; i += 1) {
+        const toggle = distractorToggles.nth(i);
+        if (!(await toggle.isVisible())) continue;
+        const box = await toggle.boundingBox();
+        expect(box, `/preview/mock-review .q2-others__toggle #${i} should have a bounding box`).not.toBeNull();
+        expect(box!.height, `/preview/mock-review .q2-others__toggle #${i} height >= 44px`).toBeGreaterThanOrEqual(44);
+      }
+      const mockReviewOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(
+        mockReviewOverflow,
+        `/preview/mock-review at ${viewport.width}px should have zero horizontal overflow`,
+      ).toBeLessThanOrEqual(0);
+
+      // Support (/preview/support): .support-footer-link >= 44px tall, zero overflow.
+      await page.goto('/preview/support');
+      const footerLink = page.locator('.support-footer-link');
+      await expect(footerLink).toBeVisible();
+      const footerBox = await footerLink.boundingBox();
+      expect(footerBox, '/preview/support .support-footer-link should have a bounding box').not.toBeNull();
+      expect(footerBox!.height, '/preview/support .support-footer-link height >= 44px').toBeGreaterThanOrEqual(44);
+      const supportOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(
+        supportOverflow,
+        `/preview/support at ${viewport.width}px should have zero horizontal overflow`,
+      ).toBeLessThanOrEqual(0);
     });
   }
 
@@ -630,7 +704,7 @@ test.describe('pointer-aware touch targets and planner measure cap', () => {
     {width: 1280, height: 800},
     {width: 1440, height: 900},
   ]) {
-    test(`desktop ${viewport.width}x${viewport.height}: compact SegmentedTabs stay 32px tall and planner note caps at 65ch`, async ({
+    test(`desktop ${viewport.width}x${viewport.height}: compact SegmentedTabs stay 32px tall, compact chips stay 36px, switches stay 46x28px, and planner note caps at 65ch`, async ({
       page,
     }, testInfo) => {
       test.skip(testInfo.project.name !== 'desktop', 'Desktop fine-pointer contract runs on the desktop project');
@@ -646,6 +720,28 @@ test.describe('pointer-aware touch targets and planner measure cap', () => {
         const box = await item.boundingBox();
         expect(box).not.toBeNull();
         expect(box!.height, `desktop compact item #${i} remains 32px tall`).toBeCloseTo(32, 0);
+      }
+
+      const desktopSwitches = page.locator('.rd-switch__track');
+      const desktopSwitchCount = await desktopSwitches.count();
+      expect(desktopSwitchCount).toBeGreaterThan(0);
+      for (let i = 0; i < desktopSwitchCount; i += 1) {
+        const box = await desktopSwitches.nth(i).boundingBox();
+        expect(box).not.toBeNull();
+        expect(box!.width, `desktop .rd-switch__track #${i} remains 46px wide`).toBeCloseTo(46, 0);
+        expect(box!.height, `desktop .rd-switch__track #${i} remains 28px tall`).toBeCloseTo(28, 0);
+      }
+
+      await page.goto('/preview/bank');
+      const desktopCompactChips = page.locator('.ui-chip--compact');
+      const desktopChipCount = await desktopCompactChips.count();
+      expect(desktopChipCount).toBeGreaterThan(0);
+      for (let i = 0; i < desktopChipCount; i += 1) {
+        const chip = desktopCompactChips.nth(i);
+        if (!(await chip.isVisible())) continue;
+        const box = await chip.boundingBox();
+        expect(box).not.toBeNull();
+        expect(box!.height, `desktop .ui-chip--compact #${i} remains 36px tall`).toBeCloseTo(36, 0);
       }
 
       await page.goto('/preview/progress');

@@ -1121,7 +1121,9 @@ export function SettingsForm({
               className={`rd-switch${showMarks ? ' rd-switch--on' : ''}`}
               onClick={handleShowMarks}
             >
-              <span className="rd-switch__thumb" />
+              <span className="rd-switch__track">
+                <span className="rd-switch__thumb" />
+              </span>
             </button>
           </div>
 
@@ -1141,7 +1143,9 @@ export function SettingsForm({
               className={`rd-switch${shortcutsEnabled ? ' rd-switch--on' : ''}`}
               onClick={() => setShortcutsEnabled(!shortcutsEnabled)}
             >
-              <span className="rd-switch__thumb" />
+              <span className="rd-switch__track">
+                <span className="rd-switch__thumb" />
+              </span>
             </button>
           </div>
           <button
@@ -1207,7 +1211,9 @@ export function SettingsForm({
                       className={`rd-switch${reminderEnabled ? ' rd-switch--on' : ''}`}
                       onClick={handleReminderEnabled}
                     >
-                      <span className="rd-switch__thumb" />
+                      <span className="rd-switch__track">
+                        <span className="rd-switch__thumb" />
+                      </span>
                     </button>
                   </div>
                 ) : null}

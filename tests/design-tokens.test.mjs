@@ -870,9 +870,9 @@ test('control border and chart tokens meet WCAG 2.2 1.4.11 (3:1 non-text contras
   }
   // Verify .rd-switch off-state track uses --control-border and thumb uses --surface.
   const screensCss = stripComments(readFileSync(join(ROOT, 'app/styles/redesign-screens.css'), 'utf8'));
-  const switchBlock = screensCss.match(/\.rd-switch\s*\{([^}]*)\}/);
+  const trackBlock = screensCss.match(/\.rd-switch__track\s*\{([^}]*)\}/);
   const thumbBlock = screensCss.match(/\.rd-switch__thumb\s*\{([^}]*)\}/);
-  assert.ok(switchBlock && /background\s*:\s*var\(--control-border\)/.test(switchBlock[1]), '.rd-switch uses var(--control-border) for off-state track');
+  assert.ok(trackBlock && /background\s*:\s*var\(--control-border\)/.test(trackBlock[1]), '.rd-switch__track uses var(--control-border) for off-state track');
   assert.ok(thumbBlock && /background\s*:\s*var\(--surface\)/.test(thumbBlock[1]), '.rd-switch__thumb uses var(--surface)');
 });
 
@@ -1109,9 +1109,9 @@ test('forced-colors stylesheet is imported last, scoped to @media (forced-colors
 });
 
 const INTERACTIVE_CONTROL_SELECTOR =
-  /(?:^|[\s>+~,(])(?:button|input|select|textarea)(?=$|[\s>+~,.#:\[])|(?:^|[._-])(?:btn|button|chip|seg-btn|segmented__item|dismiss|undo|select|input|textarea|action-banner__link)(?=$|[\s>+~,.#:\[_-])/i;
+  /(?:^|[\s>+~,(])(?:button|input|select|textarea)(?=$|[\s>+~,.#:\[])|(?:^|[._-])(?:btn|button|chip|seg-btn|segmented__item|dismiss|undo|select|input|textarea|action-banner__link|switch|toggle|footer-link)(?=$|[\s>+~,.#:\[_-])/i;
 const NON_INTERACTIVE_SUBELEMENT =
-  /(?:__)(?:label|hint|error|icon|count|sub|meta|head|row|grid|field|unit|controls|message)\b/i;
+  /(?:__)(?:label|hint|error|icon|count|sub|meta|head|row|grid|field|unit|controls|message|track|thumb)\b/i;
 
 // Frozen legacy exceptions outside the four migrated surfaces; never add new entries, remove as migrated.
 const LEGACY_SMALL_CONTROL_FONT_ALLOW = new Set([
@@ -1131,11 +1131,23 @@ const LEGACY_SHORT_CONTROL_HEIGHT_ALLOW = new Set([
   'app/globals.css::.kit-swatch__chip',
   'app/globals.css::.student-switch input',
   'app/globals.css::.miss__chip',
+  'app/styles/redesign-question.css::.q2-others__toggle',
   'app/styles/redesign-screens.css::.rd-log-summary__btn',
   'app/styles/redesign-screens.css::.rd-set-select',
+  'app/styles/redesign-screens.css::.rd-switch',
   'app/styles/redesign-screens.css::.rd-reset-check input',
   'app/styles/redesign-screens.css::.rd-bulk-field--select .ui-input',
   'app/styles/redesign-screens.css::.rd-bulk-select',
+]);
+
+// Compact desktop controls in LEGACY_SHORT_CONTROL_HEIGHT_ALLOW that MUST have a matching
+// @media (pointer: coarse), (max-width: 639px) >= 44px height/min-height override.
+const COMPACT_DESKTOP_COARSE_44PX_REQUIRED = new Set([
+  'app/globals.css::.ui-segmented--compact .ui-segmented__item',
+  'app/globals.css::.ui-chip--compact',
+  'app/styles/redesign-question.css::.q2-others__toggle',
+  'app/styles/redesign-screens.css::.rd-set-select',
+  'app/styles/redesign-screens.css::.rd-switch',
 ]);
 
 const ZERO_RAW_UI_BUTTON_FILES = [
@@ -1176,6 +1188,35 @@ function findUndersizedControlFontSizes(css, rel, allowlist = new Set()) {
     }
   }
   return hits;
+}
+
+function findCoarsePointer44pxSelectors(css) {
+  const covered = new Set();
+  for (const {prelude, body} of parseTopLevelBlocks(stripComments(css))) {
+    if (!/^@media\b/i.test(prelude)) continue;
+    if (!/\bpointer\s*:\s*coarse\b/i.test(prelude) || !/\bmax-width\s*:\s*639px\b/i.test(prelude)) continue;
+    for (const {selectors, body: ruleBody} of extractCssRules(body)) {
+      const heightMatches = [...ruleBody.matchAll(/(?:^|[;\s])(?:min-)?height\s*:\s*(\d+(?:\.\d+)?)px/gi)];
+      if (heightMatches.some((m) => parseFloat(m[1]) >= 44)) {
+        for (const sel of selectors) covered.add(sel);
+      }
+    }
+  }
+  return covered;
+}
+
+function findMissingCoarsePointer44pxOverrides(css, rel, requiredSet) {
+  const covered = findCoarsePointer44pxSelectors(css);
+  const missing = [];
+  const prefix = `${rel}::`;
+  for (const entry of requiredSet) {
+    if (!entry.startsWith(prefix)) continue;
+    const sel = entry.slice(prefix.length);
+    if (!covered.has(sel)) {
+      missing.push(`${rel}: ${sel} is missing a @media (pointer: coarse), (max-width: 639px) >= 44px height/min-height override`);
+    }
+  }
+  return missing;
 }
 
 function findUndersizedControlHeights(css, rel, allowlist = new Set()) {
@@ -1219,15 +1260,26 @@ test('interactive controls keep >= 14px font-size floor (DESIGN.md)', () => {
 
 test('interactive controls keep >= 44px target height floor (DESIGN.md)', () => {
   const hits = [];
+  const missingCoarseOverrides = [];
   for (const rel of CSS) {
     if (CSS_COLOUR_ALLOW.has(rel)) continue;
-    hits.push(...findUndersizedControlHeights(cssBody(rel), rel, LEGACY_SHORT_CONTROL_HEIGHT_ALLOW));
+    const body = cssBody(rel);
+    hits.push(...findUndersizedControlHeights(body, rel, LEGACY_SHORT_CONTROL_HEIGHT_ALLOW));
+    missingCoarseOverrides.push(
+      ...findMissingCoarsePointer44pxOverrides(body, rel, COMPACT_DESKTOP_COARSE_44PX_REQUIRED),
+    );
   }
   assert.deepEqual(
     hits,
     [],
     'Interactive controls must keep >= 44px height/min-height (DESIGN.md). Migrate to components/ui/ primitives instead:\n' +
       hits.join('\n'),
+  );
+  assert.deepEqual(
+    missingCoarseOverrides,
+    [],
+    'Compact desktop controls must define a @media (pointer: coarse), (max-width: 639px) >= 44px override:\n' +
+      missingCoarseOverrides.join('\n'),
   );
 });
 
@@ -1280,9 +1332,35 @@ test('interactive control floor and primitive-adoption guards pass valid fixture
     .custom-dismiss { width: 24px; height: 24px; }
     .custom-input { height: 38px; }
     .custom-btn { min-height: 36px; }
+    .custom-switch { height: 28px; }
+    .custom-toggle { min-height: 36px; }
+    .custom-footer-link { height: 24px; }
+    .custom-switch__track { height: 28px; }
+    .custom-switch__thumb { height: 22px; }
   `;
   const heightHits = findUndersizedControlHeights(badHeightCss, 'bad-height.css');
-  assert.equal(heightHits.length, 3, `Expected 3 sub-44px height violations, got: ${heightHits.join(', ')}`);
+  assert.equal(heightHits.length, 6, `Expected 6 sub-44px height violations, got: ${heightHits.join(', ')}`);
+
+  const coarsePassCss = `
+    .compact-ctrl { min-height: 36px; }
+    @media (pointer: coarse), (max-width: 639px) {
+      .compact-ctrl { min-height: 44px; }
+    }
+  `;
+  const coarseFailCss = `
+    .compact-ctrl { min-height: 36px; }
+  `;
+  const requiredFixture = new Set(['fixture.css::.compact-ctrl']);
+  assert.deepEqual(
+    findMissingCoarsePointer44pxOverrides(coarsePassCss, 'fixture.css', requiredFixture),
+    [],
+    'Accepts compact control with @media (pointer: coarse), (max-width: 639px) 44px override',
+  );
+  assert.equal(
+    findMissingCoarsePointer44pxOverrides(coarseFailCss, 'fixture.css', requiredFixture).length,
+    1,
+    'Rejects compact control missing coarse-pointer 44px override',
+  );
 
   const validTsx = `
     export function Good() {
