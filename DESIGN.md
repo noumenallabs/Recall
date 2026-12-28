@@ -51,6 +51,7 @@ All colours come from CSS variables in `app/globals.css`. No hard-coded hex, `rg
 | `--trap-soft` | `#FDECEE` | `#3A1A20` | wrong option / trap pill fill |
 | `--ok` / `--chart-right` | `#1F7A4D` | `#7CD3A4` | right answers (always paired with word or icon) |
 | `--ok-soft` | `#E4F3EA` | `#17301F` | right option fill |
+| `--stem-highlight` | `#FEF3C7` | `#423718` | stem text highlight in practice and review |
 | `--ink-blue-soft` | `#A9B7E8` | `#3C4A85` | soft blue-pen decorative marks |
 | `--chart-hold` | `#5A73CC` | `#6D82D4` | upcoming scheduled review bars (≥ 3:1 on `--bg`, `--surface`, `--surface-2`) |
 | `--chart-unseen` | `var(--control-border)` | `var(--control-border)` | unseen concept matrix cells and legend swatches (≥ 3:1 on `--surface`) |

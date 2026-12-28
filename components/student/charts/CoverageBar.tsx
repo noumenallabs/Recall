@@ -16,7 +16,6 @@ export function CoverageBar({right, wrong, total, label}: {right: number; wrong:
       height={8}
       role="img"
       aria-label={`${label}: ${n(right)} right, ${n(wrong)} wrong, ${n(unseen)} not answered, of ${n(total)}`}
-      style={{display: 'block', borderRadius: 4, overflow: 'hidden'}}
     >
       <rect x="0%" y="0" width="100%" height="8" fill="var(--surface-2)" />
       {right > 0 ? (

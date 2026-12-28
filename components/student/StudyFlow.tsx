@@ -324,7 +324,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
         headerLabel="Study session"
         mode="study"
         mark={
-          <div style={{margin: '8px 0'}}>
+          <div className="student-art-slot">
             <ClearedStamp size={96} label="All study cards cleared for today" />
           </div>
         }
@@ -379,7 +379,6 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
               <p
                 id={`trap-${card.itemId}`}
                 className="ui-caption student-trap__label"
-                style={{display: 'inline-flex', alignItems: 'center', gap: 6}}
               >
                 <TrapMarginHook size={15} />
                 <span>The trap</span>
@@ -492,7 +491,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
       onSaveNote={(text) => session.saveNote(card.itemId, text)}
       afterQuestion={
         graded?.cleared ? (
-          <p className="student-cleared" style={{display: 'inline-flex', alignItems: 'center', gap: 8}}>
+          <p className="student-cleared">
             <ClearedMark size={22} />
             <span>Cleared. Off your list.</span>
           </p>
