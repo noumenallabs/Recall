@@ -1382,6 +1382,7 @@
 
 .q2-more-sheet__subview {
   padding-top: var(--space-1);
+  animation: ui-rise var(--dur-base) var(--ease-out) both;
 }
 
 .q2-more-sheet__panel {

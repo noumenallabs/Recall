@@ -225,10 +225,17 @@ main:has(.ms2) {
   font: inherit;
   text-align: left;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity var(--dur-fast) var(--ease-out);
 }
 
 .ms2-subj-trigger:hover {
   background: var(--surface-2);
+}
+
+.ms2-subj-trigger:active:not(:disabled) {
+  opacity: 0.8;
 }
 
 .ms2-subj-trigger:focus-visible {
@@ -388,10 +395,17 @@ main:has(.ms2) {
   font: inherit;
   text-align: left;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity var(--dur-fast) var(--ease-out);
 }
 
 .ms2-pace-trigger:hover {
   background: var(--surface-2);
+}
+
+.ms2-pace-trigger:active:not(:disabled) {
+  opacity: 0.8;
 }
 
 .ms2-pace-trigger:focus-visible {
@@ -862,10 +876,17 @@ main:has(.ms2) {
   font: inherit;
   text-align: left;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity var(--dur-fast) var(--ease-out);
 }
 
 .ms2-coach-subj-trigger:hover {
   background: var(--surface-2);
+}
+
+.ms2-coach-subj-trigger:active:not(:disabled) {
+  opacity: 0.8;
 }
 
 .ms2-coach-subj-trigger:focus-visible {
@@ -970,10 +991,17 @@ main:has(.ms2) {
   font: inherit;
   text-align: left;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity var(--dur-fast) var(--ease-out);
 }
 
 .ms2-recall-trigger:hover {
   background: var(--surface-2);
+}
+
+.ms2-recall-trigger:active:not(:disabled) {
+  opacity: 0.8;
 }
 
 .ms2-recall-trigger:focus-visible {
@@ -985,7 +1013,7 @@ main:has(.ms2) {
 .ms2-drill-chev {
   flex: none;
   color: var(--ink-2);
-  transition: transform var(--dur-fast) var(--ease-out);
+  transition: transform var(--dur-base) var(--ease-out);
 }
 
 .ms2-drill-chev[data-open="true"] {
@@ -998,6 +1026,7 @@ main:has(.ms2) {
   padding: var(--space-4);
   background: var(--surface-2);
   border-top: 1px solid var(--line);
+  animation: ui-rise var(--dur-base) var(--ease-out) both;
 }
 
 .ms2-drill-actions {
@@ -1303,11 +1332,17 @@ main:has(.ms2) {
   font-size: var(--text-sm);
   font-weight: 500;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
 }
 
 .ms2-planner__preset-btn:hover:not(:disabled) {
   color: var(--ink);
+}
+
+.ms2-planner__preset-btn:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .ms2-planner__preset-btn[data-selected="true"] {
@@ -1350,11 +1385,17 @@ main:has(.ms2) {
   color: var(--ink);
   font-family: var(--font-ui);
   cursor: pointer;
-  transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-fast) var(--ease-out);
 }
 
 .ms2-planner__day-cell:hover {
   background: var(--surface-2);
+}
+
+.ms2-planner__day-cell:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
 .ms2-planner__day-cell[data-heavy="true"] {
