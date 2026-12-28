@@ -75,18 +75,24 @@ async function roleForUser(userId:string):Promise<string|null>{
  }finally{c.release(broken);}
 }
 
-// Memoised per request: a page and its layout share one session lookup.
-export const verifiedUser=cache(async function verifiedUser(){
+// Memoised per request: a page and its layout share one session lookup, and aged
+// non-guest sessions (> 8h) share the role already fetched for sessionIsCurrentForRole().
+export const verifiedSession=cache(async function verifiedSession(){
  const p=provider();
  const result=await p.auth.api.getSession({headers:await headers()});
  const guest=p.cfg.guest&&(result?.user as {isAnonymous?:boolean}|undefined)?.isAnonymous===true;
  if(!result||result.user.disabledAt!=null||(!guest&&!result.user.emailVerified))return null;
+ let role:string|null|undefined;
  if(!guest&&!invitedSessionIsCurrent(result.session.createdAt)){
   if(!p.cfg.guest)return null;
-  const role=await roleForUser(result.user.id);
+  role=await roleForUser(result.user.id);
   if(!sessionIsCurrentForRole(role,result.session))return null;
  }
- return result.user;
+ return {user:result.user,role};
+});
+
+export const verifiedUser=cache(async function verifiedUser(){
+ return (await verifiedSession())?.user??null;
 });
 
 // Opens the transaction and sets the identity claim in one round trip (the database is far
@@ -365,7 +371,7 @@ export async function guestUpgradeResolveConflict(
 }
 
 export { errorCode };
-export type RuntimeTiming = 'rpc' | 'answer' | 'home' | 'progress' | 'daily' | 'settings' | 'traps' | 'mock' | 'bank' | 'bank-subject' | 'bank-practice';
+export type RuntimeTiming = 'rpc' | 'answer' | 'home' | 'progress' | 'daily' | 'settings' | 'traps' | 'mock' | 'bank' | 'bank-subject' | 'bank-practice' | 'review' | 'export';
 
 async function withVerifiedSession<T>(
  run:(c:import('pg').PoolClient, userId:string, lap:()=>number)=>Promise<T>,
@@ -537,6 +543,21 @@ export async function entries(tier:string|null,unit:string|null,anchor:string|nu
  const hasEarlier=back?rows.length>size:!!anchor;
  const hasLater=back?!!anchor:rows.length>size;
  return {rows:window,before:hasEarlier?window[0]?.version_id??null:null,after:hasLater?window.at(-1)?.version_id??null:null};
+}
+export async function reviewDeskData(tier:string|null,unit:string|null,anchor:string|null,back:boolean){
+ const size=25;
+ const res=await asVerifiedPipelinedBatch([
+  {sql:'select * from study_api.review_queue_window($1::int,$2::text,$3::text,$4::uuid,$5::boolean)',args:[size,tier,unit,anchor,back]},
+  {sql:'select study_api.can_view_readiness() as allowed'},
+ ],'review');
+ if(!res)return null;
+ const rows=res[0].rows as {version_id?:string}[];
+ const window=rows.slice(0,size);
+ if(back)window.reverse();
+ const hasEarlier=back?rows.length>size:!!anchor;
+ const hasLater=back?!!anchor:rows.length>size;
+ const readiness=Boolean((res[1]?.rows[0] as {allowed?:boolean}|undefined)?.allowed);
+ return {rows:window,before:hasEarlier?window[0]?.version_id??null:null,after:hasLater?window.at(-1)?.version_id??null:null,readiness};
 }
 export async function review(input:{versionId:string;decision:'approve'|'reject';rationale:string;checklist:boolean[];seconds:number}){
  const r=await asVerifiedPipelined('select study_api.submit_review($1::uuid,$2,$3,$4::boolean[],$5::integer)',[input.versionId,input.decision,input.rationale.trim(),input.checklist,input.seconds]);

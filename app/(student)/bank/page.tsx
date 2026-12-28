@@ -6,6 +6,7 @@ import {redirect} from 'next/navigation';
 import {
   bankBundle,
   requireStudent,
+  runAsStudent,
 } from '../../../lib/traps';
 import {parseBankTab, type BankTab} from '../../../lib/bank-tabs';
 import type {BankChipFilter} from '../../../components/student/BankFilterList';
@@ -25,7 +26,7 @@ function parseFilter(raw: string | string[] | undefined): BankChipFilter {
 }
 
 async function BankContent({initialFilter, initialTab}: {initialFilter: BankChipFilter; initialTab: BankTab}) {
-  const bundle = await bankBundle();
+  const bundle = await runAsStudent(() => bankBundle());
   const subjects = bundle?.subjects ?? null;
   const poolCounts = bundle?.poolCounts ?? null;
   const savedSize = bundle?.savedSize ?? 20;
@@ -80,11 +81,13 @@ export default async function BankPage({
 }: {
   searchParams?: Promise<{f?: string | string[]; subject?: string | string[]; tab?: string | string[]}>;
 }) {
-  await requireStudent();
   const params = searchParams ? await searchParams : {};
   const rawSubject = Array.isArray(params.subject) ? params.subject[0] : params.subject;
   const requestedSubject = typeof rawSubject === 'string' ? rawSubject.trim() : '';
-  if (requestedSubject) redirect(`/bank/${encodeURIComponent(requestedSubject)}`);
+  if (requestedSubject) {
+    await requireStudent();
+    redirect(`/bank/${encodeURIComponent(requestedSubject)}`);
+  }
 
   const initialFilter = parseFilter(params?.f);
   const initialTab = parseBankTab(params?.tab);

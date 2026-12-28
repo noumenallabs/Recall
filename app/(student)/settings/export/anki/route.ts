@@ -1,20 +1,25 @@
-import {myRole, overview} from '../../../../../lib/traps';
+import {errorCode, overview} from '../../../../../lib/traps';
 import {buildApkgBuffer} from '../../../../../lib/anki-apkg';
 import {buildAnkiTsv} from '../../../../../lib/calibration';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET(request?: Request) {
-  if ((await myRole().catch(() => undefined)) !== 'student') {
-    return new Response('Not found', {status: 404, headers: {'cache-control': 'no-store'}});
-  }
   const format = request
     ? (new URL(request.url).searchParams.get('format') || 'apkg').toLowerCase()
     : 'apkg';
   if (format !== 'apkg' && format !== 'tsv') {
     return new Response('Unsupported format', {status: 400, headers: {'cache-control': 'no-store'}});
   }
-  const data = await overview();
+  let data;
+  try {
+    data = await overview();
+  } catch (error) {
+    if (errorCode(error) === '42501') {
+      return new Response('Not found', {status: 404, headers: {'cache-control': 'no-store'}});
+    }
+    throw error;
+  }
   if (!data) {
     return new Response('Not found', {status: 404, headers: {'cache-control': 'no-store'}});
   }

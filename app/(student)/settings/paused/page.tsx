@@ -1,5 +1,5 @@
 import type {Metadata} from 'next';
-import {requireStudent, suspendedItems} from '../../../../lib/traps';
+import {runAsStudent, suspendedItems} from '../../../../lib/traps';
 import {AppBar} from '../../../../components/ui/AppBar';
 import {SuspendedItemsList} from '../../../../components/student/SuspendedItemsList';
 
@@ -7,8 +7,7 @@ export const metadata: Metadata = {title: 'Paused cards'};
 export const dynamic = 'force-dynamic';
 
 export default async function PausedCardsPage() {
-  await requireStudent();
-  const items = (await suspendedItems()) ?? [];
+  const items = (await runAsStudent(() => suspendedItems())) ?? [];
 
   return (
     <main id="main-content" tabIndex={-1} className="student-main rd-settings-page">

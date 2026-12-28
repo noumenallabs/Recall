@@ -1,6 +1,6 @@
 import type {Metadata} from 'next';
 import {notFound} from 'next/navigation';
-import {mockReview, requireStudent} from '../../../../../lib/traps';
+import {errorCode, mockReview, requireStudent, runAsStudent} from '../../../../../lib/traps';
 import {FocusHeader} from '../../../../../components/student/FocusHeader';
 import {MockReviewClient} from '../../../../../components/student/MockReviewClient';
 import {EmptyState} from '../../../../../components/ui/EmptyState';
@@ -14,11 +14,18 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /** All items from a submitted mock, Sure misses first, filterable across All, Wrong, Skipped, Marked, and Correct. */
 export default async function MockReviewPage({params}: {params: Promise<{session: string}>}) {
-  await requireStudent();
   const {session} = await params;
-  if (!UUID.test(session)) notFound();
+  if (!UUID.test(session)) {
+    await requireStudent();
+    notFound();
+  }
   // Refused for an unsubmitted mock or another student's session.
-  const items = await mockReview(session).catch(() => null);
+  const items = await runAsStudent(() =>
+    mockReview(session).catch((e) => {
+      if (errorCode(e) === '42501') throw e;
+      return null;
+    }),
+  );
   if (items === null) notFound();
 
   return (

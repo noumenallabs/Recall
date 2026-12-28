@@ -9,21 +9,20 @@ import {buildAnkiTsv} from '../lib/calibration.mjs';
 const DENIED = {code: '42501'};
 
 const routeMockState = {
-  role: 'student',
   overviewData: null,
-  roleThrows: false,
+  overviewError: null,
 };
 
 globalThis.__RECALL_ANKI_ROUTE_TEST__ = {
-  myRole: async () => {
-    if (routeMockState.roleThrows) throw new Error('auth error');
-    return routeMockState.role;
+  errorCode: (err) => (typeof err === 'object' && err && typeof err.code === 'string' ? err.code : undefined),
+  overview: async () => {
+    if (routeMockState.overviewError) throw routeMockState.overviewError;
+    return routeMockState.overviewData;
   },
-  overview: async () => routeMockState.overviewData,
 };
 
 const VIRTUAL_MODULES = {
-  'virtual:anki-route-traps': 'export const {myRole, overview} = globalThis.__RECALL_ANKI_ROUTE_TEST__;',
+  'virtual:anki-route-traps': 'export const {errorCode, overview} = globalThis.__RECALL_ANKI_ROUTE_TEST__;',
 };
 
 registerHooks({
@@ -79,8 +78,7 @@ const SAMPLE_CONCEPTS = [
 
 test('/settings/export/anki route serves TSV and APKG with auth guards and x-recall-card-count', async (t) => {
   t.beforeEach(() => {
-    routeMockState.role = 'student';
-    routeMockState.roleThrows = false;
+    routeMockState.overviewError = null;
     routeMockState.overviewData = {concepts: SAMPLE_CONCEPTS, gts: [], prefs: null};
   });
 
@@ -111,25 +109,23 @@ test('/settings/export/anki route serves TSV and APKG with auth guards and x-rec
     assert.equal(res.headers.get('cache-control'), 'no-store');
   });
 
-  await t.test('returns 404 for non-students, auth errors, or missing overview data', async () => {
-    routeMockState.role = 'reviewer';
+  await t.test('returns 404 for 42501 non-students or signed-out null overview, and rethrows backend outages', async () => {
+    routeMockState.overviewError = Object.assign(new Error('not permitted'), DENIED);
     const rRev = await getAnkiExport(new Request('http://localhost/settings/export/anki?format=tsv'));
     assert.equal(rRev.status, 404);
     assert.equal(rRev.headers.get('cache-control'), 'no-store');
 
-    routeMockState.role = null;
-    const rAnon = await getAnkiExport(new Request('http://localhost/settings/export/anki?format=tsv'));
-    assert.equal(rAnon.status, 404);
-
-    routeMockState.role = 'student';
-    routeMockState.roleThrows = true;
-    const rErr = await getAnkiExport(new Request('http://localhost/settings/export/anki?format=tsv'));
-    assert.equal(rErr.status, 404);
-
-    routeMockState.roleThrows = false;
+    routeMockState.overviewError = null;
     routeMockState.overviewData = null;
     const rNull = await getAnkiExport(new Request('http://localhost/settings/export/anki?format=tsv'));
     assert.equal(rNull.status, 404);
+    assert.equal(rNull.headers.get('cache-control'), 'no-store');
+
+    routeMockState.overviewError = new Error('reviewDb outage');
+    await assert.rejects(
+      () => getAnkiExport(new Request('http://localhost/settings/export/anki?format=tsv')),
+      /reviewDb outage/,
+    );
   });
 });
 

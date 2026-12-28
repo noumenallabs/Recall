@@ -1,6 +1,6 @@
 import type {Metadata} from 'next';
 import {redirect} from 'next/navigation';
-import {errorCode, progress, requireStudent, startDiagnostic} from '../../../lib/traps';
+import {errorCode, progress, runAsStudent, startDiagnostic} from '../../../lib/traps';
 import {onboardingEnabled} from '../../../lib/onboarding';
 import {QuizFlow} from '../../../components/student/QuizFlow';
 import {EmptyFocusScreen} from '../../../components/student/EmptyFocusScreen';
@@ -10,10 +10,9 @@ export const metadata: Metadata = {title: 'Baseline check'};
 export const dynamic = 'force-dynamic';
 
 export default async function DiagnosticPage({searchParams}: {searchParams: Promise<Record<string, string | string[] | undefined>>}) {
-  await requireStudent();
   let set;
   try {
-    set = await startDiagnostic('baseline');
+    set = await runAsStudent(() => startDiagnostic('baseline'));
   } catch (e) {
     if (errorCode(e) !== '55000') throw e;
     // A repeat Start is a return to Today once the guest has finished the baseline.

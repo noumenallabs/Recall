@@ -1,7 +1,7 @@
 import type {Metadata} from 'next';
 import {AppBar} from '../../../components/ui/AppBar';
 import {SupportCenter} from '../../../components/student/SupportCenter';
-import {requireStudent, studyProfile} from '../../../lib/traps';
+import {runAsStudent, studyProfile} from '../../../lib/traps';
 
 export const metadata: Metadata = {title: 'Help and Support'};
 export const dynamic = 'force-dynamic';
@@ -9,8 +9,7 @@ export const dynamic = 'force-dynamic';
 type Search = Promise<Record<string, string | string[] | undefined>>;
 
 export default async function SupportPage({searchParams}: {searchParams: Search}) {
-  await requireStudent();
-  const [profile, params] = await Promise.all([studyProfile(), searchParams]);
+  const [profile, params] = await Promise.all([runAsStudent(() => studyProfile()), searchParams]);
   const examMode = profile?.exam === 'inicet' ? 'inicet' : 'neetpg';
   const rawFrom = params.from;
   const sourceRoute = typeof rawFrom === 'string' && rawFrom.startsWith('/') ? rawFrom : null;
