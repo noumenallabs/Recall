@@ -3,7 +3,7 @@ import {redirect} from 'next/navigation';
 import Today from '../components/student/Today';
 import {HomeSkeleton} from '../components/student/LoadingSkeletons';
 import Landing from '../components/Landing';
-import {authConfig} from '../lib/session';
+import {authConfig, verifiedUser} from '../lib/session';
 import {homeBundle, myRole} from '../lib/traps';
 import {onboardingEnabled} from '../lib/onboarding';
 import {StudentShell} from '../components/student/StudentShell';
@@ -15,7 +15,10 @@ export const dynamic = 'force-dynamic';
 type Search = Promise<Record<string, string | string[] | undefined>>;
 
 async function StudentHomeContent({obOn}: {obOn: boolean}) {
- const bundle = await homeBundle(obOn);
+ const [bundle, user] = await Promise.all([homeBundle(obOn), verifiedUser()]);
+ const cfg = authConfig();
+ const isAnonymous = Boolean(cfg?.guest && (user as {isAnonymous?: boolean} | null)?.isAnonymous === true);
+ const canUpgradeEmail = isAnonymous && Boolean(cfg?.smtp);
  const trapSummary = bundle?.trapSummary ?? null;
  const prog = bundle?.progress ?? null;
  const h = bundle?.home ?? null;
@@ -46,6 +49,8 @@ async function StudentHomeContent({obOn}: {obOn: boolean}) {
    dailyMinutes={dailyMinutes}
    setupDismissed={setupDismissed}
    mockActive={bundle?.mockActive ?? false}
+   isAnonymous={isAnonymous}
+   canUpgradeEmail={canUpgradeEmail}
   />
  );
 }

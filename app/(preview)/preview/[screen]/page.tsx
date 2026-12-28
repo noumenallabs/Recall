@@ -495,13 +495,16 @@ type Search = Promise<Record<string, string | string[] | undefined>>;
 function screen(name: string, query: Record<string, string | string[] | undefined>) {
   const q = (key: string) => (typeof query[key] === 'string' ? (query[key] as string) : undefined);
   switch (name) {
-    case 'today':
+    case 'today': {
+      const guestPreview = q('guest') === '1';
       return q('state') === 'first' ? (
         <Today
           trapSummary={EMPTY_TRAP_SUMMARY}
           progress={FIRST_PROGRESS}
           home={FIRST_HOME}
           setupDismissed={false}
+          isAnonymous={guestPreview}
+          canUpgradeEmail={guestPreview}
           preview
         />
       ) : (
@@ -510,10 +513,21 @@ function screen(name: string, query: Record<string, string | string[] | undefine
           progress={PROGRESS}
           home={HOME}
           queues={{slipping: 5, recentMistakes: 8, confidentMisses: 14}}
-          setupDismissed={false}
+          firstWeek={
+            guestPreview
+              ? {
+                  items: {dailyDone: false, blindSpotRedone: false, gtLogged: false, baselineDone: false},
+                  dismissed: false,
+                }
+              : null
+          }
+          setupDismissed={guestPreview}
+          isAnonymous={guestPreview}
+          canUpgradeEmail={guestPreview}
           preview
         />
       );
+    }
     case 'bank': {
       const emptySaved = q('state') === 'empty';
       const total = BANK_SUBJECTS.reduce((s, x) => s + x.total, 0);

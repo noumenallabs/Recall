@@ -197,7 +197,7 @@ export function SettingsForm({
   const [resetOpen, setResetOpen] = useState(false);
   const [srOpen, setSrOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
-  const [upgradeOpen, setUpgradeOpen] = useState(false);
+  const [upgradeOpen, setUpgradeOpen] = useState(Boolean(guest && canUpgradeEmail));
   const [aboutOpen, setAboutOpen] = useState(false);
   const accountSectionRef = useRef<HTMLElement | null>(null);
   const pendingFocusUpgradeRef = useRef(false);

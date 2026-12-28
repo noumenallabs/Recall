@@ -101,6 +101,8 @@ export async function upgradeGuestEmail(state:GuestUpgradeState,form:FormData):P
   }
   revalidatePath('/settings');
   revalidatePath('/');
+  revalidatePath('/practice');
+  revalidatePath('/diagnostic');
   if(redirectTo)redirect(redirectTo);
   return {
    step:'done',
@@ -126,6 +128,8 @@ export async function upgradeGuestEmail(state:GuestUpgradeState,form:FormData):P
  }
  revalidatePath('/settings');
  revalidatePath('/');
+ revalidatePath('/practice');
+ revalidatePath('/diagnostic');
  if(redirectTo)redirect(redirectTo);
  return {
   step:'done',

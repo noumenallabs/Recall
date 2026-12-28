@@ -580,6 +580,7 @@ export function PracticeSessionSummary({
   heading,
   children,
   actions,
+  afterActions,
 }: {
   headerLabel: string;
   exitHref?: string;
@@ -591,6 +592,7 @@ export function PracticeSessionSummary({
   heading: ReactNode;
   children?: ReactNode;
   actions?: ReactNode;
+  afterActions?: ReactNode;
 }) {
   return (
     <div className="student-stack focus-session">
@@ -605,6 +607,7 @@ export function PracticeSessionSummary({
       <h1 className="student-h1">{heading}</h1>
       {children}
       {actions ? <div className="student-cta-group">{actions}</div> : null}
+      {afterActions}
     </div>
   );
 }

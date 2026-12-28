@@ -8,6 +8,7 @@ import {BaselineRing} from './charts/BaselineRing';
 import {TwoWeeks} from './charts/TwoWeeks';
 import {SubjectTreemap} from './charts/SubjectTreemap';
 import {FirstWeekList} from './FirstWeekList';
+import {GuestSaveBanner} from './GuestSavePrompt';
 import {HomeExamSetup} from './HomeExamSetup';
 import {HomeTour, type TourStep} from './HomeTour';
 import {OfflinePackControl} from './OfflinePackControl';
@@ -27,6 +28,8 @@ export default function Today({
   dailyMinutes = 60,
   setupDismissed = true,
   mockActive = false,
+  isAnonymous = false,
+  canUpgradeEmail = false,
   preview = false,
 }: {
   trapSummary?: TodayTrapSummary | null;
@@ -42,10 +45,13 @@ export default function Today({
   setupDismissed?: boolean;
   /** True while a timed mock or timed block is open and its clock is running. */
   mockActive?: boolean;
+  isAnonymous?: boolean;
+  canUpgradeEmail?: boolean;
   preview?: boolean;
 }) {
   const size = progress.dailySize;
   const answeredToday = home.paper.length;
+  const hasAnswered = progress.answered > 0 || answeredToday > 0;
   const paperDone = Math.min(answeredToday, size);
   const paperLeft = size - paperDone;
   const dueInPaper = Math.min(home.dueNow, paperLeft);
@@ -235,6 +241,10 @@ export default function Today({
           </section>
         )}
 
+        {isAnonymous && canUpgradeEmail && hasAnswered ? (
+          <GuestSaveBanner preview={preview} />
+        ) : null}
+
         {firstWeek ? <HomeTour steps={tourSteps} offer={!firstWeek.dismissed} /> : null}
 
         {!targetSitting && !setupDismissed ? (
@@ -321,6 +331,8 @@ export default function Today({
           <FirstWeekList
             items={firstWeek.items}
             dismissed={firstWeek.dismissed}
+            isAnonymous={isAnonymous}
+            canUpgradeEmail={canUpgradeEmail}
             preview={preview}
           />
         ) : null}
