@@ -99,7 +99,7 @@
   --shadow-pop: 0 8px 24px rgb(21 23 28 / .18);
   --ring-accent: inset 0 0 0 1px var(--accent);
   --ring-ink: inset 0 0 0 1px var(--ink);
-  --ring-current: 0 0 0 2px var(--ink);
+  --ring-current: 0 0 0 2px var(--surface), 0 0 0 4px var(--ink);
   --ring-ink-blue: inset 0 0 0 1px var(--ink-blue);
   --ring-line: inset 0 0 0 1px var(--line-strong);
   --ring-unseen: inset 0 0 0 1px var(--chart-unseen);
@@ -4906,7 +4906,7 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   font-size: 13px;
   color: var(--ink-2);
 }
-.mp-palette__legend span { display: inline-flex; align-items: center; gap: 6px; }
+.mp-palette__legend > span { display: inline-flex; align-items: center; gap: 5px; }
 .mp-palette__legend-wide { grid-column: 1 / -1; }
 .mp-palette__dot {
   position: relative;
@@ -4914,19 +4914,21 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  border: 1.5px solid var(--line-strong);
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-s);
+  border: 1.5px solid var(--control-border);
   background: var(--surface);
+  font-style: normal;
 }
 .mp-palette__dot[data-state="not-visited"] {
   background: var(--surface-2);
-  border-color: var(--line-strong);
+  border-color: var(--control-border);
 }
 .mp-palette__dot[data-state="not-answered"] {
   background: var(--surface);
   border-color: var(--trap);
+  border-style: dashed;
 }
 .mp-palette__dot[data-state="answered"] {
   background: var(--ink-blue);
@@ -4937,25 +4939,46 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   border-color: var(--pen);
 }
 .mp-palette__dot[data-state="answered-marked"] {
-  width: 14px;
-  height: 14px;
   background: var(--ink-blue);
   border-color: var(--pen);
-  box-shadow: var(--ring-pen);
 }
-.mp-palette__dot[data-state="answered-marked"]::after {
-  content: "";
-  width: 5px;
-  height: 5px;
+.mp-palette__dot-flag {
+  position: absolute;
+  top: 1px;
+  right: 2px;
+  font-size: var(--text-xs);
+  line-height: 1;
+  font-weight: 700;
+  color: var(--pen);
+}
+.mp-palette__dot-saved {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  padding: 0 2px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--pen);
+  font-size: var(--text-xs);
+  line-height: 1;
+  font-weight: 700;
+}
+.mp-palette__dot-saved-dot {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
   border-radius: 50%;
   background: var(--ok);
 }
 .mp-palette__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
-  gap: var(--space-1);
+  gap: var(--space-2);
   margin: 0;
-  padding: 0;
+  padding: var(--space-1);
   list-style: none;
 }
 .mp-palette__cell {
@@ -4980,6 +5003,7 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
 .mp-palette__cell[data-state="not-answered"] {
   background: var(--surface);
   border-color: var(--trap);
+  border-style: dashed;
   color: var(--ink);
 }
 .mp-palette__cell[data-state="answered"] {
@@ -5000,7 +5024,6 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
 }
 /* An ink ring, so the question you are on never looks like the blue keyboard focus outline. */
 .mp-palette__cell[data-current="true"] {
-  border: 2px solid var(--surface);
   box-shadow: var(--ring-current);
 }
 .mp-palette__flag {
@@ -5013,15 +5036,14 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
 }
 .mp-palette__saved-flag {
   position: absolute;
-  top: -3px;
-  right: -2px;
+  top: 2px;
+  right: 2px;
   z-index: var(--z-base);
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  padding: 1px 4px;
+  padding: 1px 3px;
   border-radius: 999px;
-  border: 1px solid var(--pen);
   background: var(--surface);
   color: var(--pen);
   font-size: var(--text-xs);
@@ -5030,8 +5052,8 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
 }
 .mp-palette__saved-dot {
   display: inline-block;
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
   background: var(--ok);
 }

@@ -168,4 +168,24 @@ test('Palette exposes 5 mutually exclusive CBT states, legend entries, filter ch
   assert.match(kit, /visited:\s*false/);
 });
 
+test('Palette uses mini-tile legend swatches, dashed not-answered borders, preserved active borders, and inset badges', () => {
+  const palette = src('components/ui/Palette.tsx');
+  assert.match(palette, /className="mp-palette__dot-flag"/);
+  assert.match(palette, /className="mp-palette__dot-saved"/);
+  assert.match(palette, /className="mp-palette__dot-saved-dot"/);
+
+  const css = src('app/globals.css');
+  assert.match(css, /\.mp-palette__dot\[data-state="not-answered"\]\s*\{[^}]*border-style:\s*dashed;/);
+  assert.match(css, /\.mp-palette__cell\[data-state="not-answered"\]\s*\{[^}]*border-style:\s*dashed;/);
+
+  const currentCell = css.match(/\.mp-palette__cell\[data-current="true"\]\s*\{([^}]*)\}/);
+  assert.ok(currentCell, '.mp-palette__cell[data-current="true"] must exist');
+  assert.doesNotMatch(currentCell[1], /\bborder\s*:/, 'active cell must preserve its state border');
+  assert.match(currentCell[1], /box-shadow:\s*var\(--ring-current\);/);
+
+  const savedFlag = css.match(/\.mp-palette__saved-flag\s*\{([^}]*)\}/);
+  assert.ok(savedFlag, '.mp-palette__saved-flag must exist');
+  assert.doesNotMatch(savedFlag[1], /\b(?:top|right)\s*:\s*-/, '.mp-palette__saved-flag must stay inset inside the tile');
+});
+
 
