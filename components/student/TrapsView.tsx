@@ -226,7 +226,7 @@ function TestsList({
           <ul className="mt2-list">
             {recentMocks.map((m) => (
               <li key={m.sessionId}>
-                <Link href={`/mock/review/${m.sessionId}`} className="mt2-row mt2-row--link">
+                <Link href={`/mock/result/${m.sessionId}`} className="mt2-row mt2-row--link">
                   <span className="mt2-row__main">
                     <span className="mt2-row__title">
                       {m.profileId === 'ini-cet' ? 'INI-CET' : 'NEET-PG'} · {formatDay(m.submittedAt.slice(0, 10))}
@@ -239,7 +239,7 @@ function TestsList({
                     <span className="mt2-mock-score__marks ui-num">
                       {fmtMarks(m.score)} / {fmtMarks(m.maxScore)}
                     </span>
-                    <span className="mt2-mock-score__action">Review</span>
+                    <span className="mt2-mock-score__action">Score report</span>
                   </span>
                 </Link>
               </li>

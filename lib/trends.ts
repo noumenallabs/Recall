@@ -243,7 +243,7 @@ export function buildMockTrajectory(
         wrong: m.wrong,
         skipped: m.skipped,
         totalItems: m.totalItems,
-        reviewHref: `/mock/review/${m.sessionId}`,
+        reviewHref: `/mock/result/${m.sessionId}`,
       };
     });
 }

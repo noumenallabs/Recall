@@ -348,6 +348,8 @@ export type MockReviewItem={itemIndex:number;itemId:string;versionId:string;sect
  marked:boolean;outcome:MockReviewOutcome;elapsedMs?:number|null;targetSeconds?:number;saved?:boolean;note?:string|null;tags?:string[]};
 /** All items in a submitted mock with outcomes, keys, and rationales. Refused before submission. */
 export const mockReview=(sessionId:string)=>optionalRpc<MockReviewItem[]>('select traps.mock_review($1::uuid) as r',[sessionId]);
+/** Persisted scorecard for a submitted mock. Returns null before submission or for another student. */
+export const mockResult=(sessionId:string)=>optionalRpc<ServerMockResult>('select traps.mock_result($1::uuid) as r',[sessionId]);
 /** Matching questions from a submitted mock as a practice set (no keys). Defaults to Sure-and-wrong. */
 export const mockMissesSet=(sessionId:string,limit=200,scope:MockPracticeScope='sure_wrong')=>
  optionalRpc<QuizItem[]>('select traps.mock_misses_set($1::uuid,$2,$3) as r',[sessionId,limit,scope]);

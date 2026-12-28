@@ -109,7 +109,7 @@ test('MockReviewClient, ServerMockFlow, and practice page wire filter-synced dri
   assert.match(review, /href=\{`\/practice\?mock=\$\{sessionId\}&scope=\$\{practiceAction\.scope\}&from=review`\}/);
   assert.match(review, /visible\.length > 0 \? resolveReviewPracticeAction\(filter, counts\) : null/);
 
-  const result = readFileSync(new URL('../components/student/ServerMockFlow.tsx', import.meta.url), 'utf8');
+  const result = readFileSync(new URL('../components/student/MockScoreReport.tsx', import.meta.url), 'utf8');
   assert.match(result, /href=\{`\/practice\?mock=\$\{result\.sessionId\}&scope=wrong`\}/);
   assert.match(result, /href=\{`\/practice\?mock=\$\{result\.sessionId\}&scope=needs_review`\}/);
   assert.match(result, /href=\{`\/practice\?mock=\$\{result\.sessionId\}&scope=sure_wrong`\}/);

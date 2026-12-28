@@ -127,13 +127,13 @@ export function MockScoreTrend({
               {/* Chronological trajectory polyline */}
               <polyline points={polylinePoints} className="ms2-trend__line" />
 
-              {/* Focusable & clickable mock points linking to /mock/review/[session] */}
+              {/* Focusable & clickable mock points linking to /mock/result/[session] */}
               {points.map((pt, i) => {
                 const cx = xForIndex(i);
                 const cy = yForPct(pt.plotPercentage);
                 const isActive = activePoint?.sessionId === pt.sessionId;
                 const marksStr = `${formatMockMarks(pt.score)} of ${formatMockMarks(pt.maxScore)} marks`;
-                const label = `${formatDay(pt.dateIso)}, ${pt.profileLabel}${pt.isCustomBlock ? ' custom block' : ''}: ${pt.percentage}% (${marksStr}, ${pt.correct} right, ${pt.wrong} wrong, ${pt.skipped} skipped). Review mock.`;
+                const label = `${formatDay(pt.dateIso)}, ${pt.profileLabel}${pt.isCustomBlock ? ' custom block' : ''}: ${pt.percentage}% (${marksStr}, ${pt.correct} right, ${pt.wrong} wrong, ${pt.skipped} skipped). Open score report.`;
                 return (
                   <a
                     key={pt.sessionId}
@@ -197,7 +197,7 @@ export function MockScoreTrend({
                   <th scope="col">Score</th>
                   <th scope="col">Marks</th>
                   <th scope="col">Right / Wrong / Skipped</th>
-                  <th scope="col">Review</th>
+                  <th scope="col">Report</th>
                 </tr>
               </thead>
               <tbody>
@@ -216,7 +216,7 @@ export function MockScoreTrend({
                     </td>
                     <td>
                       <a href={pt.reviewHref} className="ms2-trend__table-link">
-                        Review
+                        Score report
                       </a>
                     </td>
                   </tr>

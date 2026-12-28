@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
-import {AppBar, BottomNav, StudentAppBar, SubjectMark} from '../../../../components/ui';
+import {AppBar, BottomNav, LinkButton, StudentAppBar, SubjectMark} from '../../../../components/ui';
 import Today from '../../../../components/student/Today';
 import {ConceptClearanceView} from '../../../../components/student/ConceptClearanceView';
 import {ContrastCardView} from '../../../../components/student/ContrastCardView';
@@ -16,6 +16,7 @@ import {BankHub} from '../../../../components/student/BankHub';
 import {parseBankTab} from '../../../../lib/bank-tabs';
 import {QuizFlow} from '../../../../components/student/QuizFlow';
 import {ServerMockFlow} from '../../../../components/student/ServerMockFlow';
+import {MockScoreReport} from '../../../../components/student/MockScoreReport';
 import {MockReviewClient} from '../../../../components/student/MockReviewClient';
 import Landing from '../../../../components/Landing';
 import {ProgressView} from '../../../../components/student/ProgressView';
@@ -52,6 +53,7 @@ import type {
   QuizItem,
   Receipt,
   RecentMockRow,
+  ServerMockResult,
   ServerMockSession,
   StudyCard,
   SuspendedItemRow,
@@ -328,6 +330,77 @@ const CONTRAST_CARD: ContrastCard = {
   ],
   sources: [{label: 'Fixture reference guide', url: 'https://example.com/fixture-reference'}],
   reviewBasis: 'clinician',
+};
+
+const PREVIEW_MOCK_RESULT: ServerMockResult = {
+  sessionId: '00000000-0000-4000-8000-000000000001',
+  profileId: 'neet-pg',
+  submittedAt: '2026-12-24T09:18:00Z',
+  totalItems: 200,
+  answered: 198,
+  correct: 138,
+  wrong: 60,
+  skipped: 2,
+  score: 492,
+  maxScore: 800,
+  markCorrect: 4,
+  markWrong: -1,
+  timing: {
+    measuredCount: 198,
+    totalElapsedMs: 11_880_000,
+    avgSecPerQuestion: 59,
+    targetSecPerQuestion: 63,
+    overtimeCount: 24,
+    rushedWrongCount: 9,
+    bySection: [
+      {index: 0, label: 'Section A', totalItems: 40, answered: 40, measuredCount: 40, elapsedMs: 2_292_000, allottedSeconds: 2520, avgSecPerQuestion: 57, overtimeCount: 0, rushedWrongCount: 1},
+      {index: 1, label: 'Section B', totalItems: 40, answered: 40, measuredCount: 40, elapsedMs: 2_690_000, allottedSeconds: 2520, avgSecPerQuestion: 67, overtimeCount: 10, rushedWrongCount: 3},
+      {index: 2, label: 'Section C', totalItems: 40, answered: 39, measuredCount: 39, elapsedMs: 2_200_000, allottedSeconds: 2520, avgSecPerQuestion: 55, overtimeCount: 0, rushedWrongCount: 1},
+      {index: 3, label: 'Section D', totalItems: 40, answered: 40, measuredCount: 40, elapsedMs: 2_598_000, allottedSeconds: 2520, avgSecPerQuestion: 65, overtimeCount: 14, rushedWrongCount: 2},
+      {index: 4, label: 'Section E', totalItems: 40, answered: 39, measuredCount: 39, elapsedMs: 2_100_000, allottedSeconds: 2520, avgSecPerQuestion: 52, overtimeCount: 0, rushedWrongCount: 2},
+    ],
+  },
+  answerChanges: {
+    trackedCount: 198,
+    totalChanged: 14,
+    rightToWrong: 5,
+    wrongToRight: 2,
+    wrongToWrong: 7,
+    rightToWrongMarks: -25,
+    wrongToRightMarks: 7,
+    netMarks: -18,
+  },
+  byConfidence: {
+    sure: {right: 94, wrong: 11, marks: 365},
+    unsure: {right: 36, wrong: 31, marks: 113},
+    guess: {right: 8, wrong: 18, marks: 14},
+    unmarked: {right: 0, wrong: 0, marks: 0},
+  },
+  confidentMisses: {
+    count: 11,
+    marksLost: 55,
+    items: [
+      {itemId: '00000000-0000-4000-8000-000000000101', conceptId: 'MED-1', title: 'Acute pancreatitis — Ranson vs BISAP criteria', subject: 'Medicine'},
+      {itemId: '00000000-0000-4000-8000-000000000102', conceptId: 'MED-2', title: 'Renal tubular acidosis — Type 1 vs Type 4', subject: 'Medicine'},
+      {itemId: '00000000-0000-4000-8000-000000000103', conceptId: 'ANA-1', title: 'Brachial plexus — Erb-Duchenne palsy', subject: 'Anatomy'},
+    ],
+  },
+  guessAccuracy: {
+    answered: 26,
+    correct: 8,
+    rate: 8 / 26,
+    breakEvenRate: 0.2,
+  },
+  recurringTopics: [
+    {conceptId: 'MED-1', title: 'Acute pancreatitis — Ranson vs BISAP criteria', subject: 'Medicine', mocksMissed: 3},
+    {conceptId: 'PHR-2', title: 'Antiarrhythmic Vaughan-Williams classes', subject: 'Pharmacology', mocksMissed: 2},
+  ],
+  bySubject: [
+    {subject: 'Medicine', total: 45, correct: 31, wrong: 14, skipped: 0, measuredCount: 45, avgSecPerQuestion: 64, overtimeCount: 8},
+    {subject: 'Pathology', total: 35, correct: 26, wrong: 8, skipped: 1, measuredCount: 34, avgSecPerQuestion: 55, overtimeCount: 4},
+    {subject: 'Pharmacology', total: 30, correct: 20, wrong: 10, skipped: 0, measuredCount: 30, avgSecPerQuestion: 61, overtimeCount: 6},
+    {subject: 'Anatomy', total: 25, correct: 18, wrong: 6, skipped: 1, measuredCount: 24, avgSecPerQuestion: 49, overtimeCount: 2},
+  ],
 };
 
 const MOCK_REVIEW_ITEMS: MockReviewItem[] = [
@@ -701,11 +774,18 @@ function screen(name: string, query: Record<string, string | string[] | undefine
       return <HuntFlow subjects={SUBJECTS} defaultSubject="Anatomy" preview />;
     case 'mock':
       return <ServerMockFlow initialSession={q('mode') === 'server' ? PREVIEW_SERVER_MOCK_SESSION : null} preview />;
+    case 'mock-result':
+      return <MockScoreReport result={PREVIEW_MOCK_RESULT} />;
     case 'mock-review':
       return (
         <div className="student-stack focus-session">
           <FocusHeader label="Mock review" exitHref="/mock" showTools={true} />
-          <h1 className="student-h1">Mock review</h1>
+          <div className="mp-review-head">
+            <h1 className="student-h1">Mock review</h1>
+            <LinkButton href="/mock/result/00000000-0000-4000-8000-000000000001" variant="secondary">
+              Score report
+            </LinkButton>
+          </div>
           <MockReviewClient
             sessionId="00000000-0000-4000-8000-000000000001"
             items={MOCK_REVIEW_ITEMS}
