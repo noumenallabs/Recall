@@ -23,6 +23,8 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: .github
       - name: Detect changed paths
         id: detect
         env:
@@ -95,7 +97,7 @@ jobs:
           fi
 
           medmcqa_review=false
-          if [ -n "$CHANGED" ] && [ -d reviews/medmcqa-g1 ] && grep -Eq '^(reviews/medmcqa-g1/|scripts/check-medmcqa-review\.mjs$|ops/import-external-review\.mjs$)' <<< "$CHANGED"; then
+          if [ -n "$CHANGED" ] && git cat-file -e HEAD:reviews/medmcqa-g1 2>/dev/null && grep -Eq '^(reviews/medmcqa-g1/|scripts/check-medmcqa-review\.mjs$|ops/import-external-review\.mjs$)' <<< "$CHANGED"; then
             medmcqa_review=true
           fi
 
@@ -117,6 +119,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          filter: blob:none
+          sparse-checkout: |
+            app
+            components
+            lib
+            content
+            public
+            scripts
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
@@ -126,7 +136,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .next/cache
-          key: ${{ runner.os }}-nextjs-${{ hashFiles('package-lock.json') }}-${{ hashFiles('app/**', 'components/**', 'lib/**', 'content/**', 'data/**', 'next.config.ts', 'tsconfig.json', 'instrumentation-client.ts', 'neon.ts') }}
+          key: ${{ runner.os }}-nextjs-${{ hashFiles('package-lock.json') }}-${{ hashFiles('app/**', 'components/**', 'lib/**', 'content/**', 'next.config.ts', 'tsconfig.json', 'instrumentation-client.ts', 'neon.ts') }}
           restore-keys: |
             ${{ runner.os }}-nextjs-${{ hashFiles('package-lock.json') }}-
             ${{ runner.os }}-nextjs-
@@ -150,6 +160,25 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          filter: blob:none
+          sparse-checkout: |
+            .github
+            app
+            components
+            lib
+            content
+            public
+            postgres
+            scripts
+            ops
+            tests
+            video
+            data/content/normalized/policy
+            data/content/normalized/questions
+            data/content/medmcqa/questions
+            data/content/medmcqa/reworded
+            data/content/medmcqa/concepts
+            data/content/medmcqa/review
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
@@ -167,6 +196,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          filter: blob:none
+          sparse-checkout: |
+            .github/actions/setup-pg17
+            postgres
+            content
+            ops
+            scripts
+            tests
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
@@ -224,6 +261,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          filter: blob:none
+          sparse-checkout: |
+            content
+            lib
+            public
+            tests
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
@@ -293,6 +336,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          filter: blob:none
+          sparse-checkout: |
+            .github/actions/setup-pg17
+            postgres
+            content
+            lib
+            public
+            tests
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
@@ -421,6 +472,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          filter: blob:none
+          sparse-checkout: |
+            app
+            components
+            lib
+            video
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
@@ -446,6 +503,14 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: |
+            data/content/medmcqa
+            data/content/normalized/policy
+            reviews/medmcqa-g1
+            scripts
+            ops
+            lib
       - name: Check MedMCQA concept decisions
         if: needs.changes.outputs.medmcqa_concepts == 'true'
         run: npm run check:medmcqa-concepts
@@ -482,6 +547,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            package.json
+            package-lock.json
+            video/package.json
+            video/package-lock.json
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
