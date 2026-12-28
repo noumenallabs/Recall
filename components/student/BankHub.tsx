@@ -145,6 +145,7 @@ export function BankHub({
   const [savedLoading, setSavedLoading] = useState(false);
   const [savedLoadingMore, setSavedLoadingMore] = useState(false);
   const [savedError, setSavedError] = useState<string | null>(null);
+  const [savedRetryCount, setSavedRetryCount] = useState(0);
   const [unsavingIds, setUnsavingIds] = useState<Record<string, boolean>>({});
   const [notesByItemId, setNotesByItemId] = useState<Record<string, string | null>>({});
   const [editingNoteId, setEditingNoteId] = useState<string | null>(null);
@@ -270,6 +271,7 @@ export function BankHub({
         setSavedLoading(false);
         if (!res.ok) {
           setSavedError(res.message);
+          announceAssertive(res.message);
           return;
         }
         setSavedItems(res.data.items);
@@ -301,7 +303,7 @@ export function BankHub({
           );
         }
       });
-  }, [tab, savedSubject, selectedTags, savedScopeKey, savedLoadedScope, savedCount, savedSeed, act, getSavedItemTagsAction, announcePolite]);
+  }, [tab, savedSubject, selectedTags, savedScopeKey, savedLoadedScope, savedCount, savedSeed, savedRetryCount, act, getSavedItemTagsAction, announcePolite, announceAssertive]);
 
   useEffect(() => {
     const target = pendingSavedFocusRef.current;
@@ -315,7 +317,7 @@ export function BankHub({
       }
     }
     const fallback = savedPanelRef.current?.querySelector<HTMLElement>(
-      '.ui-empty__action button, .ui-empty__action a, .rd-bank-empty button, .rd-saved-more button, .rd-saved-toolbar a, .rd-saved-toolbar button',
+      '.ui-empty__action button, .ui-empty__action a, .rd-bank-empty button, .rd-saved-more button, .rd-saved-toolbar a, .rd-saved-toolbar button:not(:disabled)',
     );
     fallback?.focus();
   }, [savedItems, savedCount, savedSubject, savedHasMore]);
@@ -450,7 +452,7 @@ export function BankHub({
       }
     }
     const fallback = notesPanelRef.current?.querySelector<HTMLElement>(
-      '.ui-empty__action button, .ui-empty__action a, .rd-bank-empty button, .rd-saved-more button, .rd-notes-toolbar a, .rd-notes-toolbar button, .rd-notes-toolbar input',
+      '.ui-empty__action button, .ui-empty__action a, .rd-bank-empty button, .rd-saved-more button, .rd-notes-toolbar a, .rd-notes-toolbar button:not(:disabled), .rd-notes-toolbar input',
     );
     fallback?.focus();
   }, [notesItems, notesCount, notesSubject, notesHasMore]);
@@ -597,6 +599,9 @@ export function BankHub({
     const attached = await toggleSavedItemTagAction(itemId, created.data.key);
     if (attached.ok) {
       setItemTagsByItemId((prev) => ({...prev, [itemId]: attached.data.tags}));
+      if (selectedTags.length > 0) {
+        setSavedLoadedScope(null);
+      }
     } else {
       setTagErrorByItemId((prev) => ({...prev, [itemId]: attached.message}));
     }
@@ -822,9 +827,24 @@ export function BankHub({
     [activeScopedSavedCount, savedSubject, selectedTags, tagSummary.tags],
   );
 
+  const savedPracticeDisabled =
+    activeScopedSavedCount === 0 || (savedLoading && savedItems.length === 0) || Boolean(savedError);
+
   const notesPracticeHref = notesSubject
     ? `/bank/practice?custom=1&sources=noted&subjects=${encodeURIComponent(notesSubject)}`
     : '/bank/practice?custom=1&sources=noted';
+
+  const notesPracticeDisabled =
+    notesTotalMatching === 0 || (notesLoading && notesItems.length === 0) || Boolean(notesError);
+
+  const notesPracticeLabel =
+    notesDebouncedQuery && notesTotalMatching > 0
+      ? notesSubject
+        ? `Practise all noted in ${notesSubject}`
+        : `Practise all noted (${n(notesCount)})`
+      : notesSubject
+        ? `Practise noted in ${notesSubject}`
+        : `Practise noted (${n(notesCount)})`;
 
   const tabs: {id: BankTab; label: string; count: number}[] = [
     {id: 'subjects', label: 'Subjects', count: subjects.length},
@@ -905,9 +925,15 @@ export function BankHub({
           ) : (
             <div className="rd-saved-wrap">
               <div className="rd-saved-toolbar">
-                <LinkButton href={savedPracticeHref} variant="primary" size="md">
-                  {savedPracticeLabel}
-                </LinkButton>
+                {savedPracticeDisabled ? (
+                  <Button variant="primary" size="md" disabled>
+                    {savedPracticeLabel}
+                  </Button>
+                ) : (
+                  <LinkButton href={savedPracticeHref} variant="primary" size="md">
+                    {savedPracticeLabel}
+                  </LinkButton>
+                )}
                 <div className="rd-saved-toolbar__filters">
                   {notesCount > 0 ? (
                     <Button variant="ghost" size="md" onClick={() => selectTab('notes')}>
@@ -985,9 +1011,22 @@ export function BankHub({
               </div>
 
               {savedError ? (
-                <p className="ui-small rd-saved-error" role="alert">
-                  {savedError}
-                </p>
+                <div className="rd-saved-notes-error" role="alert">
+                  <p className="ui-small rd-saved-notes-error__text">{savedError}</p>
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="md"
+                    loading={savedLoading}
+                    onClick={() => {
+                      setSavedError(null);
+                      setSavedLoadedScope(null);
+                      setSavedRetryCount((c) => c + 1);
+                    }}
+                  >
+                    Retry
+                  </Button>
+                </div>
               ) : null}
 
               {savedNotesError ? (
@@ -1007,7 +1046,7 @@ export function BankHub({
 
               {savedLoading && savedItems.length === 0 ? (
                 <p className="rd-meta rd-bank-empty">Loading saved questions…</p>
-              ) : savedItems.length === 0 ? (
+              ) : savedError && savedItems.length === 0 ? null : savedItems.length === 0 ? (
                 <div className="rd-bank-empty">
                   <p className="rd-meta">
                     {selectedTags.length > 0
@@ -1188,9 +1227,15 @@ export function BankHub({
           ) : (
             <div className="rd-saved-wrap">
               <div className="rd-notes-toolbar">
-                <LinkButton href={notesPracticeHref} variant="primary" size="md">
-                  {notesSubject ? `Practise noted in ${notesSubject}` : `Practise noted (${n(notesCount)})`}
-                </LinkButton>
+                {notesPracticeDisabled ? (
+                  <Button variant="primary" size="md" disabled>
+                    {notesPracticeLabel}
+                  </Button>
+                ) : (
+                  <LinkButton href={notesPracticeHref} variant="primary" size="md">
+                    {notesPracticeLabel}
+                  </LinkButton>
+                )}
                 <div className="rd-bank-search rd-notes-toolbar__search">
                   <svg
                     width="19"
