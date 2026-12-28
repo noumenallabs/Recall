@@ -1,6 +1,6 @@
 'use client';
 
-import {useState, type FormEvent} from 'react';
+import {useEffect, useRef, useState, type FormEvent} from 'react';
 import Link from 'next/link';
 import {usePathname} from 'next/navigation';
 import {ChevronDown, Search} from 'lucide-react';
@@ -30,6 +30,9 @@ export function SupportCenter({examMode = 'neetpg', sourceRoute = null, preview 
 
   const [query, setQuery] = useState('');
   const [openIds, setOpenIds] = useState<ReadonlySet<string>>(() => new Set([SUPPORT_FAQ_ITEMS[0].id]));
+  const [collapsedDuringSearch, setCollapsedDuringSearch] = useState<ReadonlySet<string>>(() => new Set());
+  const hasSearchedRef = useRef(false);
+  const announceModeRef = useRef<'immediate' | 'debounced'>('debounced');
 
   const [category, setCategory] = useState<BugReportCategory>('sync_offline');
   const [description, setDescription] = useState('');
@@ -37,9 +40,40 @@ export function SupportCenter({examMode = 'neetpg', sourceRoute = null, preview 
   const [error, setError] = useState<string | null>(null);
   const [confirmed, setConfirmed] = useState(false);
 
+  const term = query.trim();
+  const isSearching = term.length > 0;
   const visibleFaq = filterSupportFaq(query);
 
+  useEffect(() => {
+    if (!hasSearchedRef.current) return;
+    const count = visibleFaq.length;
+    const message =
+      count === 0
+        ? term
+          ? `No troubleshooting answers match “${term}”.`
+          : 'No matching troubleshooting answers.'
+        : `${count} troubleshooting ${count === 1 ? 'answer' : 'answers'} shown.`;
+    const debounceMs = announceModeRef.current === 'debounced' ? 300 : 0;
+    announcePolite(message, debounceMs);
+  }, [visibleFaq.length, term, announcePolite]);
+
+  function handleQueryChange(nextQuery: string, mode: 'immediate' | 'debounced') {
+    hasSearchedRef.current = true;
+    announceModeRef.current = mode;
+    setQuery(nextQuery);
+    setCollapsedDuringSearch((prev) => (prev.size === 0 ? prev : new Set()));
+  }
+
   function toggleFaq(id: string) {
+    if (isSearching) {
+      setCollapsedDuringSearch((prev) => {
+        const next = new Set(prev);
+        if (next.has(id)) next.delete(id);
+        else next.add(id);
+        return next;
+      });
+      return;
+    }
     setOpenIds((prev) => {
       const next = new Set(prev);
       if (next.has(id)) next.delete(id);
@@ -119,14 +153,14 @@ export function SupportCenter({examMode = 'neetpg', sourceRoute = null, preview 
             className="rd-bank-search__input"
             placeholder="Search troubleshooting answers"
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => handleQueryChange(event.target.value, 'debounced')}
           />
           {query ? (
             <button
               type="button"
               className="rd-bank-search__clear"
               aria-label="Clear search"
-              onClick={() => setQuery('')}
+              onClick={() => handleQueryChange('', 'immediate')}
             >
               ×
             </button>
@@ -144,7 +178,7 @@ export function SupportCenter({examMode = 'neetpg', sourceRoute = null, preview 
           ) : (
             <div className="support-faq-list">
               {visibleFaq.map((item) => {
-                const expanded = query.trim().length > 0 || openIds.has(item.id);
+                const expanded = isSearching ? !collapsedDuringSearch.has(item.id) : openIds.has(item.id);
                 const panelId = `support-faq-panel-${item.id}`;
                 const triggerId = `support-faq-trigger-${item.id}`;
                 return (
@@ -179,9 +213,9 @@ export function SupportCenter({examMode = 'neetpg', sourceRoute = null, preview 
         </Card>
       </section>
 
-      <div aria-label="Report a bug" className="support-aside">
+      <section aria-labelledby="support-report-bug-heading" className="support-aside">
         <Card className="support-card">
-          <h2 className="support-card__title">Report a bug</h2>
+          <h2 id="support-report-bug-heading" className="support-card__title">Report a bug</h2>
           <form className="support-form" onSubmit={(event) => void handleSubmit(event)} noValidate>
             <SelectField
               id="bug-category"
@@ -234,7 +268,7 @@ export function SupportCenter({examMode = 'neetpg', sourceRoute = null, preview 
             Follow your reports in Settings
           </Link>
         </Card>
-      </div>
+      </section>
     </div>
   );
 }

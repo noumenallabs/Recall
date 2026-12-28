@@ -304,4 +304,65 @@ test.describe('WCAG 2.2 live-region, Field validation, and focus handoff', () =>
     await page.keyboard.press('Enter');
     await expect(page.getByRole('button', {name: 'Clear highlights'})).toBeVisible();
   });
+
+  test('SupportCenter announces FAQ search counts, collapses items during search, exposes named bug-report landmark, and passes axe-core', async ({page}) => {
+    await page.goto('/preview/support');
+
+    const polite = page.locator('[data-live-region="polite"]');
+    await expect(polite).toHaveText('');
+
+    // Named landmark for Report a bug section linked via aria-labelledby.
+    const bugSection = page.getByRole('region', {name: 'Report a bug'});
+    await expect(bugSection).toBeVisible();
+    await expect(bugSection).toHaveAttribute('aria-labelledby', 'support-report-bug-heading');
+    await expect(page.locator('#support-report-bug-heading')).toHaveText('Report a bug');
+
+    // Initial state: first FAQ item is open, second is closed.
+    const firstTrigger = page.locator('#support-faq-trigger-offline-sync');
+    const secondTrigger = page.locator('#support-faq-trigger-guest-progress');
+    await expect(firstTrigger).toHaveAttribute('aria-expanded', 'true');
+    await expect(secondTrigger).toHaveAttribute('aria-expanded', 'false');
+
+    // Open second item before searching so we can verify pre-search openIds are preserved after clearing.
+    await secondTrigger.click();
+    await expect(secondTrigger).toHaveAttribute('aria-expanded', 'true');
+
+    // Search for a matching FAQ item -> debounced polite count announcement and matching item starts expanded.
+    const search = page.getByRole('searchbox', {name: 'Search troubleshooting answers'});
+    await search.fill('offline');
+    await expect(polite).toHaveText('1 troubleshooting answer shown.');
+    await expect(firstTrigger).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('#support-faq-panel-offline-sync')).toBeVisible();
+
+    // Collapse and re-expand the matching item while search is still active.
+    await firstTrigger.click();
+    await expect(firstTrigger).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('#support-faq-panel-offline-sync')).toHaveCount(0);
+    await firstTrigger.click();
+    await expect(firstTrigger).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('#support-faq-panel-offline-sync')).toBeVisible();
+
+    // Collapse again, then change the query -> new matches start expanded.
+    await firstTrigger.click();
+    await expect(firstTrigger).toHaveAttribute('aria-expanded', 'false');
+    await search.fill('sync');
+    await expect(firstTrigger).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('#support-faq-panel-offline-sync')).toBeVisible();
+
+    // Non-matching query -> empty state without a duplicate role="status" inside .support-faq-empty.
+    await search.fill('no-such-faq-xyz');
+    await expect(page.locator('.support-faq-empty')).toBeVisible();
+    await expect(page.locator('.support-faq-empty [role="status"], .support-faq-empty[role="status"]')).toHaveCount(0);
+    await expect(polite).toContainText('No troubleshooting answers match');
+
+    // Clear search -> immediate announcement of full count and pre-search openIds restored.
+    await page.getByRole('button', {name: 'Clear search'}).click();
+    await expect(polite).toHaveText('4 troubleshooting answers shown.');
+    await expect(firstTrigger).toHaveAttribute('aria-expanded', 'true');
+    await expect(secondTrigger).toHaveAttribute('aria-expanded', 'true');
+
+    // Axe-core accessibility check on the SupportCenter page.
+    const axe = await new AxeBuilder({page}).analyze();
+    expect(axe.violations).toEqual([]);
+  });
 });

@@ -177,3 +177,22 @@ test('SuspendedItemsList names each Resume button, announces restoration politel
   // Existing visible role="alert" handles error without double-announcing via announceAssertive.
   assert.doesNotMatch(list, /announceAssertive/);
 });
+
+test('SupportCenter announces FAQ search counts via useAnnouncer, supports collapsing during search, and uses a named section landmark', () => {
+  const support = src('components/student/SupportCenter.tsx');
+  assert.match(support, /useAnnouncer/);
+  assert.match(support, /hasSearchedRef/);
+  assert.match(support, /announceModeRef/);
+  assert.match(support, /announcePolite\(message,\s*debounceMs\)/);
+  assert.match(support, /300/);
+  assert.doesNotMatch(support, /className="support-faq-empty"[^>]*role="status"/);
+
+  // Accordion must allow collapsing during active search instead of forcing expanded=true.
+  assert.match(support, /collapsedDuringSearch/);
+  assert.doesNotMatch(support, /query\.trim\(\)\.length > 0 \|\| openIds\.has/);
+
+  // Bug report container must be a named section landmark linked to its heading.
+  assert.doesNotMatch(support, /<div[^>]*aria-label="Report a bug"/);
+  assert.match(support, /<section aria-labelledby="support-report-bug-heading" className="support-aside">/);
+  assert.match(support, /<h2 id="support-report-bug-heading" className="support-card__title">Report a bug<\/h2>/);
+});
