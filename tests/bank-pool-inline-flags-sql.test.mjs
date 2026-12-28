@@ -336,8 +336,9 @@ test('EXPLAIN plans on 1,000-question, 125-concept, 400-attempt dataset eliminat
   );
   assert.doesNotMatch(bankPoolPlan, /blind_spot_items/i, 'bank_pool(all) must not call blind_spot_items');
   assert.doesNotMatch(bankPoolPlan, /\battempts\b/i, 'bank_pool(all) must eliminate traps.attempts join');
+  assert.doesNotMatch(bankPoolPlan, /\bqbank_resets\b/i, 'bank_pool(all) must eliminate traps.qbank_resets joins');
 
-  // 2. bank_pool_source_counts scans attempts once via attempts_student_item_flags_idx (no blind_spot_items)
+  // 2. bank_pool_source_counts uses Index Only Scan on attempts_student_item_flags_idx with no Sort over attempts
   const sourceCountsPlan = await explainText(
     `select
        count(*) filter (where f.is_unseen)::int,
@@ -346,13 +347,25 @@ test('EXPLAIN plans on 1,000-question, 125-concept, 400-attempt dataset eliminat
        count(*) filter (where f.is_confident_miss)::int,
        count(*) filter (where f.is_due_week)::int,
        count(*) filter (where f.is_saved)::int,
+       count(*) filter (where f.is_noted)::int,
        count(*)::int
      from traps.bank_pool_flags($1::uuid, null, null, 'any') f
      where not f.held`,
     [student],
   );
   assert.doesNotMatch(sourceCountsPlan, /blind_spot_items/i, 'bank_pool_source_counts must not call blind_spot_items');
-  assert.match(sourceCountsPlan, /attempts_student_item_flags_idx/i, 'bank_pool_source_counts should use covering attempts index');
+  assert.match(
+    sourceCountsPlan,
+    /Index Only Scan using attempts_student_item_flags_idx/i,
+    'bank_pool_source_counts must use Index Only Scan on attempts_student_item_flags_idx',
+  );
+  assert.doesNotMatch(
+    sourceCountsPlan,
+    /->\s+Sort\b/i,
+    `bank_pool_flags must not introduce an explicit Sort node:\n${sourceCountsPlan}`,
+  );
+  const sourceCountsConceptScans = sourceCountsPlan.match(/\bon concepts\b/gi) ?? [];
+  assert.equal(sourceCountsConceptScans.length, 1, 'bank_pool_flags must not duplicate traps.concepts scan');
 
   // 3. start_mock custom block (count=50, sources=['all']) plan check + functional check
   const scopeSubjects = (await db.query('select array_agg(distinct c.subject order by c.subject) as s from traps.concepts c')).rows[0].s;
