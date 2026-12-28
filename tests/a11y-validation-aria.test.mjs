@@ -138,3 +138,34 @@ test('Access sign-in form uses TextField, noValidate, useAnnouncer, and typed er
   assert.match(actions, /return \{step,email,tone:'error',message:'Enter the 6 to 10 digit numeric code from your email\.'\}/);
   assert.match(actions, /return \{step,email,tone:'error',message:'That code is invalid or expired\. Try again or request a new code\.'\}/);
 });
+
+test('BookmarkTagBar wires inline tag input to its error alert with useFieldIds', () => {
+  const tagBar = src('components/student/BookmarkTagBar.tsx');
+  assert.match(tagBar, /import \{[^}]*\buseFieldIds\b[^}]*\} from '\.\.\/ui\/Field'/);
+  assert.match(tagBar, /const fieldIds = useFieldIds\(undefined, undefined, localError\)/);
+  assert.match(
+    tagBar,
+    /<input[\s\S]*?className="mp-tag-bar__input"[\s\S]*?aria-invalid=\{fieldIds\.invalid \|\| undefined\}[\s\S]*?aria-describedby=\{fieldIds\.describedBy\}/,
+  );
+  assert.match(
+    tagBar,
+    /<p id=\{localError \? fieldIds\.errorId : undefined\} className="mp-tag-bar__error" role="alert">/,
+  );
+});
+
+test('ManageTagsSheet tracks error source and wires create and rename inputs with useFieldIds', () => {
+  const sheet = src('components/student/ManageTagsSheet.tsx');
+  assert.match(sheet, /import \{[^}]*\buseFieldIds\b[^}]*\} from '\.\.\/ui\/Field'/);
+  assert.match(sheet, /source: 'create' \| 'rename' \| 'delete'/);
+  assert.match(sheet, /const createFieldIds = useFieldIds\(undefined, undefined, createError\)/);
+  assert.match(sheet, /const renameFieldIds = useFieldIds\(undefined, undefined, renameError\)/);
+  assert.match(
+    sheet,
+    /<input[\s\S]*?aria-label="New custom tag name"[\s\S]*?aria-invalid=\{createFieldIds\.invalid \|\| undefined\}[\s\S]*?aria-describedby=\{createFieldIds\.describedBy\}/,
+  );
+  assert.match(
+    sheet,
+    /<input[\s\S]*?aria-label=\{`Rename \$\{tag\.label\}`\}[\s\S]*?aria-invalid=\{renameFieldIds\.invalid \|\| undefined\}[\s\S]*?aria-describedby=\{renameFieldIds\.describedBy\}/,
+  );
+  assert.match(sheet, /<p id=\{alertErrorId\} className="rd-manage-tags__error" role="alert">/);
+});

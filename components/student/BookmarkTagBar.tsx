@@ -9,6 +9,7 @@ import {
   type BookmarkTag,
 } from '../../lib/bookmark-tags';
 import {Button} from '../ui/Button';
+import {useFieldIds} from '../ui/Field';
 import {useAnnouncer} from '../ui/LiveRegion';
 
 export type BookmarkTagBarProps = {
@@ -51,6 +52,7 @@ export function BookmarkTagBar({
   const [creating, setCreating] = useState(false);
   const [localError, setLocalError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const fieldIds = useFieldIds(undefined, undefined, localError);
 
   const tags = useMemo<readonly BookmarkTag[]>(() => {
     if (availableTags.length > 0) return availableTags;
@@ -180,6 +182,8 @@ export function BookmarkTagBar({
             maxLength={MAX_BOOKMARK_TAG_LENGTH}
             placeholder="e.g. Pharma drugs"
             aria-label="New custom tag name"
+            aria-invalid={fieldIds.invalid || undefined}
+            aria-describedby={fieldIds.describedBy}
             disabled={creating}
             onChange={(e) => {
               setDraft(e.target.value);
@@ -197,7 +201,7 @@ export function BookmarkTagBar({
       ) : null}
 
       {displayError ? (
-        <p className="mp-tag-bar__error" role="alert">
+        <p id={localError ? fieldIds.errorId : undefined} className="mp-tag-bar__error" role="alert">
           {displayError}
         </p>
       ) : null}

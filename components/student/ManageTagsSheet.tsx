@@ -9,6 +9,7 @@ import {
   type BookmarkTag,
 } from '../../lib/bookmark-tags';
 import {Button} from '../ui/Button';
+import {useFieldIds} from '../ui/Field';
 import {Sheet} from '../ui/Sheet';
 import {useAnnouncer} from '../ui/LiveRegion';
 
@@ -41,7 +42,17 @@ export function ManageTagsSheet({
   const [editLabel, setEditLabel] = useState('');
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<{source: 'create' | 'rename' | 'delete'; message: string} | null>(null);
+  const createError = error?.source === 'create' ? error.message : null;
+  const renameError = error?.source === 'rename' ? error.message : null;
+  const createFieldIds = useFieldIds(undefined, undefined, createError);
+  const renameFieldIds = useFieldIds(undefined, undefined, renameError);
+  const alertErrorId =
+    error?.source === 'create'
+      ? createFieldIds.errorId
+      : error?.source === 'rename'
+        ? renameFieldIds.errorId
+        : undefined;
 
   const presetTags = useMemo(() => {
     const byKey = new Map(tags.filter((t) => t.isPreset).map((t) => [t.key, t]));
@@ -56,7 +67,7 @@ export function ManageTagsSheet({
     if (creating || atLimit) return;
     const checked = validateBookmarkTagLabel(newLabel);
     if (!checked.ok) {
-      setError(checked.message);
+      setError({source: 'create', message: checked.message});
       return;
     }
     setCreating(true);
@@ -64,7 +75,7 @@ export function ManageTagsSheet({
     const res = await onCreateTag(checked.label);
     setCreating(false);
     if (!res.ok) {
-      setError(res.message);
+      setError({source: 'create', message: res.message});
       return;
     }
     setNewLabel('');
@@ -83,7 +94,7 @@ export function ManageTagsSheet({
     if (busyId) return;
     const checked = validateBookmarkTagLabel(editLabel);
     if (!checked.ok) {
-      setError(checked.message);
+      setError({source: 'rename', message: checked.message});
       return;
     }
     if (checked.label === tag.label) {
@@ -95,7 +106,7 @@ export function ManageTagsSheet({
     const res = await onRenameTag(tag.key, checked.label);
     setBusyId(null);
     if (!res.ok) {
-      setError(res.message);
+      setError({source: 'rename', message: res.message});
       return;
     }
     setEditingId(null);
@@ -109,7 +120,7 @@ export function ManageTagsSheet({
     const res = await onDeleteTag(tag.key);
     setBusyId(null);
     if (!res.ok) {
-      setError(res.message);
+      setError({source: 'delete', message: res.message});
       return;
     }
     setConfirmDeleteId(null);
@@ -135,6 +146,8 @@ export function ManageTagsSheet({
               maxLength={MAX_BOOKMARK_TAG_LENGTH}
               placeholder={atLimit ? 'Custom tag limit reached' : 'New tag name (max 32 chars)'}
               aria-label="New custom tag name"
+              aria-invalid={createFieldIds.invalid || undefined}
+              aria-describedby={createFieldIds.describedBy}
               disabled={creating || atLimit}
               onChange={(e) => {
                 setNewLabel(e.target.value);
@@ -154,8 +167,8 @@ export function ManageTagsSheet({
           </form>
 
           {error ? (
-            <p className="rd-manage-tags__error" role="alert">
-              {error}
+            <p id={alertErrorId} className="rd-manage-tags__error" role="alert">
+              {error.message}
             </p>
           ) : null}
 
@@ -182,6 +195,8 @@ export function ManageTagsSheet({
                           value={editLabel}
                           maxLength={MAX_BOOKMARK_TAG_LENGTH}
                           aria-label={`Rename ${tag.label}`}
+                          aria-invalid={renameFieldIds.invalid || undefined}
+                          aria-describedby={renameFieldIds.describedBy}
                           disabled={busy}
                           onChange={(e) => {
                             setEditLabel(e.target.value);
