@@ -59,6 +59,7 @@ import {ConceptExplorer} from '../../components/student/charts/ConceptExplorer';
 import {CoverageBar, CoverageLegend} from '../../components/student/charts/CoverageBar';
 import {MockScoreTrend} from '../../components/student/charts/MockScoreTrend';
 import {SubjectTreemap} from '../../components/student/charts/SubjectTreemap';
+import {TrendChartFrame} from '../../components/student/charts/TrendChartFrame';
 import {TwoWeeks} from '../../components/student/charts/TwoWeeks';
 import {PREVIEW_ROUTES} from '../../lib/preview-routes';
 import type {ActivityDay, BankConcept, RecentMockRow, RegisterRow} from '../../lib/traps';
@@ -621,6 +622,45 @@ export function KitLab() {
                     },
                   ] satisfies RecentMockRow[]}
                 />
+              </div>
+
+              <div className="kit-chart-card kit-stack">
+                <TrendChartFrame
+                  heading="TrendChartFrame"
+                  headerAction={<span className="ms2-meta">Shared frame specimen</span>}
+                  viewBox="0 0 580 72"
+                  svgAriaLabel="Decorative trend chart frame specimen showing a 3-point sample line."
+                  controls={
+                    <div className="ms2-trend__bar-controls">
+                      <span className="ms2-trend__readout">Native HTML controls slot outside the SVG</span>
+                    </div>
+                  }
+                  table={
+                    <table>
+                      <caption className="sr-only">TrendChartFrame specimen values</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">Point</th>
+                          <th scope="col">Value</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <th scope="row">Start</th>
+                          <td>58%</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">End</th>
+                          <td>73%</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  }
+                >
+                  <line x1={20} x2={560} y1={56} y2={56} className="ms2-trend__baseline" />
+                  <polyline points="24,46 290,34 556,20" className="ms2-trend__line" />
+                  <circle cx={556} cy={20} r={5} className="ms2-trend__dot ms2-trend__dot--active" />
+                </TrendChartFrame>
               </div>
             </section>
 

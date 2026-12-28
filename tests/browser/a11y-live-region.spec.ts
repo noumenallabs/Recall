@@ -305,3 +305,107 @@ test.describe('WCAG 2.2 live-region, Field validation, and focus handoff', () =>
     await expect(page.getByRole('button', {name: 'Clear highlights'})).toBeVisible();
   });
 });
+
+test.describe('Trend charts decorative SVG and native HTML controls (WCAG 2.2)', () => {
+  for (const theme of ['light', 'dark'] as const) {
+    test(`/preview/progress Trends tab has 0 nested-interactive / label-content-name-mismatch violations and accessible native controls (${theme})`, async ({page}) => {
+      await page.setViewportSize({width: 1280, height: 900});
+      await page.goto('/preview/progress', {waitUntil: 'load'});
+      await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
+
+      await page.getByRole('tab', {name: 'Trends'}).click();
+      await expect(page.locator('.ms2-trends')).toBeVisible();
+
+      // 0 nested-interactive and 0 label-content-name-mismatch violations across the Trends panel.
+      const axe = await new AxeBuilder({page}).include('.ms2-trends').analyze();
+      const targetRules = axe.violations.filter(
+        (v) => v.id === 'nested-interactive' || v.id === 'label-content-name-mismatch',
+      );
+      expect(targetRules).toEqual([]);
+      expect(axe.violations).toEqual([]);
+
+      // Neither chart SVG contains focusable or interactive descendants.
+      const svgInteractiveCount = await page.locator('.ms2-trend__svg').evaluateAll((svgs) =>
+        svgs.reduce(
+          (acc, svg) =>
+            acc + svg.querySelectorAll('a[href], button, input, [tabindex], [role="button"], [role="link"]').length,
+          0,
+        ),
+      );
+      expect(svgInteractiveCount).toBe(0);
+
+      // AccuracyTrend keyboard & LiveRegion interaction: at most 3 tab stops (Previous, slider, Next).
+      const accBar = page.locator('[data-trend-controls="accuracy"]');
+      const accFocusableCount = await accBar.locator('button:not(:disabled), input:not(:disabled)').count();
+      expect(accFocusableCount).toBeLessThanOrEqual(3);
+      expect(accFocusableCount).toBeGreaterThanOrEqual(2);
+
+      const initialReadout = (await page.locator('[data-trend-readout="accuracy"]').textContent())?.trim();
+      await accBar.getByRole('button', {name: 'Previous day'}).click();
+      const updatedReadout = (await page.locator('[data-trend-readout="accuracy"]').textContent())?.trim();
+      expect(updatedReadout).not.toBe(initialReadout);
+      await expect(page.locator('[data-live-region="polite"]')).toContainText(/7-day rolling accuracy/);
+
+      // MockScoreTrend: stepping updates readout, review link, and live region; every review link name starts with visible text.
+      const mockBar = page.locator('[data-trend-controls="mock"]');
+      const primaryLink = mockBar.locator('[data-trend-review-link="primary"]');
+      const initialHref = await primaryLink.getAttribute('href');
+      await mockBar.getByRole('button', {name: 'Previous mock'}).click();
+      const updatedHref = await primaryLink.getAttribute('href');
+      expect(updatedHref).not.toBe(initialHref);
+      await expect(page.locator('[data-live-region="polite"]')).toContainText(/marks\)\./);
+
+      const mockLinks = page.locator('.ms2-trend--mocks a[href^="/mock/review/"]');
+      const linkCount = await mockLinks.count();
+      expect(linkCount).toBeGreaterThanOrEqual(3);
+      for (let i = 0; i < linkCount; i += 1) {
+        const link = mockLinks.nth(i);
+        const visibleText = ((await link.textContent()) ?? '').trim().replace(/\s+/g, ' ');
+        const ariaLabel = await link.getAttribute('aria-label');
+        if (ariaLabel) {
+          expect(ariaLabel.startsWith(visibleText)).toBe(true);
+        }
+      }
+    });
+
+    test(`/kit trend charts pass axe-core with 0 nested-interactive and 0 label-content-name-mismatch (${theme})`, async ({page}) => {
+      await page.setViewportSize({width: 1280, height: 900});
+      await page.goto('/kit', {waitUntil: 'load'});
+      await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
+
+      await expect(page.locator('.ms2-trend__svg').first()).toBeVisible();
+      const axe = await new AxeBuilder({page}).include('#kit-charts').analyze();
+      const targetRules = axe.violations.filter(
+        (v) => v.id === 'nested-interactive' || v.id === 'label-content-name-mismatch',
+      );
+      expect(targetRules).toEqual([]);
+    });
+  }
+
+  for (const viewport of [
+    {name: 'mobile-390', width: 390, height: 844},
+    {name: 'desktop-1280', width: 1280, height: 900},
+  ]) {
+    test(`/preview/progress Trends controls meet >= 24x24px target size and 0 overflow on ${viewport.name}`, async ({page}) => {
+      await page.setViewportSize({width: viewport.width, height: viewport.height});
+      await page.goto('/preview/progress', {waitUntil: 'load'});
+      await page.getByRole('tab', {name: 'Trends'}).click();
+      await expect(page.locator('.ms2-trends')).toBeVisible();
+
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(overflow).toBeLessThanOrEqual(0);
+
+      const controls = page.locator(
+        '.ms2-trend__controls-stack button, .ms2-trend__controls-stack a, .ms2-trend__controls-stack input[type="range"]',
+      );
+      const count = await controls.count();
+      expect(count).toBeGreaterThanOrEqual(6);
+      for (let i = 0; i < count; i += 1) {
+        const box = await controls.nth(i).boundingBox();
+        expect(box, `Control ${i} should have a bounding box`).not.toBeNull();
+        expect(box!.width).toBeGreaterThanOrEqual(24);
+        expect(box!.height).toBeGreaterThanOrEqual(24);
+      }
+    });
+  }
+});

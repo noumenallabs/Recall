@@ -1,7 +1,10 @@
 'use client';
 
+import {ChevronLeft, ChevronRight} from 'lucide-react';
+import {useId, useMemo, useState, type PointerEvent} from 'react';
+import {Button} from '../../ui/Button';
 import {Chip} from '../../ui/Chip';
-import {useId, useMemo, useState} from 'react';
+import {useAnnouncer} from '../../ui/LiveRegion';
 import type {ActivityDay} from '../../../lib/traps';
 import {
   buildAccuracySeries,
@@ -11,6 +14,7 @@ import {
   type TrendWindow,
 } from '../../../lib/trends';
 import {formatDay} from '../format';
+import {TrendChartFrame} from './TrendChartFrame';
 
 function smoothPath(coords: ReadonlyArray<{x: number; y: number}>): string {
   if (coords.length === 0) return '';
@@ -48,8 +52,8 @@ export function AccuracyTrend({
   defaultWindow?: TrendWindow;
 }) {
   const uid = useId().replace(/:/g, '');
-  const headingId = `acc-trend-h-${uid}`;
-  const tableSummaryId = `acc-trend-table-${uid}`;
+  const rangeId = `acc-trend-range-${uid}`;
+  const {announcePolite} = useAnnouncer();
 
   const [windowDays, setWindowDays] = useState<TrendWindow>(defaultWindow);
   const [selectedDay, setSelectedDay] = useState<string | null>(null);
@@ -67,15 +71,17 @@ export function AccuracyTrend({
   const hasEnough = series.activeDaysInWindow >= MIN_ACTIVE_DAYS_FOR_TREND;
   const remainingDays = Math.max(0, MIN_ACTIVE_DAYS_FOR_TREND - series.activeDaysInWindow);
 
-  // Default highlight to the latest active day unless the user focused/hovered another day in this window.
-  const activePoint: AccuracyPoint | null = useMemo(() => {
-    if (!hasEnough || activePoints.length === 0) return null;
+  // Default highlight to the latest active day unless the user scrubbed or stepped to another day.
+  const activeIndex = useMemo(() => {
+    if (!hasEnough || activePoints.length === 0) return -1;
     if (selectedDay) {
-      const match = activePoints.find((p) => p.day === selectedDay);
-      if (match) return match;
+      const idx = activePoints.findIndex((p) => p.day === selectedDay);
+      if (idx !== -1) return idx;
     }
-    return activePoints[activePoints.length - 1];
+    return activePoints.length - 1;
   }, [hasEnough, activePoints, selectedDay]);
+
+  const activePoint: AccuracyPoint | null = activeIndex >= 0 ? activePoints[activeIndex] ?? null : null;
 
   // SVG geometry
   const width = 580;
@@ -110,259 +116,305 @@ export function AccuracyTrend({
     ? `7-day rolling accuracy over the last ${windowDays} days across ${series.activeDaysInWindow} active study days, from ${firstActive.rolling7d}% on ${formatDay(firstActive.day)} to ${lastActive.rolling7d}% on ${formatDay(lastActive.day)}. Full daily data is in the table below.`
     : `Accuracy over time over the last ${windowDays} days. Fewer than ${MIN_ACTIVE_DAYS_FOR_TREND} active study days recorded.`;
 
-  const pillText = activePoint
-    ? `${formatDay(activePoint.day)} · ${activePoint.rolling7d}% · ${activePoint.correct} of ${activePoint.answered} right`
-    : '';
+  const formatReadout = (pt: AccuracyPoint) =>
+    `${formatDay(pt.day)} · ${pt.rolling7d}% · ${pt.correct} of ${pt.answered} right`;
+
+  const formatAnnouncement = (pt: AccuracyPoint) =>
+    `${formatDay(pt.day)}: ${pt.rolling7d}% 7-day rolling accuracy, ${pt.dailyAccuracy}% daily (${pt.correct} of ${pt.answered} right).`;
+
+  const pillText = activePoint ? formatReadout(activePoint) : '';
   const pillW = Math.min(250, Math.max(168, pillText.length * 6.4 + 20));
   const pillX = activePoint
     ? Math.max(plotLeft, Math.min(plotRight - pillW, xForIndex(activePoint.index) - pillW / 2))
     : plotLeft;
 
-  return (
-    <section className="ms2-trend" aria-labelledby={headingId}>
-      <div className="ms2-trend__head">
-        <h2 id={headingId} className="ms2-h2">Accuracy over time</h2>
-        <div className="ms2-trend__chips" role="group" aria-label="Timeframe">
-          {TREND_WINDOWS.map((w) => (
-            <Chip
-              key={w}
-              selected={windowDays === w}
-              showCheck={false}
-              onClick={() => {
-                setWindowDays(w);
-                setSelectedDay(null);
-              }}
-            >
-              {w}d
-            </Chip>
-          ))}
-        </div>
+  const selectByActiveIndex = (nextIndex: number, announce: boolean) => {
+    if (activePoints.length === 0) return;
+    const clamped = Math.max(0, Math.min(activePoints.length - 1, nextIndex));
+    const pt = activePoints[clamped];
+    if (!pt) return;
+    setSelectedDay(pt.day);
+    if (announce) {
+      announcePolite(formatAnnouncement(pt));
+    }
+  };
+
+  const scrubFromPointer = (e: PointerEvent<SVGSVGElement>) => {
+    if (activePoints.length === 0) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (rect.width <= 0) return;
+    const svgX = ((e.clientX - rect.left) / rect.width) * width;
+    if (svgX < plotLeft - 12 || svgX > plotRight + 12) return;
+    let nearest = activePoints[0];
+    let bestDist = Math.abs(xForIndex(nearest.index) - svgX);
+    for (let i = 1; i < activePoints.length; i += 1) {
+      const candidate = activePoints[i];
+      const dist = Math.abs(xForIndex(candidate.index) - svgX);
+      if (dist < bestDist) {
+        bestDist = dist;
+        nearest = candidate;
+      }
+    }
+    if (nearest.day !== activePoint?.day) {
+      setSelectedDay(nearest.day);
+    }
+  };
+
+  const headerAction = (
+    <div className="ms2-trend__chips" role="group" aria-label="Timeframe">
+      {TREND_WINDOWS.map((w) => (
+        <Chip
+          key={w}
+          selected={windowDays === w}
+          showCheck={false}
+          onClick={() => {
+            setWindowDays(w);
+            setSelectedDay(null);
+          }}
+        >
+          {w}d
+        </Chip>
+      ))}
+    </div>
+  );
+
+  const summary = series.latest7dPct !== null ? (
+    <p className="ms2-trend__summary ui-num">
+      <strong className="ms2-trend__summary-val">{series.latest7dPct}%</strong> last 7 days
+      {series.deltaPct !== null ? (
+        <>
+          {' · '}
+          <span
+            className="ms2-trend__delta"
+            data-tone={series.deltaPct > 0 ? 'up' : 'neutral'}
+          >
+            {series.deltaPct > 0 ? `+${series.deltaPct}%` : `${series.deltaPct}%`}
+          </span>{' '}
+          vs prior week
+        </>
+      ) : null}
+    </p>
+  ) : hasEnough ? (
+    <p className="ms2-trend__summary">No answers in the last 7 days.</p>
+  ) : null;
+
+  const emptyState = !hasEnough ? (
+    <p className="ms2-trend__empty-text">
+      {series.totalActiveDays >= MIN_ACTIVE_DAYS_FOR_TREND
+        ? `Answer on ${remainingDays} more ${remainingDays === 1 ? 'day' : 'days'} in the last ${windowDays} days to plot this window, or switch to a wider timeframe.`
+        : `Answer on ${remainingDays} more ${remainingDays === 1 ? 'day' : 'days'} to plot your 7-day rolling accuracy trend.`}
+    </p>
+  ) : undefined;
+
+  const controls = activePoint ? (
+    <div className="ms2-trend__bar-controls" data-trend-controls="accuracy">
+      <Button
+        variant="secondary"
+        className="ms2-trend__step-btn"
+        aria-label="Previous day"
+        disabled={activeIndex <= 0}
+        onClick={() => selectByActiveIndex(activeIndex - 1, true)}
+      >
+        <ChevronLeft size={18} aria-hidden="true" focusable="false" />
+      </Button>
+
+      <div className="ms2-trend__range-wrap">
+        <label className="sr-only" htmlFor={rangeId}>
+          Select day in {windowDays}-day accuracy history
+        </label>
+        <input
+          id={rangeId}
+          type="range"
+          className="ms2-trend__range"
+          min={0}
+          max={Math.max(0, activePoints.length - 1)}
+          step={1}
+          value={activeIndex}
+          aria-valuetext={pillText}
+          onChange={(e) => selectByActiveIndex(Number(e.currentTarget.value), true)}
+        />
       </div>
 
-      {series.latest7dPct !== null ? (
-        <p className="ms2-trend__summary ui-num">
-          <strong className="ms2-trend__summary-val">{series.latest7dPct}%</strong> last 7 days
-          {series.deltaPct !== null ? (
-            <>
-              {' · '}
-              <span
-                className="ms2-trend__delta"
-                data-tone={series.deltaPct > 0 ? 'up' : 'neutral'}
-              >
-                {series.deltaPct > 0 ? `+${series.deltaPct}%` : `${series.deltaPct}%`}
-              </span>{' '}
-              vs prior week
-            </>
-          ) : null}
-        </p>
-      ) : hasEnough ? (
-        <p className="ms2-trend__summary">No answers in the last 7 days.</p>
+      <Button
+        variant="secondary"
+        className="ms2-trend__step-btn"
+        aria-label="Next day"
+        disabled={activeIndex >= activePoints.length - 1}
+        onClick={() => selectByActiveIndex(activeIndex + 1, true)}
+      >
+        <ChevronRight size={18} aria-hidden="true" focusable="false" />
+      </Button>
+
+      <div className="ms2-trend__readout ui-num" data-trend-readout="accuracy">
+        {pillText}
+      </div>
+    </div>
+  ) : null;
+
+  const table = (
+    <table>
+      <caption className="sr-only">
+        Daily and 7-day rolling accuracy over the last {windowDays} days
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Day</th>
+          <th scope="col">Answered</th>
+          <th scope="col">Right</th>
+          <th scope="col">Daily accuracy</th>
+          <th scope="col">7-day rolling</th>
+        </tr>
+      </thead>
+      <tbody>
+        {activePoints.map((pt) => (
+          <tr key={pt.day}>
+            <th scope="row">
+              {formatDay(pt.day)}
+              {pt.day === today.slice(0, 10) ? ' (Today)' : ''}
+            </th>
+            <td>{pt.answered.toLocaleString('en-IN')}</td>
+            <td>{pt.correct.toLocaleString('en-IN')}</td>
+            <td>{pt.dailyAccuracy !== null ? `${pt.dailyAccuracy}%` : '–'}</td>
+            <td>{pt.rolling7d !== null ? `${pt.rolling7d}%` : '–'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+
+  return (
+    <TrendChartFrame
+      heading="Accuracy over time"
+      headerAction={headerAction}
+      summary={summary}
+      emptyState={emptyState}
+      viewBox={`0 0 ${width} ${height}`}
+      svgAriaLabel={ariaLabel}
+      svgClassName="ms2-trend__svg--scrub"
+      svgProps={{
+        onPointerMove: scrubFromPointer,
+        onPointerDown: scrubFromPointer,
+      }}
+      controls={controls}
+      table={table}
+    >
+      {/* Horizontal dashed reference lines */}
+      {guideTicks.map((tick) => {
+        const y = yForPct(tick);
+        return (
+          <g key={tick}>
+            <line
+              x1={plotLeft}
+              x2={plotRight}
+              y1={y}
+              y2={y}
+              className="ms2-trend__grid-line"
+            />
+            <text x={0} y={y + 3.5} className="ms2-trend__axis-label">
+              {tick}%
+            </text>
+          </g>
+        );
+      })}
+
+      {/* Baseline */}
+      <line
+        x1={plotLeft}
+        x2={plotRight}
+        y1={baselineY}
+        y2={baselineY}
+        className="ms2-trend__baseline"
+      />
+
+      {/* Subtle daily question-volume bars (quiet gap on missed days) */}
+      {series.points.map((pt) => {
+        if (pt.answered === 0) return null;
+        const cx = xForIndex(pt.index);
+        const h = Math.max(4, (pt.answered / Math.max(1, series.maxAnswered)) * maxBarH);
+        const isSelected = activePoint?.day === pt.day;
+        return (
+          <rect
+            key={`bar-${pt.day}`}
+            x={cx - barW / 2}
+            y={baselineY - h}
+            width={barW}
+            height={h}
+            rx={1.5}
+            className={isSelected ? 'ms2-trend__bar ms2-trend__bar--active' : 'ms2-trend__bar'}
+          />
+        );
+      })}
+
+      {/* 7-day rolling accuracy curve (skips missed days cleanly) */}
+      {series.segments.map((seg, segIdx) => {
+        if (seg.length < 2) return null;
+        const coords = seg.map((pt) => ({
+          x: xForIndex(pt.index),
+          y: yForPct(pt.rolling7d as number),
+        }));
+        return (
+          <path
+            key={`seg-${segIdx}`}
+            d={smoothPath(coords)}
+            className="ms2-trend__line"
+          />
+        );
+      })}
+
+      {/* Vertical guide & active point dot for selected day */}
+      {activePoint ? (
+        <>
+          <line
+            x1={xForIndex(activePoint.index)}
+            x2={xForIndex(activePoint.index)}
+            y1={yForPct(activePoint.rolling7d as number)}
+            y2={baselineY}
+            className="ms2-trend__guide"
+          />
+          <circle
+            cx={xForIndex(activePoint.index)}
+            cy={yForPct(activePoint.rolling7d as number)}
+            r={5}
+            className="ms2-trend__dot ms2-trend__dot--active"
+          />
+        </>
       ) : null}
 
-      {!hasEnough ? (
-        <div className="ms2-trend__empty">
-          <p className="ms2-trend__empty-text">
-            {series.totalActiveDays >= MIN_ACTIVE_DAYS_FOR_TREND
-              ? `Answer on ${remainingDays} more ${remainingDays === 1 ? 'day' : 'days'} in the last ${windowDays} days to plot this window, or switch to a wider timeframe.`
-              : `Answer on ${remainingDays} more ${remainingDays === 1 ? 'day' : 'days'} to plot your 7-day rolling accuracy trend.`}
-          </p>
-        </div>
-      ) : (
-        <>
-          <div className="ms2-trend__chart">
-            <svg
-              viewBox={`0 0 ${width} ${height}`}
-              role="img"
-              aria-label={ariaLabel}
-              aria-describedby={tableSummaryId}
-              className="ms2-trend__svg"
-            >
-              {/* Horizontal dashed reference lines */}
-              {guideTicks.map((tick) => {
-                const y = yForPct(tick);
-                return (
-                  <g key={tick}>
-                    <line
-                      x1={plotLeft}
-                      x2={plotRight}
-                      y1={y}
-                      y2={y}
-                      className="ms2-trend__grid-line"
-                    />
-                    <text x={0} y={y + 3.5} className="ms2-trend__axis-label">
-                      {tick}%
-                    </text>
-                  </g>
-                );
-              })}
+      {/* Readout pill */}
+      {activePoint ? (
+        <g transform={`translate(${pillX.toFixed(1)}, 4)`} className="ms2-trend__pill">
+          <rect
+            x={0}
+            y={0}
+            width={pillW}
+            height={24}
+            rx={6}
+            className="ms2-trend__pill-bg"
+          />
+          <text x={pillW / 2} y={15.5} textAnchor="middle" className="ms2-trend__pill-text">
+            {pillText}
+          </text>
+        </g>
+      ) : null}
 
-              {/* Baseline */}
-              <line
-                x1={plotLeft}
-                x2={plotRight}
-                y1={baselineY}
-                y2={baselineY}
-                className="ms2-trend__baseline"
-              />
-
-              {/* Subtle daily question-volume bars (quiet gap on missed days) */}
-              {series.points.map((pt) => {
-                if (pt.answered === 0) return null;
-                const cx = xForIndex(pt.index);
-                const h = Math.max(4, (pt.answered / Math.max(1, series.maxAnswered)) * maxBarH);
-                const isSelected = activePoint?.day === pt.day;
-                return (
-                  <rect
-                    key={`bar-${pt.day}`}
-                    x={cx - barW / 2}
-                    y={baselineY - h}
-                    width={barW}
-                    height={h}
-                    rx={1.5}
-                    className={isSelected ? 'ms2-trend__bar ms2-trend__bar--active' : 'ms2-trend__bar'}
-                  />
-                );
-              })}
-
-              {/* 7-day rolling accuracy curve (skips missed days cleanly) */}
-              {series.segments.map((seg, segIdx) => {
-                if (seg.length < 2) return null;
-                const coords = seg.map((pt) => ({
-                  x: xForIndex(pt.index),
-                  y: yForPct(pt.rolling7d as number),
-                }));
-                return (
-                  <path
-                    key={`seg-${segIdx}`}
-                    d={smoothPath(coords)}
-                    className="ms2-trend__line"
-                  />
-                );
-              })}
-
-              {/* Vertical guide for active day */}
-              {activePoint ? (
-                <line
-                  x1={xForIndex(activePoint.index)}
-                  x2={xForIndex(activePoint.index)}
-                  y1={yForPct(activePoint.rolling7d as number)}
-                  y2={baselineY}
-                  className="ms2-trend__guide"
-                />
-              ) : null}
-
-              {/* Keyboard-focusable & hoverable data points on active days */}
-              {activePoints.map((pt) => {
-                const cx = xForIndex(pt.index);
-                const cy = yForPct(pt.rolling7d as number);
-                const isSelected = activePoint?.day === pt.day;
-                const label = `${formatDay(pt.day)}: ${pt.rolling7d}% 7-day rolling accuracy, ${pt.dailyAccuracy}% daily (${pt.correct} of ${pt.answered} right)`;
-                return (
-                  <g
-                    key={`pt-${pt.day}`}
-                    tabIndex={0}
-                    role="button"
-                    aria-label={label}
-                    aria-pressed={isSelected}
-                    className="ms2-trend__point"
-                    onMouseEnter={() => setSelectedDay(pt.day)}
-                    onFocus={() => setSelectedDay(pt.day)}
-                    onClick={() => setSelectedDay(pt.day)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        setSelectedDay(pt.day);
-                      }
-                    }}
-                  >
-                    <rect
-                      x={cx - Math.max(8, plotW / series.windowDays / 2)}
-                      y={topY - 8}
-                      width={Math.max(16, plotW / series.windowDays)}
-                      height={baselineY - topY + 12}
-                      fill="transparent"
-                    />
-                    <circle
-                      cx={cx}
-                      cy={cy}
-                      r={isSelected ? 5 : 2.5}
-                      className={isSelected ? 'ms2-trend__dot ms2-trend__dot--active' : 'ms2-trend__dot'}
-                    />
-                  </g>
-                );
-              })}
-
-              {/* Hover / focus readout pill */}
-              {activePoint ? (
-                <g transform={`translate(${pillX.toFixed(1)}, 4)`} className="ms2-trend__pill">
-                  <rect
-                    x={0}
-                    y={0}
-                    width={pillW}
-                    height={24}
-                    rx={6}
-                    className="ms2-trend__pill-bg"
-                  />
-                  <text x={pillW / 2} y={15.5} textAnchor="middle" className="ms2-trend__pill-text">
-                    {pillText}
-                  </text>
-                </g>
-              ) : null}
-
-              {/* Date ticks along bottom */}
-              {tickIndices.map((idx, pos) => {
-                const pt = series.points[idx];
-                if (!pt) return null;
-                const x = xForIndex(pt.index);
-                const anchor = pos === 0 ? 'start' : pos === tickIndices.length - 1 ? 'end' : 'middle';
-                return (
-                  <text
-                    key={`tick-${pt.day}`}
-                    x={x}
-                    y={172}
-                    textAnchor={anchor}
-                    className="ms2-trend__axis-label"
-                  >
-                    {formatDay(pt.day)}
-                  </text>
-                );
-              })}
-            </svg>
-          </div>
-
-          <details className="chart-table ms2-trend__table">
-            <summary id={tableSummaryId}>Show as table</summary>
-            <table>
-              <caption className="sr-only">
-                Daily and 7-day rolling accuracy over the last {windowDays} days
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col">Day</th>
-                  <th scope="col">Answered</th>
-                  <th scope="col">Right</th>
-                  <th scope="col">Daily accuracy</th>
-                  <th scope="col">7-day rolling</th>
-                </tr>
-              </thead>
-              <tbody>
-                {activePoints.map((pt) => (
-                  <tr key={pt.day}>
-                    <th scope="row">
-                      {formatDay(pt.day)}
-                      {pt.day === today.slice(0, 10) ? ' (Today)' : ''}
-                    </th>
-                    <td>{pt.answered.toLocaleString('en-IN')}</td>
-                    <td>{pt.correct.toLocaleString('en-IN')}</td>
-                    <td>{pt.dailyAccuracy !== null ? `${pt.dailyAccuracy}%` : '–'}</td>
-                    <td>{pt.rolling7d !== null ? `${pt.rolling7d}%` : '–'}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </details>
-        </>
-      )}
-    </section>
+      {/* Date ticks along bottom */}
+      {tickIndices.map((idx, pos) => {
+        const pt = series.points[idx];
+        if (!pt) return null;
+        const x = xForIndex(pt.index);
+        const anchor = pos === 0 ? 'start' : pos === tickIndices.length - 1 ? 'end' : 'middle';
+        return (
+          <text
+            key={`tick-${pt.day}`}
+            x={x}
+            y={172}
+            textAnchor={anchor}
+            className="ms2-trend__axis-label"
+          >
+            {formatDay(pt.day)}
+          </text>
+        );
+      })}
+    </TrendChartFrame>
   );
 }
