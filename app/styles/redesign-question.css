@@ -170,6 +170,13 @@
   line-height: 1.2;
 }
 
+.q2-header__count-pill .q2-header__count {
+  min-width: 0;
+  color: inherit;
+  font-size: inherit;
+  text-align: inherit;
+}
+
 .q2-header__count-trigger:hover .q2-header__count-pill {
   border-color: var(--line-strong);
   background: var(--surface);
