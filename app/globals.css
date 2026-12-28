@@ -5676,6 +5676,55 @@ main.mp-mock-page {
   border-radius: var(--radius-s);
   background: var(--surface-2);
 }
+.mp-suspend-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.mp-discard-btn {
+  justify-self: center;
+}
+.mp-paused-card {
+  display: grid;
+  gap: var(--space-4);
+}
+.mp-paused-card__head {
+  display: grid;
+  gap: var(--space-1);
+}
+.mp-paused-card__head p,
+.mp-paused-card__head h2 {
+  margin: 0;
+}
+.mp-paused-card__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--surface-2);
+}
+.mp-paused-card__stat {
+  display: grid;
+  gap: 4px;
+}
+.mp-paused-card__stat dt,
+.mp-paused-card__stat dd {
+  margin: 0;
+}
+.mp-paused-card__value {
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.mp-paused-card__actions {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
 .mp-review-filters {
   position: sticky;
   top: 0;

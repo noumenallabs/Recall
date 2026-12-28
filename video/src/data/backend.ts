@@ -238,6 +238,10 @@ export const MOCK_RESULT: ServerMockResult = {
   ].map(([subject, total, correct, wrong, skipped]) => ({subject: subject as string, total: total as number, correct: correct as number, wrong: wrong as number, skipped: skipped as number})),
 };
 export const submitMockAction = async () => ok(MOCK_RESULT);
+export const pauseMockAction = async () =>
+  ok({...MOCK_SESSION, pausedAt: MOCK_STARTED, pausedRemainingMs: 42 * 60 * 1000});
+export const resumeMockAction = async () => ok(MOCK_SESSION);
+export const discardMockAction = async () => ok({discarded: true, sessionId: MOCK_SESSION.sessionId});
 
 export const DIAGNOSTIC_SUMMARY: DiagnosticSummary = {
   result: {startedAt: '2026-11-20T04:00:00Z', finishedAt: '2026-11-20T04:22:00Z', total: 20, answered: 20, correct: 9,
