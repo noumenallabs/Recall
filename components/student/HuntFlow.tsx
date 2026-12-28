@@ -15,7 +15,7 @@ import {ReviewProvenance} from './ReviewProvenance';
 import {PracticeSessionShell, PracticeSessionSummary} from './PracticeSessionShell';
 import {usePracticeSession} from './usePracticeSession';
 import {todayLocal} from './format';
-import {ExaminerScoreMark} from '../svg/Charts';
+import {ExaminerScoreMark} from '../svg/ExaminerScoreMark';
 import {EmptyArtwork} from '../svg/EditorialArt';
 import {HuntReticleMark, TrapTransitionGlyph} from '../svg/ExamPrimitives';
 

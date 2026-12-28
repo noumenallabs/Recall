@@ -1,6 +1,7 @@
 'use client';
 
-import {useEffect, useState, type MouseEvent, type ReactNode, type Ref} from 'react';
+import {useCallback, useEffect, useState, type MouseEvent, type ReactNode, type Ref} from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import {Button, LinkButton} from '../ui/Button';
 import {useAnnouncer} from '../ui/LiveRegion';
@@ -13,14 +14,36 @@ import {formatReviewDue, getSubmitButtonLabel} from '../../lib/practice-session'
 import {shouldFetchContrastAfterMisses} from '../../lib/custom-runs';
 import {todayLocal} from './format';
 import {FocusHeader} from './FocusHeader';
+import {LazyPanelBoundary, preloadWhenOnline} from './LazyPanelBoundary';
 import {PracticeStickyFooter} from './PracticeStickyFooter';
-import {QuestionIssueForm, type QuestionIssueDraft} from './QuestionIssueForm';
-import {QuestionNoteEditor} from './QuestionNoteEditor';
+import type {QuestionIssueDraft} from './QuestionIssueForm';
 import {QuestionView, SourcesList, reviewSources} from './QuestionView';
 import {useShortcutsEnabled} from './shortcuts-pref';
 import {SessionActionBanner, type SessionActionBannerData} from './SessionActionBanner';
 import type {PracticeSessionShellBundle} from './usePracticeSession';
 import type {StudentActions} from './actions';
+
+const loadQuestionIssueForm = () =>
+  import('./QuestionIssueForm').then((mod) => mod.QuestionIssueForm);
+
+const loadQuestionNoteEditor = () =>
+  import('./QuestionNoteEditor').then((mod) => mod.QuestionNoteEditor);
+
+const PanelLoading = () => (
+  <p className="ui-small student-muted">
+    Loading…
+  </p>
+);
+
+const LazyQuestionIssueForm = dynamic(loadQuestionIssueForm, {
+  ssr: false,
+  loading: PanelLoading,
+});
+
+const LazyQuestionNoteEditor = dynamic(loadQuestionNoteEditor, {
+  ssr: false,
+  loading: PanelLoading,
+});
 
 const UUID_RE = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
 const localDate = (date?: string | null) =>
@@ -310,6 +333,14 @@ export function PracticeSessionShell({
   // Closing the More sheet unmounts subview editors; keep unsaved note/report drafts scoped to the active card.
   const [noteDraft, setNoteDraft] = useState<{itemId: string; text: string} | null>(null);
   const [reportDraft, setReportDraft] = useState<{itemId: string; versionId: string; draft: QuestionIssueDraft} | null>(null);
+  const [NoteEditor, setNoteEditor] = useState(() => LazyQuestionNoteEditor);
+  const [IssueForm, setIssueForm] = useState(() => LazyQuestionIssueForm);
+  const retryNoteEditor = useCallback(() => {
+    setNoteEditor(() => dynamic(loadQuestionNoteEditor, {ssr: false, loading: PanelLoading}));
+  }, []);
+  const retryIssueForm = useCallback(() => {
+    setIssueForm(() => dynamic(loadQuestionIssueForm, {ssr: false, loading: PanelLoading}));
+  }, []);
 
   useEffect(() => {
     setNoteDraft((prev) => (prev?.itemId === itemId ? prev : null));
@@ -337,22 +368,31 @@ export function PracticeSessionShell({
   const canReport = Boolean(
     reveal && !preview && itemId && versionId && UUID_RE.test(itemId) && UUID_RE.test(versionId) && reveal.versionId === versionId,
   );
+
+  useEffect(() => {
+    if (!reveal) return;
+    if (onSaveNote) preloadWhenOnline(loadQuestionNoteEditor);
+    if (canReport) preloadWhenOnline(loadQuestionIssueForm);
+  }, [reveal, onSaveNote, canReport]);
+
   const notePanel =
     reveal && onSaveNote ? (
-      <QuestionNoteEditor
-        key={itemId}
-        note={resolvedNote}
-        busy={noteBusy}
-        error={noteError}
-        onSave={onSaveNote}
-        onClose={onToggleNote}
-        autoFocus
-        label="Personal note"
-        initialDraft={activeNoteDraft}
-        onDraftChange={(text) => {
-          setNoteDraft(text === null ? null : {itemId, text});
-        }}
-      />
+      <LazyPanelBoundary label="Personal note" onRetry={retryNoteEditor}>
+        <NoteEditor
+          key={itemId}
+          note={resolvedNote}
+          busy={noteBusy}
+          error={noteError}
+          onSave={onSaveNote}
+          onClose={onToggleNote}
+          autoFocus
+          label="Personal note"
+          initialDraft={activeNoteDraft}
+          onDraftChange={(text) => {
+            setNoteDraft(text === null ? null : {itemId, text});
+          }}
+        />
+      </LazyPanelBoundary>
     ) : null;
   const sourcesPanel = reveal ? (
     <section className="q2-more-sheet__panel" aria-label="Review and sources">
@@ -368,16 +408,18 @@ export function PracticeSessionShell({
     reveal && !preview ? (
       <section className="q2-more-sheet__panel" aria-label="Report question issue">
         {canReport ? (
-          <QuestionIssueForm
-            key={versionId}
-            itemId={itemId}
-            versionId={versionId}
-            inline
-            initialDraft={activeReportDraft}
-            onDraftChange={(draft) => {
-              setReportDraft(draft === null ? null : {itemId, versionId, draft});
-            }}
-          />
+          <LazyPanelBoundary label="Issue report form" onRetry={retryIssueForm}>
+            <IssueForm
+              key={versionId}
+              itemId={itemId}
+              versionId={versionId}
+              inline
+              initialDraft={activeReportDraft}
+              onDraftChange={(draft) => {
+                setReportDraft(draft === null ? null : {itemId, versionId, draft});
+              }}
+            />
+          </LazyPanelBoundary>
         ) : (
           <p className="ui-small student-muted">Question issue reporting is available in live sessions.</p>
         )}

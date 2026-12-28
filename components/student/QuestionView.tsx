@@ -1,9 +1,9 @@
 import {Fragment, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode, type Ref} from 'react';
+import dynamic from 'next/dynamic';
 import {ChevronRight} from 'lucide-react';
 import {BookmarkButton} from '../ui/BookmarkButton';
 import {ConfidenceStrip} from '../ui/ConfidenceStrip';
 import {OptionButton} from '../ui/OptionButton';
-import {ShareBar} from '../ui/ShareBar';
 import {useAnnouncer} from '../ui/LiveRegion';
 import type {Confidence, ConfidencePreview} from '../ui/ConfidenceStrip';
 import type {OptionState} from '../ui/OptionButton';
@@ -11,11 +11,33 @@ import type {Graded, StemFinding} from '../../lib/traps';
 import type {BookmarkTag} from '../../lib/bookmark-tags';
 import {formatPaceBadge, getTargetSeconds} from '../../lib/pacing';
 import {segmentStemText, type TextRange} from '../../lib/question-tools';
-import {BookmarkTagBar} from './BookmarkTagBar';
 import {formatDay} from './format';
 import {HighlightableStem} from './HighlightableStem';
-import {QuestionIssueForm} from './QuestionIssueForm';
-import {QuestionNoteEditor, QuestionNotePreview} from './QuestionNoteEditor';
+import {LazyPanelBoundary, preloadWhenOnline} from './LazyPanelBoundary';
+import {QuestionNotePreview} from './QuestionNotePreview';
+
+const loadShareBar = () =>
+  import('../ui/ShareBar').then((mod) => mod.ShareBar);
+
+const loadBookmarkTagBar = () =>
+  import('./BookmarkTagBar').then((mod) => mod.BookmarkTagBar);
+
+const loadQuestionIssueForm = () =>
+  import('./QuestionIssueForm').then((mod) => mod.QuestionIssueForm);
+
+const loadQuestionNoteEditor = () =>
+  import('./QuestionNoteEditor').then((mod) => mod.QuestionNoteEditor);
+
+const PanelLoading = () => (
+  <p className="ui-small student-muted">
+    Loading…
+  </p>
+);
+
+const ShareBar = dynamic(loadShareBar, {ssr: false});
+const BookmarkTagBar = dynamic(loadBookmarkTagBar, {ssr: false});
+const QuestionIssueForm = dynamic(loadQuestionIssueForm, {ssr: false, loading: PanelLoading});
+const QuestionNoteEditor = dynamic(loadQuestionNoteEditor, {ssr: false, loading: PanelLoading});
 
 type GradeFeedback = Graded & {
   versionId?: string;
@@ -359,6 +381,14 @@ export function QuestionView({
     ? formatPaceBadge(elapsedMs, getTargetSeconds(exam), reveal.correct ? 'correct' : 'wrong')
     : null;
 
+  useEffect(() => {
+    if (!reveal) return;
+    if (optionShares) preloadWhenOnline(loadShareBar);
+    if (onToggleTag) preloadWhenOnline(loadBookmarkTagBar);
+    if (!externalMetaControls && onSaveNote) preloadWhenOnline(loadQuestionNoteEditor);
+    if (!externalMetaControls && canReport) preloadWhenOnline(loadQuestionIssueForm);
+  }, [reveal, optionShares, onToggleTag, externalMetaControls, onSaveNote, canReport]);
+
   return (
     <div className={`q2-question mp-quiz-split${reveal ? ' q2-question--revealed' : ''}`}>
       <div className="mp-quiz-split__left">
@@ -409,14 +439,16 @@ export function QuestionView({
               </p>
             ) : null}
             {saved && onToggleTag ? (
-              <BookmarkTagBar
-                assignedTags={assignedTags}
-                availableTags={bookmarkTags}
-                busyTags={tagBusyByKey}
-                error={tagError}
-                onToggleTag={onToggleTag}
-                onCreateTag={onCreateTag}
-              />
+              <LazyPanelBoundary label="Bookmark tags">
+                <BookmarkTagBar
+                  assignedTags={assignedTags}
+                  availableTags={bookmarkTags}
+                  busyTags={tagBusyByKey}
+                  error={tagError}
+                  onToggleTag={onToggleTag}
+                  onCreateTag={onCreateTag}
+                />
+              </LazyPanelBoundary>
             ) : null}
           </div>
         ) : null}
@@ -475,12 +507,14 @@ export function QuestionView({
                   {option}
                 </OptionButton>
                 {optionShares && pct !== undefined ? (
-                  <ShareBar
-                    percent={pct}
-                    isCorrect={isCorrectOpt}
-                    isPicked={isPickedOpt && !isCorrectOpt}
-                    label={`${pct}% picked option ${letter(index)}`}
-                  />
+                  <LazyPanelBoundary silent>
+                    <ShareBar
+                      percent={pct}
+                      isCorrect={isCorrectOpt}
+                      isPicked={isPickedOpt && !isCorrectOpt}
+                      label={`${pct}% picked option ${letter(index)}`}
+                    />
+                  </LazyPanelBoundary>
                 ) : null}
               </div>
             );
@@ -564,14 +598,16 @@ export function QuestionView({
             </section>
 
             {!externalMetaControls && noteOpen && onSaveNote ? (
-              <QuestionNoteEditor
-                key={itemId ?? stem}
-                note={note}
-                busy={noteBusy}
-                error={noteError}
-                onSave={onSaveNote}
-                onClose={onToggleNote}
-              />
+              <LazyPanelBoundary label="Personal note">
+                <QuestionNoteEditor
+                  key={itemId ?? stem}
+                  note={note}
+                  busy={noteBusy}
+                  error={noteError}
+                  onSave={onSaveNote}
+                  onClose={onToggleNote}
+                />
+              </LazyPanelBoundary>
             ) : note ? (
               <QuestionNotePreview note={note} onEdit={onToggleNote} />
             ) : null}
@@ -593,7 +629,9 @@ export function QuestionView({
                   />
                 </details>
                 {canReport && itemId && versionId ? (
-                  <QuestionIssueForm key={versionId} itemId={itemId} versionId={versionId} />
+                  <LazyPanelBoundary label="Issue report form">
+                    <QuestionIssueForm key={versionId} itemId={itemId} versionId={versionId} />
+                  </LazyPanelBoundary>
                 ) : null}
               </>
             ) : null}
