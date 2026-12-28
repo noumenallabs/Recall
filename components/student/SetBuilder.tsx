@@ -149,7 +149,20 @@ export function SetBuilder({
   const {listBookmarkTagsAction} = useStudentActions().actions;
   // Load live bookmark tag counts whenever Saved is an active source.
   useEffect(() => {
-    if (!savedSourceActive || selectedSubjects.length === 0) return;
+    if (!savedSourceActive) return;
+    if (selectedSubjects.length === 0) {
+      setSavedTagSummary((prev) =>
+        prev
+          ? {
+              ...prev,
+              totalSaved: 0,
+              untaggedCount: 0,
+              tags: prev.tags.map((t) => ({...t, count: 0})),
+            }
+          : prev,
+      );
+      return;
+    }
     let alive = true;
     const arg = allSelected ? null : selectedSubjects;
     void listBookmarkTagsAction(arg, difficulty).then((r) => {
