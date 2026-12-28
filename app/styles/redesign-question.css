@@ -514,6 +514,12 @@
   justify-self: start;
 }
 
+@media (pointer: coarse), (max-width: 639px) {
+  .q2-others__toggle {
+    min-height: 44px;
+  }
+}
+
 .q2-others__chev {
   transition: transform var(--dur-base) var(--ease-out);
 }
