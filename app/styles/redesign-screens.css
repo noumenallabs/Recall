@@ -1211,7 +1211,7 @@ main:has(.rd-log-form) {
 .rd-log-form {
   display: flex;
   flex-direction: column;
-  padding-bottom: 96px;
+  padding-bottom: calc(var(--nav-h) + 40px + env(safe-area-inset-bottom, 0px));
 }
 
 .rd-log-head {

@@ -25,13 +25,36 @@ test('globals.css defines token-based global scroll-padding and preserves studen
   );
   assert.match(
     css,
-    /html:has\(\.student-sticky,\s*\.rd-log-sticky\)\s*\{\s*scroll-padding-bottom:\s*calc\(var\(--sticky-footer-h,\s*132px\)\s*\+\s*var\(--space-4\)\s*\+\s*env\(safe-area-inset-bottom,\s*0px\)\);\s*\}/,
-    'sticky bottom bars (.student-sticky and .rd-log-sticky) reserve --sticky-footer-h + --space-4 + safe-area for scroll-padding-bottom',
+    /html:has\(\.student-sticky\)\s*\{\s*scroll-padding-bottom:\s*calc\(var\(--sticky-footer-h,\s*132px\)\s*\+\s*var\(--space-4\)\s*\+\s*env\(safe-area-inset-bottom,\s*0px\)\);\s*\}/,
+    '.student-sticky reserves --sticky-footer-h + --space-4 + safe-area for scroll-padding-bottom',
+  );
+  assert.match(
+    css,
+    /html:has\(\.rd-log-sticky\)\s*\{\s*scroll-padding-bottom:\s*calc\(var\(--nav-h\)\s*\+\s*var\(--sticky-footer-h,\s*132px\)\s*\+\s*var\(--space-4\)\s*\+\s*env\(safe-area-inset-bottom,\s*0px\)\);\s*\}/,
+    '.rd-log-sticky reserves --nav-h + --sticky-footer-h + --space-4 + safe-area for scroll-padding-bottom on mobile',
   );
   assert.match(
     css,
     /@media\s*\(min-width:\s*960px\)\s*\{\s*html:has\(\.rd-log-sticky\)\s*\{\s*scroll-padding-bottom:\s*calc\(var\(--space-4\)\s*\+\s*env\(safe-area-inset-bottom\)\);\s*\}\s*\}/,
     'desktop media query resets scroll-padding-bottom for .rd-log-sticky when it becomes position: static',
+  );
+});
+
+test('LogFlow measures .rd-log-sticky height into --sticky-footer-h via useStickyFooterHeight', () => {
+  const hook = src('components/student/useStickyFooterHeight.ts');
+  const logFlow = src('components/student/LogFlow.tsx');
+  const screens = src('app/styles/redesign-screens.css');
+
+  assert.match(hook, /ResizeObserver/);
+  assert.match(hook, /setProperty\('--sticky-footer-h'/);
+  assert.match(hook, /removeProperty\('--sticky-footer-h'\)/);
+  assert.match(logFlow, /useStickyFooterHeight/);
+  const stickyRefMatches = logFlow.match(/<div\s+ref=\{stickyFooterRef\}\s+className="rd-log-sticky">/g) ?? [];
+  assert.equal(stickyRefMatches.length, 2, 'both Step 1 and Step 2 .rd-log-sticky containers attach stickyFooterRef');
+  assert.match(
+    screens,
+    /\.rd-log-form\s*\{[^}]*padding-bottom:\s*calc\(var\(--nav-h\)\s*\+[^;]*env\(safe-area-inset-bottom,\s*0px\)\);/,
+    '.rd-log-form mobile bottom padding clears --nav-h and safe-area-inset-bottom',
   );
 });
 
