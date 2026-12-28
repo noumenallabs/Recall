@@ -296,25 +296,7 @@ jobs:
         with:
           name: next-build
           path: .next
-      - name: Get Playwright version
-        id: playwright-version
-        run: |
-          set -euo pipefail
-          version=$(node -p "require('./node_modules/@playwright/test/package.json').version")
-          test -n "$version"
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-      - name: Cache Playwright browsers
-        id: playwright-cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/ms-playwright
-          key: ${{ runner.os }}-playwright-${{ steps.playwright-version.outputs.version }}
-      - name: Install Playwright Chromium
-        if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: npx playwright install --with-deps chromium
-      - name: Install Playwright OS dependencies
-        if: steps.playwright-cache.outputs.cache-hit == 'true'
-        run: npx playwright install-deps chromium
+      - uses: ./.github/actions/setup-playwright
       - name: Run ${{ matrix.script }}${{ matrix.args && format(' {0}', matrix.args) || '' }}
         run: npm run ${{ matrix.script }}${{ matrix.args && format(' {0}', matrix.args) || '' }}
       - name: Upload Playwright failure artifacts
@@ -373,25 +355,7 @@ jobs:
         with:
           name: next-build
           path: .next
-      - name: Get Playwright version
-        id: playwright-version
-        run: |
-          set -euo pipefail
-          version=$(node -p "require('./node_modules/@playwright/test/package.json').version")
-          test -n "$version"
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-      - name: Cache Playwright browsers
-        id: playwright-cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/ms-playwright
-          key: ${{ runner.os }}-playwright-${{ steps.playwright-version.outputs.version }}
-      - name: Install Playwright Chromium
-        if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: npx playwright install --with-deps chromium
-      - name: Install Playwright OS dependencies
-        if: steps.playwright-cache.outputs.cache-hit == 'true'
-        run: npx playwright install-deps chromium
+      - uses: ./.github/actions/setup-playwright
       - uses: ./.github/actions/setup-pg17
       - name: Run ${{ matrix.script }}
         run: npm run ${{ matrix.script }}
