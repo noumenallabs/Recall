@@ -126,6 +126,84 @@ describe('Anki .apkg writer & reader', () => {
     ]);
   });
 
+  it('formats QBank question cards with personal notes, source/bookmark tags, and deterministic GUIDs across re-exports', async () => {
+    const unifiedCards = [
+      {
+        kind: 'concept',
+        conceptId: 'MED-pheochromocytoma',
+        title: 'Pheochromocytoma',
+        subject: 'Medicine',
+        timesLogged: 2,
+        sureCorrect: 1,
+        clearedAt: null,
+        rationale: 'Alpha-block before beta-block.',
+        sources: ['traps'],
+        bookmarkTags: [],
+      },
+      {
+        kind: 'question',
+        itemId: '11111111-2222-3333-4444-555555555555',
+        conceptId: 'PHA-digoxin',
+        title: 'Digoxin toxicity',
+        subject: 'Pharmacology',
+        stem: '68-year-old woman on digoxin and furosemide presents with xanthopsia.',
+        correctAnswer: 'Hypokalemia',
+        explanation: 'Low K+ increases digoxin binding to Na+/K+-ATPase.',
+        personalNote: 'Check K+ and Mg2+ on loop diuretics.',
+        sources: ['confident_miss', 'wrong', 'saved', 'noted'],
+        bookmarkTags: ['High-yield', 'Exam Eve'],
+      },
+    ];
+
+    const apkg1 = await buildApkgBuffer(unifiedCards, {deckName: 'Recall Traps', nowMs: 1700000001000});
+    const apkg2 = await buildApkgBuffer([...unifiedCards].reverse(), {deckName: 'Recall Traps', nowMs: 1700000099000});
+
+    const parsed = await parseApkgBuffer(apkg1);
+    assert.equal(parsed.cards.length, 2);
+    assert.deepEqual(parsed.cards[0].tags, [
+      'recall',
+      'subject::medicine',
+      'status::open_trap',
+      'source::traps',
+    ]);
+    assert.match(parsed.cards[1].rawText, /Digoxin toxicity/);
+    assert.match(parsed.cards[1].rawText, /xanthopsia/i);
+    assert.match(parsed.cards[1].backText ?? '', /Hypokalemia/);
+    assert.match(parsed.cards[1].backText ?? '', /Na\+\/K\+-ATPase/);
+    assert.match(parsed.cards[1].backText ?? '', /Check K\+ and Mg2\+/);
+    assert.deepEqual(parsed.cards[1].tags, [
+      'recall',
+      'subject::pharmacology',
+      'source::confident_miss',
+      'source::wrong',
+      'source::saved',
+      'source::noted',
+      'bookmark::high-yield',
+      'bookmark::exam_eve',
+    ]);
+
+    // Verify deterministic GUIDs across re-exports regardless of timestamp or card order
+    const readGuids = async (apkg) => {
+      const sqliteBytes = await extractCollectionSqlite(apkg);
+      const dir = await mkdtemp(join(tmpdir(), 'recall-apkg-guid-'));
+      const dbPath = join(dir, 'collection.anki2');
+      let db = null;
+      try {
+        await writeFile(dbPath, sqliteBytes);
+        db = new DatabaseSync(dbPath, {readOnly: true});
+        return db.prepare('SELECT sfld, guid FROM notes').all();
+      } finally {
+        db?.close();
+        await rm(dir, {recursive: true, force: true});
+      }
+    };
+    const rows1 = await readGuids(apkg1);
+    const rows2 = await readGuids(apkg2);
+    const map1 = Object.fromEntries(rows1.map((r) => [r.sfld, r.guid]));
+    const map2 = Object.fromEntries(rows2.map((r) => [r.sfld, r.guid]));
+    assert.deepEqual(map1, map2);
+  });
+
   it('passes SQLite PRAGMA integrity_check on the embedded collection.anki2 database', async () => {
     const apkg = await buildApkgBuffer(SAMPLE_CONCEPTS);
     const sqliteBytes = await extractCollectionSqlite(apkg);

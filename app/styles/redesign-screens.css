@@ -2258,11 +2258,151 @@ main:has(.rd-set-wrap) {
   flex-wrap: wrap;
 }
 
+.rd-set-anki-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+}
+
+.rd-set-anki-pools {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.rd-set-anki-pool {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding: 10px 14px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.rd-set-anki-pool + .rd-set-anki-pool {
+  border-top: 1px solid var(--rule);
+}
+
+.rd-set-anki-pool:hover {
+  background: var(--bg);
+}
+
+.rd-set-anki-pool__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.rd-set-anki-checkbox {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+  flex: none;
+}
+
+.rd-set-anki-pool__label {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--ink);
+}
+
+.rd-set-anki-pool--empty .rd-set-anki-pool__label {
+  color: var(--ink-2);
+}
+
+.rd-set-anki-pool__count {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+
+.rd-set-anki-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.rd-set-anki-select {
+  min-height: 44px;
+  padding: 8px 28px 8px 12px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  cursor: pointer;
+  max-width: 100%;
+}
+
+.rd-set-anki-select:hover {
+  background: var(--bg);
+}
+
+.rd-set-anki-select:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.rd-set-anki-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--rule);
+}
+
+.rd-set-anki-summary {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  flex: 1 1 200px;
+}
+
 .rd-set-anki-actions {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex: none;
+  flex-wrap: wrap;
+}
+
+.rd-set-anki-notice {
+  margin: 0;
+}
+
+@media (max-width: 520px) {
+  .rd-set-anki-select {
+    font-size: 16px;
+    width: 100%;
+  }
+
+  .rd-set-anki-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .rd-set-anki-summary {
+    flex: 0 0 auto;
+  }
+
+  .rd-set-anki-actions {
+    justify-content: flex-end;
+  }
 }
 
 /* ── Spaced repetition settings & leech badges ────────────────── */

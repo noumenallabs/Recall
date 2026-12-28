@@ -35,13 +35,21 @@ export class ApkgError extends Error {
 }
 
 export type ApkgExportConcept = {
+  kind?: 'concept' | 'question';
   conceptId?: string;
+  itemId?: string;
   title: string;
   subject: string;
   timesLogged?: number;
   sureCorrect?: number;
   clearedAt?: string | null;
   rationale?: string | null;
+  stem?: string | null;
+  correctAnswer?: string | null;
+  explanation?: string | null;
+  personalNote?: string | null;
+  sources?: readonly string[];
+  bookmarkTags?: readonly string[];
 };
 
 export type ParsedApkgDeck = {

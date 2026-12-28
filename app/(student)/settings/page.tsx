@@ -55,6 +55,9 @@ export default async function SettingsPage() {
         hasPushSubscription={profile?.hasPushSubscription ?? false}
         vapidPublicKey={process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? null}
         conceptCount={conceptCount}
+        ankiPools={counts?.ankiPools}
+        bookmarkTags={counts?.bookmarkTags ?? []}
+        untaggedSavedCount={counts?.untaggedSavedCount ?? 0}
         subjects={SUBJECTS}
         bankSubjects={bundle.bankSubjects ?? []}
         showOnboarding={onboardingEnabled()}

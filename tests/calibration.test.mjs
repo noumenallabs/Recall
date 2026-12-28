@@ -190,4 +190,34 @@ describe('buildAnkiTsv', () => {
     assert.match(row2Cols[1], /Status: Cleared/);
     assert.equal(row2Cols[2], 'recall subject::pathology status::cleared');
   });
+
+  it('formats QBank question cards with personal note, explanation, and source/bookmark tags', () => {
+    const tsv = buildAnkiTsv([
+      {
+        kind: 'question',
+        itemId: 'q-123',
+        title: 'Digoxin toxicity',
+        subject: 'Pharmacology',
+        stem: '68-year-old woman on digoxin and furosemide presents with xanthopsia.',
+        correctAnswer: 'Hypokalemia',
+        explanation: 'Low K+ increases digoxin binding.',
+        personalNote: 'Check K+ and Mg2+.',
+        sources: ['confident_miss', 'saved', 'noted'],
+        bookmarkTags: ['High-yield', 'Exam Eve'],
+      },
+    ]);
+
+    const lines = tsv.split('\n');
+    assert.equal(lines.length, 4);
+    const cols = lines[3].split('\t');
+    assert.equal(cols.length, 3);
+    assert.match(cols[0], /Digoxin toxicity: 68-year-old woman/);
+    assert.match(cols[1], /Answer: Hypokalemia/);
+    assert.match(cols[1], /Takeaway: Low K\+ increases digoxin binding\./);
+    assert.match(cols[1], /Note: Check K\+ and Mg2\+\./);
+    assert.equal(
+      cols[2],
+      'recall subject::pharmacology source::confident_miss source::saved source::noted bookmark::high-yield bookmark::exam_eve',
+    );
+  });
 });

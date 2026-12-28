@@ -1,6 +1,12 @@
-import {myRole, overview} from '../../../../../lib/traps';
+import {ankiExportItems, myRole} from '../../../../../lib/traps';
 import {buildApkgBuffer} from '../../../../../lib/anki-apkg';
 import {buildAnkiTsv} from '../../../../../lib/calibration';
+import {
+  MAX_ANKI_EXPORT_CARDS,
+  parseAnkiExportSources,
+  parseAnkiExportSubjects,
+} from '../../../../../lib/anki-export';
+import {parseSavedTagsParam} from '../../../../../lib/bookmark-tags';
 
 export const dynamic = 'force-dynamic';
 
@@ -8,20 +14,44 @@ export async function GET(request?: Request) {
   if ((await myRole().catch(() => undefined)) !== 'student') {
     return new Response('Not found', {status: 404, headers: {'cache-control': 'no-store'}});
   }
-  const format = request
-    ? (new URL(request.url).searchParams.get('format') || 'apkg').toLowerCase()
-    : 'apkg';
-  if (format !== 'apkg' && format !== 'tsv') {
+  const searchParams = request ? new URL(request.url).searchParams : new URLSearchParams();
+  const format = (searchParams.get('format') || 'apkg').toLowerCase();
+  if (format !== 'apkg' && format !== 'tsv' && format !== 'count') {
     return new Response('Unsupported format', {status: 400, headers: {'cache-control': 'no-store'}});
   }
-  const data = await overview();
-  if (!data) {
+
+  const parsedSources = parseAnkiExportSources(searchParams.get('sources'));
+  if (!parsedSources.ok) {
+    return new Response('Unsupported source pool', {status: 400, headers: {'cache-control': 'no-store'}});
+  }
+  const subjects = parseAnkiExportSubjects(searchParams.get('subjects'));
+  const savedTags = parseSavedTagsParam(searchParams.get('tags'));
+
+  const items = await ankiExportItems({
+    sources: parsedSources.sources,
+    subjects,
+    savedTags,
+    limit: MAX_ANKI_EXPORT_CARDS,
+  });
+  if (!items) {
     return new Response('Not found', {status: 404, headers: {'cache-control': 'no-store'}});
   }
 
-  const cardCount = String(data.concepts.length);
+  const cardCount = String(items.length);
+  if (format === 'count') {
+    return Response.json(
+      {count: items.length},
+      {
+        headers: {
+          'x-recall-card-count': cardCount,
+          'cache-control': 'no-store',
+        },
+      },
+    );
+  }
+
   if (format === 'tsv') {
-    const tsv = buildAnkiTsv(data.concepts);
+    const tsv = buildAnkiTsv(items);
     return new Response(tsv, {
       headers: {
         'content-type': 'text/tab-separated-values; charset=utf-8',
@@ -32,7 +62,7 @@ export async function GET(request?: Request) {
     });
   }
 
-  const apkg = await buildApkgBuffer(data.concepts, {deckName: 'Recall Traps'});
+  const apkg = await buildApkgBuffer(items, {deckName: 'Recall Traps'});
   return new Response(new Uint8Array(apkg), {
     headers: {
       'content-type': 'application/octet-stream',
