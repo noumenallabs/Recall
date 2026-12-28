@@ -214,7 +214,7 @@ export function QuizFlow({
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [stretchAnswers, setStretchAnswers] = useState<Answer[]>([]);
   const [runAnswered, setRunAnswered] = useState(() => pagedRun?.initialPassed ?? 0);
-  const runOffset = pagedRun?.initialPassed ?? 0;
+  const [runOffset] = useState(() => pagedRun?.initialPassed ?? 0);
   const [checkpointOpen, setCheckpointOpen] = useState(false);
   const [finished, setFinished] = useState(() => (pagedRun ? pagedRun.initialItems.length === 0 : initialItems.length === 0));
   const [busy, setBusy] = useState(false);
@@ -319,13 +319,14 @@ export function QuizFlow({
   );
 
   // Put the run seed into the URL on mount (preserving any existing `at` resume position).
+  const pagedSeed = pagedRun?.seed ?? null;
   useEffect(() => {
-    if (!pagedRun || typeof window === 'undefined') return;
-    const nextUrl = buildRunUrl(window.location.href, pagedRun.seed, resumeCursorRef.current, pagedRun.initialPassed ?? 0);
+    if (!pagedSeed || typeof window === 'undefined') return;
+    const nextUrl = buildRunUrl(window.location.href, pagedSeed, resumeCursorRef.current, runOffset);
     if (nextUrl !== `${window.location.pathname}${window.location.search}`) {
       window.history.replaceState(null, '', nextUrl);
     }
-  }, [pagedRun]);
+  }, [pagedSeed, runOffset]);
 
   // Background load-ahead for paged runs (pages of 10, fetched in memory without touching URL `at`).
   const loadNextPage = useCallback(async () => {
