@@ -116,7 +116,7 @@ registerHooks({
     }
     if (specifier === 'pg') return {url: 'virtual:pg', shortCircuit: true};
     if (
-      (specifier === './session-policy' || specifier === './session-pipeline' || specifier === './smtp' || specifier === './session' || specifier === './paged-run') &&
+      (specifier === './db-pools' || specifier === './session-policy' || specifier === './session-pipeline' || specifier === './smtp' || specifier === './session' || specifier === './paged-run') &&
       (context.parentURL?.endsWith('/lib/session.ts') || context.parentURL?.endsWith('/lib/traps.ts'))
     ) {
       return nextResolve(`${specifier}.ts`, context);

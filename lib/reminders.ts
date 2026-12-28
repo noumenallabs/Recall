@@ -1,5 +1,5 @@
 import 'server-only';
-import {Pool} from 'pg';
+import {getAuthPool, getReviewPool} from './db-pools';
 import {createSmtpTransport} from './smtp';
 import {authConfig} from './session';
 import {
@@ -13,8 +13,8 @@ import {
 export type {DispatchSummary, ReminderCandidate};
 
 const runtimeCache = createReminderRuntimeCache({
-  createAuthPool: (connectionString) => new Pool({connectionString, max: 4}),
-  createReviewPool: (connectionString) => new Pool({connectionString, max: 4}),
+  createAuthPool: (connectionString) => getAuthPool(connectionString),
+  createReviewPool: (connectionString) => getReviewPool(connectionString),
   createMailer: ({smtp, localMail}) =>
     createSmtpTransport(smtp, localMail, {
       pool: true,

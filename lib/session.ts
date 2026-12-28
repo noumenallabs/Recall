@@ -2,7 +2,7 @@ import 'server-only';
 import { betterAuth } from 'better-auth';
 import { anonymous, emailOTP } from 'better-auth/plugins';
 import { nextCookies } from 'better-auth/next-js';
-import { Pool } from 'pg';
+import { getDbPools } from './db-pools';
 import { createSmtpTransport } from './smtp';
 import { createHmac, randomBytes, randomInt, timingSafeEqual } from 'node:crypto';
 import { headers } from 'next/headers';
@@ -38,8 +38,7 @@ export function authConfig(){
 function build(){
  const cfg=authConfig();
  if(!cfg)throw Error('Private staging is not configured.');
- const authDb=new Pool({connectionString:cfg.authDb,max:4,pipeline:false});
- const reviewDb=new Pool({connectionString:cfg.reviewDb,max:4,pipeline:true});
+ const {authDb,reviewDb}=getDbPools({authDb:cfg.authDb,reviewDb:cfg.reviewDb});
  const mail=cfg.smtp?createSmtpTransport(cfg.smtp,cfg.localMail):null;
  const otp=mail&&emailOTP({
    disableSignUp:true,otpLength:6,expiresIn:300,allowedAttempts:3,storeOTP:'hashed',
