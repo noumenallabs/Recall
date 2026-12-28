@@ -684,11 +684,45 @@ test.describe('log screen sticky footer focus clearance (WCAG 2.4.11)', () => {
       await page.setViewportSize(viewport);
       await page.goto('/preview/log');
 
-      // Verify document scroll-padding-bottom reserves >= 148px on mobile when .rd-log-sticky is present.
-      const mobileScrollPadding = await page.evaluate(() =>
-        Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom),
+      // Verify --sticky-footer-h is measured and scroll-padding-bottom reserves --nav-h + --sticky-footer-h + --space-4.
+      await expect
+        .poll(() =>
+          page.evaluate(() => document.documentElement.style.getPropertyValue('--sticky-footer-h').trim()),
+        )
+        .toMatch(/^\d+px$/);
+
+      const step1Metrics = await page.evaluate(() => {
+        const root = document.documentElement;
+        const styles = getComputedStyle(root);
+        const stickyEl = document.querySelector('.rd-log-sticky');
+        return {
+          stickyVar: root.style.getPropertyValue('--sticky-footer-h').trim(),
+          stickyH: stickyEl ? Math.ceil(stickyEl.getBoundingClientRect().height) : 0,
+          navH: Number.parseFloat(styles.getPropertyValue('--nav-h')),
+          space4: Number.parseFloat(styles.getPropertyValue('--space-4')),
+          scrollPadding: Number.parseFloat(styles.scrollPaddingBottom),
+        };
+      });
+      expect(step1Metrics.stickyH).toBeGreaterThan(0);
+      expect(step1Metrics.navH).toBe(56);
+      expect(step1Metrics.stickyVar).toBe(`${step1Metrics.stickyH}px`);
+      expect(step1Metrics.scrollPadding).toBeGreaterThanOrEqual(
+        step1Metrics.navH + step1Metrics.stickyH + step1Metrics.space4 - 1,
       );
-      expect(mobileScrollPadding).toBeGreaterThanOrEqual(148);
+
+      // Switching to the Anki tab unmounts .rd-log-sticky and cleans up --sticky-footer-h.
+      await page.getByRole('tab', {name: 'Anki deck'}).click();
+      await expect
+        .poll(() =>
+          page.evaluate(() => document.documentElement.style.getPropertyValue('--sticky-footer-h').trim()),
+        )
+        .toBe('');
+      await page.getByRole('tab', {name: 'Grand test'}).click();
+      await expect
+        .poll(() =>
+          page.evaluate(() => document.documentElement.style.getPropertyValue('--sticky-footer-h').trim()),
+        )
+        .toBe(`${step1Metrics.stickyH}px`);
 
       // Select Other platform and expand both Date and Score disclosures to maximize form height.
       await page.getByRole('radio', {name: 'Other'}).click();
@@ -822,6 +856,154 @@ test.describe('log screen sticky footer focus clearance (WCAG 2.4.11)', () => {
         [...backwardSeen].some((k) => k.startsWith('button:Score')),
         'backward Shift+Tab should visit Score disclosure button',
       ).toBe(true);
+    });
+
+    test(`mobile ${viewport.width}x${viewport.height}: Step 2 updates --sticky-footer-h when hint expands .rd-log-sticky and keeps controls unobstructed`, async ({page}) => {
+      await page.setViewportSize(viewport);
+      await page.goto('/preview/log');
+
+      await expect
+        .poll(() =>
+          page.evaluate(() => document.documentElement.style.getPropertyValue('--sticky-footer-h').trim()),
+        )
+        .toMatch(/^\d+px$/);
+      const step1StickyH = await page.evaluate(() => {
+        const el = document.querySelector('.rd-log-sticky');
+        return el ? Math.ceil(el.getBoundingClientRect().height) : 0;
+      });
+
+      // Advance to Step 2 where .rd-log-done-hint expands .rd-log-sticky above the Done button.
+      await page.getByRole('radio', {name: 'Marrow'}).click();
+      await page.getByRole('button', {name: /Next: mark the questions you missed/i}).click();
+      await expect(page.getByText('Step 2 of 2')).toBeVisible();
+      await expect(page.locator('.rd-log-done-hint')).toBeVisible();
+
+      await expect
+        .poll(() =>
+          page.evaluate(() => {
+            const stickyEl = document.querySelector('.rd-log-sticky');
+            const measured = stickyEl ? Math.ceil(stickyEl.getBoundingClientRect().height) : 0;
+            const cssVar = document.documentElement.style.getPropertyValue('--sticky-footer-h').trim();
+            return measured > 0 && cssVar === `${measured}px` ? measured : 0;
+          }),
+        )
+        .toBeGreaterThan(step1StickyH);
+
+      const step2Metrics = await page.evaluate(() => {
+        const root = document.documentElement;
+        const styles = getComputedStyle(root);
+        const stickyEl = document.querySelector('.rd-log-sticky');
+        return {
+          stickyVar: root.style.getPropertyValue('--sticky-footer-h').trim(),
+          stickyH: stickyEl ? Math.ceil(stickyEl.getBoundingClientRect().height) : 0,
+          navH: Number.parseFloat(styles.getPropertyValue('--nav-h')),
+          space4: Number.parseFloat(styles.getPropertyValue('--space-4')),
+          scrollPadding: Number.parseFloat(styles.scrollPaddingBottom),
+        };
+      });
+      expect(step2Metrics.stickyH).toBeGreaterThan(step1StickyH);
+      expect(step2Metrics.stickyVar).toBe(`${step2Metrics.stickyH}px`);
+      expect(step2Metrics.scrollPadding).toBeGreaterThanOrEqual(
+        step2Metrics.navH + step2Metrics.stickyH + step2Metrics.space4 - 1,
+      );
+
+      // Expand optional Step 2 fields (Question no. and Key looks wrong) to push controls toward the sticky bar.
+      await page.locator('.student-more > summary').click();
+      await expect(page.getByRole('button', {name: 'Key looks wrong'})).toBeVisible();
+
+      const assertStep2FocusUnobstructed = async (direction: 'forward' | 'backward') => {
+        const check = await page.evaluate(() => {
+          const active = document.activeElement as HTMLElement | null;
+          if (!active) return {inLogAboveSticky: false as const, key: ''};
+          const inLog = Boolean(active.closest('.rd-log-form'));
+          const inSticky = Boolean(active.closest('.rd-log-sticky'));
+          if (!inLog || inSticky) return {inLogAboveSticky: false as const, key: active.id || active.tagName};
+
+          const rect = active.getBoundingClientRect();
+          const stickyEl = document.querySelector('.rd-log-sticky');
+          const navEl = document.querySelector('.ui-nav');
+          const stickyRect = stickyEl?.getBoundingClientRect() ?? null;
+          const navRect = navEl?.getBoundingClientRect() ?? null;
+          const overlayTop = Math.min(
+            stickyRect && stickyRect.height > 0 ? stickyRect.top : window.innerHeight,
+            navRect && navRect.height > 0 ? navRect.top : window.innerHeight,
+          );
+
+          const centerY = Math.min(Math.max(rect.top + rect.height / 2, 1), window.innerHeight - 1);
+          const sampleXs = [
+            rect.left + rect.width * 0.25,
+            rect.left + rect.width * 0.5,
+            rect.left + rect.width * 0.75,
+          ].map((x) => Math.min(Math.max(x, 1), window.innerWidth - 1));
+
+          const hitStates = sampleXs.map((x) => {
+            const topEl = document.elementFromPoint(x, centerY);
+            const blockedByOverlay = Boolean(topEl?.closest('.rd-log-sticky, .ui-nav'));
+            return {blockedByOverlay};
+          });
+
+          const key = active.id || `${active.tagName.toLowerCase()}:${(active.textContent ?? '').trim().slice(0, 24)}`;
+          return {
+            inLogAboveSticky: true as const,
+            key,
+            rectBottom: rect.bottom,
+            rectTop: rect.top,
+            overlayTop,
+            anyPointBlocked: hitStates.some((h) => h.blockedByOverlay),
+          };
+        });
+
+        if (!check.inLogAboveSticky) return null;
+
+        expect(
+          check.rectBottom,
+          `${direction} Step 2 focus on ${check.key} bottom (${check.rectBottom}) must sit above sticky/nav overlay top (${check.overlayTop})`,
+        ).toBeLessThanOrEqual(check.overlayTop + 1);
+        expect(
+          check.rectTop,
+          `${direction} Step 2 focus on ${check.key} top (${check.rectTop}) must be within viewport`,
+        ).toBeGreaterThanOrEqual(0);
+        expect(
+          check.anyPointBlocked,
+          `${direction} Step 2 focus on ${check.key} must not be blocked by .rd-log-sticky or .ui-nav`,
+        ).toBe(false);
+        return check.key;
+      };
+
+      await page.locator('#concept-search').focus();
+      const step2Forward = new Set<string>();
+      for (let step = 0; step < 20; step += 1) {
+        await page.keyboard.press('Tab');
+        const key = await assertStep2FocusUnobstructed('forward');
+        if (key) {
+          step2Forward.add(key);
+        }
+        if (step2Forward.has('button:Key looks wrong')) break;
+      }
+      expect(step2Forward.has('button:Key looks wrong'), 'forward Tab in Step 2 should reach Key looks wrong').toBe(true);
+
+      // Shift+Tab back up to #concept-search and verify clearance.
+      const step2Backward = new Set<string>();
+      for (let step = 0; step < 20; step += 1) {
+        await page.keyboard.press('Shift+Tab');
+        const key = await assertStep2FocusUnobstructed('backward');
+        if (key) {
+          step2Backward.add(key);
+        }
+        if (key === 'concept-search') break;
+      }
+      expect(step2Backward.has('concept-search'), 'backward Shift+Tab in Step 2 should reach #concept-search').toBe(true);
+
+      // Switch to Bulk import, enter a topic to enable Match concepts, and Tab to it to verify clearance above the expanded sticky footer.
+      await page.getByRole('tab', {name: 'Bulk import'}).click();
+      const bulkTextarea = page.locator('#gt-bulk-textarea');
+      await expect(bulkTextarea).toBeVisible();
+      await bulkTextarea.fill('Wenckebach block');
+      await page.keyboard.press('Tab');
+      const matchBtnKey = await assertStep2FocusUnobstructed('forward');
+      expect(matchBtnKey, 'Tab from #gt-bulk-textarea should focus Match concepts above .rd-log-sticky').toBe(
+        'button:Match concepts',
+      );
     });
   }
 

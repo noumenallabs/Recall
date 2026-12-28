@@ -3151,8 +3151,12 @@ h1, .student-h1 { letter-spacing: -0.015em; }
 
 /* The confidence row, verdict, and log fields must clear sticky bottom bars (WCAG 2.4.11). */
 .student-question__confidence { scroll-margin-bottom: var(--sticky-footer-h, 132px); }
-html:has(.student-sticky, .rd-log-sticky) {
+html:has(.student-sticky) {
   scroll-padding-bottom: calc(var(--sticky-footer-h, 132px) + var(--space-4) + env(safe-area-inset-bottom, 0px));
+}
+
+html:has(.rd-log-sticky) {
+  scroll-padding-bottom: calc(var(--nav-h) + var(--sticky-footer-h, 132px) + var(--space-4) + env(safe-area-inset-bottom, 0px));
 }
 
 @media (min-width: 960px) {

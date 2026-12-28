@@ -319,6 +319,7 @@ test('PracticeSessionShell and StudyFlow share PracticeStickyFooter without dupl
   const shell = src('components/student/PracticeSessionShell.tsx');
   const study = src('components/student/StudyFlow.tsx');
   const footer = src('components/student/PracticeStickyFooter.tsx');
+  const stickyHook = src('components/student/useStickyFooterHeight.ts');
 
   assert.match(shell, /<PracticeStickyFooter\b/);
   assert.doesNotMatch(shell, /className="student-sticky q2-sticky"/);
@@ -327,9 +328,10 @@ test('PracticeSessionShell and StudyFlow share PracticeStickyFooter without dupl
   assert.doesNotMatch(study, /className="student-sticky q2-sticky"/);
 
   assert.match(footer, /<Sheet\b/);
-  assert.match(footer, /ResizeObserver/);
-  assert.match(footer, /--sticky-footer-h/);
+  assert.match(footer, /useStickyFooterHeight/);
   assert.match(footer, /getFooterShortcuts/);
+  assert.match(stickyHook, /ResizeObserver/);
+  assert.match(stickyHook, /--sticky-footer-h/);
 });
 
 test('globals.css defines --sticky-footer-h fallback and uses var(--surface) for .student-sticky in dark mode', () => {

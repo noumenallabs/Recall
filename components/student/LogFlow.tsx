@@ -37,6 +37,7 @@ import {loadConceptIndex} from './concept-index';
 import {formatDraftTime, plural, todayLocal} from './format';
 import {EntryStatusGlyph, TrapTallyBadge} from '../svg/ExamPrimitives';
 import {Chevron} from './Chevron';
+import {useStickyFooterHeight} from './useStickyFooterHeight';
 
 const DRAFT_KEY = 'recall.log.v1';
 const LAST_PLATFORM_KEY = 'recall.log.lastPlatform';
@@ -104,6 +105,7 @@ export function LogFlow({
   tipSlot?: ReactNode;
 }) {
   const {actions: act, previewIndex} = useStudentActions();
+  const stickyFooterRef = useStickyFooterHeight<HTMLDivElement>();
   const router = useRouter();
   const {announceAssertive, announcePolite} = useAnnouncer();
 
@@ -1226,7 +1228,7 @@ export function LogFlow({
 
             {error ? <p className="student-error rd-log-alert">{error}</p> : null}
 
-            <div className="rd-log-sticky">
+            <div ref={stickyFooterRef} className="rd-log-sticky">
               <Button type="submit" size="lg" className="student-cta" disabled={!ready} loading={busy}>
                 {gtId ? 'Save details and continue' : 'Next: mark the questions you missed'}
               </Button>
@@ -1551,7 +1553,7 @@ export function LogFlow({
       </div>
 
       {!(inputMode === 'bulk' && bulkRows !== null) ? (
-        <div className="rd-log-sticky">
+        <div ref={stickyFooterRef} className="rd-log-sticky">
           {unsaved > 0 ? <p className="student-error" role="alert">Retry the {unsaved} unsaved {unsaved === 1 ? 'trap' : 'traps'} before you finish.</p> : null}
           {entries.length === 0 ? (
             <p className="rd-log-done-hint">Add at least one trap to finish, or discard this draft above.</p>

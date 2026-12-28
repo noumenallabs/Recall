@@ -5,6 +5,7 @@ import {BookOpen, ChevronLeft, Clock, EyeOff, Flag, MoreHorizontal, PauseCircle,
 import {Button} from '../ui/Button';
 import {Sheet} from '../ui/Sheet';
 import {getFooterShortcuts} from '../../lib/review-shortcuts.mjs';
+import {useStickyFooterHeight} from './useStickyFooterHeight';
 
 export type PracticeStickyFooterPhase = 'read' | 'test' | 'reveal' | 'deferred';
 export type PracticeMorePanel = 'note' | 'sources' | 'report';
@@ -94,7 +95,7 @@ export function PracticeStickyFooter({
   primaryLoading = false,
   onPrimary,
 }: PracticeStickyFooterProps) {
-  const footerRef = useRef<HTMLDivElement>(null);
+  const footerRef = useStickyFooterHeight<HTMLDivElement>();
   const backButtonRef = useRef<HTMLButtonElement>(null);
   const subviewBodyRef = useRef<HTMLDivElement>(null);
   const noteRowRef = useRef<HTMLButtonElement>(null);
@@ -159,38 +160,6 @@ export function PracticeStickyFooter({
       backButtonRef.current?.focus({preventScroll: true});
     }
   }, [currentView, sheetOpen]);
-
-  useEffect(() => {
-    const el = footerRef.current;
-    if (!el) return;
-    const container = (el.closest('.student-main') as HTMLElement | null) ?? el.parentElement;
-    const root = document.documentElement;
-
-    const syncHeight = () => {
-      const measured = Math.ceil(el.getBoundingClientRect().height);
-      if (measured <= 0) return;
-      const value = `${measured}px`;
-      container?.style.setProperty('--sticky-footer-h', value);
-      root.style.setProperty('--sticky-footer-h', value);
-    };
-
-    syncHeight();
-
-    if (typeof ResizeObserver === 'undefined') {
-      return () => {
-        container?.style.removeProperty('--sticky-footer-h');
-        root.style.removeProperty('--sticky-footer-h');
-      };
-    }
-
-    const observer = new ResizeObserver(syncHeight);
-    observer.observe(el);
-    return () => {
-      observer.disconnect();
-      container?.style.removeProperty('--sticky-footer-h');
-      root.style.removeProperty('--sticky-footer-h');
-    };
-  }, []);
 
   function clearActivePanel(panel: PracticeMorePanel | null) {
     if (panel === 'note') onToggleNote?.();
