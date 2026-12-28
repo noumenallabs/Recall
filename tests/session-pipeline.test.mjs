@@ -267,9 +267,12 @@ test('runVerifiedPipelined attaches client error listener during checkout and re
 });
 
 test('pool configuration and single-statement caller routing contracts', () => {
+  const dbPoolsSrc = readFileSync('lib/db-pools.ts', 'utf8');
+  assert.match(dbPoolsSrc, /buildPoolOptions\(connectionString,\s*cfg\.authPoolMax,\s*false,\s*cfg\)/);
+  assert.match(dbPoolsSrc, /buildPoolOptions\(connectionString,\s*cfg\.reviewPoolMax,\s*true,\s*cfg\)/);
   const sessionSrc = readFileSync('lib/session.ts', 'utf8');
-  assert.match(sessionSrc, /const authDb\s*=\s*new Pool\(\{[^}]*pipeline\s*:\s*false[^}]*\}\)/);
-  assert.match(sessionSrc, /const reviewDb\s*=\s*new Pool\(\{[^}]*pipeline\s*:\s*true[^}]*\}\)/);
+  assert.match(sessionSrc, /from '\.\/db-pools'/);
+  assert.doesNotMatch(sessionSrc, /\bnew Pool\s*\(/);
 
   const trapsSrc = readFileSync('lib/traps.ts', 'utf8');
   assert.doesNotMatch(trapsSrc, /\basVerified\s*\(/);
