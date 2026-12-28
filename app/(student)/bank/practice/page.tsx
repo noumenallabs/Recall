@@ -5,7 +5,7 @@ import {redirect} from 'next/navigation';
 import {bankConcepts, bankPracticeBundle, getCustomRun, requireStudent} from '../../../../lib/traps';
 import type {BankDifficulty, BankFilter, BankSource} from '../../../../lib/traps';
 import {parseSavedTagsParam} from '../../../../lib/bookmark-tags';
-import {byTitle, practiceHref} from '../../../../lib/bank-links';
+import {byTitle, parsePracticeOrigin, practiceHref} from '../../../../lib/bank-links';
 import {
   BANK_DIFFICULTIES,
   BANK_SOURCES,
@@ -161,10 +161,11 @@ async function BankPracticeContent({
       : null;
 
     const subjectHref = subject ? `/bank/${encodeURIComponent(subject)}` : '/bank';
+    const origin = parsePracticeOrigin(one(q.from));
     scopeName = current?.title ?? (concept ? page.items[0]?.title : null) ?? subject ?? 'this set';
     title = `${scopeName} · ${TITLE[subjectFilter]}`;
-    backHref = subjectHref;
-    backLabel = subject ? `Back to ${subject}` : 'Back to all questions';
+    backHref = origin === 'progress' ? '/progress' : subjectHref;
+    backLabel = origin === 'progress' ? 'Back to Mark sheet' : subject ? `Back to ${subject}` : 'Back to all questions';
     filter = subjectFilter;
     nextConcept = next
       ? {
@@ -173,10 +174,11 @@ async function BankPracticeContent({
             {subject, concept: next.conceptId},
             next.wrong > 0 && next.answered >= next.total ? 'wrong' : 'unseen',
             checkpointSize,
+            origin ?? undefined,
           ),
         }
       : null;
-    againHref = concept || subject ? practiceHref({subject, concept}, 'all', checkpointSize) : null;
+    againHref = concept || subject ? practiceHref({subject, concept}, 'all', checkpointSize, origin ?? undefined) : null;
   }
 
   return (

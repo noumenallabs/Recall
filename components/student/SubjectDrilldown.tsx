@@ -20,9 +20,9 @@ import {
   conceptPracticeHref,
   MAX_INLINE_CONCEPTS,
   rankWeakConcepts,
+  resolveSubjectPracticeAction,
   subjectConceptMapHref,
   subjectConfidentMissesHref,
-  subjectFixMistakesHref,
 } from '../../lib/bank-links';
 
 type ConceptCacheEntry =
@@ -146,16 +146,21 @@ export function SubjectDrilldownDrawer({
   }, [entry]);
 
   const visibleConcepts = ranked.slice(0, MAX_INLINE_CONCEPTS);
-  const totalWrong = entry?.status === 'ready'
-    ? entry.concepts.reduce((sum, c) => sum + c.wrong, 0)
+  const isLoading = !entry || entry.status === 'loading';
+  const primaryAction = entry?.status === 'ready'
+    ? resolveSubjectPracticeAction(subject, entry.concepts, 'progress')
     : null;
 
   return (
     <div id={panelId} role="region" aria-label={`${subject} concepts`} className="ms2-drill-drawer">
       <div className="ms2-drill-actions">
-        <Link href={subjectFixMistakesHref(subject)} className="ui-btn ui-btn--primary ms2-drill-action-btn">
-          Fix mistakes{totalWrong !== null && totalWrong > 0 ? ` (${totalWrong})` : ''}
-        </Link>
+        {isLoading ? (
+          <Skeleton width={148} height={44} />
+        ) : primaryAction ? (
+          <Link href={primaryAction.href} className="ui-btn ui-btn--primary ms2-drill-action-btn">
+            {primaryAction.label}
+          </Link>
+        ) : null}
         {sureWrongCount > 0 ? (
           <Link href={subjectConfidentMissesHref(subject)} className="ui-btn ui-btn--secondary ms2-drill-action-btn">
             Redo sure-wrong ({sureWrongCount})
@@ -167,7 +172,7 @@ export function SubjectDrilldownDrawer({
         </Link>
       </div>
 
-      {!entry || entry.status === 'loading' ? (
+      {isLoading ? (
         <div className="ms2-drill-skeleton" role="status" aria-label={`Loading ${subject} concepts`}>
           <span className="sr-only">Loading concepts for {subject}</span>
           {[0, 1, 2].map((i) => (
@@ -210,7 +215,7 @@ export function SubjectDrilldownDrawer({
                     <span className="ms2-meta ms2-drill-row__stats ui-num">{stats}</span>
                   </div>
                   <Link
-                    href={conceptPracticeHref(subject, c)}
+                    href={conceptPracticeHref(subject, c, 'progress')}
                     className="ms2-drill-practise"
                     aria-label={`Practise ${c.title}`}
                   >
