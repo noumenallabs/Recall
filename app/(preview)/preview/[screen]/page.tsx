@@ -504,6 +504,16 @@ function screen(name: string, query: Record<string, string | string[] | undefine
           setupDismissed={false}
           preview
         />
+      ) : q('state') === 'rest' ? (
+        <Today
+          trapSummary={TRAP_SUMMARY}
+          progress={{...PROGRESS, dailySize: 0, isRestDay: true}}
+          home={{...HOME, paper: []}}
+          weeklySchedule={[60, 60, 60, 0, 60, 60, 60]}
+          queues={{slipping: 5, recentMistakes: 8, confidentMisses: 14}}
+          setupDismissed={false}
+          preview
+        />
       ) : (
         <Today
           trapSummary={TRAP_SUMMARY}

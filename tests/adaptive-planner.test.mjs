@@ -478,6 +478,7 @@ test('inverted planner queries, composite bundles, EXPLAIN plans, and bounded bu
             answered: prog.baseline.finishedAt ? prog.baseline.total : prog.baseline.answered,
           }
         : null,
+      isRestDay: false,
     };
 
     assert.deepEqual(homeTrue, {trapSummary, progress: slimProg, home, activity: act7, onboarding: ob, queues, resolvedIssues, profile}, `${label}: home_bundle(true) mismatch`);
@@ -506,6 +507,7 @@ test('inverted planner queries, composite bundles, EXPLAIN plans, and bounded bu
     has_plan: true,
     explicit_review_cap: null,
     explicit_new_cap: null,
+    is_rest_day: false,
   });
   await assertBundleParity('active target_sitting');
 
@@ -582,12 +584,15 @@ test('inverted planner queries, composite bundles, EXPLAIN plans, and bounded bu
           out review_target int,
           out new_target int,
           out missed_days int,
-          out has_plan boolean
+          out has_plan boolean,
+          out explicit_review_cap int,
+          out explicit_new_cap int,
+          out is_rest_day boolean
         ) returns record
         language plpgsql volatile security definer set search_path = pg_catalog, gate, traps as $wrap$
         begin
           insert into pg_temp._plan_calls values (1);
-          select * into daily_target, review_target, new_target, missed_days, has_plan
+          select * into daily_target, review_target, new_target, missed_days, has_plan, explicit_review_cap, explicit_new_cap, is_rest_day
           from traps.adaptive_daily_plan_impl(p_student);
         end;
         $wrap$;

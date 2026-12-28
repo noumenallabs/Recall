@@ -31,6 +31,7 @@ async function StudentHomeContent({obOn}: {obOn: boolean}) {
  const exam = profile?.exam ?? ob?.exam ?? 'neetpg';
  const targetSitting = profile?.targetSitting ?? ob?.targetSitting ?? null;
  const dailyMinutes = profile?.dailyMinutes ?? ob?.dailyMinutes ?? 60;
+ const weeklySchedule = profile?.weeklySchedule ?? null;
  const setupDismissed = Boolean(ob?.completedAt || ob?.skippedAt);
  return (
   <Today
@@ -44,6 +45,7 @@ async function StudentHomeContent({obOn}: {obOn: boolean}) {
    exam={exam}
    targetSitting={targetSitting}
    dailyMinutes={dailyMinutes}
+   weeklySchedule={weeklySchedule}
    setupDismissed={setupDismissed}
    mockActive={bundle?.mockActive ?? false}
   />
