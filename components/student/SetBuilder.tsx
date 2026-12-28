@@ -119,6 +119,8 @@ export function SetBuilder({
   const [countsRetry, setCountsRetry] = useState(0);
   const [startError, setStartError] = useState<string | null>(null);
   const [activeMockConflict, setActiveMockConflict] = useState(false);
+  const [confirmDiscardConflict, setConfirmDiscardConflict] = useState(false);
+  const [discardingConflict, setDiscardingConflict] = useState(false);
 
   const savedSourceActive = sources.includes('saved');
   const activeSavedTags = savedSourceActive && selectedSavedTags.length > 0 ? selectedSavedTags : null;
@@ -258,6 +260,7 @@ export function SetBuilder({
     if (selectedSubjects.length === 0 || isPending) return;
     setStartError(null);
     setActiveMockConflict(false);
+    setConfirmDiscardConflict(false);
 
     if (mode === 'timed') {
       if (preview) {
@@ -628,9 +631,54 @@ export function SetBuilder({
           <div className="rd-builder-conflict" role="alert">
             <p className="ui-small student-error">{startError}</p>
             {activeMockConflict ? (
-              <LinkButton href="/mock" variant="secondary">
-                Resume active mock
-              </LinkButton>
+              !confirmDiscardConflict ? (
+                <div className="rd-builder-conflict__actions">
+                  <LinkButton href="/mock" variant="secondary">
+                    Resume active mock
+                  </LinkButton>
+                  <Button
+                    variant="danger-ghost"
+                    disabled={discardingConflict}
+                    onClick={() => setConfirmDiscardConflict(true)}
+                  >
+                    Discard session
+                  </Button>
+                </div>
+              ) : (
+                <div className="mp-confirm-box">
+                  <p className="ui-small">
+                    Discard your active or paused mock session? It won’t appear in Recent mocks or score trends.
+                  </p>
+                  <div className="student-actions-row">
+                    <Button
+                      variant="danger-ghost"
+                      loading={discardingConflict}
+                      onClick={async () => {
+                        setDiscardingConflict(true);
+                        const res = await realActions.discardMockAction(null);
+                        setDiscardingConflict(false);
+                        if (!res.ok) {
+                          setStartError(res.message);
+                          setConfirmDiscardConflict(false);
+                          return;
+                        }
+                        setStartError(null);
+                        setActiveMockConflict(false);
+                        setConfirmDiscardConflict(false);
+                      }}
+                    >
+                      Yes, discard session
+                    </Button>
+                    <Button
+                      variant="secondary"
+                      disabled={discardingConflict}
+                      onClick={() => setConfirmDiscardConflict(false)}
+                    >
+                      Cancel
+                    </Button>
+                  </div>
+                </div>
+              )
             ) : null}
           </div>
         ) : null}

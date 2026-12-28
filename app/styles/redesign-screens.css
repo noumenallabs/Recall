@@ -599,6 +599,13 @@ main.rd-bank-page {
   margin: 0;
 }
 
+.rd-builder-conflict__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
 .rd-bank-hub {
   margin-top: 14px;
 }

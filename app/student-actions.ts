@@ -43,6 +43,8 @@ function fail(error:unknown):{ok:false;message:string;skippable?:boolean;session
    'recheck not open yet':'The recheck opens 30 days after your baseline.',
    'mock session not found':'That mock session could not be found.',
    'mock already submitted':'This mock has already been submitted.',
+   'mock already discarded':'This mock session has already been discarded.',
+   'mock is paused':'This mock is currently paused. Resume it before continuing.',
    'mock deadline passed':'The time limit for this mock has passed.',
    'undo not allowed in assessment mode':'Undo is disabled during baseline and recheck assessments.',
    'not allowed in assessment mode':'Skipping and pausing cards are disabled during baseline and recheck assessments.',
@@ -638,6 +640,28 @@ export async function submitMockAction(sessionId:string){
  if(!uuid.test(sessionId))return {ok:false,message:'Invalid mock session.'} as const;
  const r=await run(()=>traps.submitMock(sessionId));
  if(r.ok)revalidatePath('/mock');
+ return r;
+}
+export async function pauseMockAction(sessionId:string){
+ if(!uuid.test(sessionId))return {ok:false,message:'Invalid mock session.'} as const;
+ const r=await run(()=>traps.pauseMock(sessionId));
+ if(r.ok)revalidatePath('/mock');
+ return r;
+}
+export async function resumeMockAction(sessionId:string){
+ if(!uuid.test(sessionId))return {ok:false,message:'Invalid mock session.'} as const;
+ const r=await run(()=>traps.resumeMock(sessionId));
+ if(r.ok)revalidatePath('/mock');
+ return r;
+}
+export async function discardMockAction(sessionId:string|null=null){
+ if(sessionId!==null&&!uuid.test(sessionId))return {ok:false,message:'Invalid mock session.'} as const;
+ const r=await run(()=>traps.discardMock(sessionId));
+ if(r.ok){
+  revalidatePath('/mock');
+  revalidatePath('/bank');
+  revalidatePath('/progress');
+ }
  return r;
 }
 export async function diagnosticSummaryAction(kind:'baseline'|'recheck'){

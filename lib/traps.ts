@@ -121,8 +121,10 @@ export type ServerMockSection={index:number;label:string;startIndex:number;endIn
 export type ServerMockItem={itemIndex:number;itemId:string;versionId:string;subject:string|null;selectionKind:'single'|'multiple';
  stem:string;options:string[];selectedIndices:number[];initialSelectedIndices?:number[]|null;changeCount?:number;confidence:'sure'|'unsure'|'guess'|null;marked:boolean;visited:boolean;elapsedMs?:number|null};
 export type ServerMockSession={sessionId:string;profileId:MockProfileId;startedAt:string;deadlineAt:string;serverNow:string;
+ pausedAt?:string|null;pausedRemainingMs?:number|null;
  totalItems:number;activeSectionIndex:number;lastVisitedIndex?:number;sections:ServerMockSection[];items:ServerMockItem[];
  customBlock?:CustomMockConfig|null};
+export type DiscardMockResult={discarded:boolean;sessionId:string|null};
 export type MockConfidenceStat={right:number;wrong:number;marks:number};
 export type MockSectionTiming={index:number;label:string;totalItems:number;answered:number;measuredCount:number;
  elapsedMs:number|null;allottedSeconds:number|null;avgSecPerQuestion:number|null;overtimeCount:number;rushedWrongCount:number};
@@ -341,6 +343,9 @@ export const saveMockAnswers=(input:{sessionId:string;answers:MockAnswerInput[]}
  optionalRpc<{ok:boolean;savedCount:number;savedAt:string}>('select traps.save_mock_answers($1::uuid,$2::jsonb) as r',
   [input.sessionId,JSON.stringify(input.answers)]);
 export const submitMock=(sessionId:string)=>optionalRpc<ServerMockResult>('select traps.submit_mock($1::uuid) as r',[sessionId]);
+export const pauseMock=(sessionId:string)=>optionalRpc<ServerMockSession>('select traps.pause_mock($1::uuid) as r',[sessionId]);
+export const resumeMock=(sessionId:string)=>optionalRpc<ServerMockSession>('select traps.resume_mock($1::uuid) as r',[sessionId]);
+export const discardMock=(sessionId:string|null=null)=>optionalRpc<DiscardMockResult>('select traps.discard_mock($1::uuid) as r',[sessionId]);
 const recentMocks=(limit=10)=>optionalRpc<RecentMockRow[]>('select traps.recent_mocks($1) as r',[limit]);
 export type MockReviewOutcome='wrong'|'skipped'|'correct';
 export type MockReviewItem={itemIndex:number;itemId:string;versionId:string;sectionIndex:number;title:string;subject:string;stem:string;

@@ -458,6 +458,9 @@ export const previewActions: StudentActions = {
   advanceMockSectionAction: async () => ({ok: false, message: 'Preview mode has no live mock session.'}),
   saveMockAnswersAction: async (input) => ({ok: true, data: {ok: true, savedCount: input.answers.length, savedAt: new Date().toISOString()}}),
   submitMockAction: async () => ({ok: false, message: 'Preview mode has no live mock session.'}),
+  pauseMockAction: async () => ({ok: false, message: 'Preview mode has no live mock session.'}),
+  resumeMockAction: async () => ({ok: false, message: 'Preview mode has no live mock session.'}),
+  discardMockAction: async () => ({ok: true, data: {discarded: true, sessionId: null}}),
   diagnosticSummaryAction: async () => ({ok: true, data: {result: null, comparison: null}}),
   nextCardAction: async () => {
     await wait();
