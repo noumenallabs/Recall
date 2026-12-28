@@ -541,7 +541,7 @@ export async function progressBundle():Promise<ProgressBundle|null>{
   'select traps.activity(60) as r',
   'select traps.subject_readiness() as r',
   'select traps.study_profile() as r',
-  'select traps.recent_mocks(10) as r',
+  'select traps.recent_mocks(20) as r',
  ];
  try{
   const res=await asVerifiedOnceBatch(sqls,'progress');
@@ -566,7 +566,7 @@ export async function progressBundle():Promise<ProgressBundle|null>{
    activity(60),
    subjectReadiness(),
    studyProfile(),
-   recentMocks(10),
+   recentMocks(20),
   ]);
   return {progress:prog,home:h,onboarding:ob,overview:ov,activity:act,readiness,profile,recentMocks:recent};
  }

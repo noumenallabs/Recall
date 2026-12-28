@@ -464,7 +464,7 @@ test('inverted planner queries, composite bundles, EXPLAIN plans, and bounded bu
       as(student, 'traps.overview()').then((r) => r.rows[0].res),
       as(student, 'traps.subject_readiness()').then((r) => r.rows[0].res),
       as(student, 'traps.study_profile()').then((r) => r.rows[0].res),
-      as(student, 'traps.recent_mocks(10)').then((r) => r.rows[0].res),
+      as(student, 'traps.recent_mocks(20)').then((r) => r.rows[0].res),
     ]);
 
     const slimProg = {
