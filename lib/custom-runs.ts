@@ -1,4 +1,9 @@
 // Pure types and formatting helpers for server-backed custom QBank runs.
+import {
+  PRESET_BOOKMARK_TAGS,
+  UNTAGGED_TAG_KEY,
+  type BookmarkTag,
+} from './bookmark-tags.ts';
 import type {BankDifficulty, BankSource, SetSize} from './paged-run.ts';
 
 export type CustomRunStatus = 'active' | 'completed';
@@ -43,9 +48,38 @@ export function customRunHref(runId: string): string {
   return `/bank/practice?custom=1&runId=${encodeURIComponent(runId)}`;
 }
 
-/** Concise scope title for a custom run row, e.g. "Medicine, Pharmacology · Unseen" or "All subjects · Hard". */
+function resolveRunTagLabel(
+  key: string,
+  tags: ReadonlyArray<Pick<BookmarkTag, 'key' | 'label'>>,
+): string {
+  if (key === UNTAGGED_TAG_KEY) return 'Untagged';
+  const normalized = key.toLowerCase();
+  const match = tags.find((t) => t.key === key || t.key.toLowerCase() === normalized);
+  if (match) return match.label;
+  const preset = PRESET_BOOKMARK_TAGS.find((t) => t.key === key);
+  return preset ? preset.label : 'Tagged';
+}
+
+function formatSavedTagsSummary(
+  savedTags: readonly string[] | null | undefined,
+  tags: ReadonlyArray<Pick<BookmarkTag, 'key' | 'label'>>,
+): string {
+  if (!savedTags || savedTags.length === 0) return '';
+  const labels: string[] = [];
+  for (const key of savedTags) {
+    if (typeof key !== 'string' || !key.trim()) continue;
+    const label = resolveRunTagLabel(key, tags);
+    if (!labels.includes(label)) labels.push(label);
+  }
+  if (labels.length === 0) return '';
+  if (labels.length <= 2) return labels.join(', ');
+  return `${labels.slice(0, 2).join(', ')} +${labels.length - 2}`;
+}
+
+/** Concise scope title for a custom run row, e.g. "Medicine, Pharmacology · Unseen" or "All subjects · Saved (High-yield)". */
 export function formatCustomRunTitle(
-  run: Pick<CustomRun, 'subjects' | 'sources' | 'difficulty'>,
+  run: Pick<CustomRun, 'subjects' | 'sources' | 'difficulty' | 'savedTags'>,
+  tags: ReadonlyArray<Pick<BookmarkTag, 'key' | 'label'>> = [],
 ): string {
   const subjectsPart =
     !run.subjects || run.subjects.length === 0
@@ -54,20 +88,32 @@ export function formatCustomRunTitle(
         ? run.subjects.join(', ')
         : `${run.subjects.slice(0, 2).join(', ')} +${run.subjects.length - 2} more`;
 
+  const savedTagsSummary = formatSavedTagsSummary(run.savedTags, tags);
+  const formatSource = (source: BankSource): string => {
+    const base = SOURCE_LABELS[source] ?? source;
+    return source === 'saved' && savedTagsSummary ? `${base} (${savedTagsSummary})` : base;
+  };
+
   const nonAllSources = run.sources.filter((s) => s !== 'all');
+  const savedIncludedInSourcePart =
+    nonAllSources.length <= 2 ? nonAllSources.includes('saved') : nonAllSources[0] === 'saved';
   const sourcePart =
     nonAllSources.length === 0
       ? ''
       : nonAllSources.length <= 2
-        ? nonAllSources.map((s) => SOURCE_LABELS[s] ?? s).join(', ')
-        : `${SOURCE_LABELS[nonAllSources[0]] ?? nonAllSources[0]} +${nonAllSources.length - 1}`;
+        ? nonAllSources.map(formatSource).join(', ')
+        : `${formatSource(nonAllSources[0])} +${nonAllSources.length - 1}`;
+
+  const extraSavedTagsPart =
+    savedTagsSummary && !savedIncludedInSourcePart ? `${SOURCE_LABELS.saved} (${savedTagsSummary})` : '';
 
   const diffPart = DIFFICULTY_LABELS[run.difficulty] ?? '';
 
   const parts = [subjectsPart];
   if (sourcePart) parts.push(sourcePart);
+  if (extraSavedTagsPart) parts.push(extraSavedTagsPart);
   if (diffPart) parts.push(diffPart);
-  if (!sourcePart && !diffPart) parts.push('All questions');
+  if (!sourcePart && !extraSavedTagsPart && !diffPart) parts.push('All questions');
   return parts.join(' · ');
 }
 

@@ -91,6 +91,7 @@ export function BankHub({
   savedSize,
   contrasts,
   recentRuns = [],
+  initialTagSummary = null,
   nowMs,
   initialFilter = 'all',
   initialTab = 'subjects',
@@ -105,6 +106,7 @@ export function BankHub({
   savedSize: SetSize;
   contrasts: ContrastCard[];
   recentRuns?: CustomRun[];
+  initialTagSummary?: BookmarkTagSummary | null;
   nowMs?: number;
   initialFilter?: BankChipFilter;
   initialTab?: BankTab;
@@ -129,7 +131,7 @@ export function BankHub({
   // Saved tab state (loaded lazily in pages via bankPageAction)
   const [savedSubject, setSavedSubject] = useState<string>('');
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
-  const [tagSummary, setTagSummary] = useState<BookmarkTagSummary>(EMPTY_TAG_SUMMARY);
+  const [tagSummary, setTagSummary] = useState<BookmarkTagSummary>(() => initialTagSummary ?? EMPTY_TAG_SUMMARY);
   const [itemTagsByItemId, setItemTagsByItemId] = useState<Record<string, string[]>>({});
   const [editingTagsItemId, setEditingTagsItemId] = useState<string | null>(null);
   const [tagBusyByItemKey, setTagBusyByItemKey] = useState<Record<string, Record<string, boolean>>>({});
@@ -617,6 +619,10 @@ export function BankHub({
   ): Promise<{ok: true; tag: BookmarkTag} | {ok: false; message: string}> {
     const res = await renameBookmarkTagAction(tagId, label);
     if (!res.ok) return {ok: false, message: res.message};
+    setTagSummary((prev) => ({
+      ...prev,
+      tags: prev.tags.map((t) => (t.key === tagId ? {...t, label: res.data.label} : t)),
+    }));
     void refreshTagSummary();
     return {ok: true, tag: res.data};
   }
@@ -624,6 +630,11 @@ export function BankHub({
   async function handleDeleteTag(tagId: string): Promise<{ok: true} | {ok: false; message: string}> {
     const res = await deleteBookmarkTagAction(tagId);
     if (!res.ok) return {ok: false, message: res.message};
+    setTagSummary((prev) => ({
+      ...prev,
+      tags: prev.tags.filter((t) => t.key !== tagId),
+      customCount: Math.max(0, prev.customCount - 1),
+    }));
     setItemTagsByItemId((prev) => {
       const next: Record<string, string[]> = {};
       for (const [id, keys] of Object.entries(prev)) {
@@ -857,7 +868,13 @@ export function BankHub({
             <div className="rd-bank-grid">
               <div className="rd-bank-builder">
                 <SetBuilder subjects={subjects} initialCounts={poolCounts} initialSetSize={savedSize} defaultProfile={defaultProfile} preview={preview} />
-                <RecentCustomSets initialRuns={recentRuns} nowMs={nowMs} preview={preview} actions={act} />
+                <RecentCustomSets
+                  initialRuns={recentRuns}
+                  tags={tagSummary.tags}
+                  nowMs={nowMs}
+                  preview={preview}
+                  actions={act}
+                />
               </div>
               <BankFilterList subjects={subjects} total={total} initialFilter={initialFilter} actions={actions} />
             </div>
