@@ -306,6 +306,25 @@ test('traps.settings_counts() parity, role guards, and PGlite payload/latency be
     await call(student, 'traps.toggle_saved_item_tag($1::uuid, $2)', [itemIds['SC-Q1'], customTag.key]);
     await call(student, 'traps.save_question_note($1::uuid, $2)', [itemIds['SC-Q1'], 'Always check serum potassium first.']);
 
+    // SC-Q3 is saved but unanswered: its card would give away the answer, so it is not exportable yet.
+    await assertParity(student, {
+      conceptCount: 0,
+      pausedCount: 0,
+      ankiPools: {traps: 0, confident_miss: 1, wrong: 2, saved: 1, noted: 1, totalUnique: 2},
+      untaggedSavedCount: 0,
+    });
+    assert.deepEqual(
+      (await call(student, 'traps.anki_export_items()')).map((x) => x.itemId).sort(),
+      [itemIds['SC-Q1'], itemIds['SC-Q2']].sort(),
+    );
+
+    const q3Ver = (await db.query("select version_id from traps.published where item_id = $1::uuid", [itemIds['SC-Q3']])).rows[0].version_id;
+    await call(
+      student,
+      'traps.answer($1::uuid, $2::uuid, array[1], $3, $4, null::uuid)',
+      [itemIds['SC-Q3'], q3Ver, 'sure', 'practice'],
+    );
+
     await assertParity(student, {
       conceptCount: 0,
       pausedCount: 0,
@@ -348,6 +367,21 @@ test('traps.settings_counts() parity, role guards, and PGlite payload/latency be
       call(student, 'traps.anki_export_items($1::text[], null, null, 2000)', [['unseen']]),
       {code: '22023'},
     );
+
+    // A question in an open or paused mock stays out until the mock is submitted, even if answered before.
+    const mockId = crypto.randomUUID();
+    await db.query(
+      `insert into traps.mock_sessions (id, student_id, profile_id, deadline_at, item_ids, version_ids)
+       values ($1, $2, 'neet-pg', now() + interval '1 hour', array[$3::uuid], array[$4::uuid])`,
+      [mockId, student, itemIds['SC-Q3'], q3Ver],
+    );
+    const exportedIds = async () => (await call(student, 'traps.anki_export_items()')).map((x) => x.itemId);
+    assert.ok(!(await exportedIds()).includes(itemIds['SC-Q3']));
+    assert.equal((await call(student, 'traps.settings_counts()')).ankiPools.saved, 1);
+    await db.query('update traps.mock_sessions set paused_at = now(), paused_remaining_ms = 1000 where id = $1', [mockId]);
+    assert.ok(!(await exportedIds()).includes(itemIds['SC-Q3']));
+    await db.query('update traps.mock_sessions set paused_at = null, paused_remaining_ms = null, submitted_at = now() where id = $1', [mockId]);
+    assert.ok((await exportedIds()).includes(itemIds['SC-Q3']));
 
     // Another student sees zero items (row-level isolation)
     const otherStudent = await newId('student');

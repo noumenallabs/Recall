@@ -142,7 +142,7 @@ test('BookmarkTagBar wires inline tag input to its error alert with useFieldIds'
   assert.match(tagBar, /const fieldIds = useFieldIds\(undefined, undefined, localError\)/);
   assert.match(
     tagBar,
-    /<input[\s\S]*?className="mp-tag-bar__input"[\s\S]*?aria-invalid=\{fieldIds\.invalid \|\| undefined\}[\s\S]*?aria-describedby=\{fieldIds\.describedBy\}/,
+    /<input[\s\S]*?className="(?:ui-input )?mp-tag-bar__input"[\s\S]*?aria-invalid=\{fieldIds\.invalid \|\| undefined\}[\s\S]*?aria-describedby=\{fieldIds\.describedBy\}/,
   );
   assert.match(
     tagBar,

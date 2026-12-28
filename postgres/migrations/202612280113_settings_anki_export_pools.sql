@@ -2,7 +2,29 @@
 -- 1. Extends traps.settings_counts() with per-pool export counts and active bookmark tags.
 -- 2. Adds traps.anki_export_items() returning unified concept trap and QBank question cards
 --    scoped to the authenticated student via gate.actor().
+-- 3. Question cards carry the correct answer, so only questions whose answer the student has
+--    already seen are counted or exported (traps.anki_exportable_items).
 begin;
+
+-- Questions whose answer this student has been shown: answered before, or part of a submitted mock.
+-- A question in a mock that is still open (running or paused) stays out until the mock is submitted.
+create or replace function traps.anki_exportable_items(p_student uuid) returns table(item_id uuid)
+language sql stable set search_path = pg_catalog, gate, traps as $$
+  (
+    select a.item_id from traps.attempts a where a.student_id = p_student
+    union
+    select u.item_id
+    from traps.mock_sessions ms, unnest(ms.item_ids) u(item_id)
+    where ms.student_id = p_student and ms.submitted_at is not null
+  )
+  except
+  select u.item_id
+  from traps.mock_sessions ms, unnest(ms.item_ids) u(item_id)
+  where ms.student_id = p_student and ms.submitted_at is null and ms.abandoned_at is null
+$$;
+
+revoke all on function traps.anki_exportable_items(uuid)
+  from public, authenticated, anon, recall_web, recall_agent, recall_lead, recall_student, recall_auth_runtime;
 
 create or replace function traps.settings_counts() returns jsonb
 language plpgsql stable security definer
@@ -46,6 +68,7 @@ begin
     )::int
   into v_confident_miss, v_wrong, v_saved, v_noted, v_qbank_unique
   from traps.bank_pool_flags(v_student, null, null, 'any') f
+  join traps.anki_exportable_items(v_student) x on x.item_id = f.item_id
   where not f.held;
 
   if v_saved > 0 then
@@ -59,6 +82,7 @@ begin
       from traps.saved_items s
       join traps.published p on p.item_id = s.item_id and p.kind = 'question'
       join traps.concepts c on c.concept_id = p.concept_id
+      join traps.anki_exportable_items(v_student) x on x.item_id = s.item_id
       left join holds h on h.item_id = s.item_id
       where s.student_id = v_student and h.item_id is null
     ),
@@ -228,6 +252,7 @@ begin
       f.is_saved,
       f.is_noted
     from traps.bank_pool_flags(v_student, p_subjects, null, 'any') f
+    join traps.anki_exportable_items(v_student) x on x.item_id = f.item_id
     where v_include_qbank
       and not f.held
       and (

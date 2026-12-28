@@ -135,7 +135,7 @@ registerHooks({
     }
     if (specifier === 'pg') return {url: 'virtual:pg', shortCircuit: true};
     if (
-      (specifier === './session-policy' || specifier === './session-pipeline' || specifier === './smtp') &&
+      (specifier === './db-pools' || specifier === './session-policy' || specifier === './session-pipeline' || specifier === './smtp') &&
       context.parentURL?.endsWith('/lib/session.ts')
     ) {
       return nextResolve(`${specifier}.ts`, context);

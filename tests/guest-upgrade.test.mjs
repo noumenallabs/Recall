@@ -341,7 +341,7 @@ test('inline guest save sheet contracts on Home, FirstWeekList, session summarie
     ['app/(student)/practice/page.tsx', practicePage],
     ['app/(student)/diagnostic/page.tsx', diagnosticPage],
   ]) {
-    assert.match(content, /verifiedUser/, `${label} uses verifiedUser`);
+    assert.match(content, /verified(?:User|Session)\(\)/, `${label} reads the verified session`);
     assert.match(content, /authConfig/, `${label} uses authConfig`);
     assert.match(content, /isAnonymous=\{isAnonymous\}/, `${label} passes isAnonymous`);
     assert.match(content, /canUpgradeEmail=\{canUpgradeEmail\}/, `${label} passes canUpgradeEmail`);

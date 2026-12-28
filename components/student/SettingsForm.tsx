@@ -1711,7 +1711,7 @@ export function SettingsForm({
             <span className="rd-set-row__main">
               <span className="rd-set-row__title">Export to Anki</span>
               <span className="rd-set-meta rd-set-row__sub">
-                Choose which study pools to include in your Anki deck.
+                Choose which study pools to include in your Anki deck. Cards show the answer, so only questions you’ve answered are included.
               </span>
             </span>
             {!ankiOpen && normalizedAnkiPools.totalUnique > 0 ? (
@@ -1789,7 +1789,7 @@ export function SettingsForm({
               <div className="rd-set-anki-footer">
                 <p className="rd-set-meta rd-set-anki-summary" aria-busy={ankiCountLoading}>
                   {normalizedAnkiPools.totalUnique === 0
-                    ? 'Practice QBank questions, save bookmarks, add notes, or log a trap to unlock Anki export.'
+                    ? 'Answer questions or log a trap to unlock Anki export.'
                     : selectedAnkiPools.length === 0
                       ? 'Select at least one study pool to export.'
                       : ankiSelectedCount === 0
