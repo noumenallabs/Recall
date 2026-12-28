@@ -966,8 +966,16 @@ test('forced-colors stylesheet is imported last, scoped to @media (forced-colors
 
 const INTERACTIVE_CONTROL_SELECTOR =
   /(?:^|[\s>+~,(])(?:button|input|select|textarea)(?=$|[\s>+~,.#:\[])|(?:^|[._-])(?:btn|button|chip|seg-btn|segmented__item|dismiss|undo|select|input|textarea|action-banner__link)(?=$|[\s>+~,.#:\[_-])/i;
+const INPUT_SELECT_SELECTOR =
+  /(?:^|[\s>+~,(])(?:input|select)(?=$|[\s>+~,.#:\[])|(?:^|[._-])(?:input|select)(?=$|[\s>+~,.#:\[_-])/i;
 const NON_INTERACTIVE_SUBELEMENT =
   /(?:__)(?:label|hint|error|icon|count|sub|meta|head|row|grid|field|unit|controls|message)\b/i;
+
+// Frozen legacy exceptions for untouched <input>/<select> controls below 16px; never add new entries, remove as migrated.
+const LEGACY_SUB16_INPUT_SELECT_ALLOW = new Set([
+  'app/styles/redesign-question.css::.et-search-input',
+  'app/styles/redesign-screens.css::.rd-bulk-field--select .ui-input',
+]);
 
 // Frozen legacy exceptions outside the four migrated surfaces; never add new entries, remove as migrated.
 const LEGACY_SMALL_CONTROL_FONT_ALLOW = new Set([
@@ -995,17 +1003,31 @@ const LEGACY_SHORT_CONTROL_HEIGHT_ALLOW = new Set([
 ]);
 
 const ZERO_RAW_UI_BUTTON_FILES = [
+  'components/student/BankHub.tsx',
+  'components/student/BookmarkTagBar.tsx',
+  'components/student/CountdownPlanner.tsx',
   'components/student/HomeExamSetup.tsx',
+  'components/student/ManageTagsSheet.tsx',
+  'components/student/OfflinePackControl.tsx',
   'components/student/SessionActionBanner.tsx',
   'components/student/SettingsForm.tsx',
   'components/student/SetBuilder.tsx',
+  'components/student/SubjectDrilldown.tsx',
 ];
 
 // Frozen legacy counts for untouched files; never add new entries or raise counts.
 const LEGACY_RAW_UI_BUTTON_MAX = new Map([
-  ['components/student/BankHub.tsx', 1],
   ['components/student/CalibrationCoach.tsx', 2],
   ['components/student/MockExamFlow.tsx', 9],
+]);
+
+const ZERO_RAW_UI_LINK_FILES = [
+  'components/student/SubjectDrilldown.tsx',
+];
+
+// Frozen legacy counts for untouched files; never add new entries or raise counts.
+const LEGACY_RAW_UI_LINK_MAX = new Map([
+  ['components/student/CalibrationCoach.tsx', 1],
 ]);
 
 function isInteractiveControlSelector(sel) {
@@ -1049,9 +1071,45 @@ function findUndersizedControlHeights(css, rel, allowlist = new Set()) {
   return hits;
 }
 
+function isInputSelectSelector(sel) {
+  return (
+    INPUT_SELECT_SELECTOR.test(sel) &&
+    !sel.includes('::') &&
+    !NON_INTERACTIVE_SUBELEMENT.test(sel)
+  );
+}
+
+function findUndersizedInputSelectFontSizes(css, rel, allowlist = new Set()) {
+  const hits = [];
+  for (const {selectors, body} of extractCssRules(stripComments(css))) {
+    const fsMatch = body.match(/(?:^|[;\s])font-size\s*:\s*([^;}]+)/i);
+    if (!fsMatch) continue;
+    const val = fsMatch[1].trim();
+    const px = val.match(/^(\d+(?:\.\d+)?)px$/);
+    const isSub16 = (px && parseFloat(px[1]) < 16) || /^var\(\s*--text-(?:xs|meta|caption|2xs|sm|base)\s*\)$/.test(val);
+    if (!isSub16) continue;
+    for (const sel of selectors) {
+      if (!isInputSelectSelector(sel)) continue;
+      if (allowlist.has(`${rel}::${sel}`)) continue;
+      hits.push(`${rel}: ${sel} { font-size: ${val} }`);
+    }
+  }
+  return hits;
+}
+
 function findRawUiPrimitiveButtons(tsx, rel) {
   const hits = [];
   const re = /<button\b[^>]*className=(?:"[^"]*\bui-(?:btn|chip)\b[^"]*"|\{[^}]*\bui-(?:btn|chip)\b[^}]*\})/gs;
+  for (const m of tsx.matchAll(re)) {
+    const line = tsx.slice(0, m.index).split('\n').length;
+    hits.push(`${rel}:${line}: ${m[0].replace(/\s+/g, ' ')}`);
+  }
+  return hits;
+}
+
+function findRawUiPrimitiveLinks(tsx, rel) {
+  const hits = [];
+  const re = /<Link\b[^>]*className=(?:"[^"]*\bui-btn\b[^"]*"|\{[^}]*\bui-btn\b[^}]*\})/gs;
   for (const m of tsx.matchAll(re)) {
     const line = tsx.slice(0, m.index).split('\n').length;
     hits.push(`${rel}:${line}: ${m[0].replace(/\s+/g, ' ')}`);
@@ -1114,6 +1172,47 @@ test('no new raw .ui-btn or .ui-chip <button> elements outside components/ui/', 
   );
 });
 
+test('text inputs and selects keep >= 16px font-size to prevent iOS Safari auto-zoom', () => {
+  const hits = [];
+  for (const rel of CSS) {
+    if (CSS_COLOUR_ALLOW.has(rel)) continue;
+    hits.push(...findUndersizedInputSelectFontSizes(cssBody(rel), rel, LEGACY_SUB16_INPUT_SELECT_ALLOW));
+  }
+  assert.deepEqual(
+    hits,
+    [],
+    'Text inputs and selects must use >= 16px font-size (.ui-input / TextField / SelectField) to prevent iOS Safari auto-zoom:\n' +
+      hits.join('\n'),
+  );
+});
+
+test('no new raw .ui-btn <Link> elements outside components/ui/', () => {
+  const violations = [];
+  for (const rel of TSX) {
+    if (rel.startsWith('components/ui/')) continue;
+    const text = readFileSync(join(ROOT, rel), 'utf8');
+    const hits = findRawUiPrimitiveLinks(text, rel);
+    if (ZERO_RAW_UI_LINK_FILES.includes(rel)) {
+      assert.equal(
+        hits.length,
+        0,
+        `${rel} must have 0 raw .ui-btn <Link> elements (found ${hits.length}):\n${hits.join('\n')}`,
+      );
+      continue;
+    }
+    const max = LEGACY_RAW_UI_LINK_MAX.get(rel) ?? 0;
+    if (hits.length > max) {
+      violations.push(`${rel}: found ${hits.length} raw .ui-btn <Link> element(s) (limit ${max}):\n${hits.join('\n')}`);
+    }
+  }
+  assert.deepEqual(
+    violations,
+    [],
+    'Use LinkButton from components/ui/Button instead of raw <Link className="ui-btn...">:\n' +
+      violations.join('\n'),
+  );
+});
+
 test('interactive control floor and primitive-adoption guards pass valid fixtures and reject regressions', () => {
   const validCss = `
     .my-btn { font-size: 14px; min-height: 44px; }
@@ -1170,6 +1269,27 @@ test('interactive control floor and primitive-adoption guards pass valid fixture
   `;
   const rawHits = findRawUiPrimitiveButtons(badTsx, 'Bad.tsx');
   assert.equal(rawHits.length, 2, `Expected 2 raw primitive button violations, got: ${rawHits.join(', ')}`);
+
+  const badInputCss = `
+    .my-tag-input { font-size: 14px; }
+    .my-filter-select { font-size: var(--text-sm); }
+    .my-good-input { font-size: 16px; }
+  `;
+  const sub16Hits = findUndersizedInputSelectFontSizes(badInputCss, 'bad-input.css');
+  assert.equal(sub16Hits.length, 2, `Expected 2 sub-16px input/select violations, got: ${sub16Hits.join(', ')}`);
+
+  const badLinkTsx = `
+    export function BadLink() {
+      return (
+        <div>
+          <LinkButton href="/practice" variant="primary">Good</LinkButton>
+          <Link href="/practice" className="ui-btn ui-btn--primary">Bad</Link>
+        </div>
+      );
+    }
+  `;
+  const rawLinkHits = findRawUiPrimitiveLinks(badLinkTsx, 'BadLink.tsx');
+  assert.equal(rawLinkHits.length, 1, `Expected 1 raw primitive Link violation, got: ${rawLinkHits.join(', ')}`);
 });
 
 const DYNAMIC_CLASS_PREFIXES = ['ui-btn--', 'ui-card--pad-', 'detail-shell--'];

@@ -130,7 +130,7 @@ export function ManageTagsSheet({
           <form className="rd-manage-tags__create" onSubmit={(e) => void handleCreate(e)}>
             <input
               type="text"
-              className="rd-manage-tags__input"
+              className="ui-input rd-manage-tags__input"
               value={newLabel}
               maxLength={MAX_BOOKMARK_TAG_LENGTH}
               placeholder={atLimit ? 'Custom tag limit reached' : 'New tag name (max 32 chars)'}
@@ -178,7 +178,7 @@ export function ManageTagsSheet({
                       >
                         <input
                           type="text"
-                          className="rd-manage-tags__input"
+                          className="ui-input rd-manage-tags__input"
                           value={editLabel}
                           maxLength={MAX_BOOKMARK_TAG_LENGTH}
                           aria-label={`Rename ${tag.label}`}

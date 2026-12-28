@@ -152,20 +152,10 @@ main:has(.h2-home) {
 }
 
 .h2-offline-bar__btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   gap: 8px;
-  min-height: 44px;
   padding: 0 10px;
-  border: 0;
-  border-radius: var(--radius-s);
-  background: transparent;
-  font: inherit;
   font-size: var(--text-sm);
   line-height: 18px;
-  font-weight: 600;
-  cursor: pointer;
   flex: none;
 }
 
@@ -188,13 +178,7 @@ main:has(.h2-home) {
   background: var(--surface-2);
 }
 
-.h2-offline-bar__btn:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-}
-
 .h2-offline-bar__btn:disabled {
-  opacity: 0.6;
   cursor: progress;
 }
 

@@ -12,7 +12,7 @@ import {
 } from 'react';
 import Link from 'next/link';
 import {ArrowRight, ChevronDown} from 'lucide-react';
-import {Button} from '../ui/Button';
+import {Button, LinkButton} from '../ui/Button';
 import {Skeleton} from '../ui/Skeleton';
 import {useStudentActions} from './actions-context';
 import type {BankConcept, Home, SubjectPacingRow, SubjectScore} from '../../lib/traps';
@@ -153,13 +153,13 @@ export function SubjectDrilldownDrawer({
   return (
     <div id={panelId} role="region" aria-label={`${subject} concepts`} className="ms2-drill-drawer">
       <div className="ms2-drill-actions">
-        <Link href={subjectFixMistakesHref(subject)} className="ui-btn ui-btn--primary ms2-drill-action-btn">
+        <LinkButton href={subjectFixMistakesHref(subject)} variant="primary" className="ms2-drill-action-btn ui-num">
           Fix mistakes{totalWrong !== null && totalWrong > 0 ? ` (${totalWrong})` : ''}
-        </Link>
+        </LinkButton>
         {sureWrongCount > 0 ? (
-          <Link href={subjectConfidentMissesHref(subject)} className="ui-btn ui-btn--secondary ms2-drill-action-btn">
+          <LinkButton href={subjectConfidentMissesHref(subject)} variant="secondary" className="ms2-drill-action-btn ui-num">
             Redo sure-wrong ({sureWrongCount})
-          </Link>
+          </LinkButton>
         ) : null}
         <Link href={subjectConceptMapHref(subject)} className="ms2-drill-map-link">
           <span>Full concept map</span>
@@ -221,7 +221,7 @@ export function SubjectDrilldownDrawer({
             })}
           </ul>
           {ranked.length > MAX_INLINE_CONCEPTS ? (
-            <p className="ms2-meta ms2-drill-more">
+            <p className="ms2-meta ms2-drill-more ui-num">
               Showing top {MAX_INLINE_CONCEPTS} of {ranked.length} concepts ·{' '}
               <Link href={subjectConceptMapHref(subject)} className="ms2-drill-more__link">
                 View full concept map
