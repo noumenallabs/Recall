@@ -9,7 +9,7 @@ import {fileURLToPath} from 'node:url';
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const USES_LINE_RE = /^\s*(?:-\s*)?uses:\s*(.+)$/;
-const BLOCK_SCALAR_HEADER_RE = /^(\s*)(?:-\s*)?[A-Za-z0-9_.-]+:\s*[>|][+-]?\d*(?:\s+#.*)?$/;
+const BLOCK_SCALAR_HEADER_RE = /^(\s*(?:-\s+)?)[A-Za-z0-9_.-]+:\s*[>|][+-]?\d*(?:\s+#.*)?$/;
 const LOCAL_ACTION_RE = /^(['"]?)\.\/\.github\/actions\/[^\s'"]+\1(?:\s+#.*)?$/;
 const PINNED_ACTION_RE =
   /^(['"]?)([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+(?:\/[^\s@'"]+)?)@([0-9a-f]{40})\1\s+#\s*v\d+(?:\.\d+)*(?:\s.*)?$/;
@@ -129,4 +129,37 @@ test('findUnpinnedUses flags mutable tags, short SHAs, and missing version comme
   assert.match(violations[0], /^\.github\/workflows\/ci\.yml:2:/);
   assert.match(violations[1], /^\.github\/workflows\/ci\.yml:3:/);
   assert.match(violations[2], /^\.github\/workflows\/ci\.yml:4:/);
+});
+
+test('findUnpinnedUses flags unpinned actions after sequence-item block scalars', () => {
+  const invalidYaml = [
+    'steps:',
+    '  - if: >-',
+    "      github.event_name == 'push'",
+    '    uses: actions/checkout@v4',
+    '  - name: >-',
+    '      Checkout repository',
+    '    uses: actions/setup-node@v4',
+    '  -   if: >-',
+    '        always()',
+    '      uses: actions/cache@v4',
+  ].join('\n');
+
+  const violations = findUnpinnedUses(invalidYaml, '.github/workflows/ci.yml');
+  assert.equal(violations.length, 3);
+  assert.match(violations[0], /^\.github\/workflows\/ci\.yml:4:/);
+  assert.match(violations[1], /^\.github\/workflows\/ci\.yml:7:/);
+  assert.match(violations[2], /^\.github\/workflows\/ci\.yml:10:/);
+});
+
+test('findUnpinnedUses ignores uses lines inside a sequence-item block scalar body', () => {
+  const validYaml = [
+    'steps:',
+    '  - run: |',
+    '      uses: actions/checkout@v4',
+    '      echo "uses: actions/setup-node@v4"',
+    '  - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1',
+  ].join('\n');
+
+  assert.deepEqual(findUnpinnedUses(validYaml, '.github/workflows/example.yml'), []);
 });
