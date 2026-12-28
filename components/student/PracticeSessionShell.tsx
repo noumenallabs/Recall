@@ -1,12 +1,11 @@
 'use client';
 
-import {useEffect, useRef, useState, type MouseEvent, type ReactNode, type Ref, type RefObject} from 'react';
+import {useEffect, useRef, useState, type MouseEvent, type ReactNode, type Ref} from 'react';
 import Link from 'next/link';
 import {Button, LinkButton} from '../ui/Button';
 import {useAnnouncer} from '../ui/LiveRegion';
 import type {Confidence, ConfidencePreview} from '../ui/ConfidenceStrip';
 import type {ContrastCard, Graded} from '../../lib/traps';
-import type {BookmarkTag} from '../../lib/bookmark-tags';
 import type {TextRange} from '../../lib/question-tools';
 import type {SessionMode} from '../svg/ExamPrimitives';
 import {MissReasonGlyph} from '../svg/ExamPrimitives';
@@ -20,6 +19,7 @@ import {QuestionNoteEditor} from './QuestionNoteEditor';
 import {QuestionView, SourcesList, reviewSources} from './QuestionView';
 import {useShortcutsEnabled} from './shortcuts-pref';
 import {SessionActionBanner, type SessionActionBannerData} from './SessionActionBanner';
+import type {PracticeSessionShellBundle} from './usePracticeSession';
 import type {StudentActions} from './actions';
 
 const UUID_RE = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
@@ -121,7 +121,6 @@ export function MissPicker({
 }
 
 export type PracticeSessionShellProps = {
-  questionRoot: RefObject<HTMLDivElement | null>;
   headerLabel: string;
   done: number;
   current?: number;
@@ -166,38 +165,8 @@ export type PracticeSessionShellProps = {
   /** Shared hook state */
   act: StudentActions;
   intervalPreview: ConfidencePreview | null;
-  saved: boolean;
-  onToggleSave: () => void;
-  saveBusy: boolean;
-  saveError?: string | null;
-  bookmarkTags?: readonly BookmarkTag[];
-  assignedTags?: readonly string[];
-  tagBusyByKey?: Readonly<Record<string, boolean>>;
-  tagError?: string | null;
-  onToggleTag?: (tagKey: string) => Promise<boolean>;
-  onCreateTag?: (label: string) => Promise<{ok: true; tag: BookmarkTag} | {ok: false; message: string}>;
-  queuedCount: number;
-  queuedVersionChanged: number;
-  sessionExpired: boolean;
-  useGuestRenewal?: boolean;
-  renewBusy?: boolean;
-  renewError?: string | null;
-  onRenewGuest?: () => void;
+  session: PracticeSessionShellBundle;
   syncSummary?: ReactNode;
-  deferredLocal?: boolean;
-  syncState: 'saved' | 'local' | null;
-  flushing: boolean;
-  onFlushQueued: () => void;
-  sourcesOpen: boolean;
-  reportOpen: boolean;
-  noteOpen?: boolean;
-  note?: string | null;
-  noteBusy?: boolean;
-  noteError?: string | null;
-  onToggleSources: () => void;
-  onToggleReport: () => void;
-  onToggleNote?: () => void;
-  onSaveNote?: (text: string) => Promise<boolean> | boolean;
 
   /** Mode-specific content rendered below QuestionView and above MissPicker. */
   afterQuestion?: ReactNode;
@@ -225,7 +194,6 @@ export type PracticeSessionShellProps = {
 };
 
 export function PracticeSessionShell({
-  questionRoot,
   headerLabel,
   done,
   current,
@@ -264,38 +232,8 @@ export function PracticeSessionShell({
   showShortcuts,
   act,
   intervalPreview,
-  saved,
-  onToggleSave,
-  saveBusy,
-  saveError = null,
-  bookmarkTags,
-  assignedTags,
-  tagBusyByKey,
-  tagError,
-  onToggleTag,
-  onCreateTag,
-  queuedCount,
-  queuedVersionChanged,
-  sessionExpired,
-  useGuestRenewal = false,
-  renewBusy = false,
-  renewError = null,
-  onRenewGuest,
+  session,
   syncSummary,
-  deferredLocal = false,
-  syncState,
-  flushing,
-  onFlushQueued,
-  sourcesOpen,
-  reportOpen,
-  noteOpen = false,
-  note = null,
-  noteBusy = false,
-  noteError = null,
-  onToggleSources,
-  onToggleReport,
-  onToggleNote,
-  onSaveNote,
   afterQuestion,
   error,
   actionNotice,
@@ -317,6 +255,42 @@ export function PracticeSessionShell({
   nextLabel,
   checkLabel = 'Check answer',
 }: PracticeSessionShellProps) {
+  const {
+    questionRoot,
+    saved,
+    onToggleSave,
+    saveBusy,
+    saveError = null,
+    bookmarkTags,
+    assignedTags,
+    tagBusyByKey,
+    tagError,
+    onToggleTag,
+    onCreateTag,
+    queuedCount,
+    queuedVersionChanged,
+    sessionExpired,
+    useGuestRenewal = false,
+    renewBusy = false,
+    renewError = null,
+    onRenewGuest,
+    deferredLocal = false,
+    syncState,
+    flushing,
+    onFlushQueued,
+    sourcesOpen,
+    reportOpen,
+    noteOpen = false,
+    note = null,
+    noteBusy = false,
+    noteError = null,
+    onToggleSources,
+    onToggleReport,
+    onToggleNote,
+    onSaveNote,
+  } = session;
+  const resolvedAssignedTags = assignedTags ?? reveal?.tags ?? [];
+  const resolvedNote = note ?? reveal?.note ?? null;
   const [shortcutsEnabled] = useShortcutsEnabled();
   const effectiveShowShortcuts = showShortcuts ?? shortcutsEnabled;
   const dueText = formatReviewDue(reveal?.dueOn, typeof window !== 'undefined' ? todayLocal() : null);
@@ -339,7 +313,7 @@ export function PracticeSessionShell({
     reveal && onSaveNote ? (
       <QuestionNoteEditor
         key={itemId}
-        note={note}
+        note={resolvedNote}
         busy={noteBusy}
         error={noteError}
         onSave={onSaveNote}
@@ -475,7 +449,7 @@ export function PracticeSessionShell({
           saveBusy={saveBusy}
           saveError={saveError}
           bookmarkTags={bookmarkTags}
-          assignedTags={assignedTags}
+          assignedTags={resolvedAssignedTags}
           tagBusyByKey={tagBusyByKey}
           tagError={tagError}
           onToggleTag={onToggleTag}
@@ -486,7 +460,7 @@ export function PracticeSessionShell({
           sourcesOpen={sourcesOpen}
           reportOpen={reportOpen}
           noteOpen={noteOpen}
-          note={note}
+          note={resolvedNote}
           noteBusy={noteBusy}
           noteError={noteError}
           onToggleNote={onToggleNote}
@@ -550,7 +524,7 @@ export function PracticeSessionShell({
         sourcesOpen={sourcesOpen}
         reportOpen={reportOpen}
         noteOpen={noteOpen}
-        hasNote={Boolean(note)}
+        hasNote={Boolean(resolvedNote)}
         onToggleSources={onToggleSources}
         onToggleReport={onToggleReport}
         onToggleNote={onToggleNote}

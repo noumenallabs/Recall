@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {
+  deferPracticeItem,
   formatReviewDue,
   getSubmitButtonLabel,
   resolveBankSummaryNextBatch,
@@ -384,4 +385,127 @@ test('SettingsForm flushes pending numeric saves on blur, pagehide, visibilitych
   assert.match(settings, /onBlur=\{flushPendingNumericSave\}/);
   assert.match(settings, /addEventListener\('pagehide'/);
   assert.match(settings, /addEventListener\('visibilitychange'/);
+});
+
+test('all three practice flows pass session.shellProps to PracticeSessionShell without manual flat forwarding', () => {
+  for (const f of ['components/student/QuizFlow.tsx', 'components/student/StudyFlow.tsx', 'components/student/HuntFlow.tsx']) {
+    const content = src(f);
+    assert.match(content, /<PracticeSessionShell[\s\S]*?session=\{session\.shellProps\}/, `${f} should pass session={session.shellProps}`);
+    assert.doesNotMatch(content, /questionRoot=\{session\.questionRoot\}/, `${f} should not forward flat questionRoot`);
+    assert.doesNotMatch(content, /onToggleSources=\{session\.toggleSources\}/, `${f} should not forward flat onToggleSources`);
+    assert.doesNotMatch(content, /onToggleReport=\{session\.toggleReport\}/, `${f} should not forward flat onToggleReport`);
+  }
+});
+
+test('deferPracticeItem handles bury/suspend, guards concurrent locks, surfaces errors, and releases lock before advancing', async () => {
+  // 1. Bury releases sending.current and actionBusy before awaiting onSuccess (StudyFlow async next semantics)
+  const sending = {current: false};
+  let busyState = null;
+  let errorState = 'stale error';
+  const announced = [];
+  let lockInsideOnSuccess = null;
+  let bannerInsideOnSuccess = null;
+
+  const buried = await deferPracticeItem({
+    kind: 'bury',
+    itemId: 'item-1',
+    mode: 'daily',
+    act: {
+      buryItemAction: async () => ({ok: true}),
+      suspendItemAction: async () => { throw new Error('unexpected'); },
+    },
+    sending,
+    actionBusy: busyState,
+    setActionBusy: (v) => { busyState = v; },
+    setError: (v) => { errorState = v; },
+    announcePolite: (msg) => announced.push(msg),
+    onSuccess: async (meta) => {
+      lockInsideOnSuccess = {sending: sending.current, actionBusy: busyState};
+      bannerInsideOnSuccess = meta;
+    },
+  });
+
+  assert.equal(buried, true);
+  assert.equal(errorState, null);
+  assert.deepEqual(lockInsideOnSuccess, {sending: false, actionBusy: null});
+  assert.equal(bannerInsideOnSuccess.action, 'bury');
+  assert.equal(bannerInsideOnSuccess.bannerKind, 'skipped');
+  assert.equal(bannerInsideOnSuccess.banner.canUndo, true);
+  assert.equal(bannerInsideOnSuccess.banner.showPausedLink, undefined);
+  assert.deepEqual(announced, ['Skipped until tomorrow.']);
+  assert.equal(sending.current, false);
+  assert.equal(busyState, null);
+
+  // 2. Suspend sets paused banner with showPausedLink and surfaces failure errors cleanly
+  let suspendError = null;
+  let onSuccessCalled = false;
+  const failed = await deferPracticeItem({
+    kind: 'suspend',
+    itemId: 'item-2',
+    mode: 'daily',
+    act: {
+      buryItemAction: async () => ({ok: true}),
+      suspendItemAction: async () => ({ok: false, message: 'Could not pause card.'}),
+    },
+    sending,
+    actionBusy: null,
+    setActionBusy: (v) => { busyState = v; },
+    setError: (v) => { suspendError = v; },
+    announcePolite: () => { throw new Error('should not announce on failure'); },
+    onSuccess: () => { onSuccessCalled = true; },
+  });
+
+  assert.equal(failed, false);
+  assert.equal(suspendError, 'Could not pause card.');
+  assert.equal(onSuccessCalled, false);
+  assert.equal(sending.current, false);
+  assert.equal(busyState, null);
+
+  // 3. Guarded when sending.current is already true
+  sending.current = true;
+  let actionCalled = false;
+  const skipped = await deferPracticeItem({
+    kind: 'suspend',
+    itemId: 'item-3',
+    mode: 'daily',
+    act: {
+      buryItemAction: async () => ({ok: true}),
+      suspendItemAction: async () => { actionCalled = true; return {ok: true}; },
+    },
+    sending,
+    actionBusy: null,
+    setActionBusy: () => {},
+    setError: () => {},
+    announcePolite: () => {},
+    onSuccess: () => {},
+  });
+  assert.equal(skipped, false);
+  assert.equal(actionCalled, false);
+  sending.current = false;
+
+  // 4. Always resets lock in finally even if onSuccess throws
+  await assert.rejects(
+    deferPracticeItem({
+      kind: 'suspend',
+      itemId: 'item-4',
+      mode: 'daily',
+      act: {
+        buryItemAction: async () => ({ok: true}),
+        suspendItemAction: async () => ({ok: true}),
+      },
+      sending,
+      actionBusy: null,
+      setActionBusy: (v) => { busyState = v; },
+      setError: () => {},
+      announcePolite: () => {},
+      onSuccess: () => {
+        sending.current = true;
+        busyState = 'suspend';
+        throw new Error('boom');
+      },
+    }),
+    /boom/,
+  );
+  assert.equal(sending.current, false);
+  assert.equal(busyState, null);
 });

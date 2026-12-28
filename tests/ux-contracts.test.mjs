@@ -414,15 +414,17 @@ test('practice, study, and paused-cards screens use plain-language Skip today / 
   assert.doesNotMatch(shell, />Suspend</);
   assert.doesNotMatch(shell, /Burying…|Suspending…/);
 
+  const practiceSessionLib = src('lib/practice-session.mjs');
+  assert.match(practiceSessionLib, /Skipped until tomorrow\./);
+  assert.match(practiceSessionLib, /Card paused\./);
+
   const study = src('components/student/StudyFlow.tsx');
   assert.doesNotMatch(study, /'Bury'|'Suspend'|Burying…|Suspending…/);
-  assert.match(study, /Skipped until tomorrow\./);
-  assert.match(study, /Card paused\./);
+  assert.match(study, /deferPracticeItem\(/);
   assert.match(study, /announcePolite/);
 
   const quiz = src('components/student/QuizFlow.tsx');
-  assert.match(quiz, /Skipped until tomorrow\./);
-  assert.match(quiz, /Card paused\./);
+  assert.match(quiz, /deferPracticeItem\(/);
   assert.match(quiz, /announcePolite/);
 
   const banner = src('components/student/SessionActionBanner.tsx');

@@ -119,14 +119,24 @@ test('shouldEnqueueAnswerFailure queues only networkError and sessionExpired fai
   );
 });
 
-test('QuizFlow, StudyFlow, and HuntFlow delegate answer failures to session.handleAnswerFailure without unreachable catch queueing', () => {
+test('QuizFlow, StudyFlow, and HuntFlow delegate answer outcomes to session.applyAnswerResult without unreachable catch queueing', () => {
+  const hook = src('components/student/usePracticeSession.ts');
+  assert.match(
+    hook,
+    /const applyAnswerResult = useCallback\([\s\S]*?if \(!result\.ok\) \{[\s\S]*?handleAnswerFailure\(payload,\s*result\)/,
+    'usePracticeSession.applyAnswerResult should delegate failures to handleAnswerFailure',
+  );
   for (const file of [
     'components/student/QuizFlow.tsx',
     'components/student/StudyFlow.tsx',
     'components/student/HuntFlow.tsx',
   ]) {
     const content = src(file);
-    assert.match(content, /session\.handleAnswerFailure\(payload,\s*r\)/, `${file} should call session.handleAnswerFailure`);
+    assert.match(
+      content,
+      /session\.applyAnswerResult\(payload,\s*r,\s*\{setError,\s*setSkippable\}\)/,
+      `${file} should call session.applyAnswerResult`,
+    );
     assert.doesNotMatch(
       content,
       /catch\s*\{[\s\S]{0,200}enqueueOfflineAnswer/,

@@ -1,6 +1,6 @@
 'use client';
 
-import {useCallback, useEffect, useRef, useState} from 'react';
+import {useCallback, useEffect, useMemo, useRef, useState, type RefObject} from 'react';
 import {useAnnouncer} from '../ui/LiveRegion';
 import type {Confidence, ConfidencePreview} from '../ui/ConfidenceStrip';
 import type {Mode} from '../../lib/traps';
@@ -15,7 +15,12 @@ import {
   readOfflineSyncReceipt,
 } from '../../lib/offline-queue';
 import {OFFLINE_STATE_EVENT, notifyOfflineStateChange, pruneOfflineDailyPackItem} from '../../lib/offline-pack';
-import {formatReconnectSyncAnnouncement, resolvePracticeShortcut, shouldEnqueueAnswerFailure} from '../../lib/practice-session';
+import {
+  deferPracticeItem,
+  formatReconnectSyncAnnouncement,
+  resolvePracticeShortcut,
+  shouldEnqueueAnswerFailure,
+} from '../../lib/practice-session';
 import type {ActionFailure, StudentActions} from './actions';
 import {replayQueuedAnswers} from './replay-answer';
 import {
@@ -32,6 +37,44 @@ export {
   readShortcutsEnabled,
   writeShortcutsEnabled,
   useShortcutsEnabled,
+  deferPracticeItem,
+};
+
+export type DeferActionKind = 'bury' | 'suspend';
+
+export type PracticeSessionShellBundle = {
+  questionRoot: RefObject<HTMLDivElement | null>;
+  saved: boolean;
+  onToggleSave: () => void;
+  saveBusy: boolean;
+  saveError?: string | null;
+  bookmarkTags?: readonly BookmarkTag[];
+  assignedTags?: readonly string[];
+  tagBusyByKey?: Readonly<Record<string, boolean>>;
+  tagError?: string | null;
+  onToggleTag?: (tagKey: string) => Promise<boolean>;
+  onCreateTag?: (label: string) => Promise<{ok: true; tag: BookmarkTag} | {ok: false; message: string}>;
+  queuedCount: number;
+  queuedVersionChanged: number;
+  sessionExpired: boolean;
+  useGuestRenewal?: boolean;
+  renewBusy?: boolean;
+  renewError?: string | null;
+  onRenewGuest?: () => void;
+  deferredLocal?: boolean;
+  syncState: 'saved' | 'local' | null;
+  flushing: boolean;
+  onFlushQueued: () => void;
+  sourcesOpen: boolean;
+  reportOpen: boolean;
+  noteOpen?: boolean;
+  note?: string | null;
+  noteBusy?: boolean;
+  noteError?: string | null;
+  onToggleSources: () => void;
+  onToggleReport: () => void;
+  onToggleNote?: () => void;
+  onSaveNote?: (text: string) => Promise<boolean> | boolean;
 };
 
 export type OfflineAnswerPayload = {
@@ -121,6 +164,8 @@ export type UsePracticeSessionOptions = {
   onQueuedAnswersSettled?: (itemIds: string[]) => void;
   /** When true, immediately prunes the queued item from the cached IndexedDB daily pack. */
   pruneDailyPackOnQueue?: boolean;
+  /** Optional callback invoked right before renewing a guest session from the offline banner. */
+  onRenewGuestStart?: () => void;
 };
 
 export function usePracticeSession({
@@ -149,6 +194,7 @@ export function usePracticeSession({
   onAnswerQueued,
   onQueuedAnswersSettled,
   pruneDailyPackOnQueue = false,
+  onRenewGuestStart,
 }: UsePracticeSessionOptions) {
   const [intervalPreview, setIntervalPreview] = useState<ConfidencePreview | null>(null);
   const [savedIds, setSavedIds] = useState<Set<string>>(() => new Set());
@@ -223,6 +269,8 @@ export function usePracticeSession({
 
   const onQueuedAnswersSettledRef = useRef(onQueuedAnswersSettled);
   onQueuedAnswersSettledRef.current = onQueuedAnswersSettled;
+  const onRenewGuestStartRef = useRef(onRenewGuestStart);
+  onRenewGuestStartRef.current = onRenewGuestStart;
 
   // Flush any previously queued offline answers on mount and when reconnecting.
   const flushQueued = useCallback(async () => {
@@ -648,6 +696,141 @@ export function usePracticeSession({
     setDeferredLocal(false);
   }, []);
 
+  const applyAnswerResult = useCallback(
+    <T extends {saved?: boolean; note?: string | null; tags?: string[]}>(
+      payload: OfflineAnswerPayload,
+      result: {ok: true; data: T} | (ActionFailure & {skippable?: boolean}),
+      {
+        setError,
+        setSkippable,
+      }: {
+        setError: (error: string | null) => void;
+        setSkippable: (skippable: boolean) => void;
+      },
+    ): boolean => {
+      if (!result.ok) {
+        const msg = handleAnswerFailure(payload, result);
+        setError(msg || null);
+        setSkippable('skippable' in result && Boolean(result.skippable));
+        return false;
+      }
+      setSyncState('saved');
+      hydrateRevealMeta(payload.itemId, {
+        saved: result.data.saved,
+        note: result.data.note,
+        tags: result.data.tags,
+      });
+      return true;
+    },
+    [handleAnswerFailure, hydrateRevealMeta],
+  );
+
+  const onToggleSave = useCallback(() => {
+    if (itemId) void toggleSave(itemId);
+  }, [itemId, toggleSave]);
+
+  const onToggleTag = useCallback(
+    (tagKey: string) => (itemId ? toggleItemTag(itemId, tagKey) : Promise.resolve(false)),
+    [itemId, toggleItemTag],
+  );
+
+  const onCreateTag = useCallback(
+    (label: string) =>
+      itemId
+        ? createAndAttachTag(itemId, label)
+        : Promise.resolve({ok: false as const, message: 'No active question.'}),
+    [createAndAttachTag, itemId],
+  );
+
+  const onRenewGuest = useCallback(() => {
+    onRenewGuestStartRef.current?.();
+    void renewGuestAndFlush();
+  }, [renewGuestAndFlush]);
+
+  const onFlushQueued = useCallback(() => {
+    void flushQueued();
+  }, [flushQueued]);
+
+  const onSaveNote = useCallback(
+    (text: string) => (itemId ? saveNote(itemId, text) : Promise.resolve(false)),
+    [itemId, saveNote],
+  );
+
+  const saved = Boolean(itemId && savedIds.has(itemId));
+  const assignedTags = itemId ? itemTagsByItemId[itemId] : undefined;
+  const note = itemId ? notesByItemId[itemId] : undefined;
+  const useGuestRenewal = canRenewGuest || !canEmailSignIn;
+
+  const shellProps = useMemo<PracticeSessionShellBundle>(
+    () => ({
+      questionRoot,
+      saved,
+      onToggleSave,
+      saveBusy,
+      saveError,
+      bookmarkTags,
+      assignedTags,
+      tagBusyByKey,
+      tagError,
+      onToggleTag,
+      onCreateTag,
+      queuedCount,
+      queuedVersionChanged,
+      sessionExpired,
+      useGuestRenewal,
+      renewBusy,
+      renewError,
+      onRenewGuest,
+      deferredLocal,
+      syncState,
+      flushing,
+      onFlushQueued,
+      sourcesOpen,
+      reportOpen,
+      noteOpen,
+      note,
+      noteBusy,
+      noteError,
+      onToggleSources: toggleSources,
+      onToggleReport: toggleReport,
+      onToggleNote: toggleNote,
+      onSaveNote,
+    }),
+    [
+      assignedTags,
+      bookmarkTags,
+      deferredLocal,
+      flushing,
+      note,
+      noteBusy,
+      noteError,
+      noteOpen,
+      onCreateTag,
+      onFlushQueued,
+      onRenewGuest,
+      onSaveNote,
+      onToggleSave,
+      onToggleTag,
+      queuedCount,
+      queuedVersionChanged,
+      renewBusy,
+      renewError,
+      reportOpen,
+      saveBusy,
+      saveError,
+      saved,
+      sessionExpired,
+      sourcesOpen,
+      syncState,
+      tagBusyByKey,
+      tagError,
+      toggleNote,
+      toggleReport,
+      toggleSources,
+      useGuestRenewal,
+    ],
+  );
+
   return {
     questionRoot,
     shortcutsEnabled,
@@ -688,10 +871,12 @@ export function usePracticeSession({
     renewGuestAndFlush,
     enqueueOfflineAnswer,
     handleAnswerFailure,
+    applyAnswerResult,
     sourcesOpen,
     reportOpen,
     toggleSources,
     toggleReport,
     resetForNextQuestion,
+    shellProps,
   };
 }

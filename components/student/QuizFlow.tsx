@@ -53,7 +53,13 @@ import {ExaminerScoreMark} from '../svg/Charts';
 import {FirstQuestionNote} from './FirstQuestionNote';
 import {MissPicker, PracticeSessionShell, PracticeSessionSummary} from './PracticeSessionShell';
 import {SessionActionBanner, type SessionActionBannerData} from './SessionActionBanner';
-import {usePracticeSession, type SyncedAnswerSummary, type SyncedVersionNotice} from './usePracticeSession';
+import {
+  deferPracticeItem,
+  usePracticeSession,
+  type DeferActionKind,
+  type SyncedAnswerSummary,
+  type SyncedVersionNotice,
+} from './usePracticeSession';
 
 export {MissPicker};
 export type {SessionOrigin, SessionSecondaryAction};
@@ -588,73 +594,31 @@ export function QuizFlow({
     }
   }
 
-  async function bury() {
-    if (!allowDeferAndUndo || !currentItem || sending.current || actionBusy) return;
-    sending.current = true;
-    setActionBusy('bury');
-    setError(null);
-    try {
-      const r = await act.buryItemAction(currentItem.itemId, ANSWER_MODE[mode]);
-      if (!r.ok) {
-        setError(r.message);
-        return;
-      }
-      const msg = 'Skipped until tomorrow.';
-      const nextBanner: SessionActionBannerData = {
-        kind: 'skipped',
-        message: msg,
-        canUndo: true,
-      };
-      setDeferredCard({
-        kind: 'skipped',
-        item: currentItem,
-        index,
-        selected,
-        confidence,
-        reveal,
-        prevResumeCursor: resumeCursorRef.current,
-      });
-      advanceStep('bury', nextBanner);
-      announcePolite(msg);
-    } finally {
-      sending.current = false;
-      setActionBusy(null);
-    }
-  }
-
-  async function suspend() {
-    if (!allowDeferAndUndo || !currentItem || sending.current || actionBusy) return;
-    sending.current = true;
-    setActionBusy('suspend');
-    setError(null);
-    try {
-      const r = await act.suspendItemAction(currentItem.itemId, ANSWER_MODE[mode]);
-      if (!r.ok) {
-        setError(r.message);
-        return;
-      }
-      const msg = 'Card paused. It will stay out of practice until you resume it.';
-      const nextBanner: SessionActionBannerData = {
-        kind: 'paused',
-        message: msg,
-        canUndo: true,
-        showPausedLink: true,
-      };
-      setDeferredCard({
-        kind: 'paused',
-        item: currentItem,
-        index,
-        selected,
-        confidence,
-        reveal,
-        prevResumeCursor: resumeCursorRef.current,
-      });
-      advanceStep('suspend', nextBanner);
-      announcePolite(msg);
-    } finally {
-      sending.current = false;
-      setActionBusy(null);
-    }
+  async function defer(kind: DeferActionKind) {
+    if (!allowDeferAndUndo || !currentItem) return;
+    await deferPracticeItem({
+      kind,
+      itemId: currentItem.itemId,
+      mode: ANSWER_MODE[mode],
+      act,
+      sending,
+      actionBusy,
+      setActionBusy,
+      setError,
+      announcePolite,
+      onSuccess: ({action, bannerKind, banner}) => {
+        setDeferredCard({
+          kind: bannerKind,
+          item: currentItem,
+          index,
+          selected,
+          confidence,
+          reveal,
+          prevResumeCursor: resumeCursorRef.current,
+        });
+        advanceStep(action, banner);
+      },
+    });
   }
 
   async function check(overrideConfidence?: Confidence) {
@@ -699,15 +663,8 @@ export function QuizFlow({
     sending.current = false;
     setBusy(false);
     reportPerf('answer', location.pathname, performance.now() - checkStart);
-    if (!r.ok) {
-      const msg = session.handleAnswerFailure(payload, r);
-      setError(msg || null);
-      setSkippable('skippable' in r && Boolean(r.skippable));
-      return;
-    }
+    if (!session.applyAnswerResult(payload, r, {setError, setSkippable}) || !r.ok) return;
     requestKey.current = null;
-    session.setSyncState('saved');
-    session.hydrateRevealMeta(item.itemId, {saved: r.data.saved, note: r.data.note, tags: r.data.tags});
     setReveal(r.data);
     setCanUndo(allowDeferAndUndo);
     setActionBanner(null);
@@ -919,6 +876,7 @@ export function QuizFlow({
     onAnswerQueued: clearRequestKeyOnQueued,
     onQueuedAnswersSettled: dropSettledItems,
     pruneDailyPackOnQueue: isDailyPackSession,
+    onRenewGuestStart: () => setError(null),
   });
 
   // Keep an unchecked choice through a reload (this tab only), while the question is unchanged.
@@ -965,8 +923,8 @@ export function QuizFlow({
     onSubmit: () => { void check(); },
     onNext: () => advance(),
     onUndo: () => { void undo(); },
-    onBury: () => { void bury(); },
-    onSuspend: () => { void suspend(); },
+    onBury: () => { void defer('bury'); },
+    onSuspend: () => { void defer('suspend'); },
   });
 
   function keepGoing() {
@@ -1171,7 +1129,6 @@ export function QuizFlow({
 
   return (
     <PracticeSessionShell
-      questionRoot={session.questionRoot}
       headerLabel={`${pagedRun ? pagedRun.scopeName : (origin && title ? title : (extra ? EXTRA_LABEL : LABEL[mode]))} progress`}
       done={pagedStretchDone}
       current={Math.max(0, pagedStretchCurrent)}
@@ -1217,26 +1174,7 @@ export function QuizFlow({
       preview={preview}
       act={act}
       intervalPreview={intervalPreview}
-      saved={session.savedIds.has(item.itemId)}
-      onToggleSave={() => void session.toggleSave(item.itemId)}
-      saveBusy={session.saveBusy}
-      saveError={session.saveError}
-      bookmarkTags={session.bookmarkTags}
-      assignedTags={session.itemTagsByItemId[item.itemId] ?? reveal?.tags ?? []}
-      tagBusyByKey={session.tagBusyByKey}
-      tagError={session.tagError}
-      onToggleTag={(tagKey) => session.toggleItemTag(item.itemId, tagKey)}
-      onCreateTag={(label) => session.createAndAttachTag(item.itemId, label)}
-      queuedCount={session.queuedCount}
-      queuedVersionChanged={session.queuedVersionChanged}
-      sessionExpired={session.sessionExpired}
-      useGuestRenewal={session.canRenewGuest || !session.canEmailSignIn}
-      renewBusy={session.renewBusy}
-      renewError={session.renewError}
-      onRenewGuest={() => {
-        setError(null);
-        void session.renewGuestAndFlush();
-      }}
+      session={session.shellProps}
       syncSummary={
         session.syncedResults.length > 0 || session.syncedVersionChanged.length > 0 ? (
           <ReconnectSyncSummary
@@ -1246,20 +1184,6 @@ export function QuizFlow({
           />
         ) : undefined
       }
-      deferredLocal={session.deferredLocal}
-      syncState={session.syncState}
-      flushing={session.flushing}
-      onFlushQueued={() => void session.flushQueued()}
-      sourcesOpen={session.sourcesOpen}
-      reportOpen={session.reportOpen}
-      noteOpen={session.noteOpen}
-      note={session.notesByItemId[item.itemId] ?? reveal?.note ?? null}
-      noteBusy={session.noteBusy}
-      noteError={session.noteError}
-      onToggleSources={session.toggleSources}
-      onToggleReport={session.toggleReport}
-      onToggleNote={session.toggleNote}
-      onSaveNote={(text) => session.saveNote(item.itemId, text)}
       afterQuestion={
         <>
           {showFirstNote && mode === 'diagnostic' && position === 0 ? (
@@ -1291,8 +1215,8 @@ export function QuizFlow({
       canSuspend={allowDeferAndUndo}
       actionBusy={actionBusy}
       onUndo={() => void undo()}
-      onBury={() => void bury()}
-      onSuspend={() => void suspend()}
+      onBury={() => void defer('bury')}
+      onSuspend={() => void defer('suspend')}
       skippable={Boolean(error && skippable)}
       skippableActions={
         <div className="student-cta-group">
