@@ -978,6 +978,10 @@
   color: var(--ink);
 }
 
+.et-panel-close:active {
+  transform: translateY(1px);
+}
+
 .et-tool-fallback {
   display: grid;
   gap: var(--space-3);
@@ -1146,6 +1150,7 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: var(--space-3) var(--space-4) var(--space-5);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1163,6 +1168,7 @@
 .et-sheet .et-labs-skeleton__list {
   padding: var(--space-3) 0 var(--space-4);
   max-height: 55vh;
+  max-height: 55dvh;
 }
 
 .et-sheet .et-lab-list:focus-visible {
@@ -1243,6 +1249,7 @@
   width: 268px;
   max-width: calc(100vw - var(--space-6));
   max-height: calc(100vh - var(--nav-h) - var(--space-6));
+  max-height: calc(100dvh - var(--nav-h) - var(--space-6));
   z-index: var(--z-popover);
   display: flex;
   flex-direction: column;
@@ -1258,6 +1265,7 @@
 .student-main:has(.student-sticky) .et-calc-popover {
   bottom: calc(var(--sticky-footer-h, 132px) + var(--space-3));
   max-height: calc(100vh - var(--nav-h) - var(--sticky-footer-h, 132px) - var(--space-5));
+  max-height: calc(100dvh - var(--nav-h) - var(--sticky-footer-h, 132px) - var(--space-5));
 }
 
 .et-calc-body,
@@ -1266,6 +1274,7 @@
   display: grid;
   gap: var(--space-2);
   overflow-y: auto;
+  overscroll-behavior: contain;
   min-height: 0;
 }
 

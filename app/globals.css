@@ -1367,6 +1367,7 @@ article {
   width: 100%;
   max-width: 560px;
   max-height: 85vh;
+  max-height: 85dvh;
   padding: 0;
   background: var(--surface);
   color: var(--ink);
@@ -1375,6 +1376,7 @@ article {
   border-radius: var(--radius-m) var(--radius-m) 0 0;
   box-shadow: var(--shadow-sheet);
   overflow: hidden;
+  overscroll-behavior: contain;
   display: none;
   flex-direction: column;
   opacity: 0;
@@ -1454,9 +1456,19 @@ article {
   border-radius: var(--radius-s);
 }
 
+.ui-sheet__close:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.ui-sheet__close:active {
+  transform: translateY(1px);
+}
+
 .ui-sheet__body {
-  padding: 0 var(--space-5) var(--space-5);
+  padding: 0 var(--space-5) calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
   overflow: auto;
+  overscroll-behavior: contain;
 }
 
 /* ---------- Toast ---------- */
