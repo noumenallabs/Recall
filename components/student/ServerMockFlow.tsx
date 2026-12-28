@@ -943,7 +943,7 @@ export function ServerMockFlow({
           ) : null}
           {result.skipped > 0 ? (
             <LinkButton
-              href={`/practice?mock=${result.sessionId}&scope=needs_review`}
+              href={`/practice?mock=${result.sessionId}&scope=wrong_or_skipped`}
               variant={result.wrong > 0 ? 'secondary' : 'primary'}
               size="lg"
               className="student-cta"

@@ -17,6 +17,8 @@ import type {MockReviewItem, AnswerChangeKind} from '../../lib/traps';
 import {PRESET_BOOKMARK_TAGS, type BookmarkTag} from '../../lib/bookmark-tags';
 import {NEET_PG_TARGET_SEC, classifyPace, formatQuestionDuration} from '../../lib/pacing';
 import {
+  buildMockReviewPracticeHref,
+  parseMockReviewFilter,
   resolveReviewPracticeAction,
   type MockReviewFilter as ReviewFilter,
 } from '../../lib/mock-practice-scope';
@@ -45,16 +47,6 @@ const CHANGE_LABEL: Record<AnswerChangeKind, string> = {
   wrong_to_right: 'Wrong to right',
   wrong_to_wrong: 'Wrong to wrong',
 };
-const VALID_FILTERS: ReadonlySet<ReviewFilter> = new Set([
-  'all',
-  'wrong',
-  'skipped',
-  'marked',
-  'correct',
-  'slow',
-  'rushed_wrong',
-  'changed',
-]);
 
 function itemPace(it: MockReviewItem) {
   return classifyPace(it.elapsedMs, it.targetSeconds ?? NEET_PG_TARGET_SEC, it.outcome);
@@ -417,11 +409,13 @@ export const MockReviewCard = memo(function MockReviewCard({
 export function MockReviewClient({
   sessionId,
   items,
+  initialFilter = 'all',
   preview = false,
   actions,
 }: {
   sessionId: string;
   items: ReadonlyArray<MockReviewItem>;
+  initialFilter?: ReviewFilter;
   preview?: boolean;
   actions?: MockReviewActions;
 }) {
@@ -430,7 +424,7 @@ export function MockReviewClient({
   const reviewTags = useReviewTags(act, ctxActions);
   const {announcePolite} = useAnnouncer();
   const [shortcutsEnabled] = useShortcutsEnabled();
-  const [filter, setFilter] = useState<ReviewFilter>('all');
+  const [filter, setFilter] = useState<ReviewFilter>(() => parseMockReviewFilter(initialFilter));
   const hasInteractedRef = useRef(false);
   const cardRefs = useRef<Array<HTMLLIElement | null>>([]);
 
@@ -438,14 +432,6 @@ export function MockReviewClient({
   const [visibleLimit, setVisibleLimit] = useState(REVIEW_PAGE_SIZE);
   const registerCard = useCallback((position: number, node: HTMLLIElement | null) => {
     cardRefs.current[position] = node;
-  }, []);
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const raw = new URLSearchParams(window.location.search).get('filter') as ReviewFilter | null;
-    if (raw && VALID_FILTERS.has(raw)) {
-      setFilter(raw);
-    }
   }, []);
 
   const counts = useMemo(() => {
@@ -587,6 +573,19 @@ export function MockReviewClient({
               hasInteractedRef.current = true;
               setFilter(f.id);
               setVisibleLimit(REVIEW_PAGE_SIZE);
+              if (
+                typeof window !== 'undefined' &&
+                typeof window.history?.replaceState === 'function' &&
+                typeof window.location?.href === 'string'
+              ) {
+                const url = new URL(window.location.href);
+                if (f.id === 'all') {
+                  url.searchParams.delete('filter');
+                } else {
+                  url.searchParams.set('filter', f.id);
+                }
+                window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`);
+              }
             }}
           >
             {f.label}
@@ -597,7 +596,7 @@ export function MockReviewClient({
       {practiceAction ? (
         <div className="mp-review-cta">
           <LinkButton
-            href={`/practice?mock=${sessionId}&scope=${practiceAction.scope}&from=review`}
+            href={buildMockReviewPracticeHref(sessionId, practiceAction.scope, filter)}
             size="lg"
             className="student-cta"
           >
