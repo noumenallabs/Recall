@@ -74,3 +74,33 @@ export function resolveBankSummaryNextBatch(input: {
   rightCount: number;
   filter: 'unseen' | 'wrong' | 'all';
 }): {left: number | null; showNextBatch: boolean; nextCount: number};
+
+export type DeferActionKind = 'bury' | 'suspend';
+
+export type DeferActionMeta = {
+  action: DeferActionKind;
+  bannerKind: 'skipped' | 'paused';
+  message: string;
+  banner: {
+    kind: 'skipped' | 'paused';
+    message: string;
+    canUndo: true;
+    showPausedLink?: true;
+  };
+};
+
+export function deferPracticeItem<M extends string>(opts: {
+  kind: DeferActionKind;
+  itemId: string;
+  mode: M;
+  act: {
+    buryItemAction: (itemId: string, mode: M) => Promise<{ok: true} | {ok: false; message: string}>;
+    suspendItemAction: (itemId: string, mode: M) => Promise<{ok: true} | {ok: false; message: string}>;
+  };
+  sending: {current: boolean};
+  actionBusy: 'undo' | 'bury' | 'suspend' | null;
+  setActionBusy: (busy: 'undo' | 'bury' | 'suspend' | null) => void;
+  setError: (error: string | null) => void;
+  announcePolite: (message: string) => void;
+  onSuccess: (meta: DeferActionMeta) => Promise<void> | void;
+}): Promise<boolean>;

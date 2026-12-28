@@ -121,13 +121,7 @@ export function HuntFlow({
     const r = await act.answerAction(payload);
     sending.current = false;
     setBusy(false);
-    if (!r.ok) {
-      setError(session.handleAnswerFailure(payload, r));
-      setSkippable('skippable' in r && Boolean(r.skippable));
-      return;
-    }
-    session.setSyncState('saved');
-    session.hydrateRevealMeta(item.itemId, {saved: r.data.saved, note: r.data.note, tags: r.data.tags});
+    if (!session.applyAnswerResult(payload, r, {setError, setSkippable}) || !r.ok) return;
     setReveal(r.data);
     setAnswers((list) => [
       ...list,
@@ -178,6 +172,7 @@ export function HuntFlow({
       void check();
     },
     onAdvance: advance,
+    onRenewGuestStart: () => setError(null),
   });
 
   async function addToTraps() {
@@ -362,7 +357,6 @@ export function HuntFlow({
 
   return (
     <PracticeSessionShell
-      questionRoot={session.questionRoot}
       headerLabel="Subject practice progress"
       done={reveal ? index + 1 : index}
       current={index}
@@ -399,39 +393,7 @@ export function HuntFlow({
       preview={preview}
       act={act}
       intervalPreview={session.intervalPreview}
-      saved={session.savedIds.has(item.itemId)}
-      onToggleSave={() => void session.toggleSave(item.itemId)}
-      saveBusy={session.saveBusy}
-      saveError={session.saveError}
-      bookmarkTags={session.bookmarkTags}
-      assignedTags={session.itemTagsByItemId[item.itemId] ?? reveal?.tags ?? []}
-      tagBusyByKey={session.tagBusyByKey}
-      tagError={session.tagError}
-      onToggleTag={(tagKey) => session.toggleItemTag(item.itemId, tagKey)}
-      onCreateTag={(label) => session.createAndAttachTag(item.itemId, label)}
-      queuedCount={session.queuedCount}
-      queuedVersionChanged={session.queuedVersionChanged}
-      sessionExpired={session.sessionExpired}
-      useGuestRenewal={session.canRenewGuest || !session.canEmailSignIn}
-      renewBusy={session.renewBusy}
-      renewError={session.renewError}
-      onRenewGuest={() => {
-        setError(null);
-        void session.renewGuestAndFlush();
-      }}
-      syncState={session.syncState}
-      flushing={session.flushing}
-      onFlushQueued={() => void session.flushQueued()}
-      sourcesOpen={session.sourcesOpen}
-      reportOpen={session.reportOpen}
-      noteOpen={session.noteOpen}
-      note={session.notesByItemId[item.itemId] ?? reveal?.note ?? null}
-      noteBusy={session.noteBusy}
-      noteError={session.noteError}
-      onToggleSources={session.toggleSources}
-      onToggleReport={session.toggleReport}
-      onToggleNote={session.toggleNote}
-      onSaveNote={(text) => session.saveNote(item.itemId, text)}
+      session={session.shellProps}
       afterQuestion={reveal ? <p className="ui-small student-muted">This question is about {item.title}.</p> : null}
       error={error}
       skippable={skippable}

@@ -500,9 +500,11 @@ test('usePracticeSession surfaces toggleSavedItemAction errors and wires saveErr
   const qv = readFileSync(new URL('../components/student/QuestionView.tsx', import.meta.url), 'utf8');
   assert.match(qv, /saveError \? \(\s*<p className="mp-note-panel__error ui-small" role="alert">\s*\{saveError\}\s*<\/p>/);
 
+  assert.match(hook, /const shellProps = useMemo<PracticeSessionShellBundle>\([\s\S]*?saveError,/);
+
   for (const flow of ['QuizFlow.tsx', 'StudyFlow.tsx', 'HuntFlow.tsx']) {
     const content = readFileSync(new URL(`../components/student/${flow}`, import.meta.url), 'utf8');
-    assert.match(content, /saveError=\{session\.saveError\}/, `${flow} must pass session.saveError`);
+    assert.match(content, /session=\{session\.shellProps\}/, `${flow} must pass session.shellProps (including saveError)`);
   }
 });
 

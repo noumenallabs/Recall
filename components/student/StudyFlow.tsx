@@ -15,7 +15,12 @@ import {ReviewProvenance} from './ReviewProvenance';
 import {PracticeSessionShell, PracticeSessionSummary} from './PracticeSessionShell';
 import {PracticeStickyFooter} from './PracticeStickyFooter';
 import {SessionActionBanner, type SessionActionBannerData} from './SessionActionBanner';
-import {usePracticeSession, useShortcutsEnabled} from './usePracticeSession';
+import {
+  deferPracticeItem,
+  usePracticeSession,
+  useShortcutsEnabled,
+  type DeferActionKind,
+} from './usePracticeSession';
 import {ClearedStamp} from '../svg/BrandMark';
 import {ClearedMark, TrapMarginHook} from '../svg/ExamPrimitives';
 
@@ -75,13 +80,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     const r = await act.answerAction(payload);
     sending.current = false;
     setBusy(false);
-    if (!r.ok) {
-      setError(session.handleAnswerFailure(payload, r));
-      setSkippable('skippable' in r && Boolean(r.skippable));
-      return;
-    }
-    session.setSyncState('saved');
-    session.hydrateRevealMeta(card.itemId, {saved: r.data.saved, note: r.data.note, tags: r.data.tags});
+    if (!session.applyAnswerResult(payload, r, {setError, setSkippable}) || !r.ok) return;
     setGraded(r.data);
     setCanUndo(true);
   }
@@ -184,75 +183,29 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     }
   }
 
-  async function bury() {
-    if (!card || sending.current || actionBusy) return;
-    sending.current = true;
-    setActionBusy('bury');
-    setError(null);
-    try {
-      const r = await act.buryItemAction(card.itemId, card.mode);
-      if (!r.ok) {
-        setError(r.message);
-        return;
-      }
-      const msg = 'Skipped until tomorrow.';
-      const nextBanner: SessionActionBannerData = {
-        kind: 'skipped',
-        message: msg,
-        canUndo: true,
-      };
-      setDeferredCard({
-        kind: 'skipped',
-        card,
-        position,
-        phase: phase === 'test' ? 'test' : 'read',
-      });
-      setActionBanner(nextBanner);
-      announcePolite(msg);
-      sending.current = false;
-      setActionBusy(null);
-      await next(nextBanner);
-      return;
-    } finally {
-      sending.current = false;
-      setActionBusy(null);
-    }
-  }
-
-  async function suspend() {
-    if (!card || sending.current || actionBusy) return;
-    sending.current = true;
-    setActionBusy('suspend');
-    setError(null);
-    try {
-      const r = await act.suspendItemAction(card.itemId, card.mode);
-      if (!r.ok) {
-        setError(r.message);
-        return;
-      }
-      const msg = 'Card paused. It will stay out of practice until you resume it.';
-      const nextBanner: SessionActionBannerData = {
-        kind: 'paused',
-        message: msg,
-        canUndo: true,
-        showPausedLink: true,
-      };
-      setDeferredCard({
-        kind: 'paused',
-        card,
-        position,
-        phase: phase === 'test' ? 'test' : 'read',
-      });
-      setActionBanner(nextBanner);
-      announcePolite(msg);
-      sending.current = false;
-      setActionBusy(null);
-      await next(nextBanner);
-      return;
-    } finally {
-      sending.current = false;
-      setActionBusy(null);
-    }
+  async function defer(kind: DeferActionKind) {
+    if (!card) return;
+    await deferPracticeItem({
+      kind,
+      itemId: card.itemId,
+      mode: card.mode,
+      act,
+      sending,
+      actionBusy,
+      setActionBusy,
+      setError,
+      announcePolite,
+      onSuccess: async ({bannerKind, banner}) => {
+        setDeferredCard({
+          kind: bannerKind,
+          card,
+          position,
+          phase: phase === 'test' ? 'test' : 'read',
+        });
+        setActionBanner(banner);
+        await next(banner);
+      },
+    });
   }
 
   function selectOption(index: number) {
@@ -292,6 +245,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     },
     intervalPreviewReload: previewReload,
     disableShortcuts: true,
+    onRenewGuestStart: () => setError(null),
   });
 
   useReviewShortcuts({
@@ -314,8 +268,8 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     onSubmit: () => { void check(); },
     onNext: () => { void next(); },
     onUndo: () => { void undo(); },
-    onBury: () => { void bury(); },
-    onSuspend: () => { void suspend(); },
+    onBury: () => { void defer('bury'); },
+    onSuspend: () => { void defer('suspend'); },
   });
 
   if (phase === 'done' || !card) {
@@ -407,8 +361,8 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
           canBury
           canSuspend
           actionBusy={actionBusy}
-          onBury={() => void bury()}
-          onSuspend={() => void suspend()}
+          onBury={() => void defer('bury')}
+          onSuspend={() => void defer('suspend')}
           primaryLabel="I’ve read it. Test me"
           onPrimary={() => setPhase('test')}
         />
@@ -418,7 +372,6 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
 
   return (
     <PracticeSessionShell
-      questionRoot={session.questionRoot}
       headerLabel="Study progress"
       done={graded ? position : position - 1}
       current={position - 1}
@@ -456,39 +409,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
       preview={preview}
       act={act}
       intervalPreview={session.intervalPreview}
-      saved={session.savedIds.has(card.itemId)}
-      onToggleSave={() => void session.toggleSave(card.itemId)}
-      saveBusy={session.saveBusy}
-      saveError={session.saveError}
-      bookmarkTags={session.bookmarkTags}
-      assignedTags={session.itemTagsByItemId[card.itemId] ?? graded?.tags ?? []}
-      tagBusyByKey={session.tagBusyByKey}
-      tagError={session.tagError}
-      onToggleTag={(tagKey) => session.toggleItemTag(card.itemId, tagKey)}
-      onCreateTag={(label) => session.createAndAttachTag(card.itemId, label)}
-      queuedCount={session.queuedCount}
-      queuedVersionChanged={session.queuedVersionChanged}
-      sessionExpired={session.sessionExpired}
-      useGuestRenewal={session.canRenewGuest || !session.canEmailSignIn}
-      renewBusy={session.renewBusy}
-      renewError={session.renewError}
-      onRenewGuest={() => {
-        setError(null);
-        void session.renewGuestAndFlush();
-      }}
-      syncState={session.syncState}
-      flushing={session.flushing}
-      onFlushQueued={() => void session.flushQueued()}
-      sourcesOpen={session.sourcesOpen}
-      reportOpen={session.reportOpen}
-      noteOpen={session.noteOpen}
-      note={session.notesByItemId[card.itemId] ?? graded?.note ?? null}
-      noteBusy={session.noteBusy}
-      noteError={session.noteError}
-      onToggleSources={session.toggleSources}
-      onToggleReport={session.toggleReport}
-      onToggleNote={session.toggleNote}
-      onSaveNote={(text) => session.saveNote(card.itemId, text)}
+      session={session.shellProps}
       afterQuestion={
         graded?.cleared ? (
           <p className="student-cleared">
@@ -509,8 +430,8 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
       canSuspend
       actionBusy={actionBusy}
       onUndo={() => void undo()}
-      onBury={() => void bury()}
-      onSuspend={() => void suspend()}
+      onBury={() => void defer('bury')}
+      onSuspend={() => void defer('suspend')}
       skippable={skippable}
       skippableActions={
         <Button size="lg" variant="secondary" className="student-cta" loading={busy} onClick={() => void next()}>

@@ -558,12 +558,14 @@ test('guest renewal handoff and inline renewal are wired across /start, ProfileS
     'renewGuestAndFlush migrates queue and updates recall.profile before calling flushQueued()',
   );
 
+  assert.match(practiceSession, /const useGuestRenewal = canRenewGuest \|\| !canEmailSignIn;/);
+  assert.match(practiceSession, /onRenewGuestStartRef\.current\?\.\(\);\s*void renewGuestAndFlush\(\);/);
+  assert.match(practiceSession, /const shellProps = useMemo<PracticeSessionShellBundle>\([\s\S]*?useGuestRenewal,[\s\S]*?renewBusy,[\s\S]*?renewError,[\s\S]*?onRenewGuest,/);
+
   for (const file of ['components/student/StudyFlow.tsx', 'components/student/HuntFlow.tsx']) {
     const content = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
-    assert.match(content, /useGuestRenewal=\{session\.canRenewGuest \|\| !session\.canEmailSignIn\}/, `${file} should wire useGuestRenewal`);
-    assert.match(content, /renewBusy=\{session\.renewBusy\}/, `${file} should wire renewBusy`);
-    assert.match(content, /renewError=\{session\.renewError\}/, `${file} should wire renewError`);
-    assert.match(content, /onRenewGuest=\{\(\) => \{[\s\S]*?session\.renewGuestAndFlush\(\);[\s\S]*?\}\}/, `${file} should wire onRenewGuest`);
+    assert.match(content, /onRenewGuestStart:\s*\(\)\s*=>\s*setError\(null\)/, `${file} should clear error on guest renewal`);
+    assert.match(content, /session=\{session\.shellProps\}/, `${file} should pass session.shellProps to PracticeSessionShell`);
   }
 });
 
