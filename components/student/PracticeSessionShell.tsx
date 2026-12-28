@@ -131,6 +131,9 @@ export type PracticeSessionShellProps = {
   exitNotice?: string | null;
   mode: SessionMode;
   runStatus?: string;
+  elapsedMs?: number | null;
+  targetSeconds?: number;
+  revealedElapsedMs?: number | null;
   srHeading: string;
 
   /** Compact single-line context bar: subject, optional concept title, and provenance badge. */
@@ -235,6 +238,9 @@ export function PracticeSessionShell({
   exitNotice,
   mode,
   runStatus,
+  elapsedMs,
+  targetSeconds,
+  revealedElapsedMs,
   srHeading,
   subject,
   contextTitle,
@@ -385,6 +391,8 @@ export function PracticeSessionShell({
           onExitClick={onExitClick}
           mode={mode}
           runStatus={runStatus}
+          elapsedMs={elapsedMs}
+          targetSeconds={targetSeconds}
         />
         {exitNotice ? (
           <p className="ui-small student-muted" role="status" aria-live="polite">
@@ -481,6 +489,7 @@ export function PracticeSessionShell({
           onToggleTag={onToggleTag}
           onCreateTag={onCreateTag}
           syncState={syncState}
+          elapsedMs={revealedElapsedMs}
           reveal={reveal}
           externalMetaControls
           sourcesOpen={sourcesOpen}

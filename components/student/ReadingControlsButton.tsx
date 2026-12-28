@@ -3,11 +3,14 @@
 import {useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore} from 'react';
 import {SegmentedTabs} from '../ui/SegmentedTabs';
 import {
+  readShowTimerPref,
   readTextSizePref,
   readThemePref,
   subscribeReadingPrefs,
+  writeShowTimerPref,
   writeTextSizePref,
   writeThemePref,
+  type ShowTimerPref,
   type TextSizePref,
   type ThemePref,
 } from '../../lib/reading-prefs';
@@ -25,8 +28,14 @@ const TEXT_SIZE_ITEMS: ReadonlyArray<{id: TextSizePref; label: string}> = [
   {id: 'l', label: 'L'},
 ];
 
+const TIMER_ITEMS: ReadonlyArray<{id: ShowTimerPref; label: string}> = [
+  {id: 'on', label: 'On'},
+  {id: 'off', label: 'Off'},
+];
+
 const getServerTheme = (): ThemePref => 'system';
 const getServerTextSize = (): TextSizePref => 'm';
+const getServerShowTimer = (): boolean => true;
 
 /**
  * Compact 44px touch-target "Aa" trigger opening an anchored popover with
@@ -43,6 +52,7 @@ export function ReadingControlsButton({preview = false}: {preview?: boolean}) {
 
   const theme = useSyncExternalStore(subscribeReadingPrefs, readThemePref, getServerTheme);
   const textSize = useSyncExternalStore(subscribeReadingPrefs, readTextSizePref, getServerTextSize);
+  const showTimer = useSyncExternalStore(subscribeReadingPrefs, readShowTimerPref, getServerShowTimer);
 
   useEffect(() => {
     if (!open) return;
@@ -85,6 +95,12 @@ export function ReadingControlsButton({preview = false}: {preview?: boolean}) {
     if (!preview) {
       void realActions.setReadingPrefsAction({textSize: next}).catch(() => {});
     }
+  }
+
+  function handleShowTimerChange(next: ShowTimerPref) {
+    const enabled = next === 'on';
+    if (enabled === showTimer) return;
+    writeShowTimerPref(enabled);
   }
 
   // The trigger sits anywhere from the left to the right edge of the bar, so slide the panel
@@ -151,6 +167,18 @@ export function ReadingControlsButton({preview = false}: {preview?: boolean}) {
               value={textSize}
               onChange={handleTextSizeChange}
               items={TEXT_SIZE_ITEMS}
+            />
+          </div>
+          <div className="q2-reading__group">
+            <p className="q2-reading__label">Timer</p>
+            <SegmentedTabs
+              mode="radiogroup"
+              size="compact"
+              label="Timer"
+              className="q2-reading__segmented q2-reading__segmented--two"
+              value={showTimer ? 'on' : 'off'}
+              onChange={handleShowTimerChange}
+              items={TIMER_ITEMS}
             />
           </div>
         </div>

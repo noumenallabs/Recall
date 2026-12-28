@@ -10,10 +10,20 @@ import {
   classifyPace,
   createActiveQuestionTimer,
   formatAllottedSeconds,
+  formatPaceBadge,
   formatQuestionDuration,
   formatTotalDuration,
   getTargetSeconds,
 } from '../lib/pacing.mjs';
+import {
+  SHOW_TIMER_COOKIE,
+  SHOW_TIMER_STORAGE_KEY,
+  isShowTimerPref,
+  parseShowTimerPref,
+  readShowTimerPref,
+  subscribeReadingPrefs,
+  writeShowTimerPref,
+} from '../lib/reading-prefs.ts';
 import {createMockAnswerFlusher} from '../lib/mock-answer-flusher.mjs';
 
 const INVALID = {code: '22023'};
@@ -49,24 +59,40 @@ test('lib/pacing utilities format durations, clamp outliers, and classify pace a
   assert.equal(classifyPace(63_000, 63, 'correct'), 'on_pace');
   assert.equal(classifyPace(64_000, 63, 'correct'), 'overtime');
   assert.equal(classifyPace(55_000, 54, 'wrong'), 'overtime');
+
+  // Reveal pace badge formatting across on_pace, overtime, rushed_wrong, rushed-correct, INI-CET, and outlier clamp
+  assert.equal(formatPaceBadge(null, 63, 'correct'), null);
+  assert.deepEqual(formatPaceBadge(42_000, 63, 'correct'), {label: '42s', pace: 'ok'});
+  assert.deepEqual(formatPaceBadge(78_000, 63, 'correct'), {label: '1m 18s · Slow', pace: 'slow'});
+  assert.deepEqual(formatPaceBadge(14_000, 63, 'wrong'), {label: '14s · Rushed', pace: 'rushed'});
+  assert.deepEqual(formatPaceBadge(14_000, 63, 'correct'), {label: '14s', pace: 'ok'});
+  assert.deepEqual(formatPaceBadge(55_000, 54, 'correct'), {label: '55s · Slow', pace: 'slow'});
+  assert.deepEqual(formatPaceBadge(900_000, 63, 'correct'), {label: '10m 00s · Slow', pace: 'slow'});
 });
 
 test('createActiveQuestionTimer pauses cleanly during hidden tabs and accumulates active time', () => {
   let now = 10_000;
   const timer = createActiveQuestionTimer(() => now);
   assert.equal(timer.isRunning(), false);
+  assert.equal(timer.peek(), 0);
 
   timer.start();
   assert.equal(timer.isRunning(), true);
-  now += 15_000;
-  // Tab goes hidden -> pause returns 15s and stops clock
+  now += 5_000;
+  // peek() reads live elapsed time without resetting startedAt
+  assert.equal(timer.peek(), 5_000);
+  now += 10_000;
+  assert.equal(timer.peek(), 15_000);
+  // Tab goes hidden -> pause returns full 15s and stops clock
   assert.equal(timer.pause(), 15_000);
   assert.equal(timer.isRunning(), false);
+  assert.equal(timer.peek(), 0);
 
   // 5 minutes pass while backgrounded
   now += 300_000;
   assert.equal(timer.pause(), 0);
   assert.equal(timer.consume(), 0);
+  assert.equal(timer.peek(), 0);
 
   // Tab becomes visible again
   timer.start();
@@ -77,6 +103,111 @@ test('createActiveQuestionTimer pauses cleanly during hidden tabs and accumulate
 
   now += 4_000;
   assert.equal(timer.pause(), 4_000);
+
+  // Reset on undo restarts from 0
+  timer.reset(true);
+  assert.equal(timer.isRunning(), true);
+  assert.equal(timer.peek(), 0);
+  now += 3_000;
+  assert.equal(timer.peek(), 3_000);
+});
+
+test('showTimer preference defaults to enabled, persists in localStorage/cookies, and notifies subscribers', () => {
+  assert.equal(isShowTimerPref('on'), true);
+  assert.equal(isShowTimerPref('off'), true);
+  assert.equal(isShowTimerPref('other'), false);
+  assert.equal(parseShowTimerPref(undefined), 'on');
+  assert.equal(parseShowTimerPref('off'), 'off');
+  assert.equal(parseShowTimerPref(false), 'off');
+  assert.equal(parseShowTimerPref(true), 'on');
+
+  const origWindow = globalThis.window;
+  const origDocument = globalThis.document;
+  try {
+    const store = new Map();
+    const listeners = new Map();
+    let cookieJar = '';
+    globalThis.document = {
+      get cookie() {
+        return cookieJar;
+      },
+      set cookie(str) {
+        const pair = String(str).split(';')[0];
+        const eq = pair.indexOf('=');
+        const k = pair.slice(0, eq).trim();
+        const v = pair.slice(eq + 1);
+        const parts = cookieJar
+          ? cookieJar.split(';').map((p) => p.trim()).filter((p) => p && !p.startsWith(`${k}=`))
+          : [];
+        parts.push(`${k}=${v}`);
+        cookieJar = parts.join('; ');
+      },
+      documentElement: {
+        getAttribute: () => null,
+        setAttribute: () => {},
+        removeAttribute: () => {},
+      },
+    };
+    globalThis.window = {
+      location: {protocol: 'http:'},
+      localStorage: {
+        getItem: (k) => (store.has(k) ? store.get(k) : null),
+        setItem: (k, v) => store.set(k, String(v)),
+      },
+      addEventListener: (type, fn) => {
+        const set = listeners.get(type) ?? new Set();
+        set.add(fn);
+        listeners.set(type, set);
+      },
+      removeEventListener: (type, fn) => {
+        listeners.get(type)?.delete(fn);
+      },
+      dispatchEvent: (ev) => {
+        for (const fn of listeners.get(ev.type) ?? []) fn(ev);
+        return true;
+      },
+    };
+
+    // Defaults to enabled
+    assert.equal(readShowTimerPref(), true);
+
+    let notifications = 0;
+    const unsub = subscribeReadingPrefs(() => {
+      notifications += 1;
+    });
+
+    // Toggling off writes localStorage + cookie and notifies subscribers
+    writeShowTimerPref(false);
+    assert.equal(store.get(SHOW_TIMER_STORAGE_KEY), 'off');
+    assert.match(cookieJar, new RegExp(`${SHOW_TIMER_COOKIE}=off`));
+    assert.equal(readShowTimerPref(), false);
+    assert.equal(notifications, 1);
+
+    // Cookie fallback works when localStorage is unavailable
+    const blockedStorage = {
+      getItem: () => {
+        throw new Error('blocked');
+      },
+      setItem: () => {
+        throw new Error('blocked');
+      },
+    };
+    globalThis.window.localStorage = blockedStorage;
+    assert.equal(readShowTimerPref(), false);
+
+    // Toggling back on updates cookie and notifies subscribers
+    writeShowTimerPref(true);
+    assert.match(cookieJar, new RegExp(`${SHOW_TIMER_COOKIE}=on`));
+    assert.equal(readShowTimerPref(), true);
+    assert.equal(notifications, 2);
+
+    unsub();
+  } finally {
+    if (origWindow === undefined) delete globalThis.window;
+    else globalThis.window = origWindow;
+    if (origDocument === undefined) delete globalThis.document;
+    else globalThis.document = origDocument;
+  }
 });
 
 test('mock-answer-flusher forwards and clamps elapsedMs when provided while preserving 5-field compatibility', async () => {
