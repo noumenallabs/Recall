@@ -121,9 +121,14 @@ function writeExecutableStub(dir, binName, scriptBody) {
 const lefthookYaml = fs.readFileSync(LEFTHOOK_PATH, 'utf8');
 const videoLint = parsePreCommitCommand(lefthookYaml, 'video-lint');
 
-test('lefthook.yml configures video-lint under video/ for video/src TypeScript files', () => {
+test('lefthook.yml configures video-lint under video/ for video/src and video/player TypeScript files', () => {
   assert.equal(videoLint.root, 'video/');
-  assert.deepEqual(videoLint.glob, ['video/src/*.{ts,tsx}', 'video/src/**/*.{ts,tsx}']);
+  assert.deepEqual(videoLint.glob, [
+    'video/src/*.{ts,tsx}',
+    'video/src/**/*.{ts,tsx}',
+    'video/player/*.{ts,tsx}',
+    'video/player/**/*.{ts,tsx}',
+  ]);
   assert.ok(videoLint.run, 'video-lint must define a run command');
 });
 
@@ -139,16 +144,26 @@ test('video-lint fails closed with actionable error when node_modules is missing
   }
 });
 
-test('video-lint fails closed when node_modules is incomplete or missing prettier/eslint binaries', () => {
-  for (const presentBin of [null, 'eslint', 'prettier']) {
+test('video-lint fails closed when node_modules is incomplete or missing eslint/prettier/tsc binaries', () => {
+  const partialSets = [
+    [],
+    ['eslint'],
+    ['prettier'],
+    ['tsc'],
+    ['eslint', 'prettier'],
+    ['eslint', 'tsc'],
+    ['prettier', 'tsc'],
+  ];
+
+  for (const presentBins of partialSets) {
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'lefthook-video-lint-partial-'));
     try {
       fs.mkdirSync(path.join(tmpDir, 'node_modules', '.bin'), {recursive: true});
-      if (presentBin) {
-        writeExecutableStub(tmpDir, presentBin, 'exit 0');
+      for (const bin of presentBins) {
+        writeExecutableStub(tmpDir, bin, 'exit 0');
       }
       const res = runVideoLintCommand(videoLint.run, tmpDir);
-      assert.equal(res.status, 1, `expected failure when only ${presentBin ?? 'none'} exists`);
+      assert.equal(res.status, 1, `expected failure when only [${presentBins.join(', ') || 'none'}] exist`);
       assert.match(res.stderr, /npm --prefix video ci/);
     } finally {
       fs.rmSync(tmpDir, {recursive: true, force: true});
@@ -156,32 +171,53 @@ test('video-lint fails closed when node_modules is incomplete or missing prettie
   }
 });
 
-test('video-lint runs eslint and prettier --check when both binaries are executable', () => {
+test('video-lint runs eslint, prettier --check, and tsc when all binaries are executable', () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'lefthook-video-lint-ok-'));
   try {
     const logPath = path.join(tmpDir, 'invocations.log');
     writeExecutableStub(tmpDir, 'eslint', `printf 'eslint:%s\\n' "$*" >> "${logPath}"`);
     writeExecutableStub(tmpDir, 'prettier', `printf 'prettier:%s\\n' "$*" >> "${logPath}"`);
+    writeExecutableStub(tmpDir, 'tsc', `printf 'tsc:%s\\n' "$*" >> "${logPath}"`);
 
-    const res = runVideoLintCommand(videoLint.run, tmpDir, 'src/a.ts src/b.tsx');
+    const res = runVideoLintCommand(videoLint.run, tmpDir, 'src/a.ts player/entry.tsx');
     assert.equal(res.status, 0, res.stderr);
     const log = fs.readFileSync(logPath, 'utf8').trim().split('\n');
-    assert.deepEqual(log, ['eslint:src/a.ts src/b.tsx', 'prettier:--check src/a.ts src/b.tsx']);
+    assert.deepEqual(log, [
+      'eslint:src/a.ts player/entry.tsx',
+      'prettier:--check src/a.ts player/entry.tsx',
+      'tsc:-p tsconfig.typecheck.json',
+    ]);
   } finally {
     fs.rmSync(tmpDir, {recursive: true, force: true});
   }
 });
 
-test('video-lint propagates non-zero exit status from eslint or prettier', () => {
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'lefthook-video-lint-fail-'));
-  try {
-    writeExecutableStub(tmpDir, 'eslint', 'echo "lint error" >&2; exit 2');
-    writeExecutableStub(tmpDir, 'prettier', 'exit 0');
+test('video-lint propagates non-zero exit status from eslint, prettier, or tsc', () => {
+  const cases = [
+    {failingBin: 'eslint', exitCode: 2, message: 'lint error', expectedCalls: ['eslint']},
+    {failingBin: 'prettier', exitCode: 3, message: 'format error', expectedCalls: ['eslint', 'prettier']},
+    {failingBin: 'tsc', exitCode: 4, message: 'type error', expectedCalls: ['eslint', 'prettier', 'tsc']},
+  ];
 
-    const res = runVideoLintCommand(videoLint.run, tmpDir);
-    assert.equal(res.status, 2);
-    assert.match(res.stderr, /lint error/);
-  } finally {
-    fs.rmSync(tmpDir, {recursive: true, force: true});
+  for (const {failingBin, exitCode, message, expectedCalls} of cases) {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'lefthook-video-lint-fail-'));
+    try {
+      const logPath = path.join(tmpDir, 'invocations.log');
+      for (const bin of ['eslint', 'prettier', 'tsc']) {
+        const script =
+          bin === failingBin
+            ? `printf '%s\\n' "${bin}" >> "${logPath}"; echo "${message}" >&2; exit ${exitCode}`
+            : `printf '%s\\n' "${bin}" >> "${logPath}"; exit 0`;
+        writeExecutableStub(tmpDir, bin, script);
+      }
+
+      const res = runVideoLintCommand(videoLint.run, tmpDir);
+      assert.equal(res.status, exitCode, `expected exit ${exitCode} when ${failingBin} fails`);
+      assert.match(res.stderr, new RegExp(message));
+      const calls = fs.readFileSync(logPath, 'utf8').trim().split('\n');
+      assert.deepEqual(calls, expectedCalls);
+    } finally {
+      fs.rmSync(tmpDir, {recursive: true, force: true});
+    }
   }
 });

@@ -15,7 +15,7 @@ This repository uses [Lefthook](lefthook.yml) to run fast static checks in paral
   ```sh
   npm install
   ```
-- Install `video/` dependencies before committing changes under `video/src/` (required by the `video-lint` pre-commit hook):
+- Install `video/` dependencies before committing changes under `video/src/` or `video/player/` (required by the `video-lint` pre-commit hook):
   ```sh
   npm --prefix video ci
   ```
@@ -62,11 +62,11 @@ node --test tests/deploy-workflow.test.mjs
 npm run typecheck
 ```
 
-For quick lint/format checks under `video/src/` (requires `npm --prefix video ci`, which is also required by the `video-lint` pre-commit hook):
+For quick lint/format checks under `video/src/` and `video/player/` (requires `npm --prefix video ci`, which is also required by the `video-lint` pre-commit hook):
 
 ```sh
 cd video && npm run lint
-cd video && ./node_modules/.bin/prettier --check src
+cd video && ./node_modules/.bin/prettier --check src player
 ```
 
 ### Root app checks
@@ -114,14 +114,14 @@ npx playwright show-trace <output-dir>/<test-run>/trace.zip
 
 ### `video/` and help-tour player checks
 
-Root `tsconfig.json` excludes `video/`, so root `npm run check` does not verify `video/`. The `video-checks` CI job is required by `local-gate` and also runs the root contract tests that inspect `video/src/` (`tests/design-tokens.test.mjs` and `tests/bookmark-tags.test.mjs`), keeping `video/`-only PRs covered when `test-and-typecheck` is skipped. The `video-lint` pre-commit hook requires `npm --prefix video ci` before committing changes under `video/src/`; whenever you change shared components, types, stylesheets, or files under `video/`, run the same checks locally.
+Root `tsconfig.json` excludes `video/`, so root `npm run check` does not verify `video/`. The `video-checks` CI job is required by `local-gate` and also runs the root contract tests that inspect `video/src/` (`tests/design-tokens.test.mjs` and `tests/bookmark-tags.test.mjs`), keeping `video/`-only PRs covered when `test-and-typecheck` is skipped. The `video-lint` pre-commit hook runs ESLint, Prettier, and `tsc -p tsconfig.typecheck.json` (requiring `npm --prefix video ci`) before committing changes under `video/src/` or `video/player/`; whenever you change shared components, types, stylesheets, or files under `video/`, run the same checks locally.
 
 **Prerequisite:** Install root dependencies (`npm ci`) before installing or linting `video/` dependencies so `video/` TypeScript checking can resolve root type declarations and root contract tests can load `@electric-sql/pglite`.
 
 ```sh
 npm ci
 npm --prefix video ci
-npm --prefix video run lint                                            # eslint src && tsc -p tsconfig.typecheck.json
+npm --prefix video run lint                                            # eslint src player && tsc -p tsconfig.typecheck.json
 npm --prefix video run build                                           # remotion bundle
 (cd video && node scripts/build-player.mjs /tmp/help-tour-check)       # verify help-tour player build without modifying public/help-tour/
 node --test tests/design-tokens.test.mjs tests/bookmark-tags.test.mjs  # root contract tests that inspect video/src/
