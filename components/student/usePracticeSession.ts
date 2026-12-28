@@ -20,6 +20,12 @@ import {isReadingPopoverFocused} from '../../lib/reading-prefs';
 import type {ActionFailure, StudentActions} from './actions';
 import {replayQueuedAnswers} from './replay-answer';
 import {
+  hasOpenModal,
+  isEditableTarget,
+  isExamToolTarget,
+  isHighlightModeActive,
+} from './shortcut-guards';
+import {
   SHORTCUTS_STORAGE_KEY,
   SHORTCUTS_CHANGE_EVENT,
   readShortcutsEnabled,
@@ -380,11 +386,10 @@ export function usePracticeSession({
     if (!active || disableShortcuts) return;
     function onKey(event: KeyboardEvent) {
       const target = event.target instanceof HTMLElement ? event.target : null;
-      // Ignore shortcuts only while focus is inside [data-reading-popover="true"].
-      if (isReadingPopoverFocused(target)) return;
-      const active = target ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
-      const isTextField = Boolean(target?.closest('input,select,textarea,[contenteditable=true]'));
-      const isToolFocused = Boolean(active?.closest('[data-exam-tool="calculator"],[data-exam-tool="labs"]'));
+      // The reading popover only blocks shortcuts while focus is inside it.
+      if (hasOpenModal() || isReadingPopoverFocused(target) || isHighlightModeActive()) return;
+      const isTextField = isEditableTarget(target);
+      const isToolFocused = isExamToolTarget(target);
       const isInteractive = Boolean(target?.closest('button,a,summary'));
       const isRadio = target?.getAttribute('role') === 'radio';
 

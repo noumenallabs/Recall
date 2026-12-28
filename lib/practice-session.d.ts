@@ -24,6 +24,9 @@ export function resolvePracticeShortcut(input: {
   defaultPrevented?: boolean;
   isTextField?: boolean;
   isToolFocused?: boolean;
+  isModalOpen?: boolean;
+  isReadingPopoverOpen?: boolean;
+  isHighlightMode?: boolean;
   isInteractive?: boolean;
   isRadio?: boolean;
   revealed: boolean;

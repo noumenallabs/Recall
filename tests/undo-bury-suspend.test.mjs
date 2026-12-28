@@ -161,6 +161,44 @@ test('shared keyboard shortcut resolver across read, test, and reveal phases', (
   assert.equal(resolveReviewShortcut({key: 'B', shiftKey: true}, disabledReveal), null);
   assert.equal(resolveReviewShortcut({key: 'S', shiftKey: true}, disabledReveal), null);
   assert.deepEqual(resolveReviewShortcut({key: 'Enter'}, disabledReveal), {type: 'next'});
+
+  // Open modal dialogs, reading popovers, and active highlight mode block ALL review shortcuts across every phase
+  const phaseStates = [
+    {phase: 'read', optionCount: 4, hasSelection: false, canBury: true, canSuspend: true},
+    {phase: 'test', optionCount: 4, hasSelection: true, canAskConfidence: true, canBury: true, canSuspend: true},
+    {phase: 'reveal', optionCount: 4, hasSelection: true, canUndo: true, canBury: true, canSuspend: true},
+    {phase: 'mock', optionCount: 4, hasSelection: true, canAskConfidence: true},
+  ];
+  const sampleEvents = [
+    {key: 'Enter'},
+    {key: ' '},
+    {key: '1'},
+    {key: 'a'},
+    {key: 'A', shiftKey: true},
+    {key: 's'},
+    {key: 'u'},
+    {key: 'g'},
+    {key: 'b'},
+    {key: 'B', shiftKey: true},
+    {key: 'S', shiftKey: true},
+    {key: 'z'},
+    {key: 'm'},
+    {key: 'x'},
+    {key: 'p'},
+    {key: 'n'},
+  ];
+  for (const guard of [{isModalOpen: true}, {isReadingPopoverOpen: true}, {isHighlightMode: true}]) {
+    const guardName = Object.keys(guard)[0];
+    for (const state of phaseStates) {
+      for (const ev of sampleEvents) {
+        assert.equal(
+          resolveReviewShortcut({...ev, ...guard}, state),
+          null,
+          `expected ${ev.shiftKey ? 'Shift+' : ''}${ev.key} blocked in ${state.phase} phase when ${guardName} is true`,
+        );
+      }
+    }
+  }
 });
 
 test('SQL: Undo, Bury, Suspend, daily_set planner compatibility, and assessment guards', async (t) => {

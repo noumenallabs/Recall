@@ -14,6 +14,7 @@ import {BookmarkTagBar} from './BookmarkTagBar';
 import {QuestionIssueForm} from './QuestionIssueForm';
 import {QuestionNoteEditor, QuestionNotePreview} from './QuestionNoteEditor';
 import {ReviewPalette} from './ReviewPalette';
+import {hasOpenModal, isEditableTarget, isExamToolTarget} from './shortcut-guards';
 import {useShortcutsEnabled} from './shortcuts-pref';
 import type {MockReviewItem, AnswerChangeKind} from '../../lib/traps';
 import {PRESET_BOOKMARK_TAGS, type BookmarkTag} from '../../lib/bookmark-tags';
@@ -58,12 +59,8 @@ function itemPace(it: MockReviewItem) {
 
 function isEditableOrFormTarget(target: HTMLElement | null): boolean {
   if (!target) return false;
-  if (target.isContentEditable) return true;
-  return Boolean(
-    target.closest(
-      'input,select,textarea,[contenteditable=true],[contenteditable=""],.mp-note-panel,.mp-review-card__report',
-    ),
-  );
+  if (isEditableTarget(target)) return true;
+  return Boolean(target.closest('.mp-note-panel,.mp-review-card__report'));
 }
 
 export const REVIEW_PAGE_SIZE = 25;
@@ -707,9 +704,9 @@ export function MockReviewClient({
 
     function onKeyDown(event: KeyboardEvent) {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-      if (isReadingPopoverFocused(event.target)) return;
+      if (hasOpenModal() || isReadingPopoverFocused(event.target)) return;
       const target = event.target instanceof HTMLElement ? event.target : null;
-      if (isEditableOrFormTarget(target)) return;
+      if (isEditableOrFormTarget(target) || isExamToolTarget(target)) return;
 
       const lower = event.key.toLowerCase();
       if (lower === 'g') {

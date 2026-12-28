@@ -8,6 +8,12 @@ import type {LabUnitSystem} from '../../lib/lab-values';
 import {getExamToolKeyShortcuts, resolveExamToolShortcut} from '../../lib/exam-tools-a11y.mjs';
 import {Sheet} from '../ui/Sheet';
 import {Skeleton} from '../ui/Skeleton';
+import {
+  hasOpenNonToolModal,
+  isEditableTarget,
+  isHighlightModeActive,
+} from './shortcut-guards';
+import {isReadingPopoverFocused} from '../../lib/reading-prefs';
 import {useShortcutsEnabled} from './shortcuts-pref';
 
 let labReferencePanelLoaded = false;
@@ -300,12 +306,6 @@ function useIsDesktop(): boolean {
   return isDesktop;
 }
 
-function isEditableTarget(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false;
-  if (target.isContentEditable) return true;
-  return Boolean(target.closest('input,select,textarea,[contenteditable=true],[contenteditable=""]'));
-}
-
 /**
  * Compact Labs and Calc toggle buttons + responsive LabReferencePanel and BasicCalculator.
  * Shared across FocusHeader (StudyFlow, QuizFlow, HuntFlow) and ServerMockFlow.
@@ -458,11 +458,15 @@ export function ExamTools() {
       const intent = resolveExamToolShortcut(
         {
           key: event.key,
+          defaultPrevented: event.defaultPrevented,
           metaKey: event.metaKey,
           ctrlKey: event.ctrlKey,
           altKey: event.altKey,
           shiftKey: event.shiftKey,
           isEditableTarget: isEditableTarget(event.target),
+          isModalOpen: hasOpenNonToolModal(),
+          isReadingPopoverOpen: isReadingPopoverFocused(event.target),
+          isHighlightMode: isHighlightModeActive(),
           focusInCalc: Boolean(active?.closest('[data-exam-tool="calculator"]')),
           focusInLabs: Boolean(active?.closest('[data-exam-tool="labs"]')),
         },

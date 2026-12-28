@@ -215,14 +215,33 @@ test('FocusHeader and ServerMockFlow render ExamTools without breaking offline c
   const sheetSrc = src('components/ui/Sheet.tsx');
   assert.match(sheetSrc, /data-exam-tool=\{dataExamTool\}/);
 
+  const shortcutGuardsSrc = src('components/student/shortcut-guards.ts');
+  assert.match(shortcutGuardsSrc, /\[data-exam-tool="calculator"\],\[data-exam-tool="labs"\]/);
+  assert.match(shortcutGuardsSrc, /dialog\[open\]/);
+  assert.match(shortcutGuardsSrc, /\[role="dialog"\]\[aria-modal="true"\]/);
+  assert.match(shortcutGuardsSrc, /\[data-reading-popover="true"\]/);
+  assert.match(shortcutGuardsSrc, /\[data-highlight-mode="true"\]/);
+  assert.match(shortcutGuardsSrc, /document\.activeElement instanceof HTMLElement/);
+  assert.doesNotMatch(shortcutGuardsSrc, /data-exam-tool="labs-search"/);
+
   const reviewShortcutsSrc = src('components/student/useReviewShortcuts.ts');
-  assert.match(reviewShortcutsSrc, /\[data-exam-tool="calculator"\],\[data-exam-tool="labs"\]/);
+  assert.match(reviewShortcutsSrc, /from '\.\/shortcut-guards'/);
+  assert.match(reviewShortcutsSrc, /isExamToolTarget\(/);
+  assert.match(reviewShortcutsSrc, /hasOpenModal\(/);
+  assert.match(reviewShortcutsSrc, /isHighlightModeActive\(/);
   assert.doesNotMatch(reviewShortcutsSrc, /data-exam-tool="labs-search"/);
 
   const practiceSessionSrc = src('components/student/usePracticeSession.ts');
-  assert.match(practiceSessionSrc, /\[data-exam-tool="calculator"\],\[data-exam-tool="labs"\]/);
-  assert.match(practiceSessionSrc, /document\.activeElement instanceof HTMLElement/);
+  assert.match(practiceSessionSrc, /from '\.\/shortcut-guards'/);
+  assert.match(practiceSessionSrc, /isExamToolTarget\(/);
+  assert.match(practiceSessionSrc, /hasOpenModal\(/);
+  assert.match(practiceSessionSrc, /isHighlightModeActive\(/);
   assert.doesNotMatch(practiceSessionSrc, /data-exam-tool="labs-search"/);
+
+  assert.match(examToolsSrc, /from '\.\/shortcut-guards'/);
+  assert.match(examToolsSrc, /hasOpenNonToolModal\(/);
+  assert.match(examToolsSrc, /isReadingPopoverFocused\(/);
+  assert.match(examToolsSrc, /isHighlightModeActive\(/);
 
   const calcSrc = src('components/student/BasicCalculator.tsx');
   assert.doesNotMatch(calcSrc, /<Sheet\b/);
@@ -247,7 +266,7 @@ test('LabReferencePanel reuses SegmentedTabs, FocusHeader groups actions, and CS
 test('exam-tool overlays declare dvh height fallbacks, scroll containment, and close-button active feedback', () => {
   const css = src('app/styles/redesign-question.css');
 
-  const labListBlock = css.match(/(?:^|\n)\.et-lab-list\s*\{([^}]*)\}/)?.[1] ?? '';
+  const labListBlock = css.match(/(?:^|\n)\.et-lab-list\s*(?:,[^{}]*)?\{([^}]*)\}/)?.[1] ?? '';
   assert.ok(labListBlock, 'Expected .et-lab-list rule in app/styles/redesign-question.css');
   assert.match(labListBlock, /overscroll-behavior\s*:\s*contain\s*;/);
 
@@ -270,7 +289,7 @@ test('exam-tool overlays declare dvh height fallbacks, scroll containment, and c
     /max-height\s*:\s*calc\(100vh\s*-\s*var\(--nav-h\)\s*-\s*var\(--sticky-footer-h,\s*132px\)\s*-\s*var\(--space-5\)\)\s*;\s*max-height\s*:\s*calc\(100dvh\s*-\s*var\(--nav-h\)\s*-\s*var\(--sticky-footer-h,\s*132px\)\s*-\s*var\(--space-5\)\)\s*;/,
   );
 
-  const calcBodyBlock = css.match(/(?:^|\n)\.et-calc-body\s*\{([^}]*)\}/)?.[1] ?? '';
+  const calcBodyBlock = css.match(/(?:^|\n)\.et-calc-body\s*(?:,[^{}]*)?\{([^}]*)\}/)?.[1] ?? '';
   assert.ok(calcBodyBlock, 'Expected .et-calc-body rule in app/styles/redesign-question.css');
   assert.match(calcBodyBlock, /overscroll-behavior\s*:\s*contain\s*;/);
 
@@ -341,6 +360,40 @@ test('exam-tools-a11y gates Shift+L and Shift+C by shortcutsEnabled while keepin
     resolveExamToolShortcut({key: 'Escape'}, {labsOpen: false, calcOpen: false, shortcutsEnabled: false}),
     null,
   );
+
+  // Foreground modal, reading popover, highlight mode, or defaultPrevented blocks Escape, Shift+L, and Shift+C.
+  for (const guard of [
+    {isModalOpen: true},
+    {isReadingPopoverOpen: true},
+    {isHighlightMode: true},
+    {defaultPrevented: true},
+  ]) {
+    const label = Object.keys(guard)[0];
+    assert.equal(
+      resolveExamToolShortcut(
+        {key: 'Escape', focusInLabs: true, ...guard},
+        {labsOpen: true, calcOpen: true, lastOpened: 'labs', shortcutsEnabled: true},
+      ),
+      null,
+      `Escape should be ignored when ${label} is true`,
+    );
+    assert.equal(
+      resolveExamToolShortcut(
+        {key: 'L', shiftKey: true, ...guard},
+        {labsOpen: false, calcOpen: false, shortcutsEnabled: true},
+      ),
+      null,
+      `Shift+L should be ignored when ${label} is true`,
+    );
+    assert.equal(
+      resolveExamToolShortcut(
+        {key: 'C', shiftKey: true, ...guard},
+        {labsOpen: false, calcOpen: false, shortcutsEnabled: true},
+      ),
+      null,
+      `Shift+C should be ignored when ${label} is true`,
+    );
+  }
 });
 
 test('resolveCalculatorKey passes Enter through on buttons while keeping container Enter and = active', () => {

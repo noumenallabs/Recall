@@ -25,6 +25,7 @@ import {
 } from '../../lib/question-tools';
 import {useAnnouncer} from '../ui/LiveRegion';
 import {isReadingPopoverFocused} from '../../lib/reading-prefs';
+import {hasOpenModal, isEditableTarget, isModalOrToolTarget} from './shortcut-guards';
 import {useShortcutsEnabled} from './shortcuts-pref';
 
 export type HighlightableStemProps = {
@@ -38,19 +39,6 @@ export type HighlightableStemProps = {
   headingTabIndex?: number;
   stemLabel?: string;
 };
-
-function isEditableTarget(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false;
-  if (target.isContentEditable) return true;
-  return Boolean(target.closest('input,select,textarea,[contenteditable=true],[contenteditable=""]'));
-}
-
-function isModalOrToolTarget(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false;
-  return Boolean(
-    target.closest('[data-exam-tool="calculator"],[data-exam-tool="labs"],[data-reading-popover="true"],[role="dialog"]'),
-  );
-}
 
 function findHighlightIndexForSpan(
   highlights: readonly TextRange[],
@@ -286,7 +274,7 @@ export function HighlightableStem({
 
     function onWindowKeyDown(event: KeyboardEvent) {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
-      if (isReadingPopoverFocused(event.target)) return;
+      if (hasOpenModal() || isReadingPopoverFocused(event.target)) return;
       if (isEditableTarget(event.target) || isModalOrToolTarget(event.target)) return;
       const activeEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       if (isEditableTarget(activeEl) || isModalOrToolTarget(activeEl)) return;

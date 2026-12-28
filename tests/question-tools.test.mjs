@@ -280,4 +280,54 @@ test('HighlightableStem exposes keyboard and single-pointer highlight controls w
   assert.doesNotMatch(qv, /<h2[^>]*>(?:(?!<\/h2>)[\s\S])*?<HighlightableStem/);
   assert.doesNotMatch(mockFlow, /<h2[^>]*>(?:(?!<\/h2>)[\s\S])*?<HighlightableStem/);
   assert.match(qv, /<HighlightableStem[\s\S]*?headingClassName="student-stem q2-stem"[\s\S]*?headingRef=\{stemRef\}[\s\S]*?headingTabIndex=\{-1\}[\s\S]*?stemLabel=\{stemLabel\}/);
+
+  assert.match(src, /from '\.\/shortcut-guards'/);
+  assert.match(src, /hasOpenModal\(/);
+  assert.match(src, /isReadingPopoverFocused\(/);
+  assert.match(src, /isModalOrToolTarget\(/);
+});
+
+test('open modals and active highlight mode suppress review and practice question shortcuts', () => {
+  const reviewTestState = {
+    phase: 'test',
+    optionCount: 4,
+    hasSelection: true,
+    canAskConfidence: true,
+    canBury: true,
+    canSuspend: true,
+  };
+  const practiceState = {
+    revealed: false,
+    locked: false,
+    optionCount: 4,
+    askConfidence: true,
+    selectedCount: 1,
+  };
+
+  for (const guard of [{isModalOpen: true}, {isReadingPopoverOpen: true}, {isHighlightMode: true}]) {
+    const label = Object.keys(guard)[0];
+    for (const ev of [
+      {key: 'a'},
+      {key: '1'},
+      {key: 'A', shiftKey: true},
+      {key: '!', code: 'Digit1', shiftKey: true},
+      {key: 's'},
+      {key: 'u'},
+      {key: 'g'},
+      {key: 'B', shiftKey: true},
+      {key: 'S', shiftKey: true},
+      {key: 'Enter'},
+    ]) {
+      assert.equal(
+        resolveReviewShortcut({...ev, ...guard}, reviewTestState),
+        null,
+        `resolveReviewShortcut should block ${ev.key} when ${label} is true`,
+      );
+      assert.equal(
+        resolvePracticeShortcut({...practiceState, ...ev, ...guard}),
+        null,
+        `resolvePracticeShortcut should block ${ev.key} when ${label} is true`,
+      );
+    }
+  }
 });

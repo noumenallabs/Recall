@@ -2,6 +2,7 @@ import 'server-only';
 import { betterAuth } from 'better-auth';
 import { anonymous, emailOTP } from 'better-auth/plugins';
 import { nextCookies } from 'better-auth/next-js';
+import type { Pool } from 'pg';
 import { getDbPools } from './db-pools';
 import { createSmtpTransport } from './smtp';
 import { createHmac, randomBytes, randomInt, timingSafeEqual } from 'node:crypto';
