@@ -803,6 +803,62 @@ export async function bankPracticeBundle(input:BankPracticeBundleInput):Promise<
   return {savedSize,page,concepts};
  }
 }
+
+export type BankBuilderCountsInput={
+ subjects?:string[]|null;
+ difficulty?:BankDifficulty;
+ savedTags?:string[]|null;
+ includeCounts?:boolean;
+ includeSavedTags?:boolean;
+};
+
+export type BankBuilderCounts={
+ counts:BankSourceCounts|null;
+ savedTags:BookmarkTagSummary|null;
+};
+
+/** Loads SetBuilder source counts and optional bookmark tag summaries in one pipelined reviewDb checkout, falling back on 42883. */
+export async function bankBuilderCounts(input:BankBuilderCountsInput={}):Promise<BankBuilderCounts|null>{
+ const wantCounts=input.includeCounts!==false;
+ const wantTags=Boolean(input.includeSavedTags);
+ if(!wantCounts&&!wantTags)return {counts:null,savedTags:null};
+ const subjects=input.subjects&&input.subjects.length>0?input.subjects:null;
+ const difficulty=input.difficulty??'any';
+ const savedTags=input.savedTags&&input.savedTags.length>0?input.savedTags:null;
+ const statements:{sql:string;args?:unknown[]}[]=[];
+ if(wantCounts){
+  statements.push({
+   sql:'select traps.bank_pool_source_counts($1::text[],$2,$3,$4::text[]) as r',
+   args:[subjects,null,difficulty,savedTags],
+  });
+ }
+ if(wantTags){
+  statements.push({
+   sql:'select traps.list_bookmark_tags($1::text[],$2) as r',
+   args:[subjects,difficulty],
+  });
+ }
+ try{
+  const res=await asVerifiedPipelinedBatch(statements,'rpc');
+  if(!res)return null;
+  let idx=0;
+  let counts=wantCounts?unwrapRow<BankSourceCounts>(res[idx++]):null;
+  const tagSummary=wantTags?unwrapRow<BookmarkTagSummary>(res[idx++]):null;
+  if(wantCounts&&counts===null){
+   counts=await bankSourceCounts(subjects);
+  }
+  return {counts,savedTags:tagSummary};
+ }catch(e){
+  if(errorCode(e)!=='42883')throw e;
+  const [counts,tagSummary]=await Promise.all([
+   wantCounts
+    ?bankPoolSourceCounts(subjects,null,difficulty,savedTags).then((c)=>c??bankSourceCounts(subjects))
+    :Promise.resolve(null),
+   wantTags?listBookmarkTags(subjects,difficulty):Promise.resolve(null),
+  ]);
+  return {counts,savedTags:tagSummary};
+ }
+}
 export const saveOnboardingPaper=(exam:'neetpg'|'inicet',targetSitting:string|null,dailyMinutes:number|null=null)=>
  rpc<import('./onboarding').OnboardingState>('select traps.save_onboarding_paper($1,$2::date,$3) as r',[exam,targetSitting,dailyMinutes]);
 export const finishOnboarding=(intent:'complete'|'skip')=>

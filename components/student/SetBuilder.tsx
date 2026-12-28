@@ -5,8 +5,16 @@ import {useRouter} from 'next/navigation';
 import {Button, LinkButton} from '../ui/Button';
 import {Chip} from '../ui/Chip';
 import {RadioGroup} from '../ui/RadioGroup';
-import type {BankDifficulty, BankSource, BankSourceCounts, BankSubject, MockProfileId} from '../../lib/traps';
+import type {
+  BankBuilderCountsInput,
+  BankDifficulty,
+  BankSource,
+  BankSourceCounts,
+  BankSubject,
+  MockProfileId,
+} from '../../lib/traps';
 import {refreshEpoch, subscribeFreshness} from '../../lib/data-freshness';
+import {SET_BUILDER_DEBOUNCE_MS, createSetBuilderLoader} from '../../lib/set-builder-loader';
 import {DEFAULT_SET_SIZE, SET_SIZES, type SetSize} from '../../lib/paged-run';
 import {
   CUSTOM_BLOCK_SIZES,
@@ -34,14 +42,22 @@ const EMPTY_COUNTS: BankSourceCounts = {
   all: 0,
 };
 
+function makeSavedTagsKey(
+  allSelected: boolean,
+  selectedSubjects: ReadonlyArray<string>,
+  difficulty: BankDifficulty,
+): string {
+  const subjectKey = allSelected ? 'all' : [...selectedSubjects].sort().join(',');
+  return `${subjectKey}|${difficulty}`;
+}
+
 function makeFilterKey(
   allSelected: boolean,
   selectedSubjects: ReadonlyArray<string>,
   difficulty: BankDifficulty,
   savedTags: ReadonlyArray<string> | null,
 ): string {
-  const subjectKey = allSelected ? 'all' : [...selectedSubjects].sort().join(',');
-  const base = `${subjectKey}|${difficulty}`;
+  const base = makeSavedTagsKey(allSelected, selectedSubjects, difficulty);
   return savedTags && savedTags.length > 0 ? `${base}|${[...savedTags].sort().join(',')}` : base;
 }
 
@@ -123,6 +139,10 @@ export function SetBuilder({
   const savedSourceActive = sources.includes('saved');
   const activeSavedTags = savedSourceActive && selectedSavedTags.length > 0 ? selectedSavedTags : null;
   const allSelected = sortedSubjects.length > 0 && selectedSubjects.length === sortedSubjects.length;
+  const tagsKey = useMemo(
+    () => makeSavedTagsKey(allSelected, selectedSubjects, difficulty),
+    [allSelected, difficulty, selectedSubjects],
+  );
   const filterKey = useMemo(
     () => makeFilterKey(allSelected, selectedSubjects, difficulty, activeSavedTags),
     [activeSavedTags, allSelected, difficulty, selectedSubjects],
@@ -132,11 +152,31 @@ export function SetBuilder({
   const countsCacheRef = useRef<Map<string, BankSourceCounts>>(
     new Map(initialCounts ? [[DEFAULT_FILTER_KEY, initialCounts]] : []),
   );
+  const savedTagsCacheRef = useRef<Map<string, BookmarkTagSummary>>(new Map());
   const activeFilterKeyRef = useRef(filterKey);
   activeFilterKeyRef.current = filterKey;
 
+  const {bankBuilderCountsAction} = useStudentActions().actions;
+  const bankBuilderCountsRef = useRef(bankBuilderCountsAction);
+  bankBuilderCountsRef.current = bankBuilderCountsAction;
+  const loaderRef = useRef<ReturnType<
+    typeof createSetBuilderLoader<BankBuilderCountsInput, Awaited<ReturnType<typeof bankBuilderCountsAction>>>
+  > | null>(null);
+  if (!loaderRef.current) {
+    loaderRef.current = createSetBuilderLoader((input) => bankBuilderCountsRef.current(input));
+  }
+
   useEffect(() => {
+    const loader = loaderRef.current;
+    return () => {
+      loader?.dispose();
+    };
+  }, []);
+
+  useEffect(() => {
+    loaderRef.current?.invalidateEpoch();
     countsCacheRef.current.clear();
+    savedTagsCacheRef.current.clear();
     if (initialCounts) {
       countsCacheRef.current.set(DEFAULT_FILTER_KEY, initialCounts);
       if (activeFilterKeyRef.current === DEFAULT_FILTER_KEY) {
@@ -146,62 +186,140 @@ export function SetBuilder({
     }
   }, [initialCounts, freshnessEpoch]);
 
-  const {listBookmarkTagsAction} = useStudentActions().actions;
-  // Load live bookmark tag counts whenever Saved is an active source.
-  useEffect(() => {
-    if (!savedSourceActive || selectedSubjects.length === 0) return;
-    let alive = true;
-    const arg = allSelected ? null : selectedSubjects;
-    void listBookmarkTagsAction(arg, difficulty).then((r) => {
-      if (!alive || !r.ok || !r.data) return;
-      setSavedTagSummary(r.data);
-    });
-    return () => {
-      alive = false;
-    };
-  }, [allSelected, difficulty, freshnessEpoch, listBookmarkTagsAction, savedSourceActive, selectedSubjects]);
+  const lastCountsRetryRef = useRef(countsRetry);
 
   useEffect(() => {
+    const loader = loaderRef.current!;
+    const isManualRetry = countsRetry !== lastCountsRetryRef.current;
+    lastCountsRetryRef.current = countsRetry;
+
     setCountsError(null);
-    if (preview) return;
+    loader.cancel();
     if (selectedSubjects.length === 0) {
       setCounts(EMPTY_COUNTS);
       setLoadingCounts(false);
       return;
     }
-    const cached = countsCacheRef.current.get(filterKey);
-    if (cached) {
-      setCounts(cached);
-      setLoadingCounts(false);
-      return;
+
+    const cachedTags = savedSourceActive ? savedTagsCacheRef.current.get(tagsKey) : undefined;
+    if (cachedTags) {
+      setSavedTagSummary(cachedTags);
     }
+    const needTags = savedSourceActive && !cachedTags;
+
+    if (preview) {
+      if (!needTags) return;
+      let alive = true;
+      const arg = allSelected ? null : selectedSubjects;
+      loader.schedule(
+        {
+          resolveInput: () =>
+            savedTagsCacheRef.current.has(tagsKey)
+              ? null
+              : {subjects: arg, difficulty, savedTags: null, includeCounts: false, includeSavedTags: true},
+          onSkipped: () => {
+            if (!alive) return;
+            const latestTags = savedTagsCacheRef.current.get(tagsKey);
+            if (latestTags) setSavedTagSummary(latestTags);
+          },
+          onSettled: (r, staleEpoch) => {
+            if (!staleEpoch && r.ok && r.data?.savedTags) {
+              savedTagsCacheRef.current.set(tagsKey, r.data.savedTags);
+            }
+            if (!alive) return;
+            if (r.ok && r.data?.savedTags) {
+              setSavedTagSummary(r.data.savedTags);
+            }
+          },
+        },
+        SET_BUILDER_DEBOUNCE_MS,
+      );
+      return () => { alive = false; };
+    }
+
+    if (!needTags) {
+      const cached = countsCacheRef.current.get(filterKey);
+      if (cached) {
+        setCounts(cached);
+        setLoadingCounts(false);
+        return;
+      }
+    }
+
+    const cachedCounts = countsCacheRef.current.get(filterKey);
+    const needCounts = !cachedCounts;
+    if (cachedCounts) {
+      setCounts(cachedCounts);
+      setLoadingCounts(false);
+    }
+
     let alive = true;
-    setLoadingCounts(true);
+    if (needCounts) {
+      setLoadingCounts(true);
+    }
     const arg = allSelected ? null : selectedSubjects;
-    void realActions
-      .bankSourceCountsAction(arg, difficulty, activeSavedTags)
-      .then((r) => {
-        if (r.ok && r.data) {
-          countsCacheRef.current.set(filterKey, r.data);
-        }
-        if (!alive) return;
-        setLoadingCounts(false);
-        if (r.ok && r.data) {
-          setCounts(r.data);
-          setCountsError(null);
-        } else {
+    loader.schedule(
+      {
+        resolveInput: () => {
+          const wantCounts = !countsCacheRef.current.has(filterKey);
+          const wantTags = savedSourceActive && !savedTagsCacheRef.current.has(tagsKey);
+          if (!wantCounts && !wantTags) return null;
+          return {
+            subjects: arg,
+            difficulty,
+            savedTags: activeSavedTags,
+            includeCounts: wantCounts,
+            includeSavedTags: wantTags,
+          };
+        },
+        onSkipped: () => {
+          if (!alive) return;
+          const latestCounts = countsCacheRef.current.get(filterKey);
+          if (latestCounts) {
+            setCounts(latestCounts);
+            setLoadingCounts(false);
+            setCountsError(null);
+          }
+          if (savedSourceActive) {
+            const latestTags = savedTagsCacheRef.current.get(tagsKey);
+            if (latestTags) setSavedTagSummary(latestTags);
+          }
+        },
+        onSettled: (r, staleEpoch) => {
+          if (!staleEpoch && r.ok && r.data) {
+            if (r.data.counts) {
+              countsCacheRef.current.set(filterKey, r.data.counts);
+            }
+            if (r.data.savedTags) {
+              savedTagsCacheRef.current.set(tagsKey, r.data.savedTags);
+            }
+          }
+          if (!alive) return;
+          if (r.ok && r.data?.savedTags) {
+            setSavedTagSummary(r.data.savedTags);
+          }
+          if (!needCounts) return;
+          setLoadingCounts(false);
+          const resolvedCounts = (r.ok && r.data?.counts) || countsCacheRef.current.get(filterKey) || null;
+          if (resolvedCounts) {
+            setCounts(resolvedCounts);
+            setCountsError(null);
+          } else {
+            setCounts(null);
+            setCountsError(r.ok ? 'Could not load question counts. Try again.' : r.message);
+          }
+        },
+        onError: () => {
+          if (!alive || !needCounts) return;
+          setLoadingCounts(false);
           setCounts(null);
-          setCountsError(r.ok ? 'Could not load question counts. Try again.' : r.message);
-        }
-      })
-      .catch(() => {
-        if (!alive) return;
-        setLoadingCounts(false);
-        setCounts(null);
-        setCountsError('Could not load question counts. Check your connection and try again.');
-      });
+          setCountsError('Could not load question counts. Check your connection and try again.');
+        },
+      },
+      isManualRetry ? 0 : SET_BUILDER_DEBOUNCE_MS,
+    );
     return () => { alive = false; };
-  }, [activeSavedTags, allSelected, countsRetry, difficulty, filterKey, freshnessEpoch, preview, selectedSubjects]);
+  }, [activeSavedTags, allSelected, countsRetry, difficulty, filterKey, freshnessEpoch, preview, savedSourceActive, selectedSubjects, tagsKey]);
 
   function toggleSource(id: BankSource) {
     setStartError(null);

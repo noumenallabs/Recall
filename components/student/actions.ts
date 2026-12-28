@@ -4,6 +4,7 @@ import {
   addEntriesBatchAction,
   addEntryAction,
   answerAction,
+  bankBuilderCountsAction,
   bankConceptsAction,
   bankPageAction,
   bankSourceCountsAction,
@@ -90,6 +91,7 @@ const serverActions = {
   searchQuestionNotesAction,
   bankPageAction,
   bankSourceCountsAction,
+  bankBuilderCountsAction,
   searchBankQuestionsAction,
   createCustomRunAction,
   updateCustomRunAction,
@@ -162,7 +164,14 @@ const CHANGES_DATA = new Set([
 
 // Batched mock answer saves are managed by the single-flight dirty-map flusher, which
 // retries the newest snapshot on failure and must not blindly replay stale payloads.
-const NO_RETRY = new Set(['saveMockAnswersAction']);
+// SetBuilder filter count and bookmark-tag queries disable retries so transient failures
+// never replay stale filter snapshots after 800ms.
+const NO_RETRY = new Set([
+  'saveMockAnswersAction',
+  'bankSourceCountsAction',
+  'listBookmarkTagsAction',
+  'bankBuilderCountsAction',
+]);
 
 function resilient<A extends unknown[], R>(name: string, action: (...args: A) => Promise<R>): (...args: A) => Promise<R | ActionFailure> {
   return createResilient(action, {

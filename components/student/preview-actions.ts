@@ -376,6 +376,15 @@ export const previewActions: StudentActions = {
     ok: true,
     data: {unseen: 12, wrong: 4, guessed_right: 2, confident_miss: 1, due_week: 5, saved: 3, noted: 3, all: 20},
   }),
+  bankBuilderCountsAction: async (input) => ({
+    ok: true,
+    data: {
+      counts: input?.includeCounts === false
+        ? null
+        : {unseen: 12, wrong: 4, guessed_right: 2, confident_miss: 1, due_week: 5, saved: 3, noted: 3, all: 20},
+      savedTags: input?.includeSavedTags ? buildPreviewTagSummary(input.subjects) : null,
+    },
+  }),
   searchBankQuestionsAction: async (query, limit = 8) => {
     await wait();
     const trimmed = query.trim().toLowerCase();

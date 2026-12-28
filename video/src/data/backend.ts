@@ -116,6 +116,13 @@ export const dismissCustomRunAction = async () => ok(true);
 
 export const SOURCE_COUNTS: BankSourceCounts = {unseen: 2214, wrong: 41, guessed_right: 17, confident_miss: 9, due_week: 63, saved: 6, noted: 4, all: 2412};
 export const bankSourceCountsAction = async () => ok(SOURCE_COUNTS);
+export const bankBuilderCountsAction = async (input?: {includeCounts?: boolean; includeSavedTags?: boolean}) =>
+  ok({
+    counts: input?.includeCounts === false ? null : SOURCE_COUNTS,
+    savedTags: input?.includeSavedTags
+      ? {tags: [], totalSaved: 0, untaggedCount: 0, customCount: 0, maxCustomTags: 20}
+      : null,
+  });
 export const bankConceptsAction = async (subject: string) => ok([
   {conceptId: `${subject.slice(0, 3).toUpperCase()}-1`, title: `${subject}: High-yield concept`, total: 6, answered: 5, correct: 2, wrong: 3},
 ]);
