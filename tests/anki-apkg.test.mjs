@@ -507,4 +507,255 @@ describe('Anki .apkg writer & reader', () => {
     assert.equal(parsed.cards[0].rawText, 'Text card 1');
     assert.equal(parsed.cards[0].reviewMeta?.due, null);
   });
+
+  it('rejects overflow jobs with ApkgError(QUEUE_FULL) when maxQueueSize is reached', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'recall-apkg-qsize-test-'));
+    const scriptPath = join(dir, 'slow-worker.mjs');
+    await writeFile(
+      scriptPath,
+      `import {parentPort} from 'node:worker_threads';
+       parentPort.on('message', async (msg) => {
+         await new Promise((r) => setTimeout(r, msg.delayMs));
+         parentPort.postMessage({type: 'result', id: msg.id, ok: true, data: {seq: msg.seq}});
+       });\n`,
+      'utf8',
+    );
+
+    const pool = createAnkiWorkerPool({
+      maxWorkers: 1,
+      maxQueueSize: 2,
+      idleTimeoutMs: 500,
+      workerScriptPath: scriptPath,
+    });
+    try {
+      const running = pool.run({seq: 1, delayMs: 80});
+      const queued1 = pool.run({seq: 2, delayMs: 10});
+      const queued2 = pool.run({seq: 3, delayMs: 10});
+
+      assert.equal(pool.stats().busyWorkers, 1);
+      assert.equal(pool.stats().queuedJobs, 2);
+
+      // 4th job exceeds maxQueueSize=2 and must reject immediately with QUEUE_FULL.
+      await assert.rejects(
+        () => pool.run({seq: 4, delayMs: 10}),
+        (err) => err instanceof ApkgError && err.code === 'QUEUE_FULL',
+      );
+
+      // Accepted jobs still complete in FIFO order.
+      const results = await Promise.all([running, queued1, queued2]);
+      assert.deepEqual(
+        results.map((r) => r.seq),
+        [1, 2, 3],
+      );
+      assert.equal(pool.stats().queuedJobs, 0);
+    } finally {
+      await pool.shutdown();
+      await rm(dir, {recursive: true, force: true});
+    }
+  });
+
+  it('rejects overflow jobs with ApkgError(QUEUE_FULL) when maxQueuedBytes is exceeded', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'recall-apkg-qbytes-test-'));
+    const scriptPath = join(dir, 'bytes-worker.mjs');
+    await writeFile(
+      scriptPath,
+      `import {parentPort} from 'node:worker_threads';
+       parentPort.on('message', async (msg) => {
+         await new Promise((r) => setTimeout(r, msg.delayMs));
+         parentPort.postMessage({type: 'result', id: msg.id, ok: true, data: {bytes: msg.buf?.byteLength ?? 0}});
+       });\n`,
+      'utf8',
+    );
+
+    const pool = createAnkiWorkerPool({
+      maxWorkers: 1,
+      maxQueueSize: 10,
+      maxQueuedBytes: 1024,
+      idleTimeoutMs: 500,
+      workerScriptPath: scriptPath,
+    });
+    try {
+      const activeBuf = new Uint8Array(2048).buffer;
+      const running = pool.run({delayMs: 80, buf: activeBuf}, [activeBuf]);
+      // Active worker job is dispatched immediately and not counted in queuedBytes.
+      assert.equal(pool.stats().queuedBytes, 0);
+
+      const qBuf1 = new Uint8Array(600).buffer;
+      const queued1 = pool.run({delayMs: 10, buf: qBuf1}, [qBuf1]);
+      assert.equal(pool.stats().queuedBytes, 600);
+
+      // Next 600-byte job would push queuedBytes to 1200 > 1024 -> rejected with QUEUE_FULL.
+      const qBufOverflow = new Uint8Array(600).buffer;
+      await assert.rejects(
+        () => pool.run({delayMs: 10, buf: qBufOverflow}, [qBufOverflow]),
+        (err) => err instanceof ApkgError && err.code === 'QUEUE_FULL',
+      );
+      // Rejected job must not have mutated queuedBytes or detached its ArrayBuffer.
+      assert.equal(pool.stats().queuedBytes, 600);
+      assert.equal(qBufOverflow.byteLength, 600);
+
+      // A 400-byte job still fits (600 + 400 <= 1024).
+      const qBuf2 = new Uint8Array(400).buffer;
+      const queued2 = pool.run({delayMs: 10, buf: qBuf2}, [qBuf2]);
+      assert.equal(pool.stats().queuedBytes, 1000);
+
+      const results = await Promise.all([running, queued1, queued2]);
+      assert.deepEqual(
+        results.map((r) => r.bytes),
+        [2048, 600, 400],
+      );
+      assert.equal(pool.stats().queuedBytes, 0);
+    } finally {
+      await pool.shutdown();
+      await rm(dir, {recursive: true, force: true});
+    }
+  });
+
+  it('enforces deadlines from enqueue time and removes expired jobs before they reach a worker', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'recall-apkg-qtimeout-test-'));
+    const scriptPath = join(dir, 'timeout-worker.mjs');
+    await writeFile(
+      scriptPath,
+      `import {parentPort} from 'node:worker_threads';
+       const seen = [];
+       parentPort.on('message', async (msg) => {
+         seen.push(msg.label);
+         await new Promise((r) => setTimeout(r, msg.delayMs));
+         parentPort.postMessage({type: 'result', id: msg.id, ok: true, data: {label: msg.label, seen: [...seen]}});
+       });\n`,
+      'utf8',
+    );
+
+    const pool = createAnkiWorkerPool({
+      maxWorkers: 1,
+      maxQueueSize: 8,
+      maxQueuedBytes: 1024 * 1024,
+      idleTimeoutMs: 500,
+      workerScriptPath: scriptPath,
+    });
+    try {
+      const slowJob = pool.run({label: 'slow', delayMs: 250}, undefined, {timeoutMs: 1000});
+
+      const queuedBuf = new Uint8Array(512).buffer;
+      const t0 = performance.now();
+      const expiringJob = pool.run(
+        {label: 'expiring', delayMs: 10, buf: queuedBuf},
+        [queuedBuf],
+        {
+          timeoutMs: 60,
+          timeoutError: () => new ApkgError('INVALID_DATABASE', 'Queued job timed out.', 'Retry.'),
+        },
+      );
+
+      assert.equal(pool.stats().queuedJobs, 1);
+      assert.equal(pool.stats().queuedBytes, 512);
+
+      await assert.rejects(
+        () => expiringJob,
+        (err) => err instanceof ApkgError && err.code === 'INVALID_DATABASE',
+      );
+      const elapsedMs = performance.now() - t0;
+      // Must expire while queued (~60ms), well before slowJob finishes (~250ms).
+      assert.ok(elapsedMs < 200, `Expected queued job to expire before slowJob completed, took ${elapsedMs.toFixed(1)}ms`);
+      assert.equal(pool.stats().queuedJobs, 0);
+      assert.equal(pool.stats().queuedBytes, 0);
+
+      // Follow-up job verifies the expired job was never dispatched to the worker.
+      const afterJob = pool.run({label: 'after', delayMs: 10}, undefined, {timeoutMs: 1000});
+      await slowJob;
+      const afterRes = await afterJob;
+      assert.deepEqual(afterRes.seen, ['slow', 'after']);
+    } finally {
+      await pool.shutdown();
+      await rm(dir, {recursive: true, force: true});
+    }
+  });
+
+  it('drops aborted queued jobs immediately via AbortSignal and frees queue capacity', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'recall-apkg-abort-test-'));
+    const scriptPath = join(dir, 'abort-worker.mjs');
+    await writeFile(
+      scriptPath,
+      `import {parentPort} from 'node:worker_threads';
+       const seen = [];
+       parentPort.on('message', async (msg) => {
+         seen.push(msg.label);
+         await new Promise((r) => setTimeout(r, msg.delayMs));
+         parentPort.postMessage({type: 'result', id: msg.id, ok: true, data: {label: msg.label, seen: [...seen]}});
+       });\n`,
+      'utf8',
+    );
+
+    const pool = createAnkiWorkerPool({
+      maxWorkers: 1,
+      maxQueueSize: 1,
+      maxQueuedBytes: 1024,
+      idleTimeoutMs: 500,
+      workerScriptPath: scriptPath,
+    });
+    try {
+      // Pre-aborted signal rejects immediately without consuming worker or queue.
+      const preAborted = new AbortController();
+      preAborted.abort();
+      await assert.rejects(
+        () => pool.run({label: 'pre-aborted', delayMs: 10}, undefined, {signal: preAborted.signal}),
+        (err) => err instanceof Error && err.name === 'AbortError',
+      );
+
+      const running = pool.run({label: 'running', delayMs: 120});
+
+      const controller = new AbortController();
+      const queuedBuf = new Uint8Array(800).buffer;
+      const abortedQueued = pool.run(
+        {label: 'aborted-queued', delayMs: 10, buf: queuedBuf},
+        [queuedBuf],
+        {signal: controller.signal},
+      );
+      assert.equal(pool.stats().queuedJobs, 1);
+      assert.equal(pool.stats().queuedBytes, 800);
+
+      controller.abort();
+      await assert.rejects(
+        () => abortedQueued,
+        (err) => err instanceof Error && err.name === 'AbortError',
+      );
+
+      // Queue slot and queued bytes are released immediately so a new job can be enqueued.
+      assert.equal(pool.stats().queuedJobs, 0);
+      assert.equal(pool.stats().queuedBytes, 0);
+
+      const replacement = pool.run({label: 'replacement', delayMs: 10});
+      await running;
+      const res = await replacement;
+      assert.deepEqual(res.seen, ['running', 'replacement']);
+    } finally {
+      await pool.shutdown();
+      await rm(dir, {recursive: true, force: true});
+    }
+  });
+
+  it('strips adversarial unclosed script/style/comment markup in linear time without worker timeout', async () => {
+    const adversarialFront =
+      '<script>'.repeat(25_000) +
+      '<style>'.repeat(10_000) +
+      '<!--'.repeat(10_000) +
+      '[sound:'.repeat(10_000) +
+      '<b>LinearSanitizerOK</b>';
+    const apkg = await buildCustomSqliteApkg((db) => {
+      db.exec('CREATE TABLE notes (id INTEGER PRIMARY KEY, flds TEXT NOT NULL, sfld TEXT NOT NULL, tags TEXT NOT NULL);');
+      db.prepare('INSERT INTO notes (id, flds, sfld, tags) VALUES (1, ?, ?, ?)').run(
+        `${adversarialFront}\x1fBack text`,
+        'LinearSanitizerOK',
+        'recall',
+      );
+    });
+
+    const t0 = performance.now();
+    const parsed = await parseApkgBuffer(apkg, MAX_IMPORT_ROWS, {isolate: true, timeoutMs: 4000});
+    const elapsedMs = performance.now() - t0;
+
+    assert.equal(parsed.cards.length, 1);
+    assert.match(parsed.cards[0].rawText, /LinearSanitizerOK/);
+    assert.ok(elapsedMs < 1500, `Expected linear-time HTML stripping under 1500ms, took ${elapsedMs.toFixed(1)}ms`);
+  });
 });
