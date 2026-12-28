@@ -516,34 +516,33 @@ export function CountdownPlanner({
         </div>
 
         <div className="ms2-planner__presets" role="group" aria-label="Weekly schedule presets">
-          <button
-            type="button"
-            className="ms2-planner__preset-btn"
-            aria-pressed={uniformActive}
+          <Chip
+            selected={uniformActive}
+            showCheck={false}
             data-selected={uniformActive ? 'true' : 'false'}
             onClick={handlePresetUniform}
             disabled={saving}
           >
             Same every day
-          </button>
-          <button
-            type="button"
-            className="ms2-planner__preset-btn"
-            aria-pressed={lightWeekdaysActive}
+          </Chip>
+          <Chip
+            selected={lightWeekdaysActive}
+            showCheck={false}
             data-selected={lightWeekdaysActive ? 'true' : 'false'}
             onClick={handlePresetLightWeekdays}
             disabled={saving}
           >
             Light weekdays
-          </button>
-          <button
-            type="button"
-            className="ms2-planner__preset-btn"
+          </Chip>
+          <Chip
+            selected={false}
+            showCheck={false}
+            aria-pressed={undefined}
             onClick={handleClearRestDays}
             disabled={saving || restDaysCount === 0}
           >
             Clear rest days
-          </button>
+          </Chip>
         </div>
       </div>
 

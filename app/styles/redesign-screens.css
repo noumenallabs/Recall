@@ -652,17 +652,12 @@ main.rd-bank-page {
   font-size: 13px;
   color: var(--ink-2);
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .rd-saved-filter__select {
-  min-height: 44px;
-  padding: 0 12px;
-  border-radius: var(--radius-s);
-  border: 1px solid var(--control-border);
-  background: var(--surface);
-  color: var(--ink);
+  width: auto;
   font-family: var(--font-ui);
-  font-size: 14px;
 }
 
 .rd-saved-error {
@@ -828,26 +823,26 @@ main.rd-bank-page {
   margin-top: 12px;
 }
 
-.rd-saved-manage-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 0 12px;
-  border-radius: 999px;
-  border: 1px dashed var(--control-border);
-  background: transparent;
-  color: var(--ink-2);
-  font-family: var(--font-ui);
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  transition: transform var(--dur-fast) var(--ease-out);
+.rd-saved-tags-strip .ui-chip {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
 }
 
-.rd-saved-manage-btn:hover {
+.rd-chip-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.rd-saved-manage-btn {
+  border-style: dashed;
+  background: transparent;
+  color: var(--ink-2);
+}
+
+.rd-saved-manage-btn:hover:not(:disabled) {
   border-color: var(--accent);
   color: var(--accent);
   background: var(--accent-soft);
@@ -866,18 +861,13 @@ main.rd-bank-page {
 }
 
 .rd-saved-tag-pill {
-  display: inline-flex;
-  align-items: center;
-  min-height: 26px;
-  padding: 0 10px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--surface-2);
-  color: var(--ink-2);
-  font-family: var(--font-ui);
-  font-size: 13px;
+  min-height: 36px;
+  padding: 4px 12px;
   font-weight: 500;
-  line-height: 1.2;
+  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
 }
 
 .rd-saved-tag-pill--preset {
@@ -887,25 +877,12 @@ main.rd-bank-page {
 }
 
 .rd-saved-tag-add {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 44px;
-  padding: 0 10px;
-  border-radius: 999px;
-  border: 1px dashed var(--control-border);
+  border-style: dashed;
   background: transparent;
   color: var(--ink-2);
-  font-family: var(--font-ui);
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  transition: transform var(--dur-fast) var(--ease-out);
 }
 
-.rd-saved-tag-add:hover,
+.rd-saved-tag-add:hover:not(:disabled),
 .rd-saved-tag-add[aria-expanded="true"] {
   border-color: var(--accent);
   color: var(--accent);
@@ -980,47 +957,22 @@ main.rd-bank-page {
 }
 
 .mp-tag-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  min-height: 44px;
-  padding: 0 11px;
-  border-radius: 999px;
-  border: 1px solid var(--control-border);
-  background: var(--surface);
-  color: var(--ink-2);
-  font-family: var(--font-ui);
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
-}
-
-.mp-tag-chip:hover:not(:disabled) {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.mp-tag-chip:active:not(:disabled) {
-  transform: scale(0.97);
-}
-
-.mp-tag-chip--on {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent);
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
 }
 
 .mp-tag-chip--new {
   border-style: dashed;
   background: transparent;
+  color: var(--ink-2);
 }
 
-.mp-tag-chip:disabled {
-  opacity: 0.6;
-  cursor: wait;
+.mp-tag-chip--new:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .mp-tag-bar__form {
@@ -1034,14 +986,7 @@ main.rd-bank-page {
 .mp-tag-bar__input,
 .rd-manage-tags__input {
   flex: 1 1 180px;
-  min-height: 44px;
-  padding: 0 10px;
-  border-radius: var(--radius-s);
-  border: 1px solid var(--control-border);
-  background: var(--surface);
-  color: var(--ink);
-  font-family: var(--font-ui);
-  font-size: 14px;
+  width: auto;
 }
 
 .mp-tag-bar__error,
@@ -1070,6 +1015,8 @@ main.rd-bank-page {
 
 .rd-manage-tags__title {
   margin: 0;
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
   font-size: 16px;
   font-weight: 600;
   color: var(--ink);
@@ -1128,6 +1075,8 @@ main.rd-bank-page {
   font-size: 14px;
   font-weight: 600;
   color: var(--ink);
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
 
 .rd-manage-tags__actions {
@@ -2650,6 +2599,9 @@ main.support-page {
 .support-faq-panel {
   padding: 0 var(--space-5) var(--space-5);
   animation: ui-rise var(--dur-base) var(--ease-out) both;
+
+  max-width: 65ch;
+  text-wrap: pretty;
 }
 
 .support-faq-empty {
@@ -2665,6 +2617,8 @@ main.support-page {
 
 .support-card__title {
   margin: 0;
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
   font-size: var(--text-section);
   line-height: 1.35;
   font-weight: 600;

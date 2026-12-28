@@ -2,9 +2,9 @@
 
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import Link from 'next/link';
-import {Plus} from 'lucide-react';
+import {Plus, Search} from 'lucide-react';
 import {Button, LinkButton} from '../ui/Button';
-import {Chip} from '../ui/Chip';
+import {Chip, Tag} from '../ui/Chip';
 import {EmptyState} from '../ui/EmptyState';
 import {SegmentedTabs} from '../ui/SegmentedTabs';
 import {useAnnouncer} from '../ui/LiveRegion';
@@ -926,11 +926,11 @@ export function BankHub({
             <div className="rd-saved-wrap">
               <div className="rd-saved-toolbar">
                 {savedPracticeDisabled ? (
-                  <Button variant="primary" size="md" disabled>
+                  <Button variant="primary" size="md" className="ui-num" disabled>
                     {savedPracticeLabel}
                   </Button>
                 ) : (
-                  <LinkButton href={savedPracticeHref} variant="primary" size="md">
+                  <LinkButton href={savedPracticeHref} variant="primary" size="md" className="ui-num">
                     {savedPracticeLabel}
                   </LinkButton>
                 )}
@@ -944,7 +944,7 @@ export function BankHub({
                     <label className="rd-saved-filter">
                       <span className="sr-only">Filter saved questions by subject</span>
                       <select
-                        className="rd-saved-filter__select"
+                        className="ui-input rd-saved-filter__select"
                         value={savedSubject}
                         onChange={(e) => {
                           setSavedSubject(e.target.value);
@@ -1000,14 +1000,19 @@ export function BankHub({
                     Untagged
                   </Chip>
                 ) : null}
-                <button
-                  type="button"
+                <Chip
+                  size="compact"
+                  selected={false}
+                  showCheck={false}
+                  aria-pressed={undefined}
                   className="rd-saved-manage-btn"
                   onClick={() => setManageTagsOpen(true)}
                 >
-                  <Plus size={14} aria-hidden="true" focusable="false" />
-                  <span>Manage tags</span>
-                </button>
+                  <span className="rd-chip-action">
+                    <Plus size={14} aria-hidden="true" focusable="false" />
+                    <span>Manage tags</span>
+                  </span>
+                </Chip>
               </div>
 
               {savedError ? (
@@ -1122,7 +1127,7 @@ export function BankHub({
                         <p className="rd-saved-row__stem">{formatStemPreview(item.stem)}</p>
                         <div className="rd-saved-row__tags">
                           {(itemTagsByItemId[item.itemId] ?? []).map((tagKey) => (
-                            <span
+                            <Tag
                               key={tagKey}
                               className={
                                 isPresetBookmarkTagKey(tagKey)
@@ -1131,21 +1136,26 @@ export function BankHub({
                               }
                             >
                               {resolveBookmarkTagLabel(tagKey, tagSummary.tags)}
-                            </span>
+                            </Tag>
                           ))}
-                          <button
-                            type="button"
-                            className="rd-saved-tag-add"
+                          <Chip
+                            size="compact"
+                            selected={editingTagsItemId === item.itemId}
+                            showCheck={false}
+                            aria-pressed={undefined}
                             aria-expanded={editingTagsItemId === item.itemId}
                             aria-label={tagAriaLabel}
+                            className="rd-saved-tag-add"
                             onClick={() => {
                               setEditingTagsItemId((prev) => (prev === item.itemId ? null : item.itemId));
                               setTagErrorByItemId((prev) => ({...prev, [item.itemId]: null}));
                             }}
                           >
-                            <Plus size={12} aria-hidden="true" focusable="false" />
-                            <span>Tag</span>
-                          </button>
+                            <span className="rd-chip-action">
+                              <Plus size={14} aria-hidden="true" focusable="false" />
+                              <span>Tag</span>
+                            </span>
+                          </Chip>
                         </div>
                         {editingTagsItemId === item.itemId ? (
                           <BookmarkTagBar
@@ -1231,30 +1241,16 @@ export function BankHub({
             <div className="rd-saved-wrap">
               <div className="rd-notes-toolbar">
                 {notesPracticeDisabled ? (
-                  <Button variant="primary" size="md" disabled>
+                  <Button variant="primary" size="md" className="ui-num" disabled>
                     {notesPracticeLabel}
                   </Button>
                 ) : (
-                  <LinkButton href={notesPracticeHref} variant="primary" size="md">
+                  <LinkButton href={notesPracticeHref} variant="primary" size="md" className="ui-num">
                     {notesPracticeLabel}
                   </LinkButton>
                 )}
                 <div className="rd-bank-search rd-notes-toolbar__search">
-                  <svg
-                    width="19"
-                    height="19"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="rd-bank-search__icon"
-                    aria-hidden="true"
-                  >
-                    <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z" />
-                    <path d="M20 20l-4-4" />
-                  </svg>
+                  <Search size={18} className="rd-bank-search__icon" aria-hidden="true" focusable="false" />
                   <input
                     type="search"
                     className="rd-bank-search__input"
@@ -1282,7 +1278,7 @@ export function BankHub({
                   <label className="rd-saved-filter">
                     <span className="sr-only">Filter personal notes by subject</span>
                     <select
-                      className="rd-saved-filter__select"
+                      className="ui-input rd-saved-filter__select"
                       value={notesSubject}
                       onChange={(e) => {
                         setNotesSubject(e.target.value);
@@ -1361,7 +1357,7 @@ export function BankHub({
                           </div>
                           <div className="rd-saved-row__actions">
                             {updatedLabel ? (
-                              <span className="rd-note-row__updated">{updatedLabel}</span>
+                              <span className="rd-note-row__updated ui-num">{updatedLabel}</span>
                             ) : null}
                             <button
                               ref={(el) => {

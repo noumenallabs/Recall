@@ -1051,6 +1051,7 @@ article {
   font-size: 14px;
   line-height: 20px;
   color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
 }
 
 .ui-field__error {
