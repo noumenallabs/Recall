@@ -39,6 +39,12 @@ export function isHighlightModeActive(root?: ParentNode): boolean {
   return Boolean(scope?.querySelector(HIGHLIGHT_MODE_SELECTOR));
 }
 
+/** True while the desktop question navigator popover is open over a practice set. */
+export function isQuestionNavigatorOpen(root?: ParentNode): boolean {
+  const scope = getRoot(root);
+  return Boolean(scope?.querySelector('[data-question-navigator="true"]'));
+}
+
 /** True when the event target is inside an editable form field or contenteditable region. */
 export function isEditableTarget(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false;

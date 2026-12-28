@@ -29,6 +29,7 @@ import {
   isEditableTarget,
   isExamToolTarget,
   isHighlightModeActive,
+  isQuestionNavigatorOpen,
 } from './shortcut-guards';
 import {
   SHORTCUTS_STORAGE_KEY,
@@ -435,7 +436,7 @@ export function usePracticeSession({
     function onKey(event: KeyboardEvent) {
       const target = event.target instanceof HTMLElement ? event.target : null;
       // The reading popover only blocks shortcuts while focus is inside it.
-      if (hasOpenModal() || isReadingPopoverFocused(target) || isHighlightModeActive()) return;
+      if (hasOpenModal() || isReadingPopoverFocused(target) || isHighlightModeActive() || isQuestionNavigatorOpen()) return;
       const isTextField = isEditableTarget(target);
       const isToolFocused = isExamToolTarget(target);
       const isInteractive = Boolean(target?.closest('button,a,summary'));

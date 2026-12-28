@@ -4,7 +4,7 @@ import {useEffect} from 'react';
 import type {Confidence} from '../ui/ConfidenceStrip';
 import {resolveReviewShortcut} from '../../lib/review-shortcuts.mjs';
 import {isReadingPopoverFocused} from '../../lib/reading-prefs';
-import {hasOpenModal, isEditableTarget, isExamToolTarget, isHighlightModeActive} from './shortcut-guards';
+import {hasOpenModal, isEditableTarget, isExamToolTarget, isHighlightModeActive, isQuestionNavigatorOpen} from './shortcut-guards';
 import {useShortcutsEnabled} from './usePracticeSession';
 
 export type ReviewShortcutOptions = {
@@ -44,7 +44,7 @@ export function useReviewShortcuts(options: ReviewShortcutOptions) {
     function onKeyDown(event: KeyboardEvent) {
       const target = event.target instanceof HTMLElement ? event.target : null;
       // The reading popover only blocks shortcuts while focus is inside it.
-      if (hasOpenModal() || isReadingPopoverFocused(target) || isHighlightModeActive()) return;
+      if (hasOpenModal() || isReadingPopoverFocused(target) || isHighlightModeActive() || isQuestionNavigatorOpen()) return;
       const examCalcCoexists =
         event.shiftKey &&
         !event.metaKey &&

@@ -55,6 +55,9 @@ export type PracticeStickyFooterProps = {
   sheetResetKey?: string | number;
   preview?: boolean;
 
+  canPrev?: boolean;
+  onPrev?: () => void;
+
   primaryLabel: string;
   primaryDisabled?: boolean;
   primaryLoading?: boolean;
@@ -98,6 +101,8 @@ export function PracticeStickyFooter({
   reportPanel = null,
   sheetResetKey,
   preview = false,
+  canPrev = false,
+  onPrev,
   primaryLabel,
   primaryDisabled = false,
   primaryLoading = false,
@@ -464,19 +469,52 @@ export function PracticeStickyFooter({
           </div>
         ) : null}
 
-        <Button
-          size="lg"
-          className="student-cta q2-sticky__btn"
-          disabled={primaryDisabled}
-          loading={primaryLoading}
-          onClick={handlePrimaryClick}
-          aria-keyshortcuts={primaryShortcut.aria}
-        >
-          {primaryLabel}
-          <kbd className="mp-kbd mp-kbd--btn" aria-hidden="true">
-            {primaryShortcut.label}
-          </kbd>
-        </Button>
+        {onPrev ? (
+          <div className="q2-sticky__cta-row">
+            <Button
+              variant="secondary"
+              size="lg"
+              className="q2-sticky__prev"
+              disabled={!canPrev}
+              onClick={onPrev}
+              aria-keyshortcuts={showShortcuts ? 'p' : undefined}
+            >
+              Previous
+              {showShortcuts ? (
+                <kbd className="mp-kbd" aria-hidden="true">
+                  P
+                </kbd>
+              ) : null}
+            </Button>
+            <Button
+              size="lg"
+              className="student-cta q2-sticky__btn"
+              disabled={primaryDisabled}
+              loading={primaryLoading}
+              onClick={handlePrimaryClick}
+              aria-keyshortcuts={primaryShortcut.aria}
+            >
+              {primaryLabel}
+              <kbd className="mp-kbd mp-kbd--btn" aria-hidden="true">
+                {primaryShortcut.label}
+              </kbd>
+            </Button>
+          </div>
+        ) : (
+          <Button
+            size="lg"
+            className="student-cta q2-sticky__btn"
+            disabled={primaryDisabled}
+            loading={primaryLoading}
+            onClick={handlePrimaryClick}
+            aria-keyshortcuts={primaryShortcut.aria}
+          >
+            {primaryLabel}
+            <kbd className="mp-kbd mp-kbd--btn" aria-hidden="true">
+              {primaryShortcut.label}
+            </kbd>
+          </Button>
+        )}
       </div>
 
       {hasMoreActions ? (

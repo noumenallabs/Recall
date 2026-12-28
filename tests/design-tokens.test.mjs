@@ -62,7 +62,7 @@ const MAX_RAW_FONT_SIZE = 28;
 
 const Z_INDEX_OK = /^(?:0|auto|var\(--z-[a-z0-9-]+\))$/;
 const SHADOW_OK = /^(?:none(?:\s*!important)?|var\(--(?:shadow|ring)-[a-z0-9-]+\))$/;
-const MAX_INLINE_STYLES = 21;
+const MAX_INLINE_STYLES = 20;
 const INLINE_STYLE_ALLOW = new Set(['app/opengraph-image.tsx']);
 const ZERO_INLINE_STYLE_FILES = [
   'components/student/CountdownPlanner.tsx',

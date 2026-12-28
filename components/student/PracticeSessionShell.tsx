@@ -13,7 +13,7 @@ import {MissReasonGlyph} from '../svg/ExamPrimitives';
 import {formatReviewDue, getSubmitButtonLabel} from '../../lib/practice-session';
 import {shouldFetchContrastAfterMisses} from '../../lib/custom-runs';
 import {todayLocal} from './format';
-import {FocusHeader} from './FocusHeader';
+import {FocusHeader, type FocusSegmentState} from './FocusHeader';
 import {LazyPanelBoundary, preloadWhenOnline} from './LazyPanelBoundary';
 import {PracticeStickyFooter} from './PracticeStickyFooter';
 import type {QuestionIssueDraft} from './QuestionIssueForm';
@@ -148,6 +148,10 @@ export type PracticeSessionShellProps = {
   done: number;
   current?: number;
   total: number;
+  navigableStart?: number;
+  navigableCount?: number;
+  segmentStates?: ReadonlyArray<FocusSegmentState>;
+  onSelectQuestion?: (index: number) => void;
   exitHref?: string;
   onExitClick?: (e: MouseEvent<HTMLAnchorElement>) => void;
   exitNotice?: string | null;
@@ -213,6 +217,8 @@ export type PracticeSessionShellProps = {
   skippable: boolean;
   skippableActions?: ReactNode;
   busy: boolean;
+  canPrev?: boolean;
+  onPrev?: () => void;
   onCheck: () => void;
   onNext: () => void;
   nextLabel: string;
@@ -224,6 +230,10 @@ export function PracticeSessionShell({
   done,
   current,
   total,
+  navigableStart,
+  navigableCount,
+  segmentStates,
+  onSelectQuestion,
   exitHref,
   onExitClick,
   exitNotice,
@@ -279,6 +289,8 @@ export function PracticeSessionShell({
   skippable,
   skippableActions,
   busy,
+  canPrev,
+  onPrev,
   onCheck,
   onNext,
   nextLabel,
@@ -342,17 +354,12 @@ export function PracticeSessionShell({
     setIssueForm(() => dynamic(loadQuestionIssueForm, {ssr: false, loading: PanelLoading}));
   }, []);
 
+  // Undoing an answer drops its drafts. Moving to another question keeps them, so going back restores what was typed.
   useEffect(() => {
-    setNoteDraft((prev) => (prev?.itemId === itemId ? prev : null));
-    setReportDraft((prev) => (prev?.itemId === itemId && prev?.versionId === versionId ? prev : null));
-  }, [itemId, versionId]);
-
-  useEffect(() => {
-    if (!reveal) {
-      setNoteDraft(null);
-      setReportDraft(null);
-    }
-  }, [reveal]);
+    if (reveal) return;
+    setNoteDraft((prev) => (prev?.itemId === itemId ? null : prev));
+    setReportDraft((prev) => (prev?.itemId === itemId ? null : prev));
+  }, [reveal, itemId]);
 
   const activeNoteDraft = noteDraft?.itemId === itemId ? noteDraft.text : null;
   const hasUnsavedNote = activeNoteDraft !== null && activeNoteDraft.trim() !== (resolvedNote ?? '').trim();
@@ -434,6 +441,10 @@ export function PracticeSessionShell({
           done={done}
           current={current}
           total={total}
+          navigableStart={navigableStart}
+          navigableCount={navigableCount}
+          segmentStates={segmentStates}
+          onSelectQuestion={onSelectQuestion}
           exitHref={exitHref}
           onExitClick={onExitClick}
           mode={mode}
@@ -619,6 +630,8 @@ export function PracticeSessionShell({
         reportPanel={reportPanel}
         sheetResetKey={itemId}
         preview={preview}
+        canPrev={canPrev}
+        onPrev={onPrev}
         primaryLabel={deferredLocal && !reveal ? nextLabel : reveal ? nextLabel : submitLabel}
         primaryDisabled={!deferredLocal && !reveal && !canSubmit}
         primaryLoading={deferredLocal && !reveal ? false : busy}

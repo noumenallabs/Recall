@@ -46,7 +46,7 @@ import {useStudentActions} from './actions-context';
 import {customRunHref} from '../../lib/custom-runs';
 import {useReviewShortcuts} from './useReviewShortcuts';
 import {report as reportPerf} from '../../lib/perf-client';
-import {FocusHeader} from './FocusHeader';
+import {FocusHeader, type FocusSegmentState} from './FocusHeader';
 import {LazyPanelBoundary, preloadWhenOnline} from './LazyPanelBoundary';
 import {ReviewProvenance} from './ReviewProvenance';
 import {GuestSaveSummaryStrip} from './GuestSavePrompt';
@@ -87,6 +87,19 @@ export type {SessionOrigin, SessionSecondaryAction};
 type QuizMode = 'daily' | 'diagnostic' | 'recheck' | 'blind' | 'bank';
 type Answer = {title: string; correct: boolean; sure: boolean};
 const getServerShowTimer = () => true;
+type AnsweredSnapshot = {
+  selected: number[];
+  eliminated: number[];
+  highlights: TextRange[];
+  confidence: Confidence | null;
+  reveal: Graded;
+};
+type DraftSnapshot = {
+  selected: number[];
+  eliminated: number[];
+  highlights: TextRange[];
+  confidence: Confidence | null;
+};
 
 export type BankContext = {
   filter: 'unseen' | 'wrong' | 'all';
@@ -239,6 +252,13 @@ export function QuizFlow({
   const [items, setItems] = useState<QuizItem[]>(() => (pagedRun ? pagedRun.initialItems : initialItems));
   const [answeredBefore, setAnsweredBefore] = useState(initialAnsweredBefore);
   const [index, setIndex] = useState(0);
+  const [furthestIndex, setFurthestIndex] = useState(0);
+  const [stretchStartIndex, setStretchStartIndex] = useState(0);
+  const [snapshots, setSnapshots] = useState<Record<string, AnsweredSnapshot>>({});
+  const [latestAnsweredItemId, setLatestAnsweredItemId] = useState<string | null>(null);
+  const draftsRef = useRef<Record<string, DraftSnapshot>>({});
+  // Think-time already spent per question, so going back resumes the clock instead of restarting it.
+  const elapsedByItemRef = useRef<Record<string, number | null>>({});
   const [selected, setSelected] = useState<number[]>([]);
   const [eliminated, setEliminated] = useState<number[]>([]);
   const [highlights, setHighlights] = useState<TextRange[]>([]);
@@ -490,11 +510,12 @@ export function QuizFlow({
     return () => { alive = false; };
   }, [act, checkpointOpen, currentItem, finished, preview, previewReload]);
 
-  // Reset active think-time whenever a new question is displayed.
+  // Restore a question's think-time (zero when it is new) whenever a different one is displayed.
   useEffect(() => {
-    questionElapsedMsRef.current = 0;
-    setLiveElapsedMs(0);
-    setRevealedElapsedMs(null);
+    const spentMs = currentItem ? (elapsedByItemRef.current[currentItem.itemId] ?? null) : null;
+    questionElapsedMsRef.current = spentMs ?? 0;
+    setLiveElapsedMs(spentMs ?? 0);
+    setRevealedElapsedMs(reveal ? spentMs : null);
     const activeNow = !finished && !checkpointOpen && !reveal && Boolean(currentItem);
     const visible = typeof document === 'undefined' || document.visibilityState !== 'hidden';
     getQuestionTimer().reset(activeNow && visible);
@@ -586,9 +607,59 @@ export function QuizFlow({
   }, []);
 
   const allowDeferAndUndo = !diagnosticMode;
+  const minNavigableIndex = pagedRun ? stretchStartIndex : 0;
+  const canPrev = index > minNavigableIndex && !busy && !actionBusy;
+  const canUndoCurrent = allowDeferAndUndo && Boolean(reveal) && canUndo && currentItem?.itemId === latestAnsweredItemId;
+
+  function goToIndex(targetIndex: number) {
+    if (targetIndex < minNavigableIndex || targetIndex > furthestIndex || targetIndex === index || sending.current || actionBusy) {
+      return;
+    }
+    const targetItem = items[targetIndex];
+    if (!targetItem) return;
+
+    if (currentItem && !reveal && !session.deferredLocal) {
+      draftsRef.current[currentItem.itemId] = {
+        selected: [...selected],
+        eliminated: [...eliminated],
+        highlights: [...highlights],
+        confidence,
+      };
+      elapsedByItemRef.current[currentItem.itemId] = clampElapsedMs(
+        questionElapsedMsRef.current + getQuestionTimer().peek(),
+      );
+    }
+
+    requestKey.current = null;
+    setError(null);
+    setSkippable(false);
+    setActionBanner(null);
+    setDeferredCard(null);
+    session.resetForNextQuestion();
+
+    const cached = snapshots[targetItem.itemId];
+    if (cached) {
+      setSelected([...cached.selected]);
+      setEliminated([...cached.eliminated]);
+      setHighlights([...cached.highlights]);
+      setConfidence(cached.confidence);
+      setReveal(cached.reveal);
+      session.setSyncState('saved');
+    } else {
+      const draft = draftsRef.current[targetItem.itemId];
+      setSelected(draft ? [...draft.selected] : []);
+      setEliminated(draft ? [...draft.eliminated] : []);
+      setHighlights(draft ? [...draft.highlights] : []);
+      setConfidence(draft ? draft.confidence : null);
+      setReveal(null);
+    }
+
+    focusNewQuestion.current = true;
+    setIndex(targetIndex);
+  }
 
   async function undo() {
-    if (!allowDeferAndUndo || !reveal || !canUndo || !currentItem || sending.current || actionBusy) return;
+    if (!canUndoCurrent || !currentItem || sending.current || actionBusy) return;
     sending.current = true;
     setActionBusy('undo');
     setError(null);
@@ -601,12 +672,19 @@ export function QuizFlow({
         return;
       }
       requestKey.current = null;
+      delete elapsedByItemRef.current[currentItem.itemId];
       questionElapsedMsRef.current = 0;
       setLiveElapsedMs(0);
       setRevealedElapsedMs(null);
       getQuestionTimer().reset(typeof document === 'undefined' || document.visibilityState !== 'hidden');
       setReveal(null);
       setCanUndo(false);
+      setLatestAnsweredItemId(null);
+      setSnapshots((prev) => {
+        const next = {...prev};
+        delete next[currentItem.itemId];
+        return next;
+      });
       session.resetForNextQuestion();
       setAnswers((list) => list.slice(0, -1));
       if (pagedRun) {
@@ -658,6 +736,7 @@ export function QuizFlow({
       setConfidence(deferredCard.confidence);
       setReveal(deferredCard.reveal);
       setCanUndo(Boolean(deferredCard.reveal));
+      setLatestAnsweredItemId(deferredCard.reveal ? deferredCard.item.itemId : null);
       if (pagedRun && typeof window !== 'undefined') {
         resumeCursorRef.current = deferredCard.prevResumeCursor;
         window.history.replaceState(
@@ -757,6 +836,19 @@ export function QuizFlow({
     if (!session.applyAnswerResult(payload, r, {setError, setSkippable}) || !r.ok) return;
     requestKey.current = null;
     setRevealedElapsedMs(elapsedMs);
+    setSnapshots((prev) => ({
+      ...prev,
+      [item.itemId]: {
+        selected: [...selected],
+        eliminated: [...eliminated],
+        highlights: [...highlights],
+        confidence: effectiveConfidence,
+        reveal: r.data,
+      },
+    }));
+    delete draftsRef.current[item.itemId];
+    elapsedByItemRef.current[item.itemId] = elapsedMs;
+    setLatestAnsweredItemId(item.itemId);
     setReveal(r.data);
     setCanUndo(allowDeferAndUndo);
     setActionBanner(null);
@@ -780,6 +872,11 @@ export function QuizFlow({
   }
 
   function advanceStep(reason?: 'bury' | 'suspend', preservedBanner?: SessionActionBannerData) {
+    if (index < furthestIndex && !reason) {
+      goToIndex(index + 1);
+      return;
+    }
+
     const leavingItem = items[index];
     const wasAnsweredOnline = Boolean(reveal);
     const willFinish = !pagedRun && index + 1 >= items.length;
@@ -804,9 +901,36 @@ export function QuizFlow({
       setActionBanner(null);
       setDeferredCard(null);
     }
-    setCanUndo(false);
+    if (reason === 'bury' || reason === 'suspend') {
+      setCanUndo(false);
+      setLatestAnsweredItemId(null);
+    }
     setSkippable(false);
     session.resetForNextQuestion();
+
+    if (index < furthestIndex) {
+      const nextIndex = index + 1;
+      const targetItem = items[nextIndex];
+      const cached = targetItem ? snapshots[targetItem.itemId] : undefined;
+      if (cached) {
+        setSelected([...cached.selected]);
+        setEliminated([...cached.eliminated]);
+        setHighlights([...cached.highlights]);
+        setConfidence(cached.confidence);
+        setReveal(cached.reveal);
+        session.setSyncState('saved');
+      } else {
+        const draft = targetItem ? draftsRef.current[targetItem.itemId] : undefined;
+        setSelected(draft ? [...draft.selected] : []);
+        setEliminated(draft ? [...draft.eliminated] : []);
+        setHighlights(draft ? [...draft.highlights] : []);
+        setConfidence(draft ? draft.confidence : null);
+        setReveal(null);
+      }
+      focusNewQuestion.current = true;
+      setIndex(nextIndex);
+      return;
+    }
 
     if (pagedRun) {
       const wasRevealed = Boolean(reveal);
@@ -848,6 +972,7 @@ export function QuizFlow({
 
       const nextIndex = index + 1;
       setIndex(nextIndex);
+      setFurthestIndex((prev) => Math.max(prev, nextIndex));
 
       if (stretchAnswers.length >= pagedRun.checkpointSize) {
         setCheckpointOpen(true);
@@ -859,8 +984,10 @@ export function QuizFlow({
     }
 
     if (index + 1 < items.length) {
+      const nextIndex = index + 1;
       focusNewQuestion.current = true;
-      setIndex(index + 1);
+      setIndex(nextIndex);
+      setFurthestIndex((prev) => Math.max(prev, nextIndex));
       setSelected([]);
       setEliminated([]);
       setHighlights([]);
@@ -902,7 +1029,21 @@ export function QuizFlow({
       }
     }
     const currentRemoved = next[index]?.itemId !== items[index]?.itemId;
+    const keptIds = new Set(next.map((item) => item.itemId));
+    setSnapshots((prev) => {
+      let changed = false;
+      const pruned: Record<string, AnsweredSnapshot> = {};
+      for (const [id, snap] of Object.entries(prev)) {
+        if (keptIds.has(id)) pruned[id] = snap;
+        else changed = true;
+      }
+      return changed ? pruned : prev;
+    });
+    for (const id of Object.keys(draftsRef.current)) {
+      if (!keptIds.has(id)) delete draftsRef.current[id];
+    }
     setItems(next);
+    setFurthestIndex((prev) => Math.min(prev, Math.max(0, next.length - 1)));
     setAnsweredBefore((n) => n + removed);
     if (!currentRemoved) return;
     requestKey.current = null;
@@ -1001,7 +1142,7 @@ export function QuizFlow({
     hasSelection: selected.length > 0,
     locked: Boolean(requestKey.current) || session.deferredLocal,
     canAskConfidence: true,
-    canUndo: allowDeferAndUndo && Boolean(reveal) && canUndo && !actionBusy,
+    canUndo: canUndoCurrent && !actionBusy,
     canBury: allowDeferAndUndo && !session.deferredLocal && !actionBusy,
     canSuspend: allowDeferAndUndo && !session.deferredLocal && !actionBusy,
     onSelectOption: (i) => {
@@ -1018,6 +1159,9 @@ export function QuizFlow({
     },
     onSubmit: () => { void check(); },
     onNext: () => advance(),
+    onPrev: () => {
+      if (canPrev) goToIndex(index - 1);
+    },
     onUndo: () => { void undo(); },
     onBury: () => { void defer('bury'); },
     onSuspend: () => { void defer('suspend'); },
@@ -1025,6 +1169,7 @@ export function QuizFlow({
 
   function keepGoing() {
     setStretchAnswers([]);
+    setStretchStartIndex(index);
     setCheckpointOpen(false);
     focusNewQuestion.current = true;
   }
@@ -1197,27 +1342,63 @@ export function QuizFlow({
   }
 
   const position = answeredBefore + index;
-  const progressDone = reveal || session.deferredLocal ? position + 1 : position;
+  const furthestItem = items[furthestIndex];
+  const furthestAnswered = Boolean(
+    furthestItem && (snapshots[furthestItem.itemId] || (index === furthestIndex && (reveal || session.deferredLocal))),
+  );
+  const progressDone = answeredBefore + furthestIndex + (furthestAnswered ? 1 : 0);
 
   const pagedLeft = pagedRun ? remainingAfterCurrent(items.length, index, remainingAfterLoaded) : null;
   const pagedStatus = pagedRun && pagedLeft !== null
     ? `Question ${fmt(runOffset + index + 1)} · ${fmt(pagedLeft)} left in ${pagedRun.scopeName}`
     : undefined;
   // A stretch ends at the checkpoint or when the run runs out, whichever comes first.
-  const stretchBefore = pagedRun ? Math.max(0, stretchAnswers.length - (reveal ? 1 : 0)) : 0;
+  const stretchOffset = pagedRun ? Math.max(0, index - stretchStartIndex) : 0;
+  const furthestInStretch = pagedRun ? Math.max(0, furthestIndex - stretchStartIndex) : 0;
+  const pagedLeftFromFurthest = pagedRun ? remainingAfterCurrent(items.length, furthestIndex, remainingAfterLoaded) : 0;
   const pagedStretchDone = pagedRun ? stretchAnswers.length : progressDone;
   const pagedStretchTotal = pagedRun
-    ? Math.max(1, Math.min(pagedRun.checkpointSize, stretchBefore + 1 + (pagedLeft ?? 0)))
+    ? Math.max(1, Math.min(pagedRun.checkpointSize, furthestInStretch + 1 + pagedLeftFromFurthest))
     : total;
-  const pagedStretchCurrent = pagedRun ? Math.min(stretchBefore, pagedStretchTotal - 1) : position;
+  const pagedStretchCurrent = pagedRun ? Math.min(stretchOffset, pagedStretchTotal - 1) : position;
+
+  const navigableStart = pagedRun ? 0 : answeredBefore;
+  const navigableCount = pagedRun
+    ? Math.min(pagedStretchTotal, furthestInStretch + 1)
+    : Math.min(items.length, furthestIndex + 1);
+  const segmentStates: FocusSegmentState[] = pagedRun
+    ? Array.from({length: pagedStretchTotal}, (_, i) => {
+        if (i === pagedStretchCurrent) return 'current';
+        const segItem = items[stretchStartIndex + i];
+        if (segItem && (snapshots[segItem.itemId] || (stretchStartIndex + i === index && (reveal || session.deferredLocal)))) {
+          return 'done';
+        }
+        return 'todo';
+      })
+    : Array.from({length: total}, (_, i) => {
+        if (i === position) return 'current';
+        if (i < answeredBefore) return 'done';
+        const rel = i - answeredBefore;
+        const segItem = items[rel];
+        if (segItem && (snapshots[segItem.itemId] || (rel === index && (reveal || session.deferredLocal)))) {
+          return 'done';
+        }
+        return 'todo';
+      });
+  const handleSelectQuestion = (segmentIndex: number) => {
+    const target = pagedRun ? stretchStartIndex + segmentIndex : segmentIndex - answeredBefore;
+    goToIndex(target);
+  };
 
   const hasMoreAfterCurrent = pagedRun ? (index + 1 < items.length || hasMore) : index + 1 < items.length;
-  const hittingCheckpoint = Boolean(pagedRun && stretchAnswers.length >= pagedRun.checkpointSize && hasMoreAfterCurrent);
-  const nextLabel = hittingCheckpoint
-    ? 'See checkpoint'
-    : hasMoreAfterCurrent
-      ? 'Next question'
-      : 'See result';
+  const hittingCheckpoint = Boolean(pagedRun && index >= furthestIndex && stretchAnswers.length >= pagedRun.checkpointSize && hasMoreAfterCurrent);
+  const nextLabel = index < furthestIndex
+    ? 'Next question'
+    : hittingCheckpoint
+      ? 'See checkpoint'
+      : hasMoreAfterCurrent
+        ? 'Next question'
+        : 'See result';
 
   const exitHref = resolveSessionExitHref({
     originHref: origin?.href,
@@ -1232,6 +1413,10 @@ export function QuizFlow({
       done={pagedStretchDone}
       current={Math.max(0, pagedStretchCurrent)}
       total={pagedStretchTotal}
+      navigableStart={navigableStart}
+      navigableCount={navigableCount}
+      segmentStates={segmentStates}
+      onSelectQuestion={handleSelectQuestion}
       exitHref={exitHref}
       onExitClick={pagedRun?.runId ? handleCustomExit : undefined}
       exitNotice={exitNotice}
@@ -1316,7 +1501,7 @@ export function QuizFlow({
         setActionBanner(null);
         setDeferredCard(null);
       }}
-      canUndo={allowDeferAndUndo && canUndo}
+      canUndo={canUndoCurrent}
       canBury={allowDeferAndUndo}
       canSuspend={allowDeferAndUndo}
       actionBusy={actionBusy}
@@ -1335,6 +1520,8 @@ export function QuizFlow({
         </div>
       }
       busy={busy}
+      canPrev={canPrev}
+      onPrev={() => goToIndex(index - 1)}
       onCheck={() => void check()}
       onNext={advance}
       nextLabel={nextLabel}

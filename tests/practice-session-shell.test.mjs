@@ -599,3 +599,54 @@ test('deferPracticeItem handles bury/suspend, guards concurrent locks, surfaces 
   assert.equal(sending.current, false);
   assert.equal(busyState, null);
 });
+
+test('resolveReviewShortcut maps P to prev in test and reveal phases while respecting shortcutsEnabled, shift, and locked guards', () => {
+  assert.deepEqual(resolveReviewShortcut({key: 'p'}, {phase: 'test', optionCount: 4, hasSelection: false}), {type: 'prev'});
+  assert.deepEqual(resolveReviewShortcut({key: 'P'}, {phase: 'test', optionCount: 4, hasSelection: true}), {type: 'prev'});
+  assert.deepEqual(resolveReviewShortcut({key: 'p'}, {phase: 'reveal', optionCount: 4, hasSelection: true}), {type: 'prev'});
+  assert.deepEqual(resolveReviewShortcut({key: 'P'}, {phase: 'reveal', optionCount: 4, hasSelection: true}), {type: 'prev'});
+
+  // Shift+P, shortcutsEnabled: false, locked (test), and editable targets do not trigger prev
+  assert.equal(resolveReviewShortcut({key: 'P', shiftKey: true}, {phase: 'test', optionCount: 4, hasSelection: false}), null);
+  assert.equal(resolveReviewShortcut({key: 'P', shiftKey: true}, {phase: 'reveal', optionCount: 4, hasSelection: true}), null);
+  assert.equal(resolveReviewShortcut({key: 'p'}, {phase: 'test', optionCount: 4, hasSelection: false, shortcutsEnabled: false}), null);
+  assert.equal(resolveReviewShortcut({key: 'p'}, {phase: 'reveal', optionCount: 4, hasSelection: true, shortcutsEnabled: false}), null);
+  assert.equal(resolveReviewShortcut({key: 'p'}, {phase: 'test', optionCount: 4, hasSelection: false, locked: true}), null);
+  assert.equal(resolveReviewShortcut({key: 'p', isEditableTarget: true}, {phase: 'reveal', optionCount: 4, hasSelection: true}), null);
+});
+
+test('QuizFlow, PracticeSessionShell, FocusHeader, PracticeStickyFooter, and Palette wire in-set question navigation and Previous controls', () => {
+  const quiz = src('components/student/QuizFlow.tsx');
+  assert.match(quiz, /const \[furthestIndex, setFurthestIndex\] = useState\(0\)/);
+  assert.match(quiz, /const \[snapshots, setSnapshots\] = useState<Record<string, AnsweredSnapshot>>\(\{\}\)/);
+  assert.match(quiz, /function goToIndex\(targetIndex: number\)/);
+  assert.match(quiz, /if \(index < furthestIndex && !reason\)\s*\{\s*goToIndex\(index \+ 1\);\s*return;\s*\}/);
+  assert.match(quiz, /latestAnsweredItemId/);
+  assert.match(quiz, /onPrev:\s*\(\)\s*=>\s*\{\s*if \(canPrev\) goToIndex\(index - 1\);\s*\}/);
+  assert.match(quiz, /navigableCount=\{navigableCount\}/);
+  assert.match(quiz, /segmentStates=\{segmentStates\}/);
+  assert.match(quiz, /onSelectQuestion=\{handleSelectQuestion\}/);
+
+  const shell = src('components/student/PracticeSessionShell.tsx');
+  assert.match(shell, /navigableCount\?: number/);
+  assert.match(shell, /segmentStates\?: ReadonlyArray<FocusSegmentState>/);
+  assert.match(shell, /onSelectQuestion\?: \(index: number\) => void/);
+  assert.match(shell, /canPrev\?: boolean/);
+  assert.match(shell, /onPrev\?: \(\) => void/);
+
+  const header = src('components/student/FocusHeader.tsx');
+  assert.match(header, /aria-current=\{isCurrent \? 'step' : undefined\}/);
+  assert.match(header, /<Sheet\b/);
+  assert.match(header, /<Palette\b/);
+  assert.match(header, /useContinuousBar = segmented && total > 25/);
+
+  const footer = src('components/student/PracticeStickyFooter.tsx');
+  assert.match(footer, /canPrev\?: boolean/);
+  assert.match(footer, /onPrev\?: \(\) => void/);
+  assert.match(footer, /className="q2-sticky__prev"/);
+  assert.match(footer, /aria-keyshortcuts=\{showShortcuts \? 'p' : undefined\}/);
+
+  const palette = src('components/ui/Palette.tsx');
+  assert.match(palette, /disabled\?: boolean/);
+  assert.match(palette, /disabled=\{Boolean\(item\.disabled\)\}/);
+});

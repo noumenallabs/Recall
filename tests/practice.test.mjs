@@ -1516,3 +1516,26 @@ test('daily_set preloads excluded uuid array and uses concepts covering index wi
   );
  }
 });
+
+test('QuizFlow revisited-card contract: notes, bookmarks, and non-duplicate custom-run cursor updates', async () => {
+ const quiz = await readFile(new URL('../components/student/QuizFlow.tsx', import.meta.url), 'utf8');
+ // Advancing inside history (index < furthestIndex) returns early before custom-run cursor persistence or runAnswered/stretchAnswers changes.
+ const advanceStart = quiz.indexOf('function advanceStep(');
+ assert.ok(advanceStart !== -1, 'advanceStep exists in QuizFlow');
+ const advanceBody = quiz.slice(advanceStart, advanceStart + 1800);
+ const earlyReturnIdx = advanceBody.indexOf('if (index < furthestIndex && !reason)');
+ const persistIdx = advanceBody.indexOf('persistCustomRun');
+ assert.ok(earlyReturnIdx !== -1 && earlyReturnIdx < 160, 'advanceStep short-circuits history navigation before state mutations');
+ assert.ok(persistIdx === -1 || earlyReturnIdx < persistIdx, 'history navigation never triggers duplicate persistCustomRun calls');
+
+ // Undo removes the cached snapshot and restricts undo to the latest answered card.
+ assert.match(quiz, /const canUndoCurrent = allowDeferAndUndo && Boolean\(reveal\) && canUndo && currentItem\?\.itemId === latestAnsweredItemId/);
+ assert.match(quiz, /delete next\[currentItem\.itemId\]/);
+
+ // dropSettledItems prunes cached snapshots and clamps furthestIndex when offline sync settles items.
+ const dropStart = quiz.indexOf('function dropSettledItems(');
+ assert.ok(dropStart !== -1, 'dropSettledItems exists in QuizFlow');
+ const dropBody = quiz.slice(dropStart, dropStart + 1800);
+ assert.match(dropBody, /setSnapshots\(/);
+ assert.match(dropBody, /setFurthestIndex\(/);
+});
