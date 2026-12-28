@@ -4,9 +4,13 @@ import {readdir, readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {
+  buildMockReviewPracticeHref,
+  buildMockReviewReturnHref,
   MOCK_PRACTICE_SCOPES,
+  MOCK_REVIEW_FILTERS,
   MOCK_SCOPE_TITLES,
   parseMockPracticeScope,
+  parseMockReviewFilter,
   resolveReviewPracticeAction,
 } from '../lib/mock-practice-scope.ts';
 
@@ -28,9 +32,45 @@ test('MOCK_SCOPE_TITLES preserves sure_wrong heading and defines headings for ev
   assert.equal(MOCK_SCOPE_TITLES.sure_wrong, 'Confident misses from your mock');
   assert.equal(MOCK_SCOPE_TITLES.wrong, 'Wrong answers from your mock');
   assert.equal(MOCK_SCOPE_TITLES.marked, 'Marked questions from your mock');
+  assert.equal(MOCK_SCOPE_TITLES.wrong_or_skipped, 'Wrong & skipped questions from your mock');
+  assert.equal(MOCK_SCOPE_TITLES.changed, 'Changed answers from your mock');
   for (const scope of MOCK_PRACTICE_SCOPES) {
     assert.ok(MOCK_SCOPE_TITLES[scope].length > 0, `missing heading for ${scope}`);
   }
+});
+
+test('parseMockReviewFilter and review URL helpers validate filters and preserve round-trip links', () => {
+  const sid = '00000000-0000-4000-8000-000000000001';
+  for (const filter of MOCK_REVIEW_FILTERS) {
+    assert.equal(parseMockReviewFilter(filter), filter);
+    assert.equal(parseMockReviewFilter(`  ${filter.toUpperCase()}  `), filter);
+  }
+  assert.equal(parseMockReviewFilter(undefined), 'all');
+  assert.equal(parseMockReviewFilter(null), 'all');
+  assert.equal(parseMockReviewFilter(''), 'all');
+  assert.equal(parseMockReviewFilter('bogus_filter'), 'all');
+
+  // 'all' omits returnFilter / ?filter=
+  assert.equal(
+    buildMockReviewPracticeHref(sid, 'needs_review', 'all'),
+    `/practice?mock=${sid}&scope=needs_review&from=review`,
+  );
+  assert.equal(buildMockReviewReturnHref(sid, 'all'), `/mock/review/${sid}`);
+  assert.equal(buildMockReviewReturnHref(sid, undefined), `/mock/review/${sid}`);
+  assert.equal(buildMockReviewReturnHref(sid, 'bogus'), `/mock/review/${sid}`);
+
+  // Non-'all' filters round-trip cleanly
+  assert.equal(
+    buildMockReviewPracticeHref(sid, 'slow', 'slow'),
+    `/practice?mock=${sid}&scope=slow&from=review&returnFilter=slow`,
+  );
+  assert.equal(
+    buildMockReviewPracticeHref(sid, 'changed', 'changed'),
+    `/practice?mock=${sid}&scope=changed&from=review&returnFilter=changed`,
+  );
+  assert.equal(buildMockReviewReturnHref(sid, 'slow'), `/mock/review/${sid}?filter=slow`);
+  assert.equal(buildMockReviewReturnHref(sid, 'changed'), `/mock/review/${sid}?filter=changed`);
+  assert.equal(buildMockReviewReturnHref(sid, '  RUSHED_WRONG '), `/mock/review/${sid}?filter=rushed_wrong`);
 });
 
 test('resolveReviewPracticeAction syncs label, count, helper, and scope across all filter chips', () => {
@@ -44,6 +84,7 @@ test('resolveReviewPracticeAction syncs label, count, helper, and scope across a
     slow: 7,
     rushedWrong: 4,
     needsReview: 25,
+    changed: 5,
   };
 
   const allAction = resolveReviewPracticeAction('all', counts);
@@ -77,10 +118,20 @@ test('resolveReviewPracticeAction syncs label, count, helper, and scope across a
   assert.equal(rushedAction?.scope, 'rushed_wrong');
   assert.equal(rushedAction?.label, 'Practise 4 rushed wrong questions');
 
+  const changedAction = resolveReviewPracticeAction('changed', counts);
+  assert.equal(changedAction?.scope, 'changed');
+  assert.equal(changedAction?.count, 5);
+  assert.equal(changedAction?.label, 'Practise 5 changed questions');
+  assert.equal(changedAction?.helper, 'Drills all 5 changed questions from this mock in blind practice mode');
+
   // Singular wording
   const oneWrong = resolveReviewPracticeAction('wrong', {...counts, wrong: 1});
   assert.equal(oneWrong?.label, 'Practise 1 wrong question');
   assert.equal(oneWrong?.helper, 'Drills 1 wrong question from this mock in blind practice mode');
+
+  const oneChanged = resolveReviewPracticeAction('changed', {...counts, changed: 1});
+  assert.equal(oneChanged?.label, 'Practise 1 changed question');
+  assert.equal(oneChanged?.helper, 'Drills 1 changed question from this mock in blind practice mode');
 
   // 100% score with 0 marked hides CTA on All, while empty filter chips hide CTA
   const perfect = {
@@ -93,6 +144,7 @@ test('resolveReviewPracticeAction syncs label, count, helper, and scope across a
     slow: 0,
     rushedWrong: 0,
     needsReview: 0,
+    changed: 0,
   };
   assert.equal(resolveReviewPracticeAction('all', perfect), null);
   assert.equal(resolveReviewPracticeAction('wrong', perfect), null);
@@ -100,18 +152,25 @@ test('resolveReviewPracticeAction syncs label, count, helper, and scope across a
   assert.equal(resolveReviewPracticeAction('marked', perfect), null);
   assert.equal(resolveReviewPracticeAction('slow', perfect), null);
   assert.equal(resolveReviewPracticeAction('rushed_wrong', perfect), null);
+  assert.equal(resolveReviewPracticeAction('changed', perfect), null);
   assert.equal(resolveReviewPracticeAction('correct', perfect)?.scope, 'correct');
 });
 
-test('MockReviewClient, ServerMockFlow, and practice page wire filter-synced drill sets', () => {
+test('MockReviewClient, MockReviewPage, ServerMockFlow, and practice page wire filter-synced drill sets', () => {
+  const reviewPage = readFileSync(new URL('../app/(student)/mock/review/[session]/page.tsx', import.meta.url), 'utf8');
+  assert.match(reviewPage, /parseMockReviewFilter\(sp\.filter\)/);
+  assert.match(reviewPage, /<MockReviewClient sessionId=\{session\} items=\{items\} initialFilter=\{initialFilter\} \/>/);
+
   const review = readFileSync(new URL('../components/student/MockReviewClient.tsx', import.meta.url), 'utf8');
+  assert.match(review, /initialFilter\s*=\s*'all'/);
+  assert.match(review, /window\.history\.replaceState/);
   assert.match(review, /resolveReviewPracticeAction\(filter, counts\)/);
-  assert.match(review, /href=\{`\/practice\?mock=\$\{sessionId\}&scope=\$\{practiceAction\.scope\}&from=review`\}/);
+  assert.match(review, /href=\{buildMockReviewPracticeHref\(sessionId, practiceAction\.scope, filter\)\}/);
   assert.match(review, /visible\.length > 0 \? resolveReviewPracticeAction\(filter, counts\) : null/);
 
   const result = readFileSync(new URL('../components/student/ServerMockFlow.tsx', import.meta.url), 'utf8');
   assert.match(result, /href=\{`\/practice\?mock=\$\{result\.sessionId\}&scope=wrong`\}/);
-  assert.match(result, /href=\{`\/practice\?mock=\$\{result\.sessionId\}&scope=needs_review`\}/);
+  assert.match(result, /href=\{`\/practice\?mock=\$\{result\.sessionId\}&scope=wrong_or_skipped`\}/);
   assert.match(result, /href=\{`\/practice\?mock=\$\{result\.sessionId\}&scope=sure_wrong`\}/);
 
   const practice = readFileSync(new URL('../app/(student)/practice/page.tsx', import.meta.url), 'utf8');
@@ -119,10 +178,10 @@ test('MockReviewClient, ServerMockFlow, and practice page wire filter-synced dri
   assert.match(practice, /mockMissesSet\(fromMock, 200, mockScope\)/);
   assert.match(practice, /MOCK_SCOPE_TITLES\[mockScope\]/);
   assert.match(practice, /params\.from === 'review'/);
-  assert.match(practice, /href: `\/mock\/review\/\$\{fromMock\}`/);
+  assert.match(practice, /buildMockReviewReturnHref\(fromMock, params\.returnFilter\)/);
 });
 
-test('traps.mock_misses_set supports all 8 scopes, pacing thresholds, 200-item limit, and withdrawals', async (t) => {
+test('traps.mock_misses_set supports all 10 scopes, pacing thresholds, 200-item limit, and withdrawals', async (t) => {
   const db = new PGlite();
   t.after(async () => {
     await db.close();
@@ -200,24 +259,24 @@ test('traps.mock_misses_set supports all 8 scopes, pacing thresholds, 200-item l
   await assert.rejects(call(student, 'traps.mock_misses_set($1::uuid, $2, $3)', [neetMock.sessionId, 200, 'wrong']), WRONG_STATE);
 
   // Answer pattern (key is always index 1):
-  // 0: Sure wrong, 15s (rushed_wrong, sure_wrong, wrong, needs_review)
-  // 1: Unsure wrong, 70s (slow for NEET-PG >63s, wrong, needs_review)
-  // 2: Guess wrong, 30s, marked (wrong, marked, needs_review)
-  // 3: Skipped with empty answer, 58s (skipped, needs_review; NOT slow for NEET-PG <=63s)
-  // 4: Correct, 64s, marked (correct, marked, slow, needs_review)
-  // 5: Correct, 12s (correct; NOT rushed_wrong because correct)
-  // 6: Unvisited (no mock_answers row -> skipped, needs_review)
-  // 7: Wrong, 40s (will be withdrawn after submit to test traps.published filtering)
+  // 0: Sure wrong, 15s, switched 1->0 (right_to_wrong -> changed, rushed_wrong, sure_wrong, wrong, wrong_or_skipped, needs_review)
+  // 1: Unsure wrong, 70s, switched 0->2 (wrong_to_wrong -> changed, slow for NEET-PG >63s, wrong, wrong_or_skipped, needs_review)
+  // 2: Guess wrong, 30s, marked, kept initial [3] (unchanged, wrong, marked, wrong_or_skipped, needs_review)
+  // 3: Skipped with empty answer, 58s, had initial [0] then cleared (skipped, wrong_or_skipped, needs_review; NOT changed because final is empty; NOT slow for NEET-PG <=63s)
+  // 4: Correct, 64s, marked, switched 0->1 (wrong_to_right -> changed, correct, marked, slow, needs_review; NOT in wrong_or_skipped)
+  // 5: Correct, 12s, kept initial [1] (correct; NOT changed; NOT rushed_wrong because correct)
+  // 6: Unvisited (no mock_answers row -> skipped, wrong_or_skipped, needs_review)
+  // 7: Wrong, 40s, switched 1->0 (will be withdrawn after submit to test traps.published filtering across wrong, wrong_or_skipped, and changed)
   await call(student, 'traps.save_mock_answers($1::uuid, $2::jsonb)', [
     neetMock.sessionId,
     JSON.stringify([
-      {itemIndex: 0, selectedIndices: [0], confidence: 'sure', marked: false, visited: true, elapsedMs: 15000},
-      {itemIndex: 1, selectedIndices: [2], confidence: 'unsure', marked: false, visited: true, elapsedMs: 70000},
-      {itemIndex: 2, selectedIndices: [3], confidence: 'guess', marked: true, visited: true, elapsedMs: 30000},
-      {itemIndex: 3, selectedIndices: [], confidence: null, marked: false, visited: true, elapsedMs: 58000},
-      {itemIndex: 4, selectedIndices: [1], confidence: 'sure', marked: true, visited: true, elapsedMs: 64000},
-      {itemIndex: 5, selectedIndices: [1], confidence: 'sure', marked: false, visited: true, elapsedMs: 12000},
-      {itemIndex: 7, selectedIndices: [0], confidence: 'unsure', marked: false, visited: true, elapsedMs: 40000},
+      {itemIndex: 0, selectedIndices: [0], initialSelectedIndices: [1], changeCount: 1, confidence: 'sure', marked: false, visited: true, elapsedMs: 15000},
+      {itemIndex: 1, selectedIndices: [2], initialSelectedIndices: [0], changeCount: 1, confidence: 'unsure', marked: false, visited: true, elapsedMs: 70000},
+      {itemIndex: 2, selectedIndices: [3], initialSelectedIndices: [3], changeCount: 0, confidence: 'guess', marked: true, visited: true, elapsedMs: 30000},
+      {itemIndex: 3, selectedIndices: [], initialSelectedIndices: [0], changeCount: 0, confidence: null, marked: false, visited: true, elapsedMs: 58000},
+      {itemIndex: 4, selectedIndices: [1], initialSelectedIndices: [0], changeCount: 1, confidence: 'sure', marked: true, visited: true, elapsedMs: 64000},
+      {itemIndex: 5, selectedIndices: [1], initialSelectedIndices: [1], changeCount: 0, confidence: 'sure', marked: false, visited: true, elapsedMs: 12000},
+      {itemIndex: 7, selectedIndices: [0], initialSelectedIndices: [1], changeCount: 1, confidence: 'unsure', marked: false, visited: true, elapsedMs: 40000},
     ]),
   ]);
   await call(student, 'traps.submit_mock($1::uuid)', [neetMock.sessionId]);
@@ -241,7 +300,11 @@ test('traps.mock_misses_set supports all 8 scopes, pacing thresholds, 200-item l
   assert.deepEqual(ids(await call(student, 'traps.mock_misses_set($1::uuid, $2, $3)', [neetMock.sessionId, 200, 'slow'])), [itemAt(1), itemAt(4)]);
   assert.deepEqual(ids(await call(student, 'traps.mock_misses_set($1::uuid, $2, $3)', [neetMock.sessionId, 200, 'rushed_wrong'])), [itemAt(0)]);
   assert.deepEqual(ids(await call(student, 'traps.mock_misses_set($1::uuid, $2, $3)', [neetMock.sessionId, 200, 'needs_review'])), [itemAt(0), itemAt(1), itemAt(2), itemAt(3), itemAt(4), itemAt(6)]);
+  // wrong_or_skipped excludes marked correct item 4 and withdrawn item 7.
+  assert.deepEqual(ids(await call(student, 'traps.mock_misses_set($1::uuid, $2, $3)', [neetMock.sessionId, 200, 'wrong_or_skipped'])), [itemAt(0), itemAt(1), itemAt(2), itemAt(3), itemAt(6)]);
   assert.deepEqual(ids(await call(student, 'traps.mock_misses_set($1::uuid, $2, $3)', [neetMock.sessionId, 200, 'correct'])), [itemAt(4), itemAt(5)]);
+  // changed includes right_to_wrong (0), wrong_to_wrong (1), wrong_to_right (4), excluding unchanged (2, 5), skipped-after-pick (3), unvisited (6), and withdrawn (7).
+  assert.deepEqual(ids(await call(student, 'traps.mock_misses_set($1::uuid, $2, $3)', [neetMock.sessionId, 200, 'changed'])), [itemAt(0), itemAt(1), itemAt(4)]);
 
   // Invalid scope and cross-student access are refused.
   await assert.rejects(call(student, 'traps.mock_misses_set($1::uuid, $2, $3)', [neetMock.sessionId, 200, 'bogus']), INVALID);
@@ -272,7 +335,9 @@ test('traps.mock_misses_set supports all 8 scopes, pacing thresholds, 200-item l
   const inicetSlow = await call(student, 'traps.mock_misses_set($1::uuid, $2, $3)', [inicetMock.sessionId, 200, 'slow']);
   assert.deepEqual(ids(inicetSlow), [inicetMock.items[0].itemId]);
 
-  // Zero Sure misses on this mock -> sure_wrong returns empty while wrong returns all 75.
+  // Zero Sure misses and zero changed answers on this mock -> empty sets while wrong returns all 75.
   const zeroSure = await call(student, 'traps.mock_misses_set($1::uuid, $2, $3)', [inicetMock.sessionId, 200, 'sure_wrong']);
   assert.equal(zeroSure.length, 0);
+  const zeroChanged = await call(student, 'traps.mock_misses_set($1::uuid, $2, $3)', [inicetMock.sessionId, 200, 'changed']);
+  assert.equal(zeroChanged.length, 0);
 });

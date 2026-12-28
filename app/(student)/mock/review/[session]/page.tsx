@@ -1,6 +1,7 @@
 import type {Metadata} from 'next';
 import {notFound} from 'next/navigation';
 import {mockReview, requireStudent} from '../../../../../lib/traps';
+import {parseMockReviewFilter} from '../../../../../lib/mock-practice-scope';
 import {FocusHeader} from '../../../../../components/student/FocusHeader';
 import {MockReviewClient} from '../../../../../components/student/MockReviewClient';
 import {EmptyState} from '../../../../../components/ui/EmptyState';
@@ -13,10 +14,17 @@ export const dynamic = 'force-dynamic';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /** All items from a submitted mock, Sure misses first, filterable across All, Wrong, Skipped, Marked, and Correct. */
-export default async function MockReviewPage({params}: {params: Promise<{session: string}>}) {
+export default async function MockReviewPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{session: string}>;
+  searchParams: Promise<{filter?: string}>;
+}) {
   await requireStudent();
-  const {session} = await params;
+  const [{session}, sp] = await Promise.all([params, searchParams]);
   if (!UUID.test(session)) notFound();
+  const initialFilter = parseMockReviewFilter(sp.filter);
   // Refused for an unsubmitted mock or another student's session.
   const items = await mockReview(session).catch(() => null);
   if (items === null) notFound();
@@ -33,7 +41,7 @@ export default async function MockReviewPage({params}: {params: Promise<{session
             action={<LinkButton href="/mock" variant="secondary">Back to Timed mock</LinkButton>}
           />
         ) : (
-          <MockReviewClient sessionId={session} items={items} />
+          <MockReviewClient sessionId={session} items={items} initialFilter={initialFilter} />
         )}
       </div>
     </main>

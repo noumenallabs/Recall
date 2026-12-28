@@ -17,6 +17,7 @@ import {parseBankTab} from '../../../../lib/bank-tabs';
 import {QuizFlow} from '../../../../components/student/QuizFlow';
 import {ServerMockFlow} from '../../../../components/student/ServerMockFlow';
 import {MockReviewClient} from '../../../../components/student/MockReviewClient';
+import {parseMockReviewFilter} from '../../../../lib/mock-practice-scope';
 import Landing from '../../../../components/Landing';
 import {ProgressView} from '../../../../components/student/ProgressView';
 import OnboardingFlow from '../../../../components/student/OnboardingFlow';
@@ -709,6 +710,7 @@ function screen(name: string, query: Record<string, string | string[] | undefine
           <MockReviewClient
             sessionId="00000000-0000-4000-8000-000000000001"
             items={MOCK_REVIEW_ITEMS}
+            initialFilter={parseMockReviewFilter(q('filter'))}
             preview
           />
         </div>

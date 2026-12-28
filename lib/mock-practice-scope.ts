@@ -6,7 +6,9 @@ export type MockPracticeScope =
   | 'slow'
   | 'rushed_wrong'
   | 'needs_review'
-  | 'correct';
+  | 'wrong_or_skipped'
+  | 'correct'
+  | 'changed';
 
 export type MockReviewFilter =
   | 'all'
@@ -26,7 +28,20 @@ export const MOCK_PRACTICE_SCOPES: ReadonlyArray<MockPracticeScope> = [
   'slow',
   'rushed_wrong',
   'needs_review',
+  'wrong_or_skipped',
   'correct',
+  'changed',
+];
+
+export const MOCK_REVIEW_FILTERS: ReadonlyArray<MockReviewFilter> = [
+  'all',
+  'wrong',
+  'skipped',
+  'marked',
+  'correct',
+  'slow',
+  'rushed_wrong',
+  'changed',
 ];
 
 export const MOCK_SCOPE_TITLES: Record<MockPracticeScope, string> = {
@@ -37,7 +52,9 @@ export const MOCK_SCOPE_TITLES: Record<MockPracticeScope, string> = {
   slow: 'Slow questions from your mock',
   rushed_wrong: 'Rushed wrong answers from your mock',
   needs_review: 'Questions to review from your mock',
+  wrong_or_skipped: 'Wrong & skipped questions from your mock',
   correct: 'Correct answers from your mock',
+  changed: 'Changed answers from your mock',
 };
 
 export function parseMockPracticeScope(raw?: string | null): MockPracticeScope {
@@ -47,6 +64,29 @@ export function parseMockPracticeScope(raw?: string | null): MockPracticeScope {
     if (scope === normalized) return scope;
   }
   return 'sure_wrong';
+}
+
+export function parseMockReviewFilter(raw?: string | null): MockReviewFilter {
+  if (typeof raw !== 'string' || !raw) return 'all';
+  const normalized = raw.trim().toLowerCase();
+  for (const filter of MOCK_REVIEW_FILTERS) {
+    if (filter === normalized) return filter;
+  }
+  return 'all';
+}
+
+export function buildMockReviewPracticeHref(
+  sessionId: string,
+  scope: MockPracticeScope,
+  filter: MockReviewFilter,
+): string {
+  const base = `/practice?mock=${sessionId}&scope=${scope}&from=review`;
+  return filter === 'all' ? base : `${base}&returnFilter=${filter}`;
+}
+
+export function buildMockReviewReturnHref(sessionId: string, returnFilter?: string | null): string {
+  const validated = parseMockReviewFilter(returnFilter);
+  return validated === 'all' ? `/mock/review/${sessionId}` : `/mock/review/${sessionId}?filter=${validated}`;
 }
 
 export type MockReviewCounts = {
@@ -59,6 +99,7 @@ export type MockReviewCounts = {
   slow: number;
   rushedWrong: number;
   needsReview: number;
+  changed: number;
 };
 
 export type ReviewPracticeAction = {
@@ -83,9 +124,15 @@ export function resolveReviewPracticeAction(
   counts: MockReviewCounts,
 ): ReviewPracticeAction | null {
   switch (filter) {
-    // Changed answers are for reading back, so this view has no matching practice set.
-    case 'changed':
-      return null;
+    case 'changed': {
+      if (counts.changed <= 0) return null;
+      return {
+        scope: 'changed',
+        count: counts.changed,
+        label: `Practise ${counts.changed} changed ${questionWord(counts.changed)}`,
+        helper: drillPrefix(counts.changed, 'changed'),
+      };
+    }
     case 'all': {
       if (counts.needsReview <= 0) return null;
       const n = counts.needsReview;

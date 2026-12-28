@@ -1,7 +1,7 @@
 import {Suspense} from 'react';
 import type {Metadata} from 'next';
 import {daily, dailyExtra, home, mockMissesSet, practiceItem, queueSet, recheckDroppedSet, requireStudent, SUBJECTS, type QueueName} from '../../../lib/traps';
-import {MOCK_SCOPE_TITLES, parseMockPracticeScope} from '../../../lib/mock-practice-scope';
+import {buildMockReviewReturnHref, MOCK_SCOPE_TITLES, parseMockPracticeScope} from '../../../lib/mock-practice-scope';
 import {authConfig} from '../../../lib/session';
 import {QuizFlow} from '../../../components/student/QuizFlow';
 import {ClearOfflineDailyPack} from '../../../components/student/ClearOfflineDailyPack';
@@ -29,7 +29,7 @@ function parseQueue(raw?: string): QueueName | null {
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-type PracticeParams = {extra?: string; queue?: string; subject?: string; mock?: string; scope?: string; from?: string; recheck?: string; item?: string};
+type PracticeParams = {extra?: string; queue?: string; subject?: string; mock?: string; scope?: string; from?: string; returnFilter?: string; recheck?: string; item?: string};
 
 async function PracticeContent({params}: {params: PracticeParams}) {
   const cfg = authConfig();
@@ -75,7 +75,7 @@ async function PracticeContent({params}: {params: PracticeParams}) {
     const title = mockScope ? MOCK_SCOPE_TITLES[mockScope] : 'Sure at baseline, missed on day 30';
     const back = fromMock
       ? params.from === 'review'
-        ? {href: `/mock/review/${fromMock}`, label: 'Back to Mock review'}
+        ? {href: buildMockReviewReturnHref(fromMock, params.returnFilter), label: 'Back to Mock review'}
         : {href: '/mock', label: 'Back to Timed mock'}
       : {href: '/progress', label: 'Back to Mark sheet'};
     if (items.length === 0) {
