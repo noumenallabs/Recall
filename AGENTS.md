@@ -41,6 +41,15 @@ This repository uses [Lefthook](lefthook.yml) to run fast static checks in paral
 - **Fail-open safety**: every push to `main` (a green run there allows a deploy), `workflow_dispatch`, empty or unresolvable diff bases (e.g. rebased pushes to `main`), and edits to `.github/workflows/ci.yml` set `app=true` and `video=true` so full verification runs unconditionally.
 - **`local-gate`**: runs with `if: always()` and fails if `changes` did not succeed or if any job failed, was cancelled, or was skipped while its gate output was `true`.
 
+### Production deployment guardrails
+
+`.github/workflows/deploy.yml` runs a pre-deploy `verify` job (without access to the `production` environment or Vercel secrets) before `deploy` (`needs: verify`):
+
+- **Manual `workflow_dispatch` runs**: `verify` fails fast unless `github.ref == 'refs/heads/main'` and `github.sha` has a completed `Recall checks` workflow run on `main` with `conclusion == 'success'`.
+- **Automatic `workflow_run` runs**: `verify` preserves the existing checks requiring a completed `push` run of `Recall checks` from `github.repository` on `main` with `conclusion == 'success'`.
+- **GitHub `production` environment requirement**: Repo Settings → Environments → `production` must enforce a `main`-only `deployment_branch_policy` (`custom_branch_policies: true` with branch pattern `main`) alongside `required_reviewers`, because workflow changes alone cannot prevent a feature branch from altering its own workflow copy before requesting environment secrets.
+- **Permissions**: `.github/workflows/deploy.yml` stays read-only (`contents: read` and `actions: read`).
+
 ### Fast static checks
 
 Run these before committing UI, library, TypeScript, or workflow changes:
@@ -49,6 +58,7 @@ Run these before committing UI, library, TypeScript, or workflow changes:
 node --test tests/design-tokens.test.mjs
 node --test tests/ux-contracts.test.mjs
 node --test tests/workflow-pinning.test.mjs
+node --test tests/deploy-workflow.test.mjs
 npm run typecheck
 ```
 
