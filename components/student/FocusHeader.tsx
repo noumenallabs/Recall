@@ -1,14 +1,23 @@
-import type {MouseEvent} from 'react';
+'use client';
+
+import {useEffect, useId, useLayoutEffect, useRef, useState, type MouseEvent} from 'react';
 import Link from 'next/link';
-import {X} from 'lucide-react';
+import {Check, ChevronDown, X} from 'lucide-react';
 import type {SessionMode} from '../svg/ExamPrimitives';
+import {Palette, type PaletteItem} from '../ui/Palette';
+import {Sheet} from '../ui/Sheet';
 import {ExamTools} from './ExamTools';
 import {ReadingControlsButton} from './ReadingControlsButton';
+
+export type FocusSegmentState = 'done' | 'current' | 'todo';
+
+const NAV_SHEET_FALLBACK_FOCUS = ['.q2-header__count-trigger', 'main', '[role="main"]', 'h1'] as const;
 
 /**
  * Round 2 paper header (56px):
  * X close button (44px, "Leave paper", or "Leave baseline" on the baseline), segmented progress strip (4px tall, 3px gaps:
- * done --accent, current --ink, rest --line), "{n}/{total}" count, and compact Labs/Calc exam-tool toggles on the right.
+ * done --accent, current --ink, rest --line), "{n}/{total}" count (interactive navigator trigger when onSelectQuestion is provided),
+ * and compact Labs/Calc exam-tool toggles on the right.
  * For paged runs, displays the run status ("Question 34 · 1,218 left in Medicine") alongside the stretch bar.
  */
 export function FocusHeader({
@@ -21,6 +30,10 @@ export function FocusHeader({
   mode,
   runStatus,
   showTools,
+  navigableStart = 0,
+  navigableCount,
+  segmentStates,
+  onSelectQuestion,
 }: {
   label: string;
   done?: number;
@@ -35,12 +48,281 @@ export function FocusHeader({
   runStatus?: string;
   /** Show Labs and Calc exam-tool toggles. Defaults to true when progress is shown (active sessions). */
   showTools?: boolean;
+  /** Zero-based segment index where interactive navigation begins (e.g. answeredBefore). Defaults to 0. */
+  navigableStart?: number;
+  /** Number of navigable questions starting at navigableStart (inclusive of furthest reached). */
+  navigableCount?: number;
+  /** Optional explicit visual state per segment (0..total-1). */
+  segmentStates?: ReadonlyArray<FocusSegmentState>;
+  /** Called with the 0-based segment index when the learner picks a question from the header navigator. */
+  onSelectQuestion?: (index: number) => void;
 }) {
   const segmented = done !== undefined && total !== undefined && total > 0;
   const toolsVisible = showTools ?? segmented;
-  const currentNum = segmented ? Math.min((current ?? done) + 1, total) : 0;
+  const activeIndex = segmented ? Math.min(Math.max(0, current ?? done), total - 1) : 0;
+  const currentNum = segmented ? activeIndex + 1 : 0;
   const useContinuousBar = segmented && total > 25;
   const ratio = segmented ? Math.min(1, Math.max(0, done / total)) : 0;
+
+  const navCount = navigableCount ?? 0;
+  const interactive = segmented && Boolean(onSelectQuestion) && navCount > 0;
+  const navEnd = navigableStart + navCount;
+  const isNavigable = (i: number) => interactive && i >= navigableStart && i < navEnd;
+  const getSegmentState = (i: number): FocusSegmentState =>
+    segmentStates?.[i] ?? (i === activeIndex ? 'current' : i < (done ?? 0) ? 'done' : 'todo');
+
+  const [navOpen, setNavOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+  const navPopoverId = useId();
+  const navWrapRef = useRef<HTMLDivElement | null>(null);
+  const navPopoverRef = useRef<HTMLDivElement | null>(null);
+  const navTriggerRef = useRef<HTMLButtonElement | null>(null);
+
+  const useSheet = useContinuousBar || isMobile;
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia('(max-width: 639px)');
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
+  useEffect(() => {
+    if (!navOpen || useSheet) return;
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopPropagation();
+        setNavOpen(false);
+        navTriggerRef.current?.focus();
+      }
+    }
+
+    function onPointerDown(event: PointerEvent) {
+      const target = event.target as Node | null;
+      if (target && navWrapRef.current && !navWrapRef.current.contains(target)) {
+        setNavOpen(false);
+      }
+    }
+
+    document.addEventListener('keydown', onKeyDown, true);
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown, true);
+      document.removeEventListener('pointerdown', onPointerDown);
+    };
+  }, [navOpen, useSheet]);
+
+  useLayoutEffect(() => {
+    const panel = navPopoverRef.current;
+    if (!navOpen || useSheet || !panel) return;
+    const place = () => {
+      panel.style.translate = 'none';
+      const box = panel.getBoundingClientRect();
+      const width = document.documentElement.clientWidth;
+      const shift = box.left < 16 ? 16 - box.left : Math.min(0, width - 16 - box.right);
+      panel.style.translate = `${shift}px 0`;
+    };
+    place();
+    window.addEventListener('resize', place);
+    return () => window.removeEventListener('resize', place);
+  }, [navOpen, useSheet]);
+
+  function selectQuestion(targetIndex: number) {
+    setNavOpen(false);
+    onSelectQuestion?.(targetIndex);
+  }
+
+  function renderProgressTrack(valuetext: string) {
+    if (!segmented) return null;
+    if (useContinuousBar) {
+      return (
+        <div
+          role="progressbar"
+          aria-label={label}
+          aria-valuemin={0}
+          aria-valuemax={total}
+          aria-valuenow={done}
+          aria-valuetext={valuetext}
+          className="q2-header__bar"
+        >
+          <span className="q2-header__bar-fill" style={{transform: `scaleX(${ratio})`}} />
+        </div>
+      );
+    }
+
+    return (
+      <div
+        role={interactive ? 'group' : 'progressbar'}
+        aria-label={interactive ? `${label}, ${valuetext}` : label}
+        aria-valuemin={interactive ? undefined : 0}
+        aria-valuemax={interactive ? undefined : total}
+        aria-valuenow={interactive ? undefined : done}
+        aria-valuetext={interactive ? undefined : valuetext}
+        className="q2-header__segments"
+        style={{gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))`}}
+      >
+        {Array.from({length: total}, (_, i) => {
+          const state = getSegmentState(i);
+          const isCurrent = i === activeIndex;
+          if (isNavigable(i)) {
+            const stateDesc = isCurrent ? 'current' : state === 'done' ? 'answered' : 'visited';
+            return (
+              <button
+                key={i}
+                type="button"
+                className="q2-header__seg-btn"
+                data-state={state}
+                aria-current={isCurrent ? 'step' : undefined}
+                aria-label={`Question ${i + 1}, ${stateDesc}`}
+                onClick={() => selectQuestion(i)}
+              >
+                <span className="q2-header__seg" data-state={state} aria-hidden="true" />
+              </button>
+            );
+          }
+          return <span key={i} className="q2-header__seg" data-state={state} />;
+        })}
+      </div>
+    );
+  }
+
+  const paletteItems: PaletteItem[] =
+    interactive && useSheet && navOpen && segmented
+      ? Array.from({length: total}, (_, i) => {
+          const state = getSegmentState(i);
+          const canJump = isNavigable(i);
+          return {
+            index: i,
+            label: String(i + 1),
+            answered: state === 'done',
+            marked: false,
+            visited: canJump || state === 'done',
+            disabled: !canJump,
+          };
+        })
+      : [];
+
+  function renderCountControl() {
+    if (!segmented) return null;
+    if (!interactive) {
+      return (
+        <span className="q2-header__count ui-num" aria-hidden="true">
+          {currentNum}/{total}
+        </span>
+      );
+    }
+
+    return (
+      <div className="q2-nav" ref={navWrapRef}>
+        <button
+          ref={navTriggerRef}
+          type="button"
+          className="q2-header__count-trigger ui-num"
+          aria-haspopup="dialog"
+          aria-expanded={navOpen}
+          aria-controls={useSheet ? undefined : navPopoverId}
+          aria-label={`${currentNum}/${total}, open question navigator`}
+          onClick={() => setNavOpen((v) => !v)}
+        >
+          <span className="q2-header__count-pill">
+            <span>
+              {currentNum}/{total}
+            </span>
+            <ChevronDown size={14} strokeWidth={2} aria-hidden="true" focusable="false" />
+          </span>
+        </button>
+
+        {navOpen && !useSheet ? (
+          <div
+            id={navPopoverId}
+            role="dialog"
+            aria-label="Question navigator"
+            data-question-navigator="true"
+            ref={navPopoverRef}
+            className="q2-nav__popover"
+          >
+            <div className="q2-nav__head">
+              <span className="q2-nav__title">Question navigator</span>
+              <span className="q2-nav__meta ui-num">
+                {done} of {total} done
+              </span>
+            </div>
+            <div className="q2-nav__grid">
+              {Array.from({length: total}, (_, i) => {
+                const state = getSegmentState(i);
+                const isCurrent = i === activeIndex;
+                const isAnswered = state === 'done';
+                const canJump = isNavigable(i);
+                const cellState = isCurrent ? 'current' : isAnswered ? 'done' : 'todo';
+                const labelState = isCurrent ? 'current' : isAnswered ? 'answered' : 'upcoming';
+                return (
+                  <button
+                    key={i}
+                    type="button"
+                    className="q2-nav__cell ui-num"
+                    data-state={cellState}
+                    aria-current={isCurrent ? 'step' : undefined}
+                    aria-label={`Question ${i + 1}, ${labelState}`}
+                    disabled={!canJump}
+                    onClick={() => selectQuestion(i)}
+                  >
+                    <span>{i + 1}</span>
+                    {isAnswered && !isCurrent ? (
+                      <Check size={13} strokeWidth={2.2} aria-hidden="true" focusable="false" />
+                    ) : null}
+                  </button>
+                );
+              })}
+            </div>
+            <div className="q2-nav__legend" aria-hidden="true">
+              <span className="q2-nav__legend-item">
+                <i className="q2-nav__dot" data-state="done" />
+                Answered
+              </span>
+              <span>·</span>
+              <span className="q2-nav__legend-item">
+                <i className="q2-nav__dot" data-state="current" />
+                Current
+              </span>
+              <span>·</span>
+              <span className="q2-nav__legend-item">
+                <i className="q2-nav__dot" data-state="todo" />
+                Upcoming
+              </span>
+            </div>
+          </div>
+        ) : null}
+
+        {useSheet ? (
+          <Sheet
+            open={navOpen}
+            onClose={() => setNavOpen(false)}
+            title="Question navigator"
+            className="q2-nav-sheet"
+            fallbackFocusSelector={NAV_SHEET_FALLBACK_FOCUS}
+          >
+            {navOpen ? (
+              <div className="q2-nav-sheet__body">
+                <p className="q2-nav-sheet__meta ui-num">
+                  {done} of {total} done
+                </p>
+                <Palette
+                  items={paletteItems}
+                  currentIndex={activeIndex}
+                  showFilters={false}
+                  onSelect={(targetIndex) => selectQuestion(targetIndex)}
+                />
+              </div>
+            ) : null}
+          </Sheet>
+        ) : null}
+      </div>
+    );
+  }
 
   return (
     <header className={`q2-header${runStatus ? ' q2-header--paged' : ''}`}>
@@ -55,64 +337,14 @@ export function FocusHeader({
       {runStatus ? (
         <div className="q2-header__run">
           <p className="q2-header__run-status ui-num">{runStatus}</p>
-          {segmented ? (
-            useContinuousBar ? (
-              <div
-                role="progressbar"
-                aria-label={label}
-                aria-valuemin={0}
-                aria-valuemax={total}
-                aria-valuenow={done}
-                aria-valuetext={`${done} of ${total} in this stretch`}
-                className="q2-header__bar"
-              >
-                <span className="q2-header__bar-fill" style={{transform: `scaleX(${ratio})`}} />
-              </div>
-            ) : (
-              <div
-                role="progressbar"
-                aria-label={label}
-                aria-valuemin={0}
-                aria-valuemax={total}
-                aria-valuenow={done}
-                aria-valuetext={`${done} of ${total} in this stretch`}
-                className="q2-header__segments"
-                style={{gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))`}}
-              >
-                {Array.from({length: total}, (_, i) => {
-                  const state = i < done ? 'done' : i === done ? 'current' : 'todo';
-                  return <span key={i} className="q2-header__seg" data-state={state} />;
-                })}
-              </div>
-            )
-          ) : null}
+          {renderProgressTrack(`${done} of ${total} in this stretch`)}
         </div>
       ) : null}
-      {runStatus && segmented ? (
-        <span className="q2-header__count ui-num" aria-hidden="true">
-          {currentNum}/{total}
-        </span>
-      ) : null}
+      {runStatus && segmented ? renderCountControl() : null}
       {!runStatus && segmented ? (
         <>
-          <div
-            role="progressbar"
-            aria-label={label}
-            aria-valuemin={0}
-            aria-valuemax={total}
-            aria-valuenow={done}
-            aria-valuetext={`${done} of ${total} done`}
-            className="q2-header__segments"
-            style={{gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))`}}
-          >
-            {Array.from({length: total}, (_, i) => {
-              const state = i < done ? 'done' : i === done ? 'current' : 'todo';
-              return <span key={i} className="q2-header__seg" data-state={state} />;
-            })}
-          </div>
-          <span className="q2-header__count ui-num" aria-hidden="true">
-            {currentNum}/{total}
-          </span>
+          {renderProgressTrack(`${done} of ${total} done`)}
+          {renderCountControl()}
         </>
       ) : null}
       <div className="q2-header__actions">

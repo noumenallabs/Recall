@@ -445,3 +445,107 @@ test('MockReviewClient supports J/N and K/P card navigation and respects note ed
   await page.keyboard.press('j');
   await expect(cards.nth(0)).not.toBeFocused();
 });
+
+test('QuizFlow supports in-set question navigator, Previous button and P shortcut, note/bookmark edits on revisited cards, and >25 item navigator sheet', async ({page}, info) => {
+  await page.goto('/preview/practice', {waitUntil: 'networkidle'});
+  await expect(page.getByText('Fixture question 1:')).toBeVisible();
+
+  // Previous is disabled on the first question of this session.
+  const prevBtn = page.getByRole('button', {name: /^Previous/});
+  await expect(prevBtn).toBeDisabled();
+  await expect(prevBtn).toHaveAttribute('aria-keyshortcuts', 'p');
+
+  // Answer Q1 (8/10) and advance to Q2 (9/10).
+  await page.keyboard.press('1');
+  await page.keyboard.press('s');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.student-reveal__verdict')).toBeVisible();
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('Fixture question 2:')).toBeVisible();
+  await expect(prevBtn).toBeEnabled();
+
+  // Answer Q2 (9/10).
+  await page.keyboard.press('2');
+  await page.keyboard.press('u');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.student-reveal__verdict')).toBeVisible();
+  await expect(page.getByRole('button', {name: /Undo/})).toBeVisible();
+
+  // Jump back to Q1 using the P shortcut: Q1's revealed explanation is restored, and Undo is disabled/hidden because Q2 is the latest answered card.
+  await page.keyboard.press('p');
+  await expect(page.getByText('Fixture question 1:')).toBeVisible();
+  await expect(page.locator('.student-reveal__verdict')).toBeVisible();
+  await expect(page.getByRole('button', {name: /Undo/})).toHaveCount(0);
+
+  // Edit bookmark and note on revisited Q1.
+  const saveBtn = page.getByRole('button', {name: /Save/});
+  await saveBtn.click();
+  await expect(saveBtn).toHaveAttribute('aria-pressed', 'true');
+
+  await page.getByRole('button', {name: /^More/}).click();
+  const moreDialog = page.getByRole('dialog');
+  await moreDialog.getByRole('button', {name: /Add note/}).click();
+  const noteInput = moreDialog.locator('textarea');
+  await noteInput.fill('Revisited Q1 personal note');
+  await moreDialog.getByRole('button', {name: /Save & close/}).click();
+  await expect(moreDialog).toHaveCount(0);
+  await expect(page.getByText('Revisited Q1 personal note')).toBeVisible();
+  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+
+  // Jump forward to Q2 via Next question (Enter) and confirm Undo is back on Q2.
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('Fixture question 2:')).toBeVisible();
+  await expect(page.locator('.student-reveal__verdict')).toBeVisible();
+  await expect(page.getByRole('button', {name: /Undo/})).toBeVisible();
+
+  // Jump back to Q1 via the header navigator trigger and verify bookmark + note persisted.
+  const navTrigger = page.getByRole('button', {name: /open question navigator/i});
+  await navTrigger.click();
+  const navDialog = page.getByRole('dialog', {name: 'Question navigator'});
+  await expect(navDialog).toBeVisible();
+
+  // Upcoming Q10 is disabled in the navigator.
+  await expect(navDialog.getByRole('button', {name: /Question 10/})).toBeDisabled();
+
+  // Capture desktop & mobile screenshots with the navigator open.
+  await page.screenshot({path: `/tmp/quizflow-navigator-${info.project.name}.png`, fullPage: false});
+
+  // Verify accessibility with the navigator open.
+  const navAxe = await new AxeBuilder({page}).analyze();
+  expect(navAxe.violations.map((v) => v.id)).toEqual([]);
+
+  // Click Question 8 (Q1) in the navigator.
+  await navDialog.getByRole('button', {name: /Question 8/}).click();
+  await expect(navDialog).toBeHidden();
+  await expect(page.getByText('Fixture question 1:')).toBeVisible();
+  await expect(page.getByRole('button', {name: /Save/})).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByText('Revisited Q1 personal note')).toBeVisible();
+
+  // Clicking a visited progress segment jumps forward to Q2 (Question 9).
+  await page.getByRole('button', {name: /Question 9, answered/}).click();
+  await expect(page.getByText('Fixture question 2:')).toBeVisible();
+
+  // Verify >25-item set uses the continuous bar and opens the navigator Sheet with Palette.
+  await page.goto('/preview/practice?size=30', {waitUntil: 'networkidle'});
+  await expect(page.locator('.q2-header__bar')).toBeVisible();
+  await expect(page.locator('.q2-header__segments')).toHaveCount(0);
+
+  // Answer Q1 and advance to Q2.
+  await page.keyboard.press('1');
+  await page.keyboard.press('s');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.student-reveal__verdict')).toBeVisible();
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('Fixture question 2:')).toBeVisible();
+
+  // Open the >25 navigator Sheet and jump back to Q1 via Palette.
+  await page.getByRole('button', {name: /open question navigator/i}).click();
+  const sheetDialog = page.getByRole('dialog', {name: 'Question navigator'});
+  await expect(sheetDialog).toBeVisible();
+  await expect(sheetDialog.locator('.mp-palette')).toBeVisible();
+  await expect(sheetDialog.getByRole('button', {name: /Question 30,/})).toBeDisabled();
+  await sheetDialog.getByRole('button', {name: /Question 1,/}).click();
+  await expect(sheetDialog).toBeHidden();
+  await expect(page.getByText('Fixture question 1:')).toBeVisible();
+  await expect(page.locator('.student-reveal__verdict')).toBeVisible();
+});

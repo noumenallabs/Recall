@@ -661,8 +661,28 @@ function screen(name: string, query: Record<string, string | string[] | undefine
       return <QuizFlow mode="blind" items={QUIZ} preview />;
     case 'contrast':
       return <ContrastCardView card={CONTRAST_CARD} preview />;
-    case 'practice':
+    case 'practice': {
+      if (q('size') === '30') {
+        const longQuiz: QuizItem[] = Array.from({length: 30}, (_, idx) => {
+          const nIdx = idx + 1;
+          const hex = String(nIdx).padStart(2, '0');
+          return {
+            itemId: `00000000-0000-4000-8000-0000000000${hex}`,
+            versionId: `11111111-0000-4000-8000-0000000000${hex}`,
+            selectionKind: 'single',
+            reviewedAt: null,
+            conceptId: `FIX-${nIdx}`,
+            title: `Fixture concept ${nIdx}`,
+            subject: 'Fixture subject',
+            stem: `Fixture question ${nIdx}: which option is the placeholder answer?`,
+            options: ['Fixture option one', 'Fixture option two', 'Fixture option three', 'Fixture option four'],
+            reviewBasis: 'ai',
+          };
+        });
+        return <QuizFlow mode="daily" items={longQuiz} answeredBefore={0} preview />;
+      }
       return <QuizFlow mode="daily" items={QUIZ} answeredBefore={7} preview />;
+    }
     case 'diagnostic':
       return <QuizFlow mode="diagnostic" items={QUIZ} preview />;
     case 'recheck':

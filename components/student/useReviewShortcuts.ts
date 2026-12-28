@@ -52,7 +52,7 @@ export function useReviewShortcuts(options: ReviewShortcutOptions) {
     if (!options.enabled) return;
 
     function onKeyDown(event: KeyboardEvent) {
-      if (document.querySelector('[data-reading-popover="true"]')) return;
+      if (document.querySelector('[data-reading-popover="true"],[data-question-navigator="true"]')) return;
       const target = event.target instanceof HTMLElement ? event.target : null;
       const examCalcCoexists =
         event.shiftKey &&

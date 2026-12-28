@@ -18,6 +18,7 @@ export type PaletteItem = {
   answered: boolean;
   marked: boolean;
   visited?: boolean;
+  disabled?: boolean;
 };
 
 export type PaletteFilter =
@@ -168,7 +169,10 @@ export const Palette = memo(function Palette({items, currentIndex, onSelect, sho
                   data-marked={item.marked ? 'true' : 'false'}
                   aria-current={isCurrent ? 'true' : undefined}
                   aria-label={`Question ${num}, ${stateWords}`}
-                  onClick={() => onSelect(item.index)}
+                  disabled={Boolean(item.disabled)}
+                  onClick={() => {
+                    if (!item.disabled) onSelect(item.index);
+                  }}
                 >
                   <span>{num}</span>
                   {state === 'answered-marked' ? (
