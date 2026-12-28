@@ -1,6 +1,6 @@
 'use client';
 
-import {useCallback, useEffect, useState, type MouseEvent, type ReactNode, type Ref} from 'react';
+import {useCallback, useEffect, useRef, useState, type MouseEvent, type ReactNode, type Ref} from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import {Button, LinkButton} from '../ui/Button';
@@ -18,6 +18,7 @@ import {LazyPanelBoundary, preloadWhenOnline} from './LazyPanelBoundary';
 import {PracticeStickyFooter} from './PracticeStickyFooter';
 import type {QuestionIssueDraft} from './QuestionIssueForm';
 import {QuestionView, SourcesList, reviewSources} from './QuestionView';
+import type {HighlightSyncStatus} from './useQuestionHighlights';
 import {useShortcutsEnabled} from './shortcuts-pref';
 import {SessionActionBanner, type SessionActionBannerData} from './SessionActionBanner';
 import type {PracticeSessionShellBundle} from './usePracticeSession';
@@ -176,6 +177,8 @@ export type PracticeSessionShellProps = {
   selected: number[];
   eliminated?: readonly number[];
   highlights?: readonly TextRange[];
+  rationaleHighlights?: Readonly<Record<string, readonly TextRange[]>>;
+  highlightSyncStatus?: HighlightSyncStatus;
   multiple: boolean;
   stemRef?: Ref<HTMLHeadingElement>;
   stemLabel: string;
@@ -186,6 +189,10 @@ export type PracticeSessionShellProps = {
   onSelect: (index: number) => void;
   onToggleEliminate?: (index: number) => void;
   onChangeHighlights?: (next: TextRange[]) => void;
+  onChangeRationaleHighlights?: (optionIndex: number, next: TextRange[]) => void;
+  onAddToNote?: (selectedText: string, currentDraft?: string | null) => void;
+  noteCaptureNotice?: string | null;
+  noteAppendRequest?: {id: number; itemId: string; text: string; message?: string | null} | null;
   onConfidence: (value: Confidence) => void;
   reveal: Graded | null;
   exam?: 'neetpg' | 'inicet';
@@ -254,6 +261,8 @@ export function PracticeSessionShell({
   selected,
   eliminated,
   highlights,
+  rationaleHighlights,
+  highlightSyncStatus = 'idle',
   multiple,
   stemRef,
   stemLabel,
@@ -264,6 +273,10 @@ export function PracticeSessionShell({
   onSelect,
   onToggleEliminate,
   onChangeHighlights,
+  onChangeRationaleHighlights,
+  onAddToNote,
+  noteCaptureNotice = null,
+  noteAppendRequest = null,
   onConfidence,
   reveal,
   exam = 'neetpg',
@@ -345,6 +358,7 @@ export function PracticeSessionShell({
   // Closing the More sheet unmounts subview editors; keep unsaved note/report drafts scoped to the active card.
   const [noteDraft, setNoteDraft] = useState<{itemId: string; text: string} | null>(null);
   const [reportDraft, setReportDraft] = useState<{itemId: string; versionId: string; draft: QuestionIssueDraft} | null>(null);
+  const appliedAppendIdRef = useRef(0);
   const [NoteEditor, setNoteEditor] = useState(() => LazyQuestionNoteEditor);
   const [IssueForm, setIssueForm] = useState(() => LazyQuestionIssueForm);
   const retryNoteEditor = useCallback(() => {
@@ -360,6 +374,17 @@ export function PracticeSessionShell({
     setNoteDraft((prev) => (prev?.itemId === itemId ? null : prev));
     setReportDraft((prev) => (prev?.itemId === itemId ? null : prev));
   }, [reveal, itemId]);
+
+  // Adding a selection to the note can save a draft along with it; that draft is then no longer unsaved.
+  const lastNoteRef = useRef({itemId, note: resolvedNote});
+  useEffect(() => {
+    const before = lastNoteRef.current;
+    lastNoteRef.current = {itemId, note: resolvedNote};
+    if (before.itemId !== itemId || before.note === resolvedNote || !resolvedNote) return;
+    setNoteDraft((prev) =>
+      prev?.itemId === itemId && resolvedNote.startsWith(prev.text.trimEnd()) ? null : prev,
+    );
+  }, [itemId, resolvedNote]);
 
   const activeNoteDraft = noteDraft?.itemId === itemId ? noteDraft.text : null;
   const hasUnsavedNote = activeNoteDraft !== null && activeNoteDraft.trim() !== (resolvedNote ?? '').trim();
@@ -390,6 +415,9 @@ export function PracticeSessionShell({
           note={resolvedNote}
           busy={noteBusy}
           error={noteError}
+          externalStatus={noteCaptureNotice}
+          appendRequest={noteAppendRequest && noteAppendRequest.itemId === itemId ? noteAppendRequest : null}
+          appliedAppendIdRef={appliedAppendIdRef}
           onSave={onSaveNote}
           onClose={onToggleNote}
           autoFocus
@@ -520,6 +548,8 @@ export function PracticeSessionShell({
           selected={selected}
           eliminated={eliminated}
           highlights={highlights}
+          rationaleHighlights={rationaleHighlights}
+          highlightSyncStatus={highlightSyncStatus}
           multiple={multiple}
           stemRef={stemRef}
           stemLabel={stemLabel}
@@ -530,6 +560,17 @@ export function PracticeSessionShell({
           onSelect={onSelect}
           onToggleEliminate={onToggleEliminate}
           onChangeHighlights={onChangeHighlights}
+          onChangeRationaleHighlights={onChangeRationaleHighlights}
+          onAddToNote={
+            onAddToNote
+              ? (selectedText) =>
+                  onAddToNote(
+                    selectedText,
+                    activeNoteDraft,
+                  )
+              : undefined
+          }
+          noteCaptureNotice={noteCaptureNotice}
           askConfidence={askConfidence}
           confidence={confidence}
           onConfidence={onConfidence}

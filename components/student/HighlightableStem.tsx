@@ -5,6 +5,7 @@ import {
   useCallback,
   useEffect,
   useId,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -27,6 +28,7 @@ import {useAnnouncer} from '../ui/LiveRegion';
 import {isReadingPopoverFocused} from '../../lib/reading-prefs';
 import {hasOpenModal, isEditableTarget, isModalOrToolTarget} from './shortcut-guards';
 import {useShortcutsEnabled} from './shortcuts-pref';
+import type {HighlightSyncStatus} from './useQuestionHighlights';
 
 export type HighlightableStemProps = {
   stem: string;
@@ -38,6 +40,16 @@ export type HighlightableStemProps = {
   headingRef?: Ref<HTMLHeadingElement>;
   headingTabIndex?: number;
   stemLabel?: string;
+  /** Visual variant: 'stem' shows the full toolbar; 'rationale' renders a compact inline toggle. */
+  variant?: 'stem' | 'rationale';
+  /** Whether Shift+H toggles highlight mode on this instance (defaults to true for stem, false for rationale). */
+  enableShortcut?: boolean;
+  /** Accessible label for the highlight toolbar. */
+  toolbarLabel?: string;
+  /** Sync indicator shown in the stem toolbar ('saved' renders "Highlights synced"). */
+  syncStatus?: HighlightSyncStatus;
+  /** When provided (post-reveal / mock review), selecting text shows a floating Highlight / Add to note bar. */
+  onAddToNote?: (selectedText: string) => void;
 };
 
 function findHighlightIndexForSpan(
@@ -162,11 +174,21 @@ type PendingFocusTarget =
   | {type: 'token'; index: number}
   | null;
 
+type PendingSelectionBar = {
+  start: number;
+  end: number;
+  text: string;
+  x: number;
+  y: number;
+  placement: 'above' | 'below';
+};
+
 /**
- * Renders clinical vignette text with drag-to-highlight support (mouse and touch)
- * plus a keyboard- and single-pointer-accessible inline highlight mode (Shift+H).
+ * Renders clinical vignette or option rationale text with drag-to-highlight support
+ * (mouse and touch) plus a keyboard- and single-pointer-accessible inline highlight mode (Shift+H).
  * Clicking, tapping, or activating an active highlight removes it. After grading,
- * composes cleanly with server-supplied key findings underlines.
+ * composes cleanly with server-supplied key findings underlines and offers an inline
+ * selection bar with Highlight and Add to note actions.
  */
 export function HighlightableStem({
   stem,
@@ -178,19 +200,29 @@ export function HighlightableStem({
   headingRef,
   headingTabIndex,
   stemLabel,
+  variant = 'stem',
+  enableShortcut = variant === 'stem',
+  toolbarLabel,
+  syncStatus = 'idle',
+  onAddToNote,
 }: HighlightableStemProps) {
   const {announcePolite} = useAnnouncer();
   const [shortcutsEnabled] = useShortcutsEnabled();
   const instructionsId = useId();
+  const wrapRef = useRef<HTMLElement | null>(null);
   const textRef = useRef<HTMLSpanElement>(null);
+  const selBarRef = useRef<HTMLSpanElement>(null);
   const toggleBtnRef = useRef<HTMLButtonElement>(null);
   const tokenRefs = useRef<Array<HTMLSpanElement | null>>([]);
   const pendingFocusRef = useRef<PendingFocusTarget>(null);
 
   const canEdit = Boolean(interactive && onChangeHighlights);
+  const shortcutActive = Boolean(enableShortcut && shortcutsEnabled);
   const [highlightMode, setHighlightMode] = useState(false);
   const [activeTokenIndex, setActiveTokenIndex] = useState(0);
   const [pendingAnchorIndex, setPendingAnchorIndex] = useState<number | null>(null);
+  const [lastModeSelection, setLastModeSelection] = useState<string | null>(null);
+  const [pendingSelection, setPendingSelection] = useState<PendingSelectionBar | null>(null);
 
   const normalizedHighlights = useMemo(
     () => normalizeHighlightRanges(highlights, stem.length),
@@ -202,12 +234,44 @@ export function HighlightableStem({
     [highlightMode, canEdit, stem],
   );
 
-  // Reset highlight mode whenever the stem changes or editing is disabled (e.g. reveal).
+  // Reset highlight mode and selection bar whenever the text changes or editing is disabled.
   useEffect(() => {
     setHighlightMode(false);
     setPendingAnchorIndex(null);
     setActiveTokenIndex(0);
+    setLastModeSelection(null);
+    setPendingSelection(null);
   }, [stem, canEdit]);
+
+  // Position the floating selection bar imperatively via CSS custom properties (no inline style props).
+  useLayoutEffect(() => {
+    const bar = selBarRef.current;
+    if (!bar || !pendingSelection) return;
+    bar.style.setProperty('--sel-x', `${Math.round(pendingSelection.x)}px`);
+    bar.style.setProperty('--sel-y', `${Math.round(pendingSelection.y)}px`);
+  }, [pendingSelection]);
+
+  // Dismiss the floating selection bar on outside pointerdown or Escape.
+  useEffect(() => {
+    if (!pendingSelection) return;
+    function onPointerDown(event: PointerEvent) {
+      const target = event.target as Node | null;
+      if (selBarRef.current && target && selBarRef.current.contains(target)) return;
+      if (textRef.current && target && textRef.current.contains(target)) return;
+      setPendingSelection(null);
+    }
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setPendingSelection(null);
+      }
+    }
+    window.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [pendingSelection]);
 
   // Apply deterministic focus restoration after DOM updates.
   useEffect(() => {
@@ -238,8 +302,10 @@ export function HighlightableStem({
 
   const enterHighlightMode = useCallback(() => {
     if (!canEdit) return;
+    setPendingSelection(null);
     setActiveTokenIndex(0);
     setPendingAnchorIndex(null);
+    setLastModeSelection(null);
     pendingFocusRef.current = {type: 'token', index: 0};
     setHighlightMode(true);
     announcePolite('Highlight mode on. Select a start word and an end word.');
@@ -248,6 +314,7 @@ export function HighlightableStem({
   const exitHighlightMode = useCallback(
     (restoreToggleFocus: boolean) => {
       setPendingAnchorIndex(null);
+      setLastModeSelection(null);
       if (restoreToggleFocus) {
         pendingFocusRef.current = {type: 'toggle'};
       }
@@ -279,7 +346,7 @@ export function HighlightableStem({
       const activeEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       if (isEditableTarget(activeEl) || isModalOrToolTarget(activeEl)) return;
 
-      if (shortcutsEnabled && event.shiftKey && event.key.toLowerCase() === 'h') {
+      if (shortcutActive && event.shiftKey && event.key.toLowerCase() === 'h') {
         event.preventDefault();
         event.stopPropagation();
         toggleHighlightMode(true);
@@ -300,17 +367,76 @@ export function HighlightableStem({
 
     window.addEventListener('keydown', onWindowKeyDown);
     return () => window.removeEventListener('keydown', onWindowKeyDown);
-  }, [announcePolite, canEdit, exitHighlightMode, highlightMode, pendingAnchorIndex, shortcutsEnabled, toggleHighlightMode]);
+  }, [announcePolite, canEdit, exitHighlightMode, highlightMode, pendingAnchorIndex, shortcutActive, toggleHighlightMode]);
 
   const commitSelection = useCallback(() => {
     if (!canEdit || highlightMode || !onChangeHighlights || !textRef.current) return;
     const offsets = getSelectionOffsets(textRef.current);
-    if (!offsets) return;
+    if (!offsets) {
+      setPendingSelection(null);
+      return;
+    }
+
+    // When Add to note is available (post-reveal / mock review), open the compact selection action bar.
+    if (onAddToNote) {
+      const wrapEl = wrapRef.current;
+      const sel = typeof window !== 'undefined' ? window.getSelection() : null;
+      const rangeRect = sel && sel.rangeCount > 0 ? sel.getRangeAt(0).getBoundingClientRect() : null;
+      const wrapRect = wrapEl ? wrapEl.getBoundingClientRect() : null;
+      const viewportCenterX =
+        rangeRect && (rangeRect.width > 0 || rangeRect.height > 0)
+          ? rangeRect.left + rangeRect.width / 2
+          : wrapRect
+            ? wrapRect.left + wrapRect.width / 2
+            : 160;
+      const halfBarWidth = 112;
+      const viewportWidth = typeof window !== 'undefined' ? window.innerWidth : 390;
+      const clampedViewportX = Math.max(
+        halfBarWidth + 8,
+        Math.min(Math.max(halfBarWidth + 8, viewportWidth - halfBarWidth - 8), viewportCenterX),
+      );
+      const clampedX = wrapRect ? clampedViewportX - wrapRect.left : clampedViewportX;
+      const placeBelow = Boolean(rangeRect && rangeRect.top < 64);
+      const y =
+        rangeRect && wrapRect && (rangeRect.width > 0 || rangeRect.height > 0)
+          ? placeBelow
+            ? rangeRect.bottom - wrapRect.top
+            : rangeRect.top - wrapRect.top
+          : 0;
+      setPendingSelection({
+        start: offsets.start,
+        end: offsets.end,
+        text: stem.slice(offsets.start, offsets.end),
+        x: clampedX,
+        y,
+        placement: placeBelow ? 'below' : 'above',
+      });
+      return;
+    }
+
     const next = addHighlightRange(normalizedHighlights, offsets, stem.length);
     onChangeHighlights(next);
     window.getSelection()?.removeAllRanges();
     announcePolite(`Highlighted "${stem.slice(offsets.start, offsets.end)}".`);
-  }, [announcePolite, canEdit, highlightMode, normalizedHighlights, onChangeHighlights, stem]);
+  }, [announcePolite, canEdit, highlightMode, normalizedHighlights, onAddToNote, onChangeHighlights, stem]);
+
+  const handleBarHighlight = useCallback(() => {
+    if (!pendingSelection || !onChangeHighlights) return;
+    const {start, end, text} = pendingSelection;
+    const next = addHighlightRange(normalizedHighlights, {start, end}, stem.length);
+    onChangeHighlights(next);
+    setPendingSelection(null);
+    window.getSelection()?.removeAllRanges();
+    announcePolite(`Highlighted "${text}".`);
+  }, [announcePolite, normalizedHighlights, onChangeHighlights, pendingSelection, stem.length]);
+
+  const handleBarAddToNote = useCallback(() => {
+    if (!pendingSelection || !onAddToNote) return;
+    const {text} = pendingSelection;
+    setPendingSelection(null);
+    window.getSelection()?.removeAllRanges();
+    onAddToNote(text);
+  }, [onAddToNote, pendingSelection]);
 
   const handleRemoveHighlight = useCallback(
     (highlightIndex: number, restoreFocusForKeyboard = false) => {
@@ -333,6 +459,7 @@ export function HighlightableStem({
         }
       }
 
+      setPendingSelection(null);
       onChangeHighlights(next);
       announcePolite(
         removedText ? `Removed highlight "${removedText}".` : 'Removed highlight.',
@@ -345,6 +472,8 @@ export function HighlightableStem({
     if (!canEdit || !onChangeHighlights || normalizedHighlights.length === 0) return;
     pendingFocusRef.current = {type: 'toggle'};
     setPendingAnchorIndex(null);
+    setPendingSelection(null);
+    setLastModeSelection(null);
     onChangeHighlights([]);
     announcePolite('Cleared all highlights.');
   }, [announcePolite, canEdit, normalizedHighlights.length, onChangeHighlights]);
@@ -394,20 +523,26 @@ export function HighlightableStem({
       setPendingAnchorIndex(null);
       if (!range) return;
 
+      const selectedPhrase = stem.slice(range.start, range.end);
       const next = addHighlightRange(normalizedHighlights, range, stem.length);
       onChangeHighlights(next);
-      announcePolite(`Highlighted "${stem.slice(range.start, range.end)}".`);
+      if (onAddToNote) {
+        setLastModeSelection(selectedPhrase);
+      }
+      announcePolite(`Highlighted "${selectedPhrase}".`);
     },
     [
       announcePolite,
       canEdit,
       handleRemoveHighlight,
       normalizedHighlights,
+      onAddToNote,
       onChangeHighlights,
       pendingAnchorIndex,
       stem,
       tokens,
     ],
+
   );
 
   const handleTokenKeyDown = useCallback(
@@ -480,38 +615,50 @@ export function HighlightableStem({
     [canEdit, findings, highlightMode, normalizedHighlights, stem],
   );
 
-  if (!canEdit) {
-    return (
-      <h2 className={headingClassName} tabIndex={headingTabIndex} ref={headingRef}>
+  const isRationale = variant === 'rationale';
+  // The question text is a heading; explanations sit inside a paragraph and stay inline.
+  const withHeading = (body: ReactNode) =>
+    isRationale ? body : (
+      <h2
+        className={headingClassName}
+        tabIndex={headingTabIndex}
+        ref={headingRef}
+        aria-label={highlightMode ? (stemLabel ? `${stemLabel}. ${stem}` : stem) : undefined}
+      >
         {stemLabel ? <span className="sr-only">{stemLabel}{'. '}</span> : null}
-        <span ref={textRef} className="mp-stem-text">
-          {segments.map((seg, i) => {
-            const hasUser = seg.userHighlightIndex !== null;
-            if (seg.isFinding && hasUser) {
-              return (
-                <mark key={`fh-${i}`} className="mp-finding mp-stem-highlight--revealed">
-                  {seg.text}
-                </mark>
-              );
-            }
-            if (seg.isFinding) {
-              return (
-                <mark key={`f-${i}`} className="mp-finding">
-                  {seg.text}
-                </mark>
-              );
-            }
-            if (hasUser) {
-              return (
-                <mark key={`hr-${i}`} className="mp-stem-highlight mp-stem-highlight--revealed">
-                  {seg.text}
-                </mark>
-              );
-            }
-            return <Fragment key={`t-${i}`}>{seg.text}</Fragment>;
-          })}
-        </span>
+        {body}
       </h2>
+    );
+
+  if (!canEdit) {
+    return withHeading(
+      <span ref={textRef} className="mp-stem-text">
+        {segments.map((seg, i) => {
+          const hasUser = seg.userHighlightIndex !== null;
+          if (seg.isFinding && hasUser) {
+            return (
+              <mark key={`fh-${i}`} className="mp-finding mp-stem-highlight--revealed">
+                {seg.text}
+              </mark>
+            );
+          }
+          if (seg.isFinding) {
+            return (
+              <mark key={`f-${i}`} className="mp-finding">
+                {seg.text}
+              </mark>
+            );
+          }
+          if (hasUser) {
+            return (
+              <mark key={`hr-${i}`} className="mp-stem-highlight mp-stem-highlight--revealed">
+                {seg.text}
+              </mark>
+            );
+          }
+          return <Fragment key={`t-${i}`}>{seg.text}</Fragment>;
+        })}
+      </span>
     );
   }
 
@@ -599,9 +746,23 @@ export function HighlightableStem({
     wordNodes = nodes;
   }
 
-  return (
-    <div className="mp-stem-wrap">
-      <div className="mp-stem-toolbar" role="toolbar" aria-label="Stem highlight tools">
+  const effectiveToolbarLabel = toolbarLabel ?? (isRationale ? 'Explanation highlight tools' : 'Stem highlight tools');
+  const syncLabel =
+    syncStatus === 'saving'
+      ? 'Saving highlights…'
+      : syncStatus === 'saved'
+        ? 'Highlights synced'
+        : syncStatus === 'error'
+          ? 'Highlights not synced'
+          : null;
+
+  const toolbarNode = (
+    <span
+      className={isRationale ? 'mp-stem-toolbar mp-stem-toolbar--rationale' : 'mp-stem-toolbar'}
+      role="toolbar"
+      aria-label={effectiveToolbarLabel}
+    >
+      {enableShortcut ? (
         <button
           ref={toggleBtnRef}
           type="button"
@@ -624,96 +785,186 @@ export function HighlightableStem({
           >
             <path d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L7.5 20.5H3v-4.5L16.732 3.732z" />
           </svg>
-          <span>Highlight text</span>
+          <span>{isRationale ? 'Highlight' : 'Highlight text'}</span>
           {shortcutsEnabled ? (
             <kbd className="mp-stem-tool-kbd" aria-hidden="true">
               Shift+H
             </kbd>
           ) : null}
         </button>
-        {normalizedHighlights.length > 0 ? (
-          <button
-            type="button"
-            className="mp-stem-clear-btn"
-            onClick={handleClearHighlights}
+      ) : (
+        <button
+          ref={toggleBtnRef}
+          type="button"
+          className="mp-stem-tool-btn"
+          aria-pressed={highlightMode}
+          onClick={() => toggleHighlightMode(false)}
+        >
+          <svg
+            width={14}
+            height={14}
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.85}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            focusable="false"
           >
-            Clear highlights
-          </button>
-        ) : null}
-      </div>
+            <path d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L7.5 20.5H3v-4.5L16.732 3.732z" />
+          </svg>
+          <span>{isRationale ? 'Highlight' : 'Highlight text'}</span>
+        </button>
+      )}
+      {normalizedHighlights.length > 0 ? (
+        <button
+          type="button"
+          className="mp-stem-clear-btn"
+          onClick={handleClearHighlights}
+        >
+          Clear highlights
+        </button>
+      ) : null}
+      {highlightMode && onAddToNote && lastModeSelection ? (
+        <button
+          type="button"
+          className="mp-stem-note-btn"
+          onClick={() => {
+            const phrase = lastModeSelection;
+            setLastModeSelection(null);
+            onAddToNote(phrase);
+          }}
+        >
+          Add to note
+        </button>
+      ) : null}
+      {!isRationale && syncLabel ? (
+        <span className="mp-stem-sync" data-status={syncStatus} role="status" aria-live="polite">
+          {syncLabel}
+        </span>
+      ) : null}
+    </span>
+  );
+
+  const textBodyNode = highlightMode ? (
+    <span
+      ref={textRef}
+      className="mp-stem-text mp-stem-text--mode"
+      role="group"
+      aria-label={isRationale ? 'Explanation text highlight mode' : 'Stem text highlight mode'}
+      aria-describedby={instructionsId}
+      data-highlight-mode="true"
+    >
+      {wordNodes}
+    </span>
+  ) : (
+    <span
+      ref={textRef}
+      className="mp-stem-text mp-stem-text--highlightable"
+      onMouseUp={commitSelection}
+      onTouchEnd={commitSelection}
+    >
+      {segments.map((seg, i) => {
+        const hasUser = seg.userHighlightIndex !== null;
+        if (seg.isFinding && hasUser) {
+          const hIdx = seg.userHighlightIndex as number;
+          return (
+            <mark
+              key={`fh-${i}`}
+              className="mp-finding mp-stem-highlight"
+              data-highlight-index={hIdx}
+              role="button"
+              tabIndex={0}
+              aria-label={`Remove highlight: ${seg.text}`}
+              title="Click or tap to remove highlight"
+              onClick={() => handleRemoveHighlight(hIdx, false)}
+              onKeyDown={(event) => handleMarkKeyDown(event, hIdx)}
+            >
+              {seg.text}
+            </mark>
+          );
+        }
+        if (seg.isFinding) {
+          return (
+            <mark key={`f-${i}`} className="mp-finding">
+              {seg.text}
+            </mark>
+          );
+        }
+        if (hasUser) {
+          const hIdx = seg.userHighlightIndex as number;
+          return (
+            <mark
+              key={`h-${i}`}
+              className="mp-stem-highlight"
+              data-highlight-index={hIdx}
+              role="button"
+              tabIndex={0}
+              aria-label={`Remove highlight: ${seg.text}`}
+              title="Click or tap to remove highlight"
+              onClick={() => handleRemoveHighlight(hIdx, false)}
+              onKeyDown={(event) => handleMarkKeyDown(event, hIdx)}
+            >
+              {seg.text}
+            </mark>
+          );
+        }
+        return <Fragment key={`t-${i}`}>{seg.text}</Fragment>;
+      })}
+    </span>
+  );
+
+  const Wrap = isRationale ? 'span' : 'div';
+  const Hint = isRationale ? 'span' : 'p';
+
+  return (
+    <Wrap
+      ref={(node: HTMLElement | null) => {
+        wrapRef.current = node;
+      }}
+      className={isRationale ? 'mp-stem-wrap mp-stem-wrap--rationale' : 'mp-stem-wrap'}
+    >
+      {!isRationale ? toolbarNode : null}
 
       {highlightMode ? (
-        <p id={instructionsId} className="mp-stem-hint">
+        <Hint id={instructionsId} className="mp-stem-hint">
           {pendingAnchorIndex === null
             ? 'Select a start word and an end word to highlight, tap a highlighted word to remove it, or press Esc to exit.'
             : `Start word "${tokens[pendingAnchorIndex]?.text ?? ''}" selected. Choose an end word, or press Esc to cancel.`}
-        </p>
+        </Hint>
       ) : null}
 
-      <h2
-        className={headingClassName}
-        tabIndex={headingTabIndex}
-        ref={headingRef}
-        aria-label={highlightMode ? (stemLabel ? `${stemLabel}. ${stem}` : stem) : undefined}
-      >
-        {stemLabel ? <span className="sr-only">{stemLabel}{'. '}</span> : null}
-        {highlightMode ? (
-          <span
-            ref={textRef}
-            className="mp-stem-text mp-stem-text--mode"
-            role="group"
-            aria-label="Stem text highlight mode"
-            aria-describedby={instructionsId}
-            data-highlight-mode="true"
+      {withHeading(textBodyNode)}
+
+      {isRationale ? toolbarNode : null}
+
+      {pendingSelection && onAddToNote ? (
+        <span
+          ref={selBarRef}
+          className={`mp-sel-bar${pendingSelection.placement === 'below' ? ' mp-sel-bar--below' : ''}`}
+          role="toolbar"
+          aria-label="Selection actions"
+          data-selection-bar="true"
+        >
+          <button
+            type="button"
+            className="mp-sel-bar__btn"
+            onMouseDown={(event) => event.preventDefault()}
+            onClick={handleBarHighlight}
           >
-            {wordNodes}
-          </span>
-        ) : (
-          <span
-            ref={textRef}
-            className="mp-stem-text mp-stem-text--highlightable"
-            onMouseUp={commitSelection}
-            onTouchEnd={commitSelection}
+            Highlight
+          </button>
+          <button
+            type="button"
+            className="mp-sel-bar__btn mp-sel-bar__btn--primary"
+            onMouseDown={(event) => event.preventDefault()}
+            onClick={handleBarAddToNote}
           >
-            {segments.map((seg, i) => {
-              const hasUser = seg.userHighlightIndex !== null;
-              if (seg.isFinding && hasUser) {
-                return (
-                  <mark key={`fh-${i}`} className="mp-finding mp-stem-highlight--revealed">
-                    {seg.text}
-                  </mark>
-                );
-              }
-              if (seg.isFinding) {
-                return (
-                  <mark key={`f-${i}`} className="mp-finding">
-                    {seg.text}
-                  </mark>
-                );
-              }
-              if (hasUser) {
-                const hIdx = seg.userHighlightIndex as number;
-                return (
-                  <mark
-                    key={`h-${i}`}
-                    className="mp-stem-highlight"
-                    data-highlight-index={hIdx}
-                    role="button"
-                    tabIndex={0}
-                    aria-label={`Remove highlight: ${seg.text}`}
-                    title="Click or tap to remove highlight"
-                    onClick={() => handleRemoveHighlight(hIdx, false)}
-                    onKeyDown={(event) => handleMarkKeyDown(event, hIdx)}
-                  >
-                    {seg.text}
-                  </mark>
-                );
-              }
-              return <Fragment key={`t-${i}`}>{seg.text}</Fragment>;
-            })}
-          </span>
-        )}
-      </h2>
-    </div>
+            Add to note
+          </button>
+        </span>
+      ) : null}
+    </Wrap>
   );
 }

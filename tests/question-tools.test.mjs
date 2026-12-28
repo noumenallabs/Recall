@@ -265,7 +265,7 @@ test('HighlightableStem exposes keyboard and single-pointer highlight controls w
   assert.match(src, /onMouseUp=\{commitSelection\}/);
   assert.match(src, /onTouchEnd=\{commitSelection\}/);
   assert.match(src, /tap a highlighted word to remove it/);
-  assert.match(src, /<h2 className=\{headingClassName\} tabIndex=\{headingTabIndex\} ref=\{headingRef\}>/);
+  assert.match(src, /<h2\s+className=\{headingClassName\}\s+tabIndex=\{headingTabIndex\}\s+ref=\{headingRef\}/);
   assert.match(src, /findAdjacentLineTokenIndex/);
 
   // Toolbar and hint render before the internal <h2> so heading accessible names stay clean.

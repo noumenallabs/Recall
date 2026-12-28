@@ -3,7 +3,9 @@
 import {useCallback, useEffect, useMemo, useRef, useState, type RefObject} from 'react';
 import {useAnnouncer} from '../ui/LiveRegion';
 import type {Confidence, ConfidencePreview} from '../ui/ConfidenceStrip';
-import type {Mode} from '../../lib/traps';
+import type {Mode, QuestionHighlights} from '../../lib/traps';
+import {appendNoteSnippet, MAX_QUESTION_NOTE_LENGTH} from '../../lib/question-tools';
+import {useQuestionHighlights} from './useQuestionHighlights';
 import {PRESET_BOOKMARK_TAGS, type BookmarkTag} from '../../lib/bookmark-tags';
 import {
   clearGuestRenewalCookie,
@@ -140,6 +142,7 @@ export type UsePracticeSessionOptions = {
   preview?: boolean;
   active: boolean;
   itemId: string | null;
+  versionId?: string | null;
   optionCount: number;
   askConfidence: boolean;
   selectedCount: number;
@@ -181,6 +184,7 @@ export function usePracticeSession({
   preview = false,
   active,
   itemId,
+  versionId = null,
   optionCount,
   askConfidence,
   selectedCount,
@@ -219,6 +223,21 @@ export function usePracticeSession({
   const [noteBusy, setNoteBusy] = useState(false);
   const [noteError, setNoteError] = useState<string | null>(null);
   const [noteOpen, setNoteOpen] = useState(false);
+  const [noteCaptureNotice, setNoteCaptureNotice] = useState<string | null>(null);
+  const [noteAppendRequest, setNoteAppendRequest] = useState<{
+    id: number;
+    itemId: string;
+    text: string;
+    message?: string | null;
+  } | null>(null);
+  const noteAppendSeqRef = useRef(0);
+  const questionHighlights = useQuestionHighlights({
+    act,
+    active,
+    itemId,
+    versionId,
+    preview,
+  });
   const [queuedCount, setQueuedCount] = useState(0);
   const [queuedVersionChanged, setQueuedVersionChanged] = useState(0);
   const [syncedResults, setSyncedResults] = useState<SyncedAnswerSummary[]>([]);
@@ -651,8 +670,71 @@ export function usePracticeSession({
     [act, noteBusy, preview],
   );
 
+  const appendToNote = useCallback(
+    async (targetItemId: string, snippet: string, currentDraft?: string | null) => {
+      const existing = currentDraft ?? notesByItemId[targetItemId] ?? '';
+      const result = appendNoteSnippet(existing, snippet, MAX_QUESTION_NOTE_LENGTH);
+      if (result.status === 'empty') return;
+
+      if (result.status === 'full') {
+        const msg = 'Note is at the 1,000-character limit. Edit or shorten it before adding more.';
+        setNoteCaptureNotice(msg);
+        setNoteOpen(true);
+        setSourcesOpen(false);
+        setReportOpen(false);
+        announcePolite(msg);
+        return;
+      }
+
+      const msg =
+        result.status === 'truncated'
+          ? 'Added to note (trimmed to 1,000 characters).'
+          : 'Added to note.';
+
+      if (noteOpen) {
+        noteAppendSeqRef.current += 1;
+        setNoteAppendRequest({
+          id: noteAppendSeqRef.current,
+          itemId: targetItemId,
+          text: result.nextNote,
+          message: msg,
+        });
+        setNoteCaptureNotice(msg);
+        announcePolite(msg);
+        return;
+      }
+
+      const ok = await saveNote(targetItemId, result.nextNote);
+      if (ok) {
+        setNoteCaptureNotice(msg);
+        announcePolite(msg);
+      } else {
+        noteAppendSeqRef.current += 1;
+        setNoteAppendRequest({
+          id: noteAppendSeqRef.current,
+          itemId: targetItemId,
+          text: result.nextNote,
+          message: 'Could not save automatically. Save your note below.',
+        });
+        setNoteOpen(true);
+        setSourcesOpen(false);
+        setReportOpen(false);
+      }
+    },
+    [announcePolite, noteOpen, notesByItemId, saveNote],
+  );
+
   const hydrateRevealMeta = useCallback(
-    (targetItemId: string, meta: {saved?: boolean; note?: string | null; tags?: string[]}) => {
+    (
+      targetItemId: string,
+      meta: {
+        versionId?: string;
+        saved?: boolean;
+        note?: string | null;
+        tags?: string[];
+        highlights?: QuestionHighlights | null;
+      },
+    ) => {
       if (typeof meta.saved === 'boolean') {
         setSavedIds((prev) => {
           const next = new Set(prev);
@@ -670,8 +752,11 @@ export function usePracticeSession({
       if (Array.isArray(meta.tags)) {
         setItemTagsByItemId((prev) => ({...prev, [targetItemId]: meta.tags!}));
       }
+      if (meta.versionId && meta.highlights) {
+        questionHighlights.hydrateHighlights(targetItemId, meta.versionId, meta.highlights);
+      }
     },
-    [ensureBookmarkTagsLoaded],
+    [ensureBookmarkTagsLoaded, questionHighlights],
   );
 
   const toggleSources = useCallback(() => {
@@ -694,18 +779,21 @@ export function usePracticeSession({
   }, []);
 
   const resetForNextQuestion = useCallback(() => {
+    questionHighlights.flushAllPending();
     setSourcesOpen(false);
     setReportOpen(false);
     setNoteOpen(false);
     setNoteError(null);
+    setNoteCaptureNotice(null);
+    setNoteAppendRequest(null);
     setSaveError(null);
     setTagError(null);
     setSyncState(null);
     setDeferredLocal(false);
-  }, []);
+  }, [questionHighlights]);
 
   const applyAnswerResult = useCallback(
-    <T extends {saved?: boolean; note?: string | null; tags?: string[]}>(
+    <T extends {saved?: boolean; note?: string | null; tags?: string[]; highlights?: QuestionHighlights | null}>(
       payload: OfflineAnswerPayload,
       result: {ok: true; data: T} | (ActionFailure & {skippable?: boolean}),
       {
@@ -724,9 +812,11 @@ export function usePracticeSession({
       }
       setSyncState('saved');
       hydrateRevealMeta(payload.itemId, {
+        versionId: payload.versionId,
         saved: result.data.saved,
         note: result.data.note,
         tags: result.data.tags,
+        highlights: result.data.highlights,
       });
       return true;
     },
@@ -857,8 +947,15 @@ export function usePracticeSession({
     noteBusy,
     noteError,
     noteOpen,
+    noteCaptureNotice,
+    noteAppendRequest,
     toggleNote,
     saveNote,
+    appendToNote,
+    highlights: questionHighlights.highlights,
+    highlightSyncStatus: questionHighlights.syncStatus,
+    updateStemHighlights: questionHighlights.updateStemHighlights,
+    updateRationaleHighlights: questionHighlights.updateRationaleHighlights,
     hydrateRevealMeta,
     queuedCount,
     queuedVersionChanged,

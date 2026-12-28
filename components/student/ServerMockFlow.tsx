@@ -23,6 +23,8 @@ import {
   applyOptionElimination,
   applyOptionSelection,
   clearMockSessionAnnotations,
+  highlightVersionKey,
+  mergeQuestionHighlights,
   readMockAnnotations,
   writeMockAnnotations,
   type MockItemAnnotations,
@@ -33,6 +35,7 @@ import {
   type ActiveQuestionTimer,
 } from '../../lib/pacing';
 import {trackAnswerSelection} from '../../lib/answer-changes';
+import type {StudentActions} from './actions';
 import {useStudentActions} from './actions-context';
 import {formatDay} from './format';
 import {ExamTools} from './ExamTools';
@@ -53,6 +56,40 @@ const letter = (i: number) => String.fromCharCode(65 + i);
 const FIVE_MIN_MS = 5 * 60 * 1000;
 const ONE_MIN_MS = 60 * 1000;
 const INITIAL_SYNC_STATE: MockSyncState = {status: 'synced', pendingCount: 0, lastError: null};
+
+const HIGHLIGHT_FLUSH_WAIT_MS = 3000;
+
+/**
+ * Copy highlights made in the paper to the learner's saved highlights, adding to any they already had.
+ * Waits a few seconds at most, so a slow connection never holds back the score report.
+ */
+async function flushMockHighlights(act: StudentActions, session: ServerMockSession): Promise<void> {
+  const marked = session.items.flatMap((it) => {
+    if (!it.versionId) return [];
+    const {highlights} = readMockAnnotations(window.sessionStorage, session.sessionId, it.itemId, it.stem.length);
+    return highlights.length > 0 ? [{itemId: it.itemId, versionId: it.versionId, highlights}] : [];
+  });
+  if (marked.length === 0) return;
+  const saveAll = async () => {
+    const existing = await act.getQuestionHighlightsAction(marked.map((it) => it.itemId));
+    if (!existing.ok) return;
+    await Promise.allSettled(
+      marked.map((it) => {
+        const mine = {stem: it.highlights, rationales: {}};
+        const saved = existing.data?.[highlightVersionKey(it.itemId, it.versionId)];
+        return act.saveQuestionHighlightsAction(
+          it.itemId,
+          it.versionId,
+          saved ? mergeQuestionHighlights(saved, mine) : mine,
+        );
+      }),
+    );
+  };
+  await Promise.race([
+    saveAll().catch(() => undefined),
+    new Promise<void>((resolve) => setTimeout(resolve, HIGHLIGHT_FLUSH_WAIT_MS)),
+  ]);
+}
 
 function currentProfileScope(): string {
   if (typeof window === 'undefined') return 'default';
@@ -465,6 +502,7 @@ export function ServerMockFlow({
     setSyncState(INITIAL_SYNC_STATE);
     if (typeof window !== 'undefined') {
       clearMockDraftBackup(window.localStorage, activeSession.sessionId, currentProfileScope());
+      await flushMockHighlights(act, activeSession);
       clearMockSessionAnnotations(window.sessionStorage, activeSession.sessionId);
     }
     setAnnotations({eliminated: [], highlights: []});

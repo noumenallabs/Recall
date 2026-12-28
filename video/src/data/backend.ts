@@ -78,6 +78,19 @@ export const toggleSavedItemTagAction = async (itemId: string, tagKey: string) =
 export const saveQuestionNoteAction = async (itemId: string, note: string) =>
   ok({itemId, note: note.trim() ? note.trim() : null, updatedAt: note.trim() ? '2026-12-10T07:30:00.000Z' : null});
 export const getQuestionNotesAction = async () => ok({});
+export const saveQuestionHighlightsAction = async (
+  itemId: string,
+  versionId: string,
+  highlights: {stem?: unknown[]; rationales?: Record<string, unknown[]>},
+) =>
+  ok({
+    itemId,
+    versionId,
+    stem: highlights?.stem ?? [],
+    rationales: highlights?.rationales ?? {},
+    updatedAt: '2026-12-10T07:30:00.000Z',
+  });
+export const getQuestionHighlightsAction = async () => ok({});
 export const searchQuestionNotesAction = async () => ok({items: [], totalMatching: 0, totalNotes: 0, hasMore: false, nextCursor: null});
 export const setSetSizeAction = async (size: number) => ok(size);
 export const createCustomRunAction = async () => ok({

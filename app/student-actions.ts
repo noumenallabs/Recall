@@ -9,6 +9,7 @@ import {BANK_DIFFICULTIES,BANK_SOURCES} from '../lib/paged-run';
 import {isAssignableBookmarkTagKey,sanitizeSavedTagFilter,validateBookmarkTagLabel} from '../lib/bookmark-tags';
 import {isCustomBlockSize,isValidCustomDuration} from '../lib/custom-block';
 import {isTextSizePref,isThemePref,TEXT_SIZE_COOKIE,THEME_COOKIE,type TextSizePref,type ThemePref} from '../lib/reading-prefs';
+import {normalizeQuestionHighlights,type QuestionHighlights} from '../lib/question-tools';
 
 // Every server action validates its input shape before any database call.
 // The database re-checks ownership, ranges and rate limits.
@@ -367,6 +368,23 @@ export async function getQuestionNotesAction(itemIds:string[]|null=null){
    return {ok:false,message:'Invalid items.'} as const;
  }
  return run(()=>traps.getQuestionNotes(itemIds));
+}
+export async function saveQuestionHighlightsAction(itemId:string,versionId:string,highlights:QuestionHighlights){
+ if(!uuid.test(itemId)||!uuid.test(versionId)||!highlights||typeof highlights!=='object')
+  return {ok:false,message:'Invalid highlights.'} as const;
+ const clean=normalizeQuestionHighlights(highlights);
+ if(clean.stem.length>100)return {ok:false,message:'Too many stem highlights.'} as const;
+ for(const ranges of Object.values(clean.rationales)){
+  if(ranges.length>100)return {ok:false,message:'Too many explanation highlights.'} as const;
+ }
+ return run(()=>traps.saveQuestionHighlights(itemId,versionId,clean));
+}
+export async function getQuestionHighlightsAction(itemIds:string[]|null=null){
+ if(itemIds!==null){
+  if(!Array.isArray(itemIds)||itemIds.length>200||itemIds.some(id=>typeof id!=='string'||!uuid.test(id)))
+   return {ok:false,message:'Invalid items.'} as const;
+ }
+ return run(()=>traps.getQuestionHighlights(itemIds));
 }
 export async function bankConceptsAction(subject:string){
  if(typeof subject!=='string'||!(traps.SUBJECTS as readonly string[]).includes(subject))
