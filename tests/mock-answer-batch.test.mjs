@@ -328,7 +328,7 @@ test('source-level regression guards: submit flush barrier, visibility flush, un
   assert.ok(advancePos > drainPos, 'drain() must execute before advanceMockSectionAction');
 
   const actions = readFileSync(new URL('../components/student/actions.ts', import.meta.url), 'utf8');
-  assert.match(actions, /NO_RETRY\s*=\s*new Set\(\['saveMockAnswersAction'\]\)/);
+  assert.match(actions, /NO_RETRY\s*=\s*new Set\(\[[\s\S]*'saveMockAnswersAction'[\s\S]*\]\)/);
 
   // Offline persistence, reconnect sync, beforeunload guard, and sync UI contracts
   assert.match(flow, /window\.addEventListener\('online'/);

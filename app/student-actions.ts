@@ -414,6 +414,28 @@ export async function bankSourceCountsAction(subjects:string[]|null,difficulty:t
   return traps.bankSourceCounts(clean);
  });
 }
+export async function bankBuilderCountsAction(input:{
+ subjects?:string[]|null;
+ difficulty?:traps.BankDifficulty;
+ savedTags?:string[]|null;
+ includeCounts?:boolean;
+ includeSavedTags?:boolean;
+}={}){
+ const clean=Array.isArray(input?.subjects)&&input.subjects.length>0
+  ?input.subjects.filter(s=>(traps.SUBJECTS as readonly string[]).includes(s))
+  :null;
+ const diff:traps.BankDifficulty=input?.difficulty&&BANK_DIFFICULTIES.includes(input.difficulty)?input.difficulty:'any';
+ const cleanSavedTags=sanitizeSavedTagFilter(input?.savedTags??null);
+ const includeCounts=input?.includeCounts!==false;
+ const includeSavedTags=Boolean(input?.includeSavedTags);
+ return run(()=>traps.bankBuilderCounts({
+  subjects:clean,
+  difficulty:diff,
+  savedTags:cleanSavedTags,
+  includeCounts,
+  includeSavedTags,
+ }));
+}
 export async function searchBankQuestionsAction(query:string,limit=8){
  if(typeof query!=='string')return {ok:false,message:'Enter a search query.'} as const;
  const trimmed=query.trim();
