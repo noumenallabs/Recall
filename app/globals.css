@@ -4688,6 +4688,16 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   justify-content: space-between;
   gap: var(--space-2);
 }
+.mp-offline-banner__copy {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+.mp-offline-banner__icon {
+  flex-shrink: 0;
+  color: var(--pen);
+}
 .mp-sync-pill {
   display: inline-flex;
   align-items: center;
@@ -4700,11 +4710,17 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   font-size: 13px;
   line-height: 18px;
   font-weight: 600;
+  white-space: nowrap;
 }
 .mp-sync-pill[data-state="local"] {
   border-color: var(--pen);
   background: var(--trap-soft);
   color: var(--pen);
+}
+.mp-sync-pill[data-state="saving"] {
+  border-color: var(--line-strong);
+  background: var(--surface-2);
+  color: var(--ink-2);
 }
 .mp-sync-pill[data-state="saved"] {
   border-color: var(--ok);

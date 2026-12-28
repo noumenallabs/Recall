@@ -456,7 +456,12 @@ export const previewActions: StudentActions = {
   startMockAction: async () => ({ok: false, message: 'Preview mode has no live mock session.'}),
   saveMockAnswerAction: async () => ({ok: true, data: {ok: true, savedAt: new Date().toISOString()}}),
   advanceMockSectionAction: async () => ({ok: false, message: 'Preview mode has no live mock session.'}),
-  saveMockAnswersAction: async (input) => ({ok: true, data: {ok: true, savedCount: input.answers.length, savedAt: new Date().toISOString()}}),
+  saveMockAnswersAction: async (input) => {
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      return {ok: false, message: 'Could not reach Recall. Check your connection and try again.', networkError: true};
+    }
+    return {ok: true, data: {ok: true, savedCount: input.answers.length, savedAt: new Date().toISOString()}};
+  },
   submitMockAction: async () => ({ok: false, message: 'Preview mode has no live mock session.'}),
   diagnosticSummaryAction: async () => ({ok: true, data: {result: null, comparison: null}}),
   nextCardAction: async () => {

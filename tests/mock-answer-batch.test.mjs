@@ -3,7 +3,13 @@ import assert from 'node:assert/strict';
 import {readdir, readFile} from 'node:fs/promises';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
-import {createMockAnswerFlusher} from '../lib/mock-answer-flusher.mjs';
+import {
+  clearMockDraftBackup,
+  createMockAnswerFlusher,
+  mergeMockDraftIntoItems,
+  mockDraftStorageKey,
+  readMockDraftBackup,
+} from '../lib/mock-answer-flusher.mjs';
 
 const DENIED = {code: '42501'};
 const INVALID = {code: '22023'};
@@ -23,6 +29,9 @@ function makeFakeClock() {
     },
     pendingCount() {
       return timers.size;
+    },
+    pendingDelays() {
+      return Array.from(timers.values()).map((t) => t.ms);
     },
     fireAll() {
       const entries = Array.from(timers.entries());
@@ -200,11 +209,13 @@ test('submit barrier drains pending edits before submit and aborts manual submit
   flusher.markDirty({itemIndex: 5, selectedIndices: [1], confidence: 'sure', marked: false, visited: true});
   assert.equal(clock.pendingCount(), 1);
 
-  // First submit attempt: drain fails -> submit must NOT run and dirty entry stays queued
+  // First submit attempt: drain fails -> submit must NOT run, dirty entry stays queued,
+  // and bounded backoff retry timer replaces the 500ms debounce timer.
   const firstDrain = await flusher.drain();
   assert.equal(firstDrain.ok, false);
   assert.equal(firstDrain.message, 'Offline');
-  assert.equal(clock.pendingCount(), 0);
+  assert.equal(clock.pendingCount(), 1);
+  assert.deepEqual(clock.pendingDelays(), [2000]);
   assert.equal(flusher.dirtySize(), 1);
 
   // Connection recovers; student retries submit -> drain succeeds BEFORE submitMockAction
@@ -318,6 +329,236 @@ test('source-level regression guards: submit flush barrier, visibility flush, un
 
   const actions = readFileSync(new URL('../components/student/actions.ts', import.meta.url), 'utf8');
   assert.match(actions, /NO_RETRY\s*=\s*new Set\(\['saveMockAnswersAction'\]\)/);
+
+  // Offline persistence, reconnect sync, beforeunload guard, and sync UI contracts
+  assert.match(flow, /window\.addEventListener\('online'/);
+  assert.match(flow, /window\.addEventListener\('beforeunload'/);
+  assert.match(flow, /readMockDraftBackup/);
+  assert.match(flow, /mergeMockDraftIntoItems/);
+  assert.match(flow, /clearMockDraftBackup/);
+  assert.match(flow, /mp-sync-pill/);
+  assert.match(flow, /mp-offline-banner/);
+  assert.match(flow, /Sign in and save/);
+  assert.match(flow, /answers are.*backed up on this device/);
+});
+
+function makeMemoryStorage() {
+  const store = new Map();
+  return {
+    store,
+    getItem(key) {
+      return store.has(key) ? store.get(key) : null;
+    },
+    setItem(key, val) {
+      store.set(key, String(val));
+    },
+    removeItem(key) {
+      store.delete(key);
+    },
+  };
+}
+
+test('flusher persists dirty map to localStorage scoped by profile & sessionId, preserves on dispose, and clears on flush/clearBackup', async () => {
+  const clock = makeFakeClock();
+  const storage = makeMemoryStorage();
+  const sessionId = '11111111-1111-4111-8111-111111111111';
+  const profileScope = 'profile-abc';
+  const expectedKey = mockDraftStorageKey(sessionId, profileScope);
+  assert.ok(expectedKey.startsWith('recall.'), 'storage key must start with recall. so ProfileScope clears it');
+
+  let failSave = true;
+  const states = [];
+  const flusher = createMockAnswerFlusher({
+    debounceMs: 500,
+    retryBaseMs: 2000,
+    maxRetryMs: 10000,
+    storage,
+    sessionId,
+    profileScope,
+    onStateChange: (s) => states.push(s),
+    setTimer: clock.setTimer,
+    clearTimer: clock.clearTimer,
+    saveBatch: async () => (failSave ? {ok: false, message: 'Offline'} : {ok: true}),
+  });
+
+  flusher.markDirty({itemIndex: 0, selectedIndices: [1], confidence: 'sure', marked: false, visited: true});
+  flusher.markDirty({itemIndex: 1, selectedIndices: [2], confidence: 'unsure', marked: true, visited: true});
+  flusher.markDirty({itemIndex: 2, selectedIndices: [0], confidence: null, marked: false, visited: true});
+
+  const savedDraft = readMockDraftBackup(storage, sessionId, profileScope);
+  assert.equal(savedDraft.length, 3);
+  assert.deepEqual(savedDraft.map((a) => a.itemIndex).sort((a, b) => a - b), [0, 1, 2]);
+  // Verify no answer keys or rationales are ever persisted
+  const rawJson = storage.getItem(expectedKey);
+  assert.doesNotMatch(rawJson, /answerIndex|rationale/);
+
+  // Failed flush keeps backup and emits unsaved state
+  const r1 = await flusher.flushNow();
+  assert.equal(r1.ok, false);
+  assert.equal(readMockDraftBackup(storage, sessionId, profileScope).length, 3);
+  assert.equal(flusher.getState().status, 'unsaved');
+  assert.equal(flusher.getState().pendingCount, 3);
+
+  // Dispose on tab reload must NOT wipe localStorage backup
+  flusher.dispose();
+  assert.equal(readMockDraftBackup(storage, sessionId, profileScope).length, 3);
+
+  // New flusher after reload hydrates and flushes when online -> clears backup & emits synced
+  failSave = false;
+  const flusher2 = createMockAnswerFlusher({
+    debounceMs: 500,
+    storage,
+    sessionId,
+    profileScope,
+    setTimer: clock.setTimer,
+    clearTimer: clock.clearTimer,
+    saveBatch: async () => ({ok: true}),
+  });
+  for (const entry of readMockDraftBackup(storage, sessionId, profileScope)) {
+    flusher2.markDirty(entry);
+  }
+  const r2 = await flusher2.flushNow();
+  assert.equal(r2.ok, true);
+  assert.equal(flusher2.getState().status, 'synced');
+  assert.equal(flusher2.getState().pendingCount, 0);
+  assert.equal(storage.getItem(expectedKey), null);
+
+  // Explicit clearBackup removes any remaining backup
+  flusher2.markDirty({itemIndex: 3, selectedIndices: [1], confidence: null, marked: false, visited: true});
+  assert.ok(storage.getItem(expectedKey) !== null);
+  flusher2.clearBackup();
+  assert.equal(storage.getItem(expectedKey), null);
+});
+
+test('flusher schedules bounded exponential backoff on transient failure and stops retries on sessionExpired or deadline error', async () => {
+  const clock = makeFakeClock();
+  const storage = makeMemoryStorage();
+  const sessionId = '22222222-2222-4222-8222-222222222222';
+  let nextResponse = {ok: false, message: 'Network drop'};
+  let calls = 0;
+
+  const flusher = createMockAnswerFlusher({
+    debounceMs: 500,
+    retryBaseMs: 2000,
+    maxRetryMs: 8000,
+    storage,
+    sessionId,
+    profileScope: 'p1',
+    setTimer: clock.setTimer,
+    clearTimer: clock.clearTimer,
+    saveBatch: async () => {
+      calls++;
+      return nextResponse;
+    },
+  });
+
+  flusher.markDirty({itemIndex: 0, selectedIndices: [1], confidence: 'sure', marked: false, visited: true});
+  await flusher.flushNow();
+  assert.equal(calls, 1);
+  assert.deepEqual(clock.pendingDelays(), [2000]);
+
+  // Retry 1 fails -> backoff doubles to 4000ms
+  clock.fireAll();
+  await new Promise((r) => setImmediate(r));
+  assert.equal(calls, 2);
+  assert.deepEqual(clock.pendingDelays(), [4000]);
+
+  // Retry 2 fails -> backoff doubles to 8000ms (cap)
+  clock.fireAll();
+  await new Promise((r) => setImmediate(r));
+  assert.equal(calls, 3);
+  assert.deepEqual(clock.pendingDelays(), [8000]);
+
+  // Retry 3 fails -> stays bounded at 8000ms
+  clock.fireAll();
+  await new Promise((r) => setImmediate(r));
+  assert.equal(calls, 4);
+  assert.deepEqual(clock.pendingDelays(), [8000]);
+
+  // Session expires on next retry -> stops scheduling retries, preserves backup, emits session_expired
+  nextResponse = {ok: false, message: 'Your session ended. Sign in again.', sessionExpired: true};
+  clock.fireAll();
+  await new Promise((r) => setImmediate(r));
+  assert.equal(calls, 5);
+  assert.equal(clock.pendingCount(), 0);
+  assert.equal(flusher.getState().status, 'session_expired');
+  assert.equal(flusher.getState().pendingCount, 1);
+  assert.equal(readMockDraftBackup(storage, sessionId, 'p1').length, 1);
+
+  // Additional answers while session_expired are still backed up locally without restarting retries
+  flusher.markDirty({itemIndex: 1, selectedIndices: [2], confidence: null, marked: false, visited: true});
+  assert.equal(clock.pendingCount(), 0);
+  assert.equal(flusher.getState().status, 'session_expired');
+  assert.equal(flusher.getState().pendingCount, 2);
+  assert.equal(readMockDraftBackup(storage, sessionId, 'p1').length, 2);
+
+  // Deadline error also stops retries
+  const clock2 = makeFakeClock();
+  const deadlineFlusher = createMockAnswerFlusher({
+    debounceMs: 500,
+    retryBaseMs: 2000,
+    maxRetryMs: 8000,
+    setTimer: clock2.setTimer,
+    clearTimer: clock2.clearTimer,
+    saveBatch: async () => ({ok: false, message: 'The time limit for this section has passed.'}),
+  });
+  deadlineFlusher.markDirty({itemIndex: 0, selectedIndices: [0], confidence: null, marked: false, visited: true});
+  await deadlineFlusher.flushNow();
+  assert.equal(clock2.pendingCount(), 0);
+  assert.equal(deadlineFlusher.getState().status, 'unsaved');
+});
+
+test('flusher handles localStorage quota/blocked errors gracefully and mergeMockDraftIntoItems scopes to active section', async () => {
+  const brokenStorage = {
+    getItem() {
+      throw new Error('SecurityError');
+    },
+    setItem() {
+      throw new Error('QuotaExceededError');
+    },
+    removeItem() {
+      throw new Error('SecurityError');
+    },
+  };
+  const sessionId = '33333333-3333-4333-8333-333333333333';
+  assert.deepEqual(readMockDraftBackup(brokenStorage, sessionId, 'p1'), []);
+  clearMockDraftBackup(brokenStorage, sessionId, 'p1');
+
+  const flusher = createMockAnswerFlusher({
+    storage: brokenStorage,
+    sessionId,
+    profileScope: 'p1',
+    saveBatch: async () => ({ok: true}),
+  });
+  flusher.markDirty({itemIndex: 0, selectedIndices: [1], confidence: 'sure', marked: false, visited: true});
+  const res = await flusher.flushNow();
+  assert.equal(res.ok, true);
+  assert.equal(flusher.dirtySize(), 0);
+
+  // mergeMockDraftIntoItems applies only active section entries and preserves higher elapsedMs/changeCount
+  const serverItems = [
+    {itemIndex: 0, selectedIndices: [0], confidence: null, marked: false, visited: true, elapsedMs: 10000, changeCount: 0},
+    {itemIndex: 1, selectedIndices: [], confidence: null, marked: false, visited: false, elapsedMs: 5000, changeCount: 1},
+    {itemIndex: 2, selectedIndices: [], confidence: null, marked: false, visited: false, elapsedMs: 0, changeCount: 0},
+  ];
+  const backup = [
+    {itemIndex: 0, selectedIndices: [3], confidence: 'sure', marked: true, visited: true, elapsedMs: 15000, changeCount: 2},
+    {itemIndex: 1, selectedIndices: [2], confidence: 'unsure', marked: true, visited: true, elapsedMs: 3000, changeCount: 0},
+    {itemIndex: 2, selectedIndices: [1], confidence: 'guess', marked: false, visited: true, elapsedMs: 8000, changeCount: 1},
+  ];
+  const {items: merged, applied} = mergeMockDraftIntoItems(serverItems, backup, {startIndex: 1, endIndex: 3});
+  assert.equal(applied.length, 2);
+  // Item 0 is in locked section (< startIndex 1), so untouched
+  assert.deepEqual(merged[0].selectedIndices, [0]);
+  // Item 1 gets draft selection, keeps max elapsedMs (5000) and max changeCount (1)
+  assert.deepEqual(merged[1].selectedIndices, [2]);
+  assert.equal(merged[1].confidence, 'unsure');
+  assert.equal(merged[1].marked, true);
+  assert.equal(merged[1].elapsedMs, 5000);
+  assert.equal(merged[1].changeCount, 1);
+  // Item 2 gets draft selection and elapsedMs
+  assert.deepEqual(merged[2].selectedIndices, [1]);
+  assert.equal(merged[2].elapsedMs, 8000);
 });
 
 async function createPgliteWithMigrations() {

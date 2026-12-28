@@ -2,7 +2,7 @@
 
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import Link from 'next/link';
-import {Lock} from 'lucide-react';
+import {Check, CloudOff, Lock} from 'lucide-react';
 import {Button, LinkButton} from '../ui/Button';
 import {ConfidenceStrip, type Confidence} from '../ui/ConfidenceStrip';
 import {OptionButton} from '../ui/OptionButton';
@@ -10,7 +10,15 @@ import {Palette} from '../ui/Palette';
 import {RadioGroup} from '../ui/RadioGroup';
 import {useAnnouncer} from '../ui/LiveRegion';
 import type {MockProfileId, RecentMockRow, ServerMockItem, ServerMockResult, ServerMockSection, ServerMockSession} from '../../lib/traps';
-import {createMockAnswerFlusher, type MockAnswerFlusher} from '../../lib/mock-answer-flusher';
+import {
+  clearMockDraftBackup,
+  createMockAnswerFlusher,
+  isMockDeadlineError,
+  mergeMockDraftIntoItems,
+  readMockDraftBackup,
+  type MockAnswerFlusher,
+  type MockSyncState,
+} from '../../lib/mock-answer-flusher';
 import {
   applyOptionElimination,
   applyOptionSelection,
@@ -51,6 +59,16 @@ const PROFILE_IDS: readonly MockProfileId[] = PROFILES.map((p) => p.id);
 const letter = (i: number) => String.fromCharCode(65 + i);
 const FIVE_MIN_MS = 5 * 60 * 1000;
 const ONE_MIN_MS = 60 * 1000;
+const INITIAL_SYNC_STATE: MockSyncState = {status: 'synced', pendingCount: 0, lastError: null};
+
+function currentProfileScope(): string {
+  if (typeof window === 'undefined') return 'default';
+  try {
+    return window.localStorage.getItem('recall.profile') || 'default';
+  } catch {
+    return 'default';
+  }
+}
 
 function formatClock(ms: number): string {
   const totalSec = Math.max(0, Math.floor(ms / 1000));
@@ -245,6 +263,8 @@ export function ServerMockFlow({
   const [recentList, setRecentList] = useState<RecentMockRow[]>(() => [...recent]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [syncState, setSyncState] = useState<MockSyncState>(INITIAL_SYNC_STATE);
+  const [manualFlushing, setManualFlushing] = useState(false);
   const [confirmAdvance, setConfirmAdvance] = useState(false);
   const [confirmSubmit, setConfirmSubmit] = useState(false);
   const [annotations, setAnnotations] = useState<MockItemAnnotations>({eliminated: [], highlights: []});
@@ -305,14 +325,49 @@ export function ServerMockFlow({
 
   const initFlusher = useCallback((sessionId: string) => {
     flusherRef.current?.dispose();
+    setSyncState(INITIAL_SYNC_STATE);
     flusherRef.current = createMockAnswerFlusher({
       saveBatch: (answers) => act.saveMockAnswersAction({sessionId, answers}),
+      storage: typeof window !== 'undefined' ? window.localStorage : null,
+      sessionId,
+      profileScope: currentProfileScope(),
+      onStateChange: setSyncState,
+      isDeadlineError: isMockDeadlineError,
     });
   }, [act]);
+
+  const hydrateLocalBackup = useCallback((s: ServerMockSession) => {
+    if (typeof window === 'undefined') return;
+    const backup = readMockDraftBackup(window.localStorage, s.sessionId, currentProfileScope());
+    if (backup.length === 0) return;
+    const {items: merged, applied} = mergeMockDraftIntoItems(s.items, backup, getActiveSection(s));
+    if (applied.length === 0) return;
+    itemsRef.current = merged;
+    setItems(merged);
+    for (const entry of applied) {
+      if (entry.selectedIndices.length > 0) {
+        lastNonEmptyRef.current.set(entry.itemIndex, [...entry.selectedIndices]);
+      } else if (entry.initialSelectedIndices && entry.initialSelectedIndices.length > 0) {
+        lastNonEmptyRef.current.set(entry.itemIndex, [...entry.initialSelectedIndices]);
+      }
+      flusherRef.current?.markDirty(entry);
+    }
+    void flusherRef.current?.flushNow();
+  }, []);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined' && recent.length > 0) {
+      const scope = currentProfileScope();
+      for (const row of recent) {
+        clearMockDraftBackup(window.localStorage, row.sessionId, scope);
+      }
+    }
+  }, [recent]);
 
   useEffect(() => {
     if (initialSession && !flusherRef.current) {
       initFlusher(initialSession.sessionId);
+      hydrateLocalBackup(initialSession);
     }
     if (initialSession) {
       getQuestionTimer().reset(typeof document === 'undefined' || document.visibilityState !== 'hidden');
@@ -322,7 +377,7 @@ export function ServerMockFlow({
       flusherRef.current?.dispose();
       flusherRef.current = null;
     };
-  }, [getQuestionTimer, initFlusher, initialSession]);
+  }, [getQuestionTimer, hydrateLocalBackup, initFlusher, initialSession]);
 
   const applySession = useCallback((s: ServerMockSession) => {
     const left = computeSectionRemainingMs(s);
@@ -347,7 +402,8 @@ export function ServerMockFlow({
     setResult(null);
     setConfirmAdvance(false);
     setConfirmSubmit(false);
-  }, [getQuestionTimer, initFlusher]);
+    hydrateLocalBackup(s);
+  }, [getQuestionTimer, hydrateLocalBackup, initFlusher]);
 
   async function start() {
     if (busy) return;
@@ -410,9 +466,12 @@ export function ServerMockFlow({
       announceAssertive(msg);
       return;
     }
+    flusherRef.current?.clearBackup();
     flusherRef.current?.dispose();
     flusherRef.current = null;
+    setSyncState(INITIAL_SYNC_STATE);
     if (typeof window !== 'undefined') {
+      clearMockDraftBackup(window.localStorage, activeSession.sessionId, currentProfileScope());
       clearMockSessionAnnotations(window.sessionStorage, activeSession.sessionId);
     }
     setAnnotations({eliminated: [], highlights: []});
@@ -540,6 +599,37 @@ export function ServerMockFlow({
     document.addEventListener('visibilitychange', onVisibilityChange);
     return () => document.removeEventListener('visibilitychange', onVisibilityChange);
   }, [commitElapsedForIndex, getQuestionTimer, session]);
+
+  useEffect(() => {
+    if (!session || typeof window === 'undefined') return;
+    const onOnline = () => {
+      if ((flusherRef.current?.dirtySize() ?? 0) > 0) {
+        void flusherRef.current?.flushNow();
+      }
+    };
+    const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      if ((flusherRef.current?.dirtySize() ?? 0) > 0) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    };
+    window.addEventListener('online', onOnline);
+    window.addEventListener('beforeunload', onBeforeUnload);
+    return () => {
+      window.removeEventListener('online', onOnline);
+      window.removeEventListener('beforeunload', onBeforeUnload);
+    };
+  }, [session]);
+
+  const handleManualFlush = useCallback(async () => {
+    if (manualFlushing || !flusherRef.current) return;
+    setManualFlushing(true);
+    try {
+      await flusherRef.current.flushNow();
+    } finally {
+      setManualFlushing(false);
+    }
+  }, [manualFlushing]);
 
   const paletteItems = useMemo(() => {
     if (!activeSection) return [];
@@ -1006,6 +1096,30 @@ export function ServerMockFlow({
             {item.subject ? ` · ${item.subject}` : ''}
           </h1>
           <div className="et-mock-controls">
+            <span
+              className="mp-sync-pill ui-num"
+              data-state={
+                syncState.status === 'unsaved' || syncState.status === 'session_expired'
+                  ? 'local'
+                  : syncState.status === 'saving'
+                    ? 'saving'
+                    : 'saved'
+              }
+            >
+              {syncState.status === 'unsaved' || syncState.status === 'session_expired' ? (
+                <>
+                  <CloudOff size={14} aria-hidden="true" focusable="false" />
+                  <span>{syncState.pendingCount} unsaved</span>
+                </>
+              ) : syncState.status === 'saving' ? (
+                <span>Saving…</span>
+              ) : (
+                <>
+                  <Check size={14} aria-hidden="true" focusable="false" />
+                  <span>Saved</span>
+                </>
+              )}
+            </span>
             <MockCountdownTimer
               key={`${session.sessionId}-${activeSection.index}`}
               deadlineEpoch={timerConfig.deadlineEpoch}
@@ -1037,6 +1151,39 @@ export function ServerMockFlow({
               );
             })}
           </ol>
+        ) : null}
+
+        {(syncState.status === 'unsaved' || syncState.status === 'session_expired') && syncState.pendingCount > 0 ? (
+          <div
+            className="mp-offline-banner"
+            role={syncState.status === 'session_expired' ? 'alert' : 'status'}
+            aria-live={syncState.status === 'session_expired' ? 'assertive' : 'polite'}
+          >
+            <div className="mp-offline-banner__row">
+              <p className="ui-small mp-offline-banner__copy">
+                <CloudOff size={16} aria-hidden="true" focusable="false" className="mp-offline-banner__icon" />
+                <span>
+                  {syncState.status === 'session_expired'
+                    ? `Your session ended. ${syncState.pendingCount} ${syncState.pendingCount === 1 ? 'answer is' : 'answers are'} backed up on this device—sign in to save ${syncState.pendingCount === 1 ? 'it' : 'them'}.`
+                    : `${syncState.pendingCount} ${syncState.pendingCount === 1 ? 'answer is' : 'answers are'} backed up on this device. ${syncState.pendingCount === 1 ? 'It' : 'They'} will sync automatically when you reconnect.`}
+                </span>
+              </p>
+              {syncState.status === 'session_expired' ? (
+                <LinkButton href="/sign-in" variant="secondary" size="md">
+                  Sign in and save {syncState.pendingCount} {syncState.pendingCount === 1 ? 'answer' : 'answers'}
+                </LinkButton>
+              ) : (
+                <Button
+                  variant="secondary"
+                  size="md"
+                  loading={manualFlushing}
+                  onClick={() => void handleManualFlush()}
+                >
+                  Save {syncState.pendingCount} {syncState.pendingCount === 1 ? 'answer' : 'answers'} now
+                </Button>
+              )}
+            </div>
+          </div>
         ) : null}
 
         {error ? <p className="student-error" role="alert">{error}</p> : null}
