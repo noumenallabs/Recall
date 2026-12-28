@@ -16,6 +16,7 @@ import {
 } from '../../lib/offline-queue';
 import {OFFLINE_STATE_EVENT, notifyOfflineStateChange, pruneOfflineDailyPackItem} from '../../lib/offline-pack';
 import {formatReconnectSyncAnnouncement, resolvePracticeShortcut, shouldEnqueueAnswerFailure} from '../../lib/practice-session';
+import {isReadingPopoverFocused} from '../../lib/reading-prefs';
 import type {ActionFailure, StudentActions} from './actions';
 import {replayQueuedAnswers} from './replay-answer';
 import {
@@ -378,8 +379,9 @@ export function usePracticeSession({
   useEffect(() => {
     if (!active || disableShortcuts) return;
     function onKey(event: KeyboardEvent) {
-      if (document.querySelector('[data-reading-popover="true"]')) return;
       const target = event.target instanceof HTMLElement ? event.target : null;
+      // Ignore shortcuts only while focus is inside [data-reading-popover="true"].
+      if (isReadingPopoverFocused(target)) return;
       const active = target ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
       const isTextField = Boolean(target?.closest('input,select,textarea,[contenteditable=true]'));
       const isToolFocused = Boolean(active?.closest('[data-exam-tool="calculator"],[data-exam-tool="labs"]'));

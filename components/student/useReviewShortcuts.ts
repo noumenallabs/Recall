@@ -3,6 +3,7 @@
 import {useEffect} from 'react';
 import type {Confidence} from '../ui/ConfidenceStrip';
 import {resolveReviewShortcut} from '../../lib/review-shortcuts.mjs';
+import {isReadingPopoverFocused} from '../../lib/reading-prefs';
 import {useShortcutsEnabled} from './usePracticeSession';
 
 export type ReviewShortcutOptions = {
@@ -52,8 +53,9 @@ export function useReviewShortcuts(options: ReviewShortcutOptions) {
     if (!options.enabled) return;
 
     function onKeyDown(event: KeyboardEvent) {
-      if (document.querySelector('[data-reading-popover="true"]')) return;
       const target = event.target instanceof HTMLElement ? event.target : null;
+      // Ignore shortcuts only while focus is inside [data-reading-popover="true"].
+      if (isReadingPopoverFocused(target)) return;
       const examCalcCoexists =
         event.shiftKey &&
         !event.metaKey &&

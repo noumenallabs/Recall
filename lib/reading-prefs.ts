@@ -10,7 +10,24 @@ export const SHOW_TIMER_COOKIE = 'recall_show_timer';
 export const THEME_STORAGE_KEY = 'recall.theme';
 export const TEXT_SIZE_STORAGE_KEY = 'recall.textSize';
 export const SHOW_TIMER_STORAGE_KEY = 'recall.showTimer';
+export const READING_POPOVER_SELECTOR = '[data-reading-popover="true"]';
 const READING_PREFS_CHANGE_EVENT = 'recall:reading-prefs-change';
+
+/**
+ * Returns true only when the event target or current document.activeElement
+ * sits inside an open reading controls popover.
+ */
+export function isReadingPopoverFocused(target?: EventTarget | null): boolean {
+  const targetEl = typeof Element !== 'undefined' && target instanceof Element ? target : null;
+  if (targetEl?.closest(READING_POPOVER_SELECTOR)) return true;
+  const activeEl =
+    typeof document !== 'undefined' &&
+    typeof Element !== 'undefined' &&
+    document.activeElement instanceof Element
+      ? document.activeElement
+      : null;
+  return Boolean(activeEl?.closest(READING_POPOVER_SELECTOR));
+}
 
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 

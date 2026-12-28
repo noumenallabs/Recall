@@ -21,6 +21,7 @@ import {
   type MockReviewFilter as ReviewFilter,
 } from '../../lib/mock-practice-scope';
 import {classifyReviewAnswerChange, formatOptionLetters, isChangedReviewItem} from '../../lib/answer-changes';
+import {isReadingPopoverFocused} from '../../lib/reading-prefs';
 
 type TagActions = Pick<StudentActions, 'listBookmarkTagsAction' | 'createBookmarkTagAction' | 'toggleSavedItemTagAction'>;
 type MockReviewActions = Pick<StudentActions, 'toggleSavedItemAction' | 'saveQuestionNoteAction'> & Partial<TagActions>;
@@ -508,7 +509,7 @@ export function MockReviewClient({
 
     function onKeyDown(event: KeyboardEvent) {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-      if (document.querySelector('[data-reading-popover="true"]')) return;
+      if (isReadingPopoverFocused(event.target)) return;
       const target = event.target instanceof HTMLElement ? event.target : null;
       if (isEditableOrFormTarget(target)) return;
 
