@@ -33,7 +33,12 @@ export default async function MockReviewPage({
     <main id="main-content" tabIndex={-1} className="student-main mp-mock-page">
       <div className="student-stack focus-session">
         <FocusHeader label="Mock review" exitHref="/mock" showTools={true} />
-        <h1 className="student-h1">Mock review</h1>
+        <div className="mp-review-head">
+          <h1 className="student-h1">Mock review</h1>
+          <LinkButton href={`/mock/result/${session}`} variant="secondary">
+            Score report
+          </LinkButton>
+        </div>
         {items.length === 0 ? (
           <EmptyState
             title="No questions found in this mock."

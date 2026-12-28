@@ -334,7 +334,7 @@ export function MockScoreTrend({
                   <th scope="col">Score</th>
                   <th scope="col">Marks</th>
                   <th scope="col">Right / Wrong / Skipped</th>
-                  <th scope="col">Review</th>
+                  <th scope="col">Report</th>
                 </tr>
               </thead>
               <tbody>
@@ -355,7 +355,7 @@ export function MockScoreTrend({
                     </td>
                     <td>
                       <a href={pt.reviewHref} className="ms2-trend__table-link">
-                        Review
+                        Score report
                       </a>
                     </td>
                   </tr>

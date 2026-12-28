@@ -81,9 +81,12 @@ test('ServerMockFlow uses sticky telemetry bar, .q2-stem, sticky desktop palette
   assert.match(flow, /className="mp-mock-shell__main"/);
   assert.match(flow, /className="ui-card student-section mp-mock-shell__rail"/);
   assert.doesNotMatch(flow, /className="student-table"/);
-  assert.equal((flow.match(/className="msheet-table-wrap"/g) ?? []).length, 4);
-  assert.equal((flow.match(/className="msheet-table"/g) ?? []).length, 4);
-  assert.match(flow, /className="msheet-num"/);
+
+  const report = src('components/student/MockScoreReport.tsx');
+  assert.doesNotMatch(report, /className="student-table"/);
+  assert.equal((report.match(/className="msheet-table-wrap"/g) ?? []).length, 4);
+  assert.equal((report.match(/className="msheet-table"/g) ?? []).length, 4);
+  assert.match(report, /className="msheet-num"/);
 
   const css = src('app/globals.css');
   const strippedCss = css.replace(/\/\*[\s\S]*?\*\//g, '');
@@ -108,12 +111,15 @@ test('ServerMockFlow uses sticky telemetry bar, .q2-stem, sticky desktop palette
 test('timed mock routes use focus mode, FocusHeader exit links, and unified width scale', () => {
   const bottomNav = src('components/ui/BottomNav.tsx');
   assert.match(bottomNav, /const FOCUS_PATHS = \[[^\]]*'\/mock'[^\]]*\]/);
+  assert.match(bottomNav, /const FOCUS_PATHS = \[[^\]]*'\/mock\/result'[^\]]*\]/);
 
   const serverMock = src('components/student/ServerMockFlow.tsx');
-  assert.equal((serverMock.match(/<FocusHeader\b/g) ?? []).length, 2, 'ServerMockFlow renders FocusHeader on pre-start and results');
-
+  assert.equal((serverMock.match(/<FocusHeader\b/g) ?? []).length, 1, 'ServerMockFlow renders FocusHeader on pre-start');
+  const scoreReport = src('components/student/MockScoreReport.tsx');
+  assert.equal((scoreReport.match(/<FocusHeader\b/g) ?? []).length, 1, 'MockScoreReport renders FocusHeader on results');
 
   assert.match(src('app/(student)/mock/page.tsx'), /className="student-main mp-mock-page"/);
+  assert.match(src('app/(student)/mock/result/[session]/page.tsx'), /className="student-main mp-mock-page"/);
   assert.match(src('app/(student)/mock/review/[session]/page.tsx'), /className="student-main mp-mock-page"/);
 });
 

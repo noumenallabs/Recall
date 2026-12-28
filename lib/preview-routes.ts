@@ -29,6 +29,7 @@ export const PREVIEW_ROUTES: ReadonlyArray<PreviewRouteEntry> = [
   {slug: 'bank-subject', routePattern: '/bank/[subject]', pathname: '/bank/Anatomy', label: 'Subject bank', group: 'Question bank', focus: false, mainClassName: 'student-main rd-bank-page'},
   {slug: 'contrast', routePattern: '/contrast/[cardId]', pathname: '/contrast/fixture-card', label: 'Look-alike contrast', group: 'Question bank', focus: false},
   {slug: 'mock', routePattern: '/mock', pathname: '/mock', label: 'Timed mock', group: 'Question bank', focus: true, mainClassName: 'student-main mp-mock-page'},
+  {slug: 'mock-result', routePattern: '/mock/result/[session]', pathname: '/mock/result/00000000-0000-4000-8000-000000000001', label: 'Mock results', group: 'Question bank', focus: true, mainClassName: 'student-main mp-mock-page'},
   {slug: 'mock-review', routePattern: '/mock/review/[session]', pathname: '/mock/review/00000000-0000-4000-8000-000000000001', label: 'Mock review', group: 'Question bank', focus: true, mainClassName: 'student-main mp-mock-page'},
 
   // Focus sessions (all 8 FOCUS_PATHS in BottomNav.tsx)

@@ -102,7 +102,7 @@ test('buildMockTrajectory orders chronologically, caps at 10 mocks, and computes
   // Oldest of the 10 most recent is sess-03 (Nov 12), newest is sess-12 (Nov 21)
   assert.equal(pts[0].sessionId, 'sess-03');
   assert.equal(pts[pts.length - 1].sessionId, 'sess-12');
-  assert.equal(pts[0].reviewHref, '/mock/review/sess-03');
+  assert.equal(pts[0].reviewHref, '/mock/result/sess-03');
   assert.ok(pts.length >= MIN_MOCKS_FOR_TREND);
 
   // Negative score clamps plotPercentage to 0 while keeping raw percentage

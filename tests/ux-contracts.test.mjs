@@ -180,7 +180,7 @@ test('My tests defaults to a unified Tests hub with timed mocks and external GTs
   assert.match(view, /export function parseTab[\s\S]*?return 'gts';/);
   assert.match(view, /href="\/mock"/);
   assert.match(view, /Start timed mock/);
-  assert.match(view, /href=\{`\/mock\/review\/\$\{m\.sessionId\}`\}/);
+  assert.match(view, /href=\{`\/mock\/result\/\$\{m\.sessionId\}`\}/);
   assert.match(view, /href=\{`\/receipt\/\$\{g\.gtId\}`\}/);
 });
 
