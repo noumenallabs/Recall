@@ -4,13 +4,16 @@ import {readdir, readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {
-  buildMockReviewPracticeHref,
-  buildMockReviewReturnHref,
   MOCK_PRACTICE_SCOPES,
   MOCK_REVIEW_FILTERS,
   MOCK_SCOPE_TITLES,
+  buildMockPracticeHref,
+  buildMockReviewQuery,
+  formatMockPracticeTitle,
   parseMockPracticeScope,
   parseMockReviewFilter,
+
+  parseMockSectionParam,
   resolveReviewPracticeAction,
 } from '../lib/mock-practice-scope.ts';
 
@@ -50,27 +53,16 @@ test('parseMockReviewFilter and review URL helpers validate filters and preserve
   assert.equal(parseMockReviewFilter(''), 'all');
   assert.equal(parseMockReviewFilter('bogus_filter'), 'all');
 
-  // 'all' omits returnFilter / ?filter=
-  assert.equal(
-    buildMockReviewPracticeHref(sid, 'needs_review', 'all'),
-    `/practice?mock=${sid}&scope=needs_review&from=review`,
-  );
-  assert.equal(buildMockReviewReturnHref(sid, 'all'), `/mock/review/${sid}`);
-  assert.equal(buildMockReviewReturnHref(sid, undefined), `/mock/review/${sid}`);
-  assert.equal(buildMockReviewReturnHref(sid, 'bogus'), `/mock/review/${sid}`);
-
-  // Non-'all' filters round-trip cleanly
-  assert.equal(
-    buildMockReviewPracticeHref(sid, 'slow', 'slow'),
-    `/practice?mock=${sid}&scope=slow&from=review&returnFilter=slow`,
-  );
-  assert.equal(
-    buildMockReviewPracticeHref(sid, 'changed', 'changed'),
-    `/practice?mock=${sid}&scope=changed&from=review&returnFilter=changed`,
-  );
-  assert.equal(buildMockReviewReturnHref(sid, 'slow'), `/mock/review/${sid}?filter=slow`);
-  assert.equal(buildMockReviewReturnHref(sid, 'changed'), `/mock/review/${sid}?filter=changed`);
-  assert.equal(buildMockReviewReturnHref(sid, '  RUSHED_WRONG '), `/mock/review/${sid}?filter=rushed_wrong`);
+  // 'all' stays out of both links; other filters survive the trip to practice and back.
+  assert.equal(buildMockPracticeHref({sessionId: sid, scope: 'needs_review', filter: 'all'}), `/practice?mock=${sid}&scope=needs_review&from=review`);
+  assert.equal(buildMockReviewQuery({filter: 'all'}), '');
+  for (const filter of ['slow', 'changed']) {
+    assert.equal(
+      buildMockPracticeHref({sessionId: sid, scope: filter, filter}),
+      `/practice?mock=${sid}&scope=${filter}&from=review&filter=${filter}`,
+    );
+    assert.equal(buildMockReviewQuery({filter}), `filter=${filter}`);
+  }
 });
 
 test('resolveReviewPracticeAction syncs label, count, helper, and scope across all filter chips', () => {
@@ -156,6 +148,86 @@ test('resolveReviewPracticeAction syncs label, count, helper, and scope across a
   assert.equal(resolveReviewPracticeAction('correct', perfect)?.scope, 'correct');
 });
 
+test('resolveReviewPracticeAction and helpers support subject and section scoping', () => {
+  const counts = {
+    all: 24,
+    wrong: 9,
+    skipped: 2,
+    marked: 3,
+    correct: 13,
+    sureMisses: 4,
+    slow: 5,
+    rushedWrong: 1,
+    needsReview: 12,
+  };
+
+  const subjWrong = resolveReviewPracticeAction('wrong', counts, {subject: 'Pharmacology'});
+  assert.equal(subjWrong?.scope, 'wrong');
+  assert.equal(subjWrong?.label, 'Practise 9 wrong Pharmacology questions');
+  assert.equal(
+    subjWrong?.helper,
+    'Drills all 9 wrong Pharmacology questions from this mock in blind practice mode',
+  );
+
+  const subjOne = resolveReviewPracticeAction('rushed_wrong', counts, {subject: 'Pharmacology'});
+  assert.equal(subjOne?.label, 'Practise 1 rushed wrong Pharmacology question');
+  assert.equal(
+    subjOne?.helper,
+    'Drills 1 rushed wrong Pharmacology question from this mock in blind practice mode',
+  );
+
+  const secOnly = resolveReviewPracticeAction('all', counts, {sectionIndex: 3});
+  assert.equal(secOnly?.scope, 'needs_review');
+  assert.equal(secOnly?.label, 'Practise 12 Section 4 questions to review');
+  assert.equal(
+    secOnly?.helper,
+    'Drills all 12 wrong, skipped, or marked Section 4 questions from this mock in blind practice mode',
+  );
+
+  const combined = resolveReviewPracticeAction('wrong', counts, {
+    subject: 'Pharmacology',
+    sectionIndex: 3,
+  });
+  assert.equal(combined?.label, 'Practise 9 wrong Pharmacology questions (Section 4)');
+  assert.equal(
+    combined?.helper,
+    'Drills all 9 wrong Pharmacology questions in Section 4 from this mock in blind practice mode',
+  );
+
+  assert.equal(parseMockSectionParam('4'), 3);
+  assert.equal(parseMockSectionParam('1'), 0);
+  assert.equal(parseMockSectionParam('0'), null);
+  assert.equal(parseMockSectionParam('-2'), null);
+  assert.equal(parseMockSectionParam('abc'), null);
+
+  assert.equal(formatMockPracticeTitle('wrong'), 'Wrong answers from your mock');
+  assert.equal(
+    formatMockPracticeTitle('wrong', {subject: 'Pharmacology'}),
+    'Wrong answers from your mock · Pharmacology',
+  );
+  assert.equal(
+    formatMockPracticeTitle('wrong', {sectionIndex: 3, subject: 'Pharmacology'}),
+    'Wrong answers from your mock · Section 4 · Pharmacology',
+  );
+
+  assert.equal(
+    buildMockReviewQuery({filter: 'wrong', sectionIndex: 3, subject: 'Pharmacology', q: 160}),
+    'filter=wrong&section=4&subject=Pharmacology&q=160',
+  );
+  assert.equal(buildMockReviewQuery({filter: 'all', sectionIndex: null, subject: null}), '');
+
+  assert.equal(
+    buildMockPracticeHref({
+      sessionId: '00000000-0000-4000-8000-000000000001',
+      scope: 'wrong',
+      filter: 'wrong',
+      sectionIndex: 3,
+      subject: 'Pharmacology',
+    }),
+    '/practice?mock=00000000-0000-4000-8000-000000000001&scope=wrong&from=review&filter=wrong&section=4&subject=Pharmacology',
+  );
+});
+
 test('MockReviewClient, MockReviewPage, ServerMockFlow, and practice page wire filter-synced drill sets', () => {
   const reviewPage = readFileSync(new URL('../app/(student)/mock/review/[session]/page.tsx', import.meta.url), 'utf8');
   assert.match(reviewPage, /parseMockReviewFilter\(sp\.filter\)/);
@@ -163,10 +235,10 @@ test('MockReviewClient, MockReviewPage, ServerMockFlow, and practice page wire f
 
   const review = readFileSync(new URL('../components/student/MockReviewClient.tsx', import.meta.url), 'utf8');
   assert.match(review, /initialFilter\s*=\s*'all'/);
-  assert.match(review, /window\.history\.replaceState/);
-  assert.match(review, /resolveReviewPracticeAction\(filter, counts\)/);
-  assert.match(review, /href=\{buildMockReviewPracticeHref\(sessionId, practiceAction\.scope, filter\)\}/);
-  assert.match(review, /visible\.length > 0 \? resolveReviewPracticeAction\(filter, counts\) : null/);
+  assert.match(review, /history\.replaceState/);
+  assert.match(review, /resolveReviewPracticeAction\(filter, counts, \{subject, sectionIndex: section\}\)/);
+  assert.match(review, /buildMockPracticeHref\(\{/);
+  assert.match(review, /visible\.length > 0 \? resolveReviewPracticeAction\(filter, counts, \{subject, sectionIndex: section\}\) : null/);
 
   const result = readFileSync(new URL('../components/student/ServerMockFlow.tsx', import.meta.url), 'utf8');
   assert.match(result, /href=\{`\/practice\?mock=\$\{result\.sessionId\}&scope=wrong`\}/);
@@ -175,10 +247,10 @@ test('MockReviewClient, MockReviewPage, ServerMockFlow, and practice page wire f
 
   const practice = readFileSync(new URL('../app/(student)/practice/page.tsx', import.meta.url), 'utf8');
   assert.match(practice, /parseMockPracticeScope\(params\.scope\)/);
-  assert.match(practice, /mockMissesSet\(fromMock, 200, mockScope\)/);
-  assert.match(practice, /MOCK_SCOPE_TITLES\[mockScope\]/);
+  assert.match(practice, /mockMissesSet\(fromMock, 200, mockScope, mockSubject, mockSectionIndex\)/);
+  assert.match(practice, /formatMockPracticeTitle\(mockScope, \{subject: mockSubject, sectionIndex: mockSectionIndex\}\)/);
   assert.match(practice, /params\.from === 'review'/);
-  assert.match(practice, /buildMockReviewReturnHref\(fromMock, params\.returnFilter\)/);
+  assert.match(practice, /reviewReturnQuery/);
 });
 
 test('traps.mock_misses_set supports all 10 scopes, pacing thresholds, 200-item limit, and withdrawals', async (t) => {
@@ -340,4 +412,84 @@ test('traps.mock_misses_set supports all 10 scopes, pacing thresholds, 200-item 
   assert.equal(zeroSure.length, 0);
   const zeroChanged = await call(student, 'traps.mock_misses_set($1::uuid, $2, $3)', [inicetMock.sessionId, 200, 'changed']);
   assert.equal(zeroChanged.length, 0);
+
+  // Subject and section filtering on traps.mock_misses_set (case-insensitive subject + section_index).
+  const reviewRows = await call(student, 'traps.mock_review($1::uuid)', [neetMock.sessionId]);
+  const wrongBySubject = (subj) =>
+    reviewRows
+      .filter((r) => r.outcome === 'wrong' && r.subject === subj && r.itemId !== withdrawnItemId)
+      .sort((a, b) => a.itemIndex - b.itemIndex)
+      .map((r) => r.itemId);
+
+  const medWrong = await call(student, 'traps.mock_misses_set($1::uuid, $2, $3, $4, $5)', [
+    neetMock.sessionId,
+    200,
+    'wrong',
+    'Medicine',
+    null,
+  ]);
+  assert.deepEqual(ids(medWrong), wrongBySubject('Medicine'));
+
+  const pharmWrongLower = await call(student, 'traps.mock_misses_set($1::uuid, $2, $3, $4, $5)', [
+    neetMock.sessionId,
+    200,
+    'wrong',
+    '  pharmacology  ',
+    null,
+  ]);
+  assert.deepEqual(ids(pharmWrongLower), wrongBySubject('Pharmacology'));
+
+  // Split neetMock into two sections (0: items 0..3, 1: items 4..7) to test section_index filtering.
+  await db.query(
+    `update traps.mock_sessions
+     set sections = $2::jsonb
+     where id = $1::uuid`,
+    [
+      neetMock.sessionId,
+      JSON.stringify([
+        {index: 0, label: 'Section 1', startIndex: 0, endIndex: 4, durationSeconds: 450},
+        {index: 1, label: 'Section 2', startIndex: 4, endIndex: 8, durationSeconds: 450},
+      ]),
+    ],
+  );
+
+  const sec0NeedsReview = await call(student, 'traps.mock_misses_set($1::uuid, $2, $3, $4, $5)', [
+    neetMock.sessionId,
+    200,
+    'needs_review',
+    null,
+    0,
+  ]);
+  assert.deepEqual(ids(sec0NeedsReview), [itemAt(0), itemAt(1), itemAt(2), itemAt(3)]);
+
+  const sec1NeedsReview = await call(student, 'traps.mock_misses_set($1::uuid, $2, $3, $4, $5)', [
+    neetMock.sessionId,
+    200,
+    'needs_review',
+    null,
+    1,
+  ]);
+  assert.deepEqual(ids(sec1NeedsReview), [itemAt(4), itemAt(6)]);
+
+  // Combined subject + section filter.
+  const sec0Med = await call(student, 'traps.mock_misses_set($1::uuid, $2, $3, $4, $5)', [
+    neetMock.sessionId,
+    200,
+    'wrong',
+    'Medicine',
+    0,
+  ]);
+  assert.deepEqual(
+    ids(sec0Med),
+    reviewRows
+      .filter((r) => r.outcome === 'wrong' && r.subject === 'Medicine' && r.itemIndex < 4)
+      .sort((a, b) => a.itemIndex - b.itemIndex)
+      .map((r) => r.itemId),
+  );
+
+  // Negative section index is rejected.
+  await assert.rejects(
+    call(student, 'traps.mock_misses_set($1::uuid, $2, $3, $4, $5)', [neetMock.sessionId, 200, 'wrong', null, -1]),
+    INVALID,
+  );
 });

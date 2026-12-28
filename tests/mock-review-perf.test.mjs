@@ -510,3 +510,155 @@ test('MockReviewClient paginates 200 items to 25, expands via Show more, resets 
     root.unmount();
   });
 });
+
+test('MockReviewClient supports combinable section/subject filters, palette jump past page 1, G shortcut, and URL persistence', async (t) => {
+  const prevGlobals = {
+    window: globalThis.window,
+    document: globalThis.document,
+    Node: globalThis.Node,
+    Element: globalThis.Element,
+    HTMLElement: globalThis.HTMLElement,
+    Event: globalThis.Event,
+    IS_REACT_ACT_ENVIRONMENT: globalThis.IS_REACT_ACT_ENVIRONMENT,
+  };
+  const {window, document, MiniEvent} = createMinimalDom();
+  const historyCalls = [];
+  window.location = {
+    href: 'http://localhost/mock/review/00000000-0000-4000-8000-000000000001',
+    pathname: '/mock/review/00000000-0000-4000-8000-000000000001',
+    search: '',
+    hash: '',
+  };
+  window.history = {
+    replaceState(_state, _title, url) {
+      historyCalls.push(url);
+      const qIdx = url.indexOf('?');
+      window.location.search = qIdx >= 0 ? url.slice(qIdx) : '';
+    },
+  };
+  window.matchMedia = (q) => ({matches: q.includes('min-width: 960px')});
+  document.querySelector = () => null;
+  window.Element.prototype.closest = function closest(selector) {
+    const tags = selector.split(',').map((s) => s.trim().toUpperCase());
+    for (let cur = this; cur && cur.nodeType === 1; cur = cur.parentNode) {
+      if (tags.includes(cur.tagName)) return cur;
+    }
+    return null;
+  };
+
+  globalThis.window = window;
+  globalThis.document = document;
+  globalThis.Node = window.Node;
+  globalThis.Element = window.Element;
+  globalThis.HTMLElement = window.HTMLElement;
+  globalThis.Event = MiniEvent;
+  globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+
+  t.after(() => {
+    for (const [k, v] of Object.entries(prevGlobals)) {
+      if (v === undefined) delete globalThis[k];
+      else globalThis[k] = v;
+    }
+  });
+
+  const {MockReviewClient} = loadTsxModule('components/student/MockReviewClient.tsx');
+  const {LiveRegionProvider} = loadTsxModule('components/ui/LiveRegion.tsx');
+
+  const container = document.createElement('div');
+  document.body.appendChild(container);
+  const root = createRoot(container);
+  const items = make200MockItems();
+
+  const actions = {
+    toggleSavedItemAction: async () => ({ok: true, data: {saved: true}}),
+    saveQuestionNoteAction: async (_itemId, text) => ({ok: true, data: {note: text || null}}),
+    listBookmarkTagsAction: async () => ({ok: true, data: {tags: []}}),
+    createBookmarkTagAction: async (label) => ({ok: true, data: {key: label, label, isPreset: false, count: 0}}),
+    toggleSavedItemTagAction: async (_itemId, key) => ({ok: true, data: {tags: [key]}}),
+  };
+
+  await React.act(async () => {
+    root.render(
+      React.createElement(
+        LiveRegionProvider,
+        null,
+        React.createElement(MockReviewClient, {
+          sessionId: '00000000-0000-4000-8000-000000000001',
+          items,
+          preview: true,
+          actions,
+        }),
+      ),
+    );
+  });
+
+  const getCards = () =>
+    container.findAll((el) => el.tagName === 'LI' && el.className.split(/\s+/).includes('mp-review-card'));
+
+  // 1. Combine Wrong + Pharmacology filter -> 10 wrong Pharmacology items (indices 3, 7, ..., 39).
+  const wrongChip = container.findAll((el) => el.tagName === 'BUTTON' && /Wrong\s*\(40\)/.test(el.textContent))[0];
+  await React.act(async () => {
+    wrongChip.dispatchEvent(new MiniEvent('click', {bubbles: true}));
+  });
+
+  const subjectSelect = container.findAll(
+    (el) => el.tagName === 'SELECT' && el.getAttribute('aria-label') === 'Filter by subject',
+  )[0];
+  assert.ok(subjectSelect, 'Subject select must be rendered');
+  await React.act(async () => {
+    subjectSelect.value = 'Pharmacology';
+    subjectSelect.dispatchEvent(new MiniEvent('change', {bubbles: true}));
+  });
+
+  assert.equal(getCards().length, 10, 'Wrong + Pharmacology must show exactly 10 cards');
+  const ctaLink = container.findAll((el) => el.tagName === 'A' && el.className.includes('student-cta'))[0];
+  assert.ok(ctaLink, 'Practice CTA link must be rendered');
+  assert.equal(ctaLink.textContent.trim(), 'Practise 10 wrong Pharmacology questions');
+  assert.match(ctaLink.getAttribute('href'), /scope=wrong/);
+  assert.match(ctaLink.getAttribute('href'), /subject=Pharmacology/);
+  assert.match(historyCalls.at(-1) ?? '', /filter=wrong&subject=Pharmacology/);
+
+  // 2. Section filter scopes both card feed and palette.
+  const clearBtn = container.findAll((el) => el.tagName === 'BUTTON' && el.textContent.trim() === 'Clear filters')[0];
+  assert.ok(clearBtn, 'Clear filters button must appear when filters are active');
+  await React.act(async () => {
+    clearBtn.dispatchEvent(new MiniEvent('click', {bubbles: true}));
+  });
+  assert.equal(getCards().length, 25, 'Clearing filters restores initial 25-card slice');
+
+  const sectionSelect = container.findAll(
+    (el) => el.tagName === 'SELECT' && el.getAttribute('aria-label') === 'Filter by section',
+  )[0];
+  await React.act(async () => {
+    sectionSelect.value = '3';
+    sectionSelect.dispatchEvent(new MiniEvent('change', {bubbles: true}));
+  });
+  const desktopRail = container.findAll((el) => el.tagName === 'ASIDE')[0];
+  const sec4Tiles = desktopRail.findAll((el) => el.tagName === 'BUTTON' && el.className.includes('mp-review-palette__tile'));
+  assert.equal(sec4Tiles.length, 40, 'Section 4 palette must scope to Section 4 (40 tiles)');
+  assert.match(historyCalls.at(-1) ?? '', /section=4/);
+
+  // 3. Direct jump to Q160 (itemIndex 159) expands slice and moves keyboard focus to Q160 card.
+  const tile160 = sec4Tiles.find((btn) => btn.textContent.replace('*', '').trim() === '160');
+  assert.ok(tile160, 'Tile 160 must exist in Section 4 palette');
+  await React.act(async () => {
+    tile160.dispatchEvent(new MiniEvent('click', {bubbles: true}));
+  });
+  assert.equal(getCards().length, 40, 'Jumping to Q160 in a 40-item section expands visible cards to 40');
+  assert.match(document.activeElement.textContent, /Q160\b/, 'Keyboard focus must move to Q160 card');
+  assert.match(historyCalls.at(-1) ?? '', /q=160/);
+
+  // 4. Pressing G focuses the desktop jump input.
+  const jumpInput = desktopRail.findAll((el) => el.tagName === 'INPUT')[0];
+  assert.ok(jumpInput, 'Jump to Q# input must exist in desktop rail');
+  const gEvent = new MiniEvent('keydown', {bubbles: true, cancelable: true});
+  gEvent.key = 'g';
+  await React.act(async () => {
+    for (const fn of window._listeners.get('keydown') ?? []) fn(gEvent);
+  });
+  assert.equal(document.activeElement, jumpInput, 'Pressing G must focus the jump input');
+
+  await React.act(async () => {
+    root.unmount();
+  });
+});

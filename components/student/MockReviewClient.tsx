@@ -5,20 +5,24 @@ import {BookmarkButton} from '../ui/BookmarkButton';
 import {Chip} from '../ui/Chip';
 import {Button, LinkButton} from '../ui/Button';
 import {OptionButton} from '../ui/OptionButton';
+import {Sheet} from '../ui/Sheet';
 import {useAnnouncer} from '../ui/LiveRegion';
-import {ChevronRight, StickyNote} from 'lucide-react';
+import {ChevronRight, LayoutGrid, StickyNote} from 'lucide-react';
 import type {StudentActions} from './actions';
 import {useStudentActions} from './actions-context';
 import {BookmarkTagBar} from './BookmarkTagBar';
 import {QuestionIssueForm} from './QuestionIssueForm';
 import {QuestionNoteEditor, QuestionNotePreview} from './QuestionNoteEditor';
+import {ReviewPalette} from './ReviewPalette';
 import {useShortcutsEnabled} from './shortcuts-pref';
 import type {MockReviewItem, AnswerChangeKind} from '../../lib/traps';
 import {PRESET_BOOKMARK_TAGS, type BookmarkTag} from '../../lib/bookmark-tags';
 import {NEET_PG_TARGET_SEC, classifyPace, formatQuestionDuration} from '../../lib/pacing';
 import {
-  buildMockReviewPracticeHref,
+  buildMockPracticeHref,
+  buildMockReviewQuery,
   parseMockReviewFilter,
+  parseMockSectionParam,
   resolveReviewPracticeAction,
   type MockReviewFilter as ReviewFilter,
 } from '../../lib/mock-practice-scope';
@@ -406,6 +410,27 @@ export const MockReviewCard = memo(function MockReviewCard({
   );
 });
 
+function matchesOutcomeFilter(it: MockReviewItem, filter: ReviewFilter): boolean {
+  switch (filter) {
+    case 'wrong':
+      return it.outcome === 'wrong';
+    case 'skipped':
+      return it.outcome === 'skipped';
+    case 'marked':
+      return it.marked;
+    case 'correct':
+      return it.outcome === 'correct';
+    case 'slow':
+      return itemPace(it) === 'overtime';
+    case 'rushed_wrong':
+      return itemPace(it) === 'rushed_wrong';
+    case 'changed':
+      return isChangedReviewItem(it);
+    default:
+      return true;
+  }
+}
+
 export function MockReviewClient({
   sessionId,
   items,
@@ -425,14 +450,147 @@ export function MockReviewClient({
   const {announcePolite} = useAnnouncer();
   const [shortcutsEnabled] = useShortcutsEnabled();
   const [filter, setFilter] = useState<ReviewFilter>(() => parseMockReviewFilter(initialFilter));
+  const [section, setSection] = useState<number | null>(null);
+  const [subject, setSubject] = useState<string | null>(null);
+  const [activeItemIndex, setActiveItemIndex] = useState<number | null>(null);
+  const [paletteSheetOpen, setPaletteSheetOpen] = useState(false);
   const hasInteractedRef = useRef(false);
+  const hydratedUrlRef = useRef(false);
+  const pendingJumpRef = useRef<number | null>(null);
+  const pendingMobileJumpFocusRef = useRef(false);
   const cardRefs = useRef<Array<HTMLLIElement | null>>([]);
+  const desktopJumpInputRef = useRef<HTMLInputElement | null>(null);
+  const mobileJumpInputRef = useRef<HTMLInputElement | null>(null);
 
   const editsRef = useRef<ReviewEdits>(new Map());
   const [visibleLimit, setVisibleLimit] = useState(REVIEW_PAGE_SIZE);
   const registerCard = useCallback((position: number, node: HTMLLIElement | null) => {
     cardRefs.current[position] = node;
   }, []);
+
+  const sectionOptions = useMemo(() => {
+    const map = new Map<number, {sectionIndex: number; minQ: number; maxQ: number; count: number}>();
+    for (const it of items) {
+      const qNum = it.itemIndex + 1;
+      const existing = map.get(it.sectionIndex);
+      if (existing) {
+        existing.minQ = Math.min(existing.minQ, qNum);
+        existing.maxQ = Math.max(existing.maxQ, qNum);
+        existing.count += 1;
+      } else {
+        map.set(it.sectionIndex, {sectionIndex: it.sectionIndex, minQ: qNum, maxQ: qNum, count: 1});
+      }
+    }
+    return [...map.values()].sort((a, b) => a.sectionIndex - b.sectionIndex);
+  }, [items]);
+
+  const allSubjects = useMemo(() => {
+    const set = new Set<string>();
+    for (const it of items) set.add(it.subject);
+    return set;
+  }, [items]);
+
+  const maxQuestionNumber = useMemo(
+    () => items.reduce((max, it) => Math.max(max, it.itemIndex + 1), items.length),
+    [items],
+  );
+
+  // Hydrate filter, section, subject, and q jump target from URL query parameters.
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const sp = new URLSearchParams(window.location?.search ?? '');
+    const rawFilter = sp.get('filter');
+    const nextFilter: ReviewFilter = parseMockReviewFilter(rawFilter);
+
+    const rawSection = parseMockSectionParam(sp.get('section'));
+    const validSections = new Set(sectionOptions.map((s) => s.sectionIndex));
+    const nextSection = rawSection !== null && validSections.has(rawSection) ? rawSection : null;
+
+    const rawSubject = sp.get('subject')?.trim() ?? '';
+    const nextSubject = rawSubject && allSubjects.has(rawSubject) ? rawSubject : null;
+
+    if (nextFilter !== 'all') setFilter(nextFilter);
+    if (nextSection !== null) setSection(nextSection);
+    if (nextSubject !== null) setSubject(nextSubject);
+
+    const rawQ = sp.get('q')?.trim() ?? '';
+    if (/^\d+$/.test(rawQ)) {
+      const targetIdx = Number(rawQ) - 1;
+      const targetItem = items.find((it) => it.itemIndex === targetIdx);
+      if (targetItem) {
+        const effectiveSection = nextSection !== null && targetItem.sectionIndex === nextSection ? nextSection : null;
+        const effectiveSubject = nextSubject !== null && targetItem.subject === nextSubject ? nextSubject : null;
+        const effectiveFilter = matchesOutcomeFilter(targetItem, nextFilter) ? nextFilter : 'all';
+        if (effectiveSection !== nextSection) setSection(effectiveSection);
+        if (effectiveSubject !== nextSubject) setSubject(effectiveSubject);
+        if (effectiveFilter !== nextFilter) setFilter(effectiveFilter);
+        const list = items.filter(
+          (it) =>
+            (effectiveSection === null || it.sectionIndex === effectiveSection) &&
+            (effectiveSubject === null || it.subject === effectiveSubject) &&
+            matchesOutcomeFilter(it, effectiveFilter),
+        );
+        const pos = list.findIndex((it) => it.itemIndex === targetIdx);
+        if (pos >= REVIEW_PAGE_SIZE) {
+          setVisibleLimit(Math.ceil((pos + 1) / REVIEW_PAGE_SIZE) * REVIEW_PAGE_SIZE);
+        }
+        pendingJumpRef.current = targetIdx;
+        setActiveItemIndex(targetIdx);
+      }
+    }
+    hydratedUrlRef.current = true;
+  }, [items, sectionOptions, allSubjects]);
+
+  // Persist active filter state and jump target in URL query parameters.
+  useEffect(() => {
+    if (!hydratedUrlRef.current || typeof window === 'undefined') return;
+    if (typeof window.history?.replaceState !== 'function') return;
+    const pathname = window.location?.pathname;
+    if (!pathname) return;
+    const hash = window.location?.hash ?? '';
+    const query = buildMockReviewQuery({
+      filter,
+      sectionIndex: section,
+      subject,
+      q: activeItemIndex !== null ? activeItemIndex + 1 : null,
+    });
+    const nextUrl = query ? `${pathname}?${query}${hash}` : `${pathname}${hash}`;
+    const currentUrl = `${pathname}${window.location?.search ?? ''}${hash}`;
+    if (nextUrl !== currentUrl) {
+      window.history.replaceState(null, '', nextUrl);
+    }
+  }, [filter, section, subject, activeItemIndex]);
+
+  const sectionScopedItems = useMemo(
+    () => (section === null ? items : items.filter((it) => it.sectionIndex === section)),
+    [items, section],
+  );
+
+  const subjectOptions = useMemo(() => {
+    const map = new Map<string, {subject: string; total: number; wrong: number}>();
+    for (const it of sectionScopedItems) {
+      const existing = map.get(it.subject);
+      if (existing) {
+        existing.total += 1;
+        if (it.outcome === 'wrong') existing.wrong += 1;
+      } else {
+        map.set(it.subject, {
+          subject: it.subject,
+          total: 1,
+          wrong: it.outcome === 'wrong' ? 1 : 0,
+        });
+      }
+    }
+    if (subject !== null && !map.has(subject)) {
+      map.set(subject, {subject, total: 0, wrong: 0});
+    }
+    return [...map.values()].sort((a, b) => b.wrong - a.wrong || a.subject.localeCompare(b.subject));
+  }, [sectionScopedItems, subject]);
+
+  const scopeItems = useMemo(
+    () => (subject === null ? sectionScopedItems : sectionScopedItems.filter((it) => it.subject === subject)),
+    [sectionScopedItems, subject],
+  );
 
   const counts = useMemo(() => {
     let wrong = 0;
@@ -444,7 +602,7 @@ export function MockReviewClient({
     let rushedWrong = 0;
     let needsReview = 0;
     let changed = 0;
-    for (const it of items) {
+    for (const it of scopeItems) {
       if (it.outcome === 'wrong') {
         wrong += 1;
         if (it.confidence === 'sure') sureMisses += 1;
@@ -460,38 +618,92 @@ export function MockReviewClient({
       if (pace === 'rushed_wrong') rushedWrong += 1;
       if (isChangedReviewItem(it)) changed += 1;
     }
-    return {all: items.length, wrong, skipped, marked, correct, sureMisses, slow, rushedWrong, needsReview, changed};
-  }, [items]);
+    return {all: scopeItems.length, wrong, skipped, marked, correct, sureMisses, slow, rushedWrong, needsReview, changed};
+  }, [scopeItems]);
 
-  const visible = useMemo(() => {
-    switch (filter) {
-      case 'wrong':
-        return items.filter((it) => it.outcome === 'wrong');
-      case 'skipped':
-        return items.filter((it) => it.outcome === 'skipped');
-      case 'marked':
-        return items.filter((it) => it.marked);
-      case 'correct':
-        return items.filter((it) => it.outcome === 'correct');
-      case 'slow':
-        return items.filter((it) => itemPace(it) === 'overtime');
-      case 'rushed_wrong':
-        return items.filter((it) => itemPace(it) === 'rushed_wrong');
-      case 'changed':
-        return items.filter((it) => isChangedReviewItem(it));
-      default:
-        return items;
-    }
-  }, [filter, items]);
+  const visible = useMemo(
+    () => (filter === 'all' ? scopeItems : scopeItems.filter((it) => matchesOutcomeFilter(it, filter))),
+    [filter, scopeItems],
+  );
 
   const shown = useMemo(() => visible.slice(0, visibleLimit), [visible, visibleLimit]);
+
+  const paletteItems = useMemo(
+    () => [...sectionScopedItems].sort((a, b) => a.itemIndex - b.itemIndex),
+    [sectionScopedItems],
+  );
+
+  const matchingItemIndices = useMemo(
+    () => new Set(visible.map((it) => it.itemIndex)),
+    [visible],
+  );
 
   useEffect(() => {
     cardRefs.current.length = shown.length;
   }, [shown.length]);
 
+  // Execute pending direct jump after slice expansion / filter updates mount the target card.
   useEffect(() => {
-    if (!shortcutsEnabled || shown.length === 0) return;
+    const targetIdx = pendingJumpRef.current;
+    if (targetIdx === null) return;
+    const pos = shown.findIndex((it) => it.itemIndex === targetIdx);
+    if (pos === -1) return;
+    const card = cardRefs.current[pos];
+    if (!card) return;
+    pendingJumpRef.current = null;
+    card.focus({preventScroll: true});
+    const reducedMotion =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    card.scrollIntoView?.({block: 'nearest', behavior: reducedMotion ? 'auto' : 'smooth'});
+    const targetItem = shown[pos];
+    announcePolite(`Jumped to Q${targetItem.itemIndex + 1}, ${targetItem.subject}.`);
+  }, [shown, activeItemIndex, announcePolite]);
+
+  // Focus mobile jump input when opened via the G shortcut on mobile viewports.
+  useEffect(() => {
+    if (!paletteSheetOpen || !pendingMobileJumpFocusRef.current) return;
+    pendingMobileJumpFocusRef.current = false;
+    mobileJumpInputRef.current?.focus();
+    mobileJumpInputRef.current?.select?.();
+  }, [paletteSheetOpen]);
+
+  const jumpToQuestion = useCallback(
+    (targetItemIndex: number) => {
+      const targetItem = items.find((it) => it.itemIndex === targetItemIndex);
+      if (!targetItem) {
+        announcePolite(`Question Q${targetItemIndex + 1} is not in this mock.`);
+        return;
+      }
+      const nextSection = section !== null && targetItem.sectionIndex !== section ? null : section;
+      const nextSubject = subject !== null && targetItem.subject !== subject ? null : subject;
+      const nextFilter: ReviewFilter = matchesOutcomeFilter(targetItem, filter) ? filter : 'all';
+
+      const nextVisible = items.filter(
+        (it) =>
+          (nextSection === null || it.sectionIndex === nextSection) &&
+          (nextSubject === null || it.subject === nextSubject) &&
+          matchesOutcomeFilter(it, nextFilter),
+      );
+      const pos = nextVisible.findIndex((it) => it.itemIndex === targetItemIndex);
+
+      if (nextSection !== section) setSection(nextSection);
+      if (nextSubject !== subject) setSubject(nextSubject);
+      if (nextFilter !== filter) setFilter(nextFilter);
+      if (pos >= visibleLimit) {
+        setVisibleLimit(Math.ceil((pos + 1) / REVIEW_PAGE_SIZE) * REVIEW_PAGE_SIZE);
+      }
+
+      pendingJumpRef.current = targetItemIndex;
+      setActiveItemIndex(targetItemIndex);
+      setPaletteSheetOpen(false);
+    },
+    [items, section, subject, filter, visibleLimit, announcePolite],
+  );
+
+  useEffect(() => {
+    if (!shortcutsEnabled) return;
 
     function onKeyDown(event: KeyboardEvent) {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
@@ -500,6 +712,21 @@ export function MockReviewClient({
       if (isEditableOrFormTarget(target)) return;
 
       const lower = event.key.toLowerCase();
+      if (lower === 'g') {
+        event.preventDefault();
+        const isDesktop =
+          typeof window.matchMedia === 'function' ? window.matchMedia('(min-width: 960px)').matches : true;
+        if (isDesktop && desktopJumpInputRef.current) {
+          desktopJumpInputRef.current.focus();
+          desktopJumpInputRef.current.select?.();
+        } else {
+          pendingMobileJumpFocusRef.current = true;
+          setPaletteSheetOpen(true);
+        }
+        return;
+      }
+
+      if (shown.length === 0) return;
       const direction = lower === 'j' || lower === 'n' ? 1 : lower === 'k' || lower === 'p' ? -1 : 0;
       if (direction === 0) return;
 
@@ -523,12 +750,13 @@ export function MockReviewClient({
       nextCard.focus({preventScroll: true});
       const reducedMotion =
         typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      nextCard.scrollIntoView({block: 'nearest', behavior: reducedMotion ? 'auto' : 'smooth'});
+      nextCard.scrollIntoView?.({block: 'nearest', behavior: reducedMotion ? 'auto' : 'smooth'});
+      setActiveItemIndex(shown[nextIdx].itemIndex);
     }
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [shortcutsEnabled, shown.length]);
+  }, [shortcutsEnabled, shown]);
 
   useEffect(() => {
     if (!hasInteractedRef.current) return;
@@ -537,11 +765,26 @@ export function MockReviewClient({
     } else {
       announcePolite(`Showing ${visible.length} ${visible.length === 1 ? 'question' : 'questions'}.`);
     }
-  }, [filter, visible.length, announcePolite]);
+  }, [filter, section, subject, visible.length, announcePolite]);
 
   const practiceAction = useMemo(
-    () => (visible.length > 0 ? resolveReviewPracticeAction(filter, counts) : null),
-    [filter, counts, visible.length],
+    () => (visible.length > 0 ? resolveReviewPracticeAction(filter, counts, {subject, sectionIndex: section}) : null),
+    [filter, counts, visible.length, subject, section],
+  );
+
+  const practiceHref = useMemo(
+    () =>
+      practiceAction
+        ? buildMockPracticeHref({
+            sessionId,
+            scope: practiceAction.scope,
+            filter,
+            sectionIndex: section,
+            subject,
+            q: activeItemIndex !== null ? activeItemIndex + 1 : null,
+          })
+        : null,
+    [practiceAction, sessionId, filter, section, subject, activeItemIndex],
   );
 
   const filters: ReadonlyArray<{id: ReviewFilter; label: string; count: number}> = [
@@ -555,92 +798,188 @@ export function MockReviewClient({
     {id: 'changed', label: 'Changed', count: counts.changed},
   ];
 
-  return (
-    <>
-      <p className="ui-small student-muted ui-num">
-        {counts.all} {counts.all === 1 ? 'question' : 'questions'} · {counts.wrong} wrong, {counts.skipped} skipped, {counts.correct} correct
-        {counts.sureMisses > 0 ? ` · ${counts.sureMisses} Sure misses shown first` : ''}.
-      </p>
+  const hasActiveFilters = filter !== 'all' || section !== null || subject !== null;
+  const scopePrefixParts = [
+    section !== null ? `Section ${section + 1}` : null,
+    subject,
+  ].filter(Boolean);
 
-      <div className="mp-review-filters" role="group" aria-label="Filter review questions">
-        {filters.map((f) => (
-          <Chip
-            key={f.id}
-            selected={filter === f.id}
-            showCheck={false}
-            count={`(${f.count})`}
-            onClick={() => {
-              hasInteractedRef.current = true;
-              setFilter(f.id);
-              setVisibleLimit(REVIEW_PAGE_SIZE);
-              if (
-                typeof window !== 'undefined' &&
-                typeof window.history?.replaceState === 'function' &&
-                typeof window.location?.href === 'string'
-              ) {
-                const url = new URL(window.location.href);
-                if (f.id === 'all') {
-                  url.searchParams.delete('filter');
-                } else {
-                  url.searchParams.set('filter', f.id);
-                }
-                window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`);
-              }
-            }}
+  function clearFilters() {
+    hasInteractedRef.current = true;
+    setFilter('all');
+    setSection(null);
+    setSubject(null);
+    setVisibleLimit(REVIEW_PAGE_SIZE);
+  }
+
+  return (
+    <div className="mp-mock-shell">
+      <div className="mp-mock-shell__main">
+        <p className="ui-small student-muted ui-num">
+          {scopePrefixParts.length > 0 ? `${scopePrefixParts.join(' · ')} · ` : ''}
+          {counts.all} {counts.all === 1 ? 'question' : 'questions'} · {counts.wrong} wrong, {counts.skipped} skipped, {counts.correct} correct
+          {counts.sureMisses > 0 ? ` · ${counts.sureMisses} Sure misses shown first` : ''}.
+        </p>
+
+        <div className="mp-review-filters">
+          <div className="mp-review-filters__chips" role="group" aria-label="Filter review questions">
+            {filters.map((f) => (
+              <Chip
+                key={f.id}
+                selected={filter === f.id}
+                showCheck={false}
+                count={`(${f.count})`}
+                onClick={() => {
+                  hasInteractedRef.current = true;
+                  setFilter(f.id);
+                  setVisibleLimit(REVIEW_PAGE_SIZE);
+                }}
+              >
+                {f.label}
+              </Chip>
+            ))}
+          </div>
+
+          <div className="mp-review-filters__controls">
+            <select
+              aria-label="Filter by section"
+              className="mp-review-select ui-num"
+              value={section === null ? '' : String(section)}
+              onChange={(e) => {
+                hasInteractedRef.current = true;
+                const val = e.target.value;
+                setSection(val === '' ? null : Number(val));
+                setVisibleLimit(REVIEW_PAGE_SIZE);
+              }}
+            >
+              <option value="">Section: All sections</option>
+              {sectionOptions.map((sec) => (
+                <option key={sec.sectionIndex} value={String(sec.sectionIndex)}>
+                  Section {sec.sectionIndex + 1} (Q{sec.minQ}–Q{sec.maxQ})
+                </option>
+              ))}
+            </select>
+
+            <select
+              aria-label="Filter by subject"
+              className="mp-review-select ui-num"
+              value={subject ?? ''}
+              onChange={(e) => {
+                hasInteractedRef.current = true;
+                const val = e.target.value;
+                setSubject(val === '' ? null : val);
+                setVisibleLimit(REVIEW_PAGE_SIZE);
+              }}
+            >
+              <option value="">
+                Subject: All subjects ({sectionScopedItems.length})
+              </option>
+              {subjectOptions.map((opt) => (
+                <option key={opt.subject} value={opt.subject}>
+                  {opt.subject} ({opt.wrong} wrong / {opt.total})
+                </option>
+              ))}
+            </select>
+
+            {hasActiveFilters ? (
+              <button
+                type="button"
+                className="mp-review-clear"
+                onClick={clearFilters}
+              >
+                Clear filters
+              </button>
+            ) : null}
+          </div>
+        </div>
+
+        {practiceAction && practiceHref ? (
+          <div className="mp-review-cta">
+            <LinkButton
+              href={practiceHref}
+              size="lg"
+              className="student-cta"
+            >
+              {practiceAction.label}
+            </LinkButton>
+            <p className="ui-small student-muted ui-num mp-review-cta__helper">
+              {practiceAction.helper}
+            </p>
+          </div>
+        ) : null}
+
+        {visible.length === 0 ? (
+          <section className="ui-card student-section">
+            <p className="ui-small student-muted">No questions match this filter.</p>
+          </section>
+        ) : (
+          <>
+            <ReviewTagsContext.Provider value={reviewTags}>
+              <ol className="mp-review-list" aria-label="Mock review questions">
+                {shown.map((it, position) => (
+                  <MockReviewCard
+                    key={it.itemIndex}
+                    item={it}
+                    position={position}
+                    edits={editsRef.current}
+                    registerCard={registerCard}
+                    actions={act}
+                    preview={preview}
+                  />
+                ))}
+              </ol>
+            </ReviewTagsContext.Provider>
+            {visible.length > shown.length ? (
+              <Button
+                variant="secondary"
+                onClick={() => setVisibleLimit((prev) => prev + REVIEW_PAGE_SIZE)}
+              >
+                Show more
+              </Button>
+            ) : null}
+          </>
+        )}
+
+        <LinkButton href="/mock" variant="secondary">Back to Timed mock</LinkButton>
+
+        <div className="mp-review-mobile-bar">
+          <button
+            type="button"
+            className="mp-review-mobile-trigger ui-num"
+            onClick={() => setPaletteSheetOpen(true)}
           >
-            {f.label}
-          </Chip>
-        ))}
+            <LayoutGrid size={16} aria-hidden="true" />
+            <span>Jump to Q# · {visible.length} matching</span>
+          </button>
+        </div>
       </div>
 
-      {practiceAction ? (
-        <div className="mp-review-cta">
-          <LinkButton
-            href={buildMockReviewPracticeHref(sessionId, practiceAction.scope, filter)}
-            size="lg"
-            className="student-cta"
-          >
-            {practiceAction.label}
-          </LinkButton>
-          <p className="ui-small student-muted ui-num mp-review-cta__helper">
-            {practiceAction.helper}
-          </p>
-        </div>
-      ) : null}
+      <aside className="ui-card student-section mp-mock-shell__rail mp-review-rail" aria-label="Question palette">
+        <ReviewPalette
+          items={paletteItems}
+          matchingItemIndices={matchingItemIndices}
+          activeItemIndex={activeItemIndex}
+          maxQuestionNumber={maxQuestionNumber}
+          onJump={jumpToQuestion}
+          jumpInputRef={desktopJumpInputRef}
+        />
+      </aside>
 
-      {visible.length === 0 ? (
-        <section className="ui-card student-section">
-          <p className="ui-small student-muted">No questions match this filter.</p>
-        </section>
-      ) : (
-        <>
-          <ReviewTagsContext.Provider value={reviewTags}>
-            <ol className="mp-review-list" aria-label="Mock review questions">
-              {shown.map((it, position) => (
-                <MockReviewCard
-                  key={it.itemIndex}
-                  item={it}
-                  position={position}
-                  edits={editsRef.current}
-                  registerCard={registerCard}
-                  actions={act}
-                  preview={preview}
-                />
-              ))}
-            </ol>
-          </ReviewTagsContext.Provider>
-          {visible.length > shown.length ? (
-            <Button
-              variant="secondary"
-              onClick={() => setVisibleLimit((prev) => prev + REVIEW_PAGE_SIZE)}
-            >
-              Show more
-            </Button>
-          ) : null}
-        </>
-      )}
-
-      <LinkButton href="/mock" variant="secondary">Back to Timed mock</LinkButton>
-    </>
+      <Sheet
+        open={paletteSheetOpen}
+        onClose={() => setPaletteSheetOpen(false)}
+        title={`Question palette · ${visible.length} matching`}
+      >
+        <ReviewPalette
+          items={paletteItems}
+          matchingItemIndices={matchingItemIndices}
+          activeItemIndex={activeItemIndex}
+          maxQuestionNumber={maxQuestionNumber}
+          onJump={jumpToQuestion}
+          jumpInputRef={mobileJumpInputRef}
+          showHeading={false}
+        />
+      </Sheet>
+    </div>
   );
 }

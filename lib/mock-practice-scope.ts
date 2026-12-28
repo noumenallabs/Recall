@@ -75,20 +75,6 @@ export function parseMockReviewFilter(raw?: string | null): MockReviewFilter {
   return 'all';
 }
 
-export function buildMockReviewPracticeHref(
-  sessionId: string,
-  scope: MockPracticeScope,
-  filter: MockReviewFilter,
-): string {
-  const base = `/practice?mock=${sessionId}&scope=${scope}&from=review`;
-  return filter === 'all' ? base : `${base}&returnFilter=${filter}`;
-}
-
-export function buildMockReviewReturnHref(sessionId: string, returnFilter?: string | null): string {
-  const validated = parseMockReviewFilter(returnFilter);
-  return validated === 'all' ? `/mock/review/${sessionId}` : `/mock/review/${sessionId}?filter=${validated}`;
-}
-
 export type MockReviewCounts = {
   all: number;
   wrong: number;
@@ -102,6 +88,11 @@ export type MockReviewCounts = {
   changed: number;
 };
 
+export type ReviewPracticeScopeFilter = {
+  subject?: string | null;
+  sectionIndex?: number | null;
+};
+
 export type ReviewPracticeAction = {
   scope: MockPracticeScope;
   count: number;
@@ -109,19 +100,137 @@ export type ReviewPracticeAction = {
   helper: string;
 };
 
+export function parseMockSectionParam(raw?: string | null): number | null {
+  if (!raw) return null;
+  const trimmed = raw.trim();
+  if (!/^\d+$/.test(trimmed)) return null;
+  const oneBased = Number(trimmed);
+  if (!Number.isSafeInteger(oneBased) || oneBased < 1) return null;
+  return oneBased - 1;
+}
+
+export function formatMockPracticeTitle(
+  scope: MockPracticeScope,
+  scopeFilter?: ReviewPracticeScopeFilter,
+): string {
+  const base = MOCK_SCOPE_TITLES[scope];
+  const parts: string[] = [];
+  if (
+    typeof scopeFilter?.sectionIndex === 'number' &&
+    Number.isInteger(scopeFilter.sectionIndex) &&
+    scopeFilter.sectionIndex >= 0
+  ) {
+    parts.push(`Section ${scopeFilter.sectionIndex + 1}`);
+  }
+  const subject = scopeFilter?.subject?.trim();
+  if (subject) parts.push(subject);
+  return parts.length > 0 ? `${base} · ${parts.join(' · ')}` : base;
+}
+
+export function buildMockReviewQuery(params: {
+  filter?: MockReviewFilter | null;
+  sectionIndex?: number | null;
+  subject?: string | null;
+  q?: number | null;
+}): string {
+  const sp = new URLSearchParams();
+  if (params.filter && params.filter !== 'all') sp.set('filter', params.filter);
+  if (
+    typeof params.sectionIndex === 'number' &&
+    Number.isInteger(params.sectionIndex) &&
+    params.sectionIndex >= 0
+  ) {
+    sp.set('section', String(params.sectionIndex + 1));
+  }
+  const subject = params.subject?.trim();
+  if (subject) sp.set('subject', subject);
+  if (typeof params.q === 'number' && Number.isInteger(params.q) && params.q >= 1) {
+    sp.set('q', String(params.q));
+  }
+  return sp.toString();
+}
+
+export function buildMockPracticeHref(params: {
+  sessionId: string;
+  scope: MockPracticeScope;
+  filter?: MockReviewFilter | null;
+  sectionIndex?: number | null;
+  subject?: string | null;
+  q?: number | null;
+}): string {
+  const sp = new URLSearchParams();
+  sp.set('mock', params.sessionId);
+  sp.set('scope', params.scope);
+  sp.set('from', 'review');
+  if (params.filter && params.filter !== 'all') sp.set('filter', params.filter);
+  if (
+    typeof params.sectionIndex === 'number' &&
+    Number.isInteger(params.sectionIndex) &&
+    params.sectionIndex >= 0
+  ) {
+    sp.set('section', String(params.sectionIndex + 1));
+  }
+  const subject = params.subject?.trim();
+  if (subject) sp.set('subject', subject);
+  if (typeof params.q === 'number' && Number.isInteger(params.q) && params.q >= 1) {
+    sp.set('q', String(params.q));
+  }
+  return `/practice?${sp.toString()}`;
+}
+
 function questionWord(count: number): string {
   return count === 1 ? 'question' : 'questions';
 }
 
-function drillPrefix(count: number, descriptor: string): string {
+function normalizeScopeFilter(scopeFilter?: ReviewPracticeScopeFilter): {
+  subject: string | null;
+  sectionLabel: string | null;
+} {
+  const subject = scopeFilter?.subject?.trim() || null;
+  const sectionLabel =
+    typeof scopeFilter?.sectionIndex === 'number' &&
+    Number.isInteger(scopeFilter.sectionIndex) &&
+    scopeFilter.sectionIndex >= 0
+      ? `Section ${scopeFilter.sectionIndex + 1}`
+      : null;
+  return {subject, sectionLabel};
+}
+
+function formatScopedLabel(
+  count: number,
+  descriptor: string | null,
+  scopeFilter?: ReviewPracticeScopeFilter,
+): string {
+  const {subject, sectionLabel} = normalizeScopeFilter(scopeFilter);
+  const qualifier = subject ?? sectionLabel;
+  const trailingSection = subject && sectionLabel ? ` (${sectionLabel})` : '';
+  const words = [descriptor, qualifier].filter(Boolean).join(' ');
+  if (!descriptor) {
+    return words
+      ? `Practise ${count} ${words} ${questionWord(count)} to review${trailingSection}`
+      : `Practise ${count} ${questionWord(count)} to review`;
+  }
+  return `Practise ${count} ${words} ${questionWord(count)}${trailingSection}`;
+}
+
+function drillPrefix(
+  count: number,
+  descriptor: string,
+  scopeFilter?: ReviewPracticeScopeFilter,
+): string {
+  const {subject, sectionLabel} = normalizeScopeFilter(scopeFilter);
+  const qualifier = subject ?? sectionLabel;
+  const inSection = subject && sectionLabel ? ` in ${sectionLabel}` : '';
+  const words = [descriptor, qualifier].filter(Boolean).join(' ');
   return count === 1
-    ? `Drills 1 ${descriptor} question from this mock in blind practice mode`
-    : `Drills all ${count} ${descriptor} questions from this mock in blind practice mode`;
+    ? `Drills 1 ${words} question${inSection} from this mock in blind practice mode`
+    : `Drills all ${count} ${words} questions${inSection} from this mock in blind practice mode`;
 }
 
 export function resolveReviewPracticeAction(
   filter: MockReviewFilter,
   counts: MockReviewCounts,
+  scopeFilter?: ReviewPracticeScopeFilter,
 ): ReviewPracticeAction | null {
   switch (filter) {
     case 'changed': {
@@ -129,8 +238,8 @@ export function resolveReviewPracticeAction(
       return {
         scope: 'changed',
         count: counts.changed,
-        label: `Practise ${counts.changed} changed ${questionWord(counts.changed)}`,
-        helper: drillPrefix(counts.changed, 'changed'),
+        label: formatScopedLabel(counts.changed, 'changed', scopeFilter),
+        helper: drillPrefix(counts.changed, 'changed', scopeFilter),
       };
     }
     case 'all': {
@@ -139,11 +248,8 @@ export function resolveReviewPracticeAction(
       return {
         scope: 'needs_review',
         count: n,
-        label: `Practise ${n} ${questionWord(n)} to review`,
-        helper:
-          n === 1
-            ? 'Drills 1 wrong, skipped, or marked question from this mock in blind practice mode'
-            : `Drills all ${n} wrong, skipped, or marked questions from this mock in blind practice mode`,
+        label: formatScopedLabel(n, null, scopeFilter),
+        helper: drillPrefix(n, 'wrong, skipped, or marked', scopeFilter),
       };
     }
     case 'wrong': {
@@ -151,8 +257,8 @@ export function resolveReviewPracticeAction(
       return {
         scope: 'wrong',
         count: counts.wrong,
-        label: `Practise ${counts.wrong} wrong ${questionWord(counts.wrong)}`,
-        helper: drillPrefix(counts.wrong, 'wrong'),
+        label: formatScopedLabel(counts.wrong, 'wrong', scopeFilter),
+        helper: drillPrefix(counts.wrong, 'wrong', scopeFilter),
       };
     }
     case 'skipped': {
@@ -160,8 +266,8 @@ export function resolveReviewPracticeAction(
       return {
         scope: 'skipped',
         count: counts.skipped,
-        label: `Practise ${counts.skipped} skipped ${questionWord(counts.skipped)}`,
-        helper: drillPrefix(counts.skipped, 'skipped'),
+        label: formatScopedLabel(counts.skipped, 'skipped', scopeFilter),
+        helper: drillPrefix(counts.skipped, 'skipped', scopeFilter),
       };
     }
     case 'marked': {
@@ -169,8 +275,8 @@ export function resolveReviewPracticeAction(
       return {
         scope: 'marked',
         count: counts.marked,
-        label: `Practise ${counts.marked} marked ${questionWord(counts.marked)}`,
-        helper: drillPrefix(counts.marked, 'marked'),
+        label: formatScopedLabel(counts.marked, 'marked', scopeFilter),
+        helper: drillPrefix(counts.marked, 'marked', scopeFilter),
       };
     }
     case 'correct': {
@@ -178,8 +284,8 @@ export function resolveReviewPracticeAction(
       return {
         scope: 'correct',
         count: counts.correct,
-        label: `Practise ${counts.correct} correct ${questionWord(counts.correct)}`,
-        helper: drillPrefix(counts.correct, 'correct'),
+        label: formatScopedLabel(counts.correct, 'correct', scopeFilter),
+        helper: drillPrefix(counts.correct, 'correct', scopeFilter),
       };
     }
     case 'slow': {
@@ -187,8 +293,8 @@ export function resolveReviewPracticeAction(
       return {
         scope: 'slow',
         count: counts.slow,
-        label: `Practise ${counts.slow} slow ${questionWord(counts.slow)}`,
-        helper: drillPrefix(counts.slow, 'slow'),
+        label: formatScopedLabel(counts.slow, 'slow', scopeFilter),
+        helper: drillPrefix(counts.slow, 'slow', scopeFilter),
       };
     }
     case 'rushed_wrong': {
@@ -196,8 +302,8 @@ export function resolveReviewPracticeAction(
       return {
         scope: 'rushed_wrong',
         count: counts.rushedWrong,
-        label: `Practise ${counts.rushedWrong} rushed wrong ${questionWord(counts.rushedWrong)}`,
-        helper: drillPrefix(counts.rushedWrong, 'rushed wrong'),
+        label: formatScopedLabel(counts.rushedWrong, 'rushed wrong', scopeFilter),
+        helper: drillPrefix(counts.rushedWrong, 'rushed wrong', scopeFilter),
       };
     }
   }
