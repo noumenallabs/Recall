@@ -49,12 +49,25 @@ export async function POST(request: Request) {
 
   try {
     const buffer = Buffer.from(await file.arrayBuffer());
-    const parsed = await parseApkgBuffer(buffer, MAX_IMPORT_ROWS, {isolate: true, timeoutMs: 4000});
+    const parsed = await parseApkgBuffer(buffer, MAX_IMPORT_ROWS, {
+      isolate: true,
+      timeoutMs: 4000,
+      signal: request.signal,
+    });
     return Response.json(parsed, {headers});
   } catch (err) {
     if (err instanceof ApkgError) {
+      if (err.code === 'QUEUE_FULL') {
+        return Response.json(
+          {error: err.message, recovery: err.recovery, code: err.code},
+          {status: 503, headers: {...headers, 'Retry-After': '5'}},
+        );
+      }
       const status = err.code === 'FILE_TOO_LARGE' ? 413 : 422;
       return Response.json({error: err.message, recovery: err.recovery, code: err.code}, {status, headers});
+    }
+    if (request.signal.aborted) {
+      return new Response(null, {status: 499, headers});
     }
     return Response.json(
       {

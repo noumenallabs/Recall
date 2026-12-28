@@ -1,5 +1,5 @@
 import {myRole} from '../../../../lib/traps';
-import {buildApkgBuffer} from '../../../../lib/anki-apkg';
+import {ApkgError, buildApkgBuffer} from '../../../../lib/anki-apkg';
 import type {ApkgExportConcept} from '../../../../lib/anki-apkg';
 import {MAX_ANKI_EXPORT_CARDS} from '../../../../lib/anki-export';
 
@@ -73,7 +73,21 @@ export async function POST(request: Request) {
   }
 
   const deckName = typeof body?.deckName === 'string' && body.deckName.trim() ? body.deckName.trim().slice(0, 80) : 'Recall Traps';
-  const apkg = await buildApkgBuffer(concepts, {deckName});
+  let apkg: Buffer;
+  try {
+    apkg = await buildApkgBuffer(concepts, {deckName, signal: request.signal});
+  } catch (err) {
+    if (err instanceof ApkgError && err.code === 'QUEUE_FULL') {
+      return Response.json(
+        {error: err.message, recovery: err.recovery, code: err.code},
+        {status: 503, headers: {'Cache-Control': 'no-store', 'Retry-After': '5'}},
+      );
+    }
+    if (request.signal.aborted) {
+      return new Response(null, {status: 499, headers: {'Cache-Control': 'no-store'}});
+    }
+    throw err;
+  }
 
   return new Response(new Uint8Array(apkg), {
     headers: {
