@@ -98,8 +98,14 @@ test('settings wording separates preferences, data and access, omits inert study
   assert.match(src('components/student/SignOutForm.tsx'), /Leave this guest profile/);
   assert.match(page, /<SignOutForm/);
   assert.match(form, /aria-labelledby="prefs-heading"/);
+  assert.match(form, /aria-labelledby="spaced-repetition-heading"/);
   assert.match(form, /aria-labelledby="data-heading"/);
   assert.match(form, /aria-labelledby="access-heading"/);
+  for (const id of ['prefs-heading', 'spaced-repetition-heading', 'data-heading', 'access-heading']) {
+    assert.match(form, new RegExp(`<h2 id="${id}" className="rd-set-group-label">`), `expected semantic h2 for #${id}`);
+  }
+  const screensCss = src('app/styles/redesign-screens.css');
+  assert.match(screensCss, /\.rd-set-group-label\s*\{[^}]*font-family:\s*var\(--font-ui\);/);
   assert.match(form, /Not a sign-in or restore code/);
   assert.match(form, /Preferred study time \(optional\)/);
   assert.doesNotMatch(form, /Saved only\. No reminders yet\./);

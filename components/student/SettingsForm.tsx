@@ -1226,7 +1226,7 @@ export function SettingsForm({
 
       {/* STUDY */}
       <section aria-labelledby="prefs-heading">
-        <p id="prefs-heading" className="rd-set-group-label">STUDY</p>
+        <h2 id="prefs-heading" className="rd-set-group-label">STUDY</h2>
         <Card padding="none" className="rd-set-card">
           <div className="rd-set-row rd-set-row--static rd-set-row--stack-mobile">
             <div className="rd-set-row__main">
@@ -1563,7 +1563,7 @@ export function SettingsForm({
 
       {/* SPACED REPETITION */}
       <section aria-labelledby="spaced-repetition-heading">
-        <p id="spaced-repetition-heading" className="rd-set-group-label">SPACED REPETITION</p>
+        <h2 id="spaced-repetition-heading" className="rd-set-group-label">SPACED REPETITION</h2>
         <Card padding="none" className="rd-set-card">
           <button
             type="button"
@@ -1685,7 +1685,7 @@ export function SettingsForm({
 
       {/* YOUR DATA */}
       <section aria-labelledby="data-heading">
-        <p id="data-heading" className="rd-set-group-label">YOUR DATA</p>
+        <h2 id="data-heading" className="rd-set-group-label">YOUR DATA</h2>
         <Card padding="none" className="rd-set-card">
           <a
             href="/settings/export"
@@ -1989,7 +1989,7 @@ export function SettingsForm({
 
       {/* ACCOUNT */}
       <section ref={accountSectionRef} aria-labelledby="access-heading">
-        <p id="access-heading" className="rd-set-group-label">ACCOUNT</p>
+        <h2 id="access-heading" className="rd-set-group-label">ACCOUNT</h2>
         <Card padding="none" className="rd-set-card">
           {guest && canUpgradeEmail ? (
             <>
