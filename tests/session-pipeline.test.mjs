@@ -840,7 +840,7 @@ test('new student route bundles run in 1 checkout against real Recall migrations
   assert.equal(mockRes[1].rows[0]?.r ?? null, null);
   assert.ok(Array.isArray(mockRes[2].rows[0]?.r));
 
-  // 4. bankBundle (1 checkout via runVerifiedOnceBatch)
+  // 4a. bankBundle default path (includeContrasts: false -> count_released_contrasts, 1 checkout)
   let bankConnects = 0;
   const bankRes = await runVerifiedOnceBatch(
     async () => {
@@ -852,7 +852,7 @@ test('new student route bundles run in 1 checkout against real Recall migrations
       'select traps.bank_subjects() as r',
       "select traps.bank_pool_source_counts(null::text[],null,'any') as r",
       'select traps.get_set_size() as r',
-      'select traps.list_released_contrasts() as r',
+      'select traps.count_released_contrasts() as r',
       'select traps.student_prefs() as r',
       'select traps.recent_custom_runs(5) as r',
       "select traps.list_bookmark_tags(null::text[],'any') as r",
@@ -863,10 +863,31 @@ test('new student route bundles run in 1 checkout against real Recall migrations
   assert.ok(Array.isArray(bankRes[0].rows[0]?.r));
   assert.equal(typeof bankRes[1].rows[0]?.r?.all, 'number');
   assert.equal(typeof bankRes[2].rows[0]?.r, 'number');
-  assert.ok(Array.isArray(bankRes[3].rows[0]?.r));
+  assert.equal(typeof bankRes[3].rows[0]?.r, 'number');
   assert.ok(bankRes[4].rows[0]?.r === null || typeof bankRes[4].rows[0]?.r === 'object');
   assert.ok(Array.isArray(bankRes[5].rows[0]?.r));
   assert.ok(Array.isArray(bankRes[6].rows[0]?.r?.tags));
+
+  // 4b. bankBundle contrast-tab path (includeContrasts: true -> list_released_contrast_summaries, 1 checkout)
+  let bankContrastConnects = 0;
+  const bankContrastRes = await runVerifiedOnceBatch(
+    async () => {
+      bankContrastConnects += 1;
+      return createClient();
+    },
+    studentId,
+    [
+      'select traps.bank_subjects() as r',
+      "select traps.bank_pool_source_counts(null::text[],null,'any') as r",
+      'select traps.get_set_size() as r',
+      'select traps.list_released_contrast_summaries() as r',
+      'select traps.student_prefs() as r',
+      'select traps.recent_custom_runs(5) as r',
+    ],
+  );
+  assert.equal(bankContrastConnects, 1);
+  assert.equal(bankContrastRes.length, 6);
+  assert.ok(Array.isArray(bankContrastRes[3].rows[0]?.r));
 
   // 5. bankSubjectBundle (1 checkout via runVerifiedPipelinedBatch)
   let bankSubjectConnects = 0;

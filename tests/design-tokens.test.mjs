@@ -1587,6 +1587,8 @@ const PRINT_TOKEN_ALLOWLIST = new Set([
 
 // Sticky/fixed selectors intentionally excluded from @media print display: none !important.
 const PRINT_STICKY_FIXED_ALLOWLIST = new Set([
+  // Zero-size holder for shared SVG gradients; display: none would break the charts that use them.
+  '.svg-defs',
   // Desktop split-view question stem column (intentionally printable study content).
   '.mp-quiz-split__left',
   // Desktop mock question-palette side rail inside @media (min-width: 960px).
@@ -2046,18 +2048,17 @@ test('audited student feature stylesheets define disclosure motion, --dur-base t
     );
   }
 
-  // 3. All 11 audited interactive controls define --dur-fast composited transitions + :active:not(:disabled) press states.
+  // 3. Audited interactive controls define --dur-fast composited transitions + :active:not(:disabled) press states.
+  // Tag, manage-tag and planner preset controls are Chips, so .ui-chip carries their feedback.
+  byFile['app/globals.css'] = extractCssRules(stripComments(cssBody('app/globals.css')));
   const activeControls = [
-    ['app/styles/redesign-screens.css', '.mp-tag-chip'],
+    ['app/globals.css', '.ui-chip'],
     ['app/styles/redesign-screens.css', '.mp-tag-bar__close'],
-    ['app/styles/redesign-screens.css', '.rd-saved-manage-btn'],
-    ['app/styles/redesign-screens.css', '.rd-saved-tag-add'],
     ['app/styles/redesign-screens.css', '.support-faq-trigger'],
     ['app/styles/redesign-progress.css', '.ms2-subj-trigger'],
     ['app/styles/redesign-progress.css', '.ms2-pace-trigger'],
     ['app/styles/redesign-progress.css', '.ms2-coach-subj-trigger'],
     ['app/styles/redesign-progress.css', '.ms2-recall-trigger'],
-    ['app/styles/redesign-progress.css', '.ms2-planner__preset-btn'],
     ['app/styles/redesign-progress.css', '.ms2-planner__day-cell'],
   ];
   for (const [rel, selector] of activeControls) {

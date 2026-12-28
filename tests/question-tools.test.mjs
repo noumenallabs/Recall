@@ -271,8 +271,8 @@ test('HighlightableStem exposes keyboard and single-pointer highlight controls w
   // Toolbar and hint render before the internal <h2> so heading accessible names stay clean.
   const toolbarIdx = src.indexOf('role="toolbar"');
   const hintIdx = src.indexOf('className="mp-stem-hint"');
-  const h2Idx = src.lastIndexOf('<h2');
-  assert.ok(toolbarIdx > 0 && hintIdx > toolbarIdx && h2Idx > hintIdx);
+  const headingIdx = src.indexOf('{withHeading(textBodyNode)}');
+  assert.ok(toolbarIdx > 0 && hintIdx > toolbarIdx && headingIdx > hintIdx);
 
   // Neither QuestionView nor ServerMockFlow wraps HighlightableStem inside an outer <h2>.
   const qv = readFileSync(new URL('../components/student/QuestionView.tsx', import.meta.url), 'utf8');

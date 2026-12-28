@@ -102,12 +102,14 @@ export function SetBuilder({
   initialSetSize = DEFAULT_SET_SIZE,
   defaultProfile = 'neet-pg',
   preview = false,
+  embedded = false,
 }: {
   subjects: ReadonlyArray<BankSubject>;
   initialCounts: BankSourceCounts | null;
   initialSetSize?: SetSize;
   defaultProfile?: MockProfileId;
   preview?: boolean;
+  embedded?: boolean;
 }) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
@@ -472,10 +474,8 @@ export function SetBuilder({
   const timePresets = TIME_PRESETS_BY_SIZE[blockSize];
   const isDefaultPace = timeBudget === DEFAULT_TIME_BY_SIZE[blockSize];
 
-  return (
-    <details className="student-more rd-bank-builder__details">
-      <summary>Build a custom set</summary>
-      <div className="student-more__body">
+  const body = (
+    <div className="student-more__body">
         <div className="student-section">
           <p className="ui-small"><strong>Mode</strong></p>
           <RadioGroup
@@ -821,6 +821,14 @@ export function SetBuilder({
           {startLabel}
         </Button>
       </div>
+  );
+
+  if (embedded) return body;
+
+  return (
+    <details className="student-more rd-bank-builder__details">
+      <summary>Build a custom set</summary>
+      {body}
     </details>
   );
 }

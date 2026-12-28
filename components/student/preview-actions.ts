@@ -503,6 +503,32 @@ export const previewActions: StudentActions = {
   setSetSizeAction: async (size) => ({ok: true, data: size}),
   contrastCardForConceptAction: async () => ({ok: true, data: null}),
   contrastCardAfterMissesAction: async () => ({ok: true, data: null}),
+  listReleasedContrastSummariesAction: async () => ({
+    ok: true,
+    data: [
+      {
+        cardId: '00000000-0000-4000-8000-0000000000c1',
+        titleA: 'Crohn disease',
+        titleB: 'Ulcerative colitis',
+        subject: 'Medicine',
+        rows: [
+          {feature: 'Distribution', a: 'Skip lesions, transmural', b: 'Continuous from rectum, mucosal'},
+          {feature: 'Granulomas', a: 'Non-caseating', b: 'Absent'},
+        ],
+        tell: 'Skip lesions with transmural inflammation point to Crohn; continuous rectal disease points to UC.',
+        reviewBasis: 'clinician',
+      },
+      {
+        cardId: '00000000-0000-4000-8000-0000000000c2',
+        titleA: 'Nephritic syndrome',
+        titleB: 'Nephrotic syndrome',
+        subject: 'Pathology',
+        rows: [{feature: 'Urine sediment', a: 'RBC casts', b: 'Fatty casts, oval fat bodies'}],
+        tell: 'RBC casts with hypertension indicate nephritic; massive proteinuria with edema indicates nephrotic.',
+        reviewBasis: 'clinician',
+      },
+    ],
+  }),
   startCustomBlockAction: async () => ({ok: false, message: 'Preview mode has no live mock session.'}),
   startMockAction: async () => ({ok: false, message: 'Preview mode has no live mock session.'}),
   saveMockAnswerAction: async () => ({ok: true, data: {ok: true, savedAt: new Date().toISOString()}}),

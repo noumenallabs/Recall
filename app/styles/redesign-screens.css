@@ -660,11 +660,6 @@ main.rd-bank-page {
   font-family: var(--font-ui);
 }
 
-.rd-saved-error {
-  margin-top: 12px;
-  color: var(--trap);
-}
-
 .rd-saved-notes-error {
   margin-top: 12px;
   padding: var(--space-3) var(--space-4);
@@ -846,10 +841,6 @@ main.rd-bank-page {
   border-color: var(--accent);
   color: var(--accent);
   background: var(--accent-soft);
-}
-
-.rd-saved-manage-btn:active:not(:disabled) {
-  transform: scale(0.97);
 }
 
 .rd-saved-row__tags {
@@ -2241,10 +2232,6 @@ main:has(.rd-set-wrap) {
   margin: 0;
 }
 
-.rd-set-anki-export {
-  flex-wrap: wrap;
-}
-
 .rd-set-anki-panel {
   display: flex;
   flex-direction: column;
@@ -2329,7 +2316,7 @@ main:has(.rd-set-wrap) {
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font-ui);
-  font-size: var(--text-sm);
+  font-size: 16px;
   line-height: 1.4;
   cursor: pointer;
   max-width: 100%;

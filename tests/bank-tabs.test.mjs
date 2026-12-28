@@ -102,28 +102,56 @@ test('formatStemPreview normalizes whitespace and truncates cleanly', () => {
 
 test('Questions hub Saved and Contrast tab contracts', () => {
   const bankPage = src('app/(student)/bank/page.tsx');
-  assert.match(bankPage, /\bbankBundle\s*\(/);
-  const bankBundleSrc = src('lib/traps.ts').match(/export async function bankBundle[\s\S]*?\n\}\n/)[0];
-  assert.match(bankBundleSrc, /list_released_contrasts/);
-  assert.match(bankBundleSrc, /bank_pool_source_counts/);
+  assert.match(bankPage, /\bbankBundle\s*\(\s*\{\s*includeContrasts:\s*initialTab === 'contrast'\s*\}\s*\)/);
+  assert.match(bankPage, /contrastCount=\{contrastCount\}/);
+  assert.match(bankPage, /initialContrasts=\{initialContrasts\}/);
   assert.match(bankPage, /parseBankTab/);
   assert.match(bankPage, /<BankHub/);
 
+  const trapsSrc = src('lib/traps.ts');
+  const bankBundleSrc = trapsSrc.match(/export async function bankBundle[\s\S]*?\n\}\n/)[0];
+  assert.match(bankBundleSrc, /traps\.count_released_contrasts\(\)/);
+  assert.match(bankBundleSrc, /traps\.list_released_contrast_summaries\(\)/);
+  assert.match(bankBundleSrc, /bank_pool_source_counts/);
+  assert.match(bankBundleSrc, /errorCode\(e\)!=='42883'/);
+  assert.match(bankBundleSrc, /includeContrasts\?listReleasedContrastSummaries\(\):countReleasedContrasts\(\)/);
+  assert.match(trapsSrc, /export async function countReleasedContrasts[\s\S]*?listReleasedContrasts\(\)/);
+  assert.match(trapsSrc, /export async function listReleasedContrastSummaries[\s\S]*?listReleasedContrasts\(\)/);
+
   const bankHub = src('components/student/BankHub.tsx');
-  assert.match(bankHub, /sources:\s*\['saved'\]/);
-  assert.match(bankHub, /bankPageAction/);
-  assert.match(bankHub, /searchQuestionNotesAction/);
-  assert.match(bankHub, /toggleSavedItemAction/);
-  assert.match(bankHub, /\/bank\/practice\?custom=1&sources=saved/);
-  assert.match(bankHub, /\/bank\/practice\?custom=1&sources=noted/);
   assert.match(bankHub, /id:\s*'notes',\s*label:\s*'Notes'/);
-  assert.match(bankHub, /<Button[\s\S]*?variant="danger-ghost"[\s\S]*?size="md"[\s\S]*?loading=\{busy\}[\s\S]*?Unsave/);
-  assert.doesNotMatch(bankHub, /rd-saved-unsave/);
-  assert.match(bankHub, /\/contrast\/\$\{card\.cardId\}\?practice=1/);
-  assert.match(bankHub, /Test pair/);
-  assert.doesNotMatch(bankHub, />\s*Compare\s*</);
+  assert.match(bankHub, /import\('\.\/BankSavedTab'\)/);
+  assert.match(bankHub, /import\('\.\/BankNotesTab'\)/);
+  assert.match(bankHub, /import\('\.\/BankContrastTab'\)/);
+  assert.match(bankHub, /ssr:\s*false/);
+  assert.doesNotMatch(bankHub, /BookmarkTagBar|ManageTagsSheet|QuestionNoteEditor|from '\.\/SetBuilder'/);
+  assert.doesNotMatch(bankHub, /\b(contrastSubjects|filterContrastCards)\b/);
+
+  const savedTab = src('components/student/BankSavedTab.tsx');
+  assert.match(savedTab, /sources:\s*\['saved'\]/);
+  assert.match(savedTab, /bankPageAction/);
+  assert.match(savedTab, /toggleSavedItemAction/);
+  assert.match(savedTab, /\/bank\/practice\?custom=1&sources=saved/);
+  assert.match(savedTab, /<Button[\s\S]*?variant="danger-ghost"[\s\S]*?size="md"[\s\S]*?loading=\{busy\}[\s\S]*?Unsave/);
+  assert.doesNotMatch(savedTab, /rd-saved-unsave/);
   // Never expose answer keys or rationales in Saved tab.
-  assert.doesNotMatch(bankHub, /answerIndex|answerIndices|rationale/);
+  assert.doesNotMatch(savedTab, /answerIndex|answerIndices|rationale/);
+
+  const notesTab = src('components/student/BankNotesTab.tsx');
+  assert.match(notesTab, /searchQuestionNotesAction/);
+  assert.match(notesTab, /\/bank\/practice\?custom=1&sources=noted/);
+  assert.doesNotMatch(notesTab, /answerIndex|answerIndices|rationale/);
+
+  const contrastTab = src('components/student/BankContrastTab.tsx');
+  assert.match(contrastTab, /listReleasedContrastSummariesAction/);
+  assert.match(contrastTab, /contrastSubjects/);
+  assert.match(contrastTab, /filterContrastCards/);
+  assert.match(contrastTab, /Loading contrast cards…/);
+  assert.match(contrastTab, /Retry/);
+  assert.match(contrastTab, /\/contrast\/\$\{card\.cardId\}\?practice=1/);
+  assert.match(contrastTab, /Test pair/);
+  assert.doesNotMatch(contrastTab, />\s*Compare\s*</);
+  assert.doesNotMatch(contrastTab, /answerIndex|answerIndices|rationale/);
 
   const contrastPage = src('app/(student)/contrast/[cardId]/page.tsx');
   assert.match(contrastPage, /href="\/bank\?tab=contrast"/);

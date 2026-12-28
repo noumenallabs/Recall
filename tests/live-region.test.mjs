@@ -151,13 +151,16 @@ test('BulkImportReview uses SelectField for unmatched rows and assertive/coalesc
 });
 
 test('BankHub announces Saved loading, load-more, unsave, and Contrast filters with post-removal focus handoff', () => {
-  const hub = src('components/student/BankHub.tsx');
-  assert.match(hub, /useAnnouncer/);
-  assert.match(hub, /announcePolite\('Loading saved questions…'\)/);
-  assert.match(hub, /announcePolite\('Loading more saved questions…'\)/);
-  assert.match(hub, /pendingSavedFocusRef/);
-  assert.match(hub, /contrastAnnounceModeRef/);
-  assert.match(hub, /300/);
+  const savedTab = src('components/student/BankSavedTab.tsx');
+  assert.match(savedTab, /useAnnouncer/);
+  assert.match(savedTab, /announcePolite\('Loading saved questions…'\)/);
+  assert.match(savedTab, /announcePolite\('Loading more saved questions…'\)/);
+  assert.match(savedTab, /pendingSavedFocusRef/);
+
+  const contrastTab = src('components/student/BankContrastTab.tsx');
+  assert.match(contrastTab, /useAnnouncer/);
+  assert.match(contrastTab, /contrastAnnounceModeRef/);
+  assert.match(contrastTab, /300/);
 });
 
 test('MockReviewClient announces filter changes politely while skipping initial mount', () => {

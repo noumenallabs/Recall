@@ -1122,6 +1122,7 @@ article {
   flex: none;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
 }
 
 .ui-chip--compact {
@@ -1162,6 +1163,10 @@ article {
 
 .ui-chip:hover:not(:disabled):not([aria-pressed="true"]):not([aria-checked="true"]) {
   background: var(--surface-2);
+}
+
+.ui-chip:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .ui-chip:focus-visible {
@@ -5755,7 +5760,7 @@ main.mp-mock-page {
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font-ui);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
   cursor: pointer;
 }
@@ -5846,7 +5851,7 @@ main.mp-mock-page {
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font-ui);
-  font-size: 14px;
+  font-size: 16px;
 }
 .mp-review-palette__go {
   min-height: 44px;
@@ -7015,6 +7020,7 @@ main.student-main:has(.detail-shell--wide) {
   .et-calc-popover,
   .mp-mock-bar,
   .mp-review-filters,
+  .mp-review-mobile-bar,
   .rd-bank-search,
   .rd-saved-toolbar,
   .rd-notes-toolbar,

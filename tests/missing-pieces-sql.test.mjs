@@ -472,6 +472,8 @@ test('missing-pieces SQL migrations (Phases 1-4)', async (t) => {
   await t.test('6.2 contrast cards obey the review gate', async () => {
     const who = await newId('student');
     assert.equal(await call(who, 'traps.contrast_card_for_concept($1)', ['MED-mp-1']), null);
+    assert.equal(await call(who, 'traps.count_released_contrasts()'), 0);
+    assert.deepEqual(await call(who, 'traps.list_released_contrast_summaries()'), []);
 
     // Draft a contrast card through the gate
     const body = {
@@ -492,12 +494,42 @@ test('missing-pieces SQL migrations (Phases 1-4)', async (t) => {
     const cardVerId = (await db.query('select current_version_id from gate.items where id = $1', [cardItemId])).rows[0].current_version_id;
     // Unreleased contrast card is still invisible to students
     assert.equal(await call(who, 'traps.contrast_card_for_concept($1)', ['MED-mp-1']), null);
+    assert.equal(await call(who, 'traps.count_released_contrasts()'), 0);
+    assert.deepEqual(await call(who, 'traps.list_released_contrast_summaries()'), []);
 
     for (const r of [rev1, rev2]) {
       await as(r, 'recall_web', 'select study_api.submit_review($1, $2, $3, array[true,true,true], 14)', [cardVerId, 'approve', 'Contrast reviewed']);
     }
     await as(lead, 'recall_lead', 'select study_api.attest_rights($1, $2)', [cardVerId, 'Original table']);
     await as(lead, 'recall_lead', 'select study_api.release($1::uuid[])', [[...versions, cardVerId]]);
+
+    assert.equal(await call(who, 'traps.count_released_contrasts()'), 1);
+    const summaries = await call(who, 'traps.list_released_contrast_summaries()');
+    assert.equal(summaries.length, 1);
+    assert.deepEqual(Object.keys(summaries[0]).sort(), [
+      'cardId',
+      'reviewBasis',
+      'rows',
+      'subject',
+      'tell',
+      'titleA',
+      'titleB',
+    ]);
+    assert.equal(summaries[0].cardId, cardItemId);
+    assert.equal(summaries[0].tell, 'Look for acute onset with Positive A.');
+    assert.equal(summaries[0].rows.length, 4);
+    assert.equal('versionId' in summaries[0], false);
+    assert.equal('conceptA' in summaries[0], false);
+    assert.equal('conceptB' in summaries[0], false);
+    assert.equal('sources' in summaries[0], false);
+
+    // Full list_released_contrasts() remains unchanged for downstream consumers.
+    const fullCards = await call(who, 'traps.list_released_contrasts()');
+    assert.equal(fullCards.length, 1);
+    assert.equal(fullCards[0].conceptA, 'MED-mp-1');
+    assert.equal(fullCards[0].conceptB, 'MED-mp-2');
+    assert.equal(fullCards[0].versionId, cardVerId);
+    assert.ok(Array.isArray(fullCards[0].sources));
 
     const card = await call(who, 'traps.contrast_card_for_concept($1)', ['MED-mp-1']);
     assert.ok(card);

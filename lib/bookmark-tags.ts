@@ -49,6 +49,15 @@ export type BookmarkTagSummary = {
   maxCustomTags: number;
 };
 
+/** Preset labels with zero counts, shown until the learner's own tags load. */
+export const EMPTY_BOOKMARK_TAG_SUMMARY: BookmarkTagSummary = {
+  tags: PRESET_BOOKMARK_TAGS.map((p) => ({key: p.key, label: p.label, isPreset: true, count: 0})),
+  totalSaved: 0,
+  untaggedCount: 0,
+  customCount: 0,
+  maxCustomTags: MAX_CUSTOM_BOOKMARK_TAGS,
+};
+
 export function isPresetBookmarkTagKey(key: string): key is PresetBookmarkTagKey {
   return PRESET_BOOKMARK_TAG_KEYS.has(key);
 }

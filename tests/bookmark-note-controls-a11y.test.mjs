@@ -208,19 +208,19 @@ test('MockReviewClient, QuestionView, and BankHub use BookmarkButton and pass un
   assert.doesNotMatch(questionView, /className="mp-save-btn"/);
   assert.match(questionView, /<BookmarkButton[\s\S]*?saved=\{saved\}[\s\S]*?busy=\{saveBusy\}[\s\S]*?itemLabel=\{stemLabel\}/);
 
-  const bankHub = src('components/student/BankHub.tsx');
+  const savedTab = src('components/student/BankSavedTab.tsx');
   assert.match(
-    bankHub,
+    savedTab,
     /className="rd-saved-note-toggle"[\s\S]*?aria-label=\{`\$\{noteText \? 'Edit note' : 'Add note'\} for \$\{item\.title\}`\}/,
   );
-  assert.match(bankHub, /const trimmedTitle = \(item\.title \?\? ''\)\.trim\(\);/);
-  assert.match(bankHub, /const tagAriaLabel = trimmedTitle \? `Tag \$\{trimmedTitle\}` : 'Tag';/);
+  assert.match(savedTab, /const trimmedTitle = \(item\.title \?\? ''\)\.trim\(\);/);
+  assert.match(savedTab, /const tagAriaLabel = trimmedTitle \? `Tag \$\{trimmedTitle\}` : 'Tag';/);
   assert.match(
-    bankHub,
-    /className="rd-saved-tag-add"[\s\S]*?aria-expanded=\{editingTagsItemId === item\.itemId\}[\s\S]*?aria-label=\{tagAriaLabel\}[\s\S]*?<span>Tag<\/span>/,
+    savedTab,
+    /<Chip[^>]*?aria-expanded=\{editingTagsItemId === item\.itemId\}[\s\S]*?aria-label=\{tagAriaLabel\}[\s\S]*?className="rd-saved-tag-add"[\s\S]*?<span>Tag<\/span>/,
   );
-  assert.match(bankHub, /<QuestionNoteEditor[\s\S]*?itemLabel=\{item\.title\}/);
-  assert.match(bankHub, /<QuestionNotePreview[\s\S]*?itemLabel=\{item\.title\}/);
+  assert.match(savedTab, /<QuestionNoteEditor[\s\S]*?itemLabel=\{item\.title\}/);
+  assert.match(savedTab, /<QuestionNotePreview[\s\S]*?itemLabel=\{item\.title\}/);
 });
 
 test('ManageTagsSheet renders tag-scoped Rename and Delete accessible names on row and confirmation buttons', () => {

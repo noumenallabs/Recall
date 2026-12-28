@@ -57,6 +57,12 @@ const ROUTE_PURITY_RULES = {
   '/practice': PRACTICE_ROUTE_PURITY_RULES,
   '/bank/practice': PRACTICE_ROUTE_PURITY_RULES,
   '/offline-practice': PRACTICE_ROUTE_PURITY_RULES,
+  '/bank': [
+    {label: 'SetBuilder', pattern: 'Server-graded on submit. Keys stay locked until time ends.'},
+    {label: 'ManageTagsSheet', pattern: 'Your custom tags'},
+    {label: 'BookmarkTagBar', pattern: 'Revision labels and tags'},
+    {label: 'QuestionNoteEditor', pattern: 'Note cleared.'},
+  ],
   '/settings': [
     {label: 'lib/bulk-import (parseAnkiTsv)', pattern: 'parseAnkiTsv'},
     {label: 'BulkImportReview', pattern: 'Review imported traps before saving'},
