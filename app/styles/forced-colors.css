@@ -262,7 +262,6 @@
   .et-trigger,
   .et-calc-key--op,
   .mp-tag-chip,
-  .ms2-planner__preset-btn,
   .mp-stem-tool-btn {
     border: 1px solid var(--fc-idle-border);
     background: var(--fc-idle-bg);
@@ -287,7 +286,6 @@
   .et-calc-key--op[aria-pressed="true"],
   .mp-tag-chip[aria-pressed="true"],
   .mp-tag-chip--on,
-  .ms2-planner__preset-btn:is([aria-pressed="true"], [data-selected="true"]),
   .mp-stem-tool-btn[aria-pressed="true"] {
     background: var(--fc-idle-bg);
     border: 2px solid var(--fc-active-border);
@@ -372,6 +370,7 @@
     text-underline-offset: 4px;
   }
 
+  .mp-finding.mp-stem-highlight,
   .mp-finding.mp-stem-highlight--revealed {
     background: var(--fc-mark-bg);
     color: var(--fc-mark-fg);
@@ -393,7 +392,6 @@
   .et-trigger:focus-visible,
   .et-calc-key--op:focus-visible,
   .mp-tag-chip:focus-visible,
-  .ms2-planner__preset-btn:focus-visible,
   .ms2-planner__day-cell:focus-visible,
   .mp-stem-tool-btn:focus-visible,
   .mp-stem-word:focus-visible,

@@ -1,4 +1,4 @@
-import {Fragment, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode, type Ref} from 'react';
+import {useEffect, useId, useRef, useState, type KeyboardEvent, type Ref} from 'react';
 import dynamic from 'next/dynamic';
 import {ChevronRight} from 'lucide-react';
 import {BookmarkButton} from '../ui/BookmarkButton';
@@ -7,10 +7,10 @@ import {OptionButton} from '../ui/OptionButton';
 import {useAnnouncer} from '../ui/LiveRegion';
 import type {Confidence, ConfidencePreview} from '../ui/ConfidenceStrip';
 import type {OptionState} from '../ui/OptionButton';
-import type {Graded, StemFinding} from '../../lib/traps';
+import type {Graded} from '../../lib/traps';
 import type {BookmarkTag} from '../../lib/bookmark-tags';
 import {formatPaceBadge, getTargetSeconds} from '../../lib/pacing';
-import {segmentStemText, type TextRange} from '../../lib/question-tools';
+import type {TextRange} from '../../lib/question-tools';
 import {formatDay} from './format';
 import {HighlightableStem} from './HighlightableStem';
 import {LazyPanelBoundary, preloadWhenOnline} from './LazyPanelBoundary';
@@ -193,45 +193,6 @@ function optionState(
   if (selected.includes(index)) return 'selected';
   if (eliminated.includes(index)) return 'eliminated';
   return 'idle';
-}
-
-export function renderStemWithFindings(
-  stem: string,
-  findings?: readonly StemFinding[] | null,
-  userHighlights?: readonly TextRange[] | null,
-): ReactNode {
-  const hasFindings = Boolean(findings && findings.length > 0);
-  const hasHighlights = Boolean(userHighlights && userHighlights.length > 0);
-  if (!hasFindings && !hasHighlights) return stem;
-  const segments = segmentStemText(stem, userHighlights, findings);
-  if (segments.length === 1 && !segments[0].isFinding && segments[0].userHighlightIndex === null) {
-    return stem;
-  }
-
-  return segments.map((seg, i) => {
-    if (seg.isFinding && seg.userHighlightIndex !== null) {
-      return (
-        <mark key={`fm-${i}`} className="mp-finding mp-stem-highlight--revealed">
-          {seg.text}
-        </mark>
-      );
-    }
-    if (seg.isFinding) {
-      return (
-        <mark key={`m-${i}`} className="mp-finding">
-          {seg.text}
-        </mark>
-      );
-    }
-    if (seg.userHighlightIndex !== null) {
-      return (
-        <mark key={`h-${i}`} className="mp-stem-highlight mp-stem-highlight--revealed">
-          {seg.text}
-        </mark>
-      );
-    }
-    return <Fragment key={`t-${i}`}>{seg.text}</Fragment>;
-  });
 }
 
 export function reviewSources(raw?: GradeFeedback['sources']) {

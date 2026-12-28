@@ -415,13 +415,15 @@ test.describe('Forced-colors mode (Windows High Contrast) visual cues', () => {
     const checkBtn = page.getByRole('button', {name: /Check answer/i});
     await checkBtn.click();
 
-    const revealedHighlight = page.locator('.mp-stem-highlight--revealed').first();
+    // The learner's highlight stays (and stays removable) once the answer is shown.
+    await expect(page.locator('.student-reveal__verdict')).toBeVisible();
+    const revealedHighlight = page.locator('.mp-stem-highlight').first();
     await expect(revealedHighlight).toBeVisible();
     const revealedStyle = await revealedHighlight.evaluate(readVisualStyle);
     expect(revealedStyle.borderBottomWidth).toBeGreaterThanOrEqual(2);
     expect(revealedStyle.borderBottomStyle).toBe('solid');
 
-    const findingOnly = page.locator('.mp-finding:not(.mp-stem-highlight--revealed)').first();
+    const findingOnly = page.locator('.mp-finding:not(.mp-stem-highlight)').first();
     if ((await findingOnly.count()) > 0 && (await findingOnly.isVisible())) {
       const findingStyle = await findingOnly.evaluate(readVisualStyle);
       expect(findingStyle.textDecorationLine).toContain('underline');
@@ -468,8 +470,8 @@ test.describe('Forced-colors mode (Windows High Contrast) visual cues', () => {
     await page.goto('/preview/progress');
     await page.waitForLoadState('networkidle');
 
-    // 1. Presets (.ms2-planner__preset-btn)
-    const presetBtns = page.locator('.ms2-planner__preset-btn[aria-pressed]');
+    // 1. Presets (Chips)
+    const presetBtns = page.locator('.ms2-planner__presets .ui-chip[aria-pressed]');
     await expect(presetBtns.first()).toBeVisible();
     await presetBtns.nth(1).click(); // "Light weekdays" creates heavy + rest/light contrast
     await expect(presetBtns.nth(1)).toHaveAttribute('data-selected', 'true');

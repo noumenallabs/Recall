@@ -25,6 +25,9 @@ async function startToBaseline(page:Page){
  await expect(page.getByRole('heading',{name:'Baseline check'})).toBeVisible();
 }
 
+// The count is a button when it opens the question navigator, and plain text otherwise.
+const questionCount=(page:Page)=>page.locator('.q2-header__count, .q2-header__count-trigger');
+
 test('a visitor starts without an account, studies, and keeps progress across reloads',async({page})=>{
  await page.goto('/');
  await expect(page.getByRole('heading',{name:'NEET-PG and INI-CET practice that remembers what you miss'})).toBeVisible();
@@ -86,7 +89,7 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  expect(await axeViolations(page)).toEqual([]);
 
  // The fixture bank has 3 released questions, so the baseline has 3.
- await expect(page.locator('.q2-header__count')).toHaveText('1/3');
+ await expect(questionCount(page)).toHaveText('1/3');
  expect(await page.content()).not.toContain('answerIndex');
  expect(await page.content()).not.toContain('Fixture rationale');
  // The first answer reaches the server and is saved, but its response is lost (a phone losing
@@ -100,7 +103,7 @@ test('baseline check, then daily practice and progress; keys stay on the server'
   }else await route.fallback();
  });
  for(const [i,option] of ['B','A','B'].entries()){
-  await expect(page.locator('.q2-header__count')).toHaveText(`${i+1}/3`);
+  await expect(questionCount(page)).toHaveText(`${i+1}/3`);
   // Question 2 by keyboard: a number key picks the option, Enter on the focused confidence checks.
   if(i===1)await page.keyboard.press(String(option.charCodeAt(0)-64));
   else await page.getByRole('radio',{name:new RegExp(`Fixture option ${option}`)}).click();
@@ -117,7 +120,7 @@ test('baseline check, then daily practice and progress; keys stay on the server'
   await expect(page.locator('.student-reveal__verdict')).toContainText(option==='B'?'Right.':'Sure, but wrong');
   if(option!=='B')await expect(page.locator('.student-reveal__verdict')).toContainText('−1 mark in NEET-PG');
   // The revealed answer still belongs to this question: the counter must not run ahead.
-  await expect(page.locator('.q2-header__count')).toHaveText(`${i+1}/3`);
+  await expect(questionCount(page)).toHaveText(`${i+1}/3`);
   if(i===0){
    expect(await axeViolations(page)).toEqual([]);
    await page.getByRole('button',{name:'More options',exact:true}).click();
@@ -188,7 +191,7 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  await expect(page.getByRole('link',{name:/^New questions/})).toHaveCount(0);
  expect(await axeViolations(page)).toEqual([]);
  await page.getByRole('link',{name:'Fix my mistakes (1)'}).click();
- await expect(page.locator('.q2-header__count')).toHaveText('1/1');
+ await expect(questionCount(page)).toHaveText('1/1');
  expect(await page.content()).not.toContain('answerIndex');
  await page.getByRole('radio',{name:/Fixture option B/}).click();
  await page.getByRole('radio',{name:'Sure',exact:true}).click();
@@ -210,7 +213,7 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  await expect(page.getByText('No concepts match.',{exact:false})).toBeVisible();
  await page.getByLabel('Find a concept').fill('');
  await page.getByRole('link',{name:'Random from all 3'}).click();
- await expect(page.locator('.q2-header__count')).toHaveText('1/3');
+ await expect(questionCount(page)).toHaveText('1/3');
  // Leave paper goes back to the subject, not Home.
  await expect(page.getByRole('link',{name:'Leave paper'})).toHaveAttribute('href','/bank/Medicine');
  // After Check, the verdict is brought into view and takes focus.
@@ -386,7 +389,7 @@ test('tabs are preloaded, and a preloaded page never keeps counts from before an
  // Answer one baseline question; the session page must not redraw, so the server cannot refresh Home.
  await page.getByRole('link',{name:'Resume baseline'}).click();
  // Other tests may add questions to the fixture bank, so the total is not fixed here.
- await expect(page.locator('.q2-header__count')).toHaveText(/^1\/\d+$/);
+ await expect(questionCount(page)).toHaveText(/^1\/\d+$/);
  // The first question may be single- or multiple-answer; any choice will do.
  await page.getByRole('radio',{name:/Fixture option/}).or(page.getByRole('checkbox')).first().click();
  await page.getByRole('radio',{name:'Sure',exact:true}).click();
@@ -762,7 +765,7 @@ test('Today’s paper reopens with no network, and an answer saved there is not 
  await page.goto('/practice');
  await expect(page.getByText('Something went wrong')).toHaveCount(0);
  await expect(page.getByRole('button',{name:'Choose an answer'})).toBeVisible();
- const count=page.locator('.q2-header__count');
+ const count=questionCount(page);
  await expect(count).toHaveText(/^1\//);
  await chooseFirst(page);
  await page.getByRole('radio',{name:'Sure',exact:true}).click();
@@ -851,11 +854,11 @@ for(const [name,dayOffset] of [['today',0],['another study day',1]] as const)tes
  await page.goto('/practice');
  if(dayOffset){
   await expect(page.getByRole('button',{name:'Choose an answer'})).toBeVisible();
-  await expect(page.locator('.q2-header__count')).toHaveText(/^1\//);
+  await expect(questionCount(page)).toHaveText(/^1\//);
   expect(await stemText(page)).toBe(answered);
   return;
  }
- await expect(page.locator('.q2-header__count')).toHaveText(/^2\//);
+ await expect(questionCount(page)).toHaveText(/^2\//);
  await expect(page.getByRole('radio',{checked:true})).toHaveCount(0);
  expect(await stemText(page)).not.toBe(answered);
 });

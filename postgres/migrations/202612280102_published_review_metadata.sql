@@ -21,8 +21,12 @@ set
   where r.version_id = p.version_id and r.decision = 'approve'
  );
 
+-- Runs in a trigger on every gate write. JIT is off because on a database without statistics
+-- the gate.status join looks costly enough to be compiled on every call (about 450 ms each).
 create or replace function traps.refresh_published(p_ids uuid[])
-returns void language plpgsql security definer set search_path=pg_catalog,gate,traps as $$
+returns void language plpgsql security definer
+  set search_path=pg_catalog,gate,traps
+  set jit=off as $$
 begin
  if p_ids is not null and cardinality(p_ids) = 0 then return; end if;
  perform pg_advisory_xact_lock(hashtext('traps.published'));

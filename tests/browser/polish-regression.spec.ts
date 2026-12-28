@@ -643,7 +643,7 @@ test.describe('pointer-aware touch targets and planner measure cap', () => {
 
       // CountdownPlanner mobile week grid: switch to Light weekdays so 120 min heavy days and
       // 45 min standard days are both rendered, then assert single-line labels and border hierarchy.
-      await page.locator('.ms2-planner__preset-btn', {hasText: 'Light weekdays'}).click();
+      await page.locator('.ms2-planner__presets .ui-chip', {hasText: 'Light weekdays'}).click();
       const dayMetrics = await page.evaluate(() => {
         const cells = Array.from(document.querySelectorAll<HTMLElement>('.ms2-planner__day-cell'));
         return cells.map((cell) => {
@@ -712,8 +712,9 @@ test.describe('pointer-aware touch targets and planner measure cap', () => {
       for (const bankRoute of ['/preview/bank', '/preview/bank?tab=saved']) {
         await page.goto(bankRoute);
         const chips = page.locator('.ui-chip--compact');
+        // The saved tab is downloaded separately, so wait for it before counting.
+        await expect(chips.first(), `${bankRoute} should render .ui-chip--compact chips`).toBeVisible();
         const chipCount = await chips.count();
-        expect(chipCount, `${bankRoute} should render .ui-chip--compact chips`).toBeGreaterThan(0);
         let visibleChips = 0;
         for (let i = 0; i < chipCount; i += 1) {
           const chip = chips.nth(i);

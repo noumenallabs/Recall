@@ -174,7 +174,9 @@ test('Reading controls popover exposes heading + Close button, restores focus on
   await trigger.click();
   await expect(popover).toBeVisible();
   await expect(closeBtn).toBeFocused();
-  // Close -> Theme radiogroup -> Text size radiogroup -> next page control outside wrapper.
+  // Close -> Theme radiogroup -> Text size radiogroup -> Timer radiogroup -> next page control outside wrapper.
+  await page.keyboard.press('Tab');
+  await expect(popover).toBeVisible();
   await page.keyboard.press('Tab');
   await expect(popover).toBeVisible();
   await page.keyboard.press('Tab');
