@@ -58,11 +58,11 @@ const RADIUS_OK = /^(?:0|50%|999px|9999px|var\(--radius-[sm]\)(?: var\(--radius-
 const SIZE_OK = new Set(['39px', '25px', '24px', '20px', '18.5px', '16.5px', '16px', '14px', '13px', '28px', 'inherit', '1em', '100%']);
 // Ratchet: today's counts of off-system values. Lower these when you clean up; never raise them.
 const MAX_RAW_RADIUS = 18;
-const MAX_RAW_FONT_SIZE = 40;
+const MAX_RAW_FONT_SIZE = 28;
 
 const Z_INDEX_OK = /^(?:0|auto|var\(--z-[a-z0-9-]+\))$/;
 const SHADOW_OK = /^(?:none(?:\s*!important)?|var\(--(?:shadow|ring)-[a-z0-9-]+\))$/;
-const MAX_INLINE_STYLES = 57;
+const MAX_INLINE_STYLES = 21;
 const INLINE_STYLE_ALLOW = new Set(['app/opengraph-image.tsx']);
 const ZERO_INLINE_STYLE_FILES = [
   'components/student/CountdownPlanner.tsx',
@@ -78,6 +78,13 @@ const ZERO_INLINE_STYLE_FILES = [
   'components/student/BulkImportReview.tsx',
   'components/Landing.tsx',
   'app/sign-in/page.tsx',
+  'components/student/BankHub.tsx',
+  'components/student/HuntFlow.tsx',
+  'components/student/StudyFlow.tsx',
+  'components/student/charts/CoverageBar.tsx',
+  'components/ui/KitInteractive.tsx',
+  'components/svg/EditorialArt.tsx',
+  'components/svg/ExamPrimitives.tsx',
 ];
 
 function tokenBlock() {
@@ -374,6 +381,143 @@ test('DESIGN.md student route count matches app/(student)/**/page.tsx', () => {
     studentPages.length,
     `DESIGN.md documents ${match[1]} student routes, but app/(student)/**/page.tsx has ${studentPages.length}. Update DESIGN.md to match.`,
   );
+});
+
+// Aliases documented alongside their canonical colour token in DESIGN.md (e.g. `--trap` / `--pen` / `--chart-wrong`).
+const COLOUR_TOKEN_ALIASES = new Set(['--pen', '--ink-blue', '--chart-right', '--chart-wrong']);
+const INTERNAL_COLOUR_PREFIXES = ['--subject-', '--skeleton-'];
+const INTERNAL_MOTION_TOKENS = new Set(['--dur-shimmer']);
+
+function extractDesignSystemTokens(tokenCss) {
+  const blocks = parseTopLevelBlocks(tokenCss);
+  const rootVars = {};
+  for (const {prelude, body} of blocks) {
+    if (prelude.startsWith('@media')) continue;
+    if (!/(^|,)\s*(:root|\[data-theme="light"\])\s*(,|$)/.test(prelude)) continue;
+    Object.assign(rootVars, parseVars(body));
+  }
+
+  const isColourValue = (val, seen = new Set()) => {
+    if (COLOUR.test(val)) return true;
+    const m = val.match(/^var\(\s*(--[\w-]+)\s*\)$/);
+    if (!m || seen.has(m[1])) return false;
+    seen.add(m[1]);
+    return rootVars[m[1]] ? isColourValue(rootVars[m[1]], seen) : false;
+  };
+
+  const semanticColours = [];
+  const elevations = [];
+  const motion = [];
+
+  for (const [name, value] of Object.entries(rootVars)) {
+    if (name.startsWith('--shadow-')) {
+      elevations.push(name);
+    } else if ((name.startsWith('--dur-') && !INTERNAL_MOTION_TOKENS.has(name)) || name === '--ease-out') {
+      motion.push(name);
+    } else if (
+      !INTERNAL_COLOUR_PREFIXES.some((prefix) => name.startsWith(prefix)) &&
+      !name.startsWith('--ring-') &&
+      isColourValue(value)
+    ) {
+      semanticColours.push(name);
+    }
+  }
+
+  return {
+    semanticColours: semanticColours.sort(),
+    elevations: elevations.sort(),
+    motion: motion.sort(),
+  };
+}
+
+function checkTokenParity(tokenCss, kitSrc, designDoc) {
+  const {semanticColours, elevations, motion} = extractDesignSystemTokens(tokenCss);
+  const colourSection = extractMarkdownSection(designDoc, '## Colour tokens');
+  const shapeSection = extractMarkdownSection(designDoc, '## Shape, spacing, elevation');
+
+  const colourArrayMatch = kitSrc.match(/const COLOUR_TOKENS[\s\S]*?=\s*\[([\s\S]*?)\];/);
+  const kitColourEntries = colourArrayMatch
+    ? [...colourArrayMatch[1].matchAll(/\{\s*token:\s*'(--[\w-]+)'\s*,\s*role:\s*'([^']+)'\s*\}/g)].map((m) => ({
+        token: m[1],
+        role: m[2],
+      }))
+    : [];
+  const kitColourSet = new Set(kitColourEntries.map((e) => e.token));
+
+  const missingColourInDesign = semanticColours.filter((t) => !colourSection.includes(`\`${t}\``));
+  const missingColourInKit = semanticColours.filter((t) => !COLOUR_TOKEN_ALIASES.has(t) && !kitColourSet.has(t));
+  const missingElevationInDesign = elevations.filter((t) => !shapeSection.includes(`\`${t}\``));
+  const missingElevationInKit = elevations.filter((t) => !kitSrc.includes(t));
+  const missingMotionInDesign = motion.filter((t) => !shapeSection.includes(`\`${t}\``));
+  const missingMotionInKit = motion.filter((t) => !kitSrc.includes(t));
+
+  const lineStrongEntry = kitColourEntries.find((e) => e.token === '--line-strong');
+  const lineStrongMislabeled = !lineStrongEntry || /control/i.test(lineStrongEntry.role);
+
+  return {
+    missingColourInDesign,
+    missingColourInKit,
+    missingElevationInDesign,
+    missingElevationInKit,
+    missingMotionInDesign,
+    missingMotionInKit,
+    lineStrongMislabeled,
+    lineStrongRole: lineStrongEntry?.role ?? null,
+  };
+}
+
+test('semantic colour, elevation, and motion tokens stay in parity across globals.css, KitLab.tsx, and DESIGN.md', () => {
+  const kitSrc = readFileSync(join(ROOT, 'app/kit/KitLab.tsx'), 'utf8');
+  const designDoc = readFileSync(join(ROOT, 'DESIGN.md'), 'utf8');
+  const result = checkTokenParity(tokenBlock(), kitSrc, designDoc);
+
+  assert.deepEqual(
+    result.missingColourInDesign,
+    [],
+    `Semantic colour token(s) in app/globals.css missing from DESIGN.md ## Colour tokens: ${result.missingColourInDesign.join(', ')}.`,
+  );
+  assert.deepEqual(
+    result.missingColourInKit,
+    [],
+    `Semantic colour token(s) in app/globals.css missing from COLOUR_TOKENS in app/kit/KitLab.tsx: ${result.missingColourInKit.join(', ')}.`,
+  );
+  assert.deepEqual(
+    result.missingElevationInDesign,
+    [],
+    `Elevation token(s) in app/globals.css missing from DESIGN.md ## Shape, spacing, elevation: ${result.missingElevationInDesign.join(', ')}.`,
+  );
+  assert.deepEqual(
+    result.missingElevationInKit,
+    [],
+    `Elevation token(s) in app/globals.css missing from app/kit/KitLab.tsx: ${result.missingElevationInKit.join(', ')}.`,
+  );
+  assert.deepEqual(
+    result.missingMotionInDesign,
+    [],
+    `Motion token(s) in app/globals.css missing from DESIGN.md ## Shape, spacing, elevation: ${result.missingMotionInDesign.join(', ')}.`,
+  );
+  assert.deepEqual(
+    result.missingMotionInKit,
+    [],
+    `Motion token(s) in app/globals.css missing from app/kit/KitLab.tsx: ${result.missingMotionInKit.join(', ')}.`,
+  );
+  assert.equal(
+    result.lineStrongMislabeled,
+    false,
+    `--line-strong in app/kit/KitLab.tsx must describe decorative dividers, not controls (got: ${JSON.stringify(result.lineStrongRole)}). Use --control-border for interactive controls.`,
+  );
+
+  // Verify the parity guard catches an undocumented new token and a mislabeled --line-strong.
+  const regressionCss = `${tokenBlock()}\n:root { --warning-surface: #FFFBEB; --shadow-toast: 0 2px 6px rgb(0 0 0 / .2); --dur-extra: 300ms; }`;
+  const regressionKit = kitSrc.replace("{token: '--line-strong', role: 'Decorative dividers'}", "{token: '--line-strong', role: 'Control outlines'}");
+  const regression = checkTokenParity(regressionCss, regressionKit, designDoc);
+  assert.deepEqual(regression.missingColourInDesign, ['--warning-surface']);
+  assert.deepEqual(regression.missingColourInKit, ['--warning-surface']);
+  assert.deepEqual(regression.missingElevationInDesign, ['--shadow-toast']);
+  assert.deepEqual(regression.missingElevationInKit, ['--shadow-toast']);
+  assert.deepEqual(regression.missingMotionInDesign, ['--dur-extra']);
+  assert.deepEqual(regression.missingMotionInKit, ['--dur-extra']);
+  assert.equal(regression.lineStrongMislabeled, true);
 });
 
 const COMPOSITED_PROPS = new Set(['transform', 'opacity', 'none']);
@@ -1172,9 +1316,13 @@ test('interactive control floor and primitive-adoption guards pass valid fixture
   assert.equal(rawHits.length, 2, `Expected 2 raw primitive button violations, got: ${rawHits.join(', ')}`);
 });
 
-const DYNAMIC_CLASS_PREFIXES = ['ui-btn--', 'ui-card--pad-', 'detail-shell--'];
+const DYNAMIC_CLASS_PREFIXES = ['ui-btn--', 'ui-card--pad-', 'detail-shell--', 'rd-bulk-badge--'];
 const SELECTOR_SCAN_DIRS = ['app', 'components', 'lib', 'tests', 'scripts', 'video/src'];
 const SELECTOR_SCAN_EXTS = ['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs', '.html'];
+const STUDENT_ORPHAN_STYLESHEETS = [
+  'app/globals.css',
+  ...walk('app/styles', ['.css']).sort(),
+];
 
 function extractCssClassNames(css) {
   const classes = new Set();
@@ -1200,16 +1348,22 @@ function findOrphanedCssClasses(css, corpus, allowPrefixes = DYNAMIC_CLASS_PREFI
   return orphaned;
 }
 
-test('every CSS class selector in app/globals.css is referenced in active source or test files', () => {
-  const globalsCss = readFileSync(join(ROOT, 'app/globals.css'), 'utf8');
+test('every CSS class selector in app/globals.css and app/styles/*.css is referenced in active source or test files', () => {
   const files = SELECTOR_SCAN_DIRS.flatMap((dir) => walk(dir, SELECTOR_SCAN_EXTS));
   const corpus = files.map((rel) => readFileSync(join(ROOT, rel), 'utf8')).join('\n');
-  const orphaned = findOrphanedCssClasses(globalsCss, corpus);
+  const orphaned = [];
+  for (const rel of STUDENT_ORPHAN_STYLESHEETS) {
+    if (CSS_COLOUR_ALLOW.has(rel)) continue;
+    const css = readFileSync(join(ROOT, rel), 'utf8');
+    for (const cls of findOrphanedCssClasses(css, corpus)) {
+      orphaned.push(`${rel}: .${cls}`);
+    }
+  }
   assert.deepEqual(
     orphaned,
     [],
-    `Unreferenced CSS class selector(s) in app/globals.css (${orphaned.length}). Remove dead rules or reference them in active code:\n` +
-      orphaned.map((c) => `  .${c}`).join('\n'),
+    `Unreferenced CSS class selector(s) in student stylesheets (${orphaned.length}). Remove dead rules or reference them in active code:\n` +
+      orphaned.map((c) => `  ${c}`).join('\n'),
   );
 
   // Verify the guard catches dead selectors while honoring the explicit dynamic prefix allowlist.
@@ -1218,6 +1372,7 @@ test('every CSS class selector in app/globals.css is referenced in active source
     .dead-fixture-class { color: var(--pen); }
     .ui-btn--dynamic-variant { color: var(--ink); }
     .ui-card--pad-custom { padding: 0; }
+    .rd-bulk-badge--high { color: var(--ok); }
   `;
   const fixtureOrphans = findOrphanedCssClasses(fixtureCss, '<div className="active-class" />');
   assert.deepEqual(fixtureOrphans, ['dead-fixture-class']);

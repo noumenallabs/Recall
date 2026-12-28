@@ -32,7 +32,7 @@ export function KitInteractive() {
 
       <Sheet open={sheetOpen} onClose={() => setSheetOpen(false)} title="Why this was wrong">
         <p className="ui-small">Read the rationale, then decide whether the concept is clear.</p>
-        <div className="kit-row" style={{marginTop: 16}}>
+        <div className="kit-row kit-sheet-actions">
           <Button onClick={() => { setSheetOpen(false); toast('Saved to your traps'); }}>Save to traps</Button>
           <Button variant="ghost" onClick={() => setSheetOpen(false)}>Close</Button>
         </div>

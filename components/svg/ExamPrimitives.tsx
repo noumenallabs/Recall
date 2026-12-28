@@ -3,13 +3,7 @@ export function SvgDefs() {
     <svg
       aria-hidden="true"
       focusable="false"
-      style={{
-        position: 'fixed',
-        width: 0,
-        height: 0,
-        overflow: 'hidden',
-        pointerEvents: 'none',
-      }}
+      className="svg-defs"
     >
       <defs>
         <pattern
@@ -417,13 +411,13 @@ export function EntryStatusGlyph({
 export function ReceiptPerforation({ className }: { className?: string }) {
   return (
     <div className={className ? `receipt-perforation ${className}` : 'receipt-perforation'} aria-hidden="true">
-      <svg width="12" height="16" viewBox="0 0 12 16" fill="none" style={{ flexShrink: 0 }}>
+      <svg width="12" height="16" viewBox="0 0 12 16" fill="none" className="receipt-perforation__notch">
         <path d="M0 1 A7 7 0 0 1 0 15" fill="var(--bg)" stroke="var(--line-strong)" strokeWidth="1.2" />
       </svg>
-      <svg width="100%" height="16" viewBox="0 0 100 16" preserveAspectRatio="none" fill="none" style={{ flex: 1 }}>
+      <svg width="100%" height="16" viewBox="0 0 100 16" preserveAspectRatio="none" fill="none" className="receipt-perforation__line">
         <line x1="0" y1="8" x2="100" y2="8" stroke="var(--line-strong)" strokeWidth="1.2" strokeDasharray="4 4" vectorEffect="non-scaling-stroke" />
       </svg>
-      <svg width="12" height="16" viewBox="0 0 12 16" fill="none" style={{ flexShrink: 0 }}>
+      <svg width="12" height="16" viewBox="0 0 12 16" fill="none" className="receipt-perforation__notch">
         <path d="M12 1 A7 7 0 0 0 12 15" fill="var(--bg)" stroke="var(--line-strong)" strokeWidth="1.2" />
       </svg>
     </div>

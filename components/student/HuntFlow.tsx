@@ -248,9 +248,9 @@ export function HuntFlow({
     return (
       <div className="student-stack focus-session">
         <FocusHeader label="Subject practice" mode="hunt" />
-        <div style={{display: 'inline-flex', alignItems: 'center', gap: 10}}>
+        <div className="student-heading-row">
           <HuntReticleMark size={28} />
-          <h1 className="student-h1" style={{margin: 0}}>Subject practice</h1>
+          <h1 className="student-h1">Subject practice</h1>
         </div>
         <p className="student-muted">Five questions from one subject. You’ll say how sure you were on each.</p>
         <SelectField label="Subject" value={subject} onChange={(e) => setSubject(e.target.value as Subject)}>
@@ -273,7 +273,7 @@ export function HuntFlow({
       <div className="student-stack focus-session">
         <FocusHeader label="Subject practice" mode="hunt" />
         <h1 className="student-h1">Subject practice</h1>
-        <div style={{margin: '8px 0'}}><EmptyArtwork variant="cleared" /></div>
+        <div className="student-art-slot"><EmptyArtwork variant="cleared" /></div>
         <EmptyState
           title={`No questions to show in ${subject} right now.`}
           body="Subject practice shows reviewed questions you haven’t answered in the last 14 days. Try another subject; questions you missed also come back in today’s paper."
@@ -328,7 +328,7 @@ export function HuntFlow({
                     )
                   }
                 >
-                  <span style={{display: 'inline-flex', alignItems: 'center', gap: 6}}>
+                  <span className="student-chip-inner">
                     <TrapTransitionGlyph size={20} />
                     <span>{a.title}</span>
                   </span>

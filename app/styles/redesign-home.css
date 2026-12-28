@@ -236,11 +236,6 @@ main:has(.h2-home) {
   line-height: 18px;
 }
 
-.h2-primary__num {
-  color: var(--ink);
-  font-weight: 700;
-}
-
 /* Ring with its name under it, so the student knows what it counts */
 .h2-primary__ring {
   display: grid;

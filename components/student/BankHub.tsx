@@ -846,7 +846,7 @@ export function BankHub({
           className="rd-bank-panel"
         >
           {subjects.length === 0 ? (
-            <div className="student-stack" style={{marginTop: 18}}>
+            <div className="student-stack rd-bank-empty">
               <EmptyState
                 title="No questions yet."
                 body="Questions appear here once they pass review."
@@ -874,7 +874,7 @@ export function BankHub({
           className="rd-bank-panel"
         >
           {savedCount === 0 ? (
-            <div className="student-stack" style={{marginTop: 18}}>
+            <div className="student-stack rd-bank-empty">
               <EmptyState
                 title="No saved questions yet."
                 body="Bookmark any question while practising to collect tricky stems here for quick revision before your exam."
@@ -1359,7 +1359,7 @@ export function BankHub({
           className="rd-bank-panel"
         >
           {contrasts.length === 0 ? (
-            <div className="student-stack" style={{marginTop: 18}}>
+            <div className="student-stack rd-bank-empty">
               <EmptyState
                 title="No contrast cards yet."
                 body="Clinician-reviewed look-alike comparisons appear here once released."

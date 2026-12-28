@@ -317,7 +317,7 @@ export function TimelineBar({
   };
 
   return (
-    <svg width="100%" height={height} role="img" aria-label={label} className={className} style={{ display: 'block', overflow: 'visible' }}>
+    <svg width="100%" height={height} role="img" aria-label={label} className={className ? `svg-chart-bar ${className}` : 'svg-chart-bar'}>
       <rect x="0%" y="3" width="100%" height={height - 6} rx="3" fill="var(--surface-2)" />
       {segments.map((seg, idx) => {
         const pct = (Math.max(0, seg.frac) / total) * 100;
@@ -426,7 +426,7 @@ export function ExaminerScoreMark({
         fill="none"
         aria-hidden="true"
         focusable="false"
-        style={{ position: 'absolute', inset: 0 }}
+        className="examiner-score-mark__ring"
       >
         <path
           d="M44 5 C66 4 80 18 79 36 C78 55 61 67 41 66 C19 65 4 52 5 34 C6 17 21 6 39 7"
@@ -437,7 +437,7 @@ export function ExaminerScoreMark({
       </svg>
       <span
         aria-hidden="true"
-        style={{ position: 'relative', fontFamily: 'var(--font-serif)', fontWeight: 600, fontSize: '1.25rem', color: 'var(--ink)' }}
+        className="examiner-score-mark__value"
       >
         {score}/{total}
       </span>

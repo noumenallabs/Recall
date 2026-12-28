@@ -22,7 +22,7 @@ export function PairedRecall({comparison}: {comparison: DiagnosticComparison | n
 
   return (
     <div className="student-section">
-      <div className="home-muted" style={{display: 'flex', flexDirection: 'column', gap: 6}}>
+      <div className="home-muted mp-paired-summary">
         <PairedComparisonBar firstPct={firstPct} recheckPct={recheckPct} width={160} height={24} />
         <p className="ui-num">
           <strong>{recheckCorrect} of {matched} right</strong>, against {baselineCorrect} at baseline.
