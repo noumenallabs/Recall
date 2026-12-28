@@ -4463,6 +4463,52 @@ main:has(.guide) {
   text-decoration: none;
 }
 
+.first-week__btn {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.first-week__btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-s);
+}
+
+.h2-guest-save {
+  padding: var(--space-4);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.h2-guest-save__title {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: 22px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.h2-guest-save__body {
+  margin: 0;
+}
+
+.h2-guest-save__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.guest-save-sheet {
+  display: grid;
+  gap: var(--space-3);
+}
+
 .first-week__link:hover .first-week__label {
   color: var(--ink-blue);
   text-decoration: underline;

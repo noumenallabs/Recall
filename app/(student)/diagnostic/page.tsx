@@ -2,6 +2,7 @@ import type {Metadata} from 'next';
 import {redirect} from 'next/navigation';
 import {errorCode, progress, requireStudent, startDiagnostic} from '../../../lib/traps';
 import {onboardingEnabled} from '../../../lib/onboarding';
+import {authConfig, verifiedUser} from '../../../lib/session';
 import {QuizFlow} from '../../../components/student/QuizFlow';
 import {EmptyFocusScreen} from '../../../components/student/EmptyFocusScreen';
 
@@ -11,6 +12,10 @@ export const dynamic = 'force-dynamic';
 
 export default async function DiagnosticPage({searchParams}: {searchParams: Promise<Record<string, string | string[] | undefined>>}) {
   await requireStudent();
+  const cfg = authConfig();
+  const user = await verifiedUser();
+  const isAnonymous = Boolean(cfg?.guest && (user as {isAnonymous?: boolean} | null)?.isAnonymous === true);
+  const canUpgradeEmail = isAnonymous && Boolean(cfg?.smtp);
   let set;
   try {
     set = await startDiagnostic('baseline');
@@ -40,6 +45,8 @@ export default async function DiagnosticPage({searchParams}: {searchParams: Prom
         items={set.items}
         answeredBefore={answeredBefore}
         showFirstNote={onboardingEnabled() && answeredBefore === 0}
+        isAnonymous={isAnonymous}
+        canUpgradeEmail={canUpgradeEmail}
       />
     </main>
   );

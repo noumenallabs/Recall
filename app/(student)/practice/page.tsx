@@ -2,7 +2,7 @@ import {Suspense} from 'react';
 import type {Metadata} from 'next';
 import {daily, dailyExtra, home, mockMissesSet, practiceItem, queueSet, recheckDroppedSet, requireStudent, SUBJECTS, type QueueName} from '../../../lib/traps';
 import {MOCK_SCOPE_TITLES, parseMockPracticeScope} from '../../../lib/mock-practice-scope';
-import {authConfig} from '../../../lib/session';
+import {authConfig, verifiedUser} from '../../../lib/session';
 import {QuizFlow} from '../../../components/student/QuizFlow';
 import {ClearOfflineDailyPack} from '../../../components/student/ClearOfflineDailyPack';
 import {FocusHeader} from '../../../components/student/FocusHeader';
@@ -33,8 +33,11 @@ type PracticeParams = {extra?: string; queue?: string; subject?: string; mock?: 
 
 async function PracticeContent({params}: {params: PracticeParams}) {
   const cfg = authConfig();
+  const user = await verifiedUser();
   const guestMode = Boolean(cfg?.guest);
   const allowSignIn = Boolean(cfg?.smtp);
+  const isAnonymous = Boolean(cfg?.guest && (user as {isAnonymous?: boolean} | null)?.isAnonymous === true);
+  const canUpgradeEmail = isAnonymous && Boolean(cfg?.smtp);
   const queue = parseQueue(params.queue);
 
   const singleItemId = params.item && UUID.test(params.item) ? params.item : null;
@@ -128,6 +131,8 @@ async function PracticeContent({params}: {params: PracticeParams}) {
         origin={subject ? {href: '/progress', label: 'Back to Mark sheet'} : undefined}
         guestMode={guestMode}
         allowSignIn={allowSignIn}
+        isAnonymous={isAnonymous}
+        canUpgradeEmail={canUpgradeEmail}
       />
     );
   }
@@ -238,6 +243,8 @@ async function PracticeContent({params}: {params: PracticeParams}) {
       answeredBefore={extra ? 0 : set.doneToday}
       guestMode={guestMode}
       allowSignIn={allowSignIn}
+      isAnonymous={isAnonymous}
+      canUpgradeEmail={canUpgradeEmail}
     />
   );
 }

@@ -51,6 +51,7 @@ import {AnswerStrip} from './charts/AnswerStrip';
 import {PairedRecall} from './PairedRecall';
 import {ExaminerScoreMark} from '../svg/Charts';
 import {FirstQuestionNote} from './FirstQuestionNote';
+import {GuestSaveSummaryStrip} from './GuestSavePrompt';
 import {MissPicker, PracticeSessionShell, PracticeSessionSummary} from './PracticeSessionShell';
 import {SessionActionBanner, type SessionActionBannerData} from './SessionActionBanner';
 import {usePracticeSession, type SyncedAnswerSummary, type SyncedVersionNotice} from './usePracticeSession';
@@ -172,6 +173,8 @@ export function QuizFlow({
   exam = 'neetpg',
   guestMode,
   allowSignIn,
+  isAnonymous = false,
+  canUpgradeEmail = false,
   fromOfflineCache = false,
 }: {
   mode: QuizMode;
@@ -197,6 +200,10 @@ export function QuizFlow({
   guestMode?: boolean;
   /** Whether email invite sign-in (SMTP) is configured on this deployment. */
   allowSignIn?: boolean;
+  /** Whether the current student is an anonymous guest. */
+  isAnonymous?: boolean;
+  /** Whether this guest can link an email address via SMTP verification code. */
+  canUpgradeEmail?: boolean;
   /** True when mounted from the cached offline daily pack shell. */
   fromOfflineCache?: boolean;
 }) {
@@ -1109,6 +1116,8 @@ export function QuizFlow({
           syncedResults={session.syncedResults}
           syncedVersionChanged={session.syncedVersionChanged}
           onDismissSyncSummary={session.dismissSyncSummary}
+          isAnonymous={isAnonymous}
+          canUpgradeEmail={canUpgradeEmail}
         />
       </>
     );
@@ -1411,6 +1420,8 @@ function Summary({
   syncedResults = [],
   syncedVersionChanged = [],
   onDismissSyncSummary,
+  isAnonymous = false,
+  canUpgradeEmail = false,
 }: {
   mode: QuizMode;
   extra?: boolean;
@@ -1432,6 +1443,8 @@ function Summary({
   syncedResults?: SyncedAnswerSummary[];
   syncedVersionChanged?: SyncedVersionNotice[];
   onDismissSyncSummary?: () => void;
+  isAnonymous?: boolean;
+  canUpgradeEmail?: boolean;
 }) {
   const right = answers.filter((a) => a.correct).length;
   const sureWrong = [...new Set(answers.filter((a) => !a.correct && a.sure).map((a) => a.title))];
@@ -1578,6 +1591,11 @@ function Summary({
             <LinkButton href="/bank" variant="secondary" size="lg" className="student-cta">Practise a subject</LinkButton>
           )}
         </>
+      }
+      afterActions={
+        (mode === 'daily' || mode === 'diagnostic') && isAnonymous && canUpgradeEmail && !preview ? (
+          <GuestSaveSummaryStrip />
+        ) : null
       }
     >
       {mode === 'diagnostic' ? (
