@@ -10,6 +10,7 @@ import {
   useState,
   type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
+  type Ref,
 } from 'react';
 import type {StemFinding} from '../../lib/traps';
 import {
@@ -31,6 +32,10 @@ export type HighlightableStemProps = {
   onChangeHighlights?: (next: TextRange[]) => void;
   findings?: readonly StemFinding[] | null;
   interactive?: boolean;
+  headingClassName?: string;
+  headingRef?: Ref<HTMLHeadingElement>;
+  headingTabIndex?: number;
+  stemLabel?: string;
 };
 
 function isEditableTarget(target: EventTarget | null): boolean {
@@ -107,6 +112,61 @@ function getSelectionOffsets(container: HTMLElement): TextRange | null {
   return {start: trimmedStart, end: trimmedEnd};
 }
 
+function findAdjacentLineTokenIndex(
+  tokenEls: readonly (HTMLSpanElement | null)[],
+  currentIndex: number,
+  direction: -1 | 1,
+): number {
+  const currentEl = tokenEls[currentIndex];
+  if (!currentEl) return currentIndex;
+  const currentRect = currentEl.getBoundingClientRect();
+  if (currentRect.width === 0 && currentRect.height === 0) return currentIndex;
+
+  const currentCenterX = currentRect.left + currentRect.width / 2;
+  const currentCenterY = currentRect.top + currentRect.height / 2;
+  const lineThreshold = Math.min(Math.max(4, currentRect.height * 0.4), 12);
+
+  let targetLineY: number | null = null;
+  let bestIndex = currentIndex;
+  let bestDx = Number.POSITIVE_INFINITY;
+
+  for (
+    let i = currentIndex + direction;
+    i >= 0 && i < tokenEls.length;
+    i += direction
+  ) {
+    const el = tokenEls[i];
+    if (!el) continue;
+    const rect = el.getBoundingClientRect();
+    if (rect.width === 0 && rect.height === 0) continue;
+
+    const centerY = rect.top + rect.height / 2;
+    if (direction === 1) {
+      if (centerY <= currentCenterY + lineThreshold) continue;
+      if (targetLineY === null) {
+        targetLineY = centerY;
+      } else if (centerY > targetLineY + lineThreshold) {
+        break;
+      }
+    } else {
+      if (centerY >= currentCenterY - lineThreshold) continue;
+      if (targetLineY === null) {
+        targetLineY = centerY;
+      } else if (centerY < targetLineY - lineThreshold) {
+        break;
+      }
+    }
+
+    const dx = Math.abs(rect.left + rect.width / 2 - currentCenterX);
+    if (dx < bestDx) {
+      bestDx = dx;
+      bestIndex = i;
+    }
+  }
+
+  return bestIndex;
+}
+
 type PendingFocusTarget =
   | {type: 'mark'; index: number}
   | {type: 'toggle'}
@@ -125,6 +185,10 @@ export function HighlightableStem({
   onChangeHighlights,
   findings = null,
   interactive = Boolean(onChangeHighlights),
+  headingClassName,
+  headingRef,
+  headingTabIndex,
+  stemLabel,
 }: HighlightableStemProps) {
   const {announcePolite} = useAnnouncer();
   const [shortcutsEnabled] = useShortcutsEnabled();
@@ -263,7 +327,7 @@ export function HighlightableStem({
     (highlightIndex: number, restoreFocusForKeyboard = false) => {
       if (!canEdit || !onChangeHighlights) return;
       const selection = typeof window !== 'undefined' ? window.getSelection() : null;
-      if (!restoreFocusForKeyboard && selection && !selection.isCollapsed) return;
+      if (!highlightMode && !restoreFocusForKeyboard && selection && !selection.isCollapsed) return;
 
       const targetRange = normalizedHighlights[highlightIndex];
       const removedText = targetRange ? stem.slice(targetRange.start, targetRange.end) : '';
@@ -285,7 +349,7 @@ export function HighlightableStem({
         removedText ? `Removed highlight "${removedText}".` : 'Removed highlight.',
       );
     },
-    [announcePolite, canEdit, normalizedHighlights, onChangeHighlights, stem],
+    [announcePolite, canEdit, highlightMode, normalizedHighlights, onChangeHighlights, stem],
   );
 
   const handleClearHighlights = useCallback(() => {
@@ -326,6 +390,12 @@ export function HighlightableStem({
       setActiveTokenIndex(tokenIndex);
 
       if (pendingAnchorIndex === null) {
+        const hIdx = findHighlightIndexForSpan(normalizedHighlights, token.start, token.end);
+        if (hIdx !== null) {
+          pendingFocusRef.current = {type: 'token', index: tokenIndex};
+          handleRemoveHighlight(hIdx, false);
+          return;
+        }
         setPendingAnchorIndex(tokenIndex);
         announcePolite(`Start word "${token.text}" selected. Choose an end word.`);
         return;
@@ -339,7 +409,16 @@ export function HighlightableStem({
       onChangeHighlights(next);
       announcePolite(`Highlighted "${stem.slice(range.start, range.end)}".`);
     },
-    [announcePolite, canEdit, normalizedHighlights, onChangeHighlights, pendingAnchorIndex, stem, tokens],
+    [
+      announcePolite,
+      canEdit,
+      handleRemoveHighlight,
+      normalizedHighlights,
+      onChangeHighlights,
+      pendingAnchorIndex,
+      stem,
+      tokens,
+    ],
   );
 
   const handleTokenKeyDown = useCallback(
@@ -353,6 +432,14 @@ export function HighlightableStem({
         event.preventDefault();
         event.stopPropagation();
         moveFocusToToken(tokenIndex - 1);
+      } else if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        event.stopPropagation();
+        moveFocusToToken(findAdjacentLineTokenIndex(tokenRefs.current, tokenIndex, 1));
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        event.stopPropagation();
+        moveFocusToToken(findAdjacentLineTokenIndex(tokenRefs.current, tokenIndex, -1));
       } else if (event.key === 'Home') {
         event.preventDefault();
         event.stopPropagation();
@@ -372,6 +459,7 @@ export function HighlightableStem({
         if (hIdx !== null) {
           event.preventDefault();
           event.stopPropagation();
+          pendingFocusRef.current = {type: 'token', index: tokenIndex};
           handleRemoveHighlight(hIdx, false);
         }
       } else if (event.key === 'Escape') {
@@ -405,33 +493,36 @@ export function HighlightableStem({
 
   if (!canEdit) {
     return (
-      <span ref={textRef} className="mp-stem-text">
-        {segments.map((seg, i) => {
-          const hasUser = seg.userHighlightIndex !== null;
-          if (seg.isFinding && hasUser) {
-            return (
-              <mark key={`fh-${i}`} className="mp-finding mp-stem-highlight--revealed">
-                {seg.text}
-              </mark>
-            );
-          }
-          if (seg.isFinding) {
-            return (
-              <mark key={`f-${i}`} className="mp-finding">
-                {seg.text}
-              </mark>
-            );
-          }
-          if (hasUser) {
-            return (
-              <mark key={`hr-${i}`} className="mp-stem-highlight mp-stem-highlight--revealed">
-                {seg.text}
-              </mark>
-            );
-          }
-          return <Fragment key={`t-${i}`}>{seg.text}</Fragment>;
-        })}
-      </span>
+      <h2 className={headingClassName} tabIndex={headingTabIndex} ref={headingRef}>
+        {stemLabel ? <span className="sr-only">{stemLabel}{'. '}</span> : null}
+        <span ref={textRef} className="mp-stem-text">
+          {segments.map((seg, i) => {
+            const hasUser = seg.userHighlightIndex !== null;
+            if (seg.isFinding && hasUser) {
+              return (
+                <mark key={`fh-${i}`} className="mp-finding mp-stem-highlight--revealed">
+                  {seg.text}
+                </mark>
+              );
+            }
+            if (seg.isFinding) {
+              return (
+                <mark key={`f-${i}`} className="mp-finding">
+                  {seg.text}
+                </mark>
+              );
+            }
+            if (hasUser) {
+              return (
+                <mark key={`hr-${i}`} className="mp-stem-highlight mp-stem-highlight--revealed">
+                  {seg.text}
+                </mark>
+              );
+            }
+            return <Fragment key={`t-${i}`}>{seg.text}</Fragment>;
+          })}
+        </span>
+      </h2>
     );
   }
 
@@ -460,11 +551,13 @@ export function HighlightableStem({
 
       const hIdx = findHighlightIndexForSpan(normalizedHighlights, token.start, token.end);
       const isHighlighted = hIdx !== null;
+      const isRemovable = isHighlighted && pendingAnchorIndex === null;
       const isAnchor = pendingAnchorIndex === token.index;
       const isInRange = pendingAnchorIndex !== null && token.index >= previewMin && token.index <= previewMax;
       const classes = [
         'mp-stem-word',
         isHighlighted ? 'mp-stem-word--highlighted' : '',
+        isRemovable ? 'mp-stem-word--removable' : '',
         isInRange ? 'mp-stem-word--in-range' : '',
         isAnchor ? 'mp-stem-word--anchor' : '',
       ]
@@ -483,6 +576,7 @@ export function HighlightableStem({
           data-word-index={token.index}
           data-anchor={isAnchor ? 'true' : undefined}
           data-highlighted={isHighlighted ? 'true' : undefined}
+          title={isRemovable ? 'Tap or press Enter to remove' : undefined}
           className={classes}
           onClick={(event) => {
             event.preventDefault();
@@ -517,8 +611,8 @@ export function HighlightableStem({
   }
 
   return (
-    <span className="mp-stem-wrap">
-      <span className="mp-stem-toolbar" role="toolbar" aria-label="Stem highlight tools">
+    <div className="mp-stem-wrap">
+      <div className="mp-stem-toolbar" role="toolbar" aria-label="Stem highlight tools">
         <button
           ref={toggleBtnRef}
           type="button"
@@ -557,72 +651,80 @@ export function HighlightableStem({
             Clear highlights
           </button>
         ) : null}
-      </span>
+      </div>
 
       {highlightMode ? (
-        <span id={instructionsId} className="mp-stem-hint">
+        <p id={instructionsId} className="mp-stem-hint">
           {pendingAnchorIndex === null
-            ? 'Select a start word and an end word, or press Esc to exit.'
+            ? 'Select a start word and an end word to highlight, tap a highlighted word to remove it, or press Esc to exit.'
             : `Start word "${tokens[pendingAnchorIndex]?.text ?? ''}" selected. Choose an end word, or press Esc to cancel.`}
-        </span>
+        </p>
       ) : null}
 
-      {highlightMode ? (
-        <span
-          ref={textRef}
-          className="mp-stem-text mp-stem-text--mode"
-          role="group"
-          aria-label="Stem text highlight mode"
-          aria-describedby={instructionsId}
-          data-highlight-mode="true"
-        >
-          {wordNodes}
-        </span>
-      ) : (
-        <span
-          ref={textRef}
-          className="mp-stem-text mp-stem-text--highlightable"
-          onMouseUp={commitSelection}
-          onTouchEnd={commitSelection}
-        >
-          {segments.map((seg, i) => {
-            const hasUser = seg.userHighlightIndex !== null;
-            if (seg.isFinding && hasUser) {
-              return (
-                <mark key={`fh-${i}`} className="mp-finding mp-stem-highlight--revealed">
-                  {seg.text}
-                </mark>
-              );
-            }
-            if (seg.isFinding) {
-              return (
-                <mark key={`f-${i}`} className="mp-finding">
-                  {seg.text}
-                </mark>
-              );
-            }
-            if (hasUser) {
-              const hIdx = seg.userHighlightIndex as number;
-              return (
-                <mark
-                  key={`h-${i}`}
-                  className="mp-stem-highlight"
-                  data-highlight-index={hIdx}
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`Remove highlight: ${seg.text}`}
-                  title="Click or tap to remove highlight"
-                  onClick={() => handleRemoveHighlight(hIdx, false)}
-                  onKeyDown={(event) => handleMarkKeyDown(event, hIdx)}
-                >
-                  {seg.text}
-                </mark>
-              );
-            }
-            return <Fragment key={`t-${i}`}>{seg.text}</Fragment>;
-          })}
-        </span>
-      )}
-    </span>
+      <h2
+        className={headingClassName}
+        tabIndex={headingTabIndex}
+        ref={headingRef}
+        aria-label={highlightMode ? (stemLabel ? `${stemLabel}. ${stem}` : stem) : undefined}
+      >
+        {stemLabel ? <span className="sr-only">{stemLabel}{'. '}</span> : null}
+        {highlightMode ? (
+          <span
+            ref={textRef}
+            className="mp-stem-text mp-stem-text--mode"
+            role="group"
+            aria-label="Stem text highlight mode"
+            aria-describedby={instructionsId}
+            data-highlight-mode="true"
+          >
+            {wordNodes}
+          </span>
+        ) : (
+          <span
+            ref={textRef}
+            className="mp-stem-text mp-stem-text--highlightable"
+            onMouseUp={commitSelection}
+            onTouchEnd={commitSelection}
+          >
+            {segments.map((seg, i) => {
+              const hasUser = seg.userHighlightIndex !== null;
+              if (seg.isFinding && hasUser) {
+                return (
+                  <mark key={`fh-${i}`} className="mp-finding mp-stem-highlight--revealed">
+                    {seg.text}
+                  </mark>
+                );
+              }
+              if (seg.isFinding) {
+                return (
+                  <mark key={`f-${i}`} className="mp-finding">
+                    {seg.text}
+                  </mark>
+                );
+              }
+              if (hasUser) {
+                const hIdx = seg.userHighlightIndex as number;
+                return (
+                  <mark
+                    key={`h-${i}`}
+                    className="mp-stem-highlight"
+                    data-highlight-index={hIdx}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Remove highlight: ${seg.text}`}
+                    title="Click or tap to remove highlight"
+                    onClick={() => handleRemoveHighlight(hIdx, false)}
+                    onKeyDown={(event) => handleMarkKeyDown(event, hIdx)}
+                  >
+                    {seg.text}
+                  </mark>
+                );
+              }
+              return <Fragment key={`t-${i}`}>{seg.text}</Fragment>;
+            })}
+          </span>
+        )}
+      </h2>
+    </div>
   );
 }

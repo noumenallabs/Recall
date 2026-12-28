@@ -421,19 +421,23 @@ export function QuestionView({
           </div>
         ) : null}
 
-        <h2 className="student-stem q2-stem" tabIndex={-1} ref={stemRef}>
-          {stemLabel ? <span className="sr-only">{stemLabel}{'. '}</span> : null}
-          {reveal ? (
-            renderStemWithFindings(stem, findings, highlights)
-          ) : (
-            <HighlightableStem
-              stem={stem}
-              highlights={highlights}
-              onChangeHighlights={onChangeHighlights}
-              interactive={Boolean(onChangeHighlights)}
-            />
-          )}
-        </h2>
+        {reveal ? (
+          <h2 className="student-stem q2-stem" tabIndex={-1} ref={stemRef}>
+            {stemLabel ? <span className="sr-only">{stemLabel}{'. '}</span> : null}
+            {renderStemWithFindings(stem, findings, highlights)}
+          </h2>
+        ) : (
+          <HighlightableStem
+            stem={stem}
+            highlights={highlights}
+            onChangeHighlights={onChangeHighlights}
+            interactive={Boolean(onChangeHighlights)}
+            headingClassName="student-stem q2-stem"
+            headingRef={stemRef}
+            headingTabIndex={-1}
+            stemLabel={stemLabel}
+          />
+        )}
         {findings ? (
           <p className="ui-small student-muted">Underlined: the findings that decide it.</p>
         ) : null}

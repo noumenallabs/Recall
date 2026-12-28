@@ -1190,13 +1190,12 @@ export function ServerMockFlow({
 
         <div className="mp-mock-shell">
           <div className="mp-mock-shell__main">
-            <h2 className="q2-stem">
-              <HighlightableStem
-                stem={item.stem}
-                highlights={annotations.highlights}
-                onChangeHighlights={(next) => updateAnnotations({...annotations, highlights: next})}
-              />
-            </h2>
+            <HighlightableStem
+              stem={item.stem}
+              highlights={annotations.highlights}
+              onChangeHighlights={(next) => updateAnnotations({...annotations, highlights: next})}
+              headingClassName="q2-stem"
+            />
 
             {item.selectionKind === 'multiple' ? (
               <div

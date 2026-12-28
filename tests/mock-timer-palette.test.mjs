@@ -74,7 +74,8 @@ test('ServerMockFlow defines palette answered state strictly by selected options
 
 test('ServerMockFlow uses sticky telemetry bar, .q2-stem, sticky desktop palette rail, and .msheet-table results', () => {
   const flow = src('components/student/ServerMockFlow.tsx');
-  assert.match(flow, /<h2 className="q2-stem">\s*<HighlightableStem\s+stem=\{item\.stem\}/);
+  assert.match(flow, /<HighlightableStem[\s\S]*?stem=\{item\.stem\}[\s\S]*?headingClassName="q2-stem"/);
+  assert.doesNotMatch(flow, /<h2[^>]*>\s*<HighlightableStem/);
   assert.doesNotMatch(flow, /className="student-stem"/);
   assert.match(flow, /className="mp-mock-shell"/);
   assert.match(flow, /className="mp-mock-shell__main"/);
