@@ -677,6 +677,7 @@ export type BankBundle={
  contrasts:ContrastCard[]|null;
  prefs:Prefs|null;
  recentRuns:CustomRun[]|null;
+ tagSummary:BookmarkTagSummary|null;
 };
 
 /** Loads Questions hub datasets in one reviewDb checkout and round trip, falling back on 42883. */
@@ -688,6 +689,7 @@ export async function bankBundle():Promise<BankBundle|null>{
   'select traps.list_released_contrasts() as r',
   'select traps.student_prefs() as r',
   'select traps.recent_custom_runs(5) as r',
+  "select traps.list_bookmark_tags(null::text[],'any') as r",
  ];
  try{
   const res=await asVerifiedOnceBatch(sqls,'bank');
@@ -700,18 +702,20 @@ export async function bankBundle():Promise<BankBundle|null>{
    contrasts:unwrapRow<ContrastCard[]>(res[3]),
    prefs:unwrapRow<Prefs>(res[4]),
    recentRuns:unwrapRow<CustomRun[]>(res[5]),
+   tagSummary:unwrapRow<BookmarkTagSummary>(res[6]),
   };
  }catch(e){
   if(errorCode(e)!=='42883')throw e;
-  const [subjects,poolCounts,savedSize,contrasts,prefs,recentRuns]=await Promise.all([
+  const [subjects,poolCounts,savedSize,contrasts,prefs,recentRuns,tagSummary]=await Promise.all([
    bankSubjects(),
    bankPoolSourceCounts(null,null,'any').then((c)=>c??bankSourceCounts(null)),
    getSetSize(),
    listReleasedContrasts(),
    studentPrefs(),
    recentCustomRuns(5),
+   listBookmarkTags(null,'any'),
   ]);
-  return {subjects,poolCounts,savedSize,contrasts,prefs,recentRuns};
+  return {subjects,poolCounts,savedSize,contrasts,prefs,recentRuns,tagSummary};
  }
 }
 

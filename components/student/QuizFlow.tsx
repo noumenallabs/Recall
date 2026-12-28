@@ -1050,6 +1050,7 @@ export function QuizFlow({
                   subjects: pagedRun.scope.subjects,
                   sources: pagedRun.scope.sources,
                   difficulty: pagedRun.scope.difficulty,
+                  savedTags: pagedRun.scope.savedTags ?? null,
                   checkpointSize: pagedRun.checkpointSize,
                 }
               : undefined
@@ -1727,6 +1728,7 @@ type CustomReplayConfig = {
   subjects: string[] | null;
   sources: BankSource[];
   difficulty: BankDifficulty;
+  savedTags: string[] | null;
   checkpointSize: SetSize;
 };
 
@@ -1788,6 +1790,7 @@ function BankSummary({
         subjects: customReplay.subjects,
         sources: customReplay.sources,
         difficulty: customReplay.difficulty,
+        savedTags: customReplay.savedTags,
         checkpointSize: customReplay.checkpointSize,
       });
       if (!res.ok || !res.data?.runId) {

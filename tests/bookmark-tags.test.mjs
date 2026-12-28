@@ -360,6 +360,8 @@ test('UI and video backend wire bookmark tags across practice, mock review, Bank
   const questionView = readFileSync(new URL('../components/student/QuestionView.tsx', import.meta.url), 'utf8');
   const mockReview = readFileSync(new URL('../components/student/MockReviewClient.tsx', import.meta.url), 'utf8');
   const bankHub = readFileSync(new URL('../components/student/BankHub.tsx', import.meta.url), 'utf8');
+  const bankPage = readFileSync(new URL('../app/(student)/bank/page.tsx', import.meta.url), 'utf8');
+  const traps = readFileSync(new URL('../lib/traps.ts', import.meta.url), 'utf8');
   const setBuilder = readFileSync(new URL('../components/student/SetBuilder.tsx', import.meta.url), 'utf8');
   const videoBackend = readFileSync(new URL('../video/src/data/backend.ts', import.meta.url), 'utf8');
 
@@ -368,6 +370,12 @@ test('UI and video backend wire bookmark tags across practice, mock review, Bank
   assert.match(bankHub, /<ManageTagsSheet/);
   assert.match(bankHub, /<BookmarkTagBar/);
   assert.match(bankHub, /rd-saved-tags-strip/);
+  assert.match(bankHub, /useState<BookmarkTagSummary>\(\(\) => initialTagSummary \?\? EMPTY_TAG_SUMMARY\)/);
+  assert.match(bankHub, /<RecentCustomSets[\s\S]*tags=\{tagSummary\.tags\}/);
+  assert.match(bankPage, /initialTagSummary=\{tagSummary\}/);
+  const bankBundleSrc = traps.match(/export async function bankBundle[\s\S]*?\n\}\n/)?.[0] ?? '';
+  assert.match(bankBundleSrc, /select traps\.list_bookmark_tags\(null::text\[\],'any'\) as r/);
+  assert.match(bankBundleSrc, /listBookmarkTags\(null,'any'\)/);
   assert.match(setBuilder, /Saved tags/);
   assert.match(setBuilder, /savedTags:\s*activeSavedTags/);
   assert.match(videoBackend, /listBookmarkTagsAction/);

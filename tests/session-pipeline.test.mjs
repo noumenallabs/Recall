@@ -852,16 +852,18 @@ test('new student route bundles run in 1 checkout against real Recall migrations
       'select traps.list_released_contrasts() as r',
       'select traps.student_prefs() as r',
       'select traps.recent_custom_runs(5) as r',
+      "select traps.list_bookmark_tags(null::text[],'any') as r",
     ],
   );
   assert.equal(bankConnects, 1);
-  assert.equal(bankRes.length, 6);
+  assert.equal(bankRes.length, 7);
   assert.ok(Array.isArray(bankRes[0].rows[0]?.r));
   assert.equal(typeof bankRes[1].rows[0]?.r?.all, 'number');
   assert.equal(typeof bankRes[2].rows[0]?.r, 'number');
   assert.ok(Array.isArray(bankRes[3].rows[0]?.r));
   assert.ok(bankRes[4].rows[0]?.r === null || typeof bankRes[4].rows[0]?.r === 'object');
   assert.ok(Array.isArray(bankRes[5].rows[0]?.r));
+  assert.ok(Array.isArray(bankRes[6].rows[0]?.r?.tags));
 
   // 5. bankSubjectBundle (1 checkout via runVerifiedPipelinedBatch)
   let bankSubjectConnects = 0;
