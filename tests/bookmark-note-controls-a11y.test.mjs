@@ -207,11 +207,11 @@ test('MockReviewClient, QuestionView, and BankHub use BookmarkButton and pass un
   assert.doesNotMatch(questionView, /className="mp-save-btn"/);
   assert.match(questionView, /<BookmarkButton[\s\S]*?saved=\{saved\}[\s\S]*?busy=\{saveBusy\}[\s\S]*?itemLabel=\{stemLabel\}/);
 
-  const bankHub = src('components/student/BankHub.tsx');
+  const savedTab = src('components/student/BankSavedTab.tsx');
   assert.match(
-    bankHub,
+    savedTab,
     /className="rd-saved-note-toggle"[\s\S]*?aria-label=\{`\$\{noteText \? 'Edit note' : 'Add note'\} for \$\{item\.title\}`\}/,
   );
-  assert.match(bankHub, /<QuestionNoteEditor[\s\S]*?itemLabel=\{item\.title\}/);
-  assert.match(bankHub, /<QuestionNotePreview[\s\S]*?itemLabel=\{item\.title\}/);
+  assert.match(savedTab, /<QuestionNoteEditor[\s\S]*?itemLabel=\{item\.title\}/);
+  assert.match(savedTab, /<QuestionNotePreview[\s\S]*?itemLabel=\{item\.title\}/);
 });

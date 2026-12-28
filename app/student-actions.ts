@@ -541,6 +541,12 @@ export async function dismissCustomRunAction(runId:string){
  if(r.ok)revalidatePath('/bank');
  return r;
 }
+export async function listReleasedContrastSummariesAction(){
+ try{
+  const cards=await traps.listReleasedContrastSummaries();
+  return {ok:true as const,data:cards??[]};
+ }catch(e){return fail(e);}
+}
 export async function contrastCardForConceptAction(conceptIdVal:string){
  if(typeof conceptIdVal!=='string'||!conceptIdVal.trim())return {ok:false,message:'Invalid concept.'} as const;
  try{

@@ -3,18 +3,25 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 
 const setBuilderSrc = readFileSync(new URL('../components/student/SetBuilder.tsx', import.meta.url), 'utf8');
+const disclosureSrc = readFileSync(new URL('../components/student/SetBuilderDisclosure.tsx', import.meta.url), 'utf8');
 const bankPageSrc = readFileSync(new URL('../app/(student)/bank/page.tsx', import.meta.url), 'utf8');
 const bankHubSrc = readFileSync(new URL('../components/student/BankHub.tsx', import.meta.url), 'utf8');
 
 const trapsSrc = readFileSync(new URL('../lib/traps.ts', import.meta.url), 'utf8');
 
 test('SetBuilder seeds a filter-key cache from initialCounts and skips redundant mount fetch', () => {
-  // BankPage computes default counts on SSR via bankBundle and threads them through BankHub as initialCounts.
+  // BankPage computes default counts on SSR via bankBundle and threads them through BankHub and SetBuilderDisclosure as initialCounts.
   assert.match(bankPageSrc, /\bbankBundle\s*\(/);
   const bankBundleSrc = trapsSrc.match(/export async function bankBundle[\s\S]*?\n\}\n/)[0];
   assert.match(bankBundleSrc, /traps\.bank_pool_source_counts\(null::text\[\],\s*null,\s*'any'\)/);
   assert.match(bankPageSrc, /<BankHub[\s\S]*?poolCounts=\{poolCounts\}/);
-  assert.match(bankHubSrc, /<SetBuilder[^>]*initialCounts=\{poolCounts\}/);
+  assert.match(bankHubSrc, /<SetBuilderDisclosure[\s\S]*?initialCounts=\{poolCounts\}/);
+  assert.doesNotMatch(bankHubSrc, /from '\.\/SetBuilder'/);
+  assert.match(disclosureSrc, /import\('\.\/SetBuilder'\)/);
+  assert.match(disclosureSrc, /ssr:\s*false/);
+  assert.match(disclosureSrc, /onPointerEnter=\{preloadSetBuilder\}/);
+  assert.match(disclosureSrc, /onFocus=\{preloadSetBuilder\}/);
+  assert.match(disclosureSrc, /<LazySetBuilder[\s\S]*?initialCounts=\{initialCounts\}/);
 
   // SetBuilder builds a canonical filter key from sorted selectedSubjects (or 'all') and difficulty.
   assert.match(setBuilderSrc, /const DEFAULT_FILTER_KEY = 'all\|any'/);

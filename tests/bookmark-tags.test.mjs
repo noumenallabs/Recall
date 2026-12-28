@@ -359,15 +359,15 @@ test('bookmark tags SQL RPCs, limits, cascades, filtering, custom runs, mocks, g
 test('UI and video backend wire bookmark tags across practice, mock review, BankHub, and SetBuilder', () => {
   const questionView = readFileSync(new URL('../components/student/QuestionView.tsx', import.meta.url), 'utf8');
   const mockReview = readFileSync(new URL('../components/student/MockReviewClient.tsx', import.meta.url), 'utf8');
-  const bankHub = readFileSync(new URL('../components/student/BankHub.tsx', import.meta.url), 'utf8');
+  const savedTab = readFileSync(new URL('../components/student/BankSavedTab.tsx', import.meta.url), 'utf8');
   const setBuilder = readFileSync(new URL('../components/student/SetBuilder.tsx', import.meta.url), 'utf8');
   const videoBackend = readFileSync(new URL('../video/src/data/backend.ts', import.meta.url), 'utf8');
 
   assert.match(questionView, /<BookmarkTagBar/);
   assert.match(mockReview, /<BookmarkTagBar/);
-  assert.match(bankHub, /<ManageTagsSheet/);
-  assert.match(bankHub, /<BookmarkTagBar/);
-  assert.match(bankHub, /rd-saved-tags-strip/);
+  assert.match(savedTab, /<ManageTagsSheet/);
+  assert.match(savedTab, /<BookmarkTagBar/);
+  assert.match(savedTab, /rd-saved-tags-strip/);
   assert.match(setBuilder, /Saved tags/);
   assert.match(setBuilder, /savedTags:\s*activeSavedTags/);
   assert.match(videoBackend, /listBookmarkTagsAction/);

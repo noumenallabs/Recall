@@ -1,4 +1,4 @@
-import type {ContrastCard} from './traps';
+import type {ContrastCardSummary} from './traps';
 
 export type BankTab = 'subjects' | 'saved' | 'notes' | 'contrast';
 
@@ -11,7 +11,7 @@ export function parseBankTab(raw: string | string[] | undefined | null): BankTab
 export type ContrastSubjectCount = {subject: string; count: number};
 
 /** Unique subjects present across released contrast cards, sorted alphabetically. */
-export function contrastSubjects(cards: ReadonlyArray<ContrastCard>): ContrastSubjectCount[] {
+export function contrastSubjects(cards: ReadonlyArray<ContrastCardSummary>): ContrastSubjectCount[] {
   const counts = new Map<string, number>();
   for (const card of cards) {
     const subject = card.subject?.trim();
@@ -24,11 +24,11 @@ export function contrastSubjects(cards: ReadonlyArray<ContrastCard>): ContrastSu
 }
 
 /** Filter released contrast cards by optional subject and case-insensitive search query. */
-export function filterContrastCards(
-  cards: ReadonlyArray<ContrastCard>,
+export function filterContrastCards<T extends ContrastCardSummary>(
+  cards: ReadonlyArray<T>,
   subject: string | null,
   query: string,
-): ContrastCard[] {
+): T[] {
   const term = query.trim().toLowerCase();
   return cards.filter((card) => {
     if (subject && card.subject !== subject) return false;

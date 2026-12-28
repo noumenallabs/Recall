@@ -296,6 +296,7 @@ export const muteTipsAction = async () => ok(true);
 export const dismissFirstWeekAction = async () => ok(true);
 export const replayOnboardingAction = async () => ok(true);
 export const contrastCardForConceptAction = async () => ok(null);
+export const listReleasedContrastSummariesAction = async () => ok([]);
 export const contrastCardAfterMissesAction = async () => ok(null);
 export const reportQuestionIssue = async () => ({ok: true} as const);
 

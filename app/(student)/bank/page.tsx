@@ -25,11 +25,12 @@ function parseFilter(raw: string | string[] | undefined): BankChipFilter {
 }
 
 async function BankContent({initialFilter, initialTab}: {initialFilter: BankChipFilter; initialTab: BankTab}) {
-  const bundle = await bankBundle();
+  const bundle = await bankBundle({includeContrasts: initialTab === 'contrast'});
   const subjects = bundle?.subjects ?? null;
   const poolCounts = bundle?.poolCounts ?? null;
   const savedSize = bundle?.savedSize ?? 20;
-  const contrasts = bundle?.contrasts ?? null;
+  const contrastCount = bundle?.contrastCount ?? 0;
+  const initialContrasts = bundle?.contrasts ?? undefined;
   const prefs = bundle?.prefs ?? null;
   const recentRuns = bundle?.recentRuns ?? null;
   if (!subjects) throw new Error('Failed to load question bank subjects.');
@@ -62,7 +63,8 @@ async function BankContent({initialFilter, initialTab}: {initialFilter: BankChip
         total={total}
         poolCounts={poolCounts}
         savedSize={savedSize}
-        contrasts={contrasts ?? []}
+        contrastCount={contrastCount}
+        initialContrasts={initialContrasts}
         recentRuns={recentRuns ?? []}
         nowMs={nowMs}
         initialFilter={initialFilter}

@@ -111,8 +111,10 @@ export type QuestionIssueRow={id:string;itemId:string;versionId:string;kind:stri
 export type BugReportRow={id:string;category:'sync_offline'|'account_access'|'ui_bug'|'other';description:string;
  status:QuestionIssueStatus;context:{route?:string;examMode?:'neetpg'|'inicet';appVersion?:string;online?:boolean};
  createdAt:string;resolvedAt:string|null;resolutionNote:string|null};
-export type ContrastCard={cardId:string;versionId:string;conceptA:string;conceptB:string;titleA:string;titleB:string;subject:string|null;
- rows:{feature:string;a:string;b:string}[];tell:string;sources:{label:string;url:string}[];reviewBasis:'ai'|'clinician'|null};
+export type ContrastCardSummary={cardId:string;titleA:string;titleB:string;subject:string|null;
+ rows:{feature:string;a:string;b:string}[];tell:string;reviewBasis:'ai'|'clinician'|null};
+export type ContrastCard=ContrastCardSummary&{versionId:string;conceptA:string;conceptB:string;
+ sources:{label:string;url:string}[]};
 export type MockProfileId='neet-pg'|'ini-cet';
 export type CustomMockConfig={subjects:string[]|null;subjectSummary:string;sources:BankSource[];difficulty:BankDifficulty;savedTags?:string[]|null;requestedCount:number;durationMinutes:number};
 export type StartCustomBlockInput={profile:MockProfileId;subjects:string[]|null;sources:BankSource[];difficulty:BankDifficulty;savedTags?:string[]|null;count:number;durationMinutes:number};
@@ -310,7 +312,30 @@ export const myBugReports=()=>optionalRpc<BugReportRow[]>('select traps.my_bug_r
 const resolvedIssuesCount=()=>optionalRpc<number>('select traps.resolved_issues_count() as r');
 
 // Phase 3 RPCs (reviewed content gates)
+function projectContrastSummary(card:ContrastCard):ContrastCardSummary{
+ return {
+  cardId:card.cardId,
+  titleA:card.titleA,
+  titleB:card.titleB,
+  subject:card.subject,
+  rows:card.rows,
+  tell:card.tell,
+  reviewBasis:card.reviewBasis,
+ };
+}
 export const listReleasedContrasts=()=>optionalRpc<ContrastCard[]>('select traps.list_released_contrasts() as r');
+export async function countReleasedContrasts():Promise<number|null>{
+ const n=await optionalRpc<number>('select traps.count_released_contrasts() as r');
+ if(n!==null)return n;
+ const cards=await listReleasedContrasts();
+ return cards?cards.length:null;
+}
+export async function listReleasedContrastSummaries():Promise<ContrastCardSummary[]|null>{
+ const summaries=await optionalRpc<ContrastCardSummary[]>('select traps.list_released_contrast_summaries() as r');
+ if(summaries!==null)return summaries;
+ const cards=await listReleasedContrasts();
+ return cards?cards.map(projectContrastSummary):null;
+}
 export const contrastCardForConcept=(conceptId:string)=>optionalRpc<ContrastCard>('select traps.contrast_card_for_concept($1) as r',[conceptId]);
 /** The look-alike card for a concept, only once either of its concepts was missed twice in 30 days. */
 export const contrastCardAfterMisses=(conceptId:string)=>optionalRpc<ContrastCard>('select traps.contrast_card_after_misses($1) as r',[conceptId]);
@@ -674,18 +699,22 @@ export type BankBundle={
  subjects:BankSubject[]|null;
  poolCounts:BankSourceCounts|null;
  savedSize:10|20|50;
- contrasts:ContrastCard[]|null;
+ contrastCount:number;
+ contrasts:ContrastCardSummary[]|null;
  prefs:Prefs|null;
  recentRuns:CustomRun[]|null;
 };
 
 /** Loads Questions hub datasets in one reviewDb checkout and round trip, falling back on 42883. */
-export async function bankBundle():Promise<BankBundle|null>{
+export async function bankBundle(options?:{includeContrasts?:boolean}):Promise<BankBundle|null>{
+ const includeContrasts=Boolean(options?.includeContrasts);
  const sqls=[
   'select traps.bank_subjects() as r',
   "select traps.bank_pool_source_counts(null::text[],null,'any') as r",
   'select traps.get_set_size() as r',
-  'select traps.list_released_contrasts() as r',
+  includeContrasts
+   ?'select traps.list_released_contrast_summaries() as r'
+   :'select traps.count_released_contrasts() as r',
   'select traps.student_prefs() as r',
   'select traps.recent_custom_runs(5) as r',
  ];
@@ -693,25 +722,30 @@ export async function bankBundle():Promise<BankBundle|null>{
   const res=await asVerifiedOnceBatch(sqls,'bank');
   if(!res)return null;
   const poolCounts=unwrapRow<BankSourceCounts>(res[1])??await bankSourceCounts(null);
+  const contrasts=includeContrasts?unwrapRow<ContrastCardSummary[]>(res[3]):null;
+  const contrastCount=includeContrasts?(contrasts?.length??0):(unwrapRow<number>(res[3])??0);
   return {
    subjects:unwrapRow<BankSubject[]>(res[0]),
    poolCounts,
    savedSize:normalizeSetSize(unwrapRow<number>(res[2])),
-   contrasts:unwrapRow<ContrastCard[]>(res[3]),
+   contrastCount,
+   contrasts,
    prefs:unwrapRow<Prefs>(res[4]),
    recentRuns:unwrapRow<CustomRun[]>(res[5]),
   };
  }catch(e){
   if(errorCode(e)!=='42883')throw e;
-  const [subjects,poolCounts,savedSize,contrasts,prefs,recentRuns]=await Promise.all([
+  const [subjects,poolCounts,savedSize,contrastData,prefs,recentRuns]=await Promise.all([
    bankSubjects(),
    bankPoolSourceCounts(null,null,'any').then((c)=>c??bankSourceCounts(null)),
    getSetSize(),
-   listReleasedContrasts(),
+   includeContrasts?listReleasedContrastSummaries():countReleasedContrasts(),
    studentPrefs(),
    recentCustomRuns(5),
   ]);
-  return {subjects,poolCounts,savedSize,contrasts,prefs,recentRuns};
+  const contrasts=includeContrasts?(contrastData as ContrastCardSummary[]|null):null;
+  const contrastCount=includeContrasts?(contrasts?.length??0):((contrastData as number|null)??0);
+  return {subjects,poolCounts,savedSize,contrastCount,contrasts,prefs,recentRuns};
  }
 }
 
