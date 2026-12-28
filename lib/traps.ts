@@ -6,8 +6,9 @@ import type {BookmarkTag,BookmarkTagSummary} from './bookmark-tags';
 import type {CustomRun,CustomRunStatus} from './custom-runs';
 import type {TextSizePref,ThemePref} from './reading-prefs';
 import type {MockPracticeScope} from './mock-practice-scope';
+import type {QuestionHighlights} from './question-tools';
 
-export type {BookmarkTag,BookmarkTagSummary,MockPracticeScope,TextSizePref,ThemePref};
+export type {BookmarkTag,BookmarkTagSummary,MockPracticeScope,QuestionHighlights,TextSizePref,ThemePref};
 
 // Typed wrappers over the traps.* RPCs. Identity always comes from the server
 // session (asVerified sets request.jwt.claims); nothing here trusts the client.
@@ -41,6 +42,7 @@ export type StemFinding={start:number;end:number};
 export type Graded={correct:boolean;versionId:string;answerIndex:number|null;answerIndices:number[];dueOn:string|null;
  options:{text:string;rationale:string}[];cleared:boolean;conceptId:string;sources:{label:string;url:string}[];
  optionShares?:OptionShareData|null;findings?:StemFinding[];leech?:LeechNotice|null;saved?:boolean;note?:string|null;tags?:string[];
+ highlights?:QuestionHighlights|null;
  contrastCard?:ContrastCard|null;customRunUpdated?:boolean};
 export type AnswerCustomRunInput={runId:string;resumeHash?:string|null;resumeItemId?:string|null};
 export type AnswerBatchInput={itemId:string;versionId:string;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;mode:Mode;requestKey:string|null;elapsedMs?:number|null};
@@ -244,6 +246,16 @@ export const saveQuestionNote=(itemId:string,note:string)=>
  optionalRpc<SaveQuestionNoteResult>('select traps.save_question_note($1::uuid,$2) as r',[itemId,note]);
 export const getQuestionNotes=(itemIds:string[]|null=null)=>
  optionalRpc<Record<string,QuestionNoteEntry>>('select traps.get_question_notes($1::uuid[]) as r',[itemIds]);
+export type QuestionHighlightsEntry=QuestionHighlights&{itemId:string;versionId:string;updatedAt:string|null};
+export const saveQuestionHighlights=(itemId:string,versionId:string,highlights:QuestionHighlights)=>
+ optionalRpc<QuestionHighlightsEntry>('select traps.save_question_highlights($1::uuid,$2::uuid,$3::jsonb,$4::jsonb) as r',[
+  itemId,
+  versionId,
+  JSON.stringify(highlights.stem),
+  JSON.stringify(highlights.rationales),
+ ]);
+export const getQuestionHighlights=(itemIds:string[]|null=null)=>
+ optionalRpc<Record<string,QuestionHighlightsEntry>>('select traps.get_question_highlights($1::uuid[]) as r',[itemIds]);
 export const searchQuestionNotes=(input:{query?:string|null;subject?:string|null;afterUpdatedAt?:string|null;afterItemId?:string|null;limit?:number}={})=>
  optionalRpc<QuestionNoteSearchPage>('select traps.search_question_notes($1,$2,$3::timestamptz,$4::uuid,$5) as r',[
   input.query??null,
@@ -345,7 +357,7 @@ const recentMocks=(limit=10)=>optionalRpc<RecentMockRow[]>('select traps.recent_
 export type MockReviewOutcome='wrong'|'skipped'|'correct';
 export type MockReviewItem={itemIndex:number;itemId:string;versionId:string;sectionIndex:number;title:string;subject:string;stem:string;
  options:{text:string;rationale:string|null}[];selectedIndices:number[];initialSelectedIndices?:number[]|null;changeCount?:number;answerChange?:AnswerChangeKind|null;answerIndices:number[];confidence:'sure'|'unsure'|'guess'|null;
- marked:boolean;outcome:MockReviewOutcome;elapsedMs?:number|null;targetSeconds?:number;saved?:boolean;note?:string|null;tags?:string[]};
+ marked:boolean;outcome:MockReviewOutcome;elapsedMs?:number|null;targetSeconds?:number;saved?:boolean;note?:string|null;highlights?:QuestionHighlights|null;tags?:string[]};
 /** All items in a submitted mock with outcomes, keys, and rationales. Refused before submission. */
 export const mockReview=(sessionId:string)=>optionalRpc<MockReviewItem[]>('select traps.mock_review($1::uuid) as r',[sessionId]);
 /** Matching questions from a submitted mock as a practice set (no keys). Defaults to Sure-and-wrong. */

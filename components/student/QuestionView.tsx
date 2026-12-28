@@ -13,6 +13,7 @@ import {segmentStemText, type TextRange} from '../../lib/question-tools';
 import {BookmarkTagBar} from './BookmarkTagBar';
 import {formatDay} from './format';
 import {HighlightableStem} from './HighlightableStem';
+import type {HighlightSyncStatus} from './useQuestionHighlights';
 import {QuestionIssueForm} from './QuestionIssueForm';
 import {QuestionNoteEditor, QuestionNotePreview} from './QuestionNoteEditor';
 
@@ -33,6 +34,11 @@ type QuestionViewProps = {
   onToggleEliminate?: (index: number) => void;
   highlights?: readonly TextRange[];
   onChangeHighlights?: (next: TextRange[]) => void;
+  rationaleHighlights?: Readonly<Record<string, readonly TextRange[]>>;
+  onChangeRationaleHighlights?: (optionIndex: number, next: TextRange[]) => void;
+  highlightSyncStatus?: HighlightSyncStatus;
+  onAddToNote?: (selectedText: string) => void;
+  noteCaptureNotice?: string | null;
   multiple?: boolean;
   stemRef?: Ref<HTMLHeadingElement>;
   stemLabel?: string;
@@ -224,6 +230,11 @@ export function QuestionView({
   onToggleEliminate,
   highlights = [],
   onChangeHighlights,
+  rationaleHighlights,
+  onChangeRationaleHighlights,
+  highlightSyncStatus = 'idle',
+  onAddToNote,
+  noteCaptureNotice = null,
   multiple = false,
   stemRef,
   stemLabel,
@@ -411,16 +422,15 @@ export function QuestionView({
 
         <h2 className="student-stem q2-stem" tabIndex={-1} ref={stemRef}>
           {stemLabel ? <span className="sr-only">{stemLabel}{'. '}</span> : null}
-          {reveal ? (
-            renderStemWithFindings(stem, findings, highlights)
-          ) : (
-            <HighlightableStem
-              stem={stem}
-              highlights={highlights}
-              onChangeHighlights={onChangeHighlights}
-              interactive={Boolean(onChangeHighlights)}
-            />
-          )}
+          <HighlightableStem
+            stem={stem}
+            highlights={highlights}
+            onChangeHighlights={onChangeHighlights}
+            findings={reveal ? findings : null}
+            interactive={Boolean(onChangeHighlights)}
+            syncStatus={highlightSyncStatus}
+            onAddToNote={reveal ? onAddToNote : undefined}
+          />
         </h2>
         {findings ? (
           <p className="ui-small student-muted">Underlined: the findings that decide it.</p>
@@ -502,7 +512,19 @@ export function QuestionView({
                 <section key={`ok-${index}`} className="q2-why q2-why--ok">
                   <p>
                     <strong>Why {letter(index)}.</strong>{' '}
-                    {cleanRationale(reveal.options[index].rationale)}
+                    <HighlightableStem
+                      variant="rationale"
+                      stem={cleanRationale(reveal.options[index].rationale)}
+                      highlights={rationaleHighlights?.[String(index)]}
+                      onChangeHighlights={
+                        onChangeRationaleHighlights
+                          ? (next) => onChangeRationaleHighlights(index, next)
+                          : undefined
+                      }
+                      interactive={Boolean(onChangeRationaleHighlights)}
+                      toolbarLabel={`Explanation highlight tools for option ${letter(index)}`}
+                      onAddToNote={onAddToNote}
+                    />
                   </p>
                 </section>
               ))}
@@ -511,7 +533,19 @@ export function QuestionView({
                 <section key={`wrong-${index}`} className="q2-why q2-why--wrong">
                   <p>
                     <strong>Why not {letter(index)}.</strong>{' '}
-                    {reveal.options[index].rationale}
+                    <HighlightableStem
+                      variant="rationale"
+                      stem={reveal.options[index].rationale}
+                      highlights={rationaleHighlights?.[String(index)]}
+                      onChangeHighlights={
+                        onChangeRationaleHighlights
+                          ? (next) => onChangeRationaleHighlights(index, next)
+                          : undefined
+                      }
+                      interactive={Boolean(onChangeRationaleHighlights)}
+                      toolbarLabel={`Explanation highlight tools for option ${letter(index)}`}
+                      onAddToNote={onAddToNote}
+                    />
                   </p>
                 </section>
               ))}
@@ -537,7 +571,19 @@ export function QuestionView({
                         <section key={`other-${index}`} className="q2-why q2-why--other">
                           <p>
                             <strong>Why not {letter(index)}.</strong>{' '}
-                            {reveal.options[index].rationale}
+                            <HighlightableStem
+                              variant="rationale"
+                              stem={reveal.options[index].rationale}
+                              highlights={rationaleHighlights?.[String(index)]}
+                              onChangeHighlights={
+                                onChangeRationaleHighlights
+                                  ? (next) => onChangeRationaleHighlights(index, next)
+                                  : undefined
+                              }
+                              interactive={Boolean(onChangeRationaleHighlights)}
+                              toolbarLabel={`Explanation highlight tools for option ${letter(index)}`}
+                              onAddToNote={onAddToNote}
+                            />
                           </p>
                         </section>
                       ))}
@@ -553,11 +599,17 @@ export function QuestionView({
                 note={note}
                 busy={noteBusy}
                 error={noteError}
+                externalStatus={noteCaptureNotice}
                 onSave={onSaveNote}
                 onClose={onToggleNote}
               />
             ) : note ? (
               <QuestionNotePreview note={note} onEdit={onToggleNote} />
+            ) : null}
+            {noteCaptureNotice && !noteOpen ? (
+              <p className="mp-note-capture-notice">
+                {noteCaptureNotice}
+              </p>
             ) : null}
 
             {!externalMetaControls ? (

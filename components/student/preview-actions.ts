@@ -1,7 +1,7 @@
 // Local stand-in actions and fixtures for the visual preview (/preview/[screen]).
 // Kept separate from ./actions so production student routes never bundle preview fixtures.
 import type {ConceptEntry} from '../../lib/concept-search';
-import type {HuntItem, StudyCard} from '../../lib/traps';
+import type {HuntItem, QuestionHighlightsEntry, StudyCard} from '../../lib/traps';
 import {
   MAX_CUSTOM_BOOKMARK_TAGS,
   PRESET_BOOKMARK_TAGS,
@@ -11,6 +11,8 @@ import {
   type BookmarkTagSummary,
 } from '../../lib/bookmark-tags';
 import type {StudentActions} from './actions';
+
+const previewHighlights: Record<string, QuestionHighlightsEntry> = {};
 
 const PREVIEW_DELAY_MS = 350;
 const wait = () => new Promise<void>((resolve) => setTimeout(resolve, PREVIEW_DELAY_MS));
@@ -265,6 +267,46 @@ export const previewActions: StudentActions = {
       },
     },
   }),
+  saveQuestionHighlightsAction: async (itemId, versionId, highlights) => {
+    const key = `${itemId}:${versionId}`;
+    const hasStem = Array.isArray(highlights?.stem) && highlights.stem.length > 0;
+    const hasRat = Boolean(
+      highlights?.rationales && Object.values(highlights.rationales).some((r) => Array.isArray(r) && r.length > 0),
+    );
+    const updatedAt = hasStem || hasRat ? new Date().toISOString() : null;
+    if (updatedAt) {
+      previewHighlights[key] = {
+        itemId,
+        versionId,
+        stem: highlights.stem ?? [],
+        rationales: highlights.rationales ?? {},
+        updatedAt,
+      };
+    } else {
+      delete previewHighlights[key];
+    }
+    return {
+      ok: true,
+      data: {
+        itemId,
+        versionId,
+        stem: highlights.stem ?? [],
+        rationales: highlights.rationales ?? {},
+        updatedAt,
+      },
+    };
+  },
+  getQuestionHighlightsAction: async (itemIds) => {
+    if (!itemIds || itemIds.length === 0) {
+      return {ok: true, data: {...previewHighlights}};
+    }
+    const want = new Set(itemIds);
+    const filtered: typeof previewHighlights = {};
+    for (const [k, v] of Object.entries(previewHighlights)) {
+      if (want.has(v.itemId)) filtered[k] = v;
+    }
+    return {ok: true, data: filtered};
+  },
   bankConceptsAction: async (subject) => {
     await wait();
     const prefix = subject.slice(0, 3).toUpperCase();

@@ -3,8 +3,9 @@
 import {useEffect, useId, useRef, useState} from 'react';
 import {Button} from '../ui/Button';
 import {useAnnouncer} from '../ui/LiveRegion';
+import {MAX_QUESTION_NOTE_LENGTH} from '../../lib/question-tools';
 
-const MAX_QUESTION_NOTE_LENGTH = 1000;
+export {MAX_QUESTION_NOTE_LENGTH};
 
 /**
  * Inline plain-text personal note editor (up to 1,000 characters) shared across
@@ -21,6 +22,8 @@ export function QuestionNoteEditor({
   label = 'Your note',
   initialDraft = null,
   onDraftChange,
+  externalStatus = null,
+  appendRequest = null,
 }: {
   note: string | null;
   busy?: boolean;
@@ -34,6 +37,10 @@ export function QuestionNoteEditor({
   initialDraft?: string | null;
   /** Reports unsaved text as it changes, and null once it is saved, cleared or discarded. */
   onDraftChange?: (draft: string | null) => void;
+  /** Optional status notice supplied by parent (e.g. selection-to-note feedback). */
+  externalStatus?: string | null;
+  /** Incrementing request to replace/append draft text while the editor is already open. */
+  appendRequest?: {id: number; text: string; message?: string | null} | null;
 }) {
   const contextLabel = itemLabel?.trim() || undefined;
   const textareaId = useId();
@@ -42,7 +49,8 @@ export function QuestionNoteEditor({
   const {announceAssertive, announcePolite} = useAnnouncer();
   const [draft, setDraft] = useState(initialDraft ?? note ?? '');
   const shownNoteRef = useRef(note);
-  const [status, setStatus] = useState<string | null>(null);
+  const lastAppendIdRef = useRef<number>(appendRequest?.id ?? 0);
+  const [status, setStatus] = useState<string | null>(externalStatus);
   const [confirmDiscard, setConfirmDiscard] = useState(false);
   const [failedAttempt, setFailedAttempt] = useState(0);
   const announcedAttemptRef = useRef(0);
@@ -53,6 +61,20 @@ export function QuestionNoteEditor({
     setDraft(note ?? '');
     setConfirmDiscard(false);
   }, [note]);
+
+  useEffect(() => {
+    if (externalStatus) setStatus(externalStatus);
+  }, [externalStatus]);
+
+  useEffect(() => {
+    if (!appendRequest || appendRequest.id === lastAppendIdRef.current) return;
+    lastAppendIdRef.current = appendRequest.id;
+    setDraft(appendRequest.text);
+    onDraftChange?.(appendRequest.text);
+    if (appendRequest.message) setStatus(appendRequest.message);
+    setConfirmDiscard(false);
+    textareaRef.current?.focus({preventScroll: true});
+  }, [appendRequest, onDraftChange]);
 
   useEffect(() => {
     if (failedAttempt > announcedAttemptRef.current && error) {

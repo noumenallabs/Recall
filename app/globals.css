@@ -4634,8 +4634,132 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
-.mp-finding.mp-stem-highlight--revealed {
+.mp-finding.mp-stem-highlight--revealed,
+.mp-finding.mp-stem-highlight {
   background: var(--stem-highlight);
+}
+.mp-finding.mp-stem-highlight {
+  cursor: pointer;
+  padding: 0 2px;
+}
+.mp-stem-wrap {
+  position: relative;
+}
+.mp-stem-sync {
+  margin-left: auto;
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.mp-stem-sync[data-status="error"] {
+  color: var(--pen);
+}
+.mp-stem-note-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-s);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.mp-stem-note-btn:hover {
+  filter: brightness(0.95);
+}
+.mp-stem-note-btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.mp-stem-wrap--rationale {
+  display: inline;
+  position: relative;
+}
+.mp-stem-toolbar--rationale {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0 0 0 var(--space-2);
+  vertical-align: baseline;
+}
+.mp-stem-toolbar--rationale .mp-stem-tool-btn,
+.mp-stem-toolbar--rationale .mp-stem-clear-btn {
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  font-size: var(--text-sm);
+}
+.mp-sel-bar {
+  --sel-x: 50%;
+  --sel-y: 0px;
+  position: absolute;
+  left: var(--sel-x);
+  top: var(--sel-y);
+  transform: translate(-50%, calc(-100% - 8px));
+  z-index: var(--z-popover);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  white-space: nowrap;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.mp-sel-bar--below {
+  transform: translate(-50%, 8px);
+}
+.mp-sel-bar__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.mp-sel-bar__btn:hover {
+  background: var(--surface-2);
+}
+.mp-sel-bar__btn--primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.mp-sel-bar__btn--primary:hover {
+  background: var(--accent);
+  filter: brightness(0.95);
+}
+.mp-sel-bar__btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.mp-note-capture-notice {
+  margin-top: var(--space-2);
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  color: var(--ink-2);
 }
 
 /* Reveal verdict & action bar (Phase 1 §4.2, Phase 2 D5) */

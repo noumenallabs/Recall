@@ -37,7 +37,7 @@ import {
   type SessionOrigin,
   type SessionSecondaryAction,
 } from '../../lib/practice-session';
-import {applyOptionElimination, applyOptionSelection, type TextRange} from '../../lib/question-tools';
+import {applyOptionElimination, applyOptionSelection} from '../../lib/question-tools';
 import {clampElapsedMs, createActiveQuestionTimer, type ActiveQuestionTimer} from '../../lib/pacing';
 import {newRequestKey, type StudentActions} from './actions';
 import {useStudentActions} from './actions-context';
@@ -208,7 +208,6 @@ export function QuizFlow({
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<number[]>([]);
   const [eliminated, setEliminated] = useState<number[]>([]);
-  const [highlights, setHighlights] = useState<TextRange[]>([]);
   const [confidence, setConfidence] = useState<Confidence | null>(null);
   const [reveal, setReveal] = useState<Graded | null>(null);
   const [answers, setAnswers] = useState<Answer[]>([]);
@@ -707,7 +706,13 @@ export function QuizFlow({
     }
     requestKey.current = null;
     session.setSyncState('saved');
-    session.hydrateRevealMeta(item.itemId, {saved: r.data.saved, note: r.data.note, tags: r.data.tags});
+    session.hydrateRevealMeta(item.itemId, {
+      versionId: item.versionId,
+      saved: r.data.saved,
+      note: r.data.note,
+      tags: r.data.tags,
+      highlights: r.data.highlights,
+    });
     setReveal(r.data);
     setCanUndo(allowDeferAndUndo);
     setActionBanner(null);
@@ -770,7 +775,6 @@ export function QuizFlow({
       const moreAhead = index + 1 < items.length || hasMore;
       setSelected([]);
       setEliminated([]);
-      setHighlights([]);
       setConfidence(null);
       setReveal(null);
 
@@ -812,7 +816,6 @@ export function QuizFlow({
       setIndex(index + 1);
       setSelected([]);
       setEliminated([]);
-      setHighlights([]);
       setConfidence(null);
       setReveal(null);
     } else {
@@ -855,7 +858,6 @@ export function QuizFlow({
     requestKey.current = null;
     setSelected([]);
     setEliminated([]);
-    setHighlights([]);
     setConfidence(null);
     setError(null);
     setSkippable(false);
@@ -895,6 +897,7 @@ export function QuizFlow({
     preview,
     active: !finished && !checkpointOpen && Boolean(currentItem),
     itemId: currentItem?.itemId ?? null,
+    versionId: currentItem?.versionId ?? null,
     itemTitle: currentItem?.title,
     optionCount: currentItem?.options.length ?? 0,
     askConfidence: true,
@@ -1191,7 +1194,9 @@ export function QuizFlow({
       options={item.options}
       selected={selected}
       eliminated={eliminated}
-      highlights={highlights}
+      highlights={session.highlights.stem}
+      rationaleHighlights={session.highlights.rationales}
+      highlightSyncStatus={session.highlightSyncStatus}
       multiple={item.selectionKind === 'multiple'}
       stemRef={stem}
       stemLabel={pagedRun ? `Question ${runOffset + index + 1}` : `Question ${position + 1} of ${total}`}
@@ -1206,8 +1211,16 @@ export function QuizFlow({
         if (!session.deferredLocal && !requestKey.current) toggleEliminate(i);
       }}
       onChangeHighlights={(next) => {
-        if (!reveal && !session.deferredLocal) setHighlights(next);
+        if (!session.deferredLocal) session.updateStemHighlights(item.itemId, item.versionId, next);
       }}
+      onChangeRationaleHighlights={(optionIndex, next) => {
+        if (!session.deferredLocal) session.updateRationaleHighlights(item.itemId, item.versionId, optionIndex, next);
+      }}
+      onAddToNote={(snippet, currentDraft) => {
+        void session.appendToNote(item.itemId, snippet, currentDraft);
+      }}
+      noteCaptureNotice={session.noteCaptureNotice}
+      noteAppendRequest={session.noteAppendRequest}
       onConfidence={(value) => {
         if (reveal || session.deferredLocal || sending.current) return;
         setConfidence(value);

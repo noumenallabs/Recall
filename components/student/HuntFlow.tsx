@@ -7,7 +7,7 @@ import {EmptyState} from '../ui/EmptyState';
 import {SelectField} from '../ui/Field';
 import type {Confidence} from '../ui/ConfidenceStrip';
 import type {Graded, HuntItem, Subject} from '../../lib/traps';
-import {applyOptionElimination, applyOptionSelection, type TextRange} from '../../lib/question-tools';
+import {applyOptionElimination, applyOptionSelection} from '../../lib/question-tools';
 import {newRequestKey} from './actions';
 import {useStudentActions} from './actions-context';
 import {FocusHeader} from './FocusHeader';
@@ -40,7 +40,6 @@ export function HuntFlow({
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<number[]>([]);
   const [eliminated, setEliminated] = useState<number[]>([]);
-  const [highlights, setHighlights] = useState<TextRange[]>([]);
   const [confidence, setConfidence] = useState<Confidence | null>(null);
   const [reveal, setReveal] = useState<Graded | null>(null);
   const [answers, setAnswers] = useState<Answer[]>([]);
@@ -96,7 +95,6 @@ export function HuntFlow({
     session.resetForNextQuestion();
     setSelected([]);
     setEliminated([]);
-    setHighlights([]);
     setSkippable(false);
     setConfidence(null);
     setReveal(null);
@@ -127,7 +125,13 @@ export function HuntFlow({
       return;
     }
     session.setSyncState('saved');
-    session.hydrateRevealMeta(item.itemId, {saved: r.data.saved, note: r.data.note, tags: r.data.tags});
+    session.hydrateRevealMeta(item.itemId, {
+      versionId: item.versionId,
+      saved: r.data.saved,
+      note: r.data.note,
+      tags: r.data.tags,
+      highlights: r.data.highlights,
+    });
     setReveal(r.data);
     setAnswers((list) => [
       ...list,
@@ -164,6 +168,7 @@ export function HuntFlow({
     preview,
     active: phase === 'asking' && Boolean(currentItem),
     itemId: currentItem?.itemId ?? null,
+    versionId: currentItem?.versionId ?? null,
     optionCount: currentItem?.options.length ?? 0,
     askConfidence: true,
     selectedCount: selected.length,
@@ -378,7 +383,9 @@ export function HuntFlow({
       options={item.options}
       selected={selected}
       eliminated={eliminated}
-      highlights={highlights}
+      highlights={session.highlights.stem}
+      rationaleHighlights={session.highlights.rationales}
+      highlightSyncStatus={session.highlightSyncStatus}
       multiple={item.selectionKind === 'multiple'}
       stemRef={stem}
       stemLabel={'Question ' + (index + 1) + ' of ' + items.length}
@@ -389,8 +396,16 @@ export function HuntFlow({
       onSelect={selectOption}
       onToggleEliminate={toggleEliminate}
       onChangeHighlights={(next) => {
-        if (!reveal) setHighlights(next);
+        session.updateStemHighlights(item.itemId, item.versionId, next);
       }}
+      onChangeRationaleHighlights={(optionIndex, next) => {
+        session.updateRationaleHighlights(item.itemId, item.versionId, optionIndex, next);
+      }}
+      onAddToNote={(snippet, currentDraft) => {
+        void session.appendToNote(item.itemId, snippet, currentDraft);
+      }}
+      noteCaptureNotice={session.noteCaptureNotice}
+      noteAppendRequest={session.noteAppendRequest}
       onConfidence={(value) => {
         if (answerKey.current) return;
         setConfidence(value);

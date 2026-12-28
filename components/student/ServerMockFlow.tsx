@@ -413,6 +413,22 @@ export function ServerMockFlow({
     flusherRef.current?.dispose();
     flusherRef.current = null;
     if (typeof window !== 'undefined') {
+      const highlightFlushes: Promise<unknown>[] = [];
+      for (const it of activeSession.items) {
+        if (!it.versionId) continue;
+        const ann = readMockAnnotations(window.sessionStorage, activeSession.sessionId, it.itemId, it.stem.length);
+        if (ann.highlights.length > 0) {
+          highlightFlushes.push(
+            act.saveQuestionHighlightsAction(it.itemId, it.versionId, {
+              stem: ann.highlights,
+              rationales: {},
+            }),
+          );
+        }
+      }
+      if (highlightFlushes.length > 0) {
+        await Promise.allSettled(highlightFlushes);
+      }
       clearMockSessionAnnotations(window.sessionStorage, activeSession.sessionId);
     }
     setAnnotations({eliminated: [], highlights: []});

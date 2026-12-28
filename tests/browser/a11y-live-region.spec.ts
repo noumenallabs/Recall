@@ -285,11 +285,53 @@ test.describe('WCAG 2.2 live-region, Field validation, and focus handoff', () =>
     await expect(page.locator('mark.mp-stem-highlight')).toHaveCount(1);
     await expect(polite).toContainText(/Highlighted "Fixture"\./);
 
-    // Reveal the answer and verify revealed stem renders read-only without the highlight toolbar
+    // Reveal the answer and verify stem stays highlightable while rationales support Highlight + Add to note
     await page.locator('.mp-option-wrap button').first().click();
     await page.getByRole('radio', {name: /^Sure/i}).click();
     await page.getByRole('button', {name: /Check answer/i}).click();
-    await expect(page.getByRole('button', {name: /Highlight text/i})).toHaveCount(0);
+    const firstRationale = page.locator('.mp-stem-wrap--rationale .mp-stem-text--highlightable').first();
+    await expect(firstRationale).toBeVisible();
+    await expect(page.getByRole('button', {name: /Highlight text/i})).toBeVisible();
+    await expect(page.locator('.student-stem mark.mp-stem-highlight')).toHaveCount(1);
+
+    // Select text inside the first rendered rationale to open the inline Highlight / Add to note action bar
+    await page.evaluate(() => {
+      const rationaleEl = document.querySelector('.mp-stem-wrap--rationale .mp-stem-text--highlightable');
+      const textNode = rationaleEl?.firstChild;
+      if (rationaleEl && textNode && textNode.nodeType === Node.TEXT_NODE) {
+        const range = document.createRange();
+        range.setStart(textNode, 0);
+        range.setEnd(textNode, Math.min(18, textNode.textContent?.length ?? 0));
+        const sel = window.getSelection();
+        sel?.removeAllRanges();
+        sel?.addRange(range);
+      }
+    });
+    await firstRationale.dispatchEvent('mouseup');
+    const selBar = page.getByRole('toolbar', {name: 'Selection actions'});
+    await expect(selBar).toBeVisible();
+    await selBar.getByRole('button', {name: 'Highlight', exact: true}).click();
+    await expect(page.locator('.mp-stem-wrap--rationale mark.mp-stem-highlight')).toHaveCount(1);
+
+    // Select text again in the rationale and click Add to note
+    await page.evaluate(() => {
+      const rationaleEl = document.querySelector('.mp-stem-wrap--rationale .mp-stem-text--highlightable');
+      const walker = rationaleEl ? document.createTreeWalker(rationaleEl, NodeFilter.SHOW_TEXT) : null;
+      const textNode = walker?.nextNode() as Text | null;
+      if (rationaleEl && textNode) {
+        const range = document.createRange();
+        range.setStart(textNode, 0);
+        range.setEnd(textNode, Math.min(18, textNode.textContent?.length ?? 0));
+        const sel = window.getSelection();
+        sel?.removeAllRanges();
+        sel?.addRange(range);
+      }
+    });
+    await page.locator('.mp-stem-wrap--rationale .mp-stem-text--highlightable').first().dispatchEvent('mouseup');
+    await expect(selBar).toBeVisible();
+    await selBar.getByRole('button', {name: 'Add to note'}).click();
+    await expect(page.locator('.mp-note-preview')).toBeVisible();
+    await expect(polite).toContainText(/Added to note/);
   });
 
   test('HighlightableStem works in a timed mock (/preview/mock) with Shift+H', async ({page}) => {

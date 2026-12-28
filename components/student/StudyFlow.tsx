@@ -6,7 +6,7 @@ import {Tag} from '../ui/Chip';
 import type {Confidence} from '../ui/ConfidenceStrip';
 import {useAnnouncer} from '../ui/LiveRegion';
 import type {Graded, StudyCard} from '../../lib/traps';
-import {applyOptionElimination, applyOptionSelection, type TextRange} from '../../lib/question-tools';
+import {applyOptionElimination, applyOptionSelection} from '../../lib/question-tools';
 import {newRequestKey} from './actions';
 import {useStudentActions} from './actions-context';
 import {useReviewShortcuts} from './useReviewShortcuts';
@@ -30,7 +30,6 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
   const [phase, setPhase] = useState<Phase>(initial ? 'read' : 'done');
   const [selected, setSelected] = useState<number[]>([]);
   const [eliminated, setEliminated] = useState<number[]>([]);
-  const [highlights, setHighlights] = useState<TextRange[]>([]);
   const [confidence, setConfidence] = useState<Confidence | null>(null);
   const [graded, setGraded] = useState<Graded | null>(null);
   const [busy, setBusy] = useState(false);
@@ -81,7 +80,13 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
       return;
     }
     session.setSyncState('saved');
-    session.hydrateRevealMeta(card.itemId, {saved: r.data.saved, note: r.data.note, tags: r.data.tags});
+    session.hydrateRevealMeta(card.itemId, {
+      versionId: card.versionId,
+      saved: r.data.saved,
+      note: r.data.note,
+      tags: r.data.tags,
+      highlights: r.data.highlights,
+    });
     setGraded(r.data);
     setCanUndo(true);
   }
@@ -106,7 +111,6 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     session.resetForNextQuestion();
     setSelected([]);
     setEliminated([]);
-    setHighlights([]);
     setSkippable(false);
     setConfidence(null);
     setGraded(null);
@@ -274,6 +278,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     preview,
     active: phase === 'test' && Boolean(card),
     itemId: card?.itemId ?? null,
+    versionId: card?.versionId ?? null,
     optionCount: card?.options.length ?? 0,
     askConfidence: Boolean(card?.askConfidence),
     selectedCount: selected.length,
@@ -436,7 +441,9 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
       options={card.options}
       selected={selected}
       eliminated={eliminated}
-      highlights={highlights}
+      highlights={session.highlights.stem}
+      rationaleHighlights={session.highlights.rationales}
+      highlightSyncStatus={session.highlightSyncStatus}
       multiple={card.selectionKind === 'multiple'}
       stemRef={stem}
       stemLabel={'Card ' + position}
@@ -447,8 +454,16 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
       onSelect={selectOption}
       onToggleEliminate={toggleEliminate}
       onChangeHighlights={(next) => {
-        if (!graded) setHighlights(next);
+        session.updateStemHighlights(card.itemId, card.versionId, next);
       }}
+      onChangeRationaleHighlights={(optionIndex, next) => {
+        session.updateRationaleHighlights(card.itemId, card.versionId, optionIndex, next);
+      }}
+      onAddToNote={(snippet, currentDraft) => {
+        void session.appendToNote(card.itemId, snippet, currentDraft);
+      }}
+      noteCaptureNotice={session.noteCaptureNotice}
+      noteAppendRequest={session.noteAppendRequest}
       onConfidence={(value) => {
         if (answerKey.current) return;
         setConfidence(value);

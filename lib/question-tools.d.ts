@@ -91,3 +91,36 @@ export function clearMockSessionAnnotations(
   storage: Pick<Storage, 'length' | 'key' | 'removeItem'> | null | undefined,
   sessionId: string,
 ): void;
+
+export type QuestionHighlights = {
+  stem: TextRange[];
+  rationales: Record<string, TextRange[]>;
+};
+
+export function highlightVersionKey(itemId: string, versionId: string): string;
+
+export function normalizeQuestionHighlights(
+  raw: {
+    stem?: readonly TextRange[] | null;
+    rationales?: Readonly<Record<string, readonly TextRange[] | null>> | null;
+  } | null | undefined,
+  limits?: {stemLength?: number; rationaleLengths?: Record<string, number>},
+): QuestionHighlights;
+
+export function hasAnyQuestionHighlights(
+  highlights: {
+    stem?: readonly TextRange[] | null;
+    rationales?: Readonly<Record<string, readonly TextRange[] | null>> | null;
+  } | null | undefined,
+): boolean;
+
+export const MAX_QUESTION_NOTE_LENGTH: number;
+
+export type AppendNoteStatus = 'appended' | 'truncated' | 'full' | 'empty';
+
+export function appendNoteSnippet(
+  existingNote: string | null | undefined,
+  snippet: string,
+  maxLength?: number,
+): {nextNote: string; status: AppendNoteStatus};
+

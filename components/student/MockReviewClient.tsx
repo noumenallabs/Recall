@@ -10,10 +10,18 @@ import {ChevronRight, StickyNote} from 'lucide-react';
 import type {StudentActions} from './actions';
 import {useStudentActions} from './actions-context';
 import {BookmarkTagBar} from './BookmarkTagBar';
+import {HighlightableStem} from './HighlightableStem';
 import {QuestionIssueForm} from './QuestionIssueForm';
 import {QuestionNoteEditor, QuestionNotePreview} from './QuestionNoteEditor';
+import type {HighlightSyncStatus} from './useQuestionHighlights';
 import {useShortcutsEnabled} from './shortcuts-pref';
-import type {MockReviewItem, AnswerChangeKind} from '../../lib/traps';
+import type {MockReviewItem, AnswerChangeKind, QuestionHighlights} from '../../lib/traps';
+import {
+  appendNoteSnippet,
+  MAX_QUESTION_NOTE_LENGTH,
+  normalizeQuestionHighlights,
+  type TextRange,
+} from '../../lib/question-tools';
 import {PRESET_BOOKMARK_TAGS, type BookmarkTag} from '../../lib/bookmark-tags';
 import {NEET_PG_TARGET_SEC, classifyPace, formatQuestionDuration} from '../../lib/pacing';
 import {
@@ -23,7 +31,13 @@ import {
 import {classifyReviewAnswerChange, formatOptionLetters, isChangedReviewItem} from '../../lib/answer-changes';
 
 type TagActions = Pick<StudentActions, 'listBookmarkTagsAction' | 'createBookmarkTagAction' | 'toggleSavedItemTagAction'>;
-type MockReviewActions = Pick<StudentActions, 'toggleSavedItemAction' | 'saveQuestionNoteAction'> & Partial<TagActions>;
+type HighlightActions = Pick<StudentActions, 'saveQuestionHighlightsAction'>;
+type MockReviewActions = Pick<StudentActions, 'toggleSavedItemAction' | 'saveQuestionNoteAction'> &
+  Partial<TagActions> &
+  Partial<HighlightActions>;
+
+const EMPTY_RANGES: readonly TextRange[] = [];
+const HIGHLIGHT_SAVE_DEBOUNCE_MS = 350;
 
 const letter = (i: number) => String.fromCharCode(65 + i);
 
@@ -72,7 +86,10 @@ function isEditableOrFormTarget(target: HTMLElement | null): boolean {
 export const REVIEW_PAGE_SIZE = 25;
 
 /** What the student changed on this page, kept by the parent so a card shows it again after a filter hides it. */
-type ReviewEdits = Map<string, {saved?: boolean; note?: string | null; tags?: string[]}>;
+type ReviewEdits = Map<
+  string,
+  {saved?: boolean; note?: string | null; tags?: string[]; highlights?: QuestionHighlights}
+>;
 
 type ReviewTags = {
   tags: BookmarkTag[];
@@ -194,7 +211,115 @@ export const MockReviewCard = memo(function MockReviewCard({
   const [isNoteOpen, setIsNoteOpen] = useState(false);
   const [noteBusy, setNoteBusy] = useState(false);
   const [noteError, setNoteError] = useState<string | null>(null);
+  const [noteCaptureNotice, setNoteCaptureNotice] = useState<string | null>(null);
+  const [noteAppendRequest, setNoteAppendRequest] = useState<{
+    id: number;
+    text: string;
+    message?: string | null;
+  } | null>(null);
+  const noteAppendSeqRef = useRef(0);
+  const [cardHighlights, setCardHighlights] = useState<QuestionHighlights>(() =>
+    normalizeQuestionHighlights(edits.get(it.itemId)?.highlights ?? it.highlights),
+  );
+  const [highlightSyncStatus, setHighlightSyncStatus] = useState<HighlightSyncStatus>('idle');
+  const highlightsRef = useRef<QuestionHighlights>(cardHighlights);
+  const highlightTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const highlightPendingRef = useRef<QuestionHighlights | null>(null);
   const [othersOpen, setOthersOpen] = useState(false);
+
+  useEffect(() => {
+    highlightsRef.current = cardHighlights;
+  }, [cardHighlights]);
+
+  const flushHighlights = useCallback(
+    async (payload: QuestionHighlights) => {
+      if (!it.versionId || !actions.saveQuestionHighlightsAction) {
+        setHighlightSyncStatus('saved');
+        return;
+      }
+      setHighlightSyncStatus('saving');
+      try {
+        const r = await actions.saveQuestionHighlightsAction(it.itemId, it.versionId, payload);
+        if (!r.ok) {
+          setHighlightSyncStatus('error');
+          return;
+        }
+        const saved = normalizeQuestionHighlights(r.data);
+        edits.set(it.itemId, {...edits.get(it.itemId), highlights: saved});
+        setHighlightSyncStatus('saved');
+      } catch {
+        setHighlightSyncStatus('error');
+      }
+    },
+    [actions, edits, it.itemId, it.versionId],
+  );
+
+  useEffect(() => {
+    return () => {
+      if (highlightTimerRef.current) {
+        clearTimeout(highlightTimerRef.current);
+        highlightTimerRef.current = null;
+      }
+      if (highlightPendingRef.current) {
+        const pending = highlightPendingRef.current;
+        highlightPendingRef.current = null;
+        if (it.versionId && actions.saveQuestionHighlightsAction) {
+          void actions.saveQuestionHighlightsAction(it.itemId, it.versionId, pending);
+        }
+      }
+    };
+  }, [actions, it.itemId, it.versionId]);
+
+  const scheduleHighlightSave = useCallback(
+    (next: QuestionHighlights) => {
+      const normalized = normalizeQuestionHighlights(next);
+      highlightsRef.current = normalized;
+      setCardHighlights(normalized);
+      edits.set(it.itemId, {...edits.get(it.itemId), highlights: normalized});
+      if (!it.versionId || !actions.saveQuestionHighlightsAction) {
+        setHighlightSyncStatus('saved');
+        return;
+      }
+      highlightPendingRef.current = normalized;
+      setHighlightSyncStatus('saving');
+      if (highlightTimerRef.current) {
+        clearTimeout(highlightTimerRef.current);
+      }
+      highlightTimerRef.current = setTimeout(() => {
+        highlightTimerRef.current = null;
+        const pending = highlightPendingRef.current;
+        highlightPendingRef.current = null;
+        if (pending) void flushHighlights(pending);
+      }, HIGHLIGHT_SAVE_DEBOUNCE_MS);
+    },
+    [actions, edits, flushHighlights, it.itemId, it.versionId],
+  );
+
+  const handleStemHighlightsChange = useCallback(
+    (nextStem: TextRange[]) => {
+      scheduleHighlightSave({
+        stem: nextStem,
+        rationales: highlightsRef.current.rationales,
+      });
+    },
+    [scheduleHighlightSave],
+  );
+
+  const handleRationaleHighlightsChange = useCallback(
+    (optionIndex: number, nextRanges: TextRange[]) => {
+      const nextRationales = {...highlightsRef.current.rationales};
+      if (nextRanges.length > 0) {
+        nextRationales[String(optionIndex)] = nextRanges;
+      } else {
+        delete nextRationales[String(optionIndex)];
+      }
+      scheduleHighlightSave({
+        stem: highlightsRef.current.stem,
+        rationales: nextRationales,
+      });
+    },
+    [scheduleHighlightSave],
+  );
 
   const pace = itemPace(it);
   const changeKind = classifyReviewAnswerChange(it);
@@ -248,6 +373,7 @@ export const MockReviewCard = memo(function MockReviewCard({
   function handleToggleNote() {
     setIsNoteOpen((prev) => !prev);
     setNoteError(null);
+    setNoteCaptureNotice(null);
   }
 
   async function handleSaveNote(text: string): Promise<boolean> {
@@ -269,6 +395,33 @@ export const MockReviewCard = memo(function MockReviewCard({
       return true;
     } finally {
       setNoteBusy(false);
+    }
+  }
+
+  async function handleAddToNote(snippet: string) {
+    const clean = snippet.trim();
+    if (!clean) return;
+    if (isNoteOpen) {
+      const seq = ++noteAppendSeqRef.current;
+      setNoteAppendRequest({id: seq, text: clean});
+      announcePolite('Added to note draft.');
+      return;
+    }
+    const appended = appendNoteSnippet(noteText ?? '', clean, MAX_QUESTION_NOTE_LENGTH);
+    if (appended.status === 'full') {
+      const msg = `Note is at the ${MAX_QUESTION_NOTE_LENGTH}-character limit.`;
+      setNoteCaptureNotice(msg);
+      announcePolite(msg);
+      return;
+    }
+    if (appended.status === 'empty') return;
+    const ok = await handleSaveNote(appended.nextNote);
+    if (ok) {
+      const msg = appended.status === 'truncated'
+        ? `Added to note (trimmed to ${MAX_QUESTION_NOTE_LENGTH} characters).`
+        : 'Added to note.';
+      setNoteCaptureNotice(msg);
+      announcePolite(msg);
     }
   }
 
@@ -307,7 +460,18 @@ export const MockReviewCard = memo(function MockReviewCard({
           ) : null}
         </div>
       </div>
-      <p className="q2-stem">{it.stem}</p>
+      <div className="q2-stem">
+        <HighlightableStem
+          stem={it.stem}
+          highlights={cardHighlights.stem}
+          onChangeHighlights={handleStemHighlightsChange}
+          enableShortcut={false}
+          syncStatus={highlightSyncStatus}
+          onAddToNote={(snippet) => {
+            void handleAddToNote(snippet);
+          }}
+        />
+      </div>
       <div className="q2-options q2-options--compact" role="list">
         {it.options.map((o, i) => {
           const isKey = it.answerIndices.includes(i);
@@ -325,7 +489,18 @@ export const MockReviewCard = memo(function MockReviewCard({
               {o.rationale && (isKey || picked) ? (
                 <section className={isKey ? 'q2-why q2-why--ok' : 'q2-why q2-why--wrong'}>
                   <p>
-                    <strong>{isKey ? `Why ${letter(i)}.` : `Why not ${letter(i)}.`}</strong> {o.rationale}
+                    <strong>{isKey ? `Why ${letter(i)}.` : `Why not ${letter(i)}.`}</strong>{' '}
+                    <HighlightableStem
+                      variant="rationale"
+                      stem={o.rationale}
+                      highlights={cardHighlights.rationales[String(i)] ?? EMPTY_RANGES}
+                      onChangeHighlights={(next) => handleRationaleHighlightsChange(i, next)}
+                      enableShortcut={false}
+                      toolbarLabel={`Highlight explanation for option ${letter(i)}`}
+                      onAddToNote={(snippet) => {
+                        void handleAddToNote(snippet);
+                      }}
+                    />
                   </p>
                 </section>
               ) : null}
@@ -353,7 +528,18 @@ export const MockReviewCard = memo(function MockReviewCard({
               {otherDistractors.map(({index, rationale}) => (
                 <section key={`other-${index}`} className="q2-why q2-why--other">
                   <p>
-                    <strong>Why not {letter(index)}.</strong> {rationale}
+                    <strong>Why not {letter(index)}.</strong>{' '}
+                    <HighlightableStem
+                      variant="rationale"
+                      stem={rationale}
+                      highlights={cardHighlights.rationales[String(index)] ?? EMPTY_RANGES}
+                      onChangeHighlights={(next) => handleRationaleHighlightsChange(index, next)}
+                      enableShortcut={false}
+                      toolbarLabel={`Highlight explanation for option ${letter(index)}`}
+                      onAddToNote={(snippet) => {
+                        void handleAddToNote(snippet);
+                      }}
+                    />
                   </p>
                 </section>
               ))}
@@ -398,16 +584,29 @@ export const MockReviewCard = memo(function MockReviewCard({
           note={noteText}
           busy={noteBusy}
           error={noteError}
+          externalStatus={noteCaptureNotice}
+          appendRequest={noteAppendRequest}
           itemLabel={itemLabel}
           onSave={handleSaveNote}
           onClose={handleToggleNote}
         />
       ) : noteText ? (
-        <QuestionNotePreview
-          note={noteText}
-          itemLabel={itemLabel}
-          onEdit={handleToggleNote}
-        />
+        <>
+          {noteCaptureNotice ? (
+            <p className="mp-note-capture-notice" role="status">
+              {noteCaptureNotice}
+            </p>
+          ) : null}
+          <QuestionNotePreview
+            note={noteText}
+            itemLabel={itemLabel}
+            onEdit={handleToggleNote}
+          />
+        </>
+      ) : noteCaptureNotice ? (
+        <p className="mp-note-capture-notice" role="status">
+          {noteCaptureNotice}
+        </p>
       ) : null}
     </li>
   );
@@ -425,7 +624,14 @@ export function MockReviewClient({
   actions?: MockReviewActions;
 }) {
   const {actions: ctxActions} = useStudentActions();
-  const act: MockReviewActions = actions ?? ctxActions;
+  const act: MockReviewActions = useMemo(
+    () => ({
+      ...(actions ?? ctxActions),
+      saveQuestionHighlightsAction:
+        actions?.saveQuestionHighlightsAction ?? ctxActions.saveQuestionHighlightsAction,
+    }),
+    [actions, ctxActions],
+  );
   const reviewTags = useReviewTags(act, ctxActions);
   const {announcePolite} = useAnnouncer();
   const [shortcutsEnabled] = useShortcutsEnabled();

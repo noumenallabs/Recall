@@ -26,6 +26,7 @@ import {
   deletePushSubscriptionAction,
   diagnosticSummaryAction,
   dismissExamSetupAction,
+  getQuestionHighlightsAction,
   getQuestionNotesAction,
   searchQuestionNotesAction,
   huntAction,
@@ -44,6 +45,7 @@ import {
   savePushSubscriptionAction,
   searchBankQuestionsAction,
   setExamTrackAction,
+  saveQuestionHighlightsAction,
   saveQuestionNoteAction,
   setPrefsAction,
   startCustomBlockAction,
@@ -86,6 +88,8 @@ const serverActions = {
   toggleSavedItemTagAction,
   saveQuestionNoteAction,
   getQuestionNotesAction,
+  saveQuestionHighlightsAction,
+  getQuestionHighlightsAction,
   bankConceptsAction,
   searchQuestionNotesAction,
   bankPageAction,
@@ -167,7 +171,11 @@ const NO_RETRY = new Set(['saveMockAnswersAction']);
 function resilient<A extends unknown[], R>(name: string, action: (...args: A) => Promise<R>): (...args: A) => Promise<R | ActionFailure> {
   return createResilient(action, {
     onSuccess: CHANGES_DATA.has(name) ? markDataChanged : undefined,
-    noRetry: NO_RETRY.has(name) || name === 'updateCustomRunAction' || name === 'searchBankQuestionsAction',
+    noRetry:
+      NO_RETRY.has(name) ||
+      name === 'saveQuestionHighlightsAction' ||
+      name === 'updateCustomRunAction' ||
+      name === 'searchBankQuestionsAction',
   });
 }
 
