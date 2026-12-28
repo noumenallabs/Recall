@@ -65,6 +65,7 @@ function loadTsxModule(relPath) {
 const {BookmarkButton} = loadTsxModule('components/ui/BookmarkButton.tsx');
 const {OptionButton} = loadTsxModule('components/ui/OptionButton.tsx');
 const {QuestionNoteEditor, QuestionNotePreview} = loadTsxModule('components/student/QuestionNoteEditor.tsx');
+const {ManageTagsSheet} = loadTsxModule('components/student/ManageTagsSheet.tsx');
 
 test('BookmarkButton is exported from components/ui/index.ts and renders stable Save label with aria-pressed', () => {
   const index = src('components/ui/index.ts');
@@ -212,6 +213,48 @@ test('MockReviewClient, QuestionView, and BankHub use BookmarkButton and pass un
     bankHub,
     /className="rd-saved-note-toggle"[\s\S]*?aria-label=\{`\$\{noteText \? 'Edit note' : 'Add note'\} for \$\{item\.title\}`\}/,
   );
+  assert.match(bankHub, /const trimmedTitle = \(item\.title \?\? ''\)\.trim\(\);/);
+  assert.match(bankHub, /const tagAriaLabel = trimmedTitle \? `Tag \$\{trimmedTitle\}` : 'Tag';/);
+  assert.match(
+    bankHub,
+    /className="rd-saved-tag-add"[\s\S]*?aria-expanded=\{editingTagsItemId === item\.itemId\}[\s\S]*?aria-label=\{tagAriaLabel\}[\s\S]*?<span>Tag<\/span>/,
+  );
   assert.match(bankHub, /<QuestionNoteEditor[\s\S]*?itemLabel=\{item\.title\}/);
   assert.match(bankHub, /<QuestionNotePreview[\s\S]*?itemLabel=\{item\.title\}/);
+});
+
+test('ManageTagsSheet renders tag-scoped Rename and Delete accessible names on row and confirmation buttons', () => {
+  const html = renderToStaticMarkup(
+    React.createElement(ManageTagsSheet, {
+      open: true,
+      onClose: () => {},
+      tags: [
+        {key: 'custom-1', label: 'Exam week', isPreset: false, count: 3},
+        {key: 'custom-2', label: 'Renal traps', isPreset: false, count: 1},
+        {key: 'custom-blank', label: '   ', isPreset: false, count: 0},
+      ],
+      onCreateTag: async () => ({ok: false, message: 'noop'}),
+      onRenameTag: async () => ({ok: false, message: 'noop'}),
+      onDeleteTag: async () => ({ok: false, message: 'noop'}),
+    }),
+  );
+
+  assert.match(html, /aria-label="Rename Exam week"[^>]*>Rename<\/button>/);
+  assert.match(html, /aria-label="Delete Exam week"[^>]*>Delete<\/button>/);
+  assert.match(html, /aria-label="Rename Renal traps"[^>]*>Rename<\/button>/);
+  assert.match(html, /aria-label="Delete Renal traps"[^>]*>Delete<\/button>/);
+  // Blank/whitespace tag label falls back cleanly without a trailing space.
+  assert.match(html, /aria-label="Rename"[^>]*>Rename<\/button>/);
+  assert.match(html, /aria-label="Delete"[^>]*>Delete<\/button>/);
+  assert.doesNotMatch(html, /aria-label="(?:Rename|Delete) "/);
+
+  // Verify the inline delete confirmation Button also exposes the tag-scoped Delete aria-label.
+  const manageTagsSheet = src('components/student/ManageTagsSheet.tsx');
+  assert.match(manageTagsSheet, /const trimmedLabel = \(tag\.label \?\? ''\)\.trim\(\);/);
+  assert.match(manageTagsSheet, /const renameAriaLabel = trimmedLabel \? `Rename \$\{trimmedLabel\}` : 'Rename';/);
+  assert.match(manageTagsSheet, /const deleteAriaLabel = trimmedLabel \? `Delete \$\{trimmedLabel\}` : 'Delete';/);
+  assert.match(
+    manageTagsSheet,
+    /isConfirming \? \([\s\S]*?<Button[\s\S]*?aria-label=\{deleteAriaLabel\}[\s\S]*?onClick=\{\(\) => void handleDelete\(tag\)\}[\s\S]*?>\s*Delete\s*<\/Button>/,
+  );
 });
