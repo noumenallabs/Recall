@@ -505,3 +505,13 @@ test('usePracticeSession surfaces toggleSavedItemAction errors and wires saveErr
     assert.match(content, /saveError=\{session\.saveError\}/, `${flow} must pass session.saveError`);
   }
 });
+
+test('QuestionIssueForm persists drafts via optional initialDraft/onDraftChange while preserving deferred details mounting', () => {
+  const issueForm = readFileSync(new URL('../components/student/QuestionIssueForm.tsx', import.meta.url), 'utf8');
+  assert.match(issueForm, /const \[kind, setKind\] = useState\(initialDraft\?\.kind \?\? ''\)/);
+  assert.match(issueForm, /const \[note, setNote\] = useState\(initialDraft\?\.note \?\? ''\)/);
+  assert.match(issueForm, /function emitDraft\(nextKind: string, nextNote: string\)/);
+  assert.match(issueForm, /if\s*\(result\.ok\)\s*\{[\s\S]*onDraftChange\?\.\(null\);/);
+  // Non-inline callers still defer mounting QuestionIssueFormBody until <details> opens.
+  assert.match(issueForm, /\{opened \? \(\s*<QuestionIssueFormBody/);
+});

@@ -1,6 +1,6 @@
 'use client';
 
-import {useEffect, useRef, useState, type MouseEvent, type ReactNode, type Ref, type RefObject} from 'react';
+import {useEffect, useState, type MouseEvent, type ReactNode, type Ref, type RefObject} from 'react';
 import Link from 'next/link';
 import {Button, LinkButton} from '../ui/Button';
 import {useAnnouncer} from '../ui/LiveRegion';
@@ -15,7 +15,7 @@ import {shouldFetchContrastAfterMisses} from '../../lib/custom-runs';
 import {todayLocal} from './format';
 import {FocusHeader} from './FocusHeader';
 import {PracticeStickyFooter} from './PracticeStickyFooter';
-import {QuestionIssueForm} from './QuestionIssueForm';
+import {QuestionIssueForm, type QuestionIssueDraft} from './QuestionIssueForm';
 import {QuestionNoteEditor} from './QuestionNoteEditor';
 import {QuestionView, SourcesList, reviewSources} from './QuestionView';
 import {useShortcutsEnabled} from './shortcuts-pref';
@@ -327,8 +327,30 @@ export function PracticeSessionShell({
     confidence,
     checkLabel,
   });
-  // Closing the More sheet unmounts the note editor; keep what was typed so reopening restores it.
-  const noteDraftRef = useRef<{itemId: string; text: string} | null>(null);
+  // Closing the More sheet unmounts subview editors; keep unsaved note/report drafts scoped to the active card.
+  const [noteDraft, setNoteDraft] = useState<{itemId: string; text: string} | null>(null);
+  const [reportDraft, setReportDraft] = useState<{itemId: string; versionId: string; draft: QuestionIssueDraft} | null>(null);
+
+  useEffect(() => {
+    setNoteDraft((prev) => (prev?.itemId === itemId ? prev : null));
+    setReportDraft((prev) => (prev?.itemId === itemId && prev?.versionId === versionId ? prev : null));
+  }, [itemId, versionId]);
+
+  useEffect(() => {
+    if (!reveal) {
+      setNoteDraft(null);
+      setReportDraft(null);
+    }
+  }, [reveal]);
+
+  const activeNoteDraft = noteDraft?.itemId === itemId ? noteDraft.text : null;
+  const hasUnsavedNote = activeNoteDraft !== null && activeNoteDraft.trim() !== (note ?? '').trim();
+  const activeReportDraft =
+    reportDraft?.itemId === itemId && reportDraft?.versionId === versionId ? reportDraft.draft : null;
+  const hasUnsavedReport = Boolean(
+    activeReportDraft && (activeReportDraft.kind || activeReportDraft.note.trim()),
+  );
+
   const revealSources = reviewSources(reveal?.sources);
   const reviewed = localDate(reviewedAt);
   const shownVersion = reveal?.versionId ?? (preview ? undefined : versionId);
@@ -346,9 +368,9 @@ export function PracticeSessionShell({
         onClose={onToggleNote}
         autoFocus
         label="Personal note"
-        initialDraft={noteDraftRef.current?.itemId === itemId ? noteDraftRef.current.text : null}
+        initialDraft={activeNoteDraft}
         onDraftChange={(text) => {
-          noteDraftRef.current = text === null ? null : {itemId, text};
+          setNoteDraft(text === null ? null : {itemId, text});
         }}
       />
     ) : null;
@@ -366,7 +388,16 @@ export function PracticeSessionShell({
     reveal && !preview ? (
       <section className="q2-more-sheet__panel" aria-label="Report question issue">
         {canReport ? (
-          <QuestionIssueForm key={versionId} itemId={itemId} versionId={versionId} inline />
+          <QuestionIssueForm
+            key={versionId}
+            itemId={itemId}
+            versionId={versionId}
+            inline
+            initialDraft={activeReportDraft}
+            onDraftChange={(draft) => {
+              setReportDraft(draft === null ? null : {itemId, versionId, draft});
+            }}
+          />
         ) : (
           <p className="ui-small student-muted">Question issue reporting is available in live sessions.</p>
         )}
@@ -551,6 +582,10 @@ export function PracticeSessionShell({
         reportOpen={reportOpen}
         noteOpen={noteOpen}
         hasNote={Boolean(note)}
+        hasUnsavedNote={hasUnsavedNote}
+        hasUnsavedReport={hasUnsavedReport}
+        onDiscardNoteDraft={() => setNoteDraft(null)}
+        onDiscardReportDraft={() => setReportDraft(null)}
         onToggleSources={onToggleSources}
         onToggleReport={onToggleReport}
         onToggleNote={onToggleNote}
