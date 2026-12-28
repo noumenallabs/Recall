@@ -270,7 +270,7 @@ test('exam-tool overlays declare dvh height fallbacks, scroll containment, and c
   assert.ok(labListBlock, 'Expected .et-lab-list rule in app/styles/redesign-question.css');
   assert.match(labListBlock, /overscroll-behavior\s*:\s*contain\s*;/);
 
-  const sheetLabListBlock = css.match(/\.et-sheet\s+\.et-lab-list\s*\{([^}]*)\}/)?.[1] ?? '';
+  const sheetLabListBlock = css.match(/\.et-sheet\s+\.et-lab-list\s*(?:,[^{}]*)?\{([^}]*)\}/)?.[1] ?? '';
   assert.ok(sheetLabListBlock, 'Expected .et-sheet .et-lab-list rule in app/styles/redesign-question.css');
   assert.match(sheetLabListBlock, /max-height\s*:\s*55vh\s*;\s*max-height\s*:\s*55dvh\s*;/);
 

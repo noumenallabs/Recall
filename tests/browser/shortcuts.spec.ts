@@ -544,3 +544,240 @@ test('open Sheet dialogs, reading popover, highlight mode, and mobile Calculator
     await expect(calcSheet).toBeHidden();
   }
 });
+
+test('open <Sheet> modals block background session, highlight, and exam-tool shortcuts in practice, study, hunt, and fallback dialog mode', async ({page}, info) => {
+  await page.goto('/preview/practice', {waitUntil: 'networkidle'});
+  const firstOption = page.getByRole('radio', {name: /Fixture option one/});
+  const secondOption = page.getByRole('radio', {name: /Fixture option two/});
+  const sureRadio = page.getByRole('radio', {name: /^Sure/});
+  const highlightBtn = page.getByRole('button', {name: /Highlight/});
+  const labsTrigger = page.getByRole('button', {name: 'Labs', exact: true});
+  const calcTrigger = page.getByRole('button', {name: 'Calc', exact: true});
+  await expect(firstOption).toBeVisible();
+
+  // On desktop, open Labs first to verify a foreground More <Sheet> blocks background ExamTools Escape/Shift+L/Shift+C.
+  const isDesktop = info.project.name === 'desktop';
+  if (isDesktop) {
+    await page.keyboard.press('Shift+L');
+    await expect(labsTrigger).toHaveAttribute('aria-pressed', 'true');
+  }
+
+  // Open the More actions <Sheet>.
+  await page.getByRole('button', {name: /^More/}).click();
+  const sheet = page.locator('dialog.q2-more-sheet[open]');
+  await expect(sheet).toBeVisible();
+
+  if (isDesktop) {
+    await page.screenshot({path: '/tmp/modal-shortcut-guard-more-sheet-desktop.png', fullPage: true});
+  }
+
+  // Focus the dialog itself (not a button) so Enter and single-key shortcuts would otherwise leak to background handlers.
+  await sheet.evaluate((el) => {
+    el.setAttribute('tabindex', '-1');
+    (el as HTMLElement).focus();
+  });
+
+  for (const key of ['1', '2', 'a', 'b', 'Shift+A', 's', 'u', 'g', 'Enter', 'Shift+H', 'Shift+L', 'Shift+C']) {
+    await page.keyboard.press(key);
+  }
+
+  await expect(sheet).toBeVisible();
+  await expect(page.getByText('Fixture question 1:')).toBeVisible();
+  await expect(firstOption).toHaveAttribute('aria-checked', 'false');
+  await expect(secondOption).toHaveAttribute('aria-checked', 'false');
+  await expect(firstOption).toHaveAttribute('data-state', 'idle');
+  await expect(sureRadio).toHaveAttribute('aria-checked', 'false');
+  await expect(highlightBtn).toHaveAttribute('aria-pressed', 'false');
+  await expect(calcTrigger).toHaveAttribute('aria-pressed', 'false');
+  if (isDesktop) {
+    await expect(labsTrigger).toHaveAttribute('aria-pressed', 'true');
+  } else {
+    await expect(labsTrigger).toHaveAttribute('aria-pressed', 'false');
+  }
+
+  // Focus remains inside the open sheet.
+  expect(
+    await page.evaluate(() => {
+      const dialog = document.querySelector('dialog.q2-more-sheet[open]');
+      return Boolean(dialog && document.activeElement && dialog.contains(document.activeElement));
+    }),
+  ).toBe(true);
+
+  // Escape closes only the More sheet (leaving desktop Labs open).
+  await page.keyboard.press('Escape');
+  await expect(sheet).toHaveCount(0);
+  if (isDesktop) {
+    await expect(labsTrigger).toHaveAttribute('aria-pressed', 'true');
+    // Now that no <dialog open> is present on desktop, Escape closes Labs and Shift+C toggles Calc.
+    await page.keyboard.press('Escape');
+    await expect(labsTrigger).toHaveAttribute('aria-pressed', 'false');
+    await page.keyboard.press('Shift+C');
+    await expect(calcTrigger).toHaveAttribute('aria-pressed', 'true');
+    await page.keyboard.press('Shift+C');
+    await expect(calcTrigger).toHaveAttribute('aria-pressed', 'false');
+  }
+
+  // Verify HuntFlow (usePracticeSession) blocks shortcuts when a native modal <dialog open> is active.
+  await page.goto('/preview/hunt', {waitUntil: 'networkidle'});
+  await page.getByRole('button', {name: /Start 5 questions/}).click();
+  const huntFirst = page.getByRole('radio', {name: /Fixture option one/});
+  await expect(huntFirst).toBeVisible();
+  await page.evaluate(() => {
+    const dialog = document.createElement('dialog');
+    dialog.id = 'test-hunt-modal';
+    dialog.setAttribute('tabindex', '-1');
+    dialog.textContent = 'Modal sheet';
+    document.body.appendChild(dialog);
+    dialog.showModal();
+    dialog.focus();
+  });
+  const huntDialog = page.locator('#test-hunt-modal[open]');
+  await expect(huntDialog).toBeVisible();
+  for (const key of ['1', 'a', 'Shift+A', 's', 'Enter', 'Shift+H', 'Shift+L', 'Shift+C']) {
+    await page.keyboard.press(key);
+  }
+  await expect(huntFirst).toHaveAttribute('aria-checked', 'false');
+  await expect(huntFirst).toHaveAttribute('data-state', 'idle');
+  await page.evaluate(() => {
+    const dialog = document.getElementById('test-hunt-modal') as HTMLDialogElement | null;
+    dialog?.close();
+    dialog?.remove();
+  });
+
+  // Verify ServerMockFlow blocks shortcuts when a native modal <dialog open> is active.
+  await page.goto('/preview/mock?mode=server', {waitUntil: 'networkidle'});
+  const mockFirst = page.getByRole('radio', {name: /Fixture option one/});
+  await expect(mockFirst).toBeVisible();
+  await page.evaluate(() => {
+    const dialog = document.createElement('dialog');
+    dialog.id = 'test-mock-modal';
+    dialog.setAttribute('tabindex', '-1');
+    dialog.textContent = 'Modal sheet';
+    document.body.appendChild(dialog);
+    dialog.showModal();
+    dialog.focus();
+  });
+  for (const key of ['1', 'a', 'Shift+A', 's', 'm', 'n', 'Enter', 'Shift+H', 'Shift+L', 'Shift+C']) {
+    await page.keyboard.press(key);
+  }
+  await expect(page.getByText('Fixture question 1:')).toBeVisible();
+  await expect(mockFirst).toHaveAttribute('aria-checked', 'false');
+  await expect(mockFirst).toHaveAttribute('data-state', 'idle');
+  await page.evaluate(() => {
+    const dialog = document.getElementById('test-mock-modal') as HTMLDialogElement | null;
+    dialog?.close();
+    dialog?.remove();
+  });
+
+  // Verify fallback modal mode (when HTMLDialogElement.prototype.showModal is unavailable) still blocks shortcuts.
+  await page.addInitScript(() => {
+    Object.defineProperty(HTMLDialogElement.prototype, 'showModal', {
+      value: undefined,
+      configurable: true,
+      writable: true,
+    });
+  });
+  await page.goto('/preview/study', {waitUntil: 'networkidle'});
+  await page.getByRole('button', {name: /Test me/}).click();
+  const studyFirst = page.getByRole('radio', {name: /Fixture option one/});
+  await expect(studyFirst).toBeVisible();
+  await page.getByRole('button', {name: /^More/}).click();
+  const fallbackSheet = page.locator('dialog.q2-more-sheet[open][aria-modal="true"]');
+  await expect(fallbackSheet).toBeVisible();
+  for (const key of ['1', 'a', 'Shift+A', 's', 'Shift+H', 'Shift+L', 'Shift+C']) {
+    await page.keyboard.press(key);
+  }
+  await expect(fallbackSheet).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(fallbackSheet).toHaveCount(0);
+  await expect(studyFirst).toHaveAttribute('aria-checked', 'false');
+  await expect(studyFirst).toHaveAttribute('data-state', 'idle');
+});
+
+test('MockReviewClient keeps focus inside open modal <dialog> when pressing J, K, N, or P', async ({page}, info) => {
+  await page.goto('/preview/mock-review', {waitUntil: 'networkidle'});
+  const cards = page.locator('.mp-review-list > .mp-review-card');
+  await expect(cards).toHaveCount(2);
+
+  if (info.project.name === 'mobile') {
+    // Open the real mobile Labs <Sheet> on MockReviewClient and verify J/K/N/P keep focus inside the sheet.
+    await page.getByRole('button', {name: 'Labs', exact: true}).click();
+    const labsSheet = page.locator('dialog[open][data-exam-tool="labs"]');
+    await expect(labsSheet).toBeVisible();
+    const closeBtn = labsSheet.getByRole('button', {name: 'Close', exact: true});
+    await closeBtn.focus();
+    await expect(closeBtn).toBeFocused();
+
+    for (const key of ['j', 'k', 'n', 'p']) {
+      await page.keyboard.press(key);
+      await expect(closeBtn).toBeFocused();
+    }
+    await page.keyboard.press('Escape');
+    await expect(labsSheet).toHaveCount(0);
+  } else {
+    // On desktop, open a native modal <dialog> via showModal() and verify J/K/N/P do not pull focus to background cards.
+    await page.evaluate(() => {
+      const dialog = document.createElement('dialog');
+      dialog.id = 'test-mock-review-sheet';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'test-mock-review-sheet-close';
+      btn.textContent = 'Close';
+      dialog.appendChild(btn);
+      document.body.appendChild(dialog);
+      dialog.showModal();
+      btn.focus();
+    });
+
+    const closeBtn = page.locator('#test-mock-review-sheet-close');
+    await expect(closeBtn).toBeFocused();
+    for (const key of ['j', 'k', 'n', 'p']) {
+      await page.keyboard.press(key);
+      await expect(closeBtn).toBeFocused();
+    }
+    await page.evaluate(() => {
+      const dialog = document.getElementById('test-mock-review-sheet') as HTMLDialogElement | null;
+      dialog?.close();
+      dialog?.remove();
+    });
+  }
+});
+
+test('mobile BasicCalculator <Sheet> exposes data-exam-tool="calculator", blocks background shortcuts on Close button, and restores focus on Escape', async ({page}, info) => {
+  test.skip(info.project.name !== 'mobile', 'Mobile BasicCalculator Sheet test runs on mobile viewport');
+
+  await page.goto('/preview/practice', {waitUntil: 'networkidle'});
+  const firstOption = page.getByRole('radio', {name: /Fixture option one/});
+  const sureRadio = page.getByRole('radio', {name: /^Sure/});
+  const highlightBtn = page.getByRole('button', {name: /Highlight/});
+  const calcTrigger = page.getByRole('button', {name: 'Calc', exact: true});
+  await expect(firstOption).toBeVisible();
+
+  await calcTrigger.click();
+  const calcDialog = page.locator('dialog[open][data-exam-tool="calculator"]');
+  await expect(calcDialog).toBeVisible();
+
+  await page.screenshot({path: '/tmp/mobile-calculator-sheet-marker.png', fullPage: true});
+
+  const closeBtn = calcDialog.getByRole('button', {name: 'Close', exact: true});
+  await closeBtn.focus();
+  await expect(closeBtn).toBeFocused();
+
+  // Verify focus on the sheet Close button is recognized as calculator focus.
+  expect(
+    await page.evaluate(() => Boolean(document.activeElement?.closest('[data-exam-tool="calculator"]'))),
+  ).toBe(true);
+
+  for (const key of ['1', 'a', 'Shift+A', 's', 'Shift+B', 'Shift+S', 'Shift+H']) {
+    await page.keyboard.press(key);
+  }
+  await expect(firstOption).toHaveAttribute('aria-checked', 'false');
+  await expect(firstOption).toHaveAttribute('data-state', 'idle');
+  await expect(sureRadio).toHaveAttribute('aria-checked', 'false');
+  await expect(highlightBtn).toHaveAttribute('aria-pressed', 'false');
+
+  // Escape closes the sheet and restores focus to the Calc trigger.
+  await page.keyboard.press('Escape');
+  await expect(calcDialog).toHaveCount(0);
+  await expect(calcTrigger).toBeFocused();
+});
