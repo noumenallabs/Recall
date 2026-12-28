@@ -728,7 +728,7 @@ export function LogFlow({
           reportAnkiError(
             (data && 'error' in data && data.error) || 'Could not read this .apkg archive.',
             (data && 'recovery' in data && data.recovery) ||
-              'In Anki Desktop, export with "Support older Anki versions" checked, or export as a .tsv text file.',
+              'Re-export the deck from Anki as an .apkg package or as a .tsv text file.',
           );
           return;
         }
@@ -838,7 +838,7 @@ export function LogFlow({
         {ankiRows === null ? (
           <>
             <p className="ui-small student-muted rd-bulk-copy">
-              Upload a legacy Anki deck (.apkg, up to 10 MB) or tab-separated notes (.tsv / .txt, up to 1 MB).
+              Upload an Anki deck (.apkg, up to 10 MB) or tab-separated notes (.tsv / .txt, up to 1 MB).
               HTML is stripped and nothing is saved until you confirm.
             </p>
             <div className="rd-bulk-upload-row">

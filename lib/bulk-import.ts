@@ -508,7 +508,7 @@ export function parseAnkiTsv(rawInput: string, maxRows = MAX_IMPORT_ROWS): Parse
     return {
       ok: false,
       error: 'No Anki cards found in this text file.',
-      recovery: 'Export your Anki deck as "Notes in Plain Text (.txt / .tsv)" or legacy ".apkg" and try again.',
+      recovery: 'Export your Anki deck as "Notes in Plain Text (.txt / .tsv)" or ".apkg" and try again.',
     };
   }
 

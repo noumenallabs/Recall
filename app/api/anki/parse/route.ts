@@ -59,7 +59,7 @@ export async function POST(request: Request) {
     return Response.json(
       {
         error: 'Could not parse this .apkg file.',
-        recovery: 'Re-export from Anki with "Support older Anki versions" checked, or export as a .tsv text file.',
+        recovery: 'Re-export the deck from Anki as an .apkg package, or export as a .tsv text file.',
       },
       {status: 422, headers},
     );

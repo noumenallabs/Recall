@@ -6,9 +6,10 @@ import {join} from 'node:path';
 import {monitorEventLoopDelay, performance} from 'node:perf_hooks';
 import {DatabaseSync} from 'node:sqlite';
 import {promisify} from 'node:util';
-import {inflateRaw} from 'node:zlib';
+import {inflateRaw, zstdCompress} from 'node:zlib';
 
 const inflateRawAsync = promisify(inflateRaw);
+const zstdCompressAsync = promisify(zstdCompress);
 
 const {ApkgError, buildApkgBuffer, createAnkiWorkerPool, createZipBuffer, parseApkgBuffer} = await import('../lib/anki-apkg.ts');
 const {MAX_APKG_BYTES, MAX_IMPORT_ROWS} = await import('../lib/bulk-import.ts');
@@ -43,6 +44,59 @@ async function extractCollectionSqlite(apkg) {
   assert.equal(name, 'collection.anki2');
   const raw = apkg.subarray(30 + nameLen + extraLen, 30 + nameLen + extraLen + compSize);
   return method === 8 ? await inflateRawAsync(raw) : raw;
+}
+
+function createMethod93Zip(entries) {
+  const localParts = [];
+  const centralParts = [];
+  let offset = 0;
+
+  for (const entry of entries) {
+    const nameBuf = Buffer.from(entry.name, 'utf8');
+    const method = entry.method ?? 93;
+    const payload = entry.compressedData;
+    const uncompressedSize = entry.uncompressedSize ?? payload.length;
+
+    const localHeader = Buffer.alloc(30);
+    localHeader.writeUInt32LE(0x04034b50, 0);
+    localHeader.writeUInt16LE(20, 4);
+    localHeader.writeUInt16LE(0x0800, 6);
+    localHeader.writeUInt16LE(method, 8);
+    localHeader.writeUInt16LE(0, 10);
+    localHeader.writeUInt16LE(0x5421, 12);
+    localHeader.writeUInt32LE(0, 14);
+    localHeader.writeUInt32LE(payload.length, 18);
+    localHeader.writeUInt32LE(uncompressedSize, 22);
+    localHeader.writeUInt16LE(nameBuf.length, 26);
+    localHeader.writeUInt16LE(0, 28);
+    localParts.push(localHeader, nameBuf, payload);
+
+    const centralHeader = Buffer.alloc(46);
+    centralHeader.writeUInt32LE(0x02014b50, 0);
+    centralHeader.writeUInt16LE(20, 4);
+    centralHeader.writeUInt16LE(20, 6);
+    centralHeader.writeUInt16LE(0x0800, 8);
+    centralHeader.writeUInt16LE(method, 10);
+    centralHeader.writeUInt16LE(0, 12);
+    centralHeader.writeUInt16LE(0x5421, 14);
+    centralHeader.writeUInt32LE(0, 16);
+    centralHeader.writeUInt32LE(payload.length, 20);
+    centralHeader.writeUInt32LE(uncompressedSize, 24);
+    centralHeader.writeUInt16LE(nameBuf.length, 28);
+    centralHeader.writeUInt32LE(offset, 42);
+    centralParts.push(centralHeader, nameBuf);
+
+    offset += localHeader.length + nameBuf.length + payload.length;
+  }
+
+  const centralSize = centralParts.reduce((sum, b) => sum + b.length, 0);
+  const eocd = Buffer.alloc(22);
+  eocd.writeUInt32LE(0x06054b50, 0);
+  eocd.writeUInt16LE(entries.length, 8);
+  eocd.writeUInt16LE(entries.length, 10);
+  eocd.writeUInt32LE(centralSize, 12);
+  eocd.writeUInt32LE(offset, 16);
+  return Buffer.concat([...localParts, ...centralParts, eocd]);
 }
 
 describe('Anki .apkg writer & reader', () => {
@@ -110,21 +164,164 @@ describe('Anki .apkg writer & reader', () => {
     assert.match(parsed.cards[0].rawText, /Wenckebach/);
   });
 
-  it('detects zstd-only collection.anki21b archives and suggests TSV or legacy .apkg recovery', async () => {
-    const zstdFake = Buffer.from([0x28, 0xb5, 0x2f, 0xfd, 0x00, 0x01, 0x02, 0x03]);
+  it('parses zstd-only collection.anki21b archives natively using node:zlib', async () => {
+    const baseApkg = await buildApkgBuffer(SAMPLE_CONCEPTS, {deckName: 'Modern Zstd Deck'});
+    const sqliteBytes = await extractCollectionSqlite(baseApkg);
+    const zstdBytes = await zstdCompressAsync(sqliteBytes);
     const zstdApkg = await createZipBuffer([
-      {name: 'collection.anki21b', data: zstdFake},
+      {name: 'collection.anki21b', data: zstdBytes},
       {name: 'media', data: Buffer.from('{}')},
     ]);
 
-    await assert.rejects(
-      () => parseApkgBuffer(zstdApkg),
-      (err) => {
-        assert.ok(err instanceof ApkgError);
-        assert.equal(err.code, 'UNSUPPORTED_COMPRESSION');
-        assert.match(err.recovery, /older Anki versions|\.tsv/i);
-        return true;
+    const parsed = await parseApkgBuffer(zstdApkg);
+    assert.equal(parsed.deckName, 'Modern Zstd Deck');
+    assert.equal(parsed.totalFound, 2);
+    assert.equal(parsed.truncated, false);
+    assert.equal(parsed.cards.length, 2);
+    assert.match(parsed.cards[0].rawText, /Pheochromocytoma/);
+    assert.match(parsed.cards[1].rawText, /Preeclampsia vs Gestational Hypertension/);
+  });
+
+  it('prefers zstd collection.anki21b over collection.anki2 update stubs and rejects stub-only archives', async () => {
+    const realApkg = await buildApkgBuffer(SAMPLE_CONCEPTS, {deckName: 'Real Anki21b Deck'});
+    const realSqlite = await extractCollectionSqlite(realApkg);
+    const zstdReal = await zstdCompressAsync(realSqlite);
+
+    const stubApkgBase = await buildApkgBuffer([
+      {
+        title: 'Please update to the latest Anki version.',
+        subject: 'General',
+        timesLogged: 1,
+        sureCorrect: 0,
+        clearedAt: null,
       },
+    ]);
+    const stubSqlite = await extractCollectionSqlite(stubApkgBase);
+
+    const modernApkg = await createZipBuffer([
+      {name: 'collection.anki2', data: stubSqlite},
+      {name: 'collection.anki21b', data: zstdReal},
+      {name: 'media', data: Buffer.from('{}')},
+    ]);
+    const parsed = await parseApkgBuffer(modernApkg);
+    assert.equal(parsed.deckName, 'Real Anki21b Deck');
+    assert.equal(parsed.totalFound, 2);
+    assert.match(parsed.cards[0].rawText, /Pheochromocytoma/);
+
+    // Archive containing only the update stub without collection.anki21b must be rejected.
+    const stubOnlyApkg = await createZipBuffer([
+      {name: 'collection.anki2', data: stubSqlite},
+      {name: 'media', data: Buffer.from('{}')},
+    ]);
+    await assert.rejects(
+      () => parseApkgBuffer(stubOnlyApkg),
+      (err) => err instanceof ApkgError && err.code === 'INVALID_DATABASE',
+    );
+  });
+
+  it('decompresses ZIP method 93 (zstd) entries inside .apkg archives', async () => {
+    const baseApkg = await buildApkgBuffer(SAMPLE_CONCEPTS, {deckName: 'ZIP Method 93 Deck'});
+    const sqliteBytes = await extractCollectionSqlite(baseApkg);
+    const zstdSqlite = await zstdCompressAsync(sqliteBytes);
+    const method93Apkg = createMethod93Zip([
+      {
+        name: 'collection.anki21b',
+        method: 93,
+        compressedData: zstdSqlite,
+        uncompressedSize: sqliteBytes.length,
+      },
+      {
+        name: 'media',
+        method: 0,
+        compressedData: Buffer.from('{}'),
+        uncompressedSize: 2,
+      },
+    ]);
+
+    const parsed = await parseApkgBuffer(method93Apkg);
+    assert.equal(parsed.deckName, 'ZIP Method 93 Deck');
+    assert.equal(parsed.totalFound, 2);
+    assert.match(parsed.cards[0].rawText, /Pheochromocytoma/);
+  });
+
+  it('reads Anki v18 decks table names with hierarchy separators and falls back to col.decks when empty', async () => {
+    const v18Apkg = await buildCustomSqliteApkg((db) => {
+      db.exec(`
+        CREATE TABLE decks (id INTEGER PRIMARY KEY, name TEXT NOT NULL);
+        INSERT INTO decks (id, name) VALUES (1, 'Default'), (2, 'NEET-PG\x1fMedicine\x1fCardiology');
+        CREATE TABLE notes (id INTEGER PRIMARY KEY, flds TEXT NOT NULL, sfld TEXT NOT NULL, tags TEXT NOT NULL);
+        INSERT INTO notes VALUES (1, 'Beck triad\x1fCardiac tamponade', 'Beck triad', 'cardio');
+      `);
+    });
+    const v18Sqlite = await extractCollectionSqlite(v18Apkg);
+    const v18ZstdApkg = await createZipBuffer([
+      {name: 'collection.anki21b', data: await zstdCompressAsync(v18Sqlite)},
+      {name: 'media', data: Buffer.from('{}')},
+    ]);
+    const parsedV18 = await parseApkgBuffer(v18ZstdApkg);
+    assert.equal(parsedV18.deckName, 'NEET-PG::Medicine::Cardiology');
+    assert.equal(parsedV18.cards.length, 1);
+    assert.equal(parsedV18.cards[0].rawText, 'Beck triad');
+
+    // When the v18 decks table has only Default, fall back to col.decks JSON.
+    const fallbackApkg = await buildCustomSqliteApkg((db) => {
+      db.exec(`
+        CREATE TABLE decks (id INTEGER PRIMARY KEY, name TEXT NOT NULL);
+        INSERT INTO decks (id, name) VALUES (1, 'Default');
+        CREATE TABLE col (id INTEGER PRIMARY KEY, decks TEXT NOT NULL);
+        INSERT INTO col (id, decks) VALUES (1, '{"1":{"name":"Default"},"2":{"name":"Fallback Col Deck"}}');
+        CREATE TABLE notes (id INTEGER PRIMARY KEY, flds TEXT NOT NULL, sfld TEXT NOT NULL, tags TEXT NOT NULL);
+        INSERT INTO notes VALUES (1, 'Kussmaul sign\x1fConstrictive pericarditis', 'Kussmaul sign', '');
+      `);
+    });
+    const parsedFallback = await parseApkgBuffer(fallbackApkg);
+    assert.equal(parsedFallback.deckName, 'Fallback Col Deck');
+  });
+
+  it('rejects corrupt zstd streams with INVALID_DATABASE and oversized zstd payloads with FILE_TOO_LARGE', async () => {
+    const baseApkg = await buildApkgBuffer(SAMPLE_CONCEPTS);
+    const sqliteBytes = await extractCollectionSqlite(baseApkg);
+    const validZstd = await zstdCompressAsync(sqliteBytes);
+    const corruptZstd = Buffer.from(validZstd);
+    corruptZstd[6] ^= 0xff;
+    corruptZstd[corruptZstd.length - 1] ^= 0xff;
+    corruptZstd[corruptZstd.length - 2] ^= 0xff;
+
+    const corruptApkg = await createZipBuffer([
+      {name: 'collection.anki21b', data: corruptZstd},
+      {name: 'media', data: Buffer.from('{}')},
+    ]);
+    await assert.rejects(
+      () => parseApkgBuffer(corruptApkg),
+      (err) => err instanceof ApkgError && err.code === 'INVALID_DATABASE',
+    );
+
+    // 31 MB of zeros compresses to a few KB with zstd, exercising the 30 MB maxOutputLength zip-bomb guard.
+    const bombRaw = Buffer.alloc(31 * 1024 * 1024, 0);
+    const bombZstd = await zstdCompressAsync(bombRaw);
+    assert.ok(bombZstd.length < MAX_APKG_BYTES);
+
+    const rawBombApkg = await createZipBuffer([
+      {name: 'collection.anki21b', data: bombZstd},
+      {name: 'media', data: Buffer.from('{}')},
+    ]);
+    await assert.rejects(
+      () => parseApkgBuffer(rawBombApkg),
+      (err) => err instanceof ApkgError && err.code === 'FILE_TOO_LARGE',
+    );
+
+    // Forged small uncompressedSize in a ZIP method 93 header must still trip maxOutputLength -> FILE_TOO_LARGE.
+    const method93BombApkg = createMethod93Zip([
+      {
+        name: 'collection.anki21b',
+        method: 93,
+        compressedData: bombZstd,
+        uncompressedSize: 1024,
+      },
+    ]);
+    await assert.rejects(
+      () => parseApkgBuffer(method93BombApkg),
+      (err) => err instanceof ApkgError && err.code === 'FILE_TOO_LARGE',
     );
   });
 
@@ -194,7 +391,7 @@ describe('Anki .apkg writer & reader', () => {
     assert.match(parsed.cards[MAX_IMPORT_ROWS - 1].rawText, new RegExp(`High-yield concept ${MAX_IMPORT_ROWS}`));
   });
 
-  it('counts only non-empty fronts past maxRows and detects zstd anki21b fallback stubs', async () => {
+  it('counts only non-empty fronts past maxRows', async () => {
     const baseApkg = await buildApkgBuffer(SAMPLE_CONCEPTS, {deckName: 'Mixed Deck'});
     const sqliteBytes = await extractCollectionSqlite(baseApkg);
 
@@ -228,27 +425,6 @@ describe('Anki .apkg writer & reader', () => {
       db?.close();
       await rm(dir, {recursive: true, force: true});
     }
-
-    // Zstd fallback: both collection.anki21b and a collection.anki2 with Anki's update stub.
-    const stubApkgBase = await buildApkgBuffer([
-      {
-        title: 'Please update to the latest Anki version.',
-        subject: 'General',
-        timesLogged: 1,
-        sureCorrect: 0,
-        clearedAt: null,
-      },
-    ]);
-    const stubSqlite = await extractCollectionSqlite(stubApkgBase);
-    const zstdFallbackApkg = await createZipBuffer([
-      {name: 'collection.anki2', data: stubSqlite},
-      {name: 'collection.anki21b', data: Buffer.from([0x28, 0xb5, 0x2f, 0xfd, 0x00])},
-      {name: 'media', data: Buffer.from('{}')},
-    ]);
-    await assert.rejects(
-      () => parseApkgBuffer(zstdFallbackApkg),
-      (err) => err instanceof ApkgError && err.code === 'UNSUPPORTED_COMPRESSION',
-    );
   });
 
   it('keeps main-thread event loop responsive (<30ms delay) during 5,000-concept export and parse without detaching caller buffers', async () => {
@@ -440,6 +616,18 @@ describe('Anki .apkg writer & reader', () => {
     });
     await assert.rejects(
       () => parseApkgBuffer(colViewApkg),
+      (err) => err instanceof ApkgError && err.code === 'INVALID_DATABASE',
+    );
+
+    const decksViewApkg = await buildCustomSqliteApkg((db) => {
+      db.exec(`
+        CREATE TABLE notes (id INTEGER PRIMARY KEY, flds TEXT NOT NULL, sfld TEXT NOT NULL, tags TEXT NOT NULL);
+        INSERT INTO notes VALUES (1, 'Front 1\x1fBack 1', 'Front 1', '');
+        CREATE VIEW decks AS SELECT 'Spoof Deck' AS name;
+      `);
+    });
+    await assert.rejects(
+      () => parseApkgBuffer(decksViewApkg),
       (err) => err instanceof ApkgError && err.code === 'INVALID_DATABASE',
     );
 
