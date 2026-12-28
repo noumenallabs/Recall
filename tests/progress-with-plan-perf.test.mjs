@@ -4,7 +4,7 @@ import {performance} from 'node:perf_hooks';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 
-const OPT_MIGRATION = '202612280100_optimize_progress_with_plan.sql';
+const OPT_MIGRATION = '202612280105_optimize_progress_with_plan.sql';
 
 function countPlanNodes(node, pred) {
   if (!node) return 0;
