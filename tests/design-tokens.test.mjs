@@ -1739,3 +1739,221 @@ test('.ui-sheet hardens mobile viewport sizing, safe-area padding, scroll contai
   assert.ok(closeActiveBlock, 'Expected .ui-sheet__close:active rule in app/globals.css');
   assert.match(closeActiveBlock, /transform\s*:\s*translateY\(1px\)\s*;/);
 });
+
+const AUDITED_FEATURE_CSS = [
+  'app/styles/redesign-screens.css',
+  'app/styles/redesign-progress.css',
+  'app/styles/redesign-question.css',
+];
+
+function findFastChevronTransitions(css, rel = '<inline>') {
+  const hits = [];
+  const transRe = /(?:^|[;{\s])(transition(?:-duration)?)\s*:\s*([^;}]+)/g;
+  for (const {selectors, body} of extractCssRules(stripComments(css))) {
+    const chevSelectors = selectors.filter((sel) => /chev/i.test(sel));
+    if (chevSelectors.length === 0) continue;
+    for (const m of body.matchAll(transRe)) {
+      if (/\bvar\(\s*--dur-fast\s*\)/.test(m[2])) {
+        hits.push(`${rel} (${chevSelectors.join(', ')}): ${m[1]}: ${m[2].trim()}`);
+      }
+    }
+  }
+  return hits;
+}
+
+function findDeadTransitions(css, rel = '<inline>', props = ['transform']) {
+  const rules = extractCssRules(stripComments(css));
+  const transRe = /(?:^|[;{\s])(transition(?:-property)?)\s*:\s*([^;}]+)/g;
+  const hits = [];
+
+  for (const {selectors, body} of rules) {
+    const baseClasses = selectors.filter((sel) => /^\.[a-zA-Z_-][a-zA-Z0-9_-]*$/.test(sel));
+    if (baseClasses.length === 0) continue;
+
+    const transitionedProps = new Set();
+    for (const m of body.matchAll(transRe)) {
+      for (const item of splitTopLevel(m[2].trim())) {
+        const target = item.split(/\s+/)[0];
+        if (props.includes(target)) transitionedProps.add(target);
+      }
+    }
+    if (transitionedProps.size === 0) continue;
+
+    for (const baseClass of baseClasses) {
+      const escaped = baseClass.slice(1).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const refRe = new RegExp(`(?:^|[\\s>+~,(])\\.${escaped}(?:--[a-zA-Z0-9_-]+)?(?=$|[\\s>+~,.#:\\[])`);
+      for (const prop of transitionedProps) {
+        const propRe = new RegExp(`(?:^|[;\\s])${prop}\\s*:`, 'i');
+        const mutated = rules.some(
+          (r) =>
+            propRe.test(r.body) &&
+            r.selectors.some((s) => s !== baseClass && refRe.test(s)),
+        );
+        if (!mutated) {
+          hits.push(`${rel}: ${baseClass} transitions ${prop} without any state rule mutating ${prop}`);
+        }
+      }
+    }
+  }
+
+  return hits;
+}
+
+function findStylesheetsMissingActiveStates(entries) {
+  const hits = [];
+  for (const {rel, css} of entries) {
+    const rules = extractCssRules(stripComments(css));
+    const hasHover = rules.some((r) => r.selectors.some((s) => /:hover\b/.test(s)));
+    const hasActive = rules.some((r) => r.selectors.some((s) => /:active\b/.test(s)));
+    if (hasHover && !hasActive) {
+      hits.push(`${rel}: defines :hover rules without any :active press feedback`);
+    }
+  }
+  return hits;
+}
+
+test('chevron rotations use --dur-base (150ms) rather than --dur-fast', () => {
+  const hits = [];
+  for (const rel of CSS) {
+    if (CSS_COLOUR_ALLOW.has(rel)) continue;
+    hits.push(...findFastChevronTransitions(cssBody(rel), rel));
+  }
+  assert.deepEqual(
+    hits,
+    [],
+    'Chevron rotations must use var(--dur-base) (150ms) instead of var(--dur-fast) (DESIGN.md):\n' + hits.join('\n'),
+  );
+
+  // Verify the guard catches --dur-fast chevron regressions and accepts --dur-base.
+  assert.equal(
+    findFastChevronTransitions('.demo-chev { transition: transform var(--dur-fast) var(--ease-out); }').length,
+    1,
+    'Rejects --dur-fast chevron rotation',
+  );
+  assert.equal(
+    findFastChevronTransitions('.demo-chev { transition: transform var(--dur-base) var(--ease-out); }').length,
+    0,
+    'Accepts --dur-base chevron rotation',
+  );
+});
+
+test('student feature stylesheets have no dead transform transitions and redesign-progress.css has no dead opacity transitions', () => {
+  const hits = [];
+  for (const rel of AUDITED_FEATURE_CSS) {
+    const props = rel === 'app/styles/redesign-progress.css' ? ['transform', 'opacity'] : ['transform'];
+    hits.push(...findDeadTransitions(cssBody(rel), rel, props));
+  }
+  assert.deepEqual(
+    hits,
+    [],
+    'Remove unused transitions or pair them with a state mutation:\n' + hits.join('\n'),
+  );
+
+  // Verify the guard catches dead transform/opacity transitions and accepts paired :active mutations.
+  assert.equal(
+    findDeadTransitions('.dead-btn { transition: transform var(--dur-fast) var(--ease-out); }', 'fixture.css', ['transform']).length,
+    1,
+    'Rejects dead transform transition without state mutation',
+  );
+  assert.equal(
+    findDeadTransitions(
+      '.live-btn { transition: transform var(--dur-fast) var(--ease-out); } .live-btn:active:not(:disabled) { transform: scale(0.97); }',
+      'fixture.css',
+      ['transform', 'opacity'],
+    ).length,
+    0,
+    'Accepts transform transition paired with :active:not(:disabled) mutation',
+  );
+  assert.equal(
+    findDeadTransitions(
+      '.dead-op { transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out); } .dead-op:active:not(:disabled) { transform: scale(0.98); }',
+      'fixture.css',
+      ['transform', 'opacity'],
+    ).length,
+    1,
+    'Rejects unmutated opacity transition when checking transform and opacity',
+  );
+});
+
+test('audited student feature stylesheets define disclosure motion, --dur-base transitions, and :active press feedback', () => {
+  const missingActive = findStylesheetsMissingActiveStates(
+    AUDITED_FEATURE_CSS.map((rel) => ({rel, css: cssBody(rel)})),
+  );
+  assert.deepEqual(missingActive, [], 'Student feature stylesheets with :hover rules must also define :active feedback');
+
+  // Verify the stylesheet-level :active omission guard rejects hover-only fixtures.
+  assert.equal(
+    findStylesheetsMissingActiveStates([{rel: 'fixture.css', css: '.x:hover { color: var(--ink); }'}]).length,
+    1,
+    'Rejects hover-only stylesheet with zero :active rules',
+  );
+
+  const byFile = Object.fromEntries(AUDITED_FEATURE_CSS.map((rel) => [rel, extractCssRules(stripComments(cssBody(rel)))]));
+  const findRule = (rel, selector) =>
+    byFile[rel].find((r) => r.selectors.includes(selector));
+
+  // 1. Five audited disclosures animate on mount with ui-rise at --dur-base.
+  const disclosures = [
+    ['app/styles/redesign-screens.css', '.support-faq-panel'],
+    ['app/styles/redesign-screens.css', '.mp-tag-bar'],
+    ['app/styles/redesign-screens.css', '.mp-tag-bar__form'],
+    ['app/styles/redesign-progress.css', '.ms2-drill-drawer'],
+    ['app/styles/redesign-question.css', '.q2-more-sheet__subview'],
+  ];
+  for (const [rel, selector] of disclosures) {
+    const rule = findRule(rel, selector);
+    assert.ok(rule, `Expected ${selector} in ${rel}`);
+    assert.match(
+      rule.body,
+      /animation\s*:\s*ui-rise\s+var\(--dur-base\)\s+var\(--ease-out\)\s+both\b/,
+      `${selector} in ${rel} must animate with ui-rise var(--dur-base) var(--ease-out) both`,
+    );
+  }
+
+  // 2. Chevrons and contrast card transition over --dur-base with --ease-out.
+  const baseDurationTargets = [
+    ['app/styles/redesign-screens.css', '.support-faq-chevron'],
+    ['app/styles/redesign-screens.css', '.rd-contrast-card'],
+    ['app/styles/redesign-progress.css', '.ms2-drill-chev'],
+  ];
+  for (const [rel, selector] of baseDurationTargets) {
+    const rule = findRule(rel, selector);
+    assert.ok(rule, `Expected ${selector} in ${rel}`);
+    assert.match(
+      rule.body,
+      /transition\s*:\s*transform\s+var\(--dur-base\)\s+var\(--ease-out\)/,
+      `${selector} in ${rel} must transition transform with var(--dur-base) var(--ease-out)`,
+    );
+  }
+
+  // 3. All 11 audited interactive controls define --dur-fast composited transitions + :active:not(:disabled) press states.
+  const activeControls = [
+    ['app/styles/redesign-screens.css', '.mp-tag-chip'],
+    ['app/styles/redesign-screens.css', '.mp-tag-bar__close'],
+    ['app/styles/redesign-screens.css', '.rd-saved-manage-btn'],
+    ['app/styles/redesign-screens.css', '.rd-saved-tag-add'],
+    ['app/styles/redesign-screens.css', '.support-faq-trigger'],
+    ['app/styles/redesign-progress.css', '.ms2-subj-trigger'],
+    ['app/styles/redesign-progress.css', '.ms2-pace-trigger'],
+    ['app/styles/redesign-progress.css', '.ms2-coach-subj-trigger'],
+    ['app/styles/redesign-progress.css', '.ms2-recall-trigger'],
+    ['app/styles/redesign-progress.css', '.ms2-planner__preset-btn'],
+    ['app/styles/redesign-progress.css', '.ms2-planner__day-cell'],
+  ];
+  for (const [rel, selector] of activeControls) {
+    const baseRule = findRule(rel, selector);
+    assert.ok(baseRule, `Expected base rule ${selector} in ${rel}`);
+    assert.match(baseRule.body, /touch-action\s*:\s*manipulation\b/, `${selector} in ${rel} must set touch-action: manipulation`);
+    assert.match(baseRule.body, /-webkit-tap-highlight-color\s*:\s*transparent\b/, `${selector} in ${rel} must set -webkit-tap-highlight-color: transparent`);
+    assert.match(baseRule.body, /transition\s*:[^;]*\bvar\(--dur-fast\)/, `${selector} in ${rel} must declare a var(--dur-fast) transition`);
+
+    const activeRule = findRule(rel, `${selector}:active:not(:disabled)`);
+    assert.ok(activeRule, `Expected ${selector}:active:not(:disabled) in ${rel}`);
+    assert.match(
+      activeRule.body,
+      /(?:^|[;\s])(?:transform|opacity)\s*:/,
+      `${selector}:active:not(:disabled) in ${rel} must mutate transform or opacity`,
+    );
+  }
+});
+

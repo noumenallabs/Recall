@@ -835,12 +835,19 @@ main.rd-bank-page {
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-fast) var(--ease-out);
 }
 
 .rd-saved-manage-btn:hover {
   border-color: var(--accent);
   color: var(--accent);
   background: var(--accent-soft);
+}
+
+.rd-saved-manage-btn:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .rd-saved-row__tags {
@@ -886,6 +893,9 @@ main.rd-bank-page {
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-fast) var(--ease-out);
 }
 
 .rd-saved-tag-add:hover,
@@ -893,6 +903,10 @@ main.rd-bank-page {
   border-color: var(--accent);
   color: var(--accent);
   background: var(--accent-soft);
+}
+
+.rd-saved-tag-add:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .mp-tag-bar {
@@ -903,6 +917,7 @@ main.rd-bank-page {
   background: var(--surface-2);
   display: grid;
   gap: 8px;
+  animation: ui-rise var(--dur-base) var(--ease-out) both;
 }
 
 .mp-tag-bar--compact {
@@ -935,12 +950,19 @@ main.rd-bank-page {
   background: transparent;
   color: var(--ink-2);
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-fast) var(--ease-out);
 }
 
 .mp-tag-bar__close:hover {
   border-color: var(--line);
   background: var(--surface);
   color: var(--ink);
+}
+
+.mp-tag-bar__close:active:not(:disabled) {
+  transform: scale(0.95);
 }
 
 .mp-tag-bar__chips {
@@ -964,11 +986,18 @@ main.rd-bank-page {
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
 }
 
 .mp-tag-chip:hover:not(:disabled) {
   border-color: var(--accent);
   color: var(--accent);
+}
+
+.mp-tag-chip:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .mp-tag-chip--on {
@@ -992,6 +1021,7 @@ main.rd-bank-page {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+  animation: ui-rise var(--dur-base) var(--ease-out) both;
 }
 
 .mp-tag-bar__input,
@@ -1131,7 +1161,7 @@ main.rd-bank-page {
   display: grid;
   grid-template-rows: auto auto 1fr auto;
   gap: 8px;
-  transition: transform var(--dur-fast) var(--ease-out);
+  transition: transform var(--dur-base) var(--ease-out);
 }
 
 .rd-contrast-card:hover,
@@ -2582,10 +2612,17 @@ main.support-page {
   line-height: 1.4;
   text-align: left;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity var(--dur-fast) var(--ease-out);
 }
 
 .support-faq-trigger:hover {
   background: var(--surface-2);
+}
+
+.support-faq-trigger:active:not(:disabled) {
+  opacity: 0.8;
 }
 
 .support-faq-trigger__title {
@@ -2596,7 +2633,7 @@ main.support-page {
 .support-faq-chevron {
   flex: none;
   color: var(--ink-2);
-  transition: transform var(--dur-fast) var(--ease-out);
+  transition: transform var(--dur-base) var(--ease-out);
 }
 
 .support-faq-chevron[data-open="true"] {
@@ -2605,6 +2642,7 @@ main.support-page {
 
 .support-faq-panel {
   padding: 0 var(--space-5) var(--space-5);
+  animation: ui-rise var(--dur-base) var(--ease-out) both;
 }
 
 .support-faq-empty {
