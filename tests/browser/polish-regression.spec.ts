@@ -594,14 +594,81 @@ test.describe('pointer-aware touch targets and planner measure cap', () => {
         expect(box!.height, `exam toggle #${i} height >= 44px`).toBeGreaterThanOrEqual(44);
       }
 
-      const subjectLinks = page.locator('.ms2-planner__subject-link');
+      const subjectLinks = page.locator('.ms2-planner__priority-row > .ms2-planner__subject-link');
       const subjectLinkCount = await subjectLinks.count();
-      expect(subjectLinkCount, '/preview/progress should render .ms2-planner__subject-link').toBeGreaterThan(0);
+      expect(subjectLinkCount, '/preview/progress should render full-row .ms2-planner__subject-link').toBeGreaterThan(0);
       for (let i = 0; i < subjectLinkCount; i += 1) {
-        const box = await subjectLinks.nth(i).boundingBox();
+        const link = subjectLinks.nth(i);
+        const rowBox = await page.locator('.ms2-planner__priority-row').nth(i).boundingBox();
+        const box = await link.boundingBox();
         expect(box).not.toBeNull();
+        expect(rowBox).not.toBeNull();
         expect(box!.height, `.ms2-planner__subject-link #${i} height >= 44px`).toBeGreaterThanOrEqual(44);
+        expect(
+          Math.abs(box!.width - rowBox!.width),
+          `.ms2-planner__subject-link #${i} should span full row width`,
+        ).toBeLessThanOrEqual(2);
+
+        const nameBox = await link.locator('.ms2-planner__subject-name').boundingBox();
+        const reasonBox = await link.locator('.ms2-planner__subject-reason').boundingBox();
+        expect(nameBox).not.toBeNull();
+        expect(reasonBox).not.toBeNull();
+        const verticalGap = reasonBox!.y - (nameBox!.y + nameBox!.height);
+        expect(
+          verticalGap,
+          `.ms2-planner__priority-row #${i} subject/reason gap (${verticalGap.toFixed(1)}px) should stay compact`,
+        ).toBeGreaterThanOrEqual(0);
+        expect(
+          verticalGap,
+          `.ms2-planner__priority-row #${i} subject/reason gap (${verticalGap.toFixed(1)}px) should not inflate`,
+        ).toBeLessThanOrEqual(6);
       }
+
+      // CountdownPlanner mobile week grid: switch to Light weekdays so 120 min heavy days and
+      // 45 min standard days are both rendered, then assert single-line labels and border hierarchy.
+      await page.locator('.ms2-planner__preset-btn', {hasText: 'Light weekdays'}).click();
+      const dayMetrics = await page.evaluate(() => {
+        const cells = Array.from(document.querySelectorAll<HTMLElement>('.ms2-planner__day-cell'));
+        return cells.map((cell) => {
+          const minEl = cell.querySelector<HTMLElement>('.ms2-planner__day-min');
+          const style = getComputedStyle(cell);
+          const minStyle = minEl ? getComputedStyle(minEl) : null;
+          const range = document.createRange();
+          let minLineCount = 0;
+          if (minEl) {
+            range.selectNodeContents(minEl);
+            minLineCount = range.getClientRects().length;
+          }
+          return {
+            heavy: cell.dataset.heavy === 'true',
+            rest: cell.dataset.rest === 'true',
+            selected: cell.dataset.selected === 'true',
+            overflowX: cell.scrollWidth - cell.clientWidth,
+            borderTopWidth: parseFloat(style.borderTopWidth),
+            borderTopColor: style.borderTopColor,
+            minLineCount,
+            minWhiteSpace: minStyle?.whiteSpace ?? '',
+          };
+        });
+      });
+      expect(dayMetrics.length, '/preview/progress should render 7 weekday cells').toBe(7);
+      for (const [idx, cell] of dayMetrics.entries()) {
+        expect(cell.minLineCount, `day cell #${idx} duration should stay on a single line`).toBe(1);
+        expect(cell.minWhiteSpace, `day cell #${idx} duration should be nowrap`).toBe('nowrap');
+        expect(cell.overflowX, `day cell #${idx} should not overflow horizontally`).toBeLessThanOrEqual(1);
+      }
+      const standardDay = dayMetrics.find((c) => !c.heavy && !c.rest && !c.selected);
+      const heavyDay = dayMetrics.find((c) => c.heavy && !c.rest && !c.selected);
+      expect(standardDay, 'Light weekdays should render a standard study day').toBeDefined();
+      expect(heavyDay, 'Light weekdays should render a heavy study day (>= 90 min)').toBeDefined();
+      expect(
+        heavyDay!.borderTopWidth,
+        'heavy day top border should be thicker than standard day',
+      ).toBeGreaterThan(standardDay!.borderTopWidth);
+      expect(
+        heavyDay!.borderTopColor,
+        'heavy day top border color should differ from standard day',
+      ).not.toBe(standardDay!.borderTopColor);
 
       const progressOverflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
