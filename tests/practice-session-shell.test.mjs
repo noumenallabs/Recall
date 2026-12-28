@@ -423,3 +423,55 @@ test('practice live stopwatch and reveal pace badge wire ReadingControlsButton, 
   assert.match(qv, /className="mp-review-badge q2-pace-badge ui-small ui-num"/);
   assert.match(qv, /data-pace=\{paceBadge\.pace\}/);
 });
+
+test('Sheet supports cancelable beforeClose on closeDialog and native dialog onCancel', () => {
+  const sheet = src('components/ui/Sheet.tsx');
+  assert.match(sheet, /beforeClose\?:\s*\(\)\s*=>\s*boolean/);
+  assert.match(sheet, /if\s*\(beforeClose && beforeClose\(\) === false\)\s*return;/);
+  assert.match(sheet, /function onCancel\(/);
+  assert.match(sheet, /if\s*\(beforeClose && beforeClose\(\) === false\)\s*\{\s*event\.preventDefault\(\);/);
+  assert.match(sheet, /onCancel=\{onCancel\}/);
+});
+
+test('PracticeSessionShell and PracticeStickyFooter persist note/report drafts, show unsaved badges, and guard Back, sheet close, and Next exits', () => {
+  const shell = src('components/student/PracticeSessionShell.tsx');
+  const footer = src('components/student/PracticeStickyFooter.tsx');
+  const issueForm = src('components/student/QuestionIssueForm.tsx');
+
+  // Reactive note and report drafts scoped to itemId/versionId replace noteDraftRef
+  assert.doesNotMatch(shell, /\bnoteDraftRef\b/);
+  assert.match(shell, /const \[noteDraft, setNoteDraft\] = useState<\{itemId: string; text: string\} \| null>\(null\)/);
+  assert.match(shell, /const \[reportDraft, setReportDraft\] = useState<\{itemId: string; versionId: string; draft: QuestionIssueDraft\} \| null>\(null\)/);
+  assert.match(shell, /hasUnsavedNote=\{hasUnsavedNote\}/);
+  assert.match(shell, /hasUnsavedReport=\{hasUnsavedReport\}/);
+  assert.match(shell, /onDiscardNoteDraft=\{\(\) => setNoteDraft\(null\)\}/);
+  assert.match(shell, /onDiscardReportDraft=\{\(\) => setReportDraft\(null\)\}/);
+  assert.match(shell, /initialDraft=\{activeReportDraft\}/);
+
+  // QuestionIssueForm lifts draft state and clears it on successful submission
+  assert.match(issueForm, /export type QuestionIssueDraft/);
+  assert.match(issueForm, /initialDraft\?:\s*QuestionIssueDraft \| null/);
+  assert.match(issueForm, /onDraftChange\?:\s*\(draft: QuestionIssueDraft \| null\) => void/);
+  assert.match(issueForm, /if\s*\(result\.ok\)\s*\{[\s\S]*onDraftChange\?\.\(null\);/);
+
+  // PracticeStickyFooter shows unsaved badges on More button, note row, and report row
+  assert.match(footer, /q2-sticky__more-dot/);
+  assert.match(footer, /More options, unsaved draft/);
+  assert.match(footer, /\{noteDirty \? <span className="q2-more-sheet__badge">Unsaved<\/span> : null\}/);
+  assert.match(footer, /\{reportDirty \? <span className="q2-more-sheet__badge">Unsaved<\/span> : null\}/);
+
+  // Back and Sheet beforeClose guard active dirty subviews with Keep editing / Keep draft / Discard
+  assert.match(footer, /beforeClose=\{handleBeforeSheetClose\}/);
+  assert.match(footer, /setPendingSubviewExit\('close'\)/);
+  assert.match(footer, /setPendingSubviewExit\('back'\)/);
+  assert.match(footer, /Keep editing/);
+  assert.match(footer, /Keep draft/);
+  assert.match(footer, /Discard/);
+
+  // Primary Next button and reveal Enter shortcut guard unsaved drafts with Review draft / Discard & continue
+  assert.match(footer, /onClick=\{handlePrimaryClick\}/);
+  assert.match(footer, /setConfirmNextWithDraft\(true\)/);
+  assert.match(footer, /Review draft/);
+  assert.match(footer, /Discard &amp; continue/);
+  assert.match(footer, /window\.addEventListener\('keydown', onKeyDown, true\)/);
+});

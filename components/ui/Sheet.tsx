@@ -1,7 +1,7 @@
 'use client';
 
 import {useCallback, useEffect, useId, useRef, useState} from 'react';
-import type {MouseEvent, ReactNode} from 'react';
+import type {MouseEvent, ReactNode, SyntheticEvent} from 'react';
 import {X} from 'lucide-react';
 import {cx} from './cx';
 import {restoreDialogFocus, useDialogFocusTrap} from './useDialogFocusTrap';
@@ -11,6 +11,8 @@ const DEFAULT_FALLBACK_SELECTORS = ['main', '[role="main"]', 'h1'] as const;
 export type SheetProps = {
   open: boolean;
   onClose: () => void;
+  /** Optional cancelable check before user-initiated dismissal (close button, backdrop, Escape). Return false to keep open. */
+  beforeClose?: () => boolean;
   title: ReactNode;
   leading?: ReactNode;
   children?: ReactNode;
@@ -23,6 +25,7 @@ export type SheetProps = {
 export function Sheet({
   open,
   onClose,
+  beforeClose,
   title,
   leading,
   children,
@@ -37,6 +40,7 @@ export function Sheet({
   const titleId = useId();
 
   const closeDialog = useCallback(() => {
+    if (beforeClose && beforeClose() === false) return;
     const dialog = dialogRef.current;
     if (!dialog) return;
     if (typeof dialog.close === 'function') {
@@ -46,7 +50,7 @@ export function Sheet({
       setFallbackTrap(false);
       onClose();
     }
-  }, [onClose]);
+  }, [beforeClose, onClose]);
 
   useDialogFocusTrap({
     active: fallbackTrap,
@@ -95,6 +99,12 @@ export function Sheet({
     }
   }
 
+  function onCancel(event: SyntheticEvent<HTMLDialogElement>) {
+    if (beforeClose && beforeClose() === false) {
+      event.preventDefault();
+    }
+  }
+
   function onClick(event: MouseEvent<HTMLDialogElement>) {
     // A click on the backdrop lands on the dialog itself, outside its content box.
     if (event.target === event.currentTarget) closeDialog();
@@ -107,6 +117,7 @@ export function Sheet({
       data-exam-tool={dataExamTool}
       aria-labelledby={titleId}
       aria-modal={fallbackTrap ? 'true' : undefined}
+      onCancel={onCancel}
       onClose={handleClose}
       onClick={onClick}
     >

@@ -43,6 +43,10 @@ export type PracticeStickyFooterProps = {
   onToggleReport?: () => void;
   noteOpen?: boolean;
   hasNote?: boolean;
+  hasUnsavedNote?: boolean;
+  hasUnsavedReport?: boolean;
+  onDiscardNoteDraft?: () => void;
+  onDiscardReportDraft?: () => void;
   onToggleNote?: () => void;
   notePanel?: ReactNode;
   sourcesPanel?: ReactNode;
@@ -84,6 +88,10 @@ export function PracticeStickyFooter({
   onToggleReport,
   noteOpen = false,
   hasNote = false,
+  hasUnsavedNote = false,
+  hasUnsavedReport = false,
+  onDiscardNoteDraft,
+  onDiscardReportDraft,
   onToggleNote,
   notePanel = null,
   sourcesPanel = null,
@@ -101,8 +109,12 @@ export function PracticeStickyFooter({
   const noteRowRef = useRef<HTMLButtonElement>(null);
   const sourcesRowRef = useRef<HTMLButtonElement>(null);
   const reportRowRef = useRef<HTMLButtonElement>(null);
+  const keepEditingBtnRef = useRef<HTMLButtonElement>(null);
+  const reviewDraftBtnRef = useRef<HTMLButtonElement>(null);
   const returnFocusPanelRef = useRef<PracticeMorePanel | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [pendingSubviewExit, setPendingSubviewExit] = useState<'back' | 'close' | null>(null);
+  const [confirmNextWithDraft, setConfirmNextWithDraft] = useState(false);
 
   const shortcuts = getFooterShortcuts(phase);
   // Enter always works, even with single-key shortcuts turned off in Settings; Space does not.
@@ -130,11 +142,63 @@ export function PracticeStickyFooter({
 
   const sheetOpen = menuOpen || activePanel !== null;
   const currentView: 'menu' | PracticeMorePanel = activePanel ?? 'menu';
+  const noteDirty = showNote && hasUnsavedNote;
+  const reportDirty = showReport && hasUnsavedReport;
+  const hasAnyUnsavedDraft = noteDirty || reportDirty;
+  const activePanelDirty = (activePanel === 'note' && noteDirty) || (activePanel === 'report' && reportDirty);
 
   useEffect(() => {
     setMenuOpen(false);
+    setPendingSubviewExit(null);
+    setConfirmNextWithDraft(false);
     returnFocusPanelRef.current = null;
   }, [phase, sheetResetKey]);
+
+  useEffect(() => {
+    if (!activePanel || !activePanelDirty) {
+      setPendingSubviewExit(null);
+    }
+  }, [activePanel, activePanelDirty]);
+
+  useEffect(() => {
+    if (phase !== 'reveal' || !hasAnyUnsavedDraft) {
+      setConfirmNextWithDraft(false);
+    }
+  }, [phase, hasAnyUnsavedDraft]);
+
+  useEffect(() => {
+    if (pendingSubviewExit) {
+      keepEditingBtnRef.current?.focus({preventScroll: true});
+    }
+  }, [pendingSubviewExit]);
+
+  useEffect(() => {
+    if (confirmNextWithDraft) {
+      reviewDraftBtnRef.current?.focus({preventScroll: true});
+    }
+  }, [confirmNextWithDraft]);
+
+  // Guard keyboard Enter advancement in reveal phase when a draft is unsaved across all practice flows.
+  useEffect(() => {
+    if (phase !== 'reveal' || !hasAnyUnsavedDraft) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key !== 'Enter') return;
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      if (document.querySelector('[data-reading-popover="true"]')) return;
+      const target = event.target instanceof HTMLElement ? event.target : null;
+      const active = target ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+      if (target?.closest('input,select,textarea,[contenteditable=true],[contenteditable=""]')) return;
+      if (active?.closest('[data-exam-tool="calculator"],[data-exam-tool="labs"]')) return;
+      if (target?.closest('button,a,summary')) return;
+      event.preventDefault();
+      if (!sheetOpen) {
+        setConfirmNextWithDraft(true);
+        reviewDraftBtnRef.current?.focus({preventScroll: true});
+      }
+    }
+    window.addEventListener('keydown', onKeyDown, true);
+    return () => window.removeEventListener('keydown', onKeyDown, true);
+  }, [hasAnyUnsavedDraft, phase, sheetOpen]);
 
   useEffect(() => {
     if (!sheetOpen) return;
@@ -167,13 +231,24 @@ export function PracticeStickyFooter({
     else if (panel === 'report') onToggleReport?.();
   }
 
+  function handleBeforeSheetClose(): boolean {
+    if (activePanel && activePanelDirty) {
+      setPendingSubviewExit('close');
+      return false;
+    }
+    return true;
+  }
+
   function handleSheetClose() {
     setMenuOpen(false);
+    setPendingSubviewExit(null);
     returnFocusPanelRef.current = null;
     clearActivePanel(activePanel);
   }
 
   function openPanel(panel: PracticeMorePanel) {
+    setPendingSubviewExit(null);
+    setConfirmNextWithDraft(false);
     if (panel === 'note') {
       if (notePanel) {
         setMenuOpen(false);
@@ -202,13 +277,75 @@ export function PracticeStickyFooter({
 
   function handleBackToMenu() {
     if (!activePanel) return;
+    if (activePanelDirty) {
+      setPendingSubviewExit('back');
+      return;
+    }
     returnFocusPanelRef.current = activePanel;
     setMenuOpen(true);
     clearActivePanel(activePanel);
   }
 
+  function handleKeepEditing() {
+    setPendingSubviewExit(null);
+    if (activePanel === 'note') {
+      subviewBodyRef.current?.querySelector<HTMLElement>('textarea')?.focus({preventScroll: true});
+    } else if (activePanel === 'report') {
+      const firstControl = subviewBodyRef.current?.querySelector<HTMLElement>('select, textarea, input, button, a[href]');
+      (firstControl ?? backButtonRef.current)?.focus({preventScroll: true});
+    }
+  }
+
+  function finishPendingSubviewExit(discard: boolean) {
+    const intent = pendingSubviewExit;
+    const panel = activePanel;
+    setPendingSubviewExit(null);
+    if (!panel || !intent) return;
+    if (discard) {
+      if (panel === 'note') onDiscardNoteDraft?.();
+      else if (panel === 'report') onDiscardReportDraft?.();
+    }
+    if (intent === 'back') {
+      returnFocusPanelRef.current = panel;
+      setMenuOpen(true);
+      clearActivePanel(panel);
+    } else {
+      setMenuOpen(false);
+      returnFocusPanelRef.current = null;
+      clearActivePanel(panel);
+    }
+  }
+
+  function handlePrimaryClick() {
+    if (phase === 'reveal' && hasAnyUnsavedDraft) {
+      setConfirmNextWithDraft(true);
+      return;
+    }
+    onPrimary();
+  }
+
+  function handleReviewDraft() {
+    setConfirmNextWithDraft(false);
+    if (noteDirty && !reportDirty) {
+      openPanel('note');
+    } else if (reportDirty && !noteDirty) {
+      openPanel('report');
+    } else {
+      setMenuOpen(true);
+    }
+  }
+
+  function handleDiscardAndContinue() {
+    setConfirmNextWithDraft(false);
+    if (noteDirty) onDiscardNoteDraft?.();
+    if (reportDirty) onDiscardReportDraft?.();
+    onPrimary();
+  }
+
   function runAndClose(action?: () => void) {
     setMenuOpen(false);
+    setPendingSubviewExit(null);
+    setConfirmNextWithDraft(false);
     returnFocusPanelRef.current = null;
     clearActivePanel(activePanel);
     action?.();
@@ -249,6 +386,35 @@ export function PracticeStickyFooter({
           </p>
         ) : null}
 
+        {confirmNextWithDraft && phase === 'reveal' && hasAnyUnsavedDraft ? (
+          <div className="mp-note-panel__guard q2-sticky__draft-guard" role="status" aria-live="polite">
+            <span className="mp-note-panel__guard-text">
+              {noteDirty && reportDirty
+                ? 'Unsaved note and report drafts for this card'
+                : noteDirty
+                  ? 'Unsaved note draft for this card'
+                  : 'Unsaved issue report for this card'}
+            </span>
+            <div className="mp-note-panel__guard-actions">
+              <button
+                ref={reviewDraftBtnRef}
+                type="button"
+                className="mp-note-panel__guard-btn"
+                onClick={handleReviewDraft}
+              >
+                Review draft
+              </button>
+              <button
+                type="button"
+                className="mp-note-panel__guard-btn mp-note-panel__guard-btn--danger"
+                onClick={handleDiscardAndContinue}
+              >
+                Discard &amp; continue
+              </button>
+            </div>
+          </div>
+        ) : null}
+
         {showMetaRow ? (
           <div className="q2-sticky__meta">
             <span className="q2-sticky__due">
@@ -280,14 +446,18 @@ export function PracticeStickyFooter({
               {hasMoreActions ? (
                 <button
                   type="button"
-                  className="q2-sticky__more"
-                  aria-label="More options"
+                  className={hasAnyUnsavedDraft ? 'q2-sticky__more q2-sticky__more--draft' : 'q2-sticky__more'}
+                  aria-label={hasAnyUnsavedDraft ? 'More options, unsaved draft' : 'More options'}
                   aria-haspopup="dialog"
                   aria-expanded={sheetOpen}
-                  onClick={() => setMenuOpen(true)}
+                  onClick={() => {
+                    setConfirmNextWithDraft(false);
+                    setMenuOpen(true);
+                  }}
                 >
                   <MoreHorizontal size={16} strokeWidth={1.8} aria-hidden="true" />
                   <span>More</span>
+                  {hasAnyUnsavedDraft ? <span className="q2-sticky__more-dot" aria-hidden="true" /> : null}
                 </button>
               ) : null}
             </span>
@@ -299,7 +469,7 @@ export function PracticeStickyFooter({
           className="student-cta q2-sticky__btn"
           disabled={primaryDisabled}
           loading={primaryLoading}
-          onClick={onPrimary}
+          onClick={handlePrimaryClick}
           aria-keyshortcuts={primaryShortcut.aria}
         >
           {primaryLabel}
@@ -313,6 +483,7 @@ export function PracticeStickyFooter({
         <Sheet
           open={sheetOpen}
           onClose={handleSheetClose}
+          beforeClose={handleBeforeSheetClose}
           title={sheetTitle}
           leading={sheetLeading}
           className="q2-more-sheet"
@@ -320,6 +491,37 @@ export function PracticeStickyFooter({
         >
           {activePanel ? (
             <div ref={subviewBodyRef} className="q2-more-sheet__subview">
+              {pendingSubviewExit && activePanelDirty ? (
+                <div className="mp-note-panel__guard q2-more-sheet__guard" role="status" aria-live="polite">
+                  <span className="mp-note-panel__guard-text">
+                    {activePanel === 'note' ? 'Unsaved note draft' : 'Unsaved issue report'}
+                  </span>
+                  <div className="mp-note-panel__guard-actions">
+                    <button
+                      ref={keepEditingBtnRef}
+                      type="button"
+                      className="mp-note-panel__guard-btn"
+                      onClick={handleKeepEditing}
+                    >
+                      Keep editing
+                    </button>
+                    <button
+                      type="button"
+                      className="mp-note-panel__guard-btn"
+                      onClick={() => finishPendingSubviewExit(false)}
+                    >
+                      Keep draft
+                    </button>
+                    <button
+                      type="button"
+                      className="mp-note-panel__guard-btn mp-note-panel__guard-btn--danger"
+                      onClick={() => finishPendingSubviewExit(true)}
+                    >
+                      Discard
+                    </button>
+                  </div>
+                </div>
+              ) : null}
               {activePanel === 'note' ? notePanel : activePanel === 'sources' ? sourcesPanel : reportPanel}
             </div>
           ) : (
@@ -342,6 +544,7 @@ export function PracticeStickyFooter({
                           <StickyNote size={16} strokeWidth={1.7} aria-hidden="true" />
                           <span>{hasNote ? 'Edit note' : 'Add note'}</span>
                         </span>
+                        {noteDirty ? <span className="q2-more-sheet__badge">Unsaved</span> : null}
                       </button>
                     ) : null}
                     {showSources ? (
@@ -370,6 +573,7 @@ export function PracticeStickyFooter({
                           <Flag size={16} strokeWidth={1.7} aria-hidden="true" />
                           <span>Report</span>
                         </span>
+                        {reportDirty ? <span className="q2-more-sheet__badge">Unsaved</span> : null}
                       </button>
                     ) : null}
                   </div>

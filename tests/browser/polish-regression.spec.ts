@@ -1460,17 +1460,50 @@ test.describe('Card info panels inside the More sheet', () => {
     await expect(moreDialog).toBeVisible();
     await expect(moreDialog.getByRole('button', {name: 'Sources'})).toBeFocused();
 
-    // 4. Unsaved text survives closing the sheet; Save & close then closes it, focus returns to More, scroll is unchanged, inline preview shows.
+    // 4. Unsaved text triggers the inline guard on Back and Escape, preserves draft via Keep draft with badges, and guards Next.
     await moreDialog.getByRole('button', {name: 'Add note'}).click();
     await expect(noteDialog).toBeVisible();
     await textarea.fill('Remember: B is the placeholder rule.');
+
+    // Back triggers inline guard; Keep editing stays in the editor and restores focus.
+    await noteDialog.getByRole('button', {name: 'Back to More options'}).click();
+    await expect(noteDialog.getByText('Unsaved note draft')).toBeVisible();
+    await noteDialog.getByRole('button', {name: 'Keep editing'}).click();
+    await expect(noteDialog.getByText('Unsaved note draft')).toBeHidden();
+    await expect(textarea).toBeFocused();
+
+    // Escape triggers inline guard; Keep draft closes the sheet while preserving the draft and showing badges.
     await page.keyboard.press('Escape');
+    await expect(noteDialog).toBeVisible();
+    await expect(noteDialog.getByText('Unsaved note draft')).toBeVisible();
+    await noteDialog.getByRole('button', {name: 'Keep draft'}).click();
     await expect(noteDialog).toBeHidden();
-    await page.mouse.click(moreBox!.x + moreBox!.width / 2, moreBox!.y + moreBox!.height / 2);
-    await moreDialog.getByRole('button', {name: 'Add note'}).click();
+    await expect(moreBtn.locator('.q2-sticky__more-dot')).toBeVisible();
+
+    // Clicking Next question (or pressing Enter with focus outside buttons) while a draft is unsaved prompts Review draft / Discard & continue.
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+    await page.keyboard.press('Enter');
+    const nextGuard = page.locator('.q2-sticky__draft-guard');
+    await expect(nextGuard).toBeVisible();
+    await expect(nextGuard).toContainText('Unsaved note draft for this card');
+    const reviewBtnBox = await nextGuard.getByRole('button', {name: 'Review draft'}).boundingBox();
+    expect(reviewBtnBox).not.toBeNull();
+    await page.mouse.click(reviewBtnBox!.x + reviewBtnBox!.width / 2, reviewBtnBox!.y + reviewBtnBox!.height / 2);
+    await expect(noteDialog).toBeVisible();
+    await expect(textarea).toHaveValue('Remember: B is the placeholder rule.');
+
+    // Returning via Back -> Keep draft shows the Unsaved badge on the Add note row.
+    await noteDialog.getByRole('button', {name: 'Back to More options'}).click();
+    await noteDialog.getByRole('button', {name: 'Keep draft'}).click();
+    await expect(moreDialog).toBeVisible();
+    await expect(moreDialog.getByRole('button', {name: /Add note/}).locator('.q2-more-sheet__badge')).toHaveText('Unsaved');
+
+    // Reopen note, Save & close clears badges, closes sheet, restores focus to More, preserves scroll, and shows inline preview.
+    await moreDialog.getByRole('button', {name: /Add note/}).click();
     await expect(textarea).toHaveValue('Remember: B is the placeholder rule.');
     await noteDialog.getByRole('button', {name: 'Save & close'}).click();
     await expect(noteDialog).toBeHidden();
+    await expect(moreBtn.locator('.q2-sticky__more-dot')).toHaveCount(0);
     await expect(moreBtn).toBeFocused();
     expect(await page.evaluate(() => window.scrollY)).toBe(scrollBefore);
 
