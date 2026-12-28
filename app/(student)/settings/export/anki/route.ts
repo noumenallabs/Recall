@@ -1,4 +1,4 @@
-import {ankiExportItems, myRole} from '../../../../../lib/traps';
+import {ankiExportItems, errorCode} from '../../../../../lib/traps';
 import {ApkgError, buildApkgBuffer} from '../../../../../lib/anki-apkg';
 import {buildAnkiTsv} from '../../../../../lib/calibration';
 import {
@@ -11,9 +11,6 @@ import {parseSavedTagsParam} from '../../../../../lib/bookmark-tags';
 export const dynamic = 'force-dynamic';
 
 export async function GET(request?: Request) {
-  if ((await myRole().catch(() => undefined)) !== 'student') {
-    return new Response('Not found', {status: 404, headers: {'cache-control': 'no-store'}});
-  }
   const searchParams = request ? new URL(request.url).searchParams : new URLSearchParams();
   const format = (searchParams.get('format') || 'apkg').toLowerCase();
   if (format !== 'apkg' && format !== 'tsv' && format !== 'count') {
@@ -27,12 +24,20 @@ export async function GET(request?: Request) {
   const subjects = parseAnkiExportSubjects(searchParams.get('subjects'));
   const savedTags = parseSavedTagsParam(searchParams.get('tags'));
 
-  const items = await ankiExportItems({
-    sources: parsedSources.sources,
-    subjects,
-    savedTags,
-    limit: MAX_ANKI_EXPORT_CARDS,
-  });
+  let items;
+  try {
+    items = await ankiExportItems({
+      sources: parsedSources.sources,
+      subjects,
+      savedTags,
+      limit: MAX_ANKI_EXPORT_CARDS,
+    });
+  } catch (error) {
+    if (errorCode(error) === '42501') {
+      return new Response('Not found', {status: 404, headers: {'cache-control': 'no-store'}});
+    }
+    throw error;
+  }
   if (!items) {
     return new Response('Not found', {status: 404, headers: {'cache-control': 'no-store'}});
   }

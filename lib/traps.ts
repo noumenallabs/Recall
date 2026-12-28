@@ -1,6 +1,6 @@
 import 'server-only';
 import {cache} from 'react';
-import {asVerifiedOnce,asVerifiedOnceBatch,asVerifiedPipelined,asVerifiedPipelinedBatch,authConfig,errorCode,type RuntimeTiming} from './session';
+import {asVerifiedOnce,asVerifiedOnceBatch,asVerifiedPipelined,asVerifiedPipelinedBatch,authConfig,errorCode,verifiedSession,type RuntimeTiming} from './session';
 import type {BankDifficulty,BankSource,SetSize} from './paged-run';
 import type {BookmarkTag,BookmarkTagSummary} from './bookmark-tags';
 import type {CustomRun,CustomRunStatus} from './custom-runs';
@@ -176,6 +176,9 @@ async function optionalRpc<T>(sql:string,args:unknown[]=[],timing:RuntimeTiming=
 }
 
 export const myRole=cache(async():Promise<Role|undefined>=>{
+ const session=await verifiedSession();
+ if(!session)return undefined;
+ if(session.role!==undefined)return session.role as Role;
  const r=await asVerifiedOnce<{r:Role}>('select traps.whoami() as r');
  return r===null?undefined:((r.rows[0]?.r??null) as Role);
 });
@@ -944,8 +947,25 @@ export const replayOnboarding=()=>exec('select traps.replay_onboarding() as r');
 
 export {errorCode};
 
-/** Guard for student pages: layouts and pages render in parallel, so each page checks too. */
+/** Guard for redirect-only student pages with no student-gated RPC. */
 export async function requireStudent(){
  const {redirect}=await import('next/navigation');
  if(await myRole()!=='student')redirect('/');
+}
+
+/**
+ * Runs a Postgres student-gated RPC directly without a preflight traps.whoami() round trip.
+ * Redirects to '/' when signed out or when Postgres enforces SQLSTATE 42501; rethrows all
+ * other backend errors so error boundaries handle outages.
+ */
+export async function runAsStudent<T>(fn:()=>Promise<T>):Promise<T>{
+ const {redirect}=await import('next/navigation');
+ const session=await verifiedSession();
+ if(!session||(session.role!==undefined&&session.role!=='student'))redirect('/');
+ try{
+  return await fn();
+ }catch(error){
+  if(errorCode(error)==='42501')redirect('/');
+  throw error;
+ }
 }

@@ -1,6 +1,6 @@
 import {Suspense} from 'react';
 import type {Metadata} from 'next';
-import {daily, dailyExtra, home, mockMissesSet, practiceItem, queueSet, recheckDroppedSet, requireStudent, studyProfile, SUBJECTS, type QueueName} from '../../../lib/traps';
+import {daily, dailyExtra, errorCode, home, mockMissesSet, practiceItem, queueSet, recheckDroppedSet, runAsStudent, studyProfile, SUBJECTS, type QueueName} from '../../../lib/traps';
 import {findNextStudyDay} from '../../../lib/countdown-planner.mjs';
 import {
   buildMockReviewQuery,
@@ -64,7 +64,12 @@ async function PracticeContent({params}: {params: PracticeParams}) {
 
   const singleItemId = params.item && UUID.test(params.item) ? params.item : null;
   if (singleItemId) {
-    const item = await practiceItem(singleItemId).catch(() => null);
+    const item = await runAsStudent(() =>
+      practiceItem(singleItemId).catch((e) => {
+        if (errorCode(e) === '42501') throw e;
+        return null;
+      }),
+    );
     if (!item) {
       return (
         <EmptyFocusScreen
@@ -113,8 +118,13 @@ async function PracticeContent({params}: {params: PracticeParams}) {
       : '';
     // A mock set is refused while the mock is unsubmitted or not this student's: treat it as empty.
     const items = fromMock && mockScope
-      ? ((await mockMissesSet(fromMock, 200, mockScope, mockSubject, mockSectionIndex).catch(() => null)) ?? [])
-      : ((await recheckDroppedSet(20)) ?? []);
+      ? ((await runAsStudent(() =>
+          mockMissesSet(fromMock, 200, mockScope, mockSubject, mockSectionIndex).catch((e) => {
+            if (errorCode(e) === '42501') throw e;
+            return null;
+          }),
+        )) ?? [])
+      : ((await runAsStudent(() => recheckDroppedSet(20))) ?? []);
     const title = mockScope
       ? formatMockPracticeTitle(mockScope, {subject: mockSubject, sectionIndex: mockSectionIndex})
       : 'Sure at baseline, missed on day 30';
@@ -153,7 +163,7 @@ async function PracticeContent({params}: {params: PracticeParams}) {
   if (queue) {
     const subject = params.subject && (SUBJECTS as readonly string[]).includes(params.subject) ? params.subject : null;
     const queueTitle = subject ? `${subject} · ${QUEUE_TITLES[queue]}` : QUEUE_TITLES[queue];
-    const items = (await queueSet(queue, 10, subject)) ?? [];
+    const items = (await runAsStudent(() => queueSet(queue, 10, subject))) ?? [];
     if (items.length === 0) {
       return (
         <EmptyFocusScreen
@@ -182,7 +192,7 @@ async function PracticeContent({params}: {params: PracticeParams}) {
   }
 
   const extra = params.extra === '1';
-  const set = extra ? await dailyExtra() : await daily();
+  const set = await runAsStudent(() => (extra ? dailyExtra() : daily()));
   if (!set) throw new Error('Failed to load practice set.');
   if (set.items.length === 0 && !extra && set.emptyReason === 'cap_reached') {
     const h = await home();
@@ -336,7 +346,6 @@ async function PracticeContent({params}: {params: PracticeParams}) {
 
 /** Today's paper: the rest of today's set, a targeted item, a named queue, a mock's confident misses, or explicit extra practice. */
 export default async function PracticePage({searchParams}: {searchParams: Promise<PracticeParams>}) {
-  await requireStudent();
   const params = await searchParams;
   return (
     <main id="main-content" tabIndex={-1} className="student-main">

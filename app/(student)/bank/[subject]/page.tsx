@@ -1,7 +1,7 @@
 import type {Metadata} from 'next';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
-import {bankSubjectBundle, requireStudent} from '../../../../lib/traps';
+import {bankSubjectBundle, runAsStudent} from '../../../../lib/traps';
 import {byTitle} from '../../../../lib/bank-links';
 import {SubjectMark} from '../../../../components/ui/SubjectMark';
 import {ChartTip} from '../../../../components/student/charts/ChartTip';
@@ -21,9 +21,8 @@ const n = (x: number) => x.toLocaleString('en-IN');
 
 /** One subject: practise all of it (new, mistakes or random), or find a concept on the map or in the list. */
 export default async function BankSubjectPage({params}: {params: Promise<{subject: string}>}) {
-  await requireStudent();
   const subject = decodeURIComponent((await params).subject);
-  const bundle = await bankSubjectBundle(subject);
+  const bundle = await runAsStudent(() => bankSubjectBundle(subject));
   const found = bundle?.concepts ?? null;
   const poolCounts = bundle?.poolCounts ?? null;
   const savedSize = bundle?.savedSize ?? 20;

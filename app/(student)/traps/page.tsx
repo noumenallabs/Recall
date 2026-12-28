@@ -1,5 +1,5 @@
 import type {Metadata} from 'next';
-import {requireStudent, trapsBundle} from '../../../lib/traps';
+import {runAsStudent, trapsBundle} from '../../../lib/traps';
 import {onboardingEnabled} from '../../../lib/onboarding';
 import {TrapsView, parseTab} from '../../../components/student/TrapsView';
 import {TipSlip} from '../../../components/student/TipSlip';
@@ -9,11 +9,10 @@ export const metadata: Metadata = {title: 'My tests'};
 export const dynamic = 'force-dynamic';
 
 export default async function TrapsPage({searchParams}: {searchParams: Promise<{tab?: string | string[]}>}) {
-  await requireStudent();
   const obOn = onboardingEnabled();
   const [query, bundle] = await Promise.all([
     searchParams,
-    trapsBundle(obOn),
+    runAsStudent(() => trapsBundle(obOn)),
   ]);
   const data = bundle?.overview ?? null;
   const mocks = bundle?.recentMocks ?? null;
