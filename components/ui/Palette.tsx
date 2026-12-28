@@ -141,9 +141,19 @@ export const Palette = memo(function Palette({items, currentIndex, onSelect, sho
         <span><i className="mp-palette__dot" data-state="not-visited" /> Not visited ({counts['not-visited']})</span>
         <span><i className="mp-palette__dot" data-state="not-answered" /> Not answered ({counts['not-answered']})</span>
         <span><i className="mp-palette__dot" data-state="answered" /> Answered ({counts.answered})</span>
-        <span><i className="mp-palette__dot" data-state="marked" /> Marked ({counts.marked})</span>
+        <span>
+          <i className="mp-palette__dot" data-state="marked">
+            <span className="mp-palette__dot-flag">*</span>
+          </i>
+          Marked ({counts.marked})
+        </span>
         <span className="mp-palette__legend-wide">
-          <i className="mp-palette__dot" data-state="answered-marked" /> Answered &amp; marked ({counts['answered-marked']})
+          <i className="mp-palette__dot" data-state="answered-marked">
+            <span className="mp-palette__dot-saved">
+              *<i className="mp-palette__dot-saved-dot" />
+            </span>
+          </i>
+          Answered &amp; marked ({counts['answered-marked']})
         </span>
       </div>
 
