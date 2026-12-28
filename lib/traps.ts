@@ -82,9 +82,10 @@ export type Progress={streak:number;answered:number;answeredToday:number;dailyDo
 
 export type MissReason='didnt_know'|'mixed_up'|'misread'|'trap';
 export type RegisterRow={subject:string;total:number;unseen:number;slipping:number;solid:number;holding:number};
-export type Home={today:string;dueNow:number;forecast:{day:string;count:number}[];register:RegisterRow[];
- paper:{correct:boolean;sure:boolean;missReason:MissReason|null;chosen:number;key:number|null;options:number;selectedIndices?:number[];answerIndices?:number[]}[];
+export type ProgressHome={today:string;dueNow:number;register:RegisterRow[];
  blindSpots:{count:number;subjects:{subject:string;count:number}[]};missReasons:Partial<Record<MissReason,number>>};
+export type Home=ProgressHome&{forecast:{day:string;count:number}[];
+ paper:{correct:boolean;sure:boolean;missReason:MissReason|null;chosen:number;key:number|null;options:number;selectedIndices?:number[];answerIndices?:number[]}[]};
 
 // Missing Pieces types (Phases 1-4)
 export type IntervalPreview={sure:number;unsure:number;guess:number;wrong:number;sameDay:boolean};
@@ -515,9 +516,10 @@ export async function homeBundle(_includeOnboarding=true):Promise<HomeBundle|nul
 
 export type ProgressBundle={
  progress:Progress|null;
- home:Home|null;
+ home:ProgressHome|null;
  onboarding:import('./onboarding').OnboardingState|null;
- overview:Overview|null;
+ overview?:Overview|null;
+ conceptCount?:number;
  activity:ActivityDay[]|null;
  readiness:SubjectReadinessRow[]|null;
  profile:StudyProfile|null;
