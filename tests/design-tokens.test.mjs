@@ -1224,6 +1224,116 @@ test('every CSS class selector in app/globals.css is referenced in active source
 });
 
 
+// Non-printable internal dark-mode tokens that do not need @media print light-paper resets.
+const PRINT_TOKEN_ALLOWLIST = new Set([
+  '--scrim',
+  '--skeleton-base',
+  '--skeleton-shine',
+  '--skeleton-inner',
+]);
+
+// Sticky/fixed selectors intentionally excluded from @media print display: none !important.
+const PRINT_STICKY_FIXED_ALLOWLIST = new Set([
+  // Desktop split-view question stem column (intentionally printable study content).
+  '.mp-quiz-split__left',
+  // Desktop mock question-palette side rail inside @media (min-width: 960px).
+  '.mp-mock-shell__rail',
+  // Internal reviewer-desk / readiness top bar (non-student route; student pages use .ui-appbar).
+  '.top',
+  // Descendants of .tour, which is already hidden via .tour { display: none !important }.
+  '.tour__spot',
+  '.tour__card',
+]);
+
+function splitSelectorList(prelude) {
+  const selectors = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < prelude.length; i++) {
+    const ch = prelude[i];
+    if (ch === '(' || ch === '[') depth++;
+    else if (ch === ')' || ch === ']') depth = Math.max(0, depth - 1);
+    else if (ch === ',' && depth === 0) {
+      const sel = prelude.slice(start, i).trim().replace(/\s+/g, ' ');
+      if (sel) selectors.push(sel);
+      start = i + 1;
+    }
+  }
+  const tail = prelude.slice(start).trim().replace(/\s+/g, ' ');
+  if (tail) selectors.push(tail);
+  return selectors;
+}
+
+function collectDarkModeTokens(tokenCss) {
+  const darkTokens = new Set();
+  function walkBlocks(css) {
+    for (const block of parseTopLevelBlocks(css)) {
+      if (block.prelude.startsWith('@media')) {
+        walkBlocks(block.body);
+      } else if (/\[data-theme="dark"\]|:root:not\(\[data-theme="light"\]\)/.test(block.prelude)) {
+        for (const prop of declaredCustomProps(block.body)) darkTokens.add(prop);
+      }
+    }
+  }
+  walkBlocks(tokenCss);
+  return darkTokens;
+}
+
+function findPrintTokenResetBlock(printBody) {
+  return parseTopLevelBlocks(printBody).find(
+    (b) =>
+      /:root\b/.test(b.prelude) &&
+      /\[data-theme="dark"\]/.test(b.prelude) &&
+      /:root:not\(\[data-theme="light"\]\)/.test(b.prelude),
+  );
+}
+
+function findMissingPrintTokens(tokenCss, printBody, allowlist = PRINT_TOKEN_ALLOWLIST) {
+  const darkTokens = collectDarkModeTokens(tokenCss);
+  const resetBlock = findPrintTokenResetBlock(printBody);
+  const printTokens = new Set(resetBlock ? declaredCustomProps(resetBlock.body) : []);
+  return [...darkTokens].filter((prop) => !allowlist.has(prop) && !printTokens.has(prop));
+}
+
+function extractPrintHiddenSelectors(printBody) {
+  const hidden = new Set();
+  for (const block of parseTopLevelBlocks(printBody)) {
+    if (/(?:^|;)\s*display\s*:\s*none\s*!important\b/i.test(block.body)) {
+      for (const sel of splitSelectorList(block.prelude)) hidden.add(sel);
+    }
+  }
+  return hidden;
+}
+
+function collectStickyFixedSelectors(css) {
+  const found = new Set();
+  function walkBlocks(source) {
+    for (const block of parseTopLevelBlocks(source)) {
+      if (/^@media\s+print\b/i.test(block.prelude) || /^@keyframes\b/i.test(block.prelude)) continue;
+      if (block.prelude.startsWith('@media') || block.prelude.startsWith('@supports')) {
+        walkBlocks(block.body);
+      } else if (/(?:^|;)\s*position\s*:\s*(?:sticky|fixed)\b/i.test(block.body)) {
+        for (const sel of splitSelectorList(block.prelude)) found.add(sel);
+      }
+    }
+  }
+  walkBlocks(css);
+  return found;
+}
+
+function findMissingPrintStickyFixedSelectors(cssByFile, printBody, allowlist = PRINT_STICKY_FIXED_ALLOWLIST) {
+  const hidden = extractPrintHiddenSelectors(printBody);
+  const missing = [];
+  for (const [rel, css] of Object.entries(cssByFile)) {
+    for (const sel of collectStickyFixedSelectors(css)) {
+      if (!allowlist.has(sel) && !hidden.has(sel)) {
+        missing.push(`${rel}: ${sel}`);
+      }
+    }
+  }
+  return missing;
+}
+
 test('@media print consolidates ink-safe light-paper tokens and hides navigation chrome', () => {
   const globals = stripComments(readFileSync(join(ROOT, 'app/globals.css'), 'utf8'));
   const printBlocks = parseTopLevelBlocks(globals).filter((b) => /^@media\s+print\b/.test(b.prelude));
@@ -1231,14 +1341,49 @@ test('@media print consolidates ink-safe light-paper tokens and hides navigation
   const printBody = printBlocks[0].body;
 
   // Resets dark-mode tokens for both explicit [data-theme="dark"] and OS prefers-color-scheme: dark.
-  assert.match(printBody, /\[data-theme="dark"\]/, '@media print resets [data-theme="dark"] tokens');
-  assert.match(printBody, /:root:not\(\[data-theme="light"\]\)/, '@media print resets OS dark-mode tokens');
-  assert.match(printBody, /--bg\s*:\s*#FFFFFF\s*;/i, '@media print resets --bg to white');
-  assert.match(printBody, /--surface\s*:\s*#FFFFFF\s*;/i, '@media print resets --surface to white');
-  assert.match(printBody, /--ink\s*:\s*#15171C\s*;/i, '@media print resets --ink to dark ink');
+  const resetBlock = findPrintTokenResetBlock(printBody);
+  assert.ok(resetBlock, '@media print defines a token reset block for :root, [data-theme="dark"], and :root:not([data-theme="light"])');
+  const printVars = parseVars(resetBlock.body);
+  assert.equal(printVars['--bg']?.toUpperCase(), '#FFFFFF', '@media print resets --bg to white');
+  assert.equal(printVars['--surface']?.toUpperCase(), '#FFFFFF', '@media print resets --surface to white');
+  assert.equal(printVars['--ink']?.toUpperCase(), '#15171C', '@media print resets --ink to dark ink');
+  assert.equal(printVars['--stem-highlight']?.toUpperCase(), '#FEF3C7', '@media print resets --stem-highlight to pale amber');
+  assert.ok(
+    contrastRatio(printVars['--ink'], printVars['--stem-highlight']) >= 16,
+    'Printed --ink on --stem-highlight must meet >= 16:1 contrast',
+  );
+  assert.match(printBody, /print-color-adjust\s*:\s*exact/, '@media print preserves print-color-adjust: exact');
 
-  // Hides core navigation chrome, action bars, and guide-only selectors.
+  // Dynamic dark-token parity: every non-exempt custom property overridden in dark or high-contrast dark blocks is reset in @media print.
+  const missingTokens = findMissingPrintTokens(tokenBlock(), printBody);
+  assert.deepEqual(
+    missingTokens,
+    [],
+    `Dark-mode token(s) missing from @media print reset block (reset them or document in PRINT_TOKEN_ALLOWLIST):\n${missingTokens.join('\n')}`,
+  );
+
+  // Structural sticky/fixed selector parity across app/globals.css and app/styles/*.css.
+  const printScanFiles = [
+    'app/globals.css',
+    ...readdirSync(join(ROOT, 'app/styles'))
+      .filter((name) => name.endsWith('.css'))
+      .sort()
+      .map((name) => join('app/styles', name)),
+  ];
+  const cssByFile = Object.fromEntries(
+    printScanFiles.map((rel) => [rel, stripComments(readFileSync(join(ROOT, rel), 'utf8'))]),
+  );
+  const missingStickyFixed = findMissingPrintStickyFixedSelectors(cssByFile, printBody);
+  assert.deepEqual(
+    missingStickyFixed,
+    [],
+    `Sticky/fixed selector(s) missing from @media print display: none !important (hide them or document in PRINT_STICKY_FIXED_ALLOWLIST):\n${missingStickyFixed.join('\n')}`,
+  );
+
+  // Hides all 14 legacy selectors and all 16 newly audited chrome/overlay/toolbar selectors.
+  const hiddenSelectors = extractPrintHiddenSelectors(printBody);
   for (const sel of [
+    // Legacy 14 selectors
     '.ui-appbar',
     '.ui-nav',
     '.pwa-banner',
@@ -1246,13 +1391,80 @@ test('@media print consolidates ink-safe light-paper tokens and hides navigation
     '.home-actions',
     '.student-cta',
     '.detail-back',
+    '.detail-actions',
+    '.detail-header__action',
     '.tip-slip',
     '.first-q-note',
     '.onboard__topbar',
     '.onboard__actions',
     '.guide__footer',
+    // Focus question chrome
+    '.q2-header',
+    '.q2-sticky',
+    '.et-drawer',
+    '.et-calc-popover',
+    // Shared overlays and sticky bars
+    '.ui-sheet',
+    '.ui-toast-region',
+    '.student-sticky',
+    '.mp-mock-bar',
+    '.mp-review-filters',
+    // Bank, saved, notes, and log toolbars
+    '.rd-bank-search',
+    '.rd-saved-toolbar',
+    '.rd-notes-toolbar',
+    '.rd-log-sticky',
+    // Mark sheet controls and onboarding overlay
+    '.ms2-drill-actions',
+    '.ms2-trend__chips',
+    '.tour',
   ]) {
-    assert.ok(printBody.includes(sel), `@media print must hide ${sel}`);
+    assert.ok(hiddenSelectors.has(sel), `@media print must hide ${sel} with display: none !important`);
   }
   assert.match(printBody, /max-width\s*:\s*none\s*!important/, '@media print removes main max-width cap');
+});
+
+test('@media print parity guards catch missing dark tokens and unhidden sticky/fixed selectors in negative fixtures', () => {
+  const fixtureTokenCss = `
+    [data-theme="dark"] {
+      --bg: #111318;
+      --stem-highlight: #423718;
+      --scrim: rgb(0 0 0 / .6);
+    }
+    @media (prefers-contrast: more) {
+      [data-theme="dark"] {
+        --stem-highlight: #5C4B16;
+      }
+    }
+  `;
+  const incompletePrintBody = `
+    :root,
+    [data-theme="dark"],
+    :root:not([data-theme="light"]) {
+      --bg: #FFFFFF;
+    }
+    .ui-nav {
+      display: none !important;
+    }
+  `;
+  assert.deepEqual(
+    findMissingPrintTokens(fixtureTokenCss, incompletePrintBody),
+    ['--stem-highlight'],
+    'Token parity guard must flag dark-mode --stem-highlight when omitted from @media print',
+  );
+
+  const fixtureCssByFile = {
+    'app/globals.css': `
+      .ui-nav { position: fixed; bottom: 0; }
+      .mp-quiz-split__left { position: sticky; top: 0; }
+    `,
+    'app/styles/redesign-screens.css': `
+      .rd-log-sticky { position: sticky; bottom: 0; }
+    `,
+  };
+  assert.deepEqual(
+    findMissingPrintStickyFixedSelectors(fixtureCssByFile, incompletePrintBody),
+    ['app/styles/redesign-screens.css: .rd-log-sticky'],
+    'Sticky/fixed selector guard must flag unhidden sticky/fixed chrome while respecting the allowlist',
+  );
 });
