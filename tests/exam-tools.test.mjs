@@ -242,6 +242,41 @@ test('LabReferencePanel reuses SegmentedTabs, FocusHeader groups actions, and CS
   assert.match(css, /\.student-main:has\(\.student-sticky\)\s+\.et-calc-popover\s*\{[^}]*bottom:\s*calc\(var\(--sticky-footer-h,\s*132px\)\s*\+\s*var\(--space-3\)\)/);
 });
 
+test('exam-tool overlays declare dvh height fallbacks, scroll containment, and close-button active feedback', () => {
+  const css = src('app/styles/redesign-question.css');
+
+  const labListBlock = css.match(/(?:^|\n)\.et-lab-list\s*\{([^}]*)\}/)?.[1] ?? '';
+  assert.ok(labListBlock, 'Expected .et-lab-list rule in app/styles/redesign-question.css');
+  assert.match(labListBlock, /overscroll-behavior\s*:\s*contain\s*;/);
+
+  const sheetLabListBlock = css.match(/\.et-sheet\s+\.et-lab-list\s*\{([^}]*)\}/)?.[1] ?? '';
+  assert.ok(sheetLabListBlock, 'Expected .et-sheet .et-lab-list rule in app/styles/redesign-question.css');
+  assert.match(sheetLabListBlock, /max-height\s*:\s*55vh\s*;\s*max-height\s*:\s*55dvh\s*;/);
+
+  const calcPopoverBlock = css.match(/(?:^|\n)\.et-calc-popover\s*\{([^}]*)\}/)?.[1] ?? '';
+  assert.ok(calcPopoverBlock, 'Expected .et-calc-popover rule in app/styles/redesign-question.css');
+  assert.match(
+    calcPopoverBlock,
+    /max-height\s*:\s*calc\(100vh\s*-\s*var\(--nav-h\)\s*-\s*var\(--space-6\)\)\s*;\s*max-height\s*:\s*calc\(100dvh\s*-\s*var\(--nav-h\)\s*-\s*var\(--space-6\)\)\s*;/,
+  );
+
+  const stickyCalcPopoverBlock =
+    css.match(/\.student-main:has\(\.student-sticky\)\s+\.et-calc-popover\s*\{([^}]*)\}/)?.[1] ?? '';
+  assert.ok(stickyCalcPopoverBlock, 'Expected .student-main:has(.student-sticky) .et-calc-popover rule');
+  assert.match(
+    stickyCalcPopoverBlock,
+    /max-height\s*:\s*calc\(100vh\s*-\s*var\(--nav-h\)\s*-\s*var\(--sticky-footer-h,\s*132px\)\s*-\s*var\(--space-5\)\)\s*;\s*max-height\s*:\s*calc\(100dvh\s*-\s*var\(--nav-h\)\s*-\s*var\(--sticky-footer-h,\s*132px\)\s*-\s*var\(--space-5\)\)\s*;/,
+  );
+
+  const calcBodyBlock = css.match(/(?:^|\n)\.et-calc-body\s*\{([^}]*)\}/)?.[1] ?? '';
+  assert.ok(calcBodyBlock, 'Expected .et-calc-body rule in app/styles/redesign-question.css');
+  assert.match(calcBodyBlock, /overscroll-behavior\s*:\s*contain\s*;/);
+
+  const closeActiveBlock = css.match(/\.et-panel-close:active\s*\{([^}]*)\}/)?.[1] ?? '';
+  assert.ok(closeActiveBlock, 'Expected .et-panel-close:active rule in app/styles/redesign-question.css');
+  assert.match(closeActiveBlock, /transform\s*:\s*translateY\(1px\)\s*;/);
+});
+
 test('exam-tools-a11y gates Shift+L and Shift+C by shortcutsEnabled while keeping Escape active', () => {
   assert.deepEqual(getExamToolKeyShortcuts(true), {labs: 'Shift+L', calc: 'Shift+C'});
   assert.deepEqual(getExamToolKeyShortcuts(false), {labs: undefined, calc: undefined});

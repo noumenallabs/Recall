@@ -1256,3 +1256,41 @@ test('@media print consolidates ink-safe light-paper tokens and hides navigation
   }
   assert.match(printBody, /max-width\s*:\s*none\s*!important/, '@media print removes main max-width cap');
 });
+
+test('.ui-sheet hardens mobile viewport sizing, safe-area padding, scroll containment, and close-button feedback', () => {
+  const globals = stripComments(readFileSync(join(ROOT, 'app/globals.css'), 'utf8'));
+  const sheetBlock = globals.match(/\.ui-sheet\s*\{([^}]*)\}/)?.[1] ?? '';
+  assert.ok(sheetBlock, 'Expected .ui-sheet rule in app/globals.css');
+  assert.match(
+    sheetBlock,
+    /max-height\s*:\s*85vh\s*;\s*max-height\s*:\s*85dvh\s*;/,
+    '.ui-sheet must declare max-height: 85vh followed by max-height: 85dvh',
+  );
+  assert.match(
+    sheetBlock,
+    /overscroll-behavior\s*:\s*contain\s*;/,
+    '.ui-sheet must declare overscroll-behavior: contain',
+  );
+
+  const bodyBlock = globals.match(/\.ui-sheet__body\s*\{([^}]*)\}/)?.[1] ?? '';
+  assert.ok(bodyBlock, 'Expected .ui-sheet__body rule in app/globals.css');
+  assert.match(
+    bodyBlock,
+    /padding\s*:\s*0\s+var\(--space-5\)\s+calc\(var\(--space-5\)\s*\+\s*env\(safe-area-inset-bottom,\s*0px\)\)\s*;/,
+    '.ui-sheet__body must include env(safe-area-inset-bottom, 0px) in bottom padding',
+  );
+  assert.match(
+    bodyBlock,
+    /overscroll-behavior\s*:\s*contain\s*;/,
+    '.ui-sheet__body must declare overscroll-behavior: contain',
+  );
+
+  const closeHoverBlock = globals.match(/\.ui-sheet__close:hover\s*\{([^}]*)\}/)?.[1] ?? '';
+  assert.ok(closeHoverBlock, 'Expected .ui-sheet__close:hover rule in app/globals.css');
+  assert.match(closeHoverBlock, /background\s*:\s*var\(--surface-2\)\s*;/);
+  assert.match(closeHoverBlock, /color\s*:\s*var\(--ink\)\s*;/);
+
+  const closeActiveBlock = globals.match(/\.ui-sheet__close:active\s*\{([^}]*)\}/)?.[1] ?? '';
+  assert.ok(closeActiveBlock, 'Expected .ui-sheet__close:active rule in app/globals.css');
+  assert.match(closeActiveBlock, /transform\s*:\s*translateY\(1px\)\s*;/);
+});
