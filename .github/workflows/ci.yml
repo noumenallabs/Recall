@@ -154,10 +154,15 @@ jobs:
           retention-days: 1
 
   test-and-typecheck:
+    name: test-and-typecheck (${{ matrix.shard }}/4)
     needs: [changes]
     if: needs.changes.outputs.app == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -186,8 +191,11 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run typecheck
-      - run: npm test
+      - name: Run typecheck
+        if: matrix.shard == 1
+        run: npm run typecheck
+      - name: Run unit and integration tests (shard ${{ matrix.shard }}/4)
+        run: node --test --test-shard="${{ matrix.shard }}/4" tests/*.test.mjs
 
   native-pg:
     needs: [changes]
