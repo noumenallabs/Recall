@@ -385,3 +385,39 @@ test('SettingsForm flushes pending numeric saves on blur, pagehide, visibilitych
   assert.match(settings, /addEventListener\('pagehide'/);
   assert.match(settings, /addEventListener\('visibilitychange'/);
 });
+
+test('practice live stopwatch and reveal pace badge wire ReadingControlsButton, QuizFlow, PracticeSessionShell, FocusHeader, and QuestionView', () => {
+  const readingBtn = src('components/student/ReadingControlsButton.tsx');
+  assert.match(readingBtn, /useSyncExternalStore\(subscribeReadingPrefs,\s*readShowTimerPref,/);
+  assert.match(readingBtn, /<p className="q2-reading__label">Timer<\/p>/);
+  assert.match(readingBtn, /label="Timer"/);
+  assert.match(readingBtn, /writeShowTimerPref/);
+
+  const quiz = src('components/student/QuizFlow.tsx');
+  assert.match(quiz, /useSyncExternalStore\(subscribeReadingPrefs,\s*readShowTimerPref,/);
+  assert.match(quiz, /const \[liveElapsedMs,\s*setLiveElapsedMs\] = useState\(0\)/);
+  assert.match(quiz, /const \[revealedElapsedMs,\s*setRevealedElapsedMs\] = useState<number \| null>\(null\)/);
+  assert.match(quiz, /if \(!questionActive \|\| !showTimer\) return;/);
+  assert.match(quiz, /document\.visibilityState === 'hidden'/);
+  assert.match(quiz, /setRevealedElapsedMs\(elapsedMs\)/);
+  assert.match(quiz, /elapsedMs=\{showTimer \? \(reveal \? \(revealedElapsedMs \?\? liveElapsedMs\) : liveElapsedMs\) : null\}/);
+  assert.match(quiz, /targetSeconds=\{getTargetSeconds\(exam\)\}/);
+  assert.match(quiz, /revealedElapsedMs=\{revealedElapsedMs\}/);
+
+  const shell = src('components/student/PracticeSessionShell.tsx');
+  assert.match(shell, /elapsedMs\?:\s*number \| null/);
+  assert.match(shell, /targetSeconds\?:\s*number/);
+  assert.match(shell, /revealedElapsedMs\?:\s*number \| null/);
+  assert.match(shell, /<FocusHeader[\s\S]*elapsedMs=\{elapsedMs\}[\s\S]*targetSeconds=\{targetSeconds\}/);
+  assert.match(shell, /<QuestionView[\s\S]*elapsedMs=\{revealedElapsedMs\}/);
+
+  const header = src('components/student/FocusHeader.tsx');
+  assert.match(header, /formatQuestionDuration/);
+  assert.match(header, /className="q2-header__timer ui-num"/);
+  assert.match(header, /data-overtime=\{isOvertime \? 'true' : undefined\}/);
+
+  const qv = src('components/student/QuestionView.tsx');
+  assert.match(qv, /formatPaceBadge\(elapsedMs,\s*getTargetSeconds\(exam\)/);
+  assert.match(qv, /className="mp-review-badge q2-pace-badge ui-small ui-num"/);
+  assert.match(qv, /data-pace=\{paceBadge\.pace\}/);
+});

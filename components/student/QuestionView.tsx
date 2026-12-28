@@ -9,6 +9,7 @@ import type {Confidence, ConfidencePreview} from '../ui/ConfidenceStrip';
 import type {OptionState} from '../ui/OptionButton';
 import type {Graded, StemFinding} from '../../lib/traps';
 import type {BookmarkTag} from '../../lib/bookmark-tags';
+import {formatPaceBadge, getTargetSeconds} from '../../lib/pacing';
 import {segmentStemText, type TextRange} from '../../lib/question-tools';
 import {BookmarkTagBar} from './BookmarkTagBar';
 import {formatDay} from './format';
@@ -62,6 +63,8 @@ type QuestionViewProps = {
   onCreateTag?: (label: string) => Promise<{ok: true; tag: BookmarkTag} | {ok: false; message: string}>;
   /** Sync badge for offline-queued vs saved answers (Phase 1 §4.11). */
   syncState?: 'saved' | 'local' | null;
+  /** Final active question time in ms for the reveal pace badge. */
+  elapsedMs?: number | null;
   /** Set after the answer is checked. Shows the verdict and the rationales. */
   reveal: GradeFeedback | null;
   /** When true, QuizFlow renders the sticky-bar Sources / Report controls and toggles open panels via props. */
@@ -248,6 +251,7 @@ export function QuestionView({
   onToggleTag,
   onCreateTag,
   syncState = null,
+  elapsedMs = null,
   reveal,
   externalMetaControls = false,
   sourcesOpen = false,
@@ -351,6 +355,9 @@ export function QuestionView({
   const optionShares = reveal?.optionShares && reveal.optionShares.attempts >= 50 ? reveal.optionShares : null;
   const shareByIndex = new Map((optionShares?.shares ?? []).map((s) => [s.optionIndex, s.pct]));
   const findings = reveal?.findings && reveal.findings.length > 0 ? reveal.findings : null;
+  const paceBadge = reveal
+    ? formatPaceBadge(elapsedMs, getTargetSeconds(exam), reveal.correct ? 'correct' : 'wrong')
+    : null;
 
   return (
     <div className={`q2-question mp-quiz-split${reveal ? ' q2-question--revealed' : ''}`}>
@@ -374,6 +381,11 @@ export function QuestionView({
                 </span>
               </p>
               <div className="student-actions-row">
+                {paceBadge ? (
+                  <span className="mp-review-badge q2-pace-badge ui-small ui-num" data-pace={paceBadge.pace}>
+                    {paceBadge.label}
+                  </span>
+                ) : null}
                 {syncState ? (
                   <span className="mp-sync-pill" data-state={syncState}>
                     {syncState === 'local' ? 'On this phone' : 'Synced'}

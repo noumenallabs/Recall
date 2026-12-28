@@ -64,6 +64,33 @@
   white-space: nowrap;
 }
 
+.q2-header__timer {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px var(--space-2);
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+  flex: none;
+}
+
+.q2-header__timer[data-overtime="true"] {
+  border-color: var(--trap);
+  background: var(--trap-soft);
+  color: var(--trap);
+}
+
+.q2-pace-badge {
+  white-space: nowrap;
+}
+
 .q2-header__actions {
   display: inline-flex;
   align-items: center;
@@ -170,6 +197,10 @@
   width: 100%;
   border: 1px solid var(--control-border);
   background: var(--bg);
+}
+
+.q2-reading__segmented--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .q2-reading__segmented .ui-segmented__item {
@@ -847,6 +878,10 @@
   .q2-header__count {
     min-width: auto;
     font-size: var(--text-xs);
+  }
+  .q2-header__timer {
+    padding: 2px 6px;
+    gap: 3px;
   }
   .q2-header__actions {
     gap: var(--space-1);
