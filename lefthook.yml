@@ -5,6 +5,10 @@ pre-commit:
       glob:
         - "app/**"
         - "components/**"
+        - "DESIGN.md"
+        - "lib/preview-routes.ts"
+        - "public/help-tour/index.html"
+        - "video/src/**"
         - "tests/design-tokens.test.mjs"
       run: node --test tests/design-tokens.test.mjs
     ux-contracts:
@@ -19,6 +23,22 @@ pre-commit:
         - ".github/**"
         - "tests/workflow-pinning.test.mjs"
       run: node --test tests/workflow-pinning.test.mjs
+    deploy-workflow:
+      glob:
+        - ".github/workflows/deploy.yml"
+        - "tests/deploy-workflow.test.mjs"
+      run: node --test tests/deploy-workflow.test.mjs
+    setup-playwright-action:
+      glob:
+        - ".github/actions/setup-playwright/action.yml"
+        - ".github/workflows/ci.yml"
+        - "tests/setup-playwright-action.test.mjs"
+      run: node --test tests/setup-playwright-action.test.mjs
+    lefthook-config:
+      glob:
+        - "lefthook.yml"
+        - "tests/lefthook-config.test.mjs"
+      run: node --test tests/lefthook-config.test.mjs
     typecheck:
       glob:
         - "*.{ts,tsx}"

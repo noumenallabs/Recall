@@ -59,6 +59,8 @@ node --test tests/design-tokens.test.mjs
 node --test tests/ux-contracts.test.mjs
 node --test tests/workflow-pinning.test.mjs
 node --test tests/deploy-workflow.test.mjs
+node --test tests/setup-playwright-action.test.mjs
+node --test tests/lefthook-config.test.mjs
 npm run typecheck
 ```
 
