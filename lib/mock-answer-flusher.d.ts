@@ -1,13 +1,25 @@
 import type {MockAnswerInput, ServerMockItem, ServerMockSection} from './traps';
 
-export type MockFlushResult = {ok: true} | {ok: false; message: string; sessionExpired?: boolean};
+export type MockErrorCode =
+  | 'section_deadline_passed'
+  | 'mock_deadline_passed'
+  | 'section_locked'
+  | 'mock_paused'
+  | 'mock_submitted'
+  | 'mock_discarded'
+  | 'mock_not_found';
 
-export type MockSyncStatus = 'synced' | 'saving' | 'unsaved' | 'session_expired';
+export type MockFlushResult =
+  | {ok: true}
+  | {ok: false; message: string; sessionExpired?: boolean; mockErrorCode?: MockErrorCode};
+
+export type MockSyncStatus = 'synced' | 'saving' | 'unsaved' | 'session_expired' | 'terminal_error';
 
 export interface MockSyncState {
   status: MockSyncStatus;
   pendingCount: number;
   lastError: string | null;
+  mockErrorCode: MockErrorCode | null;
 }
 
 export interface MockAnswerFlusher {
@@ -21,7 +33,11 @@ export interface MockAnswerFlusher {
   hasInFlight(): boolean;
 }
 
+export function isTerminalMockErrorCode(code?: unknown): code is MockErrorCode;
+
 export function isMockDeadlineError(message?: string): boolean;
+
+export function canProceedPastFlushFailure(result: MockFlushResult | null | undefined): boolean;
 
 export function mockDraftStorageKey(sessionId: string, profileScope?: string | null): string;
 
@@ -44,7 +60,12 @@ export function mergeMockDraftIntoItems(
 ): {items: ServerMockItem[]; applied: MockAnswerInput[]};
 
 export function createMockAnswerFlusher(options: {
-  saveBatch: (answers: MockAnswerInput[]) => Promise<{ok: boolean; message?: string; sessionExpired?: boolean}>;
+  saveBatch: (answers: MockAnswerInput[]) => Promise<{
+    ok: boolean;
+    message?: string;
+    sessionExpired?: boolean;
+    mockErrorCode?: MockErrorCode;
+  }>;
   debounceMs?: number;
   retryBaseMs?: number;
   maxRetryMs?: number;

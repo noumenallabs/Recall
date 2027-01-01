@@ -10,12 +10,13 @@ import {isAssignableBookmarkTagKey,sanitizeSavedTagFilter,validateBookmarkTagLab
 import {isCustomBlockSize,isValidCustomDuration} from '../lib/custom-block';
 import {isTextSizePref,isThemePref,TEXT_SIZE_COOKIE,THEME_COOKIE,type TextSizePref,type ThemePref} from '../lib/reading-prefs';
 import {normalizeQuestionHighlights,type QuestionHighlights} from '../lib/question-tools';
+import type {MockErrorCode} from '../lib/mock-answer-flusher';
 
 // Every server action validates its input shape before any database call.
 // The database re-checks ownership, ranges and rate limits.
 
 // skippable: this question cannot be answered now; the flow may move past it.
-type Result<T>={ok:true;data:T}|{ok:false;message:string;skippable?:boolean;sessionExpired?:boolean;versionChanged?:boolean;activeMockConflict?:boolean};
+type Result<T>={ok:true;data:T}|{ok:false;message:string;skippable?:boolean;sessionExpired?:boolean;versionChanged?:boolean;activeMockConflict?:boolean;mockErrorCode?:MockErrorCode};
 const hex32=/^[0-9a-f]{32}$/;
 const uuid=/^[a-f\d]{8}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{12}$/i;
 const conceptId=/^[A-Z]{3}-[a-z0-9-]{1,72}$/;
@@ -24,7 +25,7 @@ const text=(v:unknown,max:number)=>typeof v==='string'&&v.trim().length>0&&v.len
 const optKey=(v:unknown):string|null=>typeof v==='string'&&uuid.test(v)?v:null;
 const optInt=(v:unknown,max:number)=>v===null||(Number.isInteger(v)&&(v as number)>=0&&(v as number)<=max);
 
-function fail(error:unknown):{ok:false;message:string;skippable?:boolean;sessionExpired?:boolean;versionChanged?:boolean;activeMockConflict?:boolean}{
+function fail(error:unknown):{ok:false;message:string;skippable?:boolean;sessionExpired?:boolean;versionChanged?:boolean;activeMockConflict?:boolean;mockErrorCode?:MockErrorCode}{
  const code=traps.errorCode(error);
  if(code==='42501')return {ok:false,message:'Your account cannot do that. Sign in again.',sessionExpired:true};
  if(code==='22023')return {ok:false,message:'Check the details and try again.'};
@@ -62,12 +63,23 @@ function fail(error:unknown):{ok:false;message:string;skippable?:boolean;session
    'tag not found':'That tag could not be found.',
    'label already used by a built-in tag':'That name is already used by a built-in label.',
   };
+  const mockErrorCodes:Record<string,MockErrorCode>={
+   'section deadline passed':'section_deadline_passed',
+   'mock deadline passed':'mock_deadline_passed',
+   'section is locked':'section_locked',
+   'mock is paused':'mock_paused',
+   'mock already submitted':'mock_submitted',
+   'mock already discarded':'mock_discarded',
+   'mock session not found':'mock_not_found',
+  };
+  const mockErrorCode=mockErrorCodes[msg];
   return {
    ok:false,
    message:known[msg]??'That is no longer available. Go back to Today and try again.',
    skippable:['item not available','question version changed','answer already saved'].includes(msg),
    versionChanged:msg==='question version changed',
    activeMockConflict:msg==='active mock in progress',
+   ...(mockErrorCode?{mockErrorCode}:{}),
   };
  }
  return {ok:false,message:'Something went wrong. Please try again. Answers that were checked and saved are kept.'};
