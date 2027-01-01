@@ -50,7 +50,7 @@ export function BankNotesTab({
   const [notesNextCursor, setNotesNextCursor] = useState<QuestionNoteCursor | null>(null);
   const [notesHasMore, setNotesHasMore] = useState(false);
   const [notesLoadedScope, setNotesLoadedScope] = useState<string | null>(null);
-  const [notesLoading, setNotesLoading] = useState(false);
+  const [notesLoading, setNotesLoading] = useState(() => notesCount > 0);
   const [notesLoadingMore, setNotesLoadingMore] = useState(false);
   const [notesError, setNotesError] = useState<string | null>(null);
   const [notesRetryCount, setNotesRetryCount] = useState(0);
@@ -99,34 +99,42 @@ export function BankNotesTab({
       query: notesDebouncedQuery || null,
       subject: notesSubject || null,
       limit: PAGE_FETCH_SIZE,
-    }).then((res) => {
-      if (reqId !== notesRequestRef.current) return;
-      setNotesLoading(false);
-      if (!res.ok) {
-        setNotesError(res.message);
-        announceAssertive(res.message);
-        return;
-      }
-      setNotesItems(res.data.items);
-      setNotesTotalMatching(res.data.totalMatching);
-      onNotesCountChange(res.data.totalNotes);
-      setNotesNextCursor(res.data.nextCursor);
-      setNotesHasMore(res.data.hasMore);
-      setNotesLoadedScope(scopeKey);
-      if (res.data.items.length === 0) {
-        if (notesDebouncedQuery) {
-          announcePolite(`No personal notes match “${notesDebouncedQuery}”.`);
-        } else if (notesSubject) {
-          announcePolite(`No personal notes in ${notesSubject}.`);
-        } else {
-          announcePolite('No personal notes found.');
+    })
+      .then((res) => {
+        if (reqId !== notesRequestRef.current) return;
+        setNotesLoading(false);
+        if (!res.ok) {
+          setNotesError(res.message);
+          announceAssertive(res.message);
+          return;
         }
-      } else {
-        announcePolite(
-          `Loaded ${res.data.items.length} of ${res.data.totalMatching} personal ${res.data.totalMatching === 1 ? 'note' : 'notes'}.`,
-        );
-      }
-    });
+        setNotesItems(res.data.items);
+        setNotesTotalMatching(res.data.totalMatching);
+        onNotesCountChange(res.data.totalNotes);
+        setNotesNextCursor(res.data.nextCursor);
+        setNotesHasMore(res.data.hasMore);
+        setNotesLoadedScope(scopeKey);
+        if (res.data.items.length === 0) {
+          if (notesDebouncedQuery) {
+            announcePolite(`No personal notes match “${notesDebouncedQuery}”.`);
+          } else if (notesSubject) {
+            announcePolite(`No personal notes in ${notesSubject}.`);
+          } else {
+            announcePolite('No personal notes found.');
+          }
+        } else {
+          announcePolite(
+            `Loaded ${res.data.items.length} of ${res.data.totalMatching} personal ${res.data.totalMatching === 1 ? 'note' : 'notes'}.`,
+          );
+        }
+      })
+      .catch(() => {
+        if (reqId !== notesRequestRef.current) return;
+        const msg = 'Could not load personal notes. Try again.';
+        setNotesLoading(false);
+        setNotesError(msg);
+        announceAssertive(msg);
+      });
   }, [notesSubject, notesDebouncedQuery, notesLoadedScope, notesCount, act, ctxActions, notesRetryCount, announcePolite, announceAssertive, onNotesCountChange]);
 
   // Restore focus cleanly after clearing a note.
@@ -157,37 +165,48 @@ export function BankNotesTab({
     setNotesError(null);
     announcePolite('Loading more personal notes…');
 
-    const res = await searchNotes({
-      query: notesDebouncedQuery || null,
-      subject: notesSubject || null,
-      afterUpdatedAt: notesNextCursor.updatedAt,
-      afterItemId: notesNextCursor.itemId,
-      limit: PAGE_FETCH_SIZE,
-    });
+    try {
+      const res = await searchNotes({
+        query: notesDebouncedQuery || null,
+        subject: notesSubject || null,
+        afterUpdatedAt: notesNextCursor.updatedAt,
+        afterItemId: notesNextCursor.itemId,
+        limit: PAGE_FETCH_SIZE,
+      });
 
-    if (reqId !== notesRequestRef.current) return;
-    setNotesLoadingMore(false);
-    if (!res.ok) {
-      setNotesError(res.message);
-      return;
+      if (reqId !== notesRequestRef.current) return;
+      if (!res.ok) {
+        setNotesError(res.message);
+        announceAssertive(res.message);
+        return;
+      }
+
+      const seen = new Set(notesItemsRef.current.map((item) => item.itemId));
+      const addedCount = res.data.items.filter((item) => !seen.has(item.itemId)).length;
+      setNotesItems((prev) => {
+        const prevSeen = new Set(prev.map((item) => item.itemId));
+        const added = res.data.items.filter((item) => !prevSeen.has(item.itemId));
+        return [...prev, ...added];
+      });
+      setNotesTotalMatching(res.data.totalMatching);
+      onNotesCountChange(res.data.totalNotes);
+      setNotesNextCursor(res.data.nextCursor);
+      setNotesHasMore(res.data.hasMore);
+      announcePolite(
+        addedCount > 0
+          ? `Loaded ${addedCount} more personal ${addedCount === 1 ? 'note' : 'notes'}.`
+          : 'No more personal notes to load.',
+      );
+    } catch {
+      if (reqId !== notesRequestRef.current) return;
+      const msg = 'Could not load more personal notes. Try again.';
+      setNotesError(msg);
+      announceAssertive(msg);
+    } finally {
+      if (reqId === notesRequestRef.current) {
+        setNotesLoadingMore(false);
+      }
     }
-
-    const seen = new Set(notesItemsRef.current.map((item) => item.itemId));
-    const addedCount = res.data.items.filter((item) => !seen.has(item.itemId)).length;
-    setNotesItems((prev) => {
-      const prevSeen = new Set(prev.map((item) => item.itemId));
-      const added = res.data.items.filter((item) => !prevSeen.has(item.itemId));
-      return [...prev, ...added];
-    });
-    setNotesTotalMatching(res.data.totalMatching);
-    onNotesCountChange(res.data.totalNotes);
-    setNotesNextCursor(res.data.nextCursor);
-    setNotesHasMore(res.data.hasMore);
-    announcePolite(
-      addedCount > 0
-        ? `Loaded ${addedCount} more personal ${addedCount === 1 ? 'note' : 'notes'}.`
-        : 'No more personal notes to load.',
-    );
   }
 
   async function handleSaveNote(itemId: string, text: string): Promise<boolean> {
@@ -253,17 +272,23 @@ export function BankNotesTab({
     ? `/bank/practice?custom=1&sources=noted&subjects=${encodeURIComponent(notesSubject)}`
     : '/bank/practice?custom=1&sources=noted';
 
-  const notesPracticeDisabled =
-    notesTotalMatching === 0 || (notesLoading && notesItems.length === 0) || Boolean(notesError);
+  const notesLoadedSubject =
+    notesLoadedScope === null ? null : notesLoadedScope.slice(0, notesLoadedScope.indexOf('\0'));
+  const notesSubjectScopePending =
+    (notesCount > 0 || Boolean(notesSubject)) &&
+    (notesLoadedSubject !== notesSubject || (notesLoading && !notesDebouncedQuery));
+  const hasPracticeableNotes = notesDebouncedQuery ? notesCount > 0 : notesTotalMatching > 0;
 
-  const notesPracticeLabel =
-    notesDebouncedQuery && notesTotalMatching > 0
-      ? notesSubject
-        ? `Practise all noted in ${notesSubject}`
-        : `Practise all noted (${n(notesCount)})`
-      : notesSubject
-        ? `Practise noted in ${notesSubject}`
-        : `Practise noted (${n(notesCount)})`;
+  const notesPracticeDisabled =
+    !hasPracticeableNotes || notesSubjectScopePending || Boolean(notesError);
+
+  const notesPracticeLabel = notesDebouncedQuery
+    ? notesSubject
+      ? `Practise all noted in ${notesSubject}`
+      : `Practise all noted (${n(notesCount)})`
+    : notesSubject
+      ? `Practise noted in ${notesSubject}`
+      : `Practise noted (${n(notesCount)})`;
 
   return (
     <section
@@ -355,6 +380,7 @@ export function BankNotesTab({
                 loading={notesLoading}
                 onClick={() => {
                   setNotesError(null);
+                  setNotesLoading(true);
                   setNotesLoadedScope(null);
                   setNotesRetryCount((c) => c + 1);
                 }}
@@ -368,7 +394,7 @@ export function BankNotesTab({
             <p className="rd-meta rd-bank-empty">
               {notesDebouncedQuery ? 'Searching personal notes…' : 'Loading personal notes…'}
             </p>
-          ) : notesItems.length === 0 ? (
+          ) : notesError && notesItems.length === 0 ? null : notesItems.length === 0 ? (
             <div className="rd-bank-empty">
               <p className="rd-meta">
                 {notesDebouncedQuery

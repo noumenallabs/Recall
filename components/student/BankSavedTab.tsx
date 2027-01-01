@@ -71,7 +71,7 @@ export function BankSavedTab({
   const [savedNextCursor, setSavedNextCursor] = useState<string | null>(null);
   const [savedHasMore, setSavedHasMore] = useState(false);
   const [savedLoadedScope, setSavedLoadedScope] = useState<string | null>(null);
-  const [savedLoading, setSavedLoading] = useState(false);
+  const [savedLoading, setSavedLoading] = useState(() => savedCount > 0);
   const [savedLoadingMore, setSavedLoadingMore] = useState(false);
   const [savedError, setSavedError] = useState<string | null>(null);
   const [savedRetryCount, setSavedRetryCount] = useState(0);
@@ -98,9 +98,13 @@ export function BankSavedTab({
 
   const refreshTagSummary = useCallback(async () => {
     const subjectArg = savedSubject ? [savedSubject] : null;
-    const res = await listBookmarkTagsAction(subjectArg, 'any');
-    if (res.ok && res.data) {
-      setTagSummary(res.data);
+    try {
+      const res = await listBookmarkTagsAction(subjectArg, 'any');
+      if (res.ok && res.data) {
+        setTagSummary(res.data);
+      }
+    } catch {
+      // Tag counts are secondary metadata; ignore transient network rejections.
     }
   }, [listBookmarkTagsAction, savedSubject, setTagSummary]);
 
@@ -109,10 +113,14 @@ export function BankSavedTab({
     if (savedCount === 0) return;
     let alive = true;
     const subjectArg = savedSubject ? [savedSubject] : null;
-    void listBookmarkTagsAction(subjectArg, 'any').then((res) => {
-      if (!alive || !res.ok || !res.data) return;
-      setTagSummary(res.data);
-    });
+    void listBookmarkTagsAction(subjectArg, 'any')
+      .then((res) => {
+        if (!alive || !res.ok || !res.data) return;
+        setTagSummary(res.data);
+      })
+      .catch(() => {
+        // Secondary tag metadata; avoid unhandled promise rejection.
+      });
     return () => {
       alive = false;
     };
@@ -163,10 +171,14 @@ export function BankSavedTab({
         }
         const ids = res.data.items.map((item) => item.itemId);
         if (ids.length > 0) {
-          void getSavedItemTagsAction(ids).then((tagRes) => {
-            if (reqId !== savedRequestRef.current || !tagRes.ok || !tagRes.data) return;
-            setItemTagsByItemId((prev) => ({...prev, ...tagRes.data}));
-          });
+          void getSavedItemTagsAction(ids)
+            .then((tagRes) => {
+              if (reqId !== savedRequestRef.current || !tagRes.ok || !tagRes.data) return;
+              setItemTagsByItemId((prev) => ({...prev, ...tagRes.data}));
+            })
+            .catch(() => {
+              // Secondary tag metadata; avoid unhandled promise rejection.
+            });
         }
         if (res.data.items.length === 0) {
           announcePolite(
@@ -181,6 +193,13 @@ export function BankSavedTab({
             `Loaded ${res.data.items.length} saved ${res.data.items.length === 1 ? 'question' : 'questions'}.`,
           );
         }
+      })
+      .catch(() => {
+        if (reqId !== savedRequestRef.current) return;
+        const msg = 'Could not load saved questions. Try again.';
+        setSavedLoading(false);
+        setSavedError(msg);
+        announceAssertive(msg);
       });
   }, [savedSubject, selectedTags, savedScopeKey, savedLoadedScope, savedCount, savedSeed, savedRetryCount, act, getSavedItemTagsAction, announcePolite, announceAssertive, onSavedCountChange]);
 
@@ -256,44 +275,59 @@ export function BankSavedTab({
     const subjectArg = savedSubject ? [savedSubject] : null;
     const tagsArg = selectedTags.length > 0 ? selectedTags : null;
 
-    const res = await act.bankPageAction({
-      subjects: subjectArg,
-      sources: ['saved'],
-      savedTags: tagsArg,
-      seed: savedSeed,
-      afterHash: cursor.hash,
-      afterId: cursor.id,
-      limit: PAGE_FETCH_SIZE,
-    });
-
-    if (reqId !== savedRequestRef.current) return;
-    setSavedLoadingMore(false);
-    if (!res.ok) {
-      setSavedError(res.message);
-      return;
-    }
-
-    const seen = new Set(savedItemsRef.current.map((item) => item.itemId));
-    const addedCount = res.data.items.filter((item) => !seen.has(item.itemId)).length;
-    setSavedItems((prev) => {
-      const prevSeen = new Set(prev.map((item) => item.itemId));
-      const added = res.data.items.filter((item) => !prevSeen.has(item.itemId));
-      return [...prev, ...added];
-    });
-    const addedIds = res.data.items.map((item) => item.itemId);
-    if (addedIds.length > 0) {
-      void getSavedItemTagsAction(addedIds).then((tagRes) => {
-        if (reqId !== savedRequestRef.current || !tagRes.ok || !tagRes.data) return;
-        setItemTagsByItemId((prev) => ({...prev, ...tagRes.data}));
+    try {
+      const res = await act.bankPageAction({
+        subjects: subjectArg,
+        sources: ['saved'],
+        savedTags: tagsArg,
+        seed: savedSeed,
+        afterHash: cursor.hash,
+        afterId: cursor.id,
+        limit: PAGE_FETCH_SIZE,
       });
+
+      if (reqId !== savedRequestRef.current) return;
+      if (!res.ok) {
+        setSavedError(res.message);
+        announceAssertive(res.message);
+        return;
+      }
+
+      const seen = new Set(savedItemsRef.current.map((item) => item.itemId));
+      const addedCount = res.data.items.filter((item) => !seen.has(item.itemId)).length;
+      setSavedItems((prev) => {
+        const prevSeen = new Set(prev.map((item) => item.itemId));
+        const added = res.data.items.filter((item) => !prevSeen.has(item.itemId));
+        return [...prev, ...added];
+      });
+      const addedIds = res.data.items.map((item) => item.itemId);
+      if (addedIds.length > 0) {
+        void getSavedItemTagsAction(addedIds)
+          .then((tagRes) => {
+            if (reqId !== savedRequestRef.current || !tagRes.ok || !tagRes.data) return;
+            setItemTagsByItemId((prev) => ({...prev, ...tagRes.data}));
+          })
+          .catch(() => {
+            // Secondary tag metadata; avoid unhandled promise rejection.
+          });
+      }
+      setSavedNextCursor(res.data.nextCursor);
+      setSavedHasMore(res.data.hasMore);
+      announcePolite(
+        addedCount > 0
+          ? `Loaded ${addedCount} more saved ${addedCount === 1 ? 'question' : 'questions'}.`
+          : 'No more saved questions to load.',
+      );
+    } catch {
+      if (reqId !== savedRequestRef.current) return;
+      const msg = 'Could not load more saved questions. Try again.';
+      setSavedError(msg);
+      announceAssertive(msg);
+    } finally {
+      if (reqId === savedRequestRef.current) {
+        setSavedLoadingMore(false);
+      }
     }
-    setSavedNextCursor(res.data.nextCursor);
-    setSavedHasMore(res.data.hasMore);
-    announcePolite(
-      addedCount > 0
-        ? `Loaded ${addedCount} more saved ${addedCount === 1 ? 'question' : 'questions'}.`
-        : 'No more saved questions to load.',
-    );
   }
 
   async function handleUnsave(itemId: string) {
@@ -301,44 +335,51 @@ export function BankSavedTab({
     setUnsavingIds((prev) => ({...prev, [itemId]: true}));
     setSavedError(null);
 
-    const res = await act.toggleSavedItemAction(itemId);
+    try {
+      const res = await act.toggleSavedItemAction(itemId);
 
-    setUnsavingIds((prev) => {
-      const next = {...prev};
-      delete next[itemId];
-      return next;
-    });
-
-    if (!res.ok) {
-      setSavedError(res.message);
-      return;
-    }
-    if (!res.data.saved) {
-      const current = savedItemsRef.current;
-      const idx = current.findIndex((item) => item.itemId === itemId);
-      const removedItem = idx >= 0 ? current[idx] : null;
-      const remaining = current.filter((item) => item.itemId !== itemId);
-      if (remaining.length > 0) {
-        const nextFocusItem = remaining[idx] ?? remaining[remaining.length - 1];
-        pendingSavedFocusRef.current = {type: 'item', itemId: nextFocusItem.itemId};
-      } else {
-        pendingSavedFocusRef.current = {type: 'empty'};
+      if (!res.ok) {
+        setSavedError(res.message);
+        announceAssertive(res.message);
+        return;
       }
-      setSavedItems((prev) => prev.filter((item) => item.itemId !== itemId));
-      onSavedCountChange((prev) => Math.max(0, prev - 1));
-      setSavedTotalMatching((prev) => (prev !== null ? Math.max(0, prev - 1) : prev));
-      setItemTagsByItemId((prev) => {
+      if (!res.data.saved) {
+        const current = savedItemsRef.current;
+        const idx = current.findIndex((item) => item.itemId === itemId);
+        const removedItem = idx >= 0 ? current[idx] : null;
+        const remaining = current.filter((item) => item.itemId !== itemId);
+        if (remaining.length > 0) {
+          const nextFocusItem = remaining[idx] ?? remaining[remaining.length - 1];
+          pendingSavedFocusRef.current = {type: 'item', itemId: nextFocusItem.itemId};
+        } else {
+          pendingSavedFocusRef.current = {type: 'empty'};
+        }
+        setSavedItems((prev) => prev.filter((item) => item.itemId !== itemId));
+        onSavedCountChange((prev) => Math.max(0, prev - 1));
+        setSavedTotalMatching((prev) => (prev !== null ? Math.max(0, prev - 1) : prev));
+        setItemTagsByItemId((prev) => {
+          const next = {...prev};
+          delete next[itemId];
+          return next;
+        });
+        if (editingTagsItemId === itemId) setEditingTagsItemId(null);
+        void refreshTagSummary();
+        announcePolite(
+          removedItem
+            ? `Removed ${removedItem.title} from saved questions.`
+            : 'Removed question from saved questions.',
+        );
+      }
+    } catch {
+      const msg = 'Could not remove saved question. Try again.';
+      setSavedError(msg);
+      announceAssertive(msg);
+    } finally {
+      setUnsavingIds((prev) => {
         const next = {...prev};
         delete next[itemId];
         return next;
       });
-      if (editingTagsItemId === itemId) setEditingTagsItemId(null);
-      void refreshTagSummary();
-      announcePolite(
-        removedItem
-          ? `Removed ${removedItem.title} from saved questions.`
-          : 'Removed question from saved questions.',
-      );
     }
   }
 
@@ -485,8 +526,15 @@ export function BankSavedTab({
     return extras.length > 0 ? `${base}&${extras.join('&')}` : base;
   }, [savedSubject, selectedTags]);
 
-  const activeScopedSavedCount =
-    savedTotalMatching !== null ? savedTotalMatching : savedSubject ? tagSummary.totalSaved : savedCount;
+  const savedScopePending = savedCount > 0 && (savedLoading || savedLoadedScope !== savedScopeKey);
+
+  const activeScopedSavedCount = savedScopePending
+    ? null
+    : savedTotalMatching !== null
+      ? savedTotalMatching
+      : savedSubject
+        ? tagSummary.totalSaved
+        : savedCount;
 
   const savedPracticeLabel = useMemo(
     () =>
@@ -500,7 +548,7 @@ export function BankSavedTab({
   );
 
   const savedPracticeDisabled =
-    activeScopedSavedCount === 0 || (savedLoading && savedItems.length === 0) || Boolean(savedError);
+    savedScopePending || activeScopedSavedCount === null || activeScopedSavedCount === 0 || Boolean(savedError);
 
   return (
     <section
@@ -625,6 +673,7 @@ export function BankSavedTab({
                 loading={savedLoading}
                 onClick={() => {
                   setSavedError(null);
+                  setSavedLoading(true);
                   setSavedLoadedScope(null);
                   setSavedRetryCount((c) => c + 1);
                 }}
