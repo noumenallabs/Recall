@@ -198,8 +198,8 @@ test('resolveReviewShortcut mock phase maps options, elimination, confidence, ma
     assert.equal(resolveReviewShortcut({key, defaultPrevented: true}, {...baseState, hasSelection: true}), null);
   }
 
-  // Source-level wiring verification for ServerMockFlow and MockReviewClient
-  const serverMock = src('components/student/ServerMockFlow.tsx');
+  // Source-level wiring verification for MockExamRunner and MockReviewClient
+  const serverMock = src('components/student/MockExamRunner.tsx');
   assert.match(serverMock, /useShortcutsEnabled/);
   assert.match(serverMock, /useReviewShortcuts\(/);
   assert.match(serverMock, /phase:\s*'mock'/);

@@ -166,8 +166,12 @@ test('Trends tab and charts satisfy accessibility, linking, and integration cont
   const tabs = src('components/student/ProgressTabs.tsx');
   assert.match(tabs, /id:\s*'trends'/);
   assert.match(tabs, /label:\s*'Trends'/);
-  assert.match(tabs, /<AccuracyTrend\b/);
-  assert.match(tabs, /<MockScoreTrend\b/);
+  assert.match(tabs, /import\('\.\/ProgressTrendsPanel'\)/);
+  assert.match(tabs, /<LazyTrendsPanel\b/);
+
+  const trendsPanel = src('components/student/ProgressTrendsPanel.tsx');
+  assert.match(trendsPanel, /<AccuracyTrend\b/);
+  assert.match(trendsPanel, /<MockScoreTrend\b/);
 
   const frame = src('components/student/charts/TrendChartFrame.tsx');
   assert.match(frame, /role="img"/);
@@ -199,5 +203,6 @@ test('Trends tab and charts satisfy accessibility, linking, and integration cont
 
   const mockFlow = src('components/student/ServerMockFlow.tsx');
   assert.match(mockFlow, /recentList\.length >= 2/);
-  assert.match(mockFlow, /<MockScoreTrend\b/);
+  assert.match(mockFlow, /import\('\.\/charts\/MockScoreTrend'\)/);
+  assert.match(mockFlow, /<LazyScoreTrend\b/);
 });

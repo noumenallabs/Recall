@@ -1,14 +1,20 @@
 'use client';
 
 import {useEffect, useId, useLayoutEffect, useRef, useState, type MouseEvent} from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import {Check, ChevronDown, Timer, X} from 'lucide-react';
 import {clampElapsedMs, formatQuestionDuration} from '../../lib/pacing';
 import type {SessionMode} from '../svg/ExamPrimitives';
-import {Palette, type PaletteItem} from '../ui/Palette';
-import {Sheet} from '../ui/Sheet';
-import {ExamTools} from './ExamTools';
-import {ReadingControlsButton} from './ReadingControlsButton';
+import type {PaletteItem} from '../ui/Palette';
+import {LazyPanelBoundary} from './LazyPanelBoundary';
+
+const Palette = dynamic(() => import('../ui/Palette').then((mod) => mod.Palette), {ssr: false});
+const Sheet = dynamic(() => import('../ui/Sheet').then((mod) => mod.Sheet), {ssr: false});
+const ExamTools = dynamic(() => import('./ExamTools').then((mod) => mod.ExamTools));
+const ReadingControlsButton = dynamic(
+  () => import('./ReadingControlsButton').then((mod) => mod.ReadingControlsButton),
+);
 
 export type FocusSegmentState = 'done' | 'current' | 'todo';
 
@@ -322,27 +328,29 @@ export function FocusHeader({
         ) : null}
 
         {useSheet ? (
-          <Sheet
-            open={navOpen}
-            onClose={() => setNavOpen(false)}
-            title="Question navigator"
-            className="q2-nav-sheet"
-            fallbackFocusSelector={NAV_SHEET_FALLBACK_FOCUS}
-          >
-            {navOpen ? (
-              <div className="q2-nav-sheet__body">
-                <p className="q2-nav-sheet__meta ui-num">
-                  {done} of {total} done
-                </p>
-                <Palette
-                  items={paletteItems}
-                  currentIndex={activeIndex}
-                  showFilters={false}
-                  onSelect={(targetIndex) => selectQuestion(targetIndex)}
-                />
-              </div>
-            ) : null}
-          </Sheet>
+          <LazyPanelBoundary silent>
+            <Sheet
+              open={navOpen}
+              onClose={() => setNavOpen(false)}
+              title="Question navigator"
+              className="q2-nav-sheet"
+              fallbackFocusSelector={NAV_SHEET_FALLBACK_FOCUS}
+            >
+              {navOpen ? (
+                <div className="q2-nav-sheet__body">
+                  <p className="q2-nav-sheet__meta ui-num">
+                    {done} of {total} done
+                  </p>
+                  <Palette
+                    items={paletteItems}
+                    currentIndex={activeIndex}
+                    showFilters={false}
+                    onSelect={(targetIndex) => selectQuestion(targetIndex)}
+                  />
+                </div>
+              ) : null}
+            </Sheet>
+          </LazyPanelBoundary>
         ) : null}
       </div>
     );
@@ -379,8 +387,14 @@ export function FocusHeader({
       ) : null}
       {!segmented ? timerPill : null}
       <div className="q2-header__actions">
-        <ReadingControlsButton />
-        {toolsVisible ? <ExamTools /> : null}
+        <LazyPanelBoundary silent>
+          <ReadingControlsButton />
+        </LazyPanelBoundary>
+        {toolsVisible ? (
+          <LazyPanelBoundary silent>
+            <ExamTools />
+          </LazyPanelBoundary>
+        ) : null}
       </div>
     </header>
   );

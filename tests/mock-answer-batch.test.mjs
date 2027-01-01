@@ -309,7 +309,7 @@ test('editing a question and navigating to an already-visited question flushes t
 });
 
 test('source-level regression guards: submit flush barrier, visibility flush, unvisited nav guard, and no blind retry', () => {
-  const flow = readFileSync(new URL('../components/student/ServerMockFlow.tsx', import.meta.url), 'utf8');
+  const flow = readFileSync(new URL('../components/student/MockExamRunner.tsx', import.meta.url), 'utf8');
   assert.match(flow, /createMockAnswerFlusher/);
   assert.match(flow, /flusherRef\.current\?\.drain\(\)/);
   assert.match(flow, /visibilitychange/);

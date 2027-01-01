@@ -194,9 +194,9 @@ test('review and practice shortcuts pause when calculator or lab search has focu
   }
 });
 
-test('FocusHeader and ServerMockFlow render ExamTools without breaking offline client-side rules', () => {
+test('FocusHeader and MockExamRunner render ExamTools without breaking offline client-side rules', () => {
   assert.match(src('components/student/FocusHeader.tsx'), /<ExamTools\s*\/>/);
-  assert.match(src('components/student/ServerMockFlow.tsx'), /<ExamTools\s*\/>/);
+  assert.match(src('components/student/MockExamRunner.tsx'), /<ExamTools\s*\/>/);
 
   const examToolsSrc = src('components/student/ExamTools.tsx');
   assert.match(examToolsSrc, /useShortcutsEnabled/);

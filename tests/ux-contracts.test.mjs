@@ -20,11 +20,13 @@ test('the timed mock is graded on the server with no client answer keys', () => 
   assert.match(mockPage, /ServerMockFlow/);
   assert.match(mockPage, /activeMock/);
   const mockFlow = src('components/student/ServerMockFlow.tsx');
+  const mockRunner = src('components/student/MockExamRunner.tsx');
   assert.match(mockFlow, /startMockAction/);
-  assert.match(mockFlow, /saveMockAnswersAction/);
-  assert.match(mockFlow, /advanceMockSectionAction/);
-  assert.match(mockFlow, /submitMockAction/);
+  assert.match(mockRunner, /saveMockAnswersAction/);
+  assert.match(mockRunner, /advanceMockSectionAction/);
+  assert.match(mockRunner, /submitMockAction/);
   assert.doesNotMatch(mockFlow, /answerKeyByItemId|scoreMockSession/);
+  assert.doesNotMatch(mockRunner, /answerKeyByItemId|scoreMockSession/);
   const bottomNav = src('components/ui/BottomNav.tsx');
   assert.doesNotMatch(bottomNav, /href:\s*'\/mock'/);
   assert.doesNotMatch(bottomNav, /href:\s*'\/log'/);
@@ -485,7 +487,7 @@ test('RootLayout hydrates theme and text-size cookies without FOUC and practice/
   assert.match(settingsForm, /textSize:\s*readTextSizePref\(\)/);
 
   assert.match(src('components/student/FocusHeader.tsx'), /<ReadingControlsButton/);
-  assert.match(src('components/student/ServerMockFlow.tsx'), /<ReadingControlsButton/);
+  assert.match(src('components/student/MockExamRunner.tsx'), /<ReadingControlsButton/);
   assert.match(src('components/student/ProfileScope.tsx'), /APPEARANCE_KEYS/);
   assert.match(src('components/student/shortcut-guards.ts'), /data-reading-popover="true"/);
   assert.match(src('components/student/usePracticeSession.ts'), /isReadingPopoverFocused\(/);

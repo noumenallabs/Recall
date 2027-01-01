@@ -39,6 +39,7 @@ const ENTRIES = [
 
 test('ServerMockFlow and SetBuilder wire Suspend, paused summary card, and confirmed Discard actions', () => {
   const serverMock = readFileSync(new URL('../components/student/ServerMockFlow.tsx', import.meta.url), 'utf8');
+  const mockRunner = readFileSync(new URL('../components/student/MockExamRunner.tsx', import.meta.url), 'utf8');
   const setBuilder = readFileSync(new URL('../components/student/SetBuilder.tsx', import.meta.url), 'utf8');
   const traps = readFileSync(new URL('../lib/traps.ts', import.meta.url), 'utf8');
   const actions = readFileSync(new URL('../app/student-actions.ts', import.meta.url), 'utf8');
@@ -51,17 +52,19 @@ test('ServerMockFlow and SetBuilder wire Suspend, paused summary card, and confi
   assert.match(actions, /export async function resumeMockAction/);
   assert.match(actions, /export async function discardMockAction/);
 
-  // ServerMockFlow exposes Suspend in mp-mock-bar, paused summary card, and confirmed Discard in rail.
-  assert.match(serverMock, /className="mp-suspend-btn"/);
-  assert.match(serverMock, /<span>Suspend<\/span>/);
-  assert.match(serverMock, /act\.pauseMockAction\(activeSession\.sessionId\)/);
+  // MockExamRunner exposes Suspend in mp-mock-bar and confirmed Discard in rail; ServerMockFlow renders paused summary card.
+  assert.match(mockRunner, /className="mp-suspend-btn"/);
+  assert.match(mockRunner, /<span>Suspend<\/span>/);
+  assert.match(mockRunner, /act\.pauseMockAction\(activeSession\.sessionId\)/);
   assert.match(serverMock, /act\.resumeMockAction\(session\.sessionId\)/);
   assert.match(serverMock, /act\.discardMockAction\(targetSession\.sessionId\)/);
+  assert.match(mockRunner, /act\.discardMockAction\(targetSession\.sessionId\)/);
   assert.match(serverMock, /aria-label="Paused session"/);
   assert.match(serverMock, /Resume session/);
   assert.match(serverMock, /Discard session/);
-  assert.match(serverMock, /Discard mock/);
+  assert.match(mockRunner, /Discard mock/);
   assert.match(serverMock, /Yes, discard session/);
+  assert.match(mockRunner, /Yes, discard session/);
 
   // SetBuilder conflict alert exposes confirmed Discard session alongside Resume active mock.
   assert.match(setBuilder, /rd-builder-conflict__actions/);

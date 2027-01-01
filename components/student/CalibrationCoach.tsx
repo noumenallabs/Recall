@@ -12,7 +12,7 @@ import {
 } from '../../lib/calibration';
 import { CalibrationGauge, SubjectBulletBar } from '../svg/Charts';
 import {Chip} from '../ui/Chip';
-import { SubjectDrilldownDrawer, useExpandedSubject } from './SubjectDrilldown';
+import { LazySubjectDrilldownDrawer, useExpandedSubject } from './SubjectDrilldown';
 
 export interface CalibrationCoachProps {
   subjects: SubjectScore[];
@@ -273,7 +273,7 @@ export function CalibrationCoach({
                     </span>
                   </button>
                   {isOpen ? (
-                    <SubjectDrilldownDrawer
+                    <LazySubjectDrilldownDrawer
                       subject={item.subject}
                       panelId={panelId}
                       sureWrongCountOverride={item.sureWrongCount}

@@ -59,8 +59,8 @@ test('prohibited aria-label attributes are removed from generic divs and spans',
   assert.match(scoreMarkFn, /<span className="sr-only">Score \{score\} out of \{total\}<\/span>/);
 });
 
-test('ServerMockFlow exposes h1 heading and accessible urgent timer', () => {
-  const serverMock = src('components/student/ServerMockFlow.tsx');
+test('MockExamRunner exposes h1 heading and accessible urgent timer', () => {
+  const serverMock = src('components/student/MockExamRunner.tsx');
   assert.match(serverMock, /<h1 className="ui-small ui-num mp-mock-bar__title">/);
   assert.match(serverMock, /role="timer"/);
   assert.match(serverMock, /aria-live="off"/);
