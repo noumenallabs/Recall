@@ -868,6 +868,99 @@ test('control border and chart tokens meet WCAG 2.2 1.4.11 (3:1 non-text contras
       }
     }
   }
+
+  // High-contrast --rule dividers/tracks (>= 3:1 on --bg, --surface, --surface-2),
+  // semantic status & chart pairs (>= 7:1 AAA), and --ink-blue-soft legibility.
+  const hcThemes = [
+    ['high-contrast-light', hcLight],
+    ['high-contrast-dark', hcDark],
+    ['high-contrast-system-dark', hcSysDark],
+  ];
+
+  const hcSemanticAaaPairs = [
+    ['--ok', '--ok-soft'],
+    ['--ok', '--surface'],
+    ['--trap', '--trap-soft'],
+    ['--trap', '--surface'],
+    ['--accent', '--accent-soft'],
+    ['--accent', '--surface'],
+    ['--accent', '--accent-ink'],
+    ['--pen', '--surface'],
+    ['--pen', '--pen-ink'],
+    ['--ink-blue', '--surface'],
+    ['--ink-blue', '--accent-soft'],
+    ['--chart-right', '--surface'],
+    ['--chart-wrong', '--surface'],
+  ];
+
+  for (const [themeName, vars] of hcThemes) {
+    const ruleHex = resolveVar(vars, '--rule');
+    for (const bg of bgTokens) {
+      const bgHex = resolveVar(vars, bg);
+      const ratio = contrastRatio(ruleHex, bgHex);
+      assert.ok(
+        ratio >= 3.0,
+        `${themeName}: --rule (${ruleHex}) on ${bg} (${bgHex}) has contrast ${ratio.toFixed(2)}:1 (< 3.00:1)`,
+      );
+    }
+
+    for (const [fg, bg] of hcSemanticAaaPairs) {
+      const fgHex = resolveVar(vars, fg);
+      const bgHex = resolveVar(vars, bg);
+      const ratio = contrastRatio(fgHex, bgHex);
+      assert.ok(
+        ratio >= 7.0,
+        `${themeName}: ${fg} (${fgHex}) on ${bg} (${bgHex}) has contrast ${ratio.toFixed(2)}:1 (< 7.00:1)`,
+      );
+    }
+
+    const inkBlueSoftHex = resolveVar(vars, '--ink-blue-soft');
+    const surfaceHex = resolveVar(vars, '--surface');
+    const inkHex = resolveVar(vars, '--ink');
+    assert.ok(
+      contrastRatio(inkBlueSoftHex, surfaceHex) >= 3.0,
+      `${themeName}: --ink-blue-soft (${inkBlueSoftHex}) on --surface (${surfaceHex}) must be >= 3.00:1`,
+    );
+    assert.ok(
+      contrastRatio(inkHex, inkBlueSoftHex) >= 4.5,
+      `${themeName}: --ink (${inkHex}) on --ink-blue-soft (${inkBlueSoftHex}) must be >= 4.50:1`,
+    );
+
+    for (const shadowToken of ['--shadow-1', '--shadow-sheet', '--shadow-pop']) {
+      assert.match(
+        vars[shadowToken] ?? '',
+        /0\s+0\s+0\s+1px\s+var\(--line(?:-strong)?\)/,
+        `${themeName}: ${shadowToken} must include a 1px hairline ring using var(--line) or var(--line-strong)`,
+      );
+    }
+  }
+
+  // Dark high-contrast surface elevation steps separate clearly from --bg.
+  const defaultDarkSurfaceRatio = contrastRatio(resolveVar(dark, '--surface'), resolveVar(dark, '--bg'));
+  for (const [themeName, vars] of [
+    ['high-contrast-dark', hcDark],
+    ['high-contrast-system-dark', hcSysDark],
+  ]) {
+    const surfaceOnBg = contrastRatio(resolveVar(vars, '--surface'), resolveVar(vars, '--bg'));
+    const surface2OnSurface = contrastRatio(resolveVar(vars, '--surface-2'), resolveVar(vars, '--surface'));
+    assert.ok(
+      surfaceOnBg > defaultDarkSurfaceRatio && surfaceOnBg >= 1.15,
+      `${themeName}: --surface on --bg contrast (${surfaceOnBg.toFixed(2)}:1) must exceed default dark (${defaultDarkSurfaceRatio.toFixed(2)}:1) and be >= 1.15:1`,
+    );
+    assert.ok(
+      surface2OnSurface >= 1.15,
+      `${themeName}: --surface-2 on --surface contrast (${surface2OnSurface.toFixed(2)}:1) must be >= 1.15:1`,
+    );
+  }
+
+  // Ensure no duplicate dark --shadow-sheet declarations remain after @media (prefers-contrast: more).
+  const afterHc = tokens.slice(hcMatch.index + hcMatch[0].length);
+  assert.equal(
+    /--shadow-sheet\s*:/.test(afterHc),
+    false,
+    'Duplicate --shadow-sheet declarations after @media (prefers-contrast: more) would override high-contrast elevation rings',
+  );
+
   // Verify .rd-switch off-state track uses --control-border and thumb uses --surface.
   const screensCss = stripComments(readFileSync(join(ROOT, 'app/styles/redesign-screens.css'), 'utf8'));
   const trackBlock = screensCss.match(/\.rd-switch__track\s*\{([^}]*)\}/);
