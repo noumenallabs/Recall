@@ -30,7 +30,7 @@ export function DeleteGtControl({
       <Button
         variant="danger-ghost"
         size={compact ? 'md' : 'lg'}
-        className={compact ? 'mt2-row-delete' : undefined}
+        className={compact ? 'mt2-row-delete ui-print-hide' : 'ui-print-hide'}
         aria-label={compact ? `Delete test ${gtName}` : undefined}
         onClick={() => setOpen(true)}
       >

@@ -100,7 +100,7 @@ export function GuestSaveBanner({preview = false}: {preview?: boolean}) {
   return (
     <>
       <section
-        className="h2-card h2-guest-save"
+        className="h2-card h2-guest-save ui-print-hide"
         aria-labelledby={headingId}
         data-testid="home-guest-save"
       >
@@ -142,7 +142,7 @@ export function GuestSaveSummaryStrip() {
   return (
     <>
       <section
-        className="h2-card h2-guest-save"
+        className="h2-card h2-guest-save ui-print-hide"
         aria-labelledby={headingId}
         data-testid="summary-guest-save"
       >

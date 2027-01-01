@@ -488,7 +488,7 @@ export function CountdownPlanner({
         </div>
       ) : null}
 
-      <div className="ms2-planner__controls">
+      <div className="ms2-planner__controls ui-print-hide">
         <div className="ms2-planner__controls-left">
           <div className="planner-exam-field">
             <span id="countdown-exam-label" className="ms2-meta">Exam</span>
@@ -580,7 +580,7 @@ export function CountdownPlanner({
           })}
         </div>
 
-        <div className="ms2-planner__day-editor">
+        <div className="ms2-planner__day-editor ui-print-hide">
           <span className="ms2-meta ms2-planner__editor-label">
             {selectedDay === null
               ? 'All days budget'

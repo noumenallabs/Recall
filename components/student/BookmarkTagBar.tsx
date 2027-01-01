@@ -116,7 +116,7 @@ export function BookmarkTagBar({
 
   return (
     <div
-      className={compact ? 'mp-tag-bar mp-tag-bar--compact' : 'mp-tag-bar'}
+      className={compact ? 'mp-tag-bar mp-tag-bar--compact ui-print-hide' : 'mp-tag-bar ui-print-hide'}
       role="group"
       aria-label={ariaLabel}
     >
