@@ -291,7 +291,9 @@ main:has(.h2-home) {
 .h2-tw {
   padding: 12px 0 8px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 6px;
+  min-width: 0;
 }
 
 .h2-tw__head {
@@ -575,9 +577,11 @@ main:has(.h2-home) {
 
 .h2-tw__table {
   padding: 2px 14px 2px;
+  min-width: 0;
 }
 
-.h2-tw__table table + table {
+.h2-tw__table table + table,
+.h2-tw__table .msheet-table-wrap + .msheet-table-wrap {
   margin-top: var(--space-3);
 }
 

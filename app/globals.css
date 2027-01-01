@@ -3352,7 +3352,22 @@ html:has(.rd-log-sticky) {
 .msheet-score__value small { font-size: 20px; font-weight: 600; color: var(--ink-2); }
 .msheet-score__value--blank { color: var(--line-strong); }
 .msheet-arrow { font-size: 24px; color: var(--ink-2); }
-.msheet-table-wrap { overflow-x: auto; }
+.msheet-table-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+  min-width: 0;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius-s);
+  background-image:
+    linear-gradient(to right, var(--surface) 50%, transparent),
+    linear-gradient(to left, var(--surface) 50%, transparent),
+    radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--ink) 14%, transparent), transparent),
+    radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--ink) 14%, transparent), transparent);
+  background-position: left center, right center, left center, right center;
+  background-size: 28px 100%, 28px 100%, 12px 100%, 12px 100%;
+  background-repeat: no-repeat;
+  background-attachment: local, local, scroll, scroll;
+}
 .msheet-table { width: 100%; border-collapse: collapse; font-size: var(--text-body); }
 .msheet-table caption { text-align: left; padding-bottom: var(--space-2); }
 .msheet-table th, .msheet-table td { padding: 10px var(--space-3) 10px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: middle; white-space: nowrap; }
@@ -3452,8 +3467,11 @@ main.land { max-width: none; padding: 0 0 var(--space-8); }
 .cov { display: block; height: 8px; margin-top: var(--space-2); border-radius: var(--radius-s); overflow: hidden; }
 
 .chart-table summary { cursor: pointer; font-size: 13px; color: var(--ink-2); }
+.chart-table .msheet-table-wrap { margin-top: var(--space-2); }
+.chart-table .msheet-table-wrap:focus-visible { outline-offset: -2px; }
 .chart-table table { margin-top: var(--space-2); width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
-.chart-table th, .chart-table td { padding: 4px 6px; border-bottom: 1px solid var(--line); text-align: right; }
+.chart-table .msheet-table-wrap table { margin-top: 0; }
+.chart-table th, .chart-table td { padding: 4px 6px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
 .chart-table th[scope="row"], .chart-table thead th:first-child { text-align: left; font-weight: 500; }
 
 .concepts {

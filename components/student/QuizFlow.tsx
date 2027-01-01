@@ -1824,33 +1824,40 @@ function Summary({
             Today’s paper is built from these answers. Recheck opens 30 days from today so you can see what stuck on the same questions.
           </p>
           {byConf ? (
-            <table className="student-table">
-              <caption className="ui-small student-muted">Answers by how sure you were</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Confidence</th>
-                  <th scope="col">Right</th>
-                  <th scope="col">Wrong</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Sure</th>
-                  <td className="ui-num">{byConf.sure.right}</td>
-                  <td className={`ui-num${byConf.sure.wrong > 0 ? ' msheet-pen' : ''}`}>{byConf.sure.wrong}</td>
-                </tr>
-                <tr>
-                  <th scope="row">Unsure</th>
-                  <td className="ui-num">{byConf.unsure.right}</td>
-                  <td className="ui-num">{byConf.unsure.wrong}</td>
-                </tr>
-                <tr>
-                  <th scope="row">Guess</th>
-                  <td className="ui-num">{byConf.guess.right}</td>
-                  <td className="ui-num">{byConf.guess.wrong}</td>
-                </tr>
-              </tbody>
-            </table>
+            <div
+              className="msheet-table-wrap"
+              role="group"
+              tabIndex={0}
+              aria-label="Answers by how sure you were, scrollable table"
+            >
+              <table className="student-table">
+                <caption className="ui-small student-muted">Answers by how sure you were</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Confidence</th>
+                    <th scope="col">Right</th>
+                    <th scope="col">Wrong</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Sure</th>
+                    <td className="ui-num">{byConf.sure.right}</td>
+                    <td className={`ui-num${byConf.sure.wrong > 0 ? ' msheet-pen' : ''}`}>{byConf.sure.wrong}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Unsure</th>
+                    <td className="ui-num">{byConf.unsure.right}</td>
+                    <td className="ui-num">{byConf.unsure.wrong}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Guess</th>
+                    <td className="ui-num">{byConf.guess.right}</td>
+                    <td className="ui-num">{byConf.guess.wrong}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           ) : null}
           {weakestSubjects.length > 0 ? (
             <div className="student-section">
