@@ -65,6 +65,7 @@ export function RecentCustomSets({
     setError(null);
     const res = await act.createCustomRunAction({
       subjects: run.subjects,
+      concepts: run.concepts ?? null,
       sources: run.sources,
       difficulty: run.difficulty,
       savedTags: run.savedTags ?? null,

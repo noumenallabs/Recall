@@ -120,8 +120,8 @@ export type ContrastCardSummary={cardId:string;titleA:string;titleB:string;subje
 export type ContrastCard=ContrastCardSummary&{versionId:string;conceptA:string;conceptB:string;
  sources:{label:string;url:string}[]};
 export type MockProfileId='neet-pg'|'ini-cet';
-export type CustomMockConfig={subjects:string[]|null;subjectSummary:string;sources:BankSource[];difficulty:BankDifficulty;savedTags?:string[]|null;requestedCount:number;durationMinutes:number};
-export type StartCustomBlockInput={profile:MockProfileId;subjects:string[]|null;sources:BankSource[];difficulty:BankDifficulty;savedTags?:string[]|null;count:number;durationMinutes:number};
+export type CustomMockConfig={subjects:string[]|null;concepts?:string[]|null;subjectSummary:string;sources:BankSource[];difficulty:BankDifficulty;savedTags?:string[]|null;requestedCount:number;durationMinutes:number};
+export type StartCustomBlockInput={profile:MockProfileId;subjects:string[]|null;concepts?:string[]|null;sources:BankSource[];difficulty:BankDifficulty;savedTags?:string[]|null;count:number;durationMinutes:number};
 export type ServerMockSection={index:number;label:string;startIndex:number;endIndex:number;durationSeconds?:number;
  startedAt?:string|null;deadlineAt?:string|null;locked?:boolean;lockedAt?:string|null};
 export type ServerMockItem={itemIndex:number;itemId:string;versionId:string;subject:string|null;selectionKind:'single'|'multiple';
@@ -237,8 +237,12 @@ export const conceptClearance=(conceptId:string)=>optionalRpc<ConceptClearance>(
 // Phase 2 RPCs
 export const toggleSavedItem=(itemId:string)=>optionalRpc<{saved:boolean}>('select traps.toggle_saved_item($1::uuid) as r',[itemId]);
 export type ToggleSavedItemTagResult={itemId:string;tagKey:string;attached:boolean;tags:string[]};
-export const listBookmarkTags=(subjects:string[]|null=null,difficulty:BankDifficulty='any')=>
- optionalRpc<BookmarkTagSummary>('select traps.list_bookmark_tags($1::text[],$2) as r',[subjects,difficulty]);
+export const listBookmarkTags=(subjects:string[]|null=null,difficulty:BankDifficulty='any',concepts:string[]|null=null)=>
+ optionalRpc<BookmarkTagSummary>('select traps.list_bookmark_tags($1::text[],$2,$3::text[]) as r',[
+  subjects,
+  difficulty,
+  concepts&&concepts.length>0?concepts:null,
+ ]);
 export const getSavedItemTags=(itemIds:string[]|null=null)=>
  optionalRpc<Record<string,string[]>>('select traps.get_saved_item_tags($1::uuid[]) as r',[itemIds]);
 export const createBookmarkTag=(label:string)=>
@@ -287,8 +291,8 @@ export const getSetSize=async():Promise<10|20|50>=>{
  return normalizeSetSize(n);
 };
 export const setSetSize=(size:10|20|50)=>optionalRpc<number>('select traps.set_set_size($1) as r',[size]);
-export const bankPage=(input:{subjects?:string[]|null;concept?:string|null;sources?:BankSource[];difficulty?:BankDifficulty;savedTags?:string[]|null;seed:string;afterHash?:string|null;afterId?:string|null;limit?:number})=>
- optionalRpc<BankPage>('select traps.bank_page($1::text[],$2,$3::text[],$4,$5,$6,$7::uuid,$8,$9::text[]) as r',[
+export const bankPage=(input:{subjects?:string[]|null;concept?:string|null;concepts?:string[]|null;sources?:BankSource[];difficulty?:BankDifficulty;savedTags?:string[]|null;seed:string;afterHash?:string|null;afterId?:string|null;limit?:number})=>
+ optionalRpc<BankPage>('select traps.bank_page($1::text[],$2,$3::text[],$4,$5,$6,$7::uuid,$8,$9::text[],$10::text[]) as r',[
   input.subjects??null,
   input.concept??null,
   input.sources&&input.sources.length>0?input.sources:['all'],
@@ -298,22 +302,25 @@ export const bankPage=(input:{subjects?:string[]|null;concept?:string|null;sourc
   input.afterId??null,
   input.limit??10,
   input.savedTags&&input.savedTags.length>0?input.savedTags:null,
+  input.concepts&&input.concepts.length>0?input.concepts:null,
  ]);
-export const bankPoolSourceCounts=(subjects:string[]|null=null,concept:string|null=null,difficulty:BankDifficulty='any',savedTags:string[]|null=null)=>
- optionalRpc<BankSourceCounts>('select traps.bank_pool_source_counts($1::text[],$2,$3,$4::text[]) as r',[
+export const bankPoolSourceCounts=(subjects:string[]|null=null,concept:string|null=null,difficulty:BankDifficulty='any',savedTags:string[]|null=null,concepts:string[]|null=null)=>
+ optionalRpc<BankSourceCounts>('select traps.bank_pool_source_counts($1::text[],$2,$3,$4::text[],$5::text[]) as r',[
   subjects,
   concept,
   difficulty,
   savedTags&&savedTags.length>0?savedTags:null,
+  concepts&&concepts.length>0?concepts:null,
  ]);
-export const createCustomRun=(input:{subjects?:string[]|null;sources?:BankSource[];difficulty?:BankDifficulty;savedTags?:string[]|null;checkpointSize?:SetSize;seed?:string|null})=>
- optionalRpc<CustomRun>('select traps.create_custom_run($1::text[],$2::text[],$3,$4,$5,$6::text[]) as r',[
+export const createCustomRun=(input:{subjects?:string[]|null;concepts?:string[]|null;sources?:BankSource[];difficulty?:BankDifficulty;savedTags?:string[]|null;checkpointSize?:SetSize;seed?:string|null})=>
+ optionalRpc<CustomRun>('select traps.create_custom_run($1::text[],$2::text[],$3,$4,$5,$6::text[],$7::text[]) as r',[
   input.subjects&&input.subjects.length>0?input.subjects:null,
   input.sources&&input.sources.length>0?input.sources:['all'],
   input.difficulty??'any',
   input.checkpointSize??20,
   input.seed??null,
   input.savedTags&&input.savedTags.length>0?input.savedTags:null,
+  input.concepts&&input.concepts.length>0?input.concepts:null,
  ]);
 export const getCustomRun=(runId:string)=>
  optionalRpc<CustomRun>('select traps.get_custom_run($1::uuid) as r',[runId]);
@@ -373,6 +380,7 @@ export const startCustomBlock=(input:StartCustomBlockInput)=>
   input.profile,
   JSON.stringify({
    subjects:input.subjects,
+   concepts:input.concepts&&input.concepts.length>0?input.concepts:null,
    sources:input.sources,
    difficulty:input.difficulty,
    savedTags:input.savedTags&&input.savedTags.length>0?input.savedTags:null,
@@ -825,6 +833,7 @@ export async function bankSubjectBundle(subject:string):Promise<BankSubjectBundl
 export type BankPracticeBundleInput={
  subjects?:string[]|null;
  concept?:string|null;
+ concepts?:string[]|null;
  sources?:BankSource[];
  difficulty?:BankDifficulty;
  savedTags?:string[]|null;
@@ -846,7 +855,7 @@ export async function bankPracticeBundle(input:BankPracticeBundleInput):Promise<
  const statements:{sql:string;args?:unknown[]}[]=[
   {sql:'select traps.get_set_size() as r'},
   {
-   sql:'select traps.bank_page($1::text[],$2,$3::text[],$4,$5,$6,$7::uuid,$8,$9::text[]) as r',
+   sql:'select traps.bank_page($1::text[],$2,$3::text[],$4,$5,$6,$7::uuid,$8,$9::text[],$10::text[]) as r',
    args:[
     input.subjects??null,
     input.concept??null,
@@ -857,6 +866,7 @@ export async function bankPracticeBundle(input:BankPracticeBundleInput):Promise<
     input.afterId??null,
     input.limit??10,
     input.savedTags&&input.savedTags.length>0?input.savedTags:null,
+    input.concepts&&input.concepts.length>0?input.concepts:null,
    ],
   },
   ...(input.conceptsSubject?[{sql:'select traps.bank_concepts($1) as r',args:[input.conceptsSubject]}]:[]),
@@ -882,6 +892,7 @@ export async function bankPracticeBundle(input:BankPracticeBundleInput):Promise<
 
 export type BankBuilderCountsInput={
  subjects?:string[]|null;
+ concepts?:string[]|null;
  difficulty?:BankDifficulty;
  savedTags?:string[]|null;
  includeCounts?:boolean;
@@ -899,19 +910,20 @@ export async function bankBuilderCounts(input:BankBuilderCountsInput={}):Promise
  const wantTags=Boolean(input.includeSavedTags);
  if(!wantCounts&&!wantTags)return {counts:null,savedTags:null};
  const subjects=input.subjects&&input.subjects.length>0?input.subjects:null;
+ const concepts=input.concepts&&input.concepts.length>0?input.concepts:null;
  const difficulty=input.difficulty??'any';
  const savedTags=input.savedTags&&input.savedTags.length>0?input.savedTags:null;
  const statements:{sql:string;args?:unknown[]}[]=[];
  if(wantCounts){
   statements.push({
-   sql:'select traps.bank_pool_source_counts($1::text[],$2,$3,$4::text[]) as r',
-   args:[subjects,null,difficulty,savedTags],
+   sql:'select traps.bank_pool_source_counts($1::text[],$2,$3,$4::text[],$5::text[]) as r',
+   args:[subjects,null,difficulty,savedTags,concepts],
   });
  }
  if(wantTags){
   statements.push({
-   sql:'select traps.list_bookmark_tags($1::text[],$2) as r',
-   args:[subjects,difficulty],
+   sql:'select traps.list_bookmark_tags($1::text[],$2,$3::text[]) as r',
+   args:[subjects,difficulty,concepts],
   });
  }
  try{
@@ -928,9 +940,9 @@ export async function bankBuilderCounts(input:BankBuilderCountsInput={}):Promise
   if(errorCode(e)!=='42883')throw e;
   const [counts,tagSummary]=await Promise.all([
    wantCounts
-    ?bankPoolSourceCounts(subjects,null,difficulty,savedTags).then((c)=>c??bankSourceCounts(subjects))
+    ?bankPoolSourceCounts(subjects,null,difficulty,savedTags,concepts).then((c)=>c??bankSourceCounts(subjects))
     :Promise.resolve(null),
-   wantTags?listBookmarkTags(subjects,difficulty):Promise.resolve(null),
+   wantTags?listBookmarkTags(subjects,difficulty,concepts):Promise.resolve(null),
   ]);
   return {counts,savedTags:tagSummary};
  }

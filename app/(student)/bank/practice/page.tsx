@@ -5,6 +5,7 @@ import {redirect} from 'next/navigation';
 import {bankConcepts, bankPracticeBundle, getCustomRun, runAsStudent} from '../../../../lib/traps';
 import type {BankDifficulty, BankFilter, BankSource} from '../../../../lib/traps';
 import {parseSavedTagsParam} from '../../../../lib/bookmark-tags';
+import {MAX_CUSTOM_RUN_CONCEPTS} from '../../../../lib/custom-runs';
 import {byTitle, parsePracticeOrigin, practiceHref} from '../../../../lib/bank-links';
 import {
   BANK_DIFFICULTIES,
@@ -31,6 +32,7 @@ const TITLE: Record<BankFilter, string> = {unseen: 'New questions', wrong: 'Fix 
 type BankPracticeScope = {
   subjects: string[] | null;
   concept: string | null;
+  concepts?: string[] | null;
   sources: BankSource[];
   difficulty: BankDifficulty;
   savedTags?: string[] | null;
@@ -56,6 +58,7 @@ async function BankPracticeContent({
     ? {
         subjects: savedRun.subjects,
         concept: null,
+        concepts: savedRun.concepts ?? null,
         sources: savedRun.sources.length > 0 ? savedRun.sources : ['all'],
         difficulty: savedRun.difficulty,
         savedTags: savedRun.savedTags ?? null,
@@ -124,6 +127,9 @@ async function BankPracticeContent({
     if (effectiveScope.subjects && effectiveScope.subjects.length > 0) {
       replayParams.set('subjects', effectiveScope.subjects.join(','));
     }
+    if (effectiveScope.concepts && effectiveScope.concepts.length > 0) {
+      replayParams.set('concepts', effectiveScope.concepts.join(','));
+    }
     replayParams.set('sources', effectiveScope.sources.join(','));
     replayParams.set('difficulty', effectiveScope.difficulty);
     if (effectiveScope.savedTags && effectiveScope.savedTags.length > 0) {
@@ -131,12 +137,19 @@ async function BankPracticeContent({
     }
     replayParams.set('size', String(checkpointSize));
 
+    const conceptTitles = savedRun?.conceptTitles?.filter(Boolean) ?? [];
     scopeName =
-      effectiveScope.subjects && effectiveScope.subjects.length === 1
-        ? effectiveScope.subjects[0]
-        : effectiveScope.subjects && effectiveScope.subjects.length > 1
-          ? `${effectiveScope.subjects.length} subjects`
-          : 'custom set';
+      conceptTitles.length === 1
+        ? conceptTitles[0]
+        : conceptTitles.length === 2
+          ? conceptTitles.join(', ')
+          : effectiveScope.concepts && effectiveScope.concepts.length > 0
+            ? `${effectiveScope.concepts.length} ${effectiveScope.concepts.length === 1 ? 'topic' : 'topics'}`
+            : effectiveScope.subjects && effectiveScope.subjects.length === 1
+              ? effectiveScope.subjects[0]
+              : effectiveScope.subjects && effectiveScope.subjects.length > 1
+                ? `${effectiveScope.subjects.length} subjects`
+                : 'custom set';
     title = 'Custom set';
     backHref = '/bank';
     backLabel = 'Back to Questions';
@@ -234,6 +247,18 @@ export default async function BankPracticePage({
   if (isCustom) {
     const rawSubjects = one(q.subjects);
     const subjects = rawSubjects ? rawSubjects.split(',').map((s) => s.trim()).filter(Boolean) : null;
+    const rawConcepts = one(q.concepts);
+    const parsedConcepts = rawConcepts
+      ? Array.from(
+          new Set(
+            rawConcepts
+              .split(',')
+              .map((c) => c.trim())
+              .filter((c) => /^[A-Z]{3}-[a-z0-9-]{1,72}$/.test(c)),
+          ),
+        ).slice(0, MAX_CUSTOM_RUN_CONCEPTS)
+      : [];
+    const concepts = parsedConcepts.length > 0 ? parsedConcepts : null;
     const rawSources = one(q.sources);
     const parsedSources = (rawSources ? rawSources.split(',') : ['unseen']).filter((s): s is BankSource =>
       (BANK_SOURCES as readonly string[]).includes(s),
@@ -244,7 +269,7 @@ export default async function BankPracticePage({
       ? (rawDiff as BankDifficulty)
       : 'any';
     const savedTags = parseSavedTagsParam(q.tags);
-    scope = {subjects, concept: null, sources, difficulty, savedTags};
+    scope = {subjects, concept: null, concepts, sources, difficulty, savedTags};
   } else {
     const concept = one(q.concept);
     subjectFilter = (FILTERS as string[]).includes(one(q.filter) ?? '') ? (q.filter as BankFilter) : 'unseen';

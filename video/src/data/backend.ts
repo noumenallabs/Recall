@@ -97,6 +97,7 @@ export const createCustomRunAction = async () => ok({
   runId: '00000000-0000-4000-8000-0000000000c1',
   seed: '0'.repeat(32),
   subjects: null,
+  concepts: null,
   sources: ['unseen' as const],
   difficulty: 'any' as const,
   checkpointSize: 20 as const,
@@ -113,6 +114,7 @@ export const updateCustomRunAction = async () => ok({
   runId: '00000000-0000-4000-8000-0000000000c1',
   seed: '0'.repeat(32),
   subjects: null,
+  concepts: null,
   sources: ['unseen' as const],
   difficulty: 'any' as const,
   checkpointSize: 20 as const,
@@ -129,7 +131,7 @@ export const dismissCustomRunAction = async () => ok(true);
 
 export const SOURCE_COUNTS: BankSourceCounts = {unseen: 2214, wrong: 41, guessed_right: 17, confident_miss: 9, due_week: 63, saved: 6, noted: 4, all: 2412};
 export const bankSourceCountsAction = async () => ok(SOURCE_COUNTS);
-export const bankBuilderCountsAction = async (input?: {includeCounts?: boolean; includeSavedTags?: boolean}) =>
+export const bankBuilderCountsAction = async (input?: {subjects?: string[] | null; concepts?: string[] | null; includeCounts?: boolean; includeSavedTags?: boolean}) =>
   ok({
     counts: input?.includeCounts === false ? null : SOURCE_COUNTS,
     savedTags: input?.includeSavedTags

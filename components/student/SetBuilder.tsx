@@ -1,7 +1,8 @@
 'use client';
 
-import {useEffect, useMemo, useRef, useState, useSyncExternalStore, useTransition} from 'react';
+import {useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, useTransition} from 'react';
 import {useRouter} from 'next/navigation';
+import {Search} from 'lucide-react';
 import {Button, LinkButton} from '../ui/Button';
 import {Chip} from '../ui/Chip';
 import {RadioGroup} from '../ui/RadioGroup';
@@ -24,10 +25,12 @@ import {
   formatPacePerQuestion,
   type CustomBlockSize,
 } from '../../lib/custom-block';
-import {customRunHref} from '../../lib/custom-runs';
+import {MAX_CUSTOM_RUN_CONCEPTS, customRunHref} from '../../lib/custom-runs';
 import {UNTAGGED_TAG_KEY, type BookmarkTagSummary} from '../../lib/bookmark-tags';
+import {searchConcepts, type ConceptEntry} from '../../lib/concept-search';
 import {realActions} from './actions';
 import {useStudentActions} from './actions-context';
+import {loadConceptIndex} from './concept-index';
 
 const DEFAULT_FILTER_KEY = 'all|any';
 
@@ -46,18 +49,21 @@ function makeSavedTagsKey(
   allSelected: boolean,
   selectedSubjects: ReadonlyArray<string>,
   difficulty: BankDifficulty,
+  selectedConceptIds: ReadonlyArray<string>,
 ): string {
   const subjectKey = allSelected ? 'all' : [...selectedSubjects].sort().join(',');
-  return `${subjectKey}|${difficulty}`;
+  const base = `${subjectKey}|${difficulty}`;
+  return selectedConceptIds.length > 0 ? `${base}|c:${[...selectedConceptIds].sort().join(',')}` : base;
 }
 
 function makeFilterKey(
   allSelected: boolean,
   selectedSubjects: ReadonlyArray<string>,
   difficulty: BankDifficulty,
+  selectedConceptIds: ReadonlyArray<string>,
   savedTags: ReadonlyArray<string> | null,
 ): string {
-  const base = makeSavedTagsKey(allSelected, selectedSubjects, difficulty);
+  const base = makeSavedTagsKey(allSelected, selectedSubjects, difficulty, selectedConceptIds);
   return savedTags && savedTags.length > 0 ? `${base}|${[...savedTags].sort().join(',')}` : base;
 }
 
@@ -123,6 +129,10 @@ export function SetBuilder({
 
   const [mode, setMode] = useState<BuilderMode>('practice');
   const [selectedSubjects, setSelectedSubjects] = useState<string[]>(() => sortedSubjects.map((s) => s.subject));
+  const [selectedConcepts, setSelectedConcepts] = useState<ConceptEntry[]>([]);
+  const [topicQuery, setTopicQuery] = useState('');
+  const [conceptIndex, setConceptIndex] = useState<ConceptEntry[] | null>(null);
+  const [conceptIndexStatus, setConceptIndexStatus] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle');
   const [sources, setSources] = useState<BankSource[]>(['unseen']);
   const [selectedSavedTags, setSelectedSavedTags] = useState<string[]>([]);
   const [savedTagSummary, setSavedTagSummary] = useState<BookmarkTagSummary | null>(null);
@@ -140,17 +150,58 @@ export function SetBuilder({
   const [confirmDiscardConflict, setConfirmDiscardConflict] = useState(false);
   const [discardingConflict, setDiscardingConflict] = useState(false);
 
+  const mountedRef = useRef(true);
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
+
+  const ensureConceptIndex = useCallback(() => {
+    if (conceptIndexStatus === 'loading' || conceptIndexStatus === 'ready') return;
+    setConceptIndexStatus('loading');
+    loadConceptIndex()
+      .then((list) => {
+        if (!mountedRef.current) return;
+        setConceptIndex(list);
+        setConceptIndexStatus('ready');
+      })
+      .catch(() => {
+        if (!mountedRef.current) return;
+        setConceptIndexStatus('error');
+      });
+  }, [conceptIndexStatus]);
+
   const savedSourceActive = sources.includes('saved');
   const activeSavedTags = savedSourceActive && selectedSavedTags.length > 0 ? selectedSavedTags : null;
   const allSelected = sortedSubjects.length > 0 && selectedSubjects.length === sortedSubjects.length;
+  const selectedConceptIds = useMemo(() => selectedConcepts.map((c) => c.id), [selectedConcepts]);
+  const activeConceptIds = selectedConceptIds.length > 0 ? selectedConceptIds : null;
   const tagsKey = useMemo(
-    () => makeSavedTagsKey(allSelected, selectedSubjects, difficulty),
-    [allSelected, difficulty, selectedSubjects],
+    () => makeSavedTagsKey(allSelected, selectedSubjects, difficulty, selectedConceptIds),
+    [allSelected, difficulty, selectedConceptIds, selectedSubjects],
   );
   const filterKey = useMemo(
-    () => makeFilterKey(allSelected, selectedSubjects, difficulty, activeSavedTags),
-    [activeSavedTags, allSelected, difficulty, selectedSubjects],
+    () => makeFilterKey(allSelected, selectedSubjects, difficulty, selectedConceptIds, activeSavedTags),
+    [activeSavedTags, allSelected, difficulty, selectedConceptIds, selectedSubjects],
   );
+
+  const scopedConceptIndex = useMemo(() => {
+    if (!conceptIndex || selectedSubjects.length === 0) return null;
+    if (allSelected) return conceptIndex;
+    const allowed = new Set(selectedSubjects);
+    return conceptIndex.filter((c) => allowed.has(c.s));
+  }, [allSelected, conceptIndex, selectedSubjects]);
+
+  const selectedConceptIdSet = useMemo(() => new Set(selectedConceptIds), [selectedConceptIds]);
+  const topicTerm = topicQuery.trim();
+  const topicMatches = useMemo(() => {
+    if (topicTerm.length < 2 || !scopedConceptIndex) return [];
+    const raw = searchConcepts(scopedConceptIndex, topicTerm, 8 + selectedConceptIdSet.size);
+    return raw.filter((c) => !selectedConceptIdSet.has(c.id)).slice(0, 8);
+  }, [scopedConceptIndex, selectedConceptIdSet, topicTerm]);
+  const atConceptCap = selectedConcepts.length >= MAX_CUSTOM_RUN_CONCEPTS;
 
   const freshnessEpoch = useSyncExternalStore(subscribeFreshness, refreshEpoch, () => 0);
   const countsCacheRef = useRef<Map<string, BankSourceCounts>>(
@@ -230,7 +281,14 @@ export function SetBuilder({
           resolveInput: () =>
             savedTagsCacheRef.current.has(tagsKey)
               ? null
-              : {subjects: arg, difficulty, savedTags: null, includeCounts: false, includeSavedTags: true},
+              : {
+                  subjects: arg,
+                  concepts: activeConceptIds,
+                  difficulty,
+                  savedTags: null,
+                  includeCounts: false,
+                  includeSavedTags: true,
+                },
           onSkipped: () => {
             if (!alive) return;
             const latestTags = savedTagsCacheRef.current.get(tagsKey);
@@ -280,6 +338,7 @@ export function SetBuilder({
           if (!wantCounts && !wantTags) return null;
           return {
             subjects: arg,
+            concepts: activeConceptIds,
             difficulty,
             savedTags: activeSavedTags,
             includeCounts: wantCounts,
@@ -333,7 +392,7 @@ export function SetBuilder({
       isManualRetry ? 0 : SET_BUILDER_DEBOUNCE_MS,
     );
     return () => { alive = false; };
-  }, [activeSavedTags, allSelected, countsRetry, difficulty, filterKey, freshnessEpoch, preview, savedSourceActive, selectedSubjects, tagsKey]);
+  }, [activeConceptIds, activeSavedTags, allSelected, countsRetry, difficulty, filterKey, freshnessEpoch, preview, savedSourceActive, selectedSubjects, tagsKey]);
 
   function toggleSource(id: BankSource) {
     setStartError(null);
@@ -355,9 +414,41 @@ export function SetBuilder({
   function toggleSubject(subject: string) {
     setStartError(null);
     setActiveMockConflict(false);
+    const removing = selectedSubjects.includes(subject);
     setSelectedSubjects((prev) =>
       prev.includes(subject) ? prev.filter((s) => s !== subject) : [...prev, subject],
     );
+    if (removing) {
+      setSelectedConcepts((prev) => prev.filter((c) => c.s !== subject));
+    }
+  }
+
+  function clearAllSubjects() {
+    setStartError(null);
+    setActiveMockConflict(false);
+    setSelectedSubjects([]);
+    setSelectedConcepts([]);
+  }
+
+  function addConcept(entry: ConceptEntry) {
+    setStartError(null);
+    setActiveMockConflict(false);
+    setSelectedConcepts((prev) => {
+      if (prev.length >= MAX_CUSTOM_RUN_CONCEPTS || prev.some((c) => c.id === entry.id)) return prev;
+      return [...prev, entry];
+    });
+  }
+
+  function removeConcept(id: string) {
+    setStartError(null);
+    setActiveMockConflict(false);
+    setSelectedConcepts((prev) => prev.filter((c) => c.id !== id));
+  }
+
+  function clearTopics() {
+    setStartError(null);
+    setActiveMockConflict(false);
+    setSelectedConcepts([]);
   }
 
   function pickCheckpointSize(next: SetSize) {
@@ -401,6 +492,7 @@ export function SetBuilder({
         const res = await realActions.startCustomBlockAction({
           profile: scoringProfile,
           subjects: allSelected ? null : selectedSubjects,
+          concepts: activeConceptIds,
           sources,
           difficulty,
           savedTags: activeSavedTags,
@@ -422,6 +514,9 @@ export function SetBuilder({
       const params = new URLSearchParams();
       params.set('custom', '1');
       if (!allSelected) params.set('subjects', selectedSubjects.join(','));
+      if (activeConceptIds && activeConceptIds.length > 0) {
+        params.set('concepts', activeConceptIds.join(','));
+      }
       params.set('sources', sources.join(','));
       params.set('difficulty', difficulty);
       if (activeSavedTags && activeSavedTags.length > 0) {
@@ -437,6 +532,7 @@ export function SetBuilder({
     startTransition(async () => {
       const res = await realActions.createCustomRunAction({
         subjects: allSelected ? null : selectedSubjects,
+        concepts: activeConceptIds,
         sources,
         difficulty,
         savedTags: activeSavedTags,
@@ -721,7 +817,7 @@ export function SetBuilder({
               </Button>
               <Button
                 variant="ghost"
-                onClick={() => setSelectedSubjects([])}
+                onClick={clearAllSubjects}
               >
                 Clear all
               </Button>
@@ -740,6 +836,111 @@ export function SetBuilder({
               </Chip>
             ))}
           </div>
+        </div>
+
+        <div className="student-section rd-builder-topics">
+          <div className="student-count-row">
+            <p className="ui-small">
+              <strong>Topics</strong>
+              {selectedConcepts.length > 0 ? ` (${selectedConcepts.length} selected)` : ''}
+            </p>
+            {selectedConcepts.length > 0 ? (
+              <Button variant="ghost" onClick={clearTopics}>
+                Clear topics
+              </Button>
+            ) : null}
+          </div>
+
+          {selectedConcepts.length > 0 ? (
+            <div className="student-chips" role="group" aria-label="Selected topics">
+              {selectedConcepts.map((concept) => (
+                <Chip
+                  key={concept.id}
+                  selected={true}
+                  showCheck={false}
+                  size="compact"
+                  aria-label={`Remove ${concept.t}`}
+                  onClick={() => removeConcept(concept.id)}
+                >
+                  {concept.t}
+                  <span aria-hidden="true"> ×</span>
+                </Chip>
+              ))}
+            </div>
+          ) : null}
+
+          <div className="rd-bank-search">
+            <Search size={18} className="rd-bank-search__icon" aria-hidden="true" focusable="false" />
+            <input
+              type="search"
+              className="rd-bank-search__input"
+              aria-label="Search topics"
+              placeholder={
+                noSubjects
+                  ? 'Pick a subject first to search topics'
+                  : 'Search topics or aliases (e.g. AKI, kdigo, murphy sign)'
+              }
+              disabled={noSubjects}
+              value={topicQuery}
+              onFocus={ensureConceptIndex}
+              onChange={(e) => {
+                setTopicQuery(e.target.value);
+                if (e.target.value.trim().length >= 1) ensureConceptIndex();
+              }}
+            />
+            {topicQuery ? (
+              <button
+                type="button"
+                className="rd-bank-search__clear"
+                aria-label="Clear topic search"
+                onClick={() => setTopicQuery('')}
+              >
+                ×
+              </button>
+            ) : null}
+          </div>
+
+          {atConceptCap ? (
+            <p className="ui-small student-muted">
+              Maximum {MAX_CUSTOM_RUN_CONCEPTS} topics selected. Remove a topic to add another.
+            </p>
+          ) : null}
+
+          {!noSubjects && topicTerm.length >= 2 ? (
+            <div className="rd-builder-topics__results" role="region" aria-label="Matching topics">
+              {conceptIndexStatus === 'loading' ? (
+                <p className="ui-small student-muted rd-builder-topics__status">Loading topics…</p>
+              ) : conceptIndexStatus === 'error' ? (
+                <div className="student-count-row rd-builder-topics__status" role="alert">
+                  <p className="ui-small student-error">Could not load topic catalog.</p>
+                  <Button variant="secondary" onClick={ensureConceptIndex}>
+                    Retry
+                  </Button>
+                </div>
+              ) : topicMatches.length > 0 ? (
+                <ul className="rd-builder-topics__list">
+                  {topicMatches.map((entry) => (
+                    <li key={entry.id} className="rd-builder-topics__item">
+                      <button
+                        type="button"
+                        className="rd-builder-topics__option"
+                        disabled={atConceptCap}
+                        onClick={() => addConcept(entry)}
+                      >
+                        <span className="rd-builder-topics__title">{entry.t}</span>
+                        <span className="rd-builder-topics__sep" aria-hidden="true">·</span>
+                        <span className="rd-builder-topics__subject">{entry.s}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="ui-small student-muted rd-builder-topics__status">
+                  No topics match “{topicTerm}” in selected subjects.
+                </p>
+              )}
+            </div>
+          ) : null}
         </div>
 
         {countsError ? (
