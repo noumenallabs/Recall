@@ -2239,6 +2239,208 @@ main:has(.rd-set-wrap) {
   padding-top: var(--space-2);
 }
 
+.rd-set-restore-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  background: var(--surface-2);
+  border-top: 1px solid var(--rule);
+  padding: var(--space-4) var(--space-5);
+}
+
+.rd-set-restore-upload__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.rd-set-restore-filebar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+}
+
+.rd-set-restore-filebar__name {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.rd-set-restore-filebar__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.rd-set-restore-valid {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-family: var(--font-ui);
+  font-size: var(--text-meta);
+  font-weight: 500;
+  color: var(--ok);
+}
+
+.rd-set-restore-change {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-family: var(--font-ui);
+  font-size: var(--text-meta);
+  font-weight: 500;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.rd-set-restore-change:hover {
+  text-decoration: underline;
+}
+
+.rd-set-restore-change:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-s);
+}
+
+.rd-set-restore-counts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2) var(--space-5);
+  padding: 0 var(--space-1);
+  font-family: var(--font-ui);
+  font-size: var(--text-meta);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.rd-set-restore-counts__warn {
+  color: var(--trap);
+  font-weight: 500;
+}
+
+.rd-set-restore-modes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.rd-set-restore-mode {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.rd-set-restore-mode:hover {
+  border-color: var(--line-strong);
+}
+
+.rd-set-restore-mode--selected {
+  border-color: var(--accent);
+  box-shadow: var(--ring-accent);
+}
+
+.rd-set-restore-radio {
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+  flex: none;
+}
+
+.rd-set-restore-mode__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rd-set-restore-mode__title {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.rd-set-restore-mode__desc {
+  margin: 0;
+}
+
+.rd-set-restore-confirm {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--trap-soft);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-meta);
+  cursor: pointer;
+}
+
+.rd-set-restore-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.rd-set-restore-alert {
+  padding: var(--space-3);
+  border-radius: var(--radius-s);
+  border: 1px solid var(--line);
+}
+
+.rd-set-restore-alert--error {
+  background: var(--trap-soft);
+  border-color: var(--trap);
+  color: var(--trap);
+}
+
+.rd-set-restore-alert--ok {
+  background: var(--ok-soft);
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.rd-set-restore-alert__title {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.rd-set-restore-alert__sub {
+  margin: var(--space-1) 0 0;
+  color: var(--ink-2);
+}
+
+@media (max-width: 520px) {
+  .rd-set-restore-counts {
+    grid-template-columns: 1fr;
+  }
+}
+
 .rd-set-anki-pools {
   display: flex;
   flex-direction: column;

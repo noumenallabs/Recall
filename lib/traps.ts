@@ -496,6 +496,8 @@ export const savePushSubscription=(input:{endpoint:string;p256dh:string;auth:str
 export const deletePushSubscription=(endpoint:string|null=null)=>
  rpc<boolean>('select traps.delete_push_subscription($1) as r',[endpoint]);
 export const deleteMyData=()=>exec('select traps.delete_my_data() as r');
+export const restoreMyData=(payload:Record<string,unknown>,mode:import('./backup-restore').RestoreMode,dryRun:boolean)=>
+ rpc<import('./backup-restore').BackupRestoreResult>('select traps.restore_my_data($1::jsonb,$2,$3) as r',[JSON.stringify(payload),mode,dryRun]);
 export type QbankResetResult={scope:'all'|'subjects';subjects:string[];resetAt:string;keptSchedules:boolean;schedulesCleared:number};
 export const resetQbankProgress=(subjects:string[]|null=null,keepSchedules=true)=>
  rpc<QbankResetResult>('select traps.reset_qbank_progress($1::text[],$2) as r',[subjects,keepSchedules]);
