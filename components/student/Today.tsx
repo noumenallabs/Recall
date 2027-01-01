@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import {LinkButton} from '../ui/Button';
 import {PendingLink} from '../ui/PendingLink';
-import type {ActivityDay, Home, HomeProgress, QueueCounts, TodayTrapSummary} from '../../lib/traps';
+import type {ActiveMockState, ActivityDay, Home, HomeProgress, QueueCounts, TodayTrapSummary} from '../../lib/traps';
 import {formatDay, plural} from './format';
 import {BlueprintEmptyPreview} from '../svg/EditorialArt';
 import {BaselineRing} from './charts/BaselineRing';
@@ -30,6 +30,7 @@ export default function Today({
   weeklySchedule = null,
   setupDismissed = true,
   mockActive = false,
+  mockState = null,
   isAnonymous = false,
   canUpgradeEmail = false,
   preview = false,
@@ -46,12 +47,15 @@ export default function Today({
   dailyMinutes?: number;
   weeklySchedule?: number[] | null;
   setupDismissed?: boolean;
-  /** True while a timed mock or timed block is open and its clock is running. */
+  /** True while a timed mock or timed block is open. */
   mockActive?: boolean;
+  /** Whether an open timed mock or timed block is running or paused. */
+  mockState?: ActiveMockState;
   isAnonymous?: boolean;
   canUpgradeEmail?: boolean;
   preview?: boolean;
 }) {
+  const activeMockState: ActiveMockState = mockState ?? (mockActive ? 'running' : null);
   const isRestDay = Boolean(progress.isRestDay);
   const size = progress.dailySize;
   const answeredToday = home.paper.length;
@@ -187,7 +191,12 @@ export default function Today({
           <h1 id="home-h1" className="h2-h1">{headline}</h1>
         </header>
 
-        {mockActive ? (
+        {activeMockState === 'paused' ? (
+          <div className="h2-recheck" role="status">
+            <span className="h2-recheck__text">You have a paused timed test. Your timer is frozen.</span>
+            <Link href="/mock" prefetch={false} className="h2-link">Resume or discard</Link>
+          </div>
+        ) : activeMockState === 'running' ? (
           <div className="h2-recheck" role="status">
             <span className="h2-recheck__text">You have a timed test in progress. Its clock is still running.</span>
             <Link href="/mock" prefetch={false} className="h2-link">Resume test</Link>

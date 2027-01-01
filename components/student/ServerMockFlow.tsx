@@ -3,7 +3,7 @@
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {useRouter} from 'next/navigation';
 import {Check, CloudOff, Lock, Pause} from 'lucide-react';
-import {Button, LinkButton} from '../ui/Button';
+import {Button, buttonClassName, LinkButton} from '../ui/Button';
 import {ConfidenceStrip, type Confidence} from '../ui/ConfidenceStrip';
 import {OptionButton} from '../ui/OptionButton';
 import {Palette} from '../ui/Palette';
@@ -296,6 +296,9 @@ export function ServerMockFlow({
   const [recentList, setRecentList] = useState<RecentMockRow[]>(() => [...recent]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [activeMockConflict, setActiveMockConflict] = useState(false);
+  const [confirmDiscardConflict, setConfirmDiscardConflict] = useState(false);
+  const [discardingConflict, setDiscardingConflict] = useState(false);
   const [submittedId, setSubmittedId] = useState<string | null>(null);
   const [syncState, setSyncState] = useState<MockSyncState>(INITIAL_SYNC_STATE);
   const [manualFlushing, setManualFlushing] = useState(false);
@@ -443,6 +446,8 @@ export function ServerMockFlow({
     setConfirmSubmit(false);
     setConfirmSuspend(false);
     setConfirmDiscard(false);
+    setActiveMockConflict(false);
+    setConfirmDiscardConflict(false);
     // A paused paper takes no saves; its backup is applied when it resumes.
     if (!s.pausedAt) hydrateLocalBackup(s);
   }, [getQuestionTimer, hydrateLocalBackup, initFlusher]);
@@ -451,11 +456,15 @@ export function ServerMockFlow({
     if (busy) return;
     setBusy(true);
     setError(null);
+    setActiveMockConflict(false);
+    setConfirmDiscardConflict(false);
     const r = await act.startMockAction(profile);
     setBusy(false);
     if (!r.ok || !r.data) {
       const msg = r.ok ? 'Could not start mock.' : r.message;
+      const isConflict = !r.ok && 'activeMockConflict' in r && Boolean(r.activeMockConflict);
       setError(msg);
+      setActiveMockConflict(isConflict);
       announceAssertive(msg);
       return;
     }
@@ -1306,7 +1315,65 @@ export function ServerMockFlow({
         </p>
       </header>
 
-      {error ? <p className="student-error" role="alert">{error}</p> : null}
+      {error ? (
+        activeMockConflict ? (
+          <div className="rd-builder-conflict" role="alert">
+            <p className="ui-small student-error">{error}</p>
+            {!confirmDiscardConflict ? (
+              <div className="rd-builder-conflict__actions">
+                <a href="/mock" className={buttonClassName('secondary')}>
+                  Resume active mock
+                </a>
+                <Button
+                  variant="danger-ghost"
+                  disabled={discardingConflict}
+                  onClick={() => setConfirmDiscardConflict(true)}
+                >
+                  Discard session
+                </Button>
+              </div>
+            ) : (
+              <div className="mp-confirm-box">
+                <p className="ui-small">
+                  Discard your active or paused mock session? It won’t appear in Recent mocks or score trends.
+                </p>
+                <div className="student-actions-row">
+                  <Button
+                    variant="danger-ghost"
+                    loading={discardingConflict}
+                    onClick={async () => {
+                      setDiscardingConflict(true);
+                      const res = await act.discardMockAction(null);
+                      setDiscardingConflict(false);
+                      if (!res.ok) {
+                        setError(res.message);
+                        setConfirmDiscardConflict(false);
+                        announceAssertive(res.message);
+                        return;
+                      }
+                      setError(null);
+                      setActiveMockConflict(false);
+                      setConfirmDiscardConflict(false);
+                      announceAssertive('Session discarded.');
+                    }}
+                  >
+                    Yes, discard session
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    disabled={discardingConflict}
+                    onClick={() => setConfirmDiscardConflict(false)}
+                  >
+                    Cancel
+                  </Button>
+                </div>
+              </div>
+            )}
+          </div>
+        ) : (
+          <p className="student-error" role="alert">{error}</p>
+        )
+      ) : null}
 
       {session && isPaused && activeSection ? (
         <section className="ui-card student-section mp-paused-card" aria-label="Paused session">

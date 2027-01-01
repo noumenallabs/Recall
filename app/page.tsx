@@ -52,6 +52,7 @@ function StudentHomeContent({bundle, obOn, isAnonymous, canUpgradeEmail}: {
    weeklySchedule={weeklySchedule}
    setupDismissed={setupDismissed}
    mockActive={bundle?.mockActive ?? false}
+   mockState={bundle?.mockState ?? null}
    isAnonymous={isAnonymous}
    canUpgradeEmail={canUpgradeEmail}
   />

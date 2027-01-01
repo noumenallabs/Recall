@@ -508,6 +508,8 @@ function unwrapRow<T>(result:{rows:unknown[]}|undefined):T|null{
  return ((result?.rows[0] as {r?:T}|undefined)?.r??null) as T|null;
 }
 
+export type ActiveMockState='running'|'paused'|null;
+
 export type HomeBundle={
  trapSummary:TodayTrapSummary|null;
  progress:HomeProgress|null;
@@ -519,17 +521,20 @@ export type HomeBundle={
  profile:StudyProfile|null;
  /** A timed mock or block is open. Reading it also submits one whose time has run out. */
  mockActive:boolean;
+ /** Whether an open timed mock or block is running or paused, or null if none. */
+ mockState:ActiveMockState;
 };
 
-const MOCK_ACTIVE_SQL='select (traps.active_mock() is not null) as r';
+const MOCK_ACTIVE_SQL="select case when m is null then null when m->>'pausedAt' is not null then 'paused' else 'running' end as r from (select traps.active_mock() as m) s";
 
 /** Loads all Student Home datasets in one reviewDb checkout and round trip, sharing one adaptive plan and falling back on 42883. */
 export async function homeBundle(_includeOnboarding=true):Promise<HomeBundle|null>{
  try{
   const res=await asVerifiedOnceBatch([MOCK_ACTIVE_SQL,'select traps.home_bundle(true) as r'],'home');
   if(!res)return null;
-  const bundle=unwrapRow<Omit<HomeBundle,'mockActive'>>(res[1]);
-  return bundle&&{...bundle,mockActive:unwrapRow<boolean>(res[0])??false};
+  const bundle=unwrapRow<Omit<HomeBundle,'mockActive'|'mockState'>>(res[1]);
+  const mockState=unwrapRow<ActiveMockState>(res[0]);
+  return bundle&&{...bundle,mockActive:mockState!==null,mockState};
  }catch(e){
   if(errorCode(e)!=='42883')throw e;
  }
@@ -556,8 +561,8 @@ export async function homeBundle(_includeOnboarding=true):Promise<HomeBundle|nul
   const queues=unwrapRow<QueueCounts>(res[i++]);
   const resolvedIssues=unwrapRow<number>(res[i++]);
   const profile=unwrapRow<StudyProfile>(res[i++]);
-  const mockActive=unwrapRow<boolean>(res[i++])??false;
-  return {trapSummary,progress:prog,home:h,activity:act,onboarding:ob,queues,resolvedIssues,profile,mockActive};
+  const mockState=unwrapRow<ActiveMockState>(res[i++]);
+  return {trapSummary,progress:prog,home:h,activity:act,onboarding:ob,queues,resolvedIssues,profile,mockActive:mockState!==null,mockState};
  }catch(e){
   if(errorCode(e)!=='42883')throw e;
   const [trapSummary,prog,h,act,ob,queues,resolvedIssues,profile,mock]=await Promise.all([
@@ -571,7 +576,8 @@ export async function homeBundle(_includeOnboarding=true):Promise<HomeBundle|nul
    studyProfile(),
    activeMock(),
   ]);
-  return {trapSummary,progress:prog,home:h,activity:act,onboarding:ob,queues,resolvedIssues,profile,mockActive:mock!==null};
+  const mockState:ActiveMockState=mock===null?null:mock.pausedAt?'paused':'running';
+  return {trapSummary,progress:prog,home:h,activity:act,onboarding:ob,queues,resolvedIssues,profile,mockActive:mockState!==null,mockState};
  }
 }
 
