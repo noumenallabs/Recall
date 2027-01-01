@@ -289,6 +289,35 @@
   }
 }
 
+[data-contrast="more"],
+[data-theme="light"][data-contrast="more"] {
+  --ink: #000000;
+  --ink-2: #222630;
+  --ink-3: #333842;
+  --line: #5A6270;
+  --line-strong: #15171C;
+  --skeleton-base: #DDE3EE;
+  --skeleton-shine: #EEF2F6;
+  --skeleton-inner: #C9D2E3;
+  --control-border: #15171C;
+  --chart-hold: #2340C8;
+  --stem-highlight: #FDE68A;
+}
+
+[data-theme="dark"][data-contrast="more"] {
+  --ink: #FFFFFF;
+  --ink-2: #D8DCE6;
+  --ink-3: #BFC6D4;
+  --line: #7A8496;
+  --line-strong: #ECEEF3;
+  --skeleton-base: #2A2F3A;
+  --skeleton-shine: #3A4150;
+  --skeleton-inner: #4A5264;
+  --control-border: #ECEEF3;
+  --chart-hold: #93A5FF;
+  --stem-highlight: #5C4B16;
+}
+
 [data-text-size="s"] {
   --reading-scale: 0.9;
 }
@@ -2276,6 +2305,13 @@ textarea[aria-invalid="true"] {
   padding-top: var(--space-2);
 }
 
+.kit-controls__groups {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
 .kit-theme-switch {
   display: inline-flex;
   align-items: center;
@@ -2283,6 +2319,14 @@ textarea[aria-invalid="true"] {
   border-radius: var(--radius-s);
   background: var(--surface-2);
   border: 1px solid var(--line);
+}
+
+.kit-theme-switch__label {
+  padding: 0 var(--space-2);
+  color: var(--ink-2);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .kit-theme-switch__btn {
@@ -2675,6 +2719,32 @@ textarea[aria-invalid="true"] {
   background: var(--surface);
   min-width: 0;
   overflow: hidden;
+}
+
+.kit-composite-card {
+  padding: var(--space-4);
+  border-radius: var(--radius-m);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.kit-composite-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--rule);
+}
+
+.kit-composite-grid {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
 }
 
 .kit-preview-grid {
@@ -3687,6 +3757,11 @@ main.land { max-width: none; padding: 0 0 var(--space-8); }
     --svg-stroke: 2;
     --svg-stroke-bold: 2.5;
   }
+}
+
+[data-contrast="more"] {
+  --svg-stroke: 2;
+  --svg-stroke-bold: 2.5;
 }
 
 .svg-defs {

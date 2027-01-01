@@ -57,7 +57,7 @@ All colours come from CSS variables in `app/globals.css`. No hard-coded hex, `rg
 | `--chart-unseen` | `var(--control-border)` | `var(--control-border)` | unseen concept matrix cells and legend swatches (≥ 3:1 on `--surface`) |
 | `--scrim` | `rgb(21 23 28 / .5)` | `rgb(0 0 0 / .6)` | behind sheets, dialogs and the home tour spotlight |
 
-High-contrast overrides are defined in `app/globals.css` under `@media (prefers-contrast: more)`.
+High-contrast overrides are defined in `app/globals.css` under `@media (prefers-contrast: more)` and mirrored onto `[data-contrast="more"]` (for both light and dark themes) so `/kit` can preview real high-contrast tokens without changing OS settings.
 
 Forced-colors and Windows High Contrast overrides live in `app/styles/forced-colors.css`, imported last in `app/layout.tsx` (after `app/styles/redesign-screens.css`) so rules win via natural cascade without `!important`. All rules are wrapped inside `@media (forced-colors: active)` and use only standard CSS system color keywords (`Canvas`, `CanvasText`, `Highlight`, `HighlightText`, `ButtonText`, `ButtonBorder`, `LinkText`) to preserve toggle switches, active navigation underlines, selected/graded cards and options, progress bars, and due treemap tiles while keeping default light, dark, and `prefers-contrast: more` themes unchanged. Avoid `forced-color-adjust: none` on containers or text elements.
 
@@ -127,7 +127,7 @@ Each subject has one mark: a Lucide glyph in the subject's own colour with a sho
 
 ## Component specs & states
 
-Live specimens for every primitive and chart live in `/kit`, and all 24 student routes live in `/preview/[screen]` (both gated behind `LOCAL_KIT=1`). `tests/design-tokens.test.mjs` fails the build if any `components/ui/*`, `components/student/charts/*`, or `app/(student)/**/page.tsx` file is unregistered or missing from `DESIGN.md`.
+Live specimens for every primitive, chart, and shared Batch 14 student composite live in `/kit` (organized under `Tokens`, `Primitives`, `Charts`, `Composites`, and `Preview`), and all 24 student routes live in `/preview/[screen]` (both gated behind `LOCAL_KIT=1`). The `/kit` QA toolbar switches `Light`/`Dark` theme (`data-theme`), `S`/`M`/`L` reading text scale (`data-text-size`), and `Standard`/`High` contrast (`data-contrast="more"`) in place across all specimens. `tests/design-tokens.test.mjs` validates `app/kit/specimen-manifest.json` against `components/ui/*`, `components/student/charts/*`, and shared `components/student/*` composites, and fails the build if any primitive, chart, composite, or `app/(student)/**/page.tsx` route is unregistered or missing from `DESIGN.md`.
 
 ### UI primitives (`components/ui/*`)
 

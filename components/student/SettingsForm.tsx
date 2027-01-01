@@ -26,12 +26,12 @@ import type {
   ThemePref,
 } from '../../lib/traps';
 import {
-  ANKI_EXPORT_POOL_META,
   buildAnkiExportQueryParams,
   defaultSelectedAnkiPools,
   filterPreviewAnkiItems,
   normalizeAnkiPoolCounts,
 } from '../../lib/anki-export';
+import {AnkiExportPanel} from './AnkiExportPanel';
 import {
   examMeta,
   formatExamDateCountdown,
@@ -1720,108 +1720,31 @@ export function SettingsForm({
             <Chevron open={ankiOpen} />
           </button>
           {ankiOpen ? (
-            <div className="rd-set-expand rd-set-anki-panel" id="anki-export-panel">
-              <div className="rd-set-anki-pools" role="group" aria-label="Anki export study pools">
-                {ANKI_EXPORT_POOL_META.map((pool) => {
-                  const poolCount = normalizedAnkiPools[pool.id];
-                  const checked = selectedAnkiPools.includes(pool.id);
-                  return (
-                    <label
-                      key={pool.id}
-                      className={`rd-set-anki-pool${poolCount === 0 ? ' rd-set-anki-pool--empty' : ''}`}
-                    >
-                      <span className="rd-set-anki-pool__left">
-                        <input
-                          type="checkbox"
-                          className="rd-set-anki-checkbox"
-                          checked={checked}
-                          onChange={() => toggleAnkiPool(pool.id)}
-                        />
-                        <span className="rd-set-anki-pool__label">{pool.label}</span>
-                      </span>
-                      <span className="rd-set-anki-pool__count">{fmtCount(poolCount)}</span>
-                    </label>
-                  );
-                })}
-              </div>
-
-              <div className="rd-set-anki-filters">
-                <select
-                  aria-label="Subjects filter"
-                  className="rd-set-anki-select"
-                  value={ankiSubject}
-                  onChange={(e) => {
-                    setAnkiSubject(e.target.value);
-                    setAnkiExportNotice(null);
-                  }}
-                >
-                  <option value="all">Subjects: All subjects</option>
-                  {ankiSubjectOptions.map((subjectName) => (
-                    <option key={subjectName} value={subjectName}>
-                      Subjects: {subjectName}
-                    </option>
-                  ))}
-                </select>
-
-                <select
-                  aria-label="Bookmark tags filter"
-                  className="rd-set-anki-select"
-                  value={ankiBookmarkTag}
-                  onChange={(e) => {
-                    setAnkiBookmarkTag(e.target.value);
-                    setAnkiExportNotice(null);
-                  }}
-                >
-                  <option value="all">Bookmark tags: All tags</option>
-                  {bookmarkTags.map((tag) => (
-                    <option key={tag.key} value={tag.key}>
-                      Bookmark tags: {tag.label} ({fmtCount(tag.count)})
-                    </option>
-                  ))}
-                  {untaggedSavedCount > 0 ? (
-                    <option value="untagged">
-                      Bookmark tags: Untagged ({fmtCount(untaggedSavedCount)})
-                    </option>
-                  ) : null}
-                </select>
-              </div>
-
-              <div className="rd-set-anki-footer">
-                <p className="rd-set-meta rd-set-anki-summary" aria-busy={ankiCountLoading}>
-                  {normalizedAnkiPools.totalUnique === 0
-                    ? 'Answer questions or log a trap to unlock Anki export.'
-                    : selectedAnkiPools.length === 0
-                      ? 'Select at least one study pool to export.'
-                      : ankiSelectedCount === 0
-                        ? '0 unique cards match your current pool and filter selection.'
-                        : `${fmtCount(ankiSelectedCount)} unique ${ankiSelectedCount === 1 ? 'card' : 'cards'} selected · tagged by subject and pool`}
-                </p>
-                <div className="rd-set-anki-actions">
-                  <Button
-                    type="button"
-                    variant="secondary"
-                    disabled={ankiExporting !== null || ankiSelectedCount === 0}
-                    loading={ankiExporting === 'tsv'}
-                    onClick={() => void handleExportTsv()}
-                  >
-                    Download .tsv
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="primary"
-                    disabled={ankiExporting !== null || ankiSelectedCount === 0}
-                    loading={ankiExporting === 'apkg'}
-                    onClick={() => void handleExportApkg()}
-                  >
-                    Download .apkg
-                  </Button>
-                </div>
-              </div>
-
-              {ankiExportNotice ? (
-                <p className="rd-set-meta rd-set-anki-notice">{ankiExportNotice}</p>
-              ) : null}
-            </div>
+            <AnkiExportPanel
+              id="anki-export-panel"
+              pools={normalizedAnkiPools}
+              selectedPools={selectedAnkiPools}
+              onTogglePool={toggleAnkiPool}
+              subject={ankiSubject}
+              subjectOptions={ankiSubjectOptions}
+              onSubjectChange={(next) => {
+                setAnkiSubject(next);
+                setAnkiExportNotice(null);
+              }}
+              bookmarkTag={ankiBookmarkTag}
+              bookmarkTags={bookmarkTags}
+              untaggedSavedCount={untaggedSavedCount}
+              onBookmarkTagChange={(next) => {
+                setAnkiBookmarkTag(next);
+                setAnkiExportNotice(null);
+              }}
+              selectedCount={ankiSelectedCount}
+              countLoading={ankiCountLoading}
+              exporting={ankiExporting}
+              notice={ankiExportNotice}
+              onExportTsv={() => void handleExportTsv()}
+              onExportApkg={() => void handleExportApkg()}
+            />
           ) : null}
 
           <button
