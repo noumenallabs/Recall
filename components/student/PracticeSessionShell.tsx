@@ -151,6 +151,7 @@ export type PracticeSessionShellProps = {
   total: number;
   navigableStart?: number;
   navigableCount?: number;
+  disabledIndices?: ReadonlyArray<number>;
   segmentStates?: ReadonlyArray<FocusSegmentState>;
   onSelectQuestion?: (index: number) => void;
   exitHref?: string;
@@ -239,6 +240,7 @@ export function PracticeSessionShell({
   total,
   navigableStart,
   navigableCount,
+  disabledIndices,
   segmentStates,
   onSelectQuestion,
   exitHref,
@@ -471,6 +473,7 @@ export function PracticeSessionShell({
           total={total}
           navigableStart={navigableStart}
           navigableCount={navigableCount}
+          disabledIndices={disabledIndices}
           segmentStates={segmentStates}
           onSelectQuestion={onSelectQuestion}
           exitHref={exitHref}

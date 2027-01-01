@@ -1523,19 +1523,19 @@ test('QuizFlow revisited-card contract: notes, bookmarks, and non-duplicate cust
  const advanceStart = quiz.indexOf('function advanceStep(');
  assert.ok(advanceStart !== -1, 'advanceStep exists in QuizFlow');
  const advanceBody = quiz.slice(advanceStart, advanceStart + 1800);
- const earlyReturnIdx = advanceBody.indexOf('if (index < furthestIndex && !reason)');
+ const earlyReturnIdx = advanceBody.indexOf('if (!reason && nextVisitedIndex !== null)');
  const persistIdx = advanceBody.indexOf('persistCustomRun');
- assert.ok(earlyReturnIdx !== -1 && earlyReturnIdx < 160, 'advanceStep short-circuits history navigation before state mutations');
+ assert.ok(earlyReturnIdx !== -1 && earlyReturnIdx < 400, 'advanceStep short-circuits history navigation before state mutations');
  assert.ok(persistIdx === -1 || earlyReturnIdx < persistIdx, 'history navigation never triggers duplicate persistCustomRun calls');
 
- // Undo removes the cached snapshot and restricts undo to the latest answered card.
+ // Undo removes the cached navigation entry and restricts undo to the latest answered card.
  assert.match(quiz, /const canUndoCurrent = allowDeferAndUndo && Boolean\(reveal\) && canUndo && currentItem\?\.itemId === latestAnsweredItemId/);
- assert.match(quiz, /delete next\[currentItem\.itemId\]/);
+ assert.match(quiz, /setNavMap\(\(prev\) => undoAnswered\(prev, currentItem\.itemId\)\)/);
 
- // dropSettledItems prunes cached snapshots and clamps furthestIndex when offline sync settles items.
+ // dropSettledItems prunes cached navigation state and clamps furthestIndex when offline sync settles items.
  const dropStart = quiz.indexOf('function dropSettledItems(');
  assert.ok(dropStart !== -1, 'dropSettledItems exists in QuizFlow');
  const dropBody = quiz.slice(dropStart, dropStart + 1800);
- assert.match(dropBody, /setSnapshots\(/);
+ assert.match(dropBody, /setNavMap\(\(prev\) => pruneSettledNavState\(prev, keptIds\)\)/);
  assert.match(dropBody, /setFurthestIndex\(/);
 });
