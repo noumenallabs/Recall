@@ -3,6 +3,7 @@ import {getAuthPool, getReviewPool} from './db-pools';
 import {createSmtpTransport} from './smtp';
 import {authConfig} from './session';
 import {
+  DEFAULT_CONCURRENCY,
   createReminderRuntimeCache,
   runReminderDispatch,
   type DispatchSummary,
@@ -18,8 +19,11 @@ const runtimeCache = createReminderRuntimeCache({
   createMailer: ({smtp, localMail}) =>
     createSmtpTransport(smtp, localMail, {
       pool: true,
-      maxConnections: 5,
+      maxConnections: DEFAULT_CONCURRENCY,
       maxMessages: 100,
+      connectionTimeout: 1500,
+      greetingTimeout: 1500,
+      socketTimeout: 2500,
     }),
 });
 
