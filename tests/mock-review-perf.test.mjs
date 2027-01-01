@@ -422,8 +422,10 @@ test('MockReviewClient paginates 200 items to 25, expands via Show more, resets 
     0,
     'Closed QuestionIssueForm disclosures must not mount <form> elements',
   );
-  const firstDetails = container.findAll((el) => el.tagName === 'DETAILS')[0];
-  assert.ok(firstDetails, 'Summary disclosure must be present');
+  const firstDetails = container.findAll(
+    (el) => el.tagName === 'DETAILS' && /Report an issue with this question/.test(el.textContent),
+  )[0];
+  assert.ok(firstDetails, 'QuestionIssueForm disclosure must be present');
   assert.match(firstDetails.textContent, /Report an issue with this question/);
   await React.act(async () => {
     firstDetails.open = true;

@@ -38,10 +38,11 @@ export type SettingsCounts={conceptCount:number;pausedCount:number;ankiPools?:An
 export type Overview={concepts:ConceptRow[];gts:GtRow[];prefs:Prefs|null};
 export type StudyCard={conceptId:string;title:string;subject:string;card:{core:string;trap:string;itemId?:string;reviewBasis?:'ai'|'clinician'|null};mode:'practice'|'retest';
  itemId:string;versionId:string;selectionKind:'single'|'multiple';reviewedAt:string|null;stem:string;options:string[];askConfidence:boolean;queueRemaining:number;reviewBasis:'ai'|'clinician'|null};
+export type SourceLink={label:string;url:string};
 export type OptionShareData={attempts:number;correctPct:number;shares:{optionIndex:number;picks:number;pct:number}[]};
 export type StemFinding={start:number;end:number};
 export type Graded={correct:boolean;versionId:string;answerIndex:number|null;answerIndices:number[];dueOn:string|null;
- options:{text:string;rationale:string}[];cleared:boolean;conceptId:string;sources:{label:string;url:string}[];
+ options:{text:string;rationale:string}[];cleared:boolean;conceptId:string;sources:SourceLink[];
  optionShares?:OptionShareData|null;findings?:StemFinding[];leech?:LeechNotice|null;saved?:boolean;note?:string|null;tags?:string[];
  highlights?:QuestionHighlights|null;
  contrastCard?:ContrastCard|null;customRunUpdated?:boolean};
@@ -397,9 +398,25 @@ const recentMocks=(limit=10)=>optionalRpc<RecentMockRow[]>('select traps.recent_
 export type MockReviewOutcome='wrong'|'skipped'|'correct';
 export type MockReviewItem={itemIndex:number;itemId:string;versionId:string;sectionIndex:number;title:string;subject:string;stem:string;
  options:{text:string;rationale:string|null}[];selectedIndices:number[];initialSelectedIndices?:number[]|null;changeCount?:number;answerChange?:AnswerChangeKind|null;answerIndices:number[];confidence:'sure'|'unsure'|'guess'|null;
- marked:boolean;outcome:MockReviewOutcome;elapsedMs?:number|null;targetSeconds?:number;saved?:boolean;note?:string|null;highlights?:QuestionHighlights|null;tags?:string[]};
+ marked:boolean;outcome:MockReviewOutcome;elapsedMs?:number|null;targetSeconds?:number;saved?:boolean;note?:string|null;highlights?:QuestionHighlights|null;tags?:string[];
+ optionShares?:OptionShareData|null;sources?:SourceLink[];reviewBasis?:'ai'|'clinician'|null;reviewedAt?:string|null};
+export function sanitizeSources(sources:readonly {label?:unknown;url?:unknown}[]|null|undefined):SourceLink[]{
+ if(!Array.isArray(sources))return [];
+ return sources.flatMap(s=>{
+  try{
+   if(!s||typeof s.url!=='string'||s.url.length>1000)return [];
+   const u=new URL(s.url);
+   if(u.protocol!=='https:'||u.username||u.password||!u.hostname)return [];
+   return [{url:u.href,label:(typeof s.label==='string'?s.label.trim().slice(0,160):'')||u.hostname}];
+  }catch{return [];}
+ });
+}
 /** All items in a submitted mock with outcomes, keys, and rationales. Refused before submission. */
-export const mockReview=(sessionId:string)=>optionalRpc<MockReviewItem[]>('select traps.mock_review($1::uuid) as r',[sessionId]);
+export async function mockReview(sessionId:string):Promise<MockReviewItem[]|null>{
+ const items=await optionalRpc<MockReviewItem[]>('select traps.mock_review($1::uuid) as r',[sessionId]);
+ if(!items)return null;
+ return items.map(item=>({...item,sources:sanitizeSources(item.sources)}));
+}
 /** Persisted scorecard for a submitted mock. Returns null before submission or for another student. */
 export const mockResult=(sessionId:string)=>optionalRpc<ServerMockResult>('select traps.mock_result($1::uuid) as r',[sessionId]);
 /** Matching questions from a submitted mock as a practice set (no keys). Defaults to Sure-and-wrong. */
@@ -455,15 +472,7 @@ export async function answer(input:{itemId:string;versionId:string;selectedIndic
    [input.itemId,input.versionId,input.selectedIndices,input.confidence,input.mode,input.requestKey,elapsedMs],'answer');
  }
  if(!graded)return null;
- const sources=graded.sources.flatMap(s=>{
-  try{
-   if(typeof s.url!=='string'||s.url.length>1000)return [];
-   const u=new URL(s.url);
-   if(u.protocol!=='https:'||u.username||u.password||!u.hostname)return [];
-   return [{url:u.href,label:(typeof s.label==='string'?s.label.trim().slice(0,160):'')||u.hostname}];
-  }catch{return [];}
- });
- return {...graded,sources};
+ return {...graded,sources:sanitizeSources(graded.sources)};
 }
 export async function answerBatch(answers:AnswerBatchInput[]):Promise<AnswerBatchItemResult[]|null>{
  return rpc<AnswerBatchItemResult[]>('select traps.answer_batch($1::jsonb) as r',[JSON.stringify(answers)],'answer');

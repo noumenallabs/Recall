@@ -5,6 +5,7 @@ import {BookmarkButton} from '../ui/BookmarkButton';
 import {Chip} from '../ui/Chip';
 import {Button, LinkButton} from '../ui/Button';
 import {OptionButton} from '../ui/OptionButton';
+import {ShareBar} from '../ui/ShareBar';
 import {Sheet} from '../ui/Sheet';
 import {useAnnouncer} from '../ui/LiveRegion';
 import {ChevronRight, LayoutGrid, StickyNote} from 'lucide-react';
@@ -15,6 +16,7 @@ import {HighlightableStem} from './HighlightableStem';
 import {QuestionIssueForm} from './QuestionIssueForm';
 import {QuestionNoteEditor, QuestionNotePreview} from './QuestionNoteEditor';
 import {ReviewPalette} from './ReviewPalette';
+import {SourcesList} from './QuestionView';
 import {hasOpenModal, isEditableTarget, isExamToolTarget} from './shortcut-guards';
 import type {HighlightSyncStatus} from './useQuestionHighlights';
 import {useShortcutsEnabled} from './shortcuts-pref';
@@ -45,6 +47,7 @@ type MockReviewActions = Pick<StudentActions, 'toggleSavedItemAction' | 'saveQue
   Partial<HighlightActions>;
 
 const EMPTY_RANGES: readonly TextRange[] = [];
+const EMPTY_SOURCES: readonly {label: string; url: string}[] = [];
 const HIGHLIGHT_SAVE_DEBOUNCE_MS = 350;
 
 const letter = (i: number) => String.fromCharCode(65 + i);
@@ -419,6 +422,14 @@ export const MockReviewCard = memo(function MockReviewCard({
     }
   }
 
+  const optionShares = it.optionShares && it.optionShares.attempts >= 50 ? it.optionShares : null;
+  const shareByIndex = useMemo(
+    () => new Map((optionShares?.shares ?? []).map((s) => [s.optionIndex, s.pct])),
+    [optionShares],
+  );
+  const reviewedDay =
+    it.reviewedAt && /^\d{4}-\d{2}-\d{2}(?:$|T)/.test(it.reviewedAt) ? it.reviewedAt.slice(0, 10) : null;
+
   return (
     <li
       ref={(node) => registerCard(position, node)}
@@ -470,8 +481,9 @@ export const MockReviewCard = memo(function MockReviewCard({
         {it.options.map((o, i) => {
           const isKey = it.answerIndices.includes(i);
           const picked = it.selectedIndices.includes(i);
+          const pct = shareByIndex.get(i) ?? 0;
           return (
-            <div role="listitem" key={i}>
+            <div role="listitem" key={i} className="mp-option-wrap">
               <OptionButton
                 letter={letter(i)}
                 state={isKey ? 'correct' : picked ? 'wrong' : 'dimmed'}
@@ -480,6 +492,14 @@ export const MockReviewCard = memo(function MockReviewCard({
               >
                 {o.text}
               </OptionButton>
+              {optionShares ? (
+                <ShareBar
+                  percent={pct}
+                  isCorrect={isKey}
+                  isPicked={picked && !isKey}
+                  label={`${pct}% picked option ${letter(i)}`}
+                />
+              ) : null}
               {o.rationale && (isKey || picked) ? (
                 <section className={isKey ? 'q2-why q2-why--ok' : 'q2-why q2-why--wrong'}>
                   <p>
@@ -502,6 +522,11 @@ export const MockReviewCard = memo(function MockReviewCard({
           );
         })}
       </div>
+      {optionShares ? (
+        <p className="ui-small student-muted ui-num">
+          Share who picked each option, from {optionShares.attempts.toLocaleString('en-IN')} first attempts.
+        </p>
+      ) : null}
       {otherDistractors.length > 0 ? (
         <div className="q2-others">
           <button
@@ -541,6 +566,15 @@ export const MockReviewCard = memo(function MockReviewCard({
           ) : null}
         </div>
       ) : null}
+      <details className="student-review-details">
+        <summary>Sources</summary>
+        <SourcesList
+          reviewBasis={it.reviewBasis}
+          reviewed={reviewedDay}
+          shownVersion={it.versionId}
+          sources={it.sources ?? EMPTY_SOURCES}
+        />
+      </details>
       <hr className="mp-review-card__rule" />
       <div className="mp-review-card__actions">
         <div className="mp-review-card__primary-actions">
