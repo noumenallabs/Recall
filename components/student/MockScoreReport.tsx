@@ -55,8 +55,11 @@ export function MockScoreReport({
           {result.customBlock?.subjectSummary ? ` · ${result.customBlock.subjectSummary}` : ''}
         </p>
         <h1 className="student-h1">Where the marks went</h1>
-        <p className="ui-num">
-          <strong>{fmtMarks(result.score)} / {fmtMarks(result.maxScore)}</strong> · {result.correct} right, {result.wrong} wrong, {result.skipped} skipped.
+        <p className="msheet-score__value mp-report-score">
+          {fmtMarks(result.score)}{' '}<small>/{fmtMarks(result.maxScore)}</small>
+        </p>
+        <p className="ui-small student-muted ui-num">
+          {result.correct} right, {result.wrong} wrong, {result.skipped} skipped.
         </p>
       </header>
 
@@ -296,9 +299,9 @@ export function MockScoreReport({
         </section>
       ) : null}
 
-      <div className="student-actions-row">
+      <div className="student-actions-row student-actions-row--stack">
         <LinkButton href="/mock" variant="secondary">Back to Timed mock</LinkButton>
-        <LinkButton href="/progress" variant="ghost">See Mark sheet</LinkButton>
+        <LinkButton href="/progress" variant="ghost" flush>See Mark sheet</LinkButton>
       </div>
     </div>
   );

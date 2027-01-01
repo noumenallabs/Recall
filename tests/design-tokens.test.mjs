@@ -2078,3 +2078,71 @@ test('audited student feature stylesheets define disclosure motion, --dur-base t
   }
 });
 
+test('scorecard typography, blank recheck contrast, optical sizing, tabular numerals, and flush ghost buttons meet DESIGN.md', () => {
+  const globalsRules = extractCssRules(stripComments(cssBody('app/globals.css')));
+  const screensRules = extractCssRules(stripComments(cssBody('app/styles/redesign-screens.css')));
+  const progressRules = extractCssRules(stripComments(cssBody('app/styles/redesign-progress.css')));
+
+  const findRule = (rules, selector) => rules.find((r) => r.selectors.includes(selector));
+
+  // 1. Blank recheck dash uses --ink-3 for >= 4.5:1 AA contrast in light and dark themes.
+  const blankScore = findRule(globalsRules, '.msheet-score__value--blank');
+  assert.ok(blankScore, 'Expected .msheet-score__value--blank rule in app/globals.css');
+  assert.match(blankScore.body, /\bcolor\s*:\s*var\(--ink-3\)/, '.msheet-score__value--blank must use var(--ink-3)');
+  assert.doesNotMatch(blankScore.body, /var\(--line-strong\)/, '.msheet-score__value--blank must not use decorative --line-strong');
+
+  // 2. Source Serif 4 display and numeral rules declare font-optical-sizing: auto.
+  const opticalTargets = [
+    [globalsRules, 'app/globals.css', '.msheet-score__value'],
+    [globalsRules, 'app/globals.css', '.examiner-score-mark__value'],
+    [globalsRules, 'app/globals.css', '.step-circle__num'],
+    [screensRules, 'app/styles/redesign-screens.css', '.rd-log-summary__title'],
+  ];
+  for (const [rules, rel, selector] of opticalTargets) {
+    const rule = findRule(rules, selector);
+    assert.ok(rule, `Expected ${selector} in ${rel}`);
+    assert.match(rule.body, /font-optical-sizing\s*:\s*auto\b/, `${selector} in ${rel} must declare font-optical-sizing: auto`);
+  }
+
+  // 3. Mark sheet and cost numerals declare font-variant-numeric: tabular-nums.
+  const tabularTargets = [
+    [globalsRules, 'app/globals.css', '.msheet-score__value'],
+    [progressRules, 'app/styles/redesign-progress.css', '.ms2-cost__num'],
+  ];
+  for (const [rules, rel, selector] of tabularTargets) {
+    const rule = findRule(rules, selector);
+    assert.ok(rule, `Expected ${selector} in ${rel}`);
+    assert.match(rule.body, /font-variant-numeric\s*:\s*tabular-nums\b/, `${selector} in ${rel} must declare font-variant-numeric: tabular-nums`);
+  }
+
+  // 4. Ghost buttons preserve 44px touch targets and padding while flush variants align optically left.
+  const baseBtn = findRule(globalsRules, '.ui-btn');
+  assert.ok(baseBtn, 'Expected .ui-btn in app/globals.css');
+  assert.match(baseBtn.body, /min-height\s*:\s*44px\b/, '.ui-btn must keep min-height: 44px');
+  assert.match(baseBtn.body, /padding\s*:\s*0\s+var\(--space-4\)/, '.ui-btn must keep padding: 0 var(--space-4)');
+
+  const flushBtn = findRule(globalsRules, '.ui-btn--ghost.ui-btn--flush');
+  assert.ok(flushBtn, 'Expected .ui-btn--ghost.ui-btn--flush in app/globals.css');
+  assert.match(
+    flushBtn.body,
+    /margin-inline-start\s*:\s*calc\(\(var\(--space-4\)\s*\+\s*1px\)\s*\*\s*-1\)/,
+    'Flush ghost buttons must offset horizontal padding + 1px border via negative margin-inline-start',
+  );
+  assert.equal(
+    findRule(globalsRules, '.mp-note-panel__footer .ui-btn--ghost'),
+    undefined,
+    'Ad-hoc .mp-note-panel__footer .ui-btn--ghost padding override should stay removed',
+  );
+
+  // 5. MockScoreReport promotes the headline score to .msheet-score__value with <small> denominator,
+  //    and Button exposes an optional flush prop.
+  const mockReportSrc = readFileSync(join(ROOT, 'components/student/MockScoreReport.tsx'), 'utf8');
+  assert.match(mockReportSrc, /className="msheet-score__value\b/, 'MockScoreReport must render headline score with .msheet-score__value');
+  assert.match(mockReportSrc, /<small>\/\{fmtMarks\(result\.maxScore\)\}<\/small>/, 'MockScoreReport must render denominator inside <small>');
+
+  const buttonSrc = readFileSync(join(ROOT, 'components/ui/Button.tsx'), 'utf8');
+  assert.match(buttonSrc, /\bflush\?:\s*boolean\b/, 'Button/LinkButton must expose optional flush?: boolean prop');
+  assert.match(buttonSrc, /'ui-btn--flush'/, 'buttonClassName must emit ui-btn--flush when flush is true');
+});
+
+

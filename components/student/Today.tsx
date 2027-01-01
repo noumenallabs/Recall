@@ -241,10 +241,10 @@ export default function Today({
               </ul>
             ) : null}
             <p className="ui-small student-muted">Extra questions never move tomorrow’s reviews earlier.</p>
-            <div className="student-actions-row">
+            <div className="student-actions-row student-actions-row--stack">
               <LinkButton href="/practice?extra=1" variant="secondary">Extra practice</LinkButton>
               {weakestSubjectRow ? (
-                <LinkButton href={`/bank/${encodeURIComponent(weakestSubjectRow.subject)}`} variant="ghost">
+                <LinkButton href={`/bank/${encodeURIComponent(weakestSubjectRow.subject)}`} variant="ghost" flush>
                   Practise {weakestSubjectRow.subject}
                 </LinkButton>
               ) : null}

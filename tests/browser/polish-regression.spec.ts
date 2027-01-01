@@ -1629,3 +1629,105 @@ test.describe('Bank Saved and Notes card header mobile stacking', () => {
     }
   }
 });
+
+test.describe('scorecard typography, blank recheck contrast, and flush ghost buttons', () => {
+  for (const width of [360, 390]) {
+    test(`/preview/mock-result promotes 40px serif score and aligns flush ghost button at ${width}px`, async ({page}) => {
+      await page.setViewportSize({width, height: 844});
+      await page.goto('/preview/mock-result');
+
+      const h1 = page.getByRole('heading', {name: 'Where the marks went'});
+      await expect(h1).toBeVisible();
+
+      const scoreEl = page.locator('.msheet-score__value.mp-report-score');
+      await expect(scoreEl).toBeVisible();
+      await expect(scoreEl.locator('small')).toBeVisible();
+
+      const scoreStyle = await scoreEl.evaluate((el) => {
+        const cs = getComputedStyle(el);
+        return {
+          fontSize: parseFloat(cs.fontSize),
+          fontWeight: Number(cs.fontWeight),
+          fontOpticalSizing: cs.fontOpticalSizing,
+          fontVariantNumeric: cs.fontVariantNumeric,
+        };
+      });
+      expect(scoreStyle.fontSize).toBe(40);
+      expect(scoreStyle.fontWeight).toBeGreaterThanOrEqual(700);
+      expect(scoreStyle.fontOpticalSizing).toBe('auto');
+      expect(scoreStyle.fontVariantNumeric).toContain('tabular-nums');
+
+      const backBtn = page.getByRole('link', {name: 'Back to Timed mock'});
+      const ghostBtn = page.getByRole('link', {name: 'See Mark sheet'});
+      await expect(backBtn).toBeVisible();
+      await expect(ghostBtn).toBeVisible();
+
+      const alignment = await page.evaluate(() => {
+        const heading = document.querySelector('h1.student-h1');
+        const back = document.querySelector('.student-actions-row--stack a.ui-btn--secondary');
+        const ghost = document.querySelector('.student-actions-row--stack a.ui-btn--ghost');
+        if (!heading || !back || !ghost) return null;
+        const hRect = heading.getBoundingClientRect();
+        const bRect = back.getBoundingClientRect();
+        const gRect = ghost.getBoundingClientRect();
+        const gStyle = getComputedStyle(ghost);
+        const padLeft = parseFloat(gStyle.paddingLeft);
+        const borderLeft = parseFloat(gStyle.borderLeftWidth);
+        return {
+          headingLeft: hRect.left,
+          backBottom: bRect.bottom,
+          ghostTop: gRect.top,
+          ghostHeight: gRect.height,
+          ghostTextLeft: gRect.left + padLeft + borderLeft,
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        };
+      });
+      expect(alignment).not.toBeNull();
+      expect(alignment!.ghostHeight).toBeGreaterThanOrEqual(44);
+      expect(alignment!.ghostTop).toBeGreaterThanOrEqual(alignment!.backBottom - 1);
+      expect(Math.abs(alignment!.ghostTextLeft - alignment!.headingLeft)).toBeLessThanOrEqual(1.5);
+      expect(alignment!.overflow).toBeLessThanOrEqual(0);
+    });
+  }
+
+  for (const theme of ['light', 'dark'] as const) {
+    test(`/preview/progress blank recheck dash passes color-contrast and numerals use tabular-nums in ${theme} theme`, async ({page}) => {
+      await page.setViewportSize({width: 390, height: 844});
+      await page.goto('/preview/progress');
+      await page.evaluate((nextTheme) => {
+        document.documentElement.setAttribute('data-theme', nextTheme);
+      }, theme);
+
+      const blankDash = page.locator('.msheet-score__value--blank').first();
+      await expect(blankDash).toBeVisible();
+
+      const valueStyle = await blankDash.evaluate((el) => {
+        const cs = getComputedStyle(el);
+        return {
+          fontOpticalSizing: cs.fontOpticalSizing,
+          fontVariantNumeric: cs.fontVariantNumeric,
+        };
+      });
+      expect(valueStyle.fontOpticalSizing).toBe('auto');
+      expect(valueStyle.fontVariantNumeric).toContain('tabular-nums');
+
+      const costNum = page.locator('.ms2-cost__num').first();
+      if ((await costNum.count()) > 0) {
+        const costTabular = await costNum.evaluate((el) => getComputedStyle(el).fontVariantNumeric);
+        expect(costTabular).toContain('tabular-nums');
+      }
+
+      const axeReport = await new AxeBuilder({page})
+        .include('.ms2-scores')
+        .withRules(['color-contrast'])
+        .analyze();
+      expect(axeReport.violations).toEqual([]);
+
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow).toBeLessThanOrEqual(0);
+    });
+  }
+});
+

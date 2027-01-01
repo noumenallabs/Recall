@@ -581,6 +581,13 @@ main:has(.workspace) {
   background: var(--trap-soft);
 }
 
+.ui-btn--ghost.ui-btn--flush,
+.ui-btn--danger-ghost.ui-btn--flush,
+:is(.student-actions-row, .ms2-coach-actions, .h2-guest-save__actions) > :is(.ui-btn--ghost, .ui-btn--danger-ghost):first-child,
+.student-actions-row--stack > :is(.ui-btn--ghost, .ui-btn--danger-ghost) {
+  margin-inline-start: calc((var(--space-4) + 1px) * -1);
+}
+
 .ui-btn--lg {
   width: 100%;
   min-height: 52px;
@@ -3147,6 +3154,11 @@ body:has(.student-main .focus-session) .ui-nav:not(.ui-nav--inline) {
   align-items: center;
   gap: var(--space-3);
 }
+.student-actions-row--stack {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
 .student-table {
   width: 100%;
   border-collapse: collapse;
@@ -3348,9 +3360,9 @@ html:has(.rd-log-sticky) {
 .msheet-pair { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
 .msheet-score { display: grid; gap: 2px; }
 .msheet-score__label { font-size: 13px; font-weight: 600; color: var(--ink-2); }
-.msheet-score__value { font-family: var(--font-serif); font-optical-sizing: auto; font-weight: 700; font-size: 40px; line-height: 1; }
+.msheet-score__value { font-family: var(--font-serif); font-optical-sizing: auto; font-variant-numeric: tabular-nums; font-weight: 700; font-size: 40px; line-height: 1; }
 .msheet-score__value small { font-size: 20px; font-weight: 600; color: var(--ink-2); }
-.msheet-score__value--blank { color: var(--line-strong); }
+.msheet-score__value--blank { color: var(--ink-3); }
 .msheet-arrow { font-size: 24px; color: var(--ink-2); }
 .msheet-table-wrap { overflow-x: auto; }
 .msheet-table { width: 100%; border-collapse: collapse; font-size: var(--text-body); }
@@ -3818,6 +3830,7 @@ main.land { max-width: none; padding: 0 0 var(--space-8); }
 .examiner-score-mark__value {
   position: relative;
   font-family: var(--font-serif);
+  font-optical-sizing: auto;
   font-weight: 600;
   font-size: 20px;
   color: var(--ink);
@@ -3841,6 +3854,7 @@ main.land { max-width: none; padding: 0 0 var(--space-8); }
 .step-circle__num {
   position: relative;
   font-family: var(--font-serif);
+  font-optical-sizing: auto;
   font-weight: 600;
   font-size: var(--text-sm);
   color: var(--ink-blue);
@@ -6090,6 +6104,9 @@ main.mp-mock-page {
 .mp-changes-card__link--primary:hover {
   color: var(--accent);
 }
+.mp-report-score {
+  margin-top: var(--space-1);
+}
 .mp-report-actions {
   display: flex;
   flex-wrap: wrap;
@@ -6237,9 +6254,6 @@ main.mp-mock-page {
 }
 .mp-note-panel__footer .ui-btn {
   padding-inline: var(--space-3);
-}
-.mp-note-panel__footer .ui-btn--ghost {
-  padding-inline: var(--space-2);
 }
 .mp-note-panel__primary-actions {
   display: inline-flex;
