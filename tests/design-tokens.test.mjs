@@ -1863,10 +1863,132 @@ test('.ui-sheet hardens mobile viewport sizing, safe-area padding, scroll contai
 });
 
 const AUDITED_FEATURE_CSS = [
+  'app/globals.css',
+  'app/styles/redesign-home.css',
   'app/styles/redesign-screens.css',
   'app/styles/redesign-progress.css',
   'app/styles/redesign-question.css',
 ];
+
+// Selectors whose `transform` is mutated dynamically via inline styles at runtime rather than a CSS state rule.
+const DEAD_TRANSITION_ALLOW = new Set([
+  'app/globals.css:.ui-progress__bar',
+  'app/globals.css:.q2-header__bar-fill',
+  'app/styles/redesign-home.css:.tour__spot',
+]);
+
+// Legacy home stylesheet whose static links/controls predate the per-stylesheet :active audit.
+const STYLESHEET_ACTIVE_ALLOW = new Set([
+  'app/styles/redesign-home.css',
+]);
+
+// Legacy z-index: var(--z-popover) rules that are intentionally exempt from --shadow-pop / ui-rise:
+// - .ui-toast-region: pointer-events:none positioning wrapper (inner .ui-toast carries ui-rise).
+// - .chart-tip: pointer-anchored chart hover tooltip with coordinate transform and --shadow-1.
+const POPOVER_MOTION_SHADOW_ALLOW = new Set([
+  'app/globals.css:.ui-toast-region',
+  'app/globals.css:.chart-tip',
+]);
+
+// Legacy cursor:pointer selectors outside Batch 14 that are intentionally static or use custom active styling.
+// Lower this set as legacy controls adopt .ui-tactile; never add new controls here.
+const LEGACY_STATIC_CONTROL_ALLOW = new Set([
+  'app/globals.css:.ui-segmented__item',
+  'app/globals.css:.exam-date-field__clear',
+  'app/globals.css:.kit-theme-switch__btn',
+  'app/globals.css:.student-tab',
+  'app/globals.css:.student-result',
+  'app/globals.css:.concepts__cell',
+  'app/globals.css:.trust-strip__summary',
+  'app/globals.css:.access-alt__summary',
+  'app/globals.css:.pwa-banner__btn',
+  'app/globals.css:.pwa-banner__dismiss',
+  'app/globals.css:.onboard-card',
+  'app/globals.css:.first-week__btn',
+  'app/globals.css:.mp-stem-tool-btn',
+  'app/globals.css:.mp-stem-clear-btn',
+  'app/globals.css:.mp-stem-word',
+  'app/globals.css:.mp-stem-highlight',
+  'app/globals.css:.mp-stem-note-btn',
+  'app/globals.css:.mp-review-select',
+  'app/globals.css:.mp-note-btn',
+  'app/globals.css:.mp-note-panel__guard-btn',
+  'app/globals.css:.mp-note-preview__edit',
+  'app/styles/redesign-screens.css:.rd-bank-search__clear',
+  'app/styles/redesign-screens.css:.rd-saved-note-toggle',
+  'app/styles/redesign-screens.css:.rd-saved-unsave',
+  'app/styles/redesign-screens.css:.rd-log-platform',
+  'app/styles/redesign-screens.css:.rd-log-row',
+  'app/styles/redesign-screens.css:.rd-set-row',
+  'app/styles/redesign-screens.css:.rd-set-select',
+  'app/styles/redesign-screens.css:.rd-switch',
+  'app/styles/redesign-screens.css:.rd-reset-check',
+  'app/styles/redesign-screens.css:.rd-bulk-check',
+  'app/styles/redesign-screens.css:.rd-set-anki-pool',
+  'app/styles/redesign-screens.css:.rd-set-anki-checkbox',
+  'app/styles/redesign-screens.css:.rd-set-anki-select',
+  'app/styles/redesign-progress.css:.ms2-trend__range',
+  'app/styles/redesign-question.css:.q2-header__count-trigger',
+  'app/styles/redesign-question.css:.q2-header__seg-btn',
+  'app/styles/redesign-question.css:.q2-nav__cell',
+  'app/styles/redesign-question.css:.q2-reading__trigger',
+  'app/styles/redesign-question.css:.q2-reading__close',
+  'app/styles/redesign-question.css:.q2-support-details__summary',
+  'app/styles/redesign-question.css:.q2-support-details__copy',
+  'app/styles/redesign-question.css:.q2-sticky__link',
+  'app/styles/redesign-question.css:.q2-sticky__more',
+  'app/styles/redesign-question.css:.et-trigger',
+  'app/styles/redesign-question.css:.et-panel-close',
+  'app/styles/redesign-question.css:.et-calc-key',
+  'app/styles/redesign-question.css:.et-tool-fallback__retry',
+  'app/styles/redesign-question.css:.q2-more-sheet__row',
+  'app/styles/redesign-question.css:.q2-more-sheet__back',
+]);
+
+function extractTsxClassNameExprs(source) {
+  const exprs = [];
+  for (let i = 0; i < source.length; i++) {
+    const idx = source.indexOf('className=', i);
+    if (idx === -1) break;
+    const after = idx + 'className='.length;
+    const ch = source[after];
+    if (ch === '"' || ch === "'") {
+      const end = source.indexOf(ch, after + 1);
+      if (end !== -1) {
+        exprs.push(source.slice(after + 1, end));
+        i = end;
+      }
+    } else if (ch === '{') {
+      let depth = 1;
+      let j = after + 1;
+      while (j < source.length && depth > 0) {
+        if (source[j] === '{') depth++;
+        else if (source[j] === '}') depth--;
+        j++;
+      }
+      exprs.push(source.slice(after + 1, j - 1));
+      i = j - 1;
+    }
+  }
+  return exprs;
+}
+
+function classNameHasToken(expr, token) {
+  const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(?:^|[\\s'"\`])${escaped}(?=$|[\\s'"\`$])`).test(expr);
+}
+
+function allTsxUsagesPairUtility(className, utilities, tsxExprs) {
+  let matches = 0;
+  for (const expr of tsxExprs) {
+    if (!classNameHasToken(expr, className)) continue;
+    matches++;
+    if (!utilities.some((util) => classNameHasToken(expr, util))) {
+      return {found: true, allPaired: false, matches};
+    }
+  }
+  return {found: matches > 0, allPaired: matches > 0, matches};
+}
 
 function findFastChevronTransitions(css, rel = '<inline>') {
   const hits = [];
@@ -1883,7 +2005,7 @@ function findFastChevronTransitions(css, rel = '<inline>') {
   return hits;
 }
 
-function findDeadTransitions(css, rel = '<inline>', props = ['transform']) {
+function findDeadTransitions(css, rel = '<inline>', props = ['transform'], allow = new Set()) {
   const rules = extractCssRules(stripComments(css));
   const transRe = /(?:^|[;{\s])(transition(?:-property)?)\s*:\s*([^;}]+)/g;
   const hits = [];
@@ -1902,6 +2024,7 @@ function findDeadTransitions(css, rel = '<inline>', props = ['transform']) {
     if (transitionedProps.size === 0) continue;
 
     for (const baseClass of baseClasses) {
+      if (allow.has(`${rel}:${baseClass}`)) continue;
       const escaped = baseClass.slice(1).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const refRe = new RegExp(`(?:^|[\\s>+~,(])\\.${escaped}(?:--[a-zA-Z0-9_-]+)?(?=$|[\\s>+~,.#:\\[])`);
       for (const prop of transitionedProps) {
@@ -1921,14 +2044,79 @@ function findDeadTransitions(css, rel = '<inline>', props = ['transform']) {
   return hits;
 }
 
-function findStylesheetsMissingActiveStates(entries) {
+function findStylesheetsMissingActiveStates(entries, allow = new Set()) {
   const hits = [];
   for (const {rel, css} of entries) {
+    if (allow.has(rel)) continue;
     const rules = extractCssRules(stripComments(css));
     const hasHover = rules.some((r) => r.selectors.some((s) => /:hover\b/.test(s)));
     const hasActive = rules.some((r) => r.selectors.some((s) => /:active\b/.test(s)));
     if (hasHover && !hasActive) {
       hits.push(`${rel}: defines :hover rules without any :active press feedback`);
+    }
+  }
+  return hits;
+}
+
+function findPopoverMotionAndShadowGaps(entries, tsxExprs, allow = new Set()) {
+  const hits = [];
+  for (const {rel, css} of entries) {
+    const rules = extractCssRules(stripComments(css));
+    const bodyBySelector = new Map();
+    for (const r of rules) {
+      for (const sel of r.selectors) {
+        bodyBySelector.set(sel, (bodyBySelector.get(sel) ?? '') + '\n' + r.body);
+      }
+    }
+    for (const [sel, body] of bodyBySelector) {
+      if (!/^\.[a-zA-Z_-][a-zA-Z0-9_-]*$/.test(sel)) continue;
+      if (!/(?:^|[;\s])z-index\s*:\s*var\(\s*--z-popover\s*\)/.test(body)) continue;
+      if (allow.has(`${rel}:${sel}`)) continue;
+
+      if (!/(?:^|[;\s])box-shadow\s*:\s*var\(\s*--shadow-pop\s*\)/.test(body)) {
+        hits.push(`${rel}: ${sel} declares z-index: var(--z-popover) without box-shadow: var(--shadow-pop)`);
+      }
+
+      const hasCssMotion = /animation\s*:[^;]*\bui-rise\b[^;]*\bvar\(\s*--dur-base\s*\)[^;]*\bvar\(\s*--ease-out\s*\)/.test(body);
+      const tsxUtility = allTsxUsagesPairUtility(sel.slice(1), ['ui-popover-enter'], tsxExprs);
+      if (!hasCssMotion && !tsxUtility.allPaired) {
+        hits.push(`${rel}: ${sel} declares z-index: var(--z-popover) without ui-rise entrance motion or .ui-popover-enter`);
+      }
+    }
+  }
+  return hits;
+}
+
+function findUntactileInteractiveControls(entries, tsxExprs, allow = new Set()) {
+  const hits = [];
+  for (const {rel, css} of entries) {
+    const rules = extractCssRules(stripComments(css));
+    const bodyBySelector = new Map();
+    for (const r of rules) {
+      for (const sel of r.selectors) {
+        bodyBySelector.set(sel, (bodyBySelector.get(sel) ?? '') + '\n' + r.body);
+      }
+    }
+    for (const [sel, body] of bodyBySelector) {
+      if (!/^\.[a-zA-Z_-][a-zA-Z0-9_-]*$/.test(sel)) continue;
+      if (!/(?:^|[;\s])cursor\s*:\s*pointer\b/.test(body)) continue;
+      if (allow.has(`${rel}:${sel}`)) continue;
+
+      const activeBody = bodyBySelector.get(`${sel}:active:not(:disabled)`) ?? '';
+      const hasCssTactile =
+        /touch-action\s*:\s*manipulation\b/.test(body) &&
+        /-webkit-tap-highlight-color\s*:\s*transparent\b/.test(body) &&
+        /transition\s*:[^;]*\bvar\(\s*--dur-fast\s*\)/.test(body) &&
+        /(?:^|[;\s])(?:transform|opacity)\s*:/.test(activeBody);
+
+      if (hasCssTactile) continue;
+
+      const tsxUtility = allTsxUsagesPairUtility(sel.slice(1), ['ui-tactile', 'ui-chip', 'ui-btn'], tsxExprs);
+      if (!tsxUtility.allPaired) {
+        hits.push(
+          `${rel}: ${sel} declares cursor: pointer without full tactile CSS rules (:active:not(:disabled) + --dur-fast + touch-action + tap-highlight) or .ui-tactile`,
+        );
+      }
     }
   }
   return hits;
@@ -1959,11 +2147,11 @@ test('chevron rotations use --dur-base (150ms) rather than --dur-fast', () => {
   );
 });
 
-test('student feature stylesheets have no dead transform transitions and redesign-progress.css has no dead opacity transitions', () => {
+test('student stylesheets have no dead transform transitions and redesign-progress.css has no dead opacity transitions', () => {
   const hits = [];
   for (const rel of AUDITED_FEATURE_CSS) {
     const props = rel === 'app/styles/redesign-progress.css' ? ['transform', 'opacity'] : ['transform'];
-    hits.push(...findDeadTransitions(cssBody(rel), rel, props));
+    hits.push(...findDeadTransitions(cssBody(rel), rel, props, DEAD_TRANSITION_ALLOW));
   }
   assert.deepEqual(
     hits,
@@ -1997,10 +2185,9 @@ test('student feature stylesheets have no dead transform transitions and redesig
   );
 });
 
-test('audited student feature stylesheets define disclosure motion, --dur-base transitions, and :active press feedback', () => {
-  const missingActive = findStylesheetsMissingActiveStates(
-    AUDITED_FEATURE_CSS.map((rel) => ({rel, css: cssBody(rel)})),
-  );
+test('audited student stylesheets define shared motion/tactile utilities, popover elevation, disclosure motion, and :active press feedback', () => {
+  const entries = AUDITED_FEATURE_CSS.map((rel) => ({rel, css: cssBody(rel)}));
+  const missingActive = findStylesheetsMissingActiveStates(entries, STYLESHEET_ACTIVE_ALLOW);
   assert.deepEqual(missingActive, [], 'Student feature stylesheets with :hover rules must also define :active feedback');
 
   // Verify the stylesheet-level :active omission guard rejects hover-only fixtures.
@@ -2010,11 +2197,40 @@ test('audited student feature stylesheets define disclosure motion, --dur-base t
     'Rejects hover-only stylesheet with zero :active rules',
   );
 
-  const byFile = Object.fromEntries(AUDITED_FEATURE_CSS.map((rel) => [rel, extractCssRules(stripComments(cssBody(rel)))]));
+  const byFile = Object.fromEntries(entries.map(({rel, css}) => [rel, extractCssRules(stripComments(css))]));
   const findRule = (rel, selector) =>
     byFile[rel].find((r) => r.selectors.includes(selector));
 
-  // 1. Five audited disclosures animate on mount with ui-rise at --dur-base.
+  // 0. Shared motion and tactile utilities in app/globals.css + .mp-sel-bar elevation & translate composition.
+  const popoverEnterRule = findRule('app/globals.css', '.ui-popover-enter');
+  assert.ok(popoverEnterRule, 'Expected .ui-popover-enter in app/globals.css');
+  assert.match(
+    popoverEnterRule.body,
+    /animation\s*:\s*ui-rise\s+var\(--dur-base\)\s+var\(--ease-out\)\s+both\b/,
+    '.ui-popover-enter must animate with ui-rise var(--dur-base) var(--ease-out) both',
+  );
+
+  const tactileRule = findRule('app/globals.css', '.ui-tactile');
+  assert.ok(tactileRule, 'Expected .ui-tactile in app/globals.css');
+  assert.match(tactileRule.body, /touch-action\s*:\s*manipulation\b/);
+  assert.match(tactileRule.body, /-webkit-tap-highlight-color\s*:\s*transparent\b/);
+  assert.match(tactileRule.body, /transition\s*:\s*transform\s+var\(--dur-fast\)\s+var\(--ease-out\)/);
+  const tactileActiveRule = findRule('app/globals.css', '.ui-tactile:active:not(:disabled)');
+  assert.ok(tactileActiveRule, 'Expected .ui-tactile:active:not(:disabled) in app/globals.css');
+  assert.match(tactileActiveRule.body, /transform\s*:\s*scale\(0\.97\)/);
+
+  const selBarRule = findRule('app/globals.css', '.mp-sel-bar');
+  assert.ok(selBarRule, 'Expected .mp-sel-bar in app/globals.css');
+  assert.match(selBarRule.body, /box-shadow\s*:\s*var\(--shadow-pop\)/, '.mp-sel-bar must use --shadow-pop');
+  assert.match(selBarRule.body, /(?:^|[;\s])translate\s*:/, '.mp-sel-bar must position via CSS translate');
+  assert.doesNotMatch(selBarRule.body, /(?:^|[;\s])transform\s*:/, '.mp-sel-bar must not collide with ui-rise transform');
+
+  const selBarBelowRule = findRule('app/globals.css', '.mp-sel-bar--below');
+  assert.ok(selBarBelowRule, 'Expected .mp-sel-bar--below in app/globals.css');
+  assert.match(selBarBelowRule.body, /(?:^|[;\s])translate\s*:/, '.mp-sel-bar--below must position via CSS translate');
+  assert.doesNotMatch(selBarBelowRule.body, /(?:^|[;\s])transform\s*:/, '.mp-sel-bar--below must not collide with ui-rise transform');
+
+  // 1. Five CSS-animated disclosures animate on mount with ui-rise at --dur-base.
   const disclosures = [
     ['app/styles/redesign-screens.css', '.support-faq-panel'],
     ['app/styles/redesign-screens.css', '.mp-tag-bar'],
@@ -2050,9 +2266,9 @@ test('audited student feature stylesheets define disclosure motion, --dur-base t
 
   // 3. Audited interactive controls define --dur-fast composited transitions + :active:not(:disabled) press states.
   // Tag, manage-tag and planner preset controls are Chips, so .ui-chip carries their feedback.
-  byFile['app/globals.css'] = extractCssRules(stripComments(cssBody('app/globals.css')));
   const activeControls = [
     ['app/globals.css', '.ui-chip'],
+    ['app/globals.css', '.ui-tactile'],
     ['app/styles/redesign-screens.css', '.mp-tag-bar__close'],
     ['app/styles/redesign-screens.css', '.support-faq-trigger'],
     ['app/styles/redesign-progress.css', '.ms2-subj-trigger'],
@@ -2076,5 +2292,111 @@ test('audited student feature stylesheets define disclosure motion, --dur-base t
       `${selector}:active:not(:disabled) in ${rel} must mutate transform or opacity`,
     );
   }
+
+  // 4. All 6 Batch 14 popovers/disclosures pair with .ui-popover-enter and all 5 controls pair with .ui-tactile in TSX.
+  const tsxExprs = TSX.flatMap((rel) => extractTsxClassNameExprs(readFileSync(join(ROOT, rel), 'utf8')));
+  const batch14EnterClasses = [
+    'mp-sel-bar',
+    'q2-nav__popover',
+    'q2-reading__popover',
+    'q2-sticky__draft-guard',
+    'q2-more-sheet__guard',
+    'rd-set-anki-panel',
+  ];
+  for (const cls of batch14EnterClasses) {
+    const usage = allTsxUsagesPairUtility(cls, ['ui-popover-enter'], tsxExprs);
+    assert.ok(usage.found, `Expected .${cls} to be rendered in TSX`);
+    assert.ok(usage.allPaired, `Every TSX usage of .${cls} must include .ui-popover-enter`);
+  }
+
+  const batch14TactileClasses = [
+    'mp-sel-bar__btn',
+    'mp-review-clear',
+    'mp-review-mobile-trigger',
+    'mp-review-palette__go',
+    'mp-review-palette__tile',
+  ];
+  for (const cls of batch14TactileClasses) {
+    const usage = allTsxUsagesPairUtility(cls, ['ui-tactile'], tsxExprs);
+    assert.ok(usage.found, `Expected .${cls} to be rendered in TSX`);
+    assert.ok(usage.allPaired, `Every TSX usage of .${cls} must include .ui-tactile`);
+  }
+
+  // 5. Pattern-based repo-wide guard: every z-index: var(--z-popover) rule requires --shadow-pop and entrance motion.
+  const popoverGaps = findPopoverMotionAndShadowGaps(entries, tsxExprs, POPOVER_MOTION_SHADOW_ALLOW);
+  assert.deepEqual(
+    popoverGaps,
+    [],
+    'Every popover declaring z-index: var(--z-popover) must use box-shadow: var(--shadow-pop) and ui-rise motion:\n' +
+      popoverGaps.join('\n'),
+  );
+
+  // 6. Pattern-based repo-wide guard: every interactive cursor:pointer control pairs tactile CSS rules or .ui-tactile.
+  const untactileControls = findUntactileInteractiveControls(entries, tsxExprs, LEGACY_STATIC_CONTROL_ALLOW);
+  assert.deepEqual(
+    untactileControls,
+    [],
+    'Every interactive cursor:pointer control must declare tactile press rules or pair .ui-tactile:\n' +
+      untactileControls.join('\n'),
+  );
+
+  // 7. Synthetic fixture tests verifying generalized guards catch regressions and accept compliant patterns.
+  assert.equal(
+    findPopoverMotionAndShadowGaps(
+      [{rel: 'fixture.css', css: '.demo-pop { z-index: var(--z-popover); box-shadow: var(--shadow-1); animation: ui-rise var(--dur-base) var(--ease-out) both; }'}],
+      [],
+    ).length,
+    1,
+    'Rejects popover using --shadow-1 instead of --shadow-pop',
+  );
+  assert.equal(
+    findPopoverMotionAndShadowGaps(
+      [{rel: 'fixture.css', css: '.demo-pop { z-index: var(--z-popover); box-shadow: var(--shadow-pop); }'}],
+      [],
+    ).length,
+    1,
+    'Rejects popover missing entrance motion',
+  );
+  assert.equal(
+    findPopoverMotionAndShadowGaps(
+      [{rel: 'fixture.css', css: '.demo-pop { z-index: var(--z-popover); box-shadow: var(--shadow-pop); animation: ui-rise var(--dur-base) var(--ease-out) both; }'}],
+      [],
+    ).length,
+    0,
+    'Accepts popover with --shadow-pop and CSS ui-rise animation',
+  );
+  assert.equal(
+    findPopoverMotionAndShadowGaps(
+      [{rel: 'fixture.css', css: '.demo-pop { z-index: var(--z-popover); box-shadow: var(--shadow-pop); }'}],
+      ['demo-pop ui-popover-enter'],
+    ).length,
+    0,
+    'Accepts popover with --shadow-pop and TSX .ui-popover-enter utility',
+  );
+
+  assert.equal(
+    findUntactileInteractiveControls(
+      [{rel: 'fixture.css', css: '.demo-btn { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform var(--dur-fast) var(--ease-out); }'}],
+      ['demo-btn'],
+    ).length,
+    1,
+    'Rejects interactive control missing :active:not(:disabled) press feedback',
+  );
+  assert.equal(
+    findUntactileInteractiveControls(
+      [{rel: 'fixture.css', css: '.demo-btn { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform var(--dur-fast) var(--ease-out); } .demo-btn:active:not(:disabled) { transform: scale(0.97); }'}],
+      ['demo-btn'],
+    ).length,
+    0,
+    'Accepts interactive control with full tactile CSS rules',
+  );
+  assert.equal(
+    findUntactileInteractiveControls(
+      [{rel: 'fixture.css', css: '.demo-btn { cursor: pointer; }'}],
+      ['demo-btn ui-tactile'],
+    ).length,
+    0,
+    'Accepts interactive control paired with shared .ui-tactile utility in TSX',
+  );
 });
 

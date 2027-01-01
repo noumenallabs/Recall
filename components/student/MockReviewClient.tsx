@@ -1087,7 +1087,7 @@ export function MockReviewClient({
             {hasActiveFilters ? (
               <button
                 type="button"
-                className="mp-review-clear"
+                className="mp-review-clear ui-tactile"
                 onClick={clearFilters}
               >
                 Clear filters
@@ -1148,7 +1148,7 @@ export function MockReviewClient({
         <div className="mp-review-mobile-bar">
           <button
             type="button"
-            className="mp-review-mobile-trigger ui-num"
+            className="mp-review-mobile-trigger ui-tactile ui-num"
             onClick={() => setPaletteSheetOpen(true)}
           >
             <LayoutGrid size={16} aria-hidden="true" />

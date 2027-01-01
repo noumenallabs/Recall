@@ -267,7 +267,7 @@ export function FocusHeader({
             aria-label="Question navigator"
             data-question-navigator="true"
             ref={navPopoverRef}
-            className="q2-nav__popover"
+            className="q2-nav__popover ui-popover-enter"
           >
             <div className="q2-nav__head">
               <span className="q2-nav__title">Question navigator</span>

@@ -472,6 +472,20 @@ main:has(.workspace) {
   to { opacity: 1; transform: translateY(0); }
 }
 
+.ui-popover-enter {
+  animation: ui-rise var(--dur-base) var(--ease-out) both;
+}
+
+.ui-tactile {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.ui-tactile:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
 @supports (interpolate-size: allow-keywords) and selector(::details-content) {
   details {
     interpolate-size: allow-keywords;
@@ -4993,7 +5007,7 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   position: absolute;
   left: var(--sel-x);
   top: var(--sel-y);
-  transform: translate(-50%, calc(-100% - 8px));
+  translate: -50% calc(-100% - 8px);
   z-index: var(--z-popover);
   display: inline-flex;
   align-items: center;
@@ -5002,14 +5016,14 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-m);
   background: var(--surface);
-  box-shadow: var(--shadow-1);
+  box-shadow: var(--shadow-pop);
   white-space: nowrap;
   font-family: var(--font-ui);
   font-weight: 500;
   letter-spacing: 0;
 }
 .mp-sel-bar--below {
-  transform: translate(-50%, 8px);
+  translate: -50% 8px;
 }
 .mp-sel-bar__btn {
   display: inline-flex;
