@@ -4963,23 +4963,25 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   touch-action: manipulation;
 }
 .mp-stem-note-btn:hover {
-  filter: brightness(0.95);
+  background: color-mix(in srgb, var(--accent) 88%, var(--accent-ink));
 }
 .mp-stem-note-btn:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 .mp-stem-wrap--rationale {
-  display: inline;
+  display: block;
   position: relative;
 }
+.mp-stem-rationale-text {
+  margin: 0;
+}
 .mp-stem-toolbar--rationale {
-  display: inline-flex;
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-1);
-  margin: 0 0 0 var(--space-2);
-  vertical-align: baseline;
+  margin: var(--space-1) 0 0 calc(var(--space-2) * -1);
 }
 .mp-stem-toolbar--rationale .mp-stem-tool-btn,
 .mp-stem-toolbar--rationale .mp-stem-clear-btn {
@@ -5002,7 +5004,7 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-m);
   background: var(--surface);
-  box-shadow: var(--shadow-1);
+  box-shadow: var(--shadow-pop);
   white-space: nowrap;
   font-family: var(--font-ui);
   font-weight: 500;
@@ -5037,8 +5039,7 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   color: var(--accent-ink);
 }
 .mp-sel-bar__btn--primary:hover {
-  background: var(--accent);
-  filter: brightness(0.95);
+  background: color-mix(in srgb, var(--accent) 88%, var(--accent-ink));
 }
 .mp-sel-bar__btn:focus-visible {
   outline: 2px solid var(--focus);
