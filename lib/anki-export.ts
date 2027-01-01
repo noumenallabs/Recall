@@ -24,6 +24,7 @@ export const ANKI_EXPORT_POOL_META: readonly {
 ] as const;
 
 export const MAX_ANKI_EXPORT_CARDS = 2000;
+export const ANKI_COUNT_DEBOUNCE_MS = 150;
 
 export type AnkiPoolCounts = {
   traps: number;
@@ -135,6 +136,24 @@ export function buildAnkiExportQueryParams({
     params.set('tags', bookmarkTag);
   }
   return params.toString();
+}
+
+export function buildAnkiCountCacheKey({
+  sources,
+  subject,
+  bookmarkTag,
+}: {
+  sources: readonly AnkiExportPool[];
+  subject?: string | null;
+  bookmarkTag?: string | null;
+}): string {
+  const selected = new Set(sources);
+  const canonicalSources = ANKI_EXPORT_POOLS.filter((pool) => selected.has(pool));
+  return buildAnkiExportQueryParams({
+    sources: canonicalSources,
+    subject,
+    bookmarkTag,
+  });
 }
 
 /** Client-side filter used in preview mode to mirror traps.anki_export_items(). */

@@ -26,7 +26,9 @@ import type {
   ThemePref,
 } from '../../lib/traps';
 import {
+  ANKI_COUNT_DEBOUNCE_MS,
   ANKI_EXPORT_POOL_META,
+  buildAnkiCountCacheKey,
   buildAnkiExportQueryParams,
   defaultSelectedAnkiPools,
   filterPreviewAnkiItems,
@@ -370,34 +372,60 @@ export function SettingsForm({
     [selectedAnkiPools, ankiSubject, ankiBookmarkTag],
   );
 
+  const ankiCountCacheKey = useMemo(
+    () =>
+      buildAnkiCountCacheKey({
+        sources: selectedAnkiPools,
+        subject: ankiSubject,
+        bookmarkTag: ankiBookmarkTag,
+      }),
+    [selectedAnkiPools, ankiSubject, ankiBookmarkTag],
+  );
+  const ankiCountCacheRef = useRef<Map<string, number>>(new Map());
+
   useEffect(() => {
+    if (!ankiOpen) {
+      ankiCountCacheRef.current.clear();
+    }
     if (preview || !ankiOpen || exactLocalAnkiCount !== null) {
       setAnkiLiveCount(null);
       setAnkiCountLoading(false);
       return;
     }
+    const cached = ankiCountCacheRef.current.get(ankiCountCacheKey);
+    if (cached !== undefined) {
+      setAnkiLiveCount(cached);
+      setAnkiCountLoading(false);
+      return;
+    }
     const controller = new AbortController();
     setAnkiCountLoading(true);
-    fetch(`/settings/export/anki?format=count&${ankiQueryString}`, {
-      cache: 'no-store',
-      signal: controller.signal,
-    })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: {count?: number} | null) => {
-        if (!controller.signal.aborted && data && typeof data.count === 'number') {
-          setAnkiLiveCount(data.count);
-        }
+    const timerId = window.setTimeout(() => {
+      fetch(`/settings/export/anki?format=count&${ankiCountCacheKey}`, {
+        cache: 'no-store',
+        signal: controller.signal,
       })
-      .catch(() => {
-        // Keep fallback estimate on transient error.
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) {
-          setAnkiCountLoading(false);
-        }
-      });
-    return () => controller.abort();
-  }, [preview, ankiOpen, exactLocalAnkiCount, ankiQueryString]);
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data: {count?: number} | null) => {
+          if (!controller.signal.aborted && data && typeof data.count === 'number') {
+            ankiCountCacheRef.current.set(ankiCountCacheKey, data.count);
+            setAnkiLiveCount(data.count);
+          }
+        })
+        .catch(() => {
+          // Keep fallback estimate on transient error.
+        })
+        .finally(() => {
+          if (!controller.signal.aborted) {
+            setAnkiCountLoading(false);
+          }
+        });
+    }, ANKI_COUNT_DEBOUNCE_MS);
+    return () => {
+      window.clearTimeout(timerId);
+      controller.abort();
+    };
+  }, [preview, ankiOpen, exactLocalAnkiCount, ankiCountCacheKey]);
 
   const ankiSelectedCount = useMemo(() => {
     if (exactLocalAnkiCount !== null) return exactLocalAnkiCount;
