@@ -3,7 +3,7 @@
 import {useEffect, useId, useRef, useState} from 'react';
 import {Button} from '../ui/Button';
 import {useAnnouncer} from '../ui/LiveRegion';
-import {MAX_QUESTION_NOTE_LENGTH} from '../../lib/question-tools';
+import {appendNoteSnippet, MAX_QUESTION_NOTE_LENGTH} from '../../lib/question-tools';
 
 export {MAX_QUESTION_NOTE_LENGTH};
 
@@ -41,7 +41,7 @@ export function QuestionNoteEditor({
   /** Optional status notice supplied by parent (e.g. selection-to-note feedback). */
   externalStatus?: string | null;
   /** Incrementing request to replace/append draft text while the editor is already open. */
-  appendRequest?: {id: number; text: string; message?: string | null} | null;
+  appendRequest?: {id: number; text: string; mode?: 'append' | 'replace'; message?: string | null} | null;
   /** Owned by the parent, so a request made while the editor was closed still lands once when it opens. */
   appliedAppendIdRef?: {current: number};
 }) {
@@ -51,6 +51,7 @@ export function QuestionNoteEditor({
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const {announceAssertive, announcePolite} = useAnnouncer();
   const [draft, setDraft] = useState(initialDraft ?? note ?? '');
+  const draftRef = useRef(draft);
   const shownNoteRef = useRef(note);
   const localAppendIdRef = useRef<number>(0);
   const lastAppendIdRef = appliedAppendIdRef ?? localAppendIdRef;
@@ -60,9 +61,15 @@ export function QuestionNoteEditor({
   const announcedAttemptRef = useRef(0);
 
   useEffect(() => {
+    draftRef.current = draft;
+  }, [draft]);
+
+  useEffect(() => {
     if (shownNoteRef.current === note) return;
     shownNoteRef.current = note;
-    setDraft(note ?? '');
+    const next = note ?? '';
+    draftRef.current = next;
+    setDraft(next);
     setConfirmDiscard(false);
   }, [note]);
 
@@ -73,12 +80,40 @@ export function QuestionNoteEditor({
   useEffect(() => {
     if (!appendRequest || appendRequest.id === lastAppendIdRef.current) return;
     lastAppendIdRef.current = appendRequest.id;
+    const mode = appendRequest.mode ?? 'replace';
+
+    if (mode === 'append') {
+      const result = appendNoteSnippet(draftRef.current, appendRequest.text, MAX_QUESTION_NOTE_LENGTH);
+      if (result.status === 'empty') return;
+      if (result.status === 'full') {
+        const msg = appendRequest.message ?? `Note is at the ${MAX_QUESTION_NOTE_LENGTH}-character limit.`;
+        setStatus(msg);
+        announcePolite(msg);
+        textareaRef.current?.focus({preventScroll: true});
+        return;
+      }
+      draftRef.current = result.nextNote;
+      setDraft(result.nextNote);
+      onDraftChange?.(result.nextNote);
+      const msg =
+        appendRequest.message ??
+        (result.status === 'truncated'
+          ? `Added to note draft (trimmed to ${MAX_QUESTION_NOTE_LENGTH} characters).`
+          : 'Added to note draft.');
+      setStatus(msg);
+      announcePolite(msg);
+      setConfirmDiscard(false);
+      textareaRef.current?.focus({preventScroll: true});
+      return;
+    }
+
+    draftRef.current = appendRequest.text;
     setDraft(appendRequest.text);
     onDraftChange?.(appendRequest.text);
     if (appendRequest.message) setStatus(appendRequest.message);
     setConfirmDiscard(false);
     textareaRef.current?.focus({preventScroll: true});
-  }, [appendRequest, lastAppendIdRef, onDraftChange]);
+  }, [appendRequest, announcePolite, lastAppendIdRef, onDraftChange]);
 
   useEffect(() => {
     if (failedAttempt > announcedAttemptRef.current && error) {
@@ -118,6 +153,7 @@ export function QuestionNoteEditor({
     setStatus(null);
     setConfirmDiscard(false);
     if (!hasSavedNote) {
+      draftRef.current = '';
       setDraft('');
       onDraftChange?.(null);
       return;
@@ -125,6 +161,7 @@ export function QuestionNoteEditor({
     const ok = await onSave('');
     if (ok) {
       onDraftChange?.(null);
+      draftRef.current = '';
       setDraft('');
       setStatus('Note cleared.');
       announcePolite('Note cleared.');
@@ -150,7 +187,9 @@ export function QuestionNoteEditor({
 
   function handleDiscard() {
     setConfirmDiscard(false);
-    setDraft(note ?? '');
+    const next = note ?? '';
+    draftRef.current = next;
+    setDraft(next);
     onDraftChange?.(null);
     setStatus(null);
     onClose?.();
@@ -179,8 +218,10 @@ export function QuestionNoteEditor({
         autoFocus={autoFocus}
         value={draft}
         onChange={(event) => {
-          setDraft(event.target.value);
-          onDraftChange?.(event.target.value);
+          const next = event.target.value;
+          draftRef.current = next;
+          setDraft(next);
+          onDraftChange?.(next);
           if (status) setStatus(null);
           if (confirmDiscard) setConfirmDiscard(false);
         }}

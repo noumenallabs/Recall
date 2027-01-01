@@ -203,15 +203,22 @@ export const MockReviewCard = memo(function MockReviewCard({
     return edited !== undefined ? edited : it.note ?? null;
   });
   const [isNoteOpen, setIsNoteOpen] = useState(false);
+  const isNoteOpenRef = useRef(isNoteOpen);
   const [noteBusy, setNoteBusy] = useState(false);
   const [noteError, setNoteError] = useState<string | null>(null);
   const [noteCaptureNotice, setNoteCaptureNotice] = useState<string | null>(null);
+  const [pendingCaptureNote, setPendingCaptureNote] = useState<{
+    text: string;
+    status: 'appended' | 'truncated';
+  } | null>(null);
   const [noteAppendRequest, setNoteAppendRequest] = useState<{
     id: number;
     text: string;
+    mode?: 'append' | 'replace';
     message?: string | null;
   } | null>(null);
   const noteAppendSeqRef = useRef(0);
+  const appliedNoteAppendIdRef = useRef(0);
   const [cardHighlights, setCardHighlights] = useState<QuestionHighlights>(() =>
     normalizeQuestionHighlights(edits.get(it.itemId)?.highlights ?? it.highlights),
   );
@@ -220,6 +227,10 @@ export const MockReviewCard = memo(function MockReviewCard({
   const highlightTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const highlightPendingRef = useRef<QuestionHighlights | null>(null);
   const [othersOpen, setOthersOpen] = useState(false);
+
+  useEffect(() => {
+    isNoteOpenRef.current = isNoteOpen;
+  }, [isNoteOpen]);
 
   useEffect(() => {
     highlightsRef.current = cardHighlights;
@@ -374,8 +385,10 @@ export const MockReviewCard = memo(function MockReviewCard({
     if (noteBusy) return false;
     const trimmed = text.trim();
     setNoteError(null);
+    setNoteCaptureNotice(null);
     if (preview) {
       showNote(trimmed || null);
+      setPendingCaptureNote(null);
       return true;
     }
     setNoteBusy(true);
@@ -383,9 +396,13 @@ export const MockReviewCard = memo(function MockReviewCard({
       const r = await actions.saveQuestionNoteAction(it.itemId, trimmed);
       if (!r.ok) {
         setNoteError(r.message);
+        if (!isNoteOpenRef.current) {
+          announceAssertive(r.message);
+        }
         return false;
       }
       showNote(r.data.note);
+      setPendingCaptureNote(null);
       return true;
     } finally {
       setNoteBusy(false);
@@ -395,13 +412,15 @@ export const MockReviewCard = memo(function MockReviewCard({
   async function handleAddToNote(snippet: string) {
     const clean = snippet.trim();
     if (!clean) return;
+    setNoteError(null);
+    setNoteCaptureNotice(null);
     if (isNoteOpen) {
       const seq = ++noteAppendSeqRef.current;
-      setNoteAppendRequest({id: seq, text: clean});
-      announcePolite('Added to note draft.');
+      setNoteAppendRequest({id: seq, mode: 'append', text: clean});
       return;
     }
-    const appended = appendNoteSnippet(noteText ?? '', clean, MAX_QUESTION_NOTE_LENGTH);
+    const baseNote = pendingCaptureNote?.text ?? noteText ?? '';
+    const appended = appendNoteSnippet(baseNote, clean, MAX_QUESTION_NOTE_LENGTH);
     if (appended.status === 'full') {
       const msg = `Note is at the ${MAX_QUESTION_NOTE_LENGTH}-character limit.`;
       setNoteCaptureNotice(msg);
@@ -411,12 +430,43 @@ export const MockReviewCard = memo(function MockReviewCard({
     if (appended.status === 'empty') return;
     const ok = await handleSaveNote(appended.nextNote);
     if (ok) {
-      const msg = appended.status === 'truncated'
-        ? `Added to note (trimmed to ${MAX_QUESTION_NOTE_LENGTH} characters).`
-        : 'Added to note.';
+      const msg =
+        appended.status === 'truncated'
+          ? `Added to note (trimmed to ${MAX_QUESTION_NOTE_LENGTH} characters).`
+          : 'Added to note.';
+      setNoteCaptureNotice(msg);
+      announcePolite(msg);
+    } else {
+      setPendingCaptureNote({text: appended.nextNote, status: appended.status});
+    }
+  }
+
+  async function handleRetryCaptureNote() {
+    if (!pendingCaptureNote || noteBusy) return;
+    const {text, status} = pendingCaptureNote;
+    const ok = await handleSaveNote(text);
+    if (ok) {
+      const msg =
+        status === 'truncated'
+          ? `Added to note (trimmed to ${MAX_QUESTION_NOTE_LENGTH} characters).`
+          : 'Added to note.';
       setNoteCaptureNotice(msg);
       announcePolite(msg);
     }
+  }
+
+  function handleOpenPendingCaptureInEditor() {
+    if (!pendingCaptureNote) return;
+    const seq = ++noteAppendSeqRef.current;
+    setNoteAppendRequest({
+      id: seq,
+      mode: 'replace',
+      text: pendingCaptureNote.text,
+      message: 'Unsaved snippet ready to save.',
+    });
+    setIsNoteOpen(true);
+    setNoteError(null);
+    setNoteCaptureNotice(null);
   }
 
   return (
@@ -579,29 +629,63 @@ export const MockReviewCard = memo(function MockReviewCard({
           busy={noteBusy}
           error={noteError}
           externalStatus={noteCaptureNotice}
+          initialDraft={pendingCaptureNote?.text ?? null}
+          onDraftChange={(nextDraft) => {
+            if (nextDraft === null) setPendingCaptureNote(null);
+          }}
           appendRequest={noteAppendRequest}
+          appliedAppendIdRef={appliedNoteAppendIdRef}
           itemLabel={itemLabel}
           onSave={handleSaveNote}
           onClose={handleToggleNote}
         />
-      ) : noteText ? (
+      ) : (
         <>
+          {noteError ? (
+            <div className="mp-note-panel__guard">
+              <p className="mp-note-panel__error ui-small" role="alert">
+                {noteError}
+              </p>
+              {pendingCaptureNote ? (
+                <div className="mp-note-panel__guard-actions">
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="md"
+                    loading={noteBusy}
+                    aria-label={`Retry save for ${itemLabel}`}
+                    onClick={() => void handleRetryCaptureNote()}
+                  >
+                    Retry save
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="md"
+                    disabled={noteBusy}
+                    aria-label={`Open editor for ${itemLabel}`}
+                    onClick={handleOpenPendingCaptureInEditor}
+                  >
+                    Open editor
+                  </Button>
+                </div>
+              ) : null}
+            </div>
+          ) : null}
           {noteCaptureNotice ? (
             <p className="mp-note-capture-notice" role="status">
               {noteCaptureNotice}
             </p>
           ) : null}
-          <QuestionNotePreview
-            note={noteText}
-            itemLabel={itemLabel}
-            onEdit={handleToggleNote}
-          />
+          {noteText ? (
+            <QuestionNotePreview
+              note={noteText}
+              itemLabel={itemLabel}
+              onEdit={handleToggleNote}
+            />
+          ) : null}
         </>
-      ) : noteCaptureNotice ? (
-        <p className="mp-note-capture-notice" role="status">
-          {noteCaptureNotice}
-        </p>
-      ) : null}
+      )}
     </li>
   );
 });
