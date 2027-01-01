@@ -55,6 +55,7 @@ export type BankHubActions = Pick<
   Partial<
     Pick<
       StudentActions,
+      | 'savedBankPageAction'
       | 'getQuestionNotesAction'
       | 'saveQuestionNoteAction'
       | 'searchBankQuestionsAction'
@@ -116,6 +117,7 @@ export function BankHub({
 
   // Shared by the Saved tab and the tag names in Recent custom sets, so it outlives either tab.
   const [tagSummary, setTagSummary] = useState<BookmarkTagSummary>(() => initialTagSummary ?? EMPTY_BOOKMARK_TAG_SUMMARY);
+  const [tagSummarySubject, setTagSummarySubject] = useState<string | null>(() => (initialTagSummary ? '' : null));
 
   const preloadedContrasts = initialContrasts ?? legacyContrasts ?? null;
   const [cachedContrasts, setCachedContrasts] = useState<ContrastCardSummary[] | null>(preloadedContrasts);
@@ -228,7 +230,9 @@ export function BankHub({
             notesCount={notesCount}
             savedSeed={savedSeed}
             tagSummary={tagSummary}
+            tagSummarySubject={tagSummarySubject}
             onTagSummaryChange={setTagSummary}
+            onTagSummarySubjectChange={setTagSummarySubject}
             preview={preview}
             act={act}
             onSelectTab={selectTab}

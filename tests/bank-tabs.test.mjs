@@ -128,8 +128,8 @@ test('Questions hub Saved and Contrast tab contracts', () => {
   assert.doesNotMatch(bankHub, /\b(contrastSubjects|filterContrastCards)\b/);
 
   const savedTab = src('components/student/BankSavedTab.tsx');
-  assert.match(savedTab, /sources:\s*\['saved'\]/);
-  assert.match(savedTab, /bankPageAction/);
+  assert.match(savedTab, /savedBankPageAction/);
+  assert.doesNotMatch(savedTab, /\bbankPageAction\b/);
   assert.match(savedTab, /toggleSavedItemAction/);
   assert.match(savedTab, /\/bank\/practice\?custom=1&sources=saved/);
   assert.match(savedTab, /<Button[\s\S]*?variant="danger-ghost"[\s\S]*?size="md"[\s\S]*?loading=\{busy\}[\s\S]*?Unsave/);
