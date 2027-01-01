@@ -1,6 +1,6 @@
 'use client';
 
-import {useEffect} from 'react';
+import {useEffect, useRef} from 'react';
 import type {Confidence} from '../ui/ConfidenceStrip';
 import {resolveReviewShortcut} from '../../lib/review-shortcuts.mjs';
 import {isReadingPopoverFocused} from '../../lib/reading-prefs';
@@ -37,11 +37,14 @@ export type ReviewShortcutOptions = {
  */
 export function useReviewShortcuts(options: ReviewShortcutOptions) {
   const [shortcutsEnabled] = useShortcutsEnabled();
+  const latestRef = useRef({options, shortcutsEnabled});
+  latestRef.current = {options, shortcutsEnabled};
 
   useEffect(() => {
     if (!options.enabled) return;
 
     function onKeyDown(event: KeyboardEvent) {
+      const {options: currentOptions, shortcutsEnabled} = latestRef.current;
       const target = event.target instanceof HTMLElement ? event.target : null;
       // The reading popover only blocks shortcuts while focus is inside it.
       if (hasOpenModal() || isReadingPopoverFocused(target) || isHighlightModeActive() || isQuestionNavigatorOpen()) return;
@@ -67,14 +70,14 @@ export function useReviewShortcuts(options: ReviewShortcutOptions) {
           isConfidenceRadio: target?.getAttribute('role') === 'radio',
         },
         {
-          phase: options.phase,
-          optionCount: options.optionCount,
-          hasSelection: options.hasSelection,
-          locked: options.locked,
-          canAskConfidence: options.canAskConfidence,
-          canUndo: options.canUndo,
-          canBury: options.canBury,
-          canSuspend: options.canSuspend,
+          phase: currentOptions.phase,
+          optionCount: currentOptions.optionCount,
+          hasSelection: currentOptions.hasSelection,
+          locked: currentOptions.locked,
+          canAskConfidence: currentOptions.canAskConfidence,
+          canUndo: currentOptions.canUndo,
+          canBury: currentOptions.canBury,
+          canSuspend: currentOptions.canSuspend,
           shortcutsEnabled,
         },
       );
@@ -84,45 +87,45 @@ export function useReviewShortcuts(options: ReviewShortcutOptions) {
 
       switch (intent.type) {
         case 'start_test':
-          options.onStartTest?.();
+          currentOptions.onStartTest?.();
           break;
         case 'option':
-          options.onSelectOption?.(intent.index);
+          currentOptions.onSelectOption?.(intent.index);
           break;
         case 'eliminate_option':
-          options.onEliminateOption?.(intent.index);
+          currentOptions.onEliminateOption?.(intent.index);
           break;
         case 'confidence':
-          options.onSelectConfidence?.(intent.value);
+          currentOptions.onSelectConfidence?.(intent.value);
           break;
         case 'submit':
-          options.onSubmit?.();
+          currentOptions.onSubmit?.();
           break;
         case 'next':
-          options.onNext?.();
+          currentOptions.onNext?.();
           break;
         case 'prev':
-          options.onPrev?.();
+          currentOptions.onPrev?.();
           break;
         case 'toggle_mark':
-          options.onToggleMark?.();
+          currentOptions.onToggleMark?.();
           break;
         case 'clear':
-          options.onClear?.();
+          currentOptions.onClear?.();
           break;
         case 'undo':
-          options.onUndo?.();
+          currentOptions.onUndo?.();
           break;
         case 'bury':
-          options.onBury?.();
+          currentOptions.onBury?.();
           break;
         case 'suspend':
-          options.onSuspend?.();
+          currentOptions.onSuspend?.();
           break;
       }
     }
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  });
+  }, [options.enabled]);
 }

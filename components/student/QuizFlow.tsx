@@ -1,6 +1,6 @@
 'use client';
 
-import {useCallback, useEffect, useRef, useState, useSyncExternalStore, useTransition, type MouseEvent} from 'react';
+import {useCallback, useEffect, useRef, useState, useTransition, type MouseEvent} from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import {useRouter} from 'next/navigation';
@@ -40,7 +40,6 @@ import {
 } from '../../lib/practice-session';
 import {applyOptionElimination, applyOptionSelection} from '../../lib/question-tools';
 import {clampElapsedMs, createActiveQuestionTimer, getTargetSeconds, type ActiveQuestionTimer} from '../../lib/pacing';
-import {readShowTimerPref, subscribeReadingPrefs} from '../../lib/reading-prefs';
 import {newRequestKey, type StudentActions} from './actions';
 import {useStudentActions} from './actions-context';
 import {customRunHref} from '../../lib/custom-runs';
@@ -86,7 +85,6 @@ export type {SessionOrigin, SessionSecondaryAction};
 
 type QuizMode = 'daily' | 'diagnostic' | 'recheck' | 'blind' | 'bank';
 type Answer = {title: string; correct: boolean; sure: boolean};
-const getServerShowTimer = () => true;
 type AnsweredSnapshot = {
   selected: number[];
   eliminated: number[];
@@ -366,9 +364,8 @@ export function QuizFlow({
   const checkStartedAt = useRef<number | null>(null);
   const questionTimerRef = useRef<ActiveQuestionTimer | null>(null);
   const questionElapsedMsRef = useRef(0);
-  const showTimer = useSyncExternalStore(subscribeReadingPrefs, readShowTimerPref, getServerShowTimer);
-  const [liveElapsedMs, setLiveElapsedMs] = useState(0);
   const [revealedElapsedMs, setRevealedElapsedMs] = useState<number | null>(null);
+  const [timerResetCount, setTimerResetCount] = useState(0);
   const questionActive = !finished && !checkpointOpen && !reveal && Boolean(items[index]);
 
   const getQuestionTimer = useCallback((): ActiveQuestionTimer => {
@@ -377,6 +374,11 @@ export function QuizFlow({
     }
     return questionTimerRef.current;
   }, []);
+
+  const readElapsedMs = useCallback(
+    () => clampElapsedMs(questionElapsedMsRef.current + getQuestionTimer().peek()) ?? 0,
+    [getQuestionTimer],
+  );
   const [diagnostic, setDiagnostic] = useState<DiagnosticSummary | null>(null);
   const [summaryError, setSummaryError] = useState<string | null>(null);
   const [summaryRetry, setSummaryRetry] = useState(0);
@@ -511,7 +513,6 @@ export function QuizFlow({
   useEffect(() => {
     const spentMs = currentItem ? (elapsedByItemRef.current[currentItem.itemId] ?? null) : null;
     questionElapsedMsRef.current = spentMs ?? 0;
-    setLiveElapsedMs(spentMs ?? 0);
     setRevealedElapsedMs(reveal ? spentMs : null);
     const activeNow = !finished && !checkpointOpen && !reveal && Boolean(currentItem);
     const visible = typeof document === 'undefined' || document.visibilityState !== 'hidden';
@@ -540,42 +541,6 @@ export function QuizFlow({
     document.addEventListener('visibilitychange', onVisibilityChange);
     return () => document.removeEventListener('visibilitychange', onVisibilityChange);
   }, [getQuestionTimer, questionActive]);
-
-  // Tick the visible stopwatch once per second only while the question is active, visible, and Timer is enabled.
-  useEffect(() => {
-    if (!questionActive || !showTimer) return;
-    const syncLiveElapsed = () => {
-      const clamped = clampElapsedMs(questionElapsedMsRef.current + getQuestionTimer().peek()) ?? 0;
-      setLiveElapsedMs(clamped);
-    };
-    let intervalId: ReturnType<typeof setInterval> | null = null;
-    const startTick = () => {
-      if (intervalId !== null) return;
-      syncLiveElapsed();
-      intervalId = setInterval(syncLiveElapsed, 1000);
-    };
-    const stopTick = () => {
-      if (intervalId !== null) {
-        clearInterval(intervalId);
-        intervalId = null;
-      }
-    };
-    if (typeof document === 'undefined' || document.visibilityState !== 'hidden') {
-      startTick();
-    }
-    const onVisibilityChange = () => {
-      if (document.visibilityState === 'hidden') {
-        stopTick();
-      } else {
-        startTick();
-      }
-    };
-    document.addEventListener('visibilitychange', onVisibilityChange);
-    return () => {
-      stopTick();
-      document.removeEventListener('visibilitychange', onVisibilityChange);
-    };
-  }, [getQuestionTimer, questionActive, showTimer]);
 
   useEffect(() => {
     if (!focusNewQuestion.current || checkpointOpen) return;
@@ -634,6 +599,10 @@ export function QuizFlow({
     session.resetForNextQuestion();
 
     const cached = snapshots[targetItem.itemId];
+    const targetSpentMs = elapsedByItemRef.current[targetItem.itemId] ?? null;
+    questionElapsedMsRef.current = targetSpentMs ?? 0;
+    setRevealedElapsedMs(cached ? targetSpentMs : null);
+    getQuestionTimer().reset(!cached && (typeof document === 'undefined' || document.visibilityState !== 'hidden'));
     if (cached) {
       setSelected([...cached.selected]);
       setEliminated([...cached.eliminated]);
@@ -668,9 +637,9 @@ export function QuizFlow({
       requestKey.current = null;
       delete elapsedByItemRef.current[currentItem.itemId];
       questionElapsedMsRef.current = 0;
-      setLiveElapsedMs(0);
       setRevealedElapsedMs(null);
       getQuestionTimer().reset(typeof document === 'undefined' || document.visibilityState !== 'hidden');
+      setTimerResetCount((n) => n + 1);
       setReveal(null);
       setCanUndo(false);
       setLatestAnsweredItemId(null);
@@ -725,6 +694,10 @@ export function QuizFlow({
       setCheckpointOpen(false);
       setSkippable(false);
       session.resetForNextQuestion();
+      const restoredSpentMs = elapsedByItemRef.current[deferredCard.item.itemId] ?? null;
+      questionElapsedMsRef.current = restoredSpentMs ?? 0;
+      setRevealedElapsedMs(deferredCard.reveal ? restoredSpentMs : null);
+      getQuestionTimer().reset(!deferredCard.reveal && (typeof document === 'undefined' || document.visibilityState !== 'hidden'));
       setIndex(deferredCard.index);
       setSelected(deferredCard.selected);
       setConfidence(deferredCard.confidence);
@@ -791,7 +764,6 @@ export function QuizFlow({
     sending.current = true;
     questionElapsedMsRef.current += getQuestionTimer().pause();
     const elapsedMs = clampElapsedMs(questionElapsedMsRef.current);
-    setLiveElapsedMs(elapsedMs ?? 0);
     const checkStart = performance.now();
     checkStartedAt.current = checkStart;
     setBusy(true);
@@ -905,6 +877,10 @@ export function QuizFlow({
       const nextIndex = index + 1;
       const targetItem = items[nextIndex];
       const cached = targetItem ? snapshots[targetItem.itemId] : undefined;
+      const nextSpentMs = targetItem ? (elapsedByItemRef.current[targetItem.itemId] ?? null) : null;
+      questionElapsedMsRef.current = nextSpentMs ?? 0;
+      setRevealedElapsedMs(cached ? nextSpentMs : null);
+      getQuestionTimer().reset(!cached && (typeof document === 'undefined' || document.visibilityState !== 'hidden'));
       if (cached) {
         setSelected([...cached.selected]);
         setEliminated([...cached.eliminated]);
@@ -935,8 +911,9 @@ export function QuizFlow({
       setSelected([]);
       setEliminated([]);
       setConfidence(null);
+      questionElapsedMsRef.current = 0;
+      getQuestionTimer().reset(moreAhead && (typeof document === 'undefined' || document.visibilityState !== 'hidden'));
       setRevealedElapsedMs(null);
-      setLiveElapsedMs(0);
       setReveal(null);
 
       if (!moreAhead) {
@@ -975,6 +952,10 @@ export function QuizFlow({
 
     if (index + 1 < items.length) {
       const nextIndex = index + 1;
+      const nextItem = items[nextIndex];
+      const nextSpentMs = nextItem ? (elapsedByItemRef.current[nextItem.itemId] ?? null) : null;
+      questionElapsedMsRef.current = nextSpentMs ?? 0;
+      getQuestionTimer().reset(typeof document === 'undefined' || document.visibilityState !== 'hidden');
       focusNewQuestion.current = true;
       setIndex(nextIndex);
       setFurthestIndex((prev) => Math.max(prev, nextIndex));
@@ -982,7 +963,6 @@ export function QuizFlow({
       setEliminated([]);
       setConfidence(null);
       setRevealedElapsedMs(null);
-      setLiveElapsedMs(0);
       setReveal(null);
     } else {
       setFinished(true);
@@ -1411,7 +1391,12 @@ export function QuizFlow({
       exitNotice={exitNotice}
       mode={mode}
       runStatus={pagedStatus}
-      elapsedMs={showTimer ? (reveal ? (revealedElapsedMs ?? liveElapsedMs) : liveElapsedMs) : null}
+      liveTimer={{
+        readElapsedMs,
+        running: questionActive,
+        frozenElapsedMs: reveal ? revealedElapsedMs : null,
+        resetKey: `${item.itemId}:${index}:${timerResetCount}`,
+      }}
       targetSeconds={getTargetSeconds(exam)}
       revealedElapsedMs={revealedElapsedMs}
       srHeading={title ?? (extra ? EXTRA_LABEL : LABEL[mode])}

@@ -885,3 +885,106 @@ test('QuizFlow supports in-set question navigator, Previous button and P shortcu
   await expect(page.getByText('Fixture question 1:')).toBeVisible();
   await expect(page.locator('.student-reveal__verdict')).toBeVisible();
 });
+
+test('QuizFlow isolates 1 Hz stopwatch ticks in FocusHeader and keeps useReviewShortcuts keydown listener stable', async ({page}, info) => {
+  await page.addInitScript(() => {
+    const origAdd = window.addEventListener.bind(window);
+    const origRemove = window.removeEventListener.bind(window);
+    let keydownAdds = 0;
+    let keydownRemoves = 0;
+    window.addEventListener = ((type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions) => {
+      if (type === 'keydown') keydownAdds += 1;
+      return origAdd(type, listener, options);
+    }) as typeof window.addEventListener;
+    window.removeEventListener = ((type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions) => {
+      if (type === 'keydown') keydownRemoves += 1;
+      return origRemove(type, listener, options);
+    }) as typeof window.removeEventListener;
+    (window as unknown as Record<string, () => {adds: number; removes: number}>).__getKeydownChurn = () => ({
+      adds: keydownAdds,
+      removes: keydownRemoves,
+    });
+  });
+
+  await page.goto('/preview/practice', {waitUntil: 'networkidle'});
+  const timerPill = page.locator('.q2-header__timer');
+  await expect(timerPill).toBeVisible();
+
+  const beforeTicks = await page.evaluate(() => (window as unknown as Record<string, () => {adds: number; removes: number}>).__getKeydownChurn());
+
+  // Wait for at least two 1-second stopwatch ticks and verify the pill advances without rebinding window keydown listeners.
+  await expect.poll(async () => {
+    const text = (await timerPill.textContent())?.trim() ?? '';
+    const match = /^(\d+)s$/.exec(text);
+    return match ? Number(match[1]) : 0;
+  }, {timeout: 5000}).toBeGreaterThanOrEqual(2);
+
+  const afterTicks = await page.evaluate(() => (window as unknown as Record<string, () => {adds: number; removes: number}>).__getKeydownChurn());
+  expect(afterTicks).toEqual(beforeTicks);
+
+  // Selecting an option + confidence via shortcuts must not rebind the window keydown listener.
+  await page.keyboard.press('1');
+  await expect(page.getByRole('radio', {name: /Fixture option one/})).toHaveAttribute('aria-checked', 'true');
+  await page.keyboard.press('s');
+  await expect(page.getByRole('radio', {name: /^Sure/})).toHaveAttribute('aria-checked', 'true');
+  const afterInteractions = await page.evaluate(() => (window as unknown as Record<string, () => {adds: number; removes: number}>).__getKeydownChurn());
+  expect(afterInteractions).toEqual(beforeTicks);
+
+  // Toggling Timer off/on in Reading Controls hides and restores the pill without losing accumulated time or rebinding keydown.
+  await page.getByRole('button', {name: /Reading controls/i}).click();
+  const timerGroup = page.getByRole('radiogroup', {name: 'Timer'});
+  await timerGroup.getByRole('radio', {name: 'Off'}).click();
+  await expect(timerPill).toHaveCount(0);
+  await page.waitForTimeout(1200);
+  await timerGroup.getByRole('radio', {name: 'On'}).click();
+  await expect(timerPill).toBeVisible();
+  await page.keyboard.press('Escape');
+  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+
+  const afterToggle = await page.evaluate(() => (window as unknown as Record<string, () => {adds: number; removes: number}>).__getKeydownChurn());
+  expect(afterToggle).toEqual(beforeTicks);
+
+  // Capture active stopwatch screenshot for visual verification.
+  await page.screenshot({path: `/tmp/stopwatch-active-${info.project.name}.png`, fullPage: false});
+
+  // Submitting freezes the header pill and renders the reveal pace badge.
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.student-reveal__verdict')).toBeVisible();
+  await expect(page.locator('.q2-pace-badge')).toBeVisible();
+  const frozenText = (await timerPill.textContent())?.trim();
+  await page.waitForTimeout(1500);
+  expect((await timerPill.textContent())?.trim()).toBe(frozenText);
+
+  // Undoing resets the stopwatch pill to 0s and resumes ticking.
+  await page.keyboard.press('z');
+  await expect(page.locator('.q2-action-banner').getByText('Last answer undone. Choose again.')).toBeVisible();
+  await expect.poll(async () => {
+    const text = (await timerPill.textContent())?.trim() ?? '';
+    const match = /^(\d+)s$/.exec(text);
+    return match ? Number(match[1]) : 999;
+  }, {timeout: 3000}).toBeLessThanOrEqual(1);
+
+  // Answer Q1, advance to Q2, accumulate >=2s on Q2, jump back to Q1 and forward to Q2, and confirm Q2's draft time is restored.
+  await page.keyboard.press('1');
+  await page.keyboard.press('s');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.student-reveal__verdict')).toBeVisible();
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('Fixture question 2:')).toBeVisible();
+
+  await expect.poll(async () => {
+    const text = (await timerPill.textContent())?.trim() ?? '';
+    const match = /^(\d+)s$/.exec(text);
+    return match ? Number(match[1]) : 0;
+  }, {timeout: 5000}).toBeGreaterThanOrEqual(2);
+
+  await page.keyboard.press('p');
+  await expect(page.getByText('Fixture question 1:')).toBeVisible();
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('Fixture question 2:')).toBeVisible();
+  await expect.poll(async () => {
+    const text = (await timerPill.textContent())?.trim() ?? '';
+    const match = /^(\d+)s$/.exec(text);
+    return match ? Number(match[1]) : 0;
+  }, {timeout: 3000}).toBeGreaterThanOrEqual(2);
+});

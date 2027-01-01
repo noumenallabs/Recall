@@ -13,7 +13,7 @@ import {MissReasonGlyph} from '../svg/ExamPrimitives';
 import {formatReviewDue, getSubmitButtonLabel} from '../../lib/practice-session';
 import {shouldFetchContrastAfterMisses} from '../../lib/custom-runs';
 import {todayLocal} from './format';
-import {FocusHeader, type FocusSegmentState} from './FocusHeader';
+import {FocusHeader, type FocusHeaderLiveTimer, type FocusSegmentState} from './FocusHeader';
 import {LazyPanelBoundary, preloadWhenOnline} from './LazyPanelBoundary';
 import {PracticeStickyFooter} from './PracticeStickyFooter';
 import type {QuestionIssueDraft} from './QuestionIssueForm';
@@ -159,6 +159,7 @@ export type PracticeSessionShellProps = {
   mode: SessionMode;
   runStatus?: string;
   elapsedMs?: number | null;
+  liveTimer?: FocusHeaderLiveTimer;
   targetSeconds?: number;
   revealedElapsedMs?: number | null;
   srHeading: string;
@@ -247,6 +248,7 @@ export function PracticeSessionShell({
   mode,
   runStatus,
   elapsedMs,
+  liveTimer,
   targetSeconds,
   revealedElapsedMs,
   srHeading,
@@ -478,6 +480,7 @@ export function PracticeSessionShell({
           mode={mode}
           runStatus={runStatus}
           elapsedMs={elapsedMs}
+          liveTimer={liveTimer}
           targetSeconds={targetSeconds}
         />
         {exitNotice ? (
