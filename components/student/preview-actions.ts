@@ -10,6 +10,11 @@ import {
   type BookmarkTag,
   type BookmarkTagSummary,
 } from '../../lib/bookmark-tags';
+import {
+  hasAnyQuestionHighlights,
+  mergeQuestionHighlights,
+  normalizeQuestionHighlights,
+} from '../../lib/question-tools';
 import type {StudentActions} from './actions';
 
 const previewHighlights: Record<string, QuestionHighlightsEntry> = {};
@@ -295,6 +300,42 @@ export const previewActions: StudentActions = {
         updatedAt,
       },
     };
+  },
+  saveQuestionHighlightsBatchAction: async (entries, options) => {
+    const merge = Boolean(options?.merge);
+    const updatedAt = new Date().toISOString();
+    let savedCount = 0;
+    let deletedCount = 0;
+    for (const entry of entries) {
+      const key = `${entry.itemId}:${entry.versionId}`;
+      const clean = normalizeQuestionHighlights(entry);
+      if (merge) {
+        if (!hasAnyQuestionHighlights(clean)) continue;
+        const existing = previewHighlights[key];
+        const next = existing ? mergeQuestionHighlights(existing, clean) : clean;
+        previewHighlights[key] = {
+          itemId: entry.itemId,
+          versionId: entry.versionId,
+          stem: next.stem,
+          rationales: next.rationales,
+          updatedAt,
+        };
+        savedCount++;
+      } else if (hasAnyQuestionHighlights(clean)) {
+        previewHighlights[key] = {
+          itemId: entry.itemId,
+          versionId: entry.versionId,
+          stem: clean.stem,
+          rationales: clean.rationales,
+          updatedAt,
+        };
+        savedCount++;
+      } else if (key in previewHighlights) {
+        delete previewHighlights[key];
+        deletedCount++;
+      }
+    }
+    return {ok: true, data: {savedCount, deletedCount, updatedAt}};
   },
   getQuestionHighlightsAction: async (itemIds) => {
     if (!itemIds || itemIds.length === 0) {

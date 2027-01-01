@@ -48,6 +48,7 @@ import {
   searchBankQuestionsAction,
   setExamTrackAction,
   saveQuestionHighlightsAction,
+  saveQuestionHighlightsBatchAction,
   saveQuestionNoteAction,
   setPrefsAction,
   startCustomBlockAction,
@@ -94,6 +95,7 @@ const serverActions = {
   saveQuestionNoteAction,
   getQuestionNotesAction,
   saveQuestionHighlightsAction,
+  saveQuestionHighlightsBatchAction,
   getQuestionHighlightsAction,
   bankConceptsAction,
   searchQuestionNotesAction,
@@ -194,6 +196,7 @@ function resilient<A extends unknown[], R>(name: string, action: (...args: A) =>
     noRetry:
       NO_RETRY.has(name) ||
       name === 'saveQuestionHighlightsAction' ||
+      name === 'saveQuestionHighlightsBatchAction' ||
       name === 'updateCustomRunAction' ||
       name === 'searchBankQuestionsAction',
   });

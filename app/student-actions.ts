@@ -371,6 +371,7 @@ export async function getQuestionNotesAction(itemIds:string[]|null=null){
  }
  return run(()=>traps.getQuestionNotes(itemIds));
 }
+const MAX_HIGHLIGHT_BATCH=200;
 export async function saveQuestionHighlightsAction(itemId:string,versionId:string,highlights:QuestionHighlights){
  if(!uuid.test(itemId)||!uuid.test(versionId)||!highlights||typeof highlights!=='object')
   return {ok:false,message:'Invalid highlights.'} as const;
@@ -380,6 +381,32 @@ export async function saveQuestionHighlightsAction(itemId:string,versionId:strin
   if(ranges.length>100)return {ok:false,message:'Too many explanation highlights.'} as const;
  }
  return run(()=>traps.saveQuestionHighlights(itemId,versionId,clean));
+}
+export async function saveQuestionHighlightsBatchAction(
+ entries:traps.QuestionHighlightBatchItem[],
+ options?:{merge?:boolean},
+){
+ if(!Array.isArray(entries)||entries.length<1||entries.length>MAX_HIGHLIGHT_BATCH)
+  return {ok:false,message:'Invalid highlights batch.'} as const;
+ const merge=Boolean(options?.merge);
+ const sanitized:traps.QuestionHighlightBatchItem[]=[];
+ for(const entry of entries){
+  if(!entry||typeof entry!=='object'||typeof entry.itemId!=='string'||!uuid.test(entry.itemId)
+   ||typeof entry.versionId!=='string'||!uuid.test(entry.versionId))
+   return {ok:false,message:'Invalid highlights.'} as const;
+  const clean=normalizeQuestionHighlights(entry);
+  if(clean.stem.length>100)return {ok:false,message:'Too many stem highlights.'} as const;
+  for(const ranges of Object.values(clean.rationales)){
+   if(ranges.length>100)return {ok:false,message:'Too many explanation highlights.'} as const;
+  }
+  sanitized.push({
+   itemId:entry.itemId,
+   versionId:entry.versionId,
+   stem:clean.stem,
+   rationales:clean.rationales,
+  });
+ }
+ return run(()=>traps.saveQuestionHighlightsBatch(sanitized,{merge}));
 }
 export async function getQuestionHighlightsAction(itemIds:string[]|null=null){
  if(itemIds!==null){

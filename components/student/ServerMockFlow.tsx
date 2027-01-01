@@ -23,8 +23,7 @@ import {
   applyOptionElimination,
   applyOptionSelection,
   clearMockSessionAnnotations,
-  highlightVersionKey,
-  mergeQuestionHighlights,
+  flushMockSessionHighlights,
   readMockAnnotations,
   writeMockAnnotations,
   type MockItemAnnotations,
@@ -60,35 +59,20 @@ const INITIAL_SYNC_STATE: MockSyncState = {status: 'synced', pendingCount: 0, la
 const HIGHLIGHT_FLUSH_WAIT_MS = 3000;
 
 /**
- * Copy highlights made in the paper to the learner's saved highlights, adding to any they already had.
- * Waits a few seconds at most, so a slow connection never holds back the score report.
+ * Copy highlights made in the paper to the learner's saved highlights in one batch RPC,
+ * merging with any existing highlights on the server.
+ * Waits a few seconds at most so a slow connection never holds back the score report,
+ * and returns true only when nothing needed saving or the batch save returned ok: true.
  */
-async function flushMockHighlights(act: StudentActions, session: ServerMockSession): Promise<void> {
-  const marked = session.items.flatMap((it) => {
-    if (!it.versionId) return [];
-    const {highlights} = readMockAnnotations(window.sessionStorage, session.sessionId, it.itemId, it.stem.length);
-    return highlights.length > 0 ? [{itemId: it.itemId, versionId: it.versionId, highlights}] : [];
+async function flushMockHighlights(act: StudentActions, session: ServerMockSession): Promise<boolean> {
+  const {saved} = await flushMockSessionHighlights({
+    storage: window.sessionStorage,
+    sessionId: session.sessionId,
+    items: session.items,
+    saveBatch: (entries, options) => act.saveQuestionHighlightsBatchAction(entries, options),
+    waitMs: HIGHLIGHT_FLUSH_WAIT_MS,
   });
-  if (marked.length === 0) return;
-  const saveAll = async () => {
-    const existing = await act.getQuestionHighlightsAction(marked.map((it) => it.itemId));
-    if (!existing.ok) return;
-    await Promise.allSettled(
-      marked.map((it) => {
-        const mine = {stem: it.highlights, rationales: {}};
-        const saved = existing.data?.[highlightVersionKey(it.itemId, it.versionId)];
-        return act.saveQuestionHighlightsAction(
-          it.itemId,
-          it.versionId,
-          saved ? mergeQuestionHighlights(saved, mine) : mine,
-        );
-      }),
-    );
-  };
-  await Promise.race([
-    saveAll().catch(() => undefined),
-    new Promise<void>((resolve) => setTimeout(resolve, HIGHLIGHT_FLUSH_WAIT_MS)),
-  ]);
+  return saved;
 }
 
 function currentProfileScope(): string {
@@ -514,8 +498,10 @@ export function ServerMockFlow({
     setSyncState(INITIAL_SYNC_STATE);
     if (typeof window !== 'undefined') {
       clearMockDraftBackup(window.localStorage, activeSession.sessionId, currentProfileScope());
-      await flushMockHighlights(act, activeSession);
-      clearMockSessionAnnotations(window.sessionStorage, activeSession.sessionId);
+      const highlightsSaved = await flushMockHighlights(act, activeSession);
+      if (highlightsSaved) {
+        clearMockSessionAnnotations(window.sessionStorage, activeSession.sessionId);
+      }
     }
     setAnnotations({eliminated: [], highlights: []});
     const submitted = r.data;
