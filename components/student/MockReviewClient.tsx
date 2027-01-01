@@ -11,6 +11,7 @@ import {ChevronRight, LayoutGrid, StickyNote} from 'lucide-react';
 import type {StudentActions} from './actions';
 import {useStudentActions} from './actions-context';
 import {BookmarkTagBar} from './BookmarkTagBar';
+import {ConceptSummaryCard} from './ConceptSummaryCard';
 import {HighlightableStem} from './HighlightableStem';
 import {QuestionIssueForm} from './QuestionIssueForm';
 import {QuestionNoteEditor, QuestionNotePreview} from './QuestionNoteEditor';
@@ -541,6 +542,12 @@ export const MockReviewCard = memo(function MockReviewCard({
           ) : null}
         </div>
       ) : null}
+      <ConceptSummaryCard
+        summary={it.conceptSummary}
+        conceptId={it.conceptId}
+        fallbackTitle={it.title}
+        preview={preview}
+      />
       <hr className="mp-review-card__rule" />
       <div className="mp-review-card__actions">
         <div className="mp-review-card__primary-actions">

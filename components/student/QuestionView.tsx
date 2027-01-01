@@ -12,6 +12,7 @@ import type {BookmarkTag} from '../../lib/bookmark-tags';
 import {formatPaceBadge, getTargetSeconds} from '../../lib/pacing';
 import type {TextRange} from '../../lib/question-tools';
 import {formatDay} from './format';
+import {ConceptSummaryCard} from './ConceptSummaryCard';
 import {HighlightableStem} from './HighlightableStem';
 import {LazyPanelBoundary, preloadWhenOnline} from './LazyPanelBoundary';
 import {QuestionNotePreview} from './QuestionNotePreview';
@@ -95,6 +96,7 @@ type QuestionViewProps = {
   elapsedMs?: number | null;
   /** Set after the answer is checked. Shows the verdict and the rationales. */
   reveal: GradeFeedback | null;
+  preview?: boolean;
   /** When true, QuizFlow renders the sticky-bar Sources / Report controls and toggles open panels via props. */
   externalMetaControls?: boolean;
   sourcesOpen?: boolean;
@@ -247,6 +249,7 @@ export function QuestionView({
   syncState = null,
   elapsedMs = null,
   reveal,
+  preview = false,
   externalMetaControls = false,
   sourcesOpen = false,
   reportOpen = false,
@@ -600,6 +603,12 @@ export function QuestionView({
                 </div>
               ) : null}
             </section>
+
+            <ConceptSummaryCard
+              summary={reveal.conceptSummary}
+              conceptId={reveal.conceptId}
+              preview={preview}
+            />
 
             {!externalMetaControls && noteOpen && onSaveNote ? (
               <LazyPanelBoundary label="Personal note">

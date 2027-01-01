@@ -1939,3 +1939,108 @@
 .q2-action-banner__dismiss:hover {
   color: var(--ink);
 }
+
+/* Inline concept summary card in post-answer reveal & mock review */
+.q2-concept-summary {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-m);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+.q2-concept-summary__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  flex-wrap: wrap;
+}
+
+.q2-concept-summary__title-wrap {
+  min-width: 0;
+  flex: 1 1 200px;
+}
+
+.q2-concept-summary__kicker {
+  margin: 0 0 2px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.q2-concept-summary__title {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.q2-concept-summary__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-meta);
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+  flex: none;
+}
+
+.q2-concept-summary__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.q2-concept-summary__link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-s);
+}
+
+@media (pointer: coarse), (max-width: 639px) {
+  .q2-concept-summary__link {
+    min-height: 44px;
+  }
+}
+
+.q2-concept-summary__core {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.q2-concept-summary__trap {
+  display: grid;
+  gap: 2px;
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--pen);
+}
+
+.q2-concept-summary__trap-label {
+  margin: 0;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--pen);
+}
+
+.q2-concept-summary__trap-body {
+  margin: 0;
+  font-size: var(--text-meta);
+  line-height: 1.45;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.q2-concept-link-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
