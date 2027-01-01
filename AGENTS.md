@@ -50,6 +50,20 @@ This repository uses [Lefthook](lefthook.yml) to run fast static checks in paral
 - **GitHub `production` environment requirement**: Repo Settings → Environments → `production` must enforce a `main`-only `deployment_branch_policy` (`custom_branch_policies: true` with branch pattern `main`) alongside `required_reviewers`, because workflow changes alone cannot prevent a feature branch from altering its own workflow copy before requesting environment secrets.
 - **Permissions**: `.github/workflows/deploy.yml` stays read-only (`contents: read` and `actions: read`).
 
+### PR assets branch (`stitch/pr-assets`)
+
+`stitch/pr-assets` is an **orphan asset-only branch** used to store PR screenshots under `pr-assets/`:
+
+- **Allowed files only**: the branch tree must contain only `pr-assets/` and a short `README.md`. Do **not** commit `.github/workflows/` or any application source files to `stitch/pr-assets`, because GitHub Actions reads workflow files from the pushed branch and stale workflows on `stitch/pr-assets` trigger CI runs on every screenshot upload.
+- **Never branch from `main`**: do not recreate or reset `stitch/pr-assets` from `main` or any branch containing `.github/workflows/`. Always start from an orphan root commit (`git checkout --orphan` or `ops/orphan-pr-assets-branch.mjs`).
+- **Preserve existing asset paths**: never rename or delete existing paths under `pr-assets/`, because historical pull requests embed screenshots via branch-ref URLs (`https://github.com/noumenallabs/Recall/blob/stitch/pr-assets/pr-assets/...`).
+- **Cutover & rollback**: use `ops/orphan-pr-assets-branch.mjs` to rebuild `stitch/pr-assets` as a clean orphan commit while preserving `pr-assets/` intact, creating a backup ref (`backup/stitch-pr-assets-pre-orphan`), and updating the remote safely with `--force-with-lease`:
+  ```sh
+  node ops/orphan-pr-assets-branch.mjs                                  # dry-run: build & verify locally without pushing
+  node ops/orphan-pr-assets-branch.mjs --execute --verify-urls default  # create backup ref, lease-checked force push, verify PR image URLs
+  node ops/orphan-pr-assets-branch.mjs --rollback --execute             # restore pre-cutover tip from backup/stitch-pr-assets-pre-orphan
+  ```
+
 ### Fast static checks
 
 Run these before committing UI, library, TypeScript, or workflow changes:
