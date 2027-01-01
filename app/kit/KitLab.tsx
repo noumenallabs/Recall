@@ -65,7 +65,14 @@ import {PREVIEW_ROUTES} from '../../lib/preview-routes';
 import type {ActivityDay, BankConcept, RecentMockRow, RegisterRow} from '../../lib/traps';
 
 type Theme = 'light' | 'dark';
+type TextSize = 's' | 'm' | 'l';
 type Category = 'tokens' | 'primitives' | 'charts' | 'preview';
+
+const TEXT_SIZES: ReadonlyArray<{id: TextSize; label: string}> = [
+  {id: 's', label: 'S'},
+  {id: 'm', label: 'M'},
+  {id: 'l', label: 'L'},
+];
 
 const CATEGORIES: ReadonlyArray<{id: Category; label: string}> = [
   {id: 'tokens', label: 'Tokens'},
@@ -222,6 +229,7 @@ const STUDENT_ROUTE_COUNT = PREVIEW_ROUTES.filter((r) => r.routePattern !== '/')
 
 export function KitLab() {
   const [theme, setTheme] = useState<Theme>('light');
+  const [textSize, setTextSize] = useState<TextSize>('m');
   const [activeCategory, setActiveCategory] = useState<Category>('primitives');
   const [paletteIndex, setPaletteIndex] = useState(2);
   const [segmentedTab, setSegmentedTab] = useState<'all' | 'saved' | 'contrasts'>('all');
@@ -231,7 +239,7 @@ export function KitLab() {
 
   return (
     <ToastProvider>
-      <div className="kit-lab" data-theme={theme}>
+      <div className="kit-lab" data-theme={theme} data-text-size={textSize}>
         <main className="kit-theme">
           <div className="kit-column kit-stack">
             <header className="kit-header">
@@ -258,6 +266,20 @@ export function KitLab() {
                   >
                     Dark
                   </button>
+                </div>
+
+                <div className="kit-theme-switch" role="group" aria-label="Reading text size">
+                  {TEXT_SIZES.map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      className="kit-theme-switch__btn"
+                      aria-pressed={textSize === opt.id}
+                      onClick={() => setTextSize(opt.id)}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
                 </div>
 
                 <a
@@ -519,6 +541,18 @@ export function KitLab() {
                 <div className="kit-type-row">
                   <span className="kit-type-hand">Cleared · 3 traps</span>
                   <span className="kit-note">--font-hand · Caveat 700 (short examiner marks only)</span>
+                </div>
+                <div className="kit-type-row">
+                  <span className="student-core">Study core prose · scales with reading size (S 0.9× / M 1× / L 1.15×)</span>
+                  <span className="kit-note">--text-core-scaled · calc(var(--text-core) * var(--reading-scale, 1))</span>
+                </div>
+                <div className="kit-type-row">
+                  <span className="student-trap__label">The trap</span>
+                  <span className="kit-note">--text-trap-label-scaled · calc(var(--text-trap-label) * var(--reading-scale, 1))</span>
+                </div>
+                <div className="kit-type-row">
+                  <span className="rd-saved-row__stem">Saved stem &amp; contrast tell · scales with --text-base-scaled</span>
+                  <span className="kit-note">--text-base-scaled · --text-sm-scaled · --text-meta-scaled</span>
                 </div>
               </div>
 

@@ -76,12 +76,19 @@
   --text-option: 1.03125rem;
   --text-section: 18px;
   --text-stem: 1.15625rem;
+  --text-core: 1.1875rem;
+  --text-trap-label: 1.5rem;
   --text-h1: 26px;
   --text-h1-lg: 28px;
   --reading-scale: 1;
-  --text-stem-scaled: calc(var(--text-stem) * var(--reading-scale, 1));
-  --text-option-scaled: calc(var(--text-option) * var(--reading-scale, 1));
+  --text-meta-scaled: calc(var(--text-meta) * var(--reading-scale, 1));
+  --text-sm-scaled: calc(var(--text-sm) * var(--reading-scale, 1));
   --text-body-scaled: calc(var(--text-body) * var(--reading-scale, 1));
+  --text-base-scaled: calc(var(--text-base) * var(--reading-scale, 1));
+  --text-option-scaled: calc(var(--text-option) * var(--reading-scale, 1));
+  --text-stem-scaled: calc(var(--text-stem) * var(--reading-scale, 1));
+  --text-core-scaled: calc(var(--text-core) * var(--reading-scale, 1));
+  --text-trap-label-scaled: calc(var(--text-trap-label) * var(--reading-scale, 1));
   /* Shape & spacing */
   --radius-s: 8px;
   --radius-m: 12px;
@@ -287,6 +294,17 @@
       --stem-highlight: #5C4B16;
     }
   }
+}
+
+[data-text-size] {
+  --text-meta-scaled: calc(var(--text-meta) * var(--reading-scale, 1));
+  --text-sm-scaled: calc(var(--text-sm) * var(--reading-scale, 1));
+  --text-body-scaled: calc(var(--text-body) * var(--reading-scale, 1));
+  --text-base-scaled: calc(var(--text-base) * var(--reading-scale, 1));
+  --text-option-scaled: calc(var(--text-option) * var(--reading-scale, 1));
+  --text-stem-scaled: calc(var(--text-stem) * var(--reading-scale, 1));
+  --text-core-scaled: calc(var(--text-core) * var(--reading-scale, 1));
+  --text-trap-label-scaled: calc(var(--text-trap-label) * var(--reading-scale, 1));
 }
 
 [data-text-size="s"] {
@@ -3408,9 +3426,9 @@ main.land { max-width: none; padding: 0 0 var(--space-8); }
 .receipt-notes .note__mark { font-size: 28px; }
 
 /* Study card: the core idea in serif, the trap as a red-pen margin note. */
-.student-core { font-family: var(--font-serif); font-optical-sizing: auto; font-size: 19px; line-height: 1.55; }
-.student-trap { background: none; border: 0; border-left: 3px solid var(--pen); border-radius: 0; padding: 4px 0 4px var(--space-4); }
-.student-trap__label { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-hand); font-weight: 700; font-size: 24px; letter-spacing: 0; text-transform: none; color: var(--pen); }
+.student-core { font-family: var(--font-serif); font-optical-sizing: auto; font-size: var(--text-core-scaled); line-height: 1.55; }
+.student-trap { background: none; border: 0; border-left: 3px solid var(--pen); border-radius: 0; padding: 4px 0 4px var(--space-4); font-size: var(--text-base-scaled); line-height: 1.55; }
+.student-trap__label { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-hand); font-weight: 700; font-size: var(--text-trap-label-scaled); letter-spacing: 0; text-transform: none; color: var(--pen); }
 .student-cleared { display: inline-flex; align-items: center; gap: var(--space-2); font-family: var(--font-hand); font-weight: 700; font-size: var(--text-h1); color: var(--ink-blue); }
 .student-heading-row { display: inline-flex; align-items: center; gap: 10px; }
 .student-heading-row .student-h1 { margin: 0; }
@@ -3516,8 +3534,8 @@ main.land { max-width: none; padding: 0 0 var(--space-8); }
 .strip__key { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--ink-2); }
 .strip__key li { display: inline-flex; align-items: center; gap: 6px; }
 .strip__key strong { color: var(--ink); }
-.strip__traps p { margin: 0 0 var(--space-1); font-size: 14px; }
-.strip__traps ul { margin: 0; padding-left: 1.2em; font-size: 14px; }
+.strip__traps p { margin: 0 0 var(--space-1); font-size: var(--text-sm-scaled); line-height: 1.45; }
+.strip__traps ul { margin: 0; padding-left: 1.2em; font-size: var(--text-sm-scaled); line-height: 1.45; }
 
 .student-reveal__verdict { scroll-margin-top: calc(var(--nav-h) + var(--space-4)); }
 .student-reveal__verdict:focus { outline: none; }
@@ -5504,12 +5522,13 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
 .mp-paired-bar__fill--now { background: var(--ok); }
 
 /* Look-alike contrast table (Phase 3 §6.2) */
-.mp-contrast-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.mp-contrast-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm-scaled); line-height: 1.45; }
 .mp-contrast-table th, .mp-contrast-table td {
   padding: var(--space-3) var(--space-4);
   border-bottom: 1px solid var(--line);
   text-align: left;
   vertical-align: top;
+  overflow-wrap: break-word;
 }
 .mp-contrast-table tbody tr:last-child th,
 .mp-contrast-table tbody tr:last-child td {
@@ -5536,7 +5555,7 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   border-left: 3px solid var(--pen);
   border-radius: var(--radius-s);
   background: var(--surface-2);
-  font-size: 16px;
+  font-size: var(--text-base-scaled);
   font-weight: 600;
 }
 .mp-contrast-tell__label {
@@ -5548,7 +5567,9 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
 }
 .mp-contrast-tell__body {
   color: var(--ink);
+  font-size: var(--text-base-scaled);
   line-height: 1.45;
+  overflow-wrap: break-word;
 }
 
 /* Mock exam header bar & responsive shell (Phase 4 §7.1) */
