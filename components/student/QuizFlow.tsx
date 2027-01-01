@@ -1244,6 +1244,9 @@ export function QuizFlow({
               : undefined
           }
           onCreateCustomRun={act.createCustomRunAction}
+          isAnonymous={isAnonymous}
+          canUpgradeEmail={canUpgradeEmail}
+          preview={preview}
         />
       );
     }
@@ -1255,6 +1258,9 @@ export function QuizFlow({
           answers={answers}
           origin={origin}
           secondaryAction={secondaryAction}
+          isAnonymous={isAnonymous}
+          canUpgradeEmail={canUpgradeEmail}
+          preview={preview}
         />
       );
     }
@@ -1661,7 +1667,19 @@ function Summary({
   const right = answers.filter((a) => a.correct).length;
   const sureWrong = [...new Set(answers.filter((a) => !a.correct && a.sure).map((a) => a.title))];
 
-  if (mode === 'bank') return <BankSummary answers={answers} nextHref={nextHref} backHref={backHref} bank={bank} />;
+  if (mode === 'bank') {
+    return (
+      <BankSummary
+        answers={answers}
+        nextHref={nextHref}
+        backHref={backHref}
+        bank={bank}
+        isAnonymous={isAnonymous}
+        canUpgradeEmail={canUpgradeEmail}
+        preview={preview}
+      />
+    );
+  }
 
   if ((mode === 'diagnostic' || mode === 'recheck') && !preview && !diagnostic?.result?.finishedAt) {
     return (
@@ -1813,7 +1831,7 @@ function Summary({
         </>
       }
       afterActions={
-        (mode === 'daily' || mode === 'diagnostic') && isAnonymous && canUpgradeEmail && !preview ? (
+        isAnonymous && canUpgradeEmail && !preview ? (
           <GuestSaveSummaryStrip />
         ) : null
       }
@@ -1904,12 +1922,18 @@ function TargetedSummary({
   answers,
   origin,
   secondaryAction,
+  isAnonymous = false,
+  canUpgradeEmail = false,
+  preview = false,
 }: {
   mode: QuizMode;
   title?: string;
   answers: Answer[];
   origin: SessionOrigin;
   secondaryAction?: SessionSecondaryAction;
+  isAnonymous?: boolean;
+  canUpgradeEmail?: boolean;
+  preview?: boolean;
 }) {
   const right = answers.filter((a) => a.correct).length;
   const sureWrong = [...new Set(answers.filter((a) => !a.correct && a.sure).map((a) => a.title))];
@@ -1955,6 +1979,11 @@ function TargetedSummary({
           ) : null}
         </>
       }
+      afterActions={
+        answers.length > 0 && isAnonymous && canUpgradeEmail && !preview ? (
+          <GuestSaveSummaryStrip />
+        ) : null
+      }
     >
       {answers.length > 0 ? (
         <>
@@ -1994,6 +2023,9 @@ function BankSummary({
   bank,
   customReplay,
   onCreateCustomRun,
+  isAnonymous = false,
+  canUpgradeEmail = false,
+  preview = false,
 }: {
   answers: Answer[];
   runAnswered?: number;
@@ -2007,6 +2039,9 @@ function BankSummary({
   /** Custom-set replay scope when creating a new tracked server run instead of following a stateless link. */
   customReplay?: CustomReplayConfig;
   onCreateCustomRun?: StudentActions['createCustomRunAction'];
+  isAnonymous?: boolean;
+  canUpgradeEmail?: boolean;
+  preview?: boolean;
 }) {
   const router = useRouter();
   const [replaying, setReplaying] = useState(false);
@@ -2146,6 +2181,11 @@ function BankSummary({
         </>
       }
       actions={actions}
+      afterActions={
+        isAnonymous && canUpgradeEmail && !preview ? (
+          <GuestSaveSummaryStrip />
+        ) : null
+      }
     >
       {runAnswered && runAnswered > answers.length ? (
         <p className="student-muted ui-num">{fmt(runAnswered)} answered in this run.</p>

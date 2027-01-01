@@ -91,6 +91,8 @@ async function PracticeContent({params}: {params: PracticeParams}) {
         origin={{href: '/settings/reports', label: 'Back to your reports'}}
         guestMode={guestMode}
         allowSignIn={allowSignIn}
+        isAnonymous={isAnonymous}
+        canUpgradeEmail={canUpgradeEmail}
       />
     );
   }
@@ -156,6 +158,8 @@ async function PracticeContent({params}: {params: PracticeParams}) {
         origin={back}
         guestMode={guestMode}
         allowSignIn={allowSignIn}
+        isAnonymous={isAnonymous}
+        canUpgradeEmail={canUpgradeEmail}
       />
     );
   }

@@ -16,6 +16,7 @@ import {
   parsePassed,
   parseSetSize,
 } from '../../../../lib/paged-run';
+import {authConfig, verifiedUser} from '../../../../lib/session';
 import {QuizFlow} from '../../../../components/student/QuizFlow';
 import {PracticeSkeleton} from '../../../../components/student/LoadingSkeletons';
 
@@ -49,6 +50,11 @@ async function BankPracticeContent({
   askedSubject: string | null;
   subjectFilter: BankFilter;
 }) {
+  const cfg = authConfig();
+  const user = await verifiedUser();
+  const isAnonymous = Boolean(cfg?.guest && (user as {isAnonymous?: boolean} | null)?.isAnonymous === true);
+  const canUpgradeEmail = isAnonymous && Boolean(cfg?.smtp);
+
   const rawRunId = isCustom ? one(q.runId) : null;
   const savedRun = rawRunId && UUID_RE.test(rawRunId) ? await runAsStudent(() => getCustomRun(rawRunId)) : null;
 
@@ -190,6 +196,8 @@ async function BankPracticeContent({
       items={page.items}
       title={title}
       backHref={backHref}
+      isAnonymous={isAnonymous}
+      canUpgradeEmail={canUpgradeEmail}
       pagedRun={{
         runId: savedRun?.runId,
         isCustom,

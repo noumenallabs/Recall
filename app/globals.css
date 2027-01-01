@@ -4526,9 +4526,56 @@ main:has(.guide) {
   margin-top: var(--space-2);
 }
 
+.h2-guest-save__confirmed {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.h2-guest-save__check {
+  color: var(--ok);
+  flex: none;
+  margin-top: 2px;
+}
+
 .guest-save-sheet {
   display: grid;
   gap: var(--space-3);
+}
+
+.guest-save-done {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.guest-save-done__row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.guest-save-done__check {
+  color: var(--ok);
+  flex: none;
+  margin-top: 2px;
+}
+
+.guest-save-done__title {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: 22px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.guest-save-done__body {
+  margin: 0;
+  padding-inline-start: 28px;
+}
+
+.guest-save-done__btn {
+  width: 100%;
+  margin-top: var(--space-2);
 }
 
 .first-week__link:hover .first-week__label {
