@@ -457,9 +457,10 @@ export function QuizFlow({
     }
   }, [fetchingMore, finished, hasMore, index, items.length, loadNextPage, pagedRun]);
 
-  // If the student was waiting for a page and the pool turned out to be empty, close the run cleanly.
+  // If the student was waiting for a page and the pool turned out to be empty,
+  // or if an active custom run mounted with an already-empty pool, close the run cleanly.
   useEffect(() => {
-    if (pagedRun && !finished && !checkpointOpen && !hasMore && !fetchingMore && index >= items.length) {
+    if (pagedRun && !checkpointOpen && !hasMore && !fetchingMore && index >= items.length) {
       if (pagedRun.runId && !runCompletedRef.current) {
         void persistCustomRun({
           cursor: resumeCursorRef.current,
@@ -468,7 +469,9 @@ export function QuizFlow({
           status: 'completed',
         });
       }
-      setFinished(true);
+      if (!finished) {
+        setFinished(true);
+      }
     }
   }, [checkpointOpen, fetchingMore, finished, hasMore, index, items.length, pagedRun, persistCustomRun]);
 

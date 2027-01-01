@@ -414,3 +414,24 @@ test('bankBuilderCounts batches source counts and bookmark tags into 1 asVerifie
   assert.equal(finalResult?.data?.counts?.saved, 4);
   assert.equal(finalResult?.data?.savedTags?.totalSaved, 4);
 });
+
+test('SetBuilder shows Updating count… during debounced fetches and recovers from async action rejections', () => {
+  assert.match(
+    setBuilderSrc,
+    /const startLabel = noSubjects\s*\?\s*'Pick at least one subject'\s*:\s*loadingCounts\s*\?\s*'Updating count…'/,
+  );
+  // startSet catches rejections for both timed block and untimed practice runs
+  assert.match(
+    setBuilderSrc,
+    /try \{[\s\S]*?await realActions\.startCustomBlockAction\([\s\S]*?\} catch \{[\s\S]*?setStartError\(/,
+  );
+  assert.match(
+    setBuilderSrc,
+    /try \{[\s\S]*?await realActions\.createCustomRunAction\([\s\S]*?\} catch \{[\s\S]*?setStartError\(/,
+  );
+  // Conflict discard handler resets discardingConflict in finally and sets startError on rejection
+  assert.match(
+    setBuilderSrc,
+    /setDiscardingConflict\(true\);\s*try \{[\s\S]*?await realActions\.discardMockAction\(null\)[\s\S]*?\} catch \{[\s\S]*?setStartError\([\s\S]*?\} finally \{\s*setDiscardingConflict\(false\);\s*\}/,
+  );
+});
