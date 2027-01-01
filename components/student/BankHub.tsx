@@ -11,6 +11,8 @@ import type {
   ContrastCardSummary,
   CustomRun,
   MockProfileId,
+  NewReviewMix,
+  ReviewSortOrder,
 } from '../../lib/traps';
 import type {SetSize} from '../../lib/paged-run';
 import {EMPTY_BOOKMARK_TAG_SUMMARY, type BookmarkTagSummary} from '../../lib/bookmark-tags';
@@ -82,6 +84,8 @@ export function BankHub({
   nowMs,
   initialFilter = 'all',
   initialTab = 'subjects',
+  initialPreset = null,
+  reviewOrder,
   savedSeed,
   defaultProfile = 'neet-pg',
   preview = false,
@@ -99,6 +103,8 @@ export function BankHub({
   nowMs?: number;
   initialFilter?: BankChipFilter;
   initialTab?: BankTab;
+  initialPreset?: 'cram' | null;
+  reviewOrder?: {mix: NewReviewMix; sort: ReviewSortOrder};
   savedSeed: string;
   defaultProfile?: MockProfileId;
   preview?: boolean;
@@ -200,6 +206,8 @@ export function BankHub({
                   initialCounts={poolCounts}
                   initialSetSize={savedSize}
                   defaultProfile={defaultProfile}
+                  initialPreset={initialPreset}
+                  reviewOrder={reviewOrder}
                   preview={preview}
                 />
                 <RecentCustomSets

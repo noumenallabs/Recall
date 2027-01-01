@@ -1,10 +1,12 @@
 'use client';
 
 import {useEffect, useMemo, useRef, useState, useSyncExternalStore, useTransition} from 'react';
+import Link from 'next/link';
 import {useRouter} from 'next/navigation';
 import {Button, LinkButton} from '../ui/Button';
 import {Chip} from '../ui/Chip';
 import {RadioGroup} from '../ui/RadioGroup';
+import {SegmentedTabs} from '../ui/SegmentedTabs';
 import type {
   BankBuilderCountsInput,
   BankDifficulty,
@@ -12,10 +14,19 @@ import type {
   BankSourceCounts,
   BankSubject,
   MockProfileId,
+  NewReviewMix,
+  ReviewSortOrder,
 } from '../../lib/traps';
 import {refreshEpoch, subscribeFreshness} from '../../lib/data-freshness';
 import {SET_BUILDER_DEBOUNCE_MS, createSetBuilderLoader} from '../../lib/set-builder-loader';
-import {DEFAULT_SET_SIZE, SET_SIZES, type SetSize} from '../../lib/paged-run';
+import {
+  DEFAULT_DUE_DAYS,
+  DEFAULT_SET_SIZE,
+  DUE_DAYS_OPTIONS,
+  SET_SIZES,
+  type DueDaysWindow,
+  type SetSize,
+} from '../../lib/paged-run';
 import {
   CUSTOM_BLOCK_SIZES,
   DEFAULT_CUSTOM_BLOCK_SIZE,
@@ -56,9 +67,11 @@ function makeFilterKey(
   selectedSubjects: ReadonlyArray<string>,
   difficulty: BankDifficulty,
   savedTags: ReadonlyArray<string> | null,
+  dueDays: DueDaysWindow,
 ): string {
   const base = makeSavedTagsKey(allSelected, selectedSubjects, difficulty);
-  return savedTags && savedTags.length > 0 ? `${base}|${[...savedTags].sort().join(',')}` : base;
+  const withTags = savedTags && savedTags.length > 0 ? `${base}|${[...savedTags].sort().join(',')}` : base;
+  return dueDays === DEFAULT_DUE_DAYS ? withTags : `${withTags}|d${dueDays}`;
 }
 
 type BuilderMode = 'practice' | 'timed';
@@ -80,7 +93,7 @@ const SOURCES: ReadonlyArray<{id: BankSource; label: string}> = [
   {id: 'wrong', label: 'Wrong'},
   {id: 'guessed_right', label: 'Guessed right'},
   {id: 'confident_miss', label: 'Sure but wrong'},
-  {id: 'due_week', label: 'Due this week'},
+  {id: 'due_week', label: 'Due soon'},
   {id: 'saved', label: 'Saved'},
   {id: 'noted', label: 'Has note'},
   {id: 'all', label: 'All'},
@@ -94,6 +107,19 @@ const DIFFICULTIES: ReadonlyArray<{id: BankDifficulty; label: string}> = [
 ];
 const DIFFICULTY_IDS: readonly BankDifficulty[] = DIFFICULTIES.map((d) => d.id);
 
+const NEW_REVIEW_MIX_LABELS: Record<NewReviewMix, string> = {
+  due_first: 'Due first',
+  new_first: 'New first',
+  interleave: 'Interleave',
+};
+
+const REVIEW_SORT_LABELS: Record<ReviewSortOrder, string> = {
+  due_date: 'Due date',
+  shortest_interval: 'Shortest interval',
+  most_lapsed: 'Most lapsed',
+  most_overdue: 'Most overdue',
+};
+
 const fmt = (x: number) => x.toLocaleString('en-IN');
 
 export function SetBuilder({
@@ -101,6 +127,8 @@ export function SetBuilder({
   initialCounts,
   initialSetSize = DEFAULT_SET_SIZE,
   defaultProfile = 'neet-pg',
+  initialPreset = null,
+  reviewOrder,
   preview = false,
   embedded = false,
 }: {
@@ -108,6 +136,8 @@ export function SetBuilder({
   initialCounts: BankSourceCounts | null;
   initialSetSize?: SetSize;
   defaultProfile?: MockProfileId;
+  initialPreset?: 'cram' | null;
+  reviewOrder?: {mix: NewReviewMix; sort: ReviewSortOrder};
   preview?: boolean;
   embedded?: boolean;
 }) {
@@ -122,8 +152,10 @@ export function SetBuilder({
   }, [subjects]);
 
   const [mode, setMode] = useState<BuilderMode>('practice');
+  const [cram, setCram] = useState<boolean>(initialPreset === 'cram');
+  const [dueDays, setDueDays] = useState<DueDaysWindow>(DEFAULT_DUE_DAYS);
   const [selectedSubjects, setSelectedSubjects] = useState<string[]>(() => sortedSubjects.map((s) => s.subject));
-  const [sources, setSources] = useState<BankSource[]>(['unseen']);
+  const [sources, setSources] = useState<BankSource[]>(() => (initialPreset === 'cram' ? ['due_week'] : ['unseen']));
   const [selectedSavedTags, setSelectedSavedTags] = useState<string[]>([]);
   const [savedTagSummary, setSavedTagSummary] = useState<BookmarkTagSummary | null>(null);
   const [difficulty, setDifficulty] = useState<BankDifficulty>('any');
@@ -141,6 +173,7 @@ export function SetBuilder({
   const [discardingConflict, setDiscardingConflict] = useState(false);
 
   const savedSourceActive = sources.includes('saved');
+  const dueSoonActive = sources.includes('due_week');
   const activeSavedTags = savedSourceActive && selectedSavedTags.length > 0 ? selectedSavedTags : null;
   const allSelected = sortedSubjects.length > 0 && selectedSubjects.length === sortedSubjects.length;
   const tagsKey = useMemo(
@@ -148,8 +181,8 @@ export function SetBuilder({
     [allSelected, difficulty, selectedSubjects],
   );
   const filterKey = useMemo(
-    () => makeFilterKey(allSelected, selectedSubjects, difficulty, activeSavedTags),
-    [activeSavedTags, allSelected, difficulty, selectedSubjects],
+    () => makeFilterKey(allSelected, selectedSubjects, difficulty, activeSavedTags, dueDays),
+    [activeSavedTags, allSelected, difficulty, dueDays, selectedSubjects],
   );
 
   const freshnessEpoch = useSyncExternalStore(subscribeFreshness, refreshEpoch, () => 0);
@@ -282,6 +315,7 @@ export function SetBuilder({
             subjects: arg,
             difficulty,
             savedTags: activeSavedTags,
+            dueDays,
             includeCounts: wantCounts,
             includeSavedTags: wantTags,
           };
@@ -333,7 +367,7 @@ export function SetBuilder({
       isManualRetry ? 0 : SET_BUILDER_DEBOUNCE_MS,
     );
     return () => { alive = false; };
-  }, [activeSavedTags, allSelected, countsRetry, difficulty, filterKey, freshnessEpoch, preview, savedSourceActive, selectedSubjects, tagsKey]);
+  }, [activeSavedTags, allSelected, countsRetry, difficulty, dueDays, filterKey, freshnessEpoch, preview, savedSourceActive, selectedSubjects, tagsKey]);
 
   function toggleSource(id: BankSource) {
     setStartError(null);
@@ -427,6 +461,12 @@ export function SetBuilder({
       if (activeSavedTags && activeSavedTags.length > 0) {
         params.set('tags', activeSavedTags.join(','));
       }
+      if (dueDays !== DEFAULT_DUE_DAYS) {
+        params.set('dueDays', String(dueDays));
+      }
+      if (cram) {
+        params.set('cram', '1');
+      }
       params.set('size', String(checkpointSize));
       startTransition(() => {
         router.push(`/bank/practice?${params.toString()}`);
@@ -441,6 +481,8 @@ export function SetBuilder({
         difficulty,
         savedTags: activeSavedTags,
         checkpointSize,
+        cram,
+        dueDays,
       });
       if (!res.ok) {
         setStartError(res.message);
@@ -459,17 +501,24 @@ export function SetBuilder({
   const effectiveTimedCount =
     exact && sourceSum !== null && sourceSum > 0 ? Math.min(blockSize, sourceSum) : blockSize;
 
+  const isCramPractice = mode === 'practice' && cram;
   const startLabel = noSubjects
     ? 'Pick at least one subject'
     : noneMatch
       ? 'No questions match'
       : mode === 'timed'
         ? `Start timed block (${effectiveTimedCount} Q · ${timeBudget} min)`
-        : sourceSum === null
-          ? 'Start practice'
-          : exact
-            ? `Start practice (${fmt(sourceSum)})`
-            : `Start practice (up to ${fmt(sourceSum)})`;
+        : isCramPractice
+          ? sourceSum === null
+            ? 'Start cram session'
+            : exact
+              ? `Start cram session (${fmt(sourceSum)})`
+              : `Start cram session (up to ${fmt(sourceSum)})`
+          : sourceSum === null
+            ? 'Start practice'
+            : exact
+              ? `Start practice (${fmt(sourceSum)})`
+              : `Start practice (up to ${fmt(sourceSum)})`;
 
   const timePresets = TIME_PRESETS_BY_SIZE[blockSize];
   const isDefaultPace = timeBudget === DEFAULT_TIME_BY_SIZE[blockSize];
@@ -505,6 +554,31 @@ export function SetBuilder({
               ? 'Server-graded on submit. Keys stay locked until time ends.'
               : 'Immediate answer key and explanation after each question.'}
           </p>
+          {mode === 'practice' ? (
+            <div className="rd-builder-cram">
+              <div className="rd-builder-cram__text">
+                <p className="ui-small" id="cram-mode-label">
+                  <strong>Cram without rescheduling</strong>
+                </p>
+                <p className="ui-small student-muted" id="cram-mode-hint">
+                  Answers show full explanations without changing your spaced-repetition schedule or leech counts.
+                </p>
+              </div>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={cram}
+                aria-labelledby="cram-mode-label"
+                aria-describedby="cram-mode-hint"
+                className={`rd-switch${cram ? ' rd-switch--on' : ''}`}
+                onClick={() => setCram((v) => !v)}
+              >
+                <span className="rd-switch__track">
+                  <span className="rd-switch__thumb" />
+                </span>
+              </button>
+            </div>
+          ) : null}
         </div>
 
         <div className="student-section">
@@ -526,6 +600,22 @@ export function SetBuilder({
               );
             })}
           </div>
+          {dueSoonActive ? (
+            <div className="rd-builder-due-window">
+              <span className="ui-small student-muted">Review ahead window</span>
+              <SegmentedTabs
+                mode="radiogroup"
+                size="compact"
+                label="Review ahead window"
+                value={String(dueDays)}
+                onChange={(val) => {
+                  const next = Number(val) as DueDaysWindow;
+                  if (DUE_DAYS_OPTIONS.includes(next)) setDueDays(next);
+                }}
+                items={DUE_DAYS_OPTIONS.map((days) => ({id: String(days), label: `${days} days`}))}
+              />
+            </div>
+          ) : null}
         </div>
 
         {savedSourceActive && savedTagSummary ? (
@@ -820,6 +910,15 @@ export function SetBuilder({
         >
           {startLabel}
         </Button>
+
+        {reviewOrder ? (
+          <p className="ui-small student-muted rd-builder-order-footer">
+            Daily review order: {NEW_REVIEW_MIX_LABELS[reviewOrder.mix]} · {REVIEW_SORT_LABELS[reviewOrder.sort]} —{' '}
+            <Link href="/settings#spaced-repetition" className="rd-link">
+              Change in Settings
+            </Link>
+          </p>
+        ) : null}
       </div>
   );
 

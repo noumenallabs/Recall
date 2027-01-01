@@ -186,7 +186,7 @@ const optElapsedMs=(v:unknown):number|null|undefined=>{
  if(typeof v!=='number'||!Number.isFinite(v)||v<0)return undefined;
  return Math.min(MAX_ELAPSED_MS,Math.round(v));
 };
-const MODES=['practice','retest','hunt','daily','diagnostic','recheck'];
+const MODES=['practice','retest','hunt','daily','diagnostic','recheck','cram'];
 const MAX_ANSWER_BATCH=100;
 export type AnswerBatchEntryInput={itemId:string;versionId:string;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;mode:traps.Mode;requestKey?:string|null;elapsedMs?:number|null};
 export type AnswerBatchActionItem=
@@ -438,6 +438,7 @@ export async function bankBuilderCountsAction(input:{
  subjects?:string[]|null;
  difficulty?:traps.BankDifficulty;
  savedTags?:string[]|null;
+ dueDays?:traps.DueDaysWindow;
  includeCounts?:boolean;
  includeSavedTags?:boolean;
 }={}){
@@ -446,12 +447,14 @@ export async function bankBuilderCountsAction(input:{
   :null;
  const diff:traps.BankDifficulty=input?.difficulty&&BANK_DIFFICULTIES.includes(input.difficulty)?input.difficulty:'any';
  const cleanSavedTags=sanitizeSavedTagFilter(input?.savedTags??null);
+ const dueDays:traps.DueDaysWindow=input?.dueDays===3||input?.dueDays===14?input.dueDays:7;
  const includeCounts=input?.includeCounts!==false;
  const includeSavedTags=Boolean(input?.includeSavedTags);
  return run(()=>traps.bankBuilderCounts({
   subjects:clean,
   difficulty:diff,
   savedTags:cleanSavedTags,
+  dueDays,
   includeCounts,
   includeSavedTags,
  }));
@@ -471,6 +474,7 @@ export async function bankPageAction(input:{
  sources?:traps.BankSource[];
  difficulty?:traps.BankDifficulty;
  savedTags?:string[]|null;
+ dueDays?:traps.DueDaysWindow;
  seed:string;
  afterHash?:string|null;
  afterId?:string|null;
@@ -496,12 +500,14 @@ export async function bankPageAction(input:{
   :(['all'] as traps.BankSource[]);
  const cleanDiff:traps.BankDifficulty=input.difficulty&&BANK_DIFFICULTIES.includes(input.difficulty)?input.difficulty:'any';
  const cleanSavedTags=sanitizeSavedTagFilter(input.savedTags);
+ const dueDays:traps.DueDaysWindow=input.dueDays===3||input.dueDays===14?input.dueDays:7;
  return run(()=>traps.bankPage({
   subjects:cleanSubjects,
   concept:cleanConcept,
   sources:cleanSources.length>0?cleanSources:['all'],
   difficulty:cleanDiff,
   savedTags:cleanSavedTags,
+  dueDays,
   seed:input.seed,
   afterHash:hasHash?input.afterHash!:null,
   afterId:hasId?input.afterId!:null,
@@ -519,6 +525,8 @@ export async function createCustomRunAction(input:{
  savedTags?:string[]|null;
  checkpointSize?:10|20|50;
  seed?:string|null;
+ cram?:boolean;
+ dueDays?:traps.DueDaysWindow;
 }){
  if(!input)return {ok:false,message:'Check your custom set filters.'} as const;
  if(input.seed!==undefined&&input.seed!==null&&(typeof input.seed!=='string'||!hex32.test(input.seed)))
@@ -534,6 +542,8 @@ export async function createCustomRunAction(input:{
  const cleanDiff:traps.BankDifficulty=input.difficulty&&BANK_DIFFICULTIES.includes(input.difficulty)?input.difficulty:'any';
  const cleanSavedTags=sanitizeSavedTagFilter(input.savedTags);
  const checkpointSize:10|20|50=input.checkpointSize===10||input.checkpointSize===50?input.checkpointSize:20;
+ const cram=Boolean(input.cram);
+ const dueDays:traps.DueDaysWindow=input.dueDays===3||input.dueDays===14?input.dueDays:7;
  const r=await run(()=>traps.createCustomRun({
   subjects:cleanSubjects,
   sources:cleanSources.length>0?cleanSources:['all'],
@@ -541,6 +551,8 @@ export async function createCustomRunAction(input:{
   savedTags:cleanSavedTags,
   checkpointSize,
   seed:input.seed??null,
+  cram,
+  dueDays,
  }));
  if(r.ok)revalidatePath('/bank');
  return r;
@@ -747,6 +759,10 @@ export async function setPrefsAction(p:traps.Prefs){
   return {ok:false,message:'Choose System, Light, or Dark theme.'} as const;
  if(p.textSize!==undefined&&!isTextSizePref(p.textSize))
   return {ok:false,message:'Choose S, M, or L text size.'} as const;
+ if(p.newReviewMix!==undefined&&p.newReviewMix!=='due_first'&&p.newReviewMix!=='new_first'&&p.newReviewMix!=='interleave')
+  return {ok:false,message:'Choose a valid new and review order.'} as const;
+ if(p.reviewSortOrder!==undefined&&p.reviewSortOrder!=='due_date'&&p.reviewSortOrder!=='shortest_interval'&&p.reviewSortOrder!=='most_lapsed'&&p.reviewSortOrder!=='most_overdue')
+  return {ok:false,message:'Choose a valid review sort order.'} as const;
  const r=await run(()=>traps.setPrefs(p));
  if(r.ok){
   if(p.theme!==undefined||p.textSize!==undefined){
@@ -757,6 +773,7 @@ export async function setPrefsAction(p:traps.Prefs){
   }
   revalidatePath('/');
   revalidatePath('/practice');
+  revalidatePath('/bank');
   revalidatePath('/settings');
   revalidatePath('/progress');
  }

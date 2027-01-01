@@ -4,7 +4,7 @@ import {
   UNTAGGED_TAG_KEY,
   type BookmarkTag,
 } from './bookmark-tags.ts';
-import type {BankDifficulty, BankSource, SetSize} from './paged-run.ts';
+import type {BankDifficulty, BankSource, DueDaysWindow, SetSize} from './paged-run.ts';
 
 export type CustomRunStatus = 'active' | 'completed';
 
@@ -16,6 +16,8 @@ export type CustomRun = {
   difficulty: BankDifficulty;
   savedTags?: string[] | null;
   checkpointSize: SetSize;
+  cram?: boolean;
+  dueDays?: DueDaysWindow;
   resumeHash: string | null;
   resumeItemId: string | null;
   answeredCount: number;
@@ -31,7 +33,7 @@ const SOURCE_LABELS: Record<BankSource, string> = {
   wrong: 'Wrong',
   guessed_right: 'Guessed right',
   confident_miss: 'Sure but wrong',
-  due_week: 'Due this week',
+  due_week: 'Due soon',
   saved: 'Saved',
   noted: 'Has note',
   all: 'All',
@@ -78,7 +80,7 @@ function formatSavedTagsSummary(
 
 /** Concise scope title for a custom run row, e.g. "Medicine, Pharmacology · Unseen" or "All subjects · Saved (High-yield)". */
 export function formatCustomRunTitle(
-  run: Pick<CustomRun, 'subjects' | 'sources' | 'difficulty' | 'savedTags'>,
+  run: Pick<CustomRun, 'subjects' | 'sources' | 'difficulty' | 'savedTags' | 'cram' | 'dueDays'>,
   tags: ReadonlyArray<Pick<BookmarkTag, 'key' | 'label'>> = [],
 ): string {
   const subjectsPart =
@@ -91,7 +93,9 @@ export function formatCustomRunTitle(
   const savedTagsSummary = formatSavedTagsSummary(run.savedTags, tags);
   const formatSource = (source: BankSource): string => {
     const base = SOURCE_LABELS[source] ?? source;
-    return source === 'saved' && savedTagsSummary ? `${base} (${savedTagsSummary})` : base;
+    if (source === 'saved' && savedTagsSummary) return `${base} (${savedTagsSummary})`;
+    if (source === 'due_week' && run.dueDays && run.dueDays !== 7) return `${base} (${run.dueDays}d)`;
+    return base;
   };
 
   const nonAllSources = run.sources.filter((s) => s !== 'all');
@@ -114,6 +118,7 @@ export function formatCustomRunTitle(
   if (extraSavedTagsPart) parts.push(extraSavedTagsPart);
   if (diffPart) parts.push(diffPart);
   if (!sourcePart && !extraSavedTagsPart && !diffPart) parts.push('All questions');
+  if (run.cram) parts.push('Cram');
   return parts.join(' · ');
 }
 

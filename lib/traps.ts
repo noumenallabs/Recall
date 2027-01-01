@@ -1,7 +1,7 @@
 import 'server-only';
 import {cache} from 'react';
 import {asVerifiedOnce,asVerifiedOnceBatch,asVerifiedPipelined,asVerifiedPipelinedBatch,authConfig,errorCode,verifiedSession,type RuntimeTiming} from './session';
-import type {BankDifficulty,BankSource,SetSize} from './paged-run';
+import type {BankDifficulty,BankSource,DueDaysWindow,SetSize} from './paged-run';
 import type {BookmarkTag,BookmarkTagSummary} from './bookmark-tags';
 import type {CustomRun,CustomRunStatus} from './custom-runs';
 import type {TextSizePref,ThemePref} from './reading-prefs';
@@ -26,11 +26,13 @@ export type ConceptRow={conceptId:string;title:string;subject:string;timesLogged
 export type GtRow={gtId:string;name:string;takenOn:string;traps:number;rate:number|null};
 export type ReminderChannel='email'|'push';
 export type LeechAction='warn'|'suspend'|'off';
+export type NewReviewMix='due_first'|'new_first'|'interleave';
+export type ReviewSortOrder='due_date'|'shortest_interval'|'most_lapsed'|'most_overdue';
 export type LeechNotice={status:'warned'|'suspended';lapses:number;threshold:number};
 export type Prefs={exam:'neetpg'|'inicet';showMarks:boolean;reminder:string|null;reminderTz?:string;reminderEnabled?:boolean;reminderChannel?:ReminderChannel;theme?:ThemePref;textSize?:TextSizePref;
- dailyNewCap?:number|null;dailyReviewCap?:number|null;desiredRetention?:number;leechThreshold?:number;leechAction?:LeechAction};
+ dailyNewCap?:number|null;dailyReviewCap?:number|null;desiredRetention?:number;leechThreshold?:number;leechAction?:LeechAction;newReviewMix?:NewReviewMix;reviewSortOrder?:ReviewSortOrder};
 export type StudyProfile={exam:'neetpg'|'inicet';showMarks:boolean;reminder:string|null;theme?:ThemePref;textSize?:TextSizePref;targetSitting:string|null;dailyMinutes:number;weeklySchedule?:number[]|null;reminderTz:string;reminderEnabled:boolean;reminderChannel:ReminderChannel;hasPushSubscription:boolean;dailyTarget:number;reviewTarget:number;newTarget:number;missedDays:number;
- dailyNewCap?:number|null;dailyReviewCap?:number|null;desiredRetention?:number;leechThreshold?:number;leechAction?:LeechAction};
+ dailyNewCap?:number|null;dailyReviewCap?:number|null;desiredRetention?:number;leechThreshold?:number;leechAction?:LeechAction;newReviewMix?:NewReviewMix;reviewSortOrder?:ReviewSortOrder};
 export type SavedPlanner={targetSitting:string|null;dailyMinutes:number;weeklySchedule?:number[]|null;dailyTarget:number;missedDays:number};
 export type LatestGtSummary={gtId:string;name:string;traps:number};
 export type TodayTrapSummary={studyableTraps:number;latestGt:LatestGtSummary|null};
@@ -55,7 +57,7 @@ export type AddEntriesBatchItemResult=
  |{requestKey:string|null;ok:true;id:string}
  |{requestKey:string|null;ok:false;error:string};
 export type HuntItem={itemId:string;versionId:string;selectionKind:'single'|'multiple';reviewedAt:string|null;conceptId:string;title:string;stem:string;options:string[];reviewBasis:'ai'|'clinician'|null};
-export type Mode='practice'|'retest'|'hunt'|'daily'|'diagnostic'|'recheck';
+export type Mode='practice'|'retest'|'hunt'|'daily'|'diagnostic'|'recheck'|'cram';
 /** A question before it is answered: no key, no rationales. */
 export type QuizItem=HuntItem&{subject:string|null;intervalPreview?:IntervalPreview|null};
 export type DailyEmptyReason='daily_target_done'|'cap_reached'|'no_items_available'|'rest_day';
@@ -102,7 +104,7 @@ export type ConceptClearance={conceptId:string;title:string;subject:string;episo
  sureCorrect:{itemId:string;at:string}[];clearedAt:string|null;nextEligibleOn:string|null;
  attempts:{itemId:string;answeredAt:string;confidence:'sure'|'unsure'|'guess'|null;correct:boolean;mode:Mode;missReason:MissReason|null}[];
  missReasons:Partial<Record<MissReason,number>>;answeredToday:boolean};
-export type {BankSource,BankDifficulty,SetSize,CustomRun,CustomRunStatus};
+export type {BankSource,BankDifficulty,DueDaysWindow,SetSize,CustomRun,CustomRunStatus};
 export type BankSourceCounts=Record<BankSource,number>;
 export type PagedQuizItem=QuizItem&{posHash:string};
 export type BankPage={seed:string;items:PagedQuizItem[];remainingFromPosition:number;nextCursor:string|null;hasMore:boolean;heldInScope:number};
@@ -287,8 +289,8 @@ export const getSetSize=async():Promise<10|20|50>=>{
  return normalizeSetSize(n);
 };
 export const setSetSize=(size:10|20|50)=>optionalRpc<number>('select traps.set_set_size($1) as r',[size]);
-export const bankPage=(input:{subjects?:string[]|null;concept?:string|null;sources?:BankSource[];difficulty?:BankDifficulty;savedTags?:string[]|null;seed:string;afterHash?:string|null;afterId?:string|null;limit?:number})=>
- optionalRpc<BankPage>('select traps.bank_page($1::text[],$2,$3::text[],$4,$5,$6,$7::uuid,$8,$9::text[]) as r',[
+export const bankPage=(input:{subjects?:string[]|null;concept?:string|null;sources?:BankSource[];difficulty?:BankDifficulty;savedTags?:string[]|null;dueDays?:DueDaysWindow;seed:string;afterHash?:string|null;afterId?:string|null;limit?:number})=>
+ optionalRpc<BankPage>('select traps.bank_page($1::text[],$2,$3::text[],$4,$5,$6,$7::uuid,$8,$9::text[],$10) as r',[
   input.subjects??null,
   input.concept??null,
   input.sources&&input.sources.length>0?input.sources:['all'],
@@ -298,22 +300,26 @@ export const bankPage=(input:{subjects?:string[]|null;concept?:string|null;sourc
   input.afterId??null,
   input.limit??10,
   input.savedTags&&input.savedTags.length>0?input.savedTags:null,
+  input.dueDays??7,
  ]);
-export const bankPoolSourceCounts=(subjects:string[]|null=null,concept:string|null=null,difficulty:BankDifficulty='any',savedTags:string[]|null=null)=>
- optionalRpc<BankSourceCounts>('select traps.bank_pool_source_counts($1::text[],$2,$3,$4::text[]) as r',[
+export const bankPoolSourceCounts=(subjects:string[]|null=null,concept:string|null=null,difficulty:BankDifficulty='any',savedTags:string[]|null=null,dueDays:DueDaysWindow=7)=>
+ optionalRpc<BankSourceCounts>('select traps.bank_pool_source_counts($1::text[],$2,$3,$4::text[],$5) as r',[
   subjects,
   concept,
   difficulty,
   savedTags&&savedTags.length>0?savedTags:null,
+  dueDays,
  ]);
-export const createCustomRun=(input:{subjects?:string[]|null;sources?:BankSource[];difficulty?:BankDifficulty;savedTags?:string[]|null;checkpointSize?:SetSize;seed?:string|null})=>
- optionalRpc<CustomRun>('select traps.create_custom_run($1::text[],$2::text[],$3,$4,$5,$6::text[]) as r',[
+export const createCustomRun=(input:{subjects?:string[]|null;sources?:BankSource[];difficulty?:BankDifficulty;savedTags?:string[]|null;checkpointSize?:SetSize;seed?:string|null;cram?:boolean;dueDays?:DueDaysWindow})=>
+ optionalRpc<CustomRun>('select traps.create_custom_run($1::text[],$2::text[],$3,$4,$5,$6::text[],$7,$8) as r',[
   input.subjects&&input.subjects.length>0?input.subjects:null,
   input.sources&&input.sources.length>0?input.sources:['all'],
   input.difficulty??'any',
   input.checkpointSize??20,
   input.seed??null,
   input.savedTags&&input.savedTags.length>0?input.savedTags:null,
+  Boolean(input.cram),
+  input.dueDays??7,
  ]);
 export const getCustomRun=(runId:string)=>
  optionalRpc<CustomRun>('select traps.get_custom_run($1::uuid) as r',[runId]);
@@ -469,7 +475,7 @@ export async function answerBatch(answers:AnswerBatchInput[]):Promise<AnswerBatc
  return rpc<AnswerBatchItemResult[]>('select traps.answer_batch($1::jsonb) as r',[JSON.stringify(answers)],'answer');
 }
 export const setPrefs=(p:Prefs)=>exec(
- 'select traps.set_prefs($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14) as r',
+ 'select traps.set_prefs($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16) as r',
  [
   p.exam,
   p.showMarks,
@@ -485,6 +491,8 @@ export const setPrefs=(p:Prefs)=>exec(
   p.dailyNewCap!==undefined||p.dailyReviewCap!==undefined,
   p.theme??null,
   p.textSize??null,
+  p.newReviewMix??null,
+  p.reviewSortOrder??null,
  ],
 );
 export const setReadingPrefs=(input:{theme?:ThemePref|null;textSize?:TextSizePref|null})=>exec('select traps.set_reading_prefs($1,$2) as r',[input.theme??null,input.textSize??null]);
@@ -754,7 +762,7 @@ export async function bankBundle(options?:{includeContrasts?:boolean}):Promise<B
   includeContrasts
    ?'select traps.list_released_contrast_summaries() as r'
    :'select traps.count_released_contrasts() as r',
-  'select traps.student_prefs() as r',
+  'select traps.study_profile() as r',
   'select traps.recent_custom_runs(5) as r',
   "select traps.list_bookmark_tags(null::text[],'any') as r",
  ];
@@ -781,7 +789,7 @@ export async function bankBundle(options?:{includeContrasts?:boolean}):Promise<B
    bankPoolSourceCounts(null,null,'any').then((c)=>c??bankSourceCounts(null)),
    getSetSize(),
    includeContrasts?listReleasedContrastSummaries():countReleasedContrasts(),
-   studentPrefs(),
+   studyProfile().then((p)=>p??studentPrefs()),
    recentCustomRuns(5),
    listBookmarkTags(null,'any'),
   ]);
@@ -828,6 +836,7 @@ export type BankPracticeBundleInput={
  sources?:BankSource[];
  difficulty?:BankDifficulty;
  savedTags?:string[]|null;
+ dueDays?:DueDaysWindow;
  seed:string;
  afterHash?:string|null;
  afterId?:string|null;
@@ -846,7 +855,7 @@ export async function bankPracticeBundle(input:BankPracticeBundleInput):Promise<
  const statements:{sql:string;args?:unknown[]}[]=[
   {sql:'select traps.get_set_size() as r'},
   {
-   sql:'select traps.bank_page($1::text[],$2,$3::text[],$4,$5,$6,$7::uuid,$8,$9::text[]) as r',
+   sql:'select traps.bank_page($1::text[],$2,$3::text[],$4,$5,$6,$7::uuid,$8,$9::text[],$10) as r',
    args:[
     input.subjects??null,
     input.concept??null,
@@ -857,6 +866,7 @@ export async function bankPracticeBundle(input:BankPracticeBundleInput):Promise<
     input.afterId??null,
     input.limit??10,
     input.savedTags&&input.savedTags.length>0?input.savedTags:null,
+    input.dueDays??7,
    ],
   },
   ...(input.conceptsSubject?[{sql:'select traps.bank_concepts($1) as r',args:[input.conceptsSubject]}]:[]),
@@ -884,6 +894,7 @@ export type BankBuilderCountsInput={
  subjects?:string[]|null;
  difficulty?:BankDifficulty;
  savedTags?:string[]|null;
+ dueDays?:DueDaysWindow;
  includeCounts?:boolean;
  includeSavedTags?:boolean;
 };
@@ -901,12 +912,20 @@ export async function bankBuilderCounts(input:BankBuilderCountsInput={}):Promise
  const subjects=input.subjects&&input.subjects.length>0?input.subjects:null;
  const difficulty=input.difficulty??'any';
  const savedTags=input.savedTags&&input.savedTags.length>0?input.savedTags:null;
+ const dueDays=input.dueDays??7;
  const statements:{sql:string;args?:unknown[]}[]=[];
  if(wantCounts){
-  statements.push({
-   sql:'select traps.bank_pool_source_counts($1::text[],$2,$3,$4::text[]) as r',
-   args:[subjects,null,difficulty,savedTags],
-  });
+  statements.push(
+   dueDays===7
+    ?{
+      sql:'select traps.bank_pool_source_counts($1::text[],$2,$3,$4::text[]) as r',
+      args:[subjects,null,difficulty,savedTags],
+     }
+    :{
+      sql:'select traps.bank_pool_source_counts($1::text[],$2,$3,$4::text[],$5) as r',
+      args:[subjects,null,difficulty,savedTags,dueDays],
+     },
+  );
  }
  if(wantTags){
   statements.push({
@@ -928,7 +947,7 @@ export async function bankBuilderCounts(input:BankBuilderCountsInput={}):Promise
   if(errorCode(e)!=='42883')throw e;
   const [counts,tagSummary]=await Promise.all([
    wantCounts
-    ?bankPoolSourceCounts(subjects,null,difficulty,savedTags).then((c)=>c??bankSourceCounts(subjects))
+    ?bankPoolSourceCounts(subjects,null,difficulty,savedTags,dueDays).then((c)=>c??bankSourceCounts(subjects))
     :Promise.resolve(null),
    wantTags?listBookmarkTags(subjects,difficulty):Promise.resolve(null),
   ]);

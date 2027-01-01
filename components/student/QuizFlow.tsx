@@ -22,6 +22,7 @@ import {
   parseCursor,
   remainingAfterCurrent,
   shouldLoadAhead,
+  type DueDaysWindow,
   type SetSize,
 } from '../../lib/paged-run';
 import {
@@ -114,6 +115,8 @@ export type PagedRunConfig = {
   runId?: string;
   /** True when the run originated from a custom set (?custom=1) rather than a subject or concept link. */
   isCustom?: boolean;
+  /** True when this practice run grades in cram mode without altering spaced-repetition schedules. */
+  cram?: boolean;
   seed: string;
   initialResumeCursor: string | null;
   /** Questions this run had already moved past when the page loaded (from server run or URL). */
@@ -133,6 +136,7 @@ export type PagedRunConfig = {
     sources: BankSource[];
     difficulty: BankDifficulty;
     savedTags?: string[] | null;
+    dueDays?: DueDaysWindow;
   };
   scopeName: string;
   filter: 'unseen' | 'wrong' | 'all';
@@ -381,6 +385,8 @@ export function QuizFlow({
   const [summaryError, setSummaryError] = useState<string | null>(null);
   const [summaryRetry, setSummaryRetry] = useState(0);
   const diagnosticMode = mode === 'diagnostic' || mode === 'recheck';
+  const isCram = Boolean(pagedRun?.cram);
+  const submitMode = isCram ? ('cram' as const) : ANSWER_MODE[mode];
   const isDailyPackSession = !preview && mode === 'daily' && !extra && !title && !pagedRun;
   const total = answeredBefore + items.length;
   const currentItem = items[index];
@@ -419,6 +425,7 @@ export function QuizFlow({
         sources: pagedRun.scope.sources,
         difficulty: pagedRun.scope.difficulty,
         savedTags: pagedRun.scope.savedTags ?? null,
+        dueDays: pagedRun.scope.dueDays,
         seed: pagedRun.seed,
         afterHash: parsed.hash,
         afterId: parsed.id,
@@ -485,6 +492,7 @@ export function QuizFlow({
 
   // Fetch interval preview only as a rolling-deploy fallback when the RPC omitted intervalPreview
   useEffect(() => {
+    if (isCram) return;
     if (!shouldFetchIntervalPreview(currentItem, {preview, finished, checkpointOpen}) || !currentItem) {
       return;
     }
@@ -505,7 +513,7 @@ export function QuizFlow({
       }
     });
     return () => { alive = false; };
-  }, [act, checkpointOpen, currentItem, finished, preview, previewReload]);
+  }, [act, checkpointOpen, currentItem, finished, isCram, preview, previewReload]);
 
   // Restore a question's think-time (zero when it is new) whenever a different one is displayed.
   useEffect(() => {
@@ -603,7 +611,7 @@ export function QuizFlow({
     }
   }, []);
 
-  const allowDeferAndUndo = !diagnosticMode;
+  const allowDeferAndUndo = !diagnosticMode && !isCram;
   const minNavigableIndex = pagedRun ? stretchStartIndex : 0;
   const canPrev = index > minNavigableIndex && !busy && !actionBusy;
   const canUndoCurrent = allowDeferAndUndo && Boolean(reveal) && canUndo && currentItem?.itemId === latestAnsweredItemId;
@@ -809,7 +817,7 @@ export function QuizFlow({
       versionId: item.versionId,
       selectedIndices: selected,
       confidence: effectiveConfidence,
-      mode: ANSWER_MODE[mode],
+      mode: submitMode,
       requestKey: requestKey.current,
       elapsedMs,
       ...(pagedRun?.runId && !preview
@@ -1106,7 +1114,7 @@ export function QuizFlow({
   });
 
   // Keep an unchecked choice through a reload (this tab only), while the question is unchanged.
-  const draftKey = currentItem ? `${currentProfileScope()}:${ANSWER_MODE[mode]}:${currentItem.itemId}:${currentItem.versionId}` : null;
+  const draftKey = currentItem ? `${currentProfileScope()}:${submitMode}:${currentItem.itemId}:${currentItem.versionId}` : null;
   const draftRestored = useRef(false);
   useEffect(() => {
     if (preview || !draftKey) return;
@@ -1243,6 +1251,8 @@ export function QuizFlow({
                 }
               : undefined
           }
+          customReplayCram={isCram}
+          customReplayDueDays={pagedRun.scope.dueDays}
           onCreateCustomRun={act.createCustomRunAction}
         />
       );
@@ -1410,6 +1420,7 @@ export function QuizFlow({
       onExitClick={pagedRun?.runId ? handleCustomExit : undefined}
       exitNotice={exitNotice}
       mode={mode}
+      cramMode={isCram}
       runStatus={pagedStatus}
       elapsedMs={showTimer ? (reveal ? (revealedElapsedMs ?? liveElapsedMs) : liveElapsedMs) : null}
       targetSeconds={getTargetSeconds(exam)}
@@ -1459,7 +1470,7 @@ export function QuizFlow({
       exam={exam}
       preview={preview}
       act={act}
-      intervalPreview={intervalPreview}
+      intervalPreview={isCram ? null : intervalPreview}
       session={session.shellProps}
       syncSummary={
         session.syncedResults.length > 0 || session.syncedVersionChanged.length > 0 ? (
@@ -1993,6 +2004,8 @@ function BankSummary({
   backHref = '/bank',
   bank,
   customReplay,
+  customReplayCram = false,
+  customReplayDueDays,
   onCreateCustomRun,
 }: {
   answers: Answer[];
@@ -2006,6 +2019,8 @@ function BankSummary({
   bank?: BankContext;
   /** Custom-set replay scope when creating a new tracked server run instead of following a stateless link. */
   customReplay?: CustomReplayConfig;
+  customReplayCram?: boolean;
+  customReplayDueDays?: DueDaysWindow;
   onCreateCustomRun?: StudentActions['createCustomRunAction'];
 }) {
   const router = useRouter();
@@ -2038,13 +2053,24 @@ function BankSummary({
     setReplaying(true);
     setReplayError(null);
     try {
-      const res = await onCreateCustomRun({
-        subjects: customReplay.subjects,
-        sources: customReplay.sources,
-        difficulty: customReplay.difficulty,
-        savedTags: customReplay.savedTags,
-        checkpointSize: customReplay.checkpointSize,
-      });
+      const res =
+        customReplayCram || (customReplayDueDays && customReplayDueDays !== 7)
+          ? await onCreateCustomRun({
+              subjects: customReplay.subjects,
+              sources: customReplay.sources,
+              difficulty: customReplay.difficulty,
+              savedTags: customReplay.savedTags,
+              checkpointSize: customReplay.checkpointSize,
+              cram: customReplayCram,
+              dueDays: customReplayDueDays,
+            })
+          : await onCreateCustomRun({
+              subjects: customReplay.subjects,
+              sources: customReplay.sources,
+              difficulty: customReplay.difficulty,
+              savedTags: customReplay.savedTags,
+              checkpointSize: customReplay.checkpointSize,
+            });
       if (!res.ok || !res.data?.runId) {
         replayingRef.current = false;
         setReplaying(false);

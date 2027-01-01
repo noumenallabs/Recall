@@ -10,6 +10,15 @@ export const BANK_SOURCES = ['unseen', 'wrong', 'guessed_right', 'confident_miss
 export type BankSource = (typeof BANK_SOURCES)[number];
 export const BANK_DIFFICULTIES = ['any', 'easy', 'medium', 'hard'] as const;
 export type BankDifficulty = (typeof BANK_DIFFICULTIES)[number];
+export const DUE_DAYS_OPTIONS = [3, 7, 14] as const;
+export type DueDaysWindow = (typeof DUE_DAYS_OPTIONS)[number];
+export const DEFAULT_DUE_DAYS: DueDaysWindow = 7;
+
+export function parseDueDays(raw: unknown, fallback: DueDaysWindow = DEFAULT_DUE_DAYS): DueDaysWindow {
+  const n = typeof raw === 'number' ? raw : typeof raw === 'string' ? Number(raw) : NaN;
+  if (n === 3 || n === 7 || n === 14) return n;
+  return fallback;
+}
 
 const SEED_RE = /^[0-9a-f]{32}$/;
 const CURSOR_RE = /^([0-9a-f]{32})\.([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i;

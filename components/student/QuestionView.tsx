@@ -74,6 +74,8 @@ type QuestionViewProps = {
   onConfidence: (value: Confidence) => void;
   /** Interval preview (days) per confidence choice before grading. */
   intervalPreview?: ConfidencePreview | null;
+  /** When true, hides schedule interval previews and next-review badges. */
+  cramMode?: boolean;
   /** Shows keyboard shortcut badges and sets aria-keyshortcuts. */
   showShortcuts?: boolean;
   /** Exam marking scheme for negative-mark callout on Sure-but-wrong. */
@@ -232,6 +234,7 @@ export function QuestionView({
   confidence,
   onConfidence,
   intervalPreview = null,
+  cramMode = false,
   showShortcuts = false,
   exam = 'neetpg',
   saved = false,
@@ -284,7 +287,7 @@ export function QuestionView({
   const showConfidence = askConfidence && reveal === null;
   const confidenceReady = showConfidence && chosen.length > 0;
   const sources = reviewSources(reveal?.sources);
-  const due = localDate(reveal?.dueOn);
+  const due = cramMode ? null : localDate(reveal?.dueOn);
   const reviewed = localDate(reviewedAt);
   const shownVersion = reveal?.versionId ?? versionId;
   const confidenceRef = useRef<HTMLDivElement>(null);
