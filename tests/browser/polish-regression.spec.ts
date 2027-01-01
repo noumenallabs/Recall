@@ -1304,31 +1304,65 @@ test.describe('exam-tools shell layout, footer clearance, header chrome, and uni
     {width: 1280, height: 800},
     {width: 1440, height: 900},
   ]) {
-    test(`desktop ${viewport.width}x${viewport.height} Calculator popover has zero overlap with sticky footer and CTA`, async ({page}) => {
+    test(`desktop ${viewport.width}x${viewport.height} docked Calculator drawer has zero overlap with stem, options, sticky footer, and mock review filters`, async ({page}) => {
       await page.setViewportSize(viewport);
       await page.goto('/preview/practice');
-      await page.getByRole('button', {name: 'Calc'}).click();
+      await page.getByRole('button', {name: 'Calc', exact: true}).click();
 
       const calc = page.getByRole('region', {name: 'Calculator'});
       await expect(calc).toBeVisible();
 
       const boxes = await page.evaluate(() => {
-        const calcRect = document.querySelector('.et-calc-popover')!.getBoundingClientRect();
-        const stickyRect = document.querySelector('.q2-sticky')!.getBoundingClientRect();
-        const btnRect = document.querySelector('.q2-sticky__btn')!.getBoundingClientRect();
+        const drawer = document.querySelector('aside.et-drawer[data-exam-tool="calculator"]')!.getBoundingClientRect();
+        const stem = document.querySelector('.q2-stem')?.getBoundingClientRect();
+        const options = document.querySelector('[role="radiogroup"]')?.getBoundingClientRect();
+        const sticky = document.querySelector('.q2-sticky')!.getBoundingClientRect();
+        const btn = document.querySelector('.q2-sticky__btn')!.getBoundingClientRect();
         const intersects = (a: DOMRect, b: DOMRect) =>
           Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) *
           Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
         return {
-          calcBottom: calcRect.bottom,
-          stickyTop: stickyRect.top,
-          overlapSticky: intersects(calcRect, stickyRect),
-          overlapBtn: intersects(calcRect, btnRect),
+          drawerWidth: Math.round(drawer.width),
+          drawerRight: Math.round(drawer.right),
+          viewportWidth: window.innerWidth,
+          overlapStem: stem ? intersects(drawer, stem) : 0,
+          overlapOptions: options ? intersects(drawer, options) : 0,
+          overlapSticky: intersects(drawer, sticky),
+          overlapBtn: intersects(drawer, btn),
+          docOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
         };
       });
+      expect(boxes.drawerWidth).toBe(340);
+      expect(boxes.drawerRight).toBe(boxes.viewportWidth);
+      expect(boxes.overlapStem).toBe(0);
+      expect(boxes.overlapOptions).toBe(0);
       expect(boxes.overlapSticky).toBe(0);
       expect(boxes.overlapBtn).toBe(0);
-      expect(boxes.calcBottom).toBeLessThanOrEqual(boxes.stickyTop);
+      expect(boxes.docOverflow).toBeLessThanOrEqual(0);
+
+      // Verify /preview/mock-review also shifts cleanly left with zero overlap on filters and stem.
+      await page.goto('/preview/mock-review');
+      await page.getByRole('button', {name: 'Calc', exact: true}).click();
+      await expect(page.getByRole('region', {name: 'Calculator'})).toBeVisible();
+
+      const reviewBoxes = await page.evaluate(() => {
+        const drawer = document.querySelector('aside.et-drawer[data-exam-tool="calculator"]')!.getBoundingClientRect();
+        const filters = document.querySelector('.mp-review-filters')?.getBoundingClientRect();
+        const stem = document.querySelector('.q2-stem')?.getBoundingClientRect();
+        const intersects = (a: DOMRect, b: DOMRect) =>
+          Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) *
+          Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+        return {
+          drawerWidth: Math.round(drawer.width),
+          overlapFilters: filters ? intersects(drawer, filters) : 0,
+          overlapStem: stem ? intersects(drawer, stem) : 0,
+          docOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        };
+      });
+      expect(reviewBoxes.drawerWidth).toBe(340);
+      expect(reviewBoxes.overlapFilters).toBe(0);
+      expect(reviewBoxes.overlapStem).toBe(0);
+      expect(reviewBoxes.docOverflow).toBeLessThanOrEqual(0);
     });
   }
 

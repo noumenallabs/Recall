@@ -6,6 +6,7 @@ import {Calculator, FlaskConical, X} from 'lucide-react';
 import type {CalculatorState} from '../../lib/calculator';
 import type {LabUnitSystem} from '../../lib/lab-values';
 import {getExamToolKeyShortcuts, resolveExamToolShortcut} from '../../lib/exam-tools-a11y.mjs';
+import {SegmentedTabs} from '../ui/SegmentedTabs';
 import {Sheet} from '../ui/Sheet';
 import {Skeleton} from '../ui/Skeleton';
 import {
@@ -151,16 +152,33 @@ function preloadBasicCalculator() {
   });
 }
 
+type ExamToolVariant = 'labs' | 'calc';
+
+const DRAWER_PANEL_ID = 'et-drawer-panel';
+const DRAWER_TAB_IDS: Record<ExamToolVariant, string> = {
+  labs: 'et-drawer-tab-labs',
+  calc: 'et-drawer-tab-calc',
+};
+
 type ExamToolShellProps = {
   open: boolean;
   isDesktop: boolean;
-  variant: 'labs' | 'calc';
+  variant: ExamToolVariant;
   title: string;
   onClose: () => void;
+  onSelectTool: (tool: ExamToolVariant) => void;
   children: ReactNode;
 };
 
-function ExamToolShell({open, isDesktop, variant, title, onClose, children}: ExamToolShellProps) {
+function ExamToolShell({
+  open,
+  isDesktop,
+  variant,
+  title,
+  onClose,
+  onSelectTool,
+  children,
+}: ExamToolShellProps) {
   if (!open) return null;
 
   const dataTool = variant === 'labs' ? 'labs' : 'calculator';
@@ -179,19 +197,37 @@ function ExamToolShell({open, isDesktop, variant, title, onClose, children}: Exa
     );
   }
 
-  const Container = variant === 'labs' ? 'aside' : 'section';
-  const containerClass = variant === 'labs' ? 'et-drawer' : 'et-calc-popover';
-  const headClass = variant === 'calc' ? 'et-panel-head et-panel-head--compact' : 'et-panel-head';
+  const drawerItems = [
+    {
+      id: 'labs' as const,
+      label: 'Lab values',
+      tabId: DRAWER_TAB_IDS.labs,
+      controls: variant === 'labs' ? DRAWER_PANEL_ID : undefined,
+    },
+    {
+      id: 'calc' as const,
+      label: 'Calculator',
+      tabId: DRAWER_TAB_IDS.calc,
+      controls: variant === 'calc' ? DRAWER_PANEL_ID : undefined,
+    },
+  ];
 
   return (
-    <Container
-      className={containerClass}
+    <aside
+      className="et-drawer"
       role="region"
       aria-label={title}
       data-exam-tool={dataTool}
     >
-      <div className={headClass}>
-        <h2 className="et-panel-title">{title}</h2>
+      <div className="et-panel-head">
+        <SegmentedTabs
+          mode="tablist"
+          size="compact"
+          label="Exam tools"
+          value={variant}
+          onChange={onSelectTool}
+          items={drawerItems}
+        />
         <button
           type="button"
           className="et-panel-close"
@@ -201,8 +237,15 @@ function ExamToolShell({open, isDesktop, variant, title, onClose, children}: Exa
           <X size={18} strokeWidth={1.75} aria-hidden="true" focusable="false" />
         </button>
       </div>
-      {children}
-    </Container>
+      <div
+        id={DRAWER_PANEL_ID}
+        role="tabpanel"
+        aria-labelledby={DRAWER_TAB_IDS[variant]}
+        className="et-drawer-panel"
+      >
+        {children}
+      </div>
+    </aside>
   );
 }
 
@@ -426,31 +469,32 @@ export function ExamTools() {
     restoreFocus('calc');
   }, [restoreFocus]);
 
+  const selectTool = useCallback((tool: ExamToolVariant) => {
+    lastOpenedRef.current = tool;
+    if (tool === 'labs') {
+      setCalcOpen(false);
+      setLabsOpen(true);
+    } else {
+      setLabsOpen(false);
+      setCalcOpen(true);
+    }
+  }, []);
+
   const toggleLabs = useCallback(() => {
-    setLabsOpen((prev) => {
-      const next = !prev;
-      if (next) {
-        lastOpenedRef.current = 'labs';
-        if (!isDesktop) setCalcOpen(false);
-      } else {
-        restoreFocus('labs');
-      }
-      return next;
-    });
-  }, [isDesktop, restoreFocus]);
+    if (labsOpenRef.current) {
+      closeLabs();
+    } else {
+      selectTool('labs');
+    }
+  }, [closeLabs, selectTool]);
 
   const toggleCalc = useCallback(() => {
-    setCalcOpen((prev) => {
-      const next = !prev;
-      if (next) {
-        lastOpenedRef.current = 'calc';
-        if (!isDesktop) setLabsOpen(false);
-      } else {
-        restoreFocus('calc');
-      }
-      return next;
-    });
-  }, [isDesktop, restoreFocus]);
+    if (calcOpenRef.current) {
+      closeCalc();
+    } else {
+      selectTool('calc');
+    }
+  }, [closeCalc, selectTool]);
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -539,8 +583,10 @@ export function ExamTools() {
           variant="labs"
           title="Lab values"
           onClose={closeLabs}
+          onSelectTool={selectTool}
         >
           <ExamToolErrorBoundary
+            key="labs"
             toolName="Lab values"
             onError={handleLabsError}
             onRetry={retryLabs}
@@ -556,17 +602,17 @@ export function ExamTools() {
             />
           </ExamToolErrorBoundary>
         </ExamToolShell>
-      ) : null}
-
-      {calcOpen ? (
+      ) : calcOpen ? (
         <ExamToolShell
           open={calcOpen}
           isDesktop={isDesktop}
           variant="calc"
           title="Calculator"
           onClose={closeCalc}
+          onSelectTool={selectTool}
         >
           <ExamToolErrorBoundary
+            key="calc"
             toolName="Calculator"
             onError={handleCalcError}
             onRetry={retryCalc}

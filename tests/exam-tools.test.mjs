@@ -256,11 +256,16 @@ test('LabReferencePanel reuses SegmentedTabs, FocusHeader groups actions, and CS
   assert.match(labPanelSrc, /<SegmentedTabs[\s\S]*mode="radiogroup"[\s\S]*size="compact"/);
   assert.doesNotMatch(labPanelSrc, /\bet-unit-toggle\b|\bet-unit-btn\b/);
 
+  const examToolsSrc = src('components/student/ExamTools.tsx');
+  assert.match(examToolsSrc, /<SegmentedTabs[\s\S]*mode="tablist"[\s\S]*size="compact"/);
+  assert.doesNotMatch(examToolsSrc, /\bet-calc-popover\b/);
+
   const css = src('app/styles/redesign-question.css');
   assert.doesNotMatch(css, /\.et-unit-toggle\b|\.et-unit-btn\b/);
   assert.doesNotMatch(css, /\.q2-reading\s*\{[^}]*margin-right:\s*-6px/);
+  assert.doesNotMatch(css, /\.et-calc-popover\b/);
   assert.match(css, /main\.student-main:has\(\.et-drawer\)\s*\{[^}]*max-width:/);
-  assert.match(css, /\.student-main:has\(\.student-sticky\)\s+\.et-calc-popover\s*\{[^}]*bottom:\s*calc\(var\(--sticky-footer-h,\s*132px\)\s*\+\s*var\(--space-3\)\)/);
+  assert.match(css, /\.et-drawer-panel\s*\{[^}]*min-height:\s*0/);
 });
 
 test('exam-tool overlays declare dvh height fallbacks, scroll containment, and close-button active feedback', () => {
@@ -274,20 +279,10 @@ test('exam-tool overlays declare dvh height fallbacks, scroll containment, and c
   assert.ok(sheetLabListBlock, 'Expected .et-sheet .et-lab-list rule in app/styles/redesign-question.css');
   assert.match(sheetLabListBlock, /max-height\s*:\s*55vh\s*;\s*max-height\s*:\s*55dvh\s*;/);
 
-  const calcPopoverBlock = css.match(/(?:^|\n)\.et-calc-popover\s*\{([^}]*)\}/)?.[1] ?? '';
-  assert.ok(calcPopoverBlock, 'Expected .et-calc-popover rule in app/styles/redesign-question.css');
-  assert.match(
-    calcPopoverBlock,
-    /max-height\s*:\s*calc\(100vh\s*-\s*var\(--nav-h\)\s*-\s*var\(--space-6\)\)\s*;\s*max-height\s*:\s*calc\(100dvh\s*-\s*var\(--nav-h\)\s*-\s*var\(--space-6\)\)\s*;/,
-  );
-
-  const stickyCalcPopoverBlock =
-    css.match(/\.student-main:has\(\.student-sticky\)\s+\.et-calc-popover\s*\{([^}]*)\}/)?.[1] ?? '';
-  assert.ok(stickyCalcPopoverBlock, 'Expected .student-main:has(.student-sticky) .et-calc-popover rule');
-  assert.match(
-    stickyCalcPopoverBlock,
-    /max-height\s*:\s*calc\(100vh\s*-\s*var\(--nav-h\)\s*-\s*var\(--sticky-footer-h,\s*132px\)\s*-\s*var\(--space-5\)\)\s*;\s*max-height\s*:\s*calc\(100dvh\s*-\s*var\(--nav-h\)\s*-\s*var\(--sticky-footer-h,\s*132px\)\s*-\s*var\(--space-5\)\)\s*;/,
-  );
+  const drawerBlock = css.match(/(?:^|\n)\.et-drawer\s*\{([^}]*)\}/)?.[1] ?? '';
+  assert.ok(drawerBlock, 'Expected .et-drawer rule in app/styles/redesign-question.css');
+  assert.match(drawerBlock, /width\s*:\s*340px\s*;/);
+  assert.match(drawerBlock, /right\s*:\s*0\s*;/);
 
   const calcBodyBlock = css.match(/(?:^|\n)\.et-calc-body\s*(?:,[^{}]*)?\{([^}]*)\}/)?.[1] ?? '';
   assert.ok(calcBodyBlock, 'Expected .et-calc-body rule in app/styles/redesign-question.css');
@@ -496,7 +491,7 @@ test('ExamTools lazy-loads panels on demand and panels short-circuit while close
   assert.match(examToolsSrc, /<ExamToolShell[\s\S]*variant="labs"[\s\S]*<ExamToolErrorBoundary/);
   assert.match(examToolsSrc, /<ExamToolShell[\s\S]*variant="calc"[\s\S]*<ExamToolErrorBoundary/);
   assert.match(examToolsSrc, /\{labsOpen\s*\?/);
-  assert.match(examToolsSrc, /\{calcOpen\s*\?/);
+  assert.match(examToolsSrc, /(?:\{|:\s*)calcOpen\s*\?/);
   assert.match(examToolsSrc, /getDerivedStateFromError/);
   assert.match(examToolsSrc, /requestIdleCallback/);
   assert.match(examToolsSrc, /window\.addEventListener\(['"]online['"]/);
