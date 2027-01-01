@@ -117,9 +117,26 @@ export async function addEntryAction(input:{gtId:string;conceptId:string|null;no
  return run(()=>traps.addEntry({...input,requestKey:optKey(input.requestKey)}));
 }
 const MAX_ENTRIES_BATCH=60;
-export type AddEntriesBatchRowInput={id:string;conceptId:string|null;notListedSubject:string|null;questionNo:string|null;keyDisputed:boolean;requestKey:string};
+export type AddEntriesBatchRowInput={id:string;conceptId:string|null;notListedSubject:string|null;questionNo:string|null;keyDisputed:boolean;requestKey:string;backText?:string|null;reviewMeta?:traps.AddEntriesBatchReviewMeta|null};
+function sanitizeImportReviewMeta(raw:unknown):traps.AddEntriesBatchReviewMeta|null|undefined{
+ if(raw===undefined||raw===null)return null;
+ if(typeof raw!=='object')return undefined;
+ const obj=raw as Record<string,unknown>;
+ const parseOptNum=(v:unknown,min:number,max:number):number|null|undefined=>{
+  if(v===undefined||v===null)return null;
+  if(typeof v!=='number'||!Number.isFinite(v))return undefined;
+  return Math.min(max,Math.max(min,Math.round(v)));
+ };
+ const due=parseOptNum(obj.due,-36500,365000);
+ const intervalDays=parseOptNum(obj.intervalDays,0,36500);
+ const reps=parseOptNum(obj.reps,0,10000);
+ const lapses=parseOptNum(obj.lapses,0,10000);
+ if(due===undefined||intervalDays===undefined||reps===undefined||lapses===undefined)return undefined;
+ if(due===null&&intervalDays===null&&reps===null&&lapses===null)return null;
+ return {due,intervalDays,reps,lapses};
+}
 function batchEntryErrorMessage(err:string):string{
- if(err==='too many entries for this GT')return 'This test already has the maximum of 60 logged traps.';
+ if(err==='too many entries for this GT')return 'This test already has the maximum number of logged traps.';
  if(err==='give exactly one of concept or not-listed subject'||err==='unknown subject'||err==='unknown concept'||err==='invalid concept'||err==='invalid question number'||err==='invalid entry')return 'Check the entry.';
  return 'Could not save this entry. Please try again.';
 }
@@ -131,11 +148,20 @@ export async function addEntriesBatchAction(input:{gtId:string;entries:AddEntrie
   const id=typeof e?.id==='string'?e.id:'';
   const rawKey=typeof e?.requestKey==='string'?e.requestKey:'';
   const validKey=uuid.test(rawKey)?rawKey:null;
+  const rawBackText=e?.backText;
+  const validBackText=rawBackText===undefined||rawBackText===null
+   ?null
+   :typeof rawBackText==='string'
+    ?(rawBackText.trim().slice(0,1000)||null)
+    :undefined;
+  const validReviewMeta=sanitizeImportReviewMeta(e?.reviewMeta);
   if(!e||typeof e.keyDisputed!=='boolean'
    ||(e.conceptId===null)===(e.notListedSubject===null)
    ||(e.conceptId!==null&&(typeof e.conceptId!=='string'||!conceptId.test(e.conceptId)))
    ||(e.notListedSubject!==null&&(typeof e.notListedSubject!=='string'||!(traps.SUBJECTS as readonly string[]).includes(e.notListedSubject)))
    ||(e.questionNo!==null&&(typeof e.questionNo!=='string'||e.questionNo.length>12))
+   ||validBackText===undefined
+   ||validReviewMeta===undefined
    ||!validKey||seen.has(validKey)){
    return {id,requestKey:rawKey,payload:null};
   }
@@ -149,6 +175,8 @@ export async function addEntriesBatchAction(input:{gtId:string;entries:AddEntrie
     questionNo:e.questionNo,
     keyDisputed:e.keyDisputed,
     requestKey:validKey,
+    ...(validBackText!==null?{backText:validBackText}:{}),
+    ...(validReviewMeta!==null?{reviewMeta:validReviewMeta}:{}),
    },
   };
  });

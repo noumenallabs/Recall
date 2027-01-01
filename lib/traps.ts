@@ -50,7 +50,8 @@ export type AnswerBatchInput={itemId:string;versionId:string;selectedIndices:num
 export type AnswerBatchItemResult=
  |{requestKey:string|null;ok:true;correct:boolean;dueOn:string|null}
  |{requestKey:string|null;ok:false;versionChanged?:boolean;skippable?:boolean;stop?:boolean;error?:string};
-export type AddEntriesBatchInput={conceptId:string|null;notListedSubject:string|null;questionNo:string|null;keyDisputed:boolean;requestKey:string|null};
+export type AddEntriesBatchReviewMeta={due?:number|null;intervalDays?:number|null;reps?:number|null;lapses?:number|null};
+export type AddEntriesBatchInput={conceptId:string|null;notListedSubject:string|null;questionNo:string|null;keyDisputed:boolean;requestKey:string|null;backText?:string|null;reviewMeta?:AddEntriesBatchReviewMeta|null};
 export type AddEntriesBatchItemResult=
  |{requestKey:string|null;ok:true;id:string}
  |{requestKey:string|null;ok:false;error:string};

@@ -21,6 +21,8 @@ export async function POST(request: Request) {
     items?: unknown;
     concepts?: unknown;
     deckName?: unknown;
+    subdecks?: unknown;
+    preserveSchedule?: unknown;
   } | null;
   const rawList = Array.isArray(body?.items)
     ? body.items
@@ -60,6 +62,11 @@ export async function POST(request: Request) {
       correctAnswer: typeof raw.correctAnswer === 'string' ? raw.correctAnswer.slice(0, 400) : null,
       explanation: typeof raw.explanation === 'string' ? raw.explanation.slice(0, 1000) : null,
       personalNote: typeof raw.personalNote === 'string' ? raw.personalNote.slice(0, 600) : null,
+      intervalDays: typeof raw.intervalDays === 'number' && Number.isFinite(raw.intervalDays) ? raw.intervalDays : null,
+      dueOn: typeof raw.dueOn === 'string' ? raw.dueOn.slice(0, 32) : null,
+      reps: typeof raw.reps === 'number' && Number.isFinite(raw.reps) ? raw.reps : null,
+      lapses: typeof raw.lapses === 'number' && Number.isFinite(raw.lapses) ? raw.lapses : null,
+      lastAt: typeof raw.lastAt === 'string' ? raw.lastAt.slice(0, 40) : null,
       sources,
       bookmarkTags,
     });
@@ -73,9 +80,11 @@ export async function POST(request: Request) {
   }
 
   const deckName = typeof body?.deckName === 'string' && body.deckName.trim() ? body.deckName.trim().slice(0, 80) : 'Recall Traps';
+  const subdecks = body?.subdecks !== false;
+  const preserveSchedule = body?.preserveSchedule !== false;
   let apkg: Buffer;
   try {
-    apkg = await buildApkgBuffer(concepts, {deckName, signal: request.signal});
+    apkg = await buildApkgBuffer(concepts, {deckName, subdecks, preserveSchedule, signal: request.signal});
   } catch (err) {
     if (err instanceof ApkgError && err.code === 'QUEUE_FULL') {
       return Response.json(

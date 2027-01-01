@@ -67,9 +67,19 @@ export async function GET(request?: Request) {
     });
   }
 
+  const subdecksParam = searchParams.get('subdecks')?.trim().toLowerCase();
+  const preserveScheduleParam = searchParams.get('preserveSchedule')?.trim().toLowerCase();
+  const subdecks = subdecksParam !== '0' && subdecksParam !== 'false';
+  const preserveSchedule = preserveScheduleParam !== '0' && preserveScheduleParam !== 'false';
+
   let apkg: Buffer;
   try {
-    apkg = await buildApkgBuffer(items, {deckName: 'Recall Traps', signal: request?.signal});
+    apkg = await buildApkgBuffer(items, {
+      deckName: 'Recall Traps',
+      subdecks,
+      preserveSchedule,
+      signal: request?.signal,
+    });
   } catch (err) {
     if (err instanceof ApkgError && err.code === 'QUEUE_FULL') {
       return Response.json(
