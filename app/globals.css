@@ -3352,7 +3352,14 @@ html:has(.rd-log-sticky) {
 .msheet-score__value small { font-size: 20px; font-weight: 600; color: var(--ink-2); }
 .msheet-score__value--blank { color: var(--line-strong); }
 .msheet-arrow { font-size: 24px; color: var(--ink-2); }
-.msheet-table-wrap { overflow-x: auto; }
+.msheet-table-wrap {
+  overflow-x: auto;
+  background:
+    linear-gradient(to right, var(--surface) 30%, transparent) left center / 28px 100% no-repeat local,
+    linear-gradient(to left, var(--surface) 30%, transparent) right center / 28px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--ink) 16%, transparent), transparent) left center / 12px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--ink) 16%, transparent), transparent) right center / 12px 100% no-repeat scroll;
+}
 .msheet-table { width: 100%; border-collapse: collapse; font-size: var(--text-body); }
 .msheet-table caption { text-align: left; padding-bottom: var(--space-2); }
 .msheet-table th, .msheet-table td { padding: 10px var(--space-3) 10px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: middle; white-space: nowrap; }
@@ -3360,9 +3367,11 @@ html:has(.rd-log-sticky) {
 .msheet-table tbody th { font-weight: 600; }
 .msheet-table .msheet-num { text-align: right; }
 @media (max-width: 479px) {
-  .msheet-table { font-size: 14px; }
-  .msheet-table th, .msheet-table td { padding-right: var(--space-2); }
-  .msheet-table thead th { letter-spacing: 0; text-transform: none; }
+  .msheet-table { font-size: var(--text-meta); }
+  .msheet-table th, .msheet-table td { padding-right: var(--space-1); }
+  .msheet-table th:last-child, .msheet-table td:last-child { padding-right: 0; }
+  .msheet-table thead th { white-space: normal; vertical-align: bottom; line-height: 1.25; letter-spacing: 0; text-transform: none; }
+  .msheet-table tbody th { white-space: normal; overflow-wrap: break-word; line-height: 1.3; min-width: 76px; }
 }
 .msheet-table-wrap:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .msheet-pen { font-family: var(--font-hand); font-weight: 700; font-size: 22px; line-height: 1; color: var(--pen); }
