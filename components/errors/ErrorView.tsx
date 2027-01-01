@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import {usePathname} from 'next/navigation';
 import {useEffect, useState} from 'react';
 import {buttonClassName} from '../ui/Button';
 import {MakerMark} from '../brand/MakerMark';
@@ -12,8 +13,21 @@ import {buildSupportHref} from '../../lib/support';
  */
 export function ErrorView({error, retry, inApp = false}: {error: unknown; retry: () => void; inApp?: boolean}) {
   const digest = error instanceof Error && 'digest' in error && typeof error.digest === 'string' ? error.digest : null;
+  const pathname = usePathname();
   const [copied, setCopied] = useState(false);
   const supportHref = buildSupportHref(digest);
+  const inAppSupportHref = (() => {
+    const params = new URLSearchParams({category: 'ui_bug'});
+    const cleanFrom = pathname ? pathname.trim().split(/[?#]/)[0].slice(0, 120) : '';
+    if (cleanFrom && /^\/[a-zA-Z0-9/_-]*$/.test(cleanFrom)) {
+      params.set('from', cleanFrom);
+    }
+    const cleanDigest = digest ? digest.trim() : '';
+    if (cleanDigest && cleanDigest.length <= 64 && /^[a-zA-Z0-9._-]+$/.test(cleanDigest)) {
+      params.set('digest', cleanDigest);
+    }
+    return `/support?${params.toString()}`;
+  })();
 
   useEffect(() => {
     console.error(error);
@@ -40,7 +54,11 @@ export function ErrorView({error, retry, inApp = false}: {error: unknown; retry:
         <div className="error-view__actions">
           <button type="button" className={buttonClassName('primary')} onClick={() => retry()}>Try again</button>
           <Link href="/" className={buttonClassName('secondary')}>Back to Recall</Link>
-          <a href={supportHref} className={buttonClassName('ghost')}>Contact support</a>
+          {inApp ? (
+            <Link href={inAppSupportHref} className={buttonClassName('ghost')}>Contact support</Link>
+          ) : (
+            <a href={supportHref} className={buttonClassName('ghost')}>Contact support</a>
+          )}
         </div>
         {digest ? (
           <div className="error-view__ref-row">

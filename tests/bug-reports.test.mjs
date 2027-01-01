@@ -159,3 +159,110 @@ test('Help and Support entry points, dead-end recovery links, and focus-mode gua
   const bottomNav = src('components/ui/BottomNav.tsx');
   assert.match(bottomNav, /const FOCUS_PATHS = \['/);
 });
+
+test('bug reports persist valid error digests and strip invalid ones in Postgres', async (t) => {
+  const db = new PGlite();
+  t.after(() => db.close());
+
+  await db.exec(await readFile('postgres/bootstrap-roles.sql', 'utf8'));
+  for (const file of (await readdir('postgres/migrations')).filter((f) => f.endsWith('.sql')).sort()) {
+    await db.exec(await readFile(`postgres/migrations/${file}`, 'utf8'));
+  }
+
+  const student = crypto.randomUUID();
+  await db.query(
+    `insert into recall_auth."user" (id, name, email, "emailVerified", "isAnonymous", "createdAt", "updatedAt")
+     values ($1, 'Student', $2, true, false, now(), now())`,
+    [student, `${student}@example.com`],
+  );
+  await db.query(
+    'insert into gate.members(user_id, role, credential_verified_at) values($1, $2, now())',
+    [student, 'student'],
+  );
+
+  const asStudent = (expr, args = []) =>
+    db.transaction(async (tx) => {
+      await tx.exec('set local role recall_web');
+      await tx.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({sub: student})]);
+      return tx.query(`select ${expr} as res`, args);
+    });
+
+  // Valid digest is persisted alongside standard non-PII diagnostic fields.
+  const validId = (
+    await asStudent('traps.submit_bug_report($1, $2, $3::jsonb)', [
+      'ui_bug',
+      'Practice screen failed to load.',
+      JSON.stringify({
+        route: '/practice',
+        examMode: 'neetpg',
+        appVersion: '0.1.0',
+        online: true,
+        digest: '3849102741',
+      }),
+    ])
+  ).rows[0].res;
+  assert.ok(validId);
+
+  // Invalid digests (disallowed characters or >64 chars) are stripped.
+  const badCharsId = (
+    await asStudent('traps.submit_bug_report($1, $2, $3::jsonb)', [
+      'ui_bug',
+      'Injected digest characters should be dropped.',
+      JSON.stringify({
+        route: '/practice',
+        digest: 'bad digest <script>',
+      }),
+    ])
+  ).rows[0].res;
+  assert.ok(badCharsId);
+
+  const tooLongId = (
+    await asStudent('traps.submit_bug_report($1, $2, $3::jsonb)', [
+      'ui_bug',
+      'Overlong digest should be dropped.',
+      JSON.stringify({
+        route: '/practice',
+        digest: 'a'.repeat(65),
+      }),
+    ])
+  ).rows[0].res;
+  assert.ok(tooLongId);
+
+  const reports = (await asStudent('traps.my_bug_reports()')).rows[0].res;
+  const byId = new Map(reports.map((r) => [r.id, r]));
+
+  assert.deepEqual(byId.get(validId).context, {
+    route: '/practice',
+    examMode: 'neetpg',
+    appVersion: '0.1.0',
+    online: true,
+    digest: '3849102741',
+  });
+  assert.deepEqual(byId.get(badCharsId).context, {route: '/practice'});
+  assert.deepEqual(byId.get(tooLongId).context, {route: '/practice'});
+});
+
+test('in-app ErrorView routes to /support with category, from, and digest while preserving buildSupportHref', () => {
+  const errorView = src('components/errors/ErrorView.tsx');
+  assert.match(errorView, /import \{usePathname\} from 'next\/navigation'/);
+  assert.match(errorView, /buildSupportHref\(digest\)/);
+  assert.match(errorView, /category: 'ui_bug'/);
+  assert.match(errorView, /\/support\?/);
+  assert.match(errorView, /inApp \?/);
+  assert.match(errorView, /<Link href=\{inAppSupportHref\}/);
+  assert.match(errorView, /<a href=\{supportHref\}/);
+
+  const supportPage = src('app/(student)/support/page.tsx');
+  assert.match(supportPage, /parseBugReportCategory\(params\.category\)/);
+  assert.match(supportPage, /sanitizeBugDigest\(params\.digest\)/);
+  assert.match(supportPage, /sanitizeBugRoute\(params\.from\)/);
+
+  const supportCenter = src('components/student/SupportCenter.tsx');
+  assert.match(supportCenter, /initialCategory/);
+  assert.match(supportCenter, /errorDigest/);
+  assert.match(supportCenter, /Error reference/);
+  assert.match(supportCenter, /digest: cleanDigest \?\? undefined/);
+
+  const reportsView = src('components/student/ReportsView.tsx');
+  assert.match(reportsView, /if \(context\.digest\) parts\.push\(`Ref \$\{context\.digest\}`\)/);
+});

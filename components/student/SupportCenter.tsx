@@ -15,18 +15,29 @@ import {
   MAX_BUG_DESCRIPTION_LENGTH,
   SUPPORT_FAQ_ITEMS,
   filterSupportFaq,
+  parseBugReportCategory,
+  sanitizeBugDigest,
   type BugReportCategory,
 } from '../../lib/support';
 
 export type SupportCenterProps = {
   examMode?: 'neetpg' | 'inicet';
   sourceRoute?: string | null;
+  initialCategory?: BugReportCategory;
+  errorDigest?: string | null;
   preview?: boolean;
 };
 
-export function SupportCenter({examMode = 'neetpg', sourceRoute = null, preview = false}: SupportCenterProps) {
+export function SupportCenter({
+  examMode = 'neetpg',
+  sourceRoute = null,
+  initialCategory,
+  errorDigest = null,
+  preview = false,
+}: SupportCenterProps) {
   const pathname = usePathname() ?? '/support';
   const {announceAssertive, announcePolite} = useAnnouncer();
+  const cleanDigest = sanitizeBugDigest(errorDigest);
 
   const [query, setQuery] = useState('');
   const [openIds, setOpenIds] = useState<ReadonlySet<string>>(() => new Set([SUPPORT_FAQ_ITEMS[0].id]));
@@ -34,7 +45,9 @@ export function SupportCenter({examMode = 'neetpg', sourceRoute = null, preview 
   const hasSearchedRef = useRef(false);
   const announceModeRef = useRef<'immediate' | 'debounced'>('debounced');
 
-  const [category, setCategory] = useState<BugReportCategory>('sync_offline');
+  const [category, setCategory] = useState<BugReportCategory>(
+    () => parseBugReportCategory(initialCategory) ?? 'sync_offline',
+  );
   const [description, setDescription] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -120,6 +133,7 @@ export function SupportCenter({examMode = 'neetpg', sourceRoute = null, preview 
         examMode,
         appVersion: APP_BUILD_VERSION,
         online,
+        digest: cleanDigest ?? undefined,
       });
 
       if (result.ok) {
@@ -140,7 +154,7 @@ export function SupportCenter({examMode = 'neetpg', sourceRoute = null, preview 
   }
 
   return (
-    <div className="support-grid">
+    <div className={cleanDigest ? 'support-grid support-grid--report-first' : 'support-grid'}>
       <section aria-label="Troubleshooting FAQ" className="support-faq">
         <div className="rd-bank-search">
           <Search size={18} className="rd-bank-search__icon" aria-hidden="true" focusable="false" />
@@ -230,6 +244,22 @@ export function SupportCenter({examMode = 'neetpg', sourceRoute = null, preview 
               ))}
             </SelectField>
 
+            {cleanDigest ? (
+              <div className="ui-field">
+                <span id="bug-error-ref-label" className="ui-field__label">
+                  Error reference
+                </span>
+                <div className="support-error-ref" aria-labelledby="bug-error-ref-label">
+                  <code className="support-error-ref__code">{cleanDigest}</code>
+                  {sourceRoute ? (
+                    <span className="ui-small student-muted support-error-ref__route">
+                      From {sourceRoute}
+                    </span>
+                  ) : null}
+                </div>
+              </div>
+            ) : null}
+
             <TextareaField
               id="bug-description"
               label="Description"
@@ -247,7 +277,9 @@ export function SupportCenter({examMode = 'neetpg', sourceRoute = null, preview 
             />
 
             <p className="ui-small student-muted support-privacy-note">
-              Includes app version, route, exam mode, and online status only. No personal data.
+              {cleanDigest
+                ? 'Includes app version, route, exam mode, error reference, and online status only. No personal data.'
+                : 'Includes app version, route, exam mode, and online status only. No personal data.'}
             </p>
 
             <Button type="submit" variant="primary" size="lg" loading={submitting} className="student-cta">
