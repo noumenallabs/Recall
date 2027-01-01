@@ -4,6 +4,7 @@ import {createContext, memo, useCallback, useContext, useEffect, useMemo, useRef
 import {BookmarkButton} from '../ui/BookmarkButton';
 import {Chip} from '../ui/Chip';
 import {Button, LinkButton} from '../ui/Button';
+import {SelectField} from '../ui/Field';
 import {OptionButton} from '../ui/OptionButton';
 import {Sheet} from '../ui/Sheet';
 import {useAnnouncer} from '../ui/LiveRegion';
@@ -1044,9 +1045,11 @@ export function MockReviewClient({
           </div>
 
           <div className="mp-review-filters__controls">
-            <select
+            <SelectField
+              label="Filter by section"
+              hideLabel
               aria-label="Filter by section"
-              className="mp-review-select ui-num"
+              className="ui-num"
               value={section === null ? '' : String(section)}
               onChange={(e) => {
                 hasInteractedRef.current = true;
@@ -1061,11 +1064,13 @@ export function MockReviewClient({
                   Section {sec.sectionIndex + 1} (Q{sec.minQ}–Q{sec.maxQ})
                 </option>
               ))}
-            </select>
+            </SelectField>
 
-            <select
+            <SelectField
+              label="Filter by subject"
+              hideLabel
               aria-label="Filter by subject"
-              className="mp-review-select ui-num"
+              className="ui-num"
               value={subject ?? ''}
               onChange={(e) => {
                 hasInteractedRef.current = true;
@@ -1082,16 +1087,15 @@ export function MockReviewClient({
                   {opt.subject} ({opt.wrong} wrong / {opt.total})
                 </option>
               ))}
-            </select>
+            </SelectField>
 
             {hasActiveFilters ? (
-              <button
-                type="button"
-                className="mp-review-clear"
+              <Button
+                variant="ghost"
                 onClick={clearFilters}
               >
                 Clear filters
-              </button>
+              </Button>
             ) : null}
           </div>
         </div>
@@ -1146,14 +1150,14 @@ export function MockReviewClient({
         <LinkButton href="/mock" variant="secondary">Back to Timed mock</LinkButton>
 
         <div className="mp-review-mobile-bar">
-          <button
-            type="button"
-            className="mp-review-mobile-trigger ui-num"
+          <Button
+            variant="secondary"
+            className="ui-num"
             onClick={() => setPaletteSheetOpen(true)}
           >
             <LayoutGrid size={16} aria-hidden="true" />
             <span>Jump to Q# · {visible.length} matching</span>
-          </button>
+          </Button>
         </div>
       </div>
 

@@ -1,11 +1,12 @@
 'use client';
 
 import {useId} from 'react';
-import type {InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes} from 'react';
+import type {ComponentPropsWithRef, ReactNode} from 'react';
 import {cx} from './cx';
 
 type SharedFieldProps = {
   label: ReactNode;
+  hideLabel?: boolean;
   id?: string;
   hint?: ReactNode;
   error?: ReactNode;
@@ -40,9 +41,19 @@ export function useFieldIds(
   return {id: base, describedBy, invalid: Boolean(error), hintId, errorId};
 }
 
-function FieldLabel({htmlFor, label, required}: {htmlFor: string; label: ReactNode; required?: boolean}) {
+function FieldLabel({
+  htmlFor,
+  label,
+  required,
+  hidden,
+}: {
+  htmlFor: string;
+  label: ReactNode;
+  required?: boolean;
+  hidden?: boolean;
+}) {
   return (
-    <label className="ui-field__label" htmlFor={htmlFor}>
+    <label className={cx('ui-field__label', hidden && 'sr-only')} htmlFor={htmlFor}>
       {label}
       {required ? <span className="ui-field__req" aria-hidden="true"> *</span> : null}
     </label>
@@ -58,10 +69,11 @@ function FieldMessages({ids, hint, error}: {ids: FieldIds; hint: ReactNode; erro
   );
 }
 
-export type TextFieldProps = SharedFieldProps & Omit<InputHTMLAttributes<HTMLInputElement>, 'id' | 'className' | 'required'>;
+export type TextFieldProps = SharedFieldProps & Omit<ComponentPropsWithRef<'input'>, 'id' | 'className' | 'required'>;
 
 export function TextField({
   label,
+  hideLabel = false,
   id,
   hint,
   error,
@@ -69,13 +81,15 @@ export function TextField({
   className,
   type = 'text',
   'aria-describedby': ariaDescribedBy,
+  ref,
   ...rest
 }: TextFieldProps) {
   const ids = useFieldIds(id, hint, error, ariaDescribedBy);
   return (
     <div className={cx('ui-field', className)}>
-      <FieldLabel htmlFor={ids.id} label={label} required={required} />
+      <FieldLabel htmlFor={ids.id} label={label} required={required} hidden={hideLabel} />
       <input
+        ref={ref}
         id={ids.id}
         type={type}
         className="ui-input"
@@ -101,10 +115,11 @@ export function DateField(props: DateFieldProps) {
   return <TextField {...props} type="date" />;
 }
 
-export type SelectFieldProps = SharedFieldProps & Omit<SelectHTMLAttributes<HTMLSelectElement>, 'id' | 'className' | 'required'>;
+export type SelectFieldProps = SharedFieldProps & Omit<ComponentPropsWithRef<'select'>, 'id' | 'className' | 'required'>;
 
 export function SelectField({
   label,
+  hideLabel = false,
   id,
   hint,
   error,
@@ -112,13 +127,15 @@ export function SelectField({
   className,
   children,
   'aria-describedby': ariaDescribedBy,
+  ref,
   ...rest
 }: SelectFieldProps) {
   const ids = useFieldIds(id, hint, error, ariaDescribedBy);
   return (
     <div className={cx('ui-field', className)}>
-      <FieldLabel htmlFor={ids.id} label={label} required={required} />
+      <FieldLabel htmlFor={ids.id} label={label} required={required} hidden={hideLabel} />
       <select
+        ref={ref}
         id={ids.id}
         className="ui-input"
         aria-required={required || undefined}
@@ -133,23 +150,26 @@ export function SelectField({
   );
 }
 
-export type TextareaFieldProps = SharedFieldProps & Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'id' | 'className' | 'required'>;
+export type TextareaFieldProps = SharedFieldProps & Omit<ComponentPropsWithRef<'textarea'>, 'id' | 'className' | 'required'>;
 
 export function TextareaField({
   label,
+  hideLabel = false,
   id,
   hint,
   error,
   required,
   className,
   'aria-describedby': ariaDescribedBy,
+  ref,
   ...rest
 }: TextareaFieldProps) {
   const ids = useFieldIds(id, hint, error, ariaDescribedBy);
   return (
     <div className={cx('ui-field', className)}>
-      <FieldLabel htmlFor={ids.id} label={label} required={required} />
+      <FieldLabel htmlFor={ids.id} label={label} required={required} hidden={hideLabel} />
       <textarea
+        ref={ref}
         id={ids.id}
         className="ui-input ui-textarea"
         aria-required={required || undefined}

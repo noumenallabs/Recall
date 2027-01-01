@@ -2,7 +2,7 @@
 
 import {useEffect, useId, useLayoutEffect, useRef, useState, type MouseEvent} from 'react';
 import Link from 'next/link';
-import {Check, ChevronDown, Timer, X} from 'lucide-react';
+import {ChevronDown, Timer, X} from 'lucide-react';
 import {clampElapsedMs, formatQuestionDuration} from '../../lib/pacing';
 import type {SessionMode} from '../svg/ExamPrimitives';
 import {Palette, type PaletteItem} from '../ui/Palette';
@@ -215,7 +215,7 @@ export function FocusHeader({
   }
 
   const paletteItems: PaletteItem[] =
-    interactive && useSheet && navOpen && segmented
+    interactive && navOpen && segmented
       ? Array.from({length: total}, (_, i) => {
           const state = getSegmentState(i);
           const canJump = isNavigable(i);
@@ -275,49 +275,14 @@ export function FocusHeader({
                 {done} of {total} done
               </span>
             </div>
-            <div className="q2-nav__grid">
-              {Array.from({length: total}, (_, i) => {
-                const state = getSegmentState(i);
-                const isCurrent = i === activeIndex;
-                const isAnswered = state === 'done';
-                const canJump = isNavigable(i);
-                const cellState = isCurrent ? 'current' : isAnswered ? 'done' : 'todo';
-                const labelState = isCurrent ? 'current' : isAnswered ? 'answered' : 'upcoming';
-                return (
-                  <button
-                    key={i}
-                    type="button"
-                    className="q2-nav__cell ui-num"
-                    data-state={cellState}
-                    aria-current={isCurrent ? 'step' : undefined}
-                    aria-label={`Question ${i + 1}, ${labelState}`}
-                    disabled={!canJump}
-                    onClick={() => selectQuestion(i)}
-                  >
-                    <span>{i + 1}</span>
-                    {isAnswered && !isCurrent ? (
-                      <Check size={13} strokeWidth={2.2} aria-hidden="true" focusable="false" />
-                    ) : null}
-                  </button>
-                );
-              })}
-            </div>
-            <div className="q2-nav__legend" aria-hidden="true">
-              <span className="q2-nav__legend-item">
-                <i className="q2-nav__dot" data-state="done" />
-                Answered
-              </span>
-              <span>·</span>
-              <span className="q2-nav__legend-item">
-                <i className="q2-nav__dot" data-state="current" />
-                Current
-              </span>
-              <span>·</span>
-              <span className="q2-nav__legend-item">
-                <i className="q2-nav__dot" data-state="todo" />
-                Upcoming
-              </span>
-            </div>
+            <Palette
+              items={paletteItems}
+              currentIndex={activeIndex}
+              showFilters={false}
+              showMarked={false}
+              compact
+              onSelect={(targetIndex) => selectQuestion(targetIndex)}
+            />
           </div>
         ) : null}
 
@@ -338,6 +303,7 @@ export function FocusHeader({
                   items={paletteItems}
                   currentIndex={activeIndex}
                   showFilters={false}
+                  showMarked={false}
                   onSelect={(targetIndex) => selectQuestion(targetIndex)}
                 />
               </div>
