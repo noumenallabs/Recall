@@ -36,7 +36,7 @@ This repository uses [Lefthook](lefthook.yml) to run fast static checks in paral
 `.github/workflows/ci.yml` runs a lightweight `changes` job first using native `git diff --name-only` and gates heavy downstream jobs without using workflow-level `paths`/`paths-ignore` filters, so the required `local-gate` status check always runs and reports `success` or `failure`:
 
 - **`app` gate** (`build`, 4-shard `test-and-typecheck`, `native-pg`, `e2e-fixture`, `e2e-pg`): enabled unless every changed file is in a non-runtime path (`docs/`, root `*.md` except `DESIGN.md`, `.claude/`, `analysis/`, `reviews/`, or `video/`). Match locally with the **Root app checks** below.
-- **`video` gate** (`video-checks`): enabled when any changed file matches `video/`, `components/`, `lib/`, `app/**/*.css`, `package.json`, `package-lock.json`, `tsconfig.json`, or `.github/workflows/ci.yml`. Runs video lint, Remotion build, help-tour player build, and the root `video/src/` contract tests (`node --test tests/design-tokens.test.mjs tests/bookmark-tags.test.mjs`) so `video/`-only pull requests stay covered when the `app` gate is skipped. Match locally with **`video/` and help-tour player checks** below.
+- **`video` gate** (`video-checks`): enabled when any changed file matches `video/`, `components/`, `lib/`, `app/**/*.css`, `package.json`, `package-lock.json`, `tsconfig.json`, or `.github/workflows/ci.yml`. Runs video lint, Remotion build, help-tour player build, and the root `video/src/` contract tests (`node --test tests/design-tokens.test.mjs tests/bookmark-tags.test.mjs tests/offline-pack.test.mjs`) so `video/`-only pull requests stay covered when the `app` gate is skipped. Match locally with **`video/` and help-tour player checks** below.
 - **`medmcqa_concepts` and `medmcqa_review` gates** (`medmcqa-checks`): enabled only when MedMCQA concept or review paths change; otherwise `medmcqa-checks` is skipped cleanly. Match locally with **MedMCQA checks** below.
 - **Fail-open safety**: every push to `main` (a green run there allows a deploy), `workflow_dispatch`, empty or unresolvable diff bases (e.g. rebased pushes to `main`), and edits to `.github/workflows/ci.yml` set `app=true` and `video=true` so full verification runs unconditionally.
 - **`local-gate`**: runs with `if: always()` and fails if `changes` did not succeed or if any job failed, was cancelled, or was skipped while its gate output was `true`.
@@ -114,7 +114,7 @@ npx playwright show-trace <output-dir>/<test-run>/trace.zip
 
 ### `video/` and help-tour player checks
 
-Root `tsconfig.json` excludes `video/`, so root `npm run check` does not verify `video/`. The `video-checks` CI job is required by `local-gate` and also runs the root contract tests that inspect `video/src/` (`tests/design-tokens.test.mjs` and `tests/bookmark-tags.test.mjs`), keeping `video/`-only PRs covered when `test-and-typecheck` is skipped. The `video-lint` pre-commit hook runs ESLint, Prettier, and `tsc -p tsconfig.typecheck.json` (requiring `npm --prefix video ci`) before committing changes under `video/src/` or `video/player/`; whenever you change shared components, types, stylesheets, or files under `video/`, run the same checks locally.
+Root `tsconfig.json` excludes `video/`, so root `npm run check` does not verify `video/`. The `video-checks` CI job is required by `local-gate` and also runs the root contract tests that inspect `video/src/` (`tests/design-tokens.test.mjs`, `tests/bookmark-tags.test.mjs`, and `tests/offline-pack.test.mjs`), keeping `video/`-only PRs covered when `test-and-typecheck` is skipped. The `video-lint` pre-commit hook runs ESLint, Prettier, and `tsc -p tsconfig.typecheck.json` (requiring `npm --prefix video ci`) before committing changes under `video/src/` or `video/player/`; whenever you change shared components, types, stylesheets, or files under `video/`, run the same checks locally.
 
 **Prerequisite:** Install root dependencies (`npm ci`) before installing or linting `video/` dependencies so `video/` TypeScript checking can resolve root type declarations and root contract tests can load `@electric-sql/pglite`.
 
@@ -124,7 +124,7 @@ npm --prefix video ci
 npm --prefix video run lint                                            # eslint src player && tsc -p tsconfig.typecheck.json
 npm --prefix video run build                                           # remotion bundle
 (cd video && node scripts/build-player.mjs /tmp/help-tour-check)       # verify help-tour player build without modifying public/help-tour/
-node --test tests/design-tokens.test.mjs tests/bookmark-tags.test.mjs  # root contract tests that inspect video/src/
+node --test tests/design-tokens.test.mjs tests/bookmark-tags.test.mjs tests/offline-pack.test.mjs  # root contract tests that inspect video/src/
 ```
 
 Notes:

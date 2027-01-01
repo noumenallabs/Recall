@@ -486,7 +486,7 @@ jobs:
         working-directory: video
         run: node scripts/build-player.mjs "$RUNNER_TEMP/help-tour-check"
       - name: Run root video contract tests
-        run: node --test tests/design-tokens.test.mjs tests/bookmark-tags.test.mjs
+        run: node --test tests/design-tokens.test.mjs tests/bookmark-tags.test.mjs tests/offline-pack.test.mjs
 
   medmcqa-checks:
     needs: [changes]
