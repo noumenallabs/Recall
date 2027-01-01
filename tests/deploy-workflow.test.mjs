@@ -83,7 +83,24 @@ function extractRunBlocks(jobBlock) {
   return runs;
 }
 
-function parsePermissions(yamlText) {
+function parseTopLevelPermissions(yamlText) {
+  const lines = yamlText.replace(/\r\n/g, '\n').split('\n');
+  const startIndex = lines.findIndex((line) => /^permissions:(?:\s*\{\}\s*)?$/.test(line));
+  assert.notEqual(startIndex, -1, 'Expected top-level "permissions:" section in deploy.yml');
+
+  if (/^permissions:\s*\{\}\s*$/.test(lines[startIndex])) {
+    for (let i = startIndex + 1; i < lines.length; i += 1) {
+      const line = lines[i];
+      if (line.trim() !== '' && !line.startsWith(' ') && !line.startsWith('#')) {
+        break;
+      }
+      if (line.trim() !== '' && !line.trim().startsWith('#')) {
+        assert.fail(`Unexpected indented entry under "permissions: {}": "${line.trim()}"`);
+      }
+    }
+    return {};
+  }
+
   const permsBlock = extractTopLevelBlock(yamlText, 'permissions');
   const entries = {};
   for (const line of permsBlock.split('\n')) {
@@ -91,6 +108,29 @@ function parsePermissions(yamlText) {
     if (!trimmed || trimmed.startsWith('#')) continue;
     const match = trimmed.match(/^([a-z-]+):\s*([a-z-]+)$/);
     assert.ok(match, `Unexpected permission entry in deploy.yml: "${trimmed}"`);
+    entries[match[1]] = match[2];
+  }
+  return entries;
+}
+
+function parseJobPermissions(jobBlock, jobName) {
+  const lines = jobBlock.replace(/\r\n/g, '\n').split('\n');
+  const startIndex = lines.findIndex((line) => /^    permissions:(?:\s*\{\}\s*)?$/.test(line));
+  assert.notEqual(startIndex, -1, `Expected job-level "permissions:" section in "${jobName}" job`);
+
+  if (/^    permissions:\s*\{\}\s*$/.test(lines[startIndex])) {
+    return {};
+  }
+
+  const entries = {};
+  for (let i = startIndex + 1; i < lines.length; i += 1) {
+    const line = lines[i];
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    const indent = line.length - line.trimStart().length;
+    if (indent <= 4) break;
+    const match = trimmed.match(/^([a-z-]+):\s*([a-z-]+)$/);
+    assert.ok(match, `Unexpected permission entry in "${jobName}" job: "${trimmed}"`);
     entries[match[1]] = match[2];
   }
   return entries;
@@ -140,11 +180,13 @@ const deployYaml = readFileSync(DEPLOY_WORKFLOW_PATH, 'utf8');
 const verifyJob = extractJobBlock(deployYaml, 'verify');
 const deployJob = extractJobBlock(deployYaml, 'deploy');
 
-test('deploy.yml grants only minimal read-only permissions (contents: read, actions: read)', () => {
-  const permissions = parsePermissions(deployYaml);
-  assert.deepEqual(permissions, {
-    contents: 'read',
+test('deploy.yml sets top-level permissions: {} and scopes minimal read permissions per job', () => {
+  assert.deepEqual(parseTopLevelPermissions(deployYaml), {});
+  assert.deepEqual(parseJobPermissions(verifyJob, 'verify'), {
     actions: 'read',
+  });
+  assert.deepEqual(parseJobPermissions(deployJob, 'deploy'), {
+    contents: 'read',
   });
 });
 
@@ -218,6 +260,7 @@ test('verify dispatch script rejects main commits without a passing Recall check
           {
             id: 101,
             name: 'Recall checks',
+            event: 'push',
             head_branch: 'main',
             head_sha: sha,
             status: 'completed',
@@ -235,6 +278,7 @@ test('verify dispatch script rejects main commits without a passing Recall check
           {
             id: 102,
             name: 'Recall checks',
+            event: 'push',
             head_branch: 'feature/other',
             head_sha: sha,
             status: 'completed',
@@ -252,8 +296,81 @@ test('verify dispatch script rejects main commits without a passing Recall check
           {
             id: 103,
             name: 'Recall checks',
+            event: 'push',
             head_branch: 'main',
             head_sha: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+            status: 'completed',
+            conclusion: 'success',
+            head_repository: {full_name: 'noumenallabs/Recall'},
+          },
+        ],
+      },
+    },
+    {
+      name: 'passing run with null head_repository',
+      statusCode: 200,
+      payload: {
+        workflow_runs: [
+          {
+            id: 104,
+            name: 'Recall checks',
+            event: 'push',
+            head_branch: 'main',
+            head_sha: sha,
+            status: 'completed',
+            conclusion: 'success',
+            head_repository: null,
+          },
+        ],
+      },
+    },
+    {
+      name: 'passing run with foreign head_repository',
+      statusCode: 200,
+      payload: {
+        workflow_runs: [
+          {
+            id: 105,
+            name: 'Recall checks',
+            event: 'push',
+            head_branch: 'main',
+            head_sha: sha,
+            status: 'completed',
+            conclusion: 'success',
+            head_repository: {full_name: 'attacker/Recall'},
+          },
+        ],
+      },
+    },
+    {
+      name: 'passing run with non-push event (pull_request)',
+      statusCode: 200,
+      payload: {
+        workflow_runs: [
+          {
+            id: 106,
+            name: 'Recall checks',
+            event: 'pull_request',
+            head_branch: 'main',
+            head_sha: sha,
+            status: 'completed',
+            conclusion: 'success',
+            head_repository: {full_name: 'noumenallabs/Recall'},
+          },
+        ],
+      },
+    },
+    {
+      name: 'passing run with non-push event (workflow_dispatch)',
+      statusCode: 200,
+      payload: {
+        workflow_runs: [
+          {
+            id: 107,
+            name: 'Recall checks',
+            event: 'workflow_dispatch',
+            head_branch: 'main',
+            head_sha: sha,
             status: 'completed',
             conclusion: 'success',
             head_repository: {full_name: 'noumenallabs/Recall'},
@@ -306,6 +423,7 @@ test('verify dispatch script succeeds for a main commit with a completed success
           {
             id: 202,
             name: 'Recall checks',
+            event: 'push',
             head_branch: 'main',
             head_sha: sha,
             status: 'completed',
