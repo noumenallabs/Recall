@@ -178,21 +178,23 @@ export function FocusHeader({
       );
     }
 
+    const interactiveTrack = interactive && !isMobile;
+
     return (
       <div
-        role={interactive ? 'group' : 'progressbar'}
-        aria-label={interactive ? `${label}, ${valuetext}` : label}
-        aria-valuemin={interactive ? undefined : 0}
-        aria-valuemax={interactive ? undefined : total}
-        aria-valuenow={interactive ? undefined : done}
-        aria-valuetext={interactive ? undefined : valuetext}
+        role={interactiveTrack ? 'group' : 'progressbar'}
+        aria-label={interactiveTrack ? `${label}, ${valuetext}` : label}
+        aria-valuemin={interactiveTrack ? undefined : 0}
+        aria-valuemax={interactiveTrack ? undefined : total}
+        aria-valuenow={interactiveTrack ? undefined : done}
+        aria-valuetext={interactiveTrack ? undefined : valuetext}
         className="q2-header__segments"
         style={{gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))`}}
       >
         {Array.from({length: total}, (_, i) => {
           const state = getSegmentState(i);
           const isCurrent = i === activeIndex;
-          if (isNavigable(i)) {
+          if (interactiveTrack && isNavigable(i)) {
             const stateDesc = isCurrent ? 'current' : state === 'done' ? 'answered' : 'visited';
             return (
               <button

@@ -3451,7 +3451,14 @@ main.land { max-width: none; padding: 0 0 var(--space-8); }
 
 .cov { display: block; height: 8px; margin-top: var(--space-2); border-radius: var(--radius-s); overflow: hidden; }
 
-.chart-table summary { cursor: pointer; font-size: 13px; color: var(--ink-2); }
+.chart-table summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--ink-2);
+}
 .chart-table table { margin-top: var(--space-2); width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
 .chart-table th, .chart-table td { padding: 4px 6px; border-bottom: 1px solid var(--line); text-align: right; }
 .chart-table th[scope="row"], .chart-table thead th:first-child { text-align: left; font-weight: 500; }
@@ -3535,6 +3542,7 @@ main.land { max-width: none; padding: 0 0 var(--space-8); }
 .trust-strip__summary {
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
   gap: 5px;
   cursor: pointer;
   list-style: none;
@@ -3543,6 +3551,7 @@ main.land { max-width: none; padding: 0 0 var(--space-8); }
   border: 1px solid var(--line);
   background: var(--surface-2);
   color: var(--ink-2);
+  font-size: 14px;
   font-weight: 500;
 }
 .trust-strip[data-basis="clinician"] .trust-strip__summary {
@@ -5932,7 +5941,7 @@ main.mp-mock-page {
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font-ui);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -6075,6 +6084,9 @@ main.mp-mock-page {
   gap: var(--space-4);
 }
 .mp-changes-card__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 14px;
   font-weight: 600;
   color: var(--ink-2);

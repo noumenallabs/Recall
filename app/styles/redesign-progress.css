@@ -2234,13 +2234,20 @@ main:has(.mt2) {
 }
 
 .ms2-trend__table summary {
+  min-height: 44px;
   color: var(--ink-blue);
   font-weight: 500;
-  font-size: var(--text-xs);
+  font-size: 14px;
 }
 
 .ms2-trend__table-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
   color: var(--ink-blue);
+  font-size: 14px;
   font-weight: 500;
   text-decoration: none;
 }
