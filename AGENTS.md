@@ -49,6 +49,9 @@ This repository uses [Lefthook](lefthook.yml) to run fast static checks in paral
 - **Automatic `workflow_run` runs**: `verify` preserves the existing checks requiring a completed `push` run of `Recall checks` from `github.repository` on `main` with `conclusion == 'success'`.
 - **GitHub `production` environment requirement**: Repo Settings → Environments → `production` must enforce a `main`-only `deployment_branch_policy` (`custom_branch_policies: true` with branch pattern `main`) alongside `required_reviewers`, because workflow changes alone cannot prevent a feature branch from altering its own workflow copy before requesting environment secrets.
 - **Permissions**: `.github/workflows/deploy.yml` stays read-only (`contents: read` and `actions: read`).
+- **Sparse checkout scope**: The `deploy` job checks out the verified commit with `filter: blob:none` and cone-mode `sparse-checkout` restricted to the Next.js app directories (`app`, `components`, `lib`, `content`, `public`) plus root config files.
+- **Vercel packaging (`.vercelignore`)**: Root `.vercelignore` excludes non-app directories (`data/`, `reviews/`, `docs/`, `tests/`, `postgres/`, `video/`, `ops/`, `scripts/`, `analysis/`, `.github/`, `.claude/`) and non-app root files (`/*.md`, `/lefthook.yml`, `/playwright.base.ts`, `/playwright*.config.ts`) so both CI and local `vercel deploy` runs upload only the Next.js build surface.
+- **Local verification**: Run `node --test tests/deploy-workflow.test.mjs` after editing `.github/workflows/deploy.yml` or `.vercelignore`.
 
 ### Fast static checks
 
