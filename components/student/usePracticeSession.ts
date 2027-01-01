@@ -78,12 +78,14 @@ export type PracticeSessionShellBundle = {
   sourcesOpen: boolean;
   reportOpen: boolean;
   noteOpen?: boolean;
+  historyOpen?: boolean;
   note?: string | null;
   noteBusy?: boolean;
   noteError?: string | null;
   onToggleSources: () => void;
   onToggleReport: () => void;
   onToggleNote?: () => void;
+  onToggleHistory?: () => void;
   onSaveNote?: (text: string) => Promise<boolean> | boolean;
 };
 
@@ -254,6 +256,7 @@ export function usePracticeSession({
   const [canEmailSignIn, setCanEmailSignIn] = useState<boolean>(() => allowSignIn ?? true);
   const [sourcesOpen, setSourcesOpen] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
+  const [historyOpen, setHistoryOpen] = useState(false);
   const questionRoot = useRef<HTMLDivElement>(null);
   const [shortcutsEnabled] = useShortcutsEnabled();
   const {announceAssertive, announcePolite} = useAnnouncer();
@@ -763,26 +766,42 @@ export function usePracticeSession({
     setSourcesOpen((v) => !v);
     setReportOpen(false);
     setNoteOpen(false);
+    setHistoryOpen(false);
   }, []);
 
   const toggleReport = useCallback(() => {
     setReportOpen((v) => !v);
     setSourcesOpen(false);
     setNoteOpen(false);
+    setHistoryOpen(false);
   }, []);
 
   const toggleNote = useCallback(() => {
     setNoteOpen((v) => !v);
     setSourcesOpen(false);
     setReportOpen(false);
+    setHistoryOpen(false);
     setNoteError(null);
   }, []);
+
+  const toggleHistory = useCallback(() => {
+    setHistoryOpen((v) => !v);
+    setSourcesOpen(false);
+    setReportOpen(false);
+    setNoteOpen(false);
+  }, []);
+
+  // Close the Scheduling & history sheet when switching cards or changing reveal state.
+  useEffect(() => {
+    setHistoryOpen(false);
+  }, [itemId, revealed]);
 
   const resetForNextQuestion = useCallback(() => {
     questionHighlights.flushAllPending();
     setSourcesOpen(false);
     setReportOpen(false);
     setNoteOpen(false);
+    setHistoryOpen(false);
     setNoteError(null);
     setNoteCaptureNotice(null);
     setNoteAppendRequest(null);
@@ -886,12 +905,14 @@ export function usePracticeSession({
       sourcesOpen,
       reportOpen,
       noteOpen,
+      historyOpen,
       note,
       noteBusy,
       noteError,
       onToggleSources: toggleSources,
       onToggleReport: toggleReport,
       onToggleNote: toggleNote,
+      onToggleHistory: toggleHistory,
       onSaveNote,
     }),
     [
@@ -899,6 +920,7 @@ export function usePracticeSession({
       bookmarkTags,
       deferredLocal,
       flushing,
+      historyOpen,
       note,
       noteBusy,
       noteError,
@@ -922,6 +944,7 @@ export function usePracticeSession({
       syncState,
       tagBusyByKey,
       tagError,
+      toggleHistory,
       toggleNote,
       toggleReport,
       toggleSources,
@@ -979,8 +1002,10 @@ export function usePracticeSession({
     applyAnswerResult,
     sourcesOpen,
     reportOpen,
+    historyOpen,
     toggleSources,
     toggleReport,
+    toggleHistory,
     resetForNextQuestion,
     shellProps,
   };

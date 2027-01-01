@@ -30,6 +30,9 @@ const loadQuestionIssueForm = () =>
 const loadQuestionNoteEditor = () =>
   import('./QuestionNoteEditor').then((mod) => mod.QuestionNoteEditor);
 
+const loadCardHistoryPanel = () =>
+  import('./CardHistoryPanel').then((mod) => mod.CardHistoryPanel);
+
 const PanelLoading = () => (
   <p className="ui-small student-muted">
     Loading…
@@ -42,6 +45,11 @@ const LazyQuestionIssueForm = dynamic(loadQuestionIssueForm, {
 });
 
 const LazyQuestionNoteEditor = dynamic(loadQuestionNoteEditor, {
+  ssr: false,
+  loading: PanelLoading,
+});
+
+const LazyCardHistoryPanel = dynamic(loadCardHistoryPanel, {
   ssr: false,
   loading: PanelLoading,
 });
@@ -335,12 +343,14 @@ export function PracticeSessionShell({
     sourcesOpen,
     reportOpen,
     noteOpen = false,
+    historyOpen = false,
     note = null,
     noteBusy = false,
     noteError = null,
     onToggleSources,
     onToggleReport,
     onToggleNote,
+    onToggleHistory,
     onSaveNote,
   } = session;
   const resolvedAssignedTags = assignedTags ?? reveal?.tags ?? [];
@@ -361,11 +371,15 @@ export function PracticeSessionShell({
   const appliedAppendIdRef = useRef(0);
   const [NoteEditor, setNoteEditor] = useState(() => LazyQuestionNoteEditor);
   const [IssueForm, setIssueForm] = useState(() => LazyQuestionIssueForm);
+  const [HistoryPanel, setHistoryPanel] = useState(() => LazyCardHistoryPanel);
   const retryNoteEditor = useCallback(() => {
     setNoteEditor(() => dynamic(loadQuestionNoteEditor, {ssr: false, loading: PanelLoading}));
   }, []);
   const retryIssueForm = useCallback(() => {
     setIssueForm(() => dynamic(loadQuestionIssueForm, {ssr: false, loading: PanelLoading}));
+  }, []);
+  const retryHistoryPanel = useCallback(() => {
+    setHistoryPanel(() => dynamic(loadCardHistoryPanel, {ssr: false, loading: PanelLoading}));
   }, []);
 
   // Undoing an answer drops its drafts. Moving to another question keeps them, so going back restores what was typed.
@@ -427,6 +441,12 @@ export function PracticeSessionShell({
             setNoteDraft(text === null ? null : {itemId, text});
           }}
         />
+      </LazyPanelBoundary>
+    ) : null;
+  const historyPanel =
+    itemId && onToggleHistory ? (
+      <LazyPanelBoundary label="Scheduling and history" onRetry={retryHistoryPanel}>
+        <HistoryPanel key={itemId} itemId={itemId} act={act} />
       </LazyPanelBoundary>
     ) : null;
   const sourcesPanel = reveal ? (
@@ -658,6 +678,7 @@ export function PracticeSessionShell({
         sourcesOpen={sourcesOpen}
         reportOpen={reportOpen}
         noteOpen={noteOpen}
+        historyOpen={historyOpen}
         hasNote={Boolean(resolvedNote)}
         hasUnsavedNote={hasUnsavedNote}
         hasUnsavedReport={hasUnsavedReport}
@@ -666,9 +687,11 @@ export function PracticeSessionShell({
         onToggleSources={onToggleSources}
         onToggleReport={onToggleReport}
         onToggleNote={onToggleNote}
+        onToggleHistory={onToggleHistory}
         notePanel={notePanel}
         sourcesPanel={sourcesPanel}
         reportPanel={reportPanel}
+        historyPanel={historyPanel}
         sheetResetKey={itemId}
         preview={preview}
         canPrev={canPrev}

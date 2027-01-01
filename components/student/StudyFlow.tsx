@@ -1,6 +1,7 @@
 'use client';
 
-import {useEffect, useRef, useState} from 'react';
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
+import dynamic from 'next/dynamic';
 import {Button, LinkButton} from '../ui/Button';
 import {Tag} from '../ui/Chip';
 import type {Confidence} from '../ui/ConfidenceStrip';
@@ -10,7 +11,8 @@ import {applyOptionElimination, applyOptionSelection} from '../../lib/question-t
 import {newRequestKey} from './actions';
 import {useStudentActions} from './actions-context';
 import {useReviewShortcuts} from './useReviewShortcuts';
-import {FocusHeader} from './FocusHeader';
+import {FocusHeader, type FocusSegmentState} from './FocusHeader';
+import {LazyPanelBoundary} from './LazyPanelBoundary';
 import {ReviewProvenance} from './ReviewProvenance';
 import {PracticeSessionShell, PracticeSessionSummary} from './PracticeSessionShell';
 import {PracticeStickyFooter} from './PracticeStickyFooter';
@@ -26,66 +28,193 @@ import {ClearedMark, TrapMarginHook} from '../svg/ExamPrimitives';
 
 type Phase = 'read' | 'test' | 'done';
 
+type StudySessionEntry = {
+  slotId: number;
+  card: StudyCard;
+};
+
+type AnsweredSnapshot = {
+  selected: number[];
+  eliminated: number[];
+  confidence: Confidence | null;
+  reveal: Graded;
+};
+
+type DraftSnapshot = {
+  selected: number[];
+  eliminated: number[];
+  confidence: Confidence | null;
+  phase: 'read' | 'test';
+};
+
+const loadCardHistoryPanel = () =>
+  import('./CardHistoryPanel').then((mod) => mod.CardHistoryPanel);
+
+const PanelLoading = () => (
+  <p className="ui-small student-muted">
+    Loading…
+  </p>
+);
+
+const LazyCardHistoryPanel = dynamic(loadCardHistoryPanel, {
+  ssr: false,
+  loading: PanelLoading,
+});
+
 export function StudyFlow({initial, preview = false}: {initial: StudyCard | null; preview?: boolean}) {
   const {announcePolite} = useAnnouncer();
   const {actions: act} = useStudentActions();
   const [shortcutsEnabled] = useShortcutsEnabled();
-  const [card, setCard] = useState<StudyCard | null>(initial);
-  const [position, setPosition] = useState(1);
+  const nextSlotIdRef = useRef(initial ? 2 : 1);
+  const [entries, setEntries] = useState<StudySessionEntry[]>(() =>
+    initial ? [{slotId: 1, card: initial}] : [],
+  );
+  const [index, setIndex] = useState(0);
   const [phase, setPhase] = useState<Phase>(initial ? 'read' : 'done');
   const [selected, setSelected] = useState<number[]>([]);
   const [eliminated, setEliminated] = useState<number[]>([]);
   const [confidence, setConfidence] = useState<Confidence | null>(null);
   const [graded, setGraded] = useState<Graded | null>(null);
+  const [snapshots, setSnapshots] = useState<Record<number, AnsweredSnapshot>>({});
+  const draftsRef = useRef<Record<number, DraftSnapshot>>({});
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [skippable, setSkippable] = useState(false);
   const [canUndo, setCanUndo] = useState(false);
+  const [latestAnsweredSlotId, setLatestAnsweredSlotId] = useState<number | null>(null);
   const [actionBusy, setActionBusy] = useState<'undo' | 'bury' | 'suspend' | null>(null);
   const [actionBanner, setActionBanner] = useState<SessionActionBannerData | null>(null);
   const [deferredCard, setDeferredCard] = useState<{
     kind: 'skipped' | 'paused';
-    card: StudyCard;
-    position: number;
+    entry: StudySessionEntry;
+    index: number;
     phase: 'read' | 'test';
   } | null>(null);
   const [previewReload, setPreviewReload] = useState(0);
+  const [HistoryPanel, setHistoryPanel] = useState(() => LazyCardHistoryPanel);
+  const retryHistoryPanel = useCallback(() => {
+    setHistoryPanel(() => dynamic(loadCardHistoryPanel, {ssr: false, loading: PanelLoading}));
+  }, []);
+
+  const currentEntry = entries[index] ?? null;
+  const card = currentEntry?.card ?? null;
+  const position = index + 1;
+  const furthestIndex = Math.max(0, entries.length - 1);
+  const furthestEntry = entries[furthestIndex] ?? null;
+  const total = entries.length > 0 ? entries.length - 1 + (furthestEntry?.card.queueRemaining ?? 0) : 0;
+  const answeredCount = useMemo(
+    () => entries.reduce((count, entry) => count + (snapshots[entry.slotId] ? 1 : 0), 0),
+    [entries, snapshots],
+  );
+  const segmentStates = useMemo<FocusSegmentState[]>(
+    () =>
+      Array.from({length: total}, (_, i) => {
+        if (i === index) return 'current';
+        const entry = entries[i];
+        if (entry && snapshots[entry.slotId]) return 'done';
+        return 'todo';
+      }),
+    [entries, index, snapshots, total],
+  );
+  const canPrev = index > 0 && !busy && !actionBusy;
+  const canUndoCurrent = Boolean(graded) && canUndo && currentEntry?.slotId === latestAnsweredSlotId;
+
   const stem = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     if (phase === 'test') stem.current?.focus();
   }, [phase, position]);
+
   // Set synchronously: two taps in one frame both see busy === false.
   const sending = useRef(false);
   // One request key per card answer, reused if Check is sent again.
   const answerKey = useRef<string | null>(null);
+
+  function goToIndex(targetIndex: number) {
+    if (targetIndex < 0 || targetIndex >= entries.length || targetIndex === index || sending.current || actionBusy) {
+      return;
+    }
+    const targetEntry = entries[targetIndex];
+    if (!targetEntry) return;
+
+    if (currentEntry && !graded) {
+      draftsRef.current[currentEntry.slotId] = {
+        selected: [...selected],
+        eliminated: [...eliminated],
+        confidence,
+        phase: phase === 'read' ? 'read' : 'test',
+      };
+    }
+
+    answerKey.current = null;
+    setError(null);
+    setSkippable(false);
+    setActionBanner(null);
+    setDeferredCard(null);
+    session.resetForNextQuestion();
+
+    const cached = snapshots[targetEntry.slotId];
+    if (cached) {
+      setSelected([...cached.selected]);
+      setEliminated([...cached.eliminated]);
+      setConfidence(cached.confidence);
+      setGraded(cached.reveal);
+      session.setSyncState('saved');
+      setPhase('test');
+    } else {
+      const draft = draftsRef.current[targetEntry.slotId];
+      setSelected(draft ? [...draft.selected] : []);
+      setEliminated(draft ? [...draft.eliminated] : []);
+      setConfidence(draft ? draft.confidence : null);
+      setGraded(null);
+      setPhase(draft ? draft.phase : 'read');
+    }
+    setIndex(targetIndex);
+  }
+
   async function check(overrideConfidence?: Confidence) {
     const effectiveConfidence = overrideConfidence ?? confidence;
     const canSubmit = !skippable && selected.length > 0 && (!card?.askConfidence || effectiveConfidence !== null);
-    if (!card || !canSubmit || sending.current) return;
+    if (!card || !currentEntry || !canSubmit || sending.current) return;
     sending.current = true;
     setBusy(true);
     setError(null);
     setActionBanner(null);
     setDeferredCard(null);
     answerKey.current ??= newRequestKey();
+    const resolvedConfidence = card.askConfidence ? effectiveConfidence : null;
     const payload = {
       requestKey: answerKey.current,
       itemId: card.itemId,
       versionId: card.versionId,
       selectedIndices: selected,
-      confidence: card.askConfidence ? effectiveConfidence : null,
+      confidence: resolvedConfidence,
       mode: card.mode,
     };
     const r = await act.answerAction(payload);
     sending.current = false;
     setBusy(false);
     if (!session.applyAnswerResult(payload, r, {setError, setSkippable}) || !r.ok) return;
+    delete draftsRef.current[currentEntry.slotId];
+    setSnapshots((prev) => ({
+      ...prev,
+      [currentEntry.slotId]: {
+        selected: [...selected],
+        eliminated: [...eliminated],
+        confidence: resolvedConfidence,
+        reveal: r.data,
+      },
+    }));
     setGraded(r.data);
     setCanUndo(true);
+    setLatestAnsweredSlotId(currentEntry.slotId);
   }
 
   async function next(preservedBanner?: SessionActionBannerData) {
     if (sending.current) return;
+    if (!preservedBanner && index < entries.length - 1) {
+      goToIndex(index + 1);
+      return;
+    }
     sending.current = true;
     setBusy(true);
     setError(null);
@@ -107,22 +236,29 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     setSkippable(false);
     setConfidence(null);
     setGraded(null);
-    setCanUndo(false);
     if (preservedBanner) {
       setActionBanner(preservedBanner);
     }
     if (!r.data.card) {
-      setCard(null);
       setPhase('done');
       return;
     }
-    setCard(r.data.card);
-    setPosition((p) => p + 1);
+    const nextSlotId = nextSlotIdRef.current++;
+    const nextEntry: StudySessionEntry = {slotId: nextSlotId, card: r.data.card};
+    const replacingUnansweredDeferred = Boolean(preservedBanner && currentEntry && !snapshots[currentEntry.slotId]);
+    if (replacingUnansweredDeferred) {
+      delete draftsRef.current[currentEntry!.slotId];
+      setEntries((prev) => prev.map((entry, i) => (i === index ? nextEntry : entry)));
+    } else {
+      const nextIndex = entries.length;
+      setEntries((prev) => [...prev, nextEntry]);
+      setIndex(nextIndex);
+    }
     setPhase('read');
   }
 
   async function undo() {
-    if (!card || !graded || !canUndo || sending.current || actionBusy) return;
+    if (!card || !currentEntry || !graded || !canUndoCurrent || sending.current || actionBusy) return;
     sending.current = true;
     setActionBusy('undo');
     setError(null);
@@ -138,6 +274,12 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
       session.resetForNextQuestion();
       setGraded(null);
       setCanUndo(false);
+      setLatestAnsweredSlotId(null);
+      setSnapshots((prev) => {
+        const updated = {...prev};
+        delete updated[currentEntry.slotId];
+        return updated;
+      });
       setPreviewReload((n) => n + 1);
       const msg = 'Last answer undone. Choose again.';
       setActionBanner({kind: 'notice', message: msg});
@@ -155,21 +297,35 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     setError(null);
     try {
       const r = deferredCard.kind === 'paused'
-        ? await act.unsuspendItemAction(deferredCard.card.itemId)
-        : await act.unburyItemAction(deferredCard.card.itemId);
+        ? await act.unsuspendItemAction(deferredCard.entry.card.itemId)
+        : await act.unburyItemAction(deferredCard.entry.card.itemId);
       if (!r.ok) {
         setError(r.message);
         return;
       }
       answerKey.current = null;
       session.resetForNextQuestion();
-      setCard(deferredCard.card);
-      setPosition(deferredCard.position);
-      setPhase(deferredCard.phase);
-      setSelected([]);
-      setConfidence(null);
-      setGraded(null);
-      setCanUndo(false);
+      setEntries((prev) => {
+        if (deferredCard.index < prev.length) {
+          return prev.map((entry, i) => (i === deferredCard.index ? deferredCard.entry : entry));
+        }
+        return [...prev, deferredCard.entry];
+      });
+      setIndex(deferredCard.index);
+      const cached = snapshots[deferredCard.entry.slotId];
+      if (cached) {
+        setSelected([...cached.selected]);
+        setEliminated([...cached.eliminated]);
+        setConfidence(cached.confidence);
+        setGraded(cached.reveal);
+        setPhase('test');
+      } else {
+        setSelected([]);
+        setEliminated([]);
+        setConfidence(null);
+        setGraded(null);
+        setPhase(deferredCard.phase);
+      }
       setSkippable(false);
       setDeferredCard(null);
       const msg = 'Card restored.';
@@ -182,7 +338,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
   }
 
   async function defer(kind: DeferActionKind) {
-    if (!card) return;
+    if (!card || !currentEntry) return;
     await deferPracticeItem({
       kind,
       itemId: card.itemId,
@@ -196,8 +352,8 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
       onSuccess: async ({bannerKind, banner}) => {
         setDeferredCard({
           kind: bannerKind,
-          card,
-          position,
+          entry: currentEntry,
+          index,
           phase: phase === 'test' ? 'test' : 'read',
         });
         setActionBanner(banner);
@@ -206,18 +362,18 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     });
   }
 
-  function selectOption(index: number) {
+  function selectOption(indexToToggle: number) {
     if (!card || graded || answerKey.current) return;
-    const next = applyOptionSelection(selected, eliminated, index, card.selectionKind === 'multiple');
-    setSelected(next.selected);
-    setEliminated(next.eliminated);
+    const nextState = applyOptionSelection(selected, eliminated, indexToToggle, card.selectionKind === 'multiple');
+    setSelected(nextState.selected);
+    setEliminated(nextState.eliminated);
   }
 
-  function toggleEliminate(index: number) {
+  function toggleEliminate(indexToToggle: number) {
     if (!card || graded || answerKey.current) return;
-    const next = applyOptionElimination(selected, eliminated, index);
-    setSelected(next.selected);
-    setEliminated(next.eliminated);
+    const nextState = applyOptionElimination(selected, eliminated, indexToToggle);
+    setSelected(nextState.selected);
+    setEliminated(nextState.eliminated);
   }
 
   const session = usePracticeSession({
@@ -234,7 +390,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     onSelectOption: selectOption,
     onEliminateOption: toggleEliminate,
     onSelectConfidence: (value) => {
-      if (!answerKey.current) setConfidence(value);
+      if (!graded && !answerKey.current) setConfidence(value);
     },
     onCheck: () => {
       void check();
@@ -254,7 +410,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     hasSelection: selected.length > 0,
     locked: Boolean(answerKey.current),
     canAskConfidence: Boolean(card?.askConfidence),
-    canUndo: Boolean(graded) && canUndo && !actionBusy,
+    canUndo: canUndoCurrent && !actionBusy,
     canBury: !actionBusy,
     canSuspend: !actionBusy,
     onStartTest: () => setPhase('test'),
@@ -266,6 +422,9 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     },
     onSubmit: () => { void check(); },
     onNext: () => { void next(); },
+    onPrev: () => {
+      if (canPrev) goToIndex(index - 1);
+    },
     onUndo: () => { void undo(); },
     onBury: () => { void defer('bury'); },
     onSuspend: () => { void defer('suspend'); },
@@ -312,13 +471,28 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
   const provenance = <ReviewProvenance basis={phase === 'read' ? (card.card.reviewBasis ?? null) : card.reviewBasis} />;
 
   if (phase === 'read') {
+    const readHistoryPanel = (
+      <LazyPanelBoundary label="Scheduling and history" onRetry={retryHistoryPanel}>
+        <HistoryPanel key={card.itemId} itemId={card.itemId} act={act} />
+      </LazyPanelBoundary>
+    );
     return (
       <>
         <div className="student-stack focus-session">
-          <FocusHeader label="Study progress" done={position - 1} total={position - 1 + card.queueRemaining} mode="study" />
+          <FocusHeader
+            label="Study progress"
+            done={answeredCount}
+            current={index}
+            total={total}
+            navigableStart={0}
+            navigableCount={entries.length}
+            segmentStates={segmentStates}
+            onSelectQuestion={goToIndex}
+            mode="study"
+          />
           <div className="student-card-head">
             <p className="ui-caption student-muted">
-              Card {position} of {position - 1 + card.queueRemaining}
+              Card {position} of {total}
             </p>
             <div className="student-card-tags">
               <Tag>{card.subject}</Tag>
@@ -362,8 +536,18 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
           actionBusy={actionBusy}
           onBury={() => void defer('bury')}
           onSuspend={() => void defer('suspend')}
+          historyOpen={session.historyOpen}
+          onToggleHistory={session.toggleHistory}
+          historyPanel={readHistoryPanel}
+          sheetResetKey={card.itemId}
+          preview={preview}
+          canPrev={canPrev}
+          onPrev={() => goToIndex(index - 1)}
           primaryLabel="I’ve read it. Test me"
-          onPrimary={() => setPhase('test')}
+          onPrimary={() => {
+            if (session.historyOpen) session.toggleHistory();
+            setPhase('test');
+          }}
         />
       </>
     );
@@ -372,9 +556,13 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
   return (
     <PracticeSessionShell
       headerLabel="Study progress"
-      done={graded ? position : position - 1}
-      current={position - 1}
-      total={position - 1 + card.queueRemaining}
+      done={answeredCount}
+      current={index}
+      total={total}
+      navigableStart={0}
+      navigableCount={entries.length}
+      segmentStates={segmentStates}
+      onSelectQuestion={goToIndex}
       mode="study"
       srHeading={card.title}
       subject={card.subject}
@@ -399,11 +587,11 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
       confidence={confidence}
       onSelect={selectOption}
       onToggleEliminate={toggleEliminate}
-      onChangeHighlights={(next) => {
-        session.updateStemHighlights(card.itemId, card.versionId, next);
+      onChangeHighlights={(nextHighlights) => {
+        session.updateStemHighlights(card.itemId, card.versionId, nextHighlights);
       }}
-      onChangeRationaleHighlights={(optionIndex, next) => {
-        session.updateRationaleHighlights(card.itemId, card.versionId, optionIndex, next);
+      onChangeRationaleHighlights={(optionIndex, nextHighlights) => {
+        session.updateRationaleHighlights(card.itemId, card.versionId, optionIndex, nextHighlights);
       }}
       onAddToNote={(snippet, currentDraft) => {
         void session.appendToNote(card.itemId, snippet, currentDraft);
@@ -411,7 +599,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
       noteCaptureNotice={session.noteCaptureNotice}
       noteAppendRequest={session.noteAppendRequest}
       onConfidence={(value) => {
-        if (answerKey.current) return;
+        if (graded || answerKey.current) return;
         setConfidence(value);
       }}
       reveal={graded}
@@ -434,7 +622,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
         setActionBanner(null);
         setDeferredCard(null);
       }}
-      canUndo={Boolean(graded) && canUndo}
+      canUndo={canUndoCurrent}
       canBury
       canSuspend
       actionBusy={actionBusy}
@@ -448,6 +636,8 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
         </Button>
       }
       busy={busy}
+      canPrev={canPrev}
+      onPrev={() => goToIndex(index - 1)}
       onCheck={() => void check()}
       onNext={() => void next()}
       nextLabel={skippable ? 'Refresh card' : 'Next card'}

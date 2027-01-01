@@ -171,6 +171,26 @@ export const previewActions: StudentActions = {
   },
   prefetchDailyPackAction: async () => ({ok: true, data: {items: [], doneToday: 0, size: 20, emptyReason: null}}),
   previewIntervalsAction: async () => ({ok: true, data: {sure: 3, unsure: 2, guess: 1, wrong: 1, sameDay: false}}),
+  cardHistoryAction: async (itemId) => ({
+    ok: true,
+    data: {
+      itemId,
+      today: '2026-12-29',
+      schedule: {
+        intervalDays: 6,
+        dueOn: '2027-01-04',
+        reps: 4,
+        lapses: 1,
+        lastAt: '2026-12-29T09:15:00.000Z',
+      },
+      attempts: [
+        {createdAt: '2026-12-29T09:15:00.000Z', correct: true, confidence: 'sure', mode: 'retest'},
+        {createdAt: '2026-12-26T08:40:00.000Z', correct: true, confidence: 'unsure', mode: 'retest'},
+        {createdAt: '2026-12-24T14:20:00.000Z', correct: false, confidence: 'unsure', mode: 'practice'},
+        {createdAt: '2026-12-20T11:05:00.000Z', correct: true, confidence: 'sure', mode: 'retest'},
+      ],
+    },
+  }),
   undoLastAttemptAction: async (input) => {
     await wait();
     return {

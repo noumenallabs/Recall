@@ -371,6 +371,10 @@ export async function getQuestionNotesAction(itemIds:string[]|null=null){
  }
  return run(()=>traps.getQuestionNotes(itemIds));
 }
+export async function cardHistoryAction(itemId:string){
+ if(!uuid.test(itemId))return {ok:false,message:'Invalid item.'} as const;
+ return run(()=>traps.cardHistory(itemId));
+}
 export async function saveQuestionHighlightsAction(itemId:string,versionId:string,highlights:QuestionHighlights){
  if(!uuid.test(itemId)||!uuid.test(versionId)||!highlights||typeof highlights!=='object')
   return {ok:false,message:'Invalid highlights.'} as const;

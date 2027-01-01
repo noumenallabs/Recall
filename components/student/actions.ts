@@ -9,6 +9,7 @@ import {
   bankPageAction,
   bankSourceCountsAction,
   buryItemAction,
+  cardHistoryAction,
   unburyItemAction,
   createCustomRunAction,
   createBookmarkTagAction,
@@ -78,6 +79,7 @@ const serverActions = {
   answerAction,
   prefetchDailyPackAction,
   previewIntervalsAction,
+  cardHistoryAction,
   undoLastAttemptAction,
   buryItemAction,
   unburyItemAction,
@@ -195,7 +197,8 @@ function resilient<A extends unknown[], R>(name: string, action: (...args: A) =>
       NO_RETRY.has(name) ||
       name === 'saveQuestionHighlightsAction' ||
       name === 'updateCustomRunAction' ||
-      name === 'searchBankQuestionsAction',
+      name === 'searchBankQuestionsAction' ||
+      name === 'cardHistoryAction',
   });
 }
 
