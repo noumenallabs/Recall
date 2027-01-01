@@ -37,7 +37,7 @@ export type TodayTrapSummary={studyableTraps:number;latestGt:LatestGtSummary|nul
 export type SettingsCounts={conceptCount:number;pausedCount:number;ankiPools?:AnkiPoolCounts;bookmarkTags?:AnkiBookmarkTagOption[];untaggedSavedCount?:number};
 export type Overview={concepts:ConceptRow[];gts:GtRow[];prefs:Prefs|null};
 export type StudyCard={conceptId:string;title:string;subject:string;card:{core:string;trap:string;itemId?:string;reviewBasis?:'ai'|'clinician'|null};mode:'practice'|'retest';
- itemId:string;versionId:string;selectionKind:'single'|'multiple';reviewedAt:string|null;stem:string;options:string[];askConfidence:boolean;queueRemaining:number;reviewBasis:'ai'|'clinician'|null};
+ itemId:string;versionId:string;selectionKind:'single'|'multiple';reviewedAt:string|null;stem:string;options:string[];askConfidence:boolean;queueRemaining:number;reviewBasis:'ai'|'clinician'|null;highlights?:QuestionHighlights|null};
 export type OptionShareData={attempts:number;correctPct:number;shares:{optionIndex:number;picks:number;pct:number}[]};
 export type StemFinding={start:number;end:number};
 export type Graded={correct:boolean;versionId:string;answerIndex:number|null;answerIndices:number[];dueOn:string|null;
@@ -54,7 +54,7 @@ export type AddEntriesBatchInput={conceptId:string|null;notListedSubject:string|
 export type AddEntriesBatchItemResult=
  |{requestKey:string|null;ok:true;id:string}
  |{requestKey:string|null;ok:false;error:string};
-export type HuntItem={itemId:string;versionId:string;selectionKind:'single'|'multiple';reviewedAt:string|null;conceptId:string;title:string;stem:string;options:string[];reviewBasis:'ai'|'clinician'|null};
+export type HuntItem={itemId:string;versionId:string;selectionKind:'single'|'multiple';reviewedAt:string|null;conceptId:string;title:string;stem:string;options:string[];reviewBasis:'ai'|'clinician'|null;highlights?:QuestionHighlights|null};
 export type Mode='practice'|'retest'|'hunt'|'daily'|'diagnostic'|'recheck';
 /** A question before it is answered: no key, no rationales. */
 export type QuizItem=HuntItem&{subject:string|null;intervalPreview?:IntervalPreview|null};

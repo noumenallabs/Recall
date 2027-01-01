@@ -143,6 +143,7 @@ export type UsePracticeSessionOptions = {
   active: boolean;
   itemId: string | null;
   versionId?: string | null;
+  initialHighlights?: QuestionHighlights | null;
   optionCount: number;
   askConfidence: boolean;
   selectedCount: number;
@@ -185,6 +186,7 @@ export function usePracticeSession({
   active,
   itemId,
   versionId = null,
+  initialHighlights,
   optionCount,
   askConfidence,
   selectedCount,
@@ -236,6 +238,7 @@ export function usePracticeSession({
     active,
     itemId,
     versionId,
+    initialHighlights,
     preview,
   });
   const [queuedCount, setQueuedCount] = useState(0);
