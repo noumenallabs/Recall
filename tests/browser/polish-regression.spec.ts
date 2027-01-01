@@ -1629,3 +1629,128 @@ test.describe('Bank Saved and Notes card header mobile stacking', () => {
     }
   }
 });
+
+test.describe('FocusHeader narrow-viewport two-row grid layout', () => {
+  for (const width of [360, 479]) {
+    for (const scenario of [
+      {label: 'continuous bar (>25Q)', path: '/preview/practice?size=30', trackSelector: '.q2-header__bar'},
+      {label: 'segmented track (<=25Q)', path: '/preview/practice', trackSelector: '.q2-header__segments'},
+    ]) {
+      test(`${width}px ${scenario.label} renders two-row grid with wide progress track, explicit .q2-nav, and zero overflow`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({width, height: 780});
+        await page.goto(scenario.path);
+
+        const header = page.locator('.q2-header');
+        await expect(header).toBeVisible();
+        await expect(header).toHaveClass(/\bq2-header--two-row\b/);
+
+        const metrics = await page.evaluate((trackSelector) => {
+          const headerEl = document.querySelector('.q2-header')!;
+          const closeEl = headerEl.querySelector(':scope > .q2-header__close')!;
+          const actionsEl = headerEl.querySelector(':scope > .q2-header__actions')!;
+          const trackEl = headerEl.querySelector(`:scope > ${trackSelector}`)!;
+          const navEl = headerEl.querySelector(':scope > .q2-nav')!;
+          const timerEl = headerEl.querySelector(':scope > .q2-header__timer')!;
+          const triggerEl = navEl.querySelector('.q2-header__count-trigger')!;
+
+          const rect = (el: Element) => {
+            const r = el.getBoundingClientRect();
+            return {left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height};
+          };
+          const intersects = (
+            a: {left: number; right: number; top: number; bottom: number},
+            b: {left: number; right: number; top: number; bottom: number},
+          ) =>
+            Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) *
+            Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+
+          const close = rect(closeEl);
+          const actions = rect(actionsEl);
+          const track = rect(trackEl);
+          const nav = rect(navEl);
+          const timer = rect(timerEl);
+          const trigger = rect(triggerEl);
+
+          return {
+            display: getComputedStyle(headerEl).display,
+            close,
+            actions,
+            track,
+            nav,
+            timer,
+            trigger,
+            overlapCloseActions: intersects(close, actions),
+            overlapTrackNav: intersects(track, nav),
+            overlapNavTimer: intersects(nav, timer),
+            overlapTrackTimer: intersects(track, timer),
+            docOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+            headerOverflow: headerEl.scrollWidth - headerEl.clientWidth,
+          };
+        }, scenario.trackSelector);
+
+        expect(metrics.display).toBe('grid');
+        expect(metrics.docOverflow).toBeLessThanOrEqual(0);
+        expect(metrics.headerOverflow).toBeLessThanOrEqual(0);
+
+        // Row 1: close button on left, actions on right, zero overlap, >= 44px touch targets
+        expect(metrics.close.height).toBeGreaterThanOrEqual(44);
+        expect(metrics.actions.height).toBeGreaterThanOrEqual(44);
+        expect(metrics.close.right).toBeLessThanOrEqual(metrics.actions.left);
+        expect(metrics.overlapCloseActions).toBe(0);
+
+        // Row 2: progress track, navigator pill, and timer pill sit below row 1
+        expect(metrics.track.top).toBeGreaterThanOrEqual(metrics.close.bottom);
+        expect(metrics.nav.top).toBeGreaterThanOrEqual(metrics.close.bottom);
+        expect(metrics.timer.top).toBeGreaterThanOrEqual(metrics.actions.bottom);
+
+        // Row 2 horizontal order and spacing: track -> nav -> timer with zero overlap
+        expect(metrics.track.width).toBeGreaterThan(100);
+        expect(metrics.track.right).toBeLessThanOrEqual(metrics.nav.left);
+        expect(metrics.nav.right).toBeLessThanOrEqual(metrics.timer.left);
+        expect(metrics.overlapTrackNav).toBe(0);
+        expect(metrics.overlapNavTimer).toBe(0);
+        expect(metrics.overlapTrackTimer).toBe(0);
+        expect(metrics.trigger.height).toBeGreaterThanOrEqual(44);
+      });
+    }
+  }
+
+  test('360px untimed study header stays single-row 56px flex without .q2-header--two-row', async ({page}) => {
+    await page.setViewportSize({width: 360, height: 780});
+    await page.goto('/preview/study');
+
+    const header = page.locator('.q2-header');
+    await expect(header).toBeVisible();
+    await expect(header).not.toHaveClass(/\bq2-header--two-row\b/);
+
+    const style = await header.evaluate((el) => ({
+      display: getComputedStyle(el).display,
+      height: el.getBoundingClientRect().height,
+      docOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    }));
+    expect(style.display).toBe('flex');
+    expect(Math.round(style.height)).toBe(56);
+    expect(style.docOverflow).toBeLessThanOrEqual(0);
+  });
+
+  test('480px practice?size=30 header stays single-row 56px flex', async ({page}) => {
+    await page.setViewportSize({width: 480, height: 780});
+    await page.goto('/preview/practice?size=30');
+
+    const header = page.locator('.q2-header');
+    await expect(header).toBeVisible();
+    await expect(header).toHaveClass(/\bq2-header--two-row\b/);
+
+    const style = await header.evaluate((el) => ({
+      display: getComputedStyle(el).display,
+      height: el.getBoundingClientRect().height,
+      docOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    }));
+    expect(style.display).toBe('flex');
+    expect(Math.round(style.height)).toBe(56);
+    expect(style.docOverflow).toBeLessThanOrEqual(0);
+  });
+});
+
