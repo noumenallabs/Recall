@@ -4,14 +4,11 @@ import {useCallback, useEffect, useRef, useState, type MouseEvent, type ReactNod
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import {Button, LinkButton} from '../ui/Button';
-import {useAnnouncer} from '../ui/LiveRegion';
 import type {Confidence, ConfidencePreview} from '../ui/ConfidenceStrip';
-import type {ContrastCard, Graded} from '../../lib/traps';
+import type {Graded} from '../../lib/traps';
 import type {TextRange} from '../../lib/question-tools';
 import type {SessionMode} from '../svg/ExamPrimitives';
-import {MissReasonGlyph} from '../svg/ExamPrimitives';
 import {formatReviewDue, getSubmitButtonLabel} from '../../lib/practice-session';
-import {shouldFetchContrastAfterMisses} from '../../lib/custom-runs';
 import {todayLocal} from './format';
 import {FocusHeader, type FocusSegmentState} from './FocusHeader';
 import {LazyPanelBoundary, preloadWhenOnline} from './LazyPanelBoundary';
@@ -30,6 +27,9 @@ const loadQuestionIssueForm = () =>
 const loadQuestionNoteEditor = () =>
   import('./QuestionNoteEditor').then((mod) => mod.QuestionNoteEditor);
 
+const loadMissPicker = () =>
+  import('./MissPicker').then((mod) => mod.MissPicker);
+
 const PanelLoading = () => (
   <p className="ui-small student-muted">
     Loading…
@@ -46,103 +46,13 @@ const LazyQuestionNoteEditor = dynamic(loadQuestionNoteEditor, {
   loading: PanelLoading,
 });
 
+const LazyMissPicker = dynamic(loadMissPicker, {
+  ssr: false,
+});
+
 const UUID_RE = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
 const localDate = (date?: string | null) =>
   date && /^\d{4}-\d{2}-\d{2}(?:$|T)/.test(date) ? date.slice(0, 10) : null;
-
-const REASONS = [
-  {value: 'didnt_know', label: 'Didn’t know'},
-  {value: 'mixed_up', label: 'Mixed it up'},
-  {value: 'misread', label: 'Misread'},
-  {value: 'trap', label: 'Fell for a trap'},
-] as const;
-
-/** After a wrong answer: 2x2 grid of one-tap reason chips. */
-export function MissPicker({
-  itemId,
-  conceptId,
-  act,
-  initialContrastCard,
-}: {
-  itemId: string;
-  conceptId?: string;
-  act: StudentActions;
-  confidence?: Confidence | null;
-  initialContrastCard?: ContrastCard | null;
-}) {
-  const {announceAssertive, announcePolite} = useAnnouncer();
-  const [picked, setPicked] = useState<string | null>(null);
-  const [note, setNote] = useState<string | null>(null);
-  const [contrast, setContrast] = useState<ContrastCard | null>(() => initialContrastCard ?? null);
-
-  // Rolling-deploy fallback: only fetch when the reveal payload omitted contrastCard.
-  useEffect(() => {
-    if (!shouldFetchContrastAfterMisses(initialContrastCard, conceptId) || !conceptId) return;
-    let alive = true;
-    void act.contrastCardAfterMissesAction(conceptId).then((c) => {
-      if (alive && c.ok && c.data) setContrast((prev) => prev ?? c.data);
-    });
-    return () => {
-      alive = false;
-    };
-  }, [act, conceptId, initialContrastCard]);
-
-  async function pick(reason: (typeof REASONS)[number]['value']) {
-    if (picked === reason) return;
-    const before = picked;
-    setPicked(reason);
-    setNote(null);
-    const r = await act.tagMissAction(itemId, reason);
-    if (!r.ok) {
-      const msg = `Not saved. ${r.message}`;
-      setPicked(before);
-      setNote(msg);
-      announceAssertive(msg);
-      return;
-    }
-    setNote('Noted.');
-    announcePolite('Noted.');
-    if (reason === 'mixed_up' && conceptId) {
-      const c = await act.contrastCardForConceptAction(conceptId);
-      if (c.ok && c.data) setContrast(c.data);
-    }
-  }
-
-  return (
-    <div className="q2-miss" role="group" aria-labelledby={`miss-${itemId}`}>
-      <p id={`miss-${itemId}`} className="q2-miss__title">
-        Why did you miss it? <span className="q2-miss__hint">One tap</span>
-      </p>
-      <div className="q2-miss__grid">
-        {REASONS.map((r) => (
-          <button
-            key={r.value}
-            type="button"
-            className="q2-miss__chip"
-            aria-pressed={picked === r.value}
-            onClick={() => void pick(r.value)}
-          >
-            <MissReasonGlyph reason={r.value} size={16} />
-            <span>{r.label}</span>
-          </button>
-        ))}
-      </div>
-      {note ? (
-        <p className="q2-miss__note">
-          {note}
-        </p>
-      ) : null}
-      {contrast ? (
-        <p className="ui-small">
-          Compare look-alikes:{' '}
-          <Link href={`/contrast/${contrast.cardId}`}>
-            {contrast.titleA} vs {contrast.titleB}
-          </Link>
-        </p>
-      ) : null}
-    </div>
-  );
-}
 
 export type PracticeSessionShellProps = {
   headerLabel: string;
@@ -402,6 +312,23 @@ export function PracticeSessionShell({
   );
 
   useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+
+    const warm = () => {
+      preloadWhenOnline(loadMissPicker);
+    };
+
+    if (typeof window.requestIdleCallback === 'function') {
+      const id = window.requestIdleCallback(warm, {timeout: 3000});
+      return () => window.cancelIdleCallback?.(id);
+    }
+
+    const timer = window.setTimeout(warm, 1500);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
     if (!reveal) return;
     if (onSaveNote) preloadWhenOnline(loadQuestionNoteEditor);
     if (canReport) preloadWhenOnline(loadQuestionIssueForm);
@@ -619,14 +546,16 @@ export function PracticeSessionShell({
         {afterQuestion}
 
         {reveal && !reveal.correct ? (
-          <MissPicker
-            key={itemId}
-            itemId={itemId}
-            conceptId={reveal.conceptId ?? conceptId}
-            act={act}
-            confidence={confidence}
-            initialContrastCard={reveal.contrastCard}
-          />
+          <LazyPanelBoundary label="Miss reason picker" silent>
+            <LazyMissPicker
+              key={itemId}
+              itemId={itemId}
+              conceptId={reveal.conceptId ?? conceptId}
+              act={act}
+              confidence={confidence}
+              initialContrastCard={reveal.contrastCard}
+            />
+          </LazyPanelBoundary>
         ) : null}
       </div>
 
@@ -679,49 +608,5 @@ export function PracticeSessionShell({
         onPrimary={deferredLocal && !reveal ? onNext : reveal ? onNext : onCheck}
       />
     </>
-  );
-}
-
-/** Shared completion / checkpoint summary layout across all practice modes. */
-export function PracticeSessionSummary({
-  headerLabel,
-  exitHref,
-  onExitClick,
-  exitNotice,
-  mode,
-  mark,
-  eyebrow,
-  heading,
-  children,
-  actions,
-  afterActions,
-}: {
-  headerLabel: string;
-  exitHref?: string;
-  onExitClick?: (e: MouseEvent<HTMLAnchorElement>) => void;
-  exitNotice?: string | null;
-  mode: SessionMode;
-  mark?: ReactNode;
-  eyebrow?: ReactNode;
-  heading: ReactNode;
-  children?: ReactNode;
-  actions?: ReactNode;
-  afterActions?: ReactNode;
-}) {
-  return (
-    <div className="student-stack focus-session">
-      <FocusHeader label={headerLabel} exitHref={exitHref} onExitClick={onExitClick} mode={mode} />
-      {exitNotice ? (
-        <p className="ui-small student-muted" role="status" aria-live="polite">
-          {exitNotice}
-        </p>
-      ) : null}
-      {mark}
-      {eyebrow}
-      <h1 className="student-h1">{heading}</h1>
-      {children}
-      {actions ? <div className="student-cta-group">{actions}</div> : null}
-      {afterActions}
-    </div>
   );
 }

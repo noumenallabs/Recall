@@ -350,17 +350,20 @@ test('targeted QuizFlow callers supply explicit origin metadata and BankSummary 
   );
 
   const quizFlow = src('components/student/QuizFlow.tsx');
+  const quizFlowSummaries = src('components/student/QuizFlowSummaries.tsx');
   assert.match(quizFlow, /resolveSessionExitHref\(\{[\s\S]*originHref:\s*origin\?\.href[\s\S]*pagedBackHref:\s*pagedRun\?\.backHref[\s\S]*bankBackHref:\s*bank\?\.backHref[\s\S]*backHref/);
   assert.match(quizFlow, /<PracticeSessionShell[\s\S]*exitHref=\{exitHref\}/);
-  assert.match(quizFlow, /if \(origin && !diagnosticMode\)\s*\{\s*return \(\s*<TargetedSummary/);
+  assert.match(quizFlow, /if \(origin && !diagnosticMode\)\s*\{\s*return \(\s*<LazyPanelBoundary[^>]*>\s*<TargetedSummary/);
   assert.match(
-    quizFlow,
+    quizFlowSummaries,
     /function TargetedSummary\([\s\S]*<PracticeSessionSummary[\s\S]*headerLabel=\{sessionTitle\}[\s\S]*exitHref=\{origin\.href\}[\s\S]*<LinkButton href=\{origin\.href\}[^>]*>[\s\S]*\{origin\.label\}[\s\S]*<\/LinkButton>/,
   );
   // BankSummary must not default nextHref to '/bank' or compute left = Infinity
   assert.doesNotMatch(quizFlow, /nextHref\s*=\s*'\/bank'/);
   assert.doesNotMatch(quizFlow, /Infinity/);
-  assert.match(quizFlow, /resolveBankSummaryNextBatch\(\{/);
+  assert.doesNotMatch(quizFlowSummaries, /nextHref\s*=\s*'\/bank'/);
+  assert.doesNotMatch(quizFlowSummaries, /Infinity/);
+  assert.match(quizFlowSummaries, /resolveBankSummaryNextBatch\(\{/);
 });
 
 test('CountdownPlanner uses Mark sheet card classes, DateField, swatch legends, and ui-num without legacy home/planner classes', () => {

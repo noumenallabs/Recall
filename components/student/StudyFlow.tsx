@@ -12,7 +12,8 @@ import {useStudentActions} from './actions-context';
 import {useReviewShortcuts} from './useReviewShortcuts';
 import {FocusHeader} from './FocusHeader';
 import {ReviewProvenance} from './ReviewProvenance';
-import {PracticeSessionShell, PracticeSessionSummary} from './PracticeSessionShell';
+import {PracticeSessionShell} from './PracticeSessionShell';
+import {PracticeSessionSummary} from './PracticeSessionSummary';
 import {PracticeStickyFooter} from './PracticeStickyFooter';
 import {SessionActionBanner, type SessionActionBannerData} from './SessionActionBanner';
 import {

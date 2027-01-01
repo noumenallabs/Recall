@@ -330,8 +330,8 @@ test('inline guest save sheet contracts on Home, FirstWeekList, session summarie
   const diagnosticPage = src('app/(student)/diagnostic/page.tsx');
   const today = src('components/student/Today.tsx');
   const firstWeek = src('components/student/FirstWeekList.tsx');
-  const quizFlow = src('components/student/QuizFlow.tsx');
-  const shell = src('components/student/PracticeSessionShell.tsx');
+  const quizFlowSummaries = src('components/student/QuizFlowSummaries.tsx');
+  const summaryShell = src('components/student/PracticeSessionSummary.tsx');
   const prompt = src('components/student/GuestSavePrompt.tsx');
   const settingsForm = src('components/student/SettingsForm.tsx');
 
@@ -360,10 +360,10 @@ test('inline guest save sheet contracts on Home, FirstWeekList, session summarie
   assert.match(firstWeek, /<GuestSaveSheet/);
   assert.match(firstWeek, /setEmailLinked\(true\)/);
 
-  // Requirement 4: QuizFlow renders GuestSaveSummaryStrip inside PracticeSessionSummary for daily and diagnostic modes only.
-  assert.match(shell, /afterActions\?: ReactNode/);
-  assert.match(quizFlow, /\(mode === 'daily' \|\| mode === 'diagnostic'\) && isAnonymous && canUpgradeEmail && !preview/);
-  assert.match(quizFlow, /<GuestSaveSummaryStrip \/>/);
+  // Requirement 4: QuizFlowSummaries renders GuestSaveSummaryStrip inside PracticeSessionSummary for daily and diagnostic modes only.
+  assert.match(summaryShell, /afterActions\?: ReactNode/);
+  assert.match(quizFlowSummaries, /\(mode === 'daily' \|\| mode === 'diagnostic'\) && isAnonymous && canUpgradeEmail && !preview/);
+  assert.match(quizFlowSummaries, /<GuestSaveSummaryStrip \/>/);
 
   // Requirement 5 & 6: GuestSavePrompt opens Sheet hosting GuestUpgradeForm and stores dismissal under profile-scoped recall. namespace.
   assert.match(prompt, /from '\.\.\/ui\/Sheet'/);
