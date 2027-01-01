@@ -3,6 +3,7 @@ import {ApkgError, buildApkgBuffer} from '../../../../../lib/anki-apkg';
 import {buildAnkiTsv} from '../../../../../lib/calibration';
 import {
   MAX_ANKI_EXPORT_CARDS,
+  capAnkiExportCount,
   parseAnkiExportSources,
   parseAnkiExportSubjects,
 } from '../../../../../lib/anki-export';
@@ -42,21 +43,37 @@ export async function GET(request?: Request) {
     return new Response('Not found', {status: 404, headers: {'cache-control': 'no-store'}});
   }
 
-  const cardCount = String(items.length);
+  const summary = capAnkiExportCount(items.length);
+  const cardCount = String(summary.count);
   if (format === 'count') {
+    return Response.json(summary, {
+      headers: {
+        'x-recall-card-count': cardCount,
+        'cache-control': 'no-store',
+      },
+    });
+  }
+
+  if (summary.count === 0) {
     return Response.json(
-      {count: items.length},
       {
+        error: 'No cards match your current pool and filter selection.',
+        code: 'EMPTY_EXPORT',
+      },
+      {
+        status: 422,
         headers: {
-          'x-recall-card-count': cardCount,
+          'x-recall-card-count': '0',
           'cache-control': 'no-store',
         },
       },
     );
   }
 
+  const exportItems = summary.capped ? items.slice(0, MAX_ANKI_EXPORT_CARDS) : items;
+
   if (format === 'tsv') {
-    const tsv = buildAnkiTsv(items);
+    const tsv = buildAnkiTsv(exportItems);
     return new Response(tsv, {
       headers: {
         'content-type': 'text/tab-separated-values; charset=utf-8',
@@ -69,7 +86,7 @@ export async function GET(request?: Request) {
 
   let apkg: Buffer;
   try {
-    apkg = await buildApkgBuffer(items, {deckName: 'Recall Traps', signal: request?.signal});
+    apkg = await buildApkgBuffer(exportItems, {deckName: 'Recall Traps', signal: request?.signal});
   } catch (err) {
     if (err instanceof ApkgError && err.code === 'QUEUE_FULL') {
       return Response.json(

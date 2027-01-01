@@ -290,7 +290,11 @@ test('shared verified role, export handlers, and pipelined /review eliminate red
   resetRequestCache();
   resetCounters();
   const ankiRes = await exportAnkiMod.GET(new Request('http://localhost/settings/export/anki?format=tsv'));
-  assert.equal(ankiRes.status, 200);
+  assert.equal(ankiRes.status, 422);
+  assert.deepEqual(await ankiRes.json(), {
+    error: 'No cards match your current pool and filter selection.',
+    code: 'EMPTY_EXPORT',
+  });
   assert.equal(ankiRes.headers.get('cache-control'), 'no-store');
   assert.equal(harness.reviewCheckouts, 1, 'Anki export should use 1 reviewDb checkout for student');
   assert.equal(

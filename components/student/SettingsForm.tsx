@@ -1,6 +1,6 @@
 'use client';
 
-import {useEffect, useMemo, useRef, useState, useSyncExternalStore} from 'react';
+import {Fragment, useEffect, useMemo, useRef, useState, useSyncExternalStore} from 'react';
 import type {ReactNode} from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
@@ -27,10 +27,14 @@ import type {
 } from '../../lib/traps';
 import {
   ANKI_EXPORT_POOL_META,
+  MAX_ANKI_EXPORT_CARDS,
   buildAnkiExportQueryParams,
+  capAnkiExportCount,
   defaultSelectedAnkiPools,
   filterPreviewAnkiItems,
   normalizeAnkiPoolCounts,
+  parseAnkiExportError,
+  type AnkiExportCountSummary,
 } from '../../lib/anki-export';
 import {
   examMeta,
@@ -297,10 +301,19 @@ export function SettingsForm({
   );
   const [ankiSubject, setAnkiSubject] = useState<string>('all');
   const [ankiBookmarkTag, setAnkiBookmarkTag] = useState<string>('all');
-  const [ankiLiveCount, setAnkiLiveCount] = useState<number | null>(null);
+  const [ankiLiveCount, setAnkiLiveCount] = useState<(AnkiExportCountSummary & {query: string}) | null>(null);
   const [ankiCountLoading, setAnkiCountLoading] = useState(false);
-  const [ankiExportNotice, setAnkiExportNotice] = useState<string | null>(null);
+  const [ankiCountError, setAnkiCountError] = useState<string | null>(null);
+  const [ankiCountRetrySeq, setAnkiCountRetrySeq] = useState(0);
+  const [ankiExportNotice, setAnkiExportNotice] = useState<{
+    tone: 'ok' | 'warn' | 'error';
+    text: string;
+    retryFormat?: 'apkg' | 'tsv';
+  } | null>(null);
   const [ankiExporting, setAnkiExporting] = useState<'apkg' | 'tsv' | null>(null);
+
+  const savedAnkiPoolSelected = selectedAnkiPools.includes('saved');
+  const effectiveAnkiBookmarkTag = savedAnkiPoolSelected ? ankiBookmarkTag : 'all';
 
   const previewExportPoolItems = useMemo<AnkiExportItem[]>(() => {
     if (ankiPreviewItems && ankiPreviewItems.length > 0) {
@@ -324,29 +337,29 @@ export function SettingsForm({
     return filterPreviewAnkiItems(previewExportPoolItems, {
       sources: selectedAnkiPools,
       subject: ankiSubject,
-      bookmarkTag: ankiBookmarkTag,
+      bookmarkTag: effectiveAnkiBookmarkTag,
     });
-  }, [preview, previewExportPoolItems, selectedAnkiPools, ankiSubject, ankiBookmarkTag]);
+  }, [preview, previewExportPoolItems, selectedAnkiPools, ankiSubject, effectiveAnkiBookmarkTag]);
 
   const isDefaultAllNonEmptySelected = useMemo(() => {
-    if (ankiSubject !== 'all' || ankiBookmarkTag !== 'all') return false;
+    if (ankiSubject !== 'all' || effectiveAnkiBookmarkTag !== 'all') return false;
     if (selectedAnkiPools.length !== allNonEmptyAnkiPools.length) return false;
     const set = new Set(selectedAnkiPools);
     return allNonEmptyAnkiPools.every((p) => set.has(p));
-  }, [ankiSubject, ankiBookmarkTag, selectedAnkiPools, allNonEmptyAnkiPools]);
+  }, [ankiSubject, effectiveAnkiBookmarkTag, selectedAnkiPools, allNonEmptyAnkiPools]);
 
-  const exactLocalAnkiCount = useMemo<number | null>(() => {
+  const exactLocalAnkiCount = useMemo<AnkiExportCountSummary | null>(() => {
     if (preview) {
       if (ankiPreviewItems && ankiPreviewItems.length > 0) {
-        return filteredPreviewAnkiItems.length;
+        return capAnkiExportCount(filteredPreviewAnkiItems.length);
       }
-      if (isDefaultAllNonEmptySelected) return normalizedAnkiPools.totalUnique;
-      return filteredPreviewAnkiItems.length;
+      if (isDefaultAllNonEmptySelected) return capAnkiExportCount(normalizedAnkiPools.totalUnique);
+      return capAnkiExportCount(filteredPreviewAnkiItems.length);
     }
-    if (selectedAnkiPools.length === 0) return 0;
-    if (isDefaultAllNonEmptySelected) return normalizedAnkiPools.totalUnique;
-    if (ankiSubject === 'all' && ankiBookmarkTag === 'all' && selectedAnkiPools.length === 1) {
-      return normalizedAnkiPools[selectedAnkiPools[0]];
+    if (selectedAnkiPools.length === 0) return capAnkiExportCount(0);
+    if (isDefaultAllNonEmptySelected) return capAnkiExportCount(normalizedAnkiPools.totalUnique);
+    if (ankiSubject === 'all' && effectiveAnkiBookmarkTag === 'all' && selectedAnkiPools.length === 1) {
+      return capAnkiExportCount(normalizedAnkiPools[selectedAnkiPools[0]]);
     }
     return null;
   }, [
@@ -357,7 +370,7 @@ export function SettingsForm({
     normalizedAnkiPools,
     selectedAnkiPools,
     ankiSubject,
-    ankiBookmarkTag,
+    effectiveAnkiBookmarkTag,
   ]);
 
   const ankiQueryString = useMemo(
@@ -365,31 +378,60 @@ export function SettingsForm({
       buildAnkiExportQueryParams({
         sources: selectedAnkiPools,
         subject: ankiSubject,
-        bookmarkTag: ankiBookmarkTag,
+        bookmarkTag: effectiveAnkiBookmarkTag,
       }),
-    [selectedAnkiPools, ankiSubject, ankiBookmarkTag],
+    [selectedAnkiPools, ankiSubject, effectiveAnkiBookmarkTag],
   );
 
   useEffect(() => {
     if (preview || !ankiOpen || exactLocalAnkiCount !== null) {
       setAnkiLiveCount(null);
       setAnkiCountLoading(false);
+      setAnkiCountError(null);
       return;
     }
     const controller = new AbortController();
+    setAnkiLiveCount(null);
+    setAnkiCountError(null);
     setAnkiCountLoading(true);
+    announcePolite('Updating card count...');
     fetch(`/settings/export/anki?format=count&${ankiQueryString}`, {
       cache: 'no-store',
       signal: controller.signal,
     })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: {count?: number} | null) => {
-        if (!controller.signal.aborted && data && typeof data.count === 'number') {
-          setAnkiLiveCount(data.count);
+      .then(async (res) => {
+        if (!res.ok) {
+          throw new Error(`Count lookup failed (${res.status})`);
+        }
+        return (await res.json()) as {count?: number; totalMatching?: number; capped?: boolean};
+      })
+      .then((data) => {
+        if (controller.signal.aborted) return;
+        if (data && typeof data.count === 'number' && Number.isFinite(data.count)) {
+          const count = Math.max(0, Math.min(MAX_ANKI_EXPORT_CARDS, Math.floor(data.count)));
+          const totalMatching =
+            typeof data.totalMatching === 'number' && Number.isFinite(data.totalMatching)
+              ? Math.max(count, Math.floor(data.totalMatching))
+              : count;
+          const capped = typeof data.capped === 'boolean' ? data.capped : totalMatching > MAX_ANKI_EXPORT_CARDS;
+          setAnkiLiveCount({query: ankiQueryString, count, totalMatching, capped});
+          if (capped && totalMatching > MAX_ANKI_EXPORT_CARDS) {
+            announcePolite(
+              `Exports first ${fmtCount(count)} of ${fmtCount(totalMatching)} matching cards.`,
+            );
+          } else {
+            announcePolite(`${fmtCount(count)} unique ${count === 1 ? 'card' : 'cards'} selected.`);
+          }
+        } else {
+          setAnkiCountError('Could not update card count.');
+          announceAssertive('Could not update card count.');
         }
       })
-      .catch(() => {
-        // Keep fallback estimate on transient error.
+      .catch((err) => {
+        if (controller.signal.aborted) return;
+        if (err instanceof DOMException && err.name === 'AbortError') return;
+        setAnkiCountError('Could not update card count.');
+        announceAssertive('Could not update card count.');
       })
       .finally(() => {
         if (!controller.signal.aborted) {
@@ -397,14 +439,33 @@ export function SettingsForm({
         }
       });
     return () => controller.abort();
-  }, [preview, ankiOpen, exactLocalAnkiCount, ankiQueryString]);
+  }, [preview, ankiOpen, exactLocalAnkiCount, ankiQueryString, ankiCountRetrySeq, announcePolite, announceAssertive]);
 
-  const ankiSelectedCount = useMemo(() => {
+  const activeAnkiLiveCount =
+    ankiLiveCount && ankiLiveCount.query === ankiQueryString ? ankiLiveCount : null;
+  const ankiCountPending =
+    !preview && ankiOpen && exactLocalAnkiCount === null && activeAnkiLiveCount === null && ankiCountError === null;
+  const ankiCountUpdating = ankiCountLoading || ankiCountPending;
+
+  const ankiSelectedSummary = useMemo<AnkiExportCountSummary | null>(() => {
     if (exactLocalAnkiCount !== null) return exactLocalAnkiCount;
-    if (ankiLiveCount !== null) return ankiLiveCount;
-    const sum = selectedAnkiPools.reduce((acc, pool) => acc + normalizedAnkiPools[pool], 0);
-    return Math.min(normalizedAnkiPools.totalUnique, sum);
-  }, [exactLocalAnkiCount, ankiLiveCount, selectedAnkiPools, normalizedAnkiPools]);
+    if (activeAnkiLiveCount !== null) {
+      return {
+        count: activeAnkiLiveCount.count,
+        totalMatching: activeAnkiLiveCount.totalMatching,
+        capped: activeAnkiLiveCount.capped,
+      };
+    }
+    return null;
+  }, [exactLocalAnkiCount, activeAnkiLiveCount]);
+
+  const ankiSelectedCount = ankiSelectedSummary?.count ?? 0;
+  const ankiExportDisabled =
+    ankiExporting !== null ||
+    ankiCountUpdating ||
+    Boolean(ankiCountError) ||
+    ankiSelectedSummary === null ||
+    ankiSelectedCount === 0;
 
   const ankiSubjectOptions = useMemo(() => {
     const set = new Set<string>();
@@ -1048,13 +1109,13 @@ export function SettingsForm({
   }
 
   async function handleExportApkg() {
-    if (ankiExporting) return;
+    if (ankiExporting || ankiCountUpdating || ankiCountError) return;
     if (ankiSelectedCount === 0) {
       const msg =
         normalizedAnkiPools.totalUnique === 0
           ? 'Practice QBank questions, save bookmarks, add notes, or log a trap before exporting to Anki.'
           : 'Select at least one non-empty pool before exporting to Anki.';
-      setAnkiExportNotice(msg);
+      setAnkiExportNotice({tone: 'error', text: msg});
       announcePolite(msg);
       return;
     }
@@ -1066,24 +1127,49 @@ export function SettingsForm({
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
             body: JSON.stringify({
-              items: filteredPreviewAnkiItems,
-              concepts: filteredPreviewAnkiItems,
+              items: filteredPreviewAnkiItems.slice(0, MAX_ANKI_EXPORT_CARDS),
+              concepts: filteredPreviewAnkiItems.slice(0, MAX_ANKI_EXPORT_CARDS),
               deckName: 'Recall Traps',
             }),
           })
         : await fetch(`/settings/export/anki?${ankiQueryString}`, {cache: 'no-store'});
       if (!response.ok) {
-        throw new Error('export failed');
+        const parsed = await parseAnkiExportError(
+          response,
+          'Could not generate the .apkg deck. Try downloading the .tsv option instead.',
+        );
+        if (response.status === 503 || parsed.code === 'QUEUE_FULL') {
+          const text = parsed.recovery
+            ? parsed.retryAfterSeconds && !/\b\d+\s*(?:s|sec|second)/i.test(parsed.recovery)
+              ? `${parsed.recovery} Try again in ${parsed.retryAfterSeconds} seconds, or download .tsv immediately.`
+              : `${parsed.recovery} Or download .tsv immediately.`
+            : `Deck builder is busy right now. Wait ${parsed.retryAfterSeconds ?? 5} seconds and retry .apkg, or download .tsv immediately.`;
+          setAnkiExportNotice({tone: 'warn', text, retryFormat: 'apkg'});
+          announceAssertive(text);
+          return;
+        }
+        if (response.status === 422 && parsed.code === 'EMPTY_EXPORT') {
+          if (!preview && exactLocalAnkiCount === null) {
+            setAnkiLiveCount({query: ankiQueryString, count: 0, totalMatching: 0, capped: false});
+          }
+          setAnkiExportNotice({tone: 'error', text: parsed.error});
+          announceAssertive(parsed.error);
+          return;
+        }
+        const text = parsed.recovery ? `${parsed.error} ${parsed.recovery}` : parsed.error;
+        setAnkiExportNotice({tone: 'error', text});
+        announceAssertive(text);
+        return;
       }
       const blob = await response.blob();
       downloadBlob(blob, 'recall-traps.apkg');
       const count = exportedCardCount(response, ankiSelectedCount);
       const msg = `Downloaded recall-traps.apkg (${count} ${count === 1 ? 'card' : 'cards'}).`;
-      setAnkiExportNotice(msg);
+      setAnkiExportNotice({tone: 'ok', text: msg});
       announcePolite(msg);
     } catch {
       const msg = 'Could not generate the .apkg deck. Try downloading the .tsv option instead.';
-      setAnkiExportNotice(msg);
+      setAnkiExportNotice({tone: 'error', text: msg});
       announceAssertive(msg);
     } finally {
       setAnkiExporting(null);
@@ -1091,23 +1177,24 @@ export function SettingsForm({
   }
 
   async function handleExportTsv() {
-    if (ankiExporting) return;
+    if (ankiExporting || ankiCountUpdating || ankiCountError) return;
     if (ankiSelectedCount === 0) {
       const msg =
         normalizedAnkiPools.totalUnique === 0
           ? 'Practice QBank questions, save bookmarks, add notes, or log a trap before exporting to Anki.'
           : 'Select at least one non-empty pool before exporting to Anki.';
-      setAnkiExportNotice(msg);
+      setAnkiExportNotice({tone: 'error', text: msg});
       announcePolite(msg);
       return;
     }
     if (preview) {
       const {buildAnkiTsv} = await import('../../lib/calibration');
-      const tsv = buildAnkiTsv(filteredPreviewAnkiItems);
+      const previewItems = filteredPreviewAnkiItems.slice(0, MAX_ANKI_EXPORT_CARDS);
+      const tsv = buildAnkiTsv(previewItems);
       downloadBlob(new Blob([tsv], {type: 'text/tab-separated-values;charset=utf-8'}), 'recall-traps-anki.tsv');
-      const count = filteredPreviewAnkiItems.length;
+      const count = previewItems.length;
       const msg = `Downloaded recall-traps-anki.tsv (${count} ${count === 1 ? 'card' : 'cards'}).`;
-      setAnkiExportNotice(msg);
+      setAnkiExportNotice({tone: 'ok', text: msg});
       announcePolite(msg);
       return;
     }
@@ -1116,17 +1203,32 @@ export function SettingsForm({
     try {
       const response = await fetch(`/settings/export/anki?format=tsv&${ankiQueryString}`, {cache: 'no-store'});
       if (!response.ok) {
-        throw new Error('export failed');
+        const parsed = await parseAnkiExportError(
+          response,
+          'Could not generate the .tsv export. Please try again.',
+        );
+        if (response.status === 422 && parsed.code === 'EMPTY_EXPORT') {
+          if (exactLocalAnkiCount === null) {
+            setAnkiLiveCount({query: ankiQueryString, count: 0, totalMatching: 0, capped: false});
+          }
+          setAnkiExportNotice({tone: 'error', text: parsed.error});
+          announceAssertive(parsed.error);
+          return;
+        }
+        const text = parsed.recovery ? `${parsed.error} ${parsed.recovery}` : parsed.error;
+        setAnkiExportNotice({tone: 'error', text});
+        announceAssertive(text);
+        return;
       }
       const blob = await response.blob();
       downloadBlob(blob, 'recall-traps-anki.tsv');
       const count = exportedCardCount(response, ankiSelectedCount);
       const msg = `Downloaded recall-traps-anki.tsv (${count} ${count === 1 ? 'card' : 'cards'}).`;
-      setAnkiExportNotice(msg);
+      setAnkiExportNotice({tone: 'ok', text: msg});
       announcePolite(msg);
     } catch {
       const msg = 'Could not generate the .tsv export. Please try again.';
-      setAnkiExportNotice(msg);
+      setAnkiExportNotice({tone: 'error', text: msg});
       announceAssertive(msg);
     } finally {
       setAnkiExporting(null);
@@ -1715,7 +1817,11 @@ export function SettingsForm({
               </span>
             </span>
             {!ankiOpen && normalizedAnkiPools.totalUnique > 0 ? (
-              <span className="rd-set-row__val">{fmtCount(normalizedAnkiPools.totalUnique)} cards</span>
+              <span className="rd-set-row__val">
+                {normalizedAnkiPools.totalUnique > MAX_ANKI_EXPORT_CARDS
+                  ? `${fmtCount(MAX_ANKI_EXPORT_CARDS)} of ${fmtCount(normalizedAnkiPools.totalUnique)} cards`
+                  : `${fmtCount(normalizedAnkiPools.totalUnique)} cards`}
+              </span>
             ) : null}
             <Chevron open={ankiOpen} />
           </button>
@@ -1726,21 +1832,48 @@ export function SettingsForm({
                   const poolCount = normalizedAnkiPools[pool.id];
                   const checked = selectedAnkiPools.includes(pool.id);
                   return (
-                    <label
-                      key={pool.id}
-                      className={`rd-set-anki-pool${poolCount === 0 ? ' rd-set-anki-pool--empty' : ''}`}
-                    >
-                      <span className="rd-set-anki-pool__left">
-                        <input
-                          type="checkbox"
-                          className="rd-set-anki-checkbox"
-                          checked={checked}
-                          onChange={() => toggleAnkiPool(pool.id)}
-                        />
-                        <span className="rd-set-anki-pool__label">{pool.label}</span>
-                      </span>
-                      <span className="rd-set-anki-pool__count">{fmtCount(poolCount)}</span>
-                    </label>
+                    <Fragment key={pool.id}>
+                      <label
+                        className={`rd-set-anki-pool${poolCount === 0 ? ' rd-set-anki-pool--empty' : ''}`}
+                      >
+                        <span className="rd-set-anki-pool__left">
+                          <input
+                            type="checkbox"
+                            className="rd-set-anki-checkbox"
+                            checked={checked}
+                            onChange={() => toggleAnkiPool(pool.id)}
+                          />
+                          <span className="rd-set-anki-pool__label">{pool.label}</span>
+                        </span>
+                        <span className="rd-set-anki-pool__count">{fmtCount(poolCount)}</span>
+                      </label>
+                      {pool.id === 'saved' && checked ? (
+                        <div className="rd-set-anki-subrow">
+                          <span className="rd-set-anki-subrow__hint">Applies to Saved bookmarks only</span>
+                          <select
+                            aria-label="Bookmark tags filter"
+                            className="rd-set-anki-subrow__select"
+                            value={ankiBookmarkTag}
+                            onChange={(e) => {
+                              setAnkiBookmarkTag(e.target.value);
+                              setAnkiExportNotice(null);
+                            }}
+                          >
+                            <option value="all">All tags</option>
+                            {bookmarkTags.map((tag) => (
+                              <option key={tag.key} value={tag.key}>
+                                {tag.label} ({fmtCount(tag.count)})
+                              </option>
+                            ))}
+                            {untaggedSavedCount > 0 ? (
+                              <option value="untagged">
+                                Untagged ({fmtCount(untaggedSavedCount)})
+                              </option>
+                            ) : null}
+                          </select>
+                        </div>
+                      ) : null}
+                    </Fragment>
                   );
                 })}
               </div>
@@ -1762,45 +1895,61 @@ export function SettingsForm({
                     </option>
                   ))}
                 </select>
-
-                <select
-                  aria-label="Bookmark tags filter"
-                  className="rd-set-anki-select"
-                  value={ankiBookmarkTag}
-                  onChange={(e) => {
-                    setAnkiBookmarkTag(e.target.value);
-                    setAnkiExportNotice(null);
-                  }}
-                >
-                  <option value="all">Bookmark tags: All tags</option>
-                  {bookmarkTags.map((tag) => (
-                    <option key={tag.key} value={tag.key}>
-                      Bookmark tags: {tag.label} ({fmtCount(tag.count)})
-                    </option>
-                  ))}
-                  {untaggedSavedCount > 0 ? (
-                    <option value="untagged">
-                      Bookmark tags: Untagged ({fmtCount(untaggedSavedCount)})
-                    </option>
-                  ) : null}
-                </select>
               </div>
 
               <div className="rd-set-anki-footer">
-                <p className="rd-set-meta rd-set-anki-summary" aria-busy={ankiCountLoading}>
-                  {normalizedAnkiPools.totalUnique === 0
-                    ? 'Answer questions or log a trap to unlock Anki export.'
-                    : selectedAnkiPools.length === 0
-                      ? 'Select at least one study pool to export.'
-                      : ankiSelectedCount === 0
-                        ? '0 unique cards match your current pool and filter selection.'
-                        : `${fmtCount(ankiSelectedCount)} unique ${ankiSelectedCount === 1 ? 'card' : 'cards'} selected · tagged by subject and pool`}
-                </p>
+                <div
+                  className="rd-set-anki-summary-block"
+                  aria-live={ankiCountError ? 'assertive' : 'polite'}
+                  aria-busy={ankiCountUpdating}
+                >
+                  {ankiCountUpdating ? (
+                    <p className="rd-set-meta rd-set-anki-summary">Updating card count...</p>
+                  ) : ankiCountError ? (
+                    <p className="rd-set-meta rd-set-anki-summary rd-set-anki-summary--error">
+                      <span>{ankiCountError}</span>
+                      <button
+                        type="button"
+                        className="rd-set-anki-retry"
+                        onClick={() => setAnkiCountRetrySeq((n) => n + 1)}
+                      >
+                        Retry
+                      </button>
+                    </p>
+                  ) : normalizedAnkiPools.totalUnique === 0 ? (
+                    <p className="rd-set-meta rd-set-anki-summary">
+                      Answer questions or log a trap to unlock Anki export.
+                    </p>
+                  ) : selectedAnkiPools.length === 0 ? (
+                    <p className="rd-set-meta rd-set-anki-summary">
+                      Select at least one study pool to export.
+                    </p>
+                  ) : ankiSelectedCount === 0 ? (
+                    <p className="rd-set-meta rd-set-anki-summary">
+                      0 unique cards match your current pool and filter selection.
+                    </p>
+                  ) : ankiSelectedSummary?.capped ? (
+                    <>
+                      <p className="rd-set-meta rd-set-anki-summary rd-set-anki-summary--capped">
+                        {ankiSelectedSummary.totalMatching > MAX_ANKI_EXPORT_CARDS
+                          ? `Exports first ${fmtCount(ankiSelectedSummary.count)} of ${fmtCount(ankiSelectedSummary.totalMatching)} matching cards · capped at ${fmtCount(MAX_ANKI_EXPORT_CARDS)} per deck`
+                          : `Exports first ${fmtCount(ankiSelectedSummary.count)} matching cards · capped at ${fmtCount(MAX_ANKI_EXPORT_CARDS)} per deck`}
+                      </p>
+                      <p className="rd-set-meta rd-set-anki-summary__sub">
+                        Filter by subject or pool to export the rest
+                      </p>
+                    </>
+                  ) : (
+                    <p className="rd-set-meta rd-set-anki-summary">
+                      {fmtCount(ankiSelectedCount)} unique {ankiSelectedCount === 1 ? 'card' : 'cards'} selected · tagged by subject and pool
+                    </p>
+                  )}
+                </div>
                 <div className="rd-set-anki-actions">
                   <Button
                     type="button"
                     variant="secondary"
-                    disabled={ankiExporting !== null || ankiSelectedCount === 0}
+                    disabled={ankiExportDisabled}
                     loading={ankiExporting === 'tsv'}
                     onClick={() => void handleExportTsv()}
                   >
@@ -1809,7 +1958,7 @@ export function SettingsForm({
                   <Button
                     type="button"
                     variant="primary"
-                    disabled={ankiExporting !== null || ankiSelectedCount === 0}
+                    disabled={ankiExportDisabled}
                     loading={ankiExporting === 'apkg'}
                     onClick={() => void handleExportApkg()}
                   >
@@ -1819,7 +1968,32 @@ export function SettingsForm({
               </div>
 
               {ankiExportNotice ? (
-                <p className="rd-set-meta rd-set-anki-notice">{ankiExportNotice}</p>
+                ankiExportNotice.tone === 'ok' ? (
+                  <p className="rd-set-meta rd-set-anki-notice">
+                    {ankiExportNotice.text}
+                  </p>
+                ) : (
+                  <div
+                    className={
+                      ankiExportNotice.tone === 'warn'
+                        ? 'rd-set-anki-banner rd-set-anki-banner--warn'
+                        : 'rd-set-anki-banner rd-set-anki-banner--error'
+                    }
+                    role="alert"
+                  >
+                    <span className="rd-set-anki-banner__text">{ankiExportNotice.text}</span>
+                    {ankiExportNotice.retryFormat === 'apkg' ? (
+                      <button
+                        type="button"
+                        className="rd-set-anki-banner__retry"
+                        disabled={ankiExportDisabled}
+                        onClick={() => void handleExportApkg()}
+                      >
+                        Retry .apkg
+                      </button>
+                    ) : null}
+                  </div>
+                )
               ) : null}
             </div>
           ) : null}

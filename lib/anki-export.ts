@@ -117,6 +117,56 @@ export function parseAnkiExportSubjects(raw: string | null | undefined): string[
   return Array.from(new Set(parts)).slice(0, 30);
 }
 
+export type AnkiExportCountSummary = {
+  count: number;
+  totalMatching: number;
+  capped: boolean;
+};
+
+export function capAnkiExportCount(totalMatching: number): AnkiExportCountSummary {
+  const safeTotal = Math.max(0, Math.floor(Number.isFinite(totalMatching) ? totalMatching : 0));
+  const capped = safeTotal > MAX_ANKI_EXPORT_CARDS;
+  return {
+    count: capped ? MAX_ANKI_EXPORT_CARDS : safeTotal,
+    totalMatching: safeTotal,
+    capped,
+  };
+}
+
+export type AnkiExportErrorPayload = {
+  error: string;
+  recovery: string | null;
+  code: string | null;
+  retryAfterSeconds: number | null;
+};
+
+export async function parseAnkiExportError(
+  response: Pick<Response, 'status' | 'headers' | 'json'>,
+  fallbackMessage: string,
+): Promise<AnkiExportErrorPayload> {
+  const retryHeader = response.headers.get('retry-after');
+  const parsedRetry = retryHeader ? Number.parseInt(retryHeader.trim(), 10) : NaN;
+  const retryAfterSeconds = Number.isFinite(parsedRetry) && parsedRetry > 0 ? parsedRetry : null;
+
+  let body: {error?: unknown; recovery?: unknown; code?: unknown} | null = null;
+  try {
+    const raw = await response.json();
+    if (raw && typeof raw === 'object') {
+      body = raw as {error?: unknown; recovery?: unknown; code?: unknown};
+    }
+  } catch {
+    // Non-JSON response; fall back to default message.
+  }
+
+  const error =
+    typeof body?.error === 'string' && body.error.trim() ? body.error.trim() : fallbackMessage;
+  const recovery =
+    typeof body?.recovery === 'string' && body.recovery.trim() ? body.recovery.trim() : null;
+  const code = typeof body?.code === 'string' && body.code.trim() ? body.code.trim() : null;
+
+  return {error, recovery, code, retryAfterSeconds};
+}
+
 export function buildAnkiExportQueryParams({
   sources,
   subject,
@@ -131,7 +181,7 @@ export function buildAnkiExportQueryParams({
   if (subject && subject !== 'all') {
     params.set('subjects', subject);
   }
-  if (bookmarkTag && bookmarkTag !== 'all') {
+  if (sources.includes('saved') && bookmarkTag && bookmarkTag !== 'all') {
     params.set('tags', bookmarkTag);
   }
   return params.toString();
