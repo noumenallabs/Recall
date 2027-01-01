@@ -1,6 +1,6 @@
 import {useEffect, useId, useRef, useState, type KeyboardEvent, type Ref} from 'react';
 import dynamic from 'next/dynamic';
-import {ChevronRight} from 'lucide-react';
+import {ChevronRight, Layers} from 'lucide-react';
 import {BookmarkButton} from '../ui/BookmarkButton';
 import {ConfidenceStrip} from '../ui/ConfidenceStrip';
 import {OptionButton} from '../ui/OptionButton';
@@ -29,6 +29,9 @@ const loadQuestionIssueForm = () =>
 const loadQuestionNoteEditor = () =>
   import('./QuestionNoteEditor').then((mod) => mod.QuestionNoteEditor);
 
+const loadFlashcardComposer = () =>
+  import('./FlashcardComposer').then((mod) => mod.FlashcardComposer);
+
 const PanelLoading = () => (
   <p className="ui-small student-muted">
     Loading…
@@ -39,6 +42,7 @@ const ShareBar = dynamic(loadShareBar, {ssr: false});
 const BookmarkTagBar = dynamic(loadBookmarkTagBar, {ssr: false});
 const QuestionIssueForm = dynamic(loadQuestionIssueForm, {ssr: false, loading: PanelLoading});
 const QuestionNoteEditor = dynamic(loadQuestionNoteEditor, {ssr: false, loading: PanelLoading});
+const FlashcardComposer = dynamic(loadFlashcardComposer, {ssr: false, loading: PanelLoading});
 
 type GradeFeedback = Graded & {
   versionId?: string;
@@ -67,6 +71,8 @@ type QuestionViewProps = {
   stemLabel?: string;
   itemId?: string;
   versionId?: string;
+  subject?: string | null;
+  contextTitle?: string | null;
   reviewBasis?: 'ai' | 'clinician' | null;
   reviewedAt?: string | null;
   askConfidence: boolean;
@@ -226,6 +232,8 @@ export function QuestionView({
   stemLabel,
   itemId,
   versionId,
+  subject = null,
+  contextTitle = null,
   reviewBasis,
   reviewedAt,
   askConfidence,
@@ -260,12 +268,25 @@ export function QuestionView({
   const promptId = useId();
   const {announcePolite} = useAnnouncer();
   const [othersOpen, setOthersOpen] = useState(false);
+  const [flashcardOpen, setFlashcardOpen] = useState(false);
+  const [flashcardDraft, setFlashcardDraft] = useState<{
+    front: string;
+    back: string;
+    cardType: 'basic' | 'cloze';
+    seq: number;
+  }>({front: '', back: '', cardType: 'cloze', seq: 0});
+  const [localCardCount, setLocalCardCount] = useState(0);
   const announcedRevealRef = useRef<GradeFeedback | null>(null);
 
-  // Reset disclosure when question changes
+  // Reset disclosure and inline flashcard composer when question changes
   useEffect(() => {
     setOthersOpen(false);
+    setFlashcardOpen(false);
   }, [stem, reveal === null]);
+
+  useEffect(() => {
+    setLocalCardCount(reveal?.flashcardCount ?? 0);
+  }, [itemId, reveal?.flashcardCount]);
 
   const chosen = typeof selected === 'number' ? [selected] : selected ?? [];
   const answer = reveal
@@ -361,6 +382,40 @@ export function QuestionView({
     if (!externalMetaControls && canReport) preloadWhenOnline(loadQuestionIssueForm);
   }, [reveal, optionShares, onToggleTag, externalMetaControls, onSaveNote, canReport]);
 
+  function openFlashcardFromSelection(selectedText: string) {
+    const clean = selectedText.trim();
+    if (!clean) return;
+    setFlashcardDraft((prev) => ({
+      front: clean,
+      back: '',
+      cardType: 'cloze',
+      seq: prev.seq + 1,
+    }));
+    setFlashcardOpen(true);
+  }
+
+  function toggleFlashcardFromReveal() {
+    if (flashcardOpen) {
+      setFlashcardOpen(false);
+      return;
+    }
+    const primaryAnswerIndex = answer[0];
+    const primaryRationale =
+      reveal && primaryAnswerIndex !== undefined && reveal.options[primaryAnswerIndex]?.rationale
+        ? cleanRationale(reveal.options[primaryAnswerIndex].rationale)
+        : '';
+    const primaryAnswerText =
+      primaryAnswerIndex !== undefined ? options[primaryAnswerIndex] ?? '' : '';
+    const useCloze = primaryRationale.length > 0;
+    setFlashcardDraft((prev) => ({
+      front: useCloze ? primaryRationale : stem,
+      back: primaryAnswerText,
+      cardType: useCloze ? 'cloze' : 'basic',
+      seq: prev.seq + 1,
+    }));
+    setFlashcardOpen(true);
+  }
+
   return (
     <div className={`q2-question mp-quiz-split${reveal ? ' q2-question--revealed' : ''}`}>
       <div className="mp-quiz-split__left">
@@ -433,6 +488,7 @@ export function QuestionView({
           interactive={Boolean(onChangeHighlights)}
           syncStatus={highlightSyncStatus}
           onAddToNote={reveal ? onAddToNote : undefined}
+          onCreateFlashcard={reveal ? openFlashcardFromSelection : undefined}
           headingClassName="student-stem q2-stem"
           headingRef={stemRef}
           headingTabIndex={-1}
@@ -532,6 +588,7 @@ export function QuestionView({
                       interactive={Boolean(onChangeRationaleHighlights)}
                       toolbarLabel={`Explanation highlight tools for option ${letter(index)}`}
                       onAddToNote={onAddToNote}
+                      onCreateFlashcard={openFlashcardFromSelection}
                     />
                   </p>
                 </section>
@@ -553,6 +610,7 @@ export function QuestionView({
                       interactive={Boolean(onChangeRationaleHighlights)}
                       toolbarLabel={`Explanation highlight tools for option ${letter(index)}`}
                       onAddToNote={onAddToNote}
+                      onCreateFlashcard={openFlashcardFromSelection}
                     />
                   </p>
                 </section>
@@ -591,6 +649,7 @@ export function QuestionView({
                               interactive={Boolean(onChangeRationaleHighlights)}
                               toolbarLabel={`Explanation highlight tools for option ${letter(index)}`}
                               onAddToNote={onAddToNote}
+                              onCreateFlashcard={openFlashcardFromSelection}
                             />
                           </p>
                         </section>
@@ -600,6 +659,42 @@ export function QuestionView({
                 </div>
               ) : null}
             </section>
+
+            <div className="fc-reveal-bar">
+              <button
+                type="button"
+                className="mp-note-btn fc-trigger-btn"
+                aria-expanded={flashcardOpen}
+                onClick={toggleFlashcardFromReveal}
+              >
+                <Layers size={15} strokeWidth={1.7} aria-hidden="true" />
+                <span>Create flashcard</span>
+                {localCardCount > 0 ? (
+                  <span className="fc-count-badge ui-num">
+                    {localCardCount} {localCardCount === 1 ? 'card' : 'cards'}
+                  </span>
+                ) : null}
+              </button>
+            </div>
+
+            {flashcardOpen ? (
+              <LazyPanelBoundary label="Flashcard composer">
+                <FlashcardComposer
+                  key={`${itemId ?? stem}-${flashcardDraft.seq}`}
+                  initialFront={flashcardDraft.front}
+                  initialBack={flashcardDraft.back}
+                  initialCardType={flashcardDraft.cardType}
+                  sourceItemId={itemId ?? null}
+                  sourceSubject={subject}
+                  sourceTitle={contextTitle}
+                  onSaved={() => {
+                    setLocalCardCount((count) => count + 1);
+                    setFlashcardOpen(false);
+                  }}
+                  onClose={() => setFlashcardOpen(false)}
+                />
+              </LazyPanelBoundary>
+            ) : null}
 
             {!externalMetaControls && noteOpen && onSaveNote ? (
               <LazyPanelBoundary label="Personal note">

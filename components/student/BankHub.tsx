@@ -10,6 +10,7 @@ import type {
   BankSubject,
   ContrastCardSummary,
   CustomRun,
+  FlashcardDecksSummary,
   MockProfileId,
 } from '../../lib/traps';
 import type {SetSize} from '../../lib/paged-run';
@@ -48,6 +49,14 @@ const ContrastTabLoading = () => (
 );
 const LazyContrastTab = dynamic(loadContrastTab, {ssr: false, loading: ContrastTabLoading});
 
+const loadFlashcardsTab = () => import('./BankFlashcardsTab').then((mod) => mod.BankFlashcardsTab);
+const FlashcardsTabLoading = () => (
+  <section id="bank-panel-flashcards" role="tabpanel" aria-labelledby="bank-tab-flashcards" className="rd-bank-panel">
+    <p className="rd-meta rd-bank-empty">Loading flashcards…</p>
+  </section>
+);
+const LazyFlashcardsTab = dynamic(loadFlashcardsTab, {ssr: false, loading: FlashcardsTabLoading});
+
 export type BankHubActions = Pick<
   StudentActions,
   'bankPageAction' | 'toggleSavedItemAction' | 'createCustomRunAction' | 'dismissCustomRunAction'
@@ -66,6 +75,15 @@ export type BankHubActions = Pick<
       | 'deleteBookmarkTagAction'
       | 'toggleSavedItemTagAction'
       | 'listReleasedContrastSummariesAction'
+      | 'listFlashcardDecksAction'
+      | 'createFlashcardDeckAction'
+      | 'renameFlashcardDeckAction'
+      | 'deleteFlashcardDeckAction'
+      | 'createFlashcardAction'
+      | 'updateFlashcardAction'
+      | 'deleteFlashcardAction'
+      | 'listFlashcardsAction'
+      | 'reviewFlashcardAction'
     >
   >;
 
@@ -79,6 +97,7 @@ export function BankHub({
   contrasts: legacyContrasts,
   recentRuns = [],
   initialTagSummary = null,
+  initialFlashcardSummary = null,
   nowMs,
   initialFilter = 'all',
   initialTab = 'subjects',
@@ -96,6 +115,7 @@ export function BankHub({
   contrasts?: ContrastCardSummary[];
   recentRuns?: CustomRun[];
   initialTagSummary?: BookmarkTagSummary | null;
+  initialFlashcardSummary?: FlashcardDecksSummary | null;
   nowMs?: number;
   initialFilter?: BankChipFilter;
   initialTab?: BankTab;
@@ -111,8 +131,10 @@ export function BankHub({
   const [BankSavedTab, setSavedTab] = useState(() => LazySavedTab);
   const [BankNotesTab, setNotesTab] = useState(() => LazyNotesTab);
   const [BankContrastTab, setContrastTab] = useState(() => LazyContrastTab);
+  const [BankFlashcardsTab, setFlashcardsTab] = useState(() => LazyFlashcardsTab);
   const [savedCount, setSavedCount] = useState<number>(poolCounts?.saved ?? 0);
   const [notesCount, setNotesCount] = useState<number>(poolCounts?.noted ?? 0);
+  const [flashcardDueCount, setFlashcardDueCount] = useState<number>(initialFlashcardSummary?.totalDue ?? 0);
 
   // Shared by the Saved tab and the tag names in Recent custom sets, so it outlives either tab.
   const [tagSummary, setTagSummary] = useState<BookmarkTagSummary>(() => initialTagSummary ?? EMPTY_BOOKMARK_TAG_SUMMARY);
@@ -158,6 +180,7 @@ export function BankHub({
     {id: 'subjects', label: 'Subjects', count: subjects.length},
     {id: 'saved', label: 'Saved', count: savedCount},
     {id: 'notes', label: 'Notes', count: notesCount},
+    {id: 'flashcards', label: 'Flashcards', count: flashcardDueCount},
     {id: 'contrast', label: 'Contrast cards', count: contrastCount},
   ];
 
@@ -252,6 +275,21 @@ export function BankHub({
             act={act}
             onSelectTab={selectTab}
             onNotesCountChange={setNotesCount}
+          />
+        </LazyPanelBoundary>
+      ) : null}
+
+      {tab === 'flashcards' ? (
+        <LazyPanelBoundary
+          key="flashcards"
+          label="Flashcards"
+          onRetry={() => setFlashcardsTab(() => dynamic(loadFlashcardsTab, {ssr: false, loading: FlashcardsTabLoading}))}
+        >
+          <BankFlashcardsTab
+            initialSummary={initialFlashcardSummary}
+            preview={preview}
+            act={act}
+            onDueCountChange={setFlashcardDueCount}
           />
         </LazyPanelBoundary>
       ) : null}

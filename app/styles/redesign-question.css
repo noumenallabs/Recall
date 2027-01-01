@@ -1939,3 +1939,288 @@
 .q2-action-banner__dismiss:hover {
   color: var(--ink);
 }
+
+/* ── Inline Flashcard Creator (Practice reveal + Mock review) ── */
+
+.fc-reveal-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.fc-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fc-trigger-btn--open {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.fc-count-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.fc-composer {
+  margin-top: var(--space-3);
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-1);
+}
+
+.fc-composer__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.fc-composer__title-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fc-composer__icon {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.fc-composer__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.fc-composer__switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  gap: 2px;
+}
+
+.fc-composer__switch-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fc-composer__switch-btn--active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-1);
+}
+
+.fc-composer__switch-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.fc-composer__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: var(--space-3);
+}
+
+.fc-composer__field-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.fc-composer__field-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.fc-composer__label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.fc-composer__opt {
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
+.fc-composer__count {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.fc-composer__wrap-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-s);
+  background: var(--surface-2);
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fc-composer__wrap-btn:hover {
+  background: var(--accent-soft);
+}
+
+.fc-composer__wrap-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.fc-composer__textarea,
+.fc-composer__input,
+.fc-composer__select {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-s);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.fc-composer__textarea {
+  resize: vertical;
+  min-height: 76px;
+}
+
+.fc-composer__textarea:focus-visible,
+.fc-composer__input:focus-visible,
+.fc-composer__select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+.fc-composer__preview {
+  display: block;
+  padding: 10px 12px;
+  border-radius: var(--radius-s);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+
+.fc-composer__preview-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+.fc-cloze-blank {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: var(--radius-s);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.fc-cloze-revealed {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: var(--radius-s);
+  background: var(--ok-soft);
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.fc-composer__source {
+  margin: 0 0 var(--space-3);
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.fc-composer__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line);
+}
+
+.fc-composer__deck-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 1 1 220px;
+}
+
+.fc-composer__select {
+  width: auto;
+  min-width: 170px;
+  max-width: 100%;
+  padding: 8px 12px;
+}
+
+.fc-composer__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+.fc-composer__error {
+  margin: 0 0 var(--space-2);
+  color: var(--trap);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.fc-composer__status {
+  margin: 0 0 var(--space-2);
+  color: var(--ok);
+  font-size: 14px;
+  font-weight: 500;
+}
+

@@ -50,6 +50,8 @@ export type HighlightableStemProps = {
   syncStatus?: HighlightSyncStatus;
   /** When provided (post-reveal / mock review), selecting text shows a floating Highlight / Add to note bar. */
   onAddToNote?: (selectedText: string) => void;
+  /** When provided (post-reveal / mock review), adds a Create flashcard action to the text-selection bar. */
+  onCreateFlashcard?: (selectedText: string) => void;
 };
 
 function findHighlightIndexForSpan(
@@ -205,6 +207,7 @@ export function HighlightableStem({
   toolbarLabel,
   syncStatus = 'idle',
   onAddToNote,
+  onCreateFlashcard,
 }: HighlightableStemProps) {
   const {announcePolite} = useAnnouncer();
   const [shortcutsEnabled] = useShortcutsEnabled();
@@ -377,8 +380,8 @@ export function HighlightableStem({
       return;
     }
 
-    // When Add to note is available (post-reveal / mock review), open the compact selection action bar.
-    if (onAddToNote) {
+    // When Add to note or Create flashcard is available (post-reveal / mock review), open the compact selection action bar.
+    if (onAddToNote || onCreateFlashcard) {
       const wrapEl = wrapRef.current;
       const sel = typeof window !== 'undefined' ? window.getSelection() : null;
       const rangeRect = sel && sel.rangeCount > 0 ? sel.getRangeAt(0).getBoundingClientRect() : null;
@@ -389,7 +392,7 @@ export function HighlightableStem({
           : wrapRect
             ? wrapRect.left + wrapRect.width / 2
             : 160;
-      const halfBarWidth = 112;
+      const halfBarWidth = onAddToNote && onCreateFlashcard ? 172 : 112;
       const viewportWidth = typeof window !== 'undefined' ? window.innerWidth : 390;
       const clampedViewportX = Math.max(
         halfBarWidth + 8,
@@ -418,7 +421,7 @@ export function HighlightableStem({
     onChangeHighlights(next);
     window.getSelection()?.removeAllRanges();
     announcePolite(`Highlighted "${stem.slice(offsets.start, offsets.end)}".`);
-  }, [announcePolite, canEdit, highlightMode, normalizedHighlights, onAddToNote, onChangeHighlights, stem]);
+  }, [announcePolite, canEdit, highlightMode, normalizedHighlights, onAddToNote, onChangeHighlights, onCreateFlashcard, stem]);
 
   const handleBarHighlight = useCallback(() => {
     if (!pendingSelection || !onChangeHighlights) return;
@@ -437,6 +440,14 @@ export function HighlightableStem({
     window.getSelection()?.removeAllRanges();
     onAddToNote(text);
   }, [onAddToNote, pendingSelection]);
+
+  const handleBarCreateFlashcard = useCallback(() => {
+    if (!pendingSelection || !onCreateFlashcard) return;
+    const {text} = pendingSelection;
+    setPendingSelection(null);
+    window.getSelection()?.removeAllRanges();
+    onCreateFlashcard(text);
+  }, [onCreateFlashcard, pendingSelection]);
 
   const handleRemoveHighlight = useCallback(
     (highlightIndex: number, restoreFocusForKeyboard = false) => {
@@ -839,6 +850,19 @@ export function HighlightableStem({
           Add to note
         </button>
       ) : null}
+      {highlightMode && onCreateFlashcard && lastModeSelection ? (
+        <button
+          type="button"
+          className="mp-stem-note-btn"
+          onClick={() => {
+            const phrase = lastModeSelection;
+            setLastModeSelection(null);
+            onCreateFlashcard(phrase);
+          }}
+        >
+          Create flashcard
+        </button>
+      ) : null}
       {!isRationale && syncLabel ? (
         <span className="mp-stem-sync" data-status={syncStatus} role="status" aria-live="polite">
           {syncLabel}
@@ -939,7 +963,7 @@ export function HighlightableStem({
 
       {isRationale ? toolbarNode : null}
 
-      {pendingSelection && onAddToNote ? (
+      {pendingSelection && (onAddToNote || onCreateFlashcard) ? (
         <span
           ref={selBarRef}
           className={`mp-sel-bar${pendingSelection.placement === 'below' ? ' mp-sel-bar--below' : ''}`}
@@ -955,14 +979,26 @@ export function HighlightableStem({
           >
             Highlight
           </button>
-          <button
-            type="button"
-            className="mp-sel-bar__btn mp-sel-bar__btn--primary"
-            onMouseDown={(event) => event.preventDefault()}
-            onClick={handleBarAddToNote}
-          >
-            Add to note
-          </button>
+          {onAddToNote ? (
+            <button
+              type="button"
+              className={`mp-sel-bar__btn${onCreateFlashcard ? '' : ' mp-sel-bar__btn--primary'}`}
+              onMouseDown={(event) => event.preventDefault()}
+              onClick={handleBarAddToNote}
+            >
+              Add to note
+            </button>
+          ) : null}
+          {onCreateFlashcard ? (
+            <button
+              type="button"
+              className="mp-sel-bar__btn mp-sel-bar__btn--primary"
+              onMouseDown={(event) => event.preventDefault()}
+              onClick={handleBarCreateFlashcard}
+            >
+              Create flashcard
+            </button>
+          ) : null}
         </span>
       ) : null}
     </Wrap>

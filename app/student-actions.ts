@@ -10,6 +10,12 @@ import {isAssignableBookmarkTagKey,sanitizeSavedTagFilter,validateBookmarkTagLab
 import {isCustomBlockSize,isValidCustomDuration} from '../lib/custom-block';
 import {isTextSizePref,isThemePref,TEXT_SIZE_COOKIE,THEME_COOKIE,type TextSizePref,type ThemePref} from '../lib/reading-prefs';
 import {normalizeQuestionHighlights,type QuestionHighlights} from '../lib/question-tools';
+import {
+ validateDeckName,
+ validateFlashcardFields,
+ type FlashcardRating,
+ type FlashcardType,
+} from '../lib/flashcards';
 
 // Every server action validates its input shape before any database call.
 // The database re-checks ownership, ranges and rate limits.
@@ -947,5 +953,126 @@ export async function setExamTrackAction(exam:ExamKey){
   revalidatePath('/practice');
   revalidatePath('/mock');
  }
+ return r;
+}
+
+export async function listFlashcardDecksAction(){
+ return run(()=>traps.listFlashcardDecks());
+}
+export async function createFlashcardDeckAction(name:string){
+ const checked=validateDeckName(typeof name==='string'?name:'');
+ if(!checked.ok)return {ok:false,message:checked.message} as const;
+ const r=await run(()=>traps.createFlashcardDeck(checked.name));
+ if(r.ok)revalidatePath('/bank');
+ return r;
+}
+export async function renameFlashcardDeckAction(deckId:string,name:string){
+ if(typeof deckId!=='string'||!uuid.test(deckId))
+  return {ok:false,message:'Invalid deck.'} as const;
+ const checked=validateDeckName(typeof name==='string'?name:'');
+ if(!checked.ok)return {ok:false,message:checked.message} as const;
+ const r=await run(()=>traps.renameFlashcardDeck(deckId,checked.name));
+ if(r.ok)revalidatePath('/bank');
+ return r;
+}
+export async function deleteFlashcardDeckAction(deckId:string){
+ if(typeof deckId!=='string'||!uuid.test(deckId))
+  return {ok:false,message:'Invalid deck.'} as const;
+ const r=await run(()=>traps.deleteFlashcardDeck(deckId));
+ if(r.ok)revalidatePath('/bank');
+ return r;
+}
+export async function createFlashcardAction(input:{
+ deckId?:string|null;
+ deckName?:string|null;
+ cardType:FlashcardType;
+ front:string;
+ back?:string;
+ sourceItemId?:string|null;
+ sourceSubject?:string|null;
+ sourceTitle?:string|null;
+}){
+ if(!input||(input.cardType!=='basic'&&input.cardType!=='cloze'))
+  return {ok:false,message:'Choose Basic or Cloze card type.'} as const;
+ if(input.deckId!==undefined&&input.deckId!==null&&(typeof input.deckId!=='string'||!uuid.test(input.deckId)))
+  return {ok:false,message:'Invalid deck.'} as const;
+ if(!input.deckId){
+  const deckChecked=validateDeckName(typeof input.deckName==='string'?input.deckName:'General');
+  if(!deckChecked.ok)return {ok:false,message:deckChecked.message} as const;
+ }
+ const fields=validateFlashcardFields(
+  input.cardType,
+  typeof input.front==='string'?input.front:'',
+  typeof input.back==='string'?input.back:'',
+ );
+ if(!fields.ok)return {ok:false,message:fields.message} as const;
+ const sourceItemId=typeof input.sourceItemId==='string'&&uuid.test(input.sourceItemId)?input.sourceItemId:null;
+ const r=await run(()=>traps.createFlashcard({
+  deckId:input.deckId??null,
+  deckName:typeof input.deckName==='string'?input.deckName.trim():null,
+  cardType:input.cardType,
+  front:fields.front,
+  back:fields.back,
+  sourceItemId,
+  sourceSubject:typeof input.sourceSubject==='string'?input.sourceSubject.trim().slice(0,80):null,
+  sourceTitle:typeof input.sourceTitle==='string'?input.sourceTitle.trim().slice(0,160):null,
+ }));
+ if(r.ok)revalidatePath('/bank');
+ return r;
+}
+export async function updateFlashcardAction(input:{
+ cardId:string;
+ deckId:string;
+ cardType:FlashcardType;
+ front:string;
+ back?:string;
+}){
+ if(!input||typeof input.cardId!=='string'||!uuid.test(input.cardId)||typeof input.deckId!=='string'||!uuid.test(input.deckId))
+  return {ok:false,message:'Invalid flashcard or deck.'} as const;
+ if(input.cardType!=='basic'&&input.cardType!=='cloze')
+  return {ok:false,message:'Choose Basic or Cloze card type.'} as const;
+ const fields=validateFlashcardFields(
+  input.cardType,
+  typeof input.front==='string'?input.front:'',
+  typeof input.back==='string'?input.back:'',
+ );
+ if(!fields.ok)return {ok:false,message:fields.message} as const;
+ const r=await run(()=>traps.updateFlashcard({
+  cardId:input.cardId,
+  deckId:input.deckId,
+  cardType:input.cardType,
+  front:fields.front,
+  back:fields.back,
+ }));
+ if(r.ok)revalidatePath('/bank');
+ return r;
+}
+export async function deleteFlashcardAction(cardId:string){
+ if(typeof cardId!=='string'||!uuid.test(cardId))
+  return {ok:false,message:'Invalid flashcard.'} as const;
+ const r=await run(()=>traps.deleteFlashcard(cardId));
+ if(r.ok)revalidatePath('/bank');
+ return r;
+}
+export async function listFlashcardsAction(input:{
+ deckId?:string|null;
+ query?:string|null;
+ dueOnly?:boolean;
+ limit?:number;
+ offset?:number;
+}={}){
+ const deckId=input?.deckId&&typeof input.deckId==='string'&&uuid.test(input.deckId)?input.deckId:null;
+ const query=typeof input?.query==='string'?input.query.trim().slice(0,120)||null:null;
+ const limit=Number.isInteger(input?.limit)?Math.max(1,Math.min(200,input.limit as number)):100;
+ const offset=Number.isInteger(input?.offset)?Math.max(0,input.offset as number):0;
+ return run(()=>traps.listFlashcards({deckId,query,dueOnly:Boolean(input?.dueOnly),limit,offset}));
+}
+export async function reviewFlashcardAction(cardId:string,rating:FlashcardRating){
+ if(typeof cardId!=='string'||!uuid.test(cardId))
+  return {ok:false,message:'Invalid flashcard.'} as const;
+ if(rating!=='again'&&rating!=='unsure'&&rating!=='sure')
+  return {ok:false,message:'Choose Again, Unsure, or Sure.'} as const;
+ const r=await run(()=>traps.reviewFlashcard(cardId,rating));
+ if(r.ok)revalidatePath('/bank');
  return r;
 }

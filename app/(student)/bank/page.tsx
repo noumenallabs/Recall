@@ -35,6 +35,7 @@ async function BankContent({initialFilter, initialTab}: {initialFilter: BankChip
   const prefs = bundle?.prefs ?? null;
   const recentRuns = bundle?.recentRuns ?? null;
   const tagSummary = bundle?.tagSummary ?? null;
+  const flashcardSummary = bundle?.flashcardSummary ?? null;
   if (!subjects) throw new Error('Failed to load question bank subjects.');
   if (!subjects) redirect('/');
   const defaultProfile = prefs?.exam === 'inicet' ? 'ini-cet' : 'neet-pg';
@@ -69,6 +70,7 @@ async function BankContent({initialFilter, initialTab}: {initialFilter: BankChip
         initialContrasts={initialContrasts}
         recentRuns={recentRuns ?? []}
         initialTagSummary={tagSummary}
+        initialFlashcardSummary={flashcardSummary}
         nowMs={nowMs}
         initialFilter={initialFilter}
         initialTab={initialTab}
