@@ -590,8 +590,8 @@ test('inverted planner queries, composite bundles, EXPLAIN plans, and bounded bu
 
   // Verify progress_bundle() and progress_home() omit overview, gt_logs, entries, gt_rate, studyable_concepts, paper, and forecast
   const progBundleFnDef = (await db.query("select pg_get_functiondef('traps.progress_bundle()'::regprocedure) as def")).rows[0].def;
-  assert.match(progBundleFnDef, /traps\.progress_home\(v_student\)/);
-  assert.doesNotMatch(progBundleFnDef, /traps\.overview\(|traps\.home\(|gt_logs|traps\.entries|gt_rate|studyable_concepts/);
+  assert.match(progBundleFnDef, /my_attempts\s+as\s+materialized/i);
+  assert.doesNotMatch(progBundleFnDef, /traps\.overview\(|traps\.home\(|traps\.progress_home\(|traps\.progress_with_plan\(|traps\.subject_readiness\(|traps\.activity\(|gt_logs|traps\.entries|gt_rate|studyable_concepts|\bpaper\b|\bforecast\b/);
   const progHomeFnDef = (await db.query("select pg_get_functiondef('traps.progress_home(uuid)'::regprocedure) as def")).rows[0].def;
   assert.doesNotMatch(progHomeFnDef, /\bpaper\b|\bforecast\b|generate_series|question_selection_kind|question_answer_indices/);
 
