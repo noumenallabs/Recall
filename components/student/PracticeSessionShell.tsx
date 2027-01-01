@@ -159,6 +159,7 @@ export type PracticeSessionShellProps = {
   mode: SessionMode;
   runStatus?: string;
   elapsedMs?: number | null;
+  countdownMs?: number | null;
   targetSeconds?: number;
   revealedElapsedMs?: number | null;
   srHeading: string;
@@ -247,6 +248,7 @@ export function PracticeSessionShell({
   mode,
   runStatus,
   elapsedMs,
+  countdownMs,
   targetSeconds,
   revealedElapsedMs,
   srHeading,
@@ -478,6 +480,7 @@ export function PracticeSessionShell({
           mode={mode}
           runStatus={runStatus}
           elapsedMs={elapsedMs}
+          countdownMs={countdownMs}
           targetSeconds={targetSeconds}
         />
         {exitNotice ? (

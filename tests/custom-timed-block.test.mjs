@@ -12,6 +12,7 @@ import {
   formatSubjectSummary,
   isCustomBlockSize,
   isValidCustomDuration,
+  isValidOptionalCustomDuration,
 } from '../lib/custom-block.ts';
 
 const INVALID = {code: '22023'};
@@ -28,6 +29,11 @@ test('custom-block pure helpers enforce sizes, NEET-PG pacing defaults, and subj
   assert.equal(isValidCustomDuration(42), true);
   assert.equal(isValidCustomDuration(0), false);
   assert.equal(isValidCustomDuration(241), false);
+  assert.equal(isValidOptionalCustomDuration(null), true);
+  assert.equal(isValidOptionalCustomDuration(undefined), true);
+  assert.equal(isValidOptionalCustomDuration(42), true);
+  assert.equal(isValidOptionalCustomDuration(0), false);
+  assert.equal(isValidOptionalCustomDuration(241), false);
   assert.equal(formatPacePerQuestion(42, 36), '1.17');
 
   assert.equal(formatSubjectSummary(null), 'All subjects');
@@ -40,23 +46,28 @@ test('custom-block pure helpers enforce sizes, NEET-PG pacing defaults, and subj
   );
 });
 
-test('SetBuilder and ServerMockFlow wire custom timed block UI while keeping untimed Practice intact', () => {
+test('SetBuilder and ServerMockFlow wire decoupled Feedback and Timing controls across all 4 study modes', () => {
   const setBuilder = readFileSync(new URL('../components/student/SetBuilder.tsx', import.meta.url), 'utf8');
   const serverMock = readFileSync(new URL('../components/student/ServerMockFlow.tsx', import.meta.url), 'utf8');
 
-  // Practice untimed mode remains default and routes to /bank/practice?custom=1 unchanged.
-  assert.match(setBuilder, /useState<BuilderMode>\('practice'\)/);
+  // Default combination is Untimed Tutor and routes to /bank/practice?custom=1 unchanged.
+  assert.match(setBuilder, /useState<FeedbackMode>\('tutor'\)/);
+  assert.match(setBuilder, /useState<TimingMode>\('untimed'\)/);
   assert.match(setBuilder, /router\.push\(`\/bank\/practice\?\$\{params\.toString\(\)\}`\)/);
-  // Timed exam mode exposes Block size, Time budget, Scoring, and calls startCustomBlockAction -> /mock.
-  assert.match(setBuilder, /Practice \(untimed\)/);
-  assert.match(setBuilder, /Timed exam/);
-  assert.match(setBuilder, /Server-graded on submit\. Keys stay locked until time ends\./);
+  // Independent Feedback (Tutor | Exam) and Timing (Untimed | Timed) selectors with dynamic CTA labels.
+  assert.match(setBuilder, /aria-label="Feedback"/);
+  assert.match(setBuilder, /aria-label="Timing"/);
+  assert.match(setBuilder, /Start timed tutor/);
+  assert.match(setBuilder, /Start untimed exam/);
+  assert.match(setBuilder, /Start timed exam/);
   assert.match(setBuilder, /startCustomBlockAction/);
   assert.match(setBuilder, /router\.push\('\/mock'\)/);
   assert.match(setBuilder, /Resume active mock/);
 
-  // ServerMockFlow renders custom block header, result metadata, and Recent mocks custom label + subject summary.
+  // ServerMockFlow renders custom block header, untimed elapsed timer, and Recent mocks custom label + subject summary.
   assert.match(serverMock, /Custom block/);
+  assert.match(serverMock, /Untimed exam block/);
+  assert.match(serverMock, /MockElapsedTimer/);
   assert.match(serverMock, /m\.customBlock\?\.subjectSummary/);
 });
 
@@ -295,5 +306,79 @@ test('custom timed blocks SQL end-to-end (PGlite)', async (t) => {
       ]),
       (err) => err?.code === '55000' && /no matching questions/.test(err.message),
     );
+  });
+
+  await t.test('supports untimed exam custom blocks (null durationMinutes) with locked keys, pause/resume, and manual submit only', async () => {
+    const student = await newId('student');
+
+    const session = await call(student, 'traps.start_mock($1, $2::jsonb)', [
+      'neet-pg',
+      JSON.stringify({
+        subjects: ['Pharmacology', 'Pathology'],
+        sources: ['all'],
+        difficulty: 'any',
+        count: 10,
+        durationMinutes: null,
+      }),
+    ]);
+
+    assert.equal(session.profileId, 'neet-pg');
+    assert.equal(session.totalItems, 10);
+    assert.equal(session.deadlineAt, null);
+    assert.equal(session.sections.length, 1);
+    assert.equal(session.sections[0].deadlineAt, null);
+    assert.equal(session.sections[0].durationSeconds, null);
+    assert.equal(session.customBlock.durationMinutes, null);
+    assert.equal(session.customBlock.requestedCount, 10);
+
+    // Keys and rationales stay hidden before submit.
+    assert.doesNotMatch(JSON.stringify(session), /answerIndex|answerIndices|Secret rationale/);
+    await assert.rejects(call(student, 'traps.mock_review($1::uuid)', [session.sessionId]), WRONG_STATE);
+
+    // Both single and batch answer saves work without a deadline.
+    await call(student, 'traps.save_mock_answer($1::uuid, $2, $3::int[], $4, $5, $6)', [
+      session.sessionId,
+      0,
+      [1],
+      'sure',
+      false,
+      true,
+    ]);
+    const saved = await call(student, 'traps.save_mock_answers($1::uuid, $2::jsonb)', [
+      session.sessionId,
+      JSON.stringify([
+        {itemIndex: 1, selectedIndices: [0], confidence: 'unsure', marked: true, visited: true, elapsedMs: 15000},
+      ]),
+    ]);
+    assert.equal(saved.ok, true);
+
+    // active_mock / sync_mock_session never auto-submits untimed sessions.
+    const active = await call(student, 'traps.active_mock()');
+    assert.equal(active.sessionId, session.sessionId);
+    assert.equal(active.deadlineAt, null);
+    assert.deepEqual(active.items[0].selectedIndices, [1]);
+    assert.deepEqual(active.items[1].selectedIndices, [0]);
+
+    // Suspend and resume preserve untimed state (deadline stays null).
+    const paused = await call(student, 'traps.pause_mock($1::uuid)', [session.sessionId]);
+    assert.ok(paused.pausedAt);
+    assert.equal(paused.pausedRemainingMs, null);
+    assert.equal(paused.deadlineAt, null);
+
+    const resumed = await call(student, 'traps.resume_mock($1::uuid)', [session.sessionId]);
+    assert.equal(resumed.pausedAt, null);
+    assert.equal(resumed.deadlineAt, null);
+    assert.equal(resumed.sections[0].deadlineAt, null);
+
+    // Manual submit grades accurately (+4 - 1 = 3) and unlocks review.
+    const result = await call(student, 'traps.submit_mock($1::uuid)', [session.sessionId]);
+    assert.equal(result.score, 3);
+    assert.equal(result.correct, 1);
+    assert.equal(result.wrong, 1);
+    assert.equal(result.skipped, 8);
+
+    const review = await call(student, 'traps.mock_review($1::uuid)', [session.sessionId]);
+    assert.equal(review.length, 10);
+    assert.ok(review[0].options.some((o) => o.rationale && o.rationale.includes('Secret rationale')));
   });
 });

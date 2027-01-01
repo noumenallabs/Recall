@@ -95,7 +95,8 @@
   white-space: nowrap;
 }
 
-.q2-header__timer {
+.q2-header__timer,
+.q2-header__countdown {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
@@ -112,7 +113,14 @@
   flex: none;
 }
 
-.q2-header__timer[data-overtime="true"] {
+.q2-header__countdown {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.q2-header__timer[data-overtime="true"],
+.q2-header__countdown[data-urgent="true"] {
   border-color: var(--trap);
   background: var(--trap-soft);
   color: var(--trap);

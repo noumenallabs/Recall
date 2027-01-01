@@ -4,8 +4,10 @@ import {readFileSync} from 'node:fs';
 import {
   customRunAccuracyPct,
   customRunHref,
+  formatCountdownClock,
   formatCustomRunTitle,
   formatRelativeTime,
+  isTimedTutorRun,
   shouldFetchContrastAfterMisses,
   shouldPersistCustomRunAfterAnswer,
 } from '../lib/custom-runs.ts';
@@ -158,6 +160,19 @@ test('customRunHref and customRunAccuracyPct handle normal and zero cases', () =
   assert.equal(customRunAccuracyPct(10, 8), 80);
 });
 
+test('isTimedTutorRun and formatCountdownClock handle timed and untimed custom runs', () => {
+  assert.equal(isTimedTutorRun(null), false);
+  assert.equal(isTimedTutorRun({blockSize: null, durationMinutes: null}), false);
+  assert.equal(isTimedTutorRun({blockSize: 36, durationMinutes: null}), false);
+  assert.equal(isTimedTutorRun({blockSize: 36, durationMinutes: 42}), true);
+
+  assert.equal(formatCountdownClock(0), '00:00');
+  assert.equal(formatCountdownClock(-1000), '00:00');
+  assert.equal(formatCountdownClock(65_000), '01:05');
+  assert.equal(formatCountdownClock(42 * 60_000), '42:00');
+  assert.equal(formatCountdownClock(3661_000), '1:01:01');
+});
+
 test('BankPracticePage distinguishes custom runs and keys QuizFlow by runId or seed', () => {
   const page = src('app/(student)/bank/practice/page.tsx');
   assert.match(page, /<QuizFlow[\s\S]*key=\{savedRun\?\.runId \?\? seed\}/);
@@ -173,12 +188,12 @@ test('QuizFlow BankSummary creates tracked custom runs on replay, guards double-
   assert.match(quizFlow, /isCustom\?:\s*boolean;/);
   assert.match(
     quizFlow,
-    /customReplay=\{\s*pagedRun\.isCustom && !preview\s*\?\s*\{\s*subjects:\s*pagedRun\.scope\.subjects,\s*sources:\s*pagedRun\.scope\.sources,\s*difficulty:\s*pagedRun\.scope\.difficulty,\s*savedTags:\s*pagedRun\.scope\.savedTags \?\? null,\s*checkpointSize:\s*pagedRun\.checkpointSize,\s*\}\s*:\s*undefined\s*\}/,
+    /customReplay=\{\s*pagedRun\.isCustom && !preview\s*\?\s*\{\s*subjects:\s*pagedRun\.scope\.subjects,\s*sources:\s*pagedRun\.scope\.sources,\s*difficulty:\s*pagedRun\.scope\.difficulty,\s*savedTags:\s*pagedRun\.scope\.savedTags \?\? null,\s*checkpointSize:\s*pagedRun\.checkpointSize,\s*blockSize:\s*timedTutorBlockSize,\s*durationMinutes:\s*timedTutorDurationMin,\s*\}\s*:\s*undefined\s*\}/,
   );
   assert.match(quizFlow, /type CustomReplayConfig = \{[\s\S]*?savedTags:\s*string\[\] \| null;/);
   assert.match(
     quizFlow,
-    /onCreateCustomRun\(\{\s*subjects:\s*customReplay\.subjects,\s*sources:\s*customReplay\.sources,\s*difficulty:\s*customReplay\.difficulty,\s*savedTags:\s*customReplay\.savedTags,\s*checkpointSize:\s*customReplay\.checkpointSize,\s*\}\)/,
+    /onCreateCustomRun\(\{\s*subjects:\s*customReplay\.subjects,\s*sources:\s*customReplay\.sources,\s*difficulty:\s*customReplay\.difficulty,\s*savedTags:\s*customReplay\.savedTags,\s*checkpointSize:\s*customReplay\.checkpointSize,[\s\S]*?\}\)/,
   );
   assert.match(quizFlow, /onCreateCustomRun=\{act\.createCustomRunAction\}/);
   assert.match(quizFlow, /if \(!customReplay \|\| !onCreateCustomRun \|\| replayingRef\.current \|\| replaying \|\| isReplayPending\) return;/);
@@ -196,7 +211,7 @@ test('RecentCustomSets forwards savedTags on Start again and synchronizes tag-aw
   const recent = src('components/student/RecentCustomSets.tsx');
   assert.match(
     recent,
-    /act\.createCustomRunAction\(\{\s*subjects:\s*run\.subjects,\s*sources:\s*run\.sources,\s*difficulty:\s*run\.difficulty,\s*savedTags:\s*run\.savedTags \?\? null,\s*checkpointSize:\s*run\.checkpointSize,\s*\}\)/,
+    /act\.createCustomRunAction\(\{\s*subjects:\s*run\.subjects,\s*sources:\s*run\.sources,\s*difficulty:\s*run\.difficulty,\s*savedTags:\s*run\.savedTags \?\? null,\s*checkpointSize:\s*run\.checkpointSize,[\s\S]*?\}\)/,
   );
   assert.match(recent, /const title = formatCustomRunTitle\(run, tags\);/);
   assert.match(recent, /aria-label=\{dismissing \? undefined : `Dismiss \$\{title\}`\}/);

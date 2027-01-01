@@ -61,13 +61,20 @@ function makeFilterKey(
   return savedTags && savedTags.length > 0 ? `${base}|${[...savedTags].sort().join(',')}` : base;
 }
 
-type BuilderMode = 'practice' | 'timed';
+type FeedbackMode = 'tutor' | 'exam';
+type TimingMode = 'untimed' | 'timed';
 
-const MODES: ReadonlyArray<{id: BuilderMode; label: string}> = [
-  {id: 'practice', label: 'Practice (untimed)'},
-  {id: 'timed', label: 'Timed exam'},
+const FEEDBACK_MODES: ReadonlyArray<{id: FeedbackMode; label: string}> = [
+  {id: 'tutor', label: 'Tutor'},
+  {id: 'exam', label: 'Exam'},
 ];
-const MODE_IDS: readonly BuilderMode[] = MODES.map((m) => m.id);
+const FEEDBACK_MODE_IDS: readonly FeedbackMode[] = FEEDBACK_MODES.map((m) => m.id);
+
+const TIMING_MODES: ReadonlyArray<{id: TimingMode; label: string}> = [
+  {id: 'untimed', label: 'Untimed'},
+  {id: 'timed', label: 'Timed'},
+];
+const TIMING_MODE_IDS: readonly TimingMode[] = TIMING_MODES.map((m) => m.id);
 
 const SCORING_PROFILES: ReadonlyArray<{id: MockProfileId; label: string}> = [
   {id: 'neet-pg', label: 'NEET-PG (+4 / −1)'},
@@ -121,7 +128,8 @@ export function SetBuilder({
     });
   }, [subjects]);
 
-  const [mode, setMode] = useState<BuilderMode>('practice');
+  const [feedback, setFeedback] = useState<FeedbackMode>('tutor');
+  const [timing, setTiming] = useState<TimingMode>('untimed');
   const [selectedSubjects, setSelectedSubjects] = useState<string[]>(() => sortedSubjects.map((s) => s.subject));
   const [sources, setSources] = useState<BankSource[]>(['unseen']);
   const [selectedSavedTags, setSelectedSavedTags] = useState<string[]>([]);
@@ -372,8 +380,14 @@ export function SetBuilder({
     setActiveMockConflict(false);
   }
 
-  function pickMode(next: BuilderMode) {
-    setMode(next);
+  function pickFeedback(next: FeedbackMode) {
+    setFeedback(next);
+    setStartError(null);
+    setActiveMockConflict(false);
+  }
+
+  function pickTiming(next: TimingMode) {
+    setTiming(next);
     setStartError(null);
     setActiveMockConflict(false);
   }
@@ -392,7 +406,7 @@ export function SetBuilder({
     setActiveMockConflict(false);
     setConfirmDiscardConflict(false);
 
-    if (mode === 'timed') {
+    if (feedback === 'exam') {
       if (preview) {
         setStartError('Preview mode has no live mock session.');
         return;
@@ -405,12 +419,18 @@ export function SetBuilder({
           difficulty,
           savedTags: activeSavedTags,
           count: blockSize,
-          durationMinutes: timeBudget,
+          durationMinutes: timing === 'timed' ? timeBudget : null,
         });
         if (!res.ok || !res.data) {
           const isConflict = !res.ok && 'activeMockConflict' in res && Boolean(res.activeMockConflict);
           setActiveMockConflict(isConflict);
-          setStartError(res.ok ? 'Could not start timed block. Try again.' : res.message);
+          setStartError(
+            res.ok
+              ? timing === 'timed'
+                ? 'Could not start timed exam block. Try again.'
+                : 'Could not start untimed exam block. Try again.'
+              : res.message,
+          );
           return;
         }
         router.push('/mock');
@@ -427,7 +447,12 @@ export function SetBuilder({
       if (activeSavedTags && activeSavedTags.length > 0) {
         params.set('tags', activeSavedTags.join(','));
       }
-      params.set('size', String(checkpointSize));
+      if (timing === 'timed') {
+        params.set('blockSize', String(blockSize));
+        params.set('duration', String(timeBudget));
+      } else {
+        params.set('size', String(checkpointSize));
+      }
       startTransition(() => {
         router.push(`/bank/practice?${params.toString()}`);
       });
@@ -441,6 +466,7 @@ export function SetBuilder({
         difficulty,
         savedTags: activeSavedTags,
         checkpointSize,
+        ...(timing === 'timed' ? {blockSize, durationMinutes: timeBudget} : {}),
       });
       if (!res.ok) {
         setStartError(res.message);
@@ -456,37 +482,44 @@ export function SetBuilder({
   const sourceSum = counts ? sources.reduce((n, id) => n + (counts[id] ?? 0), 0) : null;
   const exact = sources.length === 1;
   const noneMatch = sourceSum === 0;
-  const effectiveTimedCount =
+  const effectiveBlockCount =
     exact && sourceSum !== null && sourceSum > 0 ? Math.min(blockSize, sourceSum) : blockSize;
 
   const startLabel = noSubjects
     ? 'Pick at least one subject'
     : noneMatch
       ? 'No questions match'
-      : mode === 'timed'
-        ? `Start timed block (${effectiveTimedCount} Q · ${timeBudget} min)`
-        : sourceSum === null
-          ? 'Start practice'
-          : exact
-            ? `Start practice (${fmt(sourceSum)})`
-            : `Start practice (up to ${fmt(sourceSum)})`;
+      : feedback === 'exam'
+        ? timing === 'timed'
+          ? `Start timed exam (${effectiveBlockCount} Q, ${timeBudget} min)`
+          : `Start untimed exam (${effectiveBlockCount} Q)`
+        : timing === 'timed'
+          ? `Start timed tutor (${effectiveBlockCount} Q, ${timeBudget} min)`
+          : sourceSum === null
+            ? 'Start untimed tutor'
+            : exact
+              ? `Start untimed tutor (${fmt(sourceSum)})`
+              : `Start untimed tutor (up to ${fmt(sourceSum)})`;
 
   const timePresets = TIME_PRESETS_BY_SIZE[blockSize];
-  const isDefaultPace = timeBudget === DEFAULT_TIME_BY_SIZE[blockSize];
+  const showBlockSize = timing === 'timed' || feedback === 'exam';
+  const showTimeBudget = timing === 'timed';
+  const showScoring = feedback === 'exam';
+  const showCheckpoint = feedback === 'tutor' && timing === 'untimed';
 
   const body = (
     <div className="student-more__body">
         <div className="student-section">
-          <p className="ui-small"><strong>Mode</strong></p>
+          <p className="ui-small"><strong>Feedback</strong></p>
           <RadioGroup
-            options={MODE_IDS}
-            value={mode}
-            onChange={pickMode}
+            options={FEEDBACK_MODE_IDS}
+            value={feedback}
+            onChange={pickFeedback}
             className="rd-builder-grid rd-builder-grid--2"
-            aria-label="Mode"
+            aria-label="Feedback"
           >
             {({index, checked, optionProps}) => {
-              const m = MODES[index];
+              const m = FEEDBACK_MODES[index];
               return (
                 <Chip
                   key={m.id}
@@ -501,11 +534,154 @@ export function SetBuilder({
             }}
           </RadioGroup>
           <p className="ui-small student-muted">
-            {mode === 'timed'
-              ? 'Server-graded on submit. Keys stay locked until time ends.'
+            {feedback === 'exam'
+              ? 'Server-graded on submit. Answer keys stay locked until you submit.'
               : 'Immediate answer key and explanation after each question.'}
           </p>
         </div>
+
+        <div className="student-section">
+          <p className="ui-small"><strong>Timing</strong></p>
+          <RadioGroup
+            options={TIMING_MODE_IDS}
+            value={timing}
+            onChange={pickTiming}
+            className="rd-builder-grid rd-builder-grid--2"
+            aria-label="Timing"
+          >
+            {({index, checked, optionProps}) => {
+              const m = TIMING_MODES[index];
+              return (
+                <Chip
+                  key={m.id}
+                  {...optionProps}
+                  selected={checked}
+                  showCheck={false}
+                  className="rd-builder-tile"
+                >
+                  {m.label}
+                </Chip>
+              );
+            }}
+          </RadioGroup>
+          <p className="ui-small student-muted">
+            {timing === 'timed'
+              ? `${timeBudget} min block countdown (${formatPacePerQuestion(timeBudget, blockSize)} min per question).`
+              : feedback === 'exam'
+                ? 'No countdown. Tracks elapsed time; submit whenever you are ready.'
+                : 'No countdown. Practice at your own pace with checkpoints.'}
+          </p>
+        </div>
+
+        {showBlockSize ? (
+          <div className="student-section">
+            <p className="ui-small"><strong>Block size</strong></p>
+            <RadioGroup
+              options={CUSTOM_BLOCK_SIZES}
+              value={blockSize}
+              onChange={pickBlockSize}
+              className="rd-builder-grid rd-builder-grid--4"
+              aria-label="Block size"
+            >
+              {({option: size, checked, optionProps}) => (
+                <Chip
+                  key={size}
+                  {...optionProps}
+                  selected={checked}
+                  showCheck={false}
+                  className="ui-num rd-builder-tile"
+                >
+                  {size}
+                </Chip>
+              )}
+            </RadioGroup>
+          </div>
+        ) : null}
+
+        {showTimeBudget ? (
+          <div className="student-section">
+            <div className="student-count-row">
+              <p className="ui-small"><strong>Time budget</strong></p>
+              <span className="ui-small ui-num rd-builder-time-readout">{timeBudget} min</span>
+            </div>
+            <RadioGroup
+              options={timePresets}
+              value={timeBudget}
+              onChange={setTimeBudget}
+              className="rd-builder-grid rd-builder-grid--3"
+              aria-label="Time budget"
+            >
+              {({option: minutes, checked, optionProps}) => (
+                <Chip
+                  key={minutes}
+                  {...optionProps}
+                  selected={checked}
+                  showCheck={false}
+                  className="ui-num rd-builder-tile"
+                >
+                  {minutes} min
+                </Chip>
+              )}
+            </RadioGroup>
+          </div>
+        ) : null}
+
+        {showScoring ? (
+          <div className="student-section">
+            <p className="ui-small"><strong>Scoring</strong></p>
+            <RadioGroup
+              options={SCORING_PROFILE_IDS}
+              value={scoringProfile}
+              onChange={setScoringProfile}
+              className="rd-builder-grid rd-builder-grid--2"
+              aria-label="Scoring profile"
+            >
+              {({index, checked, optionProps}) => {
+                const p = SCORING_PROFILES[index];
+                return (
+                  <Chip
+                    key={p.id}
+                    {...optionProps}
+                    selected={checked}
+                    showCheck={false}
+                    className="ui-num rd-builder-tile rd-builder-scoring"
+                  >
+                    <span className="rd-builder-radio-dot" data-checked={checked ? 'true' : undefined} aria-hidden="true" />
+                    <span>{p.label}</span>
+                  </Chip>
+                );
+              }}
+            </RadioGroup>
+          </div>
+        ) : null}
+
+        {showCheckpoint ? (
+          <div className="student-section">
+            <p className="ui-small"><strong>Checkpoint every</strong></p>
+            <RadioGroup
+              options={SET_SIZES}
+              value={checkpointSize}
+              onChange={pickCheckpointSize}
+              className="student-chips"
+              aria-label="Questions before checkpoint"
+            >
+              {({option: c, checked, optionProps}) => (
+                <Chip
+                  key={c}
+                  {...optionProps}
+                  selected={checked}
+                  showCheck={false}
+                  className="ui-num"
+                >
+                  {c}
+                </Chip>
+              )}
+            </RadioGroup>
+            <p className="ui-small student-muted">
+              Summary appears every {checkpointSize} questions; keep going until the pool runs out.
+            </p>
+          </div>
+        ) : null}
 
         <div className="student-section">
           <p className="ui-small"><strong>Sources</strong></p>
@@ -595,117 +771,6 @@ export function SetBuilder({
             Easy &gt;70%, Medium 50–70%, Hard &lt;50% on student first attempts (questions with 50+ attempts).
           </p>
         </div>
-
-        {mode === 'timed' ? (
-          <>
-            <div className="student-section">
-              <p className="ui-small"><strong>Block size</strong></p>
-              <RadioGroup
-                options={CUSTOM_BLOCK_SIZES}
-                value={blockSize}
-                onChange={pickBlockSize}
-                className="rd-builder-grid rd-builder-grid--4"
-                aria-label="Block size"
-              >
-                {({option: size, checked, optionProps}) => (
-                  <Chip
-                    key={size}
-                    {...optionProps}
-                    selected={checked}
-                    showCheck={false}
-                    className="ui-num rd-builder-tile"
-                  >
-                    {size}
-                  </Chip>
-                )}
-              </RadioGroup>
-            </div>
-
-            <div className="student-section">
-              <div className="student-count-row">
-                <p className="ui-small"><strong>Time budget</strong></p>
-                <span className="ui-small ui-num rd-builder-time-readout">{timeBudget} min</span>
-              </div>
-              <RadioGroup
-                options={timePresets}
-                value={timeBudget}
-                onChange={setTimeBudget}
-                className="rd-builder-grid rd-builder-grid--3"
-                aria-label="Time budget"
-              >
-                {({option: minutes, checked, optionProps}) => (
-                  <Chip
-                    key={minutes}
-                    {...optionProps}
-                    selected={checked}
-                    showCheck={false}
-                    className="ui-num rd-builder-tile"
-                  >
-                    {minutes} min
-                  </Chip>
-                )}
-              </RadioGroup>
-              <p className="ui-small student-muted">
-                {isDefaultPace
-                  ? 'Matches NEET-PG section pace (1.17 min per question).'
-                  : `Custom pace (${formatPacePerQuestion(timeBudget, blockSize)} min per question).`}
-              </p>
-            </div>
-
-            <div className="student-section">
-              <p className="ui-small"><strong>Scoring</strong></p>
-              <RadioGroup
-                options={SCORING_PROFILE_IDS}
-                value={scoringProfile}
-                onChange={setScoringProfile}
-                className="rd-builder-grid rd-builder-grid--2"
-                aria-label="Scoring profile"
-              >
-                {({index, checked, optionProps}) => {
-                  const p = SCORING_PROFILES[index];
-                  return (
-                    <Chip
-                      key={p.id}
-                      {...optionProps}
-                      selected={checked}
-                      showCheck={false}
-                      className="ui-num rd-builder-tile rd-builder-scoring"
-                    >
-                      <span className="rd-builder-radio-dot" data-checked={checked ? 'true' : undefined} aria-hidden="true" />
-                      <span>{p.label}</span>
-                    </Chip>
-                  );
-                }}
-              </RadioGroup>
-            </div>
-          </>
-        ) : (
-          <div className="student-section">
-            <p className="ui-small"><strong>Checkpoint every</strong></p>
-            <RadioGroup
-              options={SET_SIZES}
-              value={checkpointSize}
-              onChange={pickCheckpointSize}
-              className="student-chips"
-              aria-label="Questions before checkpoint"
-            >
-              {({option: c, checked, optionProps}) => (
-                <Chip
-                  key={c}
-                  {...optionProps}
-                  selected={checked}
-                  showCheck={false}
-                  className="ui-num"
-                >
-                  {c}
-                </Chip>
-              )}
-            </RadioGroup>
-            <p className="ui-small student-muted">
-              Summary appears every {checkpointSize} questions; keep going until the pool runs out.
-            </p>
-          </div>
-        )}
 
         <div className="student-section">
           <div className="student-count-row">
