@@ -10,6 +10,7 @@ import {isAssignableBookmarkTagKey,sanitizeSavedTagFilter,validateBookmarkTagLab
 import {isCustomBlockSize,isValidCustomDuration} from '../lib/custom-block';
 import {isTextSizePref,isThemePref,TEXT_SIZE_COOKIE,THEME_COOKIE,type TextSizePref,type ThemePref} from '../lib/reading-prefs';
 import {normalizeQuestionHighlights,type QuestionHighlights} from '../lib/question-tools';
+import {normalizeFocusSubjects} from '../lib/focus-subjects';
 
 // Every server action validates its input shape before any database call.
 // The database re-checks ownership, ranges and rate limits.
@@ -747,7 +748,13 @@ export async function setPrefsAction(p:traps.Prefs){
   return {ok:false,message:'Choose System, Light, or Dark theme.'} as const;
  if(p.textSize!==undefined&&!isTextSizePref(p.textSize))
   return {ok:false,message:'Choose S, M, or L text size.'} as const;
- const r=await run(()=>traps.setPrefs(p));
+ let cleanPrefs=p;
+ if(p.focusSubjects!==undefined){
+  const checked=normalizeFocusSubjects(p.focusSubjects);
+  if(!checked.ok)return {ok:false,message:checked.message} as const;
+  cleanPrefs={...p,focusSubjects:checked.subjects};
+ }
+ const r=await run(()=>traps.setPrefs(cleanPrefs));
  if(r.ok){
   if(p.theme!==undefined||p.textSize!==undefined){
    const jar=await cookies();
@@ -896,21 +903,28 @@ export async function replayOnboardingAction(){
  }
  return r;
 }
-export async function saveExamSetupAction(input:{exam:ExamKey;targetSitting:string|null;dailyMinutes:number}){
+export async function saveExamSetupAction(input:{exam:ExamKey;targetSitting:string|null;dailyMinutes:number;focusSubjects?:string[]|null}){
  if(!input||!['neetpg','inicet'].includes(input.exam))
   return {ok:false,message:'Choose NEET-PG or INI-CET.'} as const;
  if(!Number.isInteger(input.dailyMinutes)||input.dailyMinutes<15||input.dailyMinutes>360)
   return {ok:false,message:'Choose a daily study budget between 15 and 360 minutes.'} as const;
  if(input.targetSitting!==null&&(typeof input.targetSitting!=='string'||!isValidSittingDate(input.targetSitting)))
   return {ok:false,message:'Pick a date from this month to two years ahead.'} as const;
+ let cleanFocus:string[]|null|undefined=undefined;
+ if(input.focusSubjects!==undefined){
+  const checked=normalizeFocusSubjects(input.focusSubjects);
+  if(!checked.ok)return {ok:false,message:checked.message} as const;
+  cleanFocus=checked.subjects;
+ }
  const r=await run(async()=>{
-  const saved=await traps.saveOnboardingPaper(input.exam,input.targetSitting,input.dailyMinutes);
+  const saved=await traps.saveOnboardingPaper(input.exam,input.targetSitting,input.dailyMinutes,cleanFocus);
   if(!saved)return null;
   const finished=await traps.finishOnboarding('complete');
   return finished??saved;
  });
  if(r.ok){
   revalidatePath('/');
+  revalidatePath('/practice');
   revalidatePath('/progress');
   revalidatePath('/settings');
   revalidatePath('/onboarding');

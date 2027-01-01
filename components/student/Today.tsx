@@ -13,6 +13,7 @@ import {HomeExamSetup} from './HomeExamSetup';
 import {HomeTour, type TourStep} from './HomeTour';
 import {OfflinePackControl} from './OfflinePackControl';
 import type {ExamKey, FirstWeekProgress} from '../../lib/onboarding';
+import {formatFocusSummary} from '../../lib/focus-subjects';
 import {findNextStudyDay} from '../../lib/countdown-planner.mjs';
 
 /** Round 2 Home: same Recall, less reading. One screen above the nav on mobile. */
@@ -28,6 +29,7 @@ export default function Today({
   targetSitting = null,
   dailyMinutes = 60,
   weeklySchedule = null,
+  focusSubjects = null,
   setupDismissed = true,
   mockActive = false,
   isAnonymous = false,
@@ -45,6 +47,7 @@ export default function Today({
   targetSitting?: string | null;
   dailyMinutes?: number;
   weeklySchedule?: number[] | null;
+  focusSubjects?: readonly string[] | null;
   setupDismissed?: boolean;
   /** True while a timed mock or timed block is open and its clock is running. */
   mockActive?: boolean;
@@ -68,6 +71,7 @@ export default function Today({
   const latestGt = trapSummary?.latestGt ?? null;
   const studyableTraps = trapSummary?.studyableTraps ?? 0;
   const caughtUp = !isRestDay && paperLeft === 0 && home.dueNow === 0;
+  const focusSummary = formatFocusSummary(focusSubjects);
   const nextThreeDays = home.forecast.filter((f) => f.day > home.today).slice(0, 3);
   const nextStudy = isRestDay ? findNextStudyDay(home.today, home.forecast, weeklySchedule) : null;
   const weakestSubjectRow = home.register
@@ -241,6 +245,15 @@ export default function Today({
               </ul>
             ) : null}
             <p className="ui-small student-muted">Extra questions never move tomorrow’s reviews earlier.</p>
+            {focusSummary ? (
+              <p className="h2-primary__focus h2-meta">
+                <span>Focus: {focusSummary}</span>
+                <span aria-hidden="true"> · </span>
+                <Link href="/settings#focus-subjects" className="h2-link ui-link-inline">
+                  Edit
+                </Link>
+              </p>
+            ) : null}
             <div className="student-actions-row">
               <LinkButton href="/practice?extra=1" variant="secondary">Extra practice</LinkButton>
               {weakestSubjectRow ? (
@@ -265,6 +278,15 @@ export default function Today({
                 <LinkButton href={primary.href} className="h2-primary__btn">
                   {primary.label}
                 </LinkButton>
+                {focusSummary ? (
+                  <p className="h2-primary__focus h2-meta" data-testid="home-focus-summary">
+                    <span>Focus: {focusSummary}</span>
+                    <span aria-hidden="true"> · </span>
+                    <Link href="/settings#focus-subjects" className="h2-link ui-link-inline">
+                      Edit
+                    </Link>
+                  </p>
+                ) : null}
                 <p className="h2-primary__sub h2-meta">
                   <PendingLink href="/bank" className="h2-link ui-link-inline" compact>Browse Question Bank</PendingLink>
                 </p>
@@ -286,6 +308,7 @@ export default function Today({
             initialExam={exam}
             initialTargetSitting={targetSitting}
             initialDailyMinutes={dailyMinutes}
+            initialFocusSubjects={focusSubjects}
             preview={preview}
           />
         ) : null}

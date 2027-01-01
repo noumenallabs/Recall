@@ -13,6 +13,13 @@ import {
   type ExamKey,
 } from '../../lib/onboarding';
 import {ExamDateField} from './ExamDateField';
+import {FocusSubjectsPicker} from './FocusSubjectsPicker';
+import {
+  sanitizeFocusSubjectsList,
+  toFocusSubjectsPayload,
+  type FocusSubject,
+} from '../../lib/focus-subjects';
+import {clearOfflineDailyPack} from '../../lib/offline-pack';
 import {useStudentActions} from './actions-context';
 
 const MINUTE_OPTIONS: readonly number[] = [30, 45, 60, 90, 120];
@@ -23,6 +30,7 @@ export interface HomeExamSetupProps {
   initialExam?: ExamKey;
   initialTargetSitting?: string | null;
   initialDailyMinutes?: number;
+  initialFocusSubjects?: readonly string[] | null;
   preview?: boolean;
 }
 
@@ -31,6 +39,7 @@ export function HomeExamSetup({
   initialExam = 'neetpg',
   initialTargetSitting = null,
   initialDailyMinutes = DEFAULT_DAILY_MINUTES,
+  initialFocusSubjects = null,
   preview = false,
 }: HomeExamSetupProps) {
   const router = useRouter();
@@ -49,6 +58,9 @@ export function HomeExamSetup({
     Number.isFinite(initialDailyMinutes) && initialDailyMinutes >= 15
       ? Math.round(initialDailyMinutes)
       : DEFAULT_DAILY_MINUTES,
+  );
+  const [focusSubjects, setFocusSubjects] = useState<FocusSubject[]>(() =>
+    sanitizeFocusSubjectsList(initialFocusSubjects),
   );
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -78,6 +90,7 @@ export function HomeExamSetup({
       exam,
       targetSitting: targetSitting || null,
       dailyMinutes,
+      focusSubjects: toFocusSubjectsPayload(focusSubjects),
     });
     setSaving(false);
     if (!result.ok) {
@@ -86,6 +99,15 @@ export function HomeExamSetup({
     }
     setHidden(true);
     if (!preview) {
+      if (typeof window !== 'undefined') {
+        let scope = 'default';
+        try {
+          scope = window.localStorage.getItem('recall.profile') || 'default';
+        } catch {
+          scope = 'default';
+        }
+        void clearOfflineDailyPack({scopeKey: scope});
+      }
       router.refresh();
     }
   }
@@ -192,6 +214,12 @@ export function HomeExamSetup({
               )}
             </RadioGroup>
           </div>
+
+          <FocusSubjectsPicker
+            value={focusSubjects}
+            onChange={setFocusSubjects}
+            disabled={saving}
+          />
 
           <Button
             variant="primary"

@@ -329,7 +329,7 @@ describe('CountdownPlanner exam toggle and server action validation contracts', 
     assert.match(actions, /export async function saveExamSetupAction/);
     assert.match(actions, /!isValidSittingDate\(input\.targetSitting\)/);
     assert.match(actions, /input\.dailyMinutes<15\|\|input\.dailyMinutes>360/);
-    assert.match(actions, /traps\.saveOnboardingPaper\(input\.exam,input\.targetSitting,input\.dailyMinutes\)/);
+    assert.match(actions, /traps\.saveOnboardingPaper\(input\.exam,input\.targetSitting,input\.dailyMinutes(?:,cleanFocus)?\)/);
     assert.match(actions, /traps\.finishOnboarding\('complete'\)/);
 
     assert.match(actions, /export async function dismissExamSetupAction/);

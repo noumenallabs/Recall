@@ -36,6 +36,7 @@ function StudentHomeContent({bundle, obOn, isAnonymous, canUpgradeEmail}: {
  const targetSitting = profile?.targetSitting ?? ob?.targetSitting ?? null;
  const dailyMinutes = profile?.dailyMinutes ?? ob?.dailyMinutes ?? 60;
  const weeklySchedule = profile?.weeklySchedule ?? null;
+ const focusSubjects = profile?.focusSubjects ?? ob?.focusSubjects ?? null;
  const setupDismissed = Boolean(ob?.completedAt || ob?.skippedAt);
  return (
   <Today
@@ -50,6 +51,7 @@ function StudentHomeContent({bundle, obOn, isAnonymous, canUpgradeEmail}: {
    targetSitting={targetSitting}
    dailyMinutes={dailyMinutes}
    weeklySchedule={weeklySchedule}
+   focusSubjects={focusSubjects}
    setupDismissed={setupDismissed}
    mockActive={bundle?.mockActive ?? false}
    isAnonymous={isAnonymous}

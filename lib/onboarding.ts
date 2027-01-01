@@ -14,6 +14,7 @@ export interface OnboardingState {
   exam: ExamKey;
   targetSitting: string | null;
   dailyMinutes?: number;
+  focusSubjects?: string[] | null;
   step: 1 | 2;
   version: number;
   startedAt: string | null;
