@@ -1863,10 +1863,55 @@ test('.ui-sheet hardens mobile viewport sizing, safe-area padding, scroll contai
 });
 
 const AUDITED_FEATURE_CSS = [
+  'app/styles/redesign-home.css',
   'app/styles/redesign-screens.css',
   'app/styles/redesign-progress.css',
   'app/styles/redesign-question.css',
 ];
+
+function isHoverMediaPrelude(prelude) {
+  return (
+    /^@media\b/i.test(prelude) &&
+    !/\bnot\s*\(\s*hover\s*:\s*hover\s*\)/i.test(prelude) &&
+    /\(\s*hover\s*:\s*hover\s*\)/i.test(prelude)
+  );
+}
+
+function findUnguardedHoverRules(css, rel = '<inline>') {
+  const hits = [];
+  function walkBlocks(blockCss, insideHoverMedia) {
+    for (const {prelude, body} of parseTopLevelBlocks(blockCss)) {
+      if (/^@(?:media|supports|layer|container)\b/i.test(prelude)) {
+        walkBlocks(body, insideHoverMedia || isHoverMediaPrelude(prelude));
+      } else if (!prelude.startsWith('@') && !insideHoverMedia) {
+        for (const sel of splitTopLevel(prelude.replace(/\s+/g, ' '))) {
+          if (/:hover\b/i.test(sel)) {
+            hits.push(`${rel}: ${sel}`);
+          }
+        }
+      }
+    }
+  }
+  walkBlocks(stripComments(css), false);
+  return hits;
+}
+
+function extractUnguardedSelectors(css) {
+  const selectors = new Set();
+  function walkBlocks(blockCss, insideHoverMedia) {
+    for (const {prelude, body} of parseTopLevelBlocks(blockCss)) {
+      if (/^@(?:media|supports|layer|container)\b/i.test(prelude)) {
+        walkBlocks(body, insideHoverMedia || isHoverMediaPrelude(prelude));
+      } else if (!prelude.startsWith('@') && !insideHoverMedia) {
+        for (const sel of splitTopLevel(prelude.replace(/\s+/g, ' '))) {
+          selectors.add(sel);
+        }
+      }
+    }
+  }
+  walkBlocks(stripComments(css), false);
+  return selectors;
+}
 
 function findFastChevronTransitions(css, rel = '<inline>') {
   const hits = [];
@@ -1882,6 +1927,9 @@ function findFastChevronTransitions(css, rel = '<inline>') {
   }
   return hits;
 }
+
+// Elements whose transform is mutated via inline JS styles (e.g. HomeTour spotlight positioning) rather than a CSS state rule.
+const JS_DRIVEN_TRANSFORM_ALLOW = new Set(['app/styles/redesign-home.css::.tour__spot']);
 
 function findDeadTransitions(css, rel = '<inline>', props = ['transform']) {
   const rules = extractCssRules(stripComments(css));
@@ -1905,6 +1953,7 @@ function findDeadTransitions(css, rel = '<inline>', props = ['transform']) {
       const escaped = baseClass.slice(1).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const refRe = new RegExp(`(?:^|[\\s>+~,(])\\.${escaped}(?:--[a-zA-Z0-9_-]+)?(?=$|[\\s>+~,.#:\\[])`);
       for (const prop of transitionedProps) {
+        if (prop === 'transform' && JS_DRIVEN_TRANSFORM_ALLOW.has(`${rel}::${baseClass}`)) continue;
         const propRe = new RegExp(`(?:^|[;\\s])${prop}\\s*:`, 'i');
         const mutated = rules.some(
           (r) =>
@@ -2048,33 +2097,115 @@ test('audited student feature stylesheets define disclosure motion, --dur-base t
     );
   }
 
-  // 3. Audited interactive controls define --dur-fast composited transitions + :active:not(:disabled) press states.
+  // 3. Audited interactive controls define --dur-fast composited transitions + :active press states.
   // Tag, manage-tag and planner preset controls are Chips, so .ui-chip carries their feedback.
   byFile['app/globals.css'] = extractCssRules(stripComments(cssBody('app/globals.css')));
   const activeControls = [
-    ['app/globals.css', '.ui-chip'],
-    ['app/styles/redesign-screens.css', '.mp-tag-bar__close'],
-    ['app/styles/redesign-screens.css', '.support-faq-trigger'],
-    ['app/styles/redesign-progress.css', '.ms2-subj-trigger'],
-    ['app/styles/redesign-progress.css', '.ms2-pace-trigger'],
-    ['app/styles/redesign-progress.css', '.ms2-coach-subj-trigger'],
-    ['app/styles/redesign-progress.css', '.ms2-recall-trigger'],
-    ['app/styles/redesign-progress.css', '.ms2-planner__day-cell'],
+    ['app/globals.css', '.ui-chip', ':active:not(:disabled)'],
+    ['app/globals.css', '.ui-appbar__mobile-icon', ':active'],
+    ['app/globals.css', '.detail-back', ':active'],
+    ['app/globals.css', '.onboard-card', ':active:not(:disabled)'],
+    ['app/globals.css', '.onboard__cta', ':active:not(:disabled)'],
+    ['app/globals.css', '.mp-queue-card', ':active'],
+    ['app/styles/redesign-home.css', '.h2-link', ':active'],
+    ['app/styles/redesign-home.css', '.h2-treemap__link', ':active'],
+    ['app/styles/redesign-home.css', '.h2-treemap__overflow', ':active'],
+    ['app/styles/redesign-home.css', '.tour__skip', ':active:not(:disabled)'],
+    ['app/styles/redesign-screens.css', '.mp-tag-bar__close', ':active:not(:disabled)'],
+    ['app/styles/redesign-screens.css', '.support-faq-trigger', ':active:not(:disabled)'],
+    ['app/styles/redesign-screens.css', '.rd-recent-runs__row', ':active'],
+    ['app/styles/redesign-screens.css', '.rd-bank-concept-row', ':active'],
+    ['app/styles/redesign-screens.css', '.rd-contrast-card', ':active'],
+    ['app/styles/redesign-screens.css', '.rd-set-anki-pool', ':active'],
+    ['app/styles/redesign-progress.css', '.ms2-subj-trigger', ':active:not(:disabled)'],
+    ['app/styles/redesign-progress.css', '.ms2-pace-trigger', ':active:not(:disabled)'],
+    ['app/styles/redesign-progress.css', '.ms2-coach-subj-trigger', ':active:not(:disabled)'],
+    ['app/styles/redesign-progress.css', '.ms2-recall-trigger', ':active:not(:disabled)'],
+    ['app/styles/redesign-progress.css', '.ms2-planner__day-cell', ':active:not(:disabled)'],
   ];
-  for (const [rel, selector] of activeControls) {
+  for (const [rel, selector, activeSuffix] of activeControls) {
     const baseRule = findRule(rel, selector);
     assert.ok(baseRule, `Expected base rule ${selector} in ${rel}`);
     assert.match(baseRule.body, /touch-action\s*:\s*manipulation\b/, `${selector} in ${rel} must set touch-action: manipulation`);
     assert.match(baseRule.body, /-webkit-tap-highlight-color\s*:\s*transparent\b/, `${selector} in ${rel} must set -webkit-tap-highlight-color: transparent`);
     assert.match(baseRule.body, /transition\s*:[^;]*\bvar\(--dur-fast\)/, `${selector} in ${rel} must declare a var(--dur-fast) transition`);
 
-    const activeRule = findRule(rel, `${selector}:active:not(:disabled)`);
-    assert.ok(activeRule, `Expected ${selector}:active:not(:disabled) in ${rel}`);
+    const activeSelector = `${selector}${activeSuffix}`;
+    const activeRule = findRule(rel, activeSelector);
+    assert.ok(activeRule, `Expected ${activeSelector} in ${rel}`);
     assert.match(
       activeRule.body,
       /(?:^|[;\s])(?:transform|opacity)\s*:/,
-      `${selector}:active:not(:disabled) in ${rel} must mutate transform or opacity`,
+      `${activeSelector} in ${rel} must mutate transform or opacity`,
     );
   }
+});
+
+test('all student :hover rules are scoped inside @media (hover: hover) while non-hover states remain unguarded', () => {
+  const hits = [];
+  for (const rel of CSS) {
+    if (CSS_COLOUR_ALLOW.has(rel)) continue;
+    hits.push(...findUnguardedHoverRules(cssBody(rel), rel));
+  }
+  assert.deepEqual(
+    hits,
+    [],
+    'Wrap student :hover rules in @media (hover: hover) to prevent sticky touch hover states:\n' + hits.join('\n'),
+  );
+
+  // Split combined selectors must keep keyboard focus, current-page, and expanded states outside @media (hover: hover).
+  const unguardedGlobals = extractUnguardedSelectors(cssBody('app/globals.css'));
+  for (const sel of [
+    '.ui-appbar__mobile-icon[aria-current="page"]',
+    '.mp-stem-word--removable:focus-visible',
+    '.mp-stem-word--removable:focus',
+  ]) {
+    assert.ok(
+      unguardedGlobals.has(sel),
+      `Expected ${sel} in app/globals.css to remain unguarded outside @media (hover: hover)`,
+    );
+  }
+
+  const unguardedScreens = extractUnguardedSelectors(cssBody('app/styles/redesign-screens.css'));
+  for (const sel of [
+    '.rd-saved-note-toggle[aria-expanded="true"]',
+    '.rd-saved-tag-add[aria-expanded="true"]',
+    '.rd-contrast-card:focus-within',
+  ]) {
+    assert.ok(
+      unguardedScreens.has(sel),
+      `Expected ${sel} in app/styles/redesign-screens.css to remain unguarded outside @media (hover: hover)`,
+    );
+  }
+
+  // Unit assertions: reject unscoped :hover fixtures and accept @media (hover: hover) fixtures.
+  assert.equal(
+    findUnguardedHoverRules('.demo:hover { color: var(--ink); }', 'fixture.css').length,
+    1,
+    'Rejects unscoped :hover fixture',
+  );
+  assert.equal(
+    findUnguardedHoverRules('.demo:hover, .demo:focus-visible { color: var(--ink); }', 'fixture.css').length,
+    1,
+    'Rejects unscoped combined :hover selector list',
+  );
+  assert.equal(
+    findUnguardedHoverRules('@media not (hover: hover) { .demo:hover { color: var(--ink); } }', 'fixture.css').length,
+    1,
+    'Rejects negated @media not (hover: hover) fixture',
+  );
+  assert.equal(
+    findUnguardedHoverRules('@media (hover: hover) { .demo:hover { color: var(--ink); } }', 'fixture.css').length,
+    0,
+    'Accepts @media (hover: hover) fixture',
+  );
+  assert.equal(
+    findUnguardedHoverRules(
+      '@media (forced-colors: active) { @media (hover: hover) { .demo:hover { outline: 2px solid LinkText; } } }',
+      'fixture.css',
+    ).length,
+    0,
+    'Accepts nested @media (hover: hover) inside @media (forced-colors: active)',
+  );
 });
 

@@ -30,8 +30,10 @@
   text-decoration: none;
 }
 
-.q2-header__close:hover {
-  background: var(--surface-2);
+@media (hover: hover) {
+  .q2-header__close:hover {
+    background: var(--surface-2);
+  }
 }
 
 .q2-header__segments {
@@ -58,8 +60,10 @@
   transition: opacity var(--dur-fast) var(--ease-out);
 }
 
-.q2-header__seg-btn:hover {
-  opacity: 0.78;
+@media (hover: hover) {
+  .q2-header__seg-btn:hover {
+    opacity: 0.78;
+  }
 }
 
 .q2-header__seg-btn:focus-visible {
@@ -177,9 +181,11 @@
   text-align: inherit;
 }
 
-.q2-header__count-trigger:hover .q2-header__count-pill {
-  border-color: var(--line-strong);
-  background: var(--surface);
+@media (hover: hover) {
+  .q2-header__count-trigger:hover .q2-header__count-pill {
+    border-color: var(--line-strong);
+    background: var(--surface);
+  }
 }
 
 .q2-header__count-trigger[aria-expanded="true"] .q2-header__count-pill {
@@ -390,8 +396,10 @@
   letter-spacing: -0.01em;
 }
 
-.q2-reading__trigger:hover .q2-reading__badge {
-  background: var(--surface-2);
+@media (hover: hover) {
+  .q2-reading__trigger:hover .q2-reading__badge {
+    background: var(--surface-2);
+  }
 }
 
 .q2-reading__trigger[aria-expanded="true"] .q2-reading__badge {
@@ -455,9 +463,11 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.q2-reading__close:hover {
-  background: var(--surface-2);
-  color: var(--ink);
+@media (hover: hover) {
+  .q2-reading__close:hover {
+    background: var(--surface-2);
+    color: var(--ink);
+  }
 }
 
 .q2-reading__close:focus-visible {
@@ -1076,9 +1086,11 @@
   cursor: pointer;
 }
 
-.q2-sticky__link:hover:not(:disabled) {
-  background: var(--surface-2);
-  color: var(--ink);
+@media (hover: hover) {
+  .q2-sticky__link:hover:not(:disabled) {
+    background: var(--surface-2);
+    color: var(--ink);
+  }
 }
 
 .q2-sticky__link:disabled {
@@ -1103,8 +1115,10 @@
   cursor: pointer;
 }
 
-.q2-sticky__more:hover {
-  background: var(--surface-2);
+@media (hover: hover) {
+  .q2-sticky__more:hover {
+    background: var(--surface-2);
+  }
 }
 
 .q2-sticky__more--draft {
@@ -1187,8 +1201,10 @@
   transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
 }
 
-.et-trigger:hover {
-  background: var(--surface-2);
+@media (hover: hover) {
+  .et-trigger:hover {
+    background: var(--surface-2);
+  }
 }
 
 .et-trigger:active {
@@ -1312,9 +1328,11 @@
   cursor: pointer;
 }
 
-.et-panel-close:hover {
-  background: var(--surface-2);
-  color: var(--ink);
+@media (hover: hover) {
+  .et-panel-close:hover {
+    background: var(--surface-2);
+    color: var(--ink);
+  }
 }
 
 .et-panel-close:active {
@@ -1369,8 +1387,10 @@
   cursor: pointer;
 }
 
-.et-tool-fallback__retry:hover {
-  background: var(--surface);
+@media (hover: hover) {
+  .et-tool-fallback__retry:hover {
+    background: var(--surface);
+  }
 }
 
 /* Desktop right-side non-blocking Lab Reference drawer */
@@ -1678,8 +1698,10 @@
   transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
 }
 
-.et-calc-key:hover {
-  background: var(--surface-2);
+@media (hover: hover) {
+  .et-calc-key:hover {
+    background: var(--surface-2);
+  }
 }
 
 .et-calc-key:active {
@@ -1717,9 +1739,11 @@
   font-weight: 700;
 }
 
-.et-calc-key--eq:hover {
-  background: var(--accent);
-  opacity: 0.92;
+@media (hover: hover) {
+  .et-calc-key--eq:hover {
+    background: var(--accent);
+    opacity: 0.92;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1785,8 +1809,10 @@
   cursor: pointer;
 }
 
-.q2-more-sheet__row:hover:not(:disabled) {
-  background: var(--surface-2);
+@media (hover: hover) {
+  .q2-more-sheet__row:hover:not(:disabled) {
+    background: var(--surface-2);
+  }
 }
 
 .q2-more-sheet__row--caution {
@@ -1795,8 +1821,10 @@
   color: var(--pen);
 }
 
-.q2-more-sheet__row--caution:hover:not(:disabled) {
-  opacity: 0.92;
+@media (hover: hover) {
+  .q2-more-sheet__row--caution:hover:not(:disabled) {
+    opacity: 0.92;
+  }
 }
 
 .q2-more-sheet__row:disabled {
@@ -1846,9 +1874,11 @@
   cursor: pointer;
 }
 
-.q2-more-sheet__back:hover {
-  color: var(--ink);
-  background: var(--surface-2);
+@media (hover: hover) {
+  .q2-more-sheet__back:hover {
+    color: var(--ink);
+    background: var(--surface-2);
+  }
 }
 
 .q2-more-sheet__subview {
@@ -1926,8 +1956,10 @@
   text-underline-offset: 2px;
 }
 
-.q2-action-banner__link:hover {
-  color: var(--ink);
+@media (hover: hover) {
+  .q2-action-banner__link:hover {
+    color: var(--ink);
+  }
 }
 
 .q2-action-banner__dismiss {
@@ -1936,6 +1968,8 @@
   color: var(--ink-3);
 }
 
-.q2-action-banner__dismiss:hover {
-  color: var(--ink);
+@media (hover: hover) {
+  .q2-action-banner__dismiss:hover {
+    color: var(--ink);
+  }
 }
