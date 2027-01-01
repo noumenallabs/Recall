@@ -679,6 +679,7 @@ export function QuizFlow({
         delete next[currentItem.itemId];
         return next;
       });
+      session.clearCardDrafts(currentItem.itemId);
       session.resetForNextQuestion();
       setAnswers((list) => list.slice(0, -1));
       if (pagedRun) {
@@ -1124,6 +1125,10 @@ export function QuizFlow({
     writeAnswerDraft(reveal || session.deferredLocal || empty ? null : {key: draftKey, selected, eliminated, confidence});
   }, [confidence, currentItem?.options.length, draftKey, eliminated, preview, reveal, selected, session.deferredLocal]);
 
+  const hasMoreAfterCurrent = pagedRun ? (index + 1 < items.length || hasMore) : index + 1 < items.length;
+  const hittingCheckpoint = Boolean(pagedRun && index >= furthestIndex && stretchAnswers.length >= pagedRun.checkpointSize && hasMoreAfterCurrent);
+  const nextExitsSession = index >= furthestIndex && (hittingCheckpoint || !hasMoreAfterCurrent);
+
   useReviewShortcuts({
     enabled: !finished && !checkpointOpen && Boolean(currentItem),
     phase: reveal || session.deferredLocal ? 'reveal' : 'test',
@@ -1147,13 +1152,36 @@ export function QuizFlow({
       setConfidence(value);
     },
     onSubmit: () => { void check(); },
-    onNext: () => advance(),
-    onPrev: () => {
-      if (canPrev) goToIndex(index - 1);
+    onNext: () => {
+      session.guardAction(
+        {
+          intent: nextExitsSession ? 'finish' : 'next',
+          scope: nextExitsSession ? 'session' : 'card',
+          allowKeepDraft: !nextExitsSession,
+        },
+        () => advance(),
+      );
     },
-    onUndo: () => { void undo(); },
-    onBury: () => { void defer('bury'); },
-    onSuspend: () => { void defer('suspend'); },
+    onPrev: () => {
+      if (canPrev) {
+        session.guardAction({intent: 'prev', scope: 'card', allowKeepDraft: true}, () => goToIndex(index - 1));
+      }
+    },
+    onUndo: () => {
+      session.guardAction({intent: 'undo', scope: 'card', allowKeepDraft: false}, () => { void undo(); });
+    },
+    onBury: () => {
+      session.guardAction(
+        {intent: 'bury', scope: nextExitsSession ? 'session' : 'card', allowKeepDraft: false},
+        () => { void defer('bury'); },
+      );
+    },
+    onSuspend: () => {
+      session.guardAction(
+        {intent: 'suspend', scope: nextExitsSession ? 'session' : 'card', allowKeepDraft: false},
+        () => { void defer('suspend'); },
+      );
+    },
   });
 
   function keepGoing() {
@@ -1374,13 +1402,28 @@ export function QuizFlow({
         }
         return 'todo';
       });
+  const unsavedDraftSet = new Set(session.unsavedDraftItemIds);
+  const draftSegments: boolean[] = pagedRun
+    ? Array.from({length: pagedStretchTotal}, (_, i) => {
+        const segItem = items[stretchStartIndex + i];
+        return Boolean(segItem && unsavedDraftSet.has(segItem.itemId));
+      })
+    : Array.from({length: total}, (_, i) => {
+        const rel = i - answeredBefore;
+        const segItem = rel >= 0 ? items[rel] : undefined;
+        return Boolean(segItem && unsavedDraftSet.has(segItem.itemId));
+      });
   const handleSelectQuestion = (segmentIndex: number) => {
     const target = pagedRun ? stretchStartIndex + segmentIndex : segmentIndex - answeredBefore;
     goToIndex(target);
   };
+  const handleJumpToItem = (targetItemId: string) => {
+    const targetIndex = items.findIndex((it) => it.itemId === targetItemId);
+    if (targetIndex >= 0 && targetIndex <= furthestIndex) {
+      goToIndex(targetIndex);
+    }
+  };
 
-  const hasMoreAfterCurrent = pagedRun ? (index + 1 < items.length || hasMore) : index + 1 < items.length;
-  const hittingCheckpoint = Boolean(pagedRun && index >= furthestIndex && stretchAnswers.length >= pagedRun.checkpointSize && hasMoreAfterCurrent);
   const nextLabel = index < furthestIndex
     ? 'Next question'
     : hittingCheckpoint
@@ -1405,7 +1448,9 @@ export function QuizFlow({
       navigableStart={navigableStart}
       navigableCount={navigableCount}
       segmentStates={segmentStates}
+      draftSegments={draftSegments}
       onSelectQuestion={handleSelectQuestion}
+      onJumpToItem={handleJumpToItem}
       exitHref={exitHref}
       onExitClick={pagedRun?.runId ? handleCustomExit : undefined}
       exitNotice={exitNotice}
@@ -1523,6 +1568,7 @@ export function QuizFlow({
       onPrev={() => goToIndex(index - 1)}
       onCheck={() => void check()}
       onNext={advance}
+      nextExitsSession={nextExitsSession}
       nextLabel={nextLabel}
       checkLabel="Check answer"
     />

@@ -10,6 +10,15 @@ import {useStickyFooterHeight} from './useStickyFooterHeight';
 export type PracticeStickyFooterPhase = 'read' | 'test' | 'reveal' | 'deferred';
 export type PracticeMorePanel = 'note' | 'sources' | 'report';
 
+export type PracticeFooterDraftGuard = {
+  message: string;
+  allowKeepDraft?: boolean;
+  onReview: () => void;
+  onKeepAndContinue?: () => void;
+  onDiscardAndContinue: () => void;
+  onCancel: () => void;
+};
+
 const MORE_SHEET_FALLBACK_FOCUS = ['.q2-sticky__more', 'main', '[role="main"]', 'h1'] as const;
 
 const SUBVIEW_TITLES: Record<PracticeMorePanel, string> = {
@@ -47,6 +56,8 @@ export type PracticeStickyFooterProps = {
   hasUnsavedReport?: boolean;
   onDiscardNoteDraft?: () => void;
   onDiscardReportDraft?: () => void;
+  draftGuard?: PracticeFooterDraftGuard | null;
+  openMenuRequest?: number;
   onToggleNote?: () => void;
   notePanel?: ReactNode;
   sourcesPanel?: ReactNode;
@@ -95,6 +106,8 @@ export function PracticeStickyFooter({
   hasUnsavedReport = false,
   onDiscardNoteDraft,
   onDiscardReportDraft,
+  draftGuard = null,
+  openMenuRequest = 0,
   onToggleNote,
   notePanel = null,
   sourcesPanel = null,
@@ -119,7 +132,6 @@ export function PracticeStickyFooter({
   const returnFocusPanelRef = useRef<PracticeMorePanel | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [pendingSubviewExit, setPendingSubviewExit] = useState<'back' | 'close' | null>(null);
-  const [confirmNextWithDraft, setConfirmNextWithDraft] = useState(false);
 
   const shortcuts = getFooterShortcuts(phase);
   // Enter always works, even with single-key shortcuts turned off in Settings; Space does not.
@@ -155,9 +167,14 @@ export function PracticeStickyFooter({
   useEffect(() => {
     setMenuOpen(false);
     setPendingSubviewExit(null);
-    setConfirmNextWithDraft(false);
     returnFocusPanelRef.current = null;
   }, [phase, sheetResetKey]);
+
+  useEffect(() => {
+    if (openMenuRequest > 0) {
+      setMenuOpen(true);
+    }
+  }, [openMenuRequest]);
 
   useEffect(() => {
     if (!activePanel || !activePanelDirty) {
@@ -166,44 +183,16 @@ export function PracticeStickyFooter({
   }, [activePanel, activePanelDirty]);
 
   useEffect(() => {
-    if (phase !== 'reveal' || !hasAnyUnsavedDraft) {
-      setConfirmNextWithDraft(false);
-    }
-  }, [phase, hasAnyUnsavedDraft]);
-
-  useEffect(() => {
     if (pendingSubviewExit) {
       keepEditingBtnRef.current?.focus({preventScroll: true});
     }
   }, [pendingSubviewExit]);
 
   useEffect(() => {
-    if (confirmNextWithDraft) {
+    if (draftGuard) {
       reviewDraftBtnRef.current?.focus({preventScroll: true});
     }
-  }, [confirmNextWithDraft]);
-
-  // Guard keyboard Enter advancement in reveal phase when a draft is unsaved across all practice flows.
-  useEffect(() => {
-    if (phase !== 'reveal' || !hasAnyUnsavedDraft) return;
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key !== 'Enter') return;
-      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-      if (document.querySelector('[data-reading-popover="true"]')) return;
-      const target = event.target instanceof HTMLElement ? event.target : null;
-      const active = target ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
-      if (target?.closest('input,select,textarea,[contenteditable=true],[contenteditable=""]')) return;
-      if (active?.closest('[data-exam-tool="calculator"],[data-exam-tool="labs"]')) return;
-      if (target?.closest('button,a,summary')) return;
-      event.preventDefault();
-      if (!sheetOpen) {
-        setConfirmNextWithDraft(true);
-        reviewDraftBtnRef.current?.focus({preventScroll: true});
-      }
-    }
-    window.addEventListener('keydown', onKeyDown, true);
-    return () => window.removeEventListener('keydown', onKeyDown, true);
-  }, [hasAnyUnsavedDraft, phase, sheetOpen]);
+  }, [draftGuard]);
 
   useEffect(() => {
     if (!sheetOpen) return;
@@ -253,7 +242,7 @@ export function PracticeStickyFooter({
 
   function openPanel(panel: PracticeMorePanel) {
     setPendingSubviewExit(null);
-    setConfirmNextWithDraft(false);
+    draftGuard?.onCancel();
     if (panel === 'note') {
       if (notePanel) {
         setMenuOpen(false);
@@ -322,35 +311,12 @@ export function PracticeStickyFooter({
   }
 
   function handlePrimaryClick() {
-    if (phase === 'reveal' && hasAnyUnsavedDraft) {
-      setConfirmNextWithDraft(true);
-      return;
-    }
-    onPrimary();
-  }
-
-  function handleReviewDraft() {
-    setConfirmNextWithDraft(false);
-    if (noteDirty && !reportDirty) {
-      openPanel('note');
-    } else if (reportDirty && !noteDirty) {
-      openPanel('report');
-    } else {
-      setMenuOpen(true);
-    }
-  }
-
-  function handleDiscardAndContinue() {
-    setConfirmNextWithDraft(false);
-    if (noteDirty) onDiscardNoteDraft?.();
-    if (reportDirty) onDiscardReportDraft?.();
     onPrimary();
   }
 
   function runAndClose(action?: () => void) {
     setMenuOpen(false);
     setPendingSubviewExit(null);
-    setConfirmNextWithDraft(false);
     returnFocusPanelRef.current = null;
     clearActivePanel(activePanel);
     action?.();
@@ -391,30 +357,40 @@ export function PracticeStickyFooter({
           </p>
         ) : null}
 
-        {confirmNextWithDraft && phase === 'reveal' && hasAnyUnsavedDraft ? (
+        {draftGuard ? (
           <div className="mp-note-panel__guard q2-sticky__draft-guard" role="status" aria-live="polite">
-            <span className="mp-note-panel__guard-text">
-              {noteDirty && reportDirty
-                ? 'Unsaved note and report drafts for this card'
-                : noteDirty
-                  ? 'Unsaved note draft for this card'
-                  : 'Unsaved issue report for this card'}
-            </span>
+            <span className="mp-note-panel__guard-text">{draftGuard.message}</span>
             <div className="mp-note-panel__guard-actions">
               <button
                 ref={reviewDraftBtnRef}
                 type="button"
                 className="mp-note-panel__guard-btn"
-                onClick={handleReviewDraft}
+                onClick={draftGuard.onReview}
               >
                 Review draft
               </button>
+              {draftGuard.allowKeepDraft && draftGuard.onKeepAndContinue ? (
+                <button
+                  type="button"
+                  className="mp-note-panel__guard-btn"
+                  onClick={draftGuard.onKeepAndContinue}
+                >
+                  Keep draft &amp; move
+                </button>
+              ) : null}
               <button
                 type="button"
                 className="mp-note-panel__guard-btn mp-note-panel__guard-btn--danger"
-                onClick={handleDiscardAndContinue}
+                onClick={draftGuard.onDiscardAndContinue}
               >
                 Discard &amp; continue
+              </button>
+              <button
+                type="button"
+                className="mp-note-panel__guard-btn"
+                onClick={draftGuard.onCancel}
+              >
+                Cancel
               </button>
             </div>
           </div>
@@ -456,7 +432,7 @@ export function PracticeStickyFooter({
                   aria-haspopup="dialog"
                   aria-expanded={sheetOpen}
                   onClick={() => {
-                    setConfirmNextWithDraft(false);
+                    draftGuard?.onCancel();
                     setMenuOpen(true);
                   }}
                 >

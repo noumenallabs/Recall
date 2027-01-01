@@ -19,6 +19,7 @@ export type PaletteItem = {
   marked: boolean;
   visited?: boolean;
   disabled?: boolean;
+  hasDraft?: boolean;
 };
 
 export type PaletteFilter =
@@ -167,7 +168,9 @@ export const Palette = memo(function Palette({items, currentIndex, onSelect, sho
             const stateWords = [
               isCurrent ? 'current' : null,
               STATE_ARIA_LABEL[state],
+              item.hasDraft && !isCurrent ? 'unsaved draft' : null,
             ].filter(Boolean).join(', ');
+            const showDraft = Boolean(item.hasDraft && !isCurrent);
             return (
               <li key={item.index}>
                 <button
@@ -177,6 +180,7 @@ export const Palette = memo(function Palette({items, currentIndex, onSelect, sho
                   data-current={isCurrent ? 'true' : undefined}
                   data-answered={item.answered ? 'true' : 'false'}
                   data-marked={item.marked ? 'true' : 'false'}
+                  data-draft={showDraft ? 'true' : undefined}
                   aria-current={isCurrent ? 'true' : undefined}
                   aria-label={`Question ${num}, ${stateWords}`}
                   disabled={Boolean(item.disabled)}
@@ -185,6 +189,7 @@ export const Palette = memo(function Palette({items, currentIndex, onSelect, sho
                   }}
                 >
                   <span>{num}</span>
+                  {showDraft ? <span className="mp-palette__draft-dot" aria-hidden="true" /> : null}
                   {state === 'answered-marked' ? (
                     <span className="mp-palette__saved-flag" aria-hidden="true">
                       *<i className="mp-palette__saved-dot" />

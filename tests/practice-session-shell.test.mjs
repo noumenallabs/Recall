@@ -5,9 +5,13 @@ import {
   deferPracticeItem,
   formatReviewDue,
   getSubmitButtonLabel,
+  getUnsavedDraftItemIds,
+  hasUnsavedNoteDraft,
+  hasUnsavedReportDraft,
   resolveBankSummaryNextBatch,
   resolvePracticeShortcut,
   resolveSessionExitHref,
+  shouldGuardPracticeAction,
 } from '../lib/practice-session.mjs';
 import {FOOTER_SHORTCUTS, getFooterShortcuts, resolveReviewShortcut} from '../lib/review-shortcuts.mjs';
 
@@ -434,19 +438,30 @@ test('Sheet supports cancelable beforeClose on closeDialog and native dialog onC
   assert.match(sheet, /onCancel=\{onCancel\}/);
 });
 
-test('PracticeSessionShell and PracticeStickyFooter persist note/report drafts, show unsaved badges, and guard Back, sheet close, and Next exits', () => {
+test('usePracticeSession, PracticeSessionShell, and PracticeStickyFooter key note/report drafts per card, show unsaved badges, and route exits through a unified guard', () => {
+  const hook = src('components/student/usePracticeSession.ts');
   const shell = src('components/student/PracticeSessionShell.tsx');
   const footer = src('components/student/PracticeStickyFooter.tsx');
   const issueForm = src('components/student/QuestionIssueForm.tsx');
 
-  // Reactive note and report drafts scoped to itemId/versionId replace noteDraftRef
+  // Per-card draft maps live in usePracticeSession with versionId validation and beforeunload protection
   assert.doesNotMatch(shell, /\bnoteDraftRef\b/);
-  assert.match(shell, /const \[noteDraft, setNoteDraft\] = useState<\{itemId: string; text: string\} \| null>\(null\)/);
-  assert.match(shell, /const \[reportDraft, setReportDraft\] = useState<\{itemId: string; versionId: string; draft: QuestionIssueDraft\} \| null>\(null\)/);
+  assert.doesNotMatch(shell, /const \[noteDraft, setNoteDraft\]/);
+  assert.doesNotMatch(shell, /const \[reportDraft, setReportDraft\]/);
+  assert.match(hook, /const \[noteDraftsByItemId, setNoteDraftsByItemId\] = useState<Record<string, string>>\(\{\}\)/);
+  assert.match(hook, /const \[reportDraftsByItemId, setReportDraftsByItemId\] = useState<Record<string, StoredReportDraft>>\(\{\}\)/);
+  assert.match(hook, /const unsavedDraftItemIds = useMemo\(/);
+  assert.match(hook, /window\.addEventListener\('beforeunload', onBeforeUnload\)/);
+  assert.match(hook, /clearNoteDraft\(targetItemId\)/);
+  assert.match(hook, /const guardAction = useCallback\(/);
+
+  // PracticeSessionShell owns the unified pendingAction guard and wires all exit triggers
+  assert.match(shell, /const \[pendingAction, setPendingAction\] = useState<PendingPracticeDraftAction \| null>\(null\)/);
   assert.match(shell, /hasUnsavedNote=\{hasUnsavedNote\}/);
   assert.match(shell, /hasUnsavedReport=\{hasUnsavedReport\}/);
-  assert.match(shell, /onDiscardNoteDraft=\{\(\) => setNoteDraft\(null\)\}/);
-  assert.match(shell, /onDiscardReportDraft=\{\(\) => setReportDraft\(null\)\}/);
+  assert.match(shell, /onDiscardNoteDraft=\{onDiscardNoteDraft\}/);
+  assert.match(shell, /onDiscardReportDraft=\{onDiscardReportDraft\}/);
+  assert.match(shell, /draftGuard=\{draftGuard\}/);
   assert.match(shell, /initialDraft=\{activeReportDraft\}/);
 
   // QuestionIssueForm lifts draft state and clears it on successful submission
@@ -469,12 +484,14 @@ test('PracticeSessionShell and PracticeStickyFooter persist note/report drafts, 
   assert.match(footer, /Keep draft/);
   assert.match(footer, /Discard/);
 
-  // Primary Next button and reveal Enter shortcut guard unsaved drafts with Review draft / Discard & continue
-  assert.match(footer, /onClick=\{handlePrimaryClick\}/);
-  assert.match(footer, /setConfirmNextWithDraft\(true\)/);
+  // Unified footer draftGuard replaces confirmNextWithDraft and renders Review / Keep / Discard / Cancel
+  assert.doesNotMatch(footer, /\bconfirmNextWithDraft\b/);
+  assert.match(footer, /draftGuard\?:\s*PracticeFooterDraftGuard \| null/);
   assert.match(footer, /Review draft/);
+  assert.match(footer, /Keep draft &amp; move/);
   assert.match(footer, /Discard &amp; continue/);
-  assert.match(footer, /window\.addEventListener\('keydown', onKeyDown, true\)/);
+  assert.match(footer, /Cancel/);
+  assert.match(footer, /role="status" aria-live="polite"/);
 });
 
 test('all three practice flows pass session.shellProps to PracticeSessionShell without manual flat forwarding', () => {
@@ -622,7 +639,7 @@ test('QuizFlow, PracticeSessionShell, FocusHeader, PracticeStickyFooter, and Pal
   assert.match(quiz, /function goToIndex\(targetIndex: number\)/);
   assert.match(quiz, /if \(index < furthestIndex && !reason\)\s*\{\s*goToIndex\(index \+ 1\);\s*return;\s*\}/);
   assert.match(quiz, /latestAnsweredItemId/);
-  assert.match(quiz, /onPrev:\s*\(\)\s*=>\s*\{\s*if \(canPrev\) goToIndex\(index - 1\);\s*\}/);
+  assert.match(quiz, /onPrev:\s*\(\)\s*=>\s*\{\s*if \(canPrev\)\s*\{\s*session\.guardAction\(\{intent:\s*'prev',\s*scope:\s*'card',\s*allowKeepDraft:\s*true\},\s*\(\)\s*=>\s*goToIndex\(index - 1\)\);/);
   assert.match(quiz, /navigableCount=\{navigableCount\}/);
   assert.match(quiz, /segmentStates=\{segmentStates\}/);
   assert.match(quiz, /onSelectQuestion=\{handleSelectQuestion\}/);
@@ -650,3 +667,110 @@ test('QuizFlow, PracticeSessionShell, FocusHeader, PracticeStickyFooter, and Pal
   assert.match(palette, /disabled\?: boolean/);
   assert.match(palette, /disabled=\{Boolean\(item\.disabled\)\}/);
 });
+
+test('per-card draft helpers isolate drafts by itemId, validate report versionId, and evaluate card vs session guard scopes', () => {
+  // Note draft comparison trims whitespace and compares against saved note
+  assert.equal(hasUnsavedNoteDraft(null, null), false);
+  assert.equal(hasUnsavedNoteDraft('   ', null), false);
+  assert.equal(hasUnsavedNoteDraft('  remember S3  ', 'remember S3'), false);
+  assert.equal(hasUnsavedNoteDraft('remember S4', 'remember S3'), true);
+  assert.equal(hasUnsavedNoteDraft('', 'saved note'), true);
+
+  // Report draft requires non-empty fields and matching versionId when expectedVersionId is supplied
+  const reportA = {versionId: 'ver-1', draft: {kind: 'answer_key', note: ''}};
+  const reportEmpty = {versionId: 'ver-1', draft: {kind: '', note: '   '}};
+  assert.equal(hasUnsavedReportDraft(reportA, 'ver-1'), true);
+  assert.equal(hasUnsavedReportDraft(reportA, 'ver-2'), false);
+  assert.equal(hasUnsavedReportDraft(reportEmpty, 'ver-1'), false);
+  assert.equal(hasUnsavedReportDraft(null, 'ver-1'), false);
+
+  // Per-card isolation across multiple itemIds in getUnsavedDraftItemIds
+  const dirtyIds = getUnsavedDraftItemIds({
+    noteDraftsByItemId: {
+      'item-1': 'card 1 mnemonic',
+      'item-2': 'saved text',
+      'item-3': 'card 3 note',
+    },
+    reportDraftsByItemId: {
+      'item-3': {versionId: 'v3', draft: {kind: 'wording', note: 'typo'}},
+      'item-4': {versionId: 'v4', draft: {kind: '', note: 'missing image'}},
+      'item-5': {versionId: 'v5', draft: {kind: '', note: '   '}},
+    },
+    notesByItemId: {
+      'item-1': null,
+      'item-2': 'saved text',
+      'item-3': 'old note',
+    },
+  });
+  assert.deepEqual(dirtyIds, ['item-1', 'item-3', 'item-4']);
+
+  // Card scope guards only when active card is dirty; session scope guards when any card is dirty
+  assert.equal(
+    shouldGuardPracticeAction({scope: 'card', hasActiveDraft: false, unsavedDraftItemIds: ['item-1']}),
+    false,
+  );
+  assert.equal(
+    shouldGuardPracticeAction({scope: 'card', hasActiveDraft: true, unsavedDraftItemIds: ['item-1']}),
+    true,
+  );
+  assert.equal(
+    shouldGuardPracticeAction({scope: 'session', hasActiveDraft: false, unsavedDraftItemIds: ['item-1']}),
+    true,
+  );
+  assert.equal(
+    shouldGuardPracticeAction({scope: 'session', hasActiveDraft: false, unsavedDraftItemIds: []}),
+    false,
+  );
+});
+
+test('all card transitions, shortcuts, Question Navigator indicators, and session exits route through the unified draft guard', () => {
+  const shell = src('components/student/PracticeSessionShell.tsx');
+  const header = src('components/student/FocusHeader.tsx');
+  const palette = src('components/ui/Palette.tsx');
+  const quiz = src('components/student/QuizFlow.tsx');
+  const study = src('components/student/StudyFlow.tsx');
+  const hunt = src('components/student/HuntFlow.tsx');
+
+  // PracticeSessionShell wraps Previous, Next, Undo, Bury, Suspend, Question Navigator, and Leave paper
+  assert.match(shell, /onPrev=\{guardedOnPrev\}/);
+  assert.match(shell, /onUndo=\{guardedOnUndo\}/);
+  assert.match(shell, /onBury=\{guardedOnBury\}/);
+  assert.match(shell, /onSuspend=\{guardedOnSuspend\}/);
+  assert.match(shell, /onSelectQuestion=\{guardedOnSelectQuestion\}/);
+  assert.match(shell, /onExitClick=\{guardedOnExitClick\}/);
+  assert.match(shell, /onPrimary=\{deferredLocal && !reveal \? guardedOnNext : reveal \? guardedOnNext : onCheck\}/);
+  assert.match(shell, /onJumpToItem\(firstDirtyItemId\)/);
+  assert.match(shell, /onDiscardAllDrafts\?\.\(\)/);
+  assert.match(shell, /onDiscardCardDrafts\?\.\(\)/);
+
+  // FocusHeader and Palette display unsaved-draft indicators for non-active cards
+  assert.match(header, /draftSegments\?: ReadonlyArray<boolean>/);
+  assert.match(header, /q2-nav__draft-dot/);
+  assert.match(header, /q2-nav__trigger-dot/);
+  assert.match(header, /hasDraft:\s*hasKeptDraft\(i\)/);
+  assert.match(palette, /hasDraft\?: boolean/);
+  assert.match(palette, /mp-palette__draft-dot/);
+
+  // QuizFlow routes shortcuts (P, Z, B, Shift+S, Enter), clears drafts on undo, and passes navigator/exit props
+  assert.match(quiz, /session\.clearCardDrafts\(currentItem\.itemId\)/);
+  assert.match(quiz, /intent:\s*nextExitsSession \? 'finish' : 'next'/);
+  assert.match(quiz, /intent:\s*'undo'/);
+  assert.match(quiz, /intent:\s*'bury'/);
+  assert.match(quiz, /intent:\s*'suspend'/);
+  assert.match(quiz, /draftSegments=\{draftSegments\}/);
+  assert.match(quiz, /onJumpToItem=\{handleJumpToItem\}/);
+  assert.match(quiz, /nextExitsSession=\{nextExitsSession\}/);
+
+  // StudyFlow routes shortcuts (Z, B, Shift+S, Enter), clears drafts on undo, and passes nextExitsSession
+  assert.match(study, /session\.clearCardDrafts\(card\.itemId\)/);
+  assert.match(study, /onNext:[\s\S]*?session\.guardAction\(/);
+  assert.match(study, /onUndo:[\s\S]*?session\.guardAction\(/);
+  assert.match(study, /onBury:[\s\S]*?session\.guardAction\(/);
+  assert.match(study, /onSuspend:[\s\S]*?session\.guardAction\(/);
+  assert.match(study, /nextExitsSession=\{nextExitsSession\}/);
+
+  // HuntFlow passes nextExitsSession to both usePracticeSession and PracticeSessionShell
+  assert.match(hunt, /nextExitsSession:\s*index \+ 1 >= items\.length/);
+  assert.match(hunt, /nextExitsSession=\{index \+ 1 >= items\.length\}/);
+});
+
