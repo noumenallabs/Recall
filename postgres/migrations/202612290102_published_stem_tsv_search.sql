@@ -1,21 +1,8 @@
--- Store precomputed stem_tsv on traps.published and defer preview formatting
--- and concept metadata retrieval until after LIMIT in traps.search_bank_questions.
+-- Format previews and read concept titles only after LIMIT in
+-- traps.search_bank_questions. Ranking keeps using published_question_stem_fts_idx
+-- (202612250101). A stored tsvector column would avoid recomputing stems, but adding
+-- one rewrites traps.published, which does not fit in the database's size limit.
 begin;
-
-alter table traps.published
-  add column if not exists stem_tsv tsvector
-  generated always as (
-    case when kind = 'question'
-      then to_tsvector('english', coalesce(body->>'stem', ''))
-    end
-  ) stored;
-
-create index if not exists published_question_stem_tsv_idx
-  on traps.published
-  using gin (stem_tsv)
-  where kind = 'question';
-
-drop index if exists traps.published_question_stem_fts_idx;
 
 create or replace function traps.search_bank_questions(
   p_query text,
@@ -73,10 +60,10 @@ begin
         p.item_id,
         p.concept_id,
         p.body,
-        ts_rank_cd(p.stem_tsv, v_tsq) as rank
+        ts_rank_cd(to_tsvector('english', coalesce(p.body->>'stem', '')), v_tsq) as rank
       from traps.published p
       where p.kind = 'question'
-        and p.stem_tsv @@ v_tsq
+        and to_tsvector('english', coalesce(p.body->>'stem', '')) @@ v_tsq
         and exists (
           select 1 from traps.concepts c
           where c.concept_id = p.concept_id
