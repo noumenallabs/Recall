@@ -436,6 +436,22 @@ const MOCK_REVIEW_ITEMS: MockReviewItem[] = [
     outcome: 'wrong',
     saved: true,
     note: "Remember: option A is the primary branch; do not confuse with option B's proximal course.",
+    optionShares: {
+      attempts: 1240,
+      correctPct: 54,
+      shares: [
+        {optionIndex: 0, picks: 670, pct: 54},
+        {optionIndex: 1, picks: 347, pct: 28},
+        {optionIndex: 2, picks: 136, pct: 11},
+        {optionIndex: 3, picks: 87, pct: 7},
+      ],
+    },
+    sources: [
+      {label: "Goodman & Gilman's Pharmacological Basis of Therapeutics", url: 'https://accessmedicine.mhmedical.com/'},
+      {label: "Harrison's Principles of Internal Medicine", url: 'https://accessmedicine.mhmedical.com/'},
+    ],
+    reviewBasis: 'clinician',
+    reviewedAt: '2026-12-14T00:00:00Z',
   },
   {
     itemIndex: 7,
