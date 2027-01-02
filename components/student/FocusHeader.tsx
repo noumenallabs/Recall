@@ -2,7 +2,8 @@
 
 import {useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type MouseEvent} from 'react';
 import Link from 'next/link';
-import {ChevronDown, Timer, X} from 'lucide-react';
+import {ChevronDown, Clock, Timer, X} from 'lucide-react';
+import {formatCountdownClock} from '../../lib/custom-runs';
 import {clampElapsedMs, formatQuestionDuration} from '../../lib/pacing';
 import {readShowTimerPref, subscribeReadingPrefs} from '../../lib/reading-prefs';
 import type {SessionMode} from '../svg/ExamPrimitives';
@@ -137,6 +138,7 @@ export function FocusHeader({
   showTools,
   elapsedMs,
   liveTimer,
+  countdownMs,
   targetSeconds,
   navigableStart = 0,
   navigableCount,
@@ -163,6 +165,8 @@ export function FocusHeader({
   elapsedMs?: number | null;
   /** Isolated live stopwatch source; when provided, FocusHeader renders LiveStopwatchPill without re-rendering parents at 1 Hz. */
   liveTimer?: FocusHeaderLiveTimer;
+  /** Remaining block countdown in milliseconds for Timed Tutor runs. Null/undefined hides the countdown pill. */
+  countdownMs?: number | null;
   /** Target pace per question in seconds (e.g. 63s for NEET-PG, 54s for INI-CET). */
   targetSeconds?: number;
   /** Zero-based segment index where interactive navigation begins (e.g. answeredBefore). Defaults to 0. */
@@ -193,6 +197,21 @@ export function FocusHeader({
   ) : (
     <StopwatchPill elapsedMs={elapsedMs} targetSeconds={targetSeconds} />
   );
+  const hasCountdown = typeof countdownMs === 'number' && Number.isFinite(countdownMs);
+  const countdownUrgent = hasCountdown && countdownMs < 5 * 60 * 1000;
+  const countdownLabel = hasCountdown ? formatCountdownClock(countdownMs) : null;
+  const countdownPill = countdownLabel ? (
+    <span
+      className="q2-header__countdown ui-num"
+      role="timer"
+      aria-live="off"
+      data-urgent={countdownUrgent ? 'true' : undefined}
+      aria-label={`Block time remaining ${countdownLabel}${countdownUrgent ? ', low time' : ''}`}
+    >
+      <Clock size={13} strokeWidth={2} aria-hidden="true" focusable="false" />
+      <span>{countdownLabel}</span>
+    </span>
+  ) : null;
 
   const navCount = navigableCount ?? 0;
   const interactive = segmented && total > 1 && Boolean(onSelectQuestion) && navCount > 0;
@@ -466,6 +485,7 @@ export function FocusHeader({
       {runStatus && segmented ? (
         <>
           {renderCountControl()}
+          {countdownPill}
           {timerPill}
         </>
       ) : null}
@@ -473,10 +493,16 @@ export function FocusHeader({
         <>
           {renderProgressTrack(`${done} of ${total} done`)}
           {renderCountControl()}
+          {countdownPill}
           {timerPill}
         </>
       ) : null}
-      {!segmented ? timerPill : null}
+      {!segmented ? (
+        <>
+          {countdownPill}
+          {timerPill}
+        </>
+      ) : null}
       <div className="q2-header__actions">
         <ReadingControlsButton preview={preview} />
         {toolsVisible ? <ExamTools /> : null}

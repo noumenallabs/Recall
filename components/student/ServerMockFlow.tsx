@@ -119,8 +119,15 @@ function computeSectionRemainingMs(s: ServerMockSession): number {
   }
   const sec = getActiveSection(s);
   const deadline = sec.deadlineAt ?? s.deadlineAt;
+  if (!deadline) return 0;
   const delta = Date.parse(deadline) - Date.parse(s.serverNow);
   return Number.isFinite(delta) ? Math.max(0, delta) : 0;
+}
+
+function isUntimedSession(s: ServerMockSession | null, sec?: ServerMockSection | null): boolean {
+  if (!s) return false;
+  const activeSec = sec ?? getActiveSection(s);
+  return !s.deadlineAt && !activeSec.deadlineAt;
 }
 
 function initialIndexForSession(s: ServerMockSession): number {
@@ -251,6 +258,31 @@ export function MockCountdownTimer({
         {lowTimeAnnounced ? 'Less than 5 minutes remaining.' : ''}
       </span>
     </>
+  );
+}
+
+export function MockElapsedTimer({initialElapsedMs}: {initialElapsedMs: number}) {
+  const [elapsedMs, setElapsedMs] = useState(() => Math.max(0, initialElapsedMs));
+
+  useEffect(() => {
+    setElapsedMs(Math.max(0, initialElapsedMs));
+    let lastTick = Date.now();
+    const id = window.setInterval(() => {
+      const now = Date.now();
+      if (typeof document === 'undefined' || document.visibilityState !== 'hidden') {
+        const delta = Math.max(0, now - lastTick);
+        setElapsedMs((prev) => prev + delta);
+      }
+      lastTick = now;
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [initialElapsedMs]);
+
+  return (
+    <span className="mp-mock-timer ui-num" role="timer" aria-live="off">
+      <span className="sr-only">Time elapsed: </span>
+      <span>{formatClock(elapsedMs)}</span>
+    </span>
   );
 }
 
@@ -559,7 +591,11 @@ export function ServerMockFlow({
       return;
     }
     applySession(r.data);
-    announceAssertive('Session suspended. Your remaining time and answers are saved.');
+    announceAssertive(
+      isUntimedSession(r.data)
+        ? 'Session suspended. Your answers are saved.'
+        : 'Session suspended. Your remaining time and answers are saved.',
+    );
   }, [act, announceAssertive, applySession, getQuestionTimer, runTransition]);
 
   const resumeMock = useCallback(async () => {
@@ -632,7 +668,12 @@ export function ServerMockFlow({
 
   const isPaused = Boolean(session?.pausedAt);
   const activeSection = useMemo(() => (session ? getActiveSection(session) : null), [session]);
+  const isUntimed = isUntimedSession(session, activeSection);
   const activeItem = session ? (items[currentIndex] ?? null) : null;
+  const initialSessionElapsedMs = useMemo(
+    () => (session ? session.items.reduce((sum, it) => sum + Math.max(0, it.elapsedMs ?? 0), 0) : 0),
+    [session],
+  );
 
   useEffect(() => {
     if (!session || isPaused || !activeItem || typeof window === 'undefined') {
@@ -645,7 +686,7 @@ export function ServerMockFlow({
   }, [session?.sessionId, isPaused, activeItem?.itemId, activeItem?.stem.length]);
 
   const handleTimerExpire = useCallback(() => {
-    if (!session || session.pausedAt) return;
+    if (!session || session.pausedAt || isUntimedSession(session)) return;
     if (session.activeSectionIndex < session.sections.length - 1) {
       void advanceSection('timer');
     } else {
@@ -936,7 +977,7 @@ export function ServerMockFlow({
           <h1 className="ui-small ui-num mp-mock-bar__title">
             {isCustomBlock ? (
               <>
-                <strong>Custom block</strong> · Q {posInSection} of {sectionSize}
+                <strong>{isUntimed ? 'Untimed exam block' : 'Custom block'}</strong> · Q {posInSection} of {sectionSize}
               </>
             ) : (
               <>
@@ -984,12 +1025,19 @@ export function ServerMockFlow({
                 </>
               )}
             </span>
-            <MockCountdownTimer
-              key={`${session.sessionId}-${activeSection.index}`}
-              deadlineEpoch={timerConfig.deadlineEpoch}
-              initialRemainingMs={timerConfig.initialRemainingMs}
-              onExpire={handleTimerExpire}
-            />
+            {isUntimed ? (
+              <MockElapsedTimer
+                key={`${session.sessionId}-${activeSection.index}-elapsed`}
+                initialElapsedMs={initialSessionElapsedMs}
+              />
+            ) : (
+              <MockCountdownTimer
+                key={`${session.sessionId}-${activeSection.index}`}
+                deadlineEpoch={timerConfig.deadlineEpoch}
+                initialRemainingMs={timerConfig.initialRemainingMs}
+                onExpire={handleTimerExpire}
+              />
+            )}
             <Button
               variant="secondary"
               className="mp-suspend-btn"
@@ -1012,7 +1060,9 @@ export function ServerMockFlow({
         {confirmSuspend ? (
           <div className="mp-confirm-box" role="alert">
             <p className="ui-small">
-              Suspend this {isCustomBlock ? 'custom block' : 'mock'}? Your answers and remaining section time will be saved so you can resume later.
+              {isUntimed
+                ? 'Suspend this untimed exam block? Your answers will be saved so you can resume later.'
+                : `Suspend this ${isCustomBlock ? 'custom block' : 'mock'}? Your answers and remaining section time will be saved so you can resume later.`}
             </p>
             <div className="student-actions-row">
               <Button loading={busy} onClick={() => void suspendMock()}>
@@ -1341,19 +1391,23 @@ export function ServerMockFlow({
 
   // Pre-start & paused session screen
   const pausedRemainingMs = session && isPaused ? computeSectionRemainingMs(session) : 0;
+  const pausedElapsedMs = session && isPaused ? items.reduce((sum, it) => sum + Math.max(0, it.elapsedMs ?? 0), 0) : 0;
   const pausedAnswered = session && isPaused ? items.filter((it) => it.selectedIndices.length > 0).length : 0;
   const pausedIsCustom = Boolean(session?.customBlock);
+  const pausedIsUntimed = Boolean(session && isPaused && isUntimedSession(session, activeSection));
   const pausedSectionSize = activeSection ? activeSection.endIndex - activeSection.startIndex : items.length;
   const pausedPosInSection = activeSection ? Math.max(1, currentIndex - activeSection.startIndex + 1) : 1;
 
   return (
     <div className="student-stack focus-session">
-      <FocusHeader label="Timed mock" exitHref="/traps" />
+      <FocusHeader label={pausedIsUntimed ? 'Untimed exam' : 'Timed mock'} exitHref="/traps" />
       <header className="student-section">
         <h1 className="student-h1">{session && isPaused ? 'Session paused' : 'Timed mock'}</h1>
         <p className="ui-small student-muted">
           {session && isPaused
-            ? 'Your timer is frozen on the server and your saved answers are intact. Resume when you are ready, or discard this session to start a new one.'
+            ? pausedIsUntimed
+              ? 'Your saved answers are intact. Resume when you are ready, or discard this session to start a new one.'
+              : 'Your timer is frozen on the server and your saved answers are intact. Resume when you are ready, or discard this session to start a new one.'
             : 'Graded on the server after you submit. Section timers lock permanently when time runs out, and answer keys never reach the browser while you take the paper.'}
         </p>
       </header>
@@ -1437,8 +1491,8 @@ export function ServerMockFlow({
 
           <dl className="mp-paused-card__stats ui-num">
             <div className="mp-paused-card__stat">
-              <dt className="ui-small student-muted">Time remaining</dt>
-              <dd className="mp-paused-card__value">{formatClock(pausedRemainingMs)}</dd>
+              <dt className="ui-small student-muted">{pausedIsUntimed ? 'Time elapsed' : 'Time remaining'}</dt>
+              <dd className="mp-paused-card__value">{formatClock(pausedIsUntimed ? pausedElapsedMs : pausedRemainingMs)}</dd>
             </div>
             <div className="mp-paused-card__stat">
               <dt className="ui-small student-muted">Answered</dt>

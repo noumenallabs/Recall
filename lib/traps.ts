@@ -125,13 +125,13 @@ export type ContrastCardSummary={cardId:string;titleA:string;titleB:string;subje
 export type ContrastCard=ContrastCardSummary&{versionId:string;conceptA:string;conceptB:string;
  sources:{label:string;url:string}[]};
 export type MockProfileId='neet-pg'|'ini-cet';
-export type CustomMockConfig={subjects:string[]|null;subjectSummary:string;sources:BankSource[];difficulty:BankDifficulty;savedTags?:string[]|null;requestedCount:number;durationMinutes:number};
-export type StartCustomBlockInput={profile:MockProfileId;subjects:string[]|null;sources:BankSource[];difficulty:BankDifficulty;savedTags?:string[]|null;count:number;durationMinutes:number};
-export type ServerMockSection={index:number;label:string;startIndex:number;endIndex:number;durationSeconds?:number;
+export type CustomMockConfig={subjects:string[]|null;subjectSummary:string;sources:BankSource[];difficulty:BankDifficulty;savedTags?:string[]|null;requestedCount:number;durationMinutes:number|null};
+export type StartCustomBlockInput={profile:MockProfileId;subjects:string[]|null;sources:BankSource[];difficulty:BankDifficulty;savedTags?:string[]|null;count:number;durationMinutes:number|null};
+export type ServerMockSection={index:number;label:string;startIndex:number;endIndex:number;durationSeconds?:number|null;
  startedAt?:string|null;deadlineAt?:string|null;locked?:boolean;lockedAt?:string|null};
 export type ServerMockItem={itemIndex:number;itemId:string;versionId:string;subject:string|null;selectionKind:'single'|'multiple';
  stem:string;options:string[];selectedIndices:number[];initialSelectedIndices?:number[]|null;changeCount?:number;confidence:'sure'|'unsure'|'guess'|null;marked:boolean;visited:boolean;elapsedMs?:number|null};
-export type ServerMockSession={sessionId:string;profileId:MockProfileId;startedAt:string;deadlineAt:string;serverNow:string;
+export type ServerMockSession={sessionId:string;profileId:MockProfileId;startedAt:string;deadlineAt:string|null;serverNow:string;
  pausedAt?:string|null;pausedRemainingMs?:number|null;
  totalItems:number;activeSectionIndex:number;lastVisitedIndex?:number;sections:ServerMockSection[];items:ServerMockItem[];
  customBlock?:CustomMockConfig|null};
@@ -324,27 +324,30 @@ export const bankPoolSourceCounts=(subjects:string[]|null=null,concept:string|nu
   difficulty,
   savedTags&&savedTags.length>0?savedTags:null,
  ]);
-export const createCustomRun=(input:{subjects?:string[]|null;sources?:BankSource[];difficulty?:BankDifficulty;savedTags?:string[]|null;checkpointSize?:SetSize;seed?:string|null})=>
- optionalRpc<CustomRun>('select traps.create_custom_run($1::text[],$2::text[],$3,$4,$5,$6::text[]) as r',[
+export const createCustomRun=(input:{subjects?:string[]|null;sources?:BankSource[];difficulty?:BankDifficulty;savedTags?:string[]|null;checkpointSize?:SetSize;seed?:string|null;blockSize?:number|null;durationMinutes?:number|null})=>
+ optionalRpc<CustomRun>('select traps.create_custom_run($1::text[],$2::text[],$3,$4,$5,$6::text[],$7::int,$8::int) as r',[
   input.subjects&&input.subjects.length>0?input.subjects:null,
   input.sources&&input.sources.length>0?input.sources:['all'],
   input.difficulty??'any',
   input.checkpointSize??20,
   input.seed??null,
   input.savedTags&&input.savedTags.length>0?input.savedTags:null,
+  input.blockSize??null,
+  input.durationMinutes??null,
  ]);
 export const getCustomRun=(runId:string)=>
  optionalRpc<CustomRun>('select traps.get_custom_run($1::uuid) as r',[runId]);
 export const recentCustomRuns=(limit=5)=>
  optionalRpc<CustomRun[]>('select traps.recent_custom_runs($1) as r',[limit]);
-export const updateCustomRun=(input:{runId:string;resumeHash?:string|null;resumeItemId?:string|null;answeredCount:number;correctCount:number;status?:CustomRunStatus|null})=>
- optionalRpc<CustomRun>('select traps.update_custom_run($1::uuid,$2,$3::uuid,$4,$5,$6) as r',[
+export const updateCustomRun=(input:{runId:string;resumeHash?:string|null;resumeItemId?:string|null;answeredCount:number;correctCount:number;status?:CustomRunStatus|null;remainingMs?:number|null})=>
+ optionalRpc<CustomRun>('select traps.update_custom_run($1::uuid,$2,$3::uuid,$4,$5,$6,$7::int) as r',[
   input.runId,
   input.resumeHash??null,
   input.resumeItemId??null,
   input.answeredCount,
   input.correctCount,
   input.status??null,
+  input.remainingMs??null,
  ]);
 export const dismissCustomRun=(runId:string)=>
  optionalRpc<boolean>('select traps.dismiss_custom_run($1::uuid) as r',[runId]);

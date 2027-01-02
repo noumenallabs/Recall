@@ -113,6 +113,27 @@ async function BankPracticeContent({
   const checkpointSize = savedRun
     ? parseSetSize(savedRun.checkpointSize, savedSize)
     : parseSetSize(one(q.size) ?? one(q.limit), savedSize);
+  const rawBlockSize = one(q.blockSize);
+  const parsedQueryBlockSize =
+    rawBlockSize && /^\d+$/.test(rawBlockSize) ? Number(rawBlockSize) : null;
+  const rawDuration = one(q.duration);
+  const parsedQueryDuration =
+    rawDuration && /^\d+$/.test(rawDuration) ? Number(rawDuration) : null;
+  const blockSize = savedRun
+    ? (savedRun.blockSize ?? null)
+    : isCustom && parsedQueryBlockSize !== null && parsedQueryBlockSize >= 10 && parsedQueryBlockSize <= 200
+      ? parsedQueryBlockSize
+      : null;
+  const durationMinutes = savedRun
+    ? (savedRun.durationMinutes ?? null)
+    : isCustom && parsedQueryDuration !== null && parsedQueryDuration >= 5 && parsedQueryDuration <= 240
+      ? parsedQueryDuration
+      : null;
+  const initialRemainingMs = savedRun
+    ? (savedRun.remainingMs ?? (durationMinutes ? durationMinutes * 60_000 : null))
+    : durationMinutes
+      ? durationMinutes * 60_000
+      : null;
   const page = bundle?.page ?? null;
   if (!page) throw new Error('Failed to load practice page.');
 
@@ -136,6 +157,10 @@ async function BankPracticeContent({
       replayParams.set('tags', effectiveScope.savedTags.join(','));
     }
     replayParams.set('size', String(checkpointSize));
+    if (blockSize !== null && durationMinutes !== null) {
+      replayParams.set('blockSize', String(blockSize));
+      replayParams.set('duration', String(durationMinutes));
+    }
 
     scopeName =
       effectiveScope.subjects && effectiveScope.subjects.length === 1
@@ -143,7 +168,7 @@ async function BankPracticeContent({
         : effectiveScope.subjects && effectiveScope.subjects.length > 1
           ? `${effectiveScope.subjects.length} subjects`
           : 'custom set';
-    title = 'Custom set';
+    title = blockSize !== null && durationMinutes !== null ? 'Timed tutor set' : 'Custom set';
     backHref = '/bank';
     backLabel = 'Back to Questions';
     filter =
@@ -211,6 +236,9 @@ async function BankPracticeContent({
         initialHasMore: page.hasMore,
         heldInScope: page.heldInScope ?? 0,
         checkpointSize,
+        blockSize,
+        durationMinutes,
+        initialRemainingMs,
         scope: effectiveScope,
         scopeName,
         filter,

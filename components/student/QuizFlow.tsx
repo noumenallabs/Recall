@@ -29,7 +29,7 @@ import {
   shouldFetchIntervalPreview,
   type FetchedIntervalPreview,
 } from '../../lib/interval-preview';
-import {shouldPersistCustomRunAfterAnswer} from '../../lib/custom-runs';
+import {formatCountdownClock, shouldPersistCustomRunAfterAnswer} from '../../lib/custom-runs';
 import {readOfflineSyncReceipt} from '../../lib/offline-queue';
 import {clearOfflineDailyPack, pruneOfflineDailyPackItem, saveOfflineDailyPack} from '../../lib/offline-pack';
 import {
@@ -136,6 +136,12 @@ export type PagedRunConfig = {
   /** Questions in scope held back by an unfinished baseline or recheck (only reported when the run is empty). */
   heldInScope?: number;
   checkpointSize: SetSize;
+  /** Optional fixed block size for Timed Tutor runs (10..200). */
+  blockSize?: number | null;
+  /** Optional time budget in minutes for Timed Tutor runs (5..240). */
+  durationMinutes?: number | null;
+  /** Remaining block countdown in milliseconds when loading/resuming a Timed Tutor run. */
+  initialRemainingMs?: number | null;
   scope: {
     subjects: string[] | null;
     concept: string | null;
@@ -272,10 +278,34 @@ export function QuizFlow({
   const [reveal, setReveal] = useState<Graded | null>(null);
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [stretchAnswers, setStretchAnswers] = useState<Answer[]>([]);
+  const timedTutorBlockSize =
+    pagedRun && typeof pagedRun.blockSize === 'number' && pagedRun.blockSize > 0
+      ? pagedRun.blockSize
+      : null;
+  const timedTutorDurationMin =
+    pagedRun && typeof pagedRun.durationMinutes === 'number' && pagedRun.durationMinutes > 0
+      ? pagedRun.durationMinutes
+      : null;
+  const isTimedTutor = timedTutorBlockSize !== null && timedTutorDurationMin !== null;
+  const initialBlockMs = isTimedTutor
+    ? Math.max(0, pagedRun?.initialRemainingMs ?? timedTutorDurationMin * 60_000)
+    : null;
+  const [blockRemainingMs, setBlockRemainingMs] = useState<number | null>(initialBlockMs);
+  const blockRemainingMsRef = useRef<number | null>(initialBlockMs);
+  const [timedOut, setTimedOut] = useState<boolean>(() => isTimedTutor && (initialBlockMs ?? 0) <= 0);
   const [runAnswered, setRunAnswered] = useState(() => pagedRun?.initialPassed ?? 0);
   const [runOffset] = useState(() => pagedRun?.initialPassed ?? 0);
   const [checkpointOpen, setCheckpointOpen] = useState(false);
-  const [finished, setFinished] = useState(() => (pagedRun ? pagedRun.initialItems.length === 0 : initialItems.length === 0));
+  const [finished, setFinished] = useState(() => {
+    if (pagedRun) {
+      if (pagedRun.initialItems.length === 0) return true;
+      if (isTimedTutor && ((initialBlockMs ?? 0) <= 0 || (pagedRun.initialPassed ?? 0) >= timedTutorBlockSize)) {
+        return true;
+      }
+      return false;
+    }
+    return initialItems.length === 0;
+  });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [skippable, setSkippable] = useState(false);
@@ -333,10 +363,22 @@ export function QuizFlow({
   const runCompletedRef = useRef<boolean>(false);
 
   const persistCustomRun = useCallback(
-    (opts: {cursor: string | null; answered: number; correct: number; status?: 'active' | 'completed'}) => {
+    (opts: {
+      cursor: string | null;
+      answered: number;
+      correct: number;
+      status?: 'active' | 'completed';
+      remainingMs?: number | null;
+    }) => {
       if (!pagedRun?.runId || preview) return Promise.resolve();
       const parsed = parseCursor(opts.cursor);
       if (opts.status === 'completed') runCompletedRef.current = true;
+      const nextRemainingMs =
+        opts.remainingMs !== undefined
+          ? opts.remainingMs
+          : isTimedTutor
+            ? Math.max(0, blockRemainingMsRef.current ?? 0)
+            : null;
       const promise = act
         .updateCustomRunAction({
           runId: pagedRun.runId,
@@ -345,12 +387,13 @@ export function QuizFlow({
           answeredCount: opts.answered,
           correctCount: opts.correct,
           status: opts.status ?? null,
+          remainingMs: nextRemainingMs,
         })
         .catch(() => undefined);
       pendingRunUpdateRef.current = promise;
       return promise;
     },
-    [act, pagedRun?.runId, preview],
+    [act, isTimedTutor, pagedRun?.runId, preview],
   );
 
   const handleCustomExit = useCallback(
@@ -358,7 +401,14 @@ export function QuizFlow({
       if (!pagedRun?.runId || finished || preview) return;
       e.preventDefault();
       setExitNotice('Progress saved — resume anytime from Questions.');
-      const pending = pendingRunUpdateRef.current;
+      const pending = isTimedTutor
+        ? persistCustomRun({
+            cursor: resumeCursorRef.current,
+            answered: runAnsweredRef.current,
+            correct: runCorrectRef.current,
+            remainingMs: Math.max(0, blockRemainingMsRef.current ?? 0),
+          })
+        : pendingRunUpdateRef.current;
       void Promise.all([
         pending ? Promise.race([pending, new Promise((resolve) => setTimeout(resolve, 400))]) : Promise.resolve(),
         new Promise((resolve) => setTimeout(resolve, 250)),
@@ -366,7 +416,7 @@ export function QuizFlow({
         router.push(pagedRun.backHref);
       });
     },
-    [finished, pagedRun?.backHref, pagedRun?.runId, preview, router],
+    [finished, isTimedTutor, pagedRun?.backHref, pagedRun?.runId, persistCustomRun, preview, router],
   );
 
   const requestKey = useRef<string | null>(null);
@@ -490,6 +540,36 @@ export function QuizFlow({
       }
     }
   }, [checkpointOpen, fetchingMore, finished, hasMore, index, items.length, pagedRun, persistCustomRun]);
+
+  // Timed Tutor block countdown: ticks down 1s at a time while mounted and opens time-up summary at 0.
+  useEffect(() => {
+    if (!isTimedTutor || finished || timedOut) return;
+    let lastTick = Date.now();
+    const id = window.setInterval(() => {
+      const now = Date.now();
+      const delta = Math.max(0, now - lastTick);
+      lastTick = now;
+      const current = blockRemainingMsRef.current ?? 0;
+      const next = Math.max(0, current - delta);
+      blockRemainingMsRef.current = next;
+      setBlockRemainingMs(next);
+      if (next <= 0) {
+        window.clearInterval(id);
+        setTimedOut(true);
+        if (pagedRun?.runId && !runCompletedRef.current) {
+          void persistCustomRun({
+            cursor: resumeCursorRef.current,
+            answered: runAnsweredRef.current,
+            correct: runCorrectRef.current,
+            status: 'completed',
+            remainingMs: 0,
+          });
+        }
+        setFinished(true);
+      }
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [finished, isTimedTutor, pagedRun?.runId, persistCustomRun, timedOut]);
 
   // Cache Today's paper (stems, options, itemIds, versionIds — never keys/rationales) in IndexedDB when loaded online.
   useEffect(() => {
@@ -894,11 +974,12 @@ export function QuizFlow({
       if (r.data.correct) runCorrectRef.current += 1;
       lastAnswerCorrectRef.current = r.data.correct;
       setRunAnswered(runAnsweredRef.current);
-      if (shouldPersistCustomRunAfterAnswer(pagedRun.runId, r.data.customRunUpdated)) {
+      if (shouldPersistCustomRunAfterAnswer(pagedRun.runId, r.data.customRunUpdated) || (isTimedTutor && pagedRun.runId)) {
         void persistCustomRun({
           cursor: nextCursor,
           answered: runAnsweredRef.current,
           correct: runCorrectRef.current,
+          ...(isTimedTutor ? {remainingMs: Math.max(0, blockRemainingMsRef.current ?? 0)} : {}),
         });
       }
     }
@@ -984,13 +1065,15 @@ export function QuizFlow({
       setRevealedElapsedMs(null);
       setReveal(null);
 
-      if (!moreAhead) {
+      const reachedTimedTutorCap = isTimedTutor && runAnsweredRef.current >= timedTutorBlockSize;
+      if (!moreAhead || reachedTimedTutorCap) {
         if (pagedRun.runId && !runCompletedRef.current) {
           void persistCustomRun({
             cursor: resumeCursorRef.current,
             answered: runAnsweredRef.current,
             correct: runCorrectRef.current,
             status: 'completed',
+            ...(isTimedTutor ? {remainingMs: Math.max(0, blockRemainingMsRef.current ?? 0)} : {}),
           });
         }
         setFinished(true);
@@ -1008,7 +1091,7 @@ export function QuizFlow({
       setIndex(frontierNextIndex);
       setFurthestIndex((prev) => Math.max(prev, frontierNextIndex));
 
-      if (stretchAnswers.length >= pagedRun.checkpointSize) {
+      if (!isTimedTutor && stretchAnswers.length >= pagedRun.checkpointSize) {
         setCheckpointOpen(true);
         return;
       }
@@ -1181,8 +1264,9 @@ export function QuizFlow({
   const remainingUnansweredIndex = !pagedRun ? getFirstUnansweredIndex(itemIds, navMap, minNavigableIndex, index) : null;
   const frontierHasMore = Math.max(index, furthestIndex) + 1 < items.length;
   const hasMoreAfterCurrent = pagedRun ? (frontierHasMore || hasMore) : (frontierHasMore || remainingUnansweredIndex !== null);
-  const hittingCheckpoint = Boolean(pagedRun && index >= furthestIndex && stretchAnswers.length >= pagedRun.checkpointSize && hasMoreAfterCurrent);
-  const nextExitsSession = nextVisitedTarget === null && (hittingCheckpoint || !hasMoreAfterCurrent);
+  const hittingTimedTutorEnd = Boolean(isTimedTutor && index >= furthestIndex && runAnswered >= timedTutorBlockSize);
+  const hittingCheckpoint = Boolean(pagedRun && !isTimedTutor && index >= furthestIndex && stretchAnswers.length >= pagedRun.checkpointSize && hasMoreAfterCurrent);
+  const nextExitsSession = nextVisitedTarget === null && (hittingTimedTutorEnd || hittingCheckpoint || !hasMoreAfterCurrent);
 
   useReviewShortcuts({
     enabled: !finished && !checkpointOpen && Boolean(currentItem),
@@ -1323,8 +1407,20 @@ export function QuizFlow({
                   difficulty: pagedRun.scope.difficulty,
                   savedTags: pagedRun.scope.savedTags ?? null,
                   checkpointSize: pagedRun.checkpointSize,
+                  blockSize: timedTutorBlockSize,
+                  durationMinutes: timedTutorDurationMin,
                 }
               : undefined
+          }
+          timedOut={timedOut}
+          timedTutor={
+            isTimedTutor
+              ? {
+                  blockSize: timedTutorBlockSize,
+                  durationMinutes: timedTutorDurationMin,
+                  remainingMs: Math.max(0, blockRemainingMs ?? 0),
+                }
+              : null
           }
           onCreateCustomRun={act.createCustomRunAction}
           isAnonymous={isAnonymous}
@@ -1423,20 +1519,32 @@ export function QuizFlow({
   const progressDone = answeredBefore + countDoneItems(itemIds, navMap);
 
   const pagedLeft = pagedRun ? remainingAfterCurrent(items.length, index, remainingAfterLoaded) : null;
-  const pagedStatus = pagedRun && pagedLeft !== null
-    ? `Question ${fmt(runOffset + index + 1)} · ${fmt(pagedLeft)} left in ${pagedRun.scopeName}`
+  const pagedStatus = pagedRun
+    ? isTimedTutor
+      ? `Question ${fmt(Math.min(timedTutorBlockSize, runOffset + index + 1))} of ${fmt(timedTutorBlockSize)} · Timed tutor`
+      : pagedLeft !== null
+        ? `Question ${fmt(runOffset + index + 1)} · ${fmt(pagedLeft)} left in ${pagedRun.scopeName}`
+        : undefined
     : undefined;
-  // A stretch ends at the checkpoint or when the run runs out, whichever comes first.
+  // A stretch ends at the checkpoint (or blockSize for Timed Tutor) or when the run runs out, whichever comes first.
   const stretchOffset = pagedRun ? Math.max(0, index - stretchStartIndex) : 0;
   const furthestInStretch = pagedRun ? Math.max(0, furthestIndex - stretchStartIndex) : 0;
   const pagedLeftFromFurthest = pagedRun ? remainingAfterCurrent(items.length, furthestIndex, remainingAfterLoaded) : 0;
-  const pagedStretchDone = pagedRun ? countDoneItems(itemIds, navMap, stretchStartIndex) : progressDone;
+  const pagedStretchDone = pagedRun
+    ? isTimedTutor
+      ? Math.min(timedTutorBlockSize, runAnswered)
+      : countDoneItems(itemIds, navMap, stretchStartIndex)
+    : progressDone;
   const pagedStretchTotal = pagedRun
-    ? Math.max(1, Math.min(pagedRun.checkpointSize, furthestInStretch + 1 + pagedLeftFromFurthest))
+    ? isTimedTutor
+      ? Math.max(1, Math.min(timedTutorBlockSize, runOffset + furthestIndex + 1 + pagedLeftFromFurthest))
+      : Math.max(1, Math.min(pagedRun.checkpointSize, furthestInStretch + 1 + pagedLeftFromFurthest))
     : total;
-  const pagedStretchCurrent = pagedRun ? Math.min(stretchOffset, pagedStretchTotal - 1) : position;
+  const pagedStretchCurrent = pagedRun
+    ? Math.min(isTimedTutor ? runOffset + index : stretchOffset, pagedStretchTotal - 1)
+    : position;
 
-  const navigableStart = pagedRun ? 0 : answeredBefore;
+  const navigableStart = pagedRun ? (isTimedTutor ? runOffset : 0) : answeredBefore;
   const navigableCount = pagedRun
     ? Math.min(pagedStretchTotal, furthestInStretch + 1)
     : Math.min(items.length, furthestIndex + 1);
@@ -1446,7 +1554,8 @@ export function QuizFlow({
         map: navMap,
         total: pagedStretchTotal,
         currentSegmentIndex: pagedStretchCurrent,
-        startIndex: stretchStartIndex,
+        startIndex: isTimedTutor ? 0 : stretchStartIndex,
+        segmentOffset: isTimedTutor ? runOffset : 0,
       })
     : computeSegmentStates({
         itemIds,
@@ -1458,7 +1567,8 @@ export function QuizFlow({
   const disabledIndices = pagedRun
     ? getDisabledSegmentIndices(itemIds, navMap, {
         total: pagedStretchTotal,
-        startIndex: stretchStartIndex,
+        startIndex: isTimedTutor ? 0 : stretchStartIndex,
+        segmentOffset: isTimedTutor ? runOffset : 0,
       })
     : getDisabledSegmentIndices(itemIds, navMap, {
         total,
@@ -1467,7 +1577,7 @@ export function QuizFlow({
   const unsavedDraftSet = new Set(session.unsavedDraftItemIds);
   const draftSegments: boolean[] = pagedRun
     ? Array.from({length: pagedStretchTotal}, (_, i) => {
-        const segItem = items[stretchStartIndex + i];
+        const segItem = items[isTimedTutor ? i - runOffset : stretchStartIndex + i];
         return Boolean(segItem && unsavedDraftSet.has(segItem.itemId));
       })
     : Array.from({length: total}, (_, i) => {
@@ -1476,7 +1586,11 @@ export function QuizFlow({
         return Boolean(segItem && unsavedDraftSet.has(segItem.itemId));
       });
   const handleSelectQuestion = (segmentIndex: number) => {
-    const target = pagedRun ? stretchStartIndex + segmentIndex : segmentIndex - answeredBefore;
+    const target = pagedRun
+      ? isTimedTutor
+        ? segmentIndex - runOffset
+        : stretchStartIndex + segmentIndex
+      : segmentIndex - answeredBefore;
     goToIndex(target);
   };
   const handleJumpToItem = (targetItemId: string) => {
@@ -1488,11 +1602,13 @@ export function QuizFlow({
 
   const nextLabel = nextVisitedTarget !== null
     ? 'Next question'
-    : hittingCheckpoint
-      ? 'See checkpoint'
-      : hasMoreAfterCurrent
-        ? 'Next question'
-        : 'See result';
+    : hittingTimedTutorEnd
+      ? 'See result'
+      : hittingCheckpoint
+        ? 'See checkpoint'
+        : hasMoreAfterCurrent
+          ? 'Next question'
+          : 'See result';
 
   const exitHref = resolveSessionExitHref({
     originHref: origin?.href,
@@ -1525,6 +1641,7 @@ export function QuizFlow({
         frozenElapsedMs: reveal ? revealedElapsedMs : null,
         resetKey: `${item.itemId}:${index}:${timerResetCount}`,
       }}
+      countdownMs={isTimedTutor ? blockRemainingMs : null}
       targetSeconds={getTargetSeconds(exam)}
       revealedElapsedMs={revealedElapsedMs}
       srHeading={title ?? (extra ? EXTRA_LABEL : LABEL[mode])}
@@ -2128,6 +2245,8 @@ type CustomReplayConfig = {
   difficulty: BankDifficulty;
   savedTags: string[] | null;
   checkpointSize: SetSize;
+  blockSize?: number | null;
+  durationMinutes?: number | null;
 };
 
 function BankSummary({
@@ -2139,6 +2258,8 @@ function BankSummary({
   backHref = '/bank',
   bank,
   customReplay,
+  timedOut = false,
+  timedTutor = null,
   onCreateCustomRun,
   isAnonymous = false,
   canUpgradeEmail = false,
@@ -2155,6 +2276,8 @@ function BankSummary({
   bank?: BankContext;
   /** Custom-set replay scope when creating a new tracked server run instead of following a stateless link. */
   customReplay?: CustomReplayConfig;
+  timedOut?: boolean;
+  timedTutor?: {blockSize: number; durationMinutes: number; remainingMs: number} | null;
   onCreateCustomRun?: StudentActions['createCustomRunAction'];
   isAnonymous?: boolean;
   canUpgradeEmail?: boolean;
@@ -2196,6 +2319,9 @@ function BankSummary({
         difficulty: customReplay.difficulty,
         savedTags: customReplay.savedTags,
         checkpointSize: customReplay.checkpointSize,
+        ...(customReplay.blockSize != null && customReplay.durationMinutes != null
+          ? {blockSize: customReplay.blockSize, durationMinutes: customReplay.durationMinutes}
+          : {}),
       });
       if (!res.ok || !res.data?.runId) {
         replayingRef.current = false;
@@ -2250,19 +2376,26 @@ function BankSummary({
   if (answers.length === 0) {
     return (
       <PracticeSessionSummary
-        headerLabel={LABEL.bank}
+        headerLabel={timedTutor ? 'Timed tutor' : LABEL.bank}
         exitHref={back}
         mode="bank"
+        eyebrow={timedOut && timedTutor ? <p className="ui-caption student-muted">Time’s up · {timedTutor.durationMinutes} min timed tutor</p> : null}
         heading={
-          filter === 'wrong'
-            ? 'No mistakes to fix here.'
-            : filter === 'unseen'
-              ? `You have answered every question in ${scope}.`
-              : 'No questions here.'
+          timedOut
+            ? 'Time’s up.'
+            : filter === 'wrong'
+              ? 'No mistakes to fix here.'
+              : filter === 'unseen'
+                ? `You have answered every question in ${scope}.`
+                : 'No questions here.'
         }
         actions={actions}
       >
-        {heldInScope > 0 ? (
+        {timedOut && timedTutor ? (
+          <p className="student-muted">
+            Your {timedTutor.durationMinutes}-minute timed tutor block ended before any questions were checked.
+          </p>
+        ) : heldInScope > 0 ? (
           <p className="student-muted">
             {heldInScope === 1 ? '1 question here is' : `${fmt(heldInScope)} questions here are`} in your unfinished baseline or recheck, so{' '}
             {heldInScope === 1 ? 'it is' : 'they are'} held back until you finish it.{' '}
@@ -2284,13 +2417,22 @@ function BankSummary({
 
   return (
     <PracticeSessionSummary
-      headerLabel={LABEL.bank}
+      headerLabel={timedTutor ? 'Timed tutor' : LABEL.bank}
       exitHref={back}
       mode="bank"
       mark={
         <LazyPanelBoundary silent>
           <ExaminerScoreMark score={right} total={answers.length} />
         </LazyPanelBoundary>
+      }
+      eyebrow={
+        timedTutor ? (
+          <p className="ui-caption student-muted ui-num">
+            {timedOut
+              ? `Time’s up · ${timedTutor.durationMinutes} min timed tutor`
+              : `Timed tutor complete · ${formatCountdownClock(timedTutor.remainingMs)} left`}
+          </p>
+        ) : null
       }
       heading={
         <>
@@ -2311,15 +2453,19 @@ function BankSummary({
         <AnswerStrip answers={answers} />
       </LazyPanelBoundary>
       <p className="student-muted">
-        {left === 0
-          ? filter === 'wrong'
-            ? runWrong && runWrong > 0
-              ? `You have been through every mistake in ${scope}. ${fmt(runWrong)} ${runWrong === 1 ? 'is' : 'are'} still wrong and ${runWrong === 1 ? 'comes' : 'come'} back in today’s paper.`
-              : `That clears the mistakes in ${scope}.`
-            : `You have answered every question in ${scope}.`
-          : left === null
-            ? 'Missed questions also come back in today’s paper.'
-            : `${fmt(left)} ${filter === 'wrong' ? 'to fix' : 'new'} left in ${scope}. Missed questions also come back in today’s paper.`}
+        {timedTutor
+          ? timedOut
+            ? `Your ${timedTutor.durationMinutes}-minute timed tutor block ended. Missed questions also come back in today’s paper.`
+            : `You completed this ${fmt(timedTutor.blockSize)}-question timed tutor block. Missed questions also come back in today’s paper.`
+          : left === 0
+            ? filter === 'wrong'
+              ? runWrong && runWrong > 0
+                ? `You have been through every mistake in ${scope}. ${fmt(runWrong)} ${runWrong === 1 ? 'is' : 'are'} still wrong and ${runWrong === 1 ? 'comes' : 'come'} back in today’s paper.`
+                : `That clears the mistakes in ${scope}.`
+              : `You have answered every question in ${scope}.`
+            : left === null
+              ? 'Missed questions also come back in today’s paper.'
+              : `${fmt(left)} ${filter === 'wrong' ? 'to fix' : 'new'} left in ${scope}. Missed questions also come back in today’s paper.`}
       </p>
       {replayError ? (
         <p className="student-error" role="alert">

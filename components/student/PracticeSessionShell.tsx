@@ -175,6 +175,7 @@ export type PracticeSessionShellProps = {
   runStatus?: string;
   elapsedMs?: number | null;
   liveTimer?: FocusHeaderLiveTimer;
+  countdownMs?: number | null;
   targetSeconds?: number;
   revealedElapsedMs?: number | null;
   srHeading: string;
@@ -268,6 +269,7 @@ export function PracticeSessionShell({
   runStatus,
   elapsedMs,
   liveTimer,
+  countdownMs,
   targetSeconds,
   revealedElapsedMs,
   srHeading,
@@ -682,6 +684,7 @@ export function PracticeSessionShell({
           runStatus={runStatus}
           elapsedMs={elapsedMs}
           liveTimer={liveTimer}
+          countdownMs={countdownMs}
           targetSeconds={targetSeconds}
         />
         {exitNotice ? (

@@ -16,6 +16,9 @@ export type CustomRun = {
   difficulty: BankDifficulty;
   savedTags?: string[] | null;
   checkpointSize: SetSize;
+  blockSize?: number | null;
+  durationMinutes?: number | null;
+  remainingMs?: number | null;
   resumeHash: string | null;
   resumeItemId: string | null;
   answeredCount: number;
@@ -46,6 +49,27 @@ const DIFFICULTY_LABELS: Record<BankDifficulty, string> = {
 
 export function customRunHref(runId: string): string {
   return `/bank/practice?custom=1&runId=${encodeURIComponent(runId)}`;
+}
+
+export function isTimedTutorRun<T extends Pick<CustomRun, 'blockSize' | 'durationMinutes'>>(
+  run: T | null | undefined,
+): run is T & {blockSize: number; durationMinutes: number} {
+  return Boolean(
+    run &&
+      typeof run.blockSize === 'number' &&
+      run.blockSize > 0 &&
+      typeof run.durationMinutes === 'number' &&
+      run.durationMinutes > 0,
+  );
+}
+
+export function formatCountdownClock(ms: number): string {
+  const totalSec = Math.max(0, Math.ceil(ms / 1000));
+  const h = Math.floor(totalSec / 3600);
+  const m = Math.floor((totalSec % 3600) / 60);
+  const s = totalSec % 60;
+  if (h > 0) return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
 
 function resolveRunTagLabel(

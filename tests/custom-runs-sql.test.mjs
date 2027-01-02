@@ -279,7 +279,66 @@ test('server-backed custom runs SQL: lifecycle, ownership, validation, and pagin
     INVALID,
   );
 
-  // 8. delete_my_data removes student 1's custom runs without affecting student 2
+  // 8. Timed Tutor custom runs persist blockSize, durationMinutes, and remainingMs across create/update/get/recent
+  const timedTutor = await call(s1, 'traps.create_custom_run($1::text[],$2::text[],$3,$4,$5,$6::text[],$7,$8)', [
+    ['Medicine'],
+    ['unseen'],
+    'any',
+    20,
+    null,
+    null,
+    36,
+    42,
+  ]);
+  assert.equal(timedTutor.blockSize, 36);
+  assert.equal(timedTutor.durationMinutes, 42);
+  assert.equal(timedTutor.remainingMs, 42 * 60000);
+  assert.equal(timedTutor.status, 'active');
+
+  const updatedTimed = await call(s1, 'traps.update_custom_run($1::uuid,$2,$3::uuid,$4,$5,$6,$7)', [
+    timedTutor.runId,
+    thirdItem.posHash,
+    thirdItem.itemId,
+    4,
+    3,
+    null,
+    1800000,
+  ]);
+  assert.equal(updatedTimed.blockSize, 36);
+  assert.equal(updatedTimed.durationMinutes, 42);
+  assert.equal(updatedTimed.remainingMs, 1800000);
+
+  const fetchedTimed = await call(s1, 'traps.get_custom_run($1::uuid)', [timedTutor.runId]);
+  assert.equal(fetchedTimed.blockSize, 36);
+  assert.equal(fetchedTimed.durationMinutes, 42);
+  assert.equal(fetchedTimed.remainingMs, 1800000);
+
+  const recentWithTimed = await call(s1, 'traps.recent_custom_runs($1)', [5]);
+  const timedRow = recentWithTimed.find((r) => r.runId === timedTutor.runId);
+  assert.ok(timedRow);
+  assert.equal(timedRow.blockSize, 36);
+  assert.equal(timedRow.durationMinutes, 42);
+  assert.equal(timedRow.remainingMs, 1800000);
+
+  // Timed Tutor validation rejects partial or out-of-range parameters
+  await assert.rejects(
+    () => call(s1, 'traps.create_custom_run($1::text[],$2::text[],$3,$4,$5,$6::text[],$7,$8)', [null, ['all'], 'any', 20, null, null, 36, null]),
+    INVALID,
+  );
+  await assert.rejects(
+    () => call(s1, 'traps.create_custom_run($1::text[],$2::text[],$3,$4,$5,$6::text[],$7,$8)', [null, ['all'], 'any', 20, null, null, 0, 42]),
+    INVALID,
+  );
+  await assert.rejects(
+    () => call(s1, 'traps.create_custom_run($1::text[],$2::text[],$3,$4,$5,$6::text[],$7,$8)', [null, ['all'], 'any', 20, null, null, 36, 300]),
+    INVALID,
+  );
+  await assert.rejects(
+    () => call(s1, 'traps.update_custom_run($1::uuid,$2,$3::uuid,$4,$5,$6,$7)', [timedTutor.runId, null, null, 4, 3, null, -1]),
+    INVALID,
+  );
+
+  // 9. delete_my_data removes student 1's custom runs without affecting student 2
   const s2Run = await call(s2, 'traps.create_custom_run($1::text[],$2::text[],$3,$4,$5)', [null, ['all'], 'any', 20, null]);
   await call(s1, 'traps.delete_my_data()');
   assert.deepEqual(await call(s1, 'traps.recent_custom_runs($1)', [5]), []);

@@ -7,8 +7,10 @@ import type {BookmarkTag} from '../../lib/bookmark-tags';
 import {
   customRunAccuracyPct,
   customRunHref,
+  formatCountdownClock,
   formatCustomRunTitle,
   formatRelativeTime,
+  isTimedTutorRun,
   type CustomRun,
 } from '../../lib/custom-runs';
 import type {StudentActions} from './actions';
@@ -76,6 +78,9 @@ export function RecentCustomSets({
         difficulty: run.difficulty,
         savedTags: run.savedTags ?? null,
         checkpointSize: run.checkpointSize,
+        ...(isTimedTutorRun(run)
+          ? {blockSize: run.blockSize, durationMinutes: run.durationMinutes}
+          : {}),
       });
       if (!res.ok) {
         setError(res.message);
@@ -118,6 +123,8 @@ export function RecentCustomSets({
           const dismissing = Boolean(dismissingIds[run.runId]);
           const restarting = restartingId === run.runId;
           const pct = customRunAccuracyPct(run.answeredCount, run.correctCount);
+          const timedBlockSize = isTimedTutorRun(run) ? run.blockSize : null;
+          const timedDurationMin = isTimedTutorRun(run) ? run.durationMinutes : null;
 
           return (
             <li key={run.runId} className="rd-recent-runs__row">
@@ -125,12 +132,21 @@ export function RecentCustomSets({
                 <p className="rd-recent-runs__title">{title}</p>
                 {run.status === 'active' ? (
                   <p className="rd-recent-runs__meta rd-num">
-                    Paused · {n(run.answeredCount)} answered · Checkpoint {run.checkpointSize}
+                    {timedBlockSize !== null ? (
+                      <>
+                        Paused · Timed tutor · {n(run.answeredCount)}/{n(timedBlockSize)} answered
+                        {run.remainingMs != null ? ` · ${formatCountdownClock(run.remainingMs)} left` : ''}
+                      </>
+                    ) : (
+                      <>
+                        Paused · {n(run.answeredCount)} answered · Checkpoint {run.checkpointSize}
+                      </>
+                    )}
                     {rel ? ` · Updated ${rel}` : ''}
                   </p>
                 ) : (
                   <p className="rd-recent-runs__meta rd-num">
-                    Completed ·{' '}
+                    Completed{timedBlockSize !== null && timedDurationMin !== null ? ` · Timed tutor (${n(timedBlockSize)} Q, ${timedDurationMin} min)` : ''} ·{' '}
                     {pct !== null ? (
                       <>
                         {n(run.correctCount)}/{n(run.answeredCount)} right (

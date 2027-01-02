@@ -7,7 +7,7 @@ import {isValidTimeZone} from '../lib/reminder-schedule';
 import {isValidSittingDate,type ExamKey} from '../lib/onboarding';
 import {BANK_DIFFICULTIES,BANK_SOURCES} from '../lib/paged-run';
 import {isAssignableBookmarkTagKey,sanitizeSavedTagFilter,validateBookmarkTagLabel} from '../lib/bookmark-tags';
-import {isCustomBlockSize,isValidCustomDuration} from '../lib/custom-block';
+import {isCustomBlockSize,isValidCustomDuration,isValidOptionalCustomDuration} from '../lib/custom-block';
 import {isTextSizePref,isThemePref,TEXT_SIZE_COOKIE,THEME_COOKIE,type TextSizePref,type ThemePref} from '../lib/reading-prefs';
 import {normalizeQuestionHighlights,type QuestionHighlights} from '../lib/question-tools';
 import type {MockErrorCode} from '../lib/mock-answer-flusher';
@@ -627,6 +627,8 @@ export async function createCustomRunAction(input:{
  savedTags?:string[]|null;
  checkpointSize?:10|20|50;
  seed?:string|null;
+ blockSize?:number|null;
+ durationMinutes?:number|null;
 }){
  if(!input)return {ok:false,message:'Check your custom set filters.'} as const;
  if(input.seed!==undefined&&input.seed!==null&&(typeof input.seed!=='string'||!hex32.test(input.seed)))
@@ -642,6 +644,14 @@ export async function createCustomRunAction(input:{
  const cleanDiff:traps.BankDifficulty=input.difficulty&&BANK_DIFFICULTIES.includes(input.difficulty)?input.difficulty:'any';
  const cleanSavedTags=sanitizeSavedTagFilter(input.savedTags);
  const checkpointSize:10|20|50=input.checkpointSize===10||input.checkpointSize===50?input.checkpointSize:20;
+ const hasBlockSize=input.blockSize!==undefined&&input.blockSize!==null;
+ const hasDuration=input.durationMinutes!==undefined&&input.durationMinutes!==null;
+ if(hasBlockSize!==hasDuration)
+  return {ok:false,message:'Timed tutor runs require both a block size and a time budget.'} as const;
+ if(hasBlockSize&&(!Number.isInteger(input.blockSize)||input.blockSize!<1||input.blockSize!>100))
+  return {ok:false,message:'Choose a valid block size.'} as const;
+ if(hasDuration&&!isValidCustomDuration(input.durationMinutes))
+  return {ok:false,message:'Choose a time budget between 1 and 240 minutes.'} as const;
  const r=await run(()=>traps.createCustomRun({
   subjects:cleanSubjects,
   sources:cleanSources.length>0?cleanSources:['all'],
@@ -649,6 +659,8 @@ export async function createCustomRunAction(input:{
   savedTags:cleanSavedTags,
   checkpointSize,
   seed:input.seed??null,
+  blockSize:hasBlockSize?input.blockSize!:null,
+  durationMinutes:hasDuration?input.durationMinutes!:null,
  }));
  if(r.ok)revalidatePath('/bank');
  return r;
@@ -660,6 +672,7 @@ export async function updateCustomRunAction(input:{
  answeredCount:number;
  correctCount:number;
  status?:traps.CustomRunStatus|null;
+ remainingMs?:number|null;
 }){
  if(!input||typeof input.runId!=='string'||!uuid.test(input.runId))
   return {ok:false,message:'Invalid custom set.'} as const;
@@ -673,6 +686,9 @@ export async function updateCustomRunAction(input:{
   return {ok:false,message:'Invalid run progress.'} as const;
  if(input.status!==undefined&&input.status!==null&&input.status!=='active'&&input.status!=='completed')
   return {ok:false,message:'Invalid run status.'} as const;
+ const hasRemaining=input.remainingMs!==undefined&&input.remainingMs!==null;
+ if(hasRemaining&&(!Number.isInteger(input.remainingMs)||input.remainingMs!<0||input.remainingMs!>240*60000))
+  return {ok:false,message:'Invalid remaining time.'} as const;
  const r=await run(()=>traps.updateCustomRun({
   runId:input.runId,
   resumeHash:hasHash?input.resumeHash!:null,
@@ -680,6 +696,7 @@ export async function updateCustomRunAction(input:{
   answeredCount:input.answeredCount,
   correctCount:input.correctCount,
   status:input.status??null,
+  remainingMs:hasRemaining?input.remainingMs!:null,
  }));
  if(r.ok&&input.status==='completed')revalidatePath('/bank');
  return r;
@@ -722,13 +739,13 @@ export async function startCustomBlockAction(input:{
  difficulty:traps.BankDifficulty;
  savedTags?:string[]|null;
  count:number;
- durationMinutes:number;
+ durationMinutes:number|null;
 }){
  if(!input||(input.profile!=='neet-pg'&&input.profile!=='ini-cet'))
   return {ok:false,message:'Choose a scoring profile.'} as const;
  if(!isCustomBlockSize(input.count))
   return {ok:false,message:'Choose 10, 20, 36, or 50 questions.'} as const;
- if(!isValidCustomDuration(input.durationMinutes))
+ if(!isValidOptionalCustomDuration(input.durationMinutes))
   return {ok:false,message:'Choose a time budget between 1 and 240 minutes.'} as const;
  let cleanSubjects:string[]|null=null;
  if(input.subjects!==null){
