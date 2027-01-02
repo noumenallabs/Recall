@@ -872,4 +872,149 @@ test('traps.settings_counts() parity, role guards, and PGlite payload/latency be
       assert.ok(after.ms < before.ms, `expected settings_counts ms (${after.ms.toFixed(2)}) < before (${before.ms.toFixed(2)})`);
     }
   });
+
+  await t.test('lossless Anki round-trip SQL: anki_export_items includes item_schedule and add_entries_batch persists notes, seeds clamped schedules without overwriting newer activity, and lifts cap only for Anki', async () => {
+    const student = await newId('student');
+    const publishedQs = (
+      await db.query("select item_id, version_id, concept_id from traps.published where kind = 'question' order by concept_id, item_id")
+    ).rows;
+    const q0 = publishedQs.find((q) => q.concept_id === 'MED-sc-1');
+    const q1 = publishedQs.find((q) => q.concept_id === 'MED-sc-1' && q.item_id !== q0.item_id) ?? q0;
+    const q2 = publishedQs.find((q) => q.concept_id === 'SUR-sc-1');
+    assert.ok(q0 && q1 && q2, 'Expected released questions for MED-sc-1 and SUR-sc-1');
+
+    // 1. Seed a scheduled answer on q0 and check traps.anki_export_items() returns schedule metadata.
+    await call(student, 'traps.answer($1::uuid, $2::uuid, $3::int[], $4, $5, $6::uuid)', [
+      q0.item_id,
+      q0.version_id,
+      [0],
+      'sure',
+      'practice',
+      crypto.randomUUID(),
+    ]);
+    await db.query(
+      `update traps.item_schedule
+       set interval_days = 14, due_on = traps.today() + 14, reps = 6, lapses = 1
+       where student_id = $1 and item_id = $2`,
+      [student, q0.item_id],
+    );
+    const exported = await call(student, 'traps.anki_export_items($1::text[], null, null, 200)', [['wrong', 'confident_miss']]);
+    const expQ0 = exported.find((c) => c.itemId === q0.item_id);
+    assert.ok(expQ0, 'Expected q0 in anki_export_items');
+    assert.equal(expQ0.intervalDays, 14);
+    assert.equal(expQ0.reps, 6);
+    assert.equal(expQ0.lapses, 1);
+    assert.ok(typeof expQ0.dueOn === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(expQ0.dueOn));
+    assert.ok(typeof expQ0.lastAt === 'string' && expQ0.lastAt.length > 0);
+
+    // 2. Give q1 a brand-new Recall schedule (now) and q2 an old Recall schedule (100 days ago).
+    await db.query(
+      `insert into traps.item_schedule (student_id, item_id, concept_id, interval_days, due_on, reps, lapses, last_at)
+       values
+         ($1, $2, $3, 5, traps.today() + 5, 2, 0, now()),
+         ($1, $4, $5, 2, traps.today() - 90, 1, 0, now() - interval '100 days')`,
+      [student, q1.item_id, q1.concept_id, q2.item_id, q2.concept_id],
+    );
+    // Give q1 an existing personal note that must not be overwritten.
+    await call(student, 'traps.save_question_note($1::uuid, $2)', [q1.item_id, 'Keep my existing Recall note']);
+
+    // 3. Import into an Anki GT with >60 entries across sequential chunks (75 rows total).
+    const today = (await db.query('select traps.today()::text as d')).rows[0].d;
+    const ankiGt = await call(student, 'traps.log_gt($1, $2, $3::date, null, null, null, $4::uuid)', [
+      'Anki',
+      'Large Cloze Deck',
+      today,
+      crypto.randomUUID(),
+    ]);
+
+    const firstChunk = [
+      {
+        conceptId: q1.concept_id,
+        notListedSubject: null,
+        questionNo: null,
+        keyDisputed: false,
+        requestKey: crypto.randomUUID(),
+        backText: 'Imported note should not overwrite q1 existing note',
+        reviewMeta: {intervalDays: 30, reps: 8, lapses: 2, due: 30},
+      },
+      {
+        conceptId: q2.concept_id,
+        notListedSubject: null,
+        questionNo: null,
+        keyDisputed: false,
+        requestKey: crypto.randomUUID(),
+        backText: 'Imported card-back note for q2',
+        reviewMeta: {intervalDays: 400, reps: 10, lapses: 1, due: 400}, // > 180 -> must clamp to 180
+      },
+      ...Array.from({length: 58}, () => ({
+        conceptId: null,
+        notListedSubject: 'Medicine',
+        questionNo: null,
+        keyDisputed: false,
+        requestKey: crypto.randomUUID(),
+        backText: 'Extra Anki card back',
+      })),
+    ];
+    const res1 = await call(student, 'traps.add_entries_batch($1::uuid, $2::jsonb)', [
+      ankiGt,
+      JSON.stringify(firstChunk),
+    ]);
+    assert.equal(res1.length, 60);
+    assert.ok(res1.every((r) => r.ok));
+
+    const secondChunk = Array.from({length: 15}, () => ({
+      conceptId: null,
+      notListedSubject: 'Medicine',
+      questionNo: null,
+      keyDisputed: false,
+      requestKey: crypto.randomUUID(),
+      backText: 'Chunk 2 note',
+    }));
+    const res2 = await call(student, 'traps.add_entries_batch($1::uuid, $2::jsonb)', [
+      ankiGt,
+      JSON.stringify(secondChunk),
+    ]);
+    assert.equal(res2.length, 15);
+    assert.ok(res2.every((r) => r.ok), 'Anki GT must allow >60 entries across sequential chunks');
+
+    // Verify backText stored on traps.entries.note and seeded into traps.question_notes without overwriting q1.
+    const entryNotes = (await db.query('select count(*)::int as n from traps.entries where gt_id = $1 and note is not null', [ankiGt])).rows[0].n;
+    assert.equal(entryNotes, 75);
+    const q1Note = (await db.query('select note from traps.question_notes where student_id = $1 and item_id = $2', [student, q1.item_id])).rows[0]?.note;
+    assert.equal(q1Note, 'Keep my existing Recall note');
+    const q2Note = (await db.query('select note from traps.question_notes where student_id = $1 and item_id = $2', [student, q2.item_id])).rows[0]?.note;
+    assert.equal(q2Note, 'Imported card-back note for q2');
+
+    // Verify q1's more recent Recall schedule was NOT overwritten, while q2's old schedule WAS updated & clamped to 180.
+    const q1Sched = (await db.query('select interval_days, reps, lapses from traps.item_schedule where student_id = $1 and item_id = $2', [student, q1.item_id])).rows[0];
+    assert.deepEqual(q1Sched, {interval_days: 5, reps: 2, lapses: 0});
+    const q2Sched = (await db.query('select interval_days, reps, lapses from traps.item_schedule where student_id = $1 and item_id = $2', [student, q2.item_id])).rows[0];
+    assert.deepEqual(q2Sched, {interval_days: 180, reps: 10, lapses: 1});
+
+    // 4. Non-Anki GT must still enforce the 60-entry ceiling!
+    const marrowGt = await call(student, 'traps.log_gt($1, $2, $3::date, null, null, null, $4::uuid)', [
+      'Marrow',
+      'GT 1',
+      today,
+      crypto.randomUUID(),
+    ]);
+    const sixtyNonAnki = Array.from({length: 60}, () => ({
+      conceptId: null,
+      notListedSubject: 'Medicine',
+      questionNo: null,
+      keyDisputed: false,
+      requestKey: crypto.randomUUID(),
+    }));
+    const nonAnkiRes1 = await call(student, 'traps.add_entries_batch($1::uuid, $2::jsonb)', [
+      marrowGt,
+      JSON.stringify(sixtyNonAnki),
+    ]);
+    assert.ok(nonAnkiRes1.every((r) => r.ok));
+    const nonAnkiRes2 = await call(student, 'traps.add_entries_batch($1::uuid, $2::jsonb)', [
+      marrowGt,
+      JSON.stringify([{conceptId: null, notListedSubject: 'Medicine', questionNo: null, keyDisputed: false, requestKey: crypto.randomUUID()}]),
+    ]);
+    assert.equal(nonAnkiRes2[0].ok, false);
+    assert.equal(nonAnkiRes2[0].error, 'too many entries for this GT');
+  });
 });

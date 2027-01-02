@@ -299,6 +299,8 @@ export function SettingsForm({
   );
   const [ankiSubject, setAnkiSubject] = useState<string>('all');
   const [ankiBookmarkTag, setAnkiBookmarkTag] = useState<string>('all');
+  const [ankiSubdecks, setAnkiSubdecks] = useState<boolean>(true);
+  const [ankiPreserveSchedule, setAnkiPreserveSchedule] = useState<boolean>(true);
   const [ankiLiveCount, setAnkiLiveCount] = useState<number | null>(null);
   const [ankiCountLoading, setAnkiCountLoading] = useState(false);
   const [ankiExportNotice, setAnkiExportNotice] = useState<string | null>(null);
@@ -1089,6 +1091,9 @@ export function SettingsForm({
     setAnkiExportNotice(null);
     setAnkiExporting('apkg');
     try {
+      const apkgParams = new URLSearchParams(ankiQueryString);
+      apkgParams.set('subdecks', ankiSubdecks ? '1' : '0');
+      apkgParams.set('preserveSchedule', ankiPreserveSchedule ? '1' : '0');
       const response = preview
         ? await fetch('/api/anki/export', {
             method: 'POST',
@@ -1097,9 +1102,11 @@ export function SettingsForm({
               items: filteredPreviewAnkiItems,
               concepts: filteredPreviewAnkiItems,
               deckName: 'Recall Traps',
+              subdecks: ankiSubdecks,
+              preserveSchedule: ankiPreserveSchedule,
             }),
           })
-        : await fetch(`/settings/export/anki?${ankiQueryString}`, {cache: 'no-store'});
+        : await fetch(`/settings/export/anki?${apkgParams.toString()}`, {cache: 'no-store'});
       if (!response.ok) {
         throw new Error('export failed');
       }
@@ -1812,6 +1819,33 @@ export function SettingsForm({
                     </option>
                   ) : null}
                 </select>
+              </div>
+
+              <div className="rd-set-anki-options" role="group" aria-label="Anki .apkg export options">
+                <label className="rd-set-anki-option">
+                  <input
+                    type="checkbox"
+                    className="rd-set-anki-checkbox"
+                    checked={ankiSubdecks}
+                    onChange={(e) => {
+                      setAnkiSubdecks(e.target.checked);
+                      setAnkiExportNotice(null);
+                    }}
+                  />
+                  <span className="rd-set-anki-pool__label">Organize into subject subdecks</span>
+                </label>
+                <label className="rd-set-anki-option">
+                  <input
+                    type="checkbox"
+                    className="rd-set-anki-checkbox"
+                    checked={ankiPreserveSchedule}
+                    onChange={(e) => {
+                      setAnkiPreserveSchedule(e.target.checked);
+                      setAnkiExportNotice(null);
+                    }}
+                  />
+                  <span className="rd-set-anki-pool__label">Preserve review intervals</span>
+                </label>
               </div>
 
               <div className="rd-set-anki-footer">

@@ -7,7 +7,8 @@ import type {ConceptEntry, ScoredConceptMatch} from './concept-search.ts';
 
 export const MAX_CSV_TSV_BYTES = 1 * 1024 * 1024; // 1 MB
 export const MAX_APKG_BYTES = 10 * 1024 * 1024; // 10 MB
-export const MAX_IMPORT_ROWS = 60; // Matches traps.add_entry per-GT cap of 60
+export const MAX_IMPORT_ROWS = 60; // Matches traps.add_entry per-GT cap of 60 and per-RPC chunk ceiling
+export const MAX_ANKI_IMPORT_ROWS = 500; // Ceiling for multi-batch Anki deck imports
 
 export type MatchConfidence = 'high' | 'medium' | 'low' | 'unmatched';
 
@@ -52,6 +53,13 @@ export type MatchedImportRow = ParsedImportRow & {
   source: 'local' | 'released' | 'none';
 };
 
+export type ImportReviewMeta = {
+  due?: number | null;
+  intervalDays?: number | null;
+  reps?: number | null;
+  lapses?: number | null;
+};
+
 export type BatchEntryInput = {
   id: string;
   requestKey: string;
@@ -60,6 +68,8 @@ export type BatchEntryInput = {
   notListedSubject: string | null;
   questionNo: string | null;
   keyDisputed: boolean;
+  backText?: string | null;
+  reviewMeta?: ImportReviewMeta | null;
 };
 
 export type BatchEntryResult = {
@@ -88,6 +98,8 @@ export type AddEntriesBatchFn = (input: {
     questionNo: string | null;
     keyDisputed: boolean;
     requestKey: string;
+    backText?: string | null;
+    reviewMeta?: ImportReviewMeta | null;
   }>;
 }) => Promise<{ok: true; data: BatchEntryResult[]} | {ok: false; message: string}>;
 
@@ -100,8 +112,70 @@ const HTML_ENTITIES: Record<string, string> = {
   nbsp: ' ',
 };
 
+function stripAnkiCloze(text: string): string {
+  let current = text;
+  for (let pass = 0; pass < 3; pass++) {
+    if (!current.includes('{{')) break;
+    let out = '';
+    let cursor = 0;
+    let changed = false;
+
+    while (cursor < current.length) {
+      const start = current.indexOf('{{', cursor);
+      if (start === -1) {
+        out += current.slice(cursor);
+        break;
+      }
+
+      const cChar = current.charCodeAt(start + 2);
+      if (cChar !== 99 && cChar !== 67) {
+        out += current.slice(cursor, start + 2);
+        cursor = start + 2;
+        continue;
+      }
+
+      let idx = start + 3;
+      const digitStart = idx;
+      while (idx < current.length) {
+        const code = current.charCodeAt(idx);
+        if (code >= 48 && code <= 57) {
+          idx++;
+        } else {
+          break;
+        }
+      }
+
+      if (idx === digitStart || current.charCodeAt(idx) !== 58 || current.charCodeAt(idx + 1) !== 58) {
+        out += current.slice(cursor, start + 2);
+        cursor = start + 2;
+        continue;
+      }
+
+      const contentStart = idx + 2;
+      const closeIdx = current.indexOf('}}', contentStart);
+      if (closeIdx === -1) {
+        out += current.slice(cursor);
+        break;
+      }
+
+      const inner = current.slice(contentStart, closeIdx);
+      const hintSep = inner.indexOf('::');
+      const answer = hintSep === -1 ? inner : inner.slice(0, hintSep);
+
+      out += current.slice(cursor, start) + answer;
+      cursor = closeIdx + 2;
+      changed = true;
+    }
+
+    current = out;
+    if (!changed) break;
+  }
+  return current;
+}
+
 /**
- * Strips script/style blocks, HTML tags, Anki [sound:...] markers, and decodes common HTML entities.
+ * Strips script/style blocks, HTML tags, Anki [sound:...] markers, {{cN::answer::hint}} cloze wrappers,
+ * and decodes common HTML entities.
  */
 export function stripHtmlAndMarkup(input: string): string {
   if (!input) return '';
@@ -115,6 +189,8 @@ export function stripHtmlAndMarkup(input: string): string {
   // Strip remaining HTML tags and comments.
   text = text.replace(/<!--[\s\S]*?-->/g, ' ');
   text = text.replace(/<[^>]+>/g, ' ');
+  // Unwrap Anki cloze deletions {{c1::answer::hint}} -> answer.
+  text = stripAnkiCloze(text);
   // Decode basic HTML entities (named & numeric).
   text = text.replace(/&(#x?[0-9a-fA-F]+|[a-zA-Z]+);/g, (_match, entity: string) => {
     if (entity.startsWith('#x') || entity.startsWith('#X')) {
@@ -816,7 +892,15 @@ export async function fetchReleasedConceptLabelsBatch(queries: string[]): Promis
 export async function submitBatchEntries(
   items: readonly BatchEntryInput[],
   addEntriesBatch: AddEntriesBatchFn,
-  options: {onRowSettled?: (result: BatchEntryResult) => void} = {},
+  options: {
+    onRowSettled?: (result: BatchEntryResult) => void;
+    onBatchProgress?: (progress: {
+      batchIndex: number;
+      totalBatches: number;
+      savedSoFar: number;
+      totalRows: number;
+    }) => void;
+  } = {},
 ): Promise<BatchEntryResult[]> {
   if (items.length === 0) return [];
   const results: BatchEntryResult[] = new Array(items.length);
@@ -833,7 +917,15 @@ export async function submitBatchEntries(
     target.indices.push(i);
   }
 
-  for (const chunk of chunks) {
+  let savedSoFar = 0;
+  for (let chunkIdx = 0; chunkIdx < chunks.length; chunkIdx++) {
+    const chunk = chunks[chunkIdx];
+    options.onBatchProgress?.({
+      batchIndex: chunkIdx + 1,
+      totalBatches: chunks.length,
+      savedSoFar,
+      totalRows: items.length,
+    });
     const chunkItems = chunk.indices.map((idx) => items[idx]);
     let chunkSettled: BatchEntryResult[];
     try {
@@ -846,6 +938,8 @@ export async function submitBatchEntries(
           notListedSubject: item.notListedSubject,
           questionNo: item.questionNo,
           keyDisputed: item.keyDisputed,
+          ...(item.backText !== undefined ? {backText: item.backText} : {}),
+          ...(item.reviewMeta !== undefined ? {reviewMeta: item.reviewMeta} : {}),
         })),
       });
       if (res.ok) {
@@ -885,6 +979,7 @@ export async function submitBatchEntries(
     for (let i = 0; i < chunk.indices.length; i++) {
       const settled = chunkSettled[i];
       results[chunk.indices[i]] = settled;
+      if (settled.ok) savedSoFar++;
       options.onRowSettled?.(settled);
     }
   }

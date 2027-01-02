@@ -12,7 +12,14 @@ const inflateRawAsync = promisify(inflateRaw);
 const zstdCompressAsync = promisify(zstdCompress);
 
 const {ApkgError, buildApkgBuffer, createAnkiWorkerPool, createZipBuffer, parseApkgBuffer} = await import('../lib/anki-apkg.ts');
-const {MAX_APKG_BYTES, MAX_IMPORT_ROWS} = await import('../lib/bulk-import.ts');
+const {
+  MAX_ANKI_IMPORT_ROWS,
+  MAX_APKG_BYTES,
+  MAX_IMPORT_ROWS,
+  matchImportRows,
+  stripHtmlAndMarkup,
+  submitBatchEntries,
+} = await import('../lib/bulk-import.ts');
 
 const SAMPLE_CONCEPTS = [
   {
@@ -1023,5 +1030,249 @@ describe('Anki .apkg writer & reader', () => {
     assert.equal(parsed.cards.length, 1);
     assert.match(parsed.cards[0].rawText, /LinearSanitizerOK/);
     assert.ok(elapsedMs < 1500, `Expected linear-time HTML stripping under 1500ms, took ${elapsedMs.toFixed(1)}ms`);
+  });
+
+  it('creates deterministic subject subdecks and populates Anki scheduling columns when enabled, with clean flat/New fallbacks when disabled', async () => {
+    const nowMs = Date.UTC(2026, 11, 20, 12, 0, 0); // 2026-12-20
+    const scheduledItems = [
+      {
+        kind: 'question',
+        itemId: 'aaaaaaaa-1111-2222-3333-444444444444',
+        conceptId: 'PAT-wenckebach',
+        title: 'Wenckebach AV block',
+        subject: 'Pathology',
+        stem: 'Progressive PR prolongation before dropped beat.',
+        correctAnswer: 'Mobitz Type I',
+        intervalDays: 14,
+        dueOn: '2027-01-03', // +14 days from 2026-12-20
+        reps: 6,
+        lapses: 1,
+        lastAt: '2026-12-20T10:00:00Z',
+        sources: ['wrong'],
+      },
+      {
+        kind: 'concept',
+        conceptId: 'PHA-atropine',
+        title: 'Atropine',
+        subject: 'Pharmacology',
+        timesLogged: 2,
+        sureCorrect: 0,
+        clearedAt: null,
+        rationale: 'Blocks muscarinic receptors.',
+      },
+    ];
+
+    const inspectDb = async (apkg) => {
+      const sqliteBytes = await extractCollectionSqlite(apkg);
+      const dir = await mkdtemp(join(tmpdir(), 'recall-apkg-sched-'));
+      const dbPath = join(dir, 'collection.anki2');
+      let db = null;
+      try {
+        await writeFile(dbPath, sqliteBytes);
+        db = new DatabaseSync(dbPath, {readOnly: true});
+        const col = db.prepare('SELECT decks, conf FROM col WHERE id = 1').get();
+        const cards = db.prepare('SELECT did, type, queue, due, ivl, factor, reps, lapses FROM cards ORDER BY id ASC').all();
+        return {decks: JSON.parse(col.decks), conf: JSON.parse(col.conf), cards};
+      } finally {
+        db?.close();
+        await rm(dir, {recursive: true, force: true});
+      }
+    };
+
+    const full1 = await inspectDb(
+      await buildApkgBuffer(scheduledItems, {
+        deckName: 'Recall Traps',
+        subdecks: true,
+        preserveSchedule: true,
+        nowMs,
+      }),
+    );
+    const full2 = await inspectDb(
+      await buildApkgBuffer(scheduledItems, {
+        deckName: 'Recall Traps',
+        subdecks: true,
+        preserveSchedule: true,
+        nowMs: nowMs + 60_000,
+      }),
+    );
+
+    const deckEntries = Object.values(full1.decks);
+    const pathSubdeck = deckEntries.find((d) => d.name === 'Recall Traps::Pathology');
+    const pharmSubdeck = deckEntries.find((d) => d.name === 'Recall Traps::Pharmacology');
+    assert.ok(pathSubdeck, 'Expected Recall Traps::Pathology subdeck');
+    assert.ok(pharmSubdeck, 'Expected Recall Traps::Pharmacology subdeck');
+    assert.equal(
+      pathSubdeck.id,
+      Object.values(full2.decks).find((d) => d.name === 'Recall Traps::Pathology')?.id,
+      'Subdeck IDs must be deterministic across exports',
+    );
+
+    // Card 0: scheduled review card in Pathology subdeck
+    assert.equal(full1.cards[0].did, pathSubdeck.id);
+    assert.equal(full1.cards[0].type, 2);
+    assert.equal(full1.cards[0].queue, 2);
+    assert.equal(full1.cards[0].due, 14);
+    assert.equal(full1.cards[0].ivl, 14);
+    assert.equal(full1.cards[0].factor, 2300);
+    assert.equal(full1.cards[0].reps, 6);
+    assert.equal(full1.cards[0].lapses, 1);
+
+    // Card 1: unscheduled concept card in Pharmacology subdeck -> valid New card
+    assert.equal(full1.cards[1].did, pharmSubdeck.id);
+    assert.equal(full1.cards[1].type, 0);
+    assert.equal(full1.cards[1].queue, 0);
+    assert.equal(full1.cards[1].due, 2);
+    assert.equal(full1.cards[1].ivl, 0);
+    assert.equal(full1.cards[1].factor, 0);
+    assert.equal(full1.cards[1].reps, 0);
+    assert.equal(full1.cards[1].lapses, 0);
+
+    // Disabled toggles fall back cleanly to flat deck and New cards
+    const flatNew = await inspectDb(
+      await buildApkgBuffer(scheduledItems, {
+        deckName: 'Recall Traps',
+        subdecks: false,
+        preserveSchedule: false,
+        nowMs,
+      }),
+    );
+    assert.deepEqual(
+      Object.values(flatNew.decks).map((d) => d.name).sort(),
+      ['Default', 'Recall Traps'],
+    );
+    for (const card of flatNew.cards) {
+      assert.equal(card.did, 1700000000001);
+      assert.equal(card.type, 0);
+      assert.equal(card.queue, 0);
+      assert.equal(card.ivl, 0);
+      assert.equal(card.factor, 0);
+      assert.equal(card.reps, 0);
+      assert.equal(card.lapses, 0);
+    }
+  });
+
+  it('strips {{cN::answer::hint}} cloze syntax cleanly in both bulk-import and .apkg parsing', async () => {
+    const rawCloze = '{{c1::<b>Wenckebach</b>::AV block}} shows {{c2::progressive PR prolongation::ECG sign}} before a dropped beat';
+    assert.equal(
+      stripHtmlAndMarkup(rawCloze),
+      'Wenckebach shows progressive PR prolongation before a dropped beat',
+    );
+    assert.equal(
+      stripHtmlAndMarkup('{{c12::Atropine}} blocks {{c3::muscarinic receptors}}'),
+      'Atropine blocks muscarinic receptors',
+    );
+
+    const apkg = await buildCustomSqliteApkg((db) => {
+      db.exec('CREATE TABLE notes (id INTEGER PRIMARY KEY, flds TEXT NOT NULL, sfld TEXT NOT NULL, tags TEXT NOT NULL);');
+      db.prepare('INSERT INTO notes (id, flds, sfld, tags) VALUES (1, ?, ?, ?)').run(
+        `${rawCloze}\x1f{{c1::AV nodal delay::mechanism}}; benign.`,
+        rawCloze,
+        'subject::pathology',
+      );
+    });
+
+    const parsed = await parseApkgBuffer(apkg, MAX_ANKI_IMPORT_ROWS);
+    assert.equal(parsed.cards.length, 1);
+    assert.equal(
+      parsed.cards[0].rawText,
+      'Wenckebach shows progressive PR prolongation before a dropped beat',
+    );
+    assert.equal(parsed.cards[0].backText, 'AV nodal delay; benign.');
+    assert.doesNotMatch(parsed.cards[0].rawText, /\{\{|\}\}|::/);
+  });
+
+  it('parses a 200-card cloze .apkg deck up to MAX_ANKI_IMPORT_ROWS and submits sequential 60-card chunks idempotently', async () => {
+    const totalCards = 200;
+    const apkg = await buildCustomSqliteApkg((db) => {
+      db.exec(`
+        CREATE TABLE notes (id INTEGER PRIMARY KEY, flds TEXT NOT NULL, sfld TEXT NOT NULL, tags TEXT NOT NULL);
+        CREATE TABLE cards (id INTEGER PRIMARY KEY, nid INTEGER NOT NULL, due INTEGER, ivl INTEGER, reps INTEGER, lapses INTEGER);
+        CREATE INDEX ix_cards_nid ON cards (nid);
+      `);
+      const insNote = db.prepare('INSERT INTO notes (id, flds, sfld, tags) VALUES (?, ?, ?, ?)');
+      const insCard = db.prepare('INSERT INTO cards (id, nid, due, ivl, reps, lapses) VALUES (?, ?, ?, ?, ?, ?)');
+      for (let i = 1; i <= totalCards; i++) {
+        const front = `{{c1::Wenckebach}} card ${i} shows {{c2::PR prolongation::hint}}`;
+        insNote.run(i, `${front}\x1fBack explanation ${i}`, front, 'subject::pathology');
+        insCard.run(i, i, 10 + (i % 15), 14, 5, 1);
+      }
+    });
+
+    const parsed = await parseApkgBuffer(apkg, MAX_ANKI_IMPORT_ROWS);
+    assert.equal(parsed.totalFound, totalCards);
+    assert.equal(parsed.truncated, false);
+    assert.equal(parsed.cards.length, totalCards);
+    assert.doesNotMatch(parsed.cards[0].rawText, /\{\{|\}\}|::/);
+    assert.match(parsed.cards[0].rawText, /Wenckebach card 1 shows PR prolongation/);
+    assert.equal(parsed.cards[0].backText, 'Back explanation 1');
+    assert.deepEqual(parsed.cards[0].reviewMeta, {due: 11, intervalDays: 14, reps: 5, lapses: 1});
+
+    const matched = matchImportRows(
+      parsed.cards,
+      [{id: 'PAT-wenckebach', t: 'Wenckebach', s: 'Pathology', a: []}],
+      ['Pathology'],
+      {namespace: 'anki-200-test'},
+    );
+    assert.equal(matched.length, totalCards);
+
+    const gtId = '11111111-1111-4111-8111-111111111111';
+    const inputs = matched.map((row) => ({
+      id: row.id,
+      requestKey: row.requestKey,
+      gtId,
+      conceptId: row.conceptId,
+      notListedSubject: row.conceptId ? null : row.notListedSubject,
+      questionNo: null,
+      keyDisputed: false,
+      backText: row.backText ?? null,
+      reviewMeta: row.reviewMeta ?? null,
+    }));
+
+    const chunkSizes = [];
+    const seenByRequestKey = new Map();
+    const progressEvents = [];
+
+    const mockRpc = async (req) => {
+      chunkSizes.push(req.entries.length);
+      assert.ok(req.entries.length <= MAX_IMPORT_ROWS);
+      for (const entry of req.entries) {
+        assert.ok(entry.backText?.startsWith('Back explanation '));
+        assert.equal(entry.reviewMeta?.intervalDays, 14);
+      }
+      return {
+        ok: true,
+        data: req.entries.map((entry) => {
+          if (!seenByRequestKey.has(entry.requestKey)) {
+            seenByRequestKey.set(entry.requestKey, `srv-${seenByRequestKey.size + 1}`);
+          }
+          return {
+            id: entry.id,
+            requestKey: entry.requestKey,
+            ok: true,
+            serverId: seenByRequestKey.get(entry.requestKey),
+            error: null,
+          };
+        }),
+      };
+    };
+
+    const firstRun = await submitBatchEntries(inputs, mockRpc, {
+      onBatchProgress: (p) => progressEvents.push(p),
+    });
+    assert.deepEqual(chunkSizes, [60, 60, 60, 20]);
+    assert.equal(progressEvents.length, 4);
+    assert.equal(progressEvents[0].batchIndex, 1);
+    assert.equal(progressEvents[0].totalBatches, 4);
+    assert.equal(progressEvents[3].batchIndex, 4);
+    assert.equal(firstRun.filter((r) => r.ok).length, totalCards);
+    assert.equal(seenByRequestKey.size, totalCards);
+
+    // Retry with identical deterministic requestKeys must not create duplicate rows.
+    const retryRun = await submitBatchEntries(inputs, mockRpc);
+    assert.equal(seenByRequestKey.size, totalCards);
+    assert.deepEqual(
+      retryRun.map((r) => r.serverId),
+      firstRun.map((r) => r.serverId),
+    );
   });
 });

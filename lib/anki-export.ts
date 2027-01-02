@@ -55,6 +55,11 @@ export type AnkiExportItem = {
   correctAnswer?: string | null;
   explanation?: string | null;
   personalNote?: string | null;
+  intervalDays?: number | null;
+  dueOn?: string | null;
+  reps?: number | null;
+  lapses?: number | null;
+  lastAt?: string | null;
   sources?: readonly string[];
   bookmarkTags?: readonly string[];
   bookmarkTagKeys?: readonly string[];

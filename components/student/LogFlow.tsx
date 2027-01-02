@@ -17,6 +17,7 @@ import {searchConcepts} from '../../lib/concept-search';
 import type {ConceptEntry} from '../../lib/concept-search';
 import type {Subject} from '../../lib/traps';
 import {
+  MAX_ANKI_IMPORT_ROWS,
   MAX_APKG_BYTES,
   MAX_CSV_TSV_BYTES,
   MAX_IMPORT_ROWS,
@@ -32,7 +33,7 @@ import {
   type ParsedImportRow,
 } from '../../lib/bulk-import';
 import {useStudentActions} from './actions-context';
-import {BulkImportReview, type RowSaveState} from './BulkImportReview';
+import {BulkImportReview, type BulkImportBatchProgress, type RowSaveState} from './BulkImportReview';
 import {loadConceptIndex} from './concept-index';
 import {formatDraftTime, plural, todayLocal} from './format';
 import {EntryStatusGlyph, TrapTallyBadge} from '../svg/ExamPrimitives';
@@ -164,6 +165,9 @@ export function LogFlow({
   const [ankiRows, setAnkiRows] = useState<MatchedImportRow[] | null>(null);
   const [ankiTruncated, setAnkiTruncated] = useState<{shown: number; total: number} | null>(null);
   const [ankiSaving, setAnkiSaving] = useState(false);
+  const [ankiPreserveSchedule, setAnkiPreserveSchedule] = useState(true);
+  const [ankiSaveBackAsNote, setAnkiSaveBackAsNote] = useState(true);
+  const [ankiBatchProgress, setAnkiBatchProgress] = useState<BulkImportBatchProgress | null>(null);
   const [ankiRowStatus, setAnkiRowStatus] = useState<Record<string, {state: RowSaveState; error?: string | null}>>({});
   const [ankiDoneNotice, setAnkiDoneNotice] = useState<string | null>(null);
   const term = query.trim();
@@ -698,7 +702,7 @@ export function LogFlow({
     if (isText && file.size > MAX_CSV_TSV_BYTES) {
       reportAnkiError(
         'This text file exceeds the 1 MB limit.',
-        'Split your Anki export into batches of up to 60 cards and try again.',
+        'Split your Anki export into smaller files (up to 500 cards each) and try again.',
       );
       return;
     }
@@ -707,7 +711,7 @@ export function LogFlow({
     try {
       if (isText) {
         const text = await file.text();
-        const parsed = parseAnkiTsv(text, MAX_IMPORT_ROWS);
+        const parsed = parseAnkiTsv(text, MAX_ANKI_IMPORT_ROWS);
         if (!parsed.ok) {
           reportAnkiError(parsed.error, parsed.recovery);
           return;
@@ -810,9 +814,21 @@ export function LogFlow({
       notListedSubject: row.conceptId ? null : row.notListedSubject,
       questionNo: null,
       keyDisputed: false,
+      backText: ankiSaveBackAsNote ? (row.backText ?? null) : null,
+      reviewMeta: ankiPreserveSchedule ? (row.reviewMeta ?? null) : null,
     }));
 
+    setAnkiBatchProgress({
+      batchIndex: 1,
+      totalBatches: Math.max(1, Math.ceil(batchInputs.length / MAX_IMPORT_ROWS)),
+      savedSoFar: 0,
+      totalRows: batchInputs.length,
+    });
+
     const settled = await submitBatchEntries(batchInputs, act.addEntriesBatchAction, {
+      onBatchProgress: (progress) => {
+        setAnkiBatchProgress(progress);
+      },
       onRowSettled: (res) => {
         setAnkiRowStatus((prev) => ({
           ...prev,
@@ -822,6 +838,7 @@ export function LogFlow({
     });
 
     setAnkiSaving(false);
+    setAnkiBatchProgress(null);
     const failed = settled.filter((r) => !r.ok).length;
     const saved = settled.filter((r) => r.ok).length;
     if (failed === 0) {
@@ -871,10 +888,15 @@ export function LogFlow({
             rows={ankiRows}
             subjects={subjects}
             mode="anki"
+            deckName={ankiDeckName}
             saving={ankiSaving}
             truncatedInfo={ankiTruncated}
             rowStatus={ankiRowStatus}
-            confirmLabel={`Import ${ankiRows.filter((r) => r.selected && (r.conceptId !== null || r.notListedSubject !== null)).length} traps`}
+            preserveSchedule={ankiPreserveSchedule}
+            onPreserveScheduleChange={setAnkiPreserveSchedule}
+            saveBackAsNote={ankiSaveBackAsNote}
+            onSaveBackAsNoteChange={setAnkiSaveBackAsNote}
+            batchProgress={ankiBatchProgress}
             onChangeRow={updateAnkiRow}
             onToggleAll={toggleAllAnkiRows}
             onConfirm={() => void submitAnkiImport(false)}
@@ -884,6 +906,7 @@ export function LogFlow({
               setAnkiRowStatus({});
               setAnkiTruncated(null);
               setAnkiGtId(null);
+              setAnkiBatchProgress(null);
             }}
           />
         )}
