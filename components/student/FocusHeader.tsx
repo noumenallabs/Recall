@@ -35,6 +35,7 @@ export function FocusHeader({
   targetSeconds,
   navigableStart = 0,
   navigableCount,
+  disabledIndices,
   segmentStates,
   onSelectQuestion,
 }: {
@@ -59,6 +60,8 @@ export function FocusHeader({
   navigableStart?: number;
   /** Number of navigable questions starting at navigableStart (inclusive of furthest reached). */
   navigableCount?: number;
+  /** Optional 0-based segment indices disabled from navigation (e.g. buried or suspended cards). */
+  disabledIndices?: ReadonlyArray<number>;
   /** Optional explicit visual state per segment (0..total-1). */
   segmentStates?: ReadonlyArray<FocusSegmentState>;
   /** Called with the 0-based segment index when the learner picks a question from the header navigator. */
@@ -89,9 +92,11 @@ export function FocusHeader({
   ) : null;
 
   const navCount = navigableCount ?? 0;
-  const interactive = segmented && Boolean(onSelectQuestion) && navCount > 0;
+  const interactive = segmented && total > 1 && Boolean(onSelectQuestion) && navCount > 0;
   const navEnd = navigableStart + navCount;
-  const isNavigable = (i: number) => interactive && i >= navigableStart && i < navEnd;
+  const disabledSet = disabledIndices && disabledIndices.length > 0 ? new Set(disabledIndices) : null;
+  const isDisabled = (i: number) => Boolean(disabledSet?.has(i));
+  const isNavigable = (i: number) => interactive && i >= navigableStart && i < navEnd && !isDisabled(i);
   const getSegmentState = (i: number): FocusSegmentState =>
     segmentStates?.[i] ?? (i === activeIndex ? 'current' : i < (done ?? 0) ? 'done' : 'todo');
 
@@ -156,6 +161,7 @@ export function FocusHeader({
   }, [navOpen, useSheet]);
 
   function selectQuestion(targetIndex: number) {
+    if (!isNavigable(targetIndex)) return;
     setNavOpen(false);
     onSelectQuestion?.(targetIndex);
   }
@@ -208,7 +214,14 @@ export function FocusHeader({
               </button>
             );
           }
-          return <span key={i} className="q2-header__seg" data-state={state} />;
+          return (
+            <span
+              key={i}
+              className="q2-header__seg"
+              data-state={state}
+              data-disabled={isDisabled(i) ? 'true' : undefined}
+            />
+          );
         })}
       </div>
     );
@@ -280,15 +293,17 @@ export function FocusHeader({
                 const state = getSegmentState(i);
                 const isCurrent = i === activeIndex;
                 const isAnswered = state === 'done';
+                const disabled = isDisabled(i);
                 const canJump = isNavigable(i);
                 const cellState = isCurrent ? 'current' : isAnswered ? 'done' : 'todo';
-                const labelState = isCurrent ? 'current' : isAnswered ? 'answered' : 'upcoming';
+                const labelState = isCurrent ? 'current' : disabled ? 'skipped' : isAnswered ? 'answered' : 'upcoming';
                 return (
                   <button
                     key={i}
                     type="button"
                     className="q2-nav__cell ui-num"
                     data-state={cellState}
+                    data-disabled={disabled ? 'true' : undefined}
                     aria-current={isCurrent ? 'step' : undefined}
                     aria-label={`Question ${i + 1}, ${labelState}`}
                     disabled={!canJump}

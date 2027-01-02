@@ -618,12 +618,13 @@ test('resolveReviewShortcut maps P to prev in test and reveal phases while respe
 test('QuizFlow, PracticeSessionShell, FocusHeader, PracticeStickyFooter, and Palette wire in-set question navigation and Previous controls', () => {
   const quiz = src('components/student/QuizFlow.tsx');
   assert.match(quiz, /const \[furthestIndex, setFurthestIndex\] = useState\(0\)/);
-  assert.match(quiz, /const \[snapshots, setSnapshots\] = useState<Record<string, AnsweredSnapshot>>\(\{\}\)/);
+  assert.match(quiz, /const \[navMap, setNavMap\] = useState<QuizNavMap<Graded>>\(\{\}\)/);
   assert.match(quiz, /function goToIndex\(targetIndex: number\)/);
-  assert.match(quiz, /if \(index < furthestIndex && !reason\)\s*\{\s*goToIndex\(index \+ 1\);\s*return;\s*\}/);
+  assert.match(quiz, /if \(!reason && nextVisitedIndex !== null\)\s*\{\s*goToIndex\(nextVisitedIndex\);\s*return;\s*\}/);
   assert.match(quiz, /latestAnsweredItemId/);
-  assert.match(quiz, /onPrev:\s*\(\)\s*=>\s*\{\s*if \(canPrev\) goToIndex\(index - 1\);\s*\}/);
+  assert.match(quiz, /onPrev:\s*\(\)\s*=>\s*\{\s*if \(canPrev && prevTargetIndex !== null\) goToIndex\(prevTargetIndex\);\s*\}/);
   assert.match(quiz, /navigableCount=\{navigableCount\}/);
+  assert.match(quiz, /disabledIndices=\{disabledIndices\}/);
   assert.match(quiz, /segmentStates=\{segmentStates\}/);
   assert.match(quiz, /onSelectQuestion=\{handleSelectQuestion\}/);
 

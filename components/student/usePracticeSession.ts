@@ -792,6 +792,11 @@ export function usePracticeSession({
     setDeferredLocal(false);
   }, [questionHighlights]);
 
+  const restoreQueuedLocal = useCallback(() => {
+    setDeferredLocal(true);
+    setSyncState('local');
+  }, []);
+
   const applyAnswerResult = useCallback(
     <T extends {saved?: boolean; note?: string | null; tags?: string[]; highlights?: QuestionHighlights | null}>(
       payload: OfflineAnswerPayload,
@@ -982,6 +987,7 @@ export function usePracticeSession({
     toggleSources,
     toggleReport,
     resetForNextQuestion,
+    restoreQueuedLocal,
     shellProps,
   };
 }

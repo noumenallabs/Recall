@@ -47,6 +47,23 @@ import {customRunHref} from '../../lib/custom-runs';
 import {useReviewShortcuts} from './useReviewShortcuts';
 import {report as reportPerf} from '../../lib/perf-client';
 import {FocusHeader, type FocusSegmentState} from './FocusHeader';
+import {
+  computeSegmentStates,
+  countDoneItems,
+  getDisabledSegmentIndices,
+  getFirstUnansweredIndex,
+  getItemNavState,
+  getNextNavigableIndex,
+  getPrevNavigableIndex,
+  isItemNavigable,
+  markAnswered,
+  markDeferred,
+  markQueuedOffline,
+  pruneSettledNavState,
+  undoAnswered,
+  undoDeferred as undoDeferredNavState,
+  type QuizNavMap,
+} from '../../lib/quiz-navigation';
 import {LazyPanelBoundary, preloadWhenOnline} from './LazyPanelBoundary';
 import {ReviewProvenance} from './ReviewProvenance';
 import {GuestSaveSummaryStrip} from './GuestSavePrompt';
@@ -87,12 +104,6 @@ export type {SessionOrigin, SessionSecondaryAction};
 type QuizMode = 'daily' | 'diagnostic' | 'recheck' | 'blind' | 'bank';
 type Answer = {title: string; correct: boolean; sure: boolean};
 const getServerShowTimer = () => true;
-type AnsweredSnapshot = {
-  selected: number[];
-  eliminated: number[];
-  confidence: Confidence | null;
-  reveal: Graded;
-};
 type DraftSnapshot = {
   selected: number[];
   eliminated: number[];
@@ -252,7 +263,7 @@ export function QuizFlow({
   const [index, setIndex] = useState(0);
   const [furthestIndex, setFurthestIndex] = useState(0);
   const [stretchStartIndex, setStretchStartIndex] = useState(0);
-  const [snapshots, setSnapshots] = useState<Record<string, AnsweredSnapshot>>({});
+  const [navMap, setNavMap] = useState<QuizNavMap<Graded>>({});
   const [latestAnsweredItemId, setLatestAnsweredItemId] = useState<string | null>(null);
   const draftsRef = useRef<Record<string, DraftSnapshot>>({});
   // Think-time already spent per question, so going back resumes the clock instead of restarting it.
@@ -279,6 +290,7 @@ export function QuizFlow({
     item: QuizItem;
     index: number;
     selected: number[];
+    eliminated: number[];
     confidence: Confidence | null;
     reveal: Graded | null;
     prevResumeCursor: string | null;
@@ -360,6 +372,7 @@ export function QuizFlow({
   );
 
   const requestKey = useRef<string | null>(null);
+  const queuedForCheckRef = useRef(false);
   const sending = useRef(false);
   const stem = useRef<HTMLHeadingElement>(null);
   const focusNewQuestion = useRef(false);
@@ -369,7 +382,8 @@ export function QuizFlow({
   const showTimer = useSyncExternalStore(subscribeReadingPrefs, readShowTimerPref, getServerShowTimer);
   const [liveElapsedMs, setLiveElapsedMs] = useState(0);
   const [revealedElapsedMs, setRevealedElapsedMs] = useState<number | null>(null);
-  const questionActive = !finished && !checkpointOpen && !reveal && Boolean(items[index]);
+  const currentNavStatus = getItemNavState(navMap, items[index]?.itemId).status;
+  const questionActive = !finished && !checkpointOpen && !reveal && currentNavStatus !== 'queued_offline' && Boolean(items[index]);
 
   const getQuestionTimer = useCallback((): ActiveQuestionTimer => {
     if (!questionTimerRef.current) {
@@ -510,10 +524,11 @@ export function QuizFlow({
   // Restore a question's think-time (zero when it is new) whenever a different one is displayed.
   useEffect(() => {
     const spentMs = currentItem ? (elapsedByItemRef.current[currentItem.itemId] ?? null) : null;
+    const lockedQueued = currentItem ? getItemNavState(navMap, currentItem.itemId).status === 'queued_offline' : false;
     questionElapsedMsRef.current = spentMs ?? 0;
     setLiveElapsedMs(spentMs ?? 0);
-    setRevealedElapsedMs(reveal ? spentMs : null);
-    const activeNow = !finished && !checkpointOpen && !reveal && Boolean(currentItem);
+    setRevealedElapsedMs(reveal || lockedQueued ? spentMs : null);
+    const activeNow = !finished && !checkpointOpen && !reveal && !lockedQueued && Boolean(currentItem);
     const visible = typeof document === 'undefined' || document.visibilityState !== 'hidden';
     getQuestionTimer().reset(activeNow && visible);
     return () => {
@@ -604,17 +619,13 @@ export function QuizFlow({
   }, []);
 
   const allowDeferAndUndo = !diagnosticMode;
+  const itemIds = items.map((q) => q.itemId);
   const minNavigableIndex = pagedRun ? stretchStartIndex : 0;
-  const canPrev = index > minNavigableIndex && !busy && !actionBusy;
+  const prevTargetIndex = getPrevNavigableIndex(itemIds, navMap, index, minNavigableIndex);
+  const canPrev = prevTargetIndex !== null && !busy && !actionBusy;
   const canUndoCurrent = allowDeferAndUndo && Boolean(reveal) && canUndo && currentItem?.itemId === latestAnsweredItemId;
 
-  function goToIndex(targetIndex: number) {
-    if (targetIndex < minNavigableIndex || targetIndex > furthestIndex || targetIndex === index || sending.current || actionBusy) {
-      return;
-    }
-    const targetItem = items[targetIndex];
-    if (!targetItem) return;
-
+  function saveCurrentDraft() {
     if (currentItem && !reveal && !session.deferredLocal) {
       draftsRef.current[currentItem.itemId] = {
         selected: [...selected],
@@ -625,28 +636,54 @@ export function QuizFlow({
         questionElapsedMsRef.current + getQuestionTimer().peek(),
       );
     }
+  }
 
-    requestKey.current = null;
-    setError(null);
-    setSkippable(false);
-    setActionBanner(null);
-    setDeferredCard(null);
-    session.resetForNextQuestion();
-
-    const cached = snapshots[targetItem.itemId];
-    if (cached) {
-      setSelected([...cached.selected]);
-      setEliminated([...cached.eliminated]);
-      setConfidence(cached.confidence);
-      setReveal(cached.reveal);
+  function restoreItemState(targetItem: QuizItem | undefined, effectiveNavMap: Readonly<QuizNavMap<Graded>>) {
+    const entry = getItemNavState(effectiveNavMap, targetItem?.itemId);
+    if (entry.status === 'answered') {
+      setSelected([...entry.selected]);
+      setEliminated([...entry.eliminated]);
+      setConfidence(entry.confidence);
+      setReveal(entry.reveal);
       session.setSyncState('saved');
+    } else if (entry.status === 'queued_offline') {
+      setSelected([...entry.selected]);
+      setEliminated([...entry.eliminated]);
+      setConfidence(entry.confidence);
+      setReveal(null);
+      session.restoreQueuedLocal();
     } else {
-      const draft = draftsRef.current[targetItem.itemId];
+      const draft = targetItem ? draftsRef.current[targetItem.itemId] : undefined;
       setSelected(draft ? [...draft.selected] : []);
       setEliminated(draft ? [...draft.eliminated] : []);
       setConfidence(draft ? draft.confidence : null);
       setReveal(null);
     }
+  }
+
+  function goToIndex(targetIndex: number) {
+    if (
+      targetIndex === index ||
+      sending.current ||
+      actionBusy ||
+      !isItemNavigable(itemIds, navMap, targetIndex, minNavigableIndex, furthestIndex)
+    ) {
+      return;
+    }
+    const targetItem = items[targetIndex];
+    if (!targetItem) return;
+
+    saveCurrentDraft();
+
+    requestKey.current = null;
+    setError(null);
+    setSkippable(false);
+    if (!deferredCard) {
+      setActionBanner(null);
+    }
+    session.resetForNextQuestion();
+
+    restoreItemState(targetItem, navMap);
 
     focusNewQuestion.current = true;
     setIndex(targetIndex);
@@ -674,11 +711,7 @@ export function QuizFlow({
       setReveal(null);
       setCanUndo(false);
       setLatestAnsweredItemId(null);
-      setSnapshots((prev) => {
-        const next = {...prev};
-        delete next[currentItem.itemId];
-        return next;
-      });
+      setNavMap((prev) => undoAnswered(prev, currentItem.itemId));
       session.resetForNextQuestion();
       setAnswers((list) => list.slice(0, -1));
       if (pagedRun) {
@@ -720,15 +753,27 @@ export function QuizFlow({
         setError(r.message);
         return;
       }
+      if (!finished) {
+        saveCurrentDraft();
+      }
+      const nextNavMap = undoDeferredNavState(navMap, deferredCard.item.itemId);
+      const restoredEntry = getItemNavState(nextNavMap, deferredCard.item.itemId);
+      setNavMap(nextNavMap);
       requestKey.current = null;
       setFinished(false);
       setCheckpointOpen(false);
       setSkippable(false);
       session.resetForNextQuestion();
       setIndex(deferredCard.index);
-      setSelected(deferredCard.selected);
+      setSelected([...deferredCard.selected]);
+      setEliminated([...deferredCard.eliminated]);
       setConfidence(deferredCard.confidence);
       setReveal(deferredCard.reveal);
+      if (deferredCard.reveal) {
+        session.setSyncState('saved');
+      } else if (restoredEntry.status === 'queued_offline') {
+        session.restoreQueuedLocal();
+      }
       setCanUndo(Boolean(deferredCard.reveal));
       setLatestAnsweredItemId(deferredCard.reveal ? deferredCard.item.itemId : null);
       if (pagedRun && typeof window !== 'undefined') {
@@ -770,16 +815,19 @@ export function QuizFlow({
       setError,
       announcePolite,
       onSuccess: ({action, bannerKind, banner}) => {
+        const nextNavMap = markDeferred(navMap, currentItem.itemId, kind);
+        setNavMap(nextNavMap);
         setDeferredCard({
           kind: bannerKind,
           item: currentItem,
           index,
-          selected,
+          selected: [...selected],
+          eliminated: [...eliminated],
           confidence,
           reveal,
           prevResumeCursor: resumeCursorRef.current,
         });
-        advanceStep(action, banner);
+        advanceStep(action, banner, nextNavMap);
       },
     });
   }
@@ -827,25 +875,40 @@ export function QuizFlow({
     sending.current = false;
     setBusy(false);
     reportPerf('answer', location.pathname, performance.now() - checkStart);
-    if (!session.applyAnswerResult(payload, r, {setError, setSkippable}) || !r.ok) return;
+    queuedForCheckRef.current = false;
+    if (!session.applyAnswerResult(payload, r, {setError, setSkippable}) || !r.ok) {
+      if (queuedForCheckRef.current) {
+        queuedForCheckRef.current = false;
+        setNavMap((prev) =>
+          markQueuedOffline(prev, item.itemId, {
+            selected,
+            eliminated,
+            confidence: effectiveConfidence,
+          }),
+        );
+        delete draftsRef.current[item.itemId];
+        elapsedByItemRef.current[item.itemId] = elapsedMs;
+      }
+      return;
+    }
     requestKey.current = null;
     setRevealedElapsedMs(elapsedMs);
-    setSnapshots((prev) => ({
-      ...prev,
-      [item.itemId]: {
-        selected: [...selected],
-        eliminated: [...eliminated],
+    setNavMap((prev) =>
+      markAnswered(prev, item.itemId, {
+        selected,
+        eliminated,
         confidence: effectiveConfidence,
         reveal: r.data,
-      },
-    }));
+      }),
+    );
     delete draftsRef.current[item.itemId];
     elapsedByItemRef.current[item.itemId] = elapsedMs;
     setLatestAnsweredItemId(item.itemId);
     setReveal(r.data);
     setCanUndo(allowDeferAndUndo);
-    setActionBanner(null);
-    setDeferredCard(null);
+    if (!deferredCard) {
+      setActionBanner(null);
+    }
     const ans: Answer = {title: item.title, correct: r.data.correct, sure: effectiveConfidence === 'sure'};
     setAnswers((list) => [...list, ans]);
     if (pagedRun) {
@@ -864,15 +927,31 @@ export function QuizFlow({
     }
   }
 
-  function advanceStep(reason?: 'bury' | 'suspend', preservedBanner?: SessionActionBannerData) {
-    if (index < furthestIndex && !reason) {
-      goToIndex(index + 1);
+  function advanceStep(
+    reason?: 'bury' | 'suspend',
+    preservedBanner?: SessionActionBannerData,
+    navMapOverride?: Readonly<QuizNavMap<Graded>>,
+  ) {
+    const effectiveNavMap = navMapOverride ?? navMap;
+    const nextVisitedIndex =
+      index < furthestIndex ? getNextNavigableIndex(itemIds, effectiveNavMap, index, furthestIndex) : null;
+
+    if (!reason && nextVisitedIndex !== null) {
+      goToIndex(nextVisitedIndex);
       return;
     }
 
     const leavingItem = items[index];
     const wasAnsweredOnline = Boolean(reveal);
-    const willFinish = !pagedRun && index + 1 >= items.length;
+    const frontierNextIndex = Math.max(index, furthestIndex) + 1;
+    const firstUnansweredIndex = !pagedRun
+      ? getFirstUnansweredIndex(itemIds, effectiveNavMap, minNavigableIndex, index)
+      : null;
+    const willFinish =
+      !pagedRun &&
+      nextVisitedIndex === null &&
+      frontierNextIndex >= items.length &&
+      firstUnansweredIndex === null;
     if (isDailyPackSession && typeof window !== 'undefined') {
       const scope = currentProfileScope();
       if (willFinish) {
@@ -890,9 +969,8 @@ export function QuizFlow({
     setError(null);
     if (preservedBanner) {
       setActionBanner(preservedBanner);
-    } else {
+    } else if (!deferredCard) {
       setActionBanner(null);
-      setDeferredCard(null);
     }
     if (reason === 'bury' || reason === 'suspend') {
       setCanUndo(false);
@@ -901,25 +979,10 @@ export function QuizFlow({
     setSkippable(false);
     session.resetForNextQuestion();
 
-    if (index < furthestIndex) {
-      const nextIndex = index + 1;
-      const targetItem = items[nextIndex];
-      const cached = targetItem ? snapshots[targetItem.itemId] : undefined;
-      if (cached) {
-        setSelected([...cached.selected]);
-        setEliminated([...cached.eliminated]);
-        setConfidence(cached.confidence);
-        setReveal(cached.reveal);
-        session.setSyncState('saved');
-      } else {
-        const draft = targetItem ? draftsRef.current[targetItem.itemId] : undefined;
-        setSelected(draft ? [...draft.selected] : []);
-        setEliminated(draft ? [...draft.eliminated] : []);
-        setConfidence(draft ? draft.confidence : null);
-        setReveal(null);
-      }
+    if (nextVisitedIndex !== null) {
+      restoreItemState(items[nextVisitedIndex], effectiveNavMap);
       focusNewQuestion.current = true;
-      setIndex(nextIndex);
+      setIndex(nextVisitedIndex);
       return;
     }
 
@@ -929,9 +992,13 @@ export function QuizFlow({
       if (currentPaged?.posHash && typeof window !== 'undefined') {
         const cursor = formatCursor(currentPaged.posHash, currentPaged.itemId);
         resumeCursorRef.current = cursor;
-        window.history.replaceState(null, '', buildRunUrl(window.location.href, pagedRun.seed, cursor, runOffset + index + 1));
+        window.history.replaceState(
+          null,
+          '',
+          buildRunUrl(window.location.href, pagedRun.seed, cursor, runOffset + frontierNextIndex),
+        );
       }
-      const moreAhead = index + 1 < items.length || hasMore;
+      const moreAhead = frontierNextIndex < items.length || hasMore;
       setSelected([]);
       setEliminated([]);
       setConfidence(null);
@@ -960,9 +1027,8 @@ export function QuizFlow({
         });
       }
 
-      const nextIndex = index + 1;
-      setIndex(nextIndex);
-      setFurthestIndex((prev) => Math.max(prev, nextIndex));
+      setIndex(frontierNextIndex);
+      setFurthestIndex((prev) => Math.max(prev, frontierNextIndex));
 
       if (stretchAnswers.length >= pagedRun.checkpointSize) {
         setCheckpointOpen(true);
@@ -973,17 +1039,20 @@ export function QuizFlow({
       return;
     }
 
-    if (index + 1 < items.length) {
-      const nextIndex = index + 1;
+    if (frontierNextIndex < items.length) {
       focusNewQuestion.current = true;
-      setIndex(nextIndex);
-      setFurthestIndex((prev) => Math.max(prev, nextIndex));
+      setIndex(frontierNextIndex);
+      setFurthestIndex((prev) => Math.max(prev, frontierNextIndex));
       setSelected([]);
       setEliminated([]);
       setConfidence(null);
       setRevealedElapsedMs(null);
       setLiveElapsedMs(0);
       setReveal(null);
+    } else if (firstUnansweredIndex !== null) {
+      restoreItemState(items[firstUnansweredIndex], effectiveNavMap);
+      focusNewQuestion.current = true;
+      setIndex(firstUnansweredIndex);
     } else {
       setFinished(true);
     }
@@ -996,6 +1065,7 @@ export function QuizFlow({
   const clearRequestKeyOnQueued = useCallback(() => {
     // Clear requestKey only after the answer is safely queued so duplicate submissions stay idempotent.
     requestKey.current = null;
+    queuedForCheckRef.current = true;
   }, []);
 
   /**
@@ -1019,15 +1089,16 @@ export function QuizFlow({
     }
     const currentRemoved = next[index]?.itemId !== items[index]?.itemId;
     const keptIds = new Set(next.map((item) => item.itemId));
-    setSnapshots((prev) => {
-      let changed = false;
-      const pruned: Record<string, AnsweredSnapshot> = {};
-      for (const [id, snap] of Object.entries(prev)) {
-        if (keptIds.has(id)) pruned[id] = snap;
-        else changed = true;
+    setNavMap((prev) => pruneSettledNavState(prev, keptIds));
+    if (deferredCard) {
+      const nextDeferredIndex = next.findIndex((entry) => entry.itemId === deferredCard.item.itemId);
+      if (nextDeferredIndex === -1) {
+        setDeferredCard(null);
+        setActionBanner(null);
+      } else if (nextDeferredIndex !== deferredCard.index) {
+        setDeferredCard((prev) => (prev ? {...prev, index: nextDeferredIndex} : null));
       }
-      return changed ? pruned : prev;
-    });
+    }
     for (const id of Object.keys(draftsRef.current)) {
       if (!keptIds.has(id)) delete draftsRef.current[id];
     }
@@ -1149,7 +1220,7 @@ export function QuizFlow({
     onSubmit: () => { void check(); },
     onNext: () => advance(),
     onPrev: () => {
-      if (canPrev) goToIndex(index - 1);
+      if (canPrev && prevTargetIndex !== null) goToIndex(prevTargetIndex);
     },
     onUndo: () => { void undo(); },
     onBury: () => { void defer('bury'); },
@@ -1331,11 +1402,7 @@ export function QuizFlow({
   }
 
   const position = answeredBefore + index;
-  const furthestItem = items[furthestIndex];
-  const furthestAnswered = Boolean(
-    furthestItem && (snapshots[furthestItem.itemId] || (index === furthestIndex && (reveal || session.deferredLocal))),
-  );
-  const progressDone = answeredBefore + furthestIndex + (furthestAnswered ? 1 : 0);
+  const progressDone = answeredBefore + countDoneItems(itemIds, navMap);
 
   const pagedLeft = pagedRun ? remainingAfterCurrent(items.length, index, remainingAfterLoaded) : null;
   const pagedStatus = pagedRun && pagedLeft !== null
@@ -1345,7 +1412,7 @@ export function QuizFlow({
   const stretchOffset = pagedRun ? Math.max(0, index - stretchStartIndex) : 0;
   const furthestInStretch = pagedRun ? Math.max(0, furthestIndex - stretchStartIndex) : 0;
   const pagedLeftFromFurthest = pagedRun ? remainingAfterCurrent(items.length, furthestIndex, remainingAfterLoaded) : 0;
-  const pagedStretchDone = pagedRun ? stretchAnswers.length : progressDone;
+  const pagedStretchDone = pagedRun ? countDoneItems(itemIds, navMap, stretchStartIndex) : progressDone;
   const pagedStretchTotal = pagedRun
     ? Math.max(1, Math.min(pagedRun.checkpointSize, furthestInStretch + 1 + pagedLeftFromFurthest))
     : total;
@@ -1356,32 +1423,40 @@ export function QuizFlow({
     ? Math.min(pagedStretchTotal, furthestInStretch + 1)
     : Math.min(items.length, furthestIndex + 1);
   const segmentStates: FocusSegmentState[] = pagedRun
-    ? Array.from({length: pagedStretchTotal}, (_, i) => {
-        if (i === pagedStretchCurrent) return 'current';
-        const segItem = items[stretchStartIndex + i];
-        if (segItem && (snapshots[segItem.itemId] || (stretchStartIndex + i === index && (reveal || session.deferredLocal)))) {
-          return 'done';
-        }
-        return 'todo';
+    ? computeSegmentStates({
+        itemIds,
+        map: navMap,
+        total: pagedStretchTotal,
+        currentSegmentIndex: pagedStretchCurrent,
+        startIndex: stretchStartIndex,
       })
-    : Array.from({length: total}, (_, i) => {
-        if (i === position) return 'current';
-        if (i < answeredBefore) return 'done';
-        const rel = i - answeredBefore;
-        const segItem = items[rel];
-        if (segItem && (snapshots[segItem.itemId] || (rel === index && (reveal || session.deferredLocal)))) {
-          return 'done';
-        }
-        return 'todo';
+    : computeSegmentStates({
+        itemIds,
+        map: navMap,
+        total,
+        currentSegmentIndex: position,
+        segmentOffset: answeredBefore,
+      });
+  const disabledIndices = pagedRun
+    ? getDisabledSegmentIndices(itemIds, navMap, {
+        total: pagedStretchTotal,
+        startIndex: stretchStartIndex,
+      })
+    : getDisabledSegmentIndices(itemIds, navMap, {
+        total,
+        segmentOffset: answeredBefore,
       });
   const handleSelectQuestion = (segmentIndex: number) => {
     const target = pagedRun ? stretchStartIndex + segmentIndex : segmentIndex - answeredBefore;
     goToIndex(target);
   };
 
-  const hasMoreAfterCurrent = pagedRun ? (index + 1 < items.length || hasMore) : index + 1 < items.length;
+  const nextVisitedTarget = index < furthestIndex ? getNextNavigableIndex(itemIds, navMap, index, furthestIndex) : null;
+  const remainingUnansweredIndex = !pagedRun ? getFirstUnansweredIndex(itemIds, navMap, minNavigableIndex, index) : null;
+  const frontierHasMore = Math.max(index, furthestIndex) + 1 < items.length;
+  const hasMoreAfterCurrent = pagedRun ? (frontierHasMore || hasMore) : (frontierHasMore || remainingUnansweredIndex !== null);
   const hittingCheckpoint = Boolean(pagedRun && index >= furthestIndex && stretchAnswers.length >= pagedRun.checkpointSize && hasMoreAfterCurrent);
-  const nextLabel = index < furthestIndex
+  const nextLabel = nextVisitedTarget !== null
     ? 'Next question'
     : hittingCheckpoint
       ? 'See checkpoint'
@@ -1404,6 +1479,7 @@ export function QuizFlow({
       total={pagedStretchTotal}
       navigableStart={navigableStart}
       navigableCount={navigableCount}
+      disabledIndices={disabledIndices}
       segmentStates={segmentStates}
       onSelectQuestion={handleSelectQuestion}
       exitHref={exitHref}
@@ -1520,7 +1596,9 @@ export function QuizFlow({
       }
       busy={busy}
       canPrev={canPrev}
-      onPrev={() => goToIndex(index - 1)}
+      onPrev={() => {
+        if (prevTargetIndex !== null) goToIndex(prevTargetIndex);
+      }}
       onCheck={() => void check()}
       onNext={advance}
       nextLabel={nextLabel}
