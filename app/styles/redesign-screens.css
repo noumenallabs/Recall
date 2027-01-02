@@ -1448,6 +1448,7 @@ main:has(.rd-log-form) {
 .rd-log-summary__title {
   margin: 0;
   font-family: var(--font-display);
+  font-optical-sizing: auto;
   font-size: 20px;
   font-weight: 700;
   line-height: 1.25;
