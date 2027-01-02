@@ -398,22 +398,26 @@ export function SetBuilder({
         return;
       }
       startTransition(async () => {
-        const res = await realActions.startCustomBlockAction({
-          profile: scoringProfile,
-          subjects: allSelected ? null : selectedSubjects,
-          sources,
-          difficulty,
-          savedTags: activeSavedTags,
-          count: blockSize,
-          durationMinutes: timeBudget,
-        });
-        if (!res.ok || !res.data) {
-          const isConflict = !res.ok && 'activeMockConflict' in res && Boolean(res.activeMockConflict);
-          setActiveMockConflict(isConflict);
-          setStartError(res.ok ? 'Could not start timed block. Try again.' : res.message);
-          return;
+        try {
+          const res = await realActions.startCustomBlockAction({
+            profile: scoringProfile,
+            subjects: allSelected ? null : selectedSubjects,
+            sources,
+            difficulty,
+            savedTags: activeSavedTags,
+            count: blockSize,
+            durationMinutes: timeBudget,
+          });
+          if (!res.ok || !res.data) {
+            const isConflict = !res.ok && 'activeMockConflict' in res && Boolean(res.activeMockConflict);
+            setActiveMockConflict(isConflict);
+            setStartError(res.ok ? 'Could not start timed block. Try again.' : res.message);
+            return;
+          }
+          router.push('/mock');
+        } catch {
+          setStartError('Could not start timed block. Check your connection and try again.');
         }
-        router.push('/mock');
       });
       return;
     }
@@ -435,18 +439,22 @@ export function SetBuilder({
     }
 
     startTransition(async () => {
-      const res = await realActions.createCustomRunAction({
-        subjects: allSelected ? null : selectedSubjects,
-        sources,
-        difficulty,
-        savedTags: activeSavedTags,
-        checkpointSize,
-      });
-      if (!res.ok) {
-        setStartError(res.message);
-        return;
+      try {
+        const res = await realActions.createCustomRunAction({
+          subjects: allSelected ? null : selectedSubjects,
+          sources,
+          difficulty,
+          savedTags: activeSavedTags,
+          checkpointSize,
+        });
+        if (!res.ok) {
+          setStartError(res.message);
+          return;
+        }
+        router.push(customRunHref(res.data.runId));
+      } catch {
+        setStartError('Could not start practice set. Check your connection and try again.');
       }
-      router.push(customRunHref(res.data.runId));
     });
   }
 
@@ -461,15 +469,17 @@ export function SetBuilder({
 
   const startLabel = noSubjects
     ? 'Pick at least one subject'
-    : noneMatch
-      ? 'No questions match'
-      : mode === 'timed'
-        ? `Start timed block (${effectiveTimedCount} Q · ${timeBudget} min)`
-        : sourceSum === null
-          ? 'Start practice'
-          : exact
-            ? `Start practice (${fmt(sourceSum)})`
-            : `Start practice (up to ${fmt(sourceSum)})`;
+    : loadingCounts
+      ? 'Updating count…'
+      : noneMatch
+        ? 'No questions match'
+        : mode === 'timed'
+          ? `Start timed block (${effectiveTimedCount} Q · ${timeBudget} min)`
+          : sourceSum === null
+            ? 'Start practice'
+            : exact
+              ? `Start practice (${fmt(sourceSum)})`
+              : `Start practice (up to ${fmt(sourceSum)})`;
 
   const timePresets = TIME_PRESETS_BY_SIZE[blockSize];
   const isDefaultPace = timeBudget === DEFAULT_TIME_BY_SIZE[blockSize];
@@ -782,17 +792,24 @@ export function SetBuilder({
                       variant="danger-ghost"
                       loading={discardingConflict}
                       onClick={async () => {
+                        if (discardingConflict) return;
                         setDiscardingConflict(true);
-                        const res = await realActions.discardMockAction(null);
-                        setDiscardingConflict(false);
-                        if (!res.ok) {
-                          setStartError(res.message);
+                        try {
+                          const res = await realActions.discardMockAction(null);
+                          if (!res.ok) {
+                            setStartError(res.message);
+                            setConfirmDiscardConflict(false);
+                            return;
+                          }
+                          setStartError(null);
+                          setActiveMockConflict(false);
                           setConfirmDiscardConflict(false);
-                          return;
+                        } catch {
+                          setStartError('Could not discard active session. Check your connection and try again.');
+                          setConfirmDiscardConflict(false);
+                        } finally {
+                          setDiscardingConflict(false);
                         }
-                        setStartError(null);
-                        setActiveMockConflict(false);
-                        setConfirmDiscardConflict(false);
                       }}
                     >
                       Yes, discard session

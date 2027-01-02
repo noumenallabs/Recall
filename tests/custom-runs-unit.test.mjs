@@ -98,7 +98,7 @@ test('formatCustomRunTitle formats preset, untagged, custom, multi-tag, and dele
     ),
     'Medicine · Saved (High-yield, Confusing +1)',
   );
-  // Deleted custom tag UUID falls back to "Tagged" without leaking raw UUID
+  // Deleted custom tag UUID falls back to "Deleted tag" without leaking raw UUID
   const deletedTitle = formatCustomRunTitle(
     {
       subjects: ['Medicine'],
@@ -108,7 +108,7 @@ test('formatCustomRunTitle formats preset, untagged, custom, multi-tag, and dele
     },
     tags,
   );
-  assert.equal(deletedTitle, 'Medicine · Saved (Tagged)');
+  assert.equal(deletedTitle, 'Medicine · Saved (Deleted tag)');
   assert.ok(!deletedTitle.includes(deletedUuid));
   // Multiple deleted UUIDs collapse cleanly
   assert.equal(
@@ -121,7 +121,7 @@ test('formatCustomRunTitle formats preset, untagged, custom, multi-tag, and dele
       },
       tags,
     ),
-    'Medicine · Saved (Tagged)',
+    'Medicine · Saved (Deleted tag)',
   );
   // 3+ sources where saved is truncated still displays the tag filter
   assert.equal(
@@ -192,7 +192,7 @@ test('QuizFlow BankSummary creates tracked custom runs on replay, guards double-
   assert.equal(alertMatches?.length, 2, 'BankSummary should render replayError alert in both summary branches');
 });
 
-test('RecentCustomSets forwards savedTags on Start again and synchronizes tag-aware titles with Dismiss aria-label', () => {
+test('RecentCustomSets forwards savedTags on Start again, synchronizes tag-aware titles, and recovers from async rejections', () => {
   const recent = src('components/student/RecentCustomSets.tsx');
   assert.match(
     recent,
@@ -200,6 +200,23 @@ test('RecentCustomSets forwards savedTags on Start again and synchronizes tag-aw
   );
   assert.match(recent, /const title = formatCustomRunTitle\(run, tags\);/);
   assert.match(recent, /aria-label=\{dismissing \? undefined : `Dismiss \$\{title\}`\}/);
+  // Both handleDismiss and handleStartAgain wrap awaited actions in try/catch/finally
+  assert.match(
+    recent,
+    /async function handleDismiss[\s\S]*?try \{[\s\S]*?await act\.dismissCustomRunAction\(runId\)[\s\S]*?\} catch \{[\s\S]*?setError\([\s\S]*?\} finally \{[\s\S]*?setDismissingIds/,
+  );
+  assert.match(
+    recent,
+    /async function handleStartAgain[\s\S]*?try \{[\s\S]*?await act\.createCustomRunAction\([\s\S]*?\} catch \{[\s\S]*?setError\([\s\S]*?\} finally \{[\s\S]*?setRestartingId\(null\)/,
+  );
+});
+
+test('QuizFlow auto-completes active paged custom runs that mount with an empty pool', () => {
+  const quizFlow = src('components/student/QuizFlow.tsx');
+  assert.match(
+    quizFlow,
+    /useEffect\(\(\) => \{\s*if \(pagedRun && !checkpointOpen && !hasMore && !fetchingMore && index >= items\.length\) \{\s*if \(pagedRun\.runId && !runCompletedRef\.current\) \{\s*void persistCustomRun\(\{[\s\S]*?status:\s*'completed',[\s\S]*?\}\);\s*\}\s*if \(!finished\) \{\s*setFinished\(true\);\s*\}\s*\}\s*\}/,
+  );
 });
 
 test('shouldPersistCustomRunAfterAnswer skips follow-up updateCustomRunAction when answerAction persisted progress', () => {

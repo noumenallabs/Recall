@@ -46,42 +46,55 @@ export function RecentCustomSets({
     if (dismissingIds[runId]) return;
     setDismissingIds((prev) => ({...prev, [runId]: true}));
     setError(null);
-    const res = await act.dismissCustomRunAction(runId);
-    setDismissingIds((prev) => {
-      const next = {...prev};
-      delete next[runId];
-      return next;
-    });
-    if (!res.ok) {
-      setError(res.message);
-      return;
+    try {
+      const res = await act.dismissCustomRunAction(runId);
+      if (!res.ok) {
+        setError(res.message);
+        return;
+      }
+      setRuns((prev) => prev.filter((r) => r.runId !== runId));
+    } catch {
+      setError('Could not dismiss this custom set. Check your connection and try again.');
+    } finally {
+      setDismissingIds((prev) => {
+        const next = {...prev};
+        delete next[runId];
+        return next;
+      });
     }
-    setRuns((prev) => prev.filter((r) => r.runId !== runId));
   }
 
   async function handleStartAgain(run: CustomRun) {
     if (restartingId || isPending) return;
     setRestartingId(run.runId);
     setError(null);
-    const res = await act.createCustomRunAction({
-      subjects: run.subjects,
-      sources: run.sources,
-      difficulty: run.difficulty,
-      savedTags: run.savedTags ?? null,
-      checkpointSize: run.checkpointSize,
-    });
-    if (!res.ok) {
-      setRestartingId(null);
-      setError(res.message);
-      return;
+    let navigated = false;
+    try {
+      const res = await act.createCustomRunAction({
+        subjects: run.subjects,
+        sources: run.sources,
+        difficulty: run.difficulty,
+        savedTags: run.savedTags ?? null,
+        checkpointSize: run.checkpointSize,
+      });
+      if (!res.ok) {
+        setError(res.message);
+        return;
+      }
+      if (preview) {
+        return;
+      }
+      navigated = true;
+      startTransition(() => {
+        router.push(customRunHref(res.data.runId));
+      });
+    } catch {
+      setError('Could not start this custom set again. Check your connection and try again.');
+    } finally {
+      if (!navigated) {
+        setRestartingId(null);
+      }
     }
-    if (preview) {
-      setRestartingId(null);
-      return;
-    }
-    startTransition(() => {
-      router.push(customRunHref(res.data.runId));
-    });
   }
 
   return (

@@ -57,7 +57,7 @@ function resolveRunTagLabel(
   const match = tags.find((t) => t.key === key || t.key.toLowerCase() === normalized);
   if (match) return match.label;
   const preset = PRESET_BOOKMARK_TAGS.find((t) => t.key === key);
-  return preset ? preset.label : 'Tagged';
+  return preset ? preset.label : 'Deleted tag';
 }
 
 function formatSavedTagsSummary(
