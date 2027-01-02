@@ -40,8 +40,9 @@ export type StudyCard={conceptId:string;title:string;subject:string;card:{core:s
  itemId:string;versionId:string;selectionKind:'single'|'multiple';reviewedAt:string|null;stem:string;options:string[];askConfidence:boolean;queueRemaining:number;reviewBasis:'ai'|'clinician'|null};
 export type OptionShareData={attempts:number;correctPct:number;shares:{optionIndex:number;picks:number;pct:number}[]};
 export type StemFinding={start:number;end:number};
+export type ConceptSummary={title?:string|null;core:string;trap:string};
 export type Graded={correct:boolean;versionId:string;answerIndex:number|null;answerIndices:number[];dueOn:string|null;
- options:{text:string;rationale:string}[];cleared:boolean;conceptId:string;sources:{label:string;url:string}[];
+ options:{text:string;rationale:string}[];cleared:boolean;conceptId:string;conceptSummary?:ConceptSummary|null;sources:{label:string;url:string}[];
  optionShares?:OptionShareData|null;findings?:StemFinding[];leech?:LeechNotice|null;saved?:boolean;note?:string|null;tags?:string[];
  highlights?:QuestionHighlights|null;
  contrastCard?:ContrastCard|null;customRunUpdated?:boolean};
@@ -407,7 +408,7 @@ export const resumeMock=(sessionId:string)=>optionalRpc<ServerMockSession>('sele
 export const discardMock=(sessionId:string|null=null)=>optionalRpc<DiscardMockResult>('select traps.discard_mock($1::uuid) as r',[sessionId]);
 const recentMocks=(limit=10)=>optionalRpc<RecentMockRow[]>('select traps.recent_mocks($1) as r',[limit]);
 export type MockReviewOutcome='wrong'|'skipped'|'correct';
-export type MockReviewItem={itemIndex:number;itemId:string;versionId:string;sectionIndex:number;title:string;subject:string;stem:string;
+export type MockReviewItem={itemIndex:number;itemId:string;versionId:string;sectionIndex:number;conceptId?:string|null;conceptSummary?:ConceptSummary|null;title:string;subject:string;stem:string;
  options:{text:string;rationale:string|null}[];selectedIndices:number[];initialSelectedIndices?:number[]|null;changeCount?:number;answerChange?:AnswerChangeKind|null;answerIndices:number[];confidence:'sure'|'unsure'|'guess'|null;
  marked:boolean;outcome:MockReviewOutcome;elapsedMs?:number|null;targetSeconds?:number;saved?:boolean;note?:string|null;highlights?:QuestionHighlights|null;tags?:string[]};
 /** All items in a submitted mock with outcomes, keys, and rationales. Refused before submission. */

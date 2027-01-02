@@ -177,6 +177,11 @@ export const previewActions: StudentActions = {
         dueOn, sources: [],
         cleared: correct,
         conceptId: 'FIX-a',
+        conceptSummary: {
+          title: 'Beta-lactam resistance mechanisms',
+          core: 'Extended-spectrum beta-lactamases hydrolyze third-generation cephalosporins and aztreonam, while carbapenems remain stable.',
+          trap: 'Do not pick aztreonam for ESBL-producing Gram-negative rods; only carbapenems resist hydrolysis.',
+        },
         options: ['Fixture option one', 'Fixture option two', 'Fixture option three', 'Fixture option four'].map(
           (text, i) => ({text, rationale: `Fixture rationale for option ${i + 1}. Placeholder text only.`}),
         ),

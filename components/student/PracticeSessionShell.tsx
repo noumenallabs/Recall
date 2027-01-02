@@ -596,6 +596,7 @@ export function PracticeSessionShell({
           syncState={syncState}
           elapsedMs={revealedElapsedMs}
           reveal={reveal}
+          preview={preview}
           externalMetaControls
           sourcesOpen={sourcesOpen}
           reportOpen={reportOpen}
