@@ -119,7 +119,49 @@ function writeExecutableStub(dir, binName, scriptBody) {
 }
 
 const lefthookYaml = fs.readFileSync(LEFTHOOK_PATH, 'utf8');
+const designTokens = parsePreCommitCommand(lefthookYaml, 'design-tokens');
+const deployWorkflow = parsePreCommitCommand(lefthookYaml, 'deploy-workflow');
+const setupPlaywrightAction = parsePreCommitCommand(lefthookYaml, 'setup-playwright-action');
+const lefthookConfig = parsePreCommitCommand(lefthookYaml, 'lefthook-config');
 const videoLint = parsePreCommitCommand(lefthookYaml, 'video-lint');
+
+test('lefthook.yml configures design-tokens for all validated design-token inputs', () => {
+  assert.deepEqual(designTokens.glob, [
+    'app/**',
+    'components/**',
+    'DESIGN.md',
+    'lib/preview-routes.ts',
+    'public/help-tour/index.html',
+    'video/src/**',
+    'tests/design-tokens.test.mjs',
+  ]);
+  assert.equal(designTokens.run, 'node --test tests/design-tokens.test.mjs');
+});
+
+test('lefthook.yml configures deploy-workflow guardrail pre-commit hook', () => {
+  assert.deepEqual(deployWorkflow.glob, [
+    '.github/workflows/deploy.yml',
+    'tests/deploy-workflow.test.mjs',
+  ]);
+  assert.equal(deployWorkflow.run, 'node --test tests/deploy-workflow.test.mjs');
+});
+
+test('lefthook.yml configures setup-playwright-action guardrail pre-commit hook', () => {
+  assert.deepEqual(setupPlaywrightAction.glob, [
+    '.github/actions/setup-playwright/action.yml',
+    '.github/workflows/ci.yml',
+    'tests/setup-playwright-action.test.mjs',
+  ]);
+  assert.equal(setupPlaywrightAction.run, 'node --test tests/setup-playwright-action.test.mjs');
+});
+
+test('lefthook.yml configures lefthook-config guardrail pre-commit hook', () => {
+  assert.deepEqual(lefthookConfig.glob, [
+    'lefthook.yml',
+    'tests/lefthook-config.test.mjs',
+  ]);
+  assert.equal(lefthookConfig.run, 'node --test tests/lefthook-config.test.mjs');
+});
 
 test('lefthook.yml configures video-lint under video/ for video/src and video/player TypeScript files', () => {
   assert.equal(videoLint.root, 'video/');

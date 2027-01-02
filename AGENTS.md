@@ -68,6 +68,8 @@ node --test tests/workflow-pinning.test.mjs
 node --test tests/setup-pg17-action.test.mjs
 node --test tests/deploy-workflow.test.mjs
 node --test tests/configure-production-environment.test.mjs
+node --test tests/setup-playwright-action.test.mjs
+node --test tests/lefthook-config.test.mjs
 npm run typecheck
 ```
 
