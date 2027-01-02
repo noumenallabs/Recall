@@ -11,6 +11,7 @@ import {RadioGroup} from '../ui/RadioGroup';
 import {useAnnouncer} from '../ui/LiveRegion';
 import type {MockProfileId, RecentMockRow, ServerMockItem, ServerMockSection, ServerMockSession} from '../../lib/traps';
 import {
+  canProceedPastFlushFailure,
   clearMockDraftBackup,
   createMockAnswerFlusher,
   isMockDeadlineError,
@@ -55,7 +56,7 @@ const PROFILE_IDS: readonly MockProfileId[] = PROFILES.map((p) => p.id);
 const letter = (i: number) => String.fromCharCode(65 + i);
 const FIVE_MIN_MS = 5 * 60 * 1000;
 const ONE_MIN_MS = 60 * 1000;
-const INITIAL_SYNC_STATE: MockSyncState = {status: 'synced', pendingCount: 0, lastError: null};
+const INITIAL_SYNC_STATE: MockSyncState = {status: 'synced', pendingCount: 0, lastError: null, mockErrorCode: null};
 
 const HIGHLIGHT_FLUSH_WAIT_MS = 3000;
 
@@ -462,13 +463,11 @@ export function ServerMockFlow({
     applySession(r.data);
   }
 
-  const isDeadlineError = (msg?: string) =>
-    msg === 'The time limit for this mock has passed.' || msg === 'The time limit for this section has passed.';
-
   const runTransition = useCallback(
     async <T,>(
       reason: 'manual' | 'timer',
       action: (activeSession: ServerMockSession) => Promise<T>,
+      options?: {allowExpiredFlush?: boolean},
     ): Promise<{session: ServerMockSession; result: T} | null> => {
       if (!session || transitionInFlightRef.current) return null;
       const activeSession = session;
@@ -479,7 +478,11 @@ export function ServerMockFlow({
         commitElapsedForIndex(prevIndexRef.current, {keepRunning: false, markDirty: true});
         const flushed = await flusherRef.current?.drain();
         if (flushed && !flushed.ok) {
-          if (reason === 'manual' || !isDeadlineError(flushed.message)) {
+          const canProceed =
+            Boolean(options?.allowExpiredFlush) &&
+            (reason === 'timer' || reason === 'manual') &&
+            canProceedPastFlushFailure(flushed);
+          if (!canProceed) {
             getQuestionTimer().reset(typeof document === 'undefined' || document.visibilityState !== 'hidden');
             setError(flushed.message || 'Could not save your latest answers. Check your connection and try again.');
             return null;
@@ -496,8 +499,10 @@ export function ServerMockFlow({
   );
 
   const finishMock = useCallback(async (reason: 'manual' | 'timer' = 'manual') => {
-    const transition = await runTransition(reason, (activeSession) =>
-      act.submitMockAction(activeSession.sessionId),
+    const transition = await runTransition(
+      reason,
+      (activeSession) => act.submitMockAction(activeSession.sessionId),
+      {allowExpiredFlush: true},
     );
     if (!transition) return;
     const {session: activeSession, result: r} = transition;
@@ -614,8 +619,10 @@ export function ServerMockFlow({
   }, [act, announceAssertive, busy, getQuestionTimer, session]);
 
   const advanceSection = useCallback(async (reason: 'manual' | 'timer' = 'manual') => {
-    const transition = await runTransition(reason, (activeSession) =>
-      act.advanceMockSectionAction(activeSession.sessionId, activeSession.activeSectionIndex),
+    const transition = await runTransition(
+      reason,
+      (activeSession) => act.advanceMockSectionAction(activeSession.sessionId, activeSession.activeSectionIndex),
+      {allowExpiredFlush: true},
     );
     if (!transition) return;
     const {result: r} = transition;
@@ -624,6 +631,7 @@ export function ServerMockFlow({
       setError(r.ok ? 'Could not advance to the next section.' : r.message);
       return;
     }
+    flusherRef.current?.clearBackup();
     applySession(r.data);
   }, [act, applySession, getQuestionTimer, runTransition]);
 
@@ -719,11 +727,14 @@ export function ServerMockFlow({
   useEffect(() => {
     if (!session || typeof window === 'undefined') return;
     const onOnline = () => {
+      const status = flusherRef.current?.getState().status;
+      if (status === 'terminal_error' || status === 'session_expired') return;
       if ((flusherRef.current?.dirtySize() ?? 0) > 0) {
         void flusherRef.current?.flushNow();
       }
     };
     const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (flusherRef.current?.getState().status === 'terminal_error') return;
       if ((flusherRef.current?.dirtySize() ?? 0) > 0) {
         e.preventDefault();
         e.returnValue = '';
@@ -945,15 +956,29 @@ export function ServerMockFlow({
               data-state={
                 syncState.status === 'unsaved' || syncState.status === 'session_expired'
                   ? 'local'
-                  : syncState.status === 'saving'
-                    ? 'saving'
-                    : 'saved'
+                  : syncState.status === 'terminal_error'
+                    ? 'locked'
+                    : syncState.status === 'saving'
+                      ? 'saving'
+                      : 'saved'
               }
             >
               {syncState.status === 'unsaved' || syncState.status === 'session_expired' ? (
                 <>
                   <CloudOff size={14} aria-hidden="true" focusable="false" />
                   <span>{syncState.pendingCount} unsaved</span>
+                </>
+              ) : syncState.status === 'terminal_error' ? (
+                <>
+                  <Lock size={14} aria-hidden="true" focusable="false" />
+                  <span>
+                    {syncState.mockErrorCode === 'section_deadline_passed' ||
+                    syncState.mockErrorCode === 'section_locked'
+                      ? 'Section closed'
+                      : syncState.mockErrorCode === 'mock_paused'
+                        ? 'Paused'
+                        : 'Session closed'}
+                  </span>
                 </>
               ) : syncState.status === 'saving' ? (
                 <span>Saving…</span>
@@ -1054,6 +1079,38 @@ export function ServerMockFlow({
                   onClick={() => void handleManualFlush()}
                 >
                   Save {syncState.pendingCount} {syncState.pendingCount === 1 ? 'answer' : 'answers'} now
+                </Button>
+              )}
+            </div>
+          </div>
+        ) : null}
+
+        {!error && syncState.status === 'terminal_error' && syncState.lastError ? (
+          <div className="mp-confirm-box" role="alert">
+            <p className="ui-small">{syncState.lastError}</p>
+            <div className="student-actions-row">
+              {canProceedPastFlushFailure({
+                ok: false,
+                message: syncState.lastError,
+                mockErrorCode: syncState.mockErrorCode ?? undefined,
+              }) ? (
+                hasNextSection && syncState.mockErrorCode !== 'mock_deadline_passed' ? (
+                  <Button loading={busy} onClick={() => void advanceSection('manual')}>
+                    Continue to {nextSection?.label ?? 'next section'}
+                  </Button>
+                ) : (
+                  <Button loading={busy} onClick={() => void finishMock('manual')}>
+                    Submit mock
+                  </Button>
+                )
+              ) : (
+                <Button
+                  variant="secondary"
+                  onClick={() => {
+                    if (typeof window !== 'undefined') window.location.reload();
+                  }}
+                >
+                  Refresh session
                 </Button>
               )}
             </div>
