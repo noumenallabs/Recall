@@ -11,6 +11,7 @@
  */
 import {existsSync, readFileSync, writeFileSync} from 'node:fs';
 import {basename, resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {gzipSync} from 'node:zlib';
 
 const ROOT = process.cwd();
@@ -39,7 +40,7 @@ const EXAM_TOOL_RULES = [
 ];
 
 // Routes that open the exam tools but have no First Load budget of their own.
-const EXTRA_EXAM_TOOL_ROUTES = ['/study', '/diagnostic', '/recheck', '/contrast/[cardId]', '/preview/[screen]'];
+export const EXTRA_EXAM_TOOL_ROUTES = ['/study', '/diagnostic', '/recheck', '/contrast/[cardId]', '/preview/[screen]'];
 
 const PRACTICE_ROUTE_PURITY_RULES = [
   {label: 'Charts (CalibrationGauge ms2-coach-gauge)', pattern: 'ms2-coach-gauge'},
@@ -101,16 +102,19 @@ function formatKb(bytes) {
   return `${(bytes / 1024).toFixed(2)} KB`;
 }
 
-function measure(statsPath) {
+export function measure(statsPath, rootDir = ROOT) {
   if (!existsSync(statsPath)) {
     throw new Error(`Missing ${statsPath}. Run \`npm run build\` first.`);
   }
   const stats = JSON.parse(readFileSync(statsPath, 'utf8'));
+  if (!Array.isArray(stats)) {
+    throw new Error(`Invalid stats in ${statsPath}: expected a JSON array.`);
+  }
   const chunkCache = new Map();
 
   const loadChunk = (relPath) => {
     if (!chunkCache.has(relPath)) {
-      const fullPath = resolve(ROOT, relPath);
+      const fullPath = resolve(rootDir, relPath);
       const buf = readFileSync(fullPath);
       chunkCache.set(relPath, {
         rawBytes: buf.length,
@@ -121,14 +125,45 @@ function measure(statsPath) {
     return chunkCache.get(relPath);
   };
 
+  const monitoredRoutes = [...new Set([...STUDENT_ROUTES, ...EXTRA_EXAM_TOOL_ROUTES])];
+  const validatedChunksByRoute = new Map();
+  const validationErrors = [];
+
+  for (const route of monitoredRoutes) {
+    const entry = stats.find((s) => s && typeof s === 'object' && s.route === route);
+    if (!entry) {
+      validationErrors.push({
+        route,
+        reason: 'missing from route-bundle-stats.json',
+      });
+      continue;
+    }
+    const chunkPaths = entry.firstLoadChunkPaths;
+    if (!Array.isArray(chunkPaths) || chunkPaths.length === 0) {
+      validationErrors.push({
+        route,
+        reason: 'missing or empty firstLoadChunkPaths',
+      });
+      continue;
+    }
+    if (chunkPaths.some((cp) => typeof cp !== 'string' || cp.trim().length === 0)) {
+      validationErrors.push({
+        route,
+        reason: 'firstLoadChunkPaths must contain only non-empty strings',
+      });
+      continue;
+    }
+    validatedChunksByRoute.set(route, chunkPaths);
+  }
+
   const routes = [];
   for (const route of STUDENT_ROUTES) {
-    const entry = stats.find((s) => s.route === route);
-    if (!entry) continue;
+    const chunkPaths = validatedChunksByRoute.get(route);
+    if (!chunkPaths) continue;
     let rawBytes = 0;
     let gzBytes = 0;
     const chunks = [];
-    for (const cp of entry.firstLoadChunkPaths ?? []) {
+    for (const cp of chunkPaths) {
       const info = loadChunk(cp);
       rawBytes += info.rawBytes;
       gzBytes += info.gzBytes;
@@ -145,9 +180,9 @@ function measure(statsPath) {
 
   const purityViolations = [];
   for (const rule of PURITY_RULES) {
-    const entry = stats.find((s) => s.route === rule.route);
-    if (!entry) continue;
-    for (const cp of entry.firstLoadChunkPaths ?? []) {
+    const chunkPaths = validatedChunksByRoute.get(rule.route);
+    if (!chunkPaths) continue;
+    for (const cp of chunkPaths) {
       const info = loadChunk(cp);
       for (const check of rule.forbidden) {
         if (info.text.includes(check.pattern)) {
@@ -161,50 +196,74 @@ function measure(statsPath) {
     }
   }
 
-  return {routes, purityViolations};
+  return {routes, purityViolations, validationErrors};
 }
 
-const args = parseArgs(process.argv.slice(2));
-const report = measure(args.statsPath);
+function runCli(argv) {
+  const args = parseArgs(argv);
+  const report = measure(args.statsPath);
 
-if (args.writeSnapshotPath) {
-  const snapshot = Object.fromEntries(
-    report.routes.map((r) => [r.route, {rawBytes: r.rawBytes, gzBytes: r.gzBytes, chunkCount: r.chunkCount}]),
-  );
-  writeFileSync(args.writeSnapshotPath, `${JSON.stringify(snapshot, null, 2)}\n`, 'utf8');
-}
-
-const baseline = args.comparePath && existsSync(args.comparePath)
-  ? JSON.parse(readFileSync(args.comparePath, 'utf8'))
-  : null;
-
-if (args.json) {
-  console.log(JSON.stringify({routes: report.routes, purityViolations: report.purityViolations, baseline}, null, 2));
-} else {
-  const header = baseline
-    ? `${'Route'.padEnd(20)} ${'Raw'.padStart(10)} ${'Gzip'.padStart(10)} ${'Delta gz'.padStart(11)} ${'Chunks'.padStart(7)}`
-    : `${'Route'.padEnd(20)} ${'Raw'.padStart(10)} ${'Gzip'.padStart(10)} ${'Chunks'.padStart(7)}`;
-  console.log(header);
-  console.log('-'.repeat(header.length));
-  for (const r of report.routes) {
-    const base = baseline?.[r.route];
-    const delta = base ? `${((r.gzBytes - base.gzBytes) / 1024 >= 0 ? '+' : '')}${((r.gzBytes - base.gzBytes) / 1024).toFixed(2)} KB` : null;
-    const row = baseline
-      ? `${r.route.padEnd(20)} ${formatKb(r.rawBytes).padStart(10)} ${formatKb(r.gzBytes).padStart(10)} ${(delta ?? 'n/a').padStart(11)} ${String(r.chunkCount).padStart(7)}`
-      : `${r.route.padEnd(20)} ${formatKb(r.rawBytes).padStart(10)} ${formatKb(r.gzBytes).padStart(10)} ${String(r.chunkCount).padStart(7)}`;
-    console.log(row);
+  if (args.writeSnapshotPath) {
+    const snapshot = Object.fromEntries(
+      report.routes.map((r) => [r.route, {rawBytes: r.rawBytes, gzBytes: r.gzBytes, chunkCount: r.chunkCount}]),
+    );
+    writeFileSync(args.writeSnapshotPath, `${JSON.stringify(snapshot, null, 2)}\n`, 'utf8');
   }
-  console.log('');
-  if (report.purityViolations.length === 0) {
-    console.log('Chunk purity checks: PASS (0 violations)');
+
+  const baseline = args.comparePath && existsSync(args.comparePath)
+    ? JSON.parse(readFileSync(args.comparePath, 'utf8'))
+    : null;
+
+  if (args.json) {
+    console.log(
+      JSON.stringify(
+        {
+          routes: report.routes,
+          purityViolations: report.purityViolations,
+          validationErrors: report.validationErrors,
+          baseline,
+        },
+        null,
+        2,
+      ),
+    );
   } else {
-    console.log(`Chunk purity checks: ${report.purityViolations.length} violation(s)`);
-    for (const v of report.purityViolations) {
-      console.log(`  - ${v.route}: ${v.chunk} contains ${v.label}`);
+    const header = baseline
+      ? `${'Route'.padEnd(20)} ${'Raw'.padStart(10)} ${'Gzip'.padStart(10)} ${'Delta gz'.padStart(11)} ${'Chunks'.padStart(7)}`
+      : `${'Route'.padEnd(20)} ${'Raw'.padStart(10)} ${'Gzip'.padStart(10)} ${'Chunks'.padStart(7)}`;
+    console.log(header);
+    console.log('-'.repeat(header.length));
+    for (const r of report.routes) {
+      const base = baseline?.[r.route];
+      const delta = base ? `${((r.gzBytes - base.gzBytes) / 1024 >= 0 ? '+' : '')}${((r.gzBytes - base.gzBytes) / 1024).toFixed(2)} KB` : null;
+      const row = baseline
+        ? `${r.route.padEnd(20)} ${formatKb(r.rawBytes).padStart(10)} ${formatKb(r.gzBytes).padStart(10)} ${(delta ?? 'n/a').padStart(11)} ${String(r.chunkCount).padStart(7)}`
+        : `${r.route.padEnd(20)} ${formatKb(r.rawBytes).padStart(10)} ${formatKb(r.gzBytes).padStart(10)} ${String(r.chunkCount).padStart(7)}`;
+      console.log(row);
+    }
+    console.log('');
+    if (report.validationErrors.length > 0) {
+      console.log(`Bundle stats validation: FAIL (${report.validationErrors.length} error(s))`);
+      for (const err of report.validationErrors) {
+        console.log(`  - ${err.route}: ${err.reason}`);
+      }
+    }
+    if (report.purityViolations.length > 0) {
+      console.log(`Chunk purity checks: ${report.purityViolations.length} violation(s)`);
+      for (const v of report.purityViolations) {
+        console.log(`  - ${v.route}: ${v.chunk} contains ${v.label}`);
+      }
+    } else if (report.validationErrors.length === 0) {
+      console.log('Chunk purity checks: PASS (0 violations)');
     }
   }
+
+  if (args.strict && (report.purityViolations.length > 0 || report.validationErrors.length > 0)) {
+    process.exit(1);
+  }
 }
 
-if (args.strict && report.purityViolations.length > 0) {
-  process.exit(1);
+const isMain = Boolean(process.argv[1]) && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  runCli(process.argv.slice(2));
 }
