@@ -1349,16 +1349,11 @@
   flex: none;
 }
 
-.et-panel-head--compact {
-  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
-}
-
-.et-panel-title {
-  margin: 0;
-  font-family: var(--font-ui);
-  font-size: var(--text-base);
-  font-weight: 650;
-  color: var(--ink);
+.et-drawer-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
 }
 
 .et-panel-close {
@@ -1436,7 +1431,7 @@
   background: var(--surface);
 }
 
-/* Desktop right-side non-blocking Lab Reference drawer */
+/* Desktop right-side non-blocking exam tool drawer (Lab values & Calculator) */
 .et-drawer {
   position: fixed;
   top: var(--nav-h);
@@ -1474,7 +1469,7 @@
   }
 }
 
-/* With Lab values open there is no room beside the question for the palette, so it moves below. */
+/* With the exam tool drawer open there is no room beside the question for the palette, so it moves below. */
 @media (min-width: 960px) and (max-width: 1399px) {
   main.student-main:has(.et-drawer) .mp-mock-shell {
     grid-template-columns: minmax(0, 1fr);
@@ -1643,33 +1638,6 @@
   font-size: var(--text-sm);
 }
 
-/* Desktop compact floating Calculator popover */
-.et-calc-popover {
-  position: fixed;
-  left: var(--space-5);
-  bottom: var(--space-5);
-  width: 268px;
-  max-width: calc(100vw - var(--space-6));
-  max-height: calc(100vh - var(--nav-h) - var(--space-6));
-  max-height: calc(100dvh - var(--nav-h) - var(--space-6));
-  z-index: var(--z-popover);
-  display: flex;
-  flex-direction: column;
-  border-radius: var(--radius-m);
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--ink);
-  box-shadow: var(--shadow-pop);
-  overflow: hidden;
-  animation: ui-rise var(--dur-base) var(--ease-out);
-}
-
-.student-main:has(.student-sticky) .et-calc-popover {
-  bottom: calc(var(--sticky-footer-h, 132px) + var(--space-3));
-  max-height: calc(100vh - var(--nav-h) - var(--sticky-footer-h, 132px) - var(--space-5));
-  max-height: calc(100dvh - var(--nav-h) - var(--sticky-footer-h, 132px) - var(--space-5));
-}
-
 .et-calc-body,
 .et-calc-skeleton {
   padding: var(--space-3);
@@ -1678,6 +1646,16 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   min-height: 0;
+}
+
+.et-drawer .et-calc-body,
+.et-drawer .et-calc-skeleton {
+  padding: var(--space-4);
+  gap: var(--space-3);
+}
+
+.et-drawer .et-calc-grid {
+  gap: var(--space-2);
 }
 
 .et-sheet--calc .et-calc-body,
@@ -1793,8 +1771,7 @@
   .et-calc-key {
     transition: none;
   }
-  .et-drawer,
-  .et-calc-popover {
+  .et-drawer {
     animation: none;
   }
 }

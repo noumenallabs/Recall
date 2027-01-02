@@ -296,7 +296,7 @@ test.describe('ExamTools keyboard and WCAG 2.2 accessibility contract', () => {
     await calcTrigger.click();
     const calcShell = isMobile
       ? page.locator('dialog.et-sheet--calc[data-exam-tool="calculator"]')
-      : page.locator('section.et-calc-popover[data-exam-tool="calculator"]');
+      : page.locator('aside.et-drawer[data-exam-tool="calculator"]');
     await expect(calcShell).toBeVisible();
     const calcSkeleton = calcShell.locator('[role="status"][aria-label="Loading calculator"]');
     await expect(calcSkeleton).toBeVisible();
@@ -366,5 +366,80 @@ test.describe('ExamTools keyboard and WCAG 2.2 accessibility contract', () => {
     await expect(sheet).toBeVisible();
     await expect(sheet.locator('[data-exam-tool="labs-search"]')).toBeVisible();
     await expect(sheet.getByRole('button', {name: 'Try again'})).toHaveCount(0);
+  });
+
+  test('desktop right drawer switches between Lab values and Calculator in place while preserving state and switches to Sheet below 960px', async ({page}, info) => {
+    test.skip(info.project.name === 'mobile', 'Desktop drawer switcher test');
+    await page.setViewportSize({width: 1280, height: 800});
+    await page.goto('/preview/practice');
+
+    const labsTrigger = page.getByRole('button', {name: 'Labs', exact: true});
+    const calcTrigger = page.getByRole('button', {name: 'Calc', exact: true});
+
+    // Open Calculator in the right-docked drawer and enter a value + store memory.
+    await calcTrigger.click();
+    const drawer = page.locator('aside.et-drawer');
+    await expect(drawer).toBeVisible();
+    await expect(drawer).toHaveAttribute('data-exam-tool', 'calculator');
+    await expect(calcTrigger).toHaveAttribute('aria-pressed', 'true');
+    await expect(labsTrigger).toHaveAttribute('aria-pressed', 'false');
+
+    const calcTab = drawer.getByRole('tab', {name: 'Calculator', exact: true});
+    const labsTab = drawer.getByRole('tab', {name: 'Lab values', exact: true});
+    await expect(calcTab).toHaveAttribute('aria-selected', 'true');
+    await expect(labsTab).toHaveAttribute('aria-selected', 'false');
+
+    const calcBody = drawer.locator('.et-calc-body');
+    await calcBody.focus();
+    await page.keyboard.press('4');
+    await page.keyboard.press('2');
+    await calcBody.getByRole('button', {name: 'M+, Memory add'}).click();
+    await expect(calcBody.locator('.et-calc-value')).toHaveText('42');
+    await expect(calcBody.locator('.et-calc-mem-badge')).toBeVisible();
+
+    // Switch to Lab values via the drawer segmented tab switcher.
+    await labsTab.click();
+    await expect(drawer).toHaveAttribute('data-exam-tool', 'labs');
+    await expect(labsTab).toHaveAttribute('aria-selected', 'true');
+    await expect(calcTab).toHaveAttribute('aria-selected', 'false');
+    await expect(labsTrigger).toHaveAttribute('aria-pressed', 'true');
+    await expect(calcTrigger).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('aside.et-drawer')).toHaveCount(1);
+
+    const searchInput = drawer.locator('[data-exam-tool="labs-search"]');
+    await searchInput.fill('HCO3');
+    await drawer.getByRole('radio', {name: 'SI', exact: true}).click();
+    await expect(drawer.getByRole('radio', {name: 'SI', exact: true})).toHaveAttribute('aria-checked', 'true');
+
+    // Switch back to Calculator via the top-bar Calc trigger and verify display + memory persisted.
+    await calcTrigger.click();
+    await expect(drawer).toHaveAttribute('data-exam-tool', 'calculator');
+    await expect(drawer.locator('.et-calc-value')).toHaveText('42');
+    await expect(drawer.locator('.et-calc-mem-badge')).toBeVisible();
+
+    // Switch back to Lab values via top-bar Labs trigger and verify search + unit system persisted.
+    await labsTrigger.click();
+    await expect(drawer).toHaveAttribute('data-exam-tool', 'labs');
+    await expect(drawer.locator('[data-exam-tool="labs-search"]')).toHaveValue('HCO3');
+    await expect(drawer.getByRole('radio', {name: 'SI', exact: true})).toHaveAttribute('aria-checked', 'true');
+
+    // Switch back to Calculator via drawer tab, press Escape -> closes drawer & restores focus to Calc button.
+    await calcTab.click();
+    await expect(drawer.locator('.et-calc-value')).toHaveText('42');
+    await page.keyboard.press('Escape');
+    await expect(drawer).toHaveCount(0);
+    await expect(calcTrigger).toBeFocused();
+    await expect(calcTrigger).toHaveAttribute('aria-pressed', 'false');
+
+    // Reopen Calculator and resize below 960px -> switches cleanly to mobile Sheet with state preserved.
+    await calcTrigger.click();
+    await expect(drawer).toBeVisible();
+    await expect(drawer.locator('.et-calc-value')).toHaveText('42');
+    await page.setViewportSize({width: 760, height: 800});
+    const mobileSheet = page.locator('dialog.et-sheet--calc[data-exam-tool="calculator"]');
+    await expect(mobileSheet).toBeVisible();
+    await expect(page.locator('aside.et-drawer')).toHaveCount(0);
+    await expect(mobileSheet.locator('.et-calc-value')).toHaveText('42');
+    await expect(mobileSheet.locator('.et-calc-mem-badge')).toBeVisible();
   });
 });
