@@ -348,8 +348,13 @@ export function FocusHeader({
     );
   }
 
+  const hasProgressTrack = Boolean(runStatus) || segmented;
+  const useTwoRowHeader = Boolean(timerLabel) && hasProgressTrack;
+
   return (
-    <header className={`q2-header${runStatus ? ' q2-header--paged' : ''}`}>
+    <header
+      className={`q2-header${runStatus ? ' q2-header--paged' : ''}${useTwoRowHeader ? ' q2-header--two-row' : ''}`}
+    >
       <Link
         href={exitHref}
         onClick={onExitClick}
