@@ -1,7 +1,8 @@
 'use client';
 
-import {useActionState, useEffect, useState} from 'react';
+import {useActionState, useEffect, useRef, useState} from 'react';
 import {useRouter} from 'next/navigation';
+import {Check} from 'lucide-react';
 import {upgradeGuestEmail, type GuestUpgradeState} from '../../app/actions';
 import {Button} from '../ui/Button';
 import {TextField} from '../ui/Field';
@@ -13,20 +14,31 @@ const RESEND_COOLDOWN_SECONDS = 30;
 
 export function GuestUpgradeForm({
   redirectTo = null,
+  refreshOnDone = true,
   onDone,
+  onClose,
+  onStepChange,
 }: {
   redirectTo?: '/' | null;
+  refreshOnDone?: boolean;
   onDone?: (email?: string) => void;
+  onClose?: () => void;
+  onStepChange?: (step: GuestUpgradeState['step'], email?: string) => void;
 }) {
   const router = useRouter();
   const {announceAssertive, announcePolite} = useAnnouncer();
   const [state, action, pending] = useActionState(upgradeGuestEmail, INITIAL);
   const [cooldown, setCooldown] = useState(0);
   const [submitting, setSubmitting] = useState<'send' | 'verify' | 'resend' | 'merge' | 'switch' | null>(null);
+  const doneNotifiedRef = useRef(false);
 
   useEffect(() => {
     if (!pending) setSubmitting(null);
   }, [pending]);
+
+  useEffect(() => {
+    onStepChange?.(state.step, state.email);
+  }, [state.step, state.email, onStepChange]);
 
   useEffect(() => {
     if (state.step === 'code' && state.sentAt) {
@@ -46,15 +58,21 @@ export function GuestUpgradeForm({
 
   useEffect(() => {
     if (state.step === 'done') {
+      if (doneNotifiedRef.current) return;
+      doneNotifiedRef.current = true;
       if (state.clearStorage) {
         clearRecallStorage();
       }
       if (!redirectTo) {
         onDone?.(state.email);
-        router.refresh();
+        if (refreshOnDone) {
+          router.refresh();
+        }
       }
+    } else {
+      doneNotifiedRef.current = false;
     }
-  }, [state.step, state.email, state.clearStorage, redirectTo, onDone, router]);
+  }, [state.step, state.email, state.clearStorage, redirectTo, refreshOnDone, onDone, router]);
 
   useEffect(() => {
     if (state.step === 'done') {
@@ -70,10 +88,26 @@ export function GuestUpgradeForm({
   }, [state, announceAssertive, announcePolite]);
 
   if (state.step === 'done') {
+    const headline = state.clearStorage
+      ? (state.message ?? (state.email ? `Progress saved to ${state.email}.` : 'Progress saved.'))
+      : state.email
+        ? `Progress saved to ${state.email}.`
+        : (state.message ?? 'Progress saved.');
     return (
-      <p className="ui-small">
-        {state.message ?? `Progress saved to ${state.email}.`}
-      </p>
+      <div className="guest-save-done">
+        <div className="guest-save-done__row">
+          <Check size={20} className="guest-save-done__check" aria-hidden="true" focusable="false" />
+          <p className="guest-save-done__title">{headline}</p>
+        </div>
+        <p className="ui-small student-muted guest-save-done__body">
+          Your answers and review schedule stay right here and sync across devices.
+        </p>
+        {onClose ? (
+          <Button type="button" variant="primary" size="lg" className="guest-save-done__btn" onClick={onClose}>
+            Done
+          </Button>
+        ) : null}
+      </div>
     );
   }
 
