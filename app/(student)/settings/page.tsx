@@ -36,6 +36,7 @@ export default async function SettingsPage() {
     desiredRetention: profile?.desiredRetention ?? 90,
     leechThreshold: profile?.leechThreshold ?? 8,
     leechAction: profile?.leechAction ?? ('suspend' as const),
+    focusSubjects: profile?.focusSubjects ?? null,
   };
   const conceptCount = counts?.conceptCount ?? 0;
   const pausedCount = counts?.pausedCount ?? 0;

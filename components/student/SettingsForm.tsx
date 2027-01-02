@@ -46,6 +46,13 @@ import {
   type SittingMonthOption,
 } from '../../lib/onboarding';
 import {ExamDateField} from './ExamDateField';
+import {FocusSubjectsPicker} from './FocusSubjectsPicker';
+import {
+  formatFocusSummary,
+  sanitizeFocusSubjectsList,
+  toFocusSubjectsPayload,
+  type FocusSubject,
+} from '../../lib/focus-subjects';
 import {
   readTextSizePref,
   readThemePref,
@@ -229,6 +236,10 @@ export function SettingsForm({
   const [leechThreshold, setLeechThreshold] = useState<number>(initial.leechThreshold ?? 8);
   const [leechThresholdInput, setLeechThresholdInput] = useState<string>(String(initial.leechThreshold ?? 8));
   const [leechAction, setLeechAction] = useState<LeechAction>(initial.leechAction ?? 'suspend');
+  const [focusSubjects, setFocusSubjects] = useState<FocusSubject[]>(() =>
+    sanitizeFocusSubjectsList(initial.focusSubjects),
+  );
+  const [focusOpen, setFocusOpen] = useState(false);
   const [newCapError, setNewCapError] = useState<string | null>(null);
   const [reviewCapError, setReviewCapError] = useState<string | null>(null);
   const [leechThresholdError, setLeechThresholdError] = useState<string | null>(null);
@@ -279,6 +290,18 @@ export function SettingsForm({
       focusAccountUpgrade();
     }
   }, [upgradeOpen]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const openFromHash = () => {
+      if (window.location.hash === '#focus-subjects') {
+        setFocusOpen(true);
+      }
+    };
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+    return () => window.removeEventListener('hashchange', openFromHash);
+  }, []);
 
   // QBank reset state
   const [bankSubjectRows, setBankSubjectRows] = useState<BankSubject[]>(() => [...bankSubjects]);
@@ -557,6 +580,7 @@ export function SettingsForm({
     desiredRetention: number;
     leechThreshold: number;
     leechAction: LeechAction;
+    focusSubjects: FocusSubject[];
   };
 
   function getCoordinator(): SettingsSaveCoordinator<PrefsSnapshot> {
@@ -576,6 +600,7 @@ export function SettingsForm({
           desiredRetention: initial.desiredRetention ?? 90,
           leechThreshold: initial.leechThreshold ?? 8,
           leechAction: initial.leechAction ?? 'suspend',
+          focusSubjects: sanitizeFocusSubjectsList(initial.focusSubjects),
         },
         save: (next) =>
           actRef.current.setPrefsAction({
@@ -592,6 +617,7 @@ export function SettingsForm({
             desiredRetention: next.desiredRetention,
             leechThreshold: next.leechThreshold,
             leechAction: next.leechAction,
+            focusSubjects: toFocusSubjectsPayload(next.focusSubjects),
           }),
         onStart: () => {
           if (!mountedRef.current) return;
@@ -674,6 +700,7 @@ export function SettingsForm({
       desiredRetention,
       leechThreshold,
       leechAction,
+      focusSubjects,
       theme: readThemePref(),
       textSize: readTextSizePref(),
     };
@@ -696,6 +723,7 @@ export function SettingsForm({
     setLeechThreshold(prev.leechThreshold);
     setLeechThresholdInput(String(prev.leechThreshold));
     setLeechAction(prev.leechAction);
+    setFocusSubjects(prev.focusSubjects);
     setNewCapError(null);
     setReviewCapError(null);
     setLeechThresholdError(null);
@@ -720,6 +748,21 @@ export function SettingsForm({
     const prev = currentPrefs();
     setExam(nextExam);
     void savePrefs({...prev, exam: nextExam}, prev).then((ok) => {
+      if (!ok || preview || typeof window === 'undefined') return;
+      let scope = 'default';
+      try {
+        scope = window.localStorage.getItem('recall.profile') || 'default';
+      } catch {
+        scope = 'default';
+      }
+      void clearOfflineDailyPack({scopeKey: scope});
+    });
+  }
+
+  function handleFocusSubjects(nextSubjects: FocusSubject[]) {
+    const prev = currentPrefs();
+    setFocusSubjects(nextSubjects);
+    void savePrefs({...prev, focusSubjects: nextSubjects}, prev).then((ok) => {
       if (!ok || preview || typeof window === 'undefined') return;
       let scope = 'default';
       try {
@@ -1394,6 +1437,35 @@ export function SettingsForm({
               className="rd-set-exam-date"
             />
           </div>
+
+          <button
+            id="focus-subjects"
+            type="button"
+            className="rd-set-row rd-set-row--rule"
+            aria-expanded={focusOpen}
+            onClick={() => setFocusOpen((v) => !v)}
+          >
+            <span className="rd-set-row__main">
+              <span className="rd-set-row__title">Focus subjects</span>
+              <span className="rd-set-meta rd-set-row__sub">
+                Limit new questions in Today’s paper. Due reviews from earlier subjects still appear on schedule.
+              </span>
+            </span>
+            <span className="rd-set-meta rd-set-row__val">
+              {formatFocusSummary(focusSubjects) ?? 'All 19'}
+            </span>
+            <Chevron open={focusOpen} />
+          </button>
+          {focusOpen ? (
+            <div className="rd-set-expand" data-testid="settings-focus-subjects">
+              <FocusSubjectsPicker
+                value={focusSubjects}
+                onChange={handleFocusSubjects}
+                label={null}
+                aria-labelledby="focus-subjects"
+              />
+            </div>
+          ) : null}
 
           <div className="rd-set-row rd-set-row--static rd-set-row--rule rd-set-row--stack-mobile">
             <div className="rd-set-row__main">

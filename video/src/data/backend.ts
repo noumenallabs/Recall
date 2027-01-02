@@ -303,11 +303,12 @@ export const removeEntryAction = async () => ok(true);
 export const tagMissAction = async () => ok(true);
 export const setPrefsAction = async () => ok(true);
 export const setExamTrackAction = async (exam: 'neetpg' | 'inicet') => ok(exam);
-export const saveExamSetupAction = async (input: {exam: 'neetpg' | 'inicet'; targetSitting: string | null; dailyMinutes: number}) =>
+export const saveExamSetupAction = async (input: {exam: 'neetpg' | 'inicet'; targetSitting: string | null; dailyMinutes: number; focusSubjects?: string[] | null}) =>
   ok({
     exam: input.exam,
     targetSitting: input.targetSitting,
     dailyMinutes: input.dailyMinutes,
+    focusSubjects: input.focusSubjects ?? null,
     step: 2 as const,
     version: 1,
     startedAt: MOCK_STARTED,

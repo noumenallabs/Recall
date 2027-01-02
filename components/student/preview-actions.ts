@@ -712,6 +712,7 @@ export const previewActions: StudentActions = {
         exam: input.exam,
         targetSitting: input.targetSitting,
         dailyMinutes: input.dailyMinutes,
+        focusSubjects: input.focusSubjects ?? null,
         step: 2 as const,
         version: 1,
         startedAt: new Date().toISOString(),

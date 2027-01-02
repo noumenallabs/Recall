@@ -17,6 +17,7 @@ import {
   runAsStudent,
   saveOnboardingPaper,
 } from '../../../lib/traps';
+import {normalizeFocusSubjects} from '../../../lib/focus-subjects';
 
 export const dynamic = 'force-dynamic';
 
@@ -39,6 +40,7 @@ export default async function OnboardingPage({searchParams}: {searchParams: Sear
   const initialExam: ExamKey = state?.exam === 'inicet' ? 'inicet' : 'neetpg';
   const initialTargetSitting = state?.targetSitting ?? null;
   const initialDailyMinutes = state?.dailyMinutes ?? 60;
+  const initialFocusSubjects = state?.focusSubjects ?? null;
 
   const examMarks = {
     neetpg: examMeta('neetpg').marksLine,
@@ -67,8 +69,17 @@ export default async function OnboardingPage({searchParams}: {searchParams: Sear
       const rawMinutes = Number(formData.get('dailyMinutes'));
       const dailyMinutes =
         Number.isInteger(rawMinutes) && rawMinutes >= 15 && rawMinutes <= 360 ? rawMinutes : 60;
+      const rawFocus = formData
+        .getAll('focusSubjects')
+        .filter((v): v is string => typeof v === 'string' && v.trim() !== '');
+      const checkedFocus = normalizeFocusSubjects(rawFocus);
+      if (!checkedFocus.ok) {
+        return {ok: false, message: checkedFocus.message};
+      }
       try {
-        if (!(await saveOnboardingPaper(exam, sitting, dailyMinutes))) return {ok: false, message: saveError};
+        if (!(await saveOnboardingPaper(exam, sitting, dailyMinutes, checkedFocus.subjects))) {
+          return {ok: false, message: saveError};
+        }
       } catch {
         return {ok: false, message: saveError};
       }
@@ -89,6 +100,7 @@ export default async function OnboardingPage({searchParams}: {searchParams: Sear
     }
 
     revalidatePath('/');
+    revalidatePath('/practice');
     revalidatePath('/onboarding');
     revalidatePath('/progress');
     revalidatePath('/settings');
@@ -101,6 +113,7 @@ export default async function OnboardingPage({searchParams}: {searchParams: Sear
         initialExam={initialExam}
         initialTargetSitting={initialTargetSitting}
         initialDailyMinutes={initialDailyMinutes}
+        initialFocusSubjects={initialFocusSubjects}
         examMarks={examMarks}
         nextPath={nextPath || null}
         baselineCount={baselineCount}

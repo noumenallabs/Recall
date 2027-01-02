@@ -228,6 +228,13 @@ main:has(.h2-home) {
   }
 }
 
+.h2-primary__focus {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 20px;
+  color: var(--accent);
+}
+
 .h2-primary__sub {
   font-size: 13px;
   line-height: 18px;
@@ -1063,6 +1070,97 @@ main:has(.h2-home) {
 .h2-exam-setup__error {
   margin: 0;
   font-size: var(--text-meta);
+}
+
+/* Reusable focus-subject multi-select picker (Home setup, Onboarding, Settings) */
+.focus-subjects {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.focus-subjects__presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.focus-subjects__preset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.focus-subjects__preset:hover:not(:disabled) {
+  color: var(--accent);
+}
+
+.focus-subjects__preset[data-active="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.focus-subjects__preset:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.focus-subjects__preset:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.focus-subjects__chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.focus-subjects__nojs-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--control-border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.focus-subjects__nojs-chip:has(.focus-subjects__nojs-input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.focus-subjects__nojs-input {
+  accent-color: var(--accent);
+}
+
+.focus-subjects__note {
+  margin: 0;
 }
 
 /* Scheduled rest day card */

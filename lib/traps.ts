@@ -28,9 +28,9 @@ export type ReminderChannel='email'|'push';
 export type LeechAction='warn'|'suspend'|'off';
 export type LeechNotice={status:'warned'|'suspended';lapses:number;threshold:number};
 export type Prefs={exam:'neetpg'|'inicet';showMarks:boolean;reminder:string|null;reminderTz?:string;reminderEnabled?:boolean;reminderChannel?:ReminderChannel;theme?:ThemePref;textSize?:TextSizePref;
- dailyNewCap?:number|null;dailyReviewCap?:number|null;desiredRetention?:number;leechThreshold?:number;leechAction?:LeechAction};
+ dailyNewCap?:number|null;dailyReviewCap?:number|null;desiredRetention?:number;leechThreshold?:number;leechAction?:LeechAction;focusSubjects?:Subject[]|null};
 export type StudyProfile={exam:'neetpg'|'inicet';showMarks:boolean;reminder:string|null;theme?:ThemePref;textSize?:TextSizePref;targetSitting:string|null;dailyMinutes:number;weeklySchedule?:number[]|null;reminderTz:string;reminderEnabled:boolean;reminderChannel:ReminderChannel;hasPushSubscription:boolean;dailyTarget:number;reviewTarget:number;newTarget:number;missedDays:number;
- dailyNewCap?:number|null;dailyReviewCap?:number|null;desiredRetention?:number;leechThreshold?:number;leechAction?:LeechAction};
+ dailyNewCap?:number|null;dailyReviewCap?:number|null;desiredRetention?:number;leechThreshold?:number;leechAction?:LeechAction;focusSubjects?:Subject[]|null};
 export type SavedPlanner={targetSitting:string|null;dailyMinutes:number;weeklySchedule?:number[]|null;dailyTarget:number;missedDays:number};
 export type LatestGtSummary={gtId:string;name:string;traps:number};
 export type TodayTrapSummary={studyableTraps:number;latestGt:LatestGtSummary|null};
@@ -61,7 +61,7 @@ export type Mode='practice'|'retest'|'hunt'|'daily'|'diagnostic'|'recheck';
 /** A question before it is answered: no key, no rationales. */
 export type QuizItem=HuntItem&{subject:string|null;intervalPreview?:IntervalPreview|null};
 export type DailyEmptyReason='daily_target_done'|'cap_reached'|'no_items_available'|'rest_day';
-export type Daily={items:QuizItem[];due:number;fresh:number;doneToday:number;doneReviewsToday?:number;doneNewToday?:number;size:number;extra:boolean;emptyReason?:DailyEmptyReason|null};
+export type Daily={items:QuizItem[];due:number;fresh:number;doneToday:number;doneReviewsToday?:number;doneNewToday?:number;size:number;extra:boolean;emptyReason?:DailyEmptyReason|null;focusShortfall?:boolean};
 export type Diagnostic={kind:'baseline'|'recheck';total:number;answeredBefore:number;items:QuizItem[]};
 export type SubjectScore={subject:string;answered:number;correct:number};
 export type ConfidenceCounts={right:number;wrong:number};
@@ -490,7 +490,7 @@ export async function answerBatch(answers:AnswerBatchInput[]):Promise<AnswerBatc
  return rpc<AnswerBatchItemResult[]>('select traps.answer_batch($1::jsonb) as r',[JSON.stringify(answers)],'answer');
 }
 export const setPrefs=(p:Prefs)=>exec(
- 'select traps.set_prefs($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14) as r',
+ 'select traps.set_prefs($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15::text[],$16) as r',
  [
   p.exam,
   p.showMarks,
@@ -506,6 +506,8 @@ export const setPrefs=(p:Prefs)=>exec(
   p.dailyNewCap!==undefined||p.dailyReviewCap!==undefined,
   p.theme??null,
   p.textSize??null,
+  p.focusSubjects??null,
+  p.focusSubjects!==undefined,
  ],
 );
 export const setReadingPrefs=(input:{theme?:ThemePref|null;textSize?:TextSizePref|null})=>exec('select traps.set_reading_prefs($1,$2) as r',[input.theme??null,input.textSize??null]);
@@ -1051,8 +1053,11 @@ export async function savedBankPage(input:SavedBankPageInput):Promise<SavedBankP
   return {page,itemTags:itemTags??{},notes,tagSummary};
  }
 }
-export const saveOnboardingPaper=(exam:'neetpg'|'inicet',targetSitting:string|null,dailyMinutes:number|null=null)=>
- rpc<import('./onboarding').OnboardingState>('select traps.save_onboarding_paper($1,$2::date,$3) as r',[exam,targetSitting,dailyMinutes]);
+export const saveOnboardingPaper=(exam:'neetpg'|'inicet',targetSitting:string|null,dailyMinutes:number|null=null,focusSubjects?:readonly string[]|null)=>
+ rpc<import('./onboarding').OnboardingState>(
+  'select traps.save_onboarding_paper($1,$2::date,$3,$4::text[],$5) as r',
+  [exam,targetSitting,dailyMinutes,focusSubjects??null,focusSubjects!==undefined],
+ );
 export const finishOnboarding=(intent:'complete'|'skip')=>
  rpc<import('./onboarding').OnboardingState>('select traps.finish_onboarding($1) as r',[intent]);
 export const markTipSeen=(tipId:'traps'|'progress'|'log')=>
