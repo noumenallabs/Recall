@@ -1997,3 +1997,105 @@ test.describe('scorecard typography, blank recheck contrast, and flush ghost but
   }
 });
 
+
+test.describe('mobile 44px touch targets and 14px typography floors', () => {
+  for (const viewport of [
+    {width: 360, height: 800},
+    {width: 390, height: 844},
+  ]) {
+    test(`mobile ${viewport.width}x${viewport.height}: disclosures, links, header trigger, and progress track meet 44x44px and 14px floors`, async ({
+      page,
+    }, testInfo) => {
+      test.skip(testInfo.project.name !== 'mobile', 'Mobile 44px/14px floor contract runs on the mobile project');
+      await page.setViewportSize(viewport);
+
+      async function expectControlFloors(selector: string, routeLabel: string) {
+        const loc = page.locator(selector);
+        const count = await loc.count();
+        expect(count, `${routeLabel} should render ${selector}`).toBeGreaterThan(0);
+        let visibleCount = 0;
+        for (let i = 0; i < count; i += 1) {
+          const el = loc.nth(i);
+          if (!(await el.isVisible())) continue;
+          visibleCount += 1;
+          const box = await el.boundingBox();
+          expect(box, `${routeLabel} ${selector} #${i} should have a bounding box`).not.toBeNull();
+          expect(box!.width, `${routeLabel} ${selector} #${i} width >= 44px`).toBeGreaterThanOrEqual(44);
+          expect(box!.height, `${routeLabel} ${selector} #${i} height >= 44px`).toBeGreaterThanOrEqual(44);
+          const fontSize = await el.evaluate((node) => parseFloat(getComputedStyle(node).fontSize));
+          expect(fontSize, `${routeLabel} ${selector} #${i} font-size >= 14px`).toBeGreaterThanOrEqual(14);
+        }
+        expect(visibleCount, `${routeLabel} should have at least one visible ${selector}`).toBeGreaterThan(0);
+      }
+
+      async function expectZeroOverflow(routeLabel: string) {
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        );
+        expect(overflow, `${routeLabel} at ${viewport.width}px should have zero horizontal overflow`).toBeLessThanOrEqual(0);
+      }
+
+      // /preview/today & /kit: .chart-table summary >= 44x44px and >= 14px
+      await page.goto('/preview/today');
+      await expectControlFloors('.chart-table summary', '/preview/today');
+      await expectZeroOverflow('/preview/today');
+
+      await page.goto('/kit');
+      await expectControlFloors('.chart-table summary', '/kit');
+
+      // /preview/mock-result: .mp-changes-card__link >= 44x44px and >= 14px
+      await page.goto('/preview/mock-result');
+      await expectControlFloors('.mp-changes-card__link', '/preview/mock-result');
+      await expectZeroOverflow('/preview/mock-result');
+
+      // /preview/progress (Trends tab): .ms2-trend__table summary and .ms2-trend__table-link >= 44x44px and >= 14px
+      await page.goto('/preview/progress');
+      await page.getByRole('tab', {name: 'Trends'}).click();
+      await expectControlFloors('.ms2-trend__table summary', '/preview/progress');
+      const trendSummaries = page.locator('.ms2-trend__table summary');
+      const trendSummaryCount = await trendSummaries.count();
+      for (let i = 0; i < trendSummaryCount; i += 1) {
+        await trendSummaries.nth(i).click();
+      }
+      await expectControlFloors('.ms2-trend__table-link', '/preview/progress');
+      await expectZeroOverflow('/preview/progress');
+
+      // /preview/practice & /preview/recheck: .trust-strip__summary, .q2-header__count-trigger,
+      // zero sub-44px .q2-header__seg-btn buttons, and navigator Sheet with >= 44x44px tiles.
+      for (const route of ['/preview/practice', '/preview/recheck']) {
+        await page.goto(route);
+        await expectControlFloors('.trust-strip__summary', route);
+        await expectControlFloors('.q2-header__count-trigger', route);
+
+        const segBtnWidths = await page.evaluate(() =>
+          Array.from(document.querySelectorAll<HTMLElement>('.q2-header__seg-btn')).map(
+            (el) => el.getBoundingClientRect().width,
+          ),
+        );
+        const sub44SegBtns = segBtnWidths.filter((w) => w < 44);
+        expect(sub44SegBtns, `${route} should render zero .q2-header__seg-btn buttons narrower than 44px on mobile`).toEqual([]);
+
+        const progressTrack = page.locator('.q2-header__segments');
+        await expect(progressTrack).toHaveAttribute('role', 'progressbar');
+
+        // Tap .q2-header__count-trigger to open the question navigator sheet and verify 44x44px tiles
+        await page.locator('.q2-header__count-trigger').click();
+        const sheet = page.locator('.q2-nav-sheet');
+        await expect(sheet).toBeVisible();
+        const paletteTiles = sheet.locator('.mp-palette__cell');
+        const tileCount = await paletteTiles.count();
+        expect(tileCount, `${route} navigator sheet should render palette tiles`).toBeGreaterThan(0);
+        for (let i = 0; i < Math.min(tileCount, 10); i += 1) {
+          const tile = paletteTiles.nth(i);
+          const box = await tile.boundingBox();
+          expect(box, `${route} navigator tile #${i} should have a bounding box`).not.toBeNull();
+          expect(box!.width, `${route} navigator tile #${i} width >= 44px`).toBeGreaterThanOrEqual(44);
+          expect(box!.height, `${route} navigator tile #${i} height >= 44px`).toBeGreaterThanOrEqual(44);
+        }
+        await page.keyboard.press('Escape');
+        await expect(sheet).toBeHidden();
+        await expectZeroOverflow(route);
+      }
+    });
+  }
+});

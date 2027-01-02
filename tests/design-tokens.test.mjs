@@ -698,9 +698,10 @@ test('off-token duration values in student stylesheets do not grow', () => {
       }
     }
   }
-  assert.ok(
-    hits.length <= MAX_RAW_DURATION,
-    `${hits.length} off-token duration values (limit ${MAX_RAW_DURATION}). Use var(--dur-fast), var(--dur-base), or var(--dur-slow):\n` +
+  assert.equal(
+    hits.length,
+    MAX_RAW_DURATION,
+    `${hits.length} off-token duration values (expected exact ratchet ${MAX_RAW_DURATION}). Use var(--dur-fast), var(--dur-base), or var(--dur-slow), or lower MAX_RAW_DURATION when cleaning one up:\n` +
       hits.join('\n'),
   );
 });
@@ -1250,11 +1251,11 @@ test('forced-colors stylesheet is imported last, scoped to @media (forced-colors
 });
 
 const INTERACTIVE_CONTROL_SELECTOR =
-  /(?:^|[\s>+~,(])(?:button|input|select|textarea)(?=$|[\s>+~,.#:\[])|(?:^|[._-])(?:btn|button|chip|seg-btn|segmented__item|dismiss|undo|select|input|textarea|action-banner__link|switch|toggle|footer-link)(?=$|[\s>+~,.#:\[_-])/i;
+  /(?:^|[\s>+~,(])(?:button|input|select|textarea|summary)(?=$|[\s>+~,.#:\[])|(?:^|[._-])(?:btn|button|chip|seg-btn|segmented__item|dismiss|undo|select|input|textarea|action-banner__link|switch|toggle|footer-link|tile|trigger|cell|more|copy)(?=$|[\s>+~,.#:\[]|--)/i;
 const INPUT_SELECT_SELECTOR =
   /(?:^|[\s>+~,(])(?:input|select)(?=$|[\s>+~,.#:\[])|(?:^|[._-])(?:input|select)(?=$|[\s>+~,.#:\[_-])/i;
 const NON_INTERACTIVE_SUBELEMENT =
-  /(?:__)(?:label|hint|error|icon|count|sub|meta|head|row|grid|field|unit|controls|message|track|thumb)\b/i;
+  /(?:__)(?:label|hint|error|icon|count|sub|meta|head|row|grid|field|unit|controls|message|track|thumb)(?=$|[\s>+~,.#:\[])|^\.mp-cal__cell(?=$|[\s>+~,.#:\[])/i;
 
 // Frozen legacy exceptions for untouched <input>/<select> controls below 16px; never add new entries, remove as migrated.
 const LEGACY_SUB16_INPUT_SELECT_ALLOW = new Set([
@@ -1278,15 +1279,12 @@ const LEGACY_SHORT_CONTROL_HEIGHT_ALLOW = new Set([
   'app/globals.css::.ui-chip--compact',
   'app/globals.css::.check input',
   'app/globals.css::.kit-swatch__chip',
-  'app/globals.css::.student-switch input',
-  'app/globals.css::.miss__chip',
   'app/styles/redesign-question.css::.q2-others__toggle',
   'app/styles/redesign-screens.css::.rd-log-summary__btn',
   'app/styles/redesign-screens.css::.rd-set-select',
   'app/styles/redesign-screens.css::.rd-switch',
   'app/styles/redesign-screens.css::.rd-reset-check input',
   'app/styles/redesign-screens.css::.rd-bulk-field--select .ui-input',
-  'app/styles/redesign-screens.css::.rd-bulk-select',
 ]);
 
 // Compact desktop controls in LEGACY_SHORT_CONTROL_HEIGHT_ALLOW that MUST have a matching
@@ -1315,7 +1313,6 @@ const ZERO_RAW_UI_BUTTON_FILES = [
 // Frozen legacy counts for untouched files; never add new entries or raise counts.
 const LEGACY_RAW_UI_BUTTON_MAX = new Map([
   ['components/student/CalibrationCoach.tsx', 2],
-  ['components/student/MockExamFlow.tsx', 9],
 ]);
 
 const ZERO_RAW_UI_LINK_FILES = [
@@ -1335,7 +1332,7 @@ function isInteractiveControlSelector(sel) {
   );
 }
 
-function findUndersizedControlFontSizes(css, rel, allowlist = new Set()) {
+function findUndersizedControlFontSizes(css, rel, allowlist = new Set(), usedAllowlist = null) {
   const hits = [];
   for (const {selectors, body} of extractCssRules(stripComments(css))) {
     const fsMatch = body.match(/(?:^|[;\s])font-size\s*:\s*([^;}]+)/i);
@@ -1344,9 +1341,14 @@ function findUndersizedControlFontSizes(css, rel, allowlist = new Set()) {
     const px = val.match(/^(\d+(?:\.\d+)?)px$/);
     const isSmall = (px && parseFloat(px[1]) < 14) || /^var\(\s*--text-(?:xs|meta|caption|2xs)\s*\)$/.test(val);
     if (!isSmall) continue;
+    const hasPointer = /(?:^|[;\s])cursor\s*:\s*pointer\b/i.test(body);
     for (const sel of selectors) {
-      if (!isInteractiveControlSelector(sel)) continue;
-      if (allowlist.has(`${rel}::${sel}`)) continue;
+      if (!isInteractiveControlSelector(sel) && !(hasPointer && !sel.includes('::'))) continue;
+      const key = `${rel}::${sel}`;
+      if (allowlist.has(key)) {
+        usedAllowlist?.add(key);
+        continue;
+      }
       hits.push(`${rel}: ${sel} { font-size: ${val} }`);
     }
   }
@@ -1382,7 +1384,7 @@ function findMissingCoarsePointer44pxOverrides(css, rel, requiredSet) {
   return missing;
 }
 
-function findUndersizedControlHeights(css, rel, allowlist = new Set()) {
+function findUndersizedControlHeights(css, rel, allowlist = new Set(), usedAllowlist = null) {
   const hits = [];
   for (const {selectors, body} of extractCssRules(stripComments(css))) {
     const heightMatches = [...body.matchAll(/(?:^|[;\s])((?:min-)?height)\s*:\s*(\d+(?:\.\d+)?)px/gi)];
@@ -1390,7 +1392,11 @@ function findUndersizedControlHeights(css, rel, allowlist = new Set()) {
     if (!shortMatch) continue;
     for (const sel of selectors) {
       if (!isInteractiveControlSelector(sel)) continue;
-      if (allowlist.has(`${rel}::${sel}`)) continue;
+      const key = `${rel}::${sel}`;
+      if (allowlist.has(key)) {
+        usedAllowlist?.add(key);
+        continue;
+      }
       hits.push(`${rel}: ${sel} { ${shortMatch[1]}: ${shortMatch[2]}px }`);
     }
   }
@@ -1445,9 +1451,10 @@ function findRawUiPrimitiveLinks(tsx, rel) {
 
 test('interactive controls keep >= 14px font-size floor (DESIGN.md)', () => {
   const hits = [];
+  const usedAllow = new Set();
   for (const rel of CSS) {
     if (CSS_COLOUR_ALLOW.has(rel)) continue;
-    hits.push(...findUndersizedControlFontSizes(cssBody(rel), rel, LEGACY_SMALL_CONTROL_FONT_ALLOW));
+    hits.push(...findUndersizedControlFontSizes(cssBody(rel), rel, LEGACY_SMALL_CONTROL_FONT_ALLOW, usedAllow));
   }
   assert.deepEqual(
     hits,
@@ -1455,15 +1462,23 @@ test('interactive controls keep >= 14px font-size floor (DESIGN.md)', () => {
     'Interactive controls must use >= 14px font-size (DESIGN.md). Migrate to components/ui/ primitives instead:\n' +
       hits.join('\n'),
   );
+  const staleAllow = [...LEGACY_SMALL_CONTROL_FONT_ALLOW].filter((entry) => !usedAllow.has(entry));
+  assert.deepEqual(
+    staleAllow,
+    [],
+    'Remove stale LEGACY_SMALL_CONTROL_FONT_ALLOW entries that no longer match a sub-14px control:\n' +
+      staleAllow.join('\n'),
+  );
 });
 
 test('interactive controls keep >= 44px target height floor (DESIGN.md)', () => {
   const hits = [];
+  const usedAllow = new Set();
   const missingCoarseOverrides = [];
   for (const rel of CSS) {
     if (CSS_COLOUR_ALLOW.has(rel)) continue;
     const body = cssBody(rel);
-    hits.push(...findUndersizedControlHeights(body, rel, LEGACY_SHORT_CONTROL_HEIGHT_ALLOW));
+    hits.push(...findUndersizedControlHeights(body, rel, LEGACY_SHORT_CONTROL_HEIGHT_ALLOW, usedAllow));
     missingCoarseOverrides.push(
       ...findMissingCoarsePointer44pxOverrides(body, rel, COMPACT_DESKTOP_COARSE_44PX_REQUIRED),
     );
@@ -1473,6 +1488,13 @@ test('interactive controls keep >= 44px target height floor (DESIGN.md)', () => 
     [],
     'Interactive controls must keep >= 44px height/min-height (DESIGN.md). Migrate to components/ui/ primitives instead:\n' +
       hits.join('\n'),
+  );
+  const staleAllow = [...LEGACY_SHORT_CONTROL_HEIGHT_ALLOW].filter((entry) => !usedAllow.has(entry));
+  assert.deepEqual(
+    staleAllow,
+    [],
+    'Remove stale LEGACY_SHORT_CONTROL_HEIGHT_ALLOW entries that no longer match a sub-44px control:\n' +
+      staleAllow.join('\n'),
   );
   assert.deepEqual(
     missingCoarseOverrides,
@@ -1484,6 +1506,7 @@ test('interactive controls keep >= 44px target height floor (DESIGN.md)', () => 
 
 test('no new raw .ui-btn or .ui-chip <button> elements outside components/ui/', () => {
   const violations = [];
+  const seenLegacy = new Set();
   for (const rel of TSX) {
     if (rel.startsWith('components/ui/')) continue;
     const text = readFileSync(join(ROOT, rel), 'utf8');
@@ -1496,6 +1519,9 @@ test('no new raw .ui-btn or .ui-chip <button> elements outside components/ui/', 
       );
       continue;
     }
+    if (LEGACY_RAW_UI_BUTTON_MAX.has(rel)) {
+      seenLegacy.add(rel);
+    }
     const max = LEGACY_RAW_UI_BUTTON_MAX.get(rel) ?? 0;
     if (hits.length > max) {
       violations.push(`${rel}: found ${hits.length} raw .ui-btn/.ui-chip <button> element(s) (limit ${max}):\n${hits.join('\n')}`);
@@ -1506,6 +1532,12 @@ test('no new raw .ui-btn or .ui-chip <button> elements outside components/ui/', 
     [],
     'Use Button or Chip from components/ui/ instead of raw <button className="ui-btn|ui-chip">:\n' +
       violations.join('\n'),
+  );
+  const staleLegacy = [...LEGACY_RAW_UI_BUTTON_MAX.keys()].filter((rel) => !seenLegacy.has(rel));
+  assert.deepEqual(
+    staleLegacy,
+    [],
+    'Remove stale LEGACY_RAW_UI_BUTTON_MAX entries for files that no longer exist:\n' + staleLegacy.join('\n'),
   );
 });
 
@@ -1564,9 +1596,25 @@ test('interactive control floor and primitive-adoption guards pass valid fixture
     .custom-btn { font-size: 13px; }
     .custom-chip { font-size: var(--text-xs); }
     .custom-select { font-size: var(--text-meta); }
+    .custom-table summary { font-size: 13px; }
+    .custom-grid__tile { font-size: 13px; }
+    .custom-header__count-trigger { font-size: 13px; }
+    .custom-nav__cell { font-size: 13px; }
+    .custom-sticky__more { font-size: 13px; }
+    .custom-details__copy { font-size: 13px; }
+    .custom-clickable { cursor: pointer; font-size: 13px; }
   `;
   const fontHits = findUndersizedControlFontSizes(badFontCss, 'bad-font.css');
-  assert.equal(fontHits.length, 3, `Expected 3 sub-14px font violations, got: ${fontHits.join(', ')}`);
+  assert.equal(fontHits.length, 10, `Expected 10 sub-14px font violations, got: ${fontHits.join(', ')}`);
+
+  const staleFontUsed = new Set();
+  const staleFontAllow = new Set(['bad-font.css::.custom-btn', 'bad-font.css::.deleted-selector']);
+  findUndersizedControlFontSizes(badFontCss, 'bad-font.css', staleFontAllow, staleFontUsed);
+  assert.deepEqual(
+    [...staleFontAllow].filter((entry) => !staleFontUsed.has(entry)),
+    ['bad-font.css::.deleted-selector'],
+    'Detects stale allowlist entries that no longer match any rule',
+  );
 
   const badHeightCss = `
     .custom-dismiss { width: 24px; height: 24px; }
