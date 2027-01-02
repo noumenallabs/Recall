@@ -18,6 +18,7 @@ export async function submitBugReport(input: {
   examMode?: string | null;
   appVersion?: string | null;
   online?: boolean | null;
+  digest?: string | null;
 }) {
   if (!input || typeof input.category !== 'string' || !validCategories.has(input.category)) {
     return {ok: false, message: 'Choose a report category.'} as const;
@@ -39,6 +40,7 @@ export async function submitBugReport(input: {
     examMode: input.examMode,
     appVersion: input.appVersion || APP_BUILD_VERSION,
     online: typeof input.online === 'boolean' ? input.online : undefined,
+    digest: input.digest,
   });
 
   try {

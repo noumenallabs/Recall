@@ -113,7 +113,7 @@ export type QuestionIssueRow={id:string;itemId:string;versionId:string;kind:stri
  createdAt:string;resolvedAt:string|null;resolutionNote:string|null;fixedVersionId:string|null;reviewerRole:string|null;
  stemPreview:string;conceptTitle:string|null;subject:string|null};
 export type BugReportRow={id:string;category:'sync_offline'|'account_access'|'ui_bug'|'other';description:string;
- status:QuestionIssueStatus;context:{route?:string;examMode?:'neetpg'|'inicet';appVersion?:string;online?:boolean};
+ status:QuestionIssueStatus;context:{route?:string;examMode?:'neetpg'|'inicet';appVersion?:string;online?:boolean;digest?:string};
  createdAt:string;resolvedAt:string|null;resolutionNote:string|null};
 export type ContrastCardSummary={cardId:string;titleA:string;titleB:string;subject:string|null;
  rows:{feature:string;a:string;b:string}[];tell:string;reviewBasis:'ai'|'clinician'|null};

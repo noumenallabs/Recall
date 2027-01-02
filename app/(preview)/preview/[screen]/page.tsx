@@ -24,6 +24,7 @@ import {ProgressView} from '../../../../components/student/ProgressView';
 import OnboardingFlow from '../../../../components/student/OnboardingFlow';
 import {GuideView} from '../../../../components/student/GuideView';
 import {SupportCenter} from '../../../../components/student/SupportCenter';
+import {parseBugReportCategory, sanitizeBugDigest, sanitizeBugRoute} from '../../../../lib/support';
 import {
   BankSkeleton,
   HomeSkeleton,
@@ -1025,7 +1026,13 @@ function screen(name: string, query: Record<string, string | string[] | undefine
               Find quick answers or report an app, sync, or account issue.
             </p>
           </header>
-          <SupportCenter examMode="neetpg" sourceRoute="/settings" preview />
+          <SupportCenter
+            examMode="neetpg"
+            sourceRoute={sanitizeBugRoute(q('from')) ?? '/settings'}
+            initialCategory={parseBugReportCategory(q('category')) ?? undefined}
+            errorDigest={sanitizeBugDigest(q('digest'))}
+            preview
+          />
         </div>
       );
     default:

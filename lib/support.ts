@@ -6,6 +6,7 @@ export const APP_BUILD_VERSION =
   '0.1.0';
 
 export const MAX_BUG_DESCRIPTION_LENGTH = 1000;
+export const MAX_BUG_DIGEST_LENGTH = 64;
 
 export const BUG_REPORT_CATEGORIES = [
   {value: 'sync_offline', label: 'Offline sync'},
@@ -28,6 +29,7 @@ export type BugReportContext = {
   examMode?: 'neetpg' | 'inicet';
   appVersion?: string;
   online?: boolean;
+  digest?: string;
 };
 
 export type SupportFaqItem = {
@@ -78,19 +80,38 @@ export function filterSupportFaq(query: string): readonly SupportFaqItem[] {
   });
 }
 
+export function parseBugReportCategory(input: unknown): BugReportCategory | null {
+  if (typeof input !== 'string') return null;
+  return BUG_REPORT_CATEGORIES.some((option) => option.value === input)
+    ? (input as BugReportCategory)
+    : null;
+}
+
+export function sanitizeBugRoute(input: unknown): string | null {
+  if (typeof input !== 'string') return null;
+  const cleanRoute = input.trim().split(/[?#]/)[0].slice(0, 120);
+  return /^\/[a-zA-Z0-9/_-]*$/.test(cleanRoute) ? cleanRoute : null;
+}
+
+export function sanitizeBugDigest(input: unknown): string | null {
+  if (typeof input !== 'string') return null;
+  const trimmed = input.trim();
+  if (!trimmed || trimmed.length > MAX_BUG_DIGEST_LENGTH) return null;
+  return /^[a-zA-Z0-9._-]+$/.test(trimmed) ? trimmed : null;
+}
+
 export function sanitizeBugContext(input: {
   route?: unknown;
   examMode?: unknown;
   appVersion?: unknown;
   online?: unknown;
+  digest?: unknown;
 }): BugReportContext {
   const ctx: BugReportContext = {};
 
-  if (typeof input.route === 'string') {
-    const cleanRoute = input.route.trim().split(/[?#]/)[0].slice(0, 120);
-    if (/^\/[a-zA-Z0-9/_-]*$/.test(cleanRoute)) {
-      ctx.route = cleanRoute;
-    }
+  const cleanRoute = sanitizeBugRoute(input.route);
+  if (cleanRoute) {
+    ctx.route = cleanRoute;
   }
 
   if (input.examMode === 'neetpg' || input.examMode === 'inicet') {
@@ -106,6 +127,11 @@ export function sanitizeBugContext(input: {
 
   if (typeof input.online === 'boolean') {
     ctx.online = input.online;
+  }
+
+  const cleanDigest = sanitizeBugDigest(input.digest);
+  if (cleanDigest) {
+    ctx.digest = cleanDigest;
   }
 
   return ctx;
