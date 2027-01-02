@@ -40,8 +40,10 @@ export type HighlightableStemProps = {
   headingRef?: Ref<HTMLHeadingElement>;
   headingTabIndex?: number;
   stemLabel?: string;
-  /** Visual variant: 'stem' shows the full toolbar; 'rationale' renders a compact inline toggle. */
+  /** Visual variant: 'stem' shows the full toolbar; 'rationale' renders a block paragraph with a footer toolbar. */
   variant?: 'stem' | 'rationale';
+  /** Optional inline prefix rendered at the start of the rationale paragraph (e.g. "Why A."). */
+  prefix?: ReactNode;
   /** Whether Shift+H toggles highlight mode on this instance (defaults to true for stem, false for rationale). */
   enableShortcut?: boolean;
   /** Accessible label for the highlight toolbar. */
@@ -180,6 +182,7 @@ type PendingSelectionBar = {
   text: string;
   x: number;
   y: number;
+  viewportX: number;
   placement: 'above' | 'below';
 };
 
@@ -201,6 +204,7 @@ export function HighlightableStem({
   headingTabIndex,
   stemLabel,
   variant = 'stem',
+  prefix,
   enableShortcut = variant === 'stem',
   toolbarLabel,
   syncStatus = 'idle',
@@ -209,9 +213,9 @@ export function HighlightableStem({
   const {announcePolite} = useAnnouncer();
   const [shortcutsEnabled] = useShortcutsEnabled();
   const instructionsId = useId();
-  const wrapRef = useRef<HTMLElement | null>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLSpanElement>(null);
-  const selBarRef = useRef<HTMLSpanElement>(null);
+  const selBarRef = useRef<HTMLDivElement>(null);
   const toggleBtnRef = useRef<HTMLButtonElement>(null);
   const tokenRefs = useRef<Array<HTMLSpanElement | null>>([]);
   const pendingFocusRef = useRef<PendingFocusTarget>(null);
@@ -247,7 +251,18 @@ export function HighlightableStem({
   useLayoutEffect(() => {
     const bar = selBarRef.current;
     if (!bar || !pendingSelection) return;
-    bar.style.setProperty('--sel-x', `${Math.round(pendingSelection.x)}px`);
+    let x = pendingSelection.x;
+    const wrap = wrapRef.current;
+    if (wrap && typeof window !== 'undefined') {
+      const halfBarWidth = bar.offsetWidth > 0 ? bar.offsetWidth / 2 : 112;
+      const viewportWidth = window.innerWidth;
+      const wrapRect = wrap.getBoundingClientRect();
+      const minViewportX = halfBarWidth + 8;
+      const maxViewportX = Math.max(minViewportX, viewportWidth - halfBarWidth - 8);
+      const clampedViewportX = Math.max(minViewportX, Math.min(maxViewportX, pendingSelection.viewportX));
+      x = clampedViewportX - wrapRect.left;
+    }
+    bar.style.setProperty('--sel-x', `${Math.round(x)}px`);
     bar.style.setProperty('--sel-y', `${Math.round(pendingSelection.y)}px`);
   }, [pendingSelection]);
 
@@ -409,6 +424,7 @@ export function HighlightableStem({
         text: stem.slice(offsets.start, offsets.end),
         x: clampedX,
         y,
+        viewportX: viewportCenterX,
         placement: placeBelow ? 'below' : 'above',
       });
       return;
@@ -616,9 +632,18 @@ export function HighlightableStem({
   );
 
   const isRationale = variant === 'rationale';
-  // The question text is a heading; explanations sit inside a paragraph and stay inline.
+  // The question text is a heading; explanations render as a prose paragraph inside a block wrapper.
   const withHeading = (body: ReactNode) =>
-    isRationale ? body : (
+    isRationale ? (
+      <p className="mp-stem-rationale-text">
+        {prefix ? (
+          <>
+            {prefix}{' '}
+          </>
+        ) : null}
+        {body}
+      </p>
+    ) : (
       <h2
         className={headingClassName}
         tabIndex={headingTabIndex}
@@ -757,7 +782,7 @@ export function HighlightableStem({
           : null;
 
   const toolbarNode = (
-    <span
+    <div
       className={isRationale ? 'mp-stem-toolbar mp-stem-toolbar--rationale' : 'mp-stem-toolbar'}
       role="toolbar"
       aria-label={effectiveToolbarLabel}
@@ -844,7 +869,7 @@ export function HighlightableStem({
           {syncLabel}
         </span>
       ) : null}
-    </span>
+    </div>
   );
 
   const textBodyNode = highlightMode ? (
@@ -915,24 +940,19 @@ export function HighlightableStem({
     </span>
   );
 
-  const Wrap = isRationale ? 'span' : 'div';
-  const Hint = isRationale ? 'span' : 'p';
-
   return (
-    <Wrap
-      ref={(node: HTMLElement | null) => {
-        wrapRef.current = node;
-      }}
+    <div
+      ref={wrapRef}
       className={isRationale ? 'mp-stem-wrap mp-stem-wrap--rationale' : 'mp-stem-wrap'}
     >
       {!isRationale ? toolbarNode : null}
 
       {highlightMode ? (
-        <Hint id={instructionsId} className="mp-stem-hint">
+        <p id={instructionsId} className="mp-stem-hint">
           {pendingAnchorIndex === null
             ? 'Select a start word and an end word to highlight, tap a highlighted word to remove it, or press Esc to exit.'
             : `Start word "${tokens[pendingAnchorIndex]?.text ?? ''}" selected. Choose an end word, or press Esc to cancel.`}
-        </Hint>
+        </p>
       ) : null}
 
       {withHeading(textBodyNode)}
@@ -940,7 +960,7 @@ export function HighlightableStem({
       {isRationale ? toolbarNode : null}
 
       {pendingSelection && onAddToNote ? (
-        <span
+        <div
           ref={selBarRef}
           className={`mp-sel-bar ui-popover-enter${pendingSelection.placement === 'below' ? ' mp-sel-bar--below' : ''}`}
           role="toolbar"
@@ -963,8 +983,8 @@ export function HighlightableStem({
           >
             Add to note
           </button>
-        </span>
+        </div>
       ) : null}
-    </Wrap>
+    </div>
   );
 }

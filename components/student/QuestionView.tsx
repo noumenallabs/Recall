@@ -521,43 +521,39 @@ export function QuestionView({
             <section className="q2-why-list" aria-label="Explanation">
               {answer.map((index) => (
                 <section key={`ok-${index}`} className="q2-why q2-why--ok">
-                  <p>
-                    <strong>Why {letter(index)}.</strong>{' '}
-                    <HighlightableStem
-                      variant="rationale"
-                      stem={cleanRationale(reveal.options[index].rationale)}
-                      highlights={rationaleHighlights?.[String(index)]}
-                      onChangeHighlights={
-                        onChangeRationaleHighlights
-                          ? (next) => onChangeRationaleHighlights(index, next)
-                          : undefined
-                      }
-                      interactive={Boolean(onChangeRationaleHighlights)}
-                      toolbarLabel={`Explanation highlight tools for option ${letter(index)}`}
-                      onAddToNote={onAddToNote}
-                    />
-                  </p>
+                  <HighlightableStem
+                    variant="rationale"
+                    prefix={<strong>Why {letter(index)}.</strong>}
+                    stem={cleanRationale(reveal.options[index].rationale)}
+                    highlights={rationaleHighlights?.[String(index)]}
+                    onChangeHighlights={
+                      onChangeRationaleHighlights
+                        ? (next) => onChangeRationaleHighlights(index, next)
+                        : undefined
+                    }
+                    interactive={Boolean(onChangeRationaleHighlights)}
+                    toolbarLabel={`Explanation highlight tools for option ${letter(index)}`}
+                    onAddToNote={onAddToNote}
+                  />
                 </section>
               ))}
 
               {chosenWrong.map((index) => (
                 <section key={`wrong-${index}`} className="q2-why q2-why--wrong">
-                  <p>
-                    <strong>Why not {letter(index)}.</strong>{' '}
-                    <HighlightableStem
-                      variant="rationale"
-                      stem={reveal.options[index].rationale}
-                      highlights={rationaleHighlights?.[String(index)]}
-                      onChangeHighlights={
-                        onChangeRationaleHighlights
-                          ? (next) => onChangeRationaleHighlights(index, next)
-                          : undefined
-                      }
-                      interactive={Boolean(onChangeRationaleHighlights)}
-                      toolbarLabel={`Explanation highlight tools for option ${letter(index)}`}
-                      onAddToNote={onAddToNote}
-                    />
-                  </p>
+                  <HighlightableStem
+                    variant="rationale"
+                    prefix={<strong>Why not {letter(index)}.</strong>}
+                    stem={reveal.options[index].rationale}
+                    highlights={rationaleHighlights?.[String(index)]}
+                    onChangeHighlights={
+                      onChangeRationaleHighlights
+                        ? (next) => onChangeRationaleHighlights(index, next)
+                        : undefined
+                    }
+                    interactive={Boolean(onChangeRationaleHighlights)}
+                    toolbarLabel={`Explanation highlight tools for option ${letter(index)}`}
+                    onAddToNote={onAddToNote}
+                  />
                 </section>
               ))}
 
@@ -580,22 +576,20 @@ export function QuestionView({
                     <div className="q2-others__list">
                       {otherDistractors.map((index) => (
                         <section key={`other-${index}`} className="q2-why q2-why--other">
-                          <p>
-                            <strong>Why not {letter(index)}.</strong>{' '}
-                            <HighlightableStem
-                              variant="rationale"
-                              stem={reveal.options[index].rationale}
-                              highlights={rationaleHighlights?.[String(index)]}
-                              onChangeHighlights={
-                                onChangeRationaleHighlights
-                                  ? (next) => onChangeRationaleHighlights(index, next)
-                                  : undefined
-                              }
-                              interactive={Boolean(onChangeRationaleHighlights)}
-                              toolbarLabel={`Explanation highlight tools for option ${letter(index)}`}
-                              onAddToNote={onAddToNote}
-                            />
-                          </p>
+                          <HighlightableStem
+                            variant="rationale"
+                            prefix={<strong>Why not {letter(index)}.</strong>}
+                            stem={reveal.options[index].rationale}
+                            highlights={rationaleHighlights?.[String(index)]}
+                            onChangeHighlights={
+                              onChangeRationaleHighlights
+                                ? (next) => onChangeRationaleHighlights(index, next)
+                                : undefined
+                            }
+                            interactive={Boolean(onChangeRationaleHighlights)}
+                            toolbarLabel={`Explanation highlight tools for option ${letter(index)}`}
+                            onAddToNote={onAddToNote}
+                          />
                         </section>
                       ))}
                     </div>

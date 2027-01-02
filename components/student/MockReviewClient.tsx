@@ -534,20 +534,18 @@ export const MockReviewCard = memo(function MockReviewCard({
               </OptionButton>
               {o.rationale && (isKey || picked) ? (
                 <section className={isKey ? 'q2-why q2-why--ok' : 'q2-why q2-why--wrong'}>
-                  <p>
-                    <strong>{isKey ? `Why ${letter(i)}.` : `Why not ${letter(i)}.`}</strong>{' '}
-                    <HighlightableStem
-                      variant="rationale"
-                      stem={o.rationale}
-                      highlights={cardHighlights.rationales[String(i)] ?? EMPTY_RANGES}
-                      onChangeHighlights={(next) => handleRationaleHighlightsChange(i, next)}
-                      enableShortcut={false}
-                      toolbarLabel={`Highlight explanation for option ${letter(i)}`}
-                      onAddToNote={(snippet) => {
-                        void handleAddToNote(snippet);
-                      }}
-                    />
-                  </p>
+                  <HighlightableStem
+                    variant="rationale"
+                    prefix={<strong>{isKey ? `Why ${letter(i)}.` : `Why not ${letter(i)}.`}</strong>}
+                    stem={o.rationale}
+                    highlights={cardHighlights.rationales[String(i)] ?? EMPTY_RANGES}
+                    onChangeHighlights={(next) => handleRationaleHighlightsChange(i, next)}
+                    enableShortcut={false}
+                    toolbarLabel={`Highlight explanation for option ${letter(i)}`}
+                    onAddToNote={(snippet) => {
+                      void handleAddToNote(snippet);
+                    }}
+                  />
                 </section>
               ) : null}
             </div>
@@ -573,20 +571,18 @@ export const MockReviewCard = memo(function MockReviewCard({
             <div className="q2-others__list">
               {otherDistractors.map(({index, rationale}) => (
                 <section key={`other-${index}`} className="q2-why q2-why--other">
-                  <p>
-                    <strong>Why not {letter(index)}.</strong>{' '}
-                    <HighlightableStem
-                      variant="rationale"
-                      stem={rationale}
-                      highlights={cardHighlights.rationales[String(index)] ?? EMPTY_RANGES}
-                      onChangeHighlights={(next) => handleRationaleHighlightsChange(index, next)}
-                      enableShortcut={false}
-                      toolbarLabel={`Highlight explanation for option ${letter(index)}`}
-                      onAddToNote={(snippet) => {
-                        void handleAddToNote(snippet);
-                      }}
-                    />
-                  </p>
+                  <HighlightableStem
+                    variant="rationale"
+                    prefix={<strong>Why not {letter(index)}.</strong>}
+                    stem={rationale}
+                    highlights={cardHighlights.rationales[String(index)] ?? EMPTY_RANGES}
+                    onChangeHighlights={(next) => handleRationaleHighlightsChange(index, next)}
+                    enableShortcut={false}
+                    toolbarLabel={`Highlight explanation for option ${letter(index)}`}
+                    onAddToNote={(snippet) => {
+                      void handleAddToNote(snippet);
+                    }}
+                  />
                 </section>
               ))}
             </div>

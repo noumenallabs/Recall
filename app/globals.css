@@ -5340,7 +5340,7 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
 }
 @media (hover: hover) {
   .mp-stem-note-btn:hover {
-    filter: brightness(0.95);
+    background: color-mix(in srgb, var(--accent) 88%, var(--accent-ink));
   }
 }
 .mp-stem-note-btn:focus-visible {
@@ -5348,16 +5348,18 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   outline-offset: 2px;
 }
 .mp-stem-wrap--rationale {
-  display: inline;
+  display: block;
   position: relative;
 }
+.mp-stem-rationale-text {
+  margin: 0;
+}
 .mp-stem-toolbar--rationale {
-  display: inline-flex;
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-1);
-  margin: 0 0 0 var(--space-2);
-  vertical-align: baseline;
+  margin: var(--space-1) 0 0 calc(var(--space-2) * -1);
 }
 .mp-stem-toolbar--rationale .mp-stem-tool-btn,
 .mp-stem-toolbar--rationale .mp-stem-clear-btn {
@@ -5418,8 +5420,7 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
 }
 @media (hover: hover) {
   .mp-sel-bar__btn--primary:hover {
-    background: var(--accent);
-    filter: brightness(0.95);
+    background: color-mix(in srgb, var(--accent) 88%, var(--accent-ink));
   }
 }
 .mp-sel-bar__btn:focus-visible {
