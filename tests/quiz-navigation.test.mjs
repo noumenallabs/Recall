@@ -198,8 +198,9 @@ test('FocusHeader requires total > 1 for interactive navigator and supports disa
   assert.match(header, /const interactive = segmented && total > 1 && Boolean\(onSelectQuestion\) && navCount > 0;/);
   assert.match(header, /const isNavigable = \(i: number\) => interactive && i >= navigableStart && i < navEnd && !isDisabled\(i\);/);
   assert.match(header, /if \(!isNavigable\(targetIndex\)\) return;/);
-  assert.match(header, /disabled=\{!canJump\}/);
   assert.match(header, /disabled: !canJump/);
+  const palette = src('components/ui/Palette.tsx');
+  assert.match(palette, /disabled=\{Boolean\(item\.disabled\)\}/);
 
   const shell = src('components/student/PracticeSessionShell.tsx');
   assert.match(shell, /disabledIndices\?: ReadonlyArray<number>/);

@@ -49,6 +49,7 @@ test('custom-block pure helpers enforce sizes, NEET-PG pacing defaults, and subj
 test('SetBuilder and ServerMockFlow wire decoupled Feedback and Timing controls across all 4 study modes', () => {
   const setBuilder = readFileSync(new URL('../components/student/SetBuilder.tsx', import.meta.url), 'utf8');
   const serverMock = readFileSync(new URL('../components/student/ServerMockFlow.tsx', import.meta.url), 'utf8');
+  const runner = readFileSync(new URL('../components/student/MockExamRunner.tsx', import.meta.url), 'utf8');
 
   // Default combination is Untimed Tutor and routes to /bank/practice?custom=1 unchanged.
   assert.match(setBuilder, /useState<FeedbackMode>\('tutor'\)/);
@@ -57,7 +58,7 @@ test('SetBuilder and ServerMockFlow wire decoupled Feedback and Timing controls 
   // Independent Feedback (Tutor | Exam) and Timing (Untimed | Timed) selectors with dynamic CTA labels.
   assert.match(setBuilder, /aria-label="Feedback"/);
   assert.match(setBuilder, /aria-label="Timing"/);
-  assert.match(setBuilder, /Start timed tutor/);
+  assert.match(setBuilder, /Start timed \$\{isCramPractice \? 'cram' : 'tutor'\}/);
   assert.match(setBuilder, /Start untimed exam/);
   assert.match(setBuilder, /Start timed exam/);
   assert.match(setBuilder, /startCustomBlockAction/);
@@ -66,8 +67,8 @@ test('SetBuilder and ServerMockFlow wire decoupled Feedback and Timing controls 
 
   // ServerMockFlow renders custom block header, untimed elapsed timer, and Recent mocks custom label + subject summary.
   assert.match(serverMock, /Custom block/);
-  assert.match(serverMock, /Untimed exam block/);
-  assert.match(serverMock, /MockElapsedTimer/);
+  assert.match(runner, /Untimed exam block/);
+  assert.match(runner, /MockElapsedTimer/);
   assert.match(serverMock, /m\.customBlock\?\.subjectSummary/);
 });
 

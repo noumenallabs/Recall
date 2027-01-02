@@ -29,7 +29,7 @@ import {
   shouldFetchIntervalPreview,
   type FetchedIntervalPreview,
 } from '../../lib/interval-preview';
-import {formatCountdownClock, shouldPersistCustomRunAfterAnswer} from '../../lib/custom-runs';
+import {shouldPersistCustomRunAfterAnswer} from '../../lib/custom-runs';
 import {readOfflineSyncReceipt} from '../../lib/offline-queue';
 import {clearOfflineDailyPack, pruneOfflineDailyPackItem, saveOfflineDailyPack} from '../../lib/offline-pack';
 import {

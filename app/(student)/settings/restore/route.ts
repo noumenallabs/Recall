@@ -34,6 +34,8 @@ function buildLocalPreviewResult(
     questionNotes: Array.isArray(payload.questionNotes) ? payload.questionNotes.length : 0,
     questionHighlights: Array.isArray(payload.questionHighlights) ? payload.questionHighlights.length : 0,
     bookmarkTags: Array.isArray(payload.bookmarkTags) ? payload.bookmarkTags.length : 0,
+    flashcardDecks: Array.isArray(payload.flashcardDecks) ? payload.flashcardDecks.length : 0,
+    flashcards: Array.isArray(payload.flashcards) ? payload.flashcards.length : 0,
     savedItemTags: Array.isArray(payload.savedItemTags) ? payload.savedItemTags.length : 0,
     prefs: prefsCount,
   };

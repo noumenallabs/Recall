@@ -663,8 +663,10 @@ main.rd-bank-page {
   cursor: pointer;
 }
 
-.rd-builder-topics__option:hover:not(:disabled) {
-  background: var(--surface-2);
+@media (hover: hover) {
+  .rd-builder-topics__option:hover:not(:disabled) {
+    background: var(--surface-2);
+  }
 }
 
 .rd-builder-topics__option:focus-visible {
@@ -2570,18 +2572,21 @@ main:has(.rd-set-wrap) {
 }
 
 .rd-set-restore-change {
+  min-height: 44px;
   border: 0;
   background: transparent;
   padding: 0;
   font-family: var(--font-ui);
-  font-size: var(--text-meta);
+  font-size: var(--text-sm);
   font-weight: 500;
   color: var(--accent);
   cursor: pointer;
 }
 
-.rd-set-restore-change:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  .rd-set-restore-change:hover {
+    text-decoration: underline;
+  }
 }
 
 .rd-set-restore-change:focus-visible {
@@ -2626,8 +2631,10 @@ main:has(.rd-set-wrap) {
   cursor: pointer;
 }
 
-.rd-set-restore-mode:hover {
-  border-color: var(--line-strong);
+@media (hover: hover) {
+  .rd-set-restore-mode:hover {
+    border-color: var(--line-strong);
+  }
 }
 
 .rd-set-restore-mode--selected {
@@ -2672,7 +2679,7 @@ main:has(.rd-set-wrap) {
   background: var(--trap-soft);
   color: var(--ink);
   font-family: var(--font-ui);
-  font-size: var(--text-meta);
+  font-size: var(--text-sm);
   cursor: pointer;
 }
 
@@ -3577,15 +3584,19 @@ main.support-page {
   cursor: pointer;
 }
 
-.fc-icon-btn:hover,
-.fc-icon-link:hover {
-  color: var(--ink);
-  background: var(--surface-2);
+@media (hover: hover) {
+  .fc-icon-btn:hover,
+  .fc-icon-link:hover {
+    color: var(--ink);
+    background: var(--surface-2);
+  }
 }
 
-.fc-icon-btn--danger:hover {
-  color: var(--trap);
-  background: var(--trap-soft);
+@media (hover: hover) {
+  .fc-icon-btn--danger:hover {
+    color: var(--trap);
+    background: var(--trap-soft);
+  }
 }
 
 .fc-icon-btn:focus-visible,
@@ -3785,8 +3796,10 @@ main.support-page {
   cursor: pointer;
 }
 
-.fc-review__back:hover {
-  background: var(--surface-2);
+@media (hover: hover) {
+  .fc-review__back:hover {
+    background: var(--surface-2);
+  }
 }
 
 .fc-review__back:focus-visible {
@@ -3897,8 +3910,10 @@ main.support-page {
   cursor: pointer;
 }
 
-.fc-rate-btn:hover {
-  background: var(--surface-2);
+@media (hover: hover) {
+  .fc-rate-btn:hover {
+    background: var(--surface-2);
+  }
 }
 
 .fc-rate-btn:focus-visible {

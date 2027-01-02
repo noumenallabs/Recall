@@ -117,7 +117,7 @@ test('TwoWeeks exposes a collapsible chart-table with all past and upcoming days
 });
 
 test('QuizFlow diagnostic confidence table is wrapped in a focusable scroll container', () => {
-  const quiz = src('components/student/QuizFlow.tsx');
+  const quiz = src('components/student/QuizFlowSummaries.tsx');
   assert.match(
     quiz,
     /<div[\s\S]*?className="msheet-table-wrap"[\s\S]*?role="group"[\s\S]*?tabIndex=\{0\}[\s\S]*?aria-label="Answers by how sure you were, scrollable table"[\s\S]*?>\s*<table className="student-table">/,

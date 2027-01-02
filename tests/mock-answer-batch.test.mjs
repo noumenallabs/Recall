@@ -608,7 +608,7 @@ test('flusher halts retries and emits terminal_error for every terminal mockErro
   assert.equal(canProceedPastFlushFailure({ok: false, message: 'Could not reach Recall.'}), false);
 });
 
-test('source-level contract: student-actions maps all 7 terminal mock errors and ServerMockFlow unblocks expired transitions', () => {
+test('source-level contract: student-actions maps all 7 terminal mock errors and MockExamRunner unblocks expired transitions', () => {
   const actionsSrc = readFileSync(new URL('../app/student-actions.ts', import.meta.url), 'utf8');
   for (const [dbMsg, code] of [
     ['section deadline passed', 'section_deadline_passed'],
@@ -626,11 +626,11 @@ test('source-level contract: student-actions maps all 7 terminal mock errors and
     );
   }
 
-  const flowSrc = readFileSync(new URL('../components/student/ServerMockFlow.tsx', import.meta.url), 'utf8');
+  const flowSrc = readFileSync(new URL('../components/student/MockExamRunner.tsx', import.meta.url), 'utf8');
   assert.doesNotMatch(
     flowSrc,
     /const isDeadlineError\s*=/,
-    'ServerMockFlow.tsx must not duplicate local isDeadlineError string check',
+    'MockExamRunner.tsx must not duplicate local isDeadlineError string check',
   );
   assert.match(flowSrc, /canProceedPastFlushFailure\(flushed\)/);
   assert.match(

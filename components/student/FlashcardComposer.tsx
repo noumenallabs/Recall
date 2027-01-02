@@ -290,7 +290,7 @@ export function FlashcardComposer({
             type="button"
             role="tab"
             aria-selected={cardType === 'basic'}
-            className={`fc-composer__switch-btn${cardType === 'basic' ? ' fc-composer__switch-btn--active' : ''}`}
+            className={`fc-composer__switch-btn ui-tactile${cardType === 'basic' ? ' fc-composer__switch-btn--active' : ''}`}
             disabled={busy}
             onClick={() => {
               setCardType('basic');
@@ -303,7 +303,7 @@ export function FlashcardComposer({
             type="button"
             role="tab"
             aria-selected={cardType === 'cloze'}
-            className={`fc-composer__switch-btn${cardType === 'cloze' ? ' fc-composer__switch-btn--active' : ''}`}
+            className={`fc-composer__switch-btn ui-tactile${cardType === 'cloze' ? ' fc-composer__switch-btn--active' : ''}`}
             disabled={busy}
             onClick={() => {
               setCardType('cloze');
@@ -324,7 +324,7 @@ export function FlashcardComposer({
             {cardType === 'cloze' ? (
               <button
                 type="button"
-                className="fc-composer__wrap-btn"
+                className="fc-composer__wrap-btn ui-tactile"
                 disabled={busy}
                 onMouseDown={(event) => event.preventDefault()}
                 onClick={handleWrapCloze}

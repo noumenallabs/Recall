@@ -2262,8 +2262,10 @@
   cursor: pointer;
 }
 
-.fc-composer__wrap-btn:hover {
-  background: var(--accent-soft);
+@media (hover: hover) {
+  .fc-composer__wrap-btn:hover {
+    background: var(--accent-soft);
+  }
 }
 
 .fc-composer__wrap-btn:focus-visible {

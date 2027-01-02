@@ -49,7 +49,7 @@ registerHooks({
       if (specifier === './reminder-schedule') {
         return nextResolve(`${specifier}.mjs`, context);
       }
-      if (specifier === './reading-prefs') {
+      if (specifier === './reading-prefs' || specifier === './focus-subjects') {
         return nextResolve(`${specifier}.ts`, context);
       }
     }
@@ -411,6 +411,14 @@ test('PGlite round-trip: export_my_data + restore_my_data (dry-run, replace, mer
     'traps.set_prefs($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)',
     ['inicet', true, '07:45', 'Asia/Kolkata', true, 'push', 25, 140, 85, 6, 'warn', true, 'dark', 'l'],
   );
+  await call(
+    studentA,
+    "traps.set_prefs('inicet', true, '07:45', p_focus_subjects => $1::text[], p_new_review_mix => 'interleave', p_review_sort_order => 'most_lapsed')",
+    [['Medicine', 'Surgery']],
+  );
+  const basicCard = await call(studentA, "traps.create_flashcard(null, 'Ward pearls', 'basic', 'First-line for DKA?', 'IV fluids')");
+  await call(studentA, "traps.create_flashcard(null, 'Ward pearls', 'cloze', 'DKA needs {{c1::potassium}} checks')");
+  await call(studentA, "traps.review_flashcard($1, 'sure')", [basicCard.card.id]);
   await call(studentA, 'traps.save_planner($1::date, $2, $3::smallint[])', ['2027-05-15', 90, [90, 90, 90, 90, 90, 60, 0]]);
   await db.query(
     `update traps.prefs set onboarding_started_at = '2026-12-01T00:00:00Z', onboarding_completed_at = '2026-12-01T00:10:00Z' where student_id = $1`,
@@ -429,9 +437,9 @@ test('PGlite round-trip: export_my_data + restore_my_data (dry-run, replace, mer
   assert.equal(exported.questionHighlights.length, 1);
   assert.equal(exported.bookmarkTags.length, 1);
   assert.equal(exported.savedItemTags.length, 2);
-  assert.equal(Object.keys(exported.prefs).length, 19);
+  assert.equal(Object.keys(exported.prefs).length, 22);
 
-  await t.test('export -> delete_my_data -> replace restore recovers all 11 domains and 19 prefs with zero data loss', async () => {
+  await t.test('export -> delete_my_data -> replace restore recovers all 13 domains and 22 prefs with zero data loss', async () => {
     await call(studentA, 'traps.delete_my_data()');
     const empty = await call(studentA, 'traps.export_my_data()');
     assert.equal(empty.attempts.length, 0);
@@ -442,7 +450,7 @@ test('PGlite round-trip: export_my_data + restore_my_data (dry-run, replace, mer
     assert.equal(dry.dryRun, true);
     assert.equal(dry.counts.attempts, 2);
     assert.equal(dry.counts.schedule, 2);
-    assert.equal(dry.counts.prefs, 19);
+    assert.equal(dry.counts.prefs, 22);
     assert.equal(dry.skipped.total, 0);
     assert.equal((await call(studentA, 'traps.export_my_data()')).attempts.length, 0);
 
@@ -459,7 +467,7 @@ test('PGlite round-trip: export_my_data + restore_my_data (dry-run, replace, mer
     assert.equal(res.counts.questionHighlights, 1);
     assert.equal(res.counts.bookmarkTags, 1);
     assert.equal(res.counts.savedItemTags, 2);
-    assert.equal(res.counts.prefs, 19);
+    assert.equal(res.counts.prefs, 22);
 
     const restored = await call(studentA, 'traps.export_my_data()');
     assert.deepEqual(restored.prefs, exported.prefs);
@@ -473,6 +481,22 @@ test('PGlite round-trip: export_my_data + restore_my_data (dry-run, replace, mer
     assert.deepEqual(restored.questionHighlights[0].stem, [{start: 0, end: 8}]);
     assert.equal(restored.bookmarkTags[0].label, 'Exam Eve');
     assert.equal(restored.savedItemTags.length, 2);
+    assert.equal(res.counts.flashcardDecks, 1);
+    assert.equal(res.counts.flashcards, 2);
+    assert.deepEqual(restored.flashcardDecks, exported.flashcardDecks);
+    assert.deepEqual(restored.flashcards, exported.flashcards);
+    assert.deepEqual(restored.prefs.focusSubjects, ['Medicine', 'Surgery']);
+
+    // Merging the same file again adds no second copy of a deck or card.
+    const again = await call(studentA, 'traps.restore_my_data($1::jsonb, $2, $3)', [JSON.stringify(exported), 'merge', false]);
+    assert.equal(again.counts.flashcards, 0);
+    assert.equal((await call(studentA, 'traps.export_my_data()')).flashcards.length, 2);
+
+    // A backup from before these settings existed keeps the current choices.
+    const older = {...exported, prefs: {...exported.prefs}};
+    for (const key of ['focusSubjects', 'newReviewMix', 'reviewSortOrder']) delete older.prefs[key];
+    await call(studentA, 'traps.restore_my_data($1::jsonb, $2, $3)', [JSON.stringify(older), 'settings', false]);
+    assert.deepEqual((await call(studentA, 'traps.export_my_data()')).prefs, exported.prefs);
   });
 
   await t.test('cross-profile restore ignores student_id, binds to gate.actor(), accepts legacy unversioned backup, and avoids PK collisions', async () => {
@@ -529,7 +553,7 @@ test('PGlite round-trip: export_my_data + restore_my_data (dry-run, replace, mer
       },
     };
     const res = await call(studentB, 'traps.restore_my_data($1::jsonb, $2, $3)', [JSON.stringify(settingsBackup), 'settings', false]);
-    assert.equal(res.counts.prefs, 19);
+    assert.equal(res.counts.prefs, 22);
     assert.equal(res.counts.attempts, 0);
 
     const bAfter = await call(studentB, 'traps.export_my_data()');

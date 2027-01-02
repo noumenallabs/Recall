@@ -177,7 +177,7 @@ export function BulkImportReview({
           ) : null}
 
           <div className="rd-bulk-toggles" role="group" aria-label="Anki import preservation options">
-            <label className="rd-bulk-toggle">
+            <label className="rd-bulk-toggle ui-tactile">
               <input
                 type="checkbox"
                 className="rd-set-anki-checkbox"
@@ -187,7 +187,7 @@ export function BulkImportReview({
               />
               <span>Keep Anki review intervals</span>
             </label>
-            <label className="rd-bulk-toggle">
+            <label className="rd-bulk-toggle ui-tactile">
               <input
                 type="checkbox"
                 className="rd-set-anki-checkbox"

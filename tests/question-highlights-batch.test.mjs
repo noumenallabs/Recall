@@ -197,24 +197,24 @@ test('flushMockSessionHighlights: 0 calls for 0 highlighted items, 1 batch call 
   assert.equal(chunks[1].length, 5);
 });
 
-test('source-level regression guards: ServerMockFlow and useQuestionHighlights use saveQuestionHighlightsBatchAction', () => {
-  const flow = src('components/student/ServerMockFlow.tsx');
-  assert.match(flow, /flushMockSessionHighlights/, 'ServerMockFlow must use flushMockSessionHighlights');
-  assert.match(flow, /saveQuestionHighlightsBatchAction/, 'ServerMockFlow must call saveQuestionHighlightsBatchAction');
+test('source-level regression guards: MockExamRunner and useQuestionHighlights use saveQuestionHighlightsBatchAction', () => {
+  const flow = src('components/student/MockExamRunner.tsx');
+  assert.match(flow, /flushMockSessionHighlights/, 'MockExamRunner must use flushMockSessionHighlights');
+  assert.match(flow, /saveQuestionHighlightsBatchAction/, 'MockExamRunner must call saveQuestionHighlightsBatchAction');
   assert.doesNotMatch(
     flow,
     /Promise\.allSettled[\s\S]{0,400}saveQuestionHighlightsAction/,
-    'ServerMockFlow must not revert to per-item Promise.allSettled saveQuestionHighlightsAction calls',
+    'MockExamRunner must not revert to per-item Promise.allSettled saveQuestionHighlightsAction calls',
   );
   assert.doesNotMatch(
     flow,
     /getQuestionHighlightsAction/,
-    'ServerMockFlow must not issue a separate getQuestionHighlightsAction round trip before saving',
+    'MockExamRunner must not issue a separate getQuestionHighlightsAction round trip before saving',
   );
   assert.match(
     flow,
     /if\s*\(\s*highlightsSaved\s*\)\s*\{\s*clearMockSessionAnnotations\(/,
-    'ServerMockFlow must guard clearMockSessionAnnotations on confirmed batch highlight save',
+    'MockExamRunner must guard clearMockSessionAnnotations on confirmed batch highlight save',
   );
 
   const hook = src('components/student/useQuestionHighlights.ts');

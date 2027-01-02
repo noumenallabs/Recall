@@ -321,7 +321,7 @@ test('bankBuilderCounts batches source counts and bookmark tags into 1 asVerifie
   const fnMatch = trapsSrc.match(/export async function bankBuilderCounts[\s\S]*?\n\}\n/);
   assert.ok(fnMatch, 'bankBuilderCounts must be exported from lib/traps.ts');
   assert.match(fnMatch[0], /asVerifiedPipelinedBatch\(/);
-  assert.match(fnMatch[0], /traps\.bank_pool_source_counts\(\$1::text\[\],\$2,\$3,\$4::text\[\],\$5::text\[\]\)/);
+  assert.match(fnMatch[0], /traps\.bank_pool_source_counts\(\$1::text\[\],\$2,\$3,\$4::text\[\],\$5::text\[\],\$6\)/);
   assert.match(fnMatch[0], /traps\.list_bookmark_tags\(\$1::text\[\],\$2,\$3::text\[\]\)/);
   assert.match(fnMatch[0], /errorCode\(e\)!=='42883'/);
   assert.match(fnMatch[0], /bankSourceCounts\(subjects\)/);

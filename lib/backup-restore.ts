@@ -1,3 +1,4 @@
+import {FOCUS_SUBJECTS} from './focus-subjects';
 import {isValidTimeZone} from './reminder-schedule';
 import {isTextSizePref, isThemePref} from './reading-prefs';
 
@@ -19,6 +20,8 @@ export const BACKUP_ARRAY_DOMAINS = [
   'questionHighlights',
   'bookmarkTags',
   'savedItemTags',
+  'flashcardDecks',
+  'flashcards',
 ] as const;
 
 export type BackupArrayDomain = (typeof BACKUP_ARRAY_DOMAINS)[number];
@@ -43,6 +46,9 @@ export const BACKUP_PREF_KEYS = [
   'onboardingStartedAt',
   'onboardingCompletedAt',
   'onboardingSkippedAt',
+  'focusSubjects',
+  'newReviewMix',
+  'reviewSortOrder',
 ] as const;
 
 export type BackupDomainCounts = {
@@ -56,6 +62,8 @@ export type BackupDomainCounts = {
   questionHighlights: number;
   bookmarkTags: number;
   savedItemTags: number;
+  flashcardDecks: number;
+  flashcards: number;
   prefs: number;
 };
 
@@ -99,6 +107,8 @@ export type BackupParseResult =
       recovery: string;
     };
 
+const NEW_REVIEW_MIXES: readonly string[] = ['due_first', 'new_first', 'interleave'];
+const REVIEW_SORT_ORDERS: readonly string[] = ['due_date', 'shortest_interval', 'most_lapsed', 'most_overdue'];
 const TIME_HHMM = /^([01]\d|2[0-3]):[0-5]\d$/;
 const DATE_ISO = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -355,6 +365,37 @@ function validatePrefsObject(
     }
   }
 
+  if ('focusSubjects' in rawPrefs) {
+    const focus = rawPrefs.focusSubjects;
+    if (
+      focus !== null &&
+      (!Array.isArray(focus) || focus.some((s) => typeof s !== 'string' || !(FOCUS_SUBJECTS as readonly string[]).includes(s)))
+    ) {
+      return {ok: false, error: 'Backup preference "focusSubjects" must be null or a list of NEET-PG subjects.'};
+    }
+    out.focusSubjects = focus;
+    count += 1;
+  }
+
+  if ('newReviewMix' in rawPrefs && rawPrefs.newReviewMix !== null && rawPrefs.newReviewMix !== undefined) {
+    if (!NEW_REVIEW_MIXES.includes(rawPrefs.newReviewMix as string)) {
+      return {ok: false, error: 'Backup preference "newReviewMix" must be "due_first", "new_first", or "interleave".'};
+    }
+    out.newReviewMix = rawPrefs.newReviewMix;
+    count += 1;
+  }
+
+  if ('reviewSortOrder' in rawPrefs && rawPrefs.reviewSortOrder !== null && rawPrefs.reviewSortOrder !== undefined) {
+    if (!REVIEW_SORT_ORDERS.includes(rawPrefs.reviewSortOrder as string)) {
+      return {
+        ok: false,
+        error: 'Backup preference "reviewSortOrder" must be "due_date", "shortest_interval", "most_lapsed", or "most_overdue".',
+      };
+    }
+    out.reviewSortOrder = rawPrefs.reviewSortOrder;
+    count += 1;
+  }
+
   return {ok: true, sanitized: out, count};
 }
 
@@ -504,6 +545,7 @@ export function formatRestoreSummaryText(result: BackupRestoreResult): string {
   if (counts.questionHighlights > 0) parts.push(`${counts.questionHighlights} ${counts.questionHighlights === 1 ? 'highlight' : 'highlights'}`);
   if (counts.bookmarkTags > 0) parts.push(`${counts.bookmarkTags} bookmark ${counts.bookmarkTags === 1 ? 'tag' : 'tags'}`);
   if (counts.savedItemTags > 0) parts.push(`${counts.savedItemTags} saved ${counts.savedItemTags === 1 ? 'tag' : 'tags'}`);
+  if (counts.flashcards > 0) parts.push(`${counts.flashcards} ${counts.flashcards === 1 ? 'flashcard' : 'flashcards'}`);
   if (counts.prefs > 0) parts.push(`${counts.prefs} ${counts.prefs === 1 ? 'preference' : 'preferences'}`);
 
   const base = parts.length > 0 ? `Restored ${parts.join(', ')}.` : 'Backup applied. No new records needed updating.';

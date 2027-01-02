@@ -252,7 +252,7 @@ export function BackupRestorePanel() {
               </span>
               <button
                 type="button"
-                className="rd-set-restore-change"
+                className="rd-set-restore-change ui-tactile"
                 disabled={validating || restoring}
                 onClick={openFilePicker}
               >
@@ -282,6 +282,12 @@ export function BackupRestorePanel() {
                 ? ` · ${fmtCount(preview.counts.diagnostics)} ${preview.counts.diagnostics === 1 ? 'diagnostic' : 'diagnostics'}`
                 : ''}
             </div>
+            {preview.counts.flashcards > 0 ? (
+              <div>
+                {fmtCount(preview.counts.flashcards)} {preview.counts.flashcards === 1 ? 'flashcard' : 'flashcards'} in{' '}
+                {fmtCount(preview.counts.flashcardDecks)} {preview.counts.flashcardDecks === 1 ? 'deck' : 'decks'}
+              </div>
+            ) : null}
             <div>{fmtCount(preview.counts.prefs)} study {preview.counts.prefs === 1 ? 'preference' : 'preferences'}</div>
             {preview.skipped.total > 0 ? (
               <div className="rd-set-restore-counts__warn">
@@ -297,13 +303,13 @@ export function BackupRestorePanel() {
               return (
                 <label
                   key={opt.id}
-                  className={`rd-set-restore-mode${checked ? ' rd-set-restore-mode--selected' : ''}`}
+                  className={`rd-set-restore-mode ui-tactile${checked ? ' rd-set-restore-mode--selected' : ''}`}
                 >
                   <input
                     type="radio"
                     name="restore_mode"
                     value={opt.id}
-                    className="rd-set-restore-radio"
+                    className="rd-set-restore-radio ui-tactile"
                     checked={checked}
                     disabled={restoring}
                     onChange={() => {
@@ -322,7 +328,7 @@ export function BackupRestorePanel() {
           </fieldset>
 
           {mode === 'replace' ? (
-            <label className="rd-set-restore-confirm">
+            <label className="rd-set-restore-confirm ui-tactile">
               <input
                 type="checkbox"
                 className="rd-set-anki-checkbox"

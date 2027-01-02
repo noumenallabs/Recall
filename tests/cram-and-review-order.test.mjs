@@ -210,13 +210,13 @@ describe('cram mode and review order (database)', async () => {
     }
 
     const counts3 = await asStudent(db, studentId, async (tx) =>
-      (await tx.query("select traps.bank_pool_source_counts(null, null, 'any', null, 3) as r")).rows[0].r,
+      (await tx.query("select traps.bank_pool_source_counts(null, null, 'any', null, p_due_days => 3) as r")).rows[0].r,
     );
     const counts7 = await asStudent(db, studentId, async (tx) =>
-      (await tx.query("select traps.bank_pool_source_counts(null, null, 'any', null, 7) as r")).rows[0].r,
+      (await tx.query("select traps.bank_pool_source_counts(null, null, 'any', null, p_due_days => 7) as r")).rows[0].r,
     );
     const counts14 = await asStudent(db, studentId, async (tx) =>
-      (await tx.query("select traps.bank_pool_source_counts(null, null, 'any', null, 14) as r")).rows[0].r,
+      (await tx.query("select traps.bank_pool_source_counts(null, null, 'any', null, p_due_days => 14) as r")).rows[0].r,
     );
 
     assert.equal(counts3.due_week, 1);
@@ -224,10 +224,10 @@ describe('cram mode and review order (database)', async () => {
     assert.equal(counts14.due_week, 3);
 
     const page3 = await asStudent(db, studentId, async (tx) =>
-      (await tx.query("select traps.bank_page(null, null, array['due_week'], 'any', '0123456789abcdef0123456789abcdef', null, null, 10, null, 3) as r")).rows[0].r,
+      (await tx.query("select traps.bank_page(null, null, array['due_week'], 'any', '0123456789abcdef0123456789abcdef', null, null, 10, null, p_due_days => 3) as r")).rows[0].r,
     );
     const page14 = await asStudent(db, studentId, async (tx) =>
-      (await tx.query("select traps.bank_page(null, null, array['due_week'], 'any', '0123456789abcdef0123456789abcdef', null, null, 10, null, 14) as r")).rows[0].r,
+      (await tx.query("select traps.bank_page(null, null, array['due_week'], 'any', '0123456789abcdef0123456789abcdef', null, null, 10, null, p_due_days => 14) as r")).rows[0].r,
     );
     assert.equal(page3.items.length, 1);
     assert.equal(page14.items.length, 3);
@@ -236,7 +236,7 @@ describe('cram mode and review order (database)', async () => {
     const created = await asStudent(db, studentId, async (tx) =>
       (
         await tx.query(
-          "select traps.create_custom_run(null, array['due_week'], 'any', 20, '0123456789abcdef0123456789abcdef', null, true, 14) as r",
+          "select traps.create_custom_run(null, array['due_week'], 'any', 20, '0123456789abcdef0123456789abcdef', null, p_cram => true, p_due_days => 14) as r",
         )
       ).rows[0].r,
     );
@@ -282,7 +282,7 @@ describe('cram mode and review order (database)', async () => {
     const setOrder = async (mix, sort) =>
       asStudent(db, studentId, async (tx) => {
         await tx.query(
-          "select traps.set_prefs('neetpg', false, null, 'Asia/Kolkata', false, 'email', 4, 4, 90, 8, 'suspend', true, 'system', 'm', $1, $2)",
+          "select traps.set_prefs('neetpg', false, null, 'Asia/Kolkata', false, 'email', 4, 4, 90, 8, 'suspend', true, 'system', 'm', p_new_review_mix => $1, p_review_sort_order => $2)",
           [mix, sort],
         );
         return (await tx.query('select traps.daily_set(false) as r')).rows[0].r;

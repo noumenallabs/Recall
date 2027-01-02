@@ -95,7 +95,7 @@ export function AnkiExportPanel({
                   <span className="rd-set-anki-subrow__hint">Applies to Saved bookmarks only</span>
                   <select
                     aria-label="Bookmark tags filter"
-                    className="rd-set-anki-subrow__select"
+                    className="rd-set-anki-subrow__select ui-tactile"
                     value={bookmarkTag}
                     onChange={(e) => onBookmarkTagChange(e.target.value)}
                   >
@@ -135,7 +135,7 @@ export function AnkiExportPanel({
       </div>
 
       <div className="rd-set-anki-options" role="group" aria-label="Anki .apkg export options">
-        <label className="rd-set-anki-option">
+        <label className="rd-set-anki-option ui-tactile">
           <input
             type="checkbox"
             className="rd-set-anki-checkbox"
@@ -144,7 +144,7 @@ export function AnkiExportPanel({
           />
           <span className="rd-set-anki-pool__label">Organize into subject subdecks</span>
         </label>
-        <label className="rd-set-anki-option">
+        <label className="rd-set-anki-option ui-tactile">
           <input
             type="checkbox"
             className="rd-set-anki-checkbox"
@@ -168,7 +168,7 @@ export function AnkiExportPanel({
               <span>{countError}</span>
               <button
                 type="button"
-                className="rd-set-anki-retry"
+                className="rd-set-anki-retry ui-tactile"
                 onClick={onRetryCount}
               >
                 Retry
@@ -243,7 +243,7 @@ export function AnkiExportPanel({
             {notice.retryFormat === 'apkg' ? (
               <button
                 type="button"
-                className="rd-set-anki-banner__retry"
+                className="rd-set-anki-banner__retry ui-tactile"
                 disabled={exportDisabled}
                 onClick={onExportApkg}
               >

@@ -1090,7 +1090,7 @@ export function SetBuilder({
                     <li key={entry.id} className="rd-builder-topics__item">
                       <button
                         type="button"
-                        className="rd-builder-topics__option"
+                        className="rd-builder-topics__option ui-tactile"
                         disabled={atConceptCap}
                         onClick={() => addConcept(entry)}
                       >

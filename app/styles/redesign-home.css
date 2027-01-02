@@ -1105,8 +1105,10 @@ main:has(.h2-home) {
   cursor: pointer;
 }
 
-.focus-subjects__preset:hover:not(:disabled) {
-  color: var(--accent);
+@media (hover: hover) {
+  .focus-subjects__preset:hover:not(:disabled) {
+    color: var(--accent);
+  }
 }
 
 .focus-subjects__preset[data-active="true"] {

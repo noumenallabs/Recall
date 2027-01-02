@@ -366,3 +366,15 @@ export const DAILY_ITEMS: QuizItem[] = [SPHERULES, VANCOMYCIN, PSEUDOMONAS, ORS,
 export const BASELINE_ITEMS: QuizItem[] = [ORS, HELIUM, GLUT, SPHERULES, VANCOMYCIN, PSEUDOMONAS, LYMPH_DRAINAGE].map(asQuiz);
 export const HOOK_ITEMS: QuizItem[] = [THORACIC_DUCT].map(asQuiz);
 export const BLIND_ITEMS: QuizItem[] = [VANCOMYCIN, THORACIC_DUCT, GLUT].map(asQuiz);
+
+// Flashcards are not part of the video: the lists are empty and changes say so.
+const noFlashcards = async () => ({ok: false as const, message: 'Flashcards are not available in this preview.'});
+export const listFlashcardDecksAction = async () => ok({decks: [], totalCards: 0, totalDue: 0});
+export const listFlashcardsAction = async () => ok({cards: [], totalMatching: 0, hasMore: false});
+export const createFlashcardDeckAction = noFlashcards;
+export const renameFlashcardDeckAction = noFlashcards;
+export const deleteFlashcardDeckAction = noFlashcards;
+export const createFlashcardAction = noFlashcards;
+export const updateFlashcardAction = noFlashcards;
+export const deleteFlashcardAction = noFlashcards;
+export const reviewFlashcardAction = noFlashcards;

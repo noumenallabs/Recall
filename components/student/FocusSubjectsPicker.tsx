@@ -76,7 +76,7 @@ export function FocusSubjectsPicker({
               <button
                 key={preset.id}
                 type="button"
-                className="focus-subjects__preset"
+                className="focus-subjects__preset ui-tactile"
                 aria-pressed={isActive}
                 data-active={isActive ? 'true' : 'false'}
                 disabled={disabled}
@@ -100,7 +100,7 @@ export function FocusSubjectsPicker({
           const isSelected = selectedSet.has(subject);
           if (!hydrated && inputName) {
             return (
-              <label key={subject} className="focus-subjects__nojs-chip">
+              <label key={subject} className="focus-subjects__nojs-chip ui-tactile">
                 <input
                   type="checkbox"
                   name={inputName}

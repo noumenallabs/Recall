@@ -155,7 +155,7 @@ export function FlashcardReviewSession({
   return (
     <section className="fc-review" aria-label={`Reviewing ${deckName}`} data-flashcard-review="true">
       <div className="fc-review__top">
-        <button type="button" className="fc-review__back" onClick={onExit}>
+        <button type="button" className="fc-review__back ui-tactile" onClick={onExit}>
           <ChevronLeft size={16} aria-hidden="true" />
           <span>Decks</span>
         </button>
@@ -246,7 +246,7 @@ export function FlashcardReviewSession({
                 <button
                   key={r.value}
                   type="button"
-                  className={`fc-rate-btn fc-rate-btn--${r.tone}`}
+                  className={`fc-rate-btn ui-tactile fc-rate-btn--${r.tone}`}
                   disabled={busy}
                   onClick={() => void handleRate(r.value)}
                 >

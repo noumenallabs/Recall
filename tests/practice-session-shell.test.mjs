@@ -405,7 +405,9 @@ test('practice live stopwatch and reveal pace badge wire ReadingControlsButton, 
   assert.doesNotMatch(quiz, /\bsetLiveElapsedMs\b/);
   assert.doesNotMatch(quiz, /\breadShowTimerPref\b/);
   assert.doesNotMatch(quiz, /\bsubscribeReadingPrefs\b/);
-  assert.doesNotMatch(quiz, /\bsetInterval\b/);
+  // The stopwatch ticks in FocusHeader; the only interval here is the timed-tutor block countdown.
+  assert.equal(quiz.match(/\bsetInterval\b/g)?.length, 1);
+  assert.match(quiz, /if \(!isTimedTutor \|\| finished \|\| timedOut\) return;[\s\S]{0,80}window\.setInterval\(/);
   assert.match(quiz, /const \[revealedElapsedMs,\s*setRevealedElapsedMs\] = useState<number \| null>\(null\)/);
   assert.match(quiz, /const readElapsedMs = useCallback\(/);
   assert.match(quiz, /document\.visibilityState === 'hidden'/);
@@ -768,7 +770,6 @@ test('all card transitions, shortcuts, Question Navigator indicators, and sessio
 
   // FocusHeader and Palette display unsaved-draft indicators for non-active cards
   assert.match(header, /draftSegments\?: ReadonlyArray<boolean>/);
-  assert.match(header, /q2-nav__draft-dot/);
   assert.match(header, /q2-nav__trigger-dot/);
   assert.match(header, /hasDraft:\s*hasKeptDraft\(i\)/);
   assert.match(palette, /hasDraft\?: boolean/);

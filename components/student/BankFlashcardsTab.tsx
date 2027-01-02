@@ -505,7 +505,7 @@ export function BankFlashcardsTab({
                       <div className="fc-deck-card__head">
                         <button
                           type="button"
-                          className="fc-deck-card__title-btn"
+                          className="fc-deck-card__title-btn ui-tactile"
                           aria-pressed={isSelected}
                           onClick={() => setActiveDeckId((prev) => (prev === deck.id ? null : deck.id))}
                         >
@@ -538,7 +538,7 @@ export function BankFlashcardsTab({
                           <a
                             href={`/settings/export/anki?deckId=${encodeURIComponent(deck.id)}`}
                             download
-                            className="fc-icon-link"
+                            className="fc-icon-link ui-tactile"
                             aria-label={`Export ${deck.name} as Anki .apkg`}
                             title="Export .apkg"
                           >
@@ -549,7 +549,7 @@ export function BankFlashcardsTab({
 
                         <button
                           type="button"
-                          className="fc-icon-btn"
+                          className="fc-icon-btn ui-tactile"
                           aria-label={`Rename ${deck.name}`}
                           onClick={() => {
                             setRenamingDeckId(deck.id);
@@ -562,7 +562,7 @@ export function BankFlashcardsTab({
 
                         <button
                           type="button"
-                          className="fc-icon-btn fc-icon-btn--danger"
+                          className="fc-icon-btn ui-tactile fc-icon-btn--danger"
                           aria-label={`Delete ${deck.name}`}
                           onClick={() => {
                             setConfirmDeleteDeckId((prev) => (prev === deck.id ? null : deck.id));
@@ -685,7 +685,7 @@ export function BankFlashcardsTab({
                       <div className="fc-card-row__actions">
                         <button
                           type="button"
-                          className="fc-icon-btn"
+                          className="fc-icon-btn ui-tactile"
                           aria-label="Edit flashcard"
                           onClick={() => {
                             setEditingCard(card);
@@ -696,7 +696,7 @@ export function BankFlashcardsTab({
                         </button>
                         <button
                           type="button"
-                          className="fc-icon-btn fc-icon-btn--danger"
+                          className="fc-icon-btn ui-tactile fc-icon-btn--danger"
                           aria-label="Delete flashcard"
                           onClick={() => void handleDeleteCard(card)}
                         >
