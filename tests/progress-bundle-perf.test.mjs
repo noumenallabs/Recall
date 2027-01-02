@@ -567,13 +567,16 @@ test('progress_bundle consolidation & subject_readiness inversion: parity, EXPLA
       `heavy(1000Q/2000A) progress_bundle p50: ${baseHeavyP50.toFixed(2)}ms -> ${optHeavyP50.toFixed(2)}ms (${(baseHeavyP50 / optHeavyP50).toFixed(2)}x)`,
     );
 
-    assert.ok(
-      optSeededP50 < baseSeededP50,
-      `expected seeded progress_bundle p50 (${optSeededP50.toFixed(2)}ms) < baseline (${baseSeededP50.toFixed(2)}ms)`,
-    );
-    assert.ok(
-      optHeavyP50 < baseHeavyP50,
-      `expected heavy progress_bundle p50 (${optHeavyP50.toFixed(2)}ms) < baseline (${baseHeavyP50.toFixed(2)}ms)`,
-    );
+    // Wall-clock comparisons run only under `npm run test:bench`; the plan and buffer checks above always run.
+    if (process.env.RECALL_BENCH === '1') {
+      assert.ok(
+        optSeededP50 < baseSeededP50,
+        `expected seeded progress_bundle p50 (${optSeededP50.toFixed(2)}ms) < baseline (${baseSeededP50.toFixed(2)}ms)`,
+      );
+      assert.ok(
+        optHeavyP50 < baseHeavyP50,
+        `expected heavy progress_bundle p50 (${optHeavyP50.toFixed(2)}ms) < baseline (${baseHeavyP50.toFixed(2)}ms)`,
+      );
+    }
   });
 });
