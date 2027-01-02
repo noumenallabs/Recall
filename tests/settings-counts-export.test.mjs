@@ -5,26 +5,40 @@ import {readdir, readFile} from 'node:fs/promises';
 import {registerHooks} from 'node:module';
 import {test} from 'node:test';
 import {buildAnkiTsv} from '../lib/calibration.mjs';
+import {ANKI_COUNT_DEBOUNCE_MS, buildAnkiCountCacheKey} from '../lib/anki-export.ts';
 
 const DENIED = {code: '42501'};
+const UNDEFINED_FUNCTION = {code: '42883'};
 
 const routeMockState = {
   exportItems: null,
   exportError: null,
-  lastArgs: null,
+  exportCount: null,
+  exportCountError: null,
+  lastItemsArgs: null,
+  lastCountArgs: null,
+  itemsCalls: 0,
+  countCalls: 0,
 };
 
 globalThis.__RECALL_ANKI_ROUTE_TEST__ = {
   errorCode: (err) => (typeof err === 'object' && err && typeof err.code === 'string' ? err.code : undefined),
   ankiExportItems: async (opts) => {
-    routeMockState.lastArgs = opts;
+    routeMockState.itemsCalls += 1;
+    routeMockState.lastItemsArgs = opts;
     if (routeMockState.exportError) throw routeMockState.exportError;
     return routeMockState.exportItems;
+  },
+  ankiExportCount: async (opts) => {
+    routeMockState.countCalls += 1;
+    routeMockState.lastCountArgs = opts;
+    if (routeMockState.exportCountError) throw routeMockState.exportCountError;
+    return routeMockState.exportCount;
   },
 };
 
 const VIRTUAL_MODULES = {
-  'virtual:anki-route-traps': 'export const {errorCode, ankiExportItems} = globalThis.__RECALL_ANKI_ROUTE_TEST__;',
+  'virtual:anki-route-traps': 'export const {errorCode, ankiExportItems, ankiExportCount} = globalThis.__RECALL_ANKI_ROUTE_TEST__;',
 };
 
 registerHooks({
@@ -85,8 +99,13 @@ const SAMPLE_CONCEPTS = [
 test('/settings/export/anki route serves TSV, APKG, and count with pool/subject/tag filters and auth guards', async (t) => {
   t.beforeEach(() => {
     routeMockState.exportError = null;
-    routeMockState.lastArgs = null;
+    routeMockState.exportCountError = null;
+    routeMockState.lastItemsArgs = null;
+    routeMockState.lastCountArgs = null;
+    routeMockState.itemsCalls = 0;
+    routeMockState.countCalls = 0;
     routeMockState.exportItems = SAMPLE_CONCEPTS;
+    routeMockState.exportCount = SAMPLE_CONCEPTS.length;
   });
 
   await t.test('returns TSV with headers, card count, and exact buildAnkiTsv output for format=tsv', async () => {
@@ -97,6 +116,8 @@ test('/settings/export/anki route serves TSV, APKG, and count with pool/subject/
     assert.equal(res.headers.get('x-recall-card-count'), '2');
     assert.equal(res.headers.get('cache-control'), 'no-store');
     assert.equal(await res.text(), buildAnkiTsv(SAMPLE_CONCEPTS));
+    assert.equal(routeMockState.itemsCalls, 1);
+    assert.equal(routeMockState.countCalls, 0);
   });
 
   await t.test('returns APKG by default with x-recall-card-count header', async () => {
@@ -108,23 +129,56 @@ test('/settings/export/anki route serves TSV, APKG, and count with pool/subject/
     assert.equal(res.headers.get('cache-control'), 'no-store');
     const buf = Buffer.from(await res.arrayBuffer());
     assert.equal(buf.readUInt32LE(0), 0x04034b50);
+    assert.equal(routeMockState.itemsCalls, 1);
+    assert.equal(routeMockState.countCalls, 0);
   });
 
-  await t.test('parses sources, subjects, tags, and supports format=count', async () => {
+  await t.test('format=count invokes ankiExportCount instead of ankiExportItems and forwards parsed filters', async () => {
+    routeMockState.exportCount = 17;
     const res = await getAnkiExport(
       new Request(
         'http://localhost/settings/export/anki?format=count&sources=confident_miss,noted,saved&subjects=Medicine&tags=preset:high_yield',
       ),
     );
     assert.equal(res.status, 200);
-    assert.equal(res.headers.get('x-recall-card-count'), '2');
-    assert.deepEqual(await res.json(), {count: 2});
-    assert.deepEqual(routeMockState.lastArgs, {
+    assert.equal(res.headers.get('x-recall-card-count'), '17');
+    assert.equal(res.headers.get('cache-control'), 'no-store');
+    assert.deepEqual(await res.json(), {count: 17});
+    assert.equal(routeMockState.countCalls, 1);
+    assert.equal(routeMockState.itemsCalls, 0);
+    assert.deepEqual(routeMockState.lastCountArgs, {
       sources: ['confident_miss', 'noted', 'saved'],
       subjects: ['Medicine'],
       savedTags: ['preset:high_yield'],
       limit: 2000,
     });
+  });
+
+  await t.test('format=count falls back to ankiExportItems when ankiExportCount returns null or throws 42883', async () => {
+    // optionalRpc returns null on 42883 during rolling deploy
+    routeMockState.exportCount = null;
+    const rNullFallback = await getAnkiExport(
+      new Request('http://localhost/settings/export/anki?format=count&sources=traps,saved'),
+    );
+    assert.equal(rNullFallback.status, 200);
+    assert.equal(rNullFallback.headers.get('x-recall-card-count'), '2');
+    assert.equal(rNullFallback.headers.get('cache-control'), 'no-store');
+    assert.deepEqual(await rNullFallback.json(), {count: 2});
+    assert.equal(routeMockState.countCalls, 1);
+    assert.equal(routeMockState.itemsCalls, 1);
+
+    // Direct 42883 throw also falls back safely
+    routeMockState.countCalls = 0;
+    routeMockState.itemsCalls = 0;
+    routeMockState.exportCountError = Object.assign(new Error('function does not exist'), UNDEFINED_FUNCTION);
+    const rErrFallback = await getAnkiExport(
+      new Request('http://localhost/settings/export/anki?format=count&sources=traps'),
+    );
+    assert.equal(rErrFallback.status, 200);
+    assert.equal(rErrFallback.headers.get('x-recall-card-count'), '2');
+    assert.deepEqual(await rErrFallback.json(), {count: 2});
+    assert.equal(routeMockState.countCalls, 1);
+    assert.equal(routeMockState.itemsCalls, 1);
   });
 
   await t.test('rejects unsupported formats and invalid sources with 400', async () => {
@@ -135,26 +189,79 @@ test('/settings/export/anki route serves TSV, APKG, and count with pool/subject/
     const badSrc = await getAnkiExport(new Request('http://localhost/settings/export/anki?sources=unseen'));
     assert.equal(badSrc.status, 400);
     assert.equal(badSrc.headers.get('cache-control'), 'no-store');
+
+    const badCountSrc = await getAnkiExport(
+      new Request('http://localhost/settings/export/anki?format=count&sources=unseen'),
+    );
+    assert.equal(badCountSrc.status, 400);
+    assert.equal(badCountSrc.headers.get('cache-control'), 'no-store');
   });
 
-  await t.test('returns 404 for 42501 non-students or signed-out null export items, and rethrows backend outages', async () => {
+  await t.test('returns 404 for 42501 non-students or signed-out null responses, and rethrows backend outages', async () => {
     routeMockState.exportError = Object.assign(new Error('not permitted'), DENIED);
     const rRev = await getAnkiExport(new Request('http://localhost/settings/export/anki?format=tsv'));
     assert.equal(rRev.status, 404);
     assert.equal(rRev.headers.get('cache-control'), 'no-store');
 
+    routeMockState.exportCountError = Object.assign(new Error('not permitted'), DENIED);
+    routeMockState.itemsCalls = 0;
+    const rCountRev = await getAnkiExport(new Request('http://localhost/settings/export/anki?format=count'));
+    assert.equal(rCountRev.status, 404);
+    assert.equal(rCountRev.headers.get('cache-control'), 'no-store');
+    assert.equal(routeMockState.itemsCalls, 0);
+
     routeMockState.exportError = null;
+    routeMockState.exportCountError = null;
     routeMockState.exportItems = null;
+    routeMockState.exportCount = null;
     const rNull = await getAnkiExport(new Request('http://localhost/settings/export/anki?format=tsv'));
     assert.equal(rNull.status, 404);
     assert.equal(rNull.headers.get('cache-control'), 'no-store');
+
+    const rCountNull = await getAnkiExport(new Request('http://localhost/settings/export/anki?format=count'));
+    assert.equal(rCountNull.status, 404);
+    assert.equal(rCountNull.headers.get('cache-control'), 'no-store');
 
     routeMockState.exportError = new Error('reviewDb outage');
     await assert.rejects(
       () => getAnkiExport(new Request('http://localhost/settings/export/anki?format=tsv')),
       /reviewDb outage/,
     );
+
+    routeMockState.exportCountError = new Error('count db outage');
+    await assert.rejects(
+      () => getAnkiExport(new Request('http://localhost/settings/export/anki?format=count')),
+      /count db outage/,
+    );
   });
+});
+
+test('Anki filter count cache key normalizes pool order and SettingsForm debounces + caches format=count', () => {
+  assert.equal(ANKI_COUNT_DEBOUNCE_MS, 150);
+  const k1 = buildAnkiCountCacheKey({
+    sources: ['noted', 'traps', 'saved', 'traps'],
+    subject: 'Medicine',
+    bookmarkTag: 'preset:high_yield',
+  });
+  const k2 = buildAnkiCountCacheKey({
+    sources: ['traps', 'saved', 'noted'],
+    subject: 'Medicine',
+    bookmarkTag: 'preset:high_yield',
+  });
+  assert.equal(k1, k2);
+  assert.equal(k1, 'sources=traps%2Csaved%2Cnoted&subjects=Medicine&tags=preset%3Ahigh_yield');
+  assert.equal(
+    buildAnkiCountCacheKey({sources: ['wrong', 'confident_miss'], subject: 'all', bookmarkTag: 'all'}),
+    'sources=confident_miss%2Cwrong',
+  );
+
+  const formSrc = readFileSync(new URL('../components/student/SettingsForm.tsx', import.meta.url), 'utf8');
+  assert.match(formSrc, /ANKI_COUNT_DEBOUNCE_MS/);
+  assert.match(formSrc, /buildAnkiCountCacheKey/);
+  assert.match(formSrc, /ankiCountCacheRef\.current\.clear\(\)/);
+  assert.match(formSrc, /window\.setTimeout\(/);
+  assert.match(formSrc, /window\.clearTimeout\(/);
+  assert.match(formSrc, /controller\.abort\(\)/);
 });
 
 test('static contract: /settings page uses settingsCounts() and never calls overview() or suspendedItems()', () => {
@@ -422,13 +529,230 @@ test('traps.settings_counts() parity, role guards, and PGlite payload/latency be
     await call(student, 'traps.unsuspend_item($1::uuid)', [itemIds['SC-Q2']]);
     await assertParity(student, {conceptCount: 2, pausedCount: 1});
 
-    // Non-students and wrong pg role are denied for both settings_counts and anki_export_items
+    // Non-students and wrong pg role are denied for settings_counts, anki_export_items, and anki_export_count
     for (const who of [agent, rev1, lead, null]) {
       await assert.rejects(call(who, 'traps.settings_counts()'), DENIED);
       await assert.rejects(call(who, 'traps.anki_export_items()'), DENIED);
+      await assert.rejects(call(who, 'traps.anki_export_count()'), DENIED);
     }
     await assert.rejects(call(student, 'traps.settings_counts()', [], 'recall_agent'), DENIED);
     await assert.rejects(call(student, 'traps.anki_export_items()', [], 'recall_agent'), DENIED);
+    await assert.rejects(call(student, 'traps.anki_export_count()', [], 'recall_agent'), DENIED);
+
+    // Exhaustive parity between traps.anki_export_count() and traps.anki_export_items().length
+    const assertCountParity = async (who, sources, subjects, savedTags, limit = 2000) => {
+      const [items, count] = await Promise.all([
+        call(who, 'traps.anki_export_items($1::text[], $2::text[], $3::text[], $4::int)', [
+          sources,
+          subjects,
+          savedTags,
+          limit,
+        ]),
+        call(who, 'traps.anki_export_count($1::text[], $2::text[], $3::text[], $4::int)', [
+          sources,
+          subjects,
+          savedTags,
+          limit,
+        ]),
+      ]);
+      assert.equal(count, items.length, `parity mismatch for ${JSON.stringify({sources, subjects, savedTags, limit})}`);
+      return count;
+    };
+
+    const filterCases = [
+      [null, null, null, 2000],
+      [[], null, null, 2000],
+      [['traps'], null, null, 2000],
+      [['confident_miss'], null, null, 2000],
+      [['wrong'], null, null, 2000],
+      [['saved'], null, null, 2000],
+      [['noted'], null, null, 2000],
+      [['traps', 'noted'], null, null, 2000],
+      [['confident_miss', 'saved'], null, null, 2000],
+      [['wrong', 'saved', 'noted'], ['Medicine'], null, 2000],
+      [['traps', 'saved'], ['Surgery'], null, 2000],
+      [['saved'], null, ['preset:high_yield'], 2000],
+      [['saved'], null, [customTag.key], 2000],
+      [['saved'], null, ['untagged'], 2000],
+      [['saved'], ['Surgery'], ['untagged'], 2000],
+      [['traps', 'saved'], ['Medicine'], ['preset:high_yield'], 2000],
+      [['traps', 'wrong', 'saved'], null, null, 2],
+      [['traps', 'wrong', 'saved'], null, null, 0],
+    ];
+    for (const [sources, subjects, savedTags, limit] of filterCases) {
+      await assertCountParity(student, sources, subjects, savedTags, limit);
+    }
+    assert.equal(await assertCountParity(otherStudent, null, null, null, 2000), 0);
+
+    // Invalid source and invalid saved tag raise 22023 on anki_export_count
+    await assert.rejects(
+      call(student, 'traps.anki_export_count($1::text[], null, null, 2000)', [['unseen']]),
+      {code: '22023'},
+    );
+    await assert.rejects(
+      call(student, 'traps.anki_export_count($1::text[], null, $2::text[], 2000)', [['saved'], ['not-a-valid-tag']]),
+      {code: '22023'},
+    );
+
+    // Held diagnostic items are excluded equally from anki_export_count and anki_export_items
+    const diagId = crypto.randomUUID();
+    await db.query(
+      `insert into traps.diagnostics (id, student_id, kind, item_ids)
+       values ($1, $2, 'baseline', array[$3::uuid])`,
+      [diagId, student, itemIds['SC-Q1']],
+    );
+    assert.equal(await assertCountParity(student, ['confident_miss', 'wrong', 'saved', 'noted'], null, null, 2000), 2);
+    assert.equal(await assertCountParity(student, ['saved'], null, ['preset:high_yield'], 2000), 0);
+    await db.query('update traps.diagnostics set finished_at = now() where id = $1', [diagId]);
+    assert.equal(await assertCountParity(student, ['confident_miss', 'wrong', 'saved', 'noted'], null, null, 2000), 3);
+  });
+
+  await t.test('benchmark & 2,000-card cap: anki_export_count beats anki_export_items at 1,500 items', async () => {
+    const sAnki = await newId('student');
+
+    // Seed 600 concepts (300 Medicine, 300 Surgery) and 1,500 exportable questions across pools
+    await db.query(
+      `insert into traps.concepts (concept_id, subject, title, aliases)
+       select
+         case when g % 2 = 0 then 'MED' else 'SUR' end || '-anki-' || lpad(g::text, 4, '0'),
+         case when g % 2 = 0 then 'Medicine' else 'Surgery' end,
+         'Anki Bench Concept ' || g,
+         '{}'::text[]
+       from generate_series(1, 600) g
+       on conflict do nothing`,
+    );
+    await db.query(
+      `insert into traps.student_concepts (student_id, concept_id, times_logged)
+       select
+         $1::uuid,
+         case when g % 2 = 0 then 'MED' else 'SUR' end || '-anki-' || lpad(g::text, 4, '0'),
+         (g % 3) + 1
+       from generate_series(1, 600) g`,
+      [sAnki],
+    );
+
+    const {rows: seededQs} = await db.query(
+      `select
+         g,
+         gen_random_uuid() as item_id,
+         gen_random_uuid() as version_id,
+         case when ((g - 1) % 600 + 1) % 2 = 0 then 'MED' else 'SUR' end
+           || '-anki-' || lpad(((g - 1) % 600 + 1)::text, 4, '0') as concept_id
+       from generate_series(1, 1500) g`,
+    );
+    assert.equal(seededQs.length, 1500);
+
+    const qItemIds = seededQs.map((r) => r.item_id);
+    const qVerIds = seededQs.map((r) => r.version_id);
+    const qConceptIds = seededQs.map((r) => r.concept_id);
+    const qNums = seededQs.map((r) => r.g);
+
+    await db.query(
+      `insert into gate.items (id, kind, tier, purpose)
+       select u.item_id, 'question', 'C', 'normal'
+       from unnest($1::uuid[]) u(item_id)`,
+      [qItemIds],
+    );
+    await db.query(
+      `insert into traps.published (item_id, version_id, kind, concept_id, body)
+       select
+         u.item_id,
+         u.version_id,
+         'question',
+         u.concept_id,
+         jsonb_build_object(
+           'itemId', 'ANKI-Q-' || u.g,
+           'conceptId', u.concept_id,
+           'title', 'Anki Bench Q ' || u.g,
+           'stem', 'Clinical vignette for question ' || u.g || '. ' || repeat('Detail sentence. ', 12),
+           'options', jsonb_build_array(
+             jsonb_build_object('text', 'Option A for ' || u.g, 'rationale', 'Rationale A for ' || u.g),
+             jsonb_build_object('text', 'Option B for ' || u.g, 'rationale', 'Rationale B for ' || u.g),
+             jsonb_build_object('text', 'Option C for ' || u.g, 'rationale', 'Rationale C for ' || u.g),
+             jsonb_build_object('text', 'Option D for ' || u.g, 'rationale', 'Rationale D for ' || u.g)
+           ),
+           'answerIndex', 1
+         )
+       from unnest($1::uuid[], $2::uuid[], $3::text[], $4::int[]) u(item_id, version_id, concept_id, g)`,
+      [qItemIds, qVerIds, qConceptIds, qNums],
+    );
+
+    await db.query(
+      `insert into traps.attempts (student_id, item_id, concept_id, chosen, correct, confidence, mode)
+       select
+         $1::uuid,
+         p.item_id,
+         p.concept_id,
+         0,
+         false,
+         case when row_number() over (order by p.item_id) % 3 = 0 then 'sure' else 'unsure' end,
+         'practice'
+       from traps.published p
+       where p.kind = 'question' and p.body->>'itemId' like 'ANKI-Q-%'`,
+      [sAnki],
+    );
+    await db.query(
+      `insert into traps.saved_items (student_id, item_id)
+       select $1::uuid, p.item_id
+       from traps.published p
+       where p.kind = 'question' and p.body->>'itemId' like 'ANKI-Q-%'
+       limit 500`,
+      [sAnki],
+    );
+    await db.query(
+      `insert into traps.question_notes (student_id, item_id, note)
+       select $1::uuid, p.item_id, 'Personal study note for ' || (p.body->>'itemId')
+       from traps.published p
+       where p.kind = 'question' and p.body->>'itemId' like 'ANKI-Q-%'
+       limit 300`,
+      [sAnki],
+    );
+
+    // 2,000-card cap parity: 600 concepts + 1,500 questions = 2,100 eligible, capped at 2,000
+    const cappedCount = await call(sAnki, 'traps.anki_export_count($1::text[], null, null, 2000)', [
+      ['traps', 'confident_miss', 'wrong', 'saved', 'noted'],
+    ]);
+    assert.equal(cappedCount, 2000);
+    const cappedItems = await call(sAnki, 'traps.anki_export_items($1::text[], null, null, 2000)', [
+      ['traps', 'confident_miss', 'wrong', 'saved', 'noted'],
+    ]);
+    assert.equal(cappedItems.length, 2000);
+
+    // 1,500-item benchmark (QBank pools without traps -> exactly 1,500 exportable items)
+    const qbankSources = ['confident_miss', 'wrong', 'saved', 'noted'];
+    await call(sAnki, 'traps.anki_export_items($1::text[], null, null, 2000)', [qbankSources]);
+    await call(sAnki, 'traps.anki_export_count($1::text[], null, null, 2000)', [qbankSources]);
+
+    const runs = 5;
+    let itemsOut = null;
+    const tItems0 = performance.now();
+    for (let i = 0; i < runs; i++) {
+      itemsOut = await call(sAnki, 'traps.anki_export_items($1::text[], null, null, 2000)', [qbankSources]);
+    }
+    const itemsMs = (performance.now() - tItems0) / runs;
+    const itemsBytes = Buffer.byteLength(JSON.stringify(itemsOut), 'utf8');
+
+    let countOut = null;
+    const tCount0 = performance.now();
+    for (let i = 0; i < runs; i++) {
+      countOut = await call(sAnki, 'traps.anki_export_count($1::text[], null, null, 2000)', [qbankSources]);
+    }
+    const countMs = (performance.now() - tCount0) / runs;
+
+    t.diagnostic(
+      `benchmark (1,500 exportable items, ${runs}-run avg): ` +
+      `anki_export_items=${(itemsBytes / 1024).toFixed(1)}KiB / ${itemsMs.toFixed(2)}ms | ` +
+      `anki_export_count=4B / ${countMs.toFixed(2)}ms ` +
+      `(${(itemsMs / countMs).toFixed(1)}x faster)`,
+    );
+
+    assert.equal(countOut, 1500);
+    assert.equal(itemsOut.length, 1500);
+    assert.ok(itemsBytes > 500_000, `expected large JSONB payload (${itemsBytes}B)`);
+    if (process.env.RECALL_BENCH === '1') {
+      assert.ok(countMs < 30, `expected anki_export_count (${countMs.toFixed(2)}ms) < 30ms`);
+      assert.ok(countMs * 5 < itemsMs, `expected anki_export_count (${countMs.toFixed(2)}ms) to be >5x faster than items (${itemsMs.toFixed(2)}ms)`);
+    }
   });
 
   await t.test('benchmark: settings_counts beats overview + suspended_items on 200 concepts, 20 GTs, 40 paused cards', async () => {

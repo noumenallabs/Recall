@@ -1,4 +1,4 @@
-import {ankiExportItems, errorCode} from '../../../../../lib/traps';
+import {ankiExportCount, ankiExportItems, errorCode} from '../../../../../lib/traps';
 import {ApkgError, buildApkgBuffer} from '../../../../../lib/anki-apkg';
 import {buildAnkiTsv} from '../../../../../lib/calibration';
 import {
@@ -23,6 +23,37 @@ export async function GET(request?: Request) {
   }
   const subjects = parseAnkiExportSubjects(searchParams.get('subjects'));
   const savedTags = parseSavedTagsParam(searchParams.get('tags'));
+
+  if (format === 'count') {
+    let count: number | null = null;
+    try {
+      count = await ankiExportCount({
+        sources: parsedSources.sources,
+        subjects,
+        savedTags,
+        limit: MAX_ANKI_EXPORT_CARDS,
+      });
+    } catch (error) {
+      const code = errorCode(error);
+      if (code === '42501') {
+        return new Response('Not found', {status: 404, headers: {'cache-control': 'no-store'}});
+      }
+      if (code !== '42883') {
+        throw error;
+      }
+    }
+    if (typeof count === 'number') {
+      return Response.json(
+        {count},
+        {
+          headers: {
+            'x-recall-card-count': String(count),
+            'cache-control': 'no-store',
+          },
+        },
+      );
+    }
+  }
 
   let items;
   try {

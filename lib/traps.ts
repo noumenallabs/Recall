@@ -191,6 +191,11 @@ export const ankiExportItems=(opts?:{sources?:readonly AnkiExportPool[]|null;sub
   'select traps.anki_export_items($1::text[],$2::text[],$3::text[],$4::int) as r',
   [opts?.sources??null,opts?.subjects??null,opts?.savedTags??null,opts?.limit??2000],
  );
+export const ankiExportCount=(opts?:{sources?:readonly AnkiExportPool[]|null;subjects?:readonly string[]|null;savedTags?:readonly string[]|null;limit?:number})=>
+ optionalRpc<number>(
+  'select traps.anki_export_count($1::text[],$2::text[],$3::text[],$4::int) as r',
+  [opts?.sources??null,opts?.subjects??null,opts?.savedTags??null,opts?.limit??2000],
+ );
 export const receipt=(gt:string)=>rpc<Receipt>('select traps.receipt($1::uuid) as r',[gt]);
 export const nextCard=()=>rpcBox<StudyCard>('select traps.next_card() as r');
 export const hunt=(subject:string,limit=5)=>rpc<HuntItem[]>('select traps.hunt($1,$2) as r',[subject,limit]);
