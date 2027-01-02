@@ -397,24 +397,38 @@ test('practice live stopwatch and reveal pace badge wire ReadingControlsButton, 
   assert.match(readingBtn, /writeShowTimerPref/);
 
   const quiz = src('components/student/QuizFlow.tsx');
-  assert.match(quiz, /useSyncExternalStore\(subscribeReadingPrefs,\s*readShowTimerPref,/);
-  assert.match(quiz, /const \[liveElapsedMs,\s*setLiveElapsedMs\] = useState\(0\)/);
+  assert.doesNotMatch(quiz, /\bliveElapsedMs\b/);
+  assert.doesNotMatch(quiz, /\bsetLiveElapsedMs\b/);
+  assert.doesNotMatch(quiz, /\breadShowTimerPref\b/);
+  assert.doesNotMatch(quiz, /\bsubscribeReadingPrefs\b/);
+  assert.doesNotMatch(quiz, /\bsetInterval\b/);
   assert.match(quiz, /const \[revealedElapsedMs,\s*setRevealedElapsedMs\] = useState<number \| null>\(null\)/);
-  assert.match(quiz, /if \(!questionActive \|\| !showTimer\) return;/);
+  assert.match(quiz, /const readElapsedMs = useCallback\(/);
   assert.match(quiz, /document\.visibilityState === 'hidden'/);
   assert.match(quiz, /setRevealedElapsedMs\(elapsedMs\)/);
-  assert.match(quiz, /elapsedMs=\{showTimer \? \(reveal \? \(revealedElapsedMs \?\? liveElapsedMs\) : liveElapsedMs\) : null\}/);
+  assert.match(
+    quiz,
+    /liveTimer=\{\{[\s\S]*readElapsedMs,[\s\S]*running:\s*questionActive,[\s\S]*frozenElapsedMs:\s*reveal \? revealedElapsedMs : null,[\s\S]*resetKey:/,
+  );
   assert.match(quiz, /targetSeconds=\{getTargetSeconds\(exam\)\}/);
   assert.match(quiz, /revealedElapsedMs=\{revealedElapsedMs\}/);
 
   const shell = src('components/student/PracticeSessionShell.tsx');
   assert.match(shell, /elapsedMs\?:\s*number \| null/);
+  assert.match(shell, /liveTimer\?:\s*FocusHeaderLiveTimer/);
   assert.match(shell, /targetSeconds\?:\s*number/);
   assert.match(shell, /revealedElapsedMs\?:\s*number \| null/);
-  assert.match(shell, /<FocusHeader[\s\S]*elapsedMs=\{elapsedMs\}[\s\S]*targetSeconds=\{targetSeconds\}/);
+  assert.match(
+    shell,
+    /<FocusHeader[\s\S]*elapsedMs=\{elapsedMs\}[\s\S]*liveTimer=\{liveTimer\}[\s\S]*targetSeconds=\{targetSeconds\}/,
+  );
   assert.match(shell, /<QuestionView[\s\S]*elapsedMs=\{revealedElapsedMs\}/);
 
   const header = src('components/student/FocusHeader.tsx');
+  assert.match(header, /export function LiveStopwatchPill\(/);
+  assert.match(header, /useSyncExternalStore\(subscribeReadingPrefs,\s*readShowTimerPref,/);
+  assert.match(header, /setInterval\(syncElapsed,\s*1000\)/);
+  assert.match(header, /document\.visibilityState === 'hidden'/);
   assert.match(header, /formatQuestionDuration/);
   assert.match(header, /className="q2-header__timer ui-num"/);
   assert.match(header, /data-overtime=\{isOvertime \? 'true' : undefined\}/);
@@ -423,6 +437,14 @@ test('practice live stopwatch and reveal pace badge wire ReadingControlsButton, 
   assert.match(qv, /formatPaceBadge\(elapsedMs,\s*getTargetSeconds\(exam\)/);
   assert.match(qv, /className="mp-review-badge q2-pace-badge ui-small ui-num"/);
   assert.match(qv, /data-pace=\{paceBadge\.pace\}/);
+});
+
+test('useReviewShortcuts stabilizes window keydown listener with ref-backed state and [options.enabled] deps', () => {
+  const reviewHook = src('components/student/useReviewShortcuts.ts');
+  assert.match(reviewHook, /useRef\(\{options,\s*shortcutsEnabled\}\)/);
+  assert.match(reviewHook, /latestRef\.current = \{options,\s*shortcutsEnabled\}/);
+  assert.match(reviewHook, /window\.addEventListener\('keydown',\s*onKeyDown\)/);
+  assert.match(reviewHook, /return \(\) => window\.removeEventListener\('keydown',\s*onKeyDown\);\s*\}, \[options\.enabled\]\);/);
 });
 
 test('Sheet supports cancelable beforeClose on closeDialog and native dialog onCancel', () => {

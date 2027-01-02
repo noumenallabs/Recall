@@ -1,9 +1,10 @@
 'use client';
 
-import {useEffect, useId, useLayoutEffect, useRef, useState, type MouseEvent} from 'react';
+import {useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type MouseEvent} from 'react';
 import Link from 'next/link';
 import {ChevronDown, Timer, X} from 'lucide-react';
 import {clampElapsedMs, formatQuestionDuration} from '../../lib/pacing';
+import {readShowTimerPref, subscribeReadingPrefs} from '../../lib/reading-prefs';
 import type {SessionMode} from '../svg/ExamPrimitives';
 import {Palette, type PaletteItem} from '../ui/Palette';
 import {Sheet} from '../ui/Sheet';
@@ -12,7 +13,110 @@ import {ReadingControlsButton} from './ReadingControlsButton';
 
 export type FocusSegmentState = 'done' | 'current' | 'todo';
 
+export type FocusHeaderLiveTimer = {
+  /** Reads the current accumulated elapsed time in ms from the caller's single source of truth. */
+  readElapsedMs: () => number;
+  /** True while the question is actively accumulating time. */
+  running: boolean;
+  /** Frozen elapsed time in ms for revealed cards (null when active or unmeasured). */
+  frozenElapsedMs: number | null;
+  /** Changes whenever the stopwatch should immediately re-sync (e.g. question switch or undo). */
+  resetKey: string | number;
+};
+
 const NAV_SHEET_FALLBACK_FOCUS = ['.q2-header__count-trigger', 'main', '[role="main"]', 'h1'] as const;
+const getServerShowTimer = () => true;
+
+function StopwatchPill({
+  elapsedMs,
+  targetSeconds,
+}: {
+  elapsedMs?: number | null;
+  targetSeconds?: number;
+}) {
+  const clampedElapsedMs = clampElapsedMs(elapsedMs);
+  const timerLabel = clampedElapsedMs !== null ? formatQuestionDuration(clampedElapsedMs) : null;
+  if (!timerLabel) return null;
+  const isOvertime =
+    clampedElapsedMs !== null &&
+    typeof targetSeconds === 'number' &&
+    targetSeconds > 0 &&
+    clampedElapsedMs > targetSeconds * 1000;
+  return (
+    <span
+      className="q2-header__timer ui-num"
+      data-overtime={isOvertime ? 'true' : undefined}
+      aria-label={`Question time ${timerLabel}${isOvertime ? ', over target pace' : ''}`}
+    >
+      <Timer size={13} strokeWidth={2} aria-hidden="true" focusable="false" />
+      <span>{timerLabel}</span>
+    </span>
+  );
+}
+
+/**
+ * Isolated 1-second stopwatch leaf so active question ticks and showTimer preference changes
+ * never re-render FocusHeader, PracticeSessionShell, or QuizFlow.
+ */
+export function LiveStopwatchPill({
+  readElapsedMs,
+  running,
+  frozenElapsedMs,
+  resetKey,
+  targetSeconds,
+}: FocusHeaderLiveTimer & {targetSeconds?: number}) {
+  const showTimer = useSyncExternalStore(subscribeReadingPrefs, readShowTimerPref, getServerShowTimer);
+  const [displayElapsedMs, setDisplayElapsedMs] = useState<number | null>(() =>
+    !running && frozenElapsedMs !== null ? clampElapsedMs(frozenElapsedMs) : clampElapsedMs(readElapsedMs()),
+  );
+
+  useEffect(() => {
+    if (!showTimer) return;
+    if (!running) {
+      setDisplayElapsedMs(clampElapsedMs(frozenElapsedMs !== null ? frozenElapsedMs : readElapsedMs()));
+      return;
+    }
+
+    const syncElapsed = () => {
+      setDisplayElapsedMs(clampElapsedMs(readElapsedMs()) ?? 0);
+    };
+    let intervalId: ReturnType<typeof setInterval> | null = null;
+    const startTick = () => {
+      if (intervalId !== null) return;
+      syncElapsed();
+      intervalId = setInterval(syncElapsed, 1000);
+    };
+    const stopTick = () => {
+      if (intervalId !== null) {
+        clearInterval(intervalId);
+        intervalId = null;
+      }
+    };
+
+    if (typeof document === 'undefined' || document.visibilityState !== 'hidden') {
+      startTick();
+    } else {
+      syncElapsed();
+    }
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+        stopTick();
+      } else {
+        startTick();
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => {
+      stopTick();
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+    };
+  }, [frozenElapsedMs, readElapsedMs, resetKey, running, showTimer]);
+
+  if (!showTimer) return null;
+  const effectiveElapsedMs = !running && frozenElapsedMs !== null ? frozenElapsedMs : displayElapsedMs;
+  return <StopwatchPill elapsedMs={effectiveElapsedMs} targetSeconds={targetSeconds} />;
+}
 
 /**
  * Round 2 paper header (56px):
@@ -32,6 +136,7 @@ export function FocusHeader({
   runStatus,
   showTools,
   elapsedMs,
+  liveTimer,
   targetSeconds,
   navigableStart = 0,
   navigableCount,
@@ -54,6 +159,8 @@ export function FocusHeader({
   showTools?: boolean;
   /** Live or frozen question elapsed time in milliseconds. Null/undefined hides the stopwatch pill. */
   elapsedMs?: number | null;
+  /** Isolated live stopwatch source; when provided, FocusHeader renders LiveStopwatchPill without re-rendering parents at 1 Hz. */
+  liveTimer?: FocusHeaderLiveTimer;
   /** Target pace per question in seconds (e.g. 63s for NEET-PG, 54s for INI-CET). */
   targetSeconds?: number;
   /** Zero-based segment index where interactive navigation begins (e.g. answeredBefore). Defaults to 0. */
@@ -73,23 +180,13 @@ export function FocusHeader({
   const currentNum = segmented ? activeIndex + 1 : 0;
   const useContinuousBar = segmented && total > 25;
   const ratio = segmented ? Math.min(1, Math.max(0, done / total)) : 0;
-  const clampedElapsedMs = clampElapsedMs(elapsedMs);
-  const timerLabel = clampedElapsedMs !== null ? formatQuestionDuration(clampedElapsedMs) : null;
-  const isOvertime =
-    clampedElapsedMs !== null &&
-    typeof targetSeconds === 'number' &&
-    targetSeconds > 0 &&
-    clampedElapsedMs > targetSeconds * 1000;
-  const timerPill = timerLabel ? (
-    <span
-      className="q2-header__timer ui-num"
-      data-overtime={isOvertime ? 'true' : undefined}
-      aria-label={`Question time ${timerLabel}${isOvertime ? ', over target pace' : ''}`}
-    >
-      <Timer size={13} strokeWidth={2} aria-hidden="true" focusable="false" />
-      <span>{timerLabel}</span>
-    </span>
-  ) : null;
+  // Changes only when the learner flips the Timer setting, so the header still never ticks.
+  const showTimer = useSyncExternalStore(subscribeReadingPrefs, readShowTimerPref, getServerShowTimer);
+  const timerPill = liveTimer ? (
+    <LiveStopwatchPill {...liveTimer} targetSeconds={targetSeconds} />
+  ) : (
+    <StopwatchPill elapsedMs={elapsedMs} targetSeconds={targetSeconds} />
+  );
 
   const navCount = navigableCount ?? 0;
   const interactive = segmented && total > 1 && Boolean(onSelectQuestion) && navCount > 0;
@@ -329,7 +426,8 @@ export function FocusHeader({
   }
 
   const hasProgressTrack = Boolean(runStatus) || segmented;
-  const useTwoRowHeader = Boolean(timerLabel) && hasProgressTrack;
+  const hasTimerPill = liveTimer ? showTimer : clampElapsedMs(elapsedMs) !== null;
+  const useTwoRowHeader = hasTimerPill && hasProgressTrack;
 
   return (
     <header
