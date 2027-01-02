@@ -224,7 +224,7 @@ export default function Today({
             <p className="h2-rest-card__note">
               Extra questions never move tomorrow’s reviews earlier.
             </p>
-            <div className="h2-rest-card__actions">
+            <div className="h2-rest-card__actions ui-print-hide">
               <LinkButton href="/practice?extra=1" variant="secondary">Extra practice</LinkButton>
               <Link href="/progress#planner" className="h2-link">Manage schedule</Link>
             </div>

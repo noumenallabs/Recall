@@ -1726,19 +1726,46 @@ const PRINT_TOKEN_ALLOWLIST = new Set([
   '--skeleton-inner',
 ]);
 
-// Sticky/fixed selectors intentionally excluded from @media print display: none !important.
+// Sticky/fixed/absolute selectors intentionally excluded from @media print display: none !important.
 const PRINT_STICKY_FIXED_ALLOWLIST = new Set([
   // Zero-size holder for shared SVG gradients; display: none would break the charts that use them.
   '.svg-defs',
+  // Visually hidden screen-reader utility (never visibly printed).
+  '.sr-only',
   // Desktop split-view question stem column (intentionally printable study content).
   '.mp-quiz-split__left',
-  // Desktop mock question-palette side rail inside @media (min-width: 960px).
+  // Desktop mock question-palette side rail inside @media (min-width: 960px); review rail is hidden via .mp-review-rail.
   '.mp-mock-shell__rail',
-  // Internal reviewer-desk / readiness top bar (non-student route; student pages use .ui-appbar).
+  // Internal reviewer-desk / readiness top bar and mode badge (non-student routes; student pages use .ui-appbar).
   '.top',
+  '.review-top .workspace-mode',
   // Descendants of .tour, which is already hidden via .tour { display: none !important }.
   '.tour__spot',
   '.tour__card',
+  '.tour__scrim',
+  // Descendant of .ui-nav, which is already hidden via .ui-nav { display: none !important }.
+  '.ui-nav__pending[data-pending="true"]',
+  // Descendants of palette rails/sheets (hidden via .mp-review-rail / .ui-sheet).
+  '.mp-palette__dot-flag',
+  '.mp-palette__dot-saved',
+  '.mp-palette__flag',
+  '.mp-palette__saved-flag',
+  // Inline decorative/layout positioning inside printable content and controls.
+  '.ui-option__strike',
+  '.omr-hero__note',
+  '.examiner-score-mark__ring',
+  '.step-circle__ring',
+  '.h2-ring__center',
+  '.h2-treemap__slot',
+  '.h2-treemap__dot',
+  '.ms2-tile__svg',
+  '.ms2-subj-row__fill',
+  '.mt2-step__line',
+  '.et-search-icon',
+  '.rd-contrast-card__link::after',
+  '.rd-switch__track::before',
+  '.rd-switch__thumb',
+  '.rd-set-sr-field--compact .ui-field__label',
 ]);
 
 function splitSelectorList(prelude) {
@@ -1808,7 +1835,7 @@ function collectStickyFixedSelectors(css) {
       if (/^@media\s+print\b/i.test(block.prelude) || /^@keyframes\b/i.test(block.prelude)) continue;
       if (block.prelude.startsWith('@media') || block.prelude.startsWith('@supports')) {
         walkBlocks(block.body);
-      } else if (/(?:^|;)\s*position\s*:\s*(?:sticky|fixed)\b/i.test(block.body)) {
+      } else if (/(?:^|;)\s*position\s*:\s*(?:sticky|fixed|absolute)\b/i.test(block.body)) {
         for (const sel of splitSelectorList(block.prelude)) found.add(sel);
       }
     }
@@ -1899,20 +1926,35 @@ test('@media print consolidates ink-safe light-paper tokens and hides navigation
     '.q2-sticky',
     '.et-drawer',
     '.et-calc-popover',
-    // Shared overlays and sticky bars
+    // Shared overlays, utility, and sticky bars
+    '.ui-print-hide',
     '.ui-sheet',
     '.ui-toast-region',
+    '.ui-segmented',
     '.student-sticky',
+    '.h2-guest-save',
+    '.h2-rest-card__actions',
     '.mp-mock-bar',
+    '.mp-report-actions',
+    '.mp-changes-card__links',
     '.mp-review-filters',
+    '.mp-review-cta',
+    '.mp-review-mobile-bar',
+    '.mp-review-rail',
+    '.mp-stem-toolbar',
+    '.mp-stem-toolbar--rationale',
+    '.mp-sel-bar',
+    '.mp-tag-bar',
     // Bank, saved, notes, and log toolbars
     '.rd-bank-search',
     '.rd-saved-toolbar',
     '.rd-notes-toolbar',
     '.rd-log-sticky',
-    // Mark sheet controls and onboarding overlay
+    // Mark sheet, traps, and onboarding chrome
     '.ms2-drill-actions',
+    '.ms2-drill-chev',
     '.ms2-trend__chips',
+    '.mt2-row-delete',
     '.tour',
   ]) {
     assert.ok(hiddenSelectors.has(sel), `@media print must hide ${sel} with display: none !important`);
@@ -1953,6 +1995,8 @@ test('@media print parity guards catch missing dark tokens and unhidden sticky/f
     'app/globals.css': `
       .ui-nav { position: fixed; bottom: 0; }
       .mp-quiz-split__left { position: sticky; top: 0; }
+      .mp-sel-bar { position: absolute; top: 0; }
+      .sr-only { position: absolute; width: 1px; height: 1px; }
     `,
     'app/styles/redesign-screens.css': `
       .rd-log-sticky { position: sticky; bottom: 0; }
@@ -1960,8 +2004,8 @@ test('@media print parity guards catch missing dark tokens and unhidden sticky/f
   };
   assert.deepEqual(
     findMissingPrintStickyFixedSelectors(fixtureCssByFile, incompletePrintBody),
-    ['app/styles/redesign-screens.css: .rd-log-sticky'],
-    'Sticky/fixed selector guard must flag unhidden sticky/fixed chrome while respecting the allowlist',
+    ['app/globals.css: .mp-sel-bar', 'app/styles/redesign-screens.css: .rd-log-sticky'],
+    'Sticky/fixed/absolute selector guard must flag unhidden sticky, fixed, and absolute overlay chrome while respecting the allowlist',
   );
 });
 

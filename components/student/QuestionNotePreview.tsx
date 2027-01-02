@@ -22,7 +22,7 @@ export function QuestionNotePreview({
         {onEdit ? (
           <button
             type="button"
-            className="mp-note-preview__edit"
+            className="mp-note-preview__edit ui-print-hide"
             aria-label={contextLabel ? `Edit note for ${contextLabel}` : undefined}
             onClick={onEdit}
           >

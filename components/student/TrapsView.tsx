@@ -48,7 +48,7 @@ export function TrapsView({
     <div className="mt2">
       <header className="mt2-header">
         <h1 className="mt2-h1">My tests</h1>
-        <div className="mt2-actions">
+        <div className="mt2-actions ui-print-hide">
           <LinkButton href="/mock" variant="primary" className="mt2-action-btn">
             Start timed mock
           </LinkButton>

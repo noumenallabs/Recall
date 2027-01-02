@@ -599,8 +599,8 @@ export const MockReviewCard = memo(function MockReviewCard({
         fallbackTitle={it.title}
         preview={preview}
       />
-      <hr className="mp-review-card__rule" />
-      <div className="mp-review-card__actions">
+      <hr className="mp-review-card__rule ui-print-hide" />
+      <div className="mp-review-card__actions ui-print-hide">
         <div className="mp-review-card__primary-actions">
           <BookmarkButton
             saved={isSaved}
@@ -1192,7 +1192,7 @@ export function MockReviewClient({
         </div>
 
         {practiceAction && practiceHref ? (
-          <div className="mp-review-cta">
+          <div className="mp-review-cta ui-print-hide">
             <LinkButton
               href={practiceHref}
               size="lg"
@@ -1230,6 +1230,7 @@ export function MockReviewClient({
             {visible.length > shown.length ? (
               <Button
                 variant="secondary"
+                className="ui-print-hide"
                 onClick={() => setVisibleLimit((prev) => prev + REVIEW_PAGE_SIZE)}
               >
                 Show more
@@ -1238,7 +1239,7 @@ export function MockReviewClient({
           </>
         )}
 
-        <LinkButton href="/mock" variant="secondary">Back to Timed mock</LinkButton>
+        <LinkButton href="/mock" variant="secondary" className="ui-print-hide">Back to Timed mock</LinkButton>
 
         <div className="mp-review-mobile-bar">
           <Button
@@ -1252,7 +1253,7 @@ export function MockReviewClient({
         </div>
       </div>
 
-      <aside className="ui-card student-section mp-mock-shell__rail mp-review-rail" aria-label="Question palette">
+      <aside className="ui-card student-section mp-mock-shell__rail mp-review-rail ui-print-hide" aria-label="Question palette">
         <ReviewPalette
           items={paletteItems}
           matchingItemIndices={matchingItemIndices}

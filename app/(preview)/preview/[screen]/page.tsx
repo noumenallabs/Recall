@@ -836,7 +836,7 @@ function screen(name: string, query: Record<string, string | string[] | undefine
           <FocusHeader label="Mock review" exitHref="/mock" showTools={true} />
           <div className="mp-review-head">
             <h1 className="student-h1">Mock review</h1>
-            <LinkButton href="/mock/result/00000000-0000-4000-8000-000000000001" variant="secondary">
+            <LinkButton href="/mock/result/00000000-0000-4000-8000-000000000001" variant="secondary" className="ui-print-hide">
               Score report
             </LinkButton>
           </div>

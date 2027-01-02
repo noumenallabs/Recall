@@ -155,7 +155,7 @@ export function CalibrationCoach({
             ? 'Track sure-but-wrong answers and their negative-marking cost.'
             : 'Track sure-but-wrong answers across subjects.'}
         </p>
-        <div className="student-chips" role="group" aria-label="Exam marking scheme">
+        <div className="student-chips ui-print-hide" role="group" aria-label="Exam marking scheme">
           {EXAM_OPTIONS.map((option) => (
             <Chip
               key={option.id}
@@ -286,7 +286,7 @@ export function CalibrationCoach({
         </div>
       ) : null}
 
-      <div className="ms2-coach-actions">
+      <div className="ms2-coach-actions ui-print-hide">
         <Link href="/practice?queue=confident_misses" className="ui-btn ui-btn--secondary">
           Redo sure-but-wrong
         </Link>

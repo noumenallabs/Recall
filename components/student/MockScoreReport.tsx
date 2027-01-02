@@ -63,7 +63,7 @@ export function MockScoreReport({
         </p>
       </header>
 
-      <div className="mp-report-actions">
+      <div className="mp-report-actions ui-print-hide">
         {result.wrong > 0 ? (
           <LinkButton href={`/practice?mock=${result.sessionId}&scope=wrong`}>
             Practise {result.wrong} wrong {result.wrong === 1 ? 'question' : 'questions'}
@@ -165,7 +165,7 @@ export function MockScoreReport({
             </table>
           </div>
           <p className="ui-small student-muted">{mockSwitchTakeaway(answerChanges)}</p>
-          <div className="mp-changes-card__links">
+          <div className="mp-changes-card__links ui-print-hide">
             {answerChanges.totalChanged > 0 ? (
               <Link
                 href={`/mock/review/${result.sessionId}?filter=changed`}
@@ -299,7 +299,7 @@ export function MockScoreReport({
         </section>
       ) : null}
 
-      <div className="student-actions-row student-actions-row--stack">
+      <div className="student-actions-row student-actions-row--stack ui-print-hide">
         <LinkButton href="/mock" variant="secondary">Back to Timed mock</LinkButton>
         <LinkButton href="/progress" variant="ghost" flush>See Mark sheet</LinkButton>
       </div>

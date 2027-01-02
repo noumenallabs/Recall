@@ -339,7 +339,7 @@ export function ProgressView({
             <a
               href="/settings/export"
               download
-              className="ms2-export"
+              className="ms2-export ui-print-hide"
               aria-label="Export my study history"
             >
               <Download size={16} aria-hidden="true" focusable="false" />
@@ -420,7 +420,7 @@ export function ProgressView({
             <Reasons missReasons={home.missReasons} />
           </section>
 
-          <div className="ms2-links">
+          <div className="ms2-links ui-print-hide">
             <a href="#coach" className="ms2-link-row">
               <span className="ms2-link-row__title">Sure-but-wrong coach</span>
               <span className="ms2-meta">{blindCount} open</span>
