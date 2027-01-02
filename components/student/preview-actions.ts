@@ -96,6 +96,19 @@ const previewItemTags: Record<string, string[]> = {
   '00000000-0000-4000-8000-0000000000a3': ['preset:high_yield', '00000000-0000-4000-8000-000000000101'],
 };
 
+const PREVIEW_QUESTION_NOTES = {
+  '00000000-0000-4000-8000-0000000000a1': {
+    note: 'Remember: check potassium before starting insulin; correct hypokalaemia first.',
+    createdAt: '2026-12-18T08:00:00Z',
+    updatedAt: '2026-12-18T08:00:00Z',
+  },
+  '00000000-0000-4000-8000-0000000000a3': {
+    note: 'High-yield pearl: drug of choice in pregnancy differs from non-pregnant adults.',
+    createdAt: '2026-12-19T10:30:00Z',
+    updatedAt: '2026-12-19T10:30:00Z',
+  },
+};
+
 function buildPreviewTagSummary(subjects?: string[] | null): BookmarkTagSummary {
   const scoped = subjects && subjects.length > 0
     ? PREVIEW_SAVED_ITEMS.filter((item) => item.subject && subjects.includes(item.subject))
@@ -259,18 +272,7 @@ export const previewActions: StudentActions = {
   }),
   getQuestionNotesAction: async () => ({
     ok: true,
-    data: {
-      '00000000-0000-4000-8000-0000000000a1': {
-        note: 'Remember: check potassium before starting insulin; correct hypokalaemia first.',
-        createdAt: '2026-12-18T08:00:00Z',
-        updatedAt: '2026-12-18T08:00:00Z',
-      },
-      '00000000-0000-4000-8000-0000000000a3': {
-        note: 'High-yield pearl: drug of choice in pregnancy differs from non-pregnant adults.',
-        createdAt: '2026-12-19T10:30:00Z',
-        updatedAt: '2026-12-19T10:30:00Z',
-      },
-    },
+    data: {...PREVIEW_QUESTION_NOTES},
   }),
   saveQuestionHighlightsAction: async (itemId, versionId, highlights) => {
     const key = `${itemId}:${versionId}`;
@@ -453,6 +455,55 @@ export const previewActions: StudentActions = {
     return {
       ok: true,
       data: {seed: input.seed, items: [], remainingFromPosition: 0, nextCursor: null, hasMore: false, heldInScope: 0},
+    };
+  },
+  savedBankPageAction: async (input) => {
+    const bySubject = input.subjects && input.subjects.length > 0
+      ? PREVIEW_SAVED_ITEMS.filter((item) => item.subject && input.subjects!.includes(item.subject))
+      : PREVIEW_SAVED_ITEMS;
+    const filtered = input.savedTags && input.savedTags.length > 0
+      ? bySubject.filter((item) => {
+          const assigned = previewItemTags[item.itemId] ?? [];
+          return input.savedTags!.some((k) => (k === UNTAGGED_TAG_KEY ? assigned.length === 0 : assigned.includes(k)));
+        })
+      : bySubject;
+    const after = input.afterHash && input.afterId
+      ? filtered.filter(
+          (item) =>
+            item.posHash > input.afterHash! ||
+            (item.posHash === input.afterHash! && item.itemId > input.afterId!),
+        )
+      : filtered;
+    const limit = input.limit ?? 10;
+    const items = after.slice(0, limit);
+    const hasMore = after.length > limit;
+    const last = items[items.length - 1] ?? null;
+    const itemTags: Record<string, string[]> = {};
+    const notes: Record<string, {note: string; createdAt: string; updatedAt: string}> = {};
+    for (const item of items) {
+      if (previewItemTags[item.itemId]?.length) {
+        itemTags[item.itemId] = [...previewItemTags[item.itemId]];
+      }
+      const entry = PREVIEW_QUESTION_NOTES[item.itemId as keyof typeof PREVIEW_QUESTION_NOTES];
+      if (entry) {
+        notes[item.itemId] = entry;
+      }
+    }
+    return {
+      ok: true,
+      data: {
+        page: {
+          seed: input.seed,
+          items,
+          remainingFromPosition: after.length,
+          nextCursor: hasMore && last ? `${last.posHash}:${last.itemId}` : null,
+          hasMore,
+          heldInScope: 0,
+        },
+        itemTags,
+        notes,
+        tagSummary: input.includeTagSummary ? buildPreviewTagSummary(input.subjects) : null,
+      },
     };
   },
   bankSourceCountsAction: async () => ({

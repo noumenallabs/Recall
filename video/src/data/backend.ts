@@ -153,6 +153,22 @@ export const searchBankQuestionsAction = async () => ok([]);
 const paged = (qs: SampleQuestion[]): PagedQuizItem[] => qs.map((q, i) => ({...asQuiz(q), posHash: String(i).padStart(32, '0')}));
 export const bankPageAction = async () =>
   ok({seed: '0'.repeat(32), items: paged([HELIUM, SPHERULES, ORS, GLUT, VANCOMYCIN]), remainingFromPosition: 15, nextCursor: null, hasMore: false, heldInScope: 0});
+export const savedBankPageAction = async (input?: {seed?: string; includeTagSummary?: boolean}) =>
+  ok({
+    page: {
+      seed: input?.seed ?? '0'.repeat(32),
+      items: paged([HELIUM, SPHERULES, ORS, GLUT, VANCOMYCIN]),
+      remainingFromPosition: 15,
+      nextCursor: null,
+      hasMore: false,
+      heldInScope: 0,
+    },
+    itemTags: {} as Record<string, string[]>,
+    notes: {} as Record<string, {note: string; createdAt: string; updatedAt: string}>,
+    tagSummary: input?.includeTagSummary
+      ? {tags: [], totalSaved: 0, untaggedCount: 0, customCount: 0, maxCustomTags: 20}
+      : null,
+  });
 
 export const HUNT_ITEMS: HuntItem[] = [VANCOMYCIN, PSEUDOMONAS, SPHERULES, GLUT, HELIUM].map(({subject: _s, ...item}) => asQuiz({...item, subject: null} as SampleQuestion));
 export const huntAction = async () => ok(HUNT_ITEMS);

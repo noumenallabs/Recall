@@ -1,6 +1,6 @@
 import 'server-only';
 import {cache} from 'react';
-import {asVerifiedOnce,asVerifiedOnceBatch,asVerifiedPipelined,asVerifiedPipelinedBatch,authConfig,errorCode,verifiedSession,type RuntimeTiming} from './session';
+import {asVerified,asVerifiedOnce,asVerifiedOnceBatch,asVerifiedPipelined,asVerifiedPipelinedBatch,authConfig,errorCode,verifiedSession,type RuntimeTiming} from './session';
 import type {BankDifficulty,BankSource,SetSize} from './paged-run';
 import type {BookmarkTag,BookmarkTagSummary} from './bookmark-tags';
 import type {CustomRun,CustomRunStatus} from './custom-runs';
@@ -951,6 +951,93 @@ export async function bankBuilderCounts(input:BankBuilderCountsInput={}):Promise
    wantTags?listBookmarkTags(subjects,difficulty):Promise.resolve(null),
   ]);
   return {counts,savedTags:tagSummary};
+ }
+}
+
+export type SavedBankPageInput={
+ subjects?:string[]|null;
+ difficulty?:BankDifficulty;
+ savedTags?:string[]|null;
+ seed:string;
+ afterHash?:string|null;
+ afterId?:string|null;
+ limit?:number;
+ includeTagSummary?:boolean;
+};
+
+export type SavedBankPage={
+ page:BankPage;
+ itemTags:Record<string,string[]>;
+ notes:Record<string,QuestionNoteEntry>|null;
+ tagSummary:BookmarkTagSummary|null;
+};
+
+/** Loads a Saved tab page with its per-item bookmark tags, personal notes, and optional tag summary in one asVerified reviewDb checkout. */
+export async function savedBankPage(input:SavedBankPageInput):Promise<SavedBankPage|null>{
+ const subjects=input.subjects&&input.subjects.length>0?input.subjects:null;
+ const difficulty=input.difficulty??'any';
+ const savedTags=input.savedTags&&input.savedTags.length>0?input.savedTags:null;
+ const afterHash=input.afterHash??null;
+ const afterId=input.afterId??null;
+ const limit=input.limit??10;
+ const includeTagSummary=Boolean(input.includeTagSummary);
+ try{
+  return await asVerified(async(c)=>{
+   const pageQuery=c.query<{r:BankPage|null}>(
+    'select traps.bank_page($1::text[],$2,$3::text[],$4,$5,$6,$7::uuid,$8,$9::text[]) as r',
+    [subjects,null,['saved'],difficulty,input.seed,afterHash,afterId,limit,savedTags],
+   );
+   const tagSummaryQuery=includeTagSummary
+    ?c.query<{r:BookmarkTagSummary|null}>(
+      'select traps.list_bookmark_tags($1::text[],$2) as r',
+      [subjects,difficulty],
+     )
+    :null;
+   const [pageRes,tagSummaryRes]=await Promise.all([pageQuery,tagSummaryQuery]);
+   const page=unwrapRow<BankPage>(pageRes);
+   if(!page)return null;
+   const tagSummary=tagSummaryRes?unwrapRow<BookmarkTagSummary>(tagSummaryRes):null;
+   const itemIds=page.items.map((item)=>item.itemId);
+   if(itemIds.length===0){
+    return {page,itemTags:{},notes:{},tagSummary};
+   }
+   const [tagsRes,notesRes]=await Promise.all([
+    c.query<{r:Record<string,string[]>|null}>('select traps.get_saved_item_tags($1::uuid[]) as r',[itemIds]),
+    c.query<{r:Record<string,QuestionNoteEntry>|null}>('select traps.get_question_notes($1::uuid[]) as r',[itemIds]),
+   ]);
+   return {
+    page,
+    itemTags:unwrapRow<Record<string,string[]>>(tagsRes)??{},
+    notes:unwrapRow<Record<string,QuestionNoteEntry>>(notesRes)??{},
+    tagSummary,
+   };
+  },'rpc');
+ }catch(e){
+  if(errorCode(e)!=='42883')throw e;
+  const [page,tagSummary]=await Promise.all([
+   bankPage({
+    subjects,
+    concept:null,
+    sources:['saved'],
+    difficulty,
+    savedTags,
+    seed:input.seed,
+    afterHash,
+    afterId,
+    limit,
+   }),
+   includeTagSummary?listBookmarkTags(subjects,difficulty):Promise.resolve(null),
+  ]);
+  if(!page)return null;
+  const itemIds=page.items.map((item)=>item.itemId);
+  if(itemIds.length===0){
+   return {page,itemTags:{},notes:{},tagSummary};
+  }
+  const [itemTags,notes]=await Promise.all([
+   getSavedItemTags(itemIds),
+   getQuestionNotes(itemIds),
+  ]);
+  return {page,itemTags:itemTags??{},notes,tagSummary};
  }
 }
 export const saveOnboardingPaper=(exam:'neetpg'|'inicet',targetSitting:string|null,dailyMinutes:number|null=null)=>

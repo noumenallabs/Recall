@@ -547,6 +547,43 @@ export async function bankPageAction(input:{
   limit,
  }));
 }
+export async function savedBankPageAction(input:{
+ subjects?:string[]|null;
+ difficulty?:traps.BankDifficulty;
+ savedTags?:string[]|null;
+ seed:string;
+ afterHash?:string|null;
+ afterId?:string|null;
+ limit?:number;
+ includeTagSummary?:boolean;
+}){
+ if(!input||typeof input.seed!=='string'||!hex32.test(input.seed))
+  return {ok:false,message:'Invalid run seed.'} as const;
+ const hasHash=typeof input.afterHash==='string'&&input.afterHash.length>0;
+ const hasId=typeof input.afterId==='string'&&input.afterId.length>0;
+ if(hasHash!==hasId)return {ok:false,message:'Invalid run position.'} as const;
+ if(hasHash&&(!hex32.test(input.afterHash!)||!uuid.test(input.afterId!)))
+  return {ok:false,message:'Invalid run position.'} as const;
+ const limit=input.limit??10;
+ if(!Number.isInteger(limit)||limit<1||limit>10)
+  return {ok:false,message:'Invalid page size.'} as const;
+ const cleanSubjects=Array.isArray(input.subjects)&&input.subjects.length>0
+  ?input.subjects.filter(s=>(traps.SUBJECTS as readonly string[]).includes(s))
+  :null;
+ const cleanDiff:traps.BankDifficulty=input.difficulty&&BANK_DIFFICULTIES.includes(input.difficulty)?input.difficulty:'any';
+ const cleanSavedTags=sanitizeSavedTagFilter(input.savedTags);
+ const includeTagSummary=Boolean(input.includeTagSummary);
+ return run(()=>traps.savedBankPage({
+  subjects:cleanSubjects,
+  difficulty:cleanDiff,
+  savedTags:cleanSavedTags,
+  seed:input.seed,
+  afterHash:hasHash?input.afterHash!:null,
+  afterId:hasId?input.afterId!:null,
+  limit,
+  includeTagSummary,
+ }));
+}
 export async function setSetSizeAction(size:number){
  if(size!==10&&size!==20&&size!==50)return {ok:false,message:'Choose 10, 20 or 50.'} as const;
  return run(()=>traps.setSetSize(size));

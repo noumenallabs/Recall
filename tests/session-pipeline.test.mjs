@@ -275,7 +275,10 @@ test('pool configuration and single-statement caller routing contracts', () => {
   assert.doesNotMatch(sessionSrc, /\bnew Pool\s*\(/);
 
   const trapsSrc = readFileSync('lib/traps.ts', 'utf8');
-  assert.doesNotMatch(trapsSrc, /\basVerified\s*\(/);
+  const asVerifiedCalls = trapsSrc.match(/\basVerified\s*\(/g) ?? [];
+  assert.equal(asVerifiedCalls.length, 1, 'lib/traps.ts should only use asVerified for multi-step savedBankPage');
+  const savedBankPageSrc = trapsSrc.match(/export async function savedBankPage[\s\S]*?\n\}\n/)?.[0] ?? '';
+  assert.match(savedBankPageSrc, /\basVerified\s*\(/);
   assert.match(trapsSrc, /\basVerifiedPipelined\b/);
   assert.match(trapsSrc, /\basVerifiedOnce\b/);
 

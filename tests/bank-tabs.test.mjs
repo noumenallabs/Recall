@@ -212,8 +212,8 @@ test('Questions hub Saved and Contrast tab contracts', () => {
   assert.doesNotMatch(bankHub, /\b(contrastSubjects|filterContrastCards)\b/);
 
   const savedTab = src('components/student/BankSavedTab.tsx');
-  assert.match(savedTab, /sources:\s*\['saved'\]/);
-  assert.match(savedTab, /bankPageAction/);
+  assert.match(savedTab, /savedBankPageAction/);
+  assert.doesNotMatch(savedTab, /\bbankPageAction\b/);
   assert.match(savedTab, /toggleSavedItemAction/);
   assert.match(savedTab, /\/bank\/practice\?custom=1&sources=saved/);
   assert.match(savedTab, /<Button[\s\S]*?variant="danger-ghost"[\s\S]*?size="md"[\s\S]*?loading=\{busy\}[\s\S]*?Unsave/);
@@ -366,11 +366,11 @@ test('Question Bank tabs enforce async rejection recovery, empty-state guards, a
   // Initial load rejection handler clears savedLoading, sets savedError, and announces assertively.
   assert.match(
     savedTab,
-    /\.bankPageAction\([\s\S]*?\.catch\(\(\) => \{\s*if \(reqId !== savedRequestRef\.current\) return;\s*const msg = 'Could not load saved questions\. Try again\.';\s*setSavedLoading\(false\);\s*setSavedError\(msg\);\s*announceAssertive\(msg\);\s*\}\)/,
+    /savedBankPageAction\([\s\S]*?\.catch\(\(\) => \{\s*if \(reqId !== savedRequestRef\.current\) return;\s*const msg = 'Could not load saved questions\. Try again\.';\s*setSavedLoading\(false\);\s*setSavedError\(msg\);\s*announceAssertive\(msg\);\s*\}\)/,
   );
   // loadMoreSaved wraps bankPageAction in try/catch/finally clearing savedLoadingMore.
   const loadMoreSaved = savedTab.match(/async function loadMoreSaved\(\)\s*\{[\s\S]*?\n  \}/)?.[0] ?? '';
-  assert.match(loadMoreSaved, /try\s*\{[\s\S]*?await act\.bankPageAction\(/);
+  assert.match(loadMoreSaved, /try\s*\{[\s\S]*?await savedBankPageAction\(/);
   assert.match(loadMoreSaved, /catch\s*\{[\s\S]*?setSavedError\(msg\);\s*announceAssertive\(msg\);/);
   assert.match(loadMoreSaved, /finally\s*\{\s*if \(reqId === savedRequestRef\.current\)\s*\{\s*setSavedLoadingMore\(false\);\s*\}\s*\}/);
 
@@ -383,9 +383,8 @@ test('Question Bank tabs enforce async rejection recovery, empty-state guards, a
   // Secondary tag fetches guard against unhandled rejections.
   const refreshTagSummary = savedTab.match(/const refreshTagSummary = useCallback\(async \(\) => \{[\s\S]*?\n  \}, \[/)?.[0] ?? '';
   assert.match(refreshTagSummary, /try\s*\{[\s\S]*?listBookmarkTagsAction[\s\S]*?\}\s*catch/);
-  assert.match(savedTab, /void listBookmarkTagsAction\(subjectArg, 'any'\)[\s\S]*?\.catch\(\(\) => \{/);
-  const itemTagCalls = savedTab.match(/void getSavedItemTagsAction\([^)]+\)[\s\S]*?\.catch\(\(\) => \{/g) ?? [];
-  assert.equal(itemTagCalls.length, 2, 'both getSavedItemTagsAction calls must attach a .catch() handler');
+  // #442 loads tags, notes and tag counts with the page, so there are no separate fetches left to guard.
+  assert.doesNotMatch(savedTab, /void listBookmarkTagsAction\(|getSavedItemTagsAction/);
 
   // Scope-aware CTA lock and stale count suppression.
   assert.match(savedTab, /const savedScopePending = savedCount > 0 && \(savedLoading \|\| savedLoadedScope !== savedScopeKey\);/);
