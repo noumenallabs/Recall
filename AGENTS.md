@@ -58,6 +58,7 @@ Run these before committing UI, library, TypeScript, or workflow changes:
 node --test tests/design-tokens.test.mjs
 node --test tests/ux-contracts.test.mjs
 node --test tests/workflow-pinning.test.mjs
+node --test tests/setup-pg17-action.test.mjs
 node --test tests/deploy-workflow.test.mjs
 npm run typecheck
 ```

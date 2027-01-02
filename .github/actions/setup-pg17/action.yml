@@ -1,19 +1,85 @@
 name: Setup PostgreSQL 17
-description: Install native PostgreSQL 17 from PGDG with GPG fingerprint verification for disposable tests.
+description: Cache PGDG Debian packages for offline PostgreSQL 17 installation with GPG-verified fallback for disposable tests.
 runs:
   using: composite
   steps:
-    - name: Install native PostgreSQL 17 for disposable tests
+    - name: Detect Ubuntu release
+      id: os-release
       shell: bash
       run: |
         set -euo pipefail
-        signing_key="$RUNNER_TEMP/recall-pgdg.asc"
-        curl --fail --silent --show-error --location --retry 2 https://www.postgresql.org/media/keys/ACCC4CF8.asc -o "$signing_key"
-        fingerprint=$(gpg --batch --show-keys --with-colons "$signing_key" | awk -F: '$1 == "pub" {primary=1} $1 == "fpr" && primary {print $10; primary=0}')
-        test "$fingerprint" = B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8
-        sudo install -m 0644 "$signing_key" /usr/share/keyrings/recall-pgdg.asc
-        printf '%s\n' 'deb [signed-by=/usr/share/keyrings/recall-pgdg.asc] https://apt.postgresql.org/pub/repos/apt noble-pgdg main' | sudo tee /etc/apt/sources.list.d/recall-pgdg.list >/dev/null
-        sudo apt-get update
-        sudo apt-get install -y --no-install-recommends postgresql-17 postgresql-client-17
-        echo 'PG_BINDIR=/usr/lib/postgresql/17/bin' >> "$GITHUB_ENV"
-        /usr/lib/postgresql/17/bin/postgres --version
+        os_release="${OS_RELEASE_PATH:-/etc/os-release}"
+        # shellcheck disable=SC1090
+        . "$os_release"
+        codename="${VERSION_CODENAME:-${UBUNTU_CODENAME:-}}"
+        version_id="${VERSION_ID:-}"
+        test -n "$codename"
+        test -n "$version_id"
+        echo "codename=$codename" >> "$GITHUB_OUTPUT"
+        echo "version_id=$version_id" >> "$GITHUB_OUTPUT"
+    - name: Cache PostgreSQL 17 Debian packages
+      id: pg17-cache
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/.cache/recall-pg17-debs
+        key: ${{ runner.os }}-${{ runner.arch }}-pg17-${{ steps.os-release.outputs.codename }}-${{ steps.os-release.outputs.version_id }}-${{ hashFiles('.github/actions/setup-pg17/action.yml') }}
+    - name: Install native PostgreSQL 17 for disposable tests
+      shell: bash
+      env:
+        PG17_CACHE_HIT: ${{ steps.pg17-cache.outputs.cache-hit }}
+        PG17_OS_CODENAME: ${{ steps.os-release.outputs.codename }}
+      run: |
+        set -euo pipefail
+        cache_dir="${PG17_CACHE_DIR:-$HOME/.cache/recall-pg17-debs}"
+        pg_bindir="${PG17_BINDIR:-/usr/lib/postgresql/17/bin}"
+        codename="${PG17_OS_CODENAME:-noble}"
+        expected_fingerprint="B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8"
+
+        install_from_pgdg() {
+          local signing_key="$RUNNER_TEMP/recall-pgdg.asc"
+          local fingerprint
+          curl --fail --silent --show-error --location --retry 2 https://www.postgresql.org/media/keys/ACCC4CF8.asc -o "$signing_key"
+          fingerprint=$(gpg --batch --show-keys --with-colons "$signing_key" | awk -F: '$1 == "pub" {primary=1} $1 == "fpr" && primary {print $10; primary=0}')
+          test "$fingerprint" = "$expected_fingerprint"
+          sudo install -m 0644 "$signing_key" /usr/share/keyrings/recall-pgdg.asc
+          printf '%s\n' "deb [signed-by=/usr/share/keyrings/recall-pgdg.asc] https://apt.postgresql.org/pub/repos/apt ${codename}-pgdg main" | sudo tee /etc/apt/sources.list.d/recall-pgdg.list >/dev/null
+          sudo apt-get update
+          sudo rm -rf "$cache_dir"
+          mkdir -p "$cache_dir/partial"
+          sudo DEBIAN_FRONTEND=noninteractive apt-get \
+            -o "Dir::Cache::Archives=$cache_dir" \
+            -o APT::Keep-Downloaded-Packages=true \
+            install -y -f --no-install-recommends postgresql-17 postgresql-client-17
+          sudo rm -rf "$cache_dir/partial" "$cache_dir/lock"
+          sudo chown -R "$(id -u):$(id -g)" "$cache_dir"
+        }
+
+        installed_offline=false
+        if [ "${PG17_CACHE_HIT:-}" = "true" ]; then
+          shopt -s nullglob
+          debs=("$cache_dir"/*.deb)
+          shopt -u nullglob
+          if [ "${#debs[@]}" -gt 0 ]; then
+            echo "setup-pg17: cache hit with ${#debs[@]} .deb package(s); installing offline from $cache_dir."
+            if sudo DEBIAN_FRONTEND=noninteractive dpkg -i "${debs[@]}"; then
+              installed_offline=true
+            else
+              echo "setup-pg17: offline dpkg install failed; falling back to GPG-verified PGDG install."
+            fi
+          else
+            echo "setup-pg17: cache hit but no .deb files found in $cache_dir; falling back to GPG-verified PGDG install."
+          fi
+        fi
+
+        if [ "$installed_offline" != "true" ]; then
+          install_from_pgdg
+        fi
+
+        for bin in postgres initdb pg_ctl pg_dump pg_restore; do
+          if [ ! -x "$pg_bindir/$bin" ]; then
+            echo "setup-pg17: required executable missing or not executable: $pg_bindir/$bin" >&2
+            exit 1
+          fi
+        done
+        echo "PG_BINDIR=$pg_bindir" >> "$GITHUB_ENV"
+        "$pg_bindir/postgres" --version
