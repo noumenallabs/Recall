@@ -1,6 +1,6 @@
 -- Lightweight count-only RPC for Settings Anki export filter previews.
 -- Mirrors traps.anki_export_items() authorization, pool/subject/tag predicates,
--- exportability checks, and 2,000-card cap without materializing card payloads,
+-- and exportability checks without materializing card payloads,
 -- correlated subqueries, LATERAL option/tag aggregations, sorting, or JSONB.
 begin;
 
@@ -27,7 +27,8 @@ begin
   end if;
 
   v_student := gate.actor();
-  v_limit := least(greatest(coalesce(p_limit, 2000), 1), 2000);
+  -- May pass the 2,000-card export cap so Settings can say how many cards match in all.
+  v_limit := least(greatest(coalesce(p_limit, 2000), 1), 100000);
 
   if p_sources is null then
     v_sources := array['traps', 'confident_miss', 'wrong', 'saved', 'noted'];

@@ -2438,7 +2438,9 @@ main:has(.rd-set-wrap) {
   opacity: 0.82;
 }
 
-.rd-set-anki-pool + .rd-set-anki-pool {
+.rd-set-anki-pool + .rd-set-anki-pool,
+.rd-set-anki-pool + .rd-set-anki-subrow,
+.rd-set-anki-subrow + .rd-set-anki-pool {
   border-top: 1px solid var(--rule);
 }
 
@@ -2446,6 +2448,46 @@ main:has(.rd-set-wrap) {
   .rd-set-anki-pool:hover {
     background: var(--bg);
   }
+}
+
+.rd-set-anki-subrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding: 8px 14px 8px 40px;
+  background: var(--surface-2);
+}
+
+.rd-set-anki-subrow__hint {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  color: var(--ink-2);
+}
+
+.rd-set-anki-subrow__select {
+  min-height: 44px;
+  padding: 6px 28px 6px 10px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  max-width: 100%;
+}
+
+.rd-set-anki-subrow__select:hover {
+  background: var(--bg);
+}
+
+.rd-set-anki-subrow__select:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
 }
 
 .rd-set-anki-pool__left {
@@ -2507,6 +2549,7 @@ main:has(.rd-set-wrap) {
 }
 
 .rd-set-anki-select {
+  width: 100%;
   min-height: 44px;
   padding: 8px 28px 8px 12px;
   border: 1px solid var(--control-border);
@@ -2541,10 +2584,55 @@ main:has(.rd-set-wrap) {
   border-top: 1px solid var(--rule);
 }
 
+.rd-set-anki-summary-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
 .rd-set-anki-summary {
   margin: 0;
   font-variant-numeric: tabular-nums;
-  flex: 1 1 200px;
+}
+
+.rd-set-anki-summary--capped {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.rd-set-anki-summary--error {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  color: var(--trap);
+}
+
+.rd-set-anki-summary__sub {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--ink-2);
+}
+
+.rd-set-anki-retry {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-family: var(--font-ui);
+  font-size: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.rd-set-anki-retry:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-s);
 }
 
 .rd-set-anki-actions {
@@ -2559,7 +2647,71 @@ main:has(.rd-set-wrap) {
   margin: 0;
 }
 
+.rd-set-anki-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: var(--radius-s);
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  line-height: 1.45;
+}
+
+.rd-set-anki-banner--warn {
+  background: var(--stem-highlight);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+}
+
+.rd-set-anki-banner--error {
+  background: var(--trap-soft);
+  border: 1px solid var(--trap);
+  color: var(--trap);
+}
+
+.rd-set-anki-banner__text {
+  flex: 1 1 220px;
+}
+
+.rd-set-anki-banner__retry {
+  flex: none;
+  padding: 2px 4px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.rd-set-anki-banner__retry:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.rd-set-anki-banner__retry:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-s);
+}
+
 @media (max-width: 520px) {
+  .rd-set-anki-subrow {
+    padding-left: 36px;
+  }
+
+  .rd-set-anki-subrow__select {
+    min-height: 44px;
+    font-size: 16px;
+    width: 100%;
+  }
+
   .rd-set-anki-select {
     font-size: 16px;
     width: 100%;
@@ -2570,7 +2722,7 @@ main:has(.rd-set-wrap) {
     align-items: stretch;
   }
 
-  .rd-set-anki-summary {
+  .rd-set-anki-summary-block {
     flex: 0 0 auto;
   }
 

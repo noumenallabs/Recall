@@ -72,6 +72,12 @@ registerHooks({
 });
 
 const {GET: getAnkiExport} = await import('../app/(student)/settings/export/anki/route.ts');
+const {
+  MAX_ANKI_EXPORT_CARDS,
+  buildAnkiExportQueryParams,
+  capAnkiExportCount,
+  parseAnkiExportError,
+} = await import('../lib/anki-export.ts');
 
 const SAMPLE_CONCEPTS = [
   {
@@ -143,14 +149,14 @@ test('/settings/export/anki route serves TSV, APKG, and count with pool/subject/
     assert.equal(res.status, 200);
     assert.equal(res.headers.get('x-recall-card-count'), '17');
     assert.equal(res.headers.get('cache-control'), 'no-store');
-    assert.deepEqual(await res.json(), {count: 17});
+    assert.deepEqual(await res.json(), {count: 17, totalMatching: 17, capped: false});
     assert.equal(routeMockState.countCalls, 1);
     assert.equal(routeMockState.itemsCalls, 0);
     assert.deepEqual(routeMockState.lastCountArgs, {
       sources: ['confident_miss', 'noted', 'saved'],
       subjects: ['Medicine'],
       savedTags: ['preset:high_yield'],
-      limit: 2000,
+      limit: 100000,
     });
   });
 
@@ -163,7 +169,7 @@ test('/settings/export/anki route serves TSV, APKG, and count with pool/subject/
     assert.equal(rNullFallback.status, 200);
     assert.equal(rNullFallback.headers.get('x-recall-card-count'), '2');
     assert.equal(rNullFallback.headers.get('cache-control'), 'no-store');
-    assert.deepEqual(await rNullFallback.json(), {count: 2});
+    assert.deepEqual(await rNullFallback.json(), {count: 2, totalMatching: 2, capped: false});
     assert.equal(routeMockState.countCalls, 1);
     assert.equal(routeMockState.itemsCalls, 1);
 
@@ -176,9 +182,57 @@ test('/settings/export/anki route serves TSV, APKG, and count with pool/subject/
     );
     assert.equal(rErrFallback.status, 200);
     assert.equal(rErrFallback.headers.get('x-recall-card-count'), '2');
-    assert.deepEqual(await rErrFallback.json(), {count: 2});
+    assert.deepEqual(await rErrFallback.json(), {count: 2, totalMatching: 2, capped: false});
     assert.equal(routeMockState.countCalls, 1);
     assert.equal(routeMockState.itemsCalls, 1);
+  });
+
+  await t.test('rejects 0-card TSV and APKG exports with HTTP 422 EMPTY_EXPORT while allowing format=count', async () => {
+    routeMockState.exportItems = [];
+    routeMockState.exportCount = 0;
+
+    const countRes = await getAnkiExport(new Request('http://localhost/settings/export/anki?format=count'));
+    assert.equal(countRes.status, 200);
+    assert.equal(countRes.headers.get('x-recall-card-count'), '0');
+    assert.deepEqual(await countRes.json(), {count: 0, totalMatching: 0, capped: false});
+
+    const tsvRes = await getAnkiExport(new Request('http://localhost/settings/export/anki?format=tsv'));
+    assert.equal(tsvRes.status, 422);
+    assert.equal(tsvRes.headers.get('x-recall-card-count'), '0');
+    assert.equal(tsvRes.headers.get('cache-control'), 'no-store');
+    const tsvBody = await tsvRes.json();
+    assert.equal(tsvBody.code, 'EMPTY_EXPORT');
+    assert.ok(typeof tsvBody.error === 'string' && tsvBody.error.length > 0);
+
+    const apkgRes = await getAnkiExport(new Request('http://localhost/settings/export/anki?format=apkg'));
+    assert.equal(apkgRes.status, 422);
+    assert.equal(apkgRes.headers.get('x-recall-card-count'), '0');
+    assert.equal(apkgRes.headers.get('cache-control'), 'no-store');
+    const apkgBody = await apkgRes.json();
+    assert.equal(apkgBody.code, 'EMPTY_EXPORT');
+    assert.ok(typeof apkgBody.error === 'string' && apkgBody.error.length > 0);
+  });
+
+  await t.test('caps format=count and TSV export at MAX_ANKI_EXPORT_CARDS when items exceed 2000', async () => {
+    routeMockState.exportItems = Array.from({length: MAX_ANKI_EXPORT_CARDS + 340}, (_, i) => ({
+      ...SAMPLE_CONCEPTS[0],
+      conceptId: `MED-cap-${i}`,
+      title: `Concept ${i}`,
+    }));
+    routeMockState.exportCount = MAX_ANKI_EXPORT_CARDS + 340;
+
+    const countRes = await getAnkiExport(new Request('http://localhost/settings/export/anki?format=count'));
+    assert.equal(countRes.status, 200);
+    assert.equal(countRes.headers.get('x-recall-card-count'), String(MAX_ANKI_EXPORT_CARDS));
+    assert.deepEqual(await countRes.json(), {
+      count: MAX_ANKI_EXPORT_CARDS,
+      totalMatching: MAX_ANKI_EXPORT_CARDS + 340,
+      capped: true,
+    });
+
+    const tsvRes = await getAnkiExport(new Request('http://localhost/settings/export/anki?format=tsv'));
+    assert.equal(tsvRes.status, 200);
+    assert.equal(tsvRes.headers.get('x-recall-card-count'), String(MAX_ANKI_EXPORT_CARDS));
   });
 
   await t.test('rejects unsupported formats and invalid sources with 400', async () => {
@@ -262,6 +316,63 @@ test('Anki filter count cache key normalizes pool order and SettingsForm debounc
   assert.match(formSrc, /window\.setTimeout\(/);
   assert.match(formSrc, /window\.clearTimeout\(/);
   assert.match(formSrc, /controller\.abort\(\)/);
+});
+
+test('lib/anki-export helpers scope bookmark tags to saved pool, cap counts at 2000, and parse structured export errors', async () => {
+  assert.equal(
+    buildAnkiExportQueryParams({
+      sources: ['wrong', 'noted'],
+      subject: 'Medicine',
+      bookmarkTag: 'preset:high_yield',
+    }),
+    'sources=wrong%2Cnoted&subjects=Medicine',
+  );
+  assert.equal(
+    buildAnkiExportQueryParams({
+      sources: ['wrong', 'saved'],
+      subject: 'all',
+      bookmarkTag: 'preset:high_yield',
+    }),
+    'sources=wrong%2Csaved&tags=preset%3Ahigh_yield',
+  );
+
+  assert.deepEqual(capAnkiExportCount(0), {count: 0, totalMatching: 0, capped: false});
+  assert.deepEqual(capAnkiExportCount(2000), {count: 2000, totalMatching: 2000, capped: false});
+  assert.deepEqual(capAnkiExportCount(2340), {count: 2000, totalMatching: 2340, capped: true});
+
+  const queueFullRes = Response.json(
+    {
+      error: 'The Anki processing queue is currently at capacity.',
+      recovery: 'Wait a few seconds and try your Anki import or export again.',
+      code: 'QUEUE_FULL',
+    },
+    {status: 503, headers: {'retry-after': '5'}},
+  );
+  assert.deepEqual(await parseAnkiExportError(queueFullRes, 'Fallback'), {
+    error: 'The Anki processing queue is currently at capacity.',
+    recovery: 'Wait a few seconds and try your Anki import or export again.',
+    code: 'QUEUE_FULL',
+    retryAfterSeconds: 5,
+  });
+
+  const emptyRes = Response.json(
+    {error: 'No cards match your current pool and filter selection.', code: 'EMPTY_EXPORT'},
+    {status: 422},
+  );
+  assert.deepEqual(await parseAnkiExportError(emptyRes, 'Fallback'), {
+    error: 'No cards match your current pool and filter selection.',
+    recovery: null,
+    code: 'EMPTY_EXPORT',
+    retryAfterSeconds: null,
+  });
+
+  const plainRes = new Response('Bad gateway', {status: 502});
+  assert.deepEqual(await parseAnkiExportError(plainRes, 'Fallback message'), {
+    error: 'Fallback message',
+    recovery: null,
+    code: null,
+    retryAfterSeconds: null,
+  });
 });
 
 test('static contract: /settings page uses settingsCounts() and never calls overview() or suspendedItems()', () => {
