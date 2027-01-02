@@ -70,6 +70,7 @@ import {clearOfflineDailyPack} from '../../lib/offline-pack';
 import {useShortcutsEnabled} from './shortcuts-pref';
 import {MAKER_NAME} from '../../lib/brand';
 import {Chevron} from './Chevron';
+import {BackupRestorePanel} from './BackupRestorePanel';
 
 const GuestUpgradeForm = dynamic(
   () => import('./GuestUpgradeForm').then((mod) => mod.GuestUpgradeForm),
@@ -240,6 +241,7 @@ export function SettingsForm({
   const [timeOpen, setTimeOpen] = useState(false);
   const [resetOpen, setResetOpen] = useState(false);
   const [srOpen, setSrOpen] = useState(false);
+  const [restoreOpen, setRestoreOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [upgradeOpen, setUpgradeOpen] = useState(Boolean(guest && canUpgradeEmail));
   const [aboutOpen, setAboutOpen] = useState(false);
@@ -1829,11 +1831,28 @@ export function SettingsForm({
             <span className="rd-set-row__main">
               <span className="rd-set-row__title">Download my study history</span>
               <span className="rd-set-meta rd-set-row__sub">
-                A backup file of your answers, logs, and settings (JSON format). Not a sign-in or restore code.
+                A backup file of your answers, logs, and settings (JSON format). Can be restored anytime.
               </span>
             </span>
             <DownloadIcon />
           </a>
+
+          <button
+            type="button"
+            className="rd-set-row rd-set-row--rule"
+            aria-expanded={restoreOpen}
+            aria-controls="restore-backup-panel"
+            onClick={() => setRestoreOpen((v) => !v)}
+          >
+            <span className="rd-set-row__main">
+              <span className="rd-set-row__title">Restore from backup</span>
+              <span className="rd-set-meta rd-set-row__sub">
+                Upload recall-my-data.json to recover study history or settings.
+              </span>
+            </span>
+            <Chevron open={restoreOpen} />
+          </button>
+          {restoreOpen ? <BackupRestorePanel /> : null}
 
           <button
             type="button"

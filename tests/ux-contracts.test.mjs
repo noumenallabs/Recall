@@ -106,7 +106,8 @@ test('settings wording separates preferences, data and access, omits inert study
   }
   const screensCss = src('app/styles/redesign-screens.css');
   assert.match(screensCss, /\.rd-set-group-label\s*\{[^}]*font-family:\s*var\(--font-ui\);/);
-  assert.match(form, /Not a sign-in or restore code/);
+  assert.match(form, /Can be restored anytime\./);
+  assert.match(form, /Restore from backup/);
   assert.match(form, /Preferred study time \(optional\)/);
   assert.doesNotMatch(form, /Saved only\. No reminders yet\./);
   assert.match(form, /Send daily study reminders/);
