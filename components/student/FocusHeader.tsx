@@ -9,13 +9,16 @@ import {clampElapsedMs, formatQuestionDuration} from '../../lib/pacing';
 import {readShowTimerPref, subscribeReadingPrefs} from '../../lib/reading-prefs';
 import type {SessionMode} from '../svg/ExamPrimitives';
 import type {PaletteItem} from '../ui/Palette';
-import {Sheet} from '../ui/Sheet';
-import {ExamTools} from './ExamTools';
 import {LazyPanelBoundary, preloadWhenOnline} from './LazyPanelBoundary';
-import {ReadingControlsButton} from './ReadingControlsButton';
 
 const loadPalette = () => import('../ui/Palette').then((mod) => mod.Palette);
+const loadNavSheet = () => import('../ui/Sheet').then((mod) => mod.Sheet);
 const Palette = dynamic(loadPalette, {ssr: false});
+const Sheet = dynamic(loadNavSheet, {ssr: false});
+const ExamTools = dynamic(() => import('./ExamTools').then((mod) => mod.ExamTools));
+const ReadingControlsButton = dynamic(
+  () => import('./ReadingControlsButton').then((mod) => mod.ReadingControlsButton),
+);
 
 export type FocusSegmentState = 'done' | 'current' | 'todo';
 
@@ -252,7 +255,10 @@ export function FocusHeader({
   // Warm the navigator chunk once the page is idle so it still opens if the connection drops mid-session.
   useEffect(() => {
     if (!interactive) return;
-    const warm = () => preloadWhenOnline(loadPalette);
+    const warm = () => {
+      preloadWhenOnline(loadPalette);
+      preloadWhenOnline(loadNavSheet);
+    };
     if (typeof window.requestIdleCallback === 'function') {
       const id = window.requestIdleCallback(warm, {timeout: 3000});
       return () => window.cancelIdleCallback?.(id);
@@ -458,30 +464,32 @@ export function FocusHeader({
         ) : null}
 
         {useSheet ? (
-          <Sheet
-            open={navOpen}
-            onClose={() => setNavOpen(false)}
-            title="Question navigator"
-            className="q2-nav-sheet"
-            fallbackFocusSelector={NAV_SHEET_FALLBACK_FOCUS}
-          >
-            {navOpen ? (
-              <div className="q2-nav-sheet__body">
-                <p className="q2-nav-sheet__meta ui-num">
-                  {done} of {total} done
-                </p>
-                <LazyPanelBoundary label="Question navigator">
-                  <Palette
-                    items={paletteItems}
-                    currentIndex={activeIndex}
-                    showFilters={false}
-                    showMarked={false}
-                    onSelect={(targetIndex) => selectQuestion(targetIndex)}
-                  />
-                </LazyPanelBoundary>
-              </div>
-            ) : null}
-          </Sheet>
+          <LazyPanelBoundary silent>
+            <Sheet
+              open={navOpen}
+              onClose={() => setNavOpen(false)}
+              title="Question navigator"
+              className="q2-nav-sheet"
+              fallbackFocusSelector={NAV_SHEET_FALLBACK_FOCUS}
+            >
+              {navOpen ? (
+                <div className="q2-nav-sheet__body">
+                  <p className="q2-nav-sheet__meta ui-num">
+                    {done} of {total} done
+                  </p>
+                  <LazyPanelBoundary label="Question navigator">
+                    <Palette
+                      items={paletteItems}
+                      currentIndex={activeIndex}
+                      showFilters={false}
+                      showMarked={false}
+                      onSelect={(targetIndex) => selectQuestion(targetIndex)}
+                    />
+                  </LazyPanelBoundary>
+                </div>
+              ) : null}
+            </Sheet>
+          </LazyPanelBoundary>
         ) : null}
       </div>
     );
@@ -531,8 +539,14 @@ export function FocusHeader({
         </>
       ) : null}
       <div className="q2-header__actions">
-        <ReadingControlsButton preview={preview} />
-        {toolsVisible ? <ExamTools /> : null}
+        <LazyPanelBoundary silent>
+          <ReadingControlsButton preview={preview} />
+        </LazyPanelBoundary>
+        {toolsVisible ? (
+          <LazyPanelBoundary silent>
+            <ExamTools />
+          </LazyPanelBoundary>
+        ) : null}
       </div>
     </header>
   );

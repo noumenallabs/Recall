@@ -75,6 +75,21 @@ const ROUTE_PURITY_RULES = {
     {label: 'HomeTour (HOME_TOUR_KEY)', pattern: 'tour-offer'},
     {label: 'usePracticeSession (resolvePracticeShortcut)', pattern: 'resolvePracticeShortcut'},
   ],
+  '/progress': [
+    {label: 'SubjectDrilldownDrawer (Full concept map)', pattern: 'Full concept map'},
+    {label: 'ActivityCalendar (Study calendar)', pattern: 'Study calendar'},
+    {label: 'AccuracyTrend (Previous day)', pattern: 'Previous day'},
+    {label: 'MockScoreTrend (Previous mock)', pattern: 'Previous mock'},
+  ],
+  '/mock': [
+    {label: 'MockExamRunner (Yes, grade my paper)', pattern: 'Yes, grade my paper'},
+    {label: 'HighlightableStem (tap a highlighted word to remove it)', pattern: 'tap a highlighted word to remove it'},
+    {label: 'ReadingControlsButton (Reading controls)', pattern: 'Reading controls'},
+    {label: 'Palette (mp-palette__cell)', pattern: 'mp-palette__cell'},
+    {label: 'ConfidenceStrip (q2-confidence)', pattern: 'q2-confidence'},
+    {label: 'OptionButton (ui-option)', pattern: 'ui-option'},
+    {label: 'MockScoreTrend (Previous mock)', pattern: 'Previous mock'},
+  ],
   '/traps': [
     {label: 'Palette', pattern: 'Palette'},
     {label: 'ConfidenceStrip', pattern: 'ConfidenceStrip'},

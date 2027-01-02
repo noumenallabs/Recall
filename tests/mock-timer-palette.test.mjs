@@ -4,12 +4,12 @@ import {readFileSync} from 'node:fs';
 
 const src = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 
-test('ServerMockFlow isolates 1 Hz countdown state in MockCountdownTimer', () => {
-  const file = src('components/student/ServerMockFlow.tsx');
+test('MockExamRunner isolates 1 Hz countdown state in MockCountdownTimer', () => {
+  const file = src('components/student/MockExamRunner.tsx');
   const timerStart = file.indexOf('export function MockCountdownTimer');
-  const flowStart = file.indexOf('export function ServerMockFlow');
+  const flowStart = file.indexOf('export function MockExamRunner');
   assert.ok(timerStart !== -1, 'MockCountdownTimer must be defined');
-  assert.ok(flowStart !== -1 && flowStart > timerStart, 'ServerMockFlow must follow MockCountdownTimer');
+  assert.ok(flowStart !== -1 && flowStart > timerStart, 'MockExamRunner must follow MockCountdownTimer');
 
   const timerSrc = file.slice(timerStart, flowStart);
   const flowSrc = file.slice(flowStart);
@@ -38,8 +38,8 @@ test('ServerMockFlow isolates 1 Hz countdown state in MockCountdownTimer', () =>
   assert.match(flowSrc, /<MockCountdownTimer[\s\S]*key=\{`\$\{session\.sessionId\}-\$\{activeSection\.index\}`\}/);
 });
 
-test('ServerMockFlow passes a stable onSelect callback to a memoized Palette', () => {
-  const flowFile = src('components/student/ServerMockFlow.tsx');
+test('MockExamRunner passes a stable onSelect callback to a memoized Palette', () => {
+  const flowFile = src('components/student/MockExamRunner.tsx');
   assert.match(flowFile, /import \{[^}]*\bPalette\b[^}]*\} from '\.\.\/ui\/Palette'/);
   assert.doesNotMatch(flowFile, /<Palette[\s\S]*onSelect=\{\([^)]*\)\s*=>/);
   assert.match(flowFile, /<Palette[\s\S]*items=\{paletteItems\}[\s\S]*onSelect=\{setCurrentIndex\}/);
@@ -51,10 +51,10 @@ test('ServerMockFlow passes a stable onSelect callback to a memoized Palette', (
   assert.match(uiIndex, /export \{Palette\} from '\.\/Palette'/);
 });
 
-test('ServerMockFlow defines palette answered state strictly by selected options and marks confidence optional', () => {
-  const flowFile = src('components/student/ServerMockFlow.tsx');
+test('MockExamRunner defines palette answered state strictly by selected options and marks confidence optional', () => {
+  const flowFile = src('components/student/MockExamRunner.tsx');
   const paletteItemsMatch = flowFile.match(/const paletteItems = useMemo\(\(\) => \{[\s\S]*?\}, \[activeSection, currentIndex, items\]\);/);
-  assert.ok(paletteItemsMatch, 'paletteItems memo must exist in ServerMockFlow');
+  assert.ok(paletteItemsMatch, 'paletteItems memo must exist in MockExamRunner');
   const paletteItemsBlock = paletteItemsMatch[0];
 
   assert.match(paletteItemsBlock, /answered:\s*it\.selectedIndices\.length > 0,/);
@@ -72,8 +72,8 @@ test('ServerMockFlow defines palette answered state strictly by selected options
   );
 });
 
-test('ServerMockFlow uses sticky telemetry bar, .q2-stem, sticky desktop palette rail, and .msheet-table results', () => {
-  const flow = src('components/student/ServerMockFlow.tsx');
+test('MockExamRunner uses sticky telemetry bar, .q2-stem, sticky desktop palette rail, and .msheet-table results', () => {
+  const flow = src('components/student/MockExamRunner.tsx');
   assert.match(flow, /<HighlightableStem[\s\S]*?stem=\{item\.stem\}[\s\S]*?headingClassName="q2-stem"/);
   assert.doesNotMatch(flow, /<h2[^>]*>\s*<HighlightableStem/);
   assert.doesNotMatch(flow, /className="student-stem"/);
@@ -136,8 +136,8 @@ test('MockReviewClient pins filter bar, separates cards with content-visibility,
   assert.match(css, /\.mp-review-card\s*\{[^}]*content-visibility:\s*auto;[^}]*contain-intrinsic-size:/);
 });
 
-test('ServerMockFlow passes visited into paletteItems and reports Not Visited and Answered & Marked counts', () => {
-  const flow = src('components/student/ServerMockFlow.tsx');
+test('MockExamRunner passes visited into paletteItems and reports Not Visited and Answered & Marked counts', () => {
+  const flow = src('components/student/MockExamRunner.tsx');
   assert.match(flow, /visited:\s*it\.visited \|\| it\.itemIndex === currentIndex/);
   assert.match(flow, /const opening = itemsRef\.current\[currentIndex\];\s*if \(opening && !opening\.visited\)/);
   assert.match(flow, /notVisitedInSection/);

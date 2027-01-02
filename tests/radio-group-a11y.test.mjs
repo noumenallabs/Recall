@@ -21,9 +21,10 @@ test('shared RadioGroup primitive and hook are exported from components/ui', () 
   assert.match(uiIndex, /export \{RadioGroup\} from '\.\/RadioGroup'/);
 });
 
-test('all five student flows use shared RadioGroup and preserve multi-select checkboxes', () => {
+test('all student flows use shared RadioGroup and preserve multi-select checkboxes', () => {
   const flows = [
-    {file: 'components/student/ServerMockFlow.tsx', minGroups: 2},
+    {file: 'components/student/ServerMockFlow.tsx', minGroups: 1},
+    {file: 'components/student/MockExamRunner.tsx', minGroups: 1},
     {file: 'components/student/LogFlow.tsx', minGroups: 1},
     {file: 'components/student/SetBuilder.tsx', minGroups: 2},
     {file: 'components/student/SettingsForm.tsx', minGroups: 3},
@@ -41,7 +42,7 @@ test('all five student flows use shared RadioGroup and preserve multi-select che
     assert.doesNotMatch(code, /role="radiogroup"/, `${file} should not hand-roll role="radiogroup"`);
   }
 
-  for (const file of ['components/student/ServerMockFlow.tsx']) {
+  for (const file of ['components/student/MockExamRunner.tsx']) {
     const code = src(file);
     assert.match(code, /role="group"/, `${file} must preserve role="group" for multiple selection`);
     assert.match(code, /role="checkbox"/, `${file} must preserve role="checkbox" for multiple selection`);

@@ -274,9 +274,9 @@ test('HighlightableStem exposes keyboard and single-pointer highlight controls w
   const headingIdx = src.indexOf('{withHeading(textBodyNode)}');
   assert.ok(toolbarIdx > 0 && hintIdx > toolbarIdx && headingIdx > hintIdx);
 
-  // Neither QuestionView nor ServerMockFlow wraps HighlightableStem inside an outer <h2>.
+  // Neither QuestionView nor MockExamRunner wraps HighlightableStem inside an outer <h2>.
   const qv = readFileSync(new URL('../components/student/QuestionView.tsx', import.meta.url), 'utf8');
-  const mockFlow = readFileSync(new URL('../components/student/ServerMockFlow.tsx', import.meta.url), 'utf8');
+  const mockFlow = readFileSync(new URL('../components/student/MockExamRunner.tsx', import.meta.url), 'utf8');
   assert.doesNotMatch(qv, /<h2[^>]*>(?:(?!<\/h2>)[\s\S])*?<HighlightableStem/);
   assert.doesNotMatch(mockFlow, /<h2[^>]*>(?:(?!<\/h2>)[\s\S])*?<HighlightableStem/);
   assert.match(qv, /<HighlightableStem[\s\S]*?headingClassName="student-stem q2-stem"[\s\S]*?headingRef=\{stemRef\}[\s\S]*?headingTabIndex=\{-1\}[\s\S]*?stemLabel=\{stemLabel\}/);
