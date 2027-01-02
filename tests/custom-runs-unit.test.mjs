@@ -184,26 +184,27 @@ test('BankPracticePage distinguishes custom runs and keys QuizFlow by runId or s
 
 test('QuizFlow BankSummary creates tracked custom runs on replay, guards double-clicks, handles errors, and preserves preview/standard links', () => {
   const quizFlow = src('components/student/QuizFlow.tsx');
-  assert.match(quizFlow, /import \{customRunHref\} from '\.\.\/\.\.\/lib\/custom-runs';/);
+  const quizFlowSummaries = src('components/student/QuizFlowSummaries.tsx');
+  assert.match(quizFlowSummaries, /import \{customRunHref\} from '\.\.\/\.\.\/lib\/custom-runs';/);
   assert.match(quizFlow, /isCustom\?:\s*boolean;/);
   assert.match(
     quizFlow,
     /customReplay=\{\s*pagedRun\.isCustom && !preview\s*\?\s*\{\s*subjects:\s*pagedRun\.scope\.subjects,\s*sources:\s*pagedRun\.scope\.sources,\s*difficulty:\s*pagedRun\.scope\.difficulty,\s*savedTags:\s*pagedRun\.scope\.savedTags \?\? null,\s*checkpointSize:\s*pagedRun\.checkpointSize,\s*blockSize:\s*timedTutorBlockSize,\s*durationMinutes:\s*timedTutorDurationMin,\s*\}\s*:\s*undefined\s*\}/,
   );
-  assert.match(quizFlow, /type CustomReplayConfig = \{[\s\S]*?savedTags:\s*string\[\] \| null;/);
+  assert.match(quizFlowSummaries, /type CustomReplayConfig = \{[\s\S]*?savedTags:\s*string\[\] \| null;/);
   assert.match(
-    quizFlow,
+    quizFlowSummaries,
     /onCreateCustomRun\(\{\s*subjects:\s*customReplay\.subjects,\s*sources:\s*customReplay\.sources,\s*difficulty:\s*customReplay\.difficulty,\s*savedTags:\s*customReplay\.savedTags,\s*checkpointSize:\s*customReplay\.checkpointSize,[\s\S]*?\}\)/,
   );
   assert.match(quizFlow, /onCreateCustomRun=\{act\.createCustomRunAction\}/);
-  assert.match(quizFlow, /if \(!customReplay \|\| !onCreateCustomRun \|\| replayingRef\.current \|\| replaying \|\| isReplayPending\) return;/);
-  assert.match(quizFlow, /router\.push\(customRunHref\(res\.data\.runId\)\);/);
+  assert.match(quizFlowSummaries, /if \(!customReplay \|\| !onCreateCustomRun \|\| replayingRef\.current \|\| replaying \|\| isReplayPending\) return;/);
+  assert.match(quizFlowSummaries, /router\.push\(customRunHref\(res\.data\.runId\)\);/);
   assert.match(
-    quizFlow,
+    quizFlowSummaries,
     /\{left === 0 && customReplay \? \(\s*<Button[\s\S]*loading=\{replayBusy\}[\s\S]*disabled=\{replayBusy\}[\s\S]*onClick=\{\(\) => void handleCustomReplay\(\)\}[\s\S]*Practise \{scope\} again[\s\S]*<\/Button>\s*\) : left === 0 && again \? \(\s*<a href=\{again\}/,
   );
   // Both empty-answers and normal BankSummary branches render inline role="alert" error messages
-  const alertMatches = quizFlow.match(/\{replayError \? \(\s*<p className="student-error" role="alert">\s*\{replayError\}\s*<\/p>\s*\) : null\}/g);
+  const alertMatches = quizFlowSummaries.match(/\{replayError \? \(\s*<p className="student-error" role="alert">\s*\{replayError\}\s*<\/p>\s*\) : null\}/g);
   assert.equal(alertMatches?.length, 2, 'BankSummary should render replayError alert in both summary branches');
 });
 
@@ -260,10 +261,11 @@ test('QuizFlow and PracticeSessionShell wire consolidated answerAction without f
   assert.ok(persistCalls.length >= 6, `expected non-answer persistCustomRun callers to remain intact, found ${persistCalls.length}`);
 
   const shell = src('components/student/PracticeSessionShell.tsx');
+  const missPicker = src('components/student/MissPicker.tsx');
   assert.match(shell, /initialContrastCard=\{reveal\.contrastCard\}/);
-  assert.match(shell, /shouldFetchContrastAfterMisses\(initialContrastCard,\s*conceptId\)/);
+  assert.match(missPicker, /shouldFetchContrastAfterMisses\(initialContrastCard,\s*conceptId\)/);
   // Mixed-up tag lookup remains intact
-  assert.match(shell, /act\.contrastCardForConceptAction\(conceptId\)/);
+  assert.match(missPicker, /act\.contrastCardForConceptAction\(conceptId\)/);
 });
 
 test('50-question custom run (40% miss rate) drops from 120 baseline Server Actions to 50 post-fix', async () => {

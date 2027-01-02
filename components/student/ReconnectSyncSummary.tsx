@@ -1,22 +1,11 @@
 'use client';
 
-import {useCallback, useEffect, useId, useState} from 'react';
+import {useId, useState} from 'react';
 import Link from 'next/link';
 import {Button} from '../ui/Button';
-import {clearOfflineSyncReceipt, readOfflineSyncReceipt} from '../../lib/offline-queue';
-import {OFFLINE_STATE_EVENT, notifyOfflineStateChange} from '../../lib/offline-pack';
 import {formatReviewDue} from '../../lib/practice-session';
 import {todayLocal} from './format';
 import type {SyncedAnswerSummary, SyncedVersionNotice} from './usePracticeSession';
-
-function currentProfileScope(): string {
-  if (typeof window === 'undefined') return 'default';
-  try {
-    return window.localStorage.getItem('recall.profile') || 'default';
-  } catch {
-    return 'default';
-  }
-}
 
 export function ReconnectSyncSummary({
   syncedResults,
@@ -110,49 +99,5 @@ export function ReconnectSyncSummary({
         </ul>
       ) : null}
     </section>
-  );
-}
-
-/**
- * Storage-backed wrapper around `ReconnectSyncSummary` for static practice routes
- * (completed daily screen and empty-set screen) that do not mount `QuizFlow`.
- */
-export function StoredReconnectSyncSummary() {
-  const [syncedResults, setSyncedResults] = useState<SyncedAnswerSummary[]>([]);
-  const [versionChanged, setVersionChanged] = useState<SyncedVersionNotice[]>([]);
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const syncReceipt = () => {
-      const receipt = readOfflineSyncReceipt(window.localStorage, currentProfileScope());
-      setSyncedResults(receipt.syncedResults);
-      setVersionChanged(receipt.versionChanged);
-    };
-    syncReceipt();
-    window.addEventListener(OFFLINE_STATE_EVENT, syncReceipt);
-    window.addEventListener('storage', syncReceipt);
-    return () => {
-      window.removeEventListener(OFFLINE_STATE_EVENT, syncReceipt);
-      window.removeEventListener('storage', syncReceipt);
-    };
-  }, []);
-
-  const dismiss = useCallback(() => {
-    if (typeof window !== 'undefined') {
-      clearOfflineSyncReceipt(window.localStorage, currentProfileScope());
-      notifyOfflineStateChange();
-    }
-    setSyncedResults([]);
-    setVersionChanged([]);
-  }, []);
-
-  if (syncedResults.length === 0 && versionChanged.length === 0) return null;
-
-  return (
-    <ReconnectSyncSummary
-      syncedResults={syncedResults}
-      versionChanged={versionChanged}
-      onDismiss={dismiss}
-    />
   );
 }

@@ -16,7 +16,7 @@ import {QuizFlow} from '../../../components/student/QuizFlow';
 import {ClearOfflineDailyPack} from '../../../components/student/ClearOfflineDailyPack';
 import {FocusHeader} from '../../../components/student/FocusHeader';
 import {EmptyFocusScreen} from '../../../components/student/EmptyFocusScreen';
-import {StoredReconnectSyncSummary} from '../../../components/student/ReconnectSyncSummary';
+import {StoredReconnectSyncSummary} from '../../../components/student/StoredReconnectSyncSummary';
 import {PracticeSkeleton} from '../../../components/student/LoadingSkeletons';
 import {LinkButton} from '../../../components/ui/Button';
 import {formatDay, plural} from '../../../components/student/format';

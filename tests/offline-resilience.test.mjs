@@ -337,6 +337,9 @@ test('OfflineQueueFlusher, usePracticeSession, PwaManager, and practice page are
 
   const practicePage = src('app/(student)/practice/page.tsx');
   assert.match(practicePage, /StoredReconnectSyncSummary/);
+  const storedSummary = src('components/student/StoredReconnectSyncSummary.tsx');
+  assert.match(storedSummary, /readOfflineSyncReceipt\(/);
+  assert.match(storedSummary, /import\('\.\/ReconnectSyncSummary'\)/);
 
   const pwa = src('components/ui/PwaManager.tsx');
   assert.match(pwa, /getOfflineSyncReceiptCount\(/);

@@ -14,7 +14,8 @@ import {useReviewShortcuts} from './useReviewShortcuts';
 import {FocusHeader, type FocusSegmentState} from './FocusHeader';
 import {LazyPanelBoundary} from './LazyPanelBoundary';
 import {ReviewProvenance} from './ReviewProvenance';
-import {PracticeSessionShell, PracticeSessionSummary} from './PracticeSessionShell';
+import {PracticeSessionShell} from './PracticeSessionShell';
+import {PracticeSessionSummary} from './PracticeSessionSummary';
 import {PracticeStickyFooter} from './PracticeStickyFooter';
 import {SessionActionBanner, type SessionActionBannerData} from './SessionActionBanner';
 import {

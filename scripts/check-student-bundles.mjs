@@ -52,6 +52,11 @@ const PRACTICE_ROUTE_PURITY_RULES = [
   {label: 'PairedRecall (Repeat accuracy by baseline confidence)', pattern: 'Repeat accuracy by baseline confidence'},
   {label: 'AnswerStrip (Your answers in this set)', pattern: 'Your answers in this set'},
   {label: 'FirstQuestionNote (First question guide)', pattern: 'First question guide'},
+  {label: 'ReconnectSyncSummary (Review synced items)', pattern: 'Review synced items'},
+  {label: 'Palette (answered and marked for review)', pattern: 'answered and marked for review'},
+  {label: 'MissPicker (Why did you miss it?)', pattern: 'Why did you miss it?'},
+  {label: 'GuestSaveSummaryStrip (summary-guest-save)', pattern: 'summary-guest-save'},
+  {label: 'PracticeSessionSummary (data-practice-summary)', pattern: 'data-practice-summary'},
 ];
 
 const ROUTE_PURITY_RULES = {

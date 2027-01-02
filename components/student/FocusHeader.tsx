@@ -1,16 +1,21 @@
 'use client';
 
 import {useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type MouseEvent} from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import {ChevronDown, Clock, Timer, X} from 'lucide-react';
 import {formatCountdownClock} from '../../lib/custom-runs';
 import {clampElapsedMs, formatQuestionDuration} from '../../lib/pacing';
 import {readShowTimerPref, subscribeReadingPrefs} from '../../lib/reading-prefs';
 import type {SessionMode} from '../svg/ExamPrimitives';
-import {Palette, type PaletteItem} from '../ui/Palette';
+import type {PaletteItem} from '../ui/Palette';
 import {Sheet} from '../ui/Sheet';
 import {ExamTools} from './ExamTools';
+import {LazyPanelBoundary, preloadWhenOnline} from './LazyPanelBoundary';
 import {ReadingControlsButton} from './ReadingControlsButton';
+
+const loadPalette = () => import('../ui/Palette').then((mod) => mod.Palette);
+const Palette = dynamic(loadPalette, {ssr: false});
 
 export type FocusSegmentState = 'done' | 'current' | 'todo';
 
@@ -244,6 +249,18 @@ export function FocusHeader({
     return () => mq.removeEventListener('change', sync);
   }, []);
 
+  // Warm the navigator chunk once the page is idle so it still opens if the connection drops mid-session.
+  useEffect(() => {
+    if (!interactive) return;
+    const warm = () => preloadWhenOnline(loadPalette);
+    if (typeof window.requestIdleCallback === 'function') {
+      const id = window.requestIdleCallback(warm, {timeout: 3000});
+      return () => window.cancelIdleCallback?.(id);
+    }
+    const timer = window.setTimeout(warm, 1500);
+    return () => window.clearTimeout(timer);
+  }, [interactive]);
+
   useEffect(() => {
     if (!navOpen || useSheet) return;
 
@@ -385,6 +402,10 @@ export function FocusHeader({
       );
     }
 
+    const prefetchPalette = () => {
+      preloadWhenOnline(loadPalette);
+    };
+
     return (
       <div className="q2-nav" ref={navWrapRef}>
         <button
@@ -395,6 +416,8 @@ export function FocusHeader({
           aria-expanded={navOpen}
           aria-controls={useSheet ? undefined : navPopoverId}
           aria-label={`${currentNum}/${total}, open question navigator${hasAnyOtherDraft ? ', unsaved drafts on other cards' : ''}`}
+          onPointerEnter={prefetchPalette}
+          onFocus={prefetchPalette}
           onClick={() => setNavOpen((v) => !v)}
         >
           <span className="q2-header__count-pill">
@@ -421,14 +444,16 @@ export function FocusHeader({
                 {done} of {total} done
               </span>
             </div>
-            <Palette
-              items={paletteItems}
-              currentIndex={activeIndex}
-              showFilters={false}
-              showMarked={false}
-              compact
-              onSelect={(targetIndex) => selectQuestion(targetIndex)}
-            />
+            <LazyPanelBoundary label="Question navigator">
+              <Palette
+                items={paletteItems}
+                currentIndex={activeIndex}
+                showFilters={false}
+                showMarked={false}
+                compact
+                onSelect={(targetIndex) => selectQuestion(targetIndex)}
+              />
+            </LazyPanelBoundary>
           </div>
         ) : null}
 
@@ -445,13 +470,15 @@ export function FocusHeader({
                 <p className="q2-nav-sheet__meta ui-num">
                   {done} of {total} done
                 </p>
-                <Palette
-                  items={paletteItems}
-                  currentIndex={activeIndex}
-                  showFilters={false}
-                  showMarked={false}
-                  onSelect={(targetIndex) => selectQuestion(targetIndex)}
-                />
+                <LazyPanelBoundary label="Question navigator">
+                  <Palette
+                    items={paletteItems}
+                    currentIndex={activeIndex}
+                    showFilters={false}
+                    showMarked={false}
+                    onSelect={(targetIndex) => selectQuestion(targetIndex)}
+                  />
+                </LazyPanelBoundary>
               </div>
             ) : null}
           </Sheet>

@@ -331,8 +331,8 @@ test('inline guest save sheet contracts on Home, FirstWeekList, session summarie
   const diagnosticPage = src('app/(student)/diagnostic/page.tsx');
   const today = src('components/student/Today.tsx');
   const firstWeek = src('components/student/FirstWeekList.tsx');
-  const quizFlow = src('components/student/QuizFlow.tsx');
-  const shell = src('components/student/PracticeSessionShell.tsx');
+  const quizFlowSummaries = src('components/student/QuizFlowSummaries.tsx');
+  const summaryShell = src('components/student/PracticeSessionSummary.tsx');
   const prompt = src('components/student/GuestSavePrompt.tsx');
   const upgradeForm = src('components/student/GuestUpgradeForm.tsx');
   const settingsForm = src('components/student/SettingsForm.tsx');
@@ -366,9 +366,9 @@ test('inline guest save sheet contracts on Home, FirstWeekList, session summarie
   assert.match(firstWeek, /<GuestSaveSheet/);
   assert.match(firstWeek, /setEmailLinked\(true\)/);
 
-  // Requirement 4: QuizFlow renders GuestSaveSummaryStrip inside PracticeSessionSummary across Summary, TargetedSummary, and BankSummary.
-  assert.match(shell, /afterActions\?: ReactNode/);
-  assert.equal((quizFlow.match(/<GuestSaveSummaryStrip \/>/g) ?? []).length, 3);
+  // Requirement 4: QuizFlowSummaries renders GuestSaveSummaryStrip inside PracticeSessionSummary across Summary, TargetedSummary, and BankSummary.
+  assert.match(summaryShell, /afterActions\?: ReactNode/);
+  assert.equal((quizFlowSummaries.match(/<GuestSaveSummaryStrip \/>/g) ?? []).length, 3);
 
   // Requirement 5 & 6: GuestSavePrompt opens Sheet hosting GuestUpgradeForm, keeps it mounted after first open, shows pending code cue & inline confirmation, and skips refresh on summaries.
   assert.match(prompt, /from '\.\.\/ui\/Sheet'/);
