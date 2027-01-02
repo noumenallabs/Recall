@@ -195,6 +195,14 @@ describe('cram mode and review order (database)', async () => {
       ])
     ).rows[0].c;
     assert.equal(newSchedCount, 0);
+
+    // That sure, correct cram answer is not progress towards clearing the trap.
+    await db.query('insert into traps.student_concepts(student_id, concept_id) values ($1, $2)', [studentId, qNew.conceptId]);
+    const overview = await asStudent(db, studentId, async (tx) => (await tx.query('select traps.overview() as r')).rows[0].r);
+    assert.match(JSON.stringify(overview), new RegExp(`"${qNew.conceptId}"`));
+    assert.doesNotMatch(JSON.stringify(overview), /"sureCorrect":\s*[1-9]/);
+    const held = (await db.query('select traps.held_back($1, $2) as r', [studentId, qNew.conceptId])).rows[0].r;
+    assert.equal(held, false);
   });
 
   it('filters Due soon counts and pages by 3, 7, and 14 day windows and persists cram + dueDays on custom runs', async () => {

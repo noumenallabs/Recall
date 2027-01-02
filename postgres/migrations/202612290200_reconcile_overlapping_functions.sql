@@ -3328,6 +3328,513 @@ begin
 end;
 $$;
 
+-- A cram answer never clears a trap, so it must not count towards clearing either.
+create or replace function traps.held_back(p_student uuid, p_concept text) returns boolean
+language sql stable security definer set search_path=pg_catalog,gate,traps as $$
+select coalesce((
+ select a.correct and a.confidence = 'sure' and a.created_at > clock_timestamp() - interval '7 days'
+ from traps.attempts a
+ where a.student_id = p_student and a.concept_id = p_concept and a.mode not in ('hunt', 'cram')
+ order by a.created_at desc, a.id desc
+ limit 1
+), false)
+$$;
+
+create or replace function traps.concept_clearance(p_concept text) returns jsonb
+language plpgsql stable security definer set search_path=pg_catalog,gate,traps as $$
+declare
+ v_student uuid;
+ v_sc traps.student_concepts;
+ v_title text;
+ v_subject text;
+ v_episode_start timestamptz;
+ v_sure jsonb;
+ v_earliest timestamptz;
+ v_next_eligible date;
+ v_attempts jsonb;
+ v_miss_reasons jsonb;
+ v_answered_today boolean;
+begin
+ if gate.role_of() is distinct from 'student' then raise exception 'not permitted' using errcode='42501'; end if;
+ if p_concept is null or btrim(p_concept) = '' then raise exception 'concept required' using errcode='22023'; end if;
+ v_student := gate.actor();
+
+ select c.title, c.subject into v_title, v_subject from traps.concepts c where c.concept_id = p_concept;
+ if not found then return null; end if;
+
+ select * into v_sc from traps.student_concepts sc where sc.student_id = v_student and sc.concept_id = p_concept;
+ select max(e.created_at) into v_episode_start
+ from traps.entries e where e.student_id = v_student and e.concept_id = p_concept;
+
+ -- Distinct items answered Sure-and-right outside Hunt since episode start (earliest timestamp per item).
+ select
+  coalesce(jsonb_agg(jsonb_build_object('itemId', s.item_id, 'at', s.first_at) order by s.first_at), '[]'::jsonb),
+  min(s.first_at)
+ into v_sure, v_earliest
+ from (
+  select a.item_id, min(a.created_at) as first_at
+  from traps.attempts a
+  where a.student_id = v_student
+    and a.concept_id = p_concept
+    and a.mode not in ('hunt', 'cram')
+    and a.correct
+    and a.confidence = 'sure'
+    and a.created_at >= coalesce(v_episode_start, '-infinity'::timestamptz)
+  group by a.item_id
+ ) s;
+
+ if v_sc.cleared_at is null and v_earliest is not null then
+  v_next_eligible := ((v_earliest + interval '7 days') at time zone 'Asia/Kolkata')::date;
+ else
+  v_next_eligible := null;
+ end if;
+
+ select coalesce(jsonb_agg(jsonb_build_object(
+  'itemId', a.item_id,
+  'answeredAt', a.created_at,
+  'confidence', a.confidence,
+  'correct', a.correct,
+  'mode', a.mode,
+  'missReason', a.miss_reason
+ ) order by a.created_at desc, a.id desc), '[]'::jsonb)
+ into v_attempts
+ from (
+  select * from traps.attempts
+  where student_id = v_student and concept_id = p_concept
+    and created_at >= coalesce(v_episode_start, '-infinity'::timestamptz)
+  order by created_at desc, id desc
+  limit 30
+ ) a;
+
+ select coalesce(jsonb_object_agg(r.miss_reason, r.n), '{}'::jsonb)
+ into v_miss_reasons
+ from (
+  select a.miss_reason, count(*)::int as n
+  from traps.attempts a
+  where a.student_id = v_student and a.concept_id = p_concept
+    and a.miss_reason is not null
+    and a.created_at >= coalesce(v_episode_start, '-infinity'::timestamptz)
+  group by a.miss_reason
+ ) r;
+
+ select exists(
+  select 1 from traps.attempts a
+  where a.student_id = v_student and a.concept_id = p_concept
+    and (a.created_at at time zone 'Asia/Kolkata')::date = traps.today()
+ ) into v_answered_today;
+
+ return jsonb_build_object(
+  'conceptId', p_concept,
+  'title', v_title,
+  'subject', v_subject,
+  'episodeStart', v_episode_start,
+  'sureCorrect', v_sure,
+  'clearedAt', v_sc.cleared_at,
+  'nextEligibleOn', v_next_eligible,
+  'attempts', v_attempts,
+  'missReasons', v_miss_reasons,
+  'answeredToday', v_answered_today
+ );
+end;
+$$;
+
+create or replace function traps.next_card() returns jsonb
+language plpgsql security definer set search_path=pg_catalog,gate,traps as $$
+declare
+ v_student uuid;
+ v_today date;
+ v_concept text;
+ v_card jsonb;
+ v_note uuid;
+ v_question jsonb;
+ v_mode text;
+ v_aged_sure boolean;
+ v_ask boolean;
+ v_remaining int;
+begin
+ if gate.role_of() is distinct from 'student' then raise exception 'not permitted' using errcode='42501'; end if;
+ v_student := gate.actor();
+ v_today := traps.today();
+
+ select count(*)::int into v_remaining
+ from traps.student_concepts sc
+ where sc.student_id = v_student
+  and sc.cleared_at is null
+  and sc.concept_id in (select * from traps.studyable_concepts())
+  and not traps.held_back(v_student, sc.concept_id)
+  and exists (select 1 from traps.entries e where e.student_id = v_student and e.concept_id = sc.concept_id and not e.key_disputed)
+  and exists (
+   select 1 from traps.published_items() q
+   where q.kind = 'question' and q.concept_id = sc.concept_id
+     and not exists (select 1 from traps.item_deferrals def
+      where def.student_id = v_student and def.item_id = q.item_id
+        and (def.suspended_at is not null or def.buried_until > v_today))
+  );
+
+ select sc.concept_id
+ into v_concept
+ from traps.student_concepts sc
+ join traps.concepts c on c.concept_id = sc.concept_id
+ where sc.student_id = v_student
+  and sc.cleared_at is null
+  and sc.concept_id in (select * from traps.studyable_concepts())
+  and not traps.held_back(v_student, sc.concept_id)
+  and exists (select 1 from traps.entries e where e.student_id = v_student and e.concept_id = sc.concept_id and not e.key_disputed)
+  and exists (
+   select 1 from traps.published_items() q
+   where q.kind = 'question' and q.concept_id = sc.concept_id
+     and not exists (select 1 from traps.item_deferrals def
+      where def.student_id = v_student and def.item_id = q.item_id
+        and (def.suspended_at is not null or def.buried_until > v_today))
+  )
+ order by (select max(a.created_at) from traps.attempts a
+   where a.student_id = v_student and a.concept_id = sc.concept_id) asc nulls first,
+  sc.first_logged_at,
+  sc.concept_id
+ limit 1;
+ if not found then return null; end if;
+
+ select n.body, n.item_id into v_card, v_note
+ from traps.published_items() n
+ where n.kind = 'note' and n.concept_id = v_concept
+ order by n.item_id
+ limit 1;
+
+ v_aged_sure := exists (
+  select 1 from traps.attempts a
+  where a.student_id = v_student and a.concept_id = v_concept and a.mode not in ('hunt', 'cram')
+   and a.correct and a.confidence = 'sure'
+   and a.created_at <= clock_timestamp() - interval '7 days');
+ v_ask := true;
+
+ with questions as (
+  select q.item_id, q.body, md5(v_student::text || q.item_id::text) as h
+  from traps.published_items() q
+  where q.kind = 'question' and q.concept_id = v_concept
+    and not exists (select 1 from traps.item_deferrals def
+     where def.student_id = v_student and def.item_id = q.item_id
+       and (def.suspended_at is not null or def.buried_until > v_today))
+ ),
+ ranked as (
+  select qs.item_id, qs.body, qs.h, row_number() over (order by qs.h) as rn, count(*) over () as total
+  from questions qs
+ ),
+ scored as (
+  select r.item_id, r.body, r.h,
+   (r.total >= 5 and r.rn <= 2) as is_retest,
+   (select max(a.created_at) from traps.attempts a
+     where a.student_id = v_student and a.item_id = r.item_id) as last_at
+  from ranked r
+ ),
+ choice as (
+  select s.item_id, s.body, s.h, s.last_at,
+   case
+    when not s.is_retest and s.last_at is null then 1
+    when s.is_retest and s.last_at is null and v_aged_sure then 2
+    when not s.is_retest then 3
+   end as step
+  from scored s
+ )
+ select traps.question_view(c.item_id,v_concept,c.body),case when c.step=2 then 'retest' else 'practice' end
+ into v_question,v_mode
+ from choice c
+ where c.step is not null
+ order by c.step, c.last_at asc nulls first, c.h
+ limit 1;
+
+ if v_question is null then return null; end if;
+ return v_question || jsonb_build_object(
+  'card',jsonb_build_object('core',v_card->>'core','trap',v_card->>'trap','itemId',v_note,
+   'reviewBasis',(select s.basis from gate.status s where s.id=v_note)),
+  'mode',v_mode,'askConfidence',v_ask,'queueRemaining',v_remaining);
+end
+$$;
+
+create or replace function traps.overview() returns jsonb
+language plpgsql security definer set search_path = pg_catalog, gate, traps as $$
+declare
+  v_student uuid;
+  v_concepts jsonb;
+  v_gts jsonb;
+  v_prefs jsonb;
+begin
+  if gate.role_of() is distinct from 'student' then
+    raise exception 'not permitted' using errcode = '42501';
+  end if;
+  v_student := gate.actor();
+
+  with studyable as (
+    select distinct s.concept_id
+    from traps.studyable_concepts() as s(concept_id)
+  ),
+  sure_counts as (
+    select a.concept_id, count(*)::int as n
+    from traps.attempts a
+    where a.student_id = v_student
+      and a.mode not in ('hunt', 'cram')
+      and a.correct
+      and a.confidence = 'sure'
+    group by a.concept_id
+  )
+  select coalesce(jsonb_agg(jsonb_build_object(
+    'conceptId', c.concept_id,
+    'title', c.title,
+    'subject', c.subject,
+    'timesLogged', sc.times_logged,
+    'firstLoggedAt', sc.first_logged_at,
+    'clearedAt', sc.cleared_at,
+    'studyable', st.concept_id is not null,
+    'sureCorrect', coalesce(ac.n, 0)
+  ) order by (sc.cleared_at is not null), sc.first_logged_at desc), '[]'::jsonb)
+  into v_concepts
+  from traps.student_concepts sc
+  join traps.concepts c on c.concept_id = sc.concept_id
+  left join studyable st on st.concept_id = c.concept_id
+  left join sure_counts ac on ac.concept_id = sc.concept_id
+  where sc.student_id = v_student;
+
+  with recent_gts as materialized (
+    select g.id, g.name, g.taken_on, g.created_at, g.answered, g.flagged
+    from traps.gt_logs g
+    where g.student_id = v_student
+    order by g.taken_on desc, g.created_at desc
+    limit 50
+  ),
+  entry_counts as (
+    select e.gt_id, count(*)::int as n_traps
+    from recent_gts rg
+    join traps.entries e on e.gt_id = rg.id
+    group by e.gt_id
+  )
+  select coalesce(jsonb_agg(jsonb_build_object(
+    'gtId', g.id,
+    'name', g.name,
+    'takenOn', g.taken_on,
+    'traps', coalesce(ec.n_traps, 0),
+    'rate', traps.rate(coalesce(ec.n_traps, 0), g.answered, g.flagged)
+  ) order by g.taken_on desc, g.created_at desc), '[]'::jsonb)
+  into v_gts
+  from recent_gts g
+  left join entry_counts ec on ec.gt_id = g.id;
+
+  select coalesce(
+    (
+      select jsonb_build_object('exam', p.exam, 'showMarks', p.show_marks, 'reminder', p.reminder)
+      from traps.prefs p
+      where p.student_id = v_student
+    ),
+    jsonb_build_object('exam', 'neetpg', 'showMarks', false, 'reminder', null)
+  )
+  into v_prefs;
+
+  return jsonb_build_object('concepts', v_concepts, 'gts', v_gts, 'prefs', v_prefs);
+end;
+$$;
+
+create or replace function traps.anki_export_items(
+  p_sources text[] default array['traps', 'confident_miss', 'wrong', 'saved', 'noted'],
+  p_subjects text[] default null,
+  p_saved_tags text[] default null,
+  p_limit int default 2000
+) returns jsonb
+language plpgsql stable security definer
+  set search_path = pg_catalog, gate, traps
+  set plan_cache_mode = force_custom_plan as $$
+declare
+  v_student uuid;
+  v_sources text[];
+  v_limit int;
+  v_include_traps boolean;
+  v_include_qbank boolean;
+  v_items jsonb;
+begin
+  if gate.role_of() is distinct from 'student' then
+    raise exception 'not permitted' using errcode = '42501';
+  end if;
+
+  v_student := gate.actor();
+  v_limit := least(greatest(coalesce(p_limit, 2000), 1), 2000);
+
+  if p_sources is null then
+    v_sources := array['traps', 'confident_miss', 'wrong', 'saved', 'noted'];
+  elsif cardinality(p_sources) = 0 then
+    return '[]'::jsonb;
+  else
+    if exists (
+      select 1 from unnest(p_sources) u(src)
+      where u.src is null
+         or u.src not in ('traps', 'confident_miss', 'wrong', 'saved', 'noted')
+    ) then
+      raise exception 'invalid export source' using errcode = '22023';
+    end if;
+    v_sources := p_sources;
+  end if;
+
+  perform traps.bank_check_saved_tags(p_saved_tags);
+
+  v_include_traps := 'traps' = any(v_sources);
+  v_include_qbank :=
+    'confident_miss' = any(v_sources)
+    or 'wrong' = any(v_sources)
+    or 'saved' = any(v_sources)
+    or 'noted' = any(v_sources);
+
+  with concept_cards as (
+    select
+      0 as sort_group,
+      case when sc.cleared_at is not null then 1 else 0 end as sort_rank,
+      sc.first_logged_at as sort_ts,
+      c.concept_id as sort_id,
+      jsonb_build_object(
+        'kind', 'concept',
+        'conceptId', c.concept_id,
+        'title', c.title,
+        'subject', c.subject,
+        'timesLogged', sc.times_logged,
+        'sureCorrect', (
+          select count(*)::int from traps.attempts a
+          where a.student_id = sc.student_id
+            and a.concept_id = sc.concept_id
+            and a.mode not in ('hunt', 'cram')
+            and a.correct
+            and a.confidence = 'sure'
+        ),
+        'clearedAt', sc.cleared_at,
+        'rationale', (
+          select coalesce(
+            nullif(btrim(np.body->>'trap'), ''),
+            nullif(btrim(np.body->>'core'), '')
+          )
+          from traps.published np
+          where np.concept_id = c.concept_id and np.kind = 'note'
+          order by np.item_id
+          limit 1
+        ),
+        'sources', jsonb_build_array('traps'),
+        'bookmarkTags', '[]'::jsonb
+      ) as card
+    from traps.student_concepts sc
+    join traps.concepts c on c.concept_id = sc.concept_id
+    where v_include_traps
+      and sc.student_id = v_student
+      and (p_subjects is null or cardinality(p_subjects) = 0 or c.subject = any(p_subjects))
+  ),
+  matched_qbank as (
+    select
+      f.item_id,
+      f.concept_id,
+      f.subject,
+      f.is_confident_miss,
+      f.is_wrong,
+      f.is_saved,
+      f.is_noted
+    from traps.bank_pool_flags(v_student, p_subjects, null, 'any') f
+    join traps.anki_exportable_items(v_student) x on x.item_id = f.item_id
+    where v_include_qbank
+      and not f.held
+      and (
+        ('confident_miss' = any(v_sources) and f.is_confident_miss)
+        or ('wrong' = any(v_sources) and f.is_wrong)
+        or ('saved' = any(v_sources) and f.is_saved and (
+          p_saved_tags is null or cardinality(p_saved_tags) = 0
+          or ('untagged' = any(p_saved_tags) and not exists (
+            select 1 from traps.saved_item_tags sit
+            where sit.student_id = v_student and sit.item_id = f.item_id
+          ))
+          or exists (
+            select 1 from traps.saved_item_tags sit
+            where sit.student_id = v_student and sit.item_id = f.item_id
+              and sit.tag_key = any(p_saved_tags)
+          )
+        ))
+        or ('noted' = any(v_sources) and f.is_noted)
+      )
+  ),
+  question_cards as (
+    select
+      1 as sort_group,
+      case
+        when mq.is_confident_miss then 0
+        when mq.is_wrong then 1
+        when mq.is_noted then 2
+        else 3
+      end as sort_rank,
+      coalesce(qn.updated_at, sv.saved_at, to_timestamp(0)) as sort_ts,
+      mq.item_id::text as sort_id,
+      jsonb_build_object(
+        'kind', 'question',
+        'itemId', mq.item_id::text,
+        'conceptId', mq.concept_id,
+        'title', coalesce(nullif(btrim(c.title), ''), nullif(btrim(p.body->>'title'), ''), mq.concept_id),
+        'subject', mq.subject,
+        'stem', p.body->>'stem',
+        'correctAnswer', ans.correct_answer,
+        'explanation', ans.explanation,
+        'personalNote', qn.note,
+        'intervalDays', sched.interval_days,
+        'dueOn', sched.due_on,
+        'reps', sched.reps,
+        'lapses', sched.lapses,
+        'lastAt', sched.last_at,
+        'sources', to_jsonb(array_remove(array[
+          case when mq.is_confident_miss then 'confident_miss' end,
+          case when mq.is_wrong then 'wrong' end,
+          case when mq.is_saved then 'saved' end,
+          case when mq.is_noted then 'noted' end
+        ], null)),
+        'bookmarkTags', coalesce(tags.labels, '[]'::jsonb)
+      ) as card
+    from matched_qbank mq
+    join traps.published p on p.item_id = mq.item_id and p.kind = 'question'
+    join traps.concepts c on c.concept_id = mq.concept_id
+    left join traps.saved_items sv on sv.student_id = v_student and sv.item_id = mq.item_id
+    left join traps.question_notes qn on qn.student_id = v_student and qn.item_id = mq.item_id
+    left join traps.item_schedule sched on sched.student_id = v_student and sched.item_id = mq.item_id
+    left join lateral (
+      select
+        string_agg(nullif(btrim(o.opt->>'text'), ''), '; ' order by o.ord) as correct_answer,
+        string_agg(nullif(btrim(o.opt->>'rationale'), ''), ' ' order by o.ord) as explanation
+      from jsonb_array_elements(coalesce(p.body->'options', '[]'::jsonb)) with ordinality as o(opt, ord)
+      where (o.ord - 1)::int = any(traps.question_answer_indices(p.body))
+    ) ans on true
+    left join lateral (
+      select jsonb_agg(
+        case sit.tag_key
+          when 'preset:high_yield' then 'High-yield'
+          when 'preset:revisit_before_exam' then 'Revisit before exam'
+          when 'preset:confusing' then 'Confusing'
+          when 'preset:image_or_table' then 'Image or table'
+          else coalesce(bt.label, sit.tag_key)
+        end
+        order by (sit.custom_tag_id is not null), sit.created_at asc, sit.tag_key asc
+      ) as labels
+      from traps.saved_item_tags sit
+      left join traps.bookmark_tags bt on bt.id = sit.custom_tag_id and bt.student_id = v_student
+      where sit.student_id = v_student and sit.item_id = mq.item_id
+    ) tags on true
+  ),
+  combined as (
+    select sort_group, sort_rank, sort_ts, sort_id, card from concept_cards
+    union all
+    select sort_group, sort_rank, sort_ts, sort_id, card from question_cards
+  ),
+  limited as (
+    select card, sort_group, sort_rank, sort_ts, sort_id
+    from combined
+    order by sort_group asc, sort_rank asc, sort_ts desc, sort_id asc
+    limit v_limit
+  )
+  select coalesce(
+    jsonb_agg(l.card order by l.sort_group asc, l.sort_rank asc, l.sort_ts desc, l.sort_id asc),
+    '[]'::jsonb
+  )
+  into v_items
+  from limited l;
+
+  return v_items;
+end;
+$$;
+
 revoke all on function
   traps.bank_pool_flags(uuid, text[], text, text, text[], int),
   traps.bank_pool(uuid, text[], text, text[], text, text[], text[], int),

@@ -9,6 +9,13 @@ async function setTheme(page: Page, theme: 'light' | 'dark') {
   }, theme);
 }
 
+// The tools fade in, so contrast is only meaningful once entry animations end.
+async function animationsDone(page: Page) {
+  await page.evaluate(() =>
+    Promise.all(document.getAnimations().filter((a) => a.effect?.getTiming().iterations !== Infinity).map((a) => a.finished.catch(() => undefined))),
+  );
+}
+
 test.describe('ExamTools keyboard and WCAG 2.2 accessibility contract', () => {
   test('BasicCalculator and LabReferencePanel pass axe-core in light and dark themes', async ({page}) => {
     await page.goto('/preview/practice');
@@ -26,6 +33,7 @@ test.describe('ExamTools keyboard and WCAG 2.2 accessibility contract', () => {
       const calcBody = page.locator('.et-calc-body');
       await expect(calcBody).toBeVisible();
 
+      await animationsDone(page);
       const calcReport = await new AxeBuilder({page}).analyze();
       expect(
         calcReport.violations.map((v) => `${v.id}: ${v.nodes.length}`),
@@ -40,6 +48,7 @@ test.describe('ExamTools keyboard and WCAG 2.2 accessibility contract', () => {
       const labList = page.locator('.et-lab-list');
       await expect(labList).toBeVisible();
 
+      await animationsDone(page);
       const labsReport = await new AxeBuilder({page}).analyze();
       expect(
         labsReport.violations.map((v) => `${v.id}: ${v.nodes.length}`),

@@ -984,9 +984,8 @@ export function QuizFlow({
     setLatestAnsweredItemId(item.itemId);
     setReveal(r.data);
     setCanUndo(allowDeferAndUndo);
-    if (!deferredCard) {
-      setActionBanner(null);
-    }
+    setActionBanner(null);
+    setDeferredCard(null);
     const ans: Answer = {title: item.title, correct: r.data.correct, sure: effectiveConfidence === 'sure'};
     setAnswers((list) => [...list, ans]);
     if (pagedRun) {

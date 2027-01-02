@@ -139,8 +139,9 @@ test('Reading controls popover exposes heading + Close button, restores focus on
   await expect(closeBtn).toBeFocused();
   const closeBox = await closeBtn.boundingBox();
   expect(closeBox).not.toBeNull();
-  expect(closeBox!.width).toBeGreaterThanOrEqual(44);
-  expect(closeBox!.height).toBeGreaterThanOrEqual(44);
+  // Browsers can report a 44px box as 43.999996 after subpixel layout.
+  expect(closeBox!.width).toBeGreaterThanOrEqual(43.99);
+  expect(closeBox!.height).toBeGreaterThanOrEqual(43.99);
 
   // 2. Safari pointer-click quirk: pointerdown inside popover followed by focusout with relatedTarget=null keeps popover open.
   await page.evaluate(() => {

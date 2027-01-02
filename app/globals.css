@@ -7414,6 +7414,8 @@ main.student-main:has(.detail-shell--wide) {
   .q2-reading__popover,
   .q2-sticky,
   .q2-others__toggle,
+  .q2-concept-summary__link,
+  .q2-support-details,
   .et-drawer,
   .et-calc-popover,
   .chart-tip,

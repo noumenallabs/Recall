@@ -857,8 +857,16 @@ test('QuizFlow supports in-set question navigator, Previous button and P shortcu
   await expect(page.getByRole('button', {name: /Save/})).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByText('Revisited Q1 personal note')).toBeVisible();
 
-  // Clicking a visited progress segment jumps forward to Q2 (Question 9).
-  await page.getByRole('button', {name: /Question 9, answered/}).click();
+  // Jump forward to Q2 (Question 9): progress segments are buttons on desktop only,
+  // because they are narrower than a 44px touch target on a phone.
+  if (info.project.name === 'mobile') {
+    await expect(page.locator('.q2-header__seg-btn')).toHaveCount(0);
+    await navTrigger.click();
+    await navDialog.getByRole('button', {name: /Question 9/}).click();
+    await expect(navDialog).toBeHidden();
+  } else {
+    await page.getByRole('button', {name: /Question 9, answered/}).click();
+  }
   await expect(page.getByText('Fixture question 2:')).toBeVisible();
 
   // Verify >25-item set uses the continuous bar and opens the navigator Sheet with Palette.

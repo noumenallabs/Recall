@@ -2011,6 +2011,8 @@ test.describe('mobile 44px touch targets and 14px typography floors', () => {
 
       async function expectControlFloors(selector: string, routeLabel: string) {
         const loc = page.locator(selector);
+        // Some panels load on demand, so wait for the first match before counting.
+        await loc.first().waitFor({state: 'attached'});
         const count = await loc.count();
         expect(count, `${routeLabel} should render ${selector}`).toBeGreaterThan(0);
         let visibleCount = 0;
@@ -2083,6 +2085,7 @@ test.describe('mobile 44px touch targets and 14px typography floors', () => {
         const sheet = page.locator('.q2-nav-sheet');
         await expect(sheet).toBeVisible();
         const paletteTiles = sheet.locator('.mp-palette__cell');
+        await paletteTiles.first().waitFor({state: 'visible'});
         const tileCount = await paletteTiles.count();
         expect(tileCount, `${route} navigator sheet should render palette tiles`).toBeGreaterThan(0);
         for (let i = 0; i < Math.min(tileCount, 10); i += 1) {

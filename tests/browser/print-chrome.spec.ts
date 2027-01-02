@@ -25,6 +25,7 @@ const ALLOWED_DATA_CONTROL_SELECTORS = [
   '.ms2-planner__subject-link',
   '.ui-option',
   '.mt2-row--link',
+  '.q2-sources-dl a',
 ].join(', ');
 
 type LeakedControl = {
