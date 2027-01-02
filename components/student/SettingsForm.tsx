@@ -8,6 +8,7 @@ import {useRouter} from 'next/navigation';
 import {Button, LinkButton} from '../ui/Button';
 import {Card} from '../ui/Card';
 import {Chip} from '../ui/Chip';
+import {RadioGroup} from '../ui/RadioGroup';
 import {SegmentedTabs} from '../ui/SegmentedTabs';
 import {NumberField, SelectField, TextField} from '../ui/Field';
 import {useAnnouncer} from '../ui/LiveRegion';
@@ -19,8 +20,10 @@ import type {
   BankSubject,
   ConceptRow,
   LeechAction,
+  NewReviewMix,
   Prefs,
   ReminderChannel,
+  ReviewSortOrder,
   Subject,
   TextSizePref,
   ThemePref,
@@ -86,6 +89,18 @@ const GuestUpgradeForm = dynamic(
 
 const CONFIRM_WORD = 'DELETE';
 const RETENTION_OPTIONS = [80, 85, 90, 95] as const;
+const NEW_REVIEW_MIX_OPTIONS: ReadonlyArray<{id: NewReviewMix; label: string}> = [
+  {id: 'due_first', label: 'Due first'},
+  {id: 'new_first', label: 'New first'},
+  {id: 'interleave', label: 'Interleave'},
+];
+const REVIEW_SORT_OPTIONS: ReadonlyArray<{id: ReviewSortOrder; label: string}> = [
+  {id: 'due_date', label: 'Due date'},
+  {id: 'shortest_interval', label: 'Shortest interval'},
+  {id: 'most_lapsed', label: 'Most lapsed'},
+  {id: 'most_overdue', label: 'Most overdue'},
+];
+const REVIEW_SORT_IDS: readonly ReviewSortOrder[] = REVIEW_SORT_OPTIONS.map((o) => o.id);
 
 function DownloadIcon() {
   return (
@@ -240,6 +255,8 @@ export function SettingsForm({
     sanitizeFocusSubjectsList(initial.focusSubjects),
   );
   const [focusOpen, setFocusOpen] = useState(false);
+  const [newReviewMix, setNewReviewMix] = useState<NewReviewMix>(initial.newReviewMix ?? 'due_first');
+  const [reviewSortOrder, setReviewSortOrder] = useState<ReviewSortOrder>(initial.reviewSortOrder ?? 'due_date');
   const [newCapError, setNewCapError] = useState<string | null>(null);
   const [reviewCapError, setReviewCapError] = useState<string | null>(null);
   const [leechThresholdError, setLeechThresholdError] = useState<string | null>(null);
@@ -253,6 +270,12 @@ export function SettingsForm({
   const [resetOpen, setResetOpen] = useState(false);
   const [srOpen, setSrOpen] = useState(false);
   const [restoreOpen, setRestoreOpen] = useState(false);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.location.hash === '#spaced-repetition') {
+      setSrOpen(true);
+    }
+  }, []);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [upgradeOpen, setUpgradeOpen] = useState(Boolean(guest && canUpgradeEmail));
   const [aboutOpen, setAboutOpen] = useState(false);
@@ -581,6 +604,8 @@ export function SettingsForm({
     leechThreshold: number;
     leechAction: LeechAction;
     focusSubjects: FocusSubject[];
+    newReviewMix: NewReviewMix;
+    reviewSortOrder: ReviewSortOrder;
   };
 
   function getCoordinator(): SettingsSaveCoordinator<PrefsSnapshot> {
@@ -601,6 +626,8 @@ export function SettingsForm({
           leechThreshold: initial.leechThreshold ?? 8,
           leechAction: initial.leechAction ?? 'suspend',
           focusSubjects: sanitizeFocusSubjectsList(initial.focusSubjects),
+          newReviewMix: initial.newReviewMix ?? 'due_first',
+          reviewSortOrder: initial.reviewSortOrder ?? 'due_date',
         },
         save: (next) =>
           actRef.current.setPrefsAction({
@@ -618,6 +645,8 @@ export function SettingsForm({
             leechThreshold: next.leechThreshold,
             leechAction: next.leechAction,
             focusSubjects: toFocusSubjectsPayload(next.focusSubjects),
+            newReviewMix: next.newReviewMix,
+            reviewSortOrder: next.reviewSortOrder,
           }),
         onStart: () => {
           if (!mountedRef.current) return;
@@ -701,6 +730,8 @@ export function SettingsForm({
       leechThreshold,
       leechAction,
       focusSubjects,
+      newReviewMix,
+      reviewSortOrder,
       theme: readThemePref(),
       textSize: readTextSizePref(),
     };
@@ -724,6 +755,8 @@ export function SettingsForm({
     setLeechThresholdInput(String(prev.leechThreshold));
     setLeechAction(prev.leechAction);
     setFocusSubjects(prev.focusSubjects);
+    setNewReviewMix(prev.newReviewMix);
+    setReviewSortOrder(prev.reviewSortOrder);
     setNewCapError(null);
     setReviewCapError(null);
     setLeechThresholdError(null);
@@ -981,6 +1014,18 @@ export function SettingsForm({
     if (nextAction === leechAction) return;
     setLeechAction(nextAction);
     void savePrefs({...currentPrefs(), leechAction: nextAction});
+  }
+
+  function handleNewReviewMix(nextMix: NewReviewMix) {
+    if (nextMix === newReviewMix) return;
+    setNewReviewMix(nextMix);
+    void savePrefs({...currentPrefs(), newReviewMix: nextMix});
+  }
+
+  function handleReviewSortOrder(nextSort: ReviewSortOrder) {
+    if (nextSort === reviewSortOrder) return;
+    setReviewSortOrder(nextSort);
+    void savePrefs({...currentPrefs(), reviewSortOrder: nextSort});
   }
 
   const srSummary = `${
@@ -1770,7 +1815,7 @@ export function SettingsForm({
       </section>
 
       {/* SPACED REPETITION */}
-      <section aria-labelledby="spaced-repetition-heading">
+      <section id="spaced-repetition" aria-labelledby="spaced-repetition-heading">
         <h2 id="spaced-repetition-heading" className="rd-set-group-label">SPACED REPETITION</h2>
         <Card padding="none" className="rd-set-card">
           <button
@@ -1885,6 +1930,54 @@ export function SettingsForm({
                 <Link href="/settings/paused" className="rd-set-sr-link">
                   View paused cards{pausedCount > 0 ? ` (${pausedCount})` : ''}
                 </Link>
+              </div>
+
+              <div className="rd-set-row rd-set-row--static rd-set-row--rule rd-set-sr-row-wrap">
+                <div className="rd-set-row__main">
+                  <p className="rd-set-row__title">New and review order</p>
+                  <p className="rd-set-meta rd-set-row__sub">
+                    Choose whether Today’s paper starts with due reviews, new questions, or mixes them together.
+                  </p>
+                </div>
+                <SegmentedTabs
+                  mode="radiogroup"
+                  size="compact"
+                  label="New and review order"
+                  value={newReviewMix}
+                  onChange={handleNewReviewMix}
+                  items={NEW_REVIEW_MIX_OPTIONS}
+                />
+              </div>
+
+              <div className="rd-set-row--rule rd-set-sr-action-block">
+                <div className="rd-set-row__main">
+                  <p className="rd-set-row__title">Review sort order</p>
+                  <p className="rd-set-meta rd-set-row__sub">
+                    Order due reviews inside Today’s paper by due date, interval length, lapses, or relative overdueness.
+                  </p>
+                </div>
+                <RadioGroup
+                  options={REVIEW_SORT_IDS}
+                  value={reviewSortOrder}
+                  onChange={handleReviewSortOrder}
+                  className="student-chips"
+                  aria-label="Review sort order"
+                >
+                  {({index, checked, optionProps}) => {
+                    const opt = REVIEW_SORT_OPTIONS[index];
+                    return (
+                      <Chip
+                        key={opt.id}
+                        {...optionProps}
+                        size="compact"
+                        selected={checked}
+                        showCheck={false}
+                      >
+                        {opt.label}
+                      </Chip>
+                    );
+                  }}
+                </RadioGroup>
               </div>
             </>
           ) : null}

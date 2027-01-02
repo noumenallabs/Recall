@@ -79,6 +79,8 @@ export function RecentCustomSets({
         difficulty: run.difficulty,
         savedTags: run.savedTags ?? null,
         checkpointSize: run.checkpointSize,
+        cram: run.cram,
+        dueDays: run.dueDays,
         ...(isTimedTutorRun(run)
           ? {blockSize: run.blockSize, durationMinutes: run.durationMinutes}
           : {}),

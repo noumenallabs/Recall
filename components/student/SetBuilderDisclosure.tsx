@@ -2,7 +2,13 @@
 
 import {useState, type SyntheticEvent} from 'react';
 import dynamic from 'next/dynamic';
-import type {BankSourceCounts, BankSubject, MockProfileId} from '../../lib/traps';
+import type {
+  BankSourceCounts,
+  BankSubject,
+  MockProfileId,
+  NewReviewMix,
+  ReviewSortOrder,
+} from '../../lib/traps';
 import type {SetSize} from '../../lib/paged-run';
 import {LazyPanelBoundary, preloadWhenOnline} from './LazyPanelBoundary';
 
@@ -23,16 +29,21 @@ export function SetBuilderDisclosure({
   initialCounts,
   initialSetSize,
   defaultProfile = 'neet-pg',
+  initialPreset = null,
+  reviewOrder,
   preview = false,
 }: {
   subjects: ReadonlyArray<BankSubject>;
   initialCounts: BankSourceCounts | null;
   initialSetSize?: SetSize;
   defaultProfile?: MockProfileId;
+  initialPreset?: 'cram' | null;
+  reviewOrder?: {mix: NewReviewMix; sort: ReviewSortOrder};
   preview?: boolean;
 }) {
+  const defaultOpen = initialPreset === 'cram';
   const [Builder, setBuilder] = useState(() => LazySetBuilder);
-  const [hasOpened, setHasOpened] = useState(false);
+  const [hasOpened, setHasOpened] = useState(defaultOpen);
 
   function handleToggle(e: SyntheticEvent<HTMLDetailsElement>) {
     if (e.currentTarget.open && !hasOpened) {
@@ -41,7 +52,7 @@ export function SetBuilderDisclosure({
   }
 
   return (
-    <details className="student-more rd-bank-builder__details" onToggle={handleToggle}>
+    <details className="student-more rd-bank-builder__details" open={defaultOpen || undefined} onToggle={handleToggle}>
       <summary onPointerEnter={preloadSetBuilder} onFocus={preloadSetBuilder}>
         Build a custom set
       </summary>
@@ -56,6 +67,8 @@ export function SetBuilderDisclosure({
             initialCounts={initialCounts}
             initialSetSize={initialSetSize}
             defaultProfile={defaultProfile}
+            initialPreset={initialPreset}
+            reviewOrder={reviewOrder}
             preview={preview}
           />
         </LazyPanelBoundary>

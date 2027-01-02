@@ -21,6 +21,7 @@ import {
   parseCursor,
   remainingAfterCurrent,
   shouldLoadAhead,
+  type DueDaysWindow,
   type SetSize,
 } from '../../lib/paged-run';
 import {
@@ -133,6 +134,8 @@ export type PagedRunConfig = {
   runId?: string;
   /** True when the run originated from a custom set (?custom=1) rather than a subject or concept link. */
   isCustom?: boolean;
+  /** True when this practice run grades in cram mode without altering spaced-repetition schedules. */
+  cram?: boolean;
   seed: string;
   initialResumeCursor: string | null;
   /** Questions this run had already moved past when the page loaded (from server run or URL). */
@@ -159,6 +162,7 @@ export type PagedRunConfig = {
     sources: BankSource[];
     difficulty: BankDifficulty;
     savedTags?: string[] | null;
+    dueDays?: DueDaysWindow;
   };
   scopeName: string;
   filter: 'unseen' | 'wrong' | 'all';
@@ -459,6 +463,8 @@ export function QuizFlow({
   const [summaryError, setSummaryError] = useState<string | null>(null);
   const [summaryRetry, setSummaryRetry] = useState(0);
   const diagnosticMode = mode === 'diagnostic' || mode === 'recheck';
+  const isCram = Boolean(pagedRun?.cram);
+  const submitMode = isCram ? ('cram' as const) : ANSWER_MODE[mode];
   const isDailyPackSession = !preview && mode === 'daily' && !extra && !title && !pagedRun;
   const total = answeredBefore + items.length;
   const currentItem = items[index];
@@ -498,6 +504,7 @@ export function QuizFlow({
         sources: pagedRun.scope.sources,
         difficulty: pagedRun.scope.difficulty,
         savedTags: pagedRun.scope.savedTags ?? null,
+        dueDays: pagedRun.scope.dueDays,
         seed: pagedRun.seed,
         afterHash: parsed.hash,
         afterId: parsed.id,
@@ -597,6 +604,7 @@ export function QuizFlow({
 
   // Fetch interval preview only as a rolling-deploy fallback when the RPC omitted intervalPreview
   useEffect(() => {
+    if (isCram) return;
     if (!shouldFetchIntervalPreview(currentItem, {preview, finished, checkpointOpen}) || !currentItem) {
       return;
     }
@@ -617,7 +625,7 @@ export function QuizFlow({
       }
     });
     return () => { alive = false; };
-  }, [act, checkpointOpen, currentItem, finished, preview, previewReload]);
+  }, [act, checkpointOpen, currentItem, finished, isCram, preview, previewReload]);
 
   // Restore a question's think-time (zero when it is new) whenever a different one is displayed.
   useEffect(() => {
@@ -679,7 +687,7 @@ export function QuizFlow({
     }
   }, []);
 
-  const allowDeferAndUndo = !diagnosticMode;
+  const allowDeferAndUndo = !diagnosticMode && !isCram;
   const itemIds = items.map((q) => q.itemId);
   const minNavigableIndex = pagedRun ? stretchStartIndex : 0;
   const prevTargetIndex = getPrevNavigableIndex(itemIds, navMap, index, minNavigableIndex);
@@ -927,7 +935,7 @@ export function QuizFlow({
       versionId: item.versionId,
       selectedIndices: selected,
       confidence: effectiveConfidence,
-      mode: ANSWER_MODE[mode],
+      mode: submitMode,
       requestKey: requestKey.current,
       elapsedMs,
       ...(pagedRun?.runId && !preview
@@ -1255,7 +1263,7 @@ export function QuizFlow({
   });
 
   // Keep an unchecked choice through a reload (this tab only), while the question is unchanged.
-  const draftKey = currentItem ? `${currentProfileScope()}:${ANSWER_MODE[mode]}:${currentItem.itemId}:${currentItem.versionId}` : null;
+  const draftKey = currentItem ? `${currentProfileScope()}:${submitMode}:${currentItem.itemId}:${currentItem.versionId}` : null;
   const draftRestored = useRef(false);
   useEffect(() => {
     if (preview || !draftKey) return;
@@ -1439,6 +1447,8 @@ export function QuizFlow({
                   }
                 : null
             }
+            customReplayCram={isCram}
+            customReplayDueDays={pagedRun.scope.dueDays}
             onCreateCustomRun={act.createCustomRunAction}
             isAnonymous={isAnonymous}
             canUpgradeEmail={canUpgradeEmail}
@@ -1656,6 +1666,7 @@ export function QuizFlow({
       onExitClick={pagedRun?.runId ? handleCustomExit : undefined}
       exitNotice={exitNotice}
       mode={mode}
+      cramMode={isCram}
       runStatus={pagedStatus}
       liveTimer={{
         readElapsedMs,
@@ -1711,7 +1722,7 @@ export function QuizFlow({
       exam={exam}
       preview={preview}
       act={act}
-      intervalPreview={intervalPreview}
+      intervalPreview={isCram ? null : intervalPreview}
       session={session.shellProps}
       syncSummary={
         session.syncedResults.length > 0 || session.syncedVersionChanged.length > 0 ? (

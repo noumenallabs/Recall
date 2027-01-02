@@ -1,11 +1,13 @@
 'use client';
 
 import {useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, useTransition} from 'react';
+import Link from 'next/link';
 import {useRouter} from 'next/navigation';
 import {Search} from 'lucide-react';
 import {Button, LinkButton} from '../ui/Button';
 import {Chip} from '../ui/Chip';
 import {RadioGroup} from '../ui/RadioGroup';
+import {SegmentedTabs} from '../ui/SegmentedTabs';
 import type {
   BankBuilderCountsInput,
   BankDifficulty,
@@ -13,10 +15,19 @@ import type {
   BankSourceCounts,
   BankSubject,
   MockProfileId,
+  NewReviewMix,
+  ReviewSortOrder,
 } from '../../lib/traps';
 import {refreshEpoch, subscribeFreshness} from '../../lib/data-freshness';
 import {SET_BUILDER_DEBOUNCE_MS, createSetBuilderLoader} from '../../lib/set-builder-loader';
-import {DEFAULT_SET_SIZE, SET_SIZES, type SetSize} from '../../lib/paged-run';
+import {
+  DEFAULT_DUE_DAYS,
+  DEFAULT_SET_SIZE,
+  DUE_DAYS_OPTIONS,
+  SET_SIZES,
+  type DueDaysWindow,
+  type SetSize,
+} from '../../lib/paged-run';
 import {
   CUSTOM_BLOCK_SIZES,
   DEFAULT_CUSTOM_BLOCK_SIZE,
@@ -62,9 +73,11 @@ function makeFilterKey(
   difficulty: BankDifficulty,
   selectedConceptIds: ReadonlyArray<string>,
   savedTags: ReadonlyArray<string> | null,
+  dueDays: DueDaysWindow,
 ): string {
   const base = makeSavedTagsKey(allSelected, selectedSubjects, difficulty, selectedConceptIds);
-  return savedTags && savedTags.length > 0 ? `${base}|${[...savedTags].sort().join(',')}` : base;
+  const withTags = savedTags && savedTags.length > 0 ? `${base}|${[...savedTags].sort().join(',')}` : base;
+  return dueDays === DEFAULT_DUE_DAYS ? withTags : `${withTags}|d${dueDays}`;
 }
 
 type FeedbackMode = 'tutor' | 'exam';
@@ -93,7 +106,7 @@ const SOURCES: ReadonlyArray<{id: BankSource; label: string}> = [
   {id: 'wrong', label: 'Wrong'},
   {id: 'guessed_right', label: 'Guessed right'},
   {id: 'confident_miss', label: 'Sure but wrong'},
-  {id: 'due_week', label: 'Due this week'},
+  {id: 'due_week', label: 'Due soon'},
   {id: 'saved', label: 'Saved'},
   {id: 'noted', label: 'Has note'},
   {id: 'all', label: 'All'},
@@ -107,6 +120,19 @@ const DIFFICULTIES: ReadonlyArray<{id: BankDifficulty; label: string}> = [
 ];
 const DIFFICULTY_IDS: readonly BankDifficulty[] = DIFFICULTIES.map((d) => d.id);
 
+const NEW_REVIEW_MIX_LABELS: Record<NewReviewMix, string> = {
+  due_first: 'Due first',
+  new_first: 'New first',
+  interleave: 'Interleave',
+};
+
+const REVIEW_SORT_LABELS: Record<ReviewSortOrder, string> = {
+  due_date: 'Due date',
+  shortest_interval: 'Shortest interval',
+  most_lapsed: 'Most lapsed',
+  most_overdue: 'Most overdue',
+};
+
 const fmt = (x: number) => x.toLocaleString('en-IN');
 
 export function SetBuilder({
@@ -114,6 +140,8 @@ export function SetBuilder({
   initialCounts,
   initialSetSize = DEFAULT_SET_SIZE,
   defaultProfile = 'neet-pg',
+  initialPreset = null,
+  reviewOrder,
   preview = false,
   embedded = false,
 }: {
@@ -121,6 +149,8 @@ export function SetBuilder({
   initialCounts: BankSourceCounts | null;
   initialSetSize?: SetSize;
   defaultProfile?: MockProfileId;
+  initialPreset?: 'cram' | null;
+  reviewOrder?: {mix: NewReviewMix; sort: ReviewSortOrder};
   preview?: boolean;
   embedded?: boolean;
 }) {
@@ -136,12 +166,14 @@ export function SetBuilder({
 
   const [feedback, setFeedback] = useState<FeedbackMode>('tutor');
   const [timing, setTiming] = useState<TimingMode>('untimed');
+  const [cram, setCram] = useState<boolean>(initialPreset === 'cram');
+  const [dueDays, setDueDays] = useState<DueDaysWindow>(DEFAULT_DUE_DAYS);
   const [selectedSubjects, setSelectedSubjects] = useState<string[]>(() => sortedSubjects.map((s) => s.subject));
   const [selectedConcepts, setSelectedConcepts] = useState<ConceptEntry[]>([]);
   const [topicQuery, setTopicQuery] = useState('');
   const [conceptIndex, setConceptIndex] = useState<ConceptEntry[] | null>(null);
   const [conceptIndexStatus, setConceptIndexStatus] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle');
-  const [sources, setSources] = useState<BankSource[]>(['unseen']);
+  const [sources, setSources] = useState<BankSource[]>(() => (initialPreset === 'cram' ? ['due_week'] : ['unseen']));
   const [selectedSavedTags, setSelectedSavedTags] = useState<string[]>([]);
   const [savedTagSummary, setSavedTagSummary] = useState<BookmarkTagSummary | null>(null);
   const [difficulty, setDifficulty] = useState<BankDifficulty>('any');
@@ -182,6 +214,9 @@ export function SetBuilder({
   }, [conceptIndexStatus]);
 
   const savedSourceActive = sources.includes('saved');
+  // Exam blocks always use the standard 7-day window, so the wider choice only applies to tutor sets.
+  const dueSoonActive = feedback === 'tutor' && sources.includes('due_week');
+  const activeDueDays = feedback === 'tutor' ? dueDays : DEFAULT_DUE_DAYS;
   const activeSavedTags = savedSourceActive && selectedSavedTags.length > 0 ? selectedSavedTags : null;
   const allSelected = sortedSubjects.length > 0 && selectedSubjects.length === sortedSubjects.length;
   const selectedConceptIds = useMemo(() => selectedConcepts.map((c) => c.id), [selectedConcepts]);
@@ -191,8 +226,8 @@ export function SetBuilder({
     [allSelected, difficulty, selectedConceptIds, selectedSubjects],
   );
   const filterKey = useMemo(
-    () => makeFilterKey(allSelected, selectedSubjects, difficulty, selectedConceptIds, activeSavedTags),
-    [activeSavedTags, allSelected, difficulty, selectedConceptIds, selectedSubjects],
+    () => makeFilterKey(allSelected, selectedSubjects, difficulty, selectedConceptIds, activeSavedTags, activeDueDays),
+    [activeDueDays, activeSavedTags, allSelected, difficulty, selectedConceptIds, selectedSubjects],
   );
 
   const scopedConceptIndex = useMemo(() => {
@@ -349,6 +384,7 @@ export function SetBuilder({
             concepts: activeConceptIds,
             difficulty,
             savedTags: activeSavedTags,
+            dueDays: activeDueDays,
             includeCounts: wantCounts,
             includeSavedTags: wantTags,
           };
@@ -400,7 +436,7 @@ export function SetBuilder({
       isManualRetry ? 0 : SET_BUILDER_DEBOUNCE_MS,
     );
     return () => { alive = false; };
-  }, [activeConceptIds, activeSavedTags, allSelected, countsRetry, difficulty, filterKey, freshnessEpoch, preview, savedSourceActive, selectedSubjects, tagsKey]);
+  }, [activeConceptIds, activeSavedTags, allSelected, countsRetry, difficulty, activeDueDays, filterKey, freshnessEpoch, preview, savedSourceActive, selectedSubjects, tagsKey]);
 
   function toggleSource(id: BankSource) {
     setStartError(null);
@@ -546,6 +582,12 @@ export function SetBuilder({
       if (activeSavedTags && activeSavedTags.length > 0) {
         params.set('tags', activeSavedTags.join(','));
       }
+      if (dueDays !== DEFAULT_DUE_DAYS) {
+        params.set('dueDays', String(dueDays));
+      }
+      if (cram) {
+        params.set('cram', '1');
+      }
       if (timing === 'timed') {
         params.set('blockSize', String(blockSize));
         params.set('duration', String(timeBudget));
@@ -567,6 +609,8 @@ export function SetBuilder({
           difficulty,
           savedTags: activeSavedTags,
           checkpointSize,
+          cram,
+          dueDays,
           ...(timing === 'timed' ? {blockSize, durationMinutes: timeBudget} : {}),
         });
         if (!res.ok) {
@@ -589,6 +633,7 @@ export function SetBuilder({
   const effectiveBlockCount =
     exact && sourceSum !== null && sourceSum > 0 ? Math.min(blockSize, sourceSum) : blockSize;
 
+  const isCramPractice = feedback === 'tutor' && cram;
   const startLabel = noSubjects
     ? 'Pick at least one subject'
     : loadingCounts
@@ -600,12 +645,18 @@ export function SetBuilder({
             ? `Start timed exam (${effectiveBlockCount} Q, ${timeBudget} min)`
             : `Start untimed exam (${effectiveBlockCount} Q)`
           : timing === 'timed'
-            ? `Start timed tutor (${effectiveBlockCount} Q, ${timeBudget} min)`
-            : sourceSum === null
-              ? 'Start untimed tutor'
-              : exact
-                ? `Start untimed tutor (${fmt(sourceSum)})`
-                : `Start untimed tutor (up to ${fmt(sourceSum)})`;
+            ? `Start timed ${isCramPractice ? 'cram' : 'tutor'} (${effectiveBlockCount} Q, ${timeBudget} min)`
+            : isCramPractice
+              ? sourceSum === null
+                ? 'Start cram session'
+                : exact
+                  ? `Start cram session (${fmt(sourceSum)})`
+                  : `Start cram session (up to ${fmt(sourceSum)})`
+              : sourceSum === null
+                ? 'Start untimed tutor'
+                : exact
+                  ? `Start untimed tutor (${fmt(sourceSum)})`
+                  : `Start untimed tutor (up to ${fmt(sourceSum)})`;
 
   const timePresets = TIME_PRESETS_BY_SIZE[blockSize];
   const showBlockSize = timing === 'timed' || feedback === 'exam';
@@ -644,6 +695,31 @@ export function SetBuilder({
               ? 'Server-graded on submit. Answer keys stay locked until you submit.'
               : 'Immediate answer key and explanation after each question.'}
           </p>
+          {feedback === 'tutor' ? (
+            <div className="rd-builder-cram">
+              <div className="rd-builder-cram__text">
+                <p className="ui-small" id="cram-mode-label">
+                  <strong>Cram without rescheduling</strong>
+                </p>
+                <p className="ui-small student-muted" id="cram-mode-hint">
+                  Answers show full explanations without changing your spaced-repetition schedule or leech counts.
+                </p>
+              </div>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={cram}
+                aria-labelledby="cram-mode-label"
+                aria-describedby="cram-mode-hint"
+                className={`rd-switch${cram ? ' rd-switch--on' : ''}`}
+                onClick={() => setCram((v) => !v)}
+              >
+                <span className="rd-switch__track">
+                  <span className="rd-switch__thumb" />
+                </span>
+              </button>
+            </div>
+          ) : null}
         </div>
 
         <div className="student-section">
@@ -808,6 +884,22 @@ export function SetBuilder({
               );
             })}
           </div>
+          {dueSoonActive ? (
+            <div className="rd-builder-due-window">
+              <span className="ui-small student-muted">Review ahead window</span>
+              <SegmentedTabs
+                mode="radiogroup"
+                size="compact"
+                label="Review ahead window"
+                value={String(dueDays)}
+                onChange={(val) => {
+                  const next = Number(val) as DueDaysWindow;
+                  if (DUE_DAYS_OPTIONS.includes(next)) setDueDays(next);
+                }}
+                items={DUE_DAYS_OPTIONS.map((days) => ({id: String(days), label: `${days} days`}))}
+              />
+            </div>
+          ) : null}
         </div>
 
         {savedSourceActive && savedTagSummary ? (
@@ -1103,6 +1195,15 @@ export function SetBuilder({
         >
           {startLabel}
         </Button>
+
+        {reviewOrder ? (
+          <p className="ui-small student-muted rd-builder-order-footer">
+            Daily review order: {NEW_REVIEW_MIX_LABELS[reviewOrder.mix]} · {REVIEW_SORT_LABELS[reviewOrder.sort]} —{' '}
+            <Link href="/settings#spaced-repetition" className="rd-link">
+              Change in Settings
+            </Link>
+          </p>
+        ) : null}
       </div>
   );
 

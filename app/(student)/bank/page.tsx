@@ -25,7 +25,20 @@ function parseFilter(raw: string | string[] | undefined): BankChipFilter {
   return 'all';
 }
 
-async function BankContent({initialFilter, initialTab}: {initialFilter: BankChipFilter; initialTab: BankTab}) {
+function parsePreset(raw: string | string[] | undefined): 'cram' | null {
+  const val = Array.isArray(raw) ? raw[0] : raw;
+  return val === 'cram' ? 'cram' : null;
+}
+
+async function BankContent({
+  initialFilter,
+  initialTab,
+  initialPreset,
+}: {
+  initialFilter: BankChipFilter;
+  initialTab: BankTab;
+  initialPreset: 'cram' | null;
+}) {
   const bundle = await runAsStudent(() => bankBundle({includeContrasts: initialTab === 'contrast'}));
   const subjects = bundle?.subjects ?? null;
   const poolCounts = bundle?.poolCounts ?? null;
@@ -39,6 +52,10 @@ async function BankContent({initialFilter, initialTab}: {initialFilter: BankChip
   if (!subjects) throw new Error('Failed to load question bank subjects.');
   if (!subjects) redirect('/');
   const defaultProfile = prefs?.exam === 'inicet' ? 'ini-cet' : 'neet-pg';
+  const reviewOrder = {
+    mix: prefs?.newReviewMix ?? ('due_first' as const),
+    sort: prefs?.reviewSortOrder ?? ('due_date' as const),
+  };
   const total = subjects.reduce((s, x) => s + x.total, 0);
   const answered = subjects.reduce((s, x) => s + x.answered, 0);
   const correct = subjects.reduce((s, x) => s + x.correct, 0);
@@ -74,6 +91,8 @@ async function BankContent({initialFilter, initialTab}: {initialFilter: BankChip
         nowMs={nowMs}
         initialFilter={initialFilter}
         initialTab={initialTab}
+        initialPreset={initialPreset}
+        reviewOrder={reviewOrder}
         savedSeed={savedSeed}
         defaultProfile={defaultProfile}
       />
@@ -85,7 +104,12 @@ async function BankContent({initialFilter, initialTab}: {initialFilter: BankChip
 export default async function BankPage({
   searchParams,
 }: {
-  searchParams?: Promise<{f?: string | string[]; subject?: string | string[]; tab?: string | string[]}>;
+  searchParams?: Promise<{
+    f?: string | string[];
+    subject?: string | string[];
+    tab?: string | string[];
+    preset?: string | string[];
+  }>;
 }) {
   const params = searchParams ? await searchParams : {};
   const rawSubject = Array.isArray(params.subject) ? params.subject[0] : params.subject;
@@ -97,11 +121,12 @@ export default async function BankPage({
 
   const initialFilter = parseFilter(params?.f);
   const initialTab = parseBankTab(params?.tab);
+  const initialPreset = parsePreset(params?.preset);
 
   return (
     <main id="main-content" tabIndex={-1} className="student-main rd-bank-page">
       <Suspense fallback={<BankSkeleton />}>
-        <BankContent initialFilter={initialFilter} initialTab={initialTab} />
+        <BankContent initialFilter={initialFilter} initialTab={initialTab} initialPreset={initialPreset} />
       </Suspense>
     </main>
   );

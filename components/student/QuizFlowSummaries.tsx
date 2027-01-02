@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import {useRouter} from 'next/navigation';
 import {Button, LinkButton, buttonClassName} from '../ui/Button';
+import type {DueDaysWindow} from '../../lib/paged-run';
 import type {BankDifficulty, BankSource, DiagnosticSummary} from '../../lib/traps';
 import type {SetSize} from '../../lib/paged-run';
 import {
@@ -542,6 +543,8 @@ export function BankSummary({
   backHref = '/bank',
   bank,
   customReplay,
+  customReplayCram = false,
+  customReplayDueDays,
   timedOut = false,
   timedTutor = null,
   onCreateCustomRun,
@@ -560,6 +563,8 @@ export function BankSummary({
   bank?: BankContext;
   /** Custom-set replay scope when creating a new tracked server run instead of following a stateless link. */
   customReplay?: CustomReplayConfig;
+  customReplayCram?: boolean;
+  customReplayDueDays?: DueDaysWindow;
   timedOut?: boolean;
   timedTutor?: {blockSize: number; durationMinutes: number; remainingMs: number} | null;
   onCreateCustomRun?: StudentActions['createCustomRunAction'];
@@ -604,6 +609,8 @@ export function BankSummary({
         difficulty: customReplay.difficulty,
         savedTags: customReplay.savedTags,
         checkpointSize: customReplay.checkpointSize,
+        ...(customReplayCram ? {cram: true} : {}),
+        ...(customReplayDueDays ? {dueDays: customReplayDueDays} : {}),
         ...(customReplay.blockSize != null && customReplay.durationMinutes != null
           ? {blockSize: customReplay.blockSize, durationMinutes: customReplay.durationMinutes}
           : {}),

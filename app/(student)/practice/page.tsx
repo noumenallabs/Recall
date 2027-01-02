@@ -235,6 +235,7 @@ async function PracticeContent({params}: {params: PracticeParams}) {
         <div className="student-cta-group">
           <LinkButton href="/settings" size="lg" className="student-cta">Adjust daily caps</LinkButton>
           <LinkButton href="/practice?extra=1" variant="secondary" size="lg" className="student-cta">Extra practice</LinkButton>
+          <LinkButton href="/bank?preset=cram" variant="ghost" size="lg" className="student-cta">Cram upcoming reviews</LinkButton>
         </div>
       </div>
     );
@@ -275,6 +276,7 @@ async function PracticeContent({params}: {params: PracticeParams}) {
         <div className="student-cta-group">
           <LinkButton href="/" size="lg" className="student-cta">Back to home</LinkButton>
           <LinkButton href="/practice?extra=1" variant="secondary" size="lg" className="student-cta">Extra practice</LinkButton>
+          <LinkButton href="/bank?preset=cram" variant="ghost" size="lg" className="student-cta">Cram upcoming reviews</LinkButton>
           <LinkButton href="/progress#planner" variant="ghost" size="lg" className="student-cta">Manage schedule</LinkButton>
         </div>
       </div>
@@ -314,6 +316,7 @@ async function PracticeContent({params}: {params: PracticeParams}) {
         <div className="student-cta-group">
           <LinkButton href="/" size="lg" className="student-cta">Done for today</LinkButton>
           <LinkButton href="/practice?extra=1" variant="secondary" size="lg" className="student-cta">Extra practice</LinkButton>
+          <LinkButton href="/bank?preset=cram" variant="ghost" size="lg" className="student-cta">Cram upcoming reviews</LinkButton>
         </div>
       </div>
     );

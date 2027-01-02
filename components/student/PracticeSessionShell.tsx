@@ -82,6 +82,7 @@ export type PracticeSessionShellProps = {
   onExitClick?: (e: MouseEvent<HTMLAnchorElement>) => void;
   exitNotice?: string | null;
   mode: SessionMode;
+  cramMode?: boolean;
   runStatus?: string;
   elapsedMs?: number | null;
   liveTimer?: FocusHeaderLiveTimer;
@@ -176,6 +177,7 @@ export function PracticeSessionShell({
   onExitClick,
   exitNotice,
   mode,
+  cramMode = false,
   runStatus,
   elapsedMs,
   liveTimer,
@@ -621,6 +623,12 @@ export function PracticeSessionShell({
         ) : null}
         <h1 className="sr-only">{srHeading}</h1>
 
+        {cramMode ? (
+          <div className="q2-cram-banner">
+            Cram mode · schedule unchanged
+          </div>
+        ) : null}
+
         {queuedCount > 0 ? (
           <div className="mp-offline-banner" role="status" aria-live="polite">
             <div className="mp-offline-banner__row">
@@ -710,7 +718,8 @@ export function PracticeSessionShell({
           askConfidence={askConfidence}
           confidence={confidence}
           onConfidence={onConfidence}
-          intervalPreview={intervalPreview}
+          intervalPreview={cramMode ? null : intervalPreview}
+          cramMode={cramMode}
           showShortcuts={effectiveShowShortcuts}
           exam={exam}
           saved={saved}
@@ -772,7 +781,7 @@ export function PracticeSessionShell({
       <PracticeStickyFooter
         phase={deferredLocal && !reveal ? 'deferred' : reveal ? 'reveal' : 'test'}
         showShortcuts={effectiveShowShortcuts}
-        dueText={reveal ? dueText : null}
+        dueText={reveal && !cramMode ? dueText : null}
         statusNote={deferredLocal && !reveal ? 'Saved on this device · Grading pending until you reconnect.' : null}
         error={error}
         actionNotice={actionBanner ? null : actionNotice}

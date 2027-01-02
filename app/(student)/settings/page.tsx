@@ -37,6 +37,8 @@ export default async function SettingsPage() {
     leechThreshold: profile?.leechThreshold ?? 8,
     leechAction: profile?.leechAction ?? ('suspend' as const),
     focusSubjects: profile?.focusSubjects ?? null,
+    newReviewMix: profile?.newReviewMix ?? ('due_first' as const),
+    reviewSortOrder: profile?.reviewSortOrder ?? ('due_date' as const),
   };
   const conceptCount = counts?.conceptCount ?? 0;
   const pausedCount = counts?.pausedCount ?? 0;

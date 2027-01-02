@@ -693,6 +693,46 @@ main.rd-bank-page {
   padding: 10px 14px;
 }
 
+.rd-builder-cram {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: var(--surface-2);
+}
+
+.rd-builder-cram__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rd-builder-cram__text p {
+  margin: 0;
+}
+
+.rd-builder-due-window {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border-left: 2px solid var(--accent);
+  background: var(--surface-2);
+  border-radius: var(--radius-s);
+}
+
+.rd-builder-order-footer {
+  margin: 0;
+  text-align: center;
+}
+
 .rd-bank-hub {
   margin-top: 14px;
 }
@@ -3124,6 +3164,17 @@ main:has(.rd-set-wrap) {
 .q2-leech-notice a {
   color: var(--accent);
   font-weight: 500;
+}
+
+.q2-cram-banner {
+  padding: 8px 14px;
+  border-radius: var(--radius-s);
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.4;
 }
 
 /* ── Help and Support (/support) ──────────────────────────────── */
