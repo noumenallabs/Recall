@@ -147,11 +147,11 @@ Live specimens for every primitive and chart live in `/kit`, and all 24 student 
 | `ConfidenceStrip` | `ConfidenceStrip`, `formatIntervalDays` | 3-choice confidence selector (`sure`, `unsure`, `guess`) with optional interval previews; never submits grading. |
 | `DetailShell` | `DetailShell` | Shared Round 2 drill-down layout (`backHref`, `backLabel`, `title`, optional `subject` with `SubjectMark`, `kicker`, `tags`, `subtitle`, `action`, `width`: `narrow` 760px / `wide` 1040px); 44px back link with left chevron. |
 | `EmptyState` | `EmptyState` | `title`, `body`, optional `action` button. |
-| `Field` | `TextField`, `NumberField`, `DateField`, `SelectField` | `label`, `hint`, `error`, native validation and 44px+ input targets. |
+| `Field` | `TextField`, `NumberField`, `DateField`, `SelectField`, `TextareaField` | `label`, `hideLabel`, `hint`, `error`, ref forwarding, native validation, and 44px+ input targets. |
 | `FileUploadButton` | `FileUploadButton` | Hidden `<input type="file">` triggered by `Button` (`accept`, `inputId`, `onFileSelect`, `loading`, `disabled`). |
 | `LiveRegion` | `LiveRegionProvider`, `useAnnouncer` | Always-mounted visually hidden polite (`role="status"`) and assertive (`role="alert"`) screen-reader live regions with debounced re-announcement. |
 | `OptionButton` | `OptionButton` | `letter`, `state`: `idle`, `selected`, `correct`, `wrong`, `dimmed`; `compact` modifier for dense review lists. |
-| `Palette` | `Palette` | Mock question navigator with `all`/`marked`/`unanswered` filter chips and `unanswered`/`answered`/`marked`/`current` cell states. |
+| `Palette` | `Palette`, `getPaletteItemState` | Question navigator with `all`/`not-visited`/`not-answered`/`marked`/`answered-marked` filter chips, `not-visited`/`not-answered`/`answered`/`marked`/`answered-marked` cell states (`--ring-current` on current), 20px mini-tile legend in a `--surface-2` tray, and `showFilters`/`showMarked`/`compact` props. |
 | `PendingLink` | `PendingLink` | Next.js `Link` wrapper reading `useLinkStatus()` to render an inline spinner (`compact`) and set `aria-busy` while navigation is pending. |
 | `Progress` | `Progress` | Accessible progress bar (`label`, `value` 0–100) with 150ms `--ease-out` width transition. |
 | `PwaManager` | `PwaManager` | Service worker registration, offline banner, and 3rd-session install prompt; supports `previewState` (`offline`/`install`) in `/kit`. |
@@ -159,7 +159,7 @@ Live specimens for every primitive and chart live in `/kit`, and all 24 student 
 | `ReviewBadge` | `ReviewBadge` | Provenance status badge indicating review state. |
 | `SegmentedTabs` | `SegmentedTabs` | Segmented control supporting `mode`: `tablist`, `radiogroup`, or `nav` links, `size`: `default`/`compact`, optional `count`, and roving keyboard navigation. |
 | `ShareBar` | `ShareBar` | Horizontal percentage bar (`percent`, `isCorrect`, `isPicked`) showing peer option distribution. |
-| `Sheet` | `Sheet` | Modal bottom sheet (`open`, `onClose`, `title`) with `--scrim` backdrop and `--shadow-sheet`. |
+| `Sheet` | `Sheet` | Modal bottom sheet (`open`, `onClose`, `beforeClose`, `title`, `leading`, `children`, `className`, `dataExamTool`, `fallbackFocusSelector`) with `--scrim` backdrop and `--shadow-sheet`. |
 | `Skeleton` | `Skeleton`, `SkeletonContainer` | `aria-hidden` loading placeholder (`width`, `height`, `radius`: `sm`/`md`/`pill`/`circle`) paired with `role="status"` `SkeletonContainer`. |
 | `Stat` | `Stat` | Tabular display numeral (`label`, `value`, `delta`, `tone`: `default`/`trap`). |
 | `SubjectMark` | `SubjectMark` | Decorative Lucide glyph + pen stroke in `--subject-*` colour (`size`: 18, 34, 56). |

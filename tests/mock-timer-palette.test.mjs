@@ -195,4 +195,53 @@ test('Palette uses mini-tile legend swatches, dashed not-answered borders, prese
   assert.doesNotMatch(savedFlag[1], /\b(?:top|right)\s*:\s*-/, '.mp-palette__saved-flag must stay inset inside the tile');
 });
 
+test('FocusHeader desktop popover and mobile sheet unify on shared Palette without bespoke grid/legend CSS', () => {
+  const palette = src('components/ui/Palette.tsx');
+  assert.match(palette, /showMarked\?:\s*boolean;/);
+  assert.match(palette, /compact\?:\s*boolean;/);
+
+  const header = src('components/student/FocusHeader.tsx');
+  assert.equal((header.match(/<Palette\b/g) ?? []).length, 2, 'FocusHeader must render shared Palette in both popover and Sheet');
+  assert.match(header, /showMarked=\{false\}/);
+  assert.doesNotMatch(header, /q2-nav__grid|q2-nav__cell|q2-nav__legend|q2-nav__dot/);
+
+  const questionCss = src('app/styles/redesign-question.css');
+  assert.doesNotMatch(questionCss, /\.q2-nav__(?:grid|cell|legend|dot)\b/);
+});
+
+test('ReviewPalette and MockReviewClient compose Field and Button primitives with 20px mini-tile legend swatches', () => {
+  const reviewPalette = src('components/student/ReviewPalette.tsx');
+  assert.match(reviewPalette, /import \{Button\} from '\.\.\/ui\/Button'/);
+  assert.match(reviewPalette, /import \{NumberField\} from '\.\.\/ui\/Field'/);
+  assert.match(reviewPalette, /<NumberField[\s\S]*ref=\{jumpInputRef\}[\s\S]*hideLabel/);
+  assert.match(reviewPalette, /<Button[\s\S]*variant="secondary"/);
+  assert.match(reviewPalette, /data-outcome="marked"/);
+  assert.match(reviewPalette, /className="mp-review-palette__dot-flag"/);
+  assert.match(reviewPalette, /className="mp-review-palette__flag"/);
+  assert.doesNotMatch(reviewPalette, /mp-review-palette__(?:input|go|star)\b/);
+
+  const reviewClient = src('components/student/MockReviewClient.tsx');
+  assert.match(reviewClient, /import \{SelectField\} from '\.\.\/ui\/Field'/);
+  assert.equal((reviewClient.match(/<SelectField\b/g) ?? []).length, 2, 'MockReviewClient must render SelectField for section and subject filters');
+  assert.doesNotMatch(reviewClient, /mp-review-(?:select|clear|mobile-trigger)\b/);
+
+  const css = src('app/globals.css');
+  assert.doesNotMatch(css, /\.mp-review-palette__(?:input|go|star)\b/);
+  assert.doesNotMatch(css, /\.mp-review-(?:select|clear|mobile-trigger)\b/);
+  assert.match(
+    css,
+    /\.mp-review-palette__legend\s*\{[^}]*background:\s*var\(--surface-2\);/,
+    '.mp-review-palette__legend must use --surface-2 tray',
+  );
+  assert.match(
+    css,
+    /\.mp-review-palette__dot\s*\{[^}]*width:\s*20px;[^}]*height:\s*20px;[^}]*border-radius:\s*var\(--radius-s\);/,
+    '.mp-review-palette__dot must be a 20px rounded-square mini-tile',
+  );
+  assert.match(css, /\.mp-review-palette__dot\[data-outcome="wrong"\]\s*\{[^}]*background:\s*var\(--trap-soft\);[^}]*border-color:\s*var\(--pen\);/);
+  assert.match(css, /\.mp-review-palette__dot\[data-outcome="skipped"\]\s*\{[^}]*background:\s*var\(--surface-2\);[^}]*border-color:\s*var\(--control-border\);/);
+  assert.match(css, /\.mp-review-palette__dot\[data-outcome="correct"\]\s*\{[^}]*background:\s*var\(--ok-soft\);[^}]*border-color:\s*var\(--ok\);/);
+  assert.match(css, /\.mp-review-palette__dot\[data-outcome="marked"\]\s*\{/);
+});
+
 

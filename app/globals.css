@@ -5497,6 +5497,7 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
 
 /* Question Palette (Phase 4 §7.1) */
 .mp-palette { display: grid; gap: var(--space-3); }
+.mp-palette--compact { gap: var(--space-2); }
 .mp-palette__filters { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .mp-palette__legend {
   display: grid;
@@ -5627,6 +5628,10 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
 /* An ink ring, so the question you are on never looks like the blue keyboard focus outline. */
 .mp-palette__cell[data-current="true"] {
   box-shadow: var(--ring-current);
+}
+.mp-palette__cell:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
 }
 .mp-palette__flag {
   position: absolute;
@@ -5925,35 +5930,8 @@ main.mp-mock-page {
   align-items: center;
   gap: var(--space-2);
 }
-.mp-review-select {
-  min-height: 44px;
-  padding: 0 var(--space-3);
-  border: 1.5px solid var(--control-border);
-  border-radius: var(--radius-s);
-  background: var(--surface);
-  color: var(--ink);
-  font-family: var(--font-ui);
-  font-size: 16px;
-  font-weight: 500;
-  cursor: pointer;
-}
-.mp-review-clear {
+.mp-review-filters__controls > .ui-btn--ghost {
   margin-left: auto;
-  min-height: 44px;
-  padding: 0 var(--space-2);
-  border: 0;
-  border-radius: var(--radius-s);
-  background: transparent;
-  color: var(--accent);
-  font-family: var(--font-ui);
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-@media (hover: hover) {
-  .mp-review-clear:hover {
-    text-decoration: underline;
-  }
 }
 .mp-review-rail {
   display: none;
@@ -5971,23 +5949,10 @@ main.mp-mock-page {
   justify-content: center;
   pointer-events: none;
 }
-.mp-review-mobile-trigger {
+.mp-review-mobile-bar .ui-btn {
   pointer-events: auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  min-height: 44px;
-  padding: 0 var(--space-4);
-  border: 1.5px solid var(--control-border);
   border-radius: 999px;
-  background: var(--surface);
-  color: var(--ink);
-  font-family: var(--font-ui);
-  font-size: 14px;
-  font-weight: 600;
   box-shadow: var(--shadow-1);
-  cursor: pointer;
 }
 @media (min-width: 960px) {
   .mp-review-mobile-bar {
@@ -6017,64 +5982,40 @@ main.mp-mock-page {
   gap: var(--space-2);
   align-items: center;
 }
-.mp-review-palette__input {
-  width: 100%;
-  min-height: 44px;
-  padding: 0 var(--space-3);
-  border: 1.5px solid var(--control-border);
-  border-radius: var(--radius-s);
-  background: var(--surface);
-  color: var(--ink);
-  font-family: var(--font-ui);
-  font-size: 16px;
-}
-.mp-review-palette__go {
-  min-height: 44px;
-  min-width: 44px;
-  padding: 0 var(--space-3);
-  border: 1.5px solid var(--control-border);
-  border-radius: var(--radius-s);
-  background: var(--surface);
-  color: var(--ink);
-  font-family: var(--font-ui);
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-@media (hover: hover) {
-  .mp-review-palette__go:hover {
-    background: var(--surface-2);
-  }
-}
 .mp-review-palette__error {
   margin: 0;
   color: var(--pen);
 }
 .mp-review-palette__legend {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-1) var(--space-3);
-  padding-bottom: var(--space-2);
-  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-1) var(--space-2);
+  padding: var(--space-2);
+  border-radius: var(--radius-s);
+  background: var(--surface-2);
   font-size: 13px;
   color: var(--ink-2);
 }
-.mp-review-palette__legend span {
+.mp-review-palette__legend > span {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
 }
 .mp-review-palette__dot {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-s);
   border: 1.5px solid var(--control-border);
-  background: var(--surface-2);
+  background: var(--surface);
+  font-style: normal;
 }
 .mp-review-palette__dot[data-outcome="wrong"] {
-  background: var(--pen);
+  background: var(--trap-soft);
   border-color: var(--pen);
 }
 .mp-review-palette__dot[data-outcome="skipped"] {
@@ -6082,22 +6023,32 @@ main.mp-mock-page {
   border-color: var(--control-border);
 }
 .mp-review-palette__dot[data-outcome="correct"] {
-  background: var(--ok);
+  background: var(--ok-soft);
   border-color: var(--ok);
 }
-.mp-review-palette__star {
-  color: var(--ink);
+.mp-review-palette__dot[data-outcome="marked"] {
+  background: var(--surface);
+  border-color: var(--control-border);
+}
+.mp-review-palette__dot-flag {
+  position: absolute;
+  top: 1px;
+  right: 2px;
+  font-size: var(--text-xs);
+  line-height: 1;
   font-weight: 700;
+  color: var(--ink);
 }
 .mp-review-palette__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
   gap: var(--space-1);
   margin: 0;
-  padding: 0;
+  padding: var(--space-1);
   list-style: none;
 }
 .mp-review-palette__tile {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -6112,6 +6063,14 @@ main.mp-mock-page {
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
+}
+.mp-review-palette__flag {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  font-size: var(--text-xs);
+  line-height: 1;
+  font-weight: 700;
 }
 .mp-review-palette__tile[data-outcome="wrong"] {
   border-color: var(--pen);
@@ -6137,7 +6096,6 @@ main.mp-mock-page {
 }
 .mp-review-palette__tile[data-current="true"] {
   opacity: 1;
-  border: 2px solid var(--surface);
   box-shadow: var(--ring-current);
 }
 .mp-review-cta {

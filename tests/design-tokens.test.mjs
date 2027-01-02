@@ -368,6 +368,54 @@ test('DESIGN.md documents every BottomNav NAV_ITEMS tab label and FOCUS_PATHS en
   );
 });
 
+test('DESIGN.md documents every Palette state, filter chip, and Sheet prop', () => {
+  const doc = readFileSync(join(ROOT, 'DESIGN.md'), 'utf8');
+  const uiSection = extractMarkdownSection(doc, '### UI primitives (`components/ui/*`)');
+
+  const paletteSrc = readFileSync(join(ROOT, 'components/ui/Palette.tsx'), 'utf8');
+  const paletteRow = extractTableRowByFirstColumnId(uiSection, 'Palette');
+  assert.ok(paletteRow, 'Expected `Palette` row in DESIGN.md UI primitives table');
+
+  const stateUnionMatch = paletteSrc.match(/export type PaletteItemState\s*=([\s\S]*?);/);
+  assert.ok(stateUnionMatch, 'Expected PaletteItemState union in components/ui/Palette.tsx');
+  const paletteStates = [...stateUnionMatch[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+  assert.equal(paletteStates.length, 5, 'Expected 5 PaletteItemState members');
+
+  const filterUnionMatch = paletteSrc.match(/export type PaletteFilter\s*=([\s\S]*?);/);
+  assert.ok(filterUnionMatch, 'Expected PaletteFilter union in components/ui/Palette.tsx');
+  const paletteFilters = [...filterUnionMatch[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+  assert.equal(paletteFilters.length, 5, 'Expected 5 PaletteFilter members');
+
+  const missingStates = paletteStates.filter((s) => !paletteRow.includes(`\`${s}\``));
+  const missingFilters = paletteFilters.filter((f) => !paletteRow.includes(`\`${f}\``));
+  assert.deepEqual(
+    missingStates,
+    [],
+    `PaletteItemState value(s) missing from DESIGN.md Palette row: ${missingStates.join(', ')}.`,
+  );
+  assert.deepEqual(
+    missingFilters,
+    [],
+    `PaletteFilter value(s) missing from DESIGN.md Palette row: ${missingFilters.join(', ')}.`,
+  );
+
+  const sheetSrc = readFileSync(join(ROOT, 'components/ui/Sheet.tsx'), 'utf8');
+  const sheetRow = extractTableRowByFirstColumnId(uiSection, 'Sheet');
+  assert.ok(sheetRow, 'Expected `Sheet` row in DESIGN.md UI primitives table');
+
+  const sheetPropsMatch = sheetSrc.match(/export type SheetProps\s*=\s*\{([\s\S]*?)\};/);
+  assert.ok(sheetPropsMatch, 'Expected SheetProps type in components/ui/Sheet.tsx');
+  const sheetProps = [...sheetPropsMatch[1].matchAll(/^\s*([a-zA-Z0-9_]+)\??\s*:/gm)].map((m) => m[1]);
+  assert.ok(sheetProps.length >= 7, 'Expected SheetProps to declare at least 7 props');
+
+  const missingSheetProps = sheetProps.filter((p) => !sheetRow.includes(`\`${p}\``));
+  assert.deepEqual(
+    missingSheetProps,
+    [],
+    `SheetProps key(s) missing from DESIGN.md Sheet row: ${missingSheetProps.join(', ')}.`,
+  );
+});
+
 test('DESIGN.md student route count matches app/(student)/**/page.tsx', () => {
   const doc = readFileSync(join(ROOT, 'DESIGN.md'), 'utf8');
   const section = extractMarkdownSection(doc, '## Component specs & states');
