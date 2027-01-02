@@ -266,12 +266,19 @@ export const saveQuestionNote=(itemId:string,note:string)=>
 export const getQuestionNotes=(itemIds:string[]|null=null)=>
  optionalRpc<Record<string,QuestionNoteEntry>>('select traps.get_question_notes($1::uuid[]) as r',[itemIds]);
 export type QuestionHighlightsEntry=QuestionHighlights&{itemId:string;versionId:string;updatedAt:string|null};
+export type QuestionHighlightBatchItem=QuestionHighlights&{itemId:string;versionId:string};
+export type SaveQuestionHighlightsBatchResult={savedCount:number;deletedCount:number;updatedAt:string};
 export const saveQuestionHighlights=(itemId:string,versionId:string,highlights:QuestionHighlights)=>
  optionalRpc<QuestionHighlightsEntry>('select traps.save_question_highlights($1::uuid,$2::uuid,$3::jsonb,$4::jsonb) as r',[
   itemId,
   versionId,
   JSON.stringify(highlights.stem),
   JSON.stringify(highlights.rationales),
+ ]);
+export const saveQuestionHighlightsBatch=(entries:QuestionHighlightBatchItem[],options?:{merge?:boolean})=>
+ optionalRpc<SaveQuestionHighlightsBatchResult>('select traps.save_question_highlights_batch($1::jsonb,$2::boolean) as r',[
+  JSON.stringify(entries),
+  Boolean(options?.merge),
  ]);
 export const getQuestionHighlights=(itemIds:string[]|null=null)=>
  optionalRpc<Record<string,QuestionHighlightsEntry>>('select traps.get_question_highlights($1::uuid[]) as r',[itemIds]);

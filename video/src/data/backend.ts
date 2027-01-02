@@ -90,6 +90,15 @@ export const saveQuestionHighlightsAction = async (
     rationales: highlights?.rationales ?? {},
     updatedAt: '2026-12-10T07:30:00.000Z',
   });
+export const saveQuestionHighlightsBatchAction = async (
+  entries: Array<{itemId: string; versionId: string; stem?: unknown[]; rationales?: Record<string, unknown[]>}>,
+  _options?: {merge?: boolean},
+) =>
+  ok({
+    savedCount: Array.isArray(entries) ? entries.length : 0,
+    deletedCount: 0,
+    updatedAt: '2026-12-10T07:30:00.000Z',
+  });
 export const getQuestionHighlightsAction = async () => ok({});
 export const searchQuestionNotesAction = async () => ok({items: [], totalMatching: 0, totalNotes: 0, hasMore: false, nextCursor: null});
 export const setSetSizeAction = async (size: number) => ok(size);

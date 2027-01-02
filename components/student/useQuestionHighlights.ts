@@ -2,6 +2,8 @@
 
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {
+  MAX_HIGHLIGHT_BATCH,
+  chunkHighlightBatchEntries,
   hasAnyQuestionHighlights,
   highlightVersionKey,
   mergeQuestionHighlights,
@@ -16,7 +18,12 @@ export type HighlightSyncStatus = 'idle' | 'saving' | 'saved' | 'error';
 const EMPTY_HIGHLIGHTS: QuestionHighlights = {stem: [], rationales: {}};
 const SAVE_DEBOUNCE_MS = 350;
 
-type HighlightActions = Partial<Pick<StudentActions, 'saveQuestionHighlightsAction' | 'getQuestionHighlightsAction'>>;
+type HighlightActions = Partial<
+  Pick<
+    StudentActions,
+    'saveQuestionHighlightsAction' | 'saveQuestionHighlightsBatchAction' | 'getQuestionHighlightsAction'
+  >
+>;
 
 /**
  * Manages version-scoped stem and rationale highlights with optimistic UI updates,
@@ -77,6 +84,54 @@ export function useQuestionHighlights({
     }
   }, []);
 
+  const persistBatchNow = useCallback(
+    async (items: ReadonlyArray<{itemId: string; versionId: string; data: QuestionHighlights}>) => {
+      const batchFn = actRef.current.saveQuestionHighlightsBatchAction;
+      if (!batchFn || items.length === 0) return;
+      for (const chunk of chunkHighlightBatchEntries(items, MAX_HIGHLIGHT_BATCH)) {
+        const tracked = chunk.map((item) => {
+          const key = highlightVersionKey(item.itemId, item.versionId);
+          const seq = (seqByKeyRef.current.get(key) ?? 0) + 1;
+          seqByKeyRef.current.set(key, seq);
+          return {...item, key, seq};
+        });
+        setSyncStatusByKey((prev) => {
+          const next = {...prev};
+          for (const t of tracked) next[t.key] = 'saving';
+          return next;
+        });
+        try {
+          const res = await batchFn(
+            tracked.map((t) => ({
+              itemId: t.itemId,
+              versionId: t.versionId,
+              stem: t.data.stem,
+              rationales: t.data.rationales,
+            })),
+            {merge: false},
+          );
+          setSyncStatusByKey((prev) => {
+            const next = {...prev};
+            for (const t of tracked) {
+              if (seqByKeyRef.current.get(t.key) !== t.seq) continue;
+              next[t.key] = res.ok ? (hasAnyQuestionHighlights(t.data) ? 'saved' : 'idle') : 'error';
+            }
+            return next;
+          });
+        } catch {
+          setSyncStatusByKey((prev) => {
+            const next = {...prev};
+            for (const t of tracked) {
+              if (seqByKeyRef.current.get(t.key) === t.seq) next[t.key] = 'error';
+            }
+            return next;
+          });
+        }
+      }
+    },
+    [],
+  );
+
   const flushPendingKey = useCallback(
     (key: string) => {
       const pending = pendingSavesRef.current.get(key);
@@ -90,12 +145,19 @@ export function useQuestionHighlights({
 
   const flushAllPending = useCallback(() => {
     const entries = Array.from(pendingSavesRef.current.entries());
+    if (entries.length === 0) return;
     pendingSavesRef.current.clear();
     for (const [, pending] of entries) {
       clearTimeout(pending.timer);
+    }
+    if (entries.length > 1 && actRef.current.saveQuestionHighlightsBatchAction) {
+      void persistBatchNow(entries.map(([, pending]) => pending));
+      return;
+    }
+    for (const [, pending] of entries) {
       void persistNow(pending.itemId, pending.versionId, pending.data);
     }
-  }, [persistNow]);
+  }, [persistBatchNow, persistNow]);
 
   const scheduleSave = useCallback(
     (targetItemId: string, targetVersionId: string, data: QuestionHighlights) => {
