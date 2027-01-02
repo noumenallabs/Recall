@@ -130,14 +130,23 @@ main.rd-bank-page {
   justify-content: space-between;
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.rd-recent-runs__row:active {
+  opacity: 0.82;
 }
 
 .rd-recent-runs__row + .rd-recent-runs__row {
   border-top: 1px solid var(--line);
 }
 
-.rd-recent-runs__row:hover {
-  background: var(--surface-2);
+@media (hover: hover) {
+  .rd-recent-runs__row:hover {
+    background: var(--surface-2);
+  }
 }
 
 .rd-recent-runs__info {
@@ -350,10 +359,19 @@ main.rd-bank-page {
   border-top: 1px solid var(--rule);
   color: var(--ink);
   text-decoration: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity var(--dur-fast) var(--ease-out);
 }
 
-.rd-bank-concept-row:hover {
-  background: var(--surface-2);
+.rd-bank-concept-row:active {
+  opacity: 0.82;
+}
+
+@media (hover: hover) {
+  .rd-bank-concept-row:hover {
+    background: var(--surface-2);
+  }
 }
 
 .rd-bank-concept-row:focus-visible {
@@ -763,11 +781,18 @@ main.rd-bank-page {
   cursor: pointer;
 }
 
-.rd-saved-note-toggle:hover,
 .rd-saved-note-toggle[aria-expanded="true"] {
   border-color: var(--accent);
   color: var(--accent);
   background: var(--accent-soft);
+}
+
+@media (hover: hover) {
+  .rd-saved-note-toggle:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
 }
 
 .rd-saved-unsave {
@@ -784,10 +809,12 @@ main.rd-bank-page {
   cursor: pointer;
 }
 
-.rd-saved-unsave:hover:not(:disabled) {
-  border-color: var(--trap);
-  color: var(--trap);
-  background: var(--trap-soft);
+@media (hover: hover) {
+  .rd-saved-unsave:hover:not(:disabled) {
+    border-color: var(--trap);
+    color: var(--trap);
+    background: var(--trap-soft);
+  }
 }
 
 .rd-saved-unsave:disabled {
@@ -837,10 +864,12 @@ main.rd-bank-page {
   color: var(--ink-2);
 }
 
-.rd-saved-manage-btn:hover:not(:disabled) {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--accent-soft);
+@media (hover: hover) {
+  .rd-saved-manage-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
 }
 
 .rd-saved-row__tags {
@@ -873,11 +902,18 @@ main.rd-bank-page {
   color: var(--ink-2);
 }
 
-.rd-saved-tag-add:hover:not(:disabled),
 .rd-saved-tag-add[aria-expanded="true"] {
   border-color: var(--accent);
   color: var(--accent);
   background: var(--accent-soft);
+}
+
+@media (hover: hover) {
+  .rd-saved-tag-add:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
 }
 
 .rd-saved-tag-add:active:not(:disabled) {
@@ -930,10 +966,12 @@ main.rd-bank-page {
   transition: transform var(--dur-fast) var(--ease-out);
 }
 
-.mp-tag-bar__close:hover {
-  border-color: var(--line);
-  background: var(--surface);
-  color: var(--ink);
+@media (hover: hover) {
+  .mp-tag-bar__close:hover {
+    border-color: var(--line);
+    background: var(--surface);
+    color: var(--ink);
+  }
 }
 
 .mp-tag-bar__close:active:not(:disabled) {
@@ -960,10 +998,12 @@ main.rd-bank-page {
   color: var(--ink-2);
 }
 
-.mp-tag-chip--new:hover:not(:disabled) {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--accent-soft);
+@media (hover: hover) {
+  .mp-tag-chip--new:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
 }
 
 .mp-tag-bar__form {
@@ -1108,17 +1148,27 @@ main.rd-bank-page {
   display: grid;
   grid-template-rows: auto auto 1fr auto;
   gap: 8px;
-  transition: transform var(--dur-base) var(--ease-out);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
 }
 
-.rd-contrast-card:hover,
 .rd-contrast-card:focus-within {
   border-color: var(--line-strong);
   box-shadow: var(--shadow-1);
 }
 
-.rd-contrast-card:hover {
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .rd-contrast-card:hover {
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-1);
+    transform: translateY(-1px);
+  }
+}
+
+.rd-contrast-card:active {
+  opacity: 0.92;
+  transform: scale(0.99);
 }
 
 .rd-contrast-card__tags {
@@ -1146,9 +1196,11 @@ main.rd-bank-page {
   inset: 0;
 }
 
-.rd-contrast-card__link:hover {
-  color: var(--accent);
-  text-decoration: underline;
+@media (hover: hover) {
+  .rd-contrast-card__link:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
 }
 
 .rd-contrast-card__tell {
@@ -2257,14 +2309,23 @@ main:has(.rd-set-wrap) {
   padding: 10px 14px;
   cursor: pointer;
   user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.rd-set-anki-pool:active {
+  opacity: 0.82;
 }
 
 .rd-set-anki-pool + .rd-set-anki-pool {
   border-top: 1px solid var(--rule);
 }
 
-.rd-set-anki-pool:hover {
-  background: var(--bg);
+@media (hover: hover) {
+  .rd-set-anki-pool:hover {
+    background: var(--bg);
+  }
 }
 
 .rd-set-anki-pool__left {
@@ -2322,8 +2383,10 @@ main:has(.rd-set-wrap) {
   max-width: 100%;
 }
 
-.rd-set-anki-select:hover {
-  background: var(--bg);
+@media (hover: hover) {
+  .rd-set-anki-select:hover {
+    background: var(--bg);
+  }
 }
 
 .rd-set-anki-select:focus-visible {
@@ -2476,8 +2539,10 @@ main:has(.rd-set-wrap) {
   align-self: flex-start;
 }
 
-.rd-set-sr-link:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  .rd-set-sr-link:hover {
+    text-decoration: underline;
+  }
 }
 
 .rd-tag-leech {
@@ -2566,8 +2631,10 @@ main.support-page {
   transition: opacity var(--dur-fast) var(--ease-out);
 }
 
-.support-faq-trigger:hover {
-  background: var(--surface-2);
+@media (hover: hover) {
+  .support-faq-trigger:hover {
+    background: var(--surface-2);
+  }
 }
 
 .support-faq-trigger:active:not(:disabled) {
@@ -2677,9 +2744,11 @@ main.support-page {
   text-decoration: none;
 }
 
-.support-footer-link:hover {
-  color: var(--accent);
-  text-decoration: underline;
+@media (hover: hover) {
+  .support-footer-link:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
 }
 
 .guide__footer-actions {

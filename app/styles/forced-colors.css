@@ -236,10 +236,12 @@
     outline-offset: -3px;
   }
 
-  .h2-treemap__link:hover .h2-treemap__tile {
-    border-color: LinkText;
-    outline: 2px solid LinkText;
-    outline-offset: -2px;
+  @media (hover: hover) {
+    .h2-treemap__link:hover .h2-treemap__tile {
+      border-color: LinkText;
+      outline: 2px solid LinkText;
+      outline-offset: -2px;
+    }
   }
 
   /* Idle baselines for segmented controls, chips, confidence strips, tools, and planner presets */

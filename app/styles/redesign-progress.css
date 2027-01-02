@@ -88,8 +88,10 @@ main:has(.ms2) {
   flex: none;
 }
 
-.ms2-export:hover {
-  background: var(--surface-2);
+@media (hover: hover) {
+  .ms2-export:hover {
+    background: var(--surface-2);
+  }
 }
 
 .ms2-h1 {
@@ -230,8 +232,10 @@ main:has(.ms2) {
   transition: opacity var(--dur-fast) var(--ease-out);
 }
 
-.ms2-subj-trigger:hover {
-  background: var(--surface-2);
+@media (hover: hover) {
+  .ms2-subj-trigger:hover {
+    background: var(--surface-2);
+  }
 }
 
 .ms2-subj-trigger:active:not(:disabled) {
@@ -400,8 +404,10 @@ main:has(.ms2) {
   transition: opacity var(--dur-fast) var(--ease-out);
 }
 
-.ms2-pace-trigger:hover {
-  background: var(--surface-2);
+@media (hover: hover) {
+  .ms2-pace-trigger:hover {
+    background: var(--surface-2);
+  }
 }
 
 .ms2-pace-trigger:active:not(:disabled) {
@@ -881,8 +887,10 @@ main:has(.ms2) {
   transition: opacity var(--dur-fast) var(--ease-out);
 }
 
-.ms2-coach-subj-trigger:hover {
-  background: var(--surface-2);
+@media (hover: hover) {
+  .ms2-coach-subj-trigger:hover {
+    background: var(--surface-2);
+  }
 }
 
 .ms2-coach-subj-trigger:active:not(:disabled) {
@@ -996,8 +1004,10 @@ main:has(.ms2) {
   transition: opacity var(--dur-fast) var(--ease-out);
 }
 
-.ms2-recall-trigger:hover {
-  background: var(--surface-2);
+@media (hover: hover) {
+  .ms2-recall-trigger:hover {
+    background: var(--surface-2);
+  }
 }
 
 .ms2-recall-trigger:active:not(:disabled) {
@@ -1056,8 +1066,10 @@ main:has(.ms2) {
   text-decoration: none;
 }
 
-.ms2-drill-map-link:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  .ms2-drill-map-link:hover {
+    text-decoration: underline;
+  }
 }
 
 .ms2-drill-list {
@@ -1113,8 +1125,10 @@ main:has(.ms2) {
   text-decoration: none;
 }
 
-.ms2-drill-practise:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  .ms2-drill-practise:hover {
+    text-decoration: underline;
+  }
 }
 
 .ms2-drill-skeleton {
@@ -1177,8 +1191,10 @@ main:has(.ms2) {
   text-decoration: none;
 }
 
-.ms2-drill-more__link:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  .ms2-drill-more__link:hover {
+    text-decoration: underline;
+  }
 }
 
 @media (max-width: 639px) {
@@ -1351,8 +1367,10 @@ main:has(.ms2) {
   transition: transform var(--dur-fast) var(--ease-out);
 }
 
-.ms2-planner__day-cell:hover {
-  background: var(--surface-2);
+@media (hover: hover) {
+  .ms2-planner__day-cell:hover {
+    background: var(--surface-2);
+  }
 }
 
 .ms2-planner__day-cell:active:not(:disabled) {
@@ -1523,12 +1541,16 @@ main:has(.ms2) {
   text-decoration: none;
 }
 
-.ms2-planner__priority-row > .ms2-planner__subject-link:hover {
-  text-decoration: none;
+@media (hover: hover) {
+  .ms2-planner__priority-row > .ms2-planner__subject-link:hover {
+    text-decoration: none;
+  }
 }
 
-.ms2-planner__priority-row > .ms2-planner__subject-link:hover .ms2-planner__subject-name {
-  text-decoration: underline;
+@media (hover: hover) {
+  .ms2-planner__priority-row > .ms2-planner__subject-link:hover .ms2-planner__subject-name {
+    text-decoration: underline;
+  }
 }
 
 .ms2-planner__priority-main {
@@ -1562,8 +1584,10 @@ main:has(.ms2) {
   text-decoration: none;
 }
 
-.ms2-planner__subject-link:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  .ms2-planner__subject-link:hover {
+    text-decoration: underline;
+  }
 }
 
 @media (pointer: coarse), (max-width: 639px) {
@@ -1723,8 +1747,10 @@ main:has(.mt2) {
   text-decoration: none;
 }
 
-.mt2-btn2:hover {
-  background: var(--surface-2);
+@media (hover: hover) {
+  .mt2-btn2:hover {
+    background: var(--surface-2);
+  }
 }
 
 /* How a trap clears card */
@@ -2136,8 +2162,10 @@ main:has(.mt2) {
   white-space: normal;
 }
 
-.ms2-trend__review-link:hover {
-  background: var(--accent-soft);
+@media (hover: hover) {
+  .ms2-trend__review-link:hover {
+    background: var(--accent-soft);
+  }
 }
 
 .ms2-trend__mock-links {
@@ -2245,7 +2273,9 @@ main:has(.mt2) {
   text-decoration: none;
 }
 
-.ms2-trend__table-link:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  .ms2-trend__table-link:hover {
+    text-decoration: underline;
+  }
 }
 
