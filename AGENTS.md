@@ -45,10 +45,14 @@ This repository uses [Lefthook](lefthook.yml) to run fast static checks in paral
 
 `.github/workflows/deploy.yml` runs a pre-deploy `verify` job (without access to the `production` environment or Vercel secrets) before `deploy` (`needs: verify`):
 
-- **Manual `workflow_dispatch` runs**: `verify` fails fast unless `github.ref == 'refs/heads/main'` and `github.sha` has a completed `Recall checks` workflow run on `main` with `conclusion == 'success'`.
+- **Manual `workflow_dispatch` runs**: `verify` fails fast unless `github.ref == 'refs/heads/main'` and `github.sha` has a completed `Recall checks` workflow run on `main` with `event == 'push'`, `conclusion == 'success'`, and a non-null `head_repository.full_name == github.repository` (failing closed on `head_repository: null`, foreign repositories, or non-push events).
 - **Automatic `workflow_run` runs**: `verify` preserves the existing checks requiring a completed `push` run of `Recall checks` from `github.repository` on `main` with `conclusion == 'success'`.
-- **GitHub `production` environment requirement**: Repo Settings → Environments → `production` must enforce a `main`-only `deployment_branch_policy` (`custom_branch_policies: true` with branch pattern `main`) alongside `required_reviewers`, because workflow changes alone cannot prevent a feature branch from altering its own workflow copy before requesting environment secrets.
-- **Permissions**: `.github/workflows/deploy.yml` stays read-only (`contents: read` and `actions: read`).
+- **GitHub `production` environment requirement**: Repo Settings → Environments → `production` must enforce a `main`-only `deployment_branch_policy` (`custom_branch_policies: true` with branch pattern `main`) alongside `required_reviewers`, because workflow changes alone cannot prevent a feature branch from altering its own workflow copy before requesting environment secrets. Repository owners can audit and apply this policy (preserving existing `required_reviewers` and `wait_timer`, reading admin credentials from `GH_TOKEN`, `GITHUB_TOKEN`, or `gh auth token`) with:
+  ```sh
+  node ops/configure-production-environment.mjs --check
+  node ops/configure-production-environment.mjs --apply
+  ```
+- **Permissions**: `.github/workflows/deploy.yml` sets workflow-level `permissions: {}` and scopes minimal read permissions per job (`actions: read` for `verify` and `contents: read` for `deploy`).
 
 ### Fast static checks
 
@@ -60,6 +64,7 @@ node --test tests/ux-contracts.test.mjs
 node --test tests/workflow-pinning.test.mjs
 node --test tests/setup-pg17-action.test.mjs
 node --test tests/deploy-workflow.test.mjs
+node --test tests/configure-production-environment.test.mjs
 npm run typecheck
 ```
 
