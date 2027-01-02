@@ -327,8 +327,11 @@ test('home_progress_with_plan: slim contract, diagnostic states, EXPLAIN plans, 
     fullTotalMs += performance.now() - t1;
   }
 
-  assert.ok(
-    slimTotalMs < fullTotalMs,
-    `expected traps.home_bundle(true) (${slimTotalMs.toFixed(1)}ms) to be faster than reference full-progress home_bundle (${fullTotalMs.toFixed(1)}ms)`,
-  );
+  // Wall-clock comparison: runs only under `npm run test:bench`.
+  if (process.env.RECALL_BENCH === '1') {
+    assert.ok(
+      slimTotalMs < fullTotalMs,
+      `expected traps.home_bundle(true) (${slimTotalMs.toFixed(1)}ms) to be faster than reference full-progress home_bundle (${fullTotalMs.toFixed(1)}ms)`,
+    );
+  }
 });
