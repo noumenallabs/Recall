@@ -524,6 +524,7 @@ export function TargetedSummary({
 
 type CustomReplayConfig = {
   subjects: string[] | null;
+  concepts?: string[] | null;
   sources: BankSource[];
   difficulty: BankDifficulty;
   savedTags: string[] | null;
@@ -598,6 +599,7 @@ export function BankSummary({
     try {
       const res = await onCreateCustomRun({
         subjects: customReplay.subjects,
+        concepts: customReplay.concepts,
         sources: customReplay.sources,
         difficulty: customReplay.difficulty,
         savedTags: customReplay.savedTags,

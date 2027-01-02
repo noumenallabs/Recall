@@ -667,6 +667,7 @@ export const previewActions: StudentActions = {
       runId: '00000000-0000-4000-8000-0000000000c1',
       seed: input.seed ?? '00000000000000000000000000000001',
       subjects: input.subjects ?? null,
+      concepts: input.concepts ?? null,
       sources: input.sources ?? ['all'],
       difficulty: input.difficulty ?? 'any',
       checkpointSize: input.checkpointSize ?? 20,

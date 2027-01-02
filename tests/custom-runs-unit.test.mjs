@@ -185,16 +185,16 @@ test('BankPracticePage distinguishes custom runs and keys QuizFlow by runId or s
 test('QuizFlow BankSummary creates tracked custom runs on replay, guards double-clicks, handles errors, and preserves preview/standard links', () => {
   const quizFlow = src('components/student/QuizFlow.tsx');
   const quizFlowSummaries = src('components/student/QuizFlowSummaries.tsx');
-  assert.match(quizFlowSummaries, /import \{customRunHref\} from '\.\.\/\.\.\/lib\/custom-runs';/);
+  assert.match(quizFlowSummaries, /import \{customRunHref, formatCountdownClock\} from '\.\.\/\.\.\/lib\/custom-runs';/);
   assert.match(quizFlow, /isCustom\?:\s*boolean;/);
   assert.match(
     quizFlow,
-    /customReplay=\{\s*pagedRun\.isCustom && !preview\s*\?\s*\{\s*subjects:\s*pagedRun\.scope\.subjects,\s*sources:\s*pagedRun\.scope\.sources,\s*difficulty:\s*pagedRun\.scope\.difficulty,\s*savedTags:\s*pagedRun\.scope\.savedTags \?\? null,\s*checkpointSize:\s*pagedRun\.checkpointSize,\s*blockSize:\s*timedTutorBlockSize,\s*durationMinutes:\s*timedTutorDurationMin,\s*\}\s*:\s*undefined\s*\}/,
+    /customReplay=\{\s*pagedRun\.isCustom && !preview\s*\?\s*\{\s*subjects:\s*pagedRun\.scope\.subjects,\s*concepts:\s*pagedRun\.scope\.concepts \?\? null,\s*sources:\s*pagedRun\.scope\.sources,\s*difficulty:\s*pagedRun\.scope\.difficulty,\s*savedTags:\s*pagedRun\.scope\.savedTags \?\? null,\s*checkpointSize:\s*pagedRun\.checkpointSize,\s*blockSize:\s*timedTutorBlockSize,\s*durationMinutes:\s*timedTutorDurationMin,\s*\}\s*:\s*undefined\s*\}/,
   );
   assert.match(quizFlowSummaries, /type CustomReplayConfig = \{[\s\S]*?savedTags:\s*string\[\] \| null;/);
   assert.match(
     quizFlowSummaries,
-    /onCreateCustomRun\(\{\s*subjects:\s*customReplay\.subjects,\s*sources:\s*customReplay\.sources,\s*difficulty:\s*customReplay\.difficulty,\s*savedTags:\s*customReplay\.savedTags,\s*checkpointSize:\s*customReplay\.checkpointSize,[\s\S]*?\}\)/,
+    /onCreateCustomRun\(\{\s*subjects:\s*customReplay\.subjects,\s*concepts:\s*customReplay\.concepts,\s*sources:\s*customReplay\.sources,\s*difficulty:\s*customReplay\.difficulty,\s*savedTags:\s*customReplay\.savedTags,\s*checkpointSize:\s*customReplay\.checkpointSize,[\s\S]*?\}\)/,
   );
   assert.match(quizFlow, /onCreateCustomRun=\{act\.createCustomRunAction\}/);
   assert.match(quizFlowSummaries, /if \(!customReplay \|\| !onCreateCustomRun \|\| replayingRef\.current \|\| replaying \|\| isReplayPending\) return;/);
@@ -212,7 +212,7 @@ test('RecentCustomSets forwards savedTags on Start again, synchronizes tag-aware
   const recent = src('components/student/RecentCustomSets.tsx');
   assert.match(
     recent,
-    /act\.createCustomRunAction\(\{\s*subjects:\s*run\.subjects,\s*sources:\s*run\.sources,\s*difficulty:\s*run\.difficulty,\s*savedTags:\s*run\.savedTags \?\? null,\s*checkpointSize:\s*run\.checkpointSize,[\s\S]*?\}\)/,
+    /act\.createCustomRunAction\(\{\s*subjects:\s*run\.subjects,\s*concepts:\s*run\.concepts \?\? null,\s*sources:\s*run\.sources,\s*difficulty:\s*run\.difficulty,\s*savedTags:\s*run\.savedTags \?\? null,\s*checkpointSize:\s*run\.checkpointSize,[\s\S]*?\}\)/,
   );
   assert.match(recent, /const title = formatCustomRunTitle\(run, tags\);/);
   assert.match(recent, /aria-label=\{dismissing \? undefined : `Dismiss \$\{title\}`\}/);

@@ -6,12 +6,16 @@ import {
 } from './bookmark-tags.ts';
 import type {BankDifficulty, BankSource, SetSize} from './paged-run.ts';
 
+export const MAX_CUSTOM_RUN_CONCEPTS = 50;
+
 export type CustomRunStatus = 'active' | 'completed';
 
 export type CustomRun = {
   runId: string;
   seed: string;
   subjects: string[] | null;
+  concepts?: string[] | null;
+  conceptTitles?: string[] | null;
   sources: BankSource[];
   difficulty: BankDifficulty;
   savedTags?: string[] | null;
@@ -100,9 +104,23 @@ function formatSavedTagsSummary(
   return `${labels.slice(0, 2).join(', ')} +${labels.length - 2}`;
 }
 
-/** Concise scope title for a custom run row, e.g. "Medicine, Pharmacology · Unseen" or "All subjects · Saved (High-yield)". */
+function formatConceptsSummary(
+  concepts: readonly string[] | null | undefined,
+  conceptTitles: readonly string[] | null | undefined,
+): string {
+  const titles = (conceptTitles ?? []).map((t) => t.trim()).filter(Boolean);
+  if (titles.length > 0) {
+    if (titles.length <= 2) return titles.join(', ');
+    return `${titles.slice(0, 2).join(', ')} +${titles.length - 2} more`;
+  }
+  const count = concepts?.filter(Boolean).length ?? 0;
+  if (count === 0) return '';
+  return count === 1 ? '1 topic' : `${count} topics`;
+}
+
+/** Concise scope title for a custom run row, e.g. "Medicine · Acute kidney injury (AKI), Anion gap · Unseen". */
 export function formatCustomRunTitle(
-  run: Pick<CustomRun, 'subjects' | 'sources' | 'difficulty' | 'savedTags'>,
+  run: Pick<CustomRun, 'subjects' | 'concepts' | 'conceptTitles' | 'sources' | 'difficulty' | 'savedTags'>,
   tags: ReadonlyArray<Pick<BookmarkTag, 'key' | 'label'>> = [],
 ): string {
   const subjectsPart =
@@ -112,6 +130,7 @@ export function formatCustomRunTitle(
         ? run.subjects.join(', ')
         : `${run.subjects.slice(0, 2).join(', ')} +${run.subjects.length - 2} more`;
 
+  const conceptsPart = formatConceptsSummary(run.concepts, run.conceptTitles);
   const savedTagsSummary = formatSavedTagsSummary(run.savedTags, tags);
   const formatSource = (source: BankSource): string => {
     const base = SOURCE_LABELS[source] ?? source;
@@ -134,6 +153,7 @@ export function formatCustomRunTitle(
   const diffPart = DIFFICULTY_LABELS[run.difficulty] ?? '';
 
   const parts = [subjectsPart];
+  if (conceptsPart) parts.push(conceptsPart);
   if (sourcePart) parts.push(sourcePart);
   if (extraSavedTagsPart) parts.push(extraSavedTagsPart);
   if (diffPart) parts.push(diffPart);

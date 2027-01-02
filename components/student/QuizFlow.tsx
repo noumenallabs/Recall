@@ -155,6 +155,7 @@ export type PagedRunConfig = {
   scope: {
     subjects: string[] | null;
     concept: string | null;
+    concepts?: string[] | null;
     sources: BankSource[];
     difficulty: BankDifficulty;
     savedTags?: string[] | null;
@@ -493,6 +494,7 @@ export function QuizFlow({
       const r = await act.bankPageAction({
         subjects: pagedRun.scope.subjects,
         concept: pagedRun.scope.concept,
+        concepts: pagedRun.scope.concepts ?? null,
         sources: pagedRun.scope.sources,
         difficulty: pagedRun.scope.difficulty,
         savedTags: pagedRun.scope.savedTags ?? null,
@@ -1417,6 +1419,7 @@ export function QuizFlow({
               pagedRun.isCustom && !preview
                 ? {
                     subjects: pagedRun.scope.subjects,
+                    concepts: pagedRun.scope.concepts ?? null,
                     sources: pagedRun.scope.sources,
                     difficulty: pagedRun.scope.difficulty,
                     savedTags: pagedRun.scope.savedTags ?? null,

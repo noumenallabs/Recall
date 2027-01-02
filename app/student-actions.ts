@@ -8,6 +8,7 @@ import {isValidSittingDate,type ExamKey} from '../lib/onboarding';
 import {BANK_DIFFICULTIES,BANK_SOURCES} from '../lib/paged-run';
 import {isAssignableBookmarkTagKey,sanitizeSavedTagFilter,validateBookmarkTagLabel} from '../lib/bookmark-tags';
 import {isCustomBlockSize,isValidCustomDuration,isValidOptionalCustomDuration} from '../lib/custom-block';
+import {MAX_CUSTOM_RUN_CONCEPTS} from '../lib/custom-runs';
 import {isTextSizePref,isThemePref,TEXT_SIZE_COOKIE,THEME_COOKIE,type TextSizePref,type ThemePref} from '../lib/reading-prefs';
 import {normalizeQuestionHighlights,type QuestionHighlights} from '../lib/question-tools';
 import type {MockErrorCode} from '../lib/mock-answer-flusher';
@@ -31,6 +32,24 @@ const date=/^\d{4}-\d{2}-\d{2}$/;
 const text=(v:unknown,max:number)=>typeof v==='string'&&v.trim().length>0&&v.length<=max;
 const optKey=(v:unknown):string|null=>typeof v==='string'&&uuid.test(v)?v:null;
 const optInt=(v:unknown,max:number)=>v===null||(Number.isInteger(v)&&(v as number)>=0&&(v as number)<=max);
+function sanitizeConceptFilter(raw:unknown):{ok:true;concepts:string[]|null}|{ok:false;message:string}{
+ if(raw===undefined||raw===null)return {ok:true,concepts:null};
+ if(!Array.isArray(raw))return {ok:false,message:'Invalid topics filter.'};
+ if(raw.length===0)return {ok:true,concepts:null};
+ const deduped:string[]=[];
+ const seen=new Set<string>();
+ for(const item of raw){
+  if(typeof item!=='string'||!conceptId.test(item))return {ok:false,message:'Invalid topic selection.'};
+  if(!seen.has(item)){
+   seen.add(item);
+   deduped.push(item);
+  }
+ }
+ if(deduped.length>MAX_CUSTOM_RUN_CONCEPTS){
+  return {ok:false,message:`Choose up to ${MAX_CUSTOM_RUN_CONCEPTS} topics per set.`};
+ }
+ return {ok:true,concepts:deduped};
+}
 
 function fail(error:unknown):{ok:false;message:string;skippable?:boolean;sessionExpired?:boolean;versionChanged?:boolean;activeMockConflict?:boolean;mockErrorCode?:MockErrorCode}{
  const code=traps.errorCode(error);
@@ -514,6 +533,7 @@ export async function bankSourceCountsAction(subjects:string[]|null,difficulty:t
 }
 export async function bankBuilderCountsAction(input:{
  subjects?:string[]|null;
+ concepts?:string[]|null;
  difficulty?:traps.BankDifficulty;
  savedTags?:string[]|null;
  includeCounts?:boolean;
@@ -522,12 +542,15 @@ export async function bankBuilderCountsAction(input:{
  const clean=Array.isArray(input?.subjects)&&input.subjects.length>0
   ?input.subjects.filter(s=>(traps.SUBJECTS as readonly string[]).includes(s))
   :null;
+ const conceptCheck=sanitizeConceptFilter(input?.concepts??null);
+ if(!conceptCheck.ok)return {ok:false,message:conceptCheck.message} as const;
  const diff:traps.BankDifficulty=input?.difficulty&&BANK_DIFFICULTIES.includes(input.difficulty)?input.difficulty:'any';
  const cleanSavedTags=sanitizeSavedTagFilter(input?.savedTags??null);
  const includeCounts=input?.includeCounts!==false;
  const includeSavedTags=Boolean(input?.includeSavedTags);
  return run(()=>traps.bankBuilderCounts({
   subjects:clean,
+  concepts:conceptCheck.concepts,
   difficulty:diff,
   savedTags:cleanSavedTags,
   includeCounts,
@@ -546,6 +569,7 @@ export async function searchBankQuestionsAction(query:string,limit=8){
 export async function bankPageAction(input:{
  subjects?:string[]|null;
  concept?:string|null;
+ concepts?:string[]|null;
  sources?:traps.BankSource[];
  difficulty?:traps.BankDifficulty;
  savedTags?:string[]|null;
@@ -569,6 +593,8 @@ export async function bankPageAction(input:{
   :null;
  const cleanConcept=typeof input.concept==='string'&&conceptId.test(input.concept)?input.concept:null;
  if(input.concept&&!cleanConcept)return {ok:false,message:'Invalid concept.'} as const;
+ const conceptCheck=sanitizeConceptFilter(input.concepts??null);
+ if(!conceptCheck.ok)return {ok:false,message:conceptCheck.message} as const;
  const cleanSources=Array.isArray(input.sources)&&input.sources.length>0
   ?input.sources.filter((s):s is traps.BankSource=>BANK_SOURCES.includes(s))
   :(['all'] as traps.BankSource[]);
@@ -577,6 +603,7 @@ export async function bankPageAction(input:{
  return run(()=>traps.bankPage({
   subjects:cleanSubjects,
   concept:cleanConcept,
+  concepts:conceptCheck.concepts,
   sources:cleanSources.length>0?cleanSources:['all'],
   difficulty:cleanDiff,
   savedTags:cleanSavedTags,
@@ -629,6 +656,7 @@ export async function setSetSizeAction(size:number){
 }
 export async function createCustomRunAction(input:{
  subjects?:string[]|null;
+ concepts?:string[]|null;
  sources?:traps.BankSource[];
  difficulty?:traps.BankDifficulty;
  savedTags?:string[]|null;
@@ -645,6 +673,8 @@ export async function createCustomRunAction(input:{
   :null;
  if(Array.isArray(input.subjects)&&input.subjects.length>0&&(!cleanSubjects||cleanSubjects.length===0))
   return {ok:false,message:'Pick at least one valid subject.'} as const;
+ const conceptCheck=sanitizeConceptFilter(input.concepts??null);
+ if(!conceptCheck.ok)return {ok:false,message:conceptCheck.message} as const;
  const cleanSources=Array.isArray(input.sources)&&input.sources.length>0
   ?input.sources.filter((s):s is traps.BankSource=>BANK_SOURCES.includes(s))
   :(['all'] as traps.BankSource[]);
@@ -661,6 +691,7 @@ export async function createCustomRunAction(input:{
   return {ok:false,message:'Choose a time budget between 1 and 240 minutes.'} as const;
  const r=await run(()=>traps.createCustomRun({
   subjects:cleanSubjects,
+  concepts:conceptCheck.concepts,
   sources:cleanSources.length>0?cleanSources:['all'],
   difficulty:cleanDiff,
   savedTags:cleanSavedTags,
@@ -742,6 +773,7 @@ export async function startMockAction(profile:traps.MockProfileId){
 export async function startCustomBlockAction(input:{
  profile:traps.MockProfileId;
  subjects:string[]|null;
+ concepts?:string[]|null;
  sources:traps.BankSource[];
  difficulty:traps.BankDifficulty;
  savedTags?:string[]|null;
@@ -760,6 +792,8 @@ export async function startCustomBlockAction(input:{
   cleanSubjects=input.subjects.filter(s=>(traps.SUBJECTS as readonly string[]).includes(s));
   if(cleanSubjects.length===0)return {ok:false,message:'Pick at least one subject.'} as const;
  }
+ const conceptCheck=sanitizeConceptFilter(input.concepts??null);
+ if(!conceptCheck.ok)return {ok:false,message:conceptCheck.message} as const;
  const cleanSources=Array.isArray(input.sources)&&input.sources.length>0
   ?input.sources.filter((s):s is traps.BankSource=>BANK_SOURCES.includes(s))
   :(['all'] as traps.BankSource[]);
@@ -768,6 +802,7 @@ export async function startCustomBlockAction(input:{
  const r=await run(()=>traps.startCustomBlock({
   profile:input.profile,
   subjects:cleanSubjects,
+  concepts:conceptCheck.concepts,
   sources:cleanSources.length>0?cleanSources:['all'],
   difficulty:cleanDiff,
   savedTags:cleanSavedTags,
