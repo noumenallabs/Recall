@@ -126,20 +126,20 @@ export function formatSavedPracticeLabel({
   selectedTags: readonly string[];
   tags: ReadonlyArray<Pick<BookmarkTag, 'key' | 'label'>>;
   subject: string;
-  count: number;
+  count: number | null;
 }): string {
-  const n = count.toLocaleString('en-IN');
+  const countSuffix = count !== null ? ` (${count.toLocaleString('en-IN')})` : '';
   const inSubj = subject ? ` in ${subject}` : '';
   if (selectedTags.length === 0) {
-    return subject ? `Practise saved in ${subject} (${n})` : `Practise saved (${n})`;
+    return subject ? `Practise saved in ${subject}${countSuffix}` : `Practise saved${countSuffix}`;
   }
   if (selectedTags.length === 1) {
     const only = selectedTags[0];
     if (only === UNTAGGED_TAG_KEY) {
-      return `Practise untagged${inSubj} (${n})`;
+      return `Practise untagged${inSubj}${countSuffix}`;
     }
     const label = resolveBookmarkTagLabel(only, tags);
-    return `Practise ${label}${inSubj} (${n})`;
+    return `Practise ${label}${inSubj}${countSuffix}`;
   }
-  return `Practise tagged${inSubj} (${n})`;
+  return `Practise tagged${inSubj}${countSuffix}`;
 }

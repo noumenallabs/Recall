@@ -33,7 +33,7 @@ export function BankContrastTab({
 
   const [contrastSubject, setContrastSubject] = useState<string | null>(null);
   const [contrastQuery, setContrastQuery] = useState('');
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(() => contrasts === null && contrastCount > 0);
   const [error, setError] = useState<string | null>(null);
   const [retryCount, setRetryCount] = useState(0);
   const contrastHasInteractedRef = useRef(false);
@@ -127,6 +127,7 @@ export function BankContrastTab({
             loading={loading}
             onClick={() => {
               setError(null);
+              setLoading(true);
               setRetryCount((c) => c + 1);
             }}
           >
