@@ -484,6 +484,138 @@ describe('SQL traps.reminder_candidates and traps.mark_reminded_batch', () => {
       );
     }
   });
+
+  test('traps.claim_reminder_candidates enforces JWT rejection, atomic lease claiming, expiry retry, and lease release on mark_reminded_batch', async (t) => {
+    const db = new PGlite();
+    t.after(() => db.close());
+    await loadMigrations(db);
+
+    const {itemIds, conceptIds} = await seedPublishedQuestions(db, 10);
+    const today = (await db.query('select traps.today()::text as d')).rows[0].d;
+    const nowIso = '2027-03-10T03:15:00Z'; // 08:45 IST
+    const afterExpiryIso = '2027-03-10T03:20:05Z'; // 08:50:05 IST (> 300s lease)
+
+    const asStudent = async (userId, expr, args = []) =>
+      db.transaction(async (tx) => {
+        await tx.exec('set local role recall_web');
+        await tx.query("select set_config('request.jwt.claims', $1, true)", [
+          JSON.stringify({sub: userId}),
+        ]);
+        return tx.query(`select ${expr} as res`, args);
+      });
+
+    const asCron = async (expr, args = []) =>
+      db.transaction(async (tx) => {
+        await tx.exec('set local role recall_web');
+        return tx.query(`select ${expr} as res`, args);
+      });
+
+    const s1 = await mkStudent(db);
+    const s2 = await mkStudent(db);
+    const s3 = await mkStudent(db);
+
+    // 1. JWT callers rejected with 42501
+    await assert.rejects(
+      asStudent(s1, 'traps.claim_reminder_candidates($1::timestamptz, $2::int, $3::int, $4::int)', [
+        nowIso,
+        60,
+        10,
+        300,
+      ]),
+      {code: '42501'},
+    );
+
+    for (const sid of [s1, s2, s3]) {
+      await db.query(
+        `insert into traps.prefs(student_id, exam, reminder, reminder_tz, reminder_enabled, reminder_channel)
+         values ($1, 'neetpg', '08:30', 'Asia/Kolkata', true, 'email')`,
+        [sid],
+      );
+      await db.query(
+        `insert into traps.item_schedule(student_id, item_id, concept_id, interval_days, due_on, reps, lapses, last_at)
+         values ($1, $2, $3, 1, $4::date, 0, 1, now() - interval '2 days')`,
+        [sid, itemIds[0], conceptIds[0], today],
+      );
+    }
+
+    // 2. First claim with limit=2 claims 2 distinct students; second claim immediately gets the remaining 1
+    const batch1 = (
+      await asCron('traps.claim_reminder_candidates($1::timestamptz, $2::int, $3::int, $4::int)', [
+        nowIso,
+        60,
+        2,
+        300,
+      ])
+    ).rows[0].res;
+    const batch2 = (
+      await asCron('traps.claim_reminder_candidates($1::timestamptz, $2::int, $3::int, $4::int)', [
+        nowIso,
+        60,
+        2,
+        300,
+      ])
+    ).rows[0].res;
+    const batch3 = (
+      await asCron('traps.claim_reminder_candidates($1::timestamptz, $2::int, $3::int, $4::int)', [
+        nowIso,
+        60,
+        2,
+        300,
+      ])
+    ).rows[0].res;
+
+    assert.equal(batch1.length, 2);
+    assert.equal(batch2.length, 1);
+    assert.equal(batch3.length, 0);
+    const allClaimed = [...batch1, ...batch2].map((c) => c.studentId).sort();
+    assert.deepEqual(allClaimed, [s1, s2, s3].sort());
+
+    // Read-only traps.reminder_candidates remains unaffected for existing callers
+    const readOnly = (
+      await asCron('traps.reminder_candidates($1::timestamptz, $2::int, $3::int)', [nowIso, 60, 10])
+    ).rows[0].res;
+    assert.equal(readOnly.length, 3);
+
+    // Verify reminder_claimed_until is populated for all 3 claimed students
+    const leasedRows = (
+      await db.query(
+        'select student_id, reminder_claimed_until from traps.prefs where student_id = any($1::uuid[])',
+        [[s1, s2, s3]],
+      )
+    ).rows;
+    assert.ok(leasedRows.every((r) => r.reminder_claimed_until !== null));
+
+    // 3. mark_reminded_batch clears reminder_claimed_until for confirmed deliveries
+    const markedId = batch1[0].studentId;
+    const updated = (
+      await asCron('traps.mark_reminded_batch($1::uuid[], $2::date[])', [[markedId], ['2027-03-10']])
+    ).rows[0].res;
+    assert.equal(updated, 1);
+
+    const markedPref = (
+      await db.query(
+        'select last_reminded_on::text as d, reminder_claimed_until from traps.prefs where student_id = $1',
+        [markedId],
+      )
+    ).rows[0];
+    assert.equal(markedPref.d, '2027-03-10');
+    assert.equal(markedPref.reminder_claimed_until, null);
+
+    // 4. After lease expires, unmarked students are reclaimable while marked student stays excluded
+    const afterExpiry = (
+      await asCron('traps.claim_reminder_candidates($1::timestamptz, $2::int, $3::int, $4::int)', [
+        afterExpiryIso,
+        60,
+        10,
+        300,
+      ])
+    ).rows[0].res;
+    const expectedReclaimed = [s1, s2, s3].filter((id) => id !== markedId).sort();
+    assert.deepEqual(
+      afterExpiry.map((c) => c.studentId).sort(),
+      expectedReclaimed,
+    );
+  });
 });
 
 describe('dispatchDueReminders batching, timeouts, concurrency, budget, and pool reuse', () => {
@@ -530,7 +662,7 @@ describe('dispatchDueReminders batching, timeouts, concurrency, budget, and pool
     const reviewDb = {
       async query(sql, params) {
         reviewQueries.push({sql, params});
-        if (sql.includes('traps.reminder_candidates')) {
+        if (sql.includes('traps.claim_reminder_candidates')) {
           return {rows: [{r: candidates}]};
         }
         if (sql.includes('traps.mark_reminded_batch')) {
@@ -610,7 +742,7 @@ describe('dispatchDueReminders batching, timeouts, concurrency, budget, and pool
     const marked = [];
     const reviewDb = {
       async query(sql, params) {
-        if (sql.includes('traps.reminder_candidates')) return {rows: [{r: candidates}]};
+        if (sql.includes('traps.claim_reminder_candidates')) return {rows: [{r: candidates}]};
         if (sql.includes('traps.mark_reminded_batch')) {
           marked.push(...params[0]);
           return {rows: [{updated: params[0].length}]};
@@ -677,7 +809,7 @@ describe('dispatchDueReminders batching, timeouts, concurrency, budget, and pool
 
     const reviewDb = {
       async query(sql, params) {
-        if (sql.includes('traps.reminder_candidates')) return {rows: [{r: candidates}]};
+        if (sql.includes('traps.claim_reminder_candidates')) return {rows: [{r: candidates}]};
         if (sql.includes('traps.mark_reminded_batch')) {
           marked.push(...params[0]);
           return {rows: [{updated: params[0].length}]};
@@ -760,6 +892,10 @@ describe('dispatchDueReminders batching, timeouts, concurrency, budget, and pool
     assert.match(remindersSrc, /createReminderRuntimeCache/);
     assert.match(remindersSrc, /runReminderDispatch/);
     assert.match(remindersSrc, /pool:\s*true/);
+    assert.match(remindersSrc, /maxConnections:\s*DEFAULT_CONCURRENCY/);
+    assert.match(remindersSrc, /connectionTimeout:\s*\d+/);
+    assert.match(remindersSrc, /greetingTimeout:\s*\d+/);
+    assert.match(remindersSrc, /socketTimeout:\s*\d+/);
     assert.doesNotMatch(remindersSrc, /\.end\(\)/, 'lib/reminders.ts must not close reusable pools per invocation');
   });
 
@@ -790,7 +926,7 @@ describe('dispatchDueReminders batching, timeouts, concurrency, budget, and pool
 
     const reviewDb = {
       async query(sql, params) {
-        if (sql.includes('traps.reminder_candidates')) return {rows: [{r: candidates}]};
+        if (sql.includes('traps.claim_reminder_candidates')) return {rows: [{r: candidates}]};
         if (sql.includes('traps.mark_reminded_batch')) {
           marked.push(...params[0]);
           return {rows: [{updated: params[0].length}]};
@@ -858,7 +994,7 @@ describe('dispatchDueReminders batching, timeouts, concurrency, budget, and pool
 
     const reviewDb = {
       async query(sql, params) {
-        if (sql.includes('traps.reminder_candidates')) return {rows: [{r: candidates}]};
+        if (sql.includes('traps.claim_reminder_candidates')) return {rows: [{r: candidates}]};
         if (sql.includes('traps.mark_reminded_batch')) return {rows: [{updated: params[0].length}]};
         return {rows: []};
       },
@@ -1021,5 +1157,273 @@ describe('dispatchDueReminders batching, timeouts, concurrency, budget, and pool
     assert.deepEqual(sentEmails, ['victim@example.com']);
     assert.equal(summary.sent, 2);
     assert.equal(summary.errors, 0);
+  });
+
+  it('sends zero duplicate reminders across two overlapping runReminderDispatch runs', async (t) => {
+    const db = new PGlite();
+    t.after(() => db.close());
+    await loadMigrations(db);
+
+    const {itemIds, conceptIds} = await seedPublishedQuestions(db, 10);
+    const today = (await db.query('select traps.today()::text as d')).rows[0].d;
+    const now = new Date('2027-03-10T03:15:00Z'); // 08:45 IST
+
+    const s1 = await mkStudent(db);
+    const s2 = await mkStudent(db);
+    const s3 = await mkStudent(db);
+    const s4 = await mkStudent(db);
+
+    for (const sid of [s1, s2, s3, s4]) {
+      await db.query(
+        `insert into traps.prefs(student_id, exam, reminder, reminder_tz, reminder_enabled, reminder_channel)
+         values ($1, 'neetpg', '08:30', 'Asia/Kolkata', true, 'email')`,
+        [sid],
+      );
+      await db.query(
+        `insert into traps.item_schedule(student_id, item_id, concept_id, interval_days, due_on, reps, lapses, last_at)
+         values ($1, $2, $3, 1, $4::date, 0, 1, now() - interval '2 days')`,
+        [sid, itemIds[0], conceptIds[0], today],
+      );
+    }
+
+    const reviewDb = {
+      query: (sql, params) =>
+        db.transaction(async (tx) => {
+          await tx.exec('set local role recall_web');
+          return tx.query(sql, params);
+        }),
+    };
+    const authDb = {
+      async query() {
+        return {
+          rows: [s1, s2, s3, s4].map((id, i) => ({
+            id,
+            email: `student${i + 1}@example.com`,
+            isAnonymous: false,
+            emailVerified: true,
+          })),
+        };
+      },
+    };
+
+    const sentEmails = [];
+    const mailer = {
+      async sendMail(msg) {
+        await new Promise((r) => setTimeout(r, 25));
+        sentEmails.push(msg.to);
+      },
+    };
+
+    const [runA, runB] = await Promise.all([
+      runReminderDispatch(
+        {authDb, reviewDb, mailer, from: 'noreply@recall.example', origin: 'https://recall.example'},
+        {now, windowMinutes: 60, batchLimit: 2, concurrency: 2},
+      ),
+      runReminderDispatch(
+        {authDb, reviewDb, mailer, from: 'noreply@recall.example', origin: 'https://recall.example'},
+        {now, windowMinutes: 60, batchLimit: 2, concurrency: 2},
+      ),
+    ]);
+
+    assert.equal(runA.sent + runB.sent, 4);
+    assert.equal(sentEmails.length, 4);
+    assert.equal(new Set(sentEmails).size, 4, 'overlapping runs must send zero duplicate reminders');
+    assert.equal(runA.errors + runB.errors, 0);
+
+    // Confirm leases are cleared and last_reminded_on is persisted for all 4 students
+    const prefs = (
+      await db.query(
+        'select last_reminded_on::text as d, reminder_claimed_until from traps.prefs where student_id = any($1::uuid[])',
+        [[s1, s2, s3, s4]],
+      )
+    ).rows;
+    assert.ok(prefs.every((p) => p.d === '2027-03-10' && p.reminder_claimed_until === null));
+  });
+
+  it('bounds stalled SMTP calls within budgetMs and persists fast checkpoints before budget expiry', async () => {
+    const now = new Date('2027-03-10T03:15:00Z');
+    const sFast = crypto.randomUUID();
+    const sSlow = crypto.randomUUID();
+    const candidates = [makeCandidate(sFast), makeCandidate(sSlow)];
+
+    const markTimestamps = [];
+    const markedIds = [];
+    const t0 = Date.now();
+
+    const reviewDb = {
+      async query(sql, params) {
+        if (sql.includes('traps.claim_reminder_candidates')) return {rows: [{r: candidates}]};
+        if (sql.includes('traps.mark_reminded_batch')) {
+          markTimestamps.push(Date.now() - t0);
+          markedIds.push(...params[0]);
+          return {rows: [{updated: params[0].length}]};
+        }
+        return {rows: []};
+      },
+    };
+    const authDb = {
+      async query() {
+        return {
+          rows: [
+            {id: sFast, email: 'fast@example.com', isAnonymous: false, emailVerified: true},
+            {id: sSlow, email: 'slow@example.com', isAnonymous: false, emailVerified: true},
+          ],
+        };
+      },
+    };
+    const mailer = {
+      async sendMail(msg) {
+        if (msg.to === 'slow@example.com') {
+          await new Promise((r) => setTimeout(r, 800));
+          return;
+        }
+        await new Promise((r) => setTimeout(r, 15));
+      },
+    };
+
+    const budgetMs = 200;
+    const summary = await runReminderDispatch(
+      {authDb, reviewDb, mailer, from: 'noreply@recall.example', origin: 'https://recall.example'},
+      {now, windowMinutes: 60, concurrency: 2, budgetMs},
+    );
+    const elapsedMs = Date.now() - t0;
+
+    assert.ok(elapsedMs < budgetMs + 100, `Expected bounded runtime near ${budgetMs}ms, got ${elapsedMs}ms`);
+    assert.deepEqual(markedIds, [sFast]);
+    assert.equal(markTimestamps.length, 1);
+    assert.ok(
+      markTimestamps[0] <= budgetMs + 50,
+      `Expected checkpoint persisted before budget expiry (${budgetMs}ms), got ${markTimestamps[0]}ms`,
+    );
+    assert.deepEqual(summary, {checked: 2, sent: 1, skipped: 0, errors: 1});
+  });
+
+  it('fans out up to 5 push subscriptions concurrently per student and clips push timeout to remaining delivery budget', async () => {
+    const now = new Date('2027-03-10T03:15:00Z');
+    const sFanout = crypto.randomUUID();
+    const sStalled = crypto.randomUUID();
+    const subs = Array.from({length: 5}, (_, i) => ({
+      endpoint: `https://push.example/fanout/${i + 1}`,
+      p256dh: `k-${i + 1}`,
+      auth: `a-${i + 1}`,
+    }));
+    const candidates = [
+      makeCandidate(sFanout, {reminderChannel: 'push', pushSubscriptions: subs}),
+      makeCandidate(sStalled, {
+        reminderChannel: 'push',
+        pushSubscriptions: [{endpoint: 'https://push.example/stalled', p256dh: 'ks', auth: 'as'}],
+      }),
+    ];
+
+    let inFlightFanout = 0;
+    let peakFanout = 0;
+    const markedIds = [];
+    const t0 = Date.now();
+
+    const reviewDb = {
+      async query(sql, params) {
+        if (sql.includes('traps.claim_reminder_candidates')) return {rows: [{r: candidates}]};
+        if (sql.includes('traps.mark_reminded_batch')) {
+          markedIds.push(...params[0]);
+          return {rows: [{updated: params[0].length}]};
+        }
+        return {rows: []};
+      },
+    };
+    const authDb = {
+      async query() {
+        return {
+          rows: [
+            {id: sFanout, email: 'fanout@example.com', isAnonymous: false, emailVerified: true},
+            {id: sStalled, email: 'stalled@example.com', isAnonymous: false, emailVerified: true},
+          ],
+        };
+      },
+    };
+    const fetchFn = async (_url, init) => {
+      const body = JSON.parse(init.body);
+      if (body.subscription.endpoint.includes('/stalled')) {
+        return new Promise((_resolve, reject) => {
+          const timer = setTimeout(() => {}, 2000);
+          timer.unref?.();
+          init.signal.addEventListener(
+            'abort',
+            () => {
+              clearTimeout(timer);
+              reject(init.signal.reason);
+            },
+            {once: true},
+          );
+        });
+      }
+      inFlightFanout += 1;
+      peakFanout = Math.max(peakFanout, inFlightFanout);
+      await new Promise((r) => setTimeout(r, 30));
+      inFlightFanout -= 1;
+      return new Response('ok', {status: 200});
+    };
+
+    const budgetMs = 200;
+    const summary = await runReminderDispatch(
+      {
+        authDb,
+        reviewDb,
+        mailer: null,
+        from: null,
+        origin: 'https://recall.example',
+        pushWebhookUrl: 'https://webhook.example/push',
+        fetchFn,
+      },
+      {now, windowMinutes: 60, concurrency: 5, pushTimeoutMs: 5000, budgetMs},
+    );
+    const elapsedMs = Date.now() - t0;
+
+    assert.equal(peakFanout, 5, `Expected 5 concurrent push requests per student, got ${peakFanout}`);
+    assert.ok(elapsedMs < budgetMs + 100, `Expected clipped push timeout within ${budgetMs}ms, got ${elapsedMs}ms`);
+    assert.deepEqual(markedIds, [sFanout]);
+    assert.deepEqual(summary, {checked: 2, sent: 1, skipped: 0, errors: 1});
+  });
+
+  it('flushes mark_reminded_batch incrementally in batches during worker execution', async () => {
+    const now = new Date('2027-03-10T03:15:00Z');
+    const ids = Array.from({length: 5}, () => crypto.randomUUID());
+    const candidates = ids.map((id) => makeCandidate(id));
+    const flushBatchSizes = [];
+
+    const reviewDb = {
+      async query(sql, params) {
+        if (sql.includes('traps.claim_reminder_candidates')) return {rows: [{r: candidates}]};
+        if (sql.includes('traps.mark_reminded_batch')) {
+          flushBatchSizes.push(params[0].length);
+          return {rows: [{updated: params[0].length}]};
+        }
+        return {rows: []};
+      },
+    };
+    const authDb = {
+      async query() {
+        return {
+          rows: ids.map((id, i) => ({
+            id,
+            email: `batch${i}@example.com`,
+            isAnonymous: false,
+            emailVerified: true,
+          })),
+        };
+      },
+    };
+    const mailer = {
+      async sendMail() {
+        await new Promise((r) => setTimeout(r, 5));
+      },
+    };
+
+    const summary = await runReminderDispatch(
+      {authDb, reviewDb, mailer, from: 'noreply@recall.example', origin: 'https://recall.example'},
+      {now, windowMinutes: 60, concurrency: 1, checkpointBatchSize: 2},
+    );
+
+    assert.deepEqual(flushBatchSizes, [2, 2, 1]);
+    assert.deepEqual(summary, {checked: 5, sent: 5, skipped: 0, errors: 0});
   });
 });

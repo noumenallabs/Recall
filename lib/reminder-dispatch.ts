@@ -109,15 +109,46 @@ export interface ReminderDispatchOptions {
   concurrency?: number;
   pushTimeoutMs?: number;
   budgetMs?: number;
+  leaseSeconds?: number;
+  checkpointMarginMs?: number;
+  checkpointBatchSize?: number;
 }
 
 export const MAX_PUSH_SUBSCRIPTIONS_PER_STUDENT = 5;
+export const DEFAULT_CONCURRENCY = 8;
 
 const DEFAULT_WINDOW_MINUTES = 60;
 const DEFAULT_BATCH_LIMIT = 250;
-const DEFAULT_CONCURRENCY = 8;
 const DEFAULT_PUSH_TIMEOUT_MS = 5000;
 const DEFAULT_BUDGET_MS = 8000;
+const DEFAULT_LEASE_SECONDS = 300;
+const DEFAULT_CHECKPOINT_MARGIN_MS = 1000;
+const DEFAULT_CHECKPOINT_BATCH_SIZE = 25;
+
+function raceWithTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T> {
+  if (timeoutMs <= 0) {
+    return Promise.reject(new Error('Reminder delivery budget exhausted'));
+  }
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  return new Promise<T>((resolve, reject) => {
+    timer = setTimeout(() => {
+      reject(new Error('Reminder delivery budget exhausted'));
+    }, timeoutMs);
+    if (typeof timer.unref === 'function') {
+      timer.unref();
+    }
+    promise.then(
+      (value) => {
+        if (timer !== undefined) clearTimeout(timer);
+        resolve(value);
+      },
+      (err) => {
+        if (timer !== undefined) clearTimeout(timer);
+        reject(err);
+      },
+    );
+  });
+}
 
 type DeliveryTask =
   | {
@@ -137,13 +168,14 @@ type DeliveryTask =
 
 /**
  * Core reminder dispatch pipeline:
- *  - Fetches window-filtered candidates in 1 reviewDb query
+ *  - Atomically claims window-filtered candidates with a short lease in 1 reviewDb query
  *  - Fetches all due push & email recipients in 1 batched authDb query
  *    (skipping disabled or anonymous accounts for both channels)
  *  - Delivers email & Web Push notifications with bounded concurrency,
- *    per-student subscription cap, explicit AbortSignal.timeout per push request,
- *    and a soft execution budget guard checked before each outbound request
- *  - Marks all successful deliveries in 1 batched reviewDb update
+ *    concurrent per-student push fan-out (capped at 5), budget-clipped timeouts,
+ *    and a reserved checkpoint margin inside budgetMs
+ *  - Persists confirmed deliveries via traps.mark_reminded_batch incrementally
+ *    and on delivery deadline cutoff, releasing claim leases immediately
  */
 export async function runReminderDispatch(
   deps: ReminderDispatchDeps,
@@ -167,9 +199,24 @@ export async function runReminderDispatch(
     Math.trunc(options.pushTimeoutMs ?? DEFAULT_PUSH_TIMEOUT_MS),
   );
   const budgetMs = Math.max(100, Math.trunc(options.budgetMs ?? DEFAULT_BUDGET_MS));
+  const leaseSeconds = Math.max(
+    1,
+    Math.min(3600, Math.trunc(options.leaseSeconds ?? DEFAULT_LEASE_SECONDS)),
+  );
+  const defaultMarginMs = Math.min(DEFAULT_CHECKPOINT_MARGIN_MS, Math.floor(budgetMs * 0.15));
+  const checkpointMarginMs = Math.max(
+    0,
+    Math.min(Math.floor(budgetMs / 2), Math.trunc(options.checkpointMarginMs ?? defaultMarginMs)),
+  );
+  const deliveryBudgetMs = Math.max(1, budgetMs - checkpointMarginMs);
+  const checkpointBatchSize = Math.max(
+    1,
+    Math.min(250, Math.trunc(options.checkpointBatchSize ?? DEFAULT_CHECKPOINT_BATCH_SIZE)),
+  );
   const nowMs = deps.nowMs ?? Date.now;
   const fetchFn = deps.fetchFn ?? fetch;
   const startedAt = nowMs();
+  const remainingDeliveryMs = () => deliveryBudgetMs - (nowMs() - startedAt);
 
   let checked = 0;
   let sent = 0;
@@ -177,8 +224,8 @@ export async function runReminderDispatch(
   let errors = 0;
 
   const {rows} = await deps.reviewDb.query<{r: ReminderCandidate[]}>(
-    'select traps.reminder_candidates($1::timestamptz, $2::int, $3::int) as r',
-    [now.toISOString(), windowMinutes, batchLimit],
+    'select traps.claim_reminder_candidates($1::timestamptz, $2::int, $3::int, $4::int) as r',
+    [now.toISOString(), windowMinutes, batchLimit, leaseSeconds],
   );
   const candidates = Array.isArray(rows[0]?.r) ? rows[0].r : [];
 
@@ -294,15 +341,61 @@ export async function runReminderDispatch(
     if (i < emailTasks.length) tasks.push(emailTasks[i]);
     if (i < pushTasks.length) tasks.push(pushTasks[i]);
   }
-  const delivered: {studentId: string; localDate: string}[] = [];
+
+  const pendingDelivered: {studentId: string; localDate: string}[] = [];
+  let flushChain: Promise<void> = Promise.resolve();
+  let flushError: unknown = null;
+
+  const flushDelivered = (): Promise<void> => {
+    if (pendingDelivered.length === 0) {
+      return flushChain;
+    }
+    const batch = pendingDelivered.splice(0, pendingDelivered.length);
+    const next = flushChain.then(async () => {
+      try {
+        await deps.reviewDb.query(
+          'select traps.mark_reminded_batch($1::uuid[], $2::date[]) as updated',
+          [
+            batch.map((d) => d.studentId),
+            batch.map((d) => d.localDate),
+          ],
+        );
+        sent += batch.length;
+      } catch (err) {
+        if (flushError === null) {
+          flushError = err;
+        }
+      }
+    });
+    flushChain = next;
+    return next;
+  };
+
+  const recordDelivered = (studentId: string, localDate: string) => {
+    pendingDelivered.push({studentId, localDate});
+    if (pendingDelivered.length >= checkpointBatchSize) {
+      void flushDelivered();
+    }
+  };
 
   if (tasks.length > 0) {
     let nextIndex = 0;
     const workerCount = Math.min(concurrency, tasks.length);
 
+    let deadlineTimer: ReturnType<typeof setTimeout> | undefined;
+    const initialRemaining = remainingDeliveryMs();
+    if (initialRemaining > 0) {
+      deadlineTimer = setTimeout(() => {
+        void flushDelivered();
+      }, initialRemaining);
+      if (typeof deadlineTimer.unref === 'function') {
+        deadlineTimer.unref();
+      }
+    }
+
     const worker = async () => {
       while (true) {
-        if (nowMs() - startedAt >= budgetMs) {
+        if (remainingDeliveryMs() <= 0) {
           return;
         }
         const idx = nextIndex;
@@ -314,42 +407,60 @@ export async function runReminderDispatch(
 
         if (task.kind === 'push') {
           let ok = false;
-          for (const sub of task.subscriptions) {
-            if (nowMs() - startedAt >= budgetMs) {
+          const fanout = Math.min(concurrency, task.subscriptions.length);
+          for (let offset = 0; offset < task.subscriptions.length; offset += fanout) {
+            const rem = remainingDeliveryMs();
+            if (rem <= 0) {
               break;
             }
-            try {
-              const res = await fetchFn(deps.pushWebhookUrl!, {
-                method: 'POST',
-                headers: {
-                  'content-type': 'application/json',
-                  ...(deps.pushWebhookToken
-                    ? {authorization: `Bearer ${deps.pushWebhookToken}`}
-                    : {}),
-                },
-                body: JSON.stringify({
-                  subscription: sub,
-                  payload: {title: task.msg.title, body: task.msg.body, url: task.msg.url},
+            const timeoutMs = Math.max(1, Math.min(pushTimeoutMs, rem));
+            const chunk = task.subscriptions.slice(offset, offset + fanout);
+            const results = await Promise.allSettled(
+              chunk.map((sub) =>
+                fetchFn(deps.pushWebhookUrl!, {
+                  method: 'POST',
+                  headers: {
+                    'content-type': 'application/json',
+                    ...(deps.pushWebhookToken
+                      ? {authorization: `Bearer ${deps.pushWebhookToken}`}
+                      : {}),
+                  },
+                  body: JSON.stringify({
+                    subscription: sub,
+                    payload: {title: task.msg.title, body: task.msg.body, url: task.msg.url},
+                  }),
+                  signal: AbortSignal.timeout(timeoutMs),
                 }),
-                signal: AbortSignal.timeout(pushTimeoutMs),
-              });
-              if (res.ok) ok = true;
-            } catch {
-              errors += 1;
+              ),
+            );
+            for (const result of results) {
+              if (result.status === 'fulfilled') {
+                if (result.value.ok) ok = true;
+              } else {
+                errors += 1;
+              }
             }
           }
           if (ok) {
-            delivered.push({studentId: task.studentId, localDate: task.localDate});
+            recordDelivered(task.studentId, task.localDate);
           }
         } else {
+          const rem = remainingDeliveryMs();
+          if (rem <= 0) {
+            skipped += 1;
+            return;
+          }
           try {
-            await deps.mailer!.sendMail({
-              from: deps.from!,
-              to: task.to,
-              subject: task.msg.subject,
-              text: task.msg.text,
-            });
-            delivered.push({studentId: task.studentId, localDate: task.localDate});
+            await raceWithTimeout(
+              deps.mailer!.sendMail({
+                from: deps.from!,
+                to: task.to,
+                subject: task.msg.subject,
+                text: task.msg.text,
+              }),
+              rem,
+            );
+            recordDelivered(task.studentId, task.localDate);
           } catch {
             errors += 1;
           }
@@ -357,22 +468,22 @@ export async function runReminderDispatch(
       }
     };
 
-    await Promise.all(Array.from({length: workerCount}, () => worker()));
+    try {
+      await Promise.all(Array.from({length: workerCount}, () => worker()));
+    } finally {
+      if (deadlineTimer !== undefined) {
+        clearTimeout(deadlineTimer);
+      }
+    }
 
     if (nextIndex < tasks.length) {
       skipped += tasks.length - nextIndex;
     }
   }
 
-  if (delivered.length > 0) {
-    await deps.reviewDb.query(
-      'select traps.mark_reminded_batch($1::uuid[], $2::date[]) as updated',
-      [
-        delivered.map((d) => d.studentId),
-        delivered.map((d) => d.localDate),
-      ],
-    );
-    sent += delivered.length;
+  await flushDelivered();
+  if (flushError !== null) {
+    throw flushError;
   }
 
   return {checked, sent, skipped, errors};

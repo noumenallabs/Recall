@@ -6,6 +6,9 @@ export interface SmtpPoolOptions {
   pool: true;
   maxConnections?: number;
   maxMessages?: number;
+  connectionTimeout?: number;
+  greetingTimeout?: number;
+  socketTimeout?: number;
 }
 
 export function buildSmtpTransportOptions(smtp: string, localMail: boolean): SMTPTransport.Options;
@@ -38,7 +41,14 @@ export function buildSmtpTransportOptions(
     socketTimeout: 10000,
   };
   if (pool) {
-    return {...pool, ...base};
+    const {connectionTimeout, greetingTimeout, socketTimeout, ...poolOnly} = pool;
+    return {
+      ...poolOnly,
+      ...base,
+      ...(connectionTimeout !== undefined ? {connectionTimeout} : {}),
+      ...(greetingTimeout !== undefined ? {greetingTimeout} : {}),
+      ...(socketTimeout !== undefined ? {socketTimeout} : {}),
+    };
   }
   return base;
 }
