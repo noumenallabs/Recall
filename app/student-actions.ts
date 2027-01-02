@@ -55,7 +55,7 @@ function fail(error:unknown):{ok:false;message:string;skippable?:boolean;session
    'section not open yet':'This section is not open yet.',
    'section deadline passed':'Time for this section has expired.',
    'no next section':'This is the final section. Submit the mock to finish.',
-   'active mock in progress':'You already have an active timed mock in progress. Resume or submit it before starting a new block.',
+   'active mock in progress':'You already have an active or paused timed mock. Resume, submit, or discard it before starting a new one.',
    'no matching questions':'No questions match those filters. Try widening your sources or subjects.',
    'custom run not found':'That custom set could not be found.',
    'custom tag limit reached':'You can create up to 20 custom tags. Delete or rename an existing tag first.',
