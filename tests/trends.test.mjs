@@ -174,6 +174,10 @@ test('Trends tab and charts satisfy accessibility, linking, and integration cont
   assert.match(frame, /aria-describedby=\{table \? tableSummaryId : undefined\}/);
   assert.match(frame, /<details className="chart-table ms2-trend__table">/);
   assert.match(frame, /<summary id=\{tableSummaryId\}>\{tableSummaryLabel\}<\/summary>/);
+  assert.match(
+    frame,
+    /<div[\s\S]*?className="msheet-table-wrap"[\s\S]*?role="group"[\s\S]*?tabIndex=\{0\}[\s\S]*?aria-label=\{`\$\{heading\} data table, scrollable`\}[\s\S]*?>\s*\{table\}\s*<\/div>/,
+  );
 
   const acc = src('components/student/charts/AccuracyTrend.tsx');
   assert.match(acc, /defaultWindow\s*=\s*30/);
