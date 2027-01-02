@@ -94,6 +94,9 @@ export type Home=ProgressHome&{forecast:{day:string;count:number}[];
 
 // Missing Pieces types (Phases 1-4)
 export type IntervalPreview={sure:number;unsure:number;guess:number;wrong:number;sameDay:boolean};
+export type CardScheduleSnapshot={intervalDays:number;dueOn:string;reps:number;lapses:number;lastAt:string};
+export type CardAttemptRow={createdAt:string;correct:boolean;confidence:'sure'|'unsure'|'guess'|null;mode:Mode};
+export type CardHistory={itemId:string;today:string;schedule:CardScheduleSnapshot|null;attempts:CardAttemptRow[]};
 export type UndoResult={undone:boolean;itemId:string;conceptId:string;mode:Mode};
 export type BuryResult={itemId:string;buriedUntil:string|null};
 export type SuspendResult={itemId:string;suspended:boolean};
@@ -223,6 +226,7 @@ async function activity(days=14):Promise<ActivityDay[]|null>{
 
 // Phase 1 RPCs
 export const previewIntervals=(itemId:string)=>optionalRpc<IntervalPreview>('select traps.preview_intervals($1::uuid) as r',[itemId]);
+export const cardHistory=(itemId:string)=>optionalRpc<CardHistory>('select traps.card_history($1::uuid) as r',[itemId]);
 export const undoLastAttempt=(itemId:string|null=null,mode:Mode|null=null)=>
  optionalRpc<UndoResult>('select traps.undo_last_attempt($1::uuid,$2) as r',[itemId,mode]);
 export const buryItem=(itemId:string,mode:Mode='daily')=>

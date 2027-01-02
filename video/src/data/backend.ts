@@ -57,6 +57,15 @@ export async function answerBatchAction(input: {
 
 export const prefetchDailyPackAction = async () => ok({items: [] as QuizItem[], doneToday: 0, size: 20, emptyReason: null});
 export const previewIntervalsAction = async () => ok(INTERVALS);
+export const cardHistoryAction = async (itemId: string) =>
+  ok({
+    itemId,
+    today: TODAY,
+    schedule: {intervalDays: 6, dueOn: addDays(6), reps: 4, lapses: 1, lastAt: `${TODAY}T09:15:00.000Z`},
+    attempts: [
+      {createdAt: `${TODAY}T09:15:00.000Z`, correct: true, confidence: 'sure' as const, mode: 'retest' as const},
+    ],
+  });
 export const undoLastAttemptAction = async (input?: {itemId?: string; mode?: string}) =>
   ok({undone: true, itemId: input?.itemId ?? THORACIC_DUCT.itemId, conceptId: THORACIC_DUCT.conceptId, mode: input?.mode ?? 'daily'});
 export const buryItemAction = async (itemId: string) => ok({itemId, buriedUntil: addDays(1)});

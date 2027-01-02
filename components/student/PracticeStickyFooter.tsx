@@ -8,7 +8,7 @@ import {getFooterShortcuts} from '../../lib/review-shortcuts.mjs';
 import {useStickyFooterHeight} from './useStickyFooterHeight';
 
 export type PracticeStickyFooterPhase = 'read' | 'test' | 'reveal' | 'deferred';
-export type PracticeMorePanel = 'note' | 'sources' | 'report';
+export type PracticeMorePanel = 'note' | 'sources' | 'report' | 'history';
 
 export type PracticeFooterDraftGuard = {
   message: string;
@@ -25,6 +25,7 @@ const SUBVIEW_TITLES: Record<PracticeMorePanel, string> = {
   note: 'Your note',
   sources: 'Sources',
   report: 'Report an issue',
+  history: 'Scheduling & history',
 };
 
 export type PracticeStickyFooterProps = {
@@ -48,8 +49,10 @@ export type PracticeStickyFooterProps = {
 
   sourcesOpen?: boolean;
   reportOpen?: boolean;
+  historyOpen?: boolean;
   onToggleSources?: () => void;
   onToggleReport?: () => void;
+  onToggleHistory?: () => void;
   noteOpen?: boolean;
   hasNote?: boolean;
   hasUnsavedNote?: boolean;
@@ -62,6 +65,7 @@ export type PracticeStickyFooterProps = {
   notePanel?: ReactNode;
   sourcesPanel?: ReactNode;
   reportPanel?: ReactNode;
+  historyPanel?: ReactNode;
   /** Changing this key (e.g. active itemId) resets any open sheet state. */
   sheetResetKey?: string | number;
   preview?: boolean;
@@ -98,8 +102,10 @@ export function PracticeStickyFooter({
   onSuspend,
   sourcesOpen = false,
   reportOpen = false,
+  historyOpen = false,
   onToggleSources,
   onToggleReport,
+  onToggleHistory,
   noteOpen = false,
   hasNote = false,
   hasUnsavedNote = false,
@@ -112,6 +118,7 @@ export function PracticeStickyFooter({
   notePanel = null,
   sourcesPanel = null,
   reportPanel = null,
+  historyPanel = null,
   sheetResetKey,
   preview = false,
   canPrev = false,
@@ -127,6 +134,7 @@ export function PracticeStickyFooter({
   const noteRowRef = useRef<HTMLButtonElement>(null);
   const sourcesRowRef = useRef<HTMLButtonElement>(null);
   const reportRowRef = useRef<HTMLButtonElement>(null);
+  const historyRowRef = useRef<HTMLButtonElement>(null);
   const keepEditingBtnRef = useRef<HTMLButtonElement>(null);
   const reviewDraftBtnRef = useRef<HTMLButtonElement>(null);
   const returnFocusPanelRef = useRef<PracticeMorePanel | null>(null);
@@ -140,10 +148,11 @@ export function PracticeStickyFooter({
   const showSources = phase === 'reveal' && Boolean(onToggleSources);
   const showReport = phase === 'reveal' && !preview && Boolean(onToggleReport);
   const showNote = phase === 'reveal' && Boolean(onToggleNote);
+  const showHistory = phase !== 'deferred' && Boolean(onToggleHistory);
   const showBury = phase !== 'deferred' && canBury && Boolean(onBury);
   const showSuspend = phase !== 'deferred' && canSuspend && Boolean(onSuspend);
 
-  const hasCardInfo = showNote || showSources || showReport;
+  const hasCardInfo = showNote || showSources || showReport || showHistory;
   const hasQueueActions = showBury || showSuspend;
   const hasMoreActions = hasCardInfo || hasQueueActions;
   const showMetaRow = phase !== 'deferred' && (Boolean(dueText) || showUndo || hasMoreActions);
@@ -151,11 +160,13 @@ export function PracticeStickyFooter({
   const activePanel: PracticeMorePanel | null =
     showNote && noteOpen && notePanel
       ? 'note'
-      : showSources && sourcesOpen && sourcesPanel
-        ? 'sources'
-        : showReport && reportOpen && reportPanel
-          ? 'report'
-          : null;
+      : showHistory && historyOpen && historyPanel
+        ? 'history'
+        : showSources && sourcesOpen && sourcesPanel
+          ? 'sources'
+          : showReport && reportOpen && reportPanel
+            ? 'report'
+            : null;
 
   const sheetOpen = menuOpen || activePanel !== null;
   const currentView: 'menu' | PracticeMorePanel = activePanel ?? 'menu';
@@ -203,9 +214,11 @@ export function PracticeStickyFooter({
       const targetRow =
         targetPanel === 'note'
           ? noteRowRef.current
-          : targetPanel === 'sources'
-            ? sourcesRowRef.current
-            : reportRowRef.current;
+          : targetPanel === 'history'
+            ? historyRowRef.current
+            : targetPanel === 'sources'
+              ? sourcesRowRef.current
+              : reportRowRef.current;
       targetRow?.focus({preventScroll: true});
       return;
     }
@@ -214,13 +227,14 @@ export function PracticeStickyFooter({
     } else if (currentView === 'report') {
       const firstControl = subviewBodyRef.current?.querySelector<HTMLElement>('select, textarea, input, button, a[href]');
       (firstControl ?? backButtonRef.current)?.focus({preventScroll: true});
-    } else if (currentView === 'sources') {
+    } else if (currentView === 'sources' || currentView === 'history') {
       backButtonRef.current?.focus({preventScroll: true});
     }
   }, [currentView, sheetOpen]);
 
   function clearActivePanel(panel: PracticeMorePanel | null) {
     if (panel === 'note') onToggleNote?.();
+    else if (panel === 'history') onToggleHistory?.();
     else if (panel === 'sources') onToggleSources?.();
     else if (panel === 'report') onToggleReport?.();
   }
@@ -249,6 +263,15 @@ export function PracticeStickyFooter({
         if (!noteOpen) onToggleNote?.();
       } else {
         runAndClose(onToggleNote);
+      }
+      return;
+    }
+    if (panel === 'history') {
+      if (historyPanel) {
+        setMenuOpen(false);
+        if (!historyOpen) onToggleHistory?.();
+      } else {
+        runAndClose(onToggleHistory);
       }
       return;
     }
@@ -536,7 +559,13 @@ export function PracticeStickyFooter({
                   </div>
                 </div>
               ) : null}
-              {activePanel === 'note' ? notePanel : activePanel === 'sources' ? sourcesPanel : reportPanel}
+              {activePanel === 'note'
+                ? notePanel
+                : activePanel === 'history'
+                  ? historyPanel
+                  : activePanel === 'sources'
+                    ? sourcesPanel
+                    : reportPanel}
             </div>
           ) : (
             <div className="q2-more-sheet__sections">
@@ -559,6 +588,20 @@ export function PracticeStickyFooter({
                           <span>{hasNote ? 'Edit note' : 'Add note'}</span>
                         </span>
                         {noteDirty ? <span className="q2-more-sheet__badge">Unsaved</span> : null}
+                      </button>
+                    ) : null}
+                    {showHistory ? (
+                      <button
+                        ref={historyRowRef}
+                        type="button"
+                        className="q2-more-sheet__row"
+                        aria-expanded={historyPanel ? undefined : historyOpen}
+                        onClick={() => openPanel('history')}
+                      >
+                        <span className="q2-more-sheet__row-main">
+                          <Clock size={16} strokeWidth={1.7} aria-hidden="true" />
+                          <span>Scheduling &amp; history</span>
+                        </span>
                       </button>
                     ) : null}
                     {showSources ? (
