@@ -144,6 +144,7 @@ export function FocusHeader({
   segmentStates,
   draftSegments,
   onSelectQuestion,
+  preview = false,
 }: {
   label: string;
   done?: number;
@@ -176,6 +177,8 @@ export function FocusHeader({
   draftSegments?: ReadonlyArray<boolean>;
   /** Called with the 0-based segment index when the learner picks a question from the header navigator. */
   onSelectQuestion?: (index: number) => void;
+  /** Preview mode for /kit: keeps ReadingControlsButton local with zero server mutations. */
+  preview?: boolean;
 }) {
   const segmented = done !== undefined && total !== undefined && total > 0;
   const toolsVisible = showTools ?? segmented;
@@ -475,7 +478,7 @@ export function FocusHeader({
       ) : null}
       {!segmented ? timerPill : null}
       <div className="q2-header__actions">
-        <ReadingControlsButton />
+        <ReadingControlsButton preview={preview} />
         {toolsVisible ? <ExamTools /> : null}
       </div>
     </header>

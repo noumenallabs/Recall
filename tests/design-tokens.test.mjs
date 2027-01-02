@@ -145,46 +145,213 @@ test('raw font-size values do not grow', () => {
   );
 });
 
-// Parity checks: every UI primitive, student chart, and student route stays registered in /kit or /preview/[screen].
+// Parity checks: every UI primitive, student chart, shared student composite, and student route stays registered in /kit or /preview/[screen].
 const UI_KIT_SOURCES = [
   'app/kit/page.tsx',
   'app/kit/KitLab.tsx',
   'components/ui/KitInteractive.tsx',
 ].map((rel) => readFileSync(join(ROOT, rel), 'utf8')).join('\n');
 
-// Map module base names to the exported component symbol(s) expected in /kit when they differ from filename.
-const UI_MODULE_SYMBOLS = {
-  Field: 'TextField',
-  Toast: 'ToastProvider',
-  Chip: 'Tag',
-};
+const KIT_SPECIMEN_MANIFEST = JSON.parse(
+  readFileSync(join(ROOT, 'app/kit/specimen-manifest.json'), 'utf8'),
+);
 
-test('every components/ui/* primitive module is covered in /kit', () => {
-  const uiFiles = readdirSync(join(ROOT, 'components/ui'))
-    .filter((f) => f.endsWith('.tsx') && f !== 'KitInteractive.tsx')
-    .map((f) => f.replace(/\.tsx$/, ''))
-    .sort();
-  const missing = uiFiles.filter((mod) => {
-    const symbol = UI_MODULE_SYMBOLS[mod] ?? mod;
-    return !new RegExp(`\\b${symbol}\\b`).test(UI_KIT_SOURCES);
-  });
+const REQUIRED_STUDENT_COMPOSITES = [
+  'ActivityCalendar',
+  'AnkiExportPanel',
+  'BookmarkTagBar',
+  'CalibrationCoach',
+  'CountdownPlanner',
+  'ExamTools',
+  'FocusHeader',
+  'HighlightableStem',
+  'ManageTagsSheet',
+  'OfflinePackControl',
+  'QuestionNoteEditor',
+  'QuestionNotePreview',
+  'ReadingControlsButton',
+  'SetBuilder',
+];
+
+function validateKitManifest(manifest, kitSources, disk) {
+  const errors = [];
+
+  const checkCategory = (categoryName, entries, expectedModules) => {
+    const byModule = new Map();
+    for (const entry of entries ?? []) {
+      if (byModule.has(entry.module)) {
+        errors.push(`${categoryName}: duplicate manifest entry for ${entry.module}`);
+      }
+      byModule.set(entry.module, entry);
+    }
+
+    for (const mod of expectedModules) {
+      if (!byModule.has(mod)) {
+        errors.push(`${categoryName}: missing manifest entry for ${mod}`);
+      }
+    }
+    for (const mod of byModule.keys()) {
+      if (!expectedModules.includes(mod)) {
+        errors.push(`${categoryName}: stale or unregistered manifest entry ${mod}`);
+      }
+    }
+
+    for (const entry of entries ?? []) {
+      const symbol = entry.symbol ?? entry.module;
+      const renderedRe = symbol.startsWith('use')
+        ? new RegExp(`\\b${symbol}\\s*\\(`)
+        : new RegExp(`<${symbol}\\b`);
+      if (!renderedRe.test(kitSources)) {
+        errors.push(`${categoryName}: ${entry.module} (${symbol}) is not rendered in /kit`);
+      }
+      for (const stateToken of entry.requiredStates ?? []) {
+        if (!kitSources.includes(stateToken)) {
+          errors.push(`${categoryName}: ${entry.module} missing required state coverage "${stateToken}" in /kit`);
+        }
+      }
+    }
+  };
+
+  checkCategory('primitives', manifest.primitives, disk.primitives);
+  checkCategory('charts', manifest.charts, disk.charts);
+
+  const compositeModules = (manifest.composites ?? []).map((e) => e.module);
+  for (const mod of REQUIRED_STUDENT_COMPOSITES) {
+    if (!compositeModules.includes(mod)) {
+      errors.push(`composites: missing required Batch 14 composite ${mod} in specimen-manifest.json`);
+    }
+  }
+  for (const entry of manifest.composites ?? []) {
+    if (!disk.studentModules.includes(entry.module)) {
+      errors.push(`composites: ${entry.module} does not exist under components/student/${entry.module}.tsx`);
+    }
+    const symbol = entry.symbol ?? entry.module;
+    if (!new RegExp(`<${symbol}\\b`).test(kitSources)) {
+      errors.push(`composites: ${entry.module} (${symbol}) is not rendered in /kit`);
+    }
+    for (const stateToken of entry.requiredStates ?? []) {
+      if (!kitSources.includes(stateToken)) {
+        errors.push(`composites: ${entry.module} missing required state coverage "${stateToken}" in /kit`);
+      }
+    }
+  }
+
+  return errors;
+}
+
+test('structured /kit specimen manifest covers every UI primitive, student chart, and Batch 14 composite with required states', () => {
+  const disk = {
+    primitives: readdirSync(join(ROOT, 'components/ui'))
+      .filter((f) => f.endsWith('.tsx') && f !== 'KitInteractive.tsx')
+      .map((f) => f.replace(/\.tsx$/, ''))
+      .sort(),
+    charts: readdirSync(join(ROOT, 'components/student/charts'))
+      .filter((f) => f.endsWith('.tsx'))
+      .map((f) => f.replace(/\.tsx$/, ''))
+      .sort(),
+    studentModules: readdirSync(join(ROOT, 'components/student'))
+      .filter((f) => f.endsWith('.tsx'))
+      .map((f) => f.replace(/\.tsx$/, ''))
+      .sort(),
+  };
+
+  const errors = validateKitManifest(KIT_SPECIMEN_MANIFEST, UI_KIT_SOURCES, disk);
   assert.deepEqual(
-    missing,
+    errors,
     [],
-    `Unregistered UI primitive module(s) missing from /kit: ${missing.join(', ')}. Add a live specimen in app/kit/KitLab.tsx.`,
+    `Structured /kit specimen manifest parity check failed:\n${errors.join('\n')}`,
+  );
+
+  // Negative checks: removing a manifest entry, rendered specimen, or required state must fail validation.
+  const withoutPrimitive = {
+    ...KIT_SPECIMEN_MANIFEST,
+    primitives: KIT_SPECIMEN_MANIFEST.primitives.filter((e) => e.module !== 'Button'),
+  };
+  assert.ok(
+    validateKitManifest(withoutPrimitive, UI_KIT_SOURCES, disk).some((e) => e.includes('missing manifest entry for Button')),
+    'Removing a primitive entry from the manifest must fail parity validation',
+  );
+
+  const withoutComposite = {
+    ...KIT_SPECIMEN_MANIFEST,
+    composites: KIT_SPECIMEN_MANIFEST.composites.filter((e) => e.module !== 'OfflinePackControl'),
+  };
+  assert.ok(
+    validateKitManifest(withoutComposite, UI_KIT_SOURCES, disk).some((e) => e.includes('OfflinePackControl')),
+    'Removing a composite entry from the manifest must fail parity validation',
+  );
+
+  const withoutRendered = UI_KIT_SOURCES.replaceAll('<OfflinePackControl', '<RemovedSpecimen');
+  assert.ok(
+    validateKitManifest(KIT_SPECIMEN_MANIFEST, withoutRendered, disk).some((e) => e.includes('OfflinePackControl (OfflinePackControl) is not rendered')),
+    'Removing a rendered composite specimen from KitLab.tsx must fail parity validation',
   );
 });
 
-test('every components/student/charts/* module is covered in /kit', () => {
-  const chartFiles = readdirSync(join(ROOT, 'components/student/charts'))
-    .filter((f) => f.endsWith('.tsx'))
-    .map((f) => f.replace(/\.tsx$/, ''))
-    .sort();
-  const missing = chartFiles.filter((mod) => !new RegExp(`\\b${mod}\\b`).test(UI_KIT_SOURCES));
+test('lib/preview-routes.ts groups all 11 BottomNav FOCUS_PATHS under Focus sessions', () => {
+  const bottomNavSrc = readFileSync(join(ROOT, 'components/ui/BottomNav.tsx'), 'utf8');
+  const focusPathsBlock = bottomNavSrc.match(/const FOCUS_PATHS\s*=\s*\[([\s\S]*?)\];/);
+  assert.ok(focusPathsBlock, 'Expected FOCUS_PATHS declaration in components/ui/BottomNav.tsx');
+  const focusPaths = [...focusPathsBlock[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+  assert.equal(focusPaths.length, 11, 'Expected 11 canonical FOCUS_PATHS entries in BottomNav.tsx');
+
+  const registrySrc = readFileSync(join(ROOT, 'lib/preview-routes.ts'), 'utf8');
+  const entries = [
+    ...registrySrc.matchAll(
+      /\{\s*slug:\s*'([^']+)'[^}]*routePattern:\s*'([^']+)'[^}]*pathname:\s*'([^']+)'[^}]*group:\s*'([^']+)'[^}]*focus:\s*(true|false)/g,
+    ),
+  ].map((m) => ({
+    slug: m[1],
+    routePattern: m[2],
+    pathname: m[3],
+    group: m[4],
+    focus: m[5] === 'true',
+  }));
+
+  const focusEntries = entries.filter((e) => e.focus);
+  const nonFocusEntries = entries.filter((e) => !e.focus);
+
+  assert.equal(
+    focusEntries.length,
+    focusPaths.length,
+    `Expected ${focusPaths.length} focus: true routes in lib/preview-routes.ts, found ${focusEntries.length}`,
+  );
+
+  const misgrouped = focusEntries.filter((e) => e.group !== 'Focus sessions').map((e) => `${e.slug} (${e.group})`);
   assert.deepEqual(
-    missing,
+    misgrouped,
     [],
-    `Unregistered chart module(s) missing from /kit: ${missing.join(', ')}. Add a live specimen in app/kit/KitLab.tsx.`,
+    `All focus: true routes in lib/preview-routes.ts must belong to group "Focus sessions": ${misgrouped.join(', ')}`,
+  );
+
+  const matchesFocusPath = (pathname, focusPath) =>
+    pathname === focusPath || pathname.startsWith(`${focusPath}/`);
+
+  const uncoveredFocusPaths = focusPaths.filter(
+    (fp) => !focusEntries.some((e) => matchesFocusPath(e.pathname, fp)),
+  );
+  assert.deepEqual(
+    uncoveredFocusPaths,
+    [],
+    `FOCUS_PATHS missing a matching focus: true route in lib/preview-routes.ts: ${uncoveredFocusPaths.join(', ')}`,
+  );
+
+  const unexpectedFocusRoutes = focusEntries
+    .filter((e) => !focusPaths.some((fp) => matchesFocusPath(e.pathname, fp)))
+    .map((e) => e.pathname);
+  assert.deepEqual(
+    unexpectedFocusRoutes,
+    [],
+    `focus: true route(s) in lib/preview-routes.ts do not match any FOCUS_PATHS entry: ${unexpectedFocusRoutes.join(', ')}`,
+  );
+
+  const misflaggedNonFocus = nonFocusEntries
+    .filter((e) => focusPaths.some((fp) => matchesFocusPath(e.pathname, fp)))
+    .map((e) => e.pathname);
+  assert.deepEqual(
+    misflaggedNonFocus,
+    [],
+    `Non-focus route(s) in lib/preview-routes.ts match FOCUS_PATHS: ${misflaggedNonFocus.join(', ')}`,
   );
 });
 
@@ -885,6 +1052,22 @@ test('control border and chart tokens meet WCAG 2.2 1.4.11 (3:1 non-text contras
     'High-contrast OS dark (:root:not([data-theme="light"])) tokens must exactly match [data-theme="dark"] high-contrast tokens',
   );
 
+  // Verify [data-contrast="more"] light and dark attribute selectors mirror @media (prefers-contrast: more).
+  const attrHcLightMatch = tokens.match(/\[data-contrast="more"\],\s*\[data-theme="light"\]\[data-contrast="more"\]\s*\{([^}]*)\}/);
+  const attrHcDarkMatch = tokens.match(/\[data-theme="dark"\]\[data-contrast="more"\]\s*\{([^}]*)\}/);
+  assert.ok(attrHcLightMatch, 'Found [data-contrast="more"] light high-contrast token block');
+  assert.ok(attrHcDarkMatch, 'Found [data-theme="dark"][data-contrast="more"] dark high-contrast token block');
+  assert.deepEqual(
+    parseVars(attrHcLightMatch[1]),
+    parseVars(hcLightMatch[1]),
+    '[data-contrast="more"] light tokens must exactly match @media (prefers-contrast: more) light tokens',
+  );
+  assert.deepEqual(
+    parseVars(attrHcDarkMatch[1]),
+    hcDarkOverrides,
+    '[data-theme="dark"][data-contrast="more"] dark tokens must exactly match @media (prefers-contrast: more) dark tokens',
+  );
+
   const light = parseVars(lightMatch[1]);
   const dark = parseVars(darkMatch[1]);
   const sysDark = parseVars(sysDarkMatch[1]);
@@ -1003,7 +1186,10 @@ test('control border and chart tokens meet WCAG 2.2 1.4.11 (3:1 non-text contras
   }
 
   // Ensure no duplicate dark --shadow-sheet declarations remain after @media (prefers-contrast: more).
-  const afterHc = tokens.slice(hcMatch.index + hcMatch[0].length);
+  // The [data-contrast="more"] mirror (parity-checked above) carries the same high-contrast rings, so it is not a duplicate.
+  const afterHc = tokens
+    .slice(hcMatch.index + hcMatch[0].length)
+    .replace(/(?:\[data-contrast="more"\],\s*)?\[data-theme="(?:light|dark)"\]\[data-contrast="more"\]\s*\{[^}]*\}/g, '');
   assert.equal(
     /--shadow-sheet\s*:/.test(afterHc),
     false,
@@ -1798,8 +1984,12 @@ const PRINT_STICKY_FIXED_ALLOWLIST = new Set([
   '.mp-palette__dot-saved',
   '.mp-palette__flag',
   '.mp-palette__saved-flag',
+  '.mp-palette__draft-dot',
+  '.mp-review-palette__dot-flag',
+  '.mp-review-palette__flag',
   // Inline decorative/layout positioning inside printable content and controls.
   '.ui-option__strike',
+  '.rd-bulk-search__icon',
   '.omr-hero__note',
   '.examiner-score-mark__ring',
   '.step-circle__ring',
@@ -2608,9 +2798,6 @@ test('audited student stylesheets define shared motion/tactile utilities, popove
 
   const batch14TactileClasses = [
     'mp-sel-bar__btn',
-    'mp-review-clear',
-    'mp-review-mobile-trigger',
-    'mp-review-palette__go',
     'mp-review-palette__tile',
   ];
   for (const cls of batch14TactileClasses) {

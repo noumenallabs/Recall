@@ -58,7 +58,7 @@ All colours come from CSS variables in `app/globals.css`. No hard-coded hex, `rg
 | `--chart-unseen` | `var(--control-border)` | `var(--control-border)` | unseen concept matrix cells and legend swatches (≥ 3:1 on `--surface`) |
 | `--scrim` | `rgb(21 23 28 / .5)` | `rgb(0 0 0 / .6)` | behind sheets, dialogs and the home tour spotlight |
 
-High-contrast overrides are defined in `app/globals.css` under `@media (prefers-contrast: more)` with exact parity between `[data-theme="dark"]` and `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) }`. In both light and dark high-contrast modes:
+High-contrast overrides are defined in `app/globals.css` under `@media (prefers-contrast: more)` and mirrored onto `[data-contrast="more"]` so `/kit` can preview real high-contrast tokens without changing OS settings. Dark values keep exact parity between `[data-theme="dark"]` and `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) }`. In both light and dark high-contrast modes:
 - `--rule` row dividers and progress bar tracks achieve ≥ 3.0:1 contrast on `--bg`, `--surface`, and `--surface-2` (alongside `--control-border`, `--chart-hold`, and `--chart-unseen`).
 - Semantic status and chart foregrounds (`--ok`/`--ok-soft`, `--trap`/`--trap-soft`, `--accent`/`--accent-soft`, `--pen`, `--ink-blue`, `--chart-right`, `--chart-wrong`) achieve ≥ 7.0:1 (WCAG AAA) contrast on their soft fills and `--surface` while preserving `--accent-ink`, `--pen-ink`, and `--ink-blue-soft` legibility.
 - Dark high-contrast `--surface` and `--surface-2` step cleanly above `--bg` in luminance, and `--shadow-1`, `--shadow-sheet`, and `--shadow-pop` add crisp 1px hairline rings (`var(--line)` / `var(--line-strong)`) so elevated cards, sheets, and popovers separate clearly without altering default themes or subject mark identity hues.
@@ -132,7 +132,7 @@ Each subject has one mark: a Lucide glyph in the subject's own colour with a sho
 
 ## Component specs & states
 
-Live specimens for every primitive and chart live in `/kit`, and all 24 student routes live in `/preview/[screen]` (both gated behind `LOCAL_KIT=1`). `tests/design-tokens.test.mjs` fails the build if any `components/ui/*`, `components/student/charts/*`, or `app/(student)/**/page.tsx` file is unregistered or missing from `DESIGN.md`.
+Live specimens for every primitive, chart, and shared Batch 14 student composite live in `/kit` (organized under `Tokens`, `Primitives`, `Charts`, `Composites`, and `Preview`), and all 24 student routes live in `/preview/[screen]` (both gated behind `LOCAL_KIT=1`). The `/kit` QA toolbar switches `Light`/`Dark` theme (`data-theme`), `S`/`M`/`L` reading text scale (`data-text-size`), and `Standard`/`High` contrast (`data-contrast="more"`) in place across all specimens. `tests/design-tokens.test.mjs` validates `app/kit/specimen-manifest.json` against `components/ui/*`, `components/student/charts/*`, and shared `components/student/*` composites, and fails the build if any primitive, chart, composite, or `app/(student)/**/page.tsx` route is unregistered or missing from `DESIGN.md`.
 
 ### UI primitives (`components/ui/*`)
 

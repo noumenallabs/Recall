@@ -2481,8 +2481,10 @@ main:has(.rd-set-wrap) {
   max-width: 100%;
 }
 
-.rd-set-anki-subrow__select:hover {
-  background: var(--bg);
+@media (hover: hover) {
+  .rd-set-anki-subrow__select:hover {
+    background: var(--bg);
+  }
 }
 
 .rd-set-anki-subrow__select:focus-visible {
@@ -2678,12 +2680,13 @@ main:has(.rd-set-wrap) {
 
 .rd-set-anki-banner__retry {
   flex: none;
-  padding: 2px 4px;
+  min-height: 44px;
+  padding: 0 var(--space-2);
   border: 0;
   background: transparent;
   color: inherit;
   font-family: var(--font-ui);
-  font-size: var(--text-xs);
+  font-size: 14px;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 2px;

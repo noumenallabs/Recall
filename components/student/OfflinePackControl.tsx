@@ -40,23 +40,37 @@ function readProfileScope(): string {
  * Proactive offline download and online readiness status for Today’s paper on Home.
  * Reads profile-scoped metadata from localStorage and writes pre-answer items to IndexedDB.
  */
-export function OfflinePackControl() {
-  const [mounted, setMounted] = useState(false);
+export function OfflinePackControl({
+  previewState,
+  previewCount = 15,
+}: {
+  /** Visual preview mode for /kit: renders deterministic unsaved/saved states without storage or network calls. */
+  previewState?: 'unsaved' | 'saved';
+  previewCount?: number;
+} = {}) {
+  const isPreview = previewState !== undefined;
+  const [mounted, setMounted] = useState(isPreview);
   const [online, setOnline] = useState(true);
-  const [meta, setMeta] = useState<OfflineDailyPackMeta | null>(null);
+  const [meta, setMeta] = useState<OfflineDailyPackMeta | null>(() =>
+    previewState === 'saved'
+      ? {count: previewCount, cachedAt: 1796882400000, answeredBefore: 0}
+      : null,
+  );
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const {announcePolite, announceAssertive} = useAnnouncer();
 
   const syncState = useCallback(() => {
+    if (isPreview) return;
     setOnline(typeof navigator === 'undefined' ? true : navigator.onLine);
     const scope = readProfileScope();
     setMeta(readOfflinePackMeta(window.localStorage, scope));
     setMounted(true);
-  }, []);
+  }, [isPreview]);
 
   useEffect(() => {
+    if (isPreview) return;
     syncState();
     window.addEventListener(OFFLINE_STATE_EVENT, syncState);
     window.addEventListener('storage', syncState);
@@ -68,10 +82,18 @@ export function OfflinePackControl() {
       window.removeEventListener('online', syncState);
       window.removeEventListener('offline', syncState);
     };
-  }, [syncState]);
+  }, [isPreview, syncState]);
 
   async function handleSaveOffline() {
     if (busy || !online) return;
+    if (isPreview) {
+      setError(null);
+      setMeta({count: previewCount, cachedAt: 1796882400000, answeredBefore: 0});
+      const message = `Saved offline: ${plural(previewCount, 'question', 'questions')}.`;
+      setNotice(message);
+      announcePolite(message);
+      return;
+    }
     setBusy(true);
     setError(null);
     setNotice(null);
