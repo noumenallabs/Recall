@@ -1129,6 +1129,7 @@ export function QuizFlow({
     active: !finished && !checkpointOpen && Boolean(currentItem),
     itemId: currentItem?.itemId ?? null,
     versionId: currentItem?.versionId ?? null,
+    initialHighlights: currentItem?.highlights,
     itemTitle: currentItem?.title,
     optionCount: currentItem?.options.length ?? 0,
     askConfidence: true,

@@ -226,6 +226,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     active: phase === 'test' && Boolean(card),
     itemId: card?.itemId ?? null,
     versionId: card?.versionId ?? null,
+    initialHighlights: card?.highlights,
     optionCount: card?.options.length ?? 0,
     askConfidence: Boolean(card?.askConfidence),
     selectedCount: selected.length,

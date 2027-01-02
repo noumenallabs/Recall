@@ -1371,9 +1371,14 @@ test('daily_set preloads excluded uuid array and uses concepts covering index wi
   baseActive.items.map(i => i.itemId),
   'daily_set(false) ordered item_ids must match baseline across due, open traps, deferrals, and backfill'
  );
- // Later migrations add these counts for separate new/review caps; everything else must be unchanged.
- const {doneNewToday, doneReviewsToday, emptyReason, ...sharedActive} = afterActive;
+ // Later migrations add these counts for separate new/review caps and embedded item highlights; everything else must be unchanged.
+ const {doneNewToday, doneReviewsToday, emptyReason, items: upgradedItems, ...sharedActiveRest} = afterActive;
  assert.deepEqual({doneNewToday, doneReviewsToday, emptyReason}, {doneNewToday: 0, doneReviewsToday: 0, emptyReason: null});
+ assert.ok(upgradedItems.every(it => it.highlights === null), 'upgraded daily_set items must embed highlights: null when unhighlighted');
+ const sharedActive = {
+  ...sharedActiveRest,
+  items: upgradedItems.map(({highlights: _highlights, ...rest}) => rest),
+ };
  assert.deepEqual(sharedActive, baseActive, 'daily_set(false) full payload must match baseline');
  assert.deepEqual(
   afterActiveExtra.items.map(i => i.itemId),

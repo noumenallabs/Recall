@@ -157,6 +157,7 @@ export function HuntFlow({
     active: phase === 'asking' && Boolean(currentItem),
     itemId: currentItem?.itemId ?? null,
     versionId: currentItem?.versionId ?? null,
+    initialHighlights: currentItem?.highlights,
     optionCount: currentItem?.options.length ?? 0,
     askConfidence: true,
     selectedCount: selected.length,
