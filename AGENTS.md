@@ -35,7 +35,7 @@ This repository uses [Lefthook](lefthook.yml) to run fast static checks in paral
 
 `.github/workflows/ci.yml` runs a lightweight `changes` job first using native `git diff --name-only` and gates heavy downstream jobs without using workflow-level `paths`/`paths-ignore` filters, so the required `local-gate` status check always runs and reports `success` or `failure`:
 
-- **`app` gate** (`build`, 4-shard `test-and-typecheck`, `native-pg`, `e2e-fixture`, `e2e-pg`): enabled unless every changed file is in a non-runtime path (`docs/`, root `*.md` except `DESIGN.md`, `.claude/`, `analysis/`, `reviews/`, or `video/`). Match locally with the **Root app checks** below.
+- **`app` gate** (`build`, 4-shard `test-and-typecheck`, `content-bank-tests`, `native-pg`, `e2e-fixture`, `e2e-pg`): enabled unless every changed file is in a non-runtime path (`docs/`, root `*.md` except `DESIGN.md`, `.claude/`, `analysis/`, `reviews/`, or `video/`). Match locally with the **Root app checks** below.
 - **`video` gate** (`video-checks`): enabled when any changed file matches `video/`, `components/`, `lib/`, `app/**/*.css`, `package.json`, `package-lock.json`, `tsconfig.json`, or `.github/workflows/ci.yml`. Runs video lint, Remotion build, help-tour player build, and the root `video/src/` contract tests (`node --test tests/design-tokens.test.mjs tests/bookmark-tags.test.mjs tests/offline-pack.test.mjs`) so `video/`-only pull requests stay covered when the `app` gate is skipped. Match locally with **`video/` and help-tour player checks** below.
 - **`medmcqa_concepts` and `medmcqa_review` gates** (`medmcqa-checks`): enabled only when MedMCQA concept or review paths change; otherwise `medmcqa-checks` is skipped cleanly. Match locally with **MedMCQA checks** below.
 - **Fail-open safety**: every push to `main` (a green run there allows a deploy), `workflow_dispatch`, empty or unresolvable diff bases (e.g. rebased pushes to `main`), and edits to `.github/workflows/ci.yml` set `app=true` and `video=true` so full verification runs unconditionally.
@@ -100,20 +100,25 @@ Install root dependencies and run the standard verification gate:
 
 ```sh
 npm ci
-npm test                                       # node --test tests/*.test.mjs (full unsharded suite; database checks use PGlite)
-node --test --test-shard=1/4 tests/*.test.mjs  # replay a single CI test-and-typecheck shard locally (1/4..4/4)
-npm run test:bench                             # RECALL_BENCH=1 node --test --test-concurrency=1 ... (opt-in wall-clock timing checks)
-npm run typecheck                              # tsc --noEmit (excludes video/)
-npm run build                                  # next build
-npm run check:bundles -- --strict              # check student route First Load JS and chunk purity
-npm run check                                  # npm test && npm run build && npm run typecheck && npm run check:bundles -- --strict
+npm test                                               # node --test tests/*.test.mjs (full unsharded suite; database checks use PGlite)
+node scripts/test-groups.mjs unit --shard=1/4          # replay a single CI test-and-typecheck shard locally (1/4..4/4)
+npm run test:content-bank                              # replay the dedicated CI content-bank-tests job locally
+npm run test:bench                                     # RECALL_BENCH=1 node --test --test-concurrency=1 ... (opt-in wall-clock timing checks)
+npm run typecheck                                      # tsc --noEmit (excludes video/)
+npm run build                                          # next build
+npm run check:bundles -- --strict                      # check student route First Load JS and chunk purity
+npm run check                                          # npm test && npm run build && npm run typecheck && npm run check:bundles -- --strict
 ```
 
-In CI, `test-and-typecheck` runs as a 4-shard matrix (`shard: [1, 2, 3, 4]`, `fail-fast: false`): shard `1/4` runs `npm run typecheck` once, and each shard runs `node --test --test-shard=<index>/4 tests/*.test.mjs`. Locally, `npm test` continues to run all test files without sharding; to reproduce a failing CI shard, invoke `node --test --test-shard=<index>/4 tests/*.test.mjs` directly (do not use `npm test -- --test-shard=...`, because Node ignores flags placed after positional test file paths).
+In CI, the `tests/*.test.mjs` suite is partitioned by `scripts/test-groups.mjs` (guarded by `tests/ci-test-groups.test.mjs`):
+- **`test-and-typecheck`** runs as a 4-shard matrix (`shard: [1, 2, 3, 4]`, `fail-fast: false`) with a slim sparse checkout (omitting the five large 306 MiB `data/content/` question/review directories while keeping `data/content/normalized/policy` and `concepts.json`). Shard `1/4` runs `npm run typecheck` once, and each shard runs `node scripts/test-groups.mjs unit --shard=<index>/4` over all `tests/*.test.mjs` files outside `CONTENT_BANK_TESTS`.
+- **`content-bank-tests`** runs in parallel under the `app` gate (and is required by `local-gate`), checks out the large `data/content/` datasets once, and runs `npm run test:content-bank` (`tests/import-medmcqa.test.mjs`, `tests/import-traps.test.mjs`, and `tests/medmcqa-external-review.test.mjs`).
+
+Locally, `npm test` continues to run all `tests/*.test.mjs` files without sharding; use `node scripts/test-groups.mjs unit --shard=<index>/4` or `npm run test:content-bank` to replay a failing CI job directly.
 
 Wall-clock latency assertions in `tests/*.test.mjs` are gated behind `RECALL_BENCH=1` so concurrent `npm test` / `npm run check` runs stay deterministic while keeping all query-plan, scan-count, payload-size, cache-identity, and integrity checks active. Run `npm run test:bench` to execute all benchmark-bearing test files sequentially (`--test-concurrency=1`) with `RECALL_BENCH=1`.
 
-Additional browser and native PostgreSQL suites (run in `.github/workflows/ci.yml` `local-gate` alongside `build`, `test-and-typecheck`, `video-checks`, and `medmcqa-checks`):
+Additional browser and native PostgreSQL suites (run in `.github/workflows/ci.yml` `local-gate` alongside `build`, `test-and-typecheck`, `content-bank-tests`, `video-checks`, and `medmcqa-checks`):
 
 ```sh
 npx playwright install chromium
