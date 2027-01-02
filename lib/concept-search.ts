@@ -207,34 +207,89 @@ function scoreField(token: string, field: string, words: string[]): number {
 }
 
 // Fills out[i] with the best score of this query word against entry i.
-function scoreToken(token: string, corpus: Corpus, out: Uint8Array): void {
+// When active is provided (subsequent tokens in multi-word queries), only entries
+// in active (where activeScores[i] > 0) are scored.
+function scoreToken(
+  token: string,
+  corpus: Corpus,
+  out: Uint8Array,
+  active: number[] | null,
+  activeScores: Uint8Array | null,
+): void {
   const {prepared, byLength} = corpus;
-  for (let i = 0; i < prepared.length; i++) {
-    const p = prepared[i];
-    // Most entries do not contain the token at all; skip the per-field work for them.
-    if (!p.all.includes(token)) continue;
-    let best = 0;
-    for (let f = 0; f < p.fields.length; f++) {
-      const s = scoreField(token, p.fields[f], p.words[f]);
-      if (s > best) best = s;
-      if (best === SCORE_EXACT) break;
+  let unmatched = 0;
+
+  if (active === null) {
+    for (let i = 0; i < prepared.length; i++) {
+      const p = prepared[i];
+      // Most entries do not contain the token at all; skip the per-field work for them.
+      if (!p.all.includes(token)) continue;
+      let best = 0;
+      for (let f = 0; f < p.fields.length; f++) {
+        const s = scoreField(token, p.fields[f], p.words[f]);
+        if (s > best) best = s;
+        if (best === SCORE_EXACT) break;
+      }
+      out[i] = best;
     }
-    out[i] = best;
+  } else {
+    for (let idx = 0; idx < active.length; idx++) {
+      const i = active[idx];
+      const p = prepared[i];
+      if (!p.all.includes(token)) {
+        out[i] = 0;
+        unmatched++;
+        continue;
+      }
+      let best = 0;
+      for (let f = 0; f < p.fields.length; f++) {
+        const s = scoreField(token, p.fields[f], p.words[f]);
+        if (s > best) best = s;
+        if (best === SCORE_EXACT) break;
+      }
+      out[i] = best;
+      if (best === 0) unmatched++;
+    }
+    if (unmatched === 0) return;
   }
 
   // Typo tolerance: scored only for entries that matched nothing else, since its score is lowest.
   if (token.length < 4) return;
   const k = token.length >= 7 ? 2 : 1;
   const tokenMask = letterMask(token);
-  for (const [len, cands] of byLength) {
-    if (Math.abs(len - token.length) > k) continue;
+  const minLen = Math.max(1, token.length - k);
+  const maxLen = token.length + k;
+  for (let len = minLen; len <= maxLen; len++) {
+    const cands = byLength.get(len);
+    if (!cands) continue;
     for (const c of cands) {
-      // Each insertion or substitution adds at most one letter type to the word,
-      // so more than k letter types of the token missing from it rules out a match.
-      if (bitCount(tokenMask & ~c.mask) > k) continue;
+      // Each edit changes at most one letter type in either direction, so more than
+      // k letter types missing from either the candidate or the token rules out a match.
+      if (bitCount(tokenMask & ~c.mask) > k || bitCount(c.mask & ~tokenMask) > k) continue;
+      if (activeScores !== null) {
+        let hasActiveUnmatched = false;
+        for (let j = 0; j < c.entries.length; j++) {
+          const i = c.entries[j];
+          if (activeScores[i] > 0 && out[i] === 0) {
+            hasActiveUnmatched = true;
+            break;
+          }
+        }
+        if (!hasActiveUnmatched) continue;
+      }
       if (!withinDistance(token, c.w, k)) continue;
-      for (const i of c.entries) {
-        if (out[i] === 0) out[i] = SCORE_TYPO;
+      if (activeScores === null) {
+        for (const i of c.entries) {
+          if (out[i] === 0) out[i] = SCORE_TYPO;
+        }
+      } else {
+        for (const i of c.entries) {
+          if (activeScores[i] > 0 && out[i] === 0) {
+            out[i] = SCORE_TYPO;
+            unmatched--;
+          }
+        }
+        if (unmatched === 0) return;
       }
     }
   }
@@ -260,20 +315,39 @@ export function searchConceptsWithScores(index: ConceptEntry[], query: string, l
   const n = corpus.prepared.length;
 
   // Every query word must match: the entry's score is the minimum over words.
-  const score = new Uint8Array(n).fill(255);
-  const tokenScores = new Uint8Array(n);
-  for (const token of tokens) {
-    tokenScores.fill(0);
-    scoreToken(token, corpus, tokenScores);
-    for (let i = 0; i < n; i++) {
-      if (tokenScores[i] < score[i]) score[i] = tokenScores[i];
+  const score = new Uint8Array(n);
+  scoreToken(tokens[0], corpus, score, null, null);
+
+  let active: number[] = [];
+  for (let i = 0; i < n; i++) {
+    if (score[i] > 0) active.push(i);
+  }
+  if (active.length === 0) return [];
+
+  if (tokens.length > 1) {
+    const tokenScores = new Uint8Array(n);
+    for (let t = 1; t < tokens.length; t++) {
+      scoreToken(tokens[t], corpus, tokenScores, active, score);
+      const nextActive: number[] = [];
+      for (let idx = 0; idx < active.length; idx++) {
+        const i = active[idx];
+        const ts = tokenScores[i];
+        if (ts === 0) {
+          score[i] = 0;
+        } else {
+          if (ts < score[i]) score[i] = ts;
+          nextActive.push(i);
+        }
+      }
+      active = nextActive;
+      if (active.length === 0) return [];
     }
   }
 
   const matches: ScoredConceptMatch[] = [];
-  for (let i = 0; i < n; i++) {
+  for (let idx = 0; idx < active.length; idx++) {
+    const i = active[idx];
     let s = score[i];
-    if (s === 0) continue;
     if (tokens.length > 1) {
       const boost = phraseScore(phrase, corpus.prepared[i]);
       if (boost > s) s = boost;
