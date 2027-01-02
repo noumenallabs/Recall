@@ -1754,3 +1754,110 @@ test.describe('FocusHeader narrow-viewport two-row grid layout', () => {
   });
 });
 
+
+test.describe('mock score report mobile table fit and scroll-edge fade', () => {
+  test('all four MockScoreReport tables fit without horizontal overflow at 390x844', async ({page}) => {
+    await page.setViewportSize({width: 390, height: 844});
+    await page.goto('/preview/mock-result');
+    await page.waitForLoadState('networkidle');
+
+    const wraps = page.locator('.msheet-table-wrap');
+    await expect(wraps).toHaveCount(4);
+
+    const metrics = await wraps.evaluateAll((els) =>
+      els.map((w) => {
+        const wrapRect = w.getBoundingClientRect();
+        const headers = [...w.querySelectorAll('thead th')].map((th) => {
+          const r = th.getBoundingClientRect();
+          return {
+            text: th.textContent?.trim() ?? '',
+            fontSize: parseFloat(getComputedStyle(th).fontSize),
+            clippedRight: r.right - wrapRect.right,
+          };
+        });
+        const bodyCells = [...w.querySelectorAll('tbody td')].map((td) => ({
+          fontSize: parseFloat(getComputedStyle(td).fontSize),
+          textAlign: getComputedStyle(td).textAlign,
+        }));
+        return {
+          label: w.getAttribute('aria-label') ?? '',
+          scrollWidth: w.scrollWidth,
+          clientWidth: w.clientWidth,
+          headers,
+          bodyCells,
+        };
+      }),
+    );
+
+    for (const m of metrics) {
+      expect(
+        m.scrollWidth,
+        `${m.label} should not overflow at 390px (${m.scrollWidth} > ${m.clientWidth})`,
+      ).toBeLessThanOrEqual(m.clientWidth);
+
+      for (const h of m.headers) {
+        expect(h.clippedRight, `header "${h.text}" in ${m.label} must not clip past right edge`).toBeLessThanOrEqual(0.5);
+        expect(h.fontSize, `header "${h.text}" font-size >= 11px`).toBeGreaterThanOrEqual(11);
+      }
+      for (const c of m.bodyCells) {
+        expect(c.fontSize, `body cell font-size >= 13px in ${m.label}`).toBeGreaterThanOrEqual(13);
+        expect(c.textAlign, `numeric cell stays right-aligned in ${m.label}`).toBe('right');
+      }
+    }
+
+    await expect(page.locator('section[aria-label="Mock pacing"] td.msheet-pen')).toHaveCount(2);
+  });
+
+  test('overflowing table at 320x640 exposes CSS scroll-edge fade and scrolls to end without page overflow', async ({page}) => {
+    await page.setViewportSize({width: 320, height: 640});
+    await page.goto('/preview/mock-result');
+    await page.waitForLoadState('networkidle');
+
+    const pacingWrap = page.locator('section[aria-label="Mock pacing"] .msheet-table-wrap');
+    await expect(pacingWrap).toBeVisible();
+
+    const styleInfo = await pacingWrap.evaluate((el) => {
+      const cs = getComputedStyle(el);
+      return {
+        scrollWidth: el.scrollWidth,
+        clientWidth: el.clientWidth,
+        bgImage: cs.backgroundImage,
+        bgAttachment: cs.backgroundAttachment,
+      };
+    });
+
+    expect(styleInfo.scrollWidth).toBeGreaterThan(styleInfo.clientWidth);
+    expect(styleInfo.bgImage).toContain('linear-gradient');
+    expect(styleInfo.bgImage).toContain('radial-gradient');
+    expect(styleInfo.bgAttachment).toContain('local');
+    expect(styleInfo.bgAttachment).toContain('scroll');
+
+    const scrolledToEnd = await pacingWrap.evaluate((el) => {
+      el.scrollLeft = el.scrollWidth;
+      return el.scrollLeft + el.clientWidth >= el.scrollWidth - 1;
+    });
+    expect(scrolledToEnd).toBe(true);
+
+    const pageOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(pageOverflow).toBeLessThanOrEqual(0);
+  });
+
+  test('ContrastCardView table inside .msheet-table-wrap stays intact on mobile and desktop', async ({page}) => {
+    for (const viewport of [
+      {width: 390, height: 844},
+      {width: 1280, height: 800},
+    ]) {
+      await page.setViewportSize(viewport);
+      await page.goto('/preview/contrast');
+      await page.waitForLoadState('networkidle');
+
+      await expect(page.locator('.msheet-table-wrap .mp-contrast-table')).toBeVisible();
+      const pageOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(pageOverflow, `/preview/contrast at ${viewport.width}px should not overflow page`).toBeLessThanOrEqual(0);
+    }
+  });
+});
