@@ -1,6 +1,6 @@
 import {useEffect, useId, useRef, useState, type KeyboardEvent, type Ref} from 'react';
 import dynamic from 'next/dynamic';
-import {ChevronRight} from 'lucide-react';
+import {ChevronRight, Layers} from 'lucide-react';
 import {BookmarkButton} from '../ui/BookmarkButton';
 import {ConfidenceStrip} from '../ui/ConfidenceStrip';
 import {OptionButton} from '../ui/OptionButton';
@@ -12,6 +12,7 @@ import type {BookmarkTag} from '../../lib/bookmark-tags';
 import {formatPaceBadge, getTargetSeconds} from '../../lib/pacing';
 import type {TextRange} from '../../lib/question-tools';
 import {formatDay} from './format';
+import {ConceptSummaryCard} from './ConceptSummaryCard';
 import {HighlightableStem} from './HighlightableStem';
 import {LazyPanelBoundary, preloadWhenOnline} from './LazyPanelBoundary';
 import {QuestionNotePreview} from './QuestionNotePreview';
@@ -29,6 +30,9 @@ const loadQuestionIssueForm = () =>
 const loadQuestionNoteEditor = () =>
   import('./QuestionNoteEditor').then((mod) => mod.QuestionNoteEditor);
 
+const loadFlashcardComposer = () =>
+  import('./FlashcardComposer').then((mod) => mod.FlashcardComposer);
+
 const PanelLoading = () => (
   <p className="ui-small student-muted">
     Loading…
@@ -39,6 +43,7 @@ const ShareBar = dynamic(loadShareBar, {ssr: false});
 const BookmarkTagBar = dynamic(loadBookmarkTagBar, {ssr: false});
 const QuestionIssueForm = dynamic(loadQuestionIssueForm, {ssr: false, loading: PanelLoading});
 const QuestionNoteEditor = dynamic(loadQuestionNoteEditor, {ssr: false, loading: PanelLoading});
+const FlashcardComposer = dynamic(loadFlashcardComposer, {ssr: false, loading: PanelLoading});
 
 type GradeFeedback = Graded & {
   versionId?: string;
@@ -67,6 +72,8 @@ type QuestionViewProps = {
   stemLabel?: string;
   itemId?: string;
   versionId?: string;
+  subject?: string | null;
+  contextTitle?: string | null;
   reviewBasis?: 'ai' | 'clinician' | null;
   reviewedAt?: string | null;
   askConfidence: boolean;
@@ -74,6 +81,8 @@ type QuestionViewProps = {
   onConfidence: (value: Confidence) => void;
   /** Interval preview (days) per confidence choice before grading. */
   intervalPreview?: ConfidencePreview | null;
+  /** When true, hides schedule interval previews and next-review badges. */
+  cramMode?: boolean;
   /** Shows keyboard shortcut badges and sets aria-keyshortcuts. */
   showShortcuts?: boolean;
   /** Exam marking scheme for negative-mark callout on Sure-but-wrong. */
@@ -95,6 +104,7 @@ type QuestionViewProps = {
   elapsedMs?: number | null;
   /** Set after the answer is checked. Shows the verdict and the rationales. */
   reveal: GradeFeedback | null;
+  preview?: boolean;
   /** When true, QuizFlow renders the sticky-bar Sources / Report controls and toggles open panels via props. */
   externalMetaControls?: boolean;
   sourcesOpen?: boolean;
@@ -226,12 +236,15 @@ export function QuestionView({
   stemLabel,
   itemId,
   versionId,
+  subject = null,
+  contextTitle = null,
   reviewBasis,
   reviewedAt,
   askConfidence,
   confidence,
   onConfidence,
   intervalPreview = null,
+  cramMode = false,
   showShortcuts = false,
   exam = 'neetpg',
   saved = false,
@@ -247,6 +260,7 @@ export function QuestionView({
   syncState = null,
   elapsedMs = null,
   reveal,
+  preview = false,
   externalMetaControls = false,
   sourcesOpen = false,
   reportOpen = false,
@@ -260,12 +274,25 @@ export function QuestionView({
   const promptId = useId();
   const {announcePolite} = useAnnouncer();
   const [othersOpen, setOthersOpen] = useState(false);
+  const [flashcardOpen, setFlashcardOpen] = useState(false);
+  const [flashcardDraft, setFlashcardDraft] = useState<{
+    front: string;
+    back: string;
+    cardType: 'basic' | 'cloze';
+    seq: number;
+  }>({front: '', back: '', cardType: 'cloze', seq: 0});
+  const [localCardCount, setLocalCardCount] = useState(0);
   const announcedRevealRef = useRef<GradeFeedback | null>(null);
 
-  // Reset disclosure when question changes
+  // Reset disclosure and inline flashcard composer when question changes
   useEffect(() => {
     setOthersOpen(false);
+    setFlashcardOpen(false);
   }, [stem, reveal === null]);
+
+  useEffect(() => {
+    setLocalCardCount(reveal?.flashcardCount ?? 0);
+  }, [itemId, reveal?.flashcardCount]);
 
   const chosen = typeof selected === 'number' ? [selected] : selected ?? [];
   const answer = reveal
@@ -284,7 +311,7 @@ export function QuestionView({
   const showConfidence = askConfidence && reveal === null;
   const confidenceReady = showConfidence && chosen.length > 0;
   const sources = reviewSources(reveal?.sources);
-  const due = localDate(reveal?.dueOn);
+  const due = cramMode ? null : localDate(reveal?.dueOn);
   const reviewed = localDate(reviewedAt);
   const shownVersion = reveal?.versionId ?? versionId;
   const confidenceRef = useRef<HTMLDivElement>(null);
@@ -361,6 +388,40 @@ export function QuestionView({
     if (!externalMetaControls && canReport) preloadWhenOnline(loadQuestionIssueForm);
   }, [reveal, optionShares, onToggleTag, externalMetaControls, onSaveNote, canReport]);
 
+  function openFlashcardFromSelection(selectedText: string) {
+    const clean = selectedText.trim();
+    if (!clean) return;
+    setFlashcardDraft((prev) => ({
+      front: clean,
+      back: '',
+      cardType: 'cloze',
+      seq: prev.seq + 1,
+    }));
+    setFlashcardOpen(true);
+  }
+
+  function toggleFlashcardFromReveal() {
+    if (flashcardOpen) {
+      setFlashcardOpen(false);
+      return;
+    }
+    const primaryAnswerIndex = answer[0];
+    const primaryRationale =
+      reveal && primaryAnswerIndex !== undefined && reveal.options[primaryAnswerIndex]?.rationale
+        ? cleanRationale(reveal.options[primaryAnswerIndex].rationale)
+        : '';
+    const primaryAnswerText =
+      primaryAnswerIndex !== undefined ? options[primaryAnswerIndex] ?? '' : '';
+    const useCloze = primaryRationale.length > 0;
+    setFlashcardDraft((prev) => ({
+      front: useCloze ? primaryRationale : stem,
+      back: primaryAnswerText,
+      cardType: useCloze ? 'cloze' : 'basic',
+      seq: prev.seq + 1,
+    }));
+    setFlashcardOpen(true);
+  }
+
   return (
     <div className={`q2-question mp-quiz-split${reveal ? ' q2-question--revealed' : ''}`}>
       <div className="mp-quiz-split__left">
@@ -433,6 +494,7 @@ export function QuestionView({
           interactive={Boolean(onChangeHighlights)}
           syncStatus={highlightSyncStatus}
           onAddToNote={reveal ? onAddToNote : undefined}
+          onCreateFlashcard={reveal ? openFlashcardFromSelection : undefined}
           headingClassName="student-stem q2-stem"
           headingRef={stemRef}
           headingTabIndex={-1}
@@ -518,43 +580,41 @@ export function QuestionView({
             <section className="q2-why-list" aria-label="Explanation">
               {answer.map((index) => (
                 <section key={`ok-${index}`} className="q2-why q2-why--ok">
-                  <p>
-                    <strong>Why {letter(index)}.</strong>{' '}
-                    <HighlightableStem
-                      variant="rationale"
-                      stem={cleanRationale(reveal.options[index].rationale)}
-                      highlights={rationaleHighlights?.[String(index)]}
-                      onChangeHighlights={
-                        onChangeRationaleHighlights
-                          ? (next) => onChangeRationaleHighlights(index, next)
-                          : undefined
-                      }
-                      interactive={Boolean(onChangeRationaleHighlights)}
-                      toolbarLabel={`Explanation highlight tools for option ${letter(index)}`}
-                      onAddToNote={onAddToNote}
-                    />
-                  </p>
+                  <HighlightableStem
+                    variant="rationale"
+                    prefix={<strong>Why {letter(index)}.</strong>}
+                    stem={cleanRationale(reveal.options[index].rationale)}
+                    highlights={rationaleHighlights?.[String(index)]}
+                    onChangeHighlights={
+                      onChangeRationaleHighlights
+                        ? (next) => onChangeRationaleHighlights(index, next)
+                        : undefined
+                    }
+                    interactive={Boolean(onChangeRationaleHighlights)}
+                    toolbarLabel={`Explanation highlight tools for option ${letter(index)}`}
+                    onAddToNote={onAddToNote}
+                    onCreateFlashcard={openFlashcardFromSelection}
+                  />
                 </section>
               ))}
 
               {chosenWrong.map((index) => (
                 <section key={`wrong-${index}`} className="q2-why q2-why--wrong">
-                  <p>
-                    <strong>Why not {letter(index)}.</strong>{' '}
-                    <HighlightableStem
-                      variant="rationale"
-                      stem={reveal.options[index].rationale}
-                      highlights={rationaleHighlights?.[String(index)]}
-                      onChangeHighlights={
-                        onChangeRationaleHighlights
-                          ? (next) => onChangeRationaleHighlights(index, next)
-                          : undefined
-                      }
-                      interactive={Boolean(onChangeRationaleHighlights)}
-                      toolbarLabel={`Explanation highlight tools for option ${letter(index)}`}
-                      onAddToNote={onAddToNote}
-                    />
-                  </p>
+                  <HighlightableStem
+                    variant="rationale"
+                    prefix={<strong>Why not {letter(index)}.</strong>}
+                    stem={reveal.options[index].rationale}
+                    highlights={rationaleHighlights?.[String(index)]}
+                    onChangeHighlights={
+                      onChangeRationaleHighlights
+                        ? (next) => onChangeRationaleHighlights(index, next)
+                        : undefined
+                    }
+                    interactive={Boolean(onChangeRationaleHighlights)}
+                    toolbarLabel={`Explanation highlight tools for option ${letter(index)}`}
+                    onAddToNote={onAddToNote}
+                    onCreateFlashcard={openFlashcardFromSelection}
+                  />
                 </section>
               ))}
 
@@ -577,22 +637,21 @@ export function QuestionView({
                     <div className="q2-others__list">
                       {otherDistractors.map((index) => (
                         <section key={`other-${index}`} className="q2-why q2-why--other">
-                          <p>
-                            <strong>Why not {letter(index)}.</strong>{' '}
-                            <HighlightableStem
-                              variant="rationale"
-                              stem={reveal.options[index].rationale}
-                              highlights={rationaleHighlights?.[String(index)]}
-                              onChangeHighlights={
-                                onChangeRationaleHighlights
-                                  ? (next) => onChangeRationaleHighlights(index, next)
-                                  : undefined
-                              }
-                              interactive={Boolean(onChangeRationaleHighlights)}
-                              toolbarLabel={`Explanation highlight tools for option ${letter(index)}`}
-                              onAddToNote={onAddToNote}
-                            />
-                          </p>
+                          <HighlightableStem
+                            variant="rationale"
+                            prefix={<strong>Why not {letter(index)}.</strong>}
+                            stem={reveal.options[index].rationale}
+                            highlights={rationaleHighlights?.[String(index)]}
+                            onChangeHighlights={
+                              onChangeRationaleHighlights
+                                ? (next) => onChangeRationaleHighlights(index, next)
+                                : undefined
+                            }
+                            interactive={Boolean(onChangeRationaleHighlights)}
+                            toolbarLabel={`Explanation highlight tools for option ${letter(index)}`}
+                            onAddToNote={onAddToNote}
+                            onCreateFlashcard={openFlashcardFromSelection}
+                          />
                         </section>
                       ))}
                     </div>
@@ -600,6 +659,48 @@ export function QuestionView({
                 </div>
               ) : null}
             </section>
+
+            <ConceptSummaryCard
+              summary={reveal.conceptSummary}
+              conceptId={reveal.conceptId}
+              preview={preview}
+            />
+
+            <div className="fc-reveal-bar">
+              <button
+                type="button"
+                className="mp-note-btn fc-trigger-btn"
+                aria-expanded={flashcardOpen}
+                onClick={toggleFlashcardFromReveal}
+              >
+                <Layers size={15} strokeWidth={1.7} aria-hidden="true" />
+                <span>Create flashcard</span>
+                {localCardCount > 0 ? (
+                  <span className="fc-count-badge ui-num">
+                    {localCardCount} {localCardCount === 1 ? 'card' : 'cards'}
+                  </span>
+                ) : null}
+              </button>
+            </div>
+
+            {flashcardOpen ? (
+              <LazyPanelBoundary label="Flashcard composer">
+                <FlashcardComposer
+                  key={`${itemId ?? stem}-${flashcardDraft.seq}`}
+                  initialFront={flashcardDraft.front}
+                  initialBack={flashcardDraft.back}
+                  initialCardType={flashcardDraft.cardType}
+                  sourceItemId={itemId ?? null}
+                  sourceSubject={subject}
+                  sourceTitle={contextTitle}
+                  onSaved={() => {
+                    setLocalCardCount((count) => count + 1);
+                    setFlashcardOpen(false);
+                  }}
+                  onClose={() => setFlashcardOpen(false)}
+                />
+              </LazyPanelBoundary>
+            ) : null}
 
             {!externalMetaControls && noteOpen && onSaveNote ? (
               <LazyPanelBoundary label="Personal note">

@@ -20,9 +20,14 @@ import {OFFLINE_STATE_EVENT, notifyOfflineStateChange, pruneOfflineDailyPackItem
 import {
   deferPracticeItem,
   formatReconnectSyncAnnouncement,
+  getUnsavedDraftItemIds,
+  hasUnsavedNoteDraft,
+  hasUnsavedReportDraft,
   resolvePracticeShortcut,
   shouldEnqueueAnswerFailure,
+  shouldGuardPracticeAction,
 } from '../../lib/practice-session';
+import type {QuestionIssueDraft} from './QuestionIssueForm';
 import {isReadingPopoverFocused} from '../../lib/reading-prefs';
 import type {ActionFailure, StudentActions} from './actions';
 import {replayQueuedAnswers} from './replay-answer';
@@ -52,6 +57,36 @@ export {
 
 export type DeferActionKind = 'bury' | 'suspend';
 
+export type PracticeDraftGuardIntent =
+  | 'next'
+  | 'prev'
+  | 'navigate'
+  | 'undo'
+  | 'bury'
+  | 'suspend'
+  | 'finish'
+  | 'exit';
+
+export type PracticeDraftGuardScope = 'card' | 'session';
+
+export type PracticeDraftGuardOptions = {
+  intent: PracticeDraftGuardIntent;
+  scope: PracticeDraftGuardScope;
+  allowKeepDraft?: boolean;
+};
+
+export type PendingPracticeDraftAction = {
+  intent: PracticeDraftGuardIntent;
+  scope: PracticeDraftGuardScope;
+  allowKeepDraft: boolean;
+  proceed: () => void;
+};
+
+export type StoredReportDraft = {
+  versionId: string;
+  draft: QuestionIssueDraft;
+};
+
 export type PracticeSessionShellBundle = {
   questionRoot: RefObject<HTMLDivElement | null>;
   saved: boolean;
@@ -78,13 +113,28 @@ export type PracticeSessionShellBundle = {
   sourcesOpen: boolean;
   reportOpen: boolean;
   noteOpen?: boolean;
+  historyOpen?: boolean;
   note?: string | null;
   noteBusy?: boolean;
   noteError?: string | null;
   onToggleSources: () => void;
   onToggleReport: () => void;
   onToggleNote?: () => void;
+  onToggleHistory?: () => void;
   onSaveNote?: (text: string) => Promise<boolean> | boolean;
+  activeNoteDraft?: string | null;
+  activeReportDraft?: QuestionIssueDraft | null;
+  hasUnsavedNote?: boolean;
+  hasUnsavedReport?: boolean;
+  unsavedDraftItemIds?: readonly string[];
+  onChangeNoteDraft?: (text: string | null) => void;
+  onChangeReportDraft?: (draft: QuestionIssueDraft | null) => void;
+  onDiscardNoteDraft?: () => void;
+  onDiscardReportDraft?: () => void;
+  onDiscardCardDrafts?: () => void;
+  onDiscardAllDrafts?: () => void;
+  guardAction?: (options: PracticeDraftGuardOptions, proceed: () => void) => boolean;
+  registerDraftGuard?: (handler: ((pending: PendingPracticeDraftAction) => void) | null) => void;
 };
 
 export type OfflineAnswerPayload = {
@@ -143,6 +193,7 @@ export type UsePracticeSessionOptions = {
   active: boolean;
   itemId: string | null;
   versionId?: string | null;
+  initialHighlights?: QuestionHighlights | null;
   optionCount: number;
   askConfidence: boolean;
   selectedCount: number;
@@ -177,6 +228,8 @@ export type UsePracticeSessionOptions = {
   pruneDailyPackOnQueue?: boolean;
   /** Optional callback invoked right before renewing a guest session from the offline banner. */
   onRenewGuestStart?: () => void;
+  /** When true, advancing via the built-in Enter shortcut exits the session and checks all cards for drafts. */
+  nextExitsSession?: boolean;
 };
 
 export function usePracticeSession({
@@ -185,6 +238,7 @@ export function usePracticeSession({
   active,
   itemId,
   versionId = null,
+  initialHighlights,
   optionCount,
   askConfidence,
   selectedCount,
@@ -207,6 +261,7 @@ export function usePracticeSession({
   onQueuedAnswersSettled,
   pruneDailyPackOnQueue = false,
   onRenewGuestStart,
+  nextExitsSession = false,
 }: UsePracticeSessionOptions) {
   const [intervalPreview, setIntervalPreview] = useState<ConfidencePreview | null>(null);
   const [savedIds, setSavedIds] = useState<Set<string>>(() => new Set());
@@ -220,6 +275,8 @@ export function usePracticeSession({
   const [tagBusyByKey, setTagBusyByKey] = useState<Record<string, boolean>>({});
   const [tagError, setTagError] = useState<string | null>(null);
   const [notesByItemId, setNotesByItemId] = useState<Record<string, string | null>>({});
+  const [noteDraftsByItemId, setNoteDraftsByItemId] = useState<Record<string, string>>({});
+  const [reportDraftsByItemId, setReportDraftsByItemId] = useState<Record<string, StoredReportDraft>>({});
   const [noteBusy, setNoteBusy] = useState(false);
   const [noteError, setNoteError] = useState<string | null>(null);
   const [noteOpen, setNoteOpen] = useState(false);
@@ -236,6 +293,7 @@ export function usePracticeSession({
     active,
     itemId,
     versionId,
+    initialHighlights,
     preview,
   });
   const [queuedCount, setQueuedCount] = useState(0);
@@ -254,6 +312,7 @@ export function usePracticeSession({
   const [canEmailSignIn, setCanEmailSignIn] = useState<boolean>(() => allowSignIn ?? true);
   const [sourcesOpen, setSourcesOpen] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
+  const [historyOpen, setHistoryOpen] = useState(false);
   const questionRoot = useRef<HTMLDivElement>(null);
   const [shortcutsEnabled] = useShortcutsEnabled();
   const {announceAssertive, announcePolite} = useAnnouncer();
@@ -446,9 +505,149 @@ export function usePracticeSession({
     };
   }, [onRevealPainted, preview, revealed]);
 
+  const setNoteDraft = useCallback((targetItemId: string, text: string | null) => {
+    setNoteDraftsByItemId((prev) => {
+      if (text === null) {
+        if (!(targetItemId in prev)) return prev;
+        const next = {...prev};
+        delete next[targetItemId];
+        return next;
+      }
+      if (prev[targetItemId] === text) return prev;
+      return {...prev, [targetItemId]: text};
+    });
+  }, []);
+
+  const setReportDraft = useCallback(
+    (targetItemId: string, targetVersionId: string, draft: QuestionIssueDraft | null) => {
+      setReportDraftsByItemId((prev) => {
+        if (!draft || !(draft.kind || draft.note.trim())) {
+          if (!(targetItemId in prev)) return prev;
+          const next = {...prev};
+          delete next[targetItemId];
+          return next;
+        }
+        return {...prev, [targetItemId]: {versionId: targetVersionId, draft}};
+      });
+    },
+    [],
+  );
+
+  const clearNoteDraft = useCallback((targetItemId: string) => {
+    setNoteDraftsByItemId((prev) => {
+      if (!(targetItemId in prev)) return prev;
+      const next = {...prev};
+      delete next[targetItemId];
+      return next;
+    });
+  }, []);
+
+  const clearReportDraft = useCallback((targetItemId: string) => {
+    setReportDraftsByItemId((prev) => {
+      if (!(targetItemId in prev)) return prev;
+      const next = {...prev};
+      delete next[targetItemId];
+      return next;
+    });
+  }, []);
+
+  const clearCardDrafts = useCallback((targetItemId: string) => {
+    setNoteDraftsByItemId((prev) => {
+      if (!(targetItemId in prev)) return prev;
+      const next = {...prev};
+      delete next[targetItemId];
+      return next;
+    });
+    setReportDraftsByItemId((prev) => {
+      if (!(targetItemId in prev)) return prev;
+      const next = {...prev};
+      delete next[targetItemId];
+      return next;
+    });
+  }, []);
+
+  const clearAllDrafts = useCallback(() => {
+    setNoteDraftsByItemId((prev) => (Object.keys(prev).length === 0 ? prev : {}));
+    setReportDraftsByItemId((prev) => (Object.keys(prev).length === 0 ? prev : {}));
+  }, []);
+
+  // Undoing an answer reverts the same card from revealed -> unrevealed; drop only that card's drafts.
+  const prevRevealedCardRef = useRef<{itemId: string | null; revealed: boolean}>({itemId, revealed});
+  useEffect(() => {
+    const prev = prevRevealedCardRef.current;
+    prevRevealedCardRef.current = {itemId, revealed};
+    if (itemId && prev.itemId === itemId && prev.revealed && !revealed) {
+      clearCardDrafts(itemId);
+    }
+  }, [clearCardDrafts, itemId, revealed]);
+
+  const activeNoteDraft = itemId && itemId in noteDraftsByItemId ? noteDraftsByItemId[itemId] : null;
+  const hasUnsavedNote = itemId ? hasUnsavedNoteDraft(activeNoteDraft, notesByItemId[itemId]) : false;
+  const activeReportEntry = itemId ? reportDraftsByItemId[itemId] : undefined;
+  const activeReportDraft =
+    versionId && activeReportEntry && activeReportEntry.versionId === versionId ? activeReportEntry.draft : null;
+  const hasUnsavedReport = hasUnsavedReportDraft(activeReportEntry, versionId);
+  const unsavedDraftItemIds = useMemo(
+    () => getUnsavedDraftItemIds({noteDraftsByItemId, reportDraftsByItemId, notesByItemId}),
+    [noteDraftsByItemId, notesByItemId, reportDraftsByItemId],
+  );
+
+  // Warn before accidental tab close or reload whenever any card in the session holds an unsaved draft.
+  const hasUnsavedSessionDraft = unsavedDraftItemIds.length > 0;
+  useEffect(() => {
+    if (!hasUnsavedSessionDraft || typeof window === 'undefined') return;
+    function onBeforeUnload(event: BeforeUnloadEvent) {
+      event.preventDefault();
+      event.returnValue = '';
+    }
+    window.addEventListener('beforeunload', onBeforeUnload);
+    return () => window.removeEventListener('beforeunload', onBeforeUnload);
+  }, [hasUnsavedSessionDraft]);
+
+  const draftGuardHandlerRef = useRef<((pending: PendingPracticeDraftAction) => void) | null>(null);
+  const registerDraftGuard = useCallback((handler: ((pending: PendingPracticeDraftAction) => void) | null) => {
+    draftGuardHandlerRef.current = handler;
+  }, []);
+
+  const draftStateRef = useRef({
+    hasActiveDraft: hasUnsavedNote || hasUnsavedReport,
+    unsavedDraftItemIds,
+  });
+  draftStateRef.current = {
+    hasActiveDraft: hasUnsavedNote || hasUnsavedReport,
+    unsavedDraftItemIds,
+  };
+
+  const guardAction = useCallback((options: PracticeDraftGuardOptions, proceed: () => void): boolean => {
+    const {hasActiveDraft, unsavedDraftItemIds: dirtyIds} = draftStateRef.current;
+    if (
+      !shouldGuardPracticeAction({
+        scope: options.scope,
+        hasActiveDraft,
+        unsavedDraftItemIds: dirtyIds,
+      })
+    ) {
+      proceed();
+      return true;
+    }
+    if (draftGuardHandlerRef.current) {
+      draftGuardHandlerRef.current({
+        intent: options.intent,
+        scope: options.scope,
+        allowKeepDraft: Boolean(options.allowKeepDraft),
+        proceed,
+      });
+      return false;
+    }
+    proceed();
+    return true;
+  }, []);
+
   // Keyboard shortcuts: 1-9 / A-H for options, Shift+1-9 / Shift+A-H to cross out, S/U/G for confidence, Enter for Check/Next.
   const callbacksRef = useRef({onSelectOption, onEliminateOption, onSelectConfidence, onCheck, onAdvance});
   callbacksRef.current = {onSelectOption, onEliminateOption, onSelectConfidence, onCheck, onAdvance};
+  const nextExitsSessionRef = useRef(nextExitsSession);
+  nextExitsSessionRef.current = nextExitsSession;
 
   useEffect(() => {
     if (!active || disableShortcuts) return;
@@ -484,7 +683,14 @@ export function usePracticeSession({
       if (!action) return;
       event.preventDefault();
       if (action.type === 'advance') {
-        callbacksRef.current.onAdvance();
+        guardAction(
+          {
+            intent: nextExitsSessionRef.current ? 'finish' : 'next',
+            scope: nextExitsSessionRef.current ? 'session' : 'card',
+            allowKeepDraft: false,
+          },
+          () => callbacksRef.current.onAdvance(),
+        );
       } else if (action.type === 'check') {
         callbacksRef.current.onCheck();
       } else if (action.type === 'select_option') {
@@ -497,7 +703,7 @@ export function usePracticeSession({
     }
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [active, askConfidence, disableShortcuts, locked, optionCount, revealed, selectedCount, shortcutsEnabled]);
+  }, [active, askConfidence, disableShortcuts, guardAction, locked, optionCount, revealed, selectedCount, shortcutsEnabled]);
 
   const ensureBookmarkTagsLoaded = useCallback(async () => {
     if (bookmarkTagsLoadedRef.current) return;
@@ -652,6 +858,7 @@ export function usePracticeSession({
       setNoteError(null);
       if (preview) {
         setNotesByItemId((prev) => ({...prev, [targetItemId]: trimmed || null}));
+        clearNoteDraft(targetItemId);
         return true;
       }
       setNoteBusy(true);
@@ -662,12 +869,13 @@ export function usePracticeSession({
           return false;
         }
         setNotesByItemId((prev) => ({...prev, [targetItemId]: r.data.note}));
+        clearNoteDraft(targetItemId);
         return true;
       } finally {
         setNoteBusy(false);
       }
     },
-    [act, noteBusy, preview],
+    [act, clearNoteDraft, noteBusy, preview],
   );
 
   const appendToNote = useCallback(
@@ -763,26 +971,42 @@ export function usePracticeSession({
     setSourcesOpen((v) => !v);
     setReportOpen(false);
     setNoteOpen(false);
+    setHistoryOpen(false);
   }, []);
 
   const toggleReport = useCallback(() => {
     setReportOpen((v) => !v);
     setSourcesOpen(false);
     setNoteOpen(false);
+    setHistoryOpen(false);
   }, []);
 
   const toggleNote = useCallback(() => {
     setNoteOpen((v) => !v);
     setSourcesOpen(false);
     setReportOpen(false);
+    setHistoryOpen(false);
     setNoteError(null);
   }, []);
+
+  const toggleHistory = useCallback(() => {
+    setHistoryOpen((v) => !v);
+    setSourcesOpen(false);
+    setReportOpen(false);
+    setNoteOpen(false);
+  }, []);
+
+  // Close the Scheduling & history sheet when switching cards or changing reveal state.
+  useEffect(() => {
+    setHistoryOpen(false);
+  }, [itemId, revealed]);
 
   const resetForNextQuestion = useCallback(() => {
     questionHighlights.flushAllPending();
     setSourcesOpen(false);
     setReportOpen(false);
     setNoteOpen(false);
+    setHistoryOpen(false);
     setNoteError(null);
     setNoteCaptureNotice(null);
     setNoteAppendRequest(null);
@@ -791,6 +1015,11 @@ export function usePracticeSession({
     setSyncState(null);
     setDeferredLocal(false);
   }, [questionHighlights]);
+
+  const restoreQueuedLocal = useCallback(() => {
+    setDeferredLocal(true);
+    setSyncState('local');
+  }, []);
 
   const applyAnswerResult = useCallback(
     <T extends {saved?: boolean; note?: string | null; tags?: string[]; highlights?: QuestionHighlights | null}>(
@@ -854,6 +1083,32 @@ export function usePracticeSession({
     [itemId, saveNote],
   );
 
+  const onChangeNoteDraft = useCallback(
+    (text: string | null) => {
+      if (itemId) setNoteDraft(itemId, text);
+    },
+    [itemId, setNoteDraft],
+  );
+
+  const onChangeReportDraft = useCallback(
+    (draft: QuestionIssueDraft | null) => {
+      if (itemId && versionId) setReportDraft(itemId, versionId, draft);
+    },
+    [itemId, setReportDraft, versionId],
+  );
+
+  const onDiscardNoteDraft = useCallback(() => {
+    if (itemId) clearNoteDraft(itemId);
+  }, [clearNoteDraft, itemId]);
+
+  const onDiscardReportDraft = useCallback(() => {
+    if (itemId) clearReportDraft(itemId);
+  }, [clearReportDraft, itemId]);
+
+  const onDiscardCardDrafts = useCallback(() => {
+    if (itemId) clearCardDrafts(itemId);
+  }, [clearCardDrafts, itemId]);
+
   const saved = Boolean(itemId && savedIds.has(itemId));
   const assignedTags = itemId ? itemTagsByItemId[itemId] : undefined;
   const note = itemId ? notesByItemId[itemId] : undefined;
@@ -886,24 +1141,51 @@ export function usePracticeSession({
       sourcesOpen,
       reportOpen,
       noteOpen,
+      historyOpen,
       note,
       noteBusy,
       noteError,
       onToggleSources: toggleSources,
       onToggleReport: toggleReport,
       onToggleNote: toggleNote,
+      onToggleHistory: toggleHistory,
       onSaveNote,
+      activeNoteDraft,
+      activeReportDraft,
+      hasUnsavedNote,
+      hasUnsavedReport,
+      unsavedDraftItemIds,
+      onChangeNoteDraft,
+      onChangeReportDraft,
+      onDiscardNoteDraft,
+      onDiscardReportDraft,
+      onDiscardCardDrafts,
+      onDiscardAllDrafts: clearAllDrafts,
+      guardAction,
+      registerDraftGuard,
     }),
     [
+      activeNoteDraft,
+      activeReportDraft,
       assignedTags,
       bookmarkTags,
+      clearAllDrafts,
       deferredLocal,
       flushing,
+      guardAction,
+      hasUnsavedNote,
+      hasUnsavedReport,
+      historyOpen,
       note,
       noteBusy,
       noteError,
       noteOpen,
+      onChangeNoteDraft,
+      onChangeReportDraft,
       onCreateTag,
+      onDiscardCardDrafts,
+      onDiscardNoteDraft,
+      onDiscardReportDraft,
       onFlushQueued,
       onRenewGuest,
       onSaveNote,
@@ -911,6 +1193,7 @@ export function usePracticeSession({
       onToggleTag,
       queuedCount,
       queuedVersionChanged,
+      registerDraftGuard,
       renewBusy,
       renewError,
       reportOpen,
@@ -922,9 +1205,11 @@ export function usePracticeSession({
       syncState,
       tagBusyByKey,
       tagError,
+      toggleHistory,
       toggleNote,
       toggleReport,
       toggleSources,
+      unsavedDraftItemIds,
       useGuestRenewal,
     ],
   );
@@ -944,6 +1229,21 @@ export function usePracticeSession({
     toggleItemTag,
     createAndAttachTag,
     notesByItemId,
+    noteDraftsByItemId,
+    reportDraftsByItemId,
+    activeNoteDraft,
+    activeReportDraft,
+    hasUnsavedNote,
+    hasUnsavedReport,
+    unsavedDraftItemIds,
+    setNoteDraft,
+    setReportDraft,
+    clearNoteDraft,
+    clearReportDraft,
+    clearCardDrafts,
+    clearAllDrafts,
+    guardAction,
+    registerDraftGuard,
     noteBusy,
     noteError,
     noteOpen,
@@ -979,9 +1279,12 @@ export function usePracticeSession({
     applyAnswerResult,
     sourcesOpen,
     reportOpen,
+    historyOpen,
     toggleSources,
     toggleReport,
+    toggleHistory,
     resetForNextQuestion,
+    restoreQueuedLocal,
     shellProps,
   };
 }

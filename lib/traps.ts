@@ -1,15 +1,46 @@
 import 'server-only';
 import {cache} from 'react';
-import {asVerifiedOnce,asVerifiedOnceBatch,asVerifiedPipelined,asVerifiedPipelinedBatch,authConfig,errorCode,verifiedSession,type RuntimeTiming} from './session';
-import type {BankDifficulty,BankSource,SetSize} from './paged-run';
+import {asVerified,asVerifiedOnce,asVerifiedOnceBatch,asVerifiedPipelined,asVerifiedPipelinedBatch,authConfig,errorCode,verifiedSession,type RuntimeTiming} from './session';
+import type {BankDifficulty,BankSource,DueDaysWindow,SetSize} from './paged-run';
 import type {BookmarkTag,BookmarkTagSummary} from './bookmark-tags';
 import type {CustomRun,CustomRunStatus} from './custom-runs';
 import type {TextSizePref,ThemePref} from './reading-prefs';
 import type {MockPracticeScope} from './mock-practice-scope';
 import type {AnkiBookmarkTagOption,AnkiExportItem,AnkiExportPool,AnkiPoolCounts} from './anki-export';
 import type {QuestionHighlights} from './question-tools';
+import type {
+ CreateFlashcardResult,
+ FlashcardDeck,
+ FlashcardDeckExport,
+ FlashcardDecksSummary,
+ FlashcardItem,
+ FlashcardListResult,
+ FlashcardRating,
+ FlashcardType,
+ ReviewFlashcardResult,
+} from './flashcards';
 
-export type {AnkiBookmarkTagOption,AnkiExportItem,AnkiExportPool,AnkiPoolCounts,BookmarkTag,BookmarkTagSummary,MockPracticeScope,QuestionHighlights,TextSizePref,ThemePref};
+export type {
+ AnkiBookmarkTagOption,
+ AnkiExportItem,
+ AnkiExportPool,
+ AnkiPoolCounts,
+ BookmarkTag,
+ BookmarkTagSummary,
+ CreateFlashcardResult,
+ FlashcardDeck,
+ FlashcardDeckExport,
+ FlashcardDecksSummary,
+ FlashcardItem,
+ FlashcardListResult,
+ FlashcardRating,
+ FlashcardType,
+ MockPracticeScope,
+ QuestionHighlights,
+ ReviewFlashcardResult,
+ TextSizePref,
+ ThemePref,
+};
 
 // Typed wrappers over the traps.* RPCs. Identity always comes from the server
 // session (asVerified sets request.jwt.claims); nothing here trusts the client.
@@ -26,40 +57,45 @@ export type ConceptRow={conceptId:string;title:string;subject:string;timesLogged
 export type GtRow={gtId:string;name:string;takenOn:string;traps:number;rate:number|null};
 export type ReminderChannel='email'|'push';
 export type LeechAction='warn'|'suspend'|'off';
+export type NewReviewMix='due_first'|'new_first'|'interleave';
+export type ReviewSortOrder='due_date'|'shortest_interval'|'most_lapsed'|'most_overdue';
 export type LeechNotice={status:'warned'|'suspended';lapses:number;threshold:number};
 export type Prefs={exam:'neetpg'|'inicet';showMarks:boolean;reminder:string|null;reminderTz?:string;reminderEnabled?:boolean;reminderChannel?:ReminderChannel;theme?:ThemePref;textSize?:TextSizePref;
- dailyNewCap?:number|null;dailyReviewCap?:number|null;desiredRetention?:number;leechThreshold?:number;leechAction?:LeechAction};
+ dailyNewCap?:number|null;dailyReviewCap?:number|null;desiredRetention?:number;leechThreshold?:number;leechAction?:LeechAction;focusSubjects?:Subject[]|null;newReviewMix?:NewReviewMix;reviewSortOrder?:ReviewSortOrder};
 export type StudyProfile={exam:'neetpg'|'inicet';showMarks:boolean;reminder:string|null;theme?:ThemePref;textSize?:TextSizePref;targetSitting:string|null;dailyMinutes:number;weeklySchedule?:number[]|null;reminderTz:string;reminderEnabled:boolean;reminderChannel:ReminderChannel;hasPushSubscription:boolean;dailyTarget:number;reviewTarget:number;newTarget:number;missedDays:number;
- dailyNewCap?:number|null;dailyReviewCap?:number|null;desiredRetention?:number;leechThreshold?:number;leechAction?:LeechAction};
+ dailyNewCap?:number|null;dailyReviewCap?:number|null;desiredRetention?:number;leechThreshold?:number;leechAction?:LeechAction;focusSubjects?:Subject[]|null;newReviewMix?:NewReviewMix;reviewSortOrder?:ReviewSortOrder};
 export type SavedPlanner={targetSitting:string|null;dailyMinutes:number;weeklySchedule?:number[]|null;dailyTarget:number;missedDays:number};
 export type LatestGtSummary={gtId:string;name:string;traps:number};
 export type TodayTrapSummary={studyableTraps:number;latestGt:LatestGtSummary|null};
 export type SettingsCounts={conceptCount:number;pausedCount:number;ankiPools?:AnkiPoolCounts;bookmarkTags?:AnkiBookmarkTagOption[];untaggedSavedCount?:number};
 export type Overview={concepts:ConceptRow[];gts:GtRow[];prefs:Prefs|null};
 export type StudyCard={conceptId:string;title:string;subject:string;card:{core:string;trap:string;itemId?:string;reviewBasis?:'ai'|'clinician'|null};mode:'practice'|'retest';
- itemId:string;versionId:string;selectionKind:'single'|'multiple';reviewedAt:string|null;stem:string;options:string[];askConfidence:boolean;queueRemaining:number;reviewBasis:'ai'|'clinician'|null};
+ itemId:string;versionId:string;selectionKind:'single'|'multiple';reviewedAt:string|null;stem:string;options:string[];askConfidence:boolean;queueRemaining:number;reviewBasis:'ai'|'clinician'|null;highlights?:QuestionHighlights|null};
+export type SourceLink={label:string;url:string};
 export type OptionShareData={attempts:number;correctPct:number;shares:{optionIndex:number;picks:number;pct:number}[]};
 export type StemFinding={start:number;end:number};
+export type ConceptSummary={title?:string|null;core:string;trap:string};
 export type Graded={correct:boolean;versionId:string;answerIndex:number|null;answerIndices:number[];dueOn:string|null;
- options:{text:string;rationale:string}[];cleared:boolean;conceptId:string;sources:{label:string;url:string}[];
+ options:{text:string;rationale:string}[];cleared:boolean;conceptId:string;conceptSummary?:ConceptSummary|null;sources:SourceLink[];
  optionShares?:OptionShareData|null;findings?:StemFinding[];leech?:LeechNotice|null;saved?:boolean;note?:string|null;tags?:string[];
- highlights?:QuestionHighlights|null;
+ highlights?:QuestionHighlights|null;flashcardCount?:number;
  contrastCard?:ContrastCard|null;customRunUpdated?:boolean};
 export type AnswerCustomRunInput={runId:string;resumeHash?:string|null;resumeItemId?:string|null};
 export type AnswerBatchInput={itemId:string;versionId:string;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;mode:Mode;requestKey:string|null;elapsedMs?:number|null};
 export type AnswerBatchItemResult=
  |{requestKey:string|null;ok:true;correct:boolean;dueOn:string|null}
  |{requestKey:string|null;ok:false;versionChanged?:boolean;skippable?:boolean;stop?:boolean;error?:string};
-export type AddEntriesBatchInput={conceptId:string|null;notListedSubject:string|null;questionNo:string|null;keyDisputed:boolean;requestKey:string|null};
+export type AddEntriesBatchReviewMeta={due?:number|null;intervalDays?:number|null;reps?:number|null;lapses?:number|null};
+export type AddEntriesBatchInput={conceptId:string|null;notListedSubject:string|null;questionNo:string|null;keyDisputed:boolean;requestKey:string|null;backText?:string|null;reviewMeta?:AddEntriesBatchReviewMeta|null};
 export type AddEntriesBatchItemResult=
  |{requestKey:string|null;ok:true;id:string}
  |{requestKey:string|null;ok:false;error:string};
-export type HuntItem={itemId:string;versionId:string;selectionKind:'single'|'multiple';reviewedAt:string|null;conceptId:string;title:string;stem:string;options:string[];reviewBasis:'ai'|'clinician'|null};
-export type Mode='practice'|'retest'|'hunt'|'daily'|'diagnostic'|'recheck';
+export type HuntItem={itemId:string;versionId:string;selectionKind:'single'|'multiple';reviewedAt:string|null;conceptId:string;title:string;stem:string;options:string[];reviewBasis:'ai'|'clinician'|null;highlights?:QuestionHighlights|null};
+export type Mode='practice'|'retest'|'hunt'|'daily'|'diagnostic'|'recheck'|'cram';
 /** A question before it is answered: no key, no rationales. */
 export type QuizItem=HuntItem&{subject:string|null;intervalPreview?:IntervalPreview|null};
 export type DailyEmptyReason='daily_target_done'|'cap_reached'|'no_items_available'|'rest_day';
-export type Daily={items:QuizItem[];due:number;fresh:number;doneToday:number;doneReviewsToday?:number;doneNewToday?:number;size:number;extra:boolean;emptyReason?:DailyEmptyReason|null};
+export type Daily={items:QuizItem[];due:number;fresh:number;doneToday:number;doneReviewsToday?:number;doneNewToday?:number;size:number;extra:boolean;emptyReason?:DailyEmptyReason|null;focusShortfall?:boolean};
 export type Diagnostic={kind:'baseline'|'recheck';total:number;answeredBefore:number;items:QuizItem[]};
 export type SubjectScore={subject:string;answered:number;correct:number};
 export type ConfidenceCounts={right:number;wrong:number};
@@ -92,6 +128,9 @@ export type Home=ProgressHome&{forecast:{day:string;count:number}[];
 
 // Missing Pieces types (Phases 1-4)
 export type IntervalPreview={sure:number;unsure:number;guess:number;wrong:number;sameDay:boolean};
+export type CardScheduleSnapshot={intervalDays:number;dueOn:string;reps:number;lapses:number;lastAt:string};
+export type CardAttemptRow={createdAt:string;correct:boolean;confidence:'sure'|'unsure'|'guess'|null;mode:Mode};
+export type CardHistory={itemId:string;today:string;schedule:CardScheduleSnapshot|null;attempts:CardAttemptRow[]};
 export type UndoResult={undone:boolean;itemId:string;conceptId:string;mode:Mode};
 export type BuryResult={itemId:string;buriedUntil:string|null};
 export type SuspendResult={itemId:string;suspended:boolean};
@@ -102,7 +141,7 @@ export type ConceptClearance={conceptId:string;title:string;subject:string;episo
  sureCorrect:{itemId:string;at:string}[];clearedAt:string|null;nextEligibleOn:string|null;
  attempts:{itemId:string;answeredAt:string;confidence:'sure'|'unsure'|'guess'|null;correct:boolean;mode:Mode;missReason:MissReason|null}[];
  missReasons:Partial<Record<MissReason,number>>;answeredToday:boolean};
-export type {BankSource,BankDifficulty,SetSize,CustomRun,CustomRunStatus};
+export type {BankSource,BankDifficulty,DueDaysWindow,SetSize,CustomRun,CustomRunStatus};
 export type BankSourceCounts=Record<BankSource,number>;
 export type PagedQuizItem=QuizItem&{posHash:string};
 export type BankPage={seed:string;items:PagedQuizItem[];remainingFromPosition:number;nextCursor:string|null;hasMore:boolean;heldInScope:number};
@@ -113,20 +152,20 @@ export type QuestionIssueRow={id:string;itemId:string;versionId:string;kind:stri
  createdAt:string;resolvedAt:string|null;resolutionNote:string|null;fixedVersionId:string|null;reviewerRole:string|null;
  stemPreview:string;conceptTitle:string|null;subject:string|null};
 export type BugReportRow={id:string;category:'sync_offline'|'account_access'|'ui_bug'|'other';description:string;
- status:QuestionIssueStatus;context:{route?:string;examMode?:'neetpg'|'inicet';appVersion?:string;online?:boolean};
+ status:QuestionIssueStatus;context:{route?:string;examMode?:'neetpg'|'inicet';appVersion?:string;online?:boolean;digest?:string};
  createdAt:string;resolvedAt:string|null;resolutionNote:string|null};
 export type ContrastCardSummary={cardId:string;titleA:string;titleB:string;subject:string|null;
  rows:{feature:string;a:string;b:string}[];tell:string;reviewBasis:'ai'|'clinician'|null};
 export type ContrastCard=ContrastCardSummary&{versionId:string;conceptA:string;conceptB:string;
  sources:{label:string;url:string}[]};
 export type MockProfileId='neet-pg'|'ini-cet';
-export type CustomMockConfig={subjects:string[]|null;subjectSummary:string;sources:BankSource[];difficulty:BankDifficulty;savedTags?:string[]|null;requestedCount:number;durationMinutes:number};
-export type StartCustomBlockInput={profile:MockProfileId;subjects:string[]|null;sources:BankSource[];difficulty:BankDifficulty;savedTags?:string[]|null;count:number;durationMinutes:number};
-export type ServerMockSection={index:number;label:string;startIndex:number;endIndex:number;durationSeconds?:number;
+export type CustomMockConfig={subjects:string[]|null;concepts?:string[]|null;subjectSummary:string;sources:BankSource[];difficulty:BankDifficulty;savedTags?:string[]|null;requestedCount:number;durationMinutes:number|null};
+export type StartCustomBlockInput={profile:MockProfileId;subjects:string[]|null;concepts?:string[]|null;sources:BankSource[];difficulty:BankDifficulty;savedTags?:string[]|null;count:number;durationMinutes:number|null};
+export type ServerMockSection={index:number;label:string;startIndex:number;endIndex:number;durationSeconds?:number|null;
  startedAt?:string|null;deadlineAt?:string|null;locked?:boolean;lockedAt?:string|null};
 export type ServerMockItem={itemIndex:number;itemId:string;versionId:string;subject:string|null;selectionKind:'single'|'multiple';
  stem:string;options:string[];selectedIndices:number[];initialSelectedIndices?:number[]|null;changeCount?:number;confidence:'sure'|'unsure'|'guess'|null;marked:boolean;visited:boolean;elapsedMs?:number|null};
-export type ServerMockSession={sessionId:string;profileId:MockProfileId;startedAt:string;deadlineAt:string;serverNow:string;
+export type ServerMockSession={sessionId:string;profileId:MockProfileId;startedAt:string;deadlineAt:string|null;serverNow:string;
  pausedAt?:string|null;pausedRemainingMs?:number|null;
  totalItems:number;activeSectionIndex:number;lastVisitedIndex?:number;sections:ServerMockSection[];items:ServerMockItem[];
  customBlock?:CustomMockConfig|null};
@@ -191,6 +230,11 @@ export const ankiExportItems=(opts?:{sources?:readonly AnkiExportPool[]|null;sub
   'select traps.anki_export_items($1::text[],$2::text[],$3::text[],$4::int) as r',
   [opts?.sources??null,opts?.subjects??null,opts?.savedTags??null,opts?.limit??2000],
  );
+export const ankiExportCount=(opts?:{sources?:readonly AnkiExportPool[]|null;subjects?:readonly string[]|null;savedTags?:readonly string[]|null;limit?:number})=>
+ optionalRpc<number>(
+  'select traps.anki_export_count($1::text[],$2::text[],$3::text[],$4::int) as r',
+  [opts?.sources??null,opts?.subjects??null,opts?.savedTags??null,opts?.limit??2000],
+ );
 export const receipt=(gt:string)=>rpc<Receipt>('select traps.receipt($1::uuid) as r',[gt]);
 export const nextCard=()=>rpcBox<StudyCard>('select traps.next_card() as r');
 export const hunt=(subject:string,limit=5)=>rpc<HuntItem[]>('select traps.hunt($1,$2) as r',[subject,limit]);
@@ -216,6 +260,7 @@ async function activity(days=14):Promise<ActivityDay[]|null>{
 
 // Phase 1 RPCs
 export const previewIntervals=(itemId:string)=>optionalRpc<IntervalPreview>('select traps.preview_intervals($1::uuid) as r',[itemId]);
+export const cardHistory=(itemId:string)=>optionalRpc<CardHistory>('select traps.card_history($1::uuid) as r',[itemId]);
 export const undoLastAttempt=(itemId:string|null=null,mode:Mode|null=null)=>
  optionalRpc<UndoResult>('select traps.undo_last_attempt($1::uuid,$2) as r',[itemId,mode]);
 export const buryItem=(itemId:string,mode:Mode='daily')=>
@@ -237,8 +282,12 @@ export const conceptClearance=(conceptId:string)=>optionalRpc<ConceptClearance>(
 // Phase 2 RPCs
 export const toggleSavedItem=(itemId:string)=>optionalRpc<{saved:boolean}>('select traps.toggle_saved_item($1::uuid) as r',[itemId]);
 export type ToggleSavedItemTagResult={itemId:string;tagKey:string;attached:boolean;tags:string[]};
-export const listBookmarkTags=(subjects:string[]|null=null,difficulty:BankDifficulty='any')=>
- optionalRpc<BookmarkTagSummary>('select traps.list_bookmark_tags($1::text[],$2) as r',[subjects,difficulty]);
+export const listBookmarkTags=(subjects:string[]|null=null,difficulty:BankDifficulty='any',concepts:string[]|null=null)=>
+ optionalRpc<BookmarkTagSummary>('select traps.list_bookmark_tags($1::text[],$2,$3::text[]) as r',[
+  subjects,
+  difficulty,
+  concepts&&concepts.length>0?concepts:null,
+ ]);
 export const getSavedItemTags=(itemIds:string[]|null=null)=>
  optionalRpc<Record<string,string[]>>('select traps.get_saved_item_tags($1::uuid[]) as r',[itemIds]);
 export const createBookmarkTag=(label:string)=>
@@ -261,6 +310,8 @@ export const saveQuestionNote=(itemId:string,note:string)=>
 export const getQuestionNotes=(itemIds:string[]|null=null)=>
  optionalRpc<Record<string,QuestionNoteEntry>>('select traps.get_question_notes($1::uuid[]) as r',[itemIds]);
 export type QuestionHighlightsEntry=QuestionHighlights&{itemId:string;versionId:string;updatedAt:string|null};
+export type QuestionHighlightBatchItem=QuestionHighlights&{itemId:string;versionId:string};
+export type SaveQuestionHighlightsBatchResult={savedCount:number;deletedCount:number;updatedAt:string};
 export const saveQuestionHighlights=(itemId:string,versionId:string,highlights:QuestionHighlights)=>
  optionalRpc<QuestionHighlightsEntry>('select traps.save_question_highlights($1::uuid,$2::uuid,$3::jsonb,$4::jsonb) as r',[
   itemId,
@@ -268,8 +319,80 @@ export const saveQuestionHighlights=(itemId:string,versionId:string,highlights:Q
   JSON.stringify(highlights.stem),
   JSON.stringify(highlights.rationales),
  ]);
+export const saveQuestionHighlightsBatch=(entries:QuestionHighlightBatchItem[],options?:{merge?:boolean})=>
+ optionalRpc<SaveQuestionHighlightsBatchResult>('select traps.save_question_highlights_batch($1::jsonb,$2::boolean) as r',[
+  JSON.stringify(entries),
+  Boolean(options?.merge),
+ ]);
 export const getQuestionHighlights=(itemIds:string[]|null=null)=>
  optionalRpc<Record<string,QuestionHighlightsEntry>>('select traps.get_question_highlights($1::uuid[]) as r',[itemIds]);
+
+// Student custom flashcards & SRS decks (separate from traps.item_schedule).
+export const listFlashcardDecks=()=>
+ optionalRpc<FlashcardDecksSummary>('select traps.list_flashcard_decks() as r');
+export const createFlashcardDeck=(name:string)=>
+ optionalRpc<FlashcardDeck>('select traps.create_flashcard_deck($1) as r',[name]);
+export const renameFlashcardDeck=(deckId:string,name:string)=>
+ optionalRpc<FlashcardDeck>('select traps.rename_flashcard_deck($1::uuid,$2) as r',[deckId,name]);
+export const deleteFlashcardDeck=(deckId:string)=>
+ optionalRpc<{deleted:boolean;deckId:string}>('select traps.delete_flashcard_deck($1::uuid) as r',[deckId]);
+export const createFlashcard=(input:{
+ deckId?:string|null;
+ deckName?:string|null;
+ cardType:FlashcardType;
+ front:string;
+ back?:string;
+ sourceItemId?:string|null;
+ sourceSubject?:string|null;
+ sourceTitle?:string|null;
+})=>
+ optionalRpc<CreateFlashcardResult>(
+  'select traps.create_flashcard($1::uuid,$2,$3,$4,$5,$6::uuid,$7,$8) as r',
+  [
+   input.deckId??null,
+   input.deckName??null,
+   input.cardType,
+   input.front,
+   input.back??'',
+   input.sourceItemId??null,
+   input.sourceSubject??null,
+   input.sourceTitle??null,
+  ],
+ );
+export const updateFlashcard=(input:{
+ cardId:string;
+ deckId:string;
+ cardType:FlashcardType;
+ front:string;
+ back?:string;
+})=>
+ optionalRpc<FlashcardItem>(
+  'select traps.update_flashcard($1::uuid,$2::uuid,$3,$4,$5) as r',
+  [input.cardId,input.deckId,input.cardType,input.front,input.back??''],
+ );
+export const deleteFlashcard=(cardId:string)=>
+ optionalRpc<{deleted:boolean;cardId:string}>('select traps.delete_flashcard($1::uuid) as r',[cardId]);
+export const listFlashcards=(input:{
+ deckId?:string|null;
+ query?:string|null;
+ dueOnly?:boolean;
+ limit?:number;
+ offset?:number;
+}={})=>
+ optionalRpc<FlashcardListResult>(
+  'select traps.list_flashcards($1::uuid,$2,$3,$4,$5) as r',
+  [
+   input.deckId??null,
+   input.query??null,
+   Boolean(input.dueOnly),
+   input.limit??100,
+   input.offset??0,
+  ],
+ );
+export const reviewFlashcard=(cardId:string,rating:FlashcardRating)=>
+ optionalRpc<ReviewFlashcardResult>('select traps.review_flashcard($1::uuid,$2) as r',[cardId,rating]);
+export const flashcardDeckExport=(deckId:string)=>
+ optionalRpc<FlashcardDeckExport>('select traps.flashcard_deck_export($1::uuid) as r',[deckId]);
 export const searchQuestionNotes=(input:{query?:string|null;subject?:string|null;afterUpdatedAt?:string|null;afterItemId?:string|null;limit?:number}={})=>
  optionalRpc<QuestionNoteSearchPage>('select traps.search_question_notes($1,$2,$3::timestamptz,$4::uuid,$5) as r',[
   input.query??null,
@@ -287,8 +410,8 @@ export const getSetSize=async():Promise<10|20|50>=>{
  return normalizeSetSize(n);
 };
 export const setSetSize=(size:10|20|50)=>optionalRpc<number>('select traps.set_set_size($1) as r',[size]);
-export const bankPage=(input:{subjects?:string[]|null;concept?:string|null;sources?:BankSource[];difficulty?:BankDifficulty;savedTags?:string[]|null;seed:string;afterHash?:string|null;afterId?:string|null;limit?:number})=>
- optionalRpc<BankPage>('select traps.bank_page($1::text[],$2,$3::text[],$4,$5,$6,$7::uuid,$8,$9::text[]) as r',[
+export const bankPage=(input:{subjects?:string[]|null;concept?:string|null;concepts?:string[]|null;sources?:BankSource[];difficulty?:BankDifficulty;savedTags?:string[]|null;dueDays?:DueDaysWindow;seed:string;afterHash?:string|null;afterId?:string|null;limit?:number})=>
+ optionalRpc<BankPage>('select traps.bank_page($1::text[],$2,$3::text[],$4,$5,$6,$7::uuid,$8,$9::text[],$10::text[],$11) as r',[
   input.subjects??null,
   input.concept??null,
   input.sources&&input.sources.length>0?input.sources:['all'],
@@ -298,35 +421,45 @@ export const bankPage=(input:{subjects?:string[]|null;concept?:string|null;sourc
   input.afterId??null,
   input.limit??10,
   input.savedTags&&input.savedTags.length>0?input.savedTags:null,
+  input.concepts&&input.concepts.length>0?input.concepts:null,
+  input.dueDays??7,
  ]);
-export const bankPoolSourceCounts=(subjects:string[]|null=null,concept:string|null=null,difficulty:BankDifficulty='any',savedTags:string[]|null=null)=>
- optionalRpc<BankSourceCounts>('select traps.bank_pool_source_counts($1::text[],$2,$3,$4::text[]) as r',[
+export const bankPoolSourceCounts=(subjects:string[]|null=null,concept:string|null=null,difficulty:BankDifficulty='any',savedTags:string[]|null=null,concepts:string[]|null=null,dueDays:DueDaysWindow=7)=>
+ optionalRpc<BankSourceCounts>('select traps.bank_pool_source_counts($1::text[],$2,$3,$4::text[],$5::text[],$6) as r',[
   subjects,
   concept,
   difficulty,
   savedTags&&savedTags.length>0?savedTags:null,
+  concepts&&concepts.length>0?concepts:null,
+  dueDays,
  ]);
-export const createCustomRun=(input:{subjects?:string[]|null;sources?:BankSource[];difficulty?:BankDifficulty;savedTags?:string[]|null;checkpointSize?:SetSize;seed?:string|null})=>
- optionalRpc<CustomRun>('select traps.create_custom_run($1::text[],$2::text[],$3,$4,$5,$6::text[]) as r',[
+export const createCustomRun=(input:{subjects?:string[]|null;concepts?:string[]|null;sources?:BankSource[];difficulty?:BankDifficulty;savedTags?:string[]|null;checkpointSize?:SetSize;seed?:string|null;blockSize?:number|null;durationMinutes?:number|null;cram?:boolean;dueDays?:DueDaysWindow})=>
+ optionalRpc<CustomRun>('select traps.create_custom_run($1::text[],$2::text[],$3,$4,$5,$6::text[],$7::int,$8::int,$9::text[],$10,$11) as r',[
   input.subjects&&input.subjects.length>0?input.subjects:null,
   input.sources&&input.sources.length>0?input.sources:['all'],
   input.difficulty??'any',
   input.checkpointSize??20,
   input.seed??null,
   input.savedTags&&input.savedTags.length>0?input.savedTags:null,
+  input.blockSize??null,
+  input.durationMinutes??null,
+  input.concepts&&input.concepts.length>0?input.concepts:null,
+  Boolean(input.cram),
+  input.dueDays??7,
  ]);
 export const getCustomRun=(runId:string)=>
  optionalRpc<CustomRun>('select traps.get_custom_run($1::uuid) as r',[runId]);
 export const recentCustomRuns=(limit=5)=>
  optionalRpc<CustomRun[]>('select traps.recent_custom_runs($1) as r',[limit]);
-export const updateCustomRun=(input:{runId:string;resumeHash?:string|null;resumeItemId?:string|null;answeredCount:number;correctCount:number;status?:CustomRunStatus|null})=>
- optionalRpc<CustomRun>('select traps.update_custom_run($1::uuid,$2,$3::uuid,$4,$5,$6) as r',[
+export const updateCustomRun=(input:{runId:string;resumeHash?:string|null;resumeItemId?:string|null;answeredCount:number;correctCount:number;status?:CustomRunStatus|null;remainingMs?:number|null})=>
+ optionalRpc<CustomRun>('select traps.update_custom_run($1::uuid,$2,$3::uuid,$4,$5,$6,$7::int) as r',[
   input.runId,
   input.resumeHash??null,
   input.resumeItemId??null,
   input.answeredCount,
   input.correctCount,
   input.status??null,
+  input.remainingMs??null,
  ]);
 export const dismissCustomRun=(runId:string)=>
  optionalRpc<boolean>('select traps.dismiss_custom_run($1::uuid) as r',[runId]);
@@ -373,6 +506,7 @@ export const startCustomBlock=(input:StartCustomBlockInput)=>
   input.profile,
   JSON.stringify({
    subjects:input.subjects,
+   concepts:input.concepts&&input.concepts.length>0?input.concepts:null,
    sources:input.sources,
    difficulty:input.difficulty,
    savedTags:input.savedTags&&input.savedTags.length>0?input.savedTags:null,
@@ -395,11 +529,27 @@ export const resumeMock=(sessionId:string)=>optionalRpc<ServerMockSession>('sele
 export const discardMock=(sessionId:string|null=null)=>optionalRpc<DiscardMockResult>('select traps.discard_mock($1::uuid) as r',[sessionId]);
 const recentMocks=(limit=10)=>optionalRpc<RecentMockRow[]>('select traps.recent_mocks($1) as r',[limit]);
 export type MockReviewOutcome='wrong'|'skipped'|'correct';
-export type MockReviewItem={itemIndex:number;itemId:string;versionId:string;sectionIndex:number;title:string;subject:string;stem:string;
+export type MockReviewItem={itemIndex:number;itemId:string;versionId:string;sectionIndex:number;conceptId?:string|null;conceptSummary?:ConceptSummary|null;title:string;subject:string;stem:string;
  options:{text:string;rationale:string|null}[];selectedIndices:number[];initialSelectedIndices?:number[]|null;changeCount?:number;answerChange?:AnswerChangeKind|null;answerIndices:number[];confidence:'sure'|'unsure'|'guess'|null;
- marked:boolean;outcome:MockReviewOutcome;elapsedMs?:number|null;targetSeconds?:number;saved?:boolean;note?:string|null;highlights?:QuestionHighlights|null;tags?:string[]};
+ marked:boolean;outcome:MockReviewOutcome;elapsedMs?:number|null;targetSeconds?:number;saved?:boolean;note?:string|null;highlights?:QuestionHighlights|null;tags?:string[];flashcardCount?:number;
+ optionShares?:OptionShareData|null;sources?:SourceLink[];reviewBasis?:'ai'|'clinician'|null;reviewedAt?:string|null};
+export function sanitizeSources(sources:readonly {label?:unknown;url?:unknown}[]|null|undefined):SourceLink[]{
+ if(!Array.isArray(sources))return [];
+ return sources.flatMap(s=>{
+  try{
+   if(!s||typeof s.url!=='string'||s.url.length>1000)return [];
+   const u=new URL(s.url);
+   if(u.protocol!=='https:'||u.username||u.password||!u.hostname)return [];
+   return [{url:u.href,label:(typeof s.label==='string'?s.label.trim().slice(0,160):'')||u.hostname}];
+  }catch{return [];}
+ });
+}
 /** All items in a submitted mock with outcomes, keys, and rationales. Refused before submission. */
-export const mockReview=(sessionId:string)=>optionalRpc<MockReviewItem[]>('select traps.mock_review($1::uuid) as r',[sessionId]);
+export async function mockReview(sessionId:string):Promise<MockReviewItem[]|null>{
+ const items=await optionalRpc<MockReviewItem[]>('select traps.mock_review($1::uuid) as r',[sessionId]);
+ if(!items)return null;
+ return items.map(item=>({...item,sources:sanitizeSources(item.sources)}));
+}
 /** Persisted scorecard for a submitted mock. Returns null before submission or for another student. */
 export const mockResult=(sessionId:string)=>optionalRpc<ServerMockResult>('select traps.mock_result($1::uuid) as r',[sessionId]);
 /** Matching questions from a submitted mock as a practice set (no keys). Defaults to Sure-and-wrong. */
@@ -455,21 +605,13 @@ export async function answer(input:{itemId:string;versionId:string;selectedIndic
    [input.itemId,input.versionId,input.selectedIndices,input.confidence,input.mode,input.requestKey,elapsedMs],'answer');
  }
  if(!graded)return null;
- const sources=graded.sources.flatMap(s=>{
-  try{
-   if(typeof s.url!=='string'||s.url.length>1000)return [];
-   const u=new URL(s.url);
-   if(u.protocol!=='https:'||u.username||u.password||!u.hostname)return [];
-   return [{url:u.href,label:(typeof s.label==='string'?s.label.trim().slice(0,160):'')||u.hostname}];
-  }catch{return [];}
- });
- return {...graded,sources};
+ return {...graded,sources:sanitizeSources(graded.sources)};
 }
 export async function answerBatch(answers:AnswerBatchInput[]):Promise<AnswerBatchItemResult[]|null>{
  return rpc<AnswerBatchItemResult[]>('select traps.answer_batch($1::jsonb) as r',[JSON.stringify(answers)],'answer');
 }
 export const setPrefs=(p:Prefs)=>exec(
- 'select traps.set_prefs($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14) as r',
+ 'select traps.set_prefs($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15::text[],$16,$17,$18) as r',
  [
   p.exam,
   p.showMarks,
@@ -485,6 +627,10 @@ export const setPrefs=(p:Prefs)=>exec(
   p.dailyNewCap!==undefined||p.dailyReviewCap!==undefined,
   p.theme??null,
   p.textSize??null,
+  p.focusSubjects??null,
+  p.focusSubjects!==undefined,
+  p.newReviewMix??null,
+  p.reviewSortOrder??null,
  ],
 );
 export const setReadingPrefs=(input:{theme?:ThemePref|null;textSize?:TextSizePref|null})=>exec('select traps.set_reading_prefs($1,$2) as r',[input.theme??null,input.textSize??null]);
@@ -496,6 +642,8 @@ export const savePushSubscription=(input:{endpoint:string;p256dh:string;auth:str
 export const deletePushSubscription=(endpoint:string|null=null)=>
  rpc<boolean>('select traps.delete_push_subscription($1) as r',[endpoint]);
 export const deleteMyData=()=>exec('select traps.delete_my_data() as r');
+export const restoreMyData=(payload:Record<string,unknown>,mode:import('./backup-restore').RestoreMode,dryRun:boolean)=>
+ rpc<import('./backup-restore').BackupRestoreResult>('select traps.restore_my_data($1::jsonb,$2,$3) as r',[JSON.stringify(payload),mode,dryRun]);
 export type QbankResetResult={scope:'all'|'subjects';subjects:string[];resetAt:string;keptSchedules:boolean;schedulesCleared:number};
 export const resetQbankProgress=(subjects:string[]|null=null,keepSchedules=true)=>
  rpc<QbankResetResult>('select traps.reset_qbank_progress($1::text[],$2) as r',[subjects,keepSchedules]);
@@ -508,6 +656,8 @@ function unwrapRow<T>(result:{rows:unknown[]}|undefined):T|null{
  return ((result?.rows[0] as {r?:T}|undefined)?.r??null) as T|null;
 }
 
+export type ActiveMockState='running'|'paused'|null;
+
 export type HomeBundle={
  trapSummary:TodayTrapSummary|null;
  progress:HomeProgress|null;
@@ -519,17 +669,20 @@ export type HomeBundle={
  profile:StudyProfile|null;
  /** A timed mock or block is open. Reading it also submits one whose time has run out. */
  mockActive:boolean;
+ /** Whether an open timed mock or block is running or paused, or null if none. */
+ mockState:ActiveMockState;
 };
 
-const MOCK_ACTIVE_SQL='select (traps.active_mock() is not null) as r';
+const MOCK_ACTIVE_SQL="select case when m is null then null when m->>'pausedAt' is not null then 'paused' else 'running' end as r from (select traps.active_mock() as m) s";
 
 /** Loads all Student Home datasets in one reviewDb checkout and round trip, sharing one adaptive plan and falling back on 42883. */
 export async function homeBundle(_includeOnboarding=true):Promise<HomeBundle|null>{
  try{
   const res=await asVerifiedOnceBatch([MOCK_ACTIVE_SQL,'select traps.home_bundle(true) as r'],'home');
   if(!res)return null;
-  const bundle=unwrapRow<Omit<HomeBundle,'mockActive'>>(res[1]);
-  return bundle&&{...bundle,mockActive:unwrapRow<boolean>(res[0])??false};
+  const bundle=unwrapRow<Omit<HomeBundle,'mockActive'|'mockState'>>(res[1]);
+  const mockState=unwrapRow<ActiveMockState>(res[0]);
+  return bundle&&{...bundle,mockActive:mockState!==null,mockState};
  }catch(e){
   if(errorCode(e)!=='42883')throw e;
  }
@@ -556,8 +709,8 @@ export async function homeBundle(_includeOnboarding=true):Promise<HomeBundle|nul
   const queues=unwrapRow<QueueCounts>(res[i++]);
   const resolvedIssues=unwrapRow<number>(res[i++]);
   const profile=unwrapRow<StudyProfile>(res[i++]);
-  const mockActive=unwrapRow<boolean>(res[i++])??false;
-  return {trapSummary,progress:prog,home:h,activity:act,onboarding:ob,queues,resolvedIssues,profile,mockActive};
+  const mockState=unwrapRow<ActiveMockState>(res[i++]);
+  return {trapSummary,progress:prog,home:h,activity:act,onboarding:ob,queues,resolvedIssues,profile,mockActive:mockState!==null,mockState};
  }catch(e){
   if(errorCode(e)!=='42883')throw e;
   const [trapSummary,prog,h,act,ob,queues,resolvedIssues,profile,mock]=await Promise.all([
@@ -571,7 +724,8 @@ export async function homeBundle(_includeOnboarding=true):Promise<HomeBundle|nul
    studyProfile(),
    activeMock(),
   ]);
-  return {trapSummary,progress:prog,home:h,activity:act,onboarding:ob,queues,resolvedIssues,profile,mockActive:mock!==null};
+  const mockState:ActiveMockState=mock===null?null:mock.pausedAt?'paused':'running';
+  return {trapSummary,progress:prog,home:h,activity:act,onboarding:ob,queues,resolvedIssues,profile,mockActive:mockState!==null,mockState};
  }
 }
 
@@ -742,6 +896,7 @@ export type BankBundle={
  prefs:Prefs|null;
  recentRuns:CustomRun[]|null;
  tagSummary:BookmarkTagSummary|null;
+ flashcardSummary?:FlashcardDecksSummary|null;
 };
 
 /** Loads Questions hub datasets in one reviewDb checkout and round trip, falling back on 42883. */
@@ -754,9 +909,10 @@ export async function bankBundle(options?:{includeContrasts?:boolean}):Promise<B
   includeContrasts
    ?'select traps.list_released_contrast_summaries() as r'
    :'select traps.count_released_contrasts() as r',
-  'select traps.student_prefs() as r',
+  'select traps.study_profile() as r',
   'select traps.recent_custom_runs(5) as r',
   "select traps.list_bookmark_tags(null::text[],'any') as r",
+  'select traps.list_flashcard_decks() as r',
  ];
  try{
   const res=await asVerifiedOnceBatch(sqls,'bank');
@@ -773,21 +929,23 @@ export async function bankBundle(options?:{includeContrasts?:boolean}):Promise<B
    prefs:unwrapRow<Prefs>(res[4]),
    recentRuns:unwrapRow<CustomRun[]>(res[5]),
    tagSummary:unwrapRow<BookmarkTagSummary>(res[6]),
+   flashcardSummary:unwrapRow<FlashcardDecksSummary>(res[7]),
   };
  }catch(e){
   if(errorCode(e)!=='42883')throw e;
-  const [subjects,poolCounts,savedSize,contrastData,prefs,recentRuns,tagSummary]=await Promise.all([
+  const [subjects,poolCounts,savedSize,contrastData,prefs,recentRuns,tagSummary,flashcardSummary]=await Promise.all([
    bankSubjects(),
    bankPoolSourceCounts(null,null,'any').then((c)=>c??bankSourceCounts(null)),
    getSetSize(),
    includeContrasts?listReleasedContrastSummaries():countReleasedContrasts(),
-   studentPrefs(),
+   studyProfile().then((p)=>p??studentPrefs()),
    recentCustomRuns(5),
    listBookmarkTags(null,'any'),
+   listFlashcardDecks(),
   ]);
   const contrasts=includeContrasts?(contrastData as ContrastCardSummary[]|null):null;
   const contrastCount=includeContrasts?(contrasts?.length??0):((contrastData as number|null)??0);
-  return {subjects,poolCounts,savedSize,contrastCount,contrasts,prefs,recentRuns,tagSummary};
+  return {subjects,poolCounts,savedSize,contrastCount,contrasts,prefs,recentRuns,tagSummary,flashcardSummary};
  }
 }
 
@@ -825,9 +983,11 @@ export async function bankSubjectBundle(subject:string):Promise<BankSubjectBundl
 export type BankPracticeBundleInput={
  subjects?:string[]|null;
  concept?:string|null;
+ concepts?:string[]|null;
  sources?:BankSource[];
  difficulty?:BankDifficulty;
  savedTags?:string[]|null;
+ dueDays?:DueDaysWindow;
  seed:string;
  afterHash?:string|null;
  afterId?:string|null;
@@ -846,7 +1006,7 @@ export async function bankPracticeBundle(input:BankPracticeBundleInput):Promise<
  const statements:{sql:string;args?:unknown[]}[]=[
   {sql:'select traps.get_set_size() as r'},
   {
-   sql:'select traps.bank_page($1::text[],$2,$3::text[],$4,$5,$6,$7::uuid,$8,$9::text[]) as r',
+   sql:'select traps.bank_page($1::text[],$2,$3::text[],$4,$5,$6,$7::uuid,$8,$9::text[],$10::text[],$11) as r',
    args:[
     input.subjects??null,
     input.concept??null,
@@ -857,6 +1017,8 @@ export async function bankPracticeBundle(input:BankPracticeBundleInput):Promise<
     input.afterId??null,
     input.limit??10,
     input.savedTags&&input.savedTags.length>0?input.savedTags:null,
+    input.concepts&&input.concepts.length>0?input.concepts:null,
+    input.dueDays??7,
    ],
   },
   ...(input.conceptsSubject?[{sql:'select traps.bank_concepts($1) as r',args:[input.conceptsSubject]}]:[]),
@@ -882,8 +1044,10 @@ export async function bankPracticeBundle(input:BankPracticeBundleInput):Promise<
 
 export type BankBuilderCountsInput={
  subjects?:string[]|null;
+ concepts?:string[]|null;
  difficulty?:BankDifficulty;
  savedTags?:string[]|null;
+ dueDays?:DueDaysWindow;
  includeCounts?:boolean;
  includeSavedTags?:boolean;
 };
@@ -899,19 +1063,21 @@ export async function bankBuilderCounts(input:BankBuilderCountsInput={}):Promise
  const wantTags=Boolean(input.includeSavedTags);
  if(!wantCounts&&!wantTags)return {counts:null,savedTags:null};
  const subjects=input.subjects&&input.subjects.length>0?input.subjects:null;
+ const concepts=input.concepts&&input.concepts.length>0?input.concepts:null;
  const difficulty=input.difficulty??'any';
  const savedTags=input.savedTags&&input.savedTags.length>0?input.savedTags:null;
+ const dueDays=input.dueDays??7;
  const statements:{sql:string;args?:unknown[]}[]=[];
  if(wantCounts){
   statements.push({
-   sql:'select traps.bank_pool_source_counts($1::text[],$2,$3,$4::text[]) as r',
-   args:[subjects,null,difficulty,savedTags],
+   sql:'select traps.bank_pool_source_counts($1::text[],$2,$3,$4::text[],$5::text[],$6) as r',
+   args:[subjects,null,difficulty,savedTags,concepts,dueDays],
   });
  }
  if(wantTags){
   statements.push({
-   sql:'select traps.list_bookmark_tags($1::text[],$2) as r',
-   args:[subjects,difficulty],
+   sql:'select traps.list_bookmark_tags($1::text[],$2,$3::text[]) as r',
+   args:[subjects,difficulty,concepts],
   });
  }
  try{
@@ -928,15 +1094,105 @@ export async function bankBuilderCounts(input:BankBuilderCountsInput={}):Promise
   if(errorCode(e)!=='42883')throw e;
   const [counts,tagSummary]=await Promise.all([
    wantCounts
-    ?bankPoolSourceCounts(subjects,null,difficulty,savedTags).then((c)=>c??bankSourceCounts(subjects))
+    ?bankPoolSourceCounts(subjects,null,difficulty,savedTags,concepts,dueDays).then((c)=>c??bankSourceCounts(subjects))
     :Promise.resolve(null),
-   wantTags?listBookmarkTags(subjects,difficulty):Promise.resolve(null),
+   wantTags?listBookmarkTags(subjects,difficulty,concepts):Promise.resolve(null),
   ]);
   return {counts,savedTags:tagSummary};
  }
 }
-export const saveOnboardingPaper=(exam:'neetpg'|'inicet',targetSitting:string|null,dailyMinutes:number|null=null)=>
- rpc<import('./onboarding').OnboardingState>('select traps.save_onboarding_paper($1,$2::date,$3) as r',[exam,targetSitting,dailyMinutes]);
+
+export type SavedBankPageInput={
+ subjects?:string[]|null;
+ difficulty?:BankDifficulty;
+ savedTags?:string[]|null;
+ seed:string;
+ afterHash?:string|null;
+ afterId?:string|null;
+ limit?:number;
+ includeTagSummary?:boolean;
+};
+
+export type SavedBankPage={
+ page:BankPage;
+ itemTags:Record<string,string[]>;
+ notes:Record<string,QuestionNoteEntry>|null;
+ tagSummary:BookmarkTagSummary|null;
+};
+
+/** Loads a Saved tab page with its per-item bookmark tags, personal notes, and optional tag summary in one asVerified reviewDb checkout. */
+export async function savedBankPage(input:SavedBankPageInput):Promise<SavedBankPage|null>{
+ const subjects=input.subjects&&input.subjects.length>0?input.subjects:null;
+ const difficulty=input.difficulty??'any';
+ const savedTags=input.savedTags&&input.savedTags.length>0?input.savedTags:null;
+ const afterHash=input.afterHash??null;
+ const afterId=input.afterId??null;
+ const limit=input.limit??10;
+ const includeTagSummary=Boolean(input.includeTagSummary);
+ try{
+  return await asVerified(async(c)=>{
+   const pageQuery=c.query<{r:BankPage|null}>(
+    'select traps.bank_page($1::text[],$2,$3::text[],$4,$5,$6,$7::uuid,$8,$9::text[]) as r',
+    [subjects,null,['saved'],difficulty,input.seed,afterHash,afterId,limit,savedTags],
+   );
+   const tagSummaryQuery=includeTagSummary
+    ?c.query<{r:BookmarkTagSummary|null}>(
+      'select traps.list_bookmark_tags($1::text[],$2) as r',
+      [subjects,difficulty],
+     )
+    :null;
+   const [pageRes,tagSummaryRes]=await Promise.all([pageQuery,tagSummaryQuery]);
+   const page=unwrapRow<BankPage>(pageRes);
+   if(!page)return null;
+   const tagSummary=tagSummaryRes?unwrapRow<BookmarkTagSummary>(tagSummaryRes):null;
+   const itemIds=page.items.map((item)=>item.itemId);
+   if(itemIds.length===0){
+    return {page,itemTags:{},notes:{},tagSummary};
+   }
+   const [tagsRes,notesRes]=await Promise.all([
+    c.query<{r:Record<string,string[]>|null}>('select traps.get_saved_item_tags($1::uuid[]) as r',[itemIds]),
+    c.query<{r:Record<string,QuestionNoteEntry>|null}>('select traps.get_question_notes($1::uuid[]) as r',[itemIds]),
+   ]);
+   return {
+    page,
+    itemTags:unwrapRow<Record<string,string[]>>(tagsRes)??{},
+    notes:unwrapRow<Record<string,QuestionNoteEntry>>(notesRes)??{},
+    tagSummary,
+   };
+  },'rpc');
+ }catch(e){
+  if(errorCode(e)!=='42883')throw e;
+  const [page,tagSummary]=await Promise.all([
+   bankPage({
+    subjects,
+    concept:null,
+    sources:['saved'],
+    difficulty,
+    savedTags,
+    seed:input.seed,
+    afterHash,
+    afterId,
+    limit,
+   }),
+   includeTagSummary?listBookmarkTags(subjects,difficulty):Promise.resolve(null),
+  ]);
+  if(!page)return null;
+  const itemIds=page.items.map((item)=>item.itemId);
+  if(itemIds.length===0){
+   return {page,itemTags:{},notes:{},tagSummary};
+  }
+  const [itemTags,notes]=await Promise.all([
+   getSavedItemTags(itemIds),
+   getQuestionNotes(itemIds),
+  ]);
+  return {page,itemTags:itemTags??{},notes,tagSummary};
+ }
+}
+export const saveOnboardingPaper=(exam:'neetpg'|'inicet',targetSitting:string|null,dailyMinutes:number|null=null,focusSubjects?:readonly string[]|null)=>
+ rpc<import('./onboarding').OnboardingState>(
+  'select traps.save_onboarding_paper($1,$2::date,$3,$4::text[],$5) as r',
+  [exam,targetSitting,dailyMinutes,focusSubjects??null,focusSubjects!==undefined],
+ );
 export const finishOnboarding=(intent:'complete'|'skip')=>
  rpc<import('./onboarding').OnboardingState>('select traps.finish_onboarding($1) as r',[intent]);
 export const markTipSeen=(tipId:'traps'|'progress'|'log')=>

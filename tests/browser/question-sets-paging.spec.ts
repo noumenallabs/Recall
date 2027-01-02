@@ -66,7 +66,7 @@ test('/bank reuses server initialCounts on mount with zero bankSourceCountsActio
 
   // Expanding SetBuilder shows server-rendered counts with no extra POST.
   await summary.click();
-  await expect(page.getByRole('button', {name: 'Start practice (25)'})).toBeEnabled();
+  await expect(page.getByRole('button', {name: 'Start untimed tutor (25)'})).toBeEnabled();
   expect(bankPostCalls).toBe(0);
 
   // Changing difficulty triggers one POST and updates the CTA label.
@@ -76,7 +76,7 @@ test('/bank reuses server initialCounts on mount with zero bankSourceCountsActio
 
   // Returning to default difficulty uses cached initialCounts with no additional POST.
   await page.getByRole('radio', {name: 'Any', exact: true}).click();
-  await expect(page.getByRole('button', {name: 'Start practice (25)'})).toBeEnabled();
+  await expect(page.getByRole('button', {name: 'Start untimed tutor (25)'})).toBeEnabled();
   expect(bankPostCalls).toBe(1);
 
   // Clearing all subjects disables the CTA with the empty-subjects label and no POST.
@@ -86,7 +86,7 @@ test('/bank reuses server initialCounts on mount with zero bankSourceCountsActio
 
   // Selecting all subjects restores cached default counts with no POST.
   await page.getByRole('button', {name: 'Select all', exact: true}).click();
-  await expect(page.getByRole('button', {name: 'Start practice (25)'})).toBeEnabled();
+  await expect(page.getByRole('button', {name: 'Start untimed tutor (25)'})).toBeEnabled();
   expect(bankPostCalls).toBe(1);
 
   // Toggling the sole subject off and back on also restores cached defaults with no POST.
@@ -94,7 +94,7 @@ test('/bank reuses server initialCounts on mount with zero bankSourceCountsActio
   await medicineChip.click();
   await expect(page.getByRole('button', {name: 'Pick at least one subject'})).toBeDisabled();
   await medicineChip.click();
-  await expect(page.getByRole('button', {name: 'Start practice (25)'})).toBeEnabled();
+  await expect(page.getByRole('button', {name: 'Start untimed tutor (25)'})).toBeEnabled();
   expect(bankPostCalls).toBe(1);
 });
 

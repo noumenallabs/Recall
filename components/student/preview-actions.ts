@@ -1,7 +1,14 @@
 // Local stand-in actions and fixtures for the visual preview (/preview/[screen]).
 // Kept separate from ./actions so production student routes never bundle preview fixtures.
 import type {ConceptEntry} from '../../lib/concept-search';
-import type {HuntItem, QuestionHighlightsEntry, StudyCard} from '../../lib/traps';
+import type {
+  FlashcardDeck,
+  FlashcardItem,
+  HuntItem,
+  QuestionHighlightsEntry,
+  StudyCard,
+} from '../../lib/traps';
+import {previewFlashcardIntervalDays} from '../../lib/flashcards';
 import {
   MAX_CUSTOM_BOOKMARK_TAGS,
   PRESET_BOOKMARK_TAGS,
@@ -10,9 +17,90 @@ import {
   type BookmarkTag,
   type BookmarkTagSummary,
 } from '../../lib/bookmark-tags';
+import {
+  hasAnyQuestionHighlights,
+  mergeQuestionHighlights,
+  normalizeQuestionHighlights,
+} from '../../lib/question-tools';
 import type {StudentActions} from './actions';
 
 const previewHighlights: Record<string, QuestionHighlightsEntry> = {};
+
+const previewDecks: FlashcardDeck[] = [
+  {
+    id: '00000000-0000-4000-8000-000000000501',
+    name: 'Pharmacology',
+    totalCards: 2,
+    dueCards: 2,
+    createdAt: '2026-12-28T08:00:00Z',
+    updatedAt: '2026-12-30T08:00:00Z',
+  },
+  {
+    id: '00000000-0000-4000-8000-000000000502',
+    name: 'Pathology',
+    totalCards: 1,
+    dueCards: 1,
+    createdAt: '2026-12-28T08:00:00Z',
+    updatedAt: '2026-12-30T08:00:00Z',
+  },
+];
+
+const previewFlashcards: FlashcardItem[] = [
+  {
+    id: '00000000-0000-4000-8000-000000000601',
+    deckId: '00000000-0000-4000-8000-000000000501',
+    deckName: 'Pharmacology',
+    cardType: 'cloze',
+    front: 'Aminoglycosides bind the {{c1::30S ribosomal subunit}} and block initiation complex formation.',
+    back: 'Bactericidal; require O2-dependent uptake so ineffective against strict anaerobes.',
+    sourceItemId: '00000000-0000-4000-8000-0000000000a3',
+    sourceSubject: 'Pharmacology',
+    sourceTitle: 'Aminoglycoside mechanism',
+    intervalDays: 0,
+    dueOn: '2026-12-31',
+    reps: 0,
+    lapses: 0,
+    lastReviewedAt: null,
+    createdAt: '2026-12-29T10:00:00Z',
+    updatedAt: '2026-12-29T10:00:00Z',
+  },
+  {
+    id: '00000000-0000-4000-8000-000000000602',
+    deckId: '00000000-0000-4000-8000-000000000501',
+    deckName: 'Pharmacology',
+    cardType: 'basic',
+    front: 'Which antibiotic class causes irreversible ototoxicity and nephrotoxicity via 30S inhibition?',
+    back: 'Aminoglycosides (e.g., gentamicin, amikacin, streptomycin).',
+    sourceItemId: '00000000-0000-4000-8000-0000000000a3',
+    sourceSubject: 'Pharmacology',
+    sourceTitle: 'Aminoglycoside toxicity',
+    intervalDays: 2,
+    dueOn: '2026-12-31',
+    reps: 1,
+    lapses: 0,
+    lastReviewedAt: '2026-12-29T10:00:00Z',
+    createdAt: '2026-12-28T10:00:00Z',
+    updatedAt: '2026-12-29T10:00:00Z',
+  },
+  {
+    id: '00000000-0000-4000-8000-000000000603',
+    deckId: '00000000-0000-4000-8000-000000000502',
+    deckName: 'Pathology',
+    cardType: 'cloze',
+    front: 'Aschoff bodies with {{c1::Anitschkow caterpillar cells}} are pathognomonic for rheumatic fever.',
+    back: 'Seen in the myocardium during acute rheumatic pancarditis.',
+    sourceItemId: '00000000-0000-4000-8000-0000000000a2',
+    sourceSubject: 'Pathology',
+    sourceTitle: 'Acute rheumatic fever',
+    intervalDays: 0,
+    dueOn: '2026-12-31',
+    reps: 0,
+    lapses: 0,
+    lastReviewedAt: null,
+    createdAt: '2026-12-29T12:00:00Z',
+    updatedAt: '2026-12-29T12:00:00Z',
+  },
+];
 
 const PREVIEW_DELAY_MS = 350;
 const wait = () => new Promise<void>((resolve) => setTimeout(resolve, PREVIEW_DELAY_MS));
@@ -91,6 +179,19 @@ const previewItemTags: Record<string, string[]> = {
   '00000000-0000-4000-8000-0000000000a3': ['preset:high_yield', '00000000-0000-4000-8000-000000000101'],
 };
 
+const PREVIEW_QUESTION_NOTES = {
+  '00000000-0000-4000-8000-0000000000a1': {
+    note: 'Remember: check potassium before starting insulin; correct hypokalaemia first.',
+    createdAt: '2026-12-18T08:00:00Z',
+    updatedAt: '2026-12-18T08:00:00Z',
+  },
+  '00000000-0000-4000-8000-0000000000a3': {
+    note: 'High-yield pearl: drug of choice in pregnancy differs from non-pregnant adults.',
+    createdAt: '2026-12-19T10:30:00Z',
+    updatedAt: '2026-12-19T10:30:00Z',
+  },
+};
+
 function buildPreviewTagSummary(subjects?: string[] | null): BookmarkTagSummary {
   const scoped = subjects && subjects.length > 0
     ? PREVIEW_SAVED_ITEMS.filter((item) => item.subject && subjects.includes(item.subject))
@@ -159,6 +260,11 @@ export const previewActions: StudentActions = {
         dueOn, sources: [],
         cleared: correct,
         conceptId: 'FIX-a',
+        conceptSummary: {
+          title: 'Beta-lactam resistance mechanisms',
+          core: 'Extended-spectrum beta-lactamases hydrolyze third-generation cephalosporins and aztreonam, while carbapenems remain stable.',
+          trap: 'Do not pick aztreonam for ESBL-producing Gram-negative rods; only carbapenems resist hydrolysis.',
+        },
         options: ['Fixture option one', 'Fixture option two', 'Fixture option three', 'Fixture option four'].map(
           (text, i) => ({text, rationale: `Fixture rationale for option ${i + 1}. Placeholder text only.`}),
         ),
@@ -171,6 +277,26 @@ export const previewActions: StudentActions = {
   },
   prefetchDailyPackAction: async () => ({ok: true, data: {items: [], doneToday: 0, size: 20, emptyReason: null}}),
   previewIntervalsAction: async () => ({ok: true, data: {sure: 3, unsure: 2, guess: 1, wrong: 1, sameDay: false}}),
+  cardHistoryAction: async (itemId) => ({
+    ok: true,
+    data: {
+      itemId,
+      today: '2026-12-29',
+      schedule: {
+        intervalDays: 6,
+        dueOn: '2027-01-04',
+        reps: 4,
+        lapses: 1,
+        lastAt: '2026-12-29T09:15:00.000Z',
+      },
+      attempts: [
+        {createdAt: '2026-12-29T09:15:00.000Z', correct: true, confidence: 'sure', mode: 'retest'},
+        {createdAt: '2026-12-26T08:40:00.000Z', correct: true, confidence: 'unsure', mode: 'retest'},
+        {createdAt: '2026-12-24T14:20:00.000Z', correct: false, confidence: 'unsure', mode: 'practice'},
+        {createdAt: '2026-12-20T11:05:00.000Z', correct: true, confidence: 'sure', mode: 'retest'},
+      ],
+    },
+  }),
   undoLastAttemptAction: async (input) => {
     await wait();
     return {
@@ -254,18 +380,7 @@ export const previewActions: StudentActions = {
   }),
   getQuestionNotesAction: async () => ({
     ok: true,
-    data: {
-      '00000000-0000-4000-8000-0000000000a1': {
-        note: 'Remember: check potassium before starting insulin; correct hypokalaemia first.',
-        createdAt: '2026-12-18T08:00:00Z',
-        updatedAt: '2026-12-18T08:00:00Z',
-      },
-      '00000000-0000-4000-8000-0000000000a3': {
-        note: 'High-yield pearl: drug of choice in pregnancy differs from non-pregnant adults.',
-        createdAt: '2026-12-19T10:30:00Z',
-        updatedAt: '2026-12-19T10:30:00Z',
-      },
-    },
+    data: {...PREVIEW_QUESTION_NOTES},
   }),
   saveQuestionHighlightsAction: async (itemId, versionId, highlights) => {
     const key = `${itemId}:${versionId}`;
@@ -295,6 +410,42 @@ export const previewActions: StudentActions = {
         updatedAt,
       },
     };
+  },
+  saveQuestionHighlightsBatchAction: async (entries, options) => {
+    const merge = Boolean(options?.merge);
+    const updatedAt = new Date().toISOString();
+    let savedCount = 0;
+    let deletedCount = 0;
+    for (const entry of entries) {
+      const key = `${entry.itemId}:${entry.versionId}`;
+      const clean = normalizeQuestionHighlights(entry);
+      if (merge) {
+        if (!hasAnyQuestionHighlights(clean)) continue;
+        const existing = previewHighlights[key];
+        const next = existing ? mergeQuestionHighlights(existing, clean) : clean;
+        previewHighlights[key] = {
+          itemId: entry.itemId,
+          versionId: entry.versionId,
+          stem: next.stem,
+          rationales: next.rationales,
+          updatedAt,
+        };
+        savedCount++;
+      } else if (hasAnyQuestionHighlights(clean)) {
+        previewHighlights[key] = {
+          itemId: entry.itemId,
+          versionId: entry.versionId,
+          stem: clean.stem,
+          rationales: clean.rationales,
+          updatedAt,
+        };
+        savedCount++;
+      } else if (key in previewHighlights) {
+        delete previewHighlights[key];
+        deletedCount++;
+      }
+    }
+    return {ok: true, data: {savedCount, deletedCount, updatedAt}};
   },
   getQuestionHighlightsAction: async (itemIds) => {
     if (!itemIds || itemIds.length === 0) {
@@ -414,6 +565,55 @@ export const previewActions: StudentActions = {
       data: {seed: input.seed, items: [], remainingFromPosition: 0, nextCursor: null, hasMore: false, heldInScope: 0},
     };
   },
+  savedBankPageAction: async (input) => {
+    const bySubject = input.subjects && input.subjects.length > 0
+      ? PREVIEW_SAVED_ITEMS.filter((item) => item.subject && input.subjects!.includes(item.subject))
+      : PREVIEW_SAVED_ITEMS;
+    const filtered = input.savedTags && input.savedTags.length > 0
+      ? bySubject.filter((item) => {
+          const assigned = previewItemTags[item.itemId] ?? [];
+          return input.savedTags!.some((k) => (k === UNTAGGED_TAG_KEY ? assigned.length === 0 : assigned.includes(k)));
+        })
+      : bySubject;
+    const after = input.afterHash && input.afterId
+      ? filtered.filter(
+          (item) =>
+            item.posHash > input.afterHash! ||
+            (item.posHash === input.afterHash! && item.itemId > input.afterId!),
+        )
+      : filtered;
+    const limit = input.limit ?? 10;
+    const items = after.slice(0, limit);
+    const hasMore = after.length > limit;
+    const last = items[items.length - 1] ?? null;
+    const itemTags: Record<string, string[]> = {};
+    const notes: Record<string, {note: string; createdAt: string; updatedAt: string}> = {};
+    for (const item of items) {
+      if (previewItemTags[item.itemId]?.length) {
+        itemTags[item.itemId] = [...previewItemTags[item.itemId]];
+      }
+      const entry = PREVIEW_QUESTION_NOTES[item.itemId as keyof typeof PREVIEW_QUESTION_NOTES];
+      if (entry) {
+        notes[item.itemId] = entry;
+      }
+    }
+    return {
+      ok: true,
+      data: {
+        page: {
+          seed: input.seed,
+          items,
+          remainingFromPosition: after.length,
+          nextCursor: hasMore && last ? `${last.posHash}:${last.itemId}` : null,
+          hasMore,
+          heldInScope: 0,
+        },
+        itemTags,
+        notes,
+        tagSummary: input.includeTagSummary ? buildPreviewTagSummary(input.subjects) : null,
+      },
+    };
+  },
   bankSourceCountsAction: async () => ({
     ok: true,
     data: {unseen: 12, wrong: 4, guessed_right: 2, confident_miss: 1, due_week: 5, saved: 3, noted: 3, all: 20},
@@ -467,9 +667,13 @@ export const previewActions: StudentActions = {
       runId: '00000000-0000-4000-8000-0000000000c1',
       seed: input.seed ?? '00000000000000000000000000000001',
       subjects: input.subjects ?? null,
+      concepts: input.concepts ?? null,
       sources: input.sources ?? ['all'],
       difficulty: input.difficulty ?? 'any',
       checkpointSize: input.checkpointSize ?? 20,
+      blockSize: input.blockSize ?? null,
+      durationMinutes: input.durationMinutes ?? null,
+      remainingMs: typeof input.durationMinutes === 'number' ? input.durationMinutes * 60_000 : null,
       resumeHash: null,
       resumeItemId: null,
       answeredCount: 0,
@@ -489,6 +693,9 @@ export const previewActions: StudentActions = {
       sources: ['all'],
       difficulty: 'any',
       checkpointSize: 20,
+      blockSize: null,
+      durationMinutes: null,
+      remainingMs: input.remainingMs ?? null,
       resumeHash: input.resumeHash ?? null,
       resumeItemId: input.resumeItemId ?? null,
       answeredCount: input.answeredCount,
@@ -589,6 +796,7 @@ export const previewActions: StudentActions = {
         exam: input.exam,
         targetSitting: input.targetSitting,
         dailyMinutes: input.dailyMinutes,
+        focusSubjects: input.focusSubjects ?? null,
         step: 2 as const,
         version: 1,
         startedAt: new Date().toISOString(),
@@ -672,5 +880,167 @@ export const previewActions: StudentActions = {
   tagMissAction: async () => {
     await wait();
     return {ok: true, data: true};
+  },
+  listFlashcardDecksAction: async () => {
+    await wait();
+    const today = new Date().toISOString().slice(0, 10);
+    const decks = previewDecks.map((d) => {
+      const cards = previewFlashcards.filter((c) => c.deckId === d.id);
+      return {
+        ...d,
+        totalCards: cards.length,
+        dueCards: cards.filter((c) => c.dueOn <= today).length,
+      };
+    });
+    return {
+      ok: true,
+      data: {
+        decks,
+        totalCards: previewFlashcards.length,
+        totalDue: decks.reduce((s, d) => s + d.dueCards, 0),
+      },
+    };
+  },
+  createFlashcardDeckAction: async (name) => {
+    await wait();
+    const now = new Date().toISOString();
+    const deck: FlashcardDeck = {
+      id: crypto.randomUUID(),
+      name: name.trim(),
+      totalCards: 0,
+      dueCards: 0,
+      createdAt: now,
+      updatedAt: now,
+    };
+    previewDecks.push(deck);
+    return {ok: true, data: deck};
+  },
+  renameFlashcardDeckAction: async (deckId, name) => {
+    await wait();
+    const deck = previewDecks.find((d) => d.id === deckId);
+    if (!deck) return {ok: false, message: 'Deck not found.'};
+    deck.name = name.trim();
+    deck.updatedAt = new Date().toISOString();
+    for (const c of previewFlashcards) {
+      if (c.deckId === deckId) c.deckName = deck.name;
+    }
+    return {ok: true, data: {...deck}};
+  },
+  deleteFlashcardDeckAction: async (deckId) => {
+    await wait();
+    const idx = previewDecks.findIndex((d) => d.id === deckId);
+    if (idx === -1) return {ok: false, message: 'Deck not found.'};
+    previewDecks.splice(idx, 1);
+    for (let i = previewFlashcards.length - 1; i >= 0; i--) {
+      if (previewFlashcards[i].deckId === deckId) previewFlashcards.splice(i, 1);
+    }
+    return {ok: true, data: {deleted: true, deckId}};
+  },
+  createFlashcardAction: async (input) => {
+    await wait();
+    const now = new Date().toISOString();
+    const today = now.slice(0, 10);
+    let deck = input.deckId
+      ? previewDecks.find((d) => d.id === input.deckId)
+      : previewDecks.find((d) => d.name.toLowerCase() === (input.deckName || 'General').trim().toLowerCase());
+    if (!deck) {
+      deck = {
+        id: crypto.randomUUID(),
+        name: (input.deckName || 'General').trim(),
+        totalCards: 0,
+        dueCards: 0,
+        createdAt: now,
+        updatedAt: now,
+      };
+      previewDecks.push(deck);
+    }
+    const card: FlashcardItem = {
+      id: crypto.randomUUID(),
+      deckId: deck.id,
+      deckName: deck.name,
+      cardType: input.cardType,
+      front: input.front.trim(),
+      back: (input.back ?? '').trim(),
+      sourceItemId: input.sourceItemId ?? null,
+      sourceSubject: input.sourceSubject ?? null,
+      sourceTitle: input.sourceTitle ?? null,
+      intervalDays: 0,
+      dueOn: today,
+      reps: 0,
+      lapses: 0,
+      lastReviewedAt: null,
+      createdAt: now,
+      updatedAt: now,
+    };
+    previewFlashcards.unshift(card);
+    const deckCards = previewFlashcards.filter((c) => c.deckId === deck!.id);
+    deck.totalCards = deckCards.length;
+    deck.dueCards = deckCards.filter((c) => c.dueOn <= today).length;
+    const itemCardCount = input.sourceItemId
+      ? previewFlashcards.filter((c) => c.sourceItemId === input.sourceItemId).length
+      : 0;
+    return {ok: true, data: {card, deck: {...deck}, itemCardCount}};
+  },
+  updateFlashcardAction: async (input) => {
+    await wait();
+    const card = previewFlashcards.find((c) => c.id === input.cardId);
+    const deck = previewDecks.find((d) => d.id === input.deckId);
+    if (!card || !deck) return {ok: false, message: 'Flashcard not found.'};
+    card.deckId = deck.id;
+    card.deckName = deck.name;
+    card.cardType = input.cardType;
+    card.front = input.front.trim();
+    card.back = (input.back ?? '').trim();
+    card.updatedAt = new Date().toISOString();
+    return {ok: true, data: {...card}};
+  },
+  deleteFlashcardAction: async (cardId) => {
+    await wait();
+    const idx = previewFlashcards.findIndex((c) => c.id === cardId);
+    if (idx === -1) return {ok: false, message: 'Flashcard not found.'};
+    previewFlashcards.splice(idx, 1);
+    return {ok: true, data: {deleted: true, cardId}};
+  },
+  listFlashcardsAction: async (input = {}) => {
+    await wait();
+    const today = new Date().toISOString().slice(0, 10);
+    const q = (input.query ?? '').trim().toLowerCase();
+    const filtered = previewFlashcards.filter((c) => {
+      if (input.deckId && c.deckId !== input.deckId) return false;
+      if (input.dueOnly && c.dueOn > today) return false;
+      if (q && !c.front.toLowerCase().includes(q) && !c.back.toLowerCase().includes(q) && !c.deckName.toLowerCase().includes(q)) {
+        return false;
+      }
+      return true;
+    });
+    const offset = input.offset ?? 0;
+    const limit = input.limit ?? 100;
+    const page = filtered.slice(offset, offset + limit);
+    return {ok: true, data: {cards: page, totalMatching: filtered.length, hasMore: offset + page.length < filtered.length}};
+  },
+  reviewFlashcardAction: async (cardId, rating) => {
+    await wait();
+    const card = previewFlashcards.find((c) => c.id === cardId);
+    if (!card) return {ok: false, message: 'Flashcard not found.'};
+    const nextInterval = previewFlashcardIntervalDays(card.intervalDays, card.reps, rating);
+    const due = new Date();
+    due.setDate(due.getDate() + nextInterval);
+    card.intervalDays = nextInterval;
+    card.dueOn = due.toISOString().slice(0, 10);
+    card.reps = rating === 'again' ? 0 : card.reps + 1;
+    if (rating === 'again') card.lapses += 1;
+    card.lastReviewedAt = new Date().toISOString();
+    return {
+      ok: true,
+      data: {
+        id: card.id,
+        deckId: card.deckId,
+        intervalDays: card.intervalDays,
+        dueOn: card.dueOn,
+        reps: card.reps,
+        lapses: card.lapses,
+        lastReviewedAt: card.lastReviewedAt,
+      },
+    };
   },
 };

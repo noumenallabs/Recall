@@ -2,6 +2,8 @@
 
 import {memo, useState, type KeyboardEvent, type RefObject} from 'react';
 import type {MockReviewItem, MockReviewOutcome} from '../../lib/traps';
+import {Button} from '../ui/Button';
+import {NumberField} from '../ui/Field';
 import {cx} from '../ui/cx';
 
 const OUTCOME_ARIA: Record<MockReviewOutcome, string> = {
@@ -70,10 +72,10 @@ export const ReviewPalette = memo(function ReviewPalette({
       ) : null}
 
       <div className="mp-review-palette__jump" role="search" aria-label="Jump to question number">
-        <input
+        <NumberField
           ref={jumpInputRef}
-          type="number"
-          inputMode="numeric"
+          label="Jump to question number"
+          hideLabel
           min={1}
           max={maxQuestionNumber}
           value={jumpText}
@@ -83,16 +85,15 @@ export const ReviewPalette = memo(function ReviewPalette({
           }}
           onKeyDown={handleJumpKeyDown}
           placeholder="Jump to Q#"
-          aria-label="Jump to question number"
-          className="mp-review-palette__input ui-num"
+          aria-invalid={jumpError ? true : undefined}
+          className="ui-num"
         />
-        <button
-          type="button"
-          className="mp-review-palette__go"
+        <Button
+          variant="secondary"
           onClick={submitJump}
         >
           Go
-        </button>
+        </Button>
       </div>
       {jumpError ? (
         <p className="mp-review-palette__error ui-small" role="alert">
@@ -104,7 +105,12 @@ export const ReviewPalette = memo(function ReviewPalette({
         <span><i className="mp-review-palette__dot" data-outcome="wrong" /> Wrong</span>
         <span><i className="mp-review-palette__dot" data-outcome="skipped" /> Skipped</span>
         <span><i className="mp-review-palette__dot" data-outcome="correct" /> Correct</span>
-        <span><strong className="mp-review-palette__star">*</strong> Marked</span>
+        <span>
+          <i className="mp-review-palette__dot" data-outcome="marked">
+            <span className="mp-review-palette__dot-flag">*</span>
+          </i>
+          Marked
+        </span>
       </div>
 
       {items.length === 0 ? (
@@ -126,7 +132,7 @@ export const ReviewPalette = memo(function ReviewPalette({
               <li key={item.itemIndex}>
                 <button
                   type="button"
-                  className="mp-review-palette__tile ui-num"
+                  className="mp-review-palette__tile ui-tactile ui-num"
                   data-outcome={item.outcome}
                   data-match={isMatch ? 'true' : 'false'}
                   data-current={isCurrent ? 'true' : undefined}
@@ -135,8 +141,8 @@ export const ReviewPalette = memo(function ReviewPalette({
                   aria-label={ariaParts.join(', ')}
                   onClick={() => onJump(item.itemIndex)}
                 >
-                  {qNum}
-                  {item.marked ? <span aria-hidden="true">*</span> : null}
+                  <span>{qNum}</span>
+                  {item.marked ? <span className="mp-review-palette__flag" aria-hidden="true">*</span> : null}
                 </button>
               </li>
             );

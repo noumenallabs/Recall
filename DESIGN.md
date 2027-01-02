@@ -22,6 +22,7 @@ Single source of truth for the student app and the review desk. Matches `app/glo
 
 - **Serif (`--font-serif`, also `--font-display`):** Source Serif 4 variable (`wght` + `opsz`, `font-optical-sizing: auto`; normal face preloaded, true italic face loaded on demand via `--font-serif-italic` with `preload: false` and `display: 'swap'`). `700` for student H1 via `--text-h1` (26px mobile, 28px at `>=960px`, `-0.015em`), section headings 17–18px, and big numerals; `400`/`600` for question stems 18.5px/1.45 and options 15–16.5px. Display exceptions: `.land-h1` (public landing page marketing hero, `clamp(36px, 5vw, 58px)`) and `.intro h1` (review desk heading, `39px`).
 - **Question prose measure:** clinical stems and rationales (`.q2-stem`, `.q2-why`, `.student-stem`, `.student-rationale`) cap line length at `max-width: 65ch` with `text-wrap: pretty`.
+- **Scaled reading typography (`--reading-scale`):** `data-text-size="s"` (`0.9`), `"m"` (`1`), and `"l"` (`1.15`) scale every student clinical reading surface through semantic `--text-*-scaled` tokens (`--text-core-scaled`, `--text-trap-label-scaled`, `--text-stem-scaled`, `--text-option-scaled`, `--text-body-scaled`, `--text-base-scaled`, `--text-sm-scaled`, and `--text-meta-scaled`, each defined as `calc(var(--text-*) * var(--reading-scale, 1))`). Clinical prose rules (study cards, question stems/options/explanations, personal notes, lab references, contrast tables/tells, saved stems, and trap rationales) must consume `var(--text-*-scaled)` rather than raw pixel sizes or inline `calc(...)`; UI chrome (app bars, navigation, buttons, badges, progress counters) stays unscaled so `56px` focus headers and `44px` touch targets remain stable. `/kit` exposes an `S` / `M` / `L` toggle alongside the theme switcher for visual QA.
 - **UI (`--font-ui`):** platform system UI stack (`-apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, system-ui, sans-serif`) for body 15px, meta 13px `--ink-2`, and caps labels 12px 700 tracking `.06em`.
 - **Examiner pen (`--font-hand`):** Caveat 700, used strictly for short handwritten marks (verdicts, trap counts, circled win marks, "Cleared").
 - Numerals that compare (rates, counts, progress) use `font-variant-numeric: tabular-nums`. Nothing interactive is smaller than 14px. Use these sizes; the design check caps off-scale `font-size` values at today's count.
@@ -57,7 +58,11 @@ All colours come from CSS variables in `app/globals.css`. No hard-coded hex, `rg
 | `--chart-unseen` | `var(--control-border)` | `var(--control-border)` | unseen concept matrix cells and legend swatches (≥ 3:1 on `--surface`) |
 | `--scrim` | `rgb(21 23 28 / .5)` | `rgb(0 0 0 / .6)` | behind sheets, dialogs and the home tour spotlight |
 
-High-contrast overrides are defined in `app/globals.css` under `@media (prefers-contrast: more)`.
+High-contrast overrides are defined in `app/globals.css` under `@media (prefers-contrast: more)` and mirrored onto `[data-contrast="more"]` so `/kit` can preview real high-contrast tokens without changing OS settings. Dark values keep exact parity between `[data-theme="dark"]` and `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) }`. In both light and dark high-contrast modes:
+- `--rule` row dividers and progress bar tracks achieve ≥ 3.0:1 contrast on `--bg`, `--surface`, and `--surface-2` (alongside `--control-border`, `--chart-hold`, and `--chart-unseen`).
+- Semantic status and chart foregrounds (`--ok`/`--ok-soft`, `--trap`/`--trap-soft`, `--accent`/`--accent-soft`, `--pen`, `--ink-blue`, `--chart-right`, `--chart-wrong`) achieve ≥ 7.0:1 (WCAG AAA) contrast on their soft fills and `--surface` while preserving `--accent-ink`, `--pen-ink`, and `--ink-blue-soft` legibility.
+- Dark high-contrast `--surface` and `--surface-2` step cleanly above `--bg` in luminance, and `--shadow-1`, `--shadow-sheet`, and `--shadow-pop` add crisp 1px hairline rings (`var(--line)` / `var(--line-strong)`) so elevated cards, sheets, and popovers separate clearly without altering default themes or subject mark identity hues.
+- `tests/design-tokens.test.mjs` enforces all high-contrast WCAG ratios, surface steps, elevation rings, and dark/system-dark token parity.
 
 Forced-colors and Windows High Contrast overrides live in `app/styles/forced-colors.css`, imported last in `app/layout.tsx` (after `app/styles/redesign-screens.css`) so rules win via natural cascade without `!important`. All rules are wrapped inside `@media (forced-colors: active)` and use only standard CSS system color keywords (`Canvas`, `CanvasText`, `Highlight`, `HighlightText`, `ButtonText`, `ButtonBorder`, `LinkText`) to preserve toggle switches, active navigation underlines, selected/graded cards and options, progress bars, and due treemap tiles while keeping default light, dark, and `prefers-contrast: more` themes unchanged. Avoid `forced-color-adjust: none` on containers or text elements.
 
@@ -98,7 +103,7 @@ Each subject has one mark: a Lucide glyph in the subject's own colour with a sho
 - **Stacking (`--z-*`):** `--z-base` (1), `--z-sticky` (10), `--z-nav` (20), `--z-popover` (30), `--z-modal` (40), `--z-tour` (80). No raw `z-index` values in student CSS.
 - **Motion:** `--dur-fast` 80ms (tactile press feedback on tabs and options), `--dur-base` 150ms (progress fills, switches, chevrons, sheets, toasts, disclosures, and rationale reveals), `--dur-slow` 200ms (home tour spotlight movement), paired with `--ease-out` (`cubic-bezier(.2,.7,.2,1)`). Student stylesheets animate only `transform` and `opacity` — with narrowly scoped exceptions for discrete top-layer dialog properties (`display`, `overlay`) on `.ui-sheet` / `.ui-sheet::backdrop` and feature-gated disclosure sizing (`block-size`, `content-visibility`) on `::details-content` — and resolve immediately under `prefers-reduced-motion: reduce`; `tests/design-tokens.test.mjs` guards both rules.
 - **Mobile app bar:** 52px tall, serif 21px wordmark on the left, persistent 44px utility icon buttons on the right (Settings gear on every non-focus route, plus optional Guide `?` button when enabled). Desktop uses `TopNav`.
-- **Focus header:** 56px tall, 44px close button (`Leave paper`, or `Leave baseline` in diagnostic mode), 4px segmented progress strip (switching to a continuous progress bar when `total > 25` in paged runs) with optional paged `runStatus` text and tabular `{n}/{total}` count, plus `ReadingControlsButton` and optional `ExamTools` (Labs/Calc) toggles on the right.
+- **Focus header:** 56px tall, 44px close button (`Leave paper`, or `Leave baseline` in diagnostic mode), 4px segmented progress strip (switching to a continuous progress bar when `total > 25` in paged runs) with optional paged `runStatus` text and tabular `{n}/{total}` count, plus `ReadingControlsButton` (which scales all clinical reading surfaces via `data-text-size` and `--text-*-scaled` tokens while keeping header chrome fixed) and optional `ExamTools` (Labs/Calc) toggles on the right.
 - **Touch targets:** 44px minimum on interactive controls.
 
 ## Desktop layout & breakpoints
@@ -127,7 +132,7 @@ Each subject has one mark: a Lucide glyph in the subject's own colour with a sho
 
 ## Component specs & states
 
-Live specimens for every primitive and chart live in `/kit`, and all 24 student routes live in `/preview/[screen]` (both gated behind `LOCAL_KIT=1`). `tests/design-tokens.test.mjs` fails the build if any `components/ui/*`, `components/student/charts/*`, or `app/(student)/**/page.tsx` file is unregistered or missing from `DESIGN.md`.
+Live specimens for every primitive, chart, and shared Batch 14 student composite live in `/kit` (organized under `Tokens`, `Primitives`, `Charts`, `Composites`, and `Preview`), and all 24 student routes live in `/preview/[screen]` (both gated behind `LOCAL_KIT=1`). The `/kit` QA toolbar switches `Light`/`Dark` theme (`data-theme`), `S`/`M`/`L` reading text scale (`data-text-size`), and `Standard`/`High` contrast (`data-contrast="more"`) in place across all specimens. `tests/design-tokens.test.mjs` validates `app/kit/specimen-manifest.json` against `components/ui/*`, `components/student/charts/*`, and shared `components/student/*` composites, and fails the build if any primitive, chart, composite, or `app/(student)/**/page.tsx` route is unregistered or missing from `DESIGN.md`.
 
 ### UI primitives (`components/ui/*`)
 
@@ -143,11 +148,11 @@ Live specimens for every primitive and chart live in `/kit`, and all 24 student 
 | `ConfidenceStrip` | `ConfidenceStrip`, `formatIntervalDays` | 3-choice confidence selector (`sure`, `unsure`, `guess`) with optional interval previews; never submits grading. |
 | `DetailShell` | `DetailShell` | Shared Round 2 drill-down layout (`backHref`, `backLabel`, `title`, optional `subject` with `SubjectMark`, `kicker`, `tags`, `subtitle`, `action`, `width`: `narrow` 760px / `wide` 1040px); 44px back link with left chevron. |
 | `EmptyState` | `EmptyState` | `title`, `body`, optional `action` button. |
-| `Field` | `TextField`, `NumberField`, `DateField`, `SelectField` | `label`, `hint`, `error`, native validation and 44px+ input targets. |
+| `Field` | `TextField`, `NumberField`, `DateField`, `SelectField`, `TextareaField` | `label`, `hideLabel`, `hint`, `error`, ref forwarding, native validation, and 44px+ input targets. |
 | `FileUploadButton` | `FileUploadButton` | Hidden `<input type="file">` triggered by `Button` (`accept`, `inputId`, `onFileSelect`, `loading`, `disabled`). |
 | `LiveRegion` | `LiveRegionProvider`, `useAnnouncer` | Always-mounted visually hidden polite (`role="status"`) and assertive (`role="alert"`) screen-reader live regions with debounced re-announcement. |
 | `OptionButton` | `OptionButton` | `letter`, `state`: `idle`, `selected`, `correct`, `wrong`, `dimmed`; `compact` modifier for dense review lists. |
-| `Palette` | `Palette` | Mock question navigator with `all`/`marked`/`unanswered` filter chips and `unanswered`/`answered`/`marked`/`current` cell states. |
+| `Palette` | `Palette`, `getPaletteItemState` | Question navigator with `all`/`not-visited`/`not-answered`/`marked`/`answered-marked` filter chips, `not-visited`/`not-answered`/`answered`/`marked`/`answered-marked` cell states (`--ring-current` on current), 20px mini-tile legend in a `--surface-2` tray, and `showFilters`/`showMarked`/`compact` props. |
 | `PendingLink` | `PendingLink` | Next.js `Link` wrapper reading `useLinkStatus()` to render an inline spinner (`compact`) and set `aria-busy` while navigation is pending. |
 | `Progress` | `Progress` | Accessible progress bar (`label`, `value` 0–100) with 150ms `--ease-out` width transition. |
 | `PwaManager` | `PwaManager` | Service worker registration, offline banner, and 3rd-session install prompt; supports `previewState` (`offline`/`install`) in `/kit`. |
@@ -155,7 +160,7 @@ Live specimens for every primitive and chart live in `/kit`, and all 24 student 
 | `ReviewBadge` | `ReviewBadge` | Provenance status badge indicating review state. |
 | `SegmentedTabs` | `SegmentedTabs` | Segmented control supporting `mode`: `tablist`, `radiogroup`, or `nav` links, `size`: `default`/`compact`, optional `count`, and roving keyboard navigation. |
 | `ShareBar` | `ShareBar` | Horizontal percentage bar (`percent`, `isCorrect`, `isPicked`) showing peer option distribution. |
-| `Sheet` | `Sheet` | Modal bottom sheet (`open`, `onClose`, `title`) with `--scrim` backdrop and `--shadow-sheet`. |
+| `Sheet` | `Sheet` | Modal bottom sheet (`open`, `onClose`, `beforeClose`, `title`, `leading`, `children`, `className`, `dataExamTool`, `fallbackFocusSelector`) with `--scrim` backdrop and `--shadow-sheet`. |
 | `Skeleton` | `Skeleton`, `SkeletonContainer` | `aria-hidden` loading placeholder (`width`, `height`, `radius`: `sm`/`md`/`pill`/`circle`) paired with `role="status"` `SkeletonContainer`. |
 | `Stat` | `Stat` | Tabular display numeral (`label`, `value`, `delta`, `tone`: `default`/`trap`). |
 | `SubjectMark` | `SubjectMark` | Decorative Lucide glyph + pen stroke in `--subject-*` colour (`size`: 18, 34, 56). |

@@ -274,9 +274,9 @@ test('HighlightableStem exposes keyboard and single-pointer highlight controls w
   const headingIdx = src.indexOf('{withHeading(textBodyNode)}');
   assert.ok(toolbarIdx > 0 && hintIdx > toolbarIdx && headingIdx > hintIdx);
 
-  // Neither QuestionView nor ServerMockFlow wraps HighlightableStem inside an outer <h2>.
+  // Neither QuestionView nor MockExamRunner wraps HighlightableStem inside an outer <h2>.
   const qv = readFileSync(new URL('../components/student/QuestionView.tsx', import.meta.url), 'utf8');
-  const mockFlow = readFileSync(new URL('../components/student/ServerMockFlow.tsx', import.meta.url), 'utf8');
+  const mockFlow = readFileSync(new URL('../components/student/MockExamRunner.tsx', import.meta.url), 'utf8');
   assert.doesNotMatch(qv, /<h2[^>]*>(?:(?!<\/h2>)[\s\S])*?<HighlightableStem/);
   assert.doesNotMatch(mockFlow, /<h2[^>]*>(?:(?!<\/h2>)[\s\S])*?<HighlightableStem/);
   assert.match(qv, /<HighlightableStem[\s\S]*?headingClassName="student-stem q2-stem"[\s\S]*?headingRef=\{stemRef\}[\s\S]*?headingTabIndex=\{-1\}[\s\S]*?stemLabel=\{stemLabel\}/);
@@ -285,6 +285,36 @@ test('HighlightableStem exposes keyboard and single-pointer highlight controls w
   assert.match(src, /hasOpenModal\(/);
   assert.match(src, /isReadingPopoverFocused\(/);
   assert.match(src, /isModalOrToolTarget\(/);
+});
+
+test('HighlightableStem rationale variant uses a block wrapper with footer toolbar and canonical popover tokens', () => {
+  const src = readFileSync(new URL('../components/student/HighlightableStem.tsx', import.meta.url), 'utf8');
+  const qv = readFileSync(new URL('../components/student/QuestionView.tsx', import.meta.url), 'utf8');
+  const mr = readFileSync(new URL('../components/student/MockReviewClient.tsx', import.meta.url), 'utf8');
+  const css = readFileSync(new URL('../app/globals.css', import.meta.url), 'utf8');
+
+  // Neither QuestionView nor MockReviewClient nests HighlightableStem inside a <p>.
+  assert.doesNotMatch(qv, /<p[^>]*>(?:(?!<\/p>)[\s\S])*?<HighlightableStem/);
+  assert.doesNotMatch(mr, /<p[^>]*>(?:(?!<\/p>)[\s\S])*?<HighlightableStem/);
+  assert.match(qv, /variant="rationale"[\s\S]*?prefix=\{<strong>Why \{letter\(index\)\}\.<\/strong>\}/);
+  assert.match(mr, /variant="rationale"[\s\S]*?prefix=\{<strong>\{isKey \? `Why \$\{letter\(i\)\}\.` : `Why not \$\{letter\(i\)\}\.`\}<\/strong>\}/);
+
+  // HighlightableStem wraps rationale prose in <p className="mp-stem-rationale-text"> inside a block <div>.
+  assert.match(src, /<p className="mp-stem-rationale-text">/);
+  assert.doesNotMatch(src, /const Wrap = isRationale \? 'span' : 'div'/);
+
+  // CSS promotes rationale wrapper and toolbar to block/flex, uses --shadow-pop, and color-mix() on primary hovers.
+  assert.match(css, /\.mp-stem-wrap--rationale\s*\{[^}]*display:\s*block;/);
+  assert.match(css, /\.mp-stem-toolbar--rationale\s*\{[^}]*display:\s*flex;/);
+  assert.match(css, /\.mp-sel-bar\s*\{[^}]*box-shadow:\s*var\(--shadow-pop\);/);
+  assert.match(
+    css,
+    /\.mp-stem-note-btn:hover\s*\{[^}]*background:\s*color-mix\(in srgb, var\(--accent\) 88%, var\(--accent-ink\)\);/,
+  );
+  assert.match(
+    css,
+    /\.mp-sel-bar__btn--primary:hover\s*\{[^}]*background:\s*color-mix\(in srgb, var\(--accent\) 88%, var\(--accent-ink\)\);/,
+  );
 });
 
 test('open modals and active highlight mode suppress review and practice question shortcuts', () => {

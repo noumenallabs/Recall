@@ -4,12 +4,12 @@ import {readFileSync} from 'node:fs';
 
 const src = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 
-test('ServerMockFlow isolates 1 Hz countdown state in MockCountdownTimer', () => {
-  const file = src('components/student/ServerMockFlow.tsx');
+test('MockExamRunner isolates 1 Hz countdown state in MockCountdownTimer', () => {
+  const file = src('components/student/MockExamRunner.tsx');
   const timerStart = file.indexOf('export function MockCountdownTimer');
-  const flowStart = file.indexOf('export function ServerMockFlow');
+  const flowStart = file.indexOf('export function MockExamRunner');
   assert.ok(timerStart !== -1, 'MockCountdownTimer must be defined');
-  assert.ok(flowStart !== -1 && flowStart > timerStart, 'ServerMockFlow must follow MockCountdownTimer');
+  assert.ok(flowStart !== -1 && flowStart > timerStart, 'MockExamRunner must follow MockCountdownTimer');
 
   const timerSrc = file.slice(timerStart, flowStart);
   const flowSrc = file.slice(flowStart);
@@ -38,8 +38,8 @@ test('ServerMockFlow isolates 1 Hz countdown state in MockCountdownTimer', () =>
   assert.match(flowSrc, /<MockCountdownTimer[\s\S]*key=\{`\$\{session\.sessionId\}-\$\{activeSection\.index\}`\}/);
 });
 
-test('ServerMockFlow passes a stable onSelect callback to a memoized Palette', () => {
-  const flowFile = src('components/student/ServerMockFlow.tsx');
+test('MockExamRunner passes a stable onSelect callback to a memoized Palette', () => {
+  const flowFile = src('components/student/MockExamRunner.tsx');
   assert.match(flowFile, /import \{[^}]*\bPalette\b[^}]*\} from '\.\.\/ui\/Palette'/);
   assert.doesNotMatch(flowFile, /<Palette[\s\S]*onSelect=\{\([^)]*\)\s*=>/);
   assert.match(flowFile, /<Palette[\s\S]*items=\{paletteItems\}[\s\S]*onSelect=\{setCurrentIndex\}/);
@@ -51,10 +51,10 @@ test('ServerMockFlow passes a stable onSelect callback to a memoized Palette', (
   assert.match(uiIndex, /export \{Palette\} from '\.\/Palette'/);
 });
 
-test('ServerMockFlow defines palette answered state strictly by selected options and marks confidence optional', () => {
-  const flowFile = src('components/student/ServerMockFlow.tsx');
+test('MockExamRunner defines palette answered state strictly by selected options and marks confidence optional', () => {
+  const flowFile = src('components/student/MockExamRunner.tsx');
   const paletteItemsMatch = flowFile.match(/const paletteItems = useMemo\(\(\) => \{[\s\S]*?\}, \[activeSection, currentIndex, items\]\);/);
-  assert.ok(paletteItemsMatch, 'paletteItems memo must exist in ServerMockFlow');
+  assert.ok(paletteItemsMatch, 'paletteItems memo must exist in MockExamRunner');
   const paletteItemsBlock = paletteItemsMatch[0];
 
   assert.match(paletteItemsBlock, /answered:\s*it\.selectedIndices\.length > 0,/);
@@ -72,8 +72,8 @@ test('ServerMockFlow defines palette answered state strictly by selected options
   );
 });
 
-test('ServerMockFlow uses sticky telemetry bar, .q2-stem, sticky desktop palette rail, and .msheet-table results', () => {
-  const flow = src('components/student/ServerMockFlow.tsx');
+test('MockExamRunner uses sticky telemetry bar, .q2-stem, sticky desktop palette rail, and .msheet-table results', () => {
+  const flow = src('components/student/MockExamRunner.tsx');
   assert.match(flow, /<HighlightableStem[\s\S]*?stem=\{item\.stem\}[\s\S]*?headingClassName="q2-stem"/);
   assert.doesNotMatch(flow, /<h2[^>]*>\s*<HighlightableStem/);
   assert.doesNotMatch(flow, /className="student-stem"/);
@@ -136,8 +136,8 @@ test('MockReviewClient pins filter bar, separates cards with content-visibility,
   assert.match(css, /\.mp-review-card\s*\{[^}]*content-visibility:\s*auto;[^}]*contain-intrinsic-size:/);
 });
 
-test('ServerMockFlow passes visited into paletteItems and reports Not Visited and Answered & Marked counts', () => {
-  const flow = src('components/student/ServerMockFlow.tsx');
+test('MockExamRunner passes visited into paletteItems and reports Not Visited and Answered & Marked counts', () => {
+  const flow = src('components/student/MockExamRunner.tsx');
   assert.match(flow, /visited:\s*it\.visited \|\| it\.itemIndex === currentIndex/);
   assert.match(flow, /const opening = itemsRef\.current\[currentIndex\];\s*if \(opening && !opening\.visited\)/);
   assert.match(flow, /notVisitedInSection/);
@@ -193,6 +193,55 @@ test('Palette uses mini-tile legend swatches, dashed not-answered borders, prese
   const savedFlag = css.match(/\.mp-palette__saved-flag\s*\{([^}]*)\}/);
   assert.ok(savedFlag, '.mp-palette__saved-flag must exist');
   assert.doesNotMatch(savedFlag[1], /\b(?:top|right)\s*:\s*-/, '.mp-palette__saved-flag must stay inset inside the tile');
+});
+
+test('FocusHeader desktop popover and mobile sheet unify on shared Palette without bespoke grid/legend CSS', () => {
+  const palette = src('components/ui/Palette.tsx');
+  assert.match(palette, /showMarked\?:\s*boolean;/);
+  assert.match(palette, /compact\?:\s*boolean;/);
+
+  const header = src('components/student/FocusHeader.tsx');
+  assert.equal((header.match(/<Palette\b/g) ?? []).length, 2, 'FocusHeader must render shared Palette in both popover and Sheet');
+  assert.match(header, /showMarked=\{false\}/);
+  assert.doesNotMatch(header, /q2-nav__grid|q2-nav__cell|q2-nav__legend|q2-nav__dot/);
+
+  const questionCss = src('app/styles/redesign-question.css');
+  assert.doesNotMatch(questionCss, /\.q2-nav__(?:grid|cell|legend|dot)\b/);
+});
+
+test('ReviewPalette and MockReviewClient compose Field and Button primitives with 20px mini-tile legend swatches', () => {
+  const reviewPalette = src('components/student/ReviewPalette.tsx');
+  assert.match(reviewPalette, /import \{Button\} from '\.\.\/ui\/Button'/);
+  assert.match(reviewPalette, /import \{NumberField\} from '\.\.\/ui\/Field'/);
+  assert.match(reviewPalette, /<NumberField[\s\S]*ref=\{jumpInputRef\}[\s\S]*hideLabel/);
+  assert.match(reviewPalette, /<Button[\s\S]*variant="secondary"/);
+  assert.match(reviewPalette, /data-outcome="marked"/);
+  assert.match(reviewPalette, /className="mp-review-palette__dot-flag"/);
+  assert.match(reviewPalette, /className="mp-review-palette__flag"/);
+  assert.doesNotMatch(reviewPalette, /mp-review-palette__(?:input|go|star)\b/);
+
+  const reviewClient = src('components/student/MockReviewClient.tsx');
+  assert.match(reviewClient, /import \{SelectField\} from '\.\.\/ui\/Field'/);
+  assert.equal((reviewClient.match(/<SelectField\b/g) ?? []).length, 2, 'MockReviewClient must render SelectField for section and subject filters');
+  assert.doesNotMatch(reviewClient, /mp-review-(?:select|clear|mobile-trigger)\b/);
+
+  const css = src('app/globals.css');
+  assert.doesNotMatch(css, /\.mp-review-palette__(?:input|go|star)\b/);
+  assert.doesNotMatch(css, /\.mp-review-(?:select|clear|mobile-trigger)\b/);
+  assert.match(
+    css,
+    /\.mp-review-palette__legend\s*\{[^}]*background:\s*var\(--surface-2\);/,
+    '.mp-review-palette__legend must use --surface-2 tray',
+  );
+  assert.match(
+    css,
+    /\.mp-review-palette__dot\s*\{[^}]*width:\s*20px;[^}]*height:\s*20px;[^}]*border-radius:\s*var\(--radius-s\);/,
+    '.mp-review-palette__dot must be a 20px rounded-square mini-tile',
+  );
+  assert.match(css, /\.mp-review-palette__dot\[data-outcome="wrong"\]\s*\{[^}]*background:\s*var\(--trap-soft\);[^}]*border-color:\s*var\(--pen\);/);
+  assert.match(css, /\.mp-review-palette__dot\[data-outcome="skipped"\]\s*\{[^}]*background:\s*var\(--surface-2\);[^}]*border-color:\s*var\(--control-border\);/);
+  assert.match(css, /\.mp-review-palette__dot\[data-outcome="correct"\]\s*\{[^}]*background:\s*var\(--ok-soft\);[^}]*border-color:\s*var\(--ok\);/);
+  assert.match(css, /\.mp-review-palette__dot\[data-outcome="marked"\]\s*\{/);
 });
 
 

@@ -24,6 +24,7 @@ import {ProgressView} from '../../../../components/student/ProgressView';
 import OnboardingFlow from '../../../../components/student/OnboardingFlow';
 import {GuideView} from '../../../../components/student/GuideView';
 import {SupportCenter} from '../../../../components/student/SupportCenter';
+import {parseBugReportCategory, sanitizeBugDigest, sanitizeBugRoute} from '../../../../lib/support';
 import {
   BankSkeleton,
   HomeSkeleton,
@@ -410,6 +411,12 @@ const MOCK_REVIEW_ITEMS: MockReviewItem[] = [
     itemId: '00000000-0000-4000-8000-000000000004',
     versionId: '11111111-0000-4000-8000-000000000004',
     sectionIndex: 0,
+    conceptId: 'FIX-a',
+    conceptSummary: {
+      title: 'Fixture concept A',
+      core: 'Fixture core takeaway: identify the primary anatomical branch before comparing proximal look-alikes.',
+      trap: 'Fixture trap: do not confuse the distal terminal branch with the proximal collateral trunk.',
+    },
     title: 'Fixture concept A',
     subject: 'Anatomy',
     stem: 'Fixture mock question 4: which placeholder option matches the verified key?',
@@ -429,12 +436,30 @@ const MOCK_REVIEW_ITEMS: MockReviewItem[] = [
     outcome: 'wrong',
     saved: true,
     note: "Remember: option A is the primary branch; do not confuse with option B's proximal course.",
+    optionShares: {
+      attempts: 1240,
+      correctPct: 54,
+      shares: [
+        {optionIndex: 0, picks: 670, pct: 54},
+        {optionIndex: 1, picks: 347, pct: 28},
+        {optionIndex: 2, picks: 136, pct: 11},
+        {optionIndex: 3, picks: 87, pct: 7},
+      ],
+    },
+    sources: [
+      {label: "Goodman & Gilman's Pharmacological Basis of Therapeutics", url: 'https://accessmedicine.mhmedical.com/'},
+      {label: "Harrison's Principles of Internal Medicine", url: 'https://accessmedicine.mhmedical.com/'},
+    ],
+    reviewBasis: 'clinician',
+    reviewedAt: '2026-12-14T00:00:00Z',
   },
   {
     itemIndex: 7,
     itemId: '00000000-0000-4000-8000-000000000008',
     versionId: '11111111-0000-4000-8000-000000000008',
     sectionIndex: 0,
+    conceptId: 'FIX-b',
+    conceptSummary: null,
     title: 'Fixture concept B',
     subject: 'Physiology',
     stem: 'Fixture mock question 8: which placeholder mechanism explains the reflex?',
@@ -827,7 +852,7 @@ function screen(name: string, query: Record<string, string | string[] | undefine
           <FocusHeader label="Mock review" exitHref="/mock" showTools={true} />
           <div className="mp-review-head">
             <h1 className="student-h1">Mock review</h1>
-            <LinkButton href="/mock/result/00000000-0000-4000-8000-000000000001" variant="secondary">
+            <LinkButton href="/mock/result/00000000-0000-4000-8000-000000000001" variant="secondary" className="ui-print-hide">
               Score report
             </LinkButton>
           </div>
@@ -1025,7 +1050,13 @@ function screen(name: string, query: Record<string, string | string[] | undefine
               Find quick answers or report an app, sync, or account issue.
             </p>
           </header>
-          <SupportCenter examMode="neetpg" sourceRoute="/settings" preview />
+          <SupportCenter
+            examMode="neetpg"
+            sourceRoute={sanitizeBugRoute(q('from')) ?? '/settings'}
+            initialCategory={parseBugReportCategory(q('category')) ?? undefined}
+            errorDigest={sanitizeBugDigest(q('digest'))}
+            preview
+          />
         </div>
       );
     default:

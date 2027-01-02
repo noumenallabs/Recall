@@ -1,6 +1,7 @@
 import type {Metadata} from 'next';
 import {AppBar} from '../../../components/ui/AppBar';
 import {SupportCenter} from '../../../components/student/SupportCenter';
+import {parseBugReportCategory, sanitizeBugDigest, sanitizeBugRoute} from '../../../lib/support';
 import {runAsStudent, studyProfile} from '../../../lib/traps';
 
 export const metadata: Metadata = {title: 'Help and Support'};
@@ -11,8 +12,9 @@ type Search = Promise<Record<string, string | string[] | undefined>>;
 export default async function SupportPage({searchParams}: {searchParams: Search}) {
   const [profile, params] = await Promise.all([runAsStudent(() => studyProfile()), searchParams]);
   const examMode = profile?.exam === 'inicet' ? 'inicet' : 'neetpg';
-  const rawFrom = params.from;
-  const sourceRoute = typeof rawFrom === 'string' && rawFrom.startsWith('/') ? rawFrom : null;
+  const sourceRoute = sanitizeBugRoute(params.from);
+  const initialCategory = parseBugReportCategory(params.category) ?? undefined;
+  const errorDigest = sanitizeBugDigest(params.digest);
 
   return (
     <main id="main-content" tabIndex={-1} className="student-main support-page">
@@ -30,7 +32,12 @@ export default async function SupportPage({searchParams}: {searchParams: Search}
             Find quick answers or report an app, sync, or account issue.
           </p>
         </header>
-        <SupportCenter examMode={examMode} sourceRoute={sourceRoute} />
+        <SupportCenter
+          examMode={examMode}
+          sourceRoute={sourceRoute}
+          initialCategory={initialCategory}
+          errorDigest={errorDigest}
+        />
       </div>
     </main>
   );

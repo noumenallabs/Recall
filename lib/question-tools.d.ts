@@ -129,3 +129,18 @@ export function appendNoteSnippet(
   maxLength?: number,
 ): {nextNote: string; status: AppendNoteStatus};
 
+export const MAX_HIGHLIGHT_BATCH: number;
+
+export function chunkHighlightBatchEntries<T>(entries: readonly T[], maxBatchSize?: number): T[][];
+
+export function flushMockSessionHighlights(input: {
+  storage: Pick<Storage, 'getItem'> | null | undefined;
+  sessionId: string;
+  items: readonly {itemId: string; versionId?: string | null; stem: string}[];
+  saveBatch: (
+    entries: {itemId: string; versionId: string; stem: TextRange[]; rationales: Record<string, TextRange[]>}[],
+    options: {merge: boolean},
+  ) => Promise<{ok: boolean} | null | undefined>;
+  waitMs?: number;
+}): Promise<{saved: boolean; count: number; timedOut: boolean}>;
+

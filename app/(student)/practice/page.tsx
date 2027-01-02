@@ -1,4 +1,5 @@
 import {Suspense} from 'react';
+import Link from 'next/link';
 import type {Metadata} from 'next';
 import {daily, dailyExtra, errorCode, home, mockMissesSet, practiceItem, queueSet, recheckDroppedSet, runAsStudent, studyProfile, SUBJECTS, type QueueName} from '../../../lib/traps';
 import {findNextStudyDay} from '../../../lib/countdown-planner.mjs';
@@ -15,7 +16,7 @@ import {QuizFlow} from '../../../components/student/QuizFlow';
 import {ClearOfflineDailyPack} from '../../../components/student/ClearOfflineDailyPack';
 import {FocusHeader} from '../../../components/student/FocusHeader';
 import {EmptyFocusScreen} from '../../../components/student/EmptyFocusScreen';
-import {StoredReconnectSyncSummary} from '../../../components/student/ReconnectSyncSummary';
+import {StoredReconnectSyncSummary} from '../../../components/student/StoredReconnectSyncSummary';
 import {PracticeSkeleton} from '../../../components/student/LoadingSkeletons';
 import {LinkButton} from '../../../components/ui/Button';
 import {formatDay, plural} from '../../../components/student/format';
@@ -91,6 +92,8 @@ async function PracticeContent({params}: {params: PracticeParams}) {
         origin={{href: '/settings/reports', label: 'Back to your reports'}}
         guestMode={guestMode}
         allowSignIn={allowSignIn}
+        isAnonymous={isAnonymous}
+        canUpgradeEmail={canUpgradeEmail}
       />
     );
   }
@@ -156,6 +159,8 @@ async function PracticeContent({params}: {params: PracticeParams}) {
         origin={back}
         guestMode={guestMode}
         allowSignIn={allowSignIn}
+        isAnonymous={isAnonymous}
+        canUpgradeEmail={canUpgradeEmail}
       />
     );
   }
@@ -230,6 +235,7 @@ async function PracticeContent({params}: {params: PracticeParams}) {
         <div className="student-cta-group">
           <LinkButton href="/settings" size="lg" className="student-cta">Adjust daily caps</LinkButton>
           <LinkButton href="/practice?extra=1" variant="secondary" size="lg" className="student-cta">Extra practice</LinkButton>
+          <LinkButton href="/bank?preset=cram" variant="ghost" size="lg" className="student-cta">Cram upcoming reviews</LinkButton>
         </div>
       </div>
     );
@@ -270,6 +276,7 @@ async function PracticeContent({params}: {params: PracticeParams}) {
         <div className="student-cta-group">
           <LinkButton href="/" size="lg" className="student-cta">Back to home</LinkButton>
           <LinkButton href="/practice?extra=1" variant="secondary" size="lg" className="student-cta">Extra practice</LinkButton>
+          <LinkButton href="/bank?preset=cram" variant="ghost" size="lg" className="student-cta">Cram upcoming reviews</LinkButton>
           <LinkButton href="/progress#planner" variant="ghost" size="lg" className="student-cta">Manage schedule</LinkButton>
         </div>
       </div>
@@ -309,21 +316,28 @@ async function PracticeContent({params}: {params: PracticeParams}) {
         <div className="student-cta-group">
           <LinkButton href="/" size="lg" className="student-cta">Done for today</LinkButton>
           <LinkButton href="/practice?extra=1" variant="secondary" size="lg" className="student-cta">Extra practice</LinkButton>
+          <LinkButton href="/bank?preset=cram" variant="ghost" size="lg" className="student-cta">Cram upcoming reviews</LinkButton>
         </div>
       </div>
     );
   }
   if (set.items.length === 0) {
+    const prof = await studyProfile().catch(() => null);
+    const hasFocus = Boolean(prof?.focusSubjects && prof.focusSubjects.length > 0);
     return (
       <>
         {!extra ? <ClearOfflineDailyPack /> : null}
         <EmptyFocusScreen
           bare
           label={extra ? 'Extra practice' : 'Today’s paper'}
-          title="Nothing to practise right now."
-          body="New questions appear once they pass review, and questions you’ve answered come back when they’re due."
-          actionHref="/"
-          actionLabel="Back to home"
+          title={hasFocus ? 'No more unseen questions in your focus subjects.' : 'Nothing to practise right now.'}
+          body={
+            hasFocus
+              ? 'You’ve worked through the available questions in your selected focus subjects. Remaining subjects can be enabled in Settings.'
+              : 'New questions appear once they pass review, and questions you’ve answered come back when they’re due.'
+          }
+          actionHref={hasFocus ? '/settings#focus-subjects' : '/'}
+          actionLabel={hasFocus ? 'Edit focus subjects' : 'Back to home'}
         >
           <StoredReconnectSyncSummary />
         </EmptyFocusScreen>
@@ -331,16 +345,24 @@ async function PracticeContent({params}: {params: PracticeParams}) {
     );
   }
   return (
-    <QuizFlow
-      mode="daily"
-      extra={extra}
-      items={set.items}
-      answeredBefore={extra ? 0 : set.doneToday}
-      guestMode={guestMode}
-      allowSignIn={allowSignIn}
-      isAnonymous={isAnonymous}
-      canUpgradeEmail={canUpgradeEmail}
-    />
+    <>
+      {set.focusShortfall ? (
+        <div className="student-notice" role="status">
+          Serving all available questions from your focus subjects first.{' '}
+          <Link href="/settings#focus-subjects">Enable remaining subjects in Settings</Link>
+        </div>
+      ) : null}
+      <QuizFlow
+        mode="daily"
+        extra={extra}
+        items={set.items}
+        answeredBefore={extra ? 0 : set.doneToday}
+        guestMode={guestMode}
+        allowSignIn={allowSignIn}
+        isAnonymous={isAnonymous}
+        canUpgradeEmail={canUpgradeEmail}
+      />
+    </>
   );
 }
 

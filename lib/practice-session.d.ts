@@ -104,3 +104,28 @@ export function deferPracticeItem<M extends string>(opts: {
   announcePolite: (message: string) => void;
   onSuccess: (meta: DeferActionMeta) => Promise<void> | void;
 }): Promise<boolean>;
+
+export type StoredReportDraft = {
+  versionId: string;
+  draft: {kind: string; note: string};
+};
+
+export function hasUnsavedNoteDraft(draftText: string | null | undefined, savedNote: string | null | undefined): boolean;
+
+export function hasUnsavedReportDraft(
+  entry: StoredReportDraft | null | undefined,
+  expectedVersionId?: string | null,
+): boolean;
+
+export function getUnsavedDraftItemIds(state: {
+  noteDraftsByItemId: Readonly<Record<string, string | undefined>>;
+  reportDraftsByItemId: Readonly<Record<string, StoredReportDraft | undefined>>;
+  notesByItemId: Readonly<Record<string, string | null | undefined>>;
+}): string[];
+
+export function shouldGuardPracticeAction(input: {
+  scope: 'card' | 'session';
+  hasActiveDraft: boolean;
+  unsavedDraftItemIds: ReadonlyArray<string>;
+}): boolean;
+

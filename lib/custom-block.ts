@@ -28,6 +28,10 @@ export function isValidCustomDuration(minutes: unknown): minutes is number {
   return typeof minutes === 'number' && Number.isInteger(minutes) && minutes >= 1 && minutes <= 240;
 }
 
+export function isValidOptionalCustomDuration(minutes: unknown): minutes is number | null | undefined {
+  return minutes === null || minutes === undefined || isValidCustomDuration(minutes);
+}
+
 export function formatPacePerQuestion(durationMinutes: number, questionCount: number): string {
   if (questionCount <= 0) return '0';
   return (durationMinutes / questionCount).toFixed(2);

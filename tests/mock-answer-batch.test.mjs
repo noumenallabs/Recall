@@ -4,8 +4,11 @@ import {readdir, readFile} from 'node:fs/promises';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import {
+  canProceedPastFlushFailure,
   clearMockDraftBackup,
   createMockAnswerFlusher,
+  isMockDeadlineError,
+  isTerminalMockErrorCode,
   mergeMockDraftIntoItems,
   mockDraftStorageKey,
   readMockDraftBackup,
@@ -309,7 +312,7 @@ test('editing a question and navigating to an already-visited question flushes t
 });
 
 test('source-level regression guards: submit flush barrier, visibility flush, unvisited nav guard, and no blind retry', () => {
-  const flow = readFileSync(new URL('../components/student/ServerMockFlow.tsx', import.meta.url), 'utf8');
+  const flow = readFileSync(new URL('../components/student/MockExamRunner.tsx', import.meta.url), 'utf8');
   assert.match(flow, /createMockAnswerFlusher/);
   assert.match(flow, /flusherRef\.current\?\.drain\(\)/);
   assert.match(flow, /visibilitychange/);
@@ -492,7 +495,7 @@ test('flusher schedules bounded exponential backoff on transient failure and sto
   assert.equal(flusher.getState().pendingCount, 2);
   assert.equal(readMockDraftBackup(storage, sessionId, 'p1').length, 2);
 
-  // Deadline error also stops retries
+  // Deadline error also stops retries (message-only fallback with exact server string)
   const clock2 = makeFakeClock();
   const deadlineFlusher = createMockAnswerFlusher({
     debounceMs: 500,
@@ -500,12 +503,156 @@ test('flusher schedules bounded exponential backoff on transient failure and sto
     maxRetryMs: 8000,
     setTimer: clock2.setTimer,
     clearTimer: clock2.clearTimer,
-    saveBatch: async () => ({ok: false, message: 'The time limit for this section has passed.'}),
+    saveBatch: async () => ({ok: false, message: 'Time for this section has expired.'}),
   });
   deadlineFlusher.markDirty({itemIndex: 0, selectedIndices: [0], confidence: null, marked: false, visited: true});
   await deadlineFlusher.flushNow();
   assert.equal(clock2.pendingCount(), 0);
-  assert.equal(deadlineFlusher.getState().status, 'unsaved');
+  assert.equal(deadlineFlusher.getState().status, 'terminal_error');
+  assert.equal(deadlineFlusher.getState().lastError, 'Time for this section has expired.');
+});
+
+test('flusher halts retries and emits terminal_error for every terminal mockErrorCode without triggering offline state', async () => {
+  const terminalCases = [
+    {
+      dbMsg: 'section deadline passed',
+      code: 'section_deadline_passed',
+      display: 'Time for this section has expired.',
+      unblocksTransition: true,
+    },
+    {
+      dbMsg: 'mock deadline passed',
+      code: 'mock_deadline_passed',
+      display: 'The time limit for this mock has passed.',
+      unblocksTransition: true,
+    },
+    {
+      dbMsg: 'section is locked',
+      code: 'section_locked',
+      display: 'This section is locked and can no longer be edited.',
+      unblocksTransition: true,
+    },
+    {
+      dbMsg: 'mock is paused',
+      code: 'mock_paused',
+      display: 'This mock is currently paused. Resume it before continuing.',
+      unblocksTransition: false,
+    },
+    {
+      dbMsg: 'mock already submitted',
+      code: 'mock_submitted',
+      display: 'This mock has already been submitted.',
+      unblocksTransition: false,
+    },
+    {
+      dbMsg: 'mock already discarded',
+      code: 'mock_discarded',
+      display: 'This mock session has already been discarded.',
+      unblocksTransition: false,
+    },
+    {
+      dbMsg: 'mock session not found',
+      code: 'mock_not_found',
+      display: 'That mock session could not be found.',
+      unblocksTransition: false,
+    },
+  ];
+
+  assert.equal(isMockDeadlineError('Time for this section has expired.'), true);
+  assert.equal(isMockDeadlineError('The time limit for this mock has passed.'), true);
+  assert.equal(isMockDeadlineError('The time limit for this section has passed.'), false);
+  assert.equal(isMockDeadlineError('Network drop'), false);
+
+  for (const tc of terminalCases) {
+    assert.equal(isTerminalMockErrorCode(tc.code), true, `expected ${tc.code} to be terminal`);
+
+    const clock = makeFakeClock();
+    const emitted = [];
+    let calls = 0;
+    const flusher = createMockAnswerFlusher({
+      debounceMs: 500,
+      retryBaseMs: 2000,
+      maxRetryMs: 8000,
+      onStateChange: (s) => emitted.push(s),
+      setTimer: clock.setTimer,
+      clearTimer: clock.clearTimer,
+      saveBatch: async () => {
+        calls++;
+        return {ok: false, message: tc.display, mockErrorCode: tc.code};
+      },
+    });
+
+    flusher.markDirty({itemIndex: 0, selectedIndices: [1], confidence: 'sure', marked: false, visited: true});
+    const res = await flusher.drain();
+
+    assert.equal(calls, 1);
+    assert.equal(res.ok, false);
+    assert.equal(res.message, tc.display);
+    assert.equal(res.mockErrorCode, tc.code);
+    assert.equal(clock.pendingCount(), 0, `${tc.dbMsg} must schedule zero retry timers`);
+    assert.equal(flusher.getState().status, 'terminal_error');
+    assert.equal(flusher.getState().mockErrorCode, tc.code);
+    assert.equal(flusher.getState().lastError, tc.display);
+    assert.equal(emitted.some((s) => s.status === 'unsaved'), false, `${tc.dbMsg} must not emit unsaved`);
+    assert.equal(canProceedPastFlushFailure(res), tc.unblocksTransition);
+
+    // Subsequent edits after a terminal error must not restart debounce or retry timers
+    flusher.markDirty({itemIndex: 1, selectedIndices: [2], confidence: null, marked: false, visited: true});
+    assert.equal(clock.pendingCount(), 0, `${tc.dbMsg} must not restart timers on subsequent markDirty`);
+    assert.equal(flusher.getState().status, 'terminal_error');
+    assert.equal(flusher.getState().mockErrorCode, tc.code);
+  }
+
+  // Transient network errors remain blocked for transitions and do not match terminal codes
+  assert.equal(isTerminalMockErrorCode('network_error'), false);
+  assert.equal(canProceedPastFlushFailure({ok: false, message: 'Could not reach Recall.'}), false);
+});
+
+test('source-level contract: student-actions maps all 7 terminal mock errors and MockExamRunner unblocks expired transitions', () => {
+  const actionsSrc = readFileSync(new URL('../app/student-actions.ts', import.meta.url), 'utf8');
+  for (const [dbMsg, code] of [
+    ['section deadline passed', 'section_deadline_passed'],
+    ['mock deadline passed', 'mock_deadline_passed'],
+    ['section is locked', 'section_locked'],
+    ['mock is paused', 'mock_paused'],
+    ['mock already submitted', 'mock_submitted'],
+    ['mock already discarded', 'mock_discarded'],
+    ['mock session not found', 'mock_not_found'],
+  ]) {
+    assert.match(
+      actionsSrc,
+      new RegExp(`'${dbMsg}'\\s*:\\s*'${code}'`),
+      `app/student-actions.ts must map '${dbMsg}' to '${code}'`,
+    );
+  }
+
+  const flowSrc = readFileSync(new URL('../components/student/MockExamRunner.tsx', import.meta.url), 'utf8');
+  assert.doesNotMatch(
+    flowSrc,
+    /const isDeadlineError\s*=/,
+    'MockExamRunner.tsx must not duplicate local isDeadlineError string check',
+  );
+  assert.match(flowSrc, /canProceedPastFlushFailure\(flushed\)/);
+  assert.match(
+    flowSrc,
+    /act\.submitMockAction\(activeSession\.sessionId\)[\s\S]{0,60}\{allowExpiredFlush:\s*true\}/,
+    'finishMock must allow proceeding past expired flush failure',
+  );
+  assert.match(
+    flowSrc,
+    /act\.advanceMockSectionAction\(activeSession\.sessionId,\s*activeSession\.activeSectionIndex\)[\s\S]{0,60}\{allowExpiredFlush:\s*true\}/,
+    'advanceSection must allow proceeding past expired flush failure',
+  );
+  assert.doesNotMatch(
+    flowSrc,
+    /act\.pauseMockAction\(activeSession\.sessionId\)[\s\S]{0,60}allowExpiredFlush:\s*true/,
+    'suspendMock must remain blocked on flush failure',
+  );
+  assert.match(
+    flowSrc,
+    /onBeforeUnload[\s\S]{0,120}status === 'terminal_error'/,
+    'beforeunload guard must not block navigation after a terminal mock error',
+  );
 });
 
 test('flusher handles localStorage quota/blocked errors gracefully and mergeMockDraftIntoItems scopes to active section', async () => {
@@ -867,5 +1014,61 @@ test('traps.save_mock_answers SQL RPC validates identically to save_mock_answer 
     assert.deepEqual(afterResult.byConfidence, beforeResult.byConfidence);
     assert.deepEqual(afterResult.guessAccuracy, beforeResult.guessAccuracy);
     assert.equal(afterResult.confidentMisses.count, beforeResult.confidentMisses.count);
+  });
+
+  await t.test('expired section past 15s grace halts flusher retries and unblocks advance_mock_section and submit_mock', async () => {
+    const expStudent = await newId('student');
+    const expMock = await call(expStudent, 'traps.start_mock($1)', ['ini-cet']);
+    assert.ok(expMock.sections.length > 1, 'expected multi-section mock');
+
+    // Expire section 0 past the 15-second grace window
+    const expiredAt = new Date(Date.now() - 30_000).toISOString();
+    await db.query(
+      `update traps.mock_sessions
+       set sections = jsonb_set(sections, '{0,deadlineAt}', to_jsonb($2::text))
+       where id = $1`,
+      [expMock.sessionId, expiredAt],
+    );
+
+    const clock = makeFakeClock();
+    const flusher = createMockAnswerFlusher({
+      debounceMs: 500,
+      retryBaseMs: 2000,
+      maxRetryMs: 8000,
+      setTimer: clock.setTimer,
+      clearTimer: clock.clearTimer,
+      saveBatch: async (answers) => {
+        try {
+          await call(expStudent, 'traps.save_mock_answers($1::uuid, $2::jsonb)', [
+            expMock.sessionId,
+            JSON.stringify(answers),
+          ]);
+          return {ok: true};
+        } catch (err) {
+          if (err?.code === '55000' && err?.message === 'section deadline passed') {
+            return {
+              ok: false,
+              message: 'Time for this section has expired.',
+              mockErrorCode: 'section_deadline_passed',
+            };
+          }
+          throw err;
+        }
+      },
+    });
+
+    flusher.markDirty({itemIndex: 0, selectedIndices: [1], confidence: 'sure', marked: false, visited: true});
+    const drained = await flusher.drain();
+    assert.equal(drained.ok, false);
+    assert.equal(drained.mockErrorCode, 'section_deadline_passed');
+    assert.equal(clock.pendingCount(), 0);
+    assert.equal(flusher.getState().status, 'terminal_error');
+    assert.equal(canProceedPastFlushFailure(drained), true);
+
+    // Transition proceeds cleanly to section 1 and final submit succeeds
+    const advanced = await call(expStudent, 'traps.advance_mock_section($1::uuid, $2)', [expMock.sessionId, 0]);
+    assert.equal(advanced.activeSectionIndex, 1);
+    const submitted = await call(expStudent, 'traps.submit_mock($1::uuid)', [expMock.sessionId]);
+    assert.equal(submitted.sessionId, expMock.sessionId);
   });
 });

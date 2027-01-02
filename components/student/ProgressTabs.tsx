@@ -1,13 +1,34 @@
 'use client';
 
-import type {ReactNode} from 'react';
+import {useState, type ReactNode} from 'react';
+import dynamic from 'next/dynamic';
 import {ChevronDown} from 'lucide-react';
 import type {ActivityDay, ReadinessBand, SubjectReadinessRow, RecentMockRow} from '../../lib/traps';
 import {Tabs, type TabItem} from '../ui/Tabs';
-import {ActivityCalendar} from './ActivityCalendar';
-import {SubjectDrilldownDrawer, useExpandedSubject} from './SubjectDrilldown';
-import {AccuracyTrend} from './charts/AccuracyTrend';
-import {MockScoreTrend} from './charts/MockScoreTrend';
+import {LazyPanelBoundary} from './LazyPanelBoundary';
+import {LazySubjectDrilldownDrawer, useExpandedSubject} from './SubjectDrilldown';
+
+const loadActivityCalendar = () => import('./ActivityCalendar').then((mod) => mod.ActivityCalendar);
+const CalendarTabLoading = () => (
+  <div className="ms2-section" role="status" aria-label="Loading activity calendar">
+    <p className="ms2-meta">Loading calendar…</p>
+  </div>
+);
+const InitialLazyActivityCalendar = dynamic(loadActivityCalendar, {
+  ssr: false,
+  loading: CalendarTabLoading,
+});
+
+const loadTrendsPanel = () => import('./ProgressTrendsPanel').then((mod) => mod.ProgressTrendsPanel);
+const TrendsTabLoading = () => (
+  <div className="ms2-section" role="status" aria-label="Loading trends">
+    <p className="ms2-meta">Loading trends…</p>
+  </div>
+);
+const InitialLazyTrendsPanel = dynamic(loadTrendsPanel, {
+  ssr: false,
+  loading: TrendsTabLoading,
+});
 
 const BAND_LABEL: Record<ReadinessBand, string> = {
   ready: 'Strong',
@@ -32,6 +53,8 @@ export function ProgressTabs({
   today: string;
 }) {
   const {expanded, toggle, panelIdFor} = useExpandedSubject();
+  const [LazyActivityCalendar, setLazyActivityCalendar] = useState(() => InitialLazyActivityCalendar);
+  const [LazyTrendsPanel, setLazyTrendsPanel] = useState(() => InitialLazyTrendsPanel);
   const items: ReadonlyArray<TabItem<'subjects' | 'pacing' | 'calendar' | 'trends'>> = [
     {
       id: 'subjects',
@@ -80,7 +103,7 @@ export function ProgressTabs({
                           />
                         </div>
                       </button>
-                      {isOpen ? <SubjectDrilldownDrawer subject={row.subject} panelId={panelId} /> : null}
+                      {isOpen ? <LazySubjectDrilldownDrawer subject={row.subject} panelId={panelId} /> : null}
                     </li>
                   );
                 })}
@@ -110,16 +133,39 @@ export function ProgressTabs({
     {
       id: 'calendar',
       label: 'Calendar',
-      content: <ActivityCalendar days={activityDays ?? []} today={today} />,
+      content: (
+        <LazyPanelBoundary
+          key="calendar"
+          label="Activity calendar"
+          onRetry={() =>
+            setLazyActivityCalendar(() =>
+              dynamic(loadActivityCalendar, {ssr: false, loading: CalendarTabLoading}),
+            )
+          }
+        >
+          <LazyActivityCalendar days={activityDays ?? []} today={today} />
+        </LazyPanelBoundary>
+      ),
     },
     {
       id: 'trends',
       label: 'Trends',
       content: (
-        <div className="ms2-trends">
-          <AccuracyTrend days={activityDays ?? []} today={today} />
-          <MockScoreTrend mocks={recentMocks ?? []} />
-        </div>
+        <LazyPanelBoundary
+          key="trends"
+          label="Trends"
+          onRetry={() =>
+            setLazyTrendsPanel(() =>
+              dynamic(loadTrendsPanel, {ssr: false, loading: TrendsTabLoading}),
+            )
+          }
+        >
+          <LazyTrendsPanel
+            activityDays={activityDays ?? []}
+            recentMocks={recentMocks ?? []}
+            today={today}
+          />
+        </LazyPanelBoundary>
       ),
     },
   ];

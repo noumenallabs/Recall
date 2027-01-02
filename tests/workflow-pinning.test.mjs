@@ -182,3 +182,98 @@ test('jobs with a sparse checkout include every local action they use', () => {
   }
   assert.ok(checked >= 4, `Expected to check at least 4 local action uses, checked ${checked}.`);
 });
+
+const JS_COMMENT_OR_STRING_RE =
+  /\/\/[^\r\n]*|\/\*[\s\S]*?\*\/|'((?:\\.|[^'\\\r\n])*)'|"((?:\\.|[^"\\\r\n])*)"|`((?:\\.|[^`\\])*)`/g;
+const VIDEO_SRC_PATH_LITERAL_RE =
+  /^(?:(?:\.\.?\/)|(?:\$\{[^}]+\}\/))*video\/src(?:\/[^*\s?[\]{}]+)?$/;
+const VIDEO_SRC_PATH_JOIN_RE =
+  /\bpath\.(?:join|resolve)\([^)]*['"]video['"]\s*,\s*['"]src['"]/;
+
+export function referencesVideoSrc(content) {
+  let stripped = '';
+  let lastIndex = 0;
+
+  for (const match of content.matchAll(JS_COMMENT_OR_STRING_RE)) {
+    stripped += content.slice(lastIndex, match.index);
+    lastIndex = match.index + match[0].length;
+
+    const literal = match[1] ?? match[2] ?? match[3];
+    if (literal === undefined) {
+      // Comment token: drop it from comment-stripped source and skip literal check.
+      continue;
+    }
+
+    stripped += match[0];
+    if (VIDEO_SRC_PATH_LITERAL_RE.test(literal)) {
+      return true;
+    }
+  }
+
+  stripped += content.slice(lastIndex);
+  return VIDEO_SRC_PATH_JOIN_RE.test(stripped);
+}
+
+test('video-checks runs every root test that inspects video/src', () => {
+  const ci = readFileSync(path.join(REPO_ROOT, '.github/workflows/ci.yml'), 'utf8');
+  const jobs = ci.slice(ci.indexOf('\njobs:')).split(/\n(?=  [A-Za-z0-9_-]+:\n)/).slice(1);
+  const videoChecksJob = jobs.find((job) => job.startsWith('  video-checks:\n'));
+  assert.ok(videoChecksJob, 'Expected video-checks job in .github/workflows/ci.yml');
+
+  const testCmdMatch = videoChecksJob.match(/run:\s*(?:\|\s*\n\s*)?node --test([\s\S]*?)(?:\n\s*(?:- |\w+:)|$)/);
+  assert.ok(testCmdMatch, 'Expected video-checks job to run root contract tests with node --test');
+
+  const configuredTests = new Set(testCmdMatch[1].match(/tests\/[A-Za-z0-9_.-]+\.test\.mjs/g) ?? []);
+  const testsDir = path.join(REPO_ROOT, 'tests');
+  const detectedTests = [];
+
+  for (const entry of readdirSync(testsDir, {withFileTypes: true})) {
+    if (!entry.isFile() || !entry.name.endsWith('.test.mjs')) continue;
+    if (entry.name === 'workflow-pinning.test.mjs') continue;
+
+    const content = readFileSync(path.join(testsDir, entry.name), 'utf8');
+    if (referencesVideoSrc(content)) {
+      detectedTests.push(`tests/${entry.name}`);
+    }
+  }
+
+  detectedTests.sort();
+  assert.ok(
+    detectedTests.length >= 3,
+    `Expected at least 3 root tests inspecting video/src, found: ${detectedTests.join(', ')}`,
+  );
+
+  const missing = detectedTests.filter((testFile) => !configuredTests.has(testFile));
+  assert.deepEqual(
+    missing,
+    [],
+    `video-checks in .github/workflows/ci.yml is missing root test(s) that inspect video/src: ${missing.join(', ')}`,
+  );
+});
+
+test('referencesVideoSrc detects video/src path reads and scans while ignoring comments and config globs', () => {
+  assert.equal(
+    referencesVideoSrc("const b = readFileSync(new URL('../video/src/data/backend.ts', import.meta.url), 'utf8');"),
+    true,
+  );
+  assert.equal(
+    referencesVideoSrc("const DIRS = ['app', 'components', 'video/src'];"),
+    true,
+  );
+  assert.equal(
+    referencesVideoSrc("const p = path.join(REPO_ROOT, 'video', 'src', 'index.ts');"),
+    true,
+  );
+  assert.equal(
+    referencesVideoSrc('// See video/src/data/backend.ts\n/* video/src */\n'),
+    false,
+  );
+  assert.equal(
+    referencesVideoSrc("assert.deepEqual(glob, ['video/src/*.{ts,tsx}', 'video/src/**/*.{ts,tsx}']);"),
+    false,
+  );
+  assert.equal(
+    referencesVideoSrc("test('lefthook.yml configures video-lint for video/src and video/player files', () => {});"),
+    false,
+  );
+});

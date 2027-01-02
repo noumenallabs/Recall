@@ -55,12 +55,15 @@ export function MockScoreReport({
           {result.customBlock?.subjectSummary ? ` · ${result.customBlock.subjectSummary}` : ''}
         </p>
         <h1 className="student-h1">Where the marks went</h1>
-        <p className="ui-num">
-          <strong>{fmtMarks(result.score)} / {fmtMarks(result.maxScore)}</strong> · {result.correct} right, {result.wrong} wrong, {result.skipped} skipped.
+        <p className="msheet-score__value mp-report-score">
+          {fmtMarks(result.score)}{' '}<small>/{fmtMarks(result.maxScore)}</small>
+        </p>
+        <p className="ui-small student-muted ui-num">
+          {result.correct} right, {result.wrong} wrong, {result.skipped} skipped.
         </p>
       </header>
 
-      <div className="mp-report-actions">
+      <div className="mp-report-actions ui-print-hide">
         {result.wrong > 0 ? (
           <LinkButton href={`/practice?mock=${result.sessionId}&scope=wrong`}>
             Practise {result.wrong} wrong {result.wrong === 1 ? 'question' : 'questions'}
@@ -162,7 +165,7 @@ export function MockScoreReport({
             </table>
           </div>
           <p className="ui-small student-muted">{mockSwitchTakeaway(answerChanges)}</p>
-          <div className="mp-changes-card__links">
+          <div className="mp-changes-card__links ui-print-hide">
             {answerChanges.totalChanged > 0 ? (
               <Link
                 href={`/mock/review/${result.sessionId}?filter=changed`}
@@ -296,9 +299,9 @@ export function MockScoreReport({
         </section>
       ) : null}
 
-      <div className="student-actions-row">
+      <div className="student-actions-row student-actions-row--stack ui-print-hide">
         <LinkButton href="/mock" variant="secondary">Back to Timed mock</LinkButton>
-        <LinkButton href="/progress" variant="ghost">See Mark sheet</LinkButton>
+        <LinkButton href="/progress" variant="ghost" flush>See Mark sheet</LinkButton>
       </div>
     </div>
   );

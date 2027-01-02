@@ -88,6 +88,7 @@ function formatBugContext(context: BugReportRow['context']): string | null {
   if (context.examMode) parts.push(context.examMode === 'inicet' ? 'INI-CET' : 'NEET-PG');
   if (context.appVersion) parts.push(`v${context.appVersion}`);
   if (typeof context.online === 'boolean') parts.push(context.online ? 'Online' : 'Offline');
+  if (context.digest) parts.push(`Ref ${context.digest}`);
   return parts.length > 0 ? parts.join(' · ') : null;
 }
 

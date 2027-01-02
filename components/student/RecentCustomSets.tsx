@@ -7,8 +7,10 @@ import type {BookmarkTag} from '../../lib/bookmark-tags';
 import {
   customRunAccuracyPct,
   customRunHref,
+  formatCountdownClock,
   formatCustomRunTitle,
   formatRelativeTime,
+  isTimedTutorRun,
   type CustomRun,
 } from '../../lib/custom-runs';
 import type {StudentActions} from './actions';
@@ -46,42 +48,61 @@ export function RecentCustomSets({
     if (dismissingIds[runId]) return;
     setDismissingIds((prev) => ({...prev, [runId]: true}));
     setError(null);
-    const res = await act.dismissCustomRunAction(runId);
-    setDismissingIds((prev) => {
-      const next = {...prev};
-      delete next[runId];
-      return next;
-    });
-    if (!res.ok) {
-      setError(res.message);
-      return;
+    try {
+      const res = await act.dismissCustomRunAction(runId);
+      if (!res.ok) {
+        setError(res.message);
+        return;
+      }
+      setRuns((prev) => prev.filter((r) => r.runId !== runId));
+    } catch {
+      setError('Could not dismiss this custom set. Check your connection and try again.');
+    } finally {
+      setDismissingIds((prev) => {
+        const next = {...prev};
+        delete next[runId];
+        return next;
+      });
     }
-    setRuns((prev) => prev.filter((r) => r.runId !== runId));
   }
 
   async function handleStartAgain(run: CustomRun) {
     if (restartingId || isPending) return;
     setRestartingId(run.runId);
     setError(null);
-    const res = await act.createCustomRunAction({
-      subjects: run.subjects,
-      sources: run.sources,
-      difficulty: run.difficulty,
-      savedTags: run.savedTags ?? null,
-      checkpointSize: run.checkpointSize,
-    });
-    if (!res.ok) {
-      setRestartingId(null);
-      setError(res.message);
-      return;
+    let navigated = false;
+    try {
+      const res = await act.createCustomRunAction({
+        subjects: run.subjects,
+        concepts: run.concepts ?? null,
+        sources: run.sources,
+        difficulty: run.difficulty,
+        savedTags: run.savedTags ?? null,
+        checkpointSize: run.checkpointSize,
+        cram: run.cram,
+        dueDays: run.dueDays,
+        ...(isTimedTutorRun(run)
+          ? {blockSize: run.blockSize, durationMinutes: run.durationMinutes}
+          : {}),
+      });
+      if (!res.ok) {
+        setError(res.message);
+        return;
+      }
+      if (preview) {
+        return;
+      }
+      navigated = true;
+      startTransition(() => {
+        router.push(customRunHref(res.data.runId));
+      });
+    } catch {
+      setError('Could not start this custom set again. Check your connection and try again.');
+    } finally {
+      if (!navigated) {
+        setRestartingId(null);
+      }
     }
-    if (preview) {
-      setRestartingId(null);
-      return;
-    }
-    startTransition(() => {
-      router.push(customRunHref(res.data.runId));
-    });
   }
 
   return (
@@ -105,6 +126,8 @@ export function RecentCustomSets({
           const dismissing = Boolean(dismissingIds[run.runId]);
           const restarting = restartingId === run.runId;
           const pct = customRunAccuracyPct(run.answeredCount, run.correctCount);
+          const timedBlockSize = isTimedTutorRun(run) ? run.blockSize : null;
+          const timedDurationMin = isTimedTutorRun(run) ? run.durationMinutes : null;
 
           return (
             <li key={run.runId} className="rd-recent-runs__row">
@@ -112,12 +135,21 @@ export function RecentCustomSets({
                 <p className="rd-recent-runs__title">{title}</p>
                 {run.status === 'active' ? (
                   <p className="rd-recent-runs__meta rd-num">
-                    Paused · {n(run.answeredCount)} answered · Checkpoint {run.checkpointSize}
+                    {timedBlockSize !== null ? (
+                      <>
+                        Paused · Timed tutor · {n(run.answeredCount)}/{n(timedBlockSize)} answered
+                        {run.remainingMs != null ? ` · ${formatCountdownClock(run.remainingMs)} left` : ''}
+                      </>
+                    ) : (
+                      <>
+                        Paused · {n(run.answeredCount)} answered · Checkpoint {run.checkpointSize}
+                      </>
+                    )}
                     {rel ? ` · Updated ${rel}` : ''}
                   </p>
                 ) : (
                   <p className="rd-recent-runs__meta rd-num">
-                    Completed ·{' '}
+                    Completed{timedBlockSize !== null && timedDurationMin !== null ? ` · Timed tutor (${n(timedBlockSize)} Q, ${timedDurationMin} min)` : ''} ·{' '}
                     {pct !== null ? (
                       <>
                         {n(run.correctCount)}/{n(run.answeredCount)} right (

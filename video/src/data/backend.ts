@@ -57,6 +57,15 @@ export async function answerBatchAction(input: {
 
 export const prefetchDailyPackAction = async () => ok({items: [] as QuizItem[], doneToday: 0, size: 20, emptyReason: null});
 export const previewIntervalsAction = async () => ok(INTERVALS);
+export const cardHistoryAction = async (itemId: string) =>
+  ok({
+    itemId,
+    today: TODAY,
+    schedule: {intervalDays: 6, dueOn: addDays(6), reps: 4, lapses: 1, lastAt: `${TODAY}T09:15:00.000Z`},
+    attempts: [
+      {createdAt: `${TODAY}T09:15:00.000Z`, correct: true, confidence: 'sure' as const, mode: 'retest' as const},
+    ],
+  });
 export const undoLastAttemptAction = async (input?: {itemId?: string; mode?: string}) =>
   ok({undone: true, itemId: input?.itemId ?? THORACIC_DUCT.itemId, conceptId: THORACIC_DUCT.conceptId, mode: input?.mode ?? 'daily'});
 export const buryItemAction = async (itemId: string) => ok({itemId, buriedUntil: addDays(1)});
@@ -90,6 +99,15 @@ export const saveQuestionHighlightsAction = async (
     rationales: highlights?.rationales ?? {},
     updatedAt: '2026-12-10T07:30:00.000Z',
   });
+export const saveQuestionHighlightsBatchAction = async (
+  entries: Array<{itemId: string; versionId: string; stem?: unknown[]; rationales?: Record<string, unknown[]>}>,
+  _options?: {merge?: boolean},
+) =>
+  ok({
+    savedCount: Array.isArray(entries) ? entries.length : 0,
+    deletedCount: 0,
+    updatedAt: '2026-12-10T07:30:00.000Z',
+  });
 export const getQuestionHighlightsAction = async () => ok({});
 export const searchQuestionNotesAction = async () => ok({items: [], totalMatching: 0, totalNotes: 0, hasMore: false, nextCursor: null});
 export const setSetSizeAction = async (size: number) => ok(size);
@@ -97,6 +115,7 @@ export const createCustomRunAction = async () => ok({
   runId: '00000000-0000-4000-8000-0000000000c1',
   seed: '0'.repeat(32),
   subjects: null,
+  concepts: null,
   sources: ['unseen' as const],
   difficulty: 'any' as const,
   checkpointSize: 20 as const,
@@ -113,6 +132,7 @@ export const updateCustomRunAction = async () => ok({
   runId: '00000000-0000-4000-8000-0000000000c1',
   seed: '0'.repeat(32),
   subjects: null,
+  concepts: null,
   sources: ['unseen' as const],
   difficulty: 'any' as const,
   checkpointSize: 20 as const,
@@ -129,7 +149,7 @@ export const dismissCustomRunAction = async () => ok(true);
 
 export const SOURCE_COUNTS: BankSourceCounts = {unseen: 2214, wrong: 41, guessed_right: 17, confident_miss: 9, due_week: 63, saved: 6, noted: 4, all: 2412};
 export const bankSourceCountsAction = async () => ok(SOURCE_COUNTS);
-export const bankBuilderCountsAction = async (input?: {includeCounts?: boolean; includeSavedTags?: boolean}) =>
+export const bankBuilderCountsAction = async (input?: {subjects?: string[] | null; concepts?: string[] | null; includeCounts?: boolean; includeSavedTags?: boolean}) =>
   ok({
     counts: input?.includeCounts === false ? null : SOURCE_COUNTS,
     savedTags: input?.includeSavedTags
@@ -144,6 +164,22 @@ export const searchBankQuestionsAction = async () => ok([]);
 const paged = (qs: SampleQuestion[]): PagedQuizItem[] => qs.map((q, i) => ({...asQuiz(q), posHash: String(i).padStart(32, '0')}));
 export const bankPageAction = async () =>
   ok({seed: '0'.repeat(32), items: paged([HELIUM, SPHERULES, ORS, GLUT, VANCOMYCIN]), remainingFromPosition: 15, nextCursor: null, hasMore: false, heldInScope: 0});
+export const savedBankPageAction = async (input?: {seed?: string; includeTagSummary?: boolean}) =>
+  ok({
+    page: {
+      seed: input?.seed ?? '0'.repeat(32),
+      items: paged([HELIUM, SPHERULES, ORS, GLUT, VANCOMYCIN]),
+      remainingFromPosition: 15,
+      nextCursor: null,
+      hasMore: false,
+      heldInScope: 0,
+    },
+    itemTags: {} as Record<string, string[]>,
+    notes: {} as Record<string, {note: string; createdAt: string; updatedAt: string}>,
+    tagSummary: input?.includeTagSummary
+      ? {tags: [], totalSaved: 0, untaggedCount: 0, customCount: 0, maxCustomTags: 20}
+      : null,
+  });
 
 export const HUNT_ITEMS: HuntItem[] = [VANCOMYCIN, PSEUDOMONAS, SPHERULES, GLUT, HELIUM].map(({subject: _s, ...item}) => asQuiz({...item, subject: null} as SampleQuestion));
 export const huntAction = async () => ok(HUNT_ITEMS);
@@ -269,11 +305,12 @@ export const removeEntryAction = async () => ok(true);
 export const tagMissAction = async () => ok(true);
 export const setPrefsAction = async () => ok(true);
 export const setExamTrackAction = async (exam: 'neetpg' | 'inicet') => ok(exam);
-export const saveExamSetupAction = async (input: {exam: 'neetpg' | 'inicet'; targetSitting: string | null; dailyMinutes: number}) =>
+export const saveExamSetupAction = async (input: {exam: 'neetpg' | 'inicet'; targetSitting: string | null; dailyMinutes: number; focusSubjects?: string[] | null}) =>
   ok({
     exam: input.exam,
     targetSitting: input.targetSitting,
     dailyMinutes: input.dailyMinutes,
+    focusSubjects: input.focusSubjects ?? null,
     step: 2 as const,
     version: 1,
     startedAt: MOCK_STARTED,
@@ -329,3 +366,15 @@ export const DAILY_ITEMS: QuizItem[] = [SPHERULES, VANCOMYCIN, PSEUDOMONAS, ORS,
 export const BASELINE_ITEMS: QuizItem[] = [ORS, HELIUM, GLUT, SPHERULES, VANCOMYCIN, PSEUDOMONAS, LYMPH_DRAINAGE].map(asQuiz);
 export const HOOK_ITEMS: QuizItem[] = [THORACIC_DUCT].map(asQuiz);
 export const BLIND_ITEMS: QuizItem[] = [VANCOMYCIN, THORACIC_DUCT, GLUT].map(asQuiz);
+
+// Flashcards are not part of the video: the lists are empty and changes say so.
+const noFlashcards = async () => ({ok: false as const, message: 'Flashcards are not available in this preview.'});
+export const listFlashcardDecksAction = async () => ok({decks: [], totalCards: 0, totalDue: 0});
+export const listFlashcardsAction = async () => ok({cards: [], totalMatching: 0, hasMore: false});
+export const createFlashcardDeckAction = noFlashcards;
+export const renameFlashcardDeckAction = noFlashcards;
+export const deleteFlashcardDeckAction = noFlashcards;
+export const createFlashcardAction = noFlashcards;
+export const updateFlashcardAction = noFlashcards;
+export const deleteFlashcardAction = noFlashcards;
+export const reviewFlashcardAction = noFlashcards;

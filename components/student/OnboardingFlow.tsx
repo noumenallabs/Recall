@@ -12,6 +12,8 @@ import {
   type ExamKey,
 } from '../../lib/onboarding';
 import {ExamDateField} from './ExamDateField';
+import {FocusSubjectsPicker} from './FocusSubjectsPicker';
+import {sanitizeFocusSubjectsList, type FocusSubject} from '../../lib/focus-subjects';
 
 /** Where the one setup screen can send a new student. */
 export type OnboardingDestination = '/' | '/log';
@@ -25,6 +27,7 @@ export type OnboardingFlowProps = {
   initialExam: ExamKey;
   initialTargetSitting: string | null;
   initialDailyMinutes?: number;
+  initialFocusSubjects?: readonly string[] | null;
   /** @deprecated No longer needed; bounds come from `sittingDateBounds()`. */
   sittingOptions?: {value: string; label: string}[];
   examMarks: {neetpg: string; inicet: string};
@@ -47,6 +50,7 @@ type StoredDraft = {
   exam: ExamKey;
   targetSitting: string | null;
   dailyMinutes?: number;
+  focusSubjects?: FocusSubject[];
 };
 
 function readDraft(): StoredDraft | null {
@@ -62,7 +66,10 @@ function readDraft(): StoredDraft | null {
       typeof candidate.dailyMinutes === 'number' && DAILY_MINUTE_OPTIONS.includes(candidate.dailyMinutes)
         ? candidate.dailyMinutes
         : undefined;
-    return {exam: candidate.exam, targetSitting, dailyMinutes};
+    const focusSubjects = Array.isArray(candidate.focusSubjects)
+      ? sanitizeFocusSubjectsList(candidate.focusSubjects)
+      : undefined;
+    return {exam: candidate.exam, targetSitting, dailyMinutes, focusSubjects};
   } catch {
     return null;
   }
@@ -92,6 +99,7 @@ export default function OnboardingFlow({
   initialExam,
   initialTargetSitting,
   initialDailyMinutes = 60,
+  initialFocusSubjects = null,
   examMarks,
   nextPath = null,
   preview = false,
@@ -103,6 +111,9 @@ export default function OnboardingFlow({
   const [targetSitting, setTargetSitting] = useState<string>(initialTargetSitting ?? '');
   const [dailyMinutes, setDailyMinutes] = useState<number>(
     DAILY_MINUTE_OPTIONS.includes(initialDailyMinutes) ? initialDailyMinutes : 60,
+  );
+  const [focusSubjects, setFocusSubjects] = useState<FocusSubject[]>(() =>
+    sanitizeFocusSubjectsList(initialFocusSubjects),
   );
   const [saveError, setSaveError] = useState<string | null>(null);
   const [sittingError, setSittingError] = useState<string | null>(null);
@@ -132,13 +143,16 @@ export default function OnboardingFlow({
       if (draft.dailyMinutes) {
         setDailyMinutes(draft.dailyMinutes);
       }
+      if (draft.focusSubjects) {
+        setFocusSubjects(draft.focusSubjects);
+      }
     }
   }, [preview]);
 
   useEffect(() => {
     if (!hydrated || preview) return;
-    writeDraft({exam, targetSitting: targetSitting || null, dailyMinutes});
-  }, [hydrated, preview, exam, targetSitting, dailyMinutes]);
+    writeDraft({exam, targetSitting: targetSitting || null, dailyMinutes, focusSubjects});
+  }, [hydrated, preview, exam, targetSitting, dailyMinutes, focusSubjects]);
 
   const validateSitting = useCallback((value: string): boolean => {
     if (!value) return true;
@@ -160,6 +174,9 @@ export default function OnboardingFlow({
       formData.set('exam', exam);
       formData.set('targetSitting', targetSitting);
       formData.set('dailyMinutes', String(dailyMinutes));
+      for (const subject of focusSubjects) {
+        formData.append('focusSubjects', subject);
+      }
       formData.set('destination', destination);
       formData.set('intent', intent);
       if (nextPath) formData.set('nextPath', nextPath);
@@ -179,7 +196,7 @@ export default function OnboardingFlow({
         }
       });
     },
-    [dailyMinutes, exam, nextPath, preview, setupAction, targetSitting, validateSitting],
+    [dailyMinutes, exam, focusSubjects, nextPath, preview, setupAction, targetSitting, validateSitting],
   );
 
   const handleSubmit = (event: React.SubmitEvent<HTMLFormElement>) => {
@@ -321,6 +338,16 @@ export default function OnboardingFlow({
                 </Chip>
               )}
             </RadioGroup>
+          </div>
+
+          <div className="onboard__field">
+            <FocusSubjectsPicker
+              value={focusSubjects}
+              onChange={setFocusSubjects}
+              inputName="focusSubjects"
+              hydrated={hydrated}
+              disabled={isPending}
+            />
           </div>
 
           <div className="onboard__actions">

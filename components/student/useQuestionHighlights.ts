@@ -2,6 +2,8 @@
 
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {
+  MAX_HIGHLIGHT_BATCH,
+  chunkHighlightBatchEntries,
   hasAnyQuestionHighlights,
   highlightVersionKey,
   mergeQuestionHighlights,
@@ -16,7 +18,35 @@ export type HighlightSyncStatus = 'idle' | 'saving' | 'saved' | 'error';
 const EMPTY_HIGHLIGHTS: QuestionHighlights = {stem: [], rationales: {}};
 const SAVE_DEBOUNCE_MS = 350;
 
-type HighlightActions = Partial<Pick<StudentActions, 'saveQuestionHighlightsAction' | 'getQuestionHighlightsAction'>>;
+type HighlightActions = Partial<
+  Pick<
+    StudentActions,
+    'saveQuestionHighlightsAction' | 'saveQuestionHighlightsBatchAction' | 'getQuestionHighlightsAction'
+  >
+>;
+
+/**
+ * Whether useQuestionHighlights needs to call getQuestionHighlightsAction for the current item.
+ * Skips the server action whenever the RPC already embedded `highlights` (including explicit `null`),
+ * and falls back only when the field is absent (`undefined`, e.g. during a rolling deploy).
+ */
+export function shouldFetchQuestionHighlights(
+  initialHighlights: QuestionHighlights | null | undefined,
+): boolean {
+  return initialHighlights === undefined;
+}
+
+/**
+ * Synchronously normalizes embedded highlights for first-paint rendering,
+ * returning null when absent or empty.
+ */
+export function resolveInitialQuestionHighlights(
+  initialHighlights: QuestionHighlights | null | undefined,
+): QuestionHighlights | null {
+  if (!initialHighlights) return null;
+  const clean = normalizeQuestionHighlights(initialHighlights);
+  return hasAnyQuestionHighlights(clean) ? clean : null;
+}
 
 /**
  * Manages version-scoped stem and rationale highlights with optimistic UI updates,
@@ -27,22 +57,31 @@ export function useQuestionHighlights({
   active,
   itemId,
   versionId,
+  initialHighlights,
   preview = false,
 }: {
   act: HighlightActions;
   active: boolean;
   itemId: string | null;
   versionId: string | null;
+  initialHighlights?: QuestionHighlights | null;
   preview?: boolean;
 }) {
   const [byKey, setByKey] = useState<Record<string, QuestionHighlights>>({});
   const [syncStatusByKey, setSyncStatusByKey] = useState<Record<string, HighlightSyncStatus>>({});
 
-  const byKeyRef = useRef<Record<string, QuestionHighlights>>({});
-  byKeyRef.current = byKey;
-
   const dirtyKeysRef = useRef<Set<string>>(new Set());
   const fetchedKeysRef = useRef<Set<string>>(new Set());
+  const activeKey = itemId && versionId ? highlightVersionKey(itemId, versionId) : null;
+  const hasStoredActive = activeKey ? Object.prototype.hasOwnProperty.call(byKey, activeKey) : false;
+  const embeddedActive =
+    activeKey && !hasStoredActive && !dirtyKeysRef.current.has(activeKey)
+      ? resolveInitialQuestionHighlights(initialHighlights)
+      : null;
+
+  const byKeyRef = useRef<Record<string, QuestionHighlights>>({});
+  byKeyRef.current =
+    activeKey && !hasStoredActive && embeddedActive ? {...byKey, [activeKey]: embeddedActive} : byKey;
   const pendingSavesRef = useRef<
     Map<string, {itemId: string; versionId: string; data: QuestionHighlights; timer: ReturnType<typeof setTimeout>}>
   >(new Map());
@@ -77,6 +116,54 @@ export function useQuestionHighlights({
     }
   }, []);
 
+  const persistBatchNow = useCallback(
+    async (items: ReadonlyArray<{itemId: string; versionId: string; data: QuestionHighlights}>) => {
+      const batchFn = actRef.current.saveQuestionHighlightsBatchAction;
+      if (!batchFn || items.length === 0) return;
+      for (const chunk of chunkHighlightBatchEntries(items, MAX_HIGHLIGHT_BATCH)) {
+        const tracked = chunk.map((item) => {
+          const key = highlightVersionKey(item.itemId, item.versionId);
+          const seq = (seqByKeyRef.current.get(key) ?? 0) + 1;
+          seqByKeyRef.current.set(key, seq);
+          return {...item, key, seq};
+        });
+        setSyncStatusByKey((prev) => {
+          const next = {...prev};
+          for (const t of tracked) next[t.key] = 'saving';
+          return next;
+        });
+        try {
+          const res = await batchFn(
+            tracked.map((t) => ({
+              itemId: t.itemId,
+              versionId: t.versionId,
+              stem: t.data.stem,
+              rationales: t.data.rationales,
+            })),
+            {merge: false},
+          );
+          setSyncStatusByKey((prev) => {
+            const next = {...prev};
+            for (const t of tracked) {
+              if (seqByKeyRef.current.get(t.key) !== t.seq) continue;
+              next[t.key] = res.ok ? (hasAnyQuestionHighlights(t.data) ? 'saved' : 'idle') : 'error';
+            }
+            return next;
+          });
+        } catch {
+          setSyncStatusByKey((prev) => {
+            const next = {...prev};
+            for (const t of tracked) {
+              if (seqByKeyRef.current.get(t.key) === t.seq) next[t.key] = 'error';
+            }
+            return next;
+          });
+        }
+      }
+    },
+    [],
+  );
+
   const flushPendingKey = useCallback(
     (key: string) => {
       const pending = pendingSavesRef.current.get(key);
@@ -90,12 +177,19 @@ export function useQuestionHighlights({
 
   const flushAllPending = useCallback(() => {
     const entries = Array.from(pendingSavesRef.current.entries());
+    if (entries.length === 0) return;
     pendingSavesRef.current.clear();
     for (const [, pending] of entries) {
       clearTimeout(pending.timer);
+    }
+    if (entries.length > 1 && actRef.current.saveQuestionHighlightsBatchAction) {
+      void persistBatchNow(entries.map(([, pending]) => pending));
+      return;
+    }
+    for (const [, pending] of entries) {
       void persistNow(pending.itemId, pending.versionId, pending.data);
     }
-  }, [persistNow]);
+  }, [persistBatchNow, persistNow]);
 
   const scheduleSave = useCallback(
     (targetItemId: string, targetVersionId: string, data: QuestionHighlights) => {
@@ -123,6 +217,18 @@ export function useQuestionHighlights({
   useEffect(() => {
     if (!active || !itemId || !versionId) return;
     const key = highlightVersionKey(itemId, versionId);
+    if (!shouldFetchQuestionHighlights(initialHighlights)) {
+      fetchedKeysRef.current.add(key);
+      if (dirtyKeysRef.current.has(key)) return;
+      const clean = resolveInitialQuestionHighlights(initialHighlights);
+      if (clean) {
+        setByKey((prev) => (Object.prototype.hasOwnProperty.call(prev, key) ? prev : {...prev, [key]: clean}));
+        setSyncStatusByKey((prev) =>
+          Object.prototype.hasOwnProperty.call(prev, key) ? prev : {...prev, [key]: 'saved'},
+        );
+      }
+      return;
+    }
     if (fetchedKeysRef.current.has(key) || dirtyKeysRef.current.has(key)) return;
     const getFn = actRef.current.getQuestionHighlightsAction;
     if (!getFn) return;
@@ -149,7 +255,7 @@ export function useQuestionHighlights({
       setByKey((prev) => ({...prev, [key]: clean}));
       setSyncStatusByKey((prev) => ({...prev, [key]: 'saved'}));
     });
-  }, [active, itemId, scheduleSave, versionId]);
+  }, [active, initialHighlights, itemId, scheduleSave, versionId]);
 
   const hydrateHighlights = useCallback(
     (targetItemId: string, targetVersionId: string, raw: QuestionHighlights | null | undefined) => {
@@ -207,9 +313,9 @@ export function useQuestionHighlights({
     [scheduleSave],
   );
 
-  const activeKey = itemId && versionId ? highlightVersionKey(itemId, versionId) : null;
-  const activeHighlights = (activeKey ? byKey[activeKey] : null) ?? EMPTY_HIGHLIGHTS;
-  const activeSyncStatus: HighlightSyncStatus = (activeKey ? syncStatusByKey[activeKey] : null) ?? 'idle';
+  const activeHighlights = (activeKey ? byKey[activeKey] : undefined) ?? embeddedActive ?? EMPTY_HIGHLIGHTS;
+  const activeSyncStatus: HighlightSyncStatus =
+    (activeKey ? syncStatusByKey[activeKey] : undefined) ?? (embeddedActive ? 'saved' : 'idle');
 
   return {
     highlights: activeHighlights,

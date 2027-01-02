@@ -169,13 +169,17 @@ test('Mark sheet drilldown preserves on-demand loading, ARIA disclosure attribut
   assert.match(drilldown, /aria-expanded=\{isOpen\}/);
   assert.match(drilldown, /aria-controls=\{panelId\}/);
   assert.match(drilldown, /bankConceptsAction\(subject\)/);
-  assert.match(drilldown, /role="alert"/);
-  assert.match(drilldown, />[\s\n]*Retry[\s\n]*</);
-  assert.match(drilldown, /slice\(0,\s*MAX_INLINE_CONCEPTS\)/);
-  assert.match(drilldown, /resolveSubjectPracticeAction\(subject,\s*entry\.concepts,\s*'progress'\)/);
-  assert.match(drilldown, /conceptPracticeHref\(subject,\s*c,\s*'progress'\)/);
-  assert.doesNotMatch(drilldown, /subjectFixMistakesHref/);
-  assert.match(drilldown, /isLoading \?\s*\(\s*<Skeleton/);
+  assert.match(drilldown, /import\('\.\/SubjectDrilldownDrawer'\)/);
+  assert.match(drilldown, /<LazySubjectDrilldownDrawer/);
+
+  const drawer = src('components/student/SubjectDrilldownDrawer.tsx');
+  assert.match(drawer, /role="alert"/);
+  assert.match(drawer, />[\s\n]*Retry[\s\n]*</);
+  assert.match(drawer, /slice\(0,\s*MAX_INLINE_CONCEPTS\)/);
+  assert.match(drawer, /resolveSubjectPracticeAction\(subject,\s*entry\.concepts,\s*'progress'\)/);
+  assert.match(drawer, /conceptPracticeHref\(subject,\s*c,\s*'progress'\)/);
+  assert.doesNotMatch(drawer, /subjectFixMistakesHref/);
+  assert.match(drawer, /isLoading \?\s*\(\s*<Skeleton/);
 
   const bankPracticePage = src('app/(student)/bank/practice/page.tsx');
   assert.match(bankPracticePage, /parsePracticeOrigin\(one\(q\.from\)\)/);
@@ -186,12 +190,12 @@ test('Mark sheet drilldown preserves on-demand loading, ARIA disclosure attribut
   const progressTabs = src('components/student/ProgressTabs.tsx');
   assert.match(progressTabs, /aria-expanded=\{isOpen\}/);
   assert.match(progressTabs, /aria-controls=\{panelId\}/);
-  assert.match(progressTabs, /<SubjectDrilldownDrawer/);
+  assert.match(progressTabs, /<LazySubjectDrilldownDrawer/);
 
   const coach = src('components/student/CalibrationCoach.tsx');
   assert.match(coach, /aria-expanded=\{isOpen\}/);
   assert.match(coach, /aria-controls=\{panelId\}/);
-  assert.match(coach, /<SubjectDrilldownDrawer/);
+  assert.match(coach, /<LazySubjectDrilldownDrawer/);
 
   const practicePage = src('app/(student)/practice/page.tsx');
   assert.match(practicePage, /subject\?:\s*string/);

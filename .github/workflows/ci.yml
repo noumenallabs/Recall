@@ -181,6 +181,34 @@ jobs:
             tests
             video
             data/content/normalized/policy
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Run typecheck
+        if: matrix.shard == 1
+        run: npm run typecheck
+      - name: Run unit and integration tests (shard ${{ matrix.shard }}/4)
+        run: node scripts/test-groups.mjs unit --shard="${{ matrix.shard }}/4"
+
+  content-bank-tests:
+    needs: [changes]
+    if: needs.changes.outputs.app == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout: |
+            lib
+            ops
+            postgres
+            scripts
+            tests
+            data/content/normalized/policy
             data/content/normalized/questions
             data/content/medmcqa/questions
             data/content/medmcqa/reworded
@@ -191,11 +219,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - name: Run typecheck
-        if: matrix.shard == 1
-        run: npm run typecheck
-      - name: Run unit and integration tests (shard ${{ matrix.shard }}/4)
-        run: node --test --test-shard="${{ matrix.shard }}/4" tests/*.test.mjs
+      - name: Run content-bank tests
+        run: npm run test:content-bank
 
   native-pg:
     needs: [changes]
@@ -376,7 +401,7 @@ jobs:
 
   local-gate:
     if: always()
-    needs: [changes, build, test-and-typecheck, native-pg, e2e-fixture, e2e-pg, video-checks, medmcqa-checks]
+    needs: [changes, build, test-and-typecheck, content-bank-tests, native-pg, e2e-fixture, e2e-pg, video-checks, medmcqa-checks]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -389,6 +414,7 @@ jobs:
           MEDMCQA_REVIEW_GATE: ${{ needs.changes.outputs.medmcqa_review }}
           BUILD: ${{ needs.build.result }}
           TEST_AND_TYPECHECK: ${{ needs.test-and-typecheck.result }}
+          CONTENT_BANK_TESTS: ${{ needs.content-bank-tests.result }}
           NATIVE_PG: ${{ needs.native-pg.result }}
           E2E_FIXTURE: ${{ needs.e2e-fixture.result }}
           E2E_PG: ${{ needs.e2e-pg.result }}
@@ -399,6 +425,7 @@ jobs:
           echo "changes: $CHANGES (app=$APP_GATE, video=$VIDEO_GATE, medmcqa_concepts=$MEDMCQA_CONCEPTS_GATE, medmcqa_review=$MEDMCQA_REVIEW_GATE)"
           echo "build: $BUILD"
           echo "test-and-typecheck: $TEST_AND_TYPECHECK"
+          echo "content-bank-tests: $CONTENT_BANK_TESTS"
           echo "native-pg: $NATIVE_PG"
           echo "e2e-fixture: $E2E_FIXTURE"
           echo "e2e-pg: $E2E_PG"
@@ -441,6 +468,7 @@ jobs:
           failed=0
           check_gated_job "build" "$APP_GATE" "$BUILD" || failed=1
           check_gated_job "test-and-typecheck" "$APP_GATE" "$TEST_AND_TYPECHECK" || failed=1
+          check_gated_job "content-bank-tests" "$APP_GATE" "$CONTENT_BANK_TESTS" || failed=1
           check_gated_job "native-pg" "$APP_GATE" "$NATIVE_PG" || failed=1
           check_gated_job "e2e-fixture" "$APP_GATE" "$E2E_FIXTURE" || failed=1
           check_gated_job "e2e-pg" "$APP_GATE" "$E2E_PG" || failed=1
@@ -486,7 +514,7 @@ jobs:
         working-directory: video
         run: node scripts/build-player.mjs "$RUNNER_TEMP/help-tour-check"
       - name: Run root video contract tests
-        run: node --test tests/design-tokens.test.mjs tests/bookmark-tags.test.mjs
+        run: node --test tests/design-tokens.test.mjs tests/bookmark-tags.test.mjs tests/offline-pack.test.mjs tests/saved-bank-page.test.mjs
 
   medmcqa-checks:
     needs: [changes]

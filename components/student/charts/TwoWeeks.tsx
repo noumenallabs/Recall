@@ -214,52 +214,66 @@ export function TwoWeeks({
       <details className="chart-table h2-tw__table">
         <summary id={tableSummaryId}>Show as table</summary>
         {hasPast ? (
-          <table>
-            <caption className="sr-only">Last 7 days answered</caption>
-            <thead>
-              <tr>
-                <th scope="col">Day</th>
-                <th scope="col">Answered</th>
-                <th scope="col">Right</th>
-                <th scope="col">Wrong</th>
-              </tr>
-            </thead>
-            <tbody>
-              {past.map((d) => {
-                const wrong = Math.max(0, d.answered - d.correct);
-                return (
-                  <tr key={`tp-${d.day}`}>
-                    <th scope="row">
-                      {dayMeta(d.day).tableDay}
-                      {d.day === today ? ' (Today)' : ''}
-                    </th>
-                    <td>{d.answered.toLocaleString('en-IN')}</td>
-                    <td>{d.correct.toLocaleString('en-IN')}</td>
-                    <td>{wrong.toLocaleString('en-IN')}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+          <div
+            className="msheet-table-wrap"
+            role="group"
+            tabIndex={0}
+            aria-label="Last 7 days answered, scrollable table"
+          >
+            <table>
+              <caption className="sr-only">Last 7 days answered</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Day</th>
+                  <th scope="col">Answered</th>
+                  <th scope="col">Right</th>
+                  <th scope="col">Wrong</th>
+                </tr>
+              </thead>
+              <tbody>
+                {past.map((d) => {
+                  const wrong = Math.max(0, d.answered - d.correct);
+                  return (
+                    <tr key={`tp-${d.day}`}>
+                      <th scope="row">
+                        {dayMeta(d.day).tableDay}
+                        {d.day === today ? ' (Today)' : ''}
+                      </th>
+                      <td>{d.answered.toLocaleString('en-IN')}</td>
+                      <td>{d.correct.toLocaleString('en-IN')}</td>
+                      <td>{wrong.toLocaleString('en-IN')}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         ) : null}
         {future.length > 0 ? (
-          <table>
-            <caption className="sr-only">Next 7 days due for review</caption>
-            <thead>
-              <tr>
-                <th scope="col">Day</th>
-                <th scope="col">Due for review</th>
-              </tr>
-            </thead>
-            <tbody>
-              {future.map((d) => (
-                <tr key={`tf-${d.day}`}>
-                  <th scope="row">{dayMeta(d.day).tableDay}</th>
-                  <td>{d.count.toLocaleString('en-IN')}</td>
+          <div
+            className="msheet-table-wrap"
+            role="group"
+            tabIndex={0}
+            aria-label="Next 7 days due for review, scrollable table"
+          >
+            <table>
+              <caption className="sr-only">Next 7 days due for review</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Day</th>
+                  <th scope="col">Due for review</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {future.map((d) => (
+                  <tr key={`tf-${d.day}`}>
+                    <th scope="row">{dayMeta(d.day).tableDay}</th>
+                    <td>{d.count.toLocaleString('en-IN')}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         ) : null}
       </details>
     </section>

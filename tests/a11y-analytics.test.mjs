@@ -89,12 +89,37 @@ test('TwoWeeks exposes a collapsible chart-table with all past and upcoming days
   assert.match(tw, /aria-describedby=\{tableSummaryId\}/);
   assert.match(tw, /<details className="chart-table/);
   assert.match(tw, /<summary id=\{tableSummaryId\}>Show as table<\/summary>/);
+  assert.match(
+    tw,
+    /<div[\s\S]*?className="msheet-table-wrap"[\s\S]*?role="group"[\s\S]*?tabIndex=\{0\}[\s\S]*?aria-label="Last 7 days answered, scrollable table"/,
+  );
+  assert.match(
+    tw,
+    /<div[\s\S]*?className="msheet-table-wrap"[\s\S]*?role="group"[\s\S]*?tabIndex=\{0\}[\s\S]*?aria-label="Next 7 days due for review, scrollable table"/,
+  );
   assert.match(tw, /<th scope="col">Answered<\/th>/);
   assert.match(tw, /<th scope="col">Right<\/th>/);
   assert.match(tw, /<th scope="col">Wrong<\/th>/);
   assert.match(tw, /<th scope="col">Due for review<\/th>/);
 
+  const homeCss = src('app/styles/redesign-home.css');
+  assert.match(homeCss, /\.h2-tw__table\s+\.msheet-table-wrap\s*\+\s*\.msheet-table-wrap\s*\{[\s\S]*?margin-top:\s*var\(--space-3\);/);
+
   const css = src('app/globals.css');
   assert.match(css, /\.chart-table summary\b/);
   assert.match(css, /\.chart-table table\b/);
+  assert.match(css, /\.chart-table th,\s*\.chart-table td\s*\{[\s\S]*?white-space:\s*nowrap;/);
+  assert.match(
+    css,
+    /\.msheet-table-wrap\s*\{[\s\S]*?overflow-x:\s*auto;[\s\S]*?background-attachment:\s*local,\s*local,\s*scroll,\s*scroll;/,
+  );
+  assert.match(css, /\.msheet-table-wrap:focus-visible\s*\{[\s\S]*?outline:\s*2px solid var\(--focus\);/);
+});
+
+test('QuizFlow diagnostic confidence table is wrapped in a focusable scroll container', () => {
+  const quiz = src('components/student/QuizFlowSummaries.tsx');
+  assert.match(
+    quiz,
+    /<div[\s\S]*?className="msheet-table-wrap"[\s\S]*?role="group"[\s\S]*?tabIndex=\{0\}[\s\S]*?aria-label="Answers by how sure you were, scrollable table"[\s\S]*?>\s*<table className="student-table">/,
+  );
 });

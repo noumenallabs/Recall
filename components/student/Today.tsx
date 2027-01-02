@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import {LinkButton} from '../ui/Button';
 import {PendingLink} from '../ui/PendingLink';
-import type {ActivityDay, Home, HomeProgress, QueueCounts, TodayTrapSummary} from '../../lib/traps';
+import type {ActiveMockState, ActivityDay, Home, HomeProgress, QueueCounts, TodayTrapSummary} from '../../lib/traps';
 import {formatDay, plural} from './format';
 import {BlueprintEmptyPreview} from '../svg/EditorialArt';
 import {BaselineRing} from './charts/BaselineRing';
@@ -13,6 +13,7 @@ import {HomeExamSetup} from './HomeExamSetup';
 import {HomeTour, type TourStep} from './HomeTour';
 import {OfflinePackControl} from './OfflinePackControl';
 import type {ExamKey, FirstWeekProgress} from '../../lib/onboarding';
+import {formatFocusSummary} from '../../lib/focus-subjects';
 import {findNextStudyDay} from '../../lib/countdown-planner.mjs';
 
 /** Round 2 Home: same Recall, less reading. One screen above the nav on mobile. */
@@ -28,8 +29,10 @@ export default function Today({
   targetSitting = null,
   dailyMinutes = 60,
   weeklySchedule = null,
+  focusSubjects = null,
   setupDismissed = true,
   mockActive = false,
+  mockState = null,
   isAnonymous = false,
   canUpgradeEmail = false,
   preview = false,
@@ -45,13 +48,17 @@ export default function Today({
   targetSitting?: string | null;
   dailyMinutes?: number;
   weeklySchedule?: number[] | null;
+  focusSubjects?: readonly string[] | null;
   setupDismissed?: boolean;
-  /** True while a timed mock or timed block is open and its clock is running. */
+  /** True while a timed mock or timed block is open. */
   mockActive?: boolean;
+  /** Whether an open timed mock or timed block is running or paused. */
+  mockState?: ActiveMockState;
   isAnonymous?: boolean;
   canUpgradeEmail?: boolean;
   preview?: boolean;
 }) {
+  const activeMockState: ActiveMockState = mockState ?? (mockActive ? 'running' : null);
   const isRestDay = Boolean(progress.isRestDay);
   const size = progress.dailySize;
   const answeredToday = home.paper.length;
@@ -68,6 +75,7 @@ export default function Today({
   const latestGt = trapSummary?.latestGt ?? null;
   const studyableTraps = trapSummary?.studyableTraps ?? 0;
   const caughtUp = !isRestDay && paperLeft === 0 && home.dueNow === 0;
+  const focusSummary = formatFocusSummary(focusSubjects);
   const nextThreeDays = home.forecast.filter((f) => f.day > home.today).slice(0, 3);
   const nextStudy = isRestDay ? findNextStudyDay(home.today, home.forecast, weeklySchedule) : null;
   const weakestSubjectRow = home.register
@@ -187,7 +195,12 @@ export default function Today({
           <h1 id="home-h1" className="h2-h1">{headline}</h1>
         </header>
 
-        {mockActive ? (
+        {activeMockState === 'paused' ? (
+          <div className="h2-recheck" role="status">
+            <span className="h2-recheck__text">You have a paused timed test. Your timer is frozen.</span>
+            <Link href="/mock" prefetch={false} className="h2-link">Resume or discard</Link>
+          </div>
+        ) : activeMockState === 'running' ? (
           <div className="h2-recheck" role="status">
             <span className="h2-recheck__text">You have a timed test in progress. Its clock is still running.</span>
             <Link href="/mock" prefetch={false} className="h2-link">Resume test</Link>
@@ -215,7 +228,7 @@ export default function Today({
             <p className="h2-rest-card__note">
               Extra questions never move tomorrow’s reviews earlier.
             </p>
-            <div className="h2-rest-card__actions">
+            <div className="h2-rest-card__actions ui-print-hide">
               <LinkButton href="/practice?extra=1" variant="secondary">Extra practice</LinkButton>
               <Link href="/progress#planner" className="h2-link">Manage schedule</Link>
             </div>
@@ -241,10 +254,19 @@ export default function Today({
               </ul>
             ) : null}
             <p className="ui-small student-muted">Extra questions never move tomorrow’s reviews earlier.</p>
-            <div className="student-actions-row">
+            {focusSummary ? (
+              <p className="h2-primary__focus h2-meta">
+                <span>Focus: {focusSummary}</span>
+                <span aria-hidden="true"> · </span>
+                <Link href="/settings#focus-subjects" className="h2-link ui-link-inline">
+                  Edit
+                </Link>
+              </p>
+            ) : null}
+            <div className="student-actions-row student-actions-row--stack">
               <LinkButton href="/practice?extra=1" variant="secondary">Extra practice</LinkButton>
               {weakestSubjectRow ? (
-                <LinkButton href={`/bank/${encodeURIComponent(weakestSubjectRow.subject)}`} variant="ghost">
+                <LinkButton href={`/bank/${encodeURIComponent(weakestSubjectRow.subject)}`} variant="ghost" flush>
                   Practise {weakestSubjectRow.subject}
                 </LinkButton>
               ) : null}
@@ -265,6 +287,15 @@ export default function Today({
                 <LinkButton href={primary.href} className="h2-primary__btn">
                   {primary.label}
                 </LinkButton>
+                {focusSummary ? (
+                  <p className="h2-primary__focus h2-meta" data-testid="home-focus-summary">
+                    <span>Focus: {focusSummary}</span>
+                    <span aria-hidden="true"> · </span>
+                    <Link href="/settings#focus-subjects" className="h2-link ui-link-inline">
+                      Edit
+                    </Link>
+                  </p>
+                ) : null}
                 <p className="h2-primary__sub h2-meta">
                   <PendingLink href="/bank" className="h2-link ui-link-inline" compact>Browse Question Bank</PendingLink>
                 </p>
@@ -286,6 +317,7 @@ export default function Today({
             initialExam={exam}
             initialTargetSitting={targetSitting}
             initialDailyMinutes={dailyMinutes}
+            initialFocusSubjects={focusSubjects}
             preview={preview}
           />
         ) : null}

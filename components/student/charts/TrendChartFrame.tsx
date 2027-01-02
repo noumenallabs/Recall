@@ -79,7 +79,14 @@ export function TrendChartFrame({
           {table ? (
             <details className="chart-table ms2-trend__table">
               <summary id={tableSummaryId}>{tableSummaryLabel}</summary>
-              {table}
+              <div
+                className="msheet-table-wrap"
+                role="group"
+                tabIndex={0}
+                aria-label={`${heading} data table, scrollable`}
+              >
+                {table}
+              </div>
             </details>
           ) : null}
         </>

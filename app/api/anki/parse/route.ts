@@ -1,6 +1,6 @@
 import {myRole} from '../../../../lib/traps';
 import {ApkgError, parseApkgBuffer} from '../../../../lib/anki-apkg';
-import {MAX_APKG_BYTES, MAX_IMPORT_ROWS} from '../../../../lib/bulk-import';
+import {MAX_ANKI_IMPORT_ROWS, MAX_APKG_BYTES} from '../../../../lib/bulk-import';
 
 export const dynamic = 'force-dynamic';
 
@@ -49,7 +49,7 @@ export async function POST(request: Request) {
 
   try {
     const buffer = Buffer.from(await file.arrayBuffer());
-    const parsed = await parseApkgBuffer(buffer, MAX_IMPORT_ROWS, {
+    const parsed = await parseApkgBuffer(buffer, MAX_ANKI_IMPORT_ROWS, {
       isolate: true,
       timeoutMs: 4000,
       signal: request.signal,

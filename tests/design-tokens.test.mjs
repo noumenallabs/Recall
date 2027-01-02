@@ -58,7 +58,7 @@ const RADIUS_OK = /^(?:0|50%|999px|9999px|var\(--radius-[sm]\)(?: var\(--radius-
 const SIZE_OK = new Set(['39px', '25px', '24px', '20px', '18.5px', '16.5px', '16px', '14px', '13px', '28px', 'inherit', '1em', '100%']);
 // Ratchet: today's counts of off-system values. Lower these when you clean up; never raise them.
 const MAX_RAW_RADIUS = 18;
-const MAX_RAW_FONT_SIZE = 28;
+const MAX_RAW_FONT_SIZE = 27;
 
 const Z_INDEX_OK = /^(?:0|auto|var\(--z-[a-z0-9-]+\))$/;
 const SHADOW_OK = /^(?:none(?:\s*!important)?|var\(--(?:shadow|ring)-[a-z0-9-]+\))$/;
@@ -145,46 +145,213 @@ test('raw font-size values do not grow', () => {
   );
 });
 
-// Parity checks: every UI primitive, student chart, and student route stays registered in /kit or /preview/[screen].
+// Parity checks: every UI primitive, student chart, shared student composite, and student route stays registered in /kit or /preview/[screen].
 const UI_KIT_SOURCES = [
   'app/kit/page.tsx',
   'app/kit/KitLab.tsx',
   'components/ui/KitInteractive.tsx',
 ].map((rel) => readFileSync(join(ROOT, rel), 'utf8')).join('\n');
 
-// Map module base names to the exported component symbol(s) expected in /kit when they differ from filename.
-const UI_MODULE_SYMBOLS = {
-  Field: 'TextField',
-  Toast: 'ToastProvider',
-  Chip: 'Tag',
-};
+const KIT_SPECIMEN_MANIFEST = JSON.parse(
+  readFileSync(join(ROOT, 'app/kit/specimen-manifest.json'), 'utf8'),
+);
 
-test('every components/ui/* primitive module is covered in /kit', () => {
-  const uiFiles = readdirSync(join(ROOT, 'components/ui'))
-    .filter((f) => f.endsWith('.tsx') && f !== 'KitInteractive.tsx')
-    .map((f) => f.replace(/\.tsx$/, ''))
-    .sort();
-  const missing = uiFiles.filter((mod) => {
-    const symbol = UI_MODULE_SYMBOLS[mod] ?? mod;
-    return !new RegExp(`\\b${symbol}\\b`).test(UI_KIT_SOURCES);
-  });
+const REQUIRED_STUDENT_COMPOSITES = [
+  'ActivityCalendar',
+  'AnkiExportPanel',
+  'BookmarkTagBar',
+  'CalibrationCoach',
+  'CountdownPlanner',
+  'ExamTools',
+  'FocusHeader',
+  'HighlightableStem',
+  'ManageTagsSheet',
+  'OfflinePackControl',
+  'QuestionNoteEditor',
+  'QuestionNotePreview',
+  'ReadingControlsButton',
+  'SetBuilder',
+];
+
+function validateKitManifest(manifest, kitSources, disk) {
+  const errors = [];
+
+  const checkCategory = (categoryName, entries, expectedModules) => {
+    const byModule = new Map();
+    for (const entry of entries ?? []) {
+      if (byModule.has(entry.module)) {
+        errors.push(`${categoryName}: duplicate manifest entry for ${entry.module}`);
+      }
+      byModule.set(entry.module, entry);
+    }
+
+    for (const mod of expectedModules) {
+      if (!byModule.has(mod)) {
+        errors.push(`${categoryName}: missing manifest entry for ${mod}`);
+      }
+    }
+    for (const mod of byModule.keys()) {
+      if (!expectedModules.includes(mod)) {
+        errors.push(`${categoryName}: stale or unregistered manifest entry ${mod}`);
+      }
+    }
+
+    for (const entry of entries ?? []) {
+      const symbol = entry.symbol ?? entry.module;
+      const renderedRe = symbol.startsWith('use')
+        ? new RegExp(`\\b${symbol}\\s*\\(`)
+        : new RegExp(`<${symbol}\\b`);
+      if (!renderedRe.test(kitSources)) {
+        errors.push(`${categoryName}: ${entry.module} (${symbol}) is not rendered in /kit`);
+      }
+      for (const stateToken of entry.requiredStates ?? []) {
+        if (!kitSources.includes(stateToken)) {
+          errors.push(`${categoryName}: ${entry.module} missing required state coverage "${stateToken}" in /kit`);
+        }
+      }
+    }
+  };
+
+  checkCategory('primitives', manifest.primitives, disk.primitives);
+  checkCategory('charts', manifest.charts, disk.charts);
+
+  const compositeModules = (manifest.composites ?? []).map((e) => e.module);
+  for (const mod of REQUIRED_STUDENT_COMPOSITES) {
+    if (!compositeModules.includes(mod)) {
+      errors.push(`composites: missing required Batch 14 composite ${mod} in specimen-manifest.json`);
+    }
+  }
+  for (const entry of manifest.composites ?? []) {
+    if (!disk.studentModules.includes(entry.module)) {
+      errors.push(`composites: ${entry.module} does not exist under components/student/${entry.module}.tsx`);
+    }
+    const symbol = entry.symbol ?? entry.module;
+    if (!new RegExp(`<${symbol}\\b`).test(kitSources)) {
+      errors.push(`composites: ${entry.module} (${symbol}) is not rendered in /kit`);
+    }
+    for (const stateToken of entry.requiredStates ?? []) {
+      if (!kitSources.includes(stateToken)) {
+        errors.push(`composites: ${entry.module} missing required state coverage "${stateToken}" in /kit`);
+      }
+    }
+  }
+
+  return errors;
+}
+
+test('structured /kit specimen manifest covers every UI primitive, student chart, and Batch 14 composite with required states', () => {
+  const disk = {
+    primitives: readdirSync(join(ROOT, 'components/ui'))
+      .filter((f) => f.endsWith('.tsx') && f !== 'KitInteractive.tsx')
+      .map((f) => f.replace(/\.tsx$/, ''))
+      .sort(),
+    charts: readdirSync(join(ROOT, 'components/student/charts'))
+      .filter((f) => f.endsWith('.tsx'))
+      .map((f) => f.replace(/\.tsx$/, ''))
+      .sort(),
+    studentModules: readdirSync(join(ROOT, 'components/student'))
+      .filter((f) => f.endsWith('.tsx'))
+      .map((f) => f.replace(/\.tsx$/, ''))
+      .sort(),
+  };
+
+  const errors = validateKitManifest(KIT_SPECIMEN_MANIFEST, UI_KIT_SOURCES, disk);
   assert.deepEqual(
-    missing,
+    errors,
     [],
-    `Unregistered UI primitive module(s) missing from /kit: ${missing.join(', ')}. Add a live specimen in app/kit/KitLab.tsx.`,
+    `Structured /kit specimen manifest parity check failed:\n${errors.join('\n')}`,
+  );
+
+  // Negative checks: removing a manifest entry, rendered specimen, or required state must fail validation.
+  const withoutPrimitive = {
+    ...KIT_SPECIMEN_MANIFEST,
+    primitives: KIT_SPECIMEN_MANIFEST.primitives.filter((e) => e.module !== 'Button'),
+  };
+  assert.ok(
+    validateKitManifest(withoutPrimitive, UI_KIT_SOURCES, disk).some((e) => e.includes('missing manifest entry for Button')),
+    'Removing a primitive entry from the manifest must fail parity validation',
+  );
+
+  const withoutComposite = {
+    ...KIT_SPECIMEN_MANIFEST,
+    composites: KIT_SPECIMEN_MANIFEST.composites.filter((e) => e.module !== 'OfflinePackControl'),
+  };
+  assert.ok(
+    validateKitManifest(withoutComposite, UI_KIT_SOURCES, disk).some((e) => e.includes('OfflinePackControl')),
+    'Removing a composite entry from the manifest must fail parity validation',
+  );
+
+  const withoutRendered = UI_KIT_SOURCES.replaceAll('<OfflinePackControl', '<RemovedSpecimen');
+  assert.ok(
+    validateKitManifest(KIT_SPECIMEN_MANIFEST, withoutRendered, disk).some((e) => e.includes('OfflinePackControl (OfflinePackControl) is not rendered')),
+    'Removing a rendered composite specimen from KitLab.tsx must fail parity validation',
   );
 });
 
-test('every components/student/charts/* module is covered in /kit', () => {
-  const chartFiles = readdirSync(join(ROOT, 'components/student/charts'))
-    .filter((f) => f.endsWith('.tsx'))
-    .map((f) => f.replace(/\.tsx$/, ''))
-    .sort();
-  const missing = chartFiles.filter((mod) => !new RegExp(`\\b${mod}\\b`).test(UI_KIT_SOURCES));
+test('lib/preview-routes.ts groups all 11 BottomNav FOCUS_PATHS under Focus sessions', () => {
+  const bottomNavSrc = readFileSync(join(ROOT, 'components/ui/BottomNav.tsx'), 'utf8');
+  const focusPathsBlock = bottomNavSrc.match(/const FOCUS_PATHS\s*=\s*\[([\s\S]*?)\];/);
+  assert.ok(focusPathsBlock, 'Expected FOCUS_PATHS declaration in components/ui/BottomNav.tsx');
+  const focusPaths = [...focusPathsBlock[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+  assert.equal(focusPaths.length, 11, 'Expected 11 canonical FOCUS_PATHS entries in BottomNav.tsx');
+
+  const registrySrc = readFileSync(join(ROOT, 'lib/preview-routes.ts'), 'utf8');
+  const entries = [
+    ...registrySrc.matchAll(
+      /\{\s*slug:\s*'([^']+)'[^}]*routePattern:\s*'([^']+)'[^}]*pathname:\s*'([^']+)'[^}]*group:\s*'([^']+)'[^}]*focus:\s*(true|false)/g,
+    ),
+  ].map((m) => ({
+    slug: m[1],
+    routePattern: m[2],
+    pathname: m[3],
+    group: m[4],
+    focus: m[5] === 'true',
+  }));
+
+  const focusEntries = entries.filter((e) => e.focus);
+  const nonFocusEntries = entries.filter((e) => !e.focus);
+
+  assert.equal(
+    focusEntries.length,
+    focusPaths.length,
+    `Expected ${focusPaths.length} focus: true routes in lib/preview-routes.ts, found ${focusEntries.length}`,
+  );
+
+  const misgrouped = focusEntries.filter((e) => e.group !== 'Focus sessions').map((e) => `${e.slug} (${e.group})`);
   assert.deepEqual(
-    missing,
+    misgrouped,
     [],
-    `Unregistered chart module(s) missing from /kit: ${missing.join(', ')}. Add a live specimen in app/kit/KitLab.tsx.`,
+    `All focus: true routes in lib/preview-routes.ts must belong to group "Focus sessions": ${misgrouped.join(', ')}`,
+  );
+
+  const matchesFocusPath = (pathname, focusPath) =>
+    pathname === focusPath || pathname.startsWith(`${focusPath}/`);
+
+  const uncoveredFocusPaths = focusPaths.filter(
+    (fp) => !focusEntries.some((e) => matchesFocusPath(e.pathname, fp)),
+  );
+  assert.deepEqual(
+    uncoveredFocusPaths,
+    [],
+    `FOCUS_PATHS missing a matching focus: true route in lib/preview-routes.ts: ${uncoveredFocusPaths.join(', ')}`,
+  );
+
+  const unexpectedFocusRoutes = focusEntries
+    .filter((e) => !focusPaths.some((fp) => matchesFocusPath(e.pathname, fp)))
+    .map((e) => e.pathname);
+  assert.deepEqual(
+    unexpectedFocusRoutes,
+    [],
+    `focus: true route(s) in lib/preview-routes.ts do not match any FOCUS_PATHS entry: ${unexpectedFocusRoutes.join(', ')}`,
+  );
+
+  const misflaggedNonFocus = nonFocusEntries
+    .filter((e) => focusPaths.some((fp) => matchesFocusPath(e.pathname, fp)))
+    .map((e) => e.pathname);
+  assert.deepEqual(
+    misflaggedNonFocus,
+    [],
+    `Non-focus route(s) in lib/preview-routes.ts match FOCUS_PATHS: ${misflaggedNonFocus.join(', ')}`,
   );
 });
 
@@ -365,6 +532,54 @@ test('DESIGN.md documents every BottomNav NAV_ITEMS tab label and FOCUS_PATHS en
     missingFocusInTable,
     [],
     `BottomNav FOCUS_PATHS entry/entries missing from DESIGN.md StudentAppBar row: ${missingFocusInTable.join(', ')}.`,
+  );
+});
+
+test('DESIGN.md documents every Palette state, filter chip, and Sheet prop', () => {
+  const doc = readFileSync(join(ROOT, 'DESIGN.md'), 'utf8');
+  const uiSection = extractMarkdownSection(doc, '### UI primitives (`components/ui/*`)');
+
+  const paletteSrc = readFileSync(join(ROOT, 'components/ui/Palette.tsx'), 'utf8');
+  const paletteRow = extractTableRowByFirstColumnId(uiSection, 'Palette');
+  assert.ok(paletteRow, 'Expected `Palette` row in DESIGN.md UI primitives table');
+
+  const stateUnionMatch = paletteSrc.match(/export type PaletteItemState\s*=([\s\S]*?);/);
+  assert.ok(stateUnionMatch, 'Expected PaletteItemState union in components/ui/Palette.tsx');
+  const paletteStates = [...stateUnionMatch[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+  assert.equal(paletteStates.length, 5, 'Expected 5 PaletteItemState members');
+
+  const filterUnionMatch = paletteSrc.match(/export type PaletteFilter\s*=([\s\S]*?);/);
+  assert.ok(filterUnionMatch, 'Expected PaletteFilter union in components/ui/Palette.tsx');
+  const paletteFilters = [...filterUnionMatch[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+  assert.equal(paletteFilters.length, 5, 'Expected 5 PaletteFilter members');
+
+  const missingStates = paletteStates.filter((s) => !paletteRow.includes(`\`${s}\``));
+  const missingFilters = paletteFilters.filter((f) => !paletteRow.includes(`\`${f}\``));
+  assert.deepEqual(
+    missingStates,
+    [],
+    `PaletteItemState value(s) missing from DESIGN.md Palette row: ${missingStates.join(', ')}.`,
+  );
+  assert.deepEqual(
+    missingFilters,
+    [],
+    `PaletteFilter value(s) missing from DESIGN.md Palette row: ${missingFilters.join(', ')}.`,
+  );
+
+  const sheetSrc = readFileSync(join(ROOT, 'components/ui/Sheet.tsx'), 'utf8');
+  const sheetRow = extractTableRowByFirstColumnId(uiSection, 'Sheet');
+  assert.ok(sheetRow, 'Expected `Sheet` row in DESIGN.md UI primitives table');
+
+  const sheetPropsMatch = sheetSrc.match(/export type SheetProps\s*=\s*\{([\s\S]*?)\};/);
+  assert.ok(sheetPropsMatch, 'Expected SheetProps type in components/ui/Sheet.tsx');
+  const sheetProps = [...sheetPropsMatch[1].matchAll(/^\s*([a-zA-Z0-9_]+)\??\s*:/gm)].map((m) => m[1]);
+  assert.ok(sheetProps.length >= 7, 'Expected SheetProps to declare at least 7 props');
+
+  const missingSheetProps = sheetProps.filter((p) => !sheetRow.includes(`\`${p}\``));
+  assert.deepEqual(
+    missingSheetProps,
+    [],
+    `SheetProps key(s) missing from DESIGN.md Sheet row: ${missingSheetProps.join(', ')}.`,
   );
 });
 
@@ -650,9 +865,10 @@ test('off-token duration values in student stylesheets do not grow', () => {
       }
     }
   }
-  assert.ok(
-    hits.length <= MAX_RAW_DURATION,
-    `${hits.length} off-token duration values (limit ${MAX_RAW_DURATION}). Use var(--dur-fast), var(--dur-base), or var(--dur-slow):\n` +
+  assert.equal(
+    hits.length,
+    MAX_RAW_DURATION,
+    `${hits.length} off-token duration values (expected exact ratchet ${MAX_RAW_DURATION}). Use var(--dur-fast), var(--dur-base), or var(--dur-slow), or lower MAX_RAW_DURATION when cleaning one up:\n` +
       hits.join('\n'),
   );
 });
@@ -836,6 +1052,22 @@ test('control border and chart tokens meet WCAG 2.2 1.4.11 (3:1 non-text contras
     'High-contrast OS dark (:root:not([data-theme="light"])) tokens must exactly match [data-theme="dark"] high-contrast tokens',
   );
 
+  // Verify [data-contrast="more"] light and dark attribute selectors mirror @media (prefers-contrast: more).
+  const attrHcLightMatch = tokens.match(/\[data-contrast="more"\],\s*\[data-theme="light"\]\[data-contrast="more"\]\s*\{([^}]*)\}/);
+  const attrHcDarkMatch = tokens.match(/\[data-theme="dark"\]\[data-contrast="more"\]\s*\{([^}]*)\}/);
+  assert.ok(attrHcLightMatch, 'Found [data-contrast="more"] light high-contrast token block');
+  assert.ok(attrHcDarkMatch, 'Found [data-theme="dark"][data-contrast="more"] dark high-contrast token block');
+  assert.deepEqual(
+    parseVars(attrHcLightMatch[1]),
+    parseVars(hcLightMatch[1]),
+    '[data-contrast="more"] light tokens must exactly match @media (prefers-contrast: more) light tokens',
+  );
+  assert.deepEqual(
+    parseVars(attrHcDarkMatch[1]),
+    hcDarkOverrides,
+    '[data-theme="dark"][data-contrast="more"] dark tokens must exactly match @media (prefers-contrast: more) dark tokens',
+  );
+
   const light = parseVars(lightMatch[1]);
   const dark = parseVars(darkMatch[1]);
   const sysDark = parseVars(sysDarkMatch[1]);
@@ -868,6 +1100,102 @@ test('control border and chart tokens meet WCAG 2.2 1.4.11 (3:1 non-text contras
       }
     }
   }
+
+  // High-contrast --rule dividers/tracks (>= 3:1 on --bg, --surface, --surface-2),
+  // semantic status & chart pairs (>= 7:1 AAA), and --ink-blue-soft legibility.
+  const hcThemes = [
+    ['high-contrast-light', hcLight],
+    ['high-contrast-dark', hcDark],
+    ['high-contrast-system-dark', hcSysDark],
+  ];
+
+  const hcSemanticAaaPairs = [
+    ['--ok', '--ok-soft'],
+    ['--ok', '--surface'],
+    ['--trap', '--trap-soft'],
+    ['--trap', '--surface'],
+    ['--accent', '--accent-soft'],
+    ['--accent', '--surface'],
+    ['--accent', '--accent-ink'],
+    ['--pen', '--surface'],
+    ['--pen', '--pen-ink'],
+    ['--ink-blue', '--surface'],
+    ['--ink-blue', '--accent-soft'],
+    ['--chart-right', '--surface'],
+    ['--chart-wrong', '--surface'],
+  ];
+
+  for (const [themeName, vars] of hcThemes) {
+    const ruleHex = resolveVar(vars, '--rule');
+    for (const bg of bgTokens) {
+      const bgHex = resolveVar(vars, bg);
+      const ratio = contrastRatio(ruleHex, bgHex);
+      assert.ok(
+        ratio >= 3.0,
+        `${themeName}: --rule (${ruleHex}) on ${bg} (${bgHex}) has contrast ${ratio.toFixed(2)}:1 (< 3.00:1)`,
+      );
+    }
+
+    for (const [fg, bg] of hcSemanticAaaPairs) {
+      const fgHex = resolveVar(vars, fg);
+      const bgHex = resolveVar(vars, bg);
+      const ratio = contrastRatio(fgHex, bgHex);
+      assert.ok(
+        ratio >= 7.0,
+        `${themeName}: ${fg} (${fgHex}) on ${bg} (${bgHex}) has contrast ${ratio.toFixed(2)}:1 (< 7.00:1)`,
+      );
+    }
+
+    const inkBlueSoftHex = resolveVar(vars, '--ink-blue-soft');
+    const surfaceHex = resolveVar(vars, '--surface');
+    const inkHex = resolveVar(vars, '--ink');
+    assert.ok(
+      contrastRatio(inkBlueSoftHex, surfaceHex) >= 3.0,
+      `${themeName}: --ink-blue-soft (${inkBlueSoftHex}) on --surface (${surfaceHex}) must be >= 3.00:1`,
+    );
+    assert.ok(
+      contrastRatio(inkHex, inkBlueSoftHex) >= 4.5,
+      `${themeName}: --ink (${inkHex}) on --ink-blue-soft (${inkBlueSoftHex}) must be >= 4.50:1`,
+    );
+
+    for (const shadowToken of ['--shadow-1', '--shadow-sheet', '--shadow-pop']) {
+      assert.match(
+        vars[shadowToken] ?? '',
+        /0\s+0\s+0\s+1px\s+var\(--line(?:-strong)?\)/,
+        `${themeName}: ${shadowToken} must include a 1px hairline ring using var(--line) or var(--line-strong)`,
+      );
+    }
+  }
+
+  // Dark high-contrast surface elevation steps separate clearly from --bg.
+  const defaultDarkSurfaceRatio = contrastRatio(resolveVar(dark, '--surface'), resolveVar(dark, '--bg'));
+  for (const [themeName, vars] of [
+    ['high-contrast-dark', hcDark],
+    ['high-contrast-system-dark', hcSysDark],
+  ]) {
+    const surfaceOnBg = contrastRatio(resolveVar(vars, '--surface'), resolveVar(vars, '--bg'));
+    const surface2OnSurface = contrastRatio(resolveVar(vars, '--surface-2'), resolveVar(vars, '--surface'));
+    assert.ok(
+      surfaceOnBg > defaultDarkSurfaceRatio && surfaceOnBg >= 1.15,
+      `${themeName}: --surface on --bg contrast (${surfaceOnBg.toFixed(2)}:1) must exceed default dark (${defaultDarkSurfaceRatio.toFixed(2)}:1) and be >= 1.15:1`,
+    );
+    assert.ok(
+      surface2OnSurface >= 1.15,
+      `${themeName}: --surface-2 on --surface contrast (${surface2OnSurface.toFixed(2)}:1) must be >= 1.15:1`,
+    );
+  }
+
+  // Ensure no duplicate dark --shadow-sheet declarations remain after @media (prefers-contrast: more).
+  // The [data-contrast="more"] mirror (parity-checked above) carries the same high-contrast rings, so it is not a duplicate.
+  const afterHc = tokens
+    .slice(hcMatch.index + hcMatch[0].length)
+    .replace(/(?:\[data-contrast="more"\],\s*)?\[data-theme="(?:light|dark)"\]\[data-contrast="more"\]\s*\{[^}]*\}/g, '');
+  assert.equal(
+    /--shadow-sheet\s*:/.test(afterHc),
+    false,
+    'Duplicate --shadow-sheet declarations after @media (prefers-contrast: more) would override high-contrast elevation rings',
+  );
+
   // Verify .rd-switch off-state track uses --control-border and thumb uses --surface.
   const screensCss = stripComments(readFileSync(join(ROOT, 'app/styles/redesign-screens.css'), 'utf8'));
   const trackBlock = screensCss.match(/\.rd-switch__track\s*\{([^}]*)\}/);
@@ -1109,11 +1437,11 @@ test('forced-colors stylesheet is imported last, scoped to @media (forced-colors
 });
 
 const INTERACTIVE_CONTROL_SELECTOR =
-  /(?:^|[\s>+~,(])(?:button|input|select|textarea)(?=$|[\s>+~,.#:\[])|(?:^|[._-])(?:btn|button|chip|seg-btn|segmented__item|dismiss|undo|select|input|textarea|action-banner__link|switch|toggle|footer-link)(?=$|[\s>+~,.#:\[_-])/i;
+  /(?:^|[\s>+~,(])(?:button|input|select|textarea|summary)(?=$|[\s>+~,.#:\[])|(?:^|[._-])(?:btn|button|chip|seg-btn|segmented__item|dismiss|undo|select|input|textarea|action-banner__link|switch|toggle|footer-link|tile|trigger|cell|more|copy)(?=$|[\s>+~,.#:\[]|--)/i;
 const INPUT_SELECT_SELECTOR =
   /(?:^|[\s>+~,(])(?:input|select)(?=$|[\s>+~,.#:\[])|(?:^|[._-])(?:input|select)(?=$|[\s>+~,.#:\[_-])/i;
 const NON_INTERACTIVE_SUBELEMENT =
-  /(?:__)(?:label|hint|error|icon|count|sub|meta|head|row|grid|field|unit|controls|message|track|thumb)\b/i;
+  /(?:__)(?:label|hint|error|icon|count|sub|meta|head|row|grid|field|unit|controls|message|track|thumb)(?=$|[\s>+~,.#:\[])|^\.mp-cal__cell(?=$|[\s>+~,.#:\[])/i;
 
 // Frozen legacy exceptions for untouched <input>/<select> controls below 16px; never add new entries, remove as migrated.
 const LEGACY_SUB16_INPUT_SELECT_ALLOW = new Set([
@@ -1137,15 +1465,12 @@ const LEGACY_SHORT_CONTROL_HEIGHT_ALLOW = new Set([
   'app/globals.css::.ui-chip--compact',
   'app/globals.css::.check input',
   'app/globals.css::.kit-swatch__chip',
-  'app/globals.css::.student-switch input',
-  'app/globals.css::.miss__chip',
   'app/styles/redesign-question.css::.q2-others__toggle',
   'app/styles/redesign-screens.css::.rd-log-summary__btn',
   'app/styles/redesign-screens.css::.rd-set-select',
   'app/styles/redesign-screens.css::.rd-switch',
   'app/styles/redesign-screens.css::.rd-reset-check input',
   'app/styles/redesign-screens.css::.rd-bulk-field--select .ui-input',
-  'app/styles/redesign-screens.css::.rd-bulk-select',
 ]);
 
 // Compact desktop controls in LEGACY_SHORT_CONTROL_HEIGHT_ALLOW that MUST have a matching
@@ -1174,7 +1499,6 @@ const ZERO_RAW_UI_BUTTON_FILES = [
 // Frozen legacy counts for untouched files; never add new entries or raise counts.
 const LEGACY_RAW_UI_BUTTON_MAX = new Map([
   ['components/student/CalibrationCoach.tsx', 2],
-  ['components/student/MockExamFlow.tsx', 9],
 ]);
 
 const ZERO_RAW_UI_LINK_FILES = [
@@ -1194,7 +1518,7 @@ function isInteractiveControlSelector(sel) {
   );
 }
 
-function findUndersizedControlFontSizes(css, rel, allowlist = new Set()) {
+function findUndersizedControlFontSizes(css, rel, allowlist = new Set(), usedAllowlist = null) {
   const hits = [];
   for (const {selectors, body} of extractCssRules(stripComments(css))) {
     const fsMatch = body.match(/(?:^|[;\s])font-size\s*:\s*([^;}]+)/i);
@@ -1203,9 +1527,14 @@ function findUndersizedControlFontSizes(css, rel, allowlist = new Set()) {
     const px = val.match(/^(\d+(?:\.\d+)?)px$/);
     const isSmall = (px && parseFloat(px[1]) < 14) || /^var\(\s*--text-(?:xs|meta|caption|2xs)\s*\)$/.test(val);
     if (!isSmall) continue;
+    const hasPointer = /(?:^|[;\s])cursor\s*:\s*pointer\b/i.test(body);
     for (const sel of selectors) {
-      if (!isInteractiveControlSelector(sel)) continue;
-      if (allowlist.has(`${rel}::${sel}`)) continue;
+      if (!isInteractiveControlSelector(sel) && !(hasPointer && !sel.includes('::'))) continue;
+      const key = `${rel}::${sel}`;
+      if (allowlist.has(key)) {
+        usedAllowlist?.add(key);
+        continue;
+      }
       hits.push(`${rel}: ${sel} { font-size: ${val} }`);
     }
   }
@@ -1241,7 +1570,7 @@ function findMissingCoarsePointer44pxOverrides(css, rel, requiredSet) {
   return missing;
 }
 
-function findUndersizedControlHeights(css, rel, allowlist = new Set()) {
+function findUndersizedControlHeights(css, rel, allowlist = new Set(), usedAllowlist = null) {
   const hits = [];
   for (const {selectors, body} of extractCssRules(stripComments(css))) {
     const heightMatches = [...body.matchAll(/(?:^|[;\s])((?:min-)?height)\s*:\s*(\d+(?:\.\d+)?)px/gi)];
@@ -1249,7 +1578,11 @@ function findUndersizedControlHeights(css, rel, allowlist = new Set()) {
     if (!shortMatch) continue;
     for (const sel of selectors) {
       if (!isInteractiveControlSelector(sel)) continue;
-      if (allowlist.has(`${rel}::${sel}`)) continue;
+      const key = `${rel}::${sel}`;
+      if (allowlist.has(key)) {
+        usedAllowlist?.add(key);
+        continue;
+      }
       hits.push(`${rel}: ${sel} { ${shortMatch[1]}: ${shortMatch[2]}px }`);
     }
   }
@@ -1304,9 +1637,10 @@ function findRawUiPrimitiveLinks(tsx, rel) {
 
 test('interactive controls keep >= 14px font-size floor (DESIGN.md)', () => {
   const hits = [];
+  const usedAllow = new Set();
   for (const rel of CSS) {
     if (CSS_COLOUR_ALLOW.has(rel)) continue;
-    hits.push(...findUndersizedControlFontSizes(cssBody(rel), rel, LEGACY_SMALL_CONTROL_FONT_ALLOW));
+    hits.push(...findUndersizedControlFontSizes(cssBody(rel), rel, LEGACY_SMALL_CONTROL_FONT_ALLOW, usedAllow));
   }
   assert.deepEqual(
     hits,
@@ -1314,15 +1648,23 @@ test('interactive controls keep >= 14px font-size floor (DESIGN.md)', () => {
     'Interactive controls must use >= 14px font-size (DESIGN.md). Migrate to components/ui/ primitives instead:\n' +
       hits.join('\n'),
   );
+  const staleAllow = [...LEGACY_SMALL_CONTROL_FONT_ALLOW].filter((entry) => !usedAllow.has(entry));
+  assert.deepEqual(
+    staleAllow,
+    [],
+    'Remove stale LEGACY_SMALL_CONTROL_FONT_ALLOW entries that no longer match a sub-14px control:\n' +
+      staleAllow.join('\n'),
+  );
 });
 
 test('interactive controls keep >= 44px target height floor (DESIGN.md)', () => {
   const hits = [];
+  const usedAllow = new Set();
   const missingCoarseOverrides = [];
   for (const rel of CSS) {
     if (CSS_COLOUR_ALLOW.has(rel)) continue;
     const body = cssBody(rel);
-    hits.push(...findUndersizedControlHeights(body, rel, LEGACY_SHORT_CONTROL_HEIGHT_ALLOW));
+    hits.push(...findUndersizedControlHeights(body, rel, LEGACY_SHORT_CONTROL_HEIGHT_ALLOW, usedAllow));
     missingCoarseOverrides.push(
       ...findMissingCoarsePointer44pxOverrides(body, rel, COMPACT_DESKTOP_COARSE_44PX_REQUIRED),
     );
@@ -1332,6 +1674,13 @@ test('interactive controls keep >= 44px target height floor (DESIGN.md)', () => 
     [],
     'Interactive controls must keep >= 44px height/min-height (DESIGN.md). Migrate to components/ui/ primitives instead:\n' +
       hits.join('\n'),
+  );
+  const staleAllow = [...LEGACY_SHORT_CONTROL_HEIGHT_ALLOW].filter((entry) => !usedAllow.has(entry));
+  assert.deepEqual(
+    staleAllow,
+    [],
+    'Remove stale LEGACY_SHORT_CONTROL_HEIGHT_ALLOW entries that no longer match a sub-44px control:\n' +
+      staleAllow.join('\n'),
   );
   assert.deepEqual(
     missingCoarseOverrides,
@@ -1343,6 +1692,7 @@ test('interactive controls keep >= 44px target height floor (DESIGN.md)', () => 
 
 test('no new raw .ui-btn or .ui-chip <button> elements outside components/ui/', () => {
   const violations = [];
+  const seenLegacy = new Set();
   for (const rel of TSX) {
     if (rel.startsWith('components/ui/')) continue;
     const text = readFileSync(join(ROOT, rel), 'utf8');
@@ -1355,6 +1705,9 @@ test('no new raw .ui-btn or .ui-chip <button> elements outside components/ui/', 
       );
       continue;
     }
+    if (LEGACY_RAW_UI_BUTTON_MAX.has(rel)) {
+      seenLegacy.add(rel);
+    }
     const max = LEGACY_RAW_UI_BUTTON_MAX.get(rel) ?? 0;
     if (hits.length > max) {
       violations.push(`${rel}: found ${hits.length} raw .ui-btn/.ui-chip <button> element(s) (limit ${max}):\n${hits.join('\n')}`);
@@ -1365,6 +1718,12 @@ test('no new raw .ui-btn or .ui-chip <button> elements outside components/ui/', 
     [],
     'Use Button or Chip from components/ui/ instead of raw <button className="ui-btn|ui-chip">:\n' +
       violations.join('\n'),
+  );
+  const staleLegacy = [...LEGACY_RAW_UI_BUTTON_MAX.keys()].filter((rel) => !seenLegacy.has(rel));
+  assert.deepEqual(
+    staleLegacy,
+    [],
+    'Remove stale LEGACY_RAW_UI_BUTTON_MAX entries for files that no longer exist:\n' + staleLegacy.join('\n'),
   );
 });
 
@@ -1423,9 +1782,25 @@ test('interactive control floor and primitive-adoption guards pass valid fixture
     .custom-btn { font-size: 13px; }
     .custom-chip { font-size: var(--text-xs); }
     .custom-select { font-size: var(--text-meta); }
+    .custom-table summary { font-size: 13px; }
+    .custom-grid__tile { font-size: 13px; }
+    .custom-header__count-trigger { font-size: 13px; }
+    .custom-nav__cell { font-size: 13px; }
+    .custom-sticky__more { font-size: 13px; }
+    .custom-details__copy { font-size: 13px; }
+    .custom-clickable { cursor: pointer; font-size: 13px; }
   `;
   const fontHits = findUndersizedControlFontSizes(badFontCss, 'bad-font.css');
-  assert.equal(fontHits.length, 3, `Expected 3 sub-14px font violations, got: ${fontHits.join(', ')}`);
+  assert.equal(fontHits.length, 10, `Expected 10 sub-14px font violations, got: ${fontHits.join(', ')}`);
+
+  const staleFontUsed = new Set();
+  const staleFontAllow = new Set(['bad-font.css::.custom-btn', 'bad-font.css::.deleted-selector']);
+  findUndersizedControlFontSizes(badFontCss, 'bad-font.css', staleFontAllow, staleFontUsed);
+  assert.deepEqual(
+    [...staleFontAllow].filter((entry) => !staleFontUsed.has(entry)),
+    ['bad-font.css::.deleted-selector'],
+    'Detects stale allowlist entries that no longer match any rule',
+  );
 
   const badHeightCss = `
     .custom-dismiss { width: 24px; height: 24px; }
@@ -1585,19 +1960,50 @@ const PRINT_TOKEN_ALLOWLIST = new Set([
   '--skeleton-inner',
 ]);
 
-// Sticky/fixed selectors intentionally excluded from @media print display: none !important.
+// Sticky/fixed/absolute selectors intentionally excluded from @media print display: none !important.
 const PRINT_STICKY_FIXED_ALLOWLIST = new Set([
   // Zero-size holder for shared SVG gradients; display: none would break the charts that use them.
   '.svg-defs',
+  // Visually hidden screen-reader utility (never visibly printed).
+  '.sr-only',
   // Desktop split-view question stem column (intentionally printable study content).
   '.mp-quiz-split__left',
-  // Desktop mock question-palette side rail inside @media (min-width: 960px).
+  // Desktop mock question-palette side rail inside @media (min-width: 960px); review rail is hidden via .mp-review-rail.
   '.mp-mock-shell__rail',
-  // Internal reviewer-desk / readiness top bar (non-student route; student pages use .ui-appbar).
+  // Internal reviewer-desk / readiness top bar and mode badge (non-student routes; student pages use .ui-appbar).
   '.top',
+  '.review-top .workspace-mode',
   // Descendants of .tour, which is already hidden via .tour { display: none !important }.
   '.tour__spot',
   '.tour__card',
+  '.tour__scrim',
+  // Descendant of .ui-nav, which is already hidden via .ui-nav { display: none !important }.
+  '.ui-nav__pending[data-pending="true"]',
+  // Descendants of palette rails/sheets (hidden via .mp-review-rail / .ui-sheet).
+  '.mp-palette__dot-flag',
+  '.mp-palette__dot-saved',
+  '.mp-palette__flag',
+  '.mp-palette__saved-flag',
+  '.mp-palette__draft-dot',
+  '.mp-review-palette__dot-flag',
+  '.mp-review-palette__flag',
+  // Inline decorative/layout positioning inside printable content and controls.
+  '.ui-option__strike',
+  '.rd-bulk-search__icon',
+  '.omr-hero__note',
+  '.examiner-score-mark__ring',
+  '.step-circle__ring',
+  '.h2-ring__center',
+  '.h2-treemap__slot',
+  '.h2-treemap__dot',
+  '.ms2-tile__svg',
+  '.ms2-subj-row__fill',
+  '.mt2-step__line',
+  '.et-search-icon',
+  '.rd-contrast-card__link::after',
+  '.rd-switch__track::before',
+  '.rd-switch__thumb',
+  '.rd-set-sr-field--compact .ui-field__label',
 ]);
 
 function splitSelectorList(prelude) {
@@ -1667,7 +2073,7 @@ function collectStickyFixedSelectors(css) {
       if (/^@media\s+print\b/i.test(block.prelude) || /^@keyframes\b/i.test(block.prelude)) continue;
       if (block.prelude.startsWith('@media') || block.prelude.startsWith('@supports')) {
         walkBlocks(block.body);
-      } else if (/(?:^|;)\s*position\s*:\s*(?:sticky|fixed)\b/i.test(block.body)) {
+      } else if (/(?:^|;)\s*position\s*:\s*(?:sticky|fixed|absolute)\b/i.test(block.body)) {
         for (const sel of splitSelectorList(block.prelude)) found.add(sel);
       }
     }
@@ -1758,20 +2164,35 @@ test('@media print consolidates ink-safe light-paper tokens and hides navigation
     '.q2-sticky',
     '.et-drawer',
     '.et-calc-popover',
-    // Shared overlays and sticky bars
+    // Shared overlays, utility, and sticky bars
+    '.ui-print-hide',
     '.ui-sheet',
     '.ui-toast-region',
+    '.ui-segmented',
     '.student-sticky',
+    '.h2-guest-save',
+    '.h2-rest-card__actions',
     '.mp-mock-bar',
+    '.mp-report-actions',
+    '.mp-changes-card__links',
     '.mp-review-filters',
+    '.mp-review-cta',
+    '.mp-review-mobile-bar',
+    '.mp-review-rail',
+    '.mp-stem-toolbar',
+    '.mp-stem-toolbar--rationale',
+    '.mp-sel-bar',
+    '.mp-tag-bar',
     // Bank, saved, notes, and log toolbars
     '.rd-bank-search',
     '.rd-saved-toolbar',
     '.rd-notes-toolbar',
     '.rd-log-sticky',
-    // Mark sheet controls and onboarding overlay
+    // Mark sheet, traps, and onboarding chrome
     '.ms2-drill-actions',
+    '.ms2-drill-chev',
     '.ms2-trend__chips',
+    '.mt2-row-delete',
     '.tour',
   ]) {
     assert.ok(hiddenSelectors.has(sel), `@media print must hide ${sel} with display: none !important`);
@@ -1812,6 +2233,8 @@ test('@media print parity guards catch missing dark tokens and unhidden sticky/f
     'app/globals.css': `
       .ui-nav { position: fixed; bottom: 0; }
       .mp-quiz-split__left { position: sticky; top: 0; }
+      .mp-sel-bar { position: absolute; top: 0; }
+      .sr-only { position: absolute; width: 1px; height: 1px; }
     `,
     'app/styles/redesign-screens.css': `
       .rd-log-sticky { position: sticky; bottom: 0; }
@@ -1819,8 +2242,8 @@ test('@media print parity guards catch missing dark tokens and unhidden sticky/f
   };
   assert.deepEqual(
     findMissingPrintStickyFixedSelectors(fixtureCssByFile, incompletePrintBody),
-    ['app/styles/redesign-screens.css: .rd-log-sticky'],
-    'Sticky/fixed selector guard must flag unhidden sticky/fixed chrome while respecting the allowlist',
+    ['app/globals.css: .mp-sel-bar', 'app/styles/redesign-screens.css: .rd-log-sticky'],
+    'Sticky/fixed/absolute selector guard must flag unhidden sticky, fixed, and absolute overlay chrome while respecting the allowlist',
   );
 });
 
@@ -1863,10 +2286,178 @@ test('.ui-sheet hardens mobile viewport sizing, safe-area padding, scroll contai
 });
 
 const AUDITED_FEATURE_CSS = [
+  'app/styles/redesign-home.css',
+
+  'app/globals.css',
+  'app/styles/redesign-home.css',
   'app/styles/redesign-screens.css',
   'app/styles/redesign-progress.css',
   'app/styles/redesign-question.css',
 ];
+
+function isHoverMediaPrelude(prelude) {
+  return (
+    /^@media\b/i.test(prelude) &&
+    !/\bnot\s*\(\s*hover\s*:\s*hover\s*\)/i.test(prelude) &&
+    /\(\s*hover\s*:\s*hover\s*\)/i.test(prelude)
+  );
+}
+
+function findUnguardedHoverRules(css, rel = '<inline>') {
+  const hits = [];
+  function walkBlocks(blockCss, insideHoverMedia) {
+    for (const {prelude, body} of parseTopLevelBlocks(blockCss)) {
+      if (/^@(?:media|supports|layer|container)\b/i.test(prelude)) {
+        walkBlocks(body, insideHoverMedia || isHoverMediaPrelude(prelude));
+      } else if (!prelude.startsWith('@') && !insideHoverMedia) {
+        for (const sel of splitTopLevel(prelude.replace(/\s+/g, ' '))) {
+          if (/:hover\b/i.test(sel)) {
+            hits.push(`${rel}: ${sel}`);
+          }
+        }
+      }
+    }
+  }
+  walkBlocks(stripComments(css), false);
+  return hits;
+}
+
+function extractUnguardedSelectors(css) {
+  const selectors = new Set();
+  function walkBlocks(blockCss, insideHoverMedia) {
+    for (const {prelude, body} of parseTopLevelBlocks(blockCss)) {
+      if (/^@(?:media|supports|layer|container)\b/i.test(prelude)) {
+        walkBlocks(body, insideHoverMedia || isHoverMediaPrelude(prelude));
+      } else if (!prelude.startsWith('@') && !insideHoverMedia) {
+        for (const sel of splitTopLevel(prelude.replace(/\s+/g, ' '))) {
+          selectors.add(sel);
+        }
+      }
+    }
+  }
+  walkBlocks(stripComments(css), false);
+  return selectors;
+}
+
+// Selectors whose `transform` is mutated dynamically via inline styles at runtime rather than a CSS state rule.
+const DEAD_TRANSITION_ALLOW = new Set([
+  'app/globals.css:.ui-progress__bar',
+  'app/globals.css:.q2-header__bar-fill',
+  'app/styles/redesign-home.css:.tour__spot',
+]);
+
+// Legacy home stylesheet whose static links/controls predate the per-stylesheet :active audit.
+const STYLESHEET_ACTIVE_ALLOW = new Set([
+  'app/styles/redesign-home.css',
+]);
+
+// Legacy z-index: var(--z-popover) rules that are intentionally exempt from --shadow-pop / ui-rise:
+// - .ui-toast-region: pointer-events:none positioning wrapper (inner .ui-toast carries ui-rise).
+// - .chart-tip: pointer-anchored chart hover tooltip with coordinate transform and --shadow-1.
+const POPOVER_MOTION_SHADOW_ALLOW = new Set([
+  'app/globals.css:.ui-toast-region',
+  'app/globals.css:.chart-tip',
+]);
+
+// Legacy cursor:pointer selectors outside Batch 14 that are intentionally static or use custom active styling.
+// Lower this set as legacy controls adopt .ui-tactile; never add new controls here.
+const LEGACY_STATIC_CONTROL_ALLOW = new Set([
+  'app/globals.css:.ui-segmented__item',
+  'app/globals.css:.exam-date-field__clear',
+  'app/globals.css:.kit-theme-switch__btn',
+  'app/globals.css:.student-tab',
+  'app/globals.css:.student-result',
+  'app/globals.css:.concepts__cell',
+  'app/globals.css:.trust-strip__summary',
+  'app/globals.css:.access-alt__summary',
+  'app/globals.css:.pwa-banner__btn',
+  'app/globals.css:.pwa-banner__dismiss',
+  'app/globals.css:.onboard-card',
+  'app/globals.css:.first-week__btn',
+  'app/globals.css:.mp-stem-tool-btn',
+  'app/globals.css:.mp-stem-clear-btn',
+  'app/globals.css:.mp-stem-word',
+  'app/globals.css:.mp-stem-highlight',
+  'app/globals.css:.mp-stem-note-btn',
+  'app/globals.css:.mp-review-select',
+  'app/globals.css:.mp-note-btn',
+  'app/globals.css:.mp-note-panel__guard-btn',
+  'app/globals.css:.mp-note-preview__edit',
+  'app/styles/redesign-screens.css:.rd-bank-search__clear',
+  'app/styles/redesign-screens.css:.rd-saved-note-toggle',
+  'app/styles/redesign-screens.css:.rd-saved-unsave',
+  'app/styles/redesign-screens.css:.rd-log-platform',
+  'app/styles/redesign-screens.css:.rd-log-row',
+  'app/styles/redesign-screens.css:.rd-set-row',
+  'app/styles/redesign-screens.css:.rd-set-select',
+  'app/styles/redesign-screens.css:.rd-switch',
+  'app/styles/redesign-screens.css:.rd-reset-check',
+  'app/styles/redesign-screens.css:.rd-bulk-check',
+  'app/styles/redesign-screens.css:.rd-set-anki-pool',
+  'app/styles/redesign-screens.css:.rd-set-anki-checkbox',
+  'app/styles/redesign-screens.css:.rd-set-anki-select',
+  'app/styles/redesign-progress.css:.ms2-trend__range',
+  'app/styles/redesign-question.css:.q2-header__count-trigger',
+  'app/styles/redesign-question.css:.q2-header__seg-btn',
+  'app/styles/redesign-question.css:.q2-nav__cell',
+  'app/styles/redesign-question.css:.q2-reading__trigger',
+  'app/styles/redesign-question.css:.q2-reading__close',
+  'app/styles/redesign-question.css:.q2-support-details__summary',
+  'app/styles/redesign-question.css:.q2-support-details__copy',
+  'app/styles/redesign-question.css:.q2-sticky__link',
+  'app/styles/redesign-question.css:.q2-sticky__more',
+  'app/styles/redesign-question.css:.et-trigger',
+  'app/styles/redesign-question.css:.et-panel-close',
+  'app/styles/redesign-question.css:.et-calc-key',
+  'app/styles/redesign-question.css:.et-tool-fallback__retry',
+  'app/styles/redesign-question.css:.q2-more-sheet__row',
+  'app/styles/redesign-question.css:.q2-more-sheet__back',
+]);
+
+function extractTsxClassNameExprs(source) {
+  const exprs = [];
+  for (let i = 0; i < source.length; i++) {
+    const idx = source.indexOf('className=', i);
+    if (idx === -1) break;
+    const after = idx + 'className='.length;
+    const ch = source[after];
+    if (ch === '"' || ch === "'") {
+      const end = source.indexOf(ch, after + 1);
+      if (end !== -1) {
+        exprs.push(source.slice(after + 1, end));
+        i = end;
+      }
+    } else if (ch === '{') {
+      let depth = 1;
+      let j = after + 1;
+      while (j < source.length && depth > 0) {
+        if (source[j] === '{') depth++;
+        else if (source[j] === '}') depth--;
+        j++;
+      }
+      exprs.push(source.slice(after + 1, j - 1));
+      i = j - 1;
+    }
+  }
+  return exprs;
+}
+
+function classNameHasToken(expr, token) {
+  const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(?:^|[\\s'"\`])${escaped}(?=$|[\\s'"\`$])`).test(expr);
+}
+
+function allTsxUsagesPairUtility(className, utilities, tsxExprs) {
+  let matches = 0;
+  for (const expr of tsxExprs) {
+    if (!classNameHasToken(expr, className)) continue;
+    matches++;
+    if (!utilities.some((util) => classNameHasToken(expr, util))) {
+      return {found: true, allPaired: false, matches};
+    }
+  }
+  return {found: matches > 0, allPaired: matches > 0, matches};
+}
 
 function findFastChevronTransitions(css, rel = '<inline>') {
   const hits = [];
@@ -1883,7 +2474,10 @@ function findFastChevronTransitions(css, rel = '<inline>') {
   return hits;
 }
 
-function findDeadTransitions(css, rel = '<inline>', props = ['transform']) {
+// Elements whose transform is mutated via inline JS styles (e.g. HomeTour spotlight positioning) rather than a CSS state rule.
+const JS_DRIVEN_TRANSFORM_ALLOW = new Set(['app/styles/redesign-home.css::.tour__spot']);
+
+function findDeadTransitions(css, rel = '<inline>', props = ['transform'], allow = new Set()) {
   const rules = extractCssRules(stripComments(css));
   const transRe = /(?:^|[;{\s])(transition(?:-property)?)\s*:\s*([^;}]+)/g;
   const hits = [];
@@ -1902,9 +2496,11 @@ function findDeadTransitions(css, rel = '<inline>', props = ['transform']) {
     if (transitionedProps.size === 0) continue;
 
     for (const baseClass of baseClasses) {
+      if (allow.has(`${rel}:${baseClass}`)) continue;
       const escaped = baseClass.slice(1).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const refRe = new RegExp(`(?:^|[\\s>+~,(])\\.${escaped}(?:--[a-zA-Z0-9_-]+)?(?=$|[\\s>+~,.#:\\[])`);
       for (const prop of transitionedProps) {
+        if (prop === 'transform' && JS_DRIVEN_TRANSFORM_ALLOW.has(`${rel}::${baseClass}`)) continue;
         const propRe = new RegExp(`(?:^|[;\\s])${prop}\\s*:`, 'i');
         const mutated = rules.some(
           (r) =>
@@ -1921,14 +2517,79 @@ function findDeadTransitions(css, rel = '<inline>', props = ['transform']) {
   return hits;
 }
 
-function findStylesheetsMissingActiveStates(entries) {
+function findStylesheetsMissingActiveStates(entries, allow = new Set()) {
   const hits = [];
   for (const {rel, css} of entries) {
+    if (allow.has(rel)) continue;
     const rules = extractCssRules(stripComments(css));
     const hasHover = rules.some((r) => r.selectors.some((s) => /:hover\b/.test(s)));
     const hasActive = rules.some((r) => r.selectors.some((s) => /:active\b/.test(s)));
     if (hasHover && !hasActive) {
       hits.push(`${rel}: defines :hover rules without any :active press feedback`);
+    }
+  }
+  return hits;
+}
+
+function findPopoverMotionAndShadowGaps(entries, tsxExprs, allow = new Set()) {
+  const hits = [];
+  for (const {rel, css} of entries) {
+    const rules = extractCssRules(stripComments(css));
+    const bodyBySelector = new Map();
+    for (const r of rules) {
+      for (const sel of r.selectors) {
+        bodyBySelector.set(sel, (bodyBySelector.get(sel) ?? '') + '\n' + r.body);
+      }
+    }
+    for (const [sel, body] of bodyBySelector) {
+      if (!/^\.[a-zA-Z_-][a-zA-Z0-9_-]*$/.test(sel)) continue;
+      if (!/(?:^|[;\s])z-index\s*:\s*var\(\s*--z-popover\s*\)/.test(body)) continue;
+      if (allow.has(`${rel}:${sel}`)) continue;
+
+      if (!/(?:^|[;\s])box-shadow\s*:\s*var\(\s*--shadow-pop\s*\)/.test(body)) {
+        hits.push(`${rel}: ${sel} declares z-index: var(--z-popover) without box-shadow: var(--shadow-pop)`);
+      }
+
+      const hasCssMotion = /animation\s*:[^;]*\bui-rise\b[^;]*\bvar\(\s*--dur-base\s*\)[^;]*\bvar\(\s*--ease-out\s*\)/.test(body);
+      const tsxUtility = allTsxUsagesPairUtility(sel.slice(1), ['ui-popover-enter'], tsxExprs);
+      if (!hasCssMotion && !tsxUtility.allPaired) {
+        hits.push(`${rel}: ${sel} declares z-index: var(--z-popover) without ui-rise entrance motion or .ui-popover-enter`);
+      }
+    }
+  }
+  return hits;
+}
+
+function findUntactileInteractiveControls(entries, tsxExprs, allow = new Set()) {
+  const hits = [];
+  for (const {rel, css} of entries) {
+    const rules = extractCssRules(stripComments(css));
+    const bodyBySelector = new Map();
+    for (const r of rules) {
+      for (const sel of r.selectors) {
+        bodyBySelector.set(sel, (bodyBySelector.get(sel) ?? '') + '\n' + r.body);
+      }
+    }
+    for (const [sel, body] of bodyBySelector) {
+      if (!/^\.[a-zA-Z_-][a-zA-Z0-9_-]*$/.test(sel)) continue;
+      if (!/(?:^|[;\s])cursor\s*:\s*pointer\b/.test(body)) continue;
+      if (allow.has(`${rel}:${sel}`)) continue;
+
+      const activeBody = bodyBySelector.get(`${sel}:active:not(:disabled)`) ?? '';
+      const hasCssTactile =
+        /touch-action\s*:\s*manipulation\b/.test(body) &&
+        /-webkit-tap-highlight-color\s*:\s*transparent\b/.test(body) &&
+        /transition\s*:[^;]*\bvar\(\s*--dur-fast\s*\)/.test(body) &&
+        /(?:^|[;\s])(?:transform|opacity)\s*:/.test(activeBody);
+
+      if (hasCssTactile) continue;
+
+      const tsxUtility = allTsxUsagesPairUtility(sel.slice(1), ['ui-tactile', 'ui-chip', 'ui-btn'], tsxExprs);
+      if (!tsxUtility.allPaired) {
+        hits.push(
+          `${rel}: ${sel} declares cursor: pointer without full tactile CSS rules (:active:not(:disabled) + --dur-fast + touch-action + tap-highlight) or .ui-tactile`,
+        );
+      }
     }
   }
   return hits;
@@ -1959,11 +2620,11 @@ test('chevron rotations use --dur-base (150ms) rather than --dur-fast', () => {
   );
 });
 
-test('student feature stylesheets have no dead transform transitions and redesign-progress.css has no dead opacity transitions', () => {
+test('student stylesheets have no dead transform transitions and redesign-progress.css has no dead opacity transitions', () => {
   const hits = [];
   for (const rel of AUDITED_FEATURE_CSS) {
     const props = rel === 'app/styles/redesign-progress.css' ? ['transform', 'opacity'] : ['transform'];
-    hits.push(...findDeadTransitions(cssBody(rel), rel, props));
+    hits.push(...findDeadTransitions(cssBody(rel), rel, props, DEAD_TRANSITION_ALLOW));
   }
   assert.deepEqual(
     hits,
@@ -1997,10 +2658,9 @@ test('student feature stylesheets have no dead transform transitions and redesig
   );
 });
 
-test('audited student feature stylesheets define disclosure motion, --dur-base transitions, and :active press feedback', () => {
-  const missingActive = findStylesheetsMissingActiveStates(
-    AUDITED_FEATURE_CSS.map((rel) => ({rel, css: cssBody(rel)})),
-  );
+test('audited student stylesheets define shared motion/tactile utilities, popover elevation, disclosure motion, and :active press feedback', () => {
+  const entries = AUDITED_FEATURE_CSS.map((rel) => ({rel, css: cssBody(rel)}));
+  const missingActive = findStylesheetsMissingActiveStates(entries, STYLESHEET_ACTIVE_ALLOW);
   assert.deepEqual(missingActive, [], 'Student feature stylesheets with :hover rules must also define :active feedback');
 
   // Verify the stylesheet-level :active omission guard rejects hover-only fixtures.
@@ -2010,11 +2670,40 @@ test('audited student feature stylesheets define disclosure motion, --dur-base t
     'Rejects hover-only stylesheet with zero :active rules',
   );
 
-  const byFile = Object.fromEntries(AUDITED_FEATURE_CSS.map((rel) => [rel, extractCssRules(stripComments(cssBody(rel)))]));
+  const byFile = Object.fromEntries(entries.map(({rel, css}) => [rel, extractCssRules(stripComments(css))]));
   const findRule = (rel, selector) =>
     byFile[rel].find((r) => r.selectors.includes(selector));
 
-  // 1. Five audited disclosures animate on mount with ui-rise at --dur-base.
+  // 0. Shared motion and tactile utilities in app/globals.css + .mp-sel-bar elevation & translate composition.
+  const popoverEnterRule = findRule('app/globals.css', '.ui-popover-enter');
+  assert.ok(popoverEnterRule, 'Expected .ui-popover-enter in app/globals.css');
+  assert.match(
+    popoverEnterRule.body,
+    /animation\s*:\s*ui-rise\s+var\(--dur-base\)\s+var\(--ease-out\)\s+both\b/,
+    '.ui-popover-enter must animate with ui-rise var(--dur-base) var(--ease-out) both',
+  );
+
+  const tactileRule = findRule('app/globals.css', '.ui-tactile');
+  assert.ok(tactileRule, 'Expected .ui-tactile in app/globals.css');
+  assert.match(tactileRule.body, /touch-action\s*:\s*manipulation\b/);
+  assert.match(tactileRule.body, /-webkit-tap-highlight-color\s*:\s*transparent\b/);
+  assert.match(tactileRule.body, /transition\s*:\s*transform\s+var\(--dur-fast\)\s+var\(--ease-out\)/);
+  const tactileActiveRule = findRule('app/globals.css', '.ui-tactile:active:not(:disabled)');
+  assert.ok(tactileActiveRule, 'Expected .ui-tactile:active:not(:disabled) in app/globals.css');
+  assert.match(tactileActiveRule.body, /transform\s*:\s*scale\(0\.97\)/);
+
+  const selBarRule = findRule('app/globals.css', '.mp-sel-bar');
+  assert.ok(selBarRule, 'Expected .mp-sel-bar in app/globals.css');
+  assert.match(selBarRule.body, /box-shadow\s*:\s*var\(--shadow-pop\)/, '.mp-sel-bar must use --shadow-pop');
+  assert.match(selBarRule.body, /(?:^|[;\s])translate\s*:/, '.mp-sel-bar must position via CSS translate');
+  assert.doesNotMatch(selBarRule.body, /(?:^|[;\s])transform\s*:/, '.mp-sel-bar must not collide with ui-rise transform');
+
+  const selBarBelowRule = findRule('app/globals.css', '.mp-sel-bar--below');
+  assert.ok(selBarBelowRule, 'Expected .mp-sel-bar--below in app/globals.css');
+  assert.match(selBarBelowRule.body, /(?:^|[;\s])translate\s*:/, '.mp-sel-bar--below must position via CSS translate');
+  assert.doesNotMatch(selBarBelowRule.body, /(?:^|[;\s])transform\s*:/, '.mp-sel-bar--below must not collide with ui-rise transform');
+
+  // 1. Five CSS-animated disclosures animate on mount with ui-rise at --dur-base.
   const disclosures = [
     ['app/styles/redesign-screens.css', '.support-faq-panel'],
     ['app/styles/redesign-screens.css', '.mp-tag-bar'],
@@ -2048,33 +2737,286 @@ test('audited student feature stylesheets define disclosure motion, --dur-base t
     );
   }
 
-  // 3. Audited interactive controls define --dur-fast composited transitions + :active:not(:disabled) press states.
+  // 3. Audited interactive controls define --dur-fast composited transitions + :active press states.
   // Tag, manage-tag and planner preset controls are Chips, so .ui-chip carries their feedback.
-  byFile['app/globals.css'] = extractCssRules(stripComments(cssBody('app/globals.css')));
   const activeControls = [
-    ['app/globals.css', '.ui-chip'],
-    ['app/styles/redesign-screens.css', '.mp-tag-bar__close'],
-    ['app/styles/redesign-screens.css', '.support-faq-trigger'],
-    ['app/styles/redesign-progress.css', '.ms2-subj-trigger'],
-    ['app/styles/redesign-progress.css', '.ms2-pace-trigger'],
-    ['app/styles/redesign-progress.css', '.ms2-coach-subj-trigger'],
-    ['app/styles/redesign-progress.css', '.ms2-recall-trigger'],
-    ['app/styles/redesign-progress.css', '.ms2-planner__day-cell'],
+    ['app/globals.css', '.ui-chip', ':active:not(:disabled)'],
+    ['app/globals.css', '.ui-appbar__mobile-icon', ':active'],
+    ['app/globals.css', '.detail-back', ':active'],
+    ['app/globals.css', '.onboard-card', ':active:not(:disabled)'],
+    ['app/globals.css', '.onboard__cta', ':active:not(:disabled)'],
+    ['app/globals.css', '.mp-queue-card', ':active'],
+    ['app/styles/redesign-home.css', '.h2-link', ':active'],
+    ['app/styles/redesign-home.css', '.h2-treemap__link', ':active'],
+    ['app/styles/redesign-home.css', '.h2-treemap__overflow', ':active'],
+    ['app/styles/redesign-home.css', '.tour__skip', ':active:not(:disabled)'],
+    ['app/globals.css', '.ui-tactile', ':active:not(:disabled)'],
+    ['app/styles/redesign-screens.css', '.mp-tag-bar__close', ':active:not(:disabled)'],
+    ['app/styles/redesign-screens.css', '.support-faq-trigger', ':active:not(:disabled)'],
+    ['app/styles/redesign-screens.css', '.rd-recent-runs__row', ':active'],
+    ['app/styles/redesign-screens.css', '.rd-bank-concept-row', ':active'],
+    ['app/styles/redesign-screens.css', '.rd-contrast-card', ':active'],
+    ['app/styles/redesign-screens.css', '.rd-set-anki-pool', ':active'],
+    ['app/styles/redesign-progress.css', '.ms2-subj-trigger', ':active:not(:disabled)'],
+    ['app/styles/redesign-progress.css', '.ms2-pace-trigger', ':active:not(:disabled)'],
+    ['app/styles/redesign-progress.css', '.ms2-coach-subj-trigger', ':active:not(:disabled)'],
+    ['app/styles/redesign-progress.css', '.ms2-recall-trigger', ':active:not(:disabled)'],
+    ['app/styles/redesign-progress.css', '.ms2-planner__day-cell', ':active:not(:disabled)'],
   ];
-  for (const [rel, selector] of activeControls) {
+  for (const [rel, selector, activeSuffix] of activeControls) {
     const baseRule = findRule(rel, selector);
     assert.ok(baseRule, `Expected base rule ${selector} in ${rel}`);
     assert.match(baseRule.body, /touch-action\s*:\s*manipulation\b/, `${selector} in ${rel} must set touch-action: manipulation`);
     assert.match(baseRule.body, /-webkit-tap-highlight-color\s*:\s*transparent\b/, `${selector} in ${rel} must set -webkit-tap-highlight-color: transparent`);
     assert.match(baseRule.body, /transition\s*:[^;]*\bvar\(--dur-fast\)/, `${selector} in ${rel} must declare a var(--dur-fast) transition`);
 
-    const activeRule = findRule(rel, `${selector}:active:not(:disabled)`);
-    assert.ok(activeRule, `Expected ${selector}:active:not(:disabled) in ${rel}`);
+    const activeSelector = `${selector}${activeSuffix}`;
+    const activeRule = findRule(rel, activeSelector);
+    assert.ok(activeRule, `Expected ${activeSelector} in ${rel}`);
     assert.match(
       activeRule.body,
       /(?:^|[;\s])(?:transform|opacity)\s*:/,
-      `${selector}:active:not(:disabled) in ${rel} must mutate transform or opacity`,
+      `${activeSelector} in ${rel} must mutate transform or opacity`,
     );
   }
+
+  // 4. All 6 Batch 14 popovers/disclosures pair with .ui-popover-enter and all 5 controls pair with .ui-tactile in TSX.
+  const tsxExprs = TSX.flatMap((rel) => extractTsxClassNameExprs(readFileSync(join(ROOT, rel), 'utf8')));
+  const batch14EnterClasses = [
+    'mp-sel-bar',
+    'q2-nav__popover',
+    'q2-reading__popover',
+    'q2-sticky__draft-guard',
+    'q2-more-sheet__guard',
+    'rd-set-anki-panel',
+  ];
+  for (const cls of batch14EnterClasses) {
+    const usage = allTsxUsagesPairUtility(cls, ['ui-popover-enter'], tsxExprs);
+    assert.ok(usage.found, `Expected .${cls} to be rendered in TSX`);
+    assert.ok(usage.allPaired, `Every TSX usage of .${cls} must include .ui-popover-enter`);
+  }
+
+  const batch14TactileClasses = [
+    'mp-sel-bar__btn',
+    'mp-review-palette__tile',
+  ];
+  for (const cls of batch14TactileClasses) {
+    const usage = allTsxUsagesPairUtility(cls, ['ui-tactile'], tsxExprs);
+    assert.ok(usage.found, `Expected .${cls} to be rendered in TSX`);
+    assert.ok(usage.allPaired, `Every TSX usage of .${cls} must include .ui-tactile`);
+  }
+
+  // 5. Pattern-based repo-wide guard: every z-index: var(--z-popover) rule requires --shadow-pop and entrance motion.
+  const popoverGaps = findPopoverMotionAndShadowGaps(entries, tsxExprs, POPOVER_MOTION_SHADOW_ALLOW);
+  assert.deepEqual(
+    popoverGaps,
+    [],
+    'Every popover declaring z-index: var(--z-popover) must use box-shadow: var(--shadow-pop) and ui-rise motion:\n' +
+      popoverGaps.join('\n'),
+  );
+
+  // 6. Pattern-based repo-wide guard: every interactive cursor:pointer control pairs tactile CSS rules or .ui-tactile.
+  const untactileControls = findUntactileInteractiveControls(entries, tsxExprs, LEGACY_STATIC_CONTROL_ALLOW);
+  assert.deepEqual(
+    untactileControls,
+    [],
+    'Every interactive cursor:pointer control must declare tactile press rules or pair .ui-tactile:\n' +
+      untactileControls.join('\n'),
+  );
+
+  // 7. Synthetic fixture tests verifying generalized guards catch regressions and accept compliant patterns.
+  assert.equal(
+    findPopoverMotionAndShadowGaps(
+      [{rel: 'fixture.css', css: '.demo-pop { z-index: var(--z-popover); box-shadow: var(--shadow-1); animation: ui-rise var(--dur-base) var(--ease-out) both; }'}],
+      [],
+    ).length,
+    1,
+    'Rejects popover using --shadow-1 instead of --shadow-pop',
+  );
+  assert.equal(
+    findPopoverMotionAndShadowGaps(
+      [{rel: 'fixture.css', css: '.demo-pop { z-index: var(--z-popover); box-shadow: var(--shadow-pop); }'}],
+      [],
+    ).length,
+    1,
+    'Rejects popover missing entrance motion',
+  );
+  assert.equal(
+    findPopoverMotionAndShadowGaps(
+      [{rel: 'fixture.css', css: '.demo-pop { z-index: var(--z-popover); box-shadow: var(--shadow-pop); animation: ui-rise var(--dur-base) var(--ease-out) both; }'}],
+      [],
+    ).length,
+    0,
+    'Accepts popover with --shadow-pop and CSS ui-rise animation',
+  );
+  assert.equal(
+    findPopoverMotionAndShadowGaps(
+      [{rel: 'fixture.css', css: '.demo-pop { z-index: var(--z-popover); box-shadow: var(--shadow-pop); }'}],
+      ['demo-pop ui-popover-enter'],
+    ).length,
+    0,
+    'Accepts popover with --shadow-pop and TSX .ui-popover-enter utility',
+  );
+
+  assert.equal(
+    findUntactileInteractiveControls(
+      [{rel: 'fixture.css', css: '.demo-btn { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform var(--dur-fast) var(--ease-out); }'}],
+      ['demo-btn'],
+    ).length,
+    1,
+    'Rejects interactive control missing :active:not(:disabled) press feedback',
+  );
+  assert.equal(
+    findUntactileInteractiveControls(
+      [{rel: 'fixture.css', css: '.demo-btn { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform var(--dur-fast) var(--ease-out); } .demo-btn:active:not(:disabled) { transform: scale(0.97); }'}],
+      ['demo-btn'],
+    ).length,
+    0,
+    'Accepts interactive control with full tactile CSS rules',
+  );
+  assert.equal(
+    findUntactileInteractiveControls(
+      [{rel: 'fixture.css', css: '.demo-btn { cursor: pointer; }'}],
+      ['demo-btn ui-tactile'],
+    ).length,
+    0,
+    'Accepts interactive control paired with shared .ui-tactile utility in TSX',
+  );
 });
+
+test('all student :hover rules are scoped inside @media (hover: hover) while non-hover states remain unguarded', () => {
+  const hits = [];
+  for (const rel of CSS) {
+    if (CSS_COLOUR_ALLOW.has(rel)) continue;
+    hits.push(...findUnguardedHoverRules(cssBody(rel), rel));
+  }
+  assert.deepEqual(
+    hits,
+    [],
+    'Wrap student :hover rules in @media (hover: hover) to prevent sticky touch hover states:\n' + hits.join('\n'),
+  );
+
+  // Split combined selectors must keep keyboard focus, current-page, and expanded states outside @media (hover: hover).
+  const unguardedGlobals = extractUnguardedSelectors(cssBody('app/globals.css'));
+  for (const sel of [
+    '.ui-appbar__mobile-icon[aria-current="page"]',
+    '.mp-stem-word--removable:focus-visible',
+    '.mp-stem-word--removable:focus',
+  ]) {
+    assert.ok(
+      unguardedGlobals.has(sel),
+      `Expected ${sel} in app/globals.css to remain unguarded outside @media (hover: hover)`,
+    );
+  }
+
+  const unguardedScreens = extractUnguardedSelectors(cssBody('app/styles/redesign-screens.css'));
+  for (const sel of [
+    '.rd-saved-note-toggle[aria-expanded="true"]',
+    '.rd-saved-tag-add[aria-expanded="true"]',
+    '.rd-contrast-card:focus-within',
+  ]) {
+    assert.ok(
+      unguardedScreens.has(sel),
+      `Expected ${sel} in app/styles/redesign-screens.css to remain unguarded outside @media (hover: hover)`,
+    );
+  }
+
+  // Unit assertions: reject unscoped :hover fixtures and accept @media (hover: hover) fixtures.
+  assert.equal(
+    findUnguardedHoverRules('.demo:hover { color: var(--ink); }', 'fixture.css').length,
+    1,
+    'Rejects unscoped :hover fixture',
+  );
+  assert.equal(
+    findUnguardedHoverRules('.demo:hover, .demo:focus-visible { color: var(--ink); }', 'fixture.css').length,
+    1,
+    'Rejects unscoped combined :hover selector list',
+  );
+  assert.equal(
+    findUnguardedHoverRules('@media not (hover: hover) { .demo:hover { color: var(--ink); } }', 'fixture.css').length,
+    1,
+    'Rejects negated @media not (hover: hover) fixture',
+  );
+  assert.equal(
+    findUnguardedHoverRules('@media (hover: hover) { .demo:hover { color: var(--ink); } }', 'fixture.css').length,
+    0,
+    'Accepts @media (hover: hover) fixture',
+  );
+  assert.equal(
+    findUnguardedHoverRules(
+      '@media (forced-colors: active) { @media (hover: hover) { .demo:hover { outline: 2px solid LinkText; } } }',
+      'fixture.css',
+    ).length,
+    0,
+    'Accepts nested @media (hover: hover) inside @media (forced-colors: active)',
+  );
+});
+
+test('scorecard typography, blank recheck contrast, optical sizing, tabular numerals, and flush ghost buttons meet DESIGN.md', () => {
+  const globalsRules = extractCssRules(stripComments(cssBody('app/globals.css')));
+  const screensRules = extractCssRules(stripComments(cssBody('app/styles/redesign-screens.css')));
+  const progressRules = extractCssRules(stripComments(cssBody('app/styles/redesign-progress.css')));
+
+  const findRule = (rules, selector) => rules.find((r) => r.selectors.includes(selector));
+
+  // 1. Blank recheck dash uses --ink-3 for >= 4.5:1 AA contrast in light and dark themes.
+  const blankScore = findRule(globalsRules, '.msheet-score__value--blank');
+  assert.ok(blankScore, 'Expected .msheet-score__value--blank rule in app/globals.css');
+  assert.match(blankScore.body, /\bcolor\s*:\s*var\(--ink-3\)/, '.msheet-score__value--blank must use var(--ink-3)');
+  assert.doesNotMatch(blankScore.body, /var\(--line-strong\)/, '.msheet-score__value--blank must not use decorative --line-strong');
+
+  // 2. Source Serif 4 display and numeral rules declare font-optical-sizing: auto.
+  const opticalTargets = [
+    [globalsRules, 'app/globals.css', '.msheet-score__value'],
+    [globalsRules, 'app/globals.css', '.examiner-score-mark__value'],
+    [globalsRules, 'app/globals.css', '.step-circle__num'],
+    [screensRules, 'app/styles/redesign-screens.css', '.rd-log-summary__title'],
+  ];
+  for (const [rules, rel, selector] of opticalTargets) {
+    const rule = findRule(rules, selector);
+    assert.ok(rule, `Expected ${selector} in ${rel}`);
+    assert.match(rule.body, /font-optical-sizing\s*:\s*auto\b/, `${selector} in ${rel} must declare font-optical-sizing: auto`);
+  }
+
+  // 3. Mark sheet and cost numerals declare font-variant-numeric: tabular-nums.
+  const tabularTargets = [
+    [globalsRules, 'app/globals.css', '.msheet-score__value'],
+    [progressRules, 'app/styles/redesign-progress.css', '.ms2-cost__num'],
+  ];
+  for (const [rules, rel, selector] of tabularTargets) {
+    const rule = findRule(rules, selector);
+    assert.ok(rule, `Expected ${selector} in ${rel}`);
+    assert.match(rule.body, /font-variant-numeric\s*:\s*tabular-nums\b/, `${selector} in ${rel} must declare font-variant-numeric: tabular-nums`);
+  }
+
+  // 4. Ghost buttons preserve 44px touch targets and padding while flush variants align optically left.
+  const baseBtn = findRule(globalsRules, '.ui-btn');
+  assert.ok(baseBtn, 'Expected .ui-btn in app/globals.css');
+  assert.match(baseBtn.body, /min-height\s*:\s*44px\b/, '.ui-btn must keep min-height: 44px');
+  assert.match(baseBtn.body, /padding\s*:\s*0\s+var\(--space-4\)/, '.ui-btn must keep padding: 0 var(--space-4)');
+
+  const flushBtn = findRule(globalsRules, '.ui-btn--ghost.ui-btn--flush');
+  assert.ok(flushBtn, 'Expected .ui-btn--ghost.ui-btn--flush in app/globals.css');
+  assert.match(
+    flushBtn.body,
+    /margin-inline-start\s*:\s*calc\(\(var\(--space-4\)\s*\+\s*1px\)\s*\*\s*-1\)/,
+    'Flush ghost buttons must offset horizontal padding + 1px border via negative margin-inline-start',
+  );
+  assert.equal(
+    findRule(globalsRules, '.mp-note-panel__footer .ui-btn--ghost'),
+    undefined,
+    'Ad-hoc .mp-note-panel__footer .ui-btn--ghost padding override should stay removed',
+  );
+
+  // 5. MockScoreReport promotes the headline score to .msheet-score__value with <small> denominator,
+  //    and Button exposes an optional flush prop.
+  const mockReportSrc = readFileSync(join(ROOT, 'components/student/MockScoreReport.tsx'), 'utf8');
+  assert.match(mockReportSrc, /className="msheet-score__value\b/, 'MockScoreReport must render headline score with .msheet-score__value');
+  assert.match(mockReportSrc, /<small>\/\{fmtMarks\(result\.maxScore\)\}<\/small>/, 'MockScoreReport must render denominator inside <small>');
+
+  const buttonSrc = readFileSync(join(ROOT, 'components/ui/Button.tsx'), 'utf8');
+  assert.match(buttonSrc, /\bflush\?:\s*boolean\b/, 'Button/LinkButton must expose optional flush?: boolean prop');
+  assert.match(buttonSrc, /'ui-btn--flush'/, 'buttonClassName must emit ui-btn--flush when flush is true');
+});
+
 

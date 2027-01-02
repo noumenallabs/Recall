@@ -7,6 +7,7 @@ import {
   type ExamKey,
 } from '../../../lib/onboarding';
 import {finishOnboarding, saveOnboardingPaper} from '../../../lib/traps';
+import {normalizeFocusSubjects} from '../../../lib/focus-subjects';
 
 // Plain HTML form POST handler for /onboarding so setup and "Skip setup" work with JavaScript off.
 // Because the site sends Referrer-Policy: no-referrer, browsers send Origin: null on same-origin
@@ -38,8 +39,16 @@ export async function POST(req: NextRequest) {
     const rawMinutes = Number(formData.get('dailyMinutes'));
     const dailyMinutes =
       Number.isInteger(rawMinutes) && rawMinutes >= 15 && rawMinutes <= 360 ? rawMinutes : 60;
+    const rawFocus = formData
+      .getAll('focusSubjects')
+      .filter((v): v is string => typeof v === 'string' && v.trim() !== '');
+    const checkedFocus = normalizeFocusSubjects(rawFocus);
+    if (!checkedFocus.ok) {
+      const back = safeNext ? `/onboarding?next=${encodeURIComponent(safeNext)}` : '/onboarding';
+      return new NextResponse(null, {status: 303, headers: {Location: back}});
+    }
     try {
-      const saved = await saveOnboardingPaper(exam, sitting, dailyMinutes);
+      const saved = await saveOnboardingPaper(exam, sitting, dailyMinutes, checkedFocus.subjects);
       if (!saved) return new NextResponse(null, {status: 303, headers: {Location: '/'}});
     } catch {
       return new NextResponse(null, {status: 303, headers: {Location: '/onboarding'}});
@@ -61,6 +70,7 @@ export async function POST(req: NextRequest) {
   }
 
   revalidatePath('/');
+  revalidatePath('/practice');
   revalidatePath('/onboarding');
   revalidatePath('/progress');
   revalidatePath('/settings');

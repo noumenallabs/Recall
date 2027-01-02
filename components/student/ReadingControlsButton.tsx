@@ -189,7 +189,7 @@ export function ReadingControlsButton({preview = false}: {preview?: boolean}) {
           aria-labelledby={titleId}
           data-reading-popover="true"
           ref={popoverRef}
-          className="q2-reading__popover"
+          className="q2-reading__popover ui-popover-enter"
         >
           <div className="q2-reading__header">
             <h2 id={titleId} className="q2-reading__title">

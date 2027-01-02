@@ -7,15 +7,24 @@ import {isValidTimeZone} from '../lib/reminder-schedule';
 import {isValidSittingDate,type ExamKey} from '../lib/onboarding';
 import {BANK_DIFFICULTIES,BANK_SOURCES} from '../lib/paged-run';
 import {isAssignableBookmarkTagKey,sanitizeSavedTagFilter,validateBookmarkTagLabel} from '../lib/bookmark-tags';
-import {isCustomBlockSize,isValidCustomDuration} from '../lib/custom-block';
+import {isCustomBlockSize,isValidCustomDuration,isValidOptionalCustomDuration} from '../lib/custom-block';
+import {MAX_CUSTOM_RUN_CONCEPTS} from '../lib/custom-runs';
 import {isTextSizePref,isThemePref,TEXT_SIZE_COOKIE,THEME_COOKIE,type TextSizePref,type ThemePref} from '../lib/reading-prefs';
 import {normalizeQuestionHighlights,type QuestionHighlights} from '../lib/question-tools';
+import type {MockErrorCode} from '../lib/mock-answer-flusher';
+import {normalizeFocusSubjects} from '../lib/focus-subjects';
+import {
+ validateDeckName,
+ validateFlashcardFields,
+ type FlashcardRating,
+ type FlashcardType,
+} from '../lib/flashcards';
 
 // Every server action validates its input shape before any database call.
 // The database re-checks ownership, ranges and rate limits.
 
 // skippable: this question cannot be answered now; the flow may move past it.
-type Result<T>={ok:true;data:T}|{ok:false;message:string;skippable?:boolean;sessionExpired?:boolean;versionChanged?:boolean;activeMockConflict?:boolean};
+type Result<T>={ok:true;data:T}|{ok:false;message:string;skippable?:boolean;sessionExpired?:boolean;versionChanged?:boolean;activeMockConflict?:boolean;mockErrorCode?:MockErrorCode};
 const hex32=/^[0-9a-f]{32}$/;
 const uuid=/^[a-f\d]{8}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{12}$/i;
 const conceptId=/^[A-Z]{3}-[a-z0-9-]{1,72}$/;
@@ -23,8 +32,26 @@ const date=/^\d{4}-\d{2}-\d{2}$/;
 const text=(v:unknown,max:number)=>typeof v==='string'&&v.trim().length>0&&v.length<=max;
 const optKey=(v:unknown):string|null=>typeof v==='string'&&uuid.test(v)?v:null;
 const optInt=(v:unknown,max:number)=>v===null||(Number.isInteger(v)&&(v as number)>=0&&(v as number)<=max);
+function sanitizeConceptFilter(raw:unknown):{ok:true;concepts:string[]|null}|{ok:false;message:string}{
+ if(raw===undefined||raw===null)return {ok:true,concepts:null};
+ if(!Array.isArray(raw))return {ok:false,message:'Invalid topics filter.'};
+ if(raw.length===0)return {ok:true,concepts:null};
+ const deduped:string[]=[];
+ const seen=new Set<string>();
+ for(const item of raw){
+  if(typeof item!=='string'||!conceptId.test(item))return {ok:false,message:'Invalid topic selection.'};
+  if(!seen.has(item)){
+   seen.add(item);
+   deduped.push(item);
+  }
+ }
+ if(deduped.length>MAX_CUSTOM_RUN_CONCEPTS){
+  return {ok:false,message:`Choose up to ${MAX_CUSTOM_RUN_CONCEPTS} topics per set.`};
+ }
+ return {ok:true,concepts:deduped};
+}
 
-function fail(error:unknown):{ok:false;message:string;skippable?:boolean;sessionExpired?:boolean;versionChanged?:boolean;activeMockConflict?:boolean}{
+function fail(error:unknown):{ok:false;message:string;skippable?:boolean;sessionExpired?:boolean;versionChanged?:boolean;activeMockConflict?:boolean;mockErrorCode?:MockErrorCode}{
  const code=traps.errorCode(error);
  if(code==='42501')return {ok:false,message:'Your account cannot do that. Sign in again.',sessionExpired:true};
  if(code==='22023')return {ok:false,message:'Check the details and try again.'};
@@ -54,7 +81,7 @@ function fail(error:unknown):{ok:false;message:string;skippable?:boolean;session
    'section not open yet':'This section is not open yet.',
    'section deadline passed':'Time for this section has expired.',
    'no next section':'This is the final section. Submit the mock to finish.',
-   'active mock in progress':'You already have an active timed mock in progress. Resume or submit it before starting a new block.',
+   'active mock in progress':'You already have an active or paused timed mock. Resume, submit, or discard it before starting a new one.',
    'no matching questions':'No questions match those filters. Try widening your sources or subjects.',
    'custom run not found':'That custom set could not be found.',
    'custom tag limit reached':'You can create up to 20 custom tags. Delete or rename an existing tag first.',
@@ -62,12 +89,23 @@ function fail(error:unknown):{ok:false;message:string;skippable?:boolean;session
    'tag not found':'That tag could not be found.',
    'label already used by a built-in tag':'That name is already used by a built-in label.',
   };
+  const mockErrorCodes:Record<string,MockErrorCode>={
+   'section deadline passed':'section_deadline_passed',
+   'mock deadline passed':'mock_deadline_passed',
+   'section is locked':'section_locked',
+   'mock is paused':'mock_paused',
+   'mock already submitted':'mock_submitted',
+   'mock already discarded':'mock_discarded',
+   'mock session not found':'mock_not_found',
+  };
+  const mockErrorCode=mockErrorCodes[msg];
   return {
    ok:false,
    message:known[msg]??'That is no longer available. Go back to Today and try again.',
    skippable:['item not available','question version changed','answer already saved'].includes(msg),
    versionChanged:msg==='question version changed',
    activeMockConflict:msg==='active mock in progress',
+   ...(mockErrorCode?{mockErrorCode}:{}),
   };
  }
  return {ok:false,message:'Something went wrong. Please try again. Answers that were checked and saved are kept.'};
@@ -117,9 +155,26 @@ export async function addEntryAction(input:{gtId:string;conceptId:string|null;no
  return run(()=>traps.addEntry({...input,requestKey:optKey(input.requestKey)}));
 }
 const MAX_ENTRIES_BATCH=60;
-export type AddEntriesBatchRowInput={id:string;conceptId:string|null;notListedSubject:string|null;questionNo:string|null;keyDisputed:boolean;requestKey:string};
+export type AddEntriesBatchRowInput={id:string;conceptId:string|null;notListedSubject:string|null;questionNo:string|null;keyDisputed:boolean;requestKey:string;backText?:string|null;reviewMeta?:traps.AddEntriesBatchReviewMeta|null};
+function sanitizeImportReviewMeta(raw:unknown):traps.AddEntriesBatchReviewMeta|null|undefined{
+ if(raw===undefined||raw===null)return null;
+ if(typeof raw!=='object')return undefined;
+ const obj=raw as Record<string,unknown>;
+ const parseOptNum=(v:unknown,min:number,max:number):number|null|undefined=>{
+  if(v===undefined||v===null)return null;
+  if(typeof v!=='number'||!Number.isFinite(v))return undefined;
+  return Math.min(max,Math.max(min,Math.round(v)));
+ };
+ const due=parseOptNum(obj.due,-36500,365000);
+ const intervalDays=parseOptNum(obj.intervalDays,0,36500);
+ const reps=parseOptNum(obj.reps,0,10000);
+ const lapses=parseOptNum(obj.lapses,0,10000);
+ if(due===undefined||intervalDays===undefined||reps===undefined||lapses===undefined)return undefined;
+ if(due===null&&intervalDays===null&&reps===null&&lapses===null)return null;
+ return {due,intervalDays,reps,lapses};
+}
 function batchEntryErrorMessage(err:string):string{
- if(err==='too many entries for this GT')return 'This test already has the maximum of 60 logged traps.';
+ if(err==='too many entries for this GT')return 'This test already has the maximum number of logged traps.';
  if(err==='give exactly one of concept or not-listed subject'||err==='unknown subject'||err==='unknown concept'||err==='invalid concept'||err==='invalid question number'||err==='invalid entry')return 'Check the entry.';
  return 'Could not save this entry. Please try again.';
 }
@@ -131,11 +186,20 @@ export async function addEntriesBatchAction(input:{gtId:string;entries:AddEntrie
   const id=typeof e?.id==='string'?e.id:'';
   const rawKey=typeof e?.requestKey==='string'?e.requestKey:'';
   const validKey=uuid.test(rawKey)?rawKey:null;
+  const rawBackText=e?.backText;
+  const validBackText=rawBackText===undefined||rawBackText===null
+   ?null
+   :typeof rawBackText==='string'
+    ?(rawBackText.trim().slice(0,1000)||null)
+    :undefined;
+  const validReviewMeta=sanitizeImportReviewMeta(e?.reviewMeta);
   if(!e||typeof e.keyDisputed!=='boolean'
    ||(e.conceptId===null)===(e.notListedSubject===null)
    ||(e.conceptId!==null&&(typeof e.conceptId!=='string'||!conceptId.test(e.conceptId)))
    ||(e.notListedSubject!==null&&(typeof e.notListedSubject!=='string'||!(traps.SUBJECTS as readonly string[]).includes(e.notListedSubject)))
    ||(e.questionNo!==null&&(typeof e.questionNo!=='string'||e.questionNo.length>12))
+   ||validBackText===undefined
+   ||validReviewMeta===undefined
    ||!validKey||seen.has(validKey)){
    return {id,requestKey:rawKey,payload:null};
   }
@@ -149,6 +213,8 @@ export async function addEntriesBatchAction(input:{gtId:string;entries:AddEntrie
     questionNo:e.questionNo,
     keyDisputed:e.keyDisputed,
     requestKey:validKey,
+    ...(validBackText!==null?{backText:validBackText}:{}),
+    ...(validReviewMeta!==null?{reviewMeta:validReviewMeta}:{}),
    },
   };
  });
@@ -186,7 +252,7 @@ const optElapsedMs=(v:unknown):number|null|undefined=>{
  if(typeof v!=='number'||!Number.isFinite(v)||v<0)return undefined;
  return Math.min(MAX_ELAPSED_MS,Math.round(v));
 };
-const MODES=['practice','retest','hunt','daily','diagnostic','recheck'];
+const MODES=['practice','retest','hunt','daily','diagnostic','recheck','cram'];
 const MAX_ANSWER_BATCH=100;
 export type AnswerBatchEntryInput={itemId:string;versionId:string;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;mode:traps.Mode;requestKey?:string|null;elapsedMs?:number|null};
 export type AnswerBatchActionItem=
@@ -371,6 +437,11 @@ export async function getQuestionNotesAction(itemIds:string[]|null=null){
  }
  return run(()=>traps.getQuestionNotes(itemIds));
 }
+const MAX_HIGHLIGHT_BATCH=200;
+export async function cardHistoryAction(itemId:string){
+ if(!uuid.test(itemId))return {ok:false,message:'Invalid item.'} as const;
+ return run(()=>traps.cardHistory(itemId));
+}
 export async function saveQuestionHighlightsAction(itemId:string,versionId:string,highlights:QuestionHighlights){
  if(!uuid.test(itemId)||!uuid.test(versionId)||!highlights||typeof highlights!=='object')
   return {ok:false,message:'Invalid highlights.'} as const;
@@ -380,6 +451,32 @@ export async function saveQuestionHighlightsAction(itemId:string,versionId:strin
   if(ranges.length>100)return {ok:false,message:'Too many explanation highlights.'} as const;
  }
  return run(()=>traps.saveQuestionHighlights(itemId,versionId,clean));
+}
+export async function saveQuestionHighlightsBatchAction(
+ entries:traps.QuestionHighlightBatchItem[],
+ options?:{merge?:boolean},
+){
+ if(!Array.isArray(entries)||entries.length<1||entries.length>MAX_HIGHLIGHT_BATCH)
+  return {ok:false,message:'Invalid highlights batch.'} as const;
+ const merge=Boolean(options?.merge);
+ const sanitized:traps.QuestionHighlightBatchItem[]=[];
+ for(const entry of entries){
+  if(!entry||typeof entry!=='object'||typeof entry.itemId!=='string'||!uuid.test(entry.itemId)
+   ||typeof entry.versionId!=='string'||!uuid.test(entry.versionId))
+   return {ok:false,message:'Invalid highlights.'} as const;
+  const clean=normalizeQuestionHighlights(entry);
+  if(clean.stem.length>100)return {ok:false,message:'Too many stem highlights.'} as const;
+  for(const ranges of Object.values(clean.rationales)){
+   if(ranges.length>100)return {ok:false,message:'Too many explanation highlights.'} as const;
+  }
+  sanitized.push({
+   itemId:entry.itemId,
+   versionId:entry.versionId,
+   stem:clean.stem,
+   rationales:clean.rationales,
+  });
+ }
+ return run(()=>traps.saveQuestionHighlightsBatch(sanitized,{merge}));
 }
 export async function getQuestionHighlightsAction(itemIds:string[]|null=null){
  if(itemIds!==null){
@@ -436,22 +533,29 @@ export async function bankSourceCountsAction(subjects:string[]|null,difficulty:t
 }
 export async function bankBuilderCountsAction(input:{
  subjects?:string[]|null;
+ concepts?:string[]|null;
  difficulty?:traps.BankDifficulty;
  savedTags?:string[]|null;
+ dueDays?:traps.DueDaysWindow;
  includeCounts?:boolean;
  includeSavedTags?:boolean;
 }={}){
  const clean=Array.isArray(input?.subjects)&&input.subjects.length>0
   ?input.subjects.filter(s=>(traps.SUBJECTS as readonly string[]).includes(s))
   :null;
+ const conceptCheck=sanitizeConceptFilter(input?.concepts??null);
+ if(!conceptCheck.ok)return {ok:false,message:conceptCheck.message} as const;
  const diff:traps.BankDifficulty=input?.difficulty&&BANK_DIFFICULTIES.includes(input.difficulty)?input.difficulty:'any';
  const cleanSavedTags=sanitizeSavedTagFilter(input?.savedTags??null);
+ const dueDays:traps.DueDaysWindow=input?.dueDays===3||input?.dueDays===14?input.dueDays:7;
  const includeCounts=input?.includeCounts!==false;
  const includeSavedTags=Boolean(input?.includeSavedTags);
  return run(()=>traps.bankBuilderCounts({
   subjects:clean,
+  concepts:conceptCheck.concepts,
   difficulty:diff,
   savedTags:cleanSavedTags,
+  dueDays,
   includeCounts,
   includeSavedTags,
  }));
@@ -468,9 +572,11 @@ export async function searchBankQuestionsAction(query:string,limit=8){
 export async function bankPageAction(input:{
  subjects?:string[]|null;
  concept?:string|null;
+ concepts?:string[]|null;
  sources?:traps.BankSource[];
  difficulty?:traps.BankDifficulty;
  savedTags?:string[]|null;
+ dueDays?:traps.DueDaysWindow;
  seed:string;
  afterHash?:string|null;
  afterId?:string|null;
@@ -491,21 +597,63 @@ export async function bankPageAction(input:{
   :null;
  const cleanConcept=typeof input.concept==='string'&&conceptId.test(input.concept)?input.concept:null;
  if(input.concept&&!cleanConcept)return {ok:false,message:'Invalid concept.'} as const;
+ const conceptCheck=sanitizeConceptFilter(input.concepts??null);
+ if(!conceptCheck.ok)return {ok:false,message:conceptCheck.message} as const;
  const cleanSources=Array.isArray(input.sources)&&input.sources.length>0
   ?input.sources.filter((s):s is traps.BankSource=>BANK_SOURCES.includes(s))
   :(['all'] as traps.BankSource[]);
  const cleanDiff:traps.BankDifficulty=input.difficulty&&BANK_DIFFICULTIES.includes(input.difficulty)?input.difficulty:'any';
  const cleanSavedTags=sanitizeSavedTagFilter(input.savedTags);
+ const dueDays:traps.DueDaysWindow=input.dueDays===3||input.dueDays===14?input.dueDays:7;
  return run(()=>traps.bankPage({
   subjects:cleanSubjects,
   concept:cleanConcept,
+  concepts:conceptCheck.concepts,
   sources:cleanSources.length>0?cleanSources:['all'],
+  difficulty:cleanDiff,
+  savedTags:cleanSavedTags,
+  dueDays,
+  seed:input.seed,
+  afterHash:hasHash?input.afterHash!:null,
+  afterId:hasId?input.afterId!:null,
+  limit,
+ }));
+}
+export async function savedBankPageAction(input:{
+ subjects?:string[]|null;
+ difficulty?:traps.BankDifficulty;
+ savedTags?:string[]|null;
+ seed:string;
+ afterHash?:string|null;
+ afterId?:string|null;
+ limit?:number;
+ includeTagSummary?:boolean;
+}){
+ if(!input||typeof input.seed!=='string'||!hex32.test(input.seed))
+  return {ok:false,message:'Invalid run seed.'} as const;
+ const hasHash=typeof input.afterHash==='string'&&input.afterHash.length>0;
+ const hasId=typeof input.afterId==='string'&&input.afterId.length>0;
+ if(hasHash!==hasId)return {ok:false,message:'Invalid run position.'} as const;
+ if(hasHash&&(!hex32.test(input.afterHash!)||!uuid.test(input.afterId!)))
+  return {ok:false,message:'Invalid run position.'} as const;
+ const limit=input.limit??10;
+ if(!Number.isInteger(limit)||limit<1||limit>10)
+  return {ok:false,message:'Invalid page size.'} as const;
+ const cleanSubjects=Array.isArray(input.subjects)&&input.subjects.length>0
+  ?input.subjects.filter(s=>(traps.SUBJECTS as readonly string[]).includes(s))
+  :null;
+ const cleanDiff:traps.BankDifficulty=input.difficulty&&BANK_DIFFICULTIES.includes(input.difficulty)?input.difficulty:'any';
+ const cleanSavedTags=sanitizeSavedTagFilter(input.savedTags);
+ const includeTagSummary=Boolean(input.includeTagSummary);
+ return run(()=>traps.savedBankPage({
+  subjects:cleanSubjects,
   difficulty:cleanDiff,
   savedTags:cleanSavedTags,
   seed:input.seed,
   afterHash:hasHash?input.afterHash!:null,
   afterId:hasId?input.afterId!:null,
   limit,
+  includeTagSummary,
  }));
 }
 export async function setSetSizeAction(size:number){
@@ -514,11 +662,16 @@ export async function setSetSizeAction(size:number){
 }
 export async function createCustomRunAction(input:{
  subjects?:string[]|null;
+ concepts?:string[]|null;
  sources?:traps.BankSource[];
  difficulty?:traps.BankDifficulty;
  savedTags?:string[]|null;
  checkpointSize?:10|20|50;
  seed?:string|null;
+ blockSize?:number|null;
+ durationMinutes?:number|null;
+ cram?:boolean;
+ dueDays?:traps.DueDaysWindow;
 }){
  if(!input)return {ok:false,message:'Check your custom set filters.'} as const;
  if(input.seed!==undefined&&input.seed!==null&&(typeof input.seed!=='string'||!hex32.test(input.seed)))
@@ -528,19 +681,36 @@ export async function createCustomRunAction(input:{
   :null;
  if(Array.isArray(input.subjects)&&input.subjects.length>0&&(!cleanSubjects||cleanSubjects.length===0))
   return {ok:false,message:'Pick at least one valid subject.'} as const;
+ const conceptCheck=sanitizeConceptFilter(input.concepts??null);
+ if(!conceptCheck.ok)return {ok:false,message:conceptCheck.message} as const;
  const cleanSources=Array.isArray(input.sources)&&input.sources.length>0
   ?input.sources.filter((s):s is traps.BankSource=>BANK_SOURCES.includes(s))
   :(['all'] as traps.BankSource[]);
  const cleanDiff:traps.BankDifficulty=input.difficulty&&BANK_DIFFICULTIES.includes(input.difficulty)?input.difficulty:'any';
  const cleanSavedTags=sanitizeSavedTagFilter(input.savedTags);
  const checkpointSize:10|20|50=input.checkpointSize===10||input.checkpointSize===50?input.checkpointSize:20;
+ const hasBlockSize=input.blockSize!==undefined&&input.blockSize!==null;
+ const hasDuration=input.durationMinutes!==undefined&&input.durationMinutes!==null;
+ if(hasBlockSize!==hasDuration)
+  return {ok:false,message:'Timed tutor runs require both a block size and a time budget.'} as const;
+ if(hasBlockSize&&(!Number.isInteger(input.blockSize)||input.blockSize!<1||input.blockSize!>100))
+  return {ok:false,message:'Choose a valid block size.'} as const;
+ if(hasDuration&&!isValidCustomDuration(input.durationMinutes))
+  return {ok:false,message:'Choose a time budget between 1 and 240 minutes.'} as const;
+ const cram=Boolean(input.cram);
+ const dueDays:traps.DueDaysWindow=input.dueDays===3||input.dueDays===14?input.dueDays:7;
  const r=await run(()=>traps.createCustomRun({
   subjects:cleanSubjects,
+  concepts:conceptCheck.concepts,
   sources:cleanSources.length>0?cleanSources:['all'],
   difficulty:cleanDiff,
   savedTags:cleanSavedTags,
   checkpointSize,
   seed:input.seed??null,
+  blockSize:hasBlockSize?input.blockSize!:null,
+  durationMinutes:hasDuration?input.durationMinutes!:null,
+  cram,
+  dueDays,
  }));
  if(r.ok)revalidatePath('/bank');
  return r;
@@ -552,6 +722,7 @@ export async function updateCustomRunAction(input:{
  answeredCount:number;
  correctCount:number;
  status?:traps.CustomRunStatus|null;
+ remainingMs?:number|null;
 }){
  if(!input||typeof input.runId!=='string'||!uuid.test(input.runId))
   return {ok:false,message:'Invalid custom set.'} as const;
@@ -565,6 +736,9 @@ export async function updateCustomRunAction(input:{
   return {ok:false,message:'Invalid run progress.'} as const;
  if(input.status!==undefined&&input.status!==null&&input.status!=='active'&&input.status!=='completed')
   return {ok:false,message:'Invalid run status.'} as const;
+ const hasRemaining=input.remainingMs!==undefined&&input.remainingMs!==null;
+ if(hasRemaining&&(!Number.isInteger(input.remainingMs)||input.remainingMs!<0||input.remainingMs!>240*60000))
+  return {ok:false,message:'Invalid remaining time.'} as const;
  const r=await run(()=>traps.updateCustomRun({
   runId:input.runId,
   resumeHash:hasHash?input.resumeHash!:null,
@@ -572,6 +746,7 @@ export async function updateCustomRunAction(input:{
   answeredCount:input.answeredCount,
   correctCount:input.correctCount,
   status:input.status??null,
+  remainingMs:hasRemaining?input.remainingMs!:null,
  }));
  if(r.ok&&input.status==='completed')revalidatePath('/bank');
  return r;
@@ -610,17 +785,18 @@ export async function startMockAction(profile:traps.MockProfileId){
 export async function startCustomBlockAction(input:{
  profile:traps.MockProfileId;
  subjects:string[]|null;
+ concepts?:string[]|null;
  sources:traps.BankSource[];
  difficulty:traps.BankDifficulty;
  savedTags?:string[]|null;
  count:number;
- durationMinutes:number;
+ durationMinutes:number|null;
 }){
  if(!input||(input.profile!=='neet-pg'&&input.profile!=='ini-cet'))
   return {ok:false,message:'Choose a scoring profile.'} as const;
  if(!isCustomBlockSize(input.count))
   return {ok:false,message:'Choose 10, 20, 36, or 50 questions.'} as const;
- if(!isValidCustomDuration(input.durationMinutes))
+ if(!isValidOptionalCustomDuration(input.durationMinutes))
   return {ok:false,message:'Choose a time budget between 1 and 240 minutes.'} as const;
  let cleanSubjects:string[]|null=null;
  if(input.subjects!==null){
@@ -628,6 +804,8 @@ export async function startCustomBlockAction(input:{
   cleanSubjects=input.subjects.filter(s=>(traps.SUBJECTS as readonly string[]).includes(s));
   if(cleanSubjects.length===0)return {ok:false,message:'Pick at least one subject.'} as const;
  }
+ const conceptCheck=sanitizeConceptFilter(input.concepts??null);
+ if(!conceptCheck.ok)return {ok:false,message:conceptCheck.message} as const;
  const cleanSources=Array.isArray(input.sources)&&input.sources.length>0
   ?input.sources.filter((s):s is traps.BankSource=>BANK_SOURCES.includes(s))
   :(['all'] as traps.BankSource[]);
@@ -636,6 +814,7 @@ export async function startCustomBlockAction(input:{
  const r=await run(()=>traps.startCustomBlock({
   profile:input.profile,
   subjects:cleanSubjects,
+  concepts:conceptCheck.concepts,
   sources:cleanSources.length>0?cleanSources:['all'],
   difficulty:cleanDiff,
   savedTags:cleanSavedTags,
@@ -747,7 +926,17 @@ export async function setPrefsAction(p:traps.Prefs){
   return {ok:false,message:'Choose System, Light, or Dark theme.'} as const;
  if(p.textSize!==undefined&&!isTextSizePref(p.textSize))
   return {ok:false,message:'Choose S, M, or L text size.'} as const;
- const r=await run(()=>traps.setPrefs(p));
+ if(p.newReviewMix!==undefined&&p.newReviewMix!=='due_first'&&p.newReviewMix!=='new_first'&&p.newReviewMix!=='interleave')
+  return {ok:false,message:'Choose a valid new and review order.'} as const;
+ if(p.reviewSortOrder!==undefined&&p.reviewSortOrder!=='due_date'&&p.reviewSortOrder!=='shortest_interval'&&p.reviewSortOrder!=='most_lapsed'&&p.reviewSortOrder!=='most_overdue')
+  return {ok:false,message:'Choose a valid review sort order.'} as const;
+ let cleanPrefs=p;
+ if(p.focusSubjects!==undefined){
+  const checked=normalizeFocusSubjects(p.focusSubjects);
+  if(!checked.ok)return {ok:false,message:checked.message} as const;
+  cleanPrefs={...p,focusSubjects:checked.subjects};
+ }
+ const r=await run(()=>traps.setPrefs(cleanPrefs));
  if(r.ok){
   if(p.theme!==undefined||p.textSize!==undefined){
    const jar=await cookies();
@@ -757,6 +946,7 @@ export async function setPrefsAction(p:traps.Prefs){
   }
   revalidatePath('/');
   revalidatePath('/practice');
+  revalidatePath('/bank');
   revalidatePath('/settings');
   revalidatePath('/progress');
  }
@@ -896,21 +1086,28 @@ export async function replayOnboardingAction(){
  }
  return r;
 }
-export async function saveExamSetupAction(input:{exam:ExamKey;targetSitting:string|null;dailyMinutes:number}){
+export async function saveExamSetupAction(input:{exam:ExamKey;targetSitting:string|null;dailyMinutes:number;focusSubjects?:string[]|null}){
  if(!input||!['neetpg','inicet'].includes(input.exam))
   return {ok:false,message:'Choose NEET-PG or INI-CET.'} as const;
  if(!Number.isInteger(input.dailyMinutes)||input.dailyMinutes<15||input.dailyMinutes>360)
   return {ok:false,message:'Choose a daily study budget between 15 and 360 minutes.'} as const;
  if(input.targetSitting!==null&&(typeof input.targetSitting!=='string'||!isValidSittingDate(input.targetSitting)))
   return {ok:false,message:'Pick a date from this month to two years ahead.'} as const;
+ let cleanFocus:string[]|null|undefined=undefined;
+ if(input.focusSubjects!==undefined){
+  const checked=normalizeFocusSubjects(input.focusSubjects);
+  if(!checked.ok)return {ok:false,message:checked.message} as const;
+  cleanFocus=checked.subjects;
+ }
  const r=await run(async()=>{
-  const saved=await traps.saveOnboardingPaper(input.exam,input.targetSitting,input.dailyMinutes);
+  const saved=await traps.saveOnboardingPaper(input.exam,input.targetSitting,input.dailyMinutes,cleanFocus);
   if(!saved)return null;
   const finished=await traps.finishOnboarding('complete');
   return finished??saved;
  });
  if(r.ok){
   revalidatePath('/');
+  revalidatePath('/practice');
   revalidatePath('/progress');
   revalidatePath('/settings');
   revalidatePath('/onboarding');
@@ -947,5 +1144,126 @@ export async function setExamTrackAction(exam:ExamKey){
   revalidatePath('/practice');
   revalidatePath('/mock');
  }
+ return r;
+}
+
+export async function listFlashcardDecksAction(){
+ return run(()=>traps.listFlashcardDecks());
+}
+export async function createFlashcardDeckAction(name:string){
+ const checked=validateDeckName(typeof name==='string'?name:'');
+ if(!checked.ok)return {ok:false,message:checked.message} as const;
+ const r=await run(()=>traps.createFlashcardDeck(checked.name));
+ if(r.ok)revalidatePath('/bank');
+ return r;
+}
+export async function renameFlashcardDeckAction(deckId:string,name:string){
+ if(typeof deckId!=='string'||!uuid.test(deckId))
+  return {ok:false,message:'Invalid deck.'} as const;
+ const checked=validateDeckName(typeof name==='string'?name:'');
+ if(!checked.ok)return {ok:false,message:checked.message} as const;
+ const r=await run(()=>traps.renameFlashcardDeck(deckId,checked.name));
+ if(r.ok)revalidatePath('/bank');
+ return r;
+}
+export async function deleteFlashcardDeckAction(deckId:string){
+ if(typeof deckId!=='string'||!uuid.test(deckId))
+  return {ok:false,message:'Invalid deck.'} as const;
+ const r=await run(()=>traps.deleteFlashcardDeck(deckId));
+ if(r.ok)revalidatePath('/bank');
+ return r;
+}
+export async function createFlashcardAction(input:{
+ deckId?:string|null;
+ deckName?:string|null;
+ cardType:FlashcardType;
+ front:string;
+ back?:string;
+ sourceItemId?:string|null;
+ sourceSubject?:string|null;
+ sourceTitle?:string|null;
+}){
+ if(!input||(input.cardType!=='basic'&&input.cardType!=='cloze'))
+  return {ok:false,message:'Choose Basic or Cloze card type.'} as const;
+ if(input.deckId!==undefined&&input.deckId!==null&&(typeof input.deckId!=='string'||!uuid.test(input.deckId)))
+  return {ok:false,message:'Invalid deck.'} as const;
+ if(!input.deckId){
+  const deckChecked=validateDeckName(typeof input.deckName==='string'?input.deckName:'General');
+  if(!deckChecked.ok)return {ok:false,message:deckChecked.message} as const;
+ }
+ const fields=validateFlashcardFields(
+  input.cardType,
+  typeof input.front==='string'?input.front:'',
+  typeof input.back==='string'?input.back:'',
+ );
+ if(!fields.ok)return {ok:false,message:fields.message} as const;
+ const sourceItemId=typeof input.sourceItemId==='string'&&uuid.test(input.sourceItemId)?input.sourceItemId:null;
+ const r=await run(()=>traps.createFlashcard({
+  deckId:input.deckId??null,
+  deckName:typeof input.deckName==='string'?input.deckName.trim():null,
+  cardType:input.cardType,
+  front:fields.front,
+  back:fields.back,
+  sourceItemId,
+  sourceSubject:typeof input.sourceSubject==='string'?input.sourceSubject.trim().slice(0,80):null,
+  sourceTitle:typeof input.sourceTitle==='string'?input.sourceTitle.trim().slice(0,160):null,
+ }));
+ if(r.ok)revalidatePath('/bank');
+ return r;
+}
+export async function updateFlashcardAction(input:{
+ cardId:string;
+ deckId:string;
+ cardType:FlashcardType;
+ front:string;
+ back?:string;
+}){
+ if(!input||typeof input.cardId!=='string'||!uuid.test(input.cardId)||typeof input.deckId!=='string'||!uuid.test(input.deckId))
+  return {ok:false,message:'Invalid flashcard or deck.'} as const;
+ if(input.cardType!=='basic'&&input.cardType!=='cloze')
+  return {ok:false,message:'Choose Basic or Cloze card type.'} as const;
+ const fields=validateFlashcardFields(
+  input.cardType,
+  typeof input.front==='string'?input.front:'',
+  typeof input.back==='string'?input.back:'',
+ );
+ if(!fields.ok)return {ok:false,message:fields.message} as const;
+ const r=await run(()=>traps.updateFlashcard({
+  cardId:input.cardId,
+  deckId:input.deckId,
+  cardType:input.cardType,
+  front:fields.front,
+  back:fields.back,
+ }));
+ if(r.ok)revalidatePath('/bank');
+ return r;
+}
+export async function deleteFlashcardAction(cardId:string){
+ if(typeof cardId!=='string'||!uuid.test(cardId))
+  return {ok:false,message:'Invalid flashcard.'} as const;
+ const r=await run(()=>traps.deleteFlashcard(cardId));
+ if(r.ok)revalidatePath('/bank');
+ return r;
+}
+export async function listFlashcardsAction(input:{
+ deckId?:string|null;
+ query?:string|null;
+ dueOnly?:boolean;
+ limit?:number;
+ offset?:number;
+}={}){
+ const deckId=input?.deckId&&typeof input.deckId==='string'&&uuid.test(input.deckId)?input.deckId:null;
+ const query=typeof input?.query==='string'?input.query.trim().slice(0,120)||null:null;
+ const limit=Number.isInteger(input?.limit)?Math.max(1,Math.min(200,input.limit as number)):100;
+ const offset=Number.isInteger(input?.offset)?Math.max(0,input.offset as number):0;
+ return run(()=>traps.listFlashcards({deckId,query,dueOnly:Boolean(input?.dueOnly),limit,offset}));
+}
+export async function reviewFlashcardAction(cardId:string,rating:FlashcardRating){
+ if(typeof cardId!=='string'||!uuid.test(cardId))
+  return {ok:false,message:'Invalid flashcard.'} as const;
+ if(rating!=='again'&&rating!=='unsure'&&rating!=='sure')
+  return {ok:false,message:'Choose Again, Unsure, or Sure.'} as const;
+ const r=await run(()=>traps.reviewFlashcard(cardId,rating));
+ if(r.ok)revalidatePath('/bank');
  return r;
 }

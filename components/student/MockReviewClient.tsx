@@ -1,20 +1,25 @@
 'use client';
 
 import {createContext, memo, useCallback, useContext, useEffect, useMemo, useRef, useState} from 'react';
+import dynamic from 'next/dynamic';
 import {BookmarkButton} from '../ui/BookmarkButton';
 import {Chip} from '../ui/Chip';
 import {Button, LinkButton} from '../ui/Button';
+import {SelectField} from '../ui/Field';
 import {OptionButton} from '../ui/OptionButton';
+import {ShareBar} from '../ui/ShareBar';
 import {Sheet} from '../ui/Sheet';
 import {useAnnouncer} from '../ui/LiveRegion';
-import {ChevronRight, LayoutGrid, StickyNote} from 'lucide-react';
+import {ChevronRight, Layers, LayoutGrid, StickyNote} from 'lucide-react';
 import type {StudentActions} from './actions';
 import {useStudentActions} from './actions-context';
 import {BookmarkTagBar} from './BookmarkTagBar';
+import {ConceptSummaryCard} from './ConceptSummaryCard';
 import {HighlightableStem} from './HighlightableStem';
 import {QuestionIssueForm} from './QuestionIssueForm';
 import {QuestionNoteEditor, QuestionNotePreview} from './QuestionNoteEditor';
 import {ReviewPalette} from './ReviewPalette';
+import {SourcesList} from './QuestionView';
 import {hasOpenModal, isEditableTarget, isExamToolTarget} from './shortcut-guards';
 import type {HighlightSyncStatus} from './useQuestionHighlights';
 import {useShortcutsEnabled} from './shortcuts-pref';
@@ -45,7 +50,13 @@ type MockReviewActions = Pick<StudentActions, 'toggleSavedItemAction' | 'saveQue
   Partial<HighlightActions>;
 
 const EMPTY_RANGES: readonly TextRange[] = [];
+const EMPTY_SOURCES: readonly {label: string; url: string}[] = [];
 const HIGHLIGHT_SAVE_DEBOUNCE_MS = 350;
+
+const LazyFlashcardComposer = dynamic(
+  () => import('./FlashcardComposer').then((mod) => mod.FlashcardComposer),
+  {ssr: false},
+);
 
 const letter = (i: number) => String.fromCharCode(65 + i);
 
@@ -74,7 +85,7 @@ function itemPace(it: MockReviewItem) {
 function isEditableOrFormTarget(target: HTMLElement | null): boolean {
   if (!target) return false;
   if (isEditableTarget(target)) return true;
-  return Boolean(target.closest('.mp-note-panel,.mp-review-card__report'));
+  return Boolean(target.closest('.mp-note-panel,.mp-review-card__report,.fc-composer'));
 }
 
 export const REVIEW_PAGE_SIZE = 25;
@@ -82,7 +93,7 @@ export const REVIEW_PAGE_SIZE = 25;
 /** What the student changed on this page, kept by the parent so a card shows it again after a filter hides it. */
 type ReviewEdits = Map<
   string,
-  {saved?: boolean; note?: string | null; tags?: string[]; highlights?: QuestionHighlights}
+  {saved?: boolean; note?: string | null; tags?: string[]; highlights?: QuestionHighlights; flashcardCount?: number}
 >;
 
 type ReviewTags = {
@@ -203,15 +214,22 @@ export const MockReviewCard = memo(function MockReviewCard({
     return edited !== undefined ? edited : it.note ?? null;
   });
   const [isNoteOpen, setIsNoteOpen] = useState(false);
+  const isNoteOpenRef = useRef(isNoteOpen);
   const [noteBusy, setNoteBusy] = useState(false);
   const [noteError, setNoteError] = useState<string | null>(null);
   const [noteCaptureNotice, setNoteCaptureNotice] = useState<string | null>(null);
+  const [pendingCaptureNote, setPendingCaptureNote] = useState<{
+    text: string;
+    status: 'appended' | 'truncated';
+  } | null>(null);
   const [noteAppendRequest, setNoteAppendRequest] = useState<{
     id: number;
     text: string;
+    mode?: 'append' | 'replace';
     message?: string | null;
   } | null>(null);
   const noteAppendSeqRef = useRef(0);
+  const appliedNoteAppendIdRef = useRef(0);
   const [cardHighlights, setCardHighlights] = useState<QuestionHighlights>(() =>
     normalizeQuestionHighlights(edits.get(it.itemId)?.highlights ?? it.highlights),
   );
@@ -220,6 +238,20 @@ export const MockReviewCard = memo(function MockReviewCard({
   const highlightTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const highlightPendingRef = useRef<QuestionHighlights | null>(null);
   const [othersOpen, setOthersOpen] = useState(false);
+  const [isFlashcardOpen, setIsFlashcardOpen] = useState(false);
+  const [flashcardCount, setFlashcardCount] = useState<number>(
+    () => edits.get(it.itemId)?.flashcardCount ?? it.flashcardCount ?? 0,
+  );
+  const [flashcardDraft, setFlashcardDraft] = useState<{
+    front: string;
+    back: string;
+    cardType: 'basic' | 'cloze';
+    seq: number;
+  }>({front: '', back: '', cardType: 'cloze', seq: 0});
+
+  useEffect(() => {
+    isNoteOpenRef.current = isNoteOpen;
+  }, [isNoteOpen]);
 
   useEffect(() => {
     highlightsRef.current = cardHighlights;
@@ -374,8 +406,10 @@ export const MockReviewCard = memo(function MockReviewCard({
     if (noteBusy) return false;
     const trimmed = text.trim();
     setNoteError(null);
+    setNoteCaptureNotice(null);
     if (preview) {
       showNote(trimmed || null);
+      setPendingCaptureNote(null);
       return true;
     }
     setNoteBusy(true);
@@ -383,9 +417,13 @@ export const MockReviewCard = memo(function MockReviewCard({
       const r = await actions.saveQuestionNoteAction(it.itemId, trimmed);
       if (!r.ok) {
         setNoteError(r.message);
+        if (!isNoteOpenRef.current) {
+          announceAssertive(r.message);
+        }
         return false;
       }
       showNote(r.data.note);
+      setPendingCaptureNote(null);
       return true;
     } finally {
       setNoteBusy(false);
@@ -395,13 +433,15 @@ export const MockReviewCard = memo(function MockReviewCard({
   async function handleAddToNote(snippet: string) {
     const clean = snippet.trim();
     if (!clean) return;
+    setNoteError(null);
+    setNoteCaptureNotice(null);
     if (isNoteOpen) {
       const seq = ++noteAppendSeqRef.current;
-      setNoteAppendRequest({id: seq, text: clean});
-      announcePolite('Added to note draft.');
+      setNoteAppendRequest({id: seq, mode: 'append', text: clean});
       return;
     }
-    const appended = appendNoteSnippet(noteText ?? '', clean, MAX_QUESTION_NOTE_LENGTH);
+    const baseNote = pendingCaptureNote?.text ?? noteText ?? '';
+    const appended = appendNoteSnippet(baseNote, clean, MAX_QUESTION_NOTE_LENGTH);
     if (appended.status === 'full') {
       const msg = `Note is at the ${MAX_QUESTION_NOTE_LENGTH}-character limit.`;
       setNoteCaptureNotice(msg);
@@ -411,12 +451,81 @@ export const MockReviewCard = memo(function MockReviewCard({
     if (appended.status === 'empty') return;
     const ok = await handleSaveNote(appended.nextNote);
     if (ok) {
-      const msg = appended.status === 'truncated'
-        ? `Added to note (trimmed to ${MAX_QUESTION_NOTE_LENGTH} characters).`
-        : 'Added to note.';
+      const msg =
+        appended.status === 'truncated'
+          ? `Added to note (trimmed to ${MAX_QUESTION_NOTE_LENGTH} characters).`
+          : 'Added to note.';
+      setNoteCaptureNotice(msg);
+      announcePolite(msg);
+    } else {
+      setPendingCaptureNote({text: appended.nextNote, status: appended.status});
+    }
+  }
+
+  async function handleRetryCaptureNote() {
+    if (!pendingCaptureNote || noteBusy) return;
+    const {text, status} = pendingCaptureNote;
+    const ok = await handleSaveNote(text);
+    if (ok) {
+      const msg =
+        status === 'truncated'
+          ? `Added to note (trimmed to ${MAX_QUESTION_NOTE_LENGTH} characters).`
+          : 'Added to note.';
       setNoteCaptureNotice(msg);
       announcePolite(msg);
     }
+  }
+
+  function handleOpenPendingCaptureInEditor() {
+    if (!pendingCaptureNote) return;
+    const seq = ++noteAppendSeqRef.current;
+    setNoteAppendRequest({
+      id: seq,
+      mode: 'replace',
+      text: pendingCaptureNote.text,
+      message: 'Unsaved snippet ready to save.',
+    });
+    setIsNoteOpen(true);
+    setNoteError(null);
+    setNoteCaptureNotice(null);
+  }
+
+  const optionShares = it.optionShares && it.optionShares.attempts >= 50 ? it.optionShares : null;
+  const shareByIndex = useMemo(
+    () => new Map((optionShares?.shares ?? []).map((s) => [s.optionIndex, s.pct])),
+    [optionShares],
+  );
+  const reviewedDay =
+    it.reviewedAt && /^\d{4}-\d{2}-\d{2}(?:$|T)/.test(it.reviewedAt) ? it.reviewedAt.slice(0, 10) : null;
+
+  function handleCreateFlashcardFromSelection(snippet: string) {
+    const clean = snippet.trim();
+    if (!clean) return;
+    setFlashcardDraft((prev) => ({
+      front: clean,
+      back: '',
+      cardType: 'cloze',
+      seq: prev.seq + 1,
+    }));
+    setIsFlashcardOpen(true);
+  }
+
+  function handleToggleFlashcardComposer() {
+    if (isFlashcardOpen) {
+      setIsFlashcardOpen(false);
+      return;
+    }
+    const primaryAnswerIndex = it.answerIndices[0];
+    const primaryOpt = primaryAnswerIndex !== undefined ? it.options[primaryAnswerIndex] : undefined;
+    const primaryRationale = primaryOpt?.rationale?.trim() ?? '';
+    const useCloze = primaryRationale.length > 0;
+    setFlashcardDraft((prev) => ({
+      front: useCloze ? primaryRationale : it.stem,
+      back: primaryOpt?.text ?? '',
+      cardType: useCloze ? 'cloze' : 'basic',
+      seq: prev.seq + 1,
+    }));
+    setIsFlashcardOpen(true);
   }
 
   return (
@@ -464,14 +573,16 @@ export const MockReviewCard = memo(function MockReviewCard({
           onAddToNote={(snippet) => {
             void handleAddToNote(snippet);
           }}
+          onCreateFlashcard={handleCreateFlashcardFromSelection}
         />
       </div>
       <div className="q2-options q2-options--compact" role="list">
         {it.options.map((o, i) => {
           const isKey = it.answerIndices.includes(i);
           const picked = it.selectedIndices.includes(i);
+          const pct = shareByIndex.get(i) ?? 0;
           return (
-            <div role="listitem" key={i}>
+            <div role="listitem" key={i} className="mp-option-wrap">
               <OptionButton
                 letter={letter(i)}
                 state={isKey ? 'correct' : picked ? 'wrong' : 'dimmed'}
@@ -480,28 +591,40 @@ export const MockReviewCard = memo(function MockReviewCard({
               >
                 {o.text}
               </OptionButton>
+              {optionShares ? (
+                <ShareBar
+                  percent={pct}
+                  isCorrect={isKey}
+                  isPicked={picked && !isKey}
+                  label={`${pct}% picked option ${letter(i)}`}
+                />
+              ) : null}
               {o.rationale && (isKey || picked) ? (
                 <section className={isKey ? 'q2-why q2-why--ok' : 'q2-why q2-why--wrong'}>
-                  <p>
-                    <strong>{isKey ? `Why ${letter(i)}.` : `Why not ${letter(i)}.`}</strong>{' '}
-                    <HighlightableStem
-                      variant="rationale"
-                      stem={o.rationale}
-                      highlights={cardHighlights.rationales[String(i)] ?? EMPTY_RANGES}
-                      onChangeHighlights={(next) => handleRationaleHighlightsChange(i, next)}
-                      enableShortcut={false}
-                      toolbarLabel={`Highlight explanation for option ${letter(i)}`}
-                      onAddToNote={(snippet) => {
-                        void handleAddToNote(snippet);
-                      }}
-                    />
-                  </p>
+                  <HighlightableStem
+                    variant="rationale"
+                    prefix={<strong>{isKey ? `Why ${letter(i)}.` : `Why not ${letter(i)}.`}</strong>}
+                    stem={o.rationale}
+                    highlights={cardHighlights.rationales[String(i)] ?? EMPTY_RANGES}
+                    onChangeHighlights={(next) => handleRationaleHighlightsChange(i, next)}
+                    enableShortcut={false}
+                    toolbarLabel={`Highlight explanation for option ${letter(i)}`}
+                    onAddToNote={(snippet) => {
+                      void handleAddToNote(snippet);
+                    }}
+                    onCreateFlashcard={handleCreateFlashcardFromSelection}
+                  />
                 </section>
               ) : null}
             </div>
           );
         })}
       </div>
+      {optionShares ? (
+        <p className="ui-small student-muted ui-num">
+          Share who picked each option, from {optionShares.attempts.toLocaleString('en-IN')} first attempts.
+        </p>
+      ) : null}
       {otherDistractors.length > 0 ? (
         <div className="q2-others">
           <button
@@ -521,28 +644,42 @@ export const MockReviewCard = memo(function MockReviewCard({
             <div className="q2-others__list">
               {otherDistractors.map(({index, rationale}) => (
                 <section key={`other-${index}`} className="q2-why q2-why--other">
-                  <p>
-                    <strong>Why not {letter(index)}.</strong>{' '}
-                    <HighlightableStem
-                      variant="rationale"
-                      stem={rationale}
-                      highlights={cardHighlights.rationales[String(index)] ?? EMPTY_RANGES}
-                      onChangeHighlights={(next) => handleRationaleHighlightsChange(index, next)}
-                      enableShortcut={false}
-                      toolbarLabel={`Highlight explanation for option ${letter(index)}`}
-                      onAddToNote={(snippet) => {
-                        void handleAddToNote(snippet);
-                      }}
-                    />
-                  </p>
+                  <HighlightableStem
+                    variant="rationale"
+                    prefix={<strong>Why not {letter(index)}.</strong>}
+                    stem={rationale}
+                    highlights={cardHighlights.rationales[String(index)] ?? EMPTY_RANGES}
+                    onChangeHighlights={(next) => handleRationaleHighlightsChange(index, next)}
+                    enableShortcut={false}
+                    toolbarLabel={`Highlight explanation for option ${letter(index)}`}
+                    onAddToNote={(snippet) => {
+                      void handleAddToNote(snippet);
+                    }}
+                    onCreateFlashcard={handleCreateFlashcardFromSelection}
+                  />
                 </section>
               ))}
             </div>
           ) : null}
         </div>
       ) : null}
-      <hr className="mp-review-card__rule" />
-      <div className="mp-review-card__actions">
+      <ConceptSummaryCard
+        summary={it.conceptSummary}
+        conceptId={it.conceptId}
+        fallbackTitle={it.title}
+        preview={preview}
+      />
+      <details className="student-review-details">
+        <summary>Sources</summary>
+        <SourcesList
+          reviewBasis={it.reviewBasis}
+          reviewed={reviewedDay}
+          shownVersion={it.versionId}
+          sources={it.sources ?? EMPTY_SOURCES}
+        />
+      </details>
+      <hr className="mp-review-card__rule ui-print-hide" />
+      <div className="mp-review-card__actions ui-print-hide">
         <div className="mp-review-card__primary-actions">
           <BookmarkButton
             saved={isSaved}
@@ -560,6 +697,21 @@ export const MockReviewCard = memo(function MockReviewCard({
             <StickyNote size={16} strokeWidth={1.7} aria-hidden="true" />
             <span>Note</span>
           </button>
+          <button
+            type="button"
+            className="mp-note-btn fc-trigger-btn"
+            aria-expanded={isFlashcardOpen}
+            aria-label={`Create flashcard for ${itemLabel}`}
+            onClick={handleToggleFlashcardComposer}
+          >
+            <Layers size={16} strokeWidth={1.7} aria-hidden="true" />
+            <span>Create flashcard</span>
+            {flashcardCount > 0 ? (
+              <span className="fc-count-badge ui-num">
+                {flashcardCount} {flashcardCount === 1 ? 'card' : 'cards'}
+              </span>
+            ) : null}
+          </button>
         </div>
         {it.versionId ? (
           <div className="mp-review-card__report">
@@ -573,35 +725,87 @@ export const MockReviewCard = memo(function MockReviewCard({
         </p>
       ) : null}
       {isSaved ? <ReviewCardTags item={it} edits={edits} /> : null}
+      {isFlashcardOpen ? (
+        <LazyFlashcardComposer
+          key={`${it.itemId}-${flashcardDraft.seq}`}
+          initialFront={flashcardDraft.front}
+          initialBack={flashcardDraft.back}
+          initialCardType={flashcardDraft.cardType}
+          sourceItemId={preview ? null : it.itemId}
+          sourceSubject={it.subject}
+          sourceTitle={it.title}
+          onSaved={() => {
+            const nextCount = flashcardCount + 1;
+            setFlashcardCount(nextCount);
+            edits.set(it.itemId, {...edits.get(it.itemId), flashcardCount: nextCount});
+            setIsFlashcardOpen(false);
+          }}
+          onClose={() => setIsFlashcardOpen(false)}
+        />
+      ) : null}
       {isNoteOpen ? (
         <QuestionNoteEditor
           note={noteText}
           busy={noteBusy}
           error={noteError}
           externalStatus={noteCaptureNotice}
+          initialDraft={pendingCaptureNote?.text ?? null}
+          onDraftChange={(nextDraft) => {
+            if (nextDraft === null) setPendingCaptureNote(null);
+          }}
           appendRequest={noteAppendRequest}
+          appliedAppendIdRef={appliedNoteAppendIdRef}
           itemLabel={itemLabel}
           onSave={handleSaveNote}
           onClose={handleToggleNote}
         />
-      ) : noteText ? (
+      ) : (
         <>
+          {noteError ? (
+            <div className="mp-note-panel__guard">
+              <p className="mp-note-panel__error ui-small" role="alert">
+                {noteError}
+              </p>
+              {pendingCaptureNote ? (
+                <div className="mp-note-panel__guard-actions">
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="md"
+                    loading={noteBusy}
+                    aria-label={`Retry save for ${itemLabel}`}
+                    onClick={() => void handleRetryCaptureNote()}
+                  >
+                    Retry save
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="md"
+                    disabled={noteBusy}
+                    aria-label={`Open editor for ${itemLabel}`}
+                    onClick={handleOpenPendingCaptureInEditor}
+                  >
+                    Open editor
+                  </Button>
+                </div>
+              ) : null}
+            </div>
+          ) : null}
           {noteCaptureNotice ? (
             <p className="mp-note-capture-notice" role="status">
               {noteCaptureNotice}
             </p>
           ) : null}
-          <QuestionNotePreview
-            note={noteText}
-            itemLabel={itemLabel}
-            onEdit={handleToggleNote}
-          />
+          {noteText ? (
+            <QuestionNotePreview
+              note={noteText}
+              itemLabel={itemLabel}
+              onEdit={handleToggleNote}
+            />
+          ) : null}
         </>
-      ) : noteCaptureNotice ? (
-        <p className="mp-note-capture-notice" role="status">
-          {noteCaptureNotice}
-        </p>
-      ) : null}
+      )}
     </li>
   );
 });
@@ -1044,9 +1248,11 @@ export function MockReviewClient({
           </div>
 
           <div className="mp-review-filters__controls">
-            <select
+            <SelectField
+              label="Filter by section"
+              hideLabel
               aria-label="Filter by section"
-              className="mp-review-select ui-num"
+              className="ui-num"
               value={section === null ? '' : String(section)}
               onChange={(e) => {
                 hasInteractedRef.current = true;
@@ -1061,11 +1267,13 @@ export function MockReviewClient({
                   Section {sec.sectionIndex + 1} (Q{sec.minQ}–Q{sec.maxQ})
                 </option>
               ))}
-            </select>
+            </SelectField>
 
-            <select
+            <SelectField
+              label="Filter by subject"
+              hideLabel
               aria-label="Filter by subject"
-              className="mp-review-select ui-num"
+              className="ui-num"
               value={subject ?? ''}
               onChange={(e) => {
                 hasInteractedRef.current = true;
@@ -1082,22 +1290,21 @@ export function MockReviewClient({
                   {opt.subject} ({opt.wrong} wrong / {opt.total})
                 </option>
               ))}
-            </select>
+            </SelectField>
 
             {hasActiveFilters ? (
-              <button
-                type="button"
-                className="mp-review-clear"
+              <Button
+                variant="ghost"
                 onClick={clearFilters}
               >
                 Clear filters
-              </button>
+              </Button>
             ) : null}
           </div>
         </div>
 
         {practiceAction && practiceHref ? (
-          <div className="mp-review-cta">
+          <div className="mp-review-cta ui-print-hide">
             <LinkButton
               href={practiceHref}
               size="lg"
@@ -1135,6 +1342,7 @@ export function MockReviewClient({
             {visible.length > shown.length ? (
               <Button
                 variant="secondary"
+                className="ui-print-hide"
                 onClick={() => setVisibleLimit((prev) => prev + REVIEW_PAGE_SIZE)}
               >
                 Show more
@@ -1143,21 +1351,21 @@ export function MockReviewClient({
           </>
         )}
 
-        <LinkButton href="/mock" variant="secondary">Back to Timed mock</LinkButton>
+        <LinkButton href="/mock" variant="secondary" className="ui-print-hide">Back to Timed mock</LinkButton>
 
         <div className="mp-review-mobile-bar">
-          <button
-            type="button"
-            className="mp-review-mobile-trigger ui-num"
+          <Button
+            variant="secondary"
+            className="ui-num"
             onClick={() => setPaletteSheetOpen(true)}
           >
             <LayoutGrid size={16} aria-hidden="true" />
             <span>Jump to Q# · {visible.length} matching</span>
-          </button>
+          </Button>
         </div>
       </div>
 
-      <aside className="ui-card student-section mp-mock-shell__rail mp-review-rail" aria-label="Question palette">
+      <aside className="ui-card student-section mp-mock-shell__rail mp-review-rail ui-print-hide" aria-label="Question palette">
         <ReviewPalette
           items={paletteItems}
           matchingItemIndices={matchingItemIndices}

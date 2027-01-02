@@ -327,18 +327,21 @@ test('UI contracts for guest email upgrade in Settings, SignOutForm, and /sign-i
 test('inline guest save sheet contracts on Home, FirstWeekList, session summaries, and Settings', () => {
   const homePage = src('app/page.tsx');
   const practicePage = src('app/(student)/practice/page.tsx');
+  const bankPracticePage = src('app/(student)/bank/practice/page.tsx');
   const diagnosticPage = src('app/(student)/diagnostic/page.tsx');
   const today = src('components/student/Today.tsx');
   const firstWeek = src('components/student/FirstWeekList.tsx');
-  const quizFlow = src('components/student/QuizFlow.tsx');
-  const shell = src('components/student/PracticeSessionShell.tsx');
+  const quizFlowSummaries = src('components/student/QuizFlowSummaries.tsx');
+  const summaryShell = src('components/student/PracticeSessionSummary.tsx');
   const prompt = src('components/student/GuestSavePrompt.tsx');
+  const upgradeForm = src('components/student/GuestUpgradeForm.tsx');
   const settingsForm = src('components/student/SettingsForm.tsx');
 
   // Requirement 1: Server pages pass isAnonymous and canUpgradeEmail via verifiedUser() and authConfig().
   for (const [label, content] of [
     ['app/page.tsx', homePage],
     ['app/(student)/practice/page.tsx', practicePage],
+    ['app/(student)/bank/practice/page.tsx', bankPracticePage],
     ['app/(student)/diagnostic/page.tsx', diagnosticPage],
   ]) {
     assert.match(content, /verified(?:User|Session)\(\)/, `${label} reads the verified session`);
@@ -346,6 +349,9 @@ test('inline guest save sheet contracts on Home, FirstWeekList, session summarie
     assert.match(content, /isAnonymous=\{isAnonymous\}/, `${label} passes isAnonymous`);
     assert.match(content, /canUpgradeEmail=\{canUpgradeEmail\}/, `${label} passes canUpgradeEmail`);
   }
+  // Every QuizFlow render in practice/page.tsx (including mock-miss and single-item routes) passes isAnonymous & canUpgradeEmail.
+  assert.equal((practicePage.match(/<QuizFlow\b/g) ?? []).length, (practicePage.match(/isAnonymous=\{isAnonymous\}/g) ?? []).length);
+  assert.equal((practicePage.match(/<QuizFlow\b/g) ?? []).length, (practicePage.match(/canUpgradeEmail=\{canUpgradeEmail\}/g) ?? []).length);
 
   // Requirement 2: Today renders GuestSaveBanner below primary card when isAnonymous && canUpgradeEmail && hasAnswered.
   assert.match(today, /isAnonymous && canUpgradeEmail && hasAnswered/);
@@ -360,18 +366,29 @@ test('inline guest save sheet contracts on Home, FirstWeekList, session summarie
   assert.match(firstWeek, /<GuestSaveSheet/);
   assert.match(firstWeek, /setEmailLinked\(true\)/);
 
-  // Requirement 4: QuizFlow renders GuestSaveSummaryStrip inside PracticeSessionSummary for daily and diagnostic modes only.
-  assert.match(shell, /afterActions\?: ReactNode/);
-  assert.match(quizFlow, /\(mode === 'daily' \|\| mode === 'diagnostic'\) && isAnonymous && canUpgradeEmail && !preview/);
-  assert.match(quizFlow, /<GuestSaveSummaryStrip \/>/);
+  // Requirement 4: QuizFlowSummaries renders GuestSaveSummaryStrip inside PracticeSessionSummary across Summary, TargetedSummary, and BankSummary.
+  assert.match(summaryShell, /afterActions\?: ReactNode/);
+  assert.equal((quizFlowSummaries.match(/<GuestSaveSummaryStrip \/>/g) ?? []).length, 3);
 
-  // Requirement 5 & 6: GuestSavePrompt opens Sheet hosting GuestUpgradeForm and stores dismissal under profile-scoped recall. namespace.
+  // Requirement 5 & 6: GuestSavePrompt opens Sheet hosting GuestUpgradeForm, keeps it mounted after first open, shows pending code cue & inline confirmation, and skips refresh on summaries.
   assert.match(prompt, /from '\.\.\/ui\/Sheet'/);
   assert.match(prompt, /import\('\.\/GuestUpgradeForm'\)/);
+  assert.match(prompt, /const \[hasOpened, setHasOpened\] = useState\(open\)/);
+  assert.match(prompt, /\{hasOpened \?/);
+  assert.match(prompt, /Enter 6-digit code/);
+  assert.match(prompt, /Progress saved to \$\{savedEmail\}\./);
+  assert.match(prompt, /refreshOnDone=\{false\}/);
+  assert.doesNotMatch(prompt, /if \(saved\) return null;/);
   assert.match(prompt, /export const GUEST_SAVE_DISMISSED_KEY = 'recall\.guestSaveDismissedAt'/);
   assert.match(prompt, /GUEST_SAVE_COOLDOWN_MS/);
   assert.match(prompt, /Save with email/);
   assert.match(prompt, /Dismiss/);
+
+  // GuestUpgradeForm supports refreshOnDone (defaulting to true for Settings/Home) and renders confirmation with Done button when onClose is provided.
+  assert.match(upgradeForm, /refreshOnDone = true/);
+  assert.match(upgradeForm, /if \(refreshOnDone\) \{\s*router\.refresh\(\);/);
+  assert.match(upgradeForm, /Progress saved to \$\{state\.email\}\./);
+  assert.match(upgradeForm, /Done/);
 
   // Requirement 7: SettingsForm opens upgrade accordion by default when guest && canUpgradeEmail.
   assert.match(settingsForm, /useState\(Boolean\(guest && canUpgradeEmail\)\)/);

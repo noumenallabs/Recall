@@ -5,17 +5,22 @@ import {redirect} from 'next/navigation';
 import {bankConcepts, bankPracticeBundle, getCustomRun, runAsStudent} from '../../../../lib/traps';
 import type {BankDifficulty, BankFilter, BankSource} from '../../../../lib/traps';
 import {parseSavedTagsParam} from '../../../../lib/bookmark-tags';
+import {MAX_CUSTOM_RUN_CONCEPTS} from '../../../../lib/custom-runs';
 import {byTitle, parsePracticeOrigin, practiceHref} from '../../../../lib/bank-links';
 import {
   BANK_DIFFICULTIES,
   BANK_SOURCES,
+  DEFAULT_DUE_DAYS,
   PAGE_FETCH_SIZE,
   formatCursor,
   isValidSeed,
   parseCursor,
+  parseDueDays,
   parsePassed,
   parseSetSize,
+  type DueDaysWindow,
 } from '../../../../lib/paged-run';
+import {authConfig, verifiedUser} from '../../../../lib/session';
 import {QuizFlow} from '../../../../components/student/QuizFlow';
 import {PracticeSkeleton} from '../../../../components/student/LoadingSkeletons';
 
@@ -31,9 +36,11 @@ const TITLE: Record<BankFilter, string> = {unseen: 'New questions', wrong: 'Fix 
 type BankPracticeScope = {
   subjects: string[] | null;
   concept: string | null;
+  concepts?: string[] | null;
   sources: BankSource[];
   difficulty: BankDifficulty;
   savedTags?: string[] | null;
+  dueDays?: DueDaysWindow;
 };
 
 async function BankPracticeContent({
@@ -49,6 +56,11 @@ async function BankPracticeContent({
   askedSubject: string | null;
   subjectFilter: BankFilter;
 }) {
+  const cfg = authConfig();
+  const user = await verifiedUser();
+  const isAnonymous = Boolean(cfg?.guest && (user as {isAnonymous?: boolean} | null)?.isAnonymous === true);
+  const canUpgradeEmail = isAnonymous && Boolean(cfg?.smtp);
+
   const rawRunId = isCustom ? one(q.runId) : null;
   const savedRun = rawRunId && UUID_RE.test(rawRunId) ? await runAsStudent(() => getCustomRun(rawRunId)) : null;
 
@@ -56,11 +68,14 @@ async function BankPracticeContent({
     ? {
         subjects: savedRun.subjects,
         concept: null,
+        concepts: savedRun.concepts ?? null,
         sources: savedRun.sources.length > 0 ? savedRun.sources : ['all'],
         difficulty: savedRun.difficulty,
         savedTags: savedRun.savedTags ?? null,
+        dueDays: parseDueDays(savedRun.dueDays),
       }
     : scope;
+  const isCram = Boolean(savedRun ? savedRun.cram : isCustom && one(q.cram) === '1');
 
   const rawSeed = one(q.run);
   const seedValid = isValidSeed(rawSeed);
@@ -107,6 +122,27 @@ async function BankPracticeContent({
   const checkpointSize = savedRun
     ? parseSetSize(savedRun.checkpointSize, savedSize)
     : parseSetSize(one(q.size) ?? one(q.limit), savedSize);
+  const rawBlockSize = one(q.blockSize);
+  const parsedQueryBlockSize =
+    rawBlockSize && /^\d+$/.test(rawBlockSize) ? Number(rawBlockSize) : null;
+  const rawDuration = one(q.duration);
+  const parsedQueryDuration =
+    rawDuration && /^\d+$/.test(rawDuration) ? Number(rawDuration) : null;
+  const blockSize = savedRun
+    ? (savedRun.blockSize ?? null)
+    : isCustom && parsedQueryBlockSize !== null && parsedQueryBlockSize >= 10 && parsedQueryBlockSize <= 200
+      ? parsedQueryBlockSize
+      : null;
+  const durationMinutes = savedRun
+    ? (savedRun.durationMinutes ?? null)
+    : isCustom && parsedQueryDuration !== null && parsedQueryDuration >= 5 && parsedQueryDuration <= 240
+      ? parsedQueryDuration
+      : null;
+  const initialRemainingMs = savedRun
+    ? (savedRun.remainingMs ?? (durationMinutes ? durationMinutes * 60_000 : null))
+    : durationMinutes
+      ? durationMinutes * 60_000
+      : null;
   const page = bundle?.page ?? null;
   if (!page) throw new Error('Failed to load practice page.');
 
@@ -124,20 +160,40 @@ async function BankPracticeContent({
     if (effectiveScope.subjects && effectiveScope.subjects.length > 0) {
       replayParams.set('subjects', effectiveScope.subjects.join(','));
     }
+    if (effectiveScope.concepts && effectiveScope.concepts.length > 0) {
+      replayParams.set('concepts', effectiveScope.concepts.join(','));
+    }
     replayParams.set('sources', effectiveScope.sources.join(','));
     replayParams.set('difficulty', effectiveScope.difficulty);
     if (effectiveScope.savedTags && effectiveScope.savedTags.length > 0) {
       replayParams.set('tags', effectiveScope.savedTags.join(','));
     }
+    if (effectiveScope.dueDays && effectiveScope.dueDays !== DEFAULT_DUE_DAYS) {
+      replayParams.set('dueDays', String(effectiveScope.dueDays));
+    }
+    if (isCram) {
+      replayParams.set('cram', '1');
+    }
     replayParams.set('size', String(checkpointSize));
+    if (blockSize !== null && durationMinutes !== null) {
+      replayParams.set('blockSize', String(blockSize));
+      replayParams.set('duration', String(durationMinutes));
+    }
 
+    const conceptTitles = savedRun?.conceptTitles?.filter(Boolean) ?? [];
     scopeName =
-      effectiveScope.subjects && effectiveScope.subjects.length === 1
-        ? effectiveScope.subjects[0]
-        : effectiveScope.subjects && effectiveScope.subjects.length > 1
-          ? `${effectiveScope.subjects.length} subjects`
-          : 'custom set';
-    title = 'Custom set';
+      conceptTitles.length === 1
+        ? conceptTitles[0]
+        : conceptTitles.length === 2
+          ? conceptTitles.join(', ')
+          : effectiveScope.concepts && effectiveScope.concepts.length > 0
+            ? `${effectiveScope.concepts.length} ${effectiveScope.concepts.length === 1 ? 'topic' : 'topics'}`
+            : effectiveScope.subjects && effectiveScope.subjects.length === 1
+              ? effectiveScope.subjects[0]
+              : effectiveScope.subjects && effectiveScope.subjects.length > 1
+                ? `${effectiveScope.subjects.length} subjects`
+                : 'custom set';
+    title = blockSize !== null && durationMinutes !== null ? 'Timed tutor set' : 'Custom set';
     backHref = '/bank';
     backLabel = 'Back to Questions';
     filter =
@@ -190,9 +246,12 @@ async function BankPracticeContent({
       items={page.items}
       title={title}
       backHref={backHref}
+      isAnonymous={isAnonymous}
+      canUpgradeEmail={canUpgradeEmail}
       pagedRun={{
         runId: savedRun?.runId,
         isCustom,
+        cram: isCram,
         seed,
         initialResumeCursor: parsedAt ? effectiveRawAt : null,
         initialPassed,
@@ -203,6 +262,9 @@ async function BankPracticeContent({
         initialHasMore: page.hasMore,
         heldInScope: page.heldInScope ?? 0,
         checkpointSize,
+        blockSize,
+        durationMinutes,
+        initialRemainingMs,
         scope: effectiveScope,
         scopeName,
         filter,
@@ -234,6 +296,18 @@ export default async function BankPracticePage({
   if (isCustom) {
     const rawSubjects = one(q.subjects);
     const subjects = rawSubjects ? rawSubjects.split(',').map((s) => s.trim()).filter(Boolean) : null;
+    const rawConcepts = one(q.concepts);
+    const parsedConcepts = rawConcepts
+      ? Array.from(
+          new Set(
+            rawConcepts
+              .split(',')
+              .map((c) => c.trim())
+              .filter((c) => /^[A-Z]{3}-[a-z0-9-]{1,72}$/.test(c)),
+          ),
+        ).slice(0, MAX_CUSTOM_RUN_CONCEPTS)
+      : [];
+    const concepts = parsedConcepts.length > 0 ? parsedConcepts : null;
     const rawSources = one(q.sources);
     const parsedSources = (rawSources ? rawSources.split(',') : ['unseen']).filter((s): s is BankSource =>
       (BANK_SOURCES as readonly string[]).includes(s),
@@ -244,7 +318,8 @@ export default async function BankPracticePage({
       ? (rawDiff as BankDifficulty)
       : 'any';
     const savedTags = parseSavedTagsParam(q.tags);
-    scope = {subjects, concept: null, sources, difficulty, savedTags};
+    const dueDays = parseDueDays(one(q.dueDays));
+    scope = {subjects, concept: null, concepts, sources, difficulty, savedTags, dueDays};
   } else {
     const concept = one(q.concept);
     subjectFilter = (FILTERS as string[]).includes(one(q.filter) ?? '') ? (q.filter as BankFilter) : 'unseen';

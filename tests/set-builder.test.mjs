@@ -321,8 +321,8 @@ test('bankBuilderCounts batches source counts and bookmark tags into 1 asVerifie
   const fnMatch = trapsSrc.match(/export async function bankBuilderCounts[\s\S]*?\n\}\n/);
   assert.ok(fnMatch, 'bankBuilderCounts must be exported from lib/traps.ts');
   assert.match(fnMatch[0], /asVerifiedPipelinedBatch\(/);
-  assert.match(fnMatch[0], /traps\.bank_pool_source_counts\(\$1::text\[\],\$2,\$3,\$4::text\[\]\)/);
-  assert.match(fnMatch[0], /traps\.list_bookmark_tags\(\$1::text\[\],\$2\)/);
+  assert.match(fnMatch[0], /traps\.bank_pool_source_counts\(\$1::text\[\],\$2,\$3,\$4::text\[\],\$5::text\[\],\$6\)/);
+  assert.match(fnMatch[0], /traps\.list_bookmark_tags\(\$1::text\[\],\$2,\$3::text\[\]\)/);
   assert.match(fnMatch[0], /errorCode\(e\)!=='42883'/);
   assert.match(fnMatch[0], /bankSourceCounts\(subjects\)/);
 
@@ -413,4 +413,25 @@ test('bankBuilderCounts batches source counts and bookmark tags into 1 asVerifie
   assert.deepEqual(executedSql[2].values[0], sixSubjects);
   assert.equal(finalResult?.data?.counts?.saved, 4);
   assert.equal(finalResult?.data?.savedTags?.totalSaved, 4);
+});
+
+test('SetBuilder shows Updating count… during debounced fetches and recovers from async action rejections', () => {
+  assert.match(
+    setBuilderSrc,
+    /const startLabel = noSubjects\s*\?\s*'Pick at least one subject'\s*:\s*loadingCounts\s*\?\s*'Updating count…'/,
+  );
+  // startSet catches rejections for both timed block and untimed practice runs
+  assert.match(
+    setBuilderSrc,
+    /try \{[\s\S]*?await realActions\.startCustomBlockAction\([\s\S]*?\} catch \{[\s\S]*?setStartError\(/,
+  );
+  assert.match(
+    setBuilderSrc,
+    /try \{[\s\S]*?await realActions\.createCustomRunAction\([\s\S]*?\} catch \{[\s\S]*?setStartError\(/,
+  );
+  // Conflict discard handler resets discardingConflict in finally and sets startError on rejection
+  assert.match(
+    setBuilderSrc,
+    /setDiscardingConflict\(true\);\s*try \{[\s\S]*?await realActions\.discardMockAction\(null\)[\s\S]*?\} catch \{[\s\S]*?setStartError\([\s\S]*?\} finally \{\s*setDiscardingConflict\(false\);\s*\}/,
+  );
 });

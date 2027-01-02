@@ -4,8 +4,10 @@ import {readFileSync} from 'node:fs';
 import {
   customRunAccuracyPct,
   customRunHref,
+  formatCountdownClock,
   formatCustomRunTitle,
   formatRelativeTime,
+  isTimedTutorRun,
   shouldFetchContrastAfterMisses,
   shouldPersistCustomRunAfterAnswer,
 } from '../lib/custom-runs.ts';
@@ -98,7 +100,7 @@ test('formatCustomRunTitle formats preset, untagged, custom, multi-tag, and dele
     ),
     'Medicine · Saved (High-yield, Confusing +1)',
   );
-  // Deleted custom tag UUID falls back to "Tagged" without leaking raw UUID
+  // Deleted custom tag UUID falls back to "Deleted tag" without leaking raw UUID
   const deletedTitle = formatCustomRunTitle(
     {
       subjects: ['Medicine'],
@@ -108,7 +110,7 @@ test('formatCustomRunTitle formats preset, untagged, custom, multi-tag, and dele
     },
     tags,
   );
-  assert.equal(deletedTitle, 'Medicine · Saved (Tagged)');
+  assert.equal(deletedTitle, 'Medicine · Saved (Deleted tag)');
   assert.ok(!deletedTitle.includes(deletedUuid));
   // Multiple deleted UUIDs collapse cleanly
   assert.equal(
@@ -121,7 +123,7 @@ test('formatCustomRunTitle formats preset, untagged, custom, multi-tag, and dele
       },
       tags,
     ),
-    'Medicine · Saved (Tagged)',
+    'Medicine · Saved (Deleted tag)',
   );
   // 3+ sources where saved is truncated still displays the tag filter
   assert.equal(
@@ -158,6 +160,19 @@ test('customRunHref and customRunAccuracyPct handle normal and zero cases', () =
   assert.equal(customRunAccuracyPct(10, 8), 80);
 });
 
+test('isTimedTutorRun and formatCountdownClock handle timed and untimed custom runs', () => {
+  assert.equal(isTimedTutorRun(null), false);
+  assert.equal(isTimedTutorRun({blockSize: null, durationMinutes: null}), false);
+  assert.equal(isTimedTutorRun({blockSize: 36, durationMinutes: null}), false);
+  assert.equal(isTimedTutorRun({blockSize: 36, durationMinutes: 42}), true);
+
+  assert.equal(formatCountdownClock(0), '00:00');
+  assert.equal(formatCountdownClock(-1000), '00:00');
+  assert.equal(formatCountdownClock(65_000), '01:05');
+  assert.equal(formatCountdownClock(42 * 60_000), '42:00');
+  assert.equal(formatCountdownClock(3661_000), '1:01:01');
+});
+
 test('BankPracticePage distinguishes custom runs and keys QuizFlow by runId or seed', () => {
   const page = src('app/(student)/bank/practice/page.tsx');
   assert.match(page, /<QuizFlow[\s\S]*key=\{savedRun\?\.runId \?\? seed\}/);
@@ -169,37 +184,55 @@ test('BankPracticePage distinguishes custom runs and keys QuizFlow by runId or s
 
 test('QuizFlow BankSummary creates tracked custom runs on replay, guards double-clicks, handles errors, and preserves preview/standard links', () => {
   const quizFlow = src('components/student/QuizFlow.tsx');
-  assert.match(quizFlow, /import \{customRunHref\} from '\.\.\/\.\.\/lib\/custom-runs';/);
+  const quizFlowSummaries = src('components/student/QuizFlowSummaries.tsx');
+  assert.match(quizFlowSummaries, /import \{customRunHref, formatCountdownClock\} from '\.\.\/\.\.\/lib\/custom-runs';/);
   assert.match(quizFlow, /isCustom\?:\s*boolean;/);
   assert.match(
     quizFlow,
-    /customReplay=\{\s*pagedRun\.isCustom && !preview\s*\?\s*\{\s*subjects:\s*pagedRun\.scope\.subjects,\s*sources:\s*pagedRun\.scope\.sources,\s*difficulty:\s*pagedRun\.scope\.difficulty,\s*savedTags:\s*pagedRun\.scope\.savedTags \?\? null,\s*checkpointSize:\s*pagedRun\.checkpointSize,\s*\}\s*:\s*undefined\s*\}/,
+    /customReplay=\{\s*pagedRun\.isCustom && !preview\s*\?\s*\{\s*subjects:\s*pagedRun\.scope\.subjects,\s*concepts:\s*pagedRun\.scope\.concepts \?\? null,\s*sources:\s*pagedRun\.scope\.sources,\s*difficulty:\s*pagedRun\.scope\.difficulty,\s*savedTags:\s*pagedRun\.scope\.savedTags \?\? null,\s*checkpointSize:\s*pagedRun\.checkpointSize,\s*blockSize:\s*timedTutorBlockSize,\s*durationMinutes:\s*timedTutorDurationMin,\s*\}\s*:\s*undefined\s*\}/,
   );
-  assert.match(quizFlow, /type CustomReplayConfig = \{[\s\S]*?savedTags:\s*string\[\] \| null;/);
+  assert.match(quizFlowSummaries, /type CustomReplayConfig = \{[\s\S]*?savedTags:\s*string\[\] \| null;/);
   assert.match(
-    quizFlow,
-    /onCreateCustomRun\(\{\s*subjects:\s*customReplay\.subjects,\s*sources:\s*customReplay\.sources,\s*difficulty:\s*customReplay\.difficulty,\s*savedTags:\s*customReplay\.savedTags,\s*checkpointSize:\s*customReplay\.checkpointSize,\s*\}\)/,
+    quizFlowSummaries,
+    /onCreateCustomRun\(\{\s*subjects:\s*customReplay\.subjects,\s*concepts:\s*customReplay\.concepts,\s*sources:\s*customReplay\.sources,\s*difficulty:\s*customReplay\.difficulty,\s*savedTags:\s*customReplay\.savedTags,\s*checkpointSize:\s*customReplay\.checkpointSize,[\s\S]*?\}\)/,
   );
   assert.match(quizFlow, /onCreateCustomRun=\{act\.createCustomRunAction\}/);
-  assert.match(quizFlow, /if \(!customReplay \|\| !onCreateCustomRun \|\| replayingRef\.current \|\| replaying \|\| isReplayPending\) return;/);
-  assert.match(quizFlow, /router\.push\(customRunHref\(res\.data\.runId\)\);/);
+  assert.match(quizFlowSummaries, /if \(!customReplay \|\| !onCreateCustomRun \|\| replayingRef\.current \|\| replaying \|\| isReplayPending\) return;/);
+  assert.match(quizFlowSummaries, /router\.push\(customRunHref\(res\.data\.runId\)\);/);
   assert.match(
-    quizFlow,
+    quizFlowSummaries,
     /\{left === 0 && customReplay \? \(\s*<Button[\s\S]*loading=\{replayBusy\}[\s\S]*disabled=\{replayBusy\}[\s\S]*onClick=\{\(\) => void handleCustomReplay\(\)\}[\s\S]*Practise \{scope\} again[\s\S]*<\/Button>\s*\) : left === 0 && again \? \(\s*<a href=\{again\}/,
   );
   // Both empty-answers and normal BankSummary branches render inline role="alert" error messages
-  const alertMatches = quizFlow.match(/\{replayError \? \(\s*<p className="student-error" role="alert">\s*\{replayError\}\s*<\/p>\s*\) : null\}/g);
+  const alertMatches = quizFlowSummaries.match(/\{replayError \? \(\s*<p className="student-error" role="alert">\s*\{replayError\}\s*<\/p>\s*\) : null\}/g);
   assert.equal(alertMatches?.length, 2, 'BankSummary should render replayError alert in both summary branches');
 });
 
-test('RecentCustomSets forwards savedTags on Start again and synchronizes tag-aware titles with Dismiss aria-label', () => {
+test('RecentCustomSets forwards savedTags on Start again, synchronizes tag-aware titles, and recovers from async rejections', () => {
   const recent = src('components/student/RecentCustomSets.tsx');
   assert.match(
     recent,
-    /act\.createCustomRunAction\(\{\s*subjects:\s*run\.subjects,\s*sources:\s*run\.sources,\s*difficulty:\s*run\.difficulty,\s*savedTags:\s*run\.savedTags \?\? null,\s*checkpointSize:\s*run\.checkpointSize,\s*\}\)/,
+    /act\.createCustomRunAction\(\{\s*subjects:\s*run\.subjects,\s*concepts:\s*run\.concepts \?\? null,\s*sources:\s*run\.sources,\s*difficulty:\s*run\.difficulty,\s*savedTags:\s*run\.savedTags \?\? null,\s*checkpointSize:\s*run\.checkpointSize,[\s\S]*?\}\)/,
   );
   assert.match(recent, /const title = formatCustomRunTitle\(run, tags\);/);
   assert.match(recent, /aria-label=\{dismissing \? undefined : `Dismiss \$\{title\}`\}/);
+  // Both handleDismiss and handleStartAgain wrap awaited actions in try/catch/finally
+  assert.match(
+    recent,
+    /async function handleDismiss[\s\S]*?try \{[\s\S]*?await act\.dismissCustomRunAction\(runId\)[\s\S]*?\} catch \{[\s\S]*?setError\([\s\S]*?\} finally \{[\s\S]*?setDismissingIds/,
+  );
+  assert.match(
+    recent,
+    /async function handleStartAgain[\s\S]*?try \{[\s\S]*?await act\.createCustomRunAction\([\s\S]*?\} catch \{[\s\S]*?setError\([\s\S]*?\} finally \{[\s\S]*?setRestartingId\(null\)/,
+  );
+});
+
+test('QuizFlow auto-completes active paged custom runs that mount with an empty pool', () => {
+  const quizFlow = src('components/student/QuizFlow.tsx');
+  assert.match(
+    quizFlow,
+    /useEffect\(\(\) => \{\s*if \(pagedRun && !checkpointOpen && !hasMore && !fetchingMore && index >= items\.length\) \{\s*if \(pagedRun\.runId && !runCompletedRef\.current\) \{\s*void persistCustomRun\(\{[\s\S]*?status:\s*'completed',[\s\S]*?\}\);\s*\}\s*if \(!finished\) \{\s*setFinished\(true\);\s*\}\s*\}\s*\}/,
+  );
 });
 
 test('shouldPersistCustomRunAfterAnswer skips follow-up updateCustomRunAction when answerAction persisted progress', () => {
@@ -228,10 +261,11 @@ test('QuizFlow and PracticeSessionShell wire consolidated answerAction without f
   assert.ok(persistCalls.length >= 6, `expected non-answer persistCustomRun callers to remain intact, found ${persistCalls.length}`);
 
   const shell = src('components/student/PracticeSessionShell.tsx');
+  const missPicker = src('components/student/MissPicker.tsx');
   assert.match(shell, /initialContrastCard=\{reveal\.contrastCard\}/);
-  assert.match(shell, /shouldFetchContrastAfterMisses\(initialContrastCard,\s*conceptId\)/);
+  assert.match(missPicker, /shouldFetchContrastAfterMisses\(initialContrastCard,\s*conceptId\)/);
   // Mixed-up tag lookup remains intact
-  assert.match(shell, /act\.contrastCardForConceptAction\(conceptId\)/);
+  assert.match(missPicker, /act\.contrastCardForConceptAction\(conceptId\)/);
 });
 
 test('50-question custom run (40% miss rate) drops from 120 baseline Server Actions to 50 post-fix', async () => {

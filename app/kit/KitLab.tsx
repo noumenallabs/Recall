@@ -61,18 +61,129 @@ import {MockScoreTrend} from '../../components/student/charts/MockScoreTrend';
 import {SubjectTreemap} from '../../components/student/charts/SubjectTreemap';
 import {TrendChartFrame} from '../../components/student/charts/TrendChartFrame';
 import {TwoWeeks} from '../../components/student/charts/TwoWeeks';
+import {ActivityCalendar} from '../../components/student/ActivityCalendar';
+import {AnkiExportPanel} from '../../components/student/AnkiExportPanel';
+import {capAnkiExportCount} from '../../lib/anki-export';
+import {BookmarkTagBar} from '../../components/student/BookmarkTagBar';
+import {CalibrationCoach} from '../../components/student/CalibrationCoach';
+import {CountdownPlanner} from '../../components/student/CountdownPlanner';
+import {ExamTools} from '../../components/student/ExamTools';
+import {FocusHeader} from '../../components/student/FocusHeader';
+import {HighlightableStem} from '../../components/student/HighlightableStem';
+import {ManageTagsSheet} from '../../components/student/ManageTagsSheet';
+import {OfflinePackControl} from '../../components/student/OfflinePackControl';
+import {PreviewActionsProvider} from '../../components/student/PreviewActionsProvider';
+import {QuestionNoteEditor} from '../../components/student/QuestionNoteEditor';
+import {QuestionNotePreview} from '../../components/student/QuestionNotePreview';
+import {ReadingControlsButton} from '../../components/student/ReadingControlsButton';
+import {SetBuilder} from '../../components/student/SetBuilder';
+import type {BookmarkTag} from '../../lib/bookmark-tags';
 import {PREVIEW_ROUTES} from '../../lib/preview-routes';
-import type {ActivityDay, BankConcept, RecentMockRow, RegisterRow} from '../../lib/traps';
+import type {TextRange} from '../../lib/question-tools';
+import type {
+  ActivityDay,
+  AnkiBookmarkTagOption,
+  AnkiExportPool,
+  AnkiPoolCounts,
+  BankConcept,
+  BankSourceCounts,
+  BankSubject,
+  ConceptRow,
+  RecentMockRow,
+  RegisterRow,
+  SubjectScore,
+} from '../../lib/traps';
 
 type Theme = 'light' | 'dark';
-type Category = 'tokens' | 'primitives' | 'charts' | 'preview';
+type TextSize = 's' | 'm' | 'l';
+type Contrast = 'standard' | 'more';
+type Category = 'tokens' | 'primitives' | 'charts' | 'composites' | 'preview';
+
+const TEXT_SIZES: ReadonlyArray<{id: TextSize; label: string}> = [
+  {id: 's', label: 'S'},
+  {id: 'm', label: 'M'},
+  {id: 'l', label: 'L'},
+];
 
 const CATEGORIES: ReadonlyArray<{id: Category; label: string}> = [
   {id: 'tokens', label: 'Tokens'},
   {id: 'primitives', label: 'Primitives'},
   {id: 'charts', label: 'Charts'},
+  {id: 'composites', label: 'Composites'},
   {id: 'preview', label: 'Preview'},
 ];
+
+const KIT_STEM_TEXT =
+  'A 64-year-old man presents to the emergency department with crushing substernal chest pain radiating to the left jaw for 45 minutes, accompanied by diaphoresis and nausea.';
+
+const KIT_INITIAL_HIGHLIGHTS: TextRange[] = [{start: 60, end: 116}];
+
+const KIT_INITIAL_NOTE =
+  'Inferior wall STEMI (II, III, aVF) — check right-sided leads for RV involvement before nitrates.';
+
+const KIT_INITIAL_TAGS: BookmarkTag[] = [
+  {key: 'high_yield', label: 'High-yield', isPreset: true, count: 14},
+  {key: 'revisit', label: 'Revisit', isPreset: true, count: 9},
+  {key: 'silly_mistake', label: 'Silly mistake', isPreset: true, count: 5},
+  {key: 'custom-cardio', label: 'Cardio', isPreset: false, count: 6},
+];
+
+const KIT_CALIBRATION_SUBJECTS: SubjectScore[] = [
+  {subject: 'Medicine', answered: 64, correct: 48},
+  {subject: 'Pharmacology', answered: 42, correct: 28},
+  {subject: 'Pathology', answered: 38, correct: 29},
+  {subject: 'Anatomy', answered: 26, correct: 21},
+];
+
+const KIT_CALIBRATION_BLIND_SPOTS = {
+  count: 19,
+  subjects: [
+    {subject: 'Medicine', count: 8},
+    {subject: 'Pharmacology', count: 7},
+    {subject: 'Pathology', count: 3},
+    {subject: 'Anatomy', count: 1},
+  ],
+};
+
+const KIT_CALIBRATION_CONCEPTS: ConceptRow[] = [
+  {conceptId: 'MED-101', title: 'Right ventricular MI management', subject: 'Medicine', timesLogged: 2, firstLoggedAt: '2026-12-01T08:00:00Z', sureCorrect: 0, clearedAt: null, studyable: true},
+  {conceptId: 'PHARM-204', title: 'Beta-blocker contraindications', subject: 'Pharmacology', timesLogged: 3, firstLoggedAt: '2026-12-03T08:00:00Z', sureCorrect: 1, clearedAt: null, studyable: true},
+  {conceptId: 'PATH-118', title: 'Nephritic vs nephrotic sediment', subject: 'Pathology', timesLogged: 1, firstLoggedAt: '2026-12-05T08:00:00Z', sureCorrect: 0, clearedAt: null, studyable: true},
+];
+
+const KIT_SET_BUILDER_SUBJECTS: BankSubject[] = [
+  {subject: 'Medicine', total: 1171, answered: 351, correct: 258, wrong: 93, concepts: 184},
+  {subject: 'Pathology', total: 593, answered: 183, correct: 139, wrong: 44, concepts: 96},
+  {subject: 'Pharmacology', total: 568, answered: 178, correct: 121, wrong: 57, concepts: 88},
+  {subject: 'Anatomy', total: 223, answered: 73, correct: 59, wrong: 14, concepts: 42},
+];
+
+const KIT_SET_BUILDER_COUNTS: BankSourceCounts = {
+  unseen: 1770,
+  wrong: 112,
+  guessed_right: 64,
+  confident_miss: 19,
+  due_week: 42,
+  saved: 28,
+  noted: 15,
+  all: 2555,
+};
+
+const KIT_ANKI_POOLS: AnkiPoolCounts = {
+  traps: 19,
+  confident_miss: 14,
+  wrong: 112,
+  saved: 28,
+  noted: 15,
+  totalUnique: 146,
+};
+
+const KIT_ANKI_BOOKMARK_TAGS: AnkiBookmarkTagOption[] = [
+  {key: 'high_yield', label: 'High-yield', count: 14},
+  {key: 'custom-cardio', label: 'Cardio', count: 6},
+];
+
+const KIT_ANKI_SUBJECTS = ['Medicine', 'Pathology', 'Pharmacology', 'Anatomy'] as const;
 
 const COLOUR_TOKENS: ReadonlyArray<{token: string; role: string}> = [
   {token: '--bg', role: 'Page canvas'},
@@ -222,53 +333,120 @@ const STUDENT_ROUTE_COUNT = PREVIEW_ROUTES.filter((r) => r.routePattern !== '/')
 
 export function KitLab() {
   const [theme, setTheme] = useState<Theme>('light');
-  const [activeCategory, setActiveCategory] = useState<Category>('primitives');
+  const [textSize, setTextSize] = useState<TextSize>('m');
+  const [contrast, setContrast] = useState<Contrast>('standard');
+  const [activeCategory, setActiveCategory] = useState<Category>('composites');
   const [paletteIndex, setPaletteIndex] = useState(2);
   const [segmentedTab, setSegmentedTab] = useState<'all' | 'saved' | 'contrasts'>('all');
   const [radioValue, setRadioValue] = useState<(typeof KIT_RADIO_OPTIONS)[number]>('NEET PG');
   const [kitSaved, setKitSaved] = useState(false);
   const [motionActive, setMotionActive] = useState(false);
 
+  // Batch 14 composite specimen local states (zero network mutations)
+  const [focusIndex, setFocusIndex] = useState(2);
+  const [kitHighlights, setKitHighlights] = useState<TextRange[]>(KIT_INITIAL_HIGHLIGHTS);
+  const [kitNote, setKitNote] = useState<string>(KIT_INITIAL_NOTE);
+  const [kitNoteEditing, setKitNoteEditing] = useState(false);
+  const [kitTags, setKitTags] = useState<BookmarkTag[]>(KIT_INITIAL_TAGS);
+  const [kitAssignedTags, setKitAssignedTags] = useState<string[]>(['high_yield', 'custom-cardio']);
+  const [manageTagsOpen, setManageTagsOpen] = useState(false);
+  const [ankiPools, setAnkiPools] = useState<AnkiExportPool[]>(['traps', 'saved', 'noted']);
+  const [ankiSubject, setAnkiSubject] = useState('all');
+  const [ankiBookmarkTag, setAnkiBookmarkTag] = useState('all');
+  const [ankiNotice, setAnkiNotice] = useState<string | null>(null);
+  const [ankiSubdecks, setAnkiSubdecks] = useState(true);
+  const [ankiPreserveSchedule, setAnkiPreserveSchedule] = useState(true);
+
+  const ankiSelectedCount = ankiPools.length === 0
+    ? 0
+    : Math.min(
+        KIT_ANKI_POOLS.totalUnique,
+        ankiPools.reduce((sum, pool) => sum + KIT_ANKI_POOLS[pool], 0),
+      );
+
   return (
-    <ToastProvider>
-      <div className="kit-lab" data-theme={theme}>
-        <main className="kit-theme">
-          <div className="kit-column kit-stack">
-            <header className="kit-header">
-              <h1 className="ui-display">UI kit</h1>
-              <p className="kit-note">
-                Local visual QA only. This page exists only when <code className="kit-code">LOCAL_KIT=1</code>.
-              </p>
+    <PreviewActionsProvider>
+      <ToastProvider>
+        <div
+          className="kit-lab"
+          data-theme={theme}
+          data-text-size={textSize}
+          data-contrast={contrast === 'more' ? 'more' : undefined}
+        >
+          <main className="kit-theme">
+            <div className="kit-column kit-stack">
+              <header className="kit-header">
+                <h1 className="ui-display">UI kit</h1>
+                <p className="kit-note">
+                  Local visual QA only. This page exists only when <code className="kit-code">LOCAL_KIT=1</code>.
+                </p>
 
-              <div className="kit-controls">
-                <div className="kit-theme-switch" role="group" aria-label="Theme mode">
-                  <button
-                    type="button"
-                    className="kit-theme-switch__btn"
-                    aria-pressed={theme === 'light'}
-                    onClick={() => setTheme('light')}
+                <div className="kit-controls">
+                  <div className="kit-controls__groups">
+                    <div className="kit-theme-switch" role="group" aria-label="Theme mode">
+                      <button
+                        type="button"
+                        className="kit-theme-switch__btn"
+                        aria-pressed={theme === 'light'}
+                        onClick={() => setTheme('light')}
+                      >
+                        Light
+                      </button>
+                      <button
+                        type="button"
+                        className="kit-theme-switch__btn"
+                        aria-pressed={theme === 'dark'}
+                        onClick={() => setTheme('dark')}
+                      >
+                        Dark
+                      </button>
+                    </div>
+
+                    <div className="kit-theme-switch" role="group" aria-label="Reading text size">
+                      <span className="kit-theme-switch__label" aria-hidden="true">Text</span>
+                      {TEXT_SIZES.map((opt) => (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          className="kit-theme-switch__btn"
+                          aria-pressed={textSize === opt.id}
+                          onClick={() => setTextSize(opt.id)}
+                        >
+                          {opt.label}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="kit-theme-switch" role="group" aria-label="Contrast mode">
+                      <span className="kit-theme-switch__label" aria-hidden="true">Contrast</span>
+                      <button
+                        type="button"
+                        className="kit-theme-switch__btn"
+                        aria-pressed={contrast === 'standard'}
+                        onClick={() => setContrast('standard')}
+                      >
+                        Standard
+                      </button>
+                      <button
+                        type="button"
+                        className="kit-theme-switch__btn"
+                        aria-pressed={contrast === 'more'}
+                        onClick={() => setContrast('more')}
+                      >
+                        High
+                      </button>
+                    </div>
+                  </div>
+
+                  <a
+                    href="#kit-preview"
+                    className="kit-routes-chip"
+                    onClick={() => setActiveCategory('preview')}
                   >
-                    Light
-                  </button>
-                  <button
-                    type="button"
-                    className="kit-theme-switch__btn"
-                    aria-pressed={theme === 'dark'}
-                    onClick={() => setTheme('dark')}
-                  >
-                    Dark
-                  </button>
+                    <span>{STUDENT_ROUTE_COUNT} Preview routes</span>
+                    <ChevronRight size={14} aria-hidden="true" focusable="false" />
+                  </a>
                 </div>
-
-                <a
-                  href="#kit-preview"
-                  className="kit-routes-chip"
-                  onClick={() => setActiveCategory('preview')}
-                >
-                  <span>{STUDENT_ROUTE_COUNT} Preview routes</span>
-                  <ChevronRight size={14} aria-hidden="true" focusable="false" />
-                </a>
-              </div>
 
               <nav aria-label="Kit categories" className="kit-jump">
                 {CATEGORIES.map((cat) => (
@@ -519,6 +697,18 @@ export function KitLab() {
                 <div className="kit-type-row">
                   <span className="kit-type-hand">Cleared · 3 traps</span>
                   <span className="kit-note">--font-hand · Caveat 700 (short examiner marks only)</span>
+                </div>
+                <div className="kit-type-row">
+                  <span className="student-core">Study core prose · scales with reading size (S 0.9× / M 1× / L 1.15×)</span>
+                  <span className="kit-note">--text-core-scaled · calc(var(--text-core) * var(--reading-scale, 1))</span>
+                </div>
+                <div className="kit-type-row">
+                  <span className="student-trap__label">The trap</span>
+                  <span className="kit-note">--text-trap-label-scaled · calc(var(--text-trap-label) * var(--reading-scale, 1))</span>
+                </div>
+                <div className="kit-type-row">
+                  <span className="rd-saved-row__stem">Saved stem &amp; contrast tell · scales with --text-base-scaled</span>
+                  <span className="kit-note">--text-base-scaled · --text-sm-scaled · --text-meta-scaled</span>
                 </div>
               </div>
 
@@ -804,6 +994,204 @@ export function KitLab() {
               </div>
             </section>
 
+            <section id="kit-composites" className="kit-section kit-stack" aria-labelledby="kit-composites-heading">
+              <h2 id="kit-composites-heading" className="ui-title">Student composites</h2>
+              <p className="kit-note">All 14 Batch 14 student surfaces with live fixture states.</p>
+
+              <div className="kit-stack">
+                <h3 className="ui-heading">Focus &amp; reading</h3>
+                <div className="kit-composite-card" data-kit-specimen="FocusHeader">
+                  <FocusHeader
+                    label="Daily paper"
+                    done={3}
+                    current={focusIndex}
+                    total={10}
+                    exitHref="#kit-composites"
+                    onExitClick={(e) => e.preventDefault()}
+                    showTools
+                    elapsedMs={42000}
+                    targetSeconds={63}
+                    navigableStart={0}
+                    navigableCount={4}
+                    onSelectQuestion={setFocusIndex}
+                    preview
+                  />
+                  <div className="kit-composite-card__head">
+                    <span className="kit-note">Standalone reading &amp; exam tool triggers</span>
+                    <div className="kit-row">
+                      <ReadingControlsButton preview />
+                      <ExamTools />
+                    </div>
+                  </div>
+                  <HighlightableStem
+                    stem={KIT_STEM_TEXT}
+                    highlights={kitHighlights}
+                    onChangeHighlights={setKitHighlights}
+                    headingClassName="q2-stem"
+                    enableShortcut={false}
+                    syncStatus="saved"
+                  />
+                </div>
+              </div>
+
+              <div className="kit-stack">
+                <h3 className="ui-heading">Notes &amp; tags</h3>
+                <div className="kit-composite-card" data-kit-specimen="QuestionNotePreview">
+                  <QuestionNotePreview
+                    note={kitNote || KIT_INITIAL_NOTE}
+                    itemLabel="Fixture STEMI question"
+                    onEdit={() => setKitNoteEditing((v) => !v)}
+                  />
+                  <QuestionNoteEditor
+                    note={kitNote}
+                    itemLabel="Fixture STEMI question"
+                    label={kitNoteEditing ? 'Edit your note' : 'Your note'}
+                    onSave={(next) => {
+                      setKitNote(next);
+                      setKitNoteEditing(false);
+                      return true;
+                    }}
+                  />
+                  <div className="kit-composite-card__head">
+                    <span className="kit-note">Bookmark tags &amp; management sheet</span>
+                    <Button variant="secondary" onClick={() => setManageTagsOpen(true)}>
+                      Manage tags
+                    </Button>
+                  </div>
+                  <BookmarkTagBar
+                    assignedTags={kitAssignedTags}
+                    availableTags={kitTags}
+                    onToggleTag={async (tagKey) => {
+                      setKitAssignedTags((prev) =>
+                        prev.includes(tagKey) ? prev.filter((k) => k !== tagKey) : [...prev, tagKey],
+                      );
+                      return true;
+                    }}
+                    onCreateTag={async (label) => {
+                      const tag: BookmarkTag = {
+                        key: `custom-${label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+                        label,
+                        isPreset: false,
+                        count: 1,
+                      };
+                      setKitTags((prev) => [...prev, tag]);
+                      setKitAssignedTags((prev) => [...prev, tag.key]);
+                      return {ok: true, tag};
+                    }}
+                  />
+                  <ManageTagsSheet
+                    open={manageTagsOpen}
+                    onClose={() => setManageTagsOpen(false)}
+                    tags={kitTags}
+                    onCreateTag={async (label) => {
+                      const tag: BookmarkTag = {
+                        key: `custom-${label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+                        label,
+                        isPreset: false,
+                        count: 0,
+                      };
+                      setKitTags((prev) => [...prev, tag]);
+                      return {ok: true, tag};
+                    }}
+                    onRenameTag={async (tagId, label) => {
+                      let updated: BookmarkTag = {key: tagId, label, isPreset: false, count: 0};
+                      setKitTags((prev) =>
+                        prev.map((t) => {
+                          if (t.key !== tagId) return t;
+                          updated = {...t, label};
+                          return updated;
+                        }),
+                      );
+                      return {ok: true, tag: updated};
+                    }}
+                    onDeleteTag={async (tagId) => {
+                      setKitTags((prev) => prev.filter((t) => t.key !== tagId));
+                      setKitAssignedTags((prev) => prev.filter((k) => k !== tagId));
+                      return {ok: true};
+                    }}
+                  />
+                </div>
+              </div>
+
+              <div className="kit-stack">
+                <h3 className="ui-heading">Planning &amp; analytics</h3>
+                <div className="kit-composite-grid">
+                  <CalibrationCoach
+                    subjects={KIT_CALIBRATION_SUBJECTS}
+                    blindSpots={KIT_CALIBRATION_BLIND_SPOTS}
+                    totalAnswered={170}
+                    concepts={KIT_CALIBRATION_CONCEPTS}
+                    preview
+                  />
+                  <CountdownPlanner
+                    today="2026-12-10"
+                    register={TREEMAP_ROWS}
+                    dueNow={14}
+                    initialExam="neetpg"
+                    initialExamDate="2027-03-10"
+                    initialDailyMinutes={60}
+                    preview
+                  />
+                  <div className="kit-composite-card">
+                    <ActivityCalendar days={ACTIVITY_DAYS} today="2026-12-10" />
+                  </div>
+                </div>
+              </div>
+
+              <div className="kit-stack">
+                <h3 className="ui-heading">Sets, export &amp; offline</h3>
+                <div className="kit-composite-card">
+                  <SetBuilder
+                    subjects={KIT_SET_BUILDER_SUBJECTS}
+                    initialCounts={KIT_SET_BUILDER_COUNTS}
+                    preview
+                    embedded
+                  />
+                </div>
+                <div className="kit-composite-card">
+                  <span className="kit-note">OfflinePackControl (unsaved and saved preview states)</span>
+                  <OfflinePackControl previewState="unsaved" previewCount={15} />
+                  <OfflinePackControl previewState="saved" previewCount={15} />
+                </div>
+                <div className="kit-composite-card">
+                  <span className="kit-note">AnkiExportPanel (extracted from SettingsForm)</span>
+                  <AnkiExportPanel
+                    id="kit-anki-export-panel"
+                    pools={KIT_ANKI_POOLS}
+                    selectedPools={ankiPools}
+                    onTogglePool={(pool) => {
+                      setAnkiNotice(null);
+                      setAnkiPools((prev) =>
+                        prev.includes(pool) ? prev.filter((p) => p !== pool) : [...prev, pool],
+                      );
+                    }}
+                    subject={ankiSubject}
+                    subjectOptions={KIT_ANKI_SUBJECTS}
+                    onSubjectChange={(next) => {
+                      setAnkiSubject(next);
+                      setAnkiNotice(null);
+                    }}
+                    bookmarkTag={ankiBookmarkTag}
+                    bookmarkTags={KIT_ANKI_BOOKMARK_TAGS}
+                    untaggedSavedCount={8}
+                    onBookmarkTagChange={(next) => {
+                      setAnkiBookmarkTag(next);
+                      setAnkiNotice(null);
+                    }}
+                    subdecks={ankiSubdecks}
+                    onSubdecksChange={setAnkiSubdecks}
+                    preserveSchedule={ankiPreserveSchedule}
+                    onPreserveScheduleChange={setAnkiPreserveSchedule}
+                    selectedSummary={capAnkiExportCount(ankiSelectedCount)}
+                    exportDisabled={ankiSelectedCount === 0}
+                    notice={ankiNotice ? {tone: 'ok', text: ankiNotice} : null}
+                    onExportTsv={() => setAnkiNotice(`Preview: ${ankiSelectedCount} cards ready for .tsv export.`)}
+                    onExportApkg={() => setAnkiNotice(`Preview: ${ankiSelectedCount} cards ready for .apkg export.`)}
+                  />
+                </div>
+              </div>
+            </section>
+
             <section id="kit-preview" className="kit-section kit-stack" aria-labelledby="kit-preview-heading">
               <h2 id="kit-preview-heading" className="ui-title">Preview routes</h2>
               <p className="kit-note">
@@ -832,5 +1220,6 @@ export function KitLab() {
         </main>
       </div>
     </ToastProvider>
+    </PreviewActionsProvider>
   );
 }

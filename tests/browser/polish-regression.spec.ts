@@ -1304,31 +1304,65 @@ test.describe('exam-tools shell layout, footer clearance, header chrome, and uni
     {width: 1280, height: 800},
     {width: 1440, height: 900},
   ]) {
-    test(`desktop ${viewport.width}x${viewport.height} Calculator popover has zero overlap with sticky footer and CTA`, async ({page}) => {
+    test(`desktop ${viewport.width}x${viewport.height} docked Calculator drawer has zero overlap with stem, options, sticky footer, and mock review filters`, async ({page}) => {
       await page.setViewportSize(viewport);
       await page.goto('/preview/practice');
-      await page.getByRole('button', {name: 'Calc'}).click();
+      await page.getByRole('button', {name: 'Calc', exact: true}).click();
 
       const calc = page.getByRole('region', {name: 'Calculator'});
       await expect(calc).toBeVisible();
 
       const boxes = await page.evaluate(() => {
-        const calcRect = document.querySelector('.et-calc-popover')!.getBoundingClientRect();
-        const stickyRect = document.querySelector('.q2-sticky')!.getBoundingClientRect();
-        const btnRect = document.querySelector('.q2-sticky__btn')!.getBoundingClientRect();
+        const drawer = document.querySelector('aside.et-drawer[data-exam-tool="calculator"]')!.getBoundingClientRect();
+        const stem = document.querySelector('.q2-stem')?.getBoundingClientRect();
+        const options = document.querySelector('[role="radiogroup"]')?.getBoundingClientRect();
+        const sticky = document.querySelector('.q2-sticky')!.getBoundingClientRect();
+        const btn = document.querySelector('.q2-sticky__btn')!.getBoundingClientRect();
         const intersects = (a: DOMRect, b: DOMRect) =>
           Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) *
           Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
         return {
-          calcBottom: calcRect.bottom,
-          stickyTop: stickyRect.top,
-          overlapSticky: intersects(calcRect, stickyRect),
-          overlapBtn: intersects(calcRect, btnRect),
+          drawerWidth: Math.round(drawer.width),
+          drawerRight: Math.round(drawer.right),
+          viewportWidth: window.innerWidth,
+          overlapStem: stem ? intersects(drawer, stem) : 0,
+          overlapOptions: options ? intersects(drawer, options) : 0,
+          overlapSticky: intersects(drawer, sticky),
+          overlapBtn: intersects(drawer, btn),
+          docOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
         };
       });
+      expect(boxes.drawerWidth).toBe(340);
+      expect(boxes.drawerRight).toBe(boxes.viewportWidth);
+      expect(boxes.overlapStem).toBe(0);
+      expect(boxes.overlapOptions).toBe(0);
       expect(boxes.overlapSticky).toBe(0);
       expect(boxes.overlapBtn).toBe(0);
-      expect(boxes.calcBottom).toBeLessThanOrEqual(boxes.stickyTop);
+      expect(boxes.docOverflow).toBeLessThanOrEqual(0);
+
+      // Verify /preview/mock-review also shifts cleanly left with zero overlap on filters and stem.
+      await page.goto('/preview/mock-review');
+      await page.getByRole('button', {name: 'Calc', exact: true}).click();
+      await expect(page.getByRole('region', {name: 'Calculator'})).toBeVisible();
+
+      const reviewBoxes = await page.evaluate(() => {
+        const drawer = document.querySelector('aside.et-drawer[data-exam-tool="calculator"]')!.getBoundingClientRect();
+        const filters = document.querySelector('.mp-review-filters')?.getBoundingClientRect();
+        const stem = document.querySelector('.q2-stem')?.getBoundingClientRect();
+        const intersects = (a: DOMRect, b: DOMRect) =>
+          Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) *
+          Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+        return {
+          drawerWidth: Math.round(drawer.width),
+          overlapFilters: filters ? intersects(drawer, filters) : 0,
+          overlapStem: stem ? intersects(drawer, stem) : 0,
+          docOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        };
+      });
+      expect(reviewBoxes.drawerWidth).toBe(340);
+      expect(reviewBoxes.overlapFilters).toBe(0);
+      expect(reviewBoxes.overlapStem).toBe(0);
+      expect(reviewBoxes.docOverflow).toBeLessThanOrEqual(0);
     });
   }
 
@@ -1627,5 +1661,444 @@ test.describe('Bank Saved and Notes card header mobile stacking', () => {
         ).toBeLessThanOrEqual(0);
       });
     }
+  }
+});
+
+test.describe('FocusHeader narrow-viewport two-row grid layout', () => {
+  for (const width of [360, 479]) {
+    for (const scenario of [
+      {label: 'continuous bar (>25Q)', path: '/preview/practice?size=30', trackSelector: '.q2-header__bar'},
+      {label: 'segmented track (<=25Q)', path: '/preview/practice', trackSelector: '.q2-header__segments'},
+    ]) {
+      test(`${width}px ${scenario.label} renders two-row grid with wide progress track, explicit .q2-nav, and zero overflow`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({width, height: 780});
+        await page.goto(scenario.path);
+
+        const header = page.locator('.q2-header');
+        await expect(header).toBeVisible();
+        await expect(header).toHaveClass(/\bq2-header--two-row\b/);
+
+        const metrics = await page.evaluate((trackSelector) => {
+          const headerEl = document.querySelector('.q2-header')!;
+          const closeEl = headerEl.querySelector(':scope > .q2-header__close')!;
+          const actionsEl = headerEl.querySelector(':scope > .q2-header__actions')!;
+          const trackEl = headerEl.querySelector(`:scope > ${trackSelector}`)!;
+          const navEl = headerEl.querySelector(':scope > .q2-nav')!;
+          const timerEl = headerEl.querySelector(':scope > .q2-header__timer')!;
+          const triggerEl = navEl.querySelector('.q2-header__count-trigger')!;
+
+          const rect = (el: Element) => {
+            const r = el.getBoundingClientRect();
+            return {left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height};
+          };
+          const intersects = (
+            a: {left: number; right: number; top: number; bottom: number},
+            b: {left: number; right: number; top: number; bottom: number},
+          ) =>
+            Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) *
+            Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+
+          const close = rect(closeEl);
+          const actions = rect(actionsEl);
+          const track = rect(trackEl);
+          const nav = rect(navEl);
+          const timer = rect(timerEl);
+          const trigger = rect(triggerEl);
+
+          return {
+            display: getComputedStyle(headerEl).display,
+            close,
+            actions,
+            track,
+            nav,
+            timer,
+            trigger,
+            overlapCloseActions: intersects(close, actions),
+            overlapTrackNav: intersects(track, nav),
+            overlapNavTimer: intersects(nav, timer),
+            overlapTrackTimer: intersects(track, timer),
+            docOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+            headerOverflow: headerEl.scrollWidth - headerEl.clientWidth,
+          };
+        }, scenario.trackSelector);
+
+        expect(metrics.display).toBe('grid');
+        expect(metrics.docOverflow).toBeLessThanOrEqual(0);
+        expect(metrics.headerOverflow).toBeLessThanOrEqual(0);
+
+        // Row 1: close button on left, actions on right, zero overlap, >= 44px touch targets
+        expect(metrics.close.height).toBeGreaterThanOrEqual(44);
+        expect(metrics.actions.height).toBeGreaterThanOrEqual(44);
+        expect(metrics.close.right).toBeLessThanOrEqual(metrics.actions.left);
+        expect(metrics.overlapCloseActions).toBe(0);
+
+        // Row 2: progress track, navigator pill, and timer pill sit below row 1
+        expect(metrics.track.top).toBeGreaterThanOrEqual(metrics.close.bottom);
+        expect(metrics.nav.top).toBeGreaterThanOrEqual(metrics.close.bottom);
+        expect(metrics.timer.top).toBeGreaterThanOrEqual(metrics.actions.bottom);
+
+        // Row 2 horizontal order and spacing: track -> nav -> timer with zero overlap
+        expect(metrics.track.width).toBeGreaterThan(100);
+        expect(metrics.track.right).toBeLessThanOrEqual(metrics.nav.left);
+        expect(metrics.nav.right).toBeLessThanOrEqual(metrics.timer.left);
+        expect(metrics.overlapTrackNav).toBe(0);
+        expect(metrics.overlapNavTimer).toBe(0);
+        expect(metrics.overlapTrackTimer).toBe(0);
+        expect(metrics.trigger.height).toBeGreaterThanOrEqual(44);
+      });
+    }
+  }
+
+  test('360px untimed study header stays single-row 56px flex without .q2-header--two-row', async ({page}) => {
+    await page.setViewportSize({width: 360, height: 780});
+    await page.goto('/preview/study');
+
+    const header = page.locator('.q2-header');
+    await expect(header).toBeVisible();
+    await expect(header).not.toHaveClass(/\bq2-header--two-row\b/);
+
+    const style = await header.evaluate((el) => ({
+      display: getComputedStyle(el).display,
+      height: el.getBoundingClientRect().height,
+      docOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    }));
+    expect(style.display).toBe('flex');
+    expect(Math.round(style.height)).toBe(56);
+    expect(style.docOverflow).toBeLessThanOrEqual(0);
+  });
+
+  test('480px practice?size=30 header stays single-row 56px flex', async ({page}) => {
+    await page.setViewportSize({width: 480, height: 780});
+    await page.goto('/preview/practice?size=30');
+
+    const header = page.locator('.q2-header');
+    await expect(header).toBeVisible();
+    await expect(header).toHaveClass(/\bq2-header--two-row\b/);
+
+    const style = await header.evaluate((el) => ({
+      display: getComputedStyle(el).display,
+      height: el.getBoundingClientRect().height,
+      docOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    }));
+    expect(style.display).toBe('flex');
+    expect(Math.round(style.height)).toBe(56);
+    expect(style.docOverflow).toBeLessThanOrEqual(0);
+  });
+});
+
+
+test.describe('mock score report mobile table fit and scroll-edge fade', () => {
+  test('all four MockScoreReport tables fit without horizontal overflow at 390x844', async ({page}) => {
+    await page.setViewportSize({width: 390, height: 844});
+    await page.goto('/preview/mock-result');
+    await page.waitForLoadState('networkidle');
+
+    const wraps = page.locator('.msheet-table-wrap');
+    await expect(wraps).toHaveCount(4);
+
+    const metrics = await wraps.evaluateAll((els) =>
+      els.map((w) => {
+        const wrapRect = w.getBoundingClientRect();
+        const headers = [...w.querySelectorAll('thead th')].map((th) => {
+          const r = th.getBoundingClientRect();
+          return {
+            text: th.textContent?.trim() ?? '',
+            fontSize: parseFloat(getComputedStyle(th).fontSize),
+            clippedRight: r.right - wrapRect.right,
+          };
+        });
+        const bodyCells = [...w.querySelectorAll('tbody td')].map((td) => ({
+          fontSize: parseFloat(getComputedStyle(td).fontSize),
+          textAlign: getComputedStyle(td).textAlign,
+        }));
+        return {
+          label: w.getAttribute('aria-label') ?? '',
+          scrollWidth: w.scrollWidth,
+          clientWidth: w.clientWidth,
+          headers,
+          bodyCells,
+        };
+      }),
+    );
+
+    for (const m of metrics) {
+      expect(
+        m.scrollWidth,
+        `${m.label} should not overflow at 390px (${m.scrollWidth} > ${m.clientWidth})`,
+      ).toBeLessThanOrEqual(m.clientWidth);
+
+      for (const h of m.headers) {
+        expect(h.clippedRight, `header "${h.text}" in ${m.label} must not clip past right edge`).toBeLessThanOrEqual(0.5);
+        expect(h.fontSize, `header "${h.text}" font-size >= 11px`).toBeGreaterThanOrEqual(11);
+      }
+      for (const c of m.bodyCells) {
+        expect(c.fontSize, `body cell font-size >= 13px in ${m.label}`).toBeGreaterThanOrEqual(13);
+        expect(c.textAlign, `numeric cell stays right-aligned in ${m.label}`).toBe('right');
+      }
+    }
+
+    await expect(page.locator('section[aria-label="Mock pacing"] td.msheet-pen')).toHaveCount(2);
+  });
+
+  test('overflowing table at 320x640 exposes CSS scroll-edge fade and scrolls to end without page overflow', async ({page}) => {
+    await page.setViewportSize({width: 320, height: 640});
+    await page.goto('/preview/mock-result');
+    await page.waitForLoadState('networkidle');
+
+    const pacingWrap = page.locator('section[aria-label="Mock pacing"] .msheet-table-wrap');
+    await expect(pacingWrap).toBeVisible();
+
+    const styleInfo = await pacingWrap.evaluate((el) => {
+      const cs = getComputedStyle(el);
+      return {
+        scrollWidth: el.scrollWidth,
+        clientWidth: el.clientWidth,
+        bgImage: cs.backgroundImage,
+        bgAttachment: cs.backgroundAttachment,
+      };
+    });
+
+    expect(styleInfo.scrollWidth).toBeGreaterThan(styleInfo.clientWidth);
+    expect(styleInfo.bgImage).toContain('linear-gradient');
+    expect(styleInfo.bgImage).toContain('radial-gradient');
+    expect(styleInfo.bgAttachment).toContain('local');
+    expect(styleInfo.bgAttachment).toContain('scroll');
+
+    const scrolledToEnd = await pacingWrap.evaluate((el) => {
+      el.scrollLeft = el.scrollWidth;
+      return el.scrollLeft + el.clientWidth >= el.scrollWidth - 1;
+    });
+    expect(scrolledToEnd).toBe(true);
+
+    const pageOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(pageOverflow).toBeLessThanOrEqual(0);
+  });
+
+  test('ContrastCardView table inside .msheet-table-wrap stays intact on mobile and desktop', async ({page}) => {
+    for (const viewport of [
+      {width: 390, height: 844},
+      {width: 1280, height: 800},
+    ]) {
+      await page.setViewportSize(viewport);
+      await page.goto('/preview/contrast');
+      await page.waitForLoadState('networkidle');
+
+      await expect(page.locator('.msheet-table-wrap .mp-contrast-table')).toBeVisible();
+      const pageOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(pageOverflow, `/preview/contrast at ${viewport.width}px should not overflow page`).toBeLessThanOrEqual(0);
+    }
+  });
+});
+
+test.describe('scorecard typography, blank recheck contrast, and flush ghost buttons', () => {
+  for (const width of [360, 390]) {
+    test(`/preview/mock-result promotes 40px serif score and aligns flush ghost button at ${width}px`, async ({page}) => {
+      await page.setViewportSize({width, height: 844});
+      await page.goto('/preview/mock-result');
+
+      const h1 = page.getByRole('heading', {name: 'Where the marks went'});
+      await expect(h1).toBeVisible();
+
+      const scoreEl = page.locator('.msheet-score__value.mp-report-score');
+      await expect(scoreEl).toBeVisible();
+      await expect(scoreEl.locator('small')).toBeVisible();
+
+      const scoreStyle = await scoreEl.evaluate((el) => {
+        const cs = getComputedStyle(el);
+        return {
+          fontSize: parseFloat(cs.fontSize),
+          fontWeight: Number(cs.fontWeight),
+          fontOpticalSizing: cs.fontOpticalSizing,
+          fontVariantNumeric: cs.fontVariantNumeric,
+        };
+      });
+      expect(scoreStyle.fontSize).toBe(40);
+      expect(scoreStyle.fontWeight).toBeGreaterThanOrEqual(700);
+      expect(scoreStyle.fontOpticalSizing).toBe('auto');
+      expect(scoreStyle.fontVariantNumeric).toContain('tabular-nums');
+
+      const backBtn = page.getByRole('link', {name: 'Back to Timed mock'});
+      const ghostBtn = page.getByRole('link', {name: 'See Mark sheet'});
+      await expect(backBtn).toBeVisible();
+      await expect(ghostBtn).toBeVisible();
+
+      const alignment = await page.evaluate(() => {
+        const heading = document.querySelector('h1.student-h1');
+        const back = document.querySelector('.student-actions-row--stack a.ui-btn--secondary');
+        const ghost = document.querySelector('.student-actions-row--stack a.ui-btn--ghost');
+        if (!heading || !back || !ghost) return null;
+        const hRect = heading.getBoundingClientRect();
+        const bRect = back.getBoundingClientRect();
+        const gRect = ghost.getBoundingClientRect();
+        const gStyle = getComputedStyle(ghost);
+        const padLeft = parseFloat(gStyle.paddingLeft);
+        const borderLeft = parseFloat(gStyle.borderLeftWidth);
+        return {
+          headingLeft: hRect.left,
+          backBottom: bRect.bottom,
+          ghostTop: gRect.top,
+          ghostHeight: gRect.height,
+          ghostTextLeft: gRect.left + padLeft + borderLeft,
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        };
+      });
+      expect(alignment).not.toBeNull();
+      expect(alignment!.ghostHeight).toBeGreaterThanOrEqual(44);
+      expect(alignment!.ghostTop).toBeGreaterThanOrEqual(alignment!.backBottom - 1);
+      expect(Math.abs(alignment!.ghostTextLeft - alignment!.headingLeft)).toBeLessThanOrEqual(1.5);
+      expect(alignment!.overflow).toBeLessThanOrEqual(0);
+    });
+  }
+
+  for (const theme of ['light', 'dark'] as const) {
+    test(`/preview/progress blank recheck dash passes color-contrast and numerals use tabular-nums in ${theme} theme`, async ({page}) => {
+      await page.setViewportSize({width: 390, height: 844});
+      await page.goto('/preview/progress');
+      await page.evaluate((nextTheme) => {
+        document.documentElement.setAttribute('data-theme', nextTheme);
+      }, theme);
+
+      const blankDash = page.locator('.msheet-score__value--blank').first();
+      await expect(blankDash).toBeVisible();
+
+      const valueStyle = await blankDash.evaluate((el) => {
+        const cs = getComputedStyle(el);
+        return {
+          fontOpticalSizing: cs.fontOpticalSizing,
+          fontVariantNumeric: cs.fontVariantNumeric,
+        };
+      });
+      expect(valueStyle.fontOpticalSizing).toBe('auto');
+      expect(valueStyle.fontVariantNumeric).toContain('tabular-nums');
+
+      const costNum = page.locator('.ms2-cost__num').first();
+      if ((await costNum.count()) > 0) {
+        const costTabular = await costNum.evaluate((el) => getComputedStyle(el).fontVariantNumeric);
+        expect(costTabular).toContain('tabular-nums');
+      }
+
+      const axeReport = await new AxeBuilder({page})
+        .include('.ms2-scores')
+        .withRules(['color-contrast'])
+        .analyze();
+      expect(axeReport.violations).toEqual([]);
+
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow).toBeLessThanOrEqual(0);
+    });
+  }
+});
+
+
+test.describe('mobile 44px touch targets and 14px typography floors', () => {
+  for (const viewport of [
+    {width: 360, height: 800},
+    {width: 390, height: 844},
+  ]) {
+    test(`mobile ${viewport.width}x${viewport.height}: disclosures, links, header trigger, and progress track meet 44x44px and 14px floors`, async ({
+      page,
+    }, testInfo) => {
+      test.skip(testInfo.project.name !== 'mobile', 'Mobile 44px/14px floor contract runs on the mobile project');
+      await page.setViewportSize(viewport);
+
+      async function expectControlFloors(selector: string, routeLabel: string) {
+        const loc = page.locator(selector);
+        // Some panels load on demand, so wait for the first match before counting.
+        await loc.first().waitFor({state: 'attached'});
+        const count = await loc.count();
+        expect(count, `${routeLabel} should render ${selector}`).toBeGreaterThan(0);
+        let visibleCount = 0;
+        for (let i = 0; i < count; i += 1) {
+          const el = loc.nth(i);
+          if (!(await el.isVisible())) continue;
+          visibleCount += 1;
+          const box = await el.boundingBox();
+          expect(box, `${routeLabel} ${selector} #${i} should have a bounding box`).not.toBeNull();
+          expect(box!.width, `${routeLabel} ${selector} #${i} width >= 44px`).toBeGreaterThanOrEqual(44);
+          expect(box!.height, `${routeLabel} ${selector} #${i} height >= 44px`).toBeGreaterThanOrEqual(44);
+          const fontSize = await el.evaluate((node) => parseFloat(getComputedStyle(node).fontSize));
+          expect(fontSize, `${routeLabel} ${selector} #${i} font-size >= 14px`).toBeGreaterThanOrEqual(14);
+        }
+        expect(visibleCount, `${routeLabel} should have at least one visible ${selector}`).toBeGreaterThan(0);
+      }
+
+      async function expectZeroOverflow(routeLabel: string) {
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        );
+        expect(overflow, `${routeLabel} at ${viewport.width}px should have zero horizontal overflow`).toBeLessThanOrEqual(0);
+      }
+
+      // /preview/today & /kit: .chart-table summary >= 44x44px and >= 14px
+      await page.goto('/preview/today');
+      await expectControlFloors('.chart-table summary', '/preview/today');
+      await expectZeroOverflow('/preview/today');
+
+      await page.goto('/kit');
+      await expectControlFloors('.chart-table summary', '/kit');
+
+      // /preview/mock-result: .mp-changes-card__link >= 44x44px and >= 14px
+      await page.goto('/preview/mock-result');
+      await expectControlFloors('.mp-changes-card__link', '/preview/mock-result');
+      await expectZeroOverflow('/preview/mock-result');
+
+      // /preview/progress (Trends tab): .ms2-trend__table summary and .ms2-trend__table-link >= 44x44px and >= 14px
+      await page.goto('/preview/progress');
+      await page.getByRole('tab', {name: 'Trends'}).click();
+      await expectControlFloors('.ms2-trend__table summary', '/preview/progress');
+      const trendSummaries = page.locator('.ms2-trend__table summary');
+      const trendSummaryCount = await trendSummaries.count();
+      for (let i = 0; i < trendSummaryCount; i += 1) {
+        await trendSummaries.nth(i).click();
+      }
+      await expectControlFloors('.ms2-trend__table-link', '/preview/progress');
+      await expectZeroOverflow('/preview/progress');
+
+      // /preview/practice & /preview/recheck: .trust-strip__summary, .q2-header__count-trigger,
+      // zero sub-44px .q2-header__seg-btn buttons, and navigator Sheet with >= 44x44px tiles.
+      for (const route of ['/preview/practice', '/preview/recheck']) {
+        await page.goto(route);
+        await expectControlFloors('.trust-strip__summary', route);
+        await expectControlFloors('.q2-header__count-trigger', route);
+
+        const segBtnWidths = await page.evaluate(() =>
+          Array.from(document.querySelectorAll<HTMLElement>('.q2-header__seg-btn')).map(
+            (el) => el.getBoundingClientRect().width,
+          ),
+        );
+        const sub44SegBtns = segBtnWidths.filter((w) => w < 44);
+        expect(sub44SegBtns, `${route} should render zero .q2-header__seg-btn buttons narrower than 44px on mobile`).toEqual([]);
+
+        const progressTrack = page.locator('.q2-header__segments');
+        await expect(progressTrack).toHaveAttribute('role', 'progressbar');
+
+        // Tap .q2-header__count-trigger to open the question navigator sheet and verify 44x44px tiles
+        await page.locator('.q2-header__count-trigger').click();
+        const sheet = page.locator('.q2-nav-sheet');
+        await expect(sheet).toBeVisible();
+        const paletteTiles = sheet.locator('.mp-palette__cell');
+        await paletteTiles.first().waitFor({state: 'visible'});
+        const tileCount = await paletteTiles.count();
+        expect(tileCount, `${route} navigator sheet should render palette tiles`).toBeGreaterThan(0);
+        for (let i = 0; i < Math.min(tileCount, 10); i += 1) {
+          const tile = paletteTiles.nth(i);
+          const box = await tile.boundingBox();
+          expect(box, `${route} navigator tile #${i} should have a bounding box`).not.toBeNull();
+          expect(box!.width, `${route} navigator tile #${i} width >= 44px`).toBeGreaterThanOrEqual(44);
+          expect(box!.height, `${route} navigator tile #${i} height >= 44px`).toBeGreaterThanOrEqual(44);
+        }
+        await page.keyboard.press('Escape');
+        await expect(sheet).toBeHidden();
+        await expectZeroOverflow(route);
+      }
+    });
   }
 });

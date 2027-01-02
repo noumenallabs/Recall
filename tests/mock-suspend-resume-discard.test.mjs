@@ -39,6 +39,7 @@ const ENTRIES = [
 
 test('ServerMockFlow and SetBuilder wire Suspend, paused summary card, and confirmed Discard actions', () => {
   const serverMock = readFileSync(new URL('../components/student/ServerMockFlow.tsx', import.meta.url), 'utf8');
+  const mockRunner = readFileSync(new URL('../components/student/MockExamRunner.tsx', import.meta.url), 'utf8');
   const setBuilder = readFileSync(new URL('../components/student/SetBuilder.tsx', import.meta.url), 'utf8');
   const traps = readFileSync(new URL('../lib/traps.ts', import.meta.url), 'utf8');
   const actions = readFileSync(new URL('../app/student-actions.ts', import.meta.url), 'utf8');
@@ -51,17 +52,19 @@ test('ServerMockFlow and SetBuilder wire Suspend, paused summary card, and confi
   assert.match(actions, /export async function resumeMockAction/);
   assert.match(actions, /export async function discardMockAction/);
 
-  // ServerMockFlow exposes Suspend in mp-mock-bar, paused summary card, and confirmed Discard in rail.
-  assert.match(serverMock, /className="mp-suspend-btn"/);
-  assert.match(serverMock, /<span>Suspend<\/span>/);
-  assert.match(serverMock, /act\.pauseMockAction\(activeSession\.sessionId\)/);
+  // MockExamRunner exposes Suspend in mp-mock-bar and confirmed Discard in rail; ServerMockFlow renders paused summary card.
+  assert.match(mockRunner, /className="mp-suspend-btn"/);
+  assert.match(mockRunner, /<span>Suspend<\/span>/);
+  assert.match(mockRunner, /act\.pauseMockAction\(activeSession\.sessionId\)/);
   assert.match(serverMock, /act\.resumeMockAction\(session\.sessionId\)/);
   assert.match(serverMock, /act\.discardMockAction\(targetSession\.sessionId\)/);
+  assert.match(mockRunner, /act\.discardMockAction\(targetSession\.sessionId\)/);
   assert.match(serverMock, /aria-label="Paused session"/);
   assert.match(serverMock, /Resume session/);
   assert.match(serverMock, /Discard session/);
-  assert.match(serverMock, /Discard mock/);
+  assert.match(mockRunner, /Discard mock/);
   assert.match(serverMock, /Yes, discard session/);
+  assert.match(mockRunner, /Yes, discard session/);
 
   // SetBuilder conflict alert exposes confirmed Discard session alongside Resume active mock.
   assert.match(setBuilder, /rd-builder-conflict__actions/);
@@ -69,6 +72,45 @@ test('ServerMockFlow and SetBuilder wire Suspend, paused summary card, and confi
   assert.match(setBuilder, /Discard session/);
   assert.match(setBuilder, /realActions\.discardMockAction\(null\)/);
   assert.match(setBuilder, /Yes, discard session/);
+});
+
+test('Home paused mock banner, conflict error copy, and ServerMockFlow conflict recovery wiring', () => {
+  const traps = readFileSync(new URL('../lib/traps.ts', import.meta.url), 'utf8');
+  const homePage = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
+  const today = readFileSync(new URL('../components/student/Today.tsx', import.meta.url), 'utf8');
+  const actions = readFileSync(new URL('../app/student-actions.ts', import.meta.url), 'utf8');
+  const serverMock = readFileSync(new URL('../components/student/ServerMockFlow.tsx', import.meta.url), 'utf8');
+
+  // HomeBundle preserves mockState ('running' | 'paused' | null) alongside mockActive.
+  assert.match(traps, /export type ActiveMockState='running'\|'paused'\|null;/);
+  assert.match(traps, /mockState:ActiveMockState;/);
+  assert.match(traps, /const MOCK_ACTIVE_SQL="select case when m is null then null when m->>'pausedAt' is not null then 'paused' else 'running' end as r from \(select traps\.active_mock\(\) as m\) s";/);
+  assert.match(homePage, /mockState=\{bundle\?\.mockState \?\? null\}/);
+
+  // Today distinguishes paused vs running mocks and falls back to 'running' when only mockActive is true.
+  assert.match(today, /mockState\?:\s*ActiveMockState;/);
+  assert.match(today, /const activeMockState: ActiveMockState = mockState \?\? \(mockActive \? 'running' : null\);/);
+  const pausedBranch = today.match(/activeMockState === 'paused' \? \(([\s\S]*?)\) : activeMockState === 'running' \? \(([\s\S]*?)\) : null/);
+  assert.ok(pausedBranch, 'Today must branch on paused vs running activeMockState');
+  assert.match(pausedBranch[1], /You have a paused timed test\. Your timer is frozen\./);
+  assert.match(pausedBranch[1], /Resume or discard/);
+  assert.doesNotMatch(pausedBranch[1], /Its clock is still running\./);
+  assert.match(pausedBranch[2], /You have a timed test in progress\. Its clock is still running\./);
+  assert.match(pausedBranch[2], /Resume test/);
+
+  // Conflict error message mentions paused sessions and Resume, submit, or discard.
+  assert.match(
+    actions,
+    /'active mock in progress':'You already have an active or paused timed mock\. Resume, submit, or discard it before starting a new one\.'/,
+  );
+
+  // ServerMockFlow tracks activeMockConflict and renders .rd-builder-conflict recovery controls.
+  assert.match(serverMock, /const \[activeMockConflict, setActiveMockConflict\] = useState\(false\);/);
+  assert.match(serverMock, /'activeMockConflict' in r && Boolean\(r\.activeMockConflict\)/);
+  assert.match(serverMock, /className="rd-builder-conflict"/);
+  assert.match(serverMock, /className="rd-builder-conflict__actions"/);
+  assert.match(serverMock, /Resume active mock/);
+  assert.match(serverMock, /act\.discardMockAction\(null\)/);
 });
 
 test('mock suspend, resume, expiry-before-pause, discard, and multi-section deadlines (PGlite)', async (t) => {
@@ -336,5 +378,51 @@ test('mock suspend, resume, expiry-before-pause, discard, and multi-section dead
     assert.equal(recentFinal.length, 1);
     assert.equal(recentFinal[0].sessionId, block2.sessionId);
     assert.equal(buildMockTrajectory(recentFinal).length, 1);
+  });
+
+  await t.test('MOCK_ACTIVE_SQL returns null, running, paused, and clears after expiry or discard', async () => {
+    const trapsSrc = readFileSync(new URL('../lib/traps.ts', import.meta.url), 'utf8');
+    const sqlMatch = trapsSrc.match(/const MOCK_ACTIVE_SQL="([^"]+)";/);
+    assert.ok(sqlMatch, 'MOCK_ACTIVE_SQL must be defined in lib/traps.ts');
+    const mockStateSql = sqlMatch[1];
+    const queryMockState = async (who) => (await as(who, 'recall_web', mockStateSql)).rows[0].r;
+
+    const student = await newId('student');
+    assert.equal(await queryMockState(student), null);
+
+    // Running mock -> 'running'.
+    const block = await call(student, 'traps.start_mock($1, $2::jsonb)', [
+      'neet-pg',
+      JSON.stringify({subjects: ['Medicine'], sources: ['all'], difficulty: 'any', count: 4, durationMinutes: 10}),
+    ]);
+    assert.equal(await queryMockState(student), 'running');
+
+    // Paused mock -> 'paused'.
+    await call(student, 'traps.pause_mock($1::uuid)', [block.sessionId]);
+    assert.equal(await queryMockState(student), 'paused');
+
+    // Resumed mock -> 'running'.
+    await call(student, 'traps.resume_mock($1::uuid)', [block.sessionId]);
+    assert.equal(await queryMockState(student), 'running');
+
+    // Expired running mock auto-submits via active_mock() -> null.
+    await db.query(
+      `update traps.mock_sessions
+       set deadline_at = clock_timestamp() - interval '5 minutes',
+           sections = jsonb_set(sections, '{0,deadlineAt}', to_jsonb(clock_timestamp() - interval '5 minutes'))
+       where id = $1`,
+      [block.sessionId],
+    );
+    assert.equal(await queryMockState(student), null);
+
+    // Paused then discarded -> 'paused' then null.
+    const block2 = await call(student, 'traps.start_mock($1, $2::jsonb)', [
+      'neet-pg',
+      JSON.stringify({subjects: ['Surgery'], sources: ['all'], difficulty: 'any', count: 4, durationMinutes: 10}),
+    ]);
+    await call(student, 'traps.pause_mock($1::uuid)', [block2.sessionId]);
+    assert.equal(await queryMockState(student), 'paused');
+    await call(student, 'traps.discard_mock($1::uuid)', [null]);
+    assert.equal(await queryMockState(student), null);
   });
 });

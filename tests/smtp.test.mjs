@@ -90,4 +90,24 @@ describe('buildSmtpTransportOptions', () => {
       socketTimeout: 10000,
     });
   });
+
+  it('applies optional timeout overrides on pooled transports without changing default timeouts', () => {
+    const customPooled = buildSmtpTransportOptions('smtp://mail.example.com', false, {
+      pool: true,
+      maxConnections: 8,
+      maxMessages: 100,
+      connectionTimeout: 1500,
+      greetingTimeout: 1500,
+      socketTimeout: 2500,
+    });
+    assert.equal(customPooled.maxConnections, 8);
+    assert.equal(customPooled.connectionTimeout, 1500);
+    assert.equal(customPooled.greetingTimeout, 1500);
+    assert.equal(customPooled.socketTimeout, 2500);
+
+    const authDefault = buildSmtpTransportOptions('smtp://mail.example.com', false);
+    assert.equal(authDefault.connectionTimeout, 5000);
+    assert.equal(authDefault.greetingTimeout, 5000);
+    assert.equal(authDefault.socketTimeout, 10000);
+  });
 });

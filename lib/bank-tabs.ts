@@ -1,10 +1,10 @@
 import type {ContrastCardSummary} from './traps';
 
-export type BankTab = 'subjects' | 'saved' | 'notes' | 'contrast';
+export type BankTab = 'subjects' | 'saved' | 'notes' | 'contrast' | 'flashcards';
 
 export function parseBankTab(raw: string | string[] | undefined | null): BankTab {
   const val = Array.isArray(raw) ? raw[0] : raw;
-  if (val === 'saved' || val === 'notes' || val === 'contrast') return val;
+  if (val === 'saved' || val === 'notes' || val === 'contrast' || val === 'flashcards') return val;
   return 'subjects';
 }
 

@@ -6,7 +6,7 @@ name: Deploy to production
 # or the email/notification). Only then is that exact commit deployed.
 # Manual `workflow_dispatch` runs also go through `verify` first (without access to the `production`
 # environment or Vercel secrets) and fail fast unless `github.ref == 'refs/heads/main'` and
-# `github.sha` has a completed `Recall checks` run on `main` with `conclusion == 'success'`.
+# `github.sha` has a completed push `Recall checks` run from this repository on `main` with `conclusion == 'success'`.
 # If several merges land before approval, only the newest waiting run is kept.
 #
 # Setup (repo Settings → Environments → production):
@@ -20,14 +20,14 @@ on:
     types: [completed]
     branches: [main]
   workflow_dispatch:
-permissions:
-  contents: read
-  actions: read
+permissions: {}
 concurrency:
   group: production-deploy
   cancel-in-progress: false
 jobs:
   verify:
+    permissions:
+      actions: read
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event.workflow_run.conclusion == 'success' &&
@@ -85,15 +85,17 @@ jobs:
               (run) =>
                 run &&
                 run.name === 'Recall checks' &&
+                run.event === 'push' &&
                 run.head_branch === 'main' &&
                 run.head_sha === sha &&
                 run.status === 'completed' &&
                 run.conclusion === 'success' &&
-                (!run.head_repository || run.head_repository.full_name === repo),
+                Boolean(run.head_repository) &&
+                run.head_repository.full_name === repo,
             );
 
             if (!passingRun) {
-              console.error(`::error::Refusing to deploy ${sha}: no completed "Recall checks" run with conclusion "success" found on main.`);
+              console.error(`::error::Refusing to deploy ${sha}: no completed push "Recall checks" run from ${repo} with conclusion "success" found on main.`);
               process.exit(1);
             }
 
@@ -118,6 +120,8 @@ jobs:
 
   deploy:
     needs: verify
+    permissions:
+      contents: read
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     environment:
@@ -128,6 +132,13 @@ jobs:
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           persist-credentials: false
+          filter: blob:none
+          sparse-checkout: |
+            app
+            components
+            lib
+            content
+            public
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24

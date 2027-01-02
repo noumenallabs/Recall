@@ -36,9 +36,13 @@ export class ApkgError extends Error {
 }
 
 export type ApkgExportConcept = {
-  kind?: 'concept' | 'question';
+  kind?: 'concept' | 'question' | 'flashcard';
   conceptId?: string;
   itemId?: string;
+  cardId?: string;
+  cardType?: 'basic' | 'cloze';
+  front?: string;
+  back?: string;
   title: string;
   subject: string;
   timesLogged?: number;
@@ -49,6 +53,11 @@ export type ApkgExportConcept = {
   correctAnswer?: string | null;
   explanation?: string | null;
   personalNote?: string | null;
+  intervalDays?: number | null;
+  dueOn?: string | null;
+  reps?: number | null;
+  lapses?: number | null;
+  lastAt?: string | null;
   sources?: readonly string[];
   bookmarkTags?: readonly string[];
 };
@@ -68,6 +77,8 @@ export type ParseApkgOptions = {
 
 export type BuildApkgOptions = {
   deckName?: string;
+  subdecks?: boolean;
+  preserveSchedule?: boolean;
   nowMs?: number;
   timeoutMs?: number;
   signal?: AbortSignal;
@@ -778,6 +789,8 @@ export async function buildApkgBuffer(
   const safeConcepts = Array.isArray(concepts) ? concepts : [];
   const safeOptions = {
     deckName: options.deckName,
+    subdecks: options.subdecks,
+    preserveSchedule: options.preserveSchedule,
     nowMs: options.nowMs,
   };
   const timeoutMs = options.timeoutMs ?? DEFAULT_BUILD_TIMEOUT_MS;

@@ -20,11 +20,13 @@ test('the timed mock is graded on the server with no client answer keys', () => 
   assert.match(mockPage, /ServerMockFlow/);
   assert.match(mockPage, /activeMock/);
   const mockFlow = src('components/student/ServerMockFlow.tsx');
+  const mockRunner = src('components/student/MockExamRunner.tsx');
   assert.match(mockFlow, /startMockAction/);
-  assert.match(mockFlow, /saveMockAnswersAction/);
-  assert.match(mockFlow, /advanceMockSectionAction/);
-  assert.match(mockFlow, /submitMockAction/);
+  assert.match(mockRunner, /saveMockAnswersAction/);
+  assert.match(mockRunner, /advanceMockSectionAction/);
+  assert.match(mockRunner, /submitMockAction/);
   assert.doesNotMatch(mockFlow, /answerKeyByItemId|scoreMockSession/);
+  assert.doesNotMatch(mockRunner, /answerKeyByItemId|scoreMockSession/);
   const bottomNav = src('components/ui/BottomNav.tsx');
   assert.doesNotMatch(bottomNav, /href:\s*'\/mock'/);
   assert.doesNotMatch(bottomNav, /href:\s*'\/log'/);
@@ -106,7 +108,8 @@ test('settings wording separates preferences, data and access, omits inert study
   }
   const screensCss = src('app/styles/redesign-screens.css');
   assert.match(screensCss, /\.rd-set-group-label\s*\{[^}]*font-family:\s*var\(--font-ui\);/);
-  assert.match(form, /Not a sign-in or restore code/);
+  assert.match(form, /Can be restored anytime\./);
+  assert.match(form, /Restore from backup/);
   assert.match(form, /Preferred study time \(optional\)/);
   assert.doesNotMatch(form, /Saved only\. No reminders yet\./);
   assert.match(form, /Send daily study reminders/);
@@ -350,17 +353,20 @@ test('targeted QuizFlow callers supply explicit origin metadata and BankSummary 
   );
 
   const quizFlow = src('components/student/QuizFlow.tsx');
+  const quizFlowSummaries = src('components/student/QuizFlowSummaries.tsx');
   assert.match(quizFlow, /resolveSessionExitHref\(\{[\s\S]*originHref:\s*origin\?\.href[\s\S]*pagedBackHref:\s*pagedRun\?\.backHref[\s\S]*bankBackHref:\s*bank\?\.backHref[\s\S]*backHref/);
   assert.match(quizFlow, /<PracticeSessionShell[\s\S]*exitHref=\{exitHref\}/);
-  assert.match(quizFlow, /if \(origin && !diagnosticMode\)\s*\{\s*return \(\s*<TargetedSummary/);
+  assert.match(quizFlow, /if \(origin && !diagnosticMode\)\s*\{\s*return \(\s*<LazyPanelBoundary[^>]*>\s*<TargetedSummary/);
   assert.match(
-    quizFlow,
+    quizFlowSummaries,
     /function TargetedSummary\([\s\S]*<PracticeSessionSummary[\s\S]*headerLabel=\{sessionTitle\}[\s\S]*exitHref=\{origin\.href\}[\s\S]*<LinkButton href=\{origin\.href\}[^>]*>[\s\S]*\{origin\.label\}[\s\S]*<\/LinkButton>/,
   );
   // BankSummary must not default nextHref to '/bank' or compute left = Infinity
   assert.doesNotMatch(quizFlow, /nextHref\s*=\s*'\/bank'/);
   assert.doesNotMatch(quizFlow, /Infinity/);
-  assert.match(quizFlow, /resolveBankSummaryNextBatch\(\{/);
+  assert.doesNotMatch(quizFlowSummaries, /nextHref\s*=\s*'\/bank'/);
+  assert.doesNotMatch(quizFlowSummaries, /Infinity/);
+  assert.match(quizFlowSummaries, /resolveBankSummaryNextBatch\(\{/);
 });
 
 test('CountdownPlanner uses Mark sheet card classes, DateField, swatch legends, and ui-num without legacy home/planner classes', () => {
@@ -465,18 +471,44 @@ test('RootLayout hydrates theme and text-size cookies without FOUC and practice/
 
   const globals = src('app/globals.css');
   assert.match(globals, /--reading-scale:\s*1;/);
+  assert.match(globals, /--text-meta-scaled:\s*calc\(var\(--text-meta\)\s*\*\s*var\(--reading-scale,\s*1\)\);/);
+  assert.match(globals, /--text-sm-scaled:\s*calc\(var\(--text-sm\)\s*\*\s*var\(--reading-scale,\s*1\)\);/);
+  assert.match(globals, /--text-body-scaled:\s*calc\(var\(--text-body\)\s*\*\s*var\(--reading-scale,\s*1\)\);/);
+  assert.match(globals, /--text-base-scaled:\s*calc\(var\(--text-base\)\s*\*\s*var\(--reading-scale,\s*1\)\);/);
+  assert.match(globals, /--text-option-scaled:\s*calc\(var\(--text-option\)\s*\*\s*var\(--reading-scale,\s*1\)\);/);
+  assert.match(globals, /--text-stem-scaled:\s*calc\(var\(--text-stem\)\s*\*\s*var\(--reading-scale,\s*1\)\);/);
+  assert.match(globals, /--text-core-scaled:\s*calc\(var\(--text-core\)\s*\*\s*var\(--reading-scale,\s*1\)\);/);
+  assert.match(globals, /--text-trap-label-scaled:\s*calc\(var\(--text-trap-label\)\s*\*\s*var\(--reading-scale,\s*1\)\);/);
   assert.match(globals, /\[data-text-size="s"\]\s*\{\s*--reading-scale:\s*0\.9;/);
   assert.match(globals, /\[data-text-size="l"\]\s*\{\s*--reading-scale:\s*1\.15;/);
   assert.match(globals, /\.student-stem\s*\{[^}]*font-size:\s*var\(--text-stem-scaled\)/);
   assert.match(globals, /\.ui-option\s*\{[^}]*font-size:\s*var\(--text-option-scaled\)/);
   assert.match(globals, /\.mp-note-panel__input\s*\{[^}]*font-size:\s*var\(--text-body-scaled\)/);
   assert.match(globals, /\.mp-note-preview__text\s*\{[^}]*font-size:\s*var\(--text-body-scaled\)/);
+  assert.match(globals, /\.student-core\s*\{[^}]*font-size:\s*var\(--text-core-scaled\)/);
+  assert.match(globals, /\.student-trap\s*\{[^}]*font-size:\s*var\(--text-base-scaled\)/);
+  assert.match(globals, /\.student-trap__label\s*\{[^}]*font-size:\s*var\(--text-trap-label-scaled\)/);
+  assert.match(globals, /\.strip__traps p\s*\{[^}]*font-size:\s*var\(--text-sm-scaled\)/);
+  assert.match(globals, /\.strip__traps ul\s*\{[^}]*font-size:\s*var\(--text-sm-scaled\)/);
+  assert.match(globals, /\.mp-contrast-table\s*\{[^}]*font-size:\s*var\(--text-sm-scaled\)/);
+  assert.match(globals, /\.mp-contrast-tell\s*\{[^}]*font-size:\s*var\(--text-base-scaled\)/);
+  assert.match(globals, /\.mp-contrast-tell__body\s*\{[^}]*font-size:\s*var\(--text-base-scaled\)/);
 
   const qCss = src('app/styles/redesign-question.css');
   assert.match(qCss, /\.q2-stem\s*\{[^}]*font-size:\s*var\(--text-stem-scaled\)/);
   assert.match(qCss, /\.q2-option__text\s*\{[^}]*font-size:\s*var\(--text-option-scaled\)/);
   assert.match(qCss, /\.q2-why\s*\{[^}]*font-size:\s*var\(--text-body-scaled\)/);
   assert.match(qCss, /\.q2-why\s*\{[^}]*max-width:\s*65ch/);
+  assert.match(qCss, /\.et-lab-row\s*\{[^}]*font-size:\s*var\(--text-sm-scaled\)/);
+  assert.match(qCss, /\.et-lab-row__unit\s*\{[^}]*font-size:\s*var\(--text-meta-scaled\)/);
+
+  const sCss = src('app/styles/redesign-screens.css');
+  assert.match(sCss, /\.rd-saved-row__stem\s*\{[^}]*font-size:\s*var\(--text-base-scaled\)/);
+  assert.match(sCss, /\.rd-contrast-card__tell\s*\{[^}]*font-size:\s*var\(--text-sm-scaled\)/);
+
+  const kitLab = src('app/kit/KitLab.tsx');
+  assert.match(kitLab, /data-text-size=\{textSize\}/);
+  assert.match(kitLab, /aria-label="Reading text size"/);
 
   const settingsForm = src('components/student/SettingsForm.tsx');
   assert.match(settingsForm, /useSyncExternalStore\(\s*subscribeReadingPrefs,\s*readThemePref,/);
@@ -485,7 +517,7 @@ test('RootLayout hydrates theme and text-size cookies without FOUC and practice/
   assert.match(settingsForm, /textSize:\s*readTextSizePref\(\)/);
 
   assert.match(src('components/student/FocusHeader.tsx'), /<ReadingControlsButton/);
-  assert.match(src('components/student/ServerMockFlow.tsx'), /<ReadingControlsButton/);
+  assert.match(src('components/student/MockExamRunner.tsx'), /<ReadingControlsButton/);
   assert.match(src('components/student/ProfileScope.tsx'), /APPEARANCE_KEYS/);
   assert.match(src('components/student/shortcut-guards.ts'), /data-reading-popover="true"/);
   assert.match(src('components/student/usePracticeSession.ts'), /isReadingPopoverFocused\(/);

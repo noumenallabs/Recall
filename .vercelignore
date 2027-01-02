@@ -1,0 +1,32 @@
+# Exclude non-app directories from Vercel build uploads
+data/
+reviews/
+docs/
+tests/
+postgres/
+video/
+ops/
+scripts/
+analysis/
+.github/
+.claude/
+
+# Exclude non-app root files (anchored to root so content/ and public/ stay intact)
+/*.md
+/lefthook.yml
+/playwright.base.ts
+/playwright*.config.ts
+
+# Exclude local build, environment, and test artifacts
+node_modules/
+.next/
+next-env.d.ts
+tsconfig.tsbuildinfo
+.env*
+.neon
+.artifacts/
+.recall-data/
+playwright-report/
+test-results/
+*-test-results/
+__pycache__/

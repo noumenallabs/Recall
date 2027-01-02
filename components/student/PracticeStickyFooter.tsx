@@ -8,7 +8,16 @@ import {getFooterShortcuts} from '../../lib/review-shortcuts.mjs';
 import {useStickyFooterHeight} from './useStickyFooterHeight';
 
 export type PracticeStickyFooterPhase = 'read' | 'test' | 'reveal' | 'deferred';
-export type PracticeMorePanel = 'note' | 'sources' | 'report';
+export type PracticeMorePanel = 'note' | 'sources' | 'report' | 'history';
+
+export type PracticeFooterDraftGuard = {
+  message: string;
+  allowKeepDraft?: boolean;
+  onReview: () => void;
+  onKeepAndContinue?: () => void;
+  onDiscardAndContinue: () => void;
+  onCancel: () => void;
+};
 
 const MORE_SHEET_FALLBACK_FOCUS = ['.q2-sticky__more', 'main', '[role="main"]', 'h1'] as const;
 
@@ -16,6 +25,7 @@ const SUBVIEW_TITLES: Record<PracticeMorePanel, string> = {
   note: 'Your note',
   sources: 'Sources',
   report: 'Report an issue',
+  history: 'Scheduling & history',
 };
 
 export type PracticeStickyFooterProps = {
@@ -39,18 +49,23 @@ export type PracticeStickyFooterProps = {
 
   sourcesOpen?: boolean;
   reportOpen?: boolean;
+  historyOpen?: boolean;
   onToggleSources?: () => void;
   onToggleReport?: () => void;
+  onToggleHistory?: () => void;
   noteOpen?: boolean;
   hasNote?: boolean;
   hasUnsavedNote?: boolean;
   hasUnsavedReport?: boolean;
   onDiscardNoteDraft?: () => void;
   onDiscardReportDraft?: () => void;
+  draftGuard?: PracticeFooterDraftGuard | null;
+  openMenuRequest?: number;
   onToggleNote?: () => void;
   notePanel?: ReactNode;
   sourcesPanel?: ReactNode;
   reportPanel?: ReactNode;
+  historyPanel?: ReactNode;
   /** Changing this key (e.g. active itemId) resets any open sheet state. */
   sheetResetKey?: string | number;
   preview?: boolean;
@@ -87,18 +102,23 @@ export function PracticeStickyFooter({
   onSuspend,
   sourcesOpen = false,
   reportOpen = false,
+  historyOpen = false,
   onToggleSources,
   onToggleReport,
+  onToggleHistory,
   noteOpen = false,
   hasNote = false,
   hasUnsavedNote = false,
   hasUnsavedReport = false,
   onDiscardNoteDraft,
   onDiscardReportDraft,
+  draftGuard = null,
+  openMenuRequest = 0,
   onToggleNote,
   notePanel = null,
   sourcesPanel = null,
   reportPanel = null,
+  historyPanel = null,
   sheetResetKey,
   preview = false,
   canPrev = false,
@@ -114,12 +134,12 @@ export function PracticeStickyFooter({
   const noteRowRef = useRef<HTMLButtonElement>(null);
   const sourcesRowRef = useRef<HTMLButtonElement>(null);
   const reportRowRef = useRef<HTMLButtonElement>(null);
+  const historyRowRef = useRef<HTMLButtonElement>(null);
   const keepEditingBtnRef = useRef<HTMLButtonElement>(null);
   const reviewDraftBtnRef = useRef<HTMLButtonElement>(null);
   const returnFocusPanelRef = useRef<PracticeMorePanel | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [pendingSubviewExit, setPendingSubviewExit] = useState<'back' | 'close' | null>(null);
-  const [confirmNextWithDraft, setConfirmNextWithDraft] = useState(false);
 
   const shortcuts = getFooterShortcuts(phase);
   // Enter always works, even with single-key shortcuts turned off in Settings; Space does not.
@@ -128,10 +148,11 @@ export function PracticeStickyFooter({
   const showSources = phase === 'reveal' && Boolean(onToggleSources);
   const showReport = phase === 'reveal' && !preview && Boolean(onToggleReport);
   const showNote = phase === 'reveal' && Boolean(onToggleNote);
+  const showHistory = phase !== 'deferred' && Boolean(onToggleHistory);
   const showBury = phase !== 'deferred' && canBury && Boolean(onBury);
   const showSuspend = phase !== 'deferred' && canSuspend && Boolean(onSuspend);
 
-  const hasCardInfo = showNote || showSources || showReport;
+  const hasCardInfo = showNote || showSources || showReport || showHistory;
   const hasQueueActions = showBury || showSuspend;
   const hasMoreActions = hasCardInfo || hasQueueActions;
   const showMetaRow = phase !== 'deferred' && (Boolean(dueText) || showUndo || hasMoreActions);
@@ -139,11 +160,13 @@ export function PracticeStickyFooter({
   const activePanel: PracticeMorePanel | null =
     showNote && noteOpen && notePanel
       ? 'note'
-      : showSources && sourcesOpen && sourcesPanel
-        ? 'sources'
-        : showReport && reportOpen && reportPanel
-          ? 'report'
-          : null;
+      : showHistory && historyOpen && historyPanel
+        ? 'history'
+        : showSources && sourcesOpen && sourcesPanel
+          ? 'sources'
+          : showReport && reportOpen && reportPanel
+            ? 'report'
+            : null;
 
   const sheetOpen = menuOpen || activePanel !== null;
   const currentView: 'menu' | PracticeMorePanel = activePanel ?? 'menu';
@@ -155,9 +178,14 @@ export function PracticeStickyFooter({
   useEffect(() => {
     setMenuOpen(false);
     setPendingSubviewExit(null);
-    setConfirmNextWithDraft(false);
     returnFocusPanelRef.current = null;
   }, [phase, sheetResetKey]);
+
+  useEffect(() => {
+    if (openMenuRequest > 0) {
+      setMenuOpen(true);
+    }
+  }, [openMenuRequest]);
 
   useEffect(() => {
     if (!activePanel || !activePanelDirty) {
@@ -166,44 +194,16 @@ export function PracticeStickyFooter({
   }, [activePanel, activePanelDirty]);
 
   useEffect(() => {
-    if (phase !== 'reveal' || !hasAnyUnsavedDraft) {
-      setConfirmNextWithDraft(false);
-    }
-  }, [phase, hasAnyUnsavedDraft]);
-
-  useEffect(() => {
     if (pendingSubviewExit) {
       keepEditingBtnRef.current?.focus({preventScroll: true});
     }
   }, [pendingSubviewExit]);
 
   useEffect(() => {
-    if (confirmNextWithDraft) {
+    if (draftGuard) {
       reviewDraftBtnRef.current?.focus({preventScroll: true});
     }
-  }, [confirmNextWithDraft]);
-
-  // Guard keyboard Enter advancement in reveal phase when a draft is unsaved across all practice flows.
-  useEffect(() => {
-    if (phase !== 'reveal' || !hasAnyUnsavedDraft) return;
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key !== 'Enter') return;
-      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-      if (document.querySelector('[data-reading-popover="true"]')) return;
-      const target = event.target instanceof HTMLElement ? event.target : null;
-      const active = target ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
-      if (target?.closest('input,select,textarea,[contenteditable=true],[contenteditable=""]')) return;
-      if (active?.closest('[data-exam-tool="calculator"],[data-exam-tool="labs"]')) return;
-      if (target?.closest('button,a,summary')) return;
-      event.preventDefault();
-      if (!sheetOpen) {
-        setConfirmNextWithDraft(true);
-        reviewDraftBtnRef.current?.focus({preventScroll: true});
-      }
-    }
-    window.addEventListener('keydown', onKeyDown, true);
-    return () => window.removeEventListener('keydown', onKeyDown, true);
-  }, [hasAnyUnsavedDraft, phase, sheetOpen]);
+  }, [draftGuard]);
 
   useEffect(() => {
     if (!sheetOpen) return;
@@ -214,9 +214,11 @@ export function PracticeStickyFooter({
       const targetRow =
         targetPanel === 'note'
           ? noteRowRef.current
-          : targetPanel === 'sources'
-            ? sourcesRowRef.current
-            : reportRowRef.current;
+          : targetPanel === 'history'
+            ? historyRowRef.current
+            : targetPanel === 'sources'
+              ? sourcesRowRef.current
+              : reportRowRef.current;
       targetRow?.focus({preventScroll: true});
       return;
     }
@@ -225,13 +227,14 @@ export function PracticeStickyFooter({
     } else if (currentView === 'report') {
       const firstControl = subviewBodyRef.current?.querySelector<HTMLElement>('select, textarea, input, button, a[href]');
       (firstControl ?? backButtonRef.current)?.focus({preventScroll: true});
-    } else if (currentView === 'sources') {
+    } else if (currentView === 'sources' || currentView === 'history') {
       backButtonRef.current?.focus({preventScroll: true});
     }
   }, [currentView, sheetOpen]);
 
   function clearActivePanel(panel: PracticeMorePanel | null) {
     if (panel === 'note') onToggleNote?.();
+    else if (panel === 'history') onToggleHistory?.();
     else if (panel === 'sources') onToggleSources?.();
     else if (panel === 'report') onToggleReport?.();
   }
@@ -253,13 +256,22 @@ export function PracticeStickyFooter({
 
   function openPanel(panel: PracticeMorePanel) {
     setPendingSubviewExit(null);
-    setConfirmNextWithDraft(false);
+    draftGuard?.onCancel();
     if (panel === 'note') {
       if (notePanel) {
         setMenuOpen(false);
         if (!noteOpen) onToggleNote?.();
       } else {
         runAndClose(onToggleNote);
+      }
+      return;
+    }
+    if (panel === 'history') {
+      if (historyPanel) {
+        setMenuOpen(false);
+        if (!historyOpen) onToggleHistory?.();
+      } else {
+        runAndClose(onToggleHistory);
       }
       return;
     }
@@ -322,35 +334,12 @@ export function PracticeStickyFooter({
   }
 
   function handlePrimaryClick() {
-    if (phase === 'reveal' && hasAnyUnsavedDraft) {
-      setConfirmNextWithDraft(true);
-      return;
-    }
-    onPrimary();
-  }
-
-  function handleReviewDraft() {
-    setConfirmNextWithDraft(false);
-    if (noteDirty && !reportDirty) {
-      openPanel('note');
-    } else if (reportDirty && !noteDirty) {
-      openPanel('report');
-    } else {
-      setMenuOpen(true);
-    }
-  }
-
-  function handleDiscardAndContinue() {
-    setConfirmNextWithDraft(false);
-    if (noteDirty) onDiscardNoteDraft?.();
-    if (reportDirty) onDiscardReportDraft?.();
     onPrimary();
   }
 
   function runAndClose(action?: () => void) {
     setMenuOpen(false);
     setPendingSubviewExit(null);
-    setConfirmNextWithDraft(false);
     returnFocusPanelRef.current = null;
     clearActivePanel(activePanel);
     action?.();
@@ -391,30 +380,40 @@ export function PracticeStickyFooter({
           </p>
         ) : null}
 
-        {confirmNextWithDraft && phase === 'reveal' && hasAnyUnsavedDraft ? (
-          <div className="mp-note-panel__guard q2-sticky__draft-guard" role="status" aria-live="polite">
-            <span className="mp-note-panel__guard-text">
-              {noteDirty && reportDirty
-                ? 'Unsaved note and report drafts for this card'
-                : noteDirty
-                  ? 'Unsaved note draft for this card'
-                  : 'Unsaved issue report for this card'}
-            </span>
+        {draftGuard ? (
+          <div className="mp-note-panel__guard q2-sticky__draft-guard ui-popover-enter" role="status" aria-live="polite">
+            <span className="mp-note-panel__guard-text">{draftGuard.message}</span>
             <div className="mp-note-panel__guard-actions">
               <button
                 ref={reviewDraftBtnRef}
                 type="button"
                 className="mp-note-panel__guard-btn"
-                onClick={handleReviewDraft}
+                onClick={draftGuard.onReview}
               >
                 Review draft
               </button>
+              {draftGuard.allowKeepDraft && draftGuard.onKeepAndContinue ? (
+                <button
+                  type="button"
+                  className="mp-note-panel__guard-btn"
+                  onClick={draftGuard.onKeepAndContinue}
+                >
+                  Keep draft &amp; move
+                </button>
+              ) : null}
               <button
                 type="button"
                 className="mp-note-panel__guard-btn mp-note-panel__guard-btn--danger"
-                onClick={handleDiscardAndContinue}
+                onClick={draftGuard.onDiscardAndContinue}
               >
                 Discard &amp; continue
+              </button>
+              <button
+                type="button"
+                className="mp-note-panel__guard-btn"
+                onClick={draftGuard.onCancel}
+              >
+                Cancel
               </button>
             </div>
           </div>
@@ -456,7 +455,7 @@ export function PracticeStickyFooter({
                   aria-haspopup="dialog"
                   aria-expanded={sheetOpen}
                   onClick={() => {
-                    setConfirmNextWithDraft(false);
+                    draftGuard?.onCancel();
                     setMenuOpen(true);
                   }}
                 >
@@ -530,7 +529,7 @@ export function PracticeStickyFooter({
           {activePanel ? (
             <div ref={subviewBodyRef} className="q2-more-sheet__subview">
               {pendingSubviewExit && activePanelDirty ? (
-                <div className="mp-note-panel__guard q2-more-sheet__guard" role="status" aria-live="polite">
+                <div className="mp-note-panel__guard q2-more-sheet__guard ui-popover-enter" role="status" aria-live="polite">
                   <span className="mp-note-panel__guard-text">
                     {activePanel === 'note' ? 'Unsaved note draft' : 'Unsaved issue report'}
                   </span>
@@ -560,7 +559,13 @@ export function PracticeStickyFooter({
                   </div>
                 </div>
               ) : null}
-              {activePanel === 'note' ? notePanel : activePanel === 'sources' ? sourcesPanel : reportPanel}
+              {activePanel === 'note'
+                ? notePanel
+                : activePanel === 'history'
+                  ? historyPanel
+                  : activePanel === 'sources'
+                    ? sourcesPanel
+                    : reportPanel}
             </div>
           ) : (
             <div className="q2-more-sheet__sections">
@@ -583,6 +588,20 @@ export function PracticeStickyFooter({
                           <span>{hasNote ? 'Edit note' : 'Add note'}</span>
                         </span>
                         {noteDirty ? <span className="q2-more-sheet__badge">Unsaved</span> : null}
+                      </button>
+                    ) : null}
+                    {showHistory ? (
+                      <button
+                        ref={historyRowRef}
+                        type="button"
+                        className="q2-more-sheet__row"
+                        aria-expanded={historyPanel ? undefined : historyOpen}
+                        onClick={() => openPanel('history')}
+                      >
+                        <span className="q2-more-sheet__row-main">
+                          <Clock size={16} strokeWidth={1.7} aria-hidden="true" />
+                          <span>Scheduling &amp; history</span>
+                        </span>
                       </button>
                     ) : null}
                     {showSources ? (

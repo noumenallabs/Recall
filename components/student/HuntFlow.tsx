@@ -12,7 +12,8 @@ import {newRequestKey} from './actions';
 import {useStudentActions} from './actions-context';
 import {FocusHeader} from './FocusHeader';
 import {ReviewProvenance} from './ReviewProvenance';
-import {PracticeSessionShell, PracticeSessionSummary} from './PracticeSessionShell';
+import {PracticeSessionShell} from './PracticeSessionShell';
+import {PracticeSessionSummary} from './PracticeSessionSummary';
 import {usePracticeSession} from './usePracticeSession';
 import {todayLocal} from './format';
 import {ExaminerScoreMark} from '../svg/ExaminerScoreMark';
@@ -157,6 +158,7 @@ export function HuntFlow({
     active: phase === 'asking' && Boolean(currentItem),
     itemId: currentItem?.itemId ?? null,
     versionId: currentItem?.versionId ?? null,
+    initialHighlights: currentItem?.highlights,
     optionCount: currentItem?.options.length ?? 0,
     askConfidence: true,
     selectedCount: selected.length,
@@ -172,6 +174,7 @@ export function HuntFlow({
     },
     onAdvance: advance,
     onRenewGuestStart: () => setError(null),
+    nextExitsSession: index + 1 >= items.length,
   });
 
   async function addToTraps() {
@@ -414,6 +417,7 @@ export function HuntFlow({
       busy={busy}
       onCheck={() => void check()}
       onNext={advance}
+      nextExitsSession={index + 1 >= items.length}
       nextLabel={index + 1 < items.length ? 'Next question' : 'See result'}
       checkLabel="Check answer"
     />
