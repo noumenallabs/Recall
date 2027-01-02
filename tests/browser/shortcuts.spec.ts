@@ -861,7 +861,7 @@ test('QuizFlow supports in-set question navigator, Previous button and P shortcu
   await page.getByRole('button', {name: /Question 9, answered/}).click();
   await expect(page.getByText('Fixture question 2:')).toBeVisible();
 
-  // Verify >25-item set uses the continuous bar and opens the unified practice navigator Sheet.
+  // Verify >25-item set uses the continuous bar and opens the navigator Sheet with Palette.
   await page.goto('/preview/practice?size=30', {waitUntil: 'networkidle'});
   await expect(page.locator('.q2-header__bar')).toBeVisible();
   await expect(page.locator('.q2-header__segments')).toHaveCount(0);
@@ -874,17 +874,11 @@ test('QuizFlow supports in-set question navigator, Previous button and P shortcu
   await page.keyboard.press('Enter');
   await expect(page.getByText('Fixture question 2:')).toBeVisible();
 
-  // Open the >25 navigator Sheet and jump back to Q1 via the unified practice navigator grid.
+  // Open the >25 navigator Sheet and jump back to Q1 via Palette.
   await page.getByRole('button', {name: /open question navigator/i}).click();
   const sheetDialog = page.getByRole('dialog', {name: 'Question navigator'});
   await expect(sheetDialog).toBeVisible();
-  await expect(sheetDialog.locator('.q2-nav__grid--sheet')).toBeVisible();
-  await expect(sheetDialog.locator('.mp-palette')).toHaveCount(0);
-  await expect(sheetDialog.getByText('Answered', {exact: true})).toBeVisible();
-  await expect(sheetDialog.getByText('Current', {exact: true})).toBeVisible();
-  await expect(sheetDialog.getByText('Upcoming', {exact: true})).toBeVisible();
-  await expect(sheetDialog.getByText(/Marked/)).toHaveCount(0);
-  await expect(sheetDialog.getByText('Questions unlock in order as you answer.')).toBeVisible();
+  await expect(sheetDialog.locator('.mp-palette')).toBeVisible();
   await expect(sheetDialog.getByRole('button', {name: /Question 30,/})).toBeDisabled();
   await sheetDialog.getByRole('button', {name: /Question 1,/}).click();
   await expect(sheetDialog).toBeHidden();

@@ -637,19 +637,8 @@ test('QuizFlow, PracticeSessionShell, FocusHeader, PracticeStickyFooter, and Pal
   const header = src('components/student/FocusHeader.tsx');
   assert.match(header, /aria-current=\{isCurrent \? 'step' : undefined\}/);
   assert.match(header, /<Sheet\b/);
-  assert.match(header, /<PracticeNavigator\b/);
-  assert.doesNotMatch(header, /<Palette\b/);
-  assert.doesNotMatch(header, /from '\.\.\/ui\/Palette'/);
+  assert.match(header, /<Palette\b/);
   assert.match(header, /useContinuousBar = segmented && total > 25/);
-
-  const nav = src('components/student/PracticeNavigator.tsx');
-  assert.match(nav, /aria-current=\{isCurrent \? 'step' : undefined\}/);
-  assert.match(nav, /locked upcoming/);
-  assert.match(nav, /Questions unlock in order as you answer\./);
-  assert.match(nav, /Answered/);
-  assert.match(nav, /Current/);
-  assert.match(nav, /Upcoming/);
-  assert.doesNotMatch(nav, /Answered & marked|Marked/);
 
   const footer = src('components/student/PracticeStickyFooter.tsx');
   assert.match(footer, /canPrev\?: boolean/);
