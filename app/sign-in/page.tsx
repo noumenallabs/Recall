@@ -7,6 +7,7 @@ import {AccessShell} from '../shell';
 import {MakerMark} from '../../components/brand/MakerMark';
 import {buttonClassName} from '../../components/ui/Button';
 import {GuestUpgradeForm} from '../../components/student/GuestUpgradeForm';
+import {buildSupportHref} from '../../lib/support';
 
 export const metadata: Metadata = {title: 'Sign in'};
 
@@ -36,6 +37,8 @@ export default async function SignIn() {
   </AccessShell>;
  }
 
+ const supportHref = buildSupportHref({subject: 'Recall sign-in help'});
+
  return <AccessShell title={config.smtp ? 'Sign in to Recall' : 'Continue as a guest'}>
   <p className="access-byline">by <MakerMark /></p>
   {config.guest ? (
@@ -58,5 +61,8 @@ export default async function SignIn() {
     <Access />
    </>
   ) : null}
+  <p className="access-back ui-small">
+   <a href={supportHref} className="access-back__link">Contact support</a>
+  </p>
  </AccessShell>;
 }

@@ -131,9 +131,9 @@ test('Access sign-in form uses TextField, noValidate, useAnnouncer, and typed er
   const actions = src('app/actions.ts');
   assert.match(actions, /type SignInState=\{[^}]*tone\?:'ok'\|'error'/);
   assert.match(actions, /return \{step:'email',tone:'error',message:'Enter your invited email address\.'\}/);
-  assert.match(actions, /return \{step:'code',email,tone:'ok',message:'If this address is invited, a code will arrive shortly\.'\}/);
-  assert.match(actions, /return \{step,email,tone:'error',message:'Enter the 6 to 10 digit numeric code from your email\.'\}/);
-  assert.match(actions, /return \{step,email,tone:'error',message:'That code is invalid or expired\. Try again or request a new code\.'\}/);
+  assert.match(actions, /return \{step:'code',email,sentAt:nextSentAt\(state\.sentAt\),tone:'ok',message:'If this address is invited, a code will arrive shortly\.'\}/);
+  assert.match(actions, /return \{step,email,sentAt:state\.sentAt,tone:'error',message:'Enter the 6 to 10 digit numeric code from your email\.'\}/);
+  assert.match(actions, /return \{step,email,sentAt:state\.sentAt,tone:'error',message:'That code is invalid or expired\. Try again or request a new code\.'\}/);
 });
 
 test('BookmarkTagBar wires inline tag input to its error alert with useFieldIds', () => {
