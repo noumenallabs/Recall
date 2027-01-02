@@ -826,7 +826,7 @@ main.rd-bank-page {
   margin: 0;
   max-width: 65ch;
   text-wrap: pretty;
-  font-size: 16px;
+  font-size: var(--text-base-scaled);
   line-height: 1.5;
   color: var(--ink-2);
 }
@@ -1207,7 +1207,7 @@ main.rd-bank-page {
   margin: 0;
   max-width: 65ch;
   text-wrap: pretty;
-  font-size: 14px;
+  font-size: var(--text-sm-scaled);
   line-height: 1.5;
   color: var(--ink-2);
 }

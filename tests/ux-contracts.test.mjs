@@ -465,18 +465,44 @@ test('RootLayout hydrates theme and text-size cookies without FOUC and practice/
 
   const globals = src('app/globals.css');
   assert.match(globals, /--reading-scale:\s*1;/);
+  assert.match(globals, /--text-meta-scaled:\s*calc\(var\(--text-meta\)\s*\*\s*var\(--reading-scale,\s*1\)\);/);
+  assert.match(globals, /--text-sm-scaled:\s*calc\(var\(--text-sm\)\s*\*\s*var\(--reading-scale,\s*1\)\);/);
+  assert.match(globals, /--text-body-scaled:\s*calc\(var\(--text-body\)\s*\*\s*var\(--reading-scale,\s*1\)\);/);
+  assert.match(globals, /--text-base-scaled:\s*calc\(var\(--text-base\)\s*\*\s*var\(--reading-scale,\s*1\)\);/);
+  assert.match(globals, /--text-option-scaled:\s*calc\(var\(--text-option\)\s*\*\s*var\(--reading-scale,\s*1\)\);/);
+  assert.match(globals, /--text-stem-scaled:\s*calc\(var\(--text-stem\)\s*\*\s*var\(--reading-scale,\s*1\)\);/);
+  assert.match(globals, /--text-core-scaled:\s*calc\(var\(--text-core\)\s*\*\s*var\(--reading-scale,\s*1\)\);/);
+  assert.match(globals, /--text-trap-label-scaled:\s*calc\(var\(--text-trap-label\)\s*\*\s*var\(--reading-scale,\s*1\)\);/);
   assert.match(globals, /\[data-text-size="s"\]\s*\{\s*--reading-scale:\s*0\.9;/);
   assert.match(globals, /\[data-text-size="l"\]\s*\{\s*--reading-scale:\s*1\.15;/);
   assert.match(globals, /\.student-stem\s*\{[^}]*font-size:\s*var\(--text-stem-scaled\)/);
   assert.match(globals, /\.ui-option\s*\{[^}]*font-size:\s*var\(--text-option-scaled\)/);
   assert.match(globals, /\.mp-note-panel__input\s*\{[^}]*font-size:\s*var\(--text-body-scaled\)/);
   assert.match(globals, /\.mp-note-preview__text\s*\{[^}]*font-size:\s*var\(--text-body-scaled\)/);
+  assert.match(globals, /\.student-core\s*\{[^}]*font-size:\s*var\(--text-core-scaled\)/);
+  assert.match(globals, /\.student-trap\s*\{[^}]*font-size:\s*var\(--text-base-scaled\)/);
+  assert.match(globals, /\.student-trap__label\s*\{[^}]*font-size:\s*var\(--text-trap-label-scaled\)/);
+  assert.match(globals, /\.strip__traps p\s*\{[^}]*font-size:\s*var\(--text-sm-scaled\)/);
+  assert.match(globals, /\.strip__traps ul\s*\{[^}]*font-size:\s*var\(--text-sm-scaled\)/);
+  assert.match(globals, /\.mp-contrast-table\s*\{[^}]*font-size:\s*var\(--text-sm-scaled\)/);
+  assert.match(globals, /\.mp-contrast-tell\s*\{[^}]*font-size:\s*var\(--text-base-scaled\)/);
+  assert.match(globals, /\.mp-contrast-tell__body\s*\{[^}]*font-size:\s*var\(--text-base-scaled\)/);
 
   const qCss = src('app/styles/redesign-question.css');
   assert.match(qCss, /\.q2-stem\s*\{[^}]*font-size:\s*var\(--text-stem-scaled\)/);
   assert.match(qCss, /\.q2-option__text\s*\{[^}]*font-size:\s*var\(--text-option-scaled\)/);
   assert.match(qCss, /\.q2-why\s*\{[^}]*font-size:\s*var\(--text-body-scaled\)/);
   assert.match(qCss, /\.q2-why\s*\{[^}]*max-width:\s*65ch/);
+  assert.match(qCss, /\.et-lab-row\s*\{[^}]*font-size:\s*var\(--text-sm-scaled\)/);
+  assert.match(qCss, /\.et-lab-row__unit\s*\{[^}]*font-size:\s*var\(--text-meta-scaled\)/);
+
+  const sCss = src('app/styles/redesign-screens.css');
+  assert.match(sCss, /\.rd-saved-row__stem\s*\{[^}]*font-size:\s*var\(--text-base-scaled\)/);
+  assert.match(sCss, /\.rd-contrast-card__tell\s*\{[^}]*font-size:\s*var\(--text-sm-scaled\)/);
+
+  const kitLab = src('app/kit/KitLab.tsx');
+  assert.match(kitLab, /data-text-size=\{textSize\}/);
+  assert.match(kitLab, /aria-label="Reading text size"/);
 
   const settingsForm = src('components/student/SettingsForm.tsx');
   assert.match(settingsForm, /useSyncExternalStore\(\s*subscribeReadingPrefs,\s*readThemePref,/);

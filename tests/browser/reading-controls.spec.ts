@@ -324,3 +324,81 @@ test('SettingsForm syncs immediately with external reading-pref events and prese
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await expect(page.locator('html')).toHaveAttribute('data-text-size', 's');
 });
+
+test('Clinical reading surfaces scale proportionally across S/M/L without mobile overflow and /kit toggles data-text-size', async ({page}) => {
+  await page.setViewportSize({width: 390, height: 844});
+
+  const assertScales = async (selector: string) => {
+    const read = async (size: 's' | 'm' | 'l') => {
+      await page.evaluate((nextSize) => {
+        document.documentElement.setAttribute('data-text-size', nextSize);
+      }, size);
+      return page.locator(selector).first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+    };
+    const s = await read('s');
+    const m = await read('m');
+    const l = await read('l');
+    expect(s / m, `${selector} S/M ratio`).toBeCloseTo(0.9, 1);
+    expect(l / m, `${selector} L/M ratio`).toBeCloseTo(1.15, 1);
+  };
+
+  const assertNoOverflow = async (label: string) => {
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow, `${label} horizontal overflow at 390x844 under data-text-size="l"`).toBeLessThanOrEqual(0);
+  };
+
+  // 1. /preview/study: core concept prose, trap body, trap label
+  await page.goto('/preview/study');
+  await expect(page.locator('.student-core').first()).toBeVisible();
+  await assertScales('.student-core');
+  await assertScales('.student-trap p:not(.student-trap__label)');
+  await assertScales('.student-trap__label');
+  await assertNoOverflow('/preview/study');
+
+  // 2. /preview/contrast: contrast table and tell
+  await page.goto('/preview/contrast');
+  await expect(page.locator('.mp-contrast-table').first()).toBeVisible();
+  await assertScales('.mp-contrast-table');
+  await assertScales('.mp-contrast-tell');
+  await assertScales('.mp-contrast-tell__body');
+  await assertNoOverflow('/preview/contrast');
+
+  // 3. /preview/bank?tab=saved and ?tab=contrast: saved stems and contrast card tells
+  await page.goto('/preview/bank?tab=saved');
+  await expect(page.locator('.rd-saved-row__stem').first()).toBeVisible();
+  await assertScales('.rd-saved-row__stem');
+  await assertNoOverflow('/preview/bank?tab=saved');
+
+  await page.goto('/preview/bank?tab=contrast');
+  await expect(page.locator('.rd-contrast-card__tell').first()).toBeVisible();
+  await assertScales('.rd-contrast-card__tell');
+  await assertNoOverflow('/preview/bank?tab=contrast');
+
+  // 4. LabReferencePanel opened from FocusHeader on /preview/practice
+  await page.goto('/preview/practice');
+  await page.getByRole('button', {name: /Lab/i}).click();
+  await expect(page.locator('.et-lab-row__unit').first()).toBeVisible();
+  await assertScales('.et-lab-row:not(.et-lab-row--skeleton)');
+  await assertScales('.et-lab-row__unit');
+  await assertNoOverflow('LabReferencePanel');
+
+  // 5. /kit: S / M / L toggle updates data-text-size on .kit-lab and scales specimens + AnswerStrip traps
+  await page.goto('/kit');
+  const kitLab = page.locator('.kit-lab');
+  await expect(kitLab).toHaveAttribute('data-text-size', 'm');
+
+  const sizeGroup = page.getByRole('group', {name: 'Reading text size'});
+  const readKitSize = async (btnLabel: 'S' | 'M' | 'L', attr: 's' | 'm' | 'l', selector: string) => {
+    await sizeGroup.getByRole('button', {name: btnLabel, exact: true}).click();
+    await expect(kitLab).toHaveAttribute('data-text-size', attr);
+    return page.locator(selector).first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+  };
+
+  for (const sel of ['.student-core', '.strip__traps p', '.strip__traps ul']) {
+    const s = await readKitSize('S', 's', sel);
+    const m = await readKitSize('M', 'm', sel);
+    const l = await readKitSize('L', 'l', sel);
+    expect(s / m, `/kit ${sel} S/M ratio`).toBeCloseTo(0.9, 1);
+    expect(l / m, `/kit ${sel} L/M ratio`).toBeCloseTo(1.15, 1);
+  }
+});
