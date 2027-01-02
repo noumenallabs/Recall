@@ -53,6 +53,9 @@ This repository uses [Lefthook](lefthook.yml) to run fast static checks in paral
   node ops/configure-production-environment.mjs --apply
   ```
 - **Permissions**: `.github/workflows/deploy.yml` sets workflow-level `permissions: {}` and scopes minimal read permissions per job (`actions: read` for `verify` and `contents: read` for `deploy`).
+- **Sparse checkout scope**: The `deploy` job checks out the verified commit with `filter: blob:none` and cone-mode `sparse-checkout` restricted to the Next.js app directories (`app`, `components`, `lib`, `content`, `public`) plus root config files.
+- **Vercel packaging (`.vercelignore`)**: Root `.vercelignore` excludes non-app directories (`data/`, `reviews/`, `docs/`, `tests/`, `postgres/`, `video/`, `ops/`, `scripts/`, `analysis/`, `.github/`, `.claude/`) and non-app root files (`/*.md`, `/lefthook.yml`, `/playwright.base.ts`, `/playwright*.config.ts`) so both CI and local `vercel deploy` runs upload only the Next.js build surface.
+- **Local verification**: Run `node --test tests/deploy-workflow.test.mjs` after editing `.github/workflows/deploy.yml` or `.vercelignore`.
 
 ### Fast static checks
 

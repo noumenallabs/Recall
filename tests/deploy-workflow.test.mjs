@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
-import {readFileSync} from 'node:fs';
+import {existsSync, readFileSync} from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
@@ -12,6 +12,7 @@ import {fileURLToPath} from 'node:url';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DEPLOY_WORKFLOW_PATH = path.join(REPO_ROOT, '.github', 'workflows', 'deploy.yml');
+const VERCELIGNORE_PATH = path.join(REPO_ROOT, '.vercelignore');
 
 function extractTopLevelBlock(yamlText, key) {
   const lines = yamlText.replace(/\r\n/g, '\n').split('\n');
@@ -454,4 +455,150 @@ test('verify dispatch script succeeds for a main commit with a completed success
   } finally {
     await server.close();
   }
+});
+
+function parseIgnoreEntries(content) {
+  return content
+    .replace(/\r\n/g, '\n')
+    .split('\n')
+    .map((line) => line.trim())
+    .filter((line) => line !== '' && !line.startsWith('#'));
+}
+
+function extractSparseCheckoutDirs(jobBlock) {
+  const match = jobBlock.match(/\n( +)sparse-checkout:\s*\|\n((?:\1 +\S.*\n?)+)/);
+  assert.ok(match, 'Expected multiline sparse-checkout block in deploy job');
+  return match[2]
+    .split('\n')
+    .map((line) => line.trim().replace(/^\/|\/$/g, ''))
+    .filter(Boolean);
+}
+
+test('.vercelignore excludes all non-app directories and non-app root files while keeping Next.js build inputs', () => {
+  assert.ok(existsSync(VERCELIGNORE_PATH), 'Expected root .vercelignore file to exist');
+  const entries = parseIgnoreEntries(readFileSync(VERCELIGNORE_PATH, 'utf8'));
+  const normalizedEntries = new Set(entries.map((entry) => entry.replace(/^\/+/, '')));
+
+  const requiredExcludedDirs = [
+    'data',
+    'reviews',
+    'docs',
+    'tests',
+    'postgres',
+    'video',
+    'ops',
+    'scripts',
+    'analysis',
+    '.github',
+    '.claude',
+  ];
+
+  for (const dir of requiredExcludedDirs) {
+    assert.ok(
+      normalizedEntries.has(`${dir}/`) || normalizedEntries.has(dir),
+      `Expected .vercelignore to exclude non-app directory "${dir}/"`,
+    );
+  }
+
+  const requiredExcludedRootFiles = [
+    '*.md',
+    'lefthook.yml',
+    'playwright.base.ts',
+    'playwright*.config.ts',
+  ];
+
+  for (const pattern of requiredExcludedRootFiles) {
+    assert.ok(
+      normalizedEntries.has(pattern),
+      `Expected .vercelignore to exclude non-app root file pattern "${pattern}"`,
+    );
+  }
+
+  // Root markdown exclusion should be anchored so markdown files inside content/ and public/ remain included.
+  assert.ok(
+    entries.includes('/*.md'),
+    'Expected .vercelignore to anchor root markdown exclusion as "/*.md" so nested content/ and public/ files are not excluded',
+  );
+  assert.ok(
+    !entries.includes('*.md'),
+    'Expected .vercelignore not to use unanchored "*.md" which would exclude markdown files inside content/ and public/',
+  );
+
+  const requiredBuildInputs = [
+    'app',
+    'components',
+    'lib',
+    'content',
+    'public',
+    'package.json',
+    'package-lock.json',
+    'next.config.ts',
+    'tsconfig.json',
+    'instrumentation-client.ts',
+    'neon.ts',
+    'vercel.json',
+  ];
+
+  for (const input of requiredBuildInputs) {
+    assert.ok(
+      !normalizedEntries.has(input) && !normalizedEntries.has(`${input}/`),
+      `Expected .vercelignore not to exclude Next.js build input "${input}"`,
+    );
+  }
+});
+
+test('deploy job uses blobless sparse checkout restricted to Next.js app directories', () => {
+  assert.match(
+    deployJob,
+    /^\s+ref:\s*\$\{\{\s*github\.event\.workflow_run\.head_sha \|\| github\.sha\s*\}\}\s*$/m,
+    'deploy job must preserve checkout ref for workflow_run and workflow_dispatch',
+  );
+  assert.match(
+    deployJob,
+    /^\s+persist-credentials:\s*false\s*$/m,
+    'deploy job must preserve persist-credentials: false',
+  );
+  assert.match(
+    deployJob,
+    /^\s+filter:\s*blob:none\s*$/m,
+    'deploy job must configure filter: blob:none for checkout',
+  );
+  assert.doesNotMatch(
+    deployJob,
+    /^\s+sparse-checkout-cone-mode:\s*false\s*$/m,
+    'deploy job should use cone-mode sparse checkout so root config files remain checked out',
+  );
+
+  const sparseDirs = extractSparseCheckoutDirs(deployJob);
+  assert.deepEqual(
+    sparseDirs,
+    ['app', 'components', 'lib', 'content', 'public'],
+    'deploy job sparse-checkout must contain only the Next.js app directories',
+  );
+
+  const disallowedDirs = [
+    'data',
+    'reviews',
+    'docs',
+    'tests',
+    'postgres',
+    'video',
+    'ops',
+    'scripts',
+    'analysis',
+    '.github',
+    '.claude',
+  ];
+  for (const dir of disallowedDirs) {
+    assert.ok(
+      !sparseDirs.includes(dir),
+      `deploy job sparse-checkout must not include non-app directory "${dir}"`,
+    );
+  }
+
+  assert.match(
+    deployJob,
+    /git rev-parse --short HEAD/,
+    'deploy job must preserve git rev-parse --short HEAD in step summary',
+  );
 });
