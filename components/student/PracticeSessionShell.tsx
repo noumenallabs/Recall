@@ -764,6 +764,8 @@ export function PracticeSessionShell({
           reviewedAt={reviewedAt}
           itemId={preview ? undefined : itemId}
           versionId={preview ? undefined : versionId}
+          subject={subject}
+          contextTitle={contextTitle}
           onSelect={onSelect}
           onToggleEliminate={onToggleEliminate}
           onChangeHighlights={onChangeHighlights}

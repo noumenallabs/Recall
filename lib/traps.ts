@@ -8,8 +8,39 @@ import type {TextSizePref,ThemePref} from './reading-prefs';
 import type {MockPracticeScope} from './mock-practice-scope';
 import type {AnkiBookmarkTagOption,AnkiExportItem,AnkiExportPool,AnkiPoolCounts} from './anki-export';
 import type {QuestionHighlights} from './question-tools';
+import type {
+ CreateFlashcardResult,
+ FlashcardDeck,
+ FlashcardDeckExport,
+ FlashcardDecksSummary,
+ FlashcardItem,
+ FlashcardListResult,
+ FlashcardRating,
+ FlashcardType,
+ ReviewFlashcardResult,
+} from './flashcards';
 
-export type {AnkiBookmarkTagOption,AnkiExportItem,AnkiExportPool,AnkiPoolCounts,BookmarkTag,BookmarkTagSummary,MockPracticeScope,QuestionHighlights,TextSizePref,ThemePref};
+export type {
+ AnkiBookmarkTagOption,
+ AnkiExportItem,
+ AnkiExportPool,
+ AnkiPoolCounts,
+ BookmarkTag,
+ BookmarkTagSummary,
+ CreateFlashcardResult,
+ FlashcardDeck,
+ FlashcardDeckExport,
+ FlashcardDecksSummary,
+ FlashcardItem,
+ FlashcardListResult,
+ FlashcardRating,
+ FlashcardType,
+ MockPracticeScope,
+ QuestionHighlights,
+ ReviewFlashcardResult,
+ TextSizePref,
+ ThemePref,
+};
 
 // Typed wrappers over the traps.* RPCs. Identity always comes from the server
 // session (asVerified sets request.jwt.claims); nothing here trusts the client.
@@ -45,7 +76,7 @@ export type ConceptSummary={title?:string|null;core:string;trap:string};
 export type Graded={correct:boolean;versionId:string;answerIndex:number|null;answerIndices:number[];dueOn:string|null;
  options:{text:string;rationale:string}[];cleared:boolean;conceptId:string;conceptSummary?:ConceptSummary|null;sources:SourceLink[];
  optionShares?:OptionShareData|null;findings?:StemFinding[];leech?:LeechNotice|null;saved?:boolean;note?:string|null;tags?:string[];
- highlights?:QuestionHighlights|null;
+ highlights?:QuestionHighlights|null;flashcardCount?:number;
  contrastCard?:ContrastCard|null;customRunUpdated?:boolean};
 export type AnswerCustomRunInput={runId:string;resumeHash?:string|null;resumeItemId?:string|null};
 export type AnswerBatchInput={itemId:string;versionId:string;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;mode:Mode;requestKey:string|null;elapsedMs?:number|null};
@@ -289,6 +320,73 @@ export const saveQuestionHighlightsBatch=(entries:QuestionHighlightBatchItem[],o
  ]);
 export const getQuestionHighlights=(itemIds:string[]|null=null)=>
  optionalRpc<Record<string,QuestionHighlightsEntry>>('select traps.get_question_highlights($1::uuid[]) as r',[itemIds]);
+
+// Student custom flashcards & SRS decks (separate from traps.item_schedule).
+export const listFlashcardDecks=()=>
+ optionalRpc<FlashcardDecksSummary>('select traps.list_flashcard_decks() as r');
+export const createFlashcardDeck=(name:string)=>
+ optionalRpc<FlashcardDeck>('select traps.create_flashcard_deck($1) as r',[name]);
+export const renameFlashcardDeck=(deckId:string,name:string)=>
+ optionalRpc<FlashcardDeck>('select traps.rename_flashcard_deck($1::uuid,$2) as r',[deckId,name]);
+export const deleteFlashcardDeck=(deckId:string)=>
+ optionalRpc<{deleted:boolean;deckId:string}>('select traps.delete_flashcard_deck($1::uuid) as r',[deckId]);
+export const createFlashcard=(input:{
+ deckId?:string|null;
+ deckName?:string|null;
+ cardType:FlashcardType;
+ front:string;
+ back?:string;
+ sourceItemId?:string|null;
+ sourceSubject?:string|null;
+ sourceTitle?:string|null;
+})=>
+ optionalRpc<CreateFlashcardResult>(
+  'select traps.create_flashcard($1::uuid,$2,$3,$4,$5,$6::uuid,$7,$8) as r',
+  [
+   input.deckId??null,
+   input.deckName??null,
+   input.cardType,
+   input.front,
+   input.back??'',
+   input.sourceItemId??null,
+   input.sourceSubject??null,
+   input.sourceTitle??null,
+  ],
+ );
+export const updateFlashcard=(input:{
+ cardId:string;
+ deckId:string;
+ cardType:FlashcardType;
+ front:string;
+ back?:string;
+})=>
+ optionalRpc<FlashcardItem>(
+  'select traps.update_flashcard($1::uuid,$2::uuid,$3,$4,$5) as r',
+  [input.cardId,input.deckId,input.cardType,input.front,input.back??''],
+ );
+export const deleteFlashcard=(cardId:string)=>
+ optionalRpc<{deleted:boolean;cardId:string}>('select traps.delete_flashcard($1::uuid) as r',[cardId]);
+export const listFlashcards=(input:{
+ deckId?:string|null;
+ query?:string|null;
+ dueOnly?:boolean;
+ limit?:number;
+ offset?:number;
+}={})=>
+ optionalRpc<FlashcardListResult>(
+  'select traps.list_flashcards($1::uuid,$2,$3,$4,$5) as r',
+  [
+   input.deckId??null,
+   input.query??null,
+   Boolean(input.dueOnly),
+   input.limit??100,
+   input.offset??0,
+  ],
+ );
+export const reviewFlashcard=(cardId:string,rating:FlashcardRating)=>
+ optionalRpc<ReviewFlashcardResult>('select traps.review_flashcard($1::uuid,$2) as r',[cardId,rating]);
+export const flashcardDeckExport=(deckId:string)=>
+ optionalRpc<FlashcardDeckExport>('select traps.flashcard_deck_export($1::uuid) as r',[deckId]);
 export const searchQuestionNotes=(input:{query?:string|null;subject?:string|null;afterUpdatedAt?:string|null;afterItemId?:string|null;limit?:number}={})=>
  optionalRpc<QuestionNoteSearchPage>('select traps.search_question_notes($1,$2,$3::timestamptz,$4::uuid,$5) as r',[
   input.query??null,
@@ -419,7 +517,7 @@ const recentMocks=(limit=10)=>optionalRpc<RecentMockRow[]>('select traps.recent_
 export type MockReviewOutcome='wrong'|'skipped'|'correct';
 export type MockReviewItem={itemIndex:number;itemId:string;versionId:string;sectionIndex:number;conceptId?:string|null;conceptSummary?:ConceptSummary|null;title:string;subject:string;stem:string;
  options:{text:string;rationale:string|null}[];selectedIndices:number[];initialSelectedIndices?:number[]|null;changeCount?:number;answerChange?:AnswerChangeKind|null;answerIndices:number[];confidence:'sure'|'unsure'|'guess'|null;
- marked:boolean;outcome:MockReviewOutcome;elapsedMs?:number|null;targetSeconds?:number;saved?:boolean;note?:string|null;highlights?:QuestionHighlights|null;tags?:string[];
+ marked:boolean;outcome:MockReviewOutcome;elapsedMs?:number|null;targetSeconds?:number;saved?:boolean;note?:string|null;highlights?:QuestionHighlights|null;tags?:string[];flashcardCount?:number;
  optionShares?:OptionShareData|null;sources?:SourceLink[];reviewBasis?:'ai'|'clinician'|null;reviewedAt?:string|null};
 export function sanitizeSources(sources:readonly {label?:unknown;url?:unknown}[]|null|undefined):SourceLink[]{
  if(!Array.isArray(sources))return [];
@@ -782,6 +880,7 @@ export type BankBundle={
  prefs:Prefs|null;
  recentRuns:CustomRun[]|null;
  tagSummary:BookmarkTagSummary|null;
+ flashcardSummary?:FlashcardDecksSummary|null;
 };
 
 /** Loads Questions hub datasets in one reviewDb checkout and round trip, falling back on 42883. */
@@ -797,6 +896,7 @@ export async function bankBundle(options?:{includeContrasts?:boolean}):Promise<B
   'select traps.student_prefs() as r',
   'select traps.recent_custom_runs(5) as r',
   "select traps.list_bookmark_tags(null::text[],'any') as r",
+  'select traps.list_flashcard_decks() as r',
  ];
  try{
   const res=await asVerifiedOnceBatch(sqls,'bank');
@@ -813,10 +913,11 @@ export async function bankBundle(options?:{includeContrasts?:boolean}):Promise<B
    prefs:unwrapRow<Prefs>(res[4]),
    recentRuns:unwrapRow<CustomRun[]>(res[5]),
    tagSummary:unwrapRow<BookmarkTagSummary>(res[6]),
+   flashcardSummary:unwrapRow<FlashcardDecksSummary>(res[7]),
   };
  }catch(e){
   if(errorCode(e)!=='42883')throw e;
-  const [subjects,poolCounts,savedSize,contrastData,prefs,recentRuns,tagSummary]=await Promise.all([
+  const [subjects,poolCounts,savedSize,contrastData,prefs,recentRuns,tagSummary,flashcardSummary]=await Promise.all([
    bankSubjects(),
    bankPoolSourceCounts(null,null,'any').then((c)=>c??bankSourceCounts(null)),
    getSetSize(),
@@ -824,10 +925,11 @@ export async function bankBundle(options?:{includeContrasts?:boolean}):Promise<B
    studentPrefs(),
    recentCustomRuns(5),
    listBookmarkTags(null,'any'),
+   listFlashcardDecks(),
   ]);
   const contrasts=includeContrasts?(contrastData as ContrastCardSummary[]|null):null;
   const contrastCount=includeContrasts?(contrasts?.length??0):((contrastData as number|null)??0);
-  return {subjects,poolCounts,savedSize,contrastCount,contrasts,prefs,recentRuns,tagSummary};
+  return {subjects,poolCounts,savedSize,contrastCount,contrasts,prefs,recentRuns,tagSummary,flashcardSummary};
  }
 }
 

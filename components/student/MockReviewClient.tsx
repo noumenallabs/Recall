@@ -1,6 +1,7 @@
 'use client';
 
 import {createContext, memo, useCallback, useContext, useEffect, useMemo, useRef, useState} from 'react';
+import dynamic from 'next/dynamic';
 import {BookmarkButton} from '../ui/BookmarkButton';
 import {Chip} from '../ui/Chip';
 import {Button, LinkButton} from '../ui/Button';
@@ -9,7 +10,7 @@ import {OptionButton} from '../ui/OptionButton';
 import {ShareBar} from '../ui/ShareBar';
 import {Sheet} from '../ui/Sheet';
 import {useAnnouncer} from '../ui/LiveRegion';
-import {ChevronRight, LayoutGrid, StickyNote} from 'lucide-react';
+import {ChevronRight, Layers, LayoutGrid, StickyNote} from 'lucide-react';
 import type {StudentActions} from './actions';
 import {useStudentActions} from './actions-context';
 import {BookmarkTagBar} from './BookmarkTagBar';
@@ -52,6 +53,11 @@ const EMPTY_RANGES: readonly TextRange[] = [];
 const EMPTY_SOURCES: readonly {label: string; url: string}[] = [];
 const HIGHLIGHT_SAVE_DEBOUNCE_MS = 350;
 
+const LazyFlashcardComposer = dynamic(
+  () => import('./FlashcardComposer').then((mod) => mod.FlashcardComposer),
+  {ssr: false},
+);
+
 const letter = (i: number) => String.fromCharCode(65 + i);
 
 function joinLetters(indices: number[]): string {
@@ -79,7 +85,7 @@ function itemPace(it: MockReviewItem) {
 function isEditableOrFormTarget(target: HTMLElement | null): boolean {
   if (!target) return false;
   if (isEditableTarget(target)) return true;
-  return Boolean(target.closest('.mp-note-panel,.mp-review-card__report'));
+  return Boolean(target.closest('.mp-note-panel,.mp-review-card__report,.fc-composer'));
 }
 
 export const REVIEW_PAGE_SIZE = 25;
@@ -87,7 +93,7 @@ export const REVIEW_PAGE_SIZE = 25;
 /** What the student changed on this page, kept by the parent so a card shows it again after a filter hides it. */
 type ReviewEdits = Map<
   string,
-  {saved?: boolean; note?: string | null; tags?: string[]; highlights?: QuestionHighlights}
+  {saved?: boolean; note?: string | null; tags?: string[]; highlights?: QuestionHighlights; flashcardCount?: number}
 >;
 
 type ReviewTags = {
@@ -232,6 +238,16 @@ export const MockReviewCard = memo(function MockReviewCard({
   const highlightTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const highlightPendingRef = useRef<QuestionHighlights | null>(null);
   const [othersOpen, setOthersOpen] = useState(false);
+  const [isFlashcardOpen, setIsFlashcardOpen] = useState(false);
+  const [flashcardCount, setFlashcardCount] = useState<number>(
+    () => edits.get(it.itemId)?.flashcardCount ?? it.flashcardCount ?? 0,
+  );
+  const [flashcardDraft, setFlashcardDraft] = useState<{
+    front: string;
+    back: string;
+    cardType: 'basic' | 'cloze';
+    seq: number;
+  }>({front: '', back: '', cardType: 'cloze', seq: 0});
 
   useEffect(() => {
     isNoteOpenRef.current = isNoteOpen;
@@ -482,6 +498,36 @@ export const MockReviewCard = memo(function MockReviewCard({
   const reviewedDay =
     it.reviewedAt && /^\d{4}-\d{2}-\d{2}(?:$|T)/.test(it.reviewedAt) ? it.reviewedAt.slice(0, 10) : null;
 
+  function handleCreateFlashcardFromSelection(snippet: string) {
+    const clean = snippet.trim();
+    if (!clean) return;
+    setFlashcardDraft((prev) => ({
+      front: clean,
+      back: '',
+      cardType: 'cloze',
+      seq: prev.seq + 1,
+    }));
+    setIsFlashcardOpen(true);
+  }
+
+  function handleToggleFlashcardComposer() {
+    if (isFlashcardOpen) {
+      setIsFlashcardOpen(false);
+      return;
+    }
+    const primaryAnswerIndex = it.answerIndices[0];
+    const primaryOpt = primaryAnswerIndex !== undefined ? it.options[primaryAnswerIndex] : undefined;
+    const primaryRationale = primaryOpt?.rationale?.trim() ?? '';
+    const useCloze = primaryRationale.length > 0;
+    setFlashcardDraft((prev) => ({
+      front: useCloze ? primaryRationale : it.stem,
+      back: primaryOpt?.text ?? '',
+      cardType: useCloze ? 'cloze' : 'basic',
+      seq: prev.seq + 1,
+    }));
+    setIsFlashcardOpen(true);
+  }
+
   return (
     <li
       ref={(node) => registerCard(position, node)}
@@ -527,6 +573,7 @@ export const MockReviewCard = memo(function MockReviewCard({
           onAddToNote={(snippet) => {
             void handleAddToNote(snippet);
           }}
+          onCreateFlashcard={handleCreateFlashcardFromSelection}
         />
       </div>
       <div className="q2-options q2-options--compact" role="list">
@@ -565,6 +612,7 @@ export const MockReviewCard = memo(function MockReviewCard({
                     onAddToNote={(snippet) => {
                       void handleAddToNote(snippet);
                     }}
+                    onCreateFlashcard={handleCreateFlashcardFromSelection}
                   />
                 </section>
               ) : null}
@@ -607,6 +655,7 @@ export const MockReviewCard = memo(function MockReviewCard({
                     onAddToNote={(snippet) => {
                       void handleAddToNote(snippet);
                     }}
+                    onCreateFlashcard={handleCreateFlashcardFromSelection}
                   />
                 </section>
               ))}
@@ -648,6 +697,21 @@ export const MockReviewCard = memo(function MockReviewCard({
             <StickyNote size={16} strokeWidth={1.7} aria-hidden="true" />
             <span>Note</span>
           </button>
+          <button
+            type="button"
+            className="mp-note-btn fc-trigger-btn"
+            aria-expanded={isFlashcardOpen}
+            aria-label={`Create flashcard for ${itemLabel}`}
+            onClick={handleToggleFlashcardComposer}
+          >
+            <Layers size={16} strokeWidth={1.7} aria-hidden="true" />
+            <span>Create flashcard</span>
+            {flashcardCount > 0 ? (
+              <span className="fc-count-badge ui-num">
+                {flashcardCount} {flashcardCount === 1 ? 'card' : 'cards'}
+              </span>
+            ) : null}
+          </button>
         </div>
         {it.versionId ? (
           <div className="mp-review-card__report">
@@ -661,6 +725,24 @@ export const MockReviewCard = memo(function MockReviewCard({
         </p>
       ) : null}
       {isSaved ? <ReviewCardTags item={it} edits={edits} /> : null}
+      {isFlashcardOpen ? (
+        <LazyFlashcardComposer
+          key={`${it.itemId}-${flashcardDraft.seq}`}
+          initialFront={flashcardDraft.front}
+          initialBack={flashcardDraft.back}
+          initialCardType={flashcardDraft.cardType}
+          sourceItemId={preview ? null : it.itemId}
+          sourceSubject={it.subject}
+          sourceTitle={it.title}
+          onSaved={() => {
+            const nextCount = flashcardCount + 1;
+            setFlashcardCount(nextCount);
+            edits.set(it.itemId, {...edits.get(it.itemId), flashcardCount: nextCount});
+            setIsFlashcardOpen(false);
+          }}
+          onClose={() => setIsFlashcardOpen(false)}
+        />
+      ) : null}
       {isNoteOpen ? (
         <QuestionNoteEditor
           note={noteText}

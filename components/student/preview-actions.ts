@@ -1,7 +1,14 @@
 // Local stand-in actions and fixtures for the visual preview (/preview/[screen]).
 // Kept separate from ./actions so production student routes never bundle preview fixtures.
 import type {ConceptEntry} from '../../lib/concept-search';
-import type {HuntItem, QuestionHighlightsEntry, StudyCard} from '../../lib/traps';
+import type {
+  FlashcardDeck,
+  FlashcardItem,
+  HuntItem,
+  QuestionHighlightsEntry,
+  StudyCard,
+} from '../../lib/traps';
+import {previewFlashcardIntervalDays} from '../../lib/flashcards';
 import {
   MAX_CUSTOM_BOOKMARK_TAGS,
   PRESET_BOOKMARK_TAGS,
@@ -18,6 +25,82 @@ import {
 import type {StudentActions} from './actions';
 
 const previewHighlights: Record<string, QuestionHighlightsEntry> = {};
+
+const previewDecks: FlashcardDeck[] = [
+  {
+    id: '00000000-0000-4000-8000-000000000501',
+    name: 'Pharmacology',
+    totalCards: 2,
+    dueCards: 2,
+    createdAt: '2026-12-28T08:00:00Z',
+    updatedAt: '2026-12-30T08:00:00Z',
+  },
+  {
+    id: '00000000-0000-4000-8000-000000000502',
+    name: 'Pathology',
+    totalCards: 1,
+    dueCards: 1,
+    createdAt: '2026-12-28T08:00:00Z',
+    updatedAt: '2026-12-30T08:00:00Z',
+  },
+];
+
+const previewFlashcards: FlashcardItem[] = [
+  {
+    id: '00000000-0000-4000-8000-000000000601',
+    deckId: '00000000-0000-4000-8000-000000000501',
+    deckName: 'Pharmacology',
+    cardType: 'cloze',
+    front: 'Aminoglycosides bind the {{c1::30S ribosomal subunit}} and block initiation complex formation.',
+    back: 'Bactericidal; require O2-dependent uptake so ineffective against strict anaerobes.',
+    sourceItemId: '00000000-0000-4000-8000-0000000000a3',
+    sourceSubject: 'Pharmacology',
+    sourceTitle: 'Aminoglycoside mechanism',
+    intervalDays: 0,
+    dueOn: '2026-12-31',
+    reps: 0,
+    lapses: 0,
+    lastReviewedAt: null,
+    createdAt: '2026-12-29T10:00:00Z',
+    updatedAt: '2026-12-29T10:00:00Z',
+  },
+  {
+    id: '00000000-0000-4000-8000-000000000602',
+    deckId: '00000000-0000-4000-8000-000000000501',
+    deckName: 'Pharmacology',
+    cardType: 'basic',
+    front: 'Which antibiotic class causes irreversible ototoxicity and nephrotoxicity via 30S inhibition?',
+    back: 'Aminoglycosides (e.g., gentamicin, amikacin, streptomycin).',
+    sourceItemId: '00000000-0000-4000-8000-0000000000a3',
+    sourceSubject: 'Pharmacology',
+    sourceTitle: 'Aminoglycoside toxicity',
+    intervalDays: 2,
+    dueOn: '2026-12-31',
+    reps: 1,
+    lapses: 0,
+    lastReviewedAt: '2026-12-29T10:00:00Z',
+    createdAt: '2026-12-28T10:00:00Z',
+    updatedAt: '2026-12-29T10:00:00Z',
+  },
+  {
+    id: '00000000-0000-4000-8000-000000000603',
+    deckId: '00000000-0000-4000-8000-000000000502',
+    deckName: 'Pathology',
+    cardType: 'cloze',
+    front: 'Aschoff bodies with {{c1::Anitschkow caterpillar cells}} are pathognomonic for rheumatic fever.',
+    back: 'Seen in the myocardium during acute rheumatic pancarditis.',
+    sourceItemId: '00000000-0000-4000-8000-0000000000a2',
+    sourceSubject: 'Pathology',
+    sourceTitle: 'Acute rheumatic fever',
+    intervalDays: 0,
+    dueOn: '2026-12-31',
+    reps: 0,
+    lapses: 0,
+    lastReviewedAt: null,
+    createdAt: '2026-12-29T12:00:00Z',
+    updatedAt: '2026-12-29T12:00:00Z',
+  },
+];
 
 const PREVIEW_DELAY_MS = 350;
 const wait = () => new Promise<void>((resolve) => setTimeout(resolve, PREVIEW_DELAY_MS));
@@ -796,5 +879,167 @@ export const previewActions: StudentActions = {
   tagMissAction: async () => {
     await wait();
     return {ok: true, data: true};
+  },
+  listFlashcardDecksAction: async () => {
+    await wait();
+    const today = new Date().toISOString().slice(0, 10);
+    const decks = previewDecks.map((d) => {
+      const cards = previewFlashcards.filter((c) => c.deckId === d.id);
+      return {
+        ...d,
+        totalCards: cards.length,
+        dueCards: cards.filter((c) => c.dueOn <= today).length,
+      };
+    });
+    return {
+      ok: true,
+      data: {
+        decks,
+        totalCards: previewFlashcards.length,
+        totalDue: decks.reduce((s, d) => s + d.dueCards, 0),
+      },
+    };
+  },
+  createFlashcardDeckAction: async (name) => {
+    await wait();
+    const now = new Date().toISOString();
+    const deck: FlashcardDeck = {
+      id: crypto.randomUUID(),
+      name: name.trim(),
+      totalCards: 0,
+      dueCards: 0,
+      createdAt: now,
+      updatedAt: now,
+    };
+    previewDecks.push(deck);
+    return {ok: true, data: deck};
+  },
+  renameFlashcardDeckAction: async (deckId, name) => {
+    await wait();
+    const deck = previewDecks.find((d) => d.id === deckId);
+    if (!deck) return {ok: false, message: 'Deck not found.'};
+    deck.name = name.trim();
+    deck.updatedAt = new Date().toISOString();
+    for (const c of previewFlashcards) {
+      if (c.deckId === deckId) c.deckName = deck.name;
+    }
+    return {ok: true, data: {...deck}};
+  },
+  deleteFlashcardDeckAction: async (deckId) => {
+    await wait();
+    const idx = previewDecks.findIndex((d) => d.id === deckId);
+    if (idx === -1) return {ok: false, message: 'Deck not found.'};
+    previewDecks.splice(idx, 1);
+    for (let i = previewFlashcards.length - 1; i >= 0; i--) {
+      if (previewFlashcards[i].deckId === deckId) previewFlashcards.splice(i, 1);
+    }
+    return {ok: true, data: {deleted: true, deckId}};
+  },
+  createFlashcardAction: async (input) => {
+    await wait();
+    const now = new Date().toISOString();
+    const today = now.slice(0, 10);
+    let deck = input.deckId
+      ? previewDecks.find((d) => d.id === input.deckId)
+      : previewDecks.find((d) => d.name.toLowerCase() === (input.deckName || 'General').trim().toLowerCase());
+    if (!deck) {
+      deck = {
+        id: crypto.randomUUID(),
+        name: (input.deckName || 'General').trim(),
+        totalCards: 0,
+        dueCards: 0,
+        createdAt: now,
+        updatedAt: now,
+      };
+      previewDecks.push(deck);
+    }
+    const card: FlashcardItem = {
+      id: crypto.randomUUID(),
+      deckId: deck.id,
+      deckName: deck.name,
+      cardType: input.cardType,
+      front: input.front.trim(),
+      back: (input.back ?? '').trim(),
+      sourceItemId: input.sourceItemId ?? null,
+      sourceSubject: input.sourceSubject ?? null,
+      sourceTitle: input.sourceTitle ?? null,
+      intervalDays: 0,
+      dueOn: today,
+      reps: 0,
+      lapses: 0,
+      lastReviewedAt: null,
+      createdAt: now,
+      updatedAt: now,
+    };
+    previewFlashcards.unshift(card);
+    const deckCards = previewFlashcards.filter((c) => c.deckId === deck!.id);
+    deck.totalCards = deckCards.length;
+    deck.dueCards = deckCards.filter((c) => c.dueOn <= today).length;
+    const itemCardCount = input.sourceItemId
+      ? previewFlashcards.filter((c) => c.sourceItemId === input.sourceItemId).length
+      : 0;
+    return {ok: true, data: {card, deck: {...deck}, itemCardCount}};
+  },
+  updateFlashcardAction: async (input) => {
+    await wait();
+    const card = previewFlashcards.find((c) => c.id === input.cardId);
+    const deck = previewDecks.find((d) => d.id === input.deckId);
+    if (!card || !deck) return {ok: false, message: 'Flashcard not found.'};
+    card.deckId = deck.id;
+    card.deckName = deck.name;
+    card.cardType = input.cardType;
+    card.front = input.front.trim();
+    card.back = (input.back ?? '').trim();
+    card.updatedAt = new Date().toISOString();
+    return {ok: true, data: {...card}};
+  },
+  deleteFlashcardAction: async (cardId) => {
+    await wait();
+    const idx = previewFlashcards.findIndex((c) => c.id === cardId);
+    if (idx === -1) return {ok: false, message: 'Flashcard not found.'};
+    previewFlashcards.splice(idx, 1);
+    return {ok: true, data: {deleted: true, cardId}};
+  },
+  listFlashcardsAction: async (input = {}) => {
+    await wait();
+    const today = new Date().toISOString().slice(0, 10);
+    const q = (input.query ?? '').trim().toLowerCase();
+    const filtered = previewFlashcards.filter((c) => {
+      if (input.deckId && c.deckId !== input.deckId) return false;
+      if (input.dueOnly && c.dueOn > today) return false;
+      if (q && !c.front.toLowerCase().includes(q) && !c.back.toLowerCase().includes(q) && !c.deckName.toLowerCase().includes(q)) {
+        return false;
+      }
+      return true;
+    });
+    const offset = input.offset ?? 0;
+    const limit = input.limit ?? 100;
+    const page = filtered.slice(offset, offset + limit);
+    return {ok: true, data: {cards: page, totalMatching: filtered.length, hasMore: offset + page.length < filtered.length}};
+  },
+  reviewFlashcardAction: async (cardId, rating) => {
+    await wait();
+    const card = previewFlashcards.find((c) => c.id === cardId);
+    if (!card) return {ok: false, message: 'Flashcard not found.'};
+    const nextInterval = previewFlashcardIntervalDays(card.intervalDays, card.reps, rating);
+    const due = new Date();
+    due.setDate(due.getDate() + nextInterval);
+    card.intervalDays = nextInterval;
+    card.dueOn = due.toISOString().slice(0, 10);
+    card.reps = rating === 'again' ? 0 : card.reps + 1;
+    if (rating === 'again') card.lapses += 1;
+    card.lastReviewedAt = new Date().toISOString();
+    return {
+      ok: true,
+      data: {
+        id: card.id,
+        deckId: card.deckId,
+        intervalDays: card.intervalDays,
+        dueOn: card.dueOn,
+        reps: card.reps,
+        lapses: card.lapses,
+        lastReviewedAt: card.lastReviewedAt,
+      },
+    };
   },
 };

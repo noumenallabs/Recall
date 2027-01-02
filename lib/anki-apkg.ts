@@ -36,9 +36,13 @@ export class ApkgError extends Error {
 }
 
 export type ApkgExportConcept = {
-  kind?: 'concept' | 'question';
+  kind?: 'concept' | 'question' | 'flashcard';
   conceptId?: string;
   itemId?: string;
+  cardId?: string;
+  cardType?: 'basic' | 'cloze';
+  front?: string;
+  back?: string;
   title: string;
   subject: string;
   timesLogged?: number;

@@ -35,10 +35,12 @@ globalThis.__RECALL_ANKI_ROUTE_TEST__ = {
     if (routeMockState.exportCountError) throw routeMockState.exportCountError;
     return routeMockState.exportCount;
   },
+
+  flashcardDeckExport: async () => ({deck: {id: '00000000-0000-0000-0000-000000000001', name: 'Test Deck'}, cards: []}),
 };
 
 const VIRTUAL_MODULES = {
-  'virtual:anki-route-traps': 'export const {errorCode, ankiExportItems, ankiExportCount} = globalThis.__RECALL_ANKI_ROUTE_TEST__;',
+  'virtual:anki-route-traps': 'export const {errorCode, ankiExportItems, ankiExportCount, flashcardDeckExport} = globalThis.__RECALL_ANKI_ROUTE_TEST__;',
 };
 
 registerHooks({
@@ -50,7 +52,8 @@ registerHooks({
       if (
         specifier === '../../../../../lib/anki-apkg' ||
         specifier === '../../../../../lib/anki-export' ||
-        specifier === '../../../../../lib/bookmark-tags'
+        specifier === '../../../../../lib/bookmark-tags' ||
+        specifier === '../../../../../lib/flashcards'
       ) {
         return nextResolve(`${specifier}.ts`, context);
       }
