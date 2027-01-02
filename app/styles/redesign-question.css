@@ -1912,9 +1912,11 @@
   flex: none;
 }
 
-.q2-concept-summary__link:hover {
-  text-decoration: underline;
-  text-underline-offset: 2px;
+@media (hover: hover) {
+  .q2-concept-summary__link:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
 }
 
 .q2-concept-summary__link:focus-visible {

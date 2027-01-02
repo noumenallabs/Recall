@@ -392,7 +392,7 @@ export function PracticeStickyFooter({
         ) : null}
 
         {confirmNextWithDraft && phase === 'reveal' && hasAnyUnsavedDraft ? (
-          <div className="mp-note-panel__guard q2-sticky__draft-guard" role="status" aria-live="polite">
+          <div className="mp-note-panel__guard q2-sticky__draft-guard ui-popover-enter" role="status" aria-live="polite">
             <span className="mp-note-panel__guard-text">
               {noteDirty && reportDirty
                 ? 'Unsaved note and report drafts for this card'
@@ -530,7 +530,7 @@ export function PracticeStickyFooter({
           {activePanel ? (
             <div ref={subviewBodyRef} className="q2-more-sheet__subview">
               {pendingSubviewExit && activePanelDirty ? (
-                <div className="mp-note-panel__guard q2-more-sheet__guard" role="status" aria-live="polite">
+                <div className="mp-note-panel__guard q2-more-sheet__guard ui-popover-enter" role="status" aria-live="polite">
                   <span className="mp-note-panel__guard-text">
                     {activePanel === 'note' ? 'Unsaved note draft' : 'Unsaved issue report'}
                   </span>

@@ -132,7 +132,7 @@ export const ReviewPalette = memo(function ReviewPalette({
               <li key={item.itemIndex}>
                 <button
                   type="button"
-                  className="mp-review-palette__tile ui-num"
+                  className="mp-review-palette__tile ui-tactile ui-num"
                   data-outcome={item.outcome}
                   data-match={isMatch ? 'true' : 'false'}
                   data-current={isCurrent ? 'true' : undefined}

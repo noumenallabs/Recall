@@ -942,14 +942,14 @@ export function HighlightableStem({
       {pendingSelection && onAddToNote ? (
         <span
           ref={selBarRef}
-          className={`mp-sel-bar${pendingSelection.placement === 'below' ? ' mp-sel-bar--below' : ''}`}
+          className={`mp-sel-bar ui-popover-enter${pendingSelection.placement === 'below' ? ' mp-sel-bar--below' : ''}`}
           role="toolbar"
           aria-label="Selection actions"
           data-selection-bar="true"
         >
           <button
             type="button"
-            className="mp-sel-bar__btn"
+            className="mp-sel-bar__btn ui-tactile"
             onMouseDown={(event) => event.preventDefault()}
             onClick={handleBarHighlight}
           >
@@ -957,7 +957,7 @@ export function HighlightableStem({
           </button>
           <button
             type="button"
-            className="mp-sel-bar__btn mp-sel-bar__btn--primary"
+            className="mp-sel-bar__btn mp-sel-bar__btn--primary ui-tactile"
             onMouseDown={(event) => event.preventDefault()}
             onClick={handleBarAddToNote}
           >

@@ -1748,7 +1748,7 @@ export function SettingsForm({
             <Chevron open={ankiOpen} />
           </button>
           {ankiOpen ? (
-            <div className="rd-set-expand rd-set-anki-panel" id="anki-export-panel">
+            <div className="rd-set-expand rd-set-anki-panel ui-popover-enter" id="anki-export-panel">
               <div className="rd-set-anki-pools" role="group" aria-label="Anki export study pools">
                 {ANKI_EXPORT_POOL_META.map((pool) => {
                   const poolCount = normalizedAnkiPools[pool.id];
