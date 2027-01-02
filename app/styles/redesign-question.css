@@ -231,6 +231,14 @@
   color: var(--ink-2);
 }
 
+.q2-nav__trigger-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pen);
+  flex: none;
+}
+
 .q2-nav-sheet__body {
   display: grid;
   gap: var(--space-3);

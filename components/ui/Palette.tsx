@@ -21,6 +21,7 @@ export type PaletteItem = {
   disabled?: boolean;
   /** Put aside by the learner (skipped today or paused), so it cannot be opened. */
   skipped?: boolean;
+  hasDraft?: boolean;
 };
 
 export type PaletteFilter =
@@ -158,6 +159,9 @@ export const Palette = memo(function Palette({
         <span><i className="mp-palette__dot" data-state="not-visited" /> Not visited ({counts['not-visited']})</span>
         <span><i className="mp-palette__dot" data-state="not-answered" /> Not answered ({counts['not-answered']})</span>
         <span><i className="mp-palette__dot" data-state="answered" /> Answered ({counts.answered})</span>
+        {items.some((item) => item.hasDraft && item.index !== currentIndex) ? (
+          <span><i className="mp-palette__dot mp-palette__dot--draft" /> Unsaved draft</span>
+        ) : null}
         {showMarked ? (
           <>
             <span>
@@ -187,7 +191,9 @@ export const Palette = memo(function Palette({
             const stateWords = [
               isCurrent ? 'current' : null,
               item.skipped ? 'skipped' : STATE_ARIA_LABEL[state],
+              item.hasDraft && !isCurrent ? 'unsaved draft' : null,
             ].filter(Boolean).join(', ');
+            const showDraft = Boolean(item.hasDraft && !isCurrent);
             return (
               <li key={item.index}>
                 <button
@@ -197,6 +203,7 @@ export const Palette = memo(function Palette({
                   data-current={isCurrent ? 'true' : undefined}
                   data-answered={item.answered ? 'true' : 'false'}
                   data-marked={item.marked ? 'true' : 'false'}
+                  data-draft={showDraft ? 'true' : undefined}
                   aria-current={isCurrent ? 'true' : undefined}
                   aria-label={`Question ${num}, ${stateWords}`}
                   disabled={Boolean(item.disabled)}
@@ -205,6 +212,7 @@ export const Palette = memo(function Palette({
                   }}
                 >
                   <span>{num}</span>
+                  {showDraft ? <span className="mp-palette__draft-dot" aria-hidden="true" /> : null}
                   {state === 'answered-marked' ? (
                     <span className="mp-palette__saved-flag" aria-hidden="true">
                       *<i className="mp-palette__saved-dot" />

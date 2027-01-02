@@ -173,6 +173,7 @@ export function HuntFlow({
     },
     onAdvance: advance,
     onRenewGuestStart: () => setError(null),
+    nextExitsSession: index + 1 >= items.length,
   });
 
   async function addToTraps() {
@@ -415,6 +416,7 @@ export function HuntFlow({
       busy={busy}
       onCheck={() => void check()}
       onNext={advance}
+      nextExitsSession={index + 1 >= items.length}
       nextLabel={index + 1 < items.length ? 'Next question' : 'See result'}
       checkLabel="Check answer"
     />

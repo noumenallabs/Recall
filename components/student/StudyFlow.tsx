@@ -135,6 +135,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
         return;
       }
       answerKey.current = null;
+      session.clearCardDrafts(card.itemId);
       session.resetForNextQuestion();
       setGraded(null);
       setCanUndo(false);
@@ -248,6 +249,8 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     onRenewGuestStart: () => setError(null),
   });
 
+  const nextExitsSession = Boolean(card && card.queueRemaining <= 1);
+
   useReviewShortcuts({
     enabled: phase !== 'done' && Boolean(card),
     phase: phase === 'read' ? 'read' : graded ? 'reveal' : 'test',
@@ -266,10 +269,31 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
       setConfidence(value);
     },
     onSubmit: () => { void check(); },
-    onNext: () => { void next(); },
-    onUndo: () => { void undo(); },
-    onBury: () => { void defer('bury'); },
-    onSuspend: () => { void defer('suspend'); },
+    onNext: () => {
+      session.guardAction(
+        {
+          intent: nextExitsSession ? 'finish' : 'next',
+          scope: nextExitsSession ? 'session' : 'card',
+          allowKeepDraft: false,
+        },
+        () => { void next(); },
+      );
+    },
+    onUndo: () => {
+      session.guardAction({intent: 'undo', scope: 'card', allowKeepDraft: false}, () => { void undo(); });
+    },
+    onBury: () => {
+      session.guardAction(
+        {intent: 'bury', scope: nextExitsSession ? 'session' : 'card', allowKeepDraft: false},
+        () => { void defer('bury'); },
+      );
+    },
+    onSuspend: () => {
+      session.guardAction(
+        {intent: 'suspend', scope: nextExitsSession ? 'session' : 'card', allowKeepDraft: false},
+        () => { void defer('suspend'); },
+      );
+    },
   });
 
   if (phase === 'done' || !card) {
@@ -451,6 +475,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
       busy={busy}
       onCheck={() => void check()}
       onNext={() => void next()}
+      nextExitsSession={nextExitsSession}
       nextLabel={skippable ? 'Refresh card' : 'Next card'}
       checkLabel="Check answer"
     />

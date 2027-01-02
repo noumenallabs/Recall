@@ -5653,6 +5653,10 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   background: var(--ink-blue);
   border-color: var(--pen);
 }
+.mp-palette__dot--draft {
+  border-color: transparent;
+  background: radial-gradient(circle, var(--pen) 0 4px, transparent 4.5px);
+}
 .mp-palette__dot-flag {
   position: absolute;
   top: 1px;
@@ -5740,6 +5744,17 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
 .mp-palette__cell:disabled {
   cursor: not-allowed;
   opacity: 0.7;
+}
+
+.mp-palette__draft-dot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pen);
+  pointer-events: none;
 }
 .mp-palette__flag {
   position: absolute;

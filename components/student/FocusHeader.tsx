@@ -142,6 +142,7 @@ export function FocusHeader({
   navigableCount,
   disabledIndices,
   segmentStates,
+  draftSegments,
   onSelectQuestion,
 }: {
   label: string;
@@ -171,6 +172,8 @@ export function FocusHeader({
   disabledIndices?: ReadonlyArray<number>;
   /** Optional explicit visual state per segment (0..total-1). */
   segmentStates?: ReadonlyArray<FocusSegmentState>;
+  /** Optional boolean flags per segment indicating a kept unsaved draft on that question. */
+  draftSegments?: ReadonlyArray<boolean>;
   /** Called with the 0-based segment index when the learner picks a question from the header navigator. */
   onSelectQuestion?: (index: number) => void;
 }) {
@@ -196,6 +199,10 @@ export function FocusHeader({
   const isNavigable = (i: number) => interactive && i >= navigableStart && i < navEnd && !isDisabled(i);
   const getSegmentState = (i: number): FocusSegmentState =>
     segmentStates?.[i] ?? (i === activeIndex ? 'current' : i < (done ?? 0) ? 'done' : 'todo');
+  const hasKeptDraft = (i: number) => Boolean(draftSegments?.[i]) && i !== activeIndex;
+  const hasAnyOtherDraft = Boolean(
+    segmented && draftSegments?.some((dirty, i) => dirty && i !== activeIndex),
+  );
 
   const [navOpen, setNavOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
@@ -297,6 +304,7 @@ export function FocusHeader({
         {Array.from({length: total}, (_, i) => {
           const state = getSegmentState(i);
           const isCurrent = i === activeIndex;
+          const showDraft = hasKeptDraft(i);
           if (interactiveTrack && isNavigable(i)) {
             const stateDesc = isCurrent ? 'current' : state === 'done' ? 'answered' : 'visited';
             return (
@@ -305,8 +313,9 @@ export function FocusHeader({
                 type="button"
                 className="q2-header__seg-btn"
                 data-state={state}
+                data-draft={showDraft ? 'true' : undefined}
                 aria-current={isCurrent ? 'step' : undefined}
-                aria-label={`Question ${i + 1}, ${stateDesc}`}
+                aria-label={`Question ${i + 1}, ${stateDesc}${showDraft ? ', unsaved draft' : ''}`}
                 onClick={() => selectQuestion(i)}
               >
                 <span className="q2-header__seg" data-state={state} aria-hidden="true" />
@@ -339,6 +348,7 @@ export function FocusHeader({
             visited: canJump || state === 'done',
             disabled: !canJump,
             skipped: isDisabled(i),
+            hasDraft: hasKeptDraft(i),
           };
         })
       : [];
@@ -362,13 +372,14 @@ export function FocusHeader({
           aria-haspopup="dialog"
           aria-expanded={navOpen}
           aria-controls={useSheet ? undefined : navPopoverId}
-          aria-label={`${currentNum}/${total}, open question navigator`}
+          aria-label={`${currentNum}/${total}, open question navigator${hasAnyOtherDraft ? ', unsaved drafts on other cards' : ''}`}
           onClick={() => setNavOpen((v) => !v)}
         >
           <span className="q2-header__count-pill">
             <span className="q2-header__count">
               {currentNum}/{total}
             </span>
+            {hasAnyOtherDraft ? <span className="q2-nav__trigger-dot" aria-hidden="true" /> : null}
             <ChevronDown size={14} strokeWidth={2} aria-hidden="true" focusable="false" />
           </span>
         </button>

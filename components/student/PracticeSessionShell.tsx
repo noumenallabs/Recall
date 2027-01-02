@@ -3,6 +3,7 @@
 import {useCallback, useEffect, useRef, useState, type MouseEvent, type ReactNode, type Ref} from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
+import {useRouter} from 'next/navigation';
 import {Button, LinkButton} from '../ui/Button';
 import {useAnnouncer} from '../ui/LiveRegion';
 import type {Confidence, ConfidencePreview} from '../ui/ConfidenceStrip';
@@ -15,13 +16,16 @@ import {shouldFetchContrastAfterMisses} from '../../lib/custom-runs';
 import {todayLocal} from './format';
 import {FocusHeader, type FocusHeaderLiveTimer, type FocusSegmentState} from './FocusHeader';
 import {LazyPanelBoundary, preloadWhenOnline} from './LazyPanelBoundary';
-import {PracticeStickyFooter} from './PracticeStickyFooter';
-import type {QuestionIssueDraft} from './QuestionIssueForm';
+import {PracticeStickyFooter, type PracticeFooterDraftGuard} from './PracticeStickyFooter';
 import {QuestionView, SourcesList, reviewSources} from './QuestionView';
 import type {HighlightSyncStatus} from './useQuestionHighlights';
 import {useShortcutsEnabled} from './shortcuts-pref';
 import {SessionActionBanner, type SessionActionBannerData} from './SessionActionBanner';
-import type {PracticeSessionShellBundle} from './usePracticeSession';
+import type {
+  PendingPracticeDraftAction,
+  PracticeDraftGuardOptions,
+  PracticeSessionShellBundle,
+} from './usePracticeSession';
 import type {StudentActions} from './actions';
 
 const loadQuestionIssueForm = () =>
@@ -153,7 +157,9 @@ export type PracticeSessionShellProps = {
   navigableCount?: number;
   disabledIndices?: ReadonlyArray<number>;
   segmentStates?: ReadonlyArray<FocusSegmentState>;
+  draftSegments?: ReadonlyArray<boolean>;
   onSelectQuestion?: (index: number) => void;
+  onJumpToItem?: (itemId: string) => void;
   exitHref?: string;
   onExitClick?: (e: MouseEvent<HTMLAnchorElement>) => void;
   exitNotice?: string | null;
@@ -230,6 +236,7 @@ export type PracticeSessionShellProps = {
   onPrev?: () => void;
   onCheck: () => void;
   onNext: () => void;
+  nextExitsSession?: boolean;
   nextLabel: string;
   checkLabel?: string;
 };
@@ -243,7 +250,9 @@ export function PracticeSessionShell({
   navigableCount,
   disabledIndices,
   segmentStates,
+  draftSegments,
   onSelectQuestion,
+  onJumpToItem,
   exitHref,
   onExitClick,
   exitNotice,
@@ -310,9 +319,11 @@ export function PracticeSessionShell({
   onPrev,
   onCheck,
   onNext,
+  nextExitsSession = false,
   nextLabel,
   checkLabel = 'Check answer',
 }: PracticeSessionShellProps) {
+  const router = useRouter();
   const {
     questionRoot,
     saved,
@@ -346,6 +357,19 @@ export function PracticeSessionShell({
     onToggleReport,
     onToggleNote,
     onSaveNote,
+    activeNoteDraft = null,
+    activeReportDraft = null,
+    hasUnsavedNote = false,
+    hasUnsavedReport = false,
+    unsavedDraftItemIds = [],
+    onChangeNoteDraft,
+    onChangeReportDraft,
+    onDiscardNoteDraft,
+    onDiscardReportDraft,
+    onDiscardCardDrafts,
+    onDiscardAllDrafts,
+    guardAction,
+    registerDraftGuard,
   } = session;
   const resolvedAssignedTags = assignedTags ?? reveal?.tags ?? [];
   const resolvedNote = note ?? reveal?.note ?? null;
@@ -359,9 +383,9 @@ export function PracticeSessionShell({
     confidence,
     checkLabel,
   });
-  // Closing the More sheet unmounts subview editors; keep unsaved note/report drafts scoped to the active card.
-  const [noteDraft, setNoteDraft] = useState<{itemId: string; text: string} | null>(null);
-  const [reportDraft, setReportDraft] = useState<{itemId: string; versionId: string; draft: QuestionIssueDraft} | null>(null);
+  const [pendingAction, setPendingAction] = useState<PendingPracticeDraftAction | null>(null);
+  const [openMenuRequest, setOpenMenuRequest] = useState(0);
+  const autoOpenDraftItemIdRef = useRef<string | null>(null);
   const appliedAppendIdRef = useRef(0);
   const [NoteEditor, setNoteEditor] = useState(() => LazyQuestionNoteEditor);
   const [IssueForm, setIssueForm] = useState(() => LazyQuestionIssueForm);
@@ -372,31 +396,184 @@ export function PracticeSessionShell({
     setIssueForm(() => dynamic(loadQuestionIssueForm, {ssr: false, loading: PanelLoading}));
   }, []);
 
-  // Undoing an answer drops its drafts. Moving to another question keeps them, so going back restores what was typed.
   useEffect(() => {
-    if (reveal) return;
-    setNoteDraft((prev) => (prev?.itemId === itemId ? null : prev));
-    setReportDraft((prev) => (prev?.itemId === itemId ? null : prev));
-  }, [reveal, itemId]);
+    if (!registerDraftGuard) return;
+    registerDraftGuard((pending) => {
+      setPendingAction(pending);
+    });
+    return () => registerDraftGuard(null);
+  }, [registerDraftGuard]);
 
-  // Adding a selection to the note can save a draft along with it; that draft is then no longer unsaved.
-  const lastNoteRef = useRef({itemId, note: resolvedNote});
   useEffect(() => {
-    const before = lastNoteRef.current;
-    lastNoteRef.current = {itemId, note: resolvedNote};
-    if (before.itemId !== itemId || before.note === resolvedNote || !resolvedNote) return;
-    setNoteDraft((prev) =>
-      prev?.itemId === itemId && resolvedNote.startsWith(prev.text.trimEnd()) ? null : prev,
-    );
-  }, [itemId, resolvedNote]);
+    setPendingAction(null);
+  }, [itemId]);
 
-  const activeNoteDraft = noteDraft?.itemId === itemId ? noteDraft.text : null;
-  const hasUnsavedNote = activeNoteDraft !== null && activeNoteDraft.trim() !== (resolvedNote ?? '').trim();
-  const activeReportDraft =
-    reportDraft?.itemId === itemId && reportDraft?.versionId === versionId ? reportDraft.draft : null;
-  const hasUnsavedReport = Boolean(
-    activeReportDraft && (activeReportDraft.kind || activeReportDraft.note.trim()),
+  useEffect(() => {
+    if (!pendingAction) return;
+    const stillDirty =
+      pendingAction.scope === 'session'
+        ? unsavedDraftItemIds.length > 0
+        : hasUnsavedNote || hasUnsavedReport;
+    if (!stillDirty) setPendingAction(null);
+  }, [hasUnsavedNote, hasUnsavedReport, pendingAction, unsavedDraftItemIds.length]);
+
+  const openActiveDraftPanel = useCallback(() => {
+    if (hasUnsavedNote && !hasUnsavedReport) {
+      if (!noteOpen) onToggleNote?.();
+    } else if (hasUnsavedReport && !hasUnsavedNote) {
+      if (!reportOpen) onToggleReport();
+    } else {
+      setOpenMenuRequest((n) => n + 1);
+    }
+  }, [hasUnsavedNote, hasUnsavedReport, noteOpen, onToggleNote, onToggleReport, reportOpen]);
+
+  useEffect(() => {
+    if (autoOpenDraftItemIdRef.current !== itemId) return;
+    if (!hasUnsavedNote && !hasUnsavedReport) return;
+    autoOpenDraftItemIdRef.current = null;
+    openActiveDraftPanel();
+  }, [hasUnsavedNote, hasUnsavedReport, itemId, openActiveDraftPanel]);
+
+  const runGuardedAction = useCallback(
+    (options: PracticeDraftGuardOptions, proceed: () => void) => {
+      if (guardAction) {
+        guardAction(options, proceed);
+        return;
+      }
+      proceed();
+    },
+    [guardAction],
   );
+
+  const canKeepDraftOnMove = Boolean(onPrev || onSelectQuestion);
+  const guardedOnNext = useCallback(() => {
+    runGuardedAction(
+      {
+        intent: nextExitsSession ? 'finish' : 'next',
+        scope: nextExitsSession ? 'session' : 'card',
+        allowKeepDraft: !nextExitsSession && canKeepDraftOnMove,
+      },
+      onNext,
+    );
+  }, [canKeepDraftOnMove, nextExitsSession, onNext, runGuardedAction]);
+
+  const guardedOnPrev = onPrev
+    ? () => {
+        runGuardedAction({intent: 'prev', scope: 'card', allowKeepDraft: true}, onPrev);
+      }
+    : undefined;
+
+  const guardedOnUndo = onUndo
+    ? () => {
+        runGuardedAction({intent: 'undo', scope: 'card', allowKeepDraft: false}, onUndo);
+      }
+    : undefined;
+
+  const guardedOnBury = onBury
+    ? () => {
+        runGuardedAction(
+          {intent: 'bury', scope: nextExitsSession ? 'session' : 'card', allowKeepDraft: false},
+          onBury,
+        );
+      }
+    : undefined;
+
+  const guardedOnSuspend = onSuspend
+    ? () => {
+        runGuardedAction(
+          {intent: 'suspend', scope: nextExitsSession ? 'session' : 'card', allowKeepDraft: false},
+          onSuspend,
+        );
+      }
+    : undefined;
+
+  const guardedOnSelectQuestion = onSelectQuestion
+    ? (targetIndex: number) => {
+        if (targetIndex === current) return;
+        runGuardedAction({intent: 'navigate', scope: 'card', allowKeepDraft: true}, () => {
+          onSelectQuestion(targetIndex);
+        });
+      }
+    : undefined;
+
+  const resolvedExitHref = exitHref ?? '/';
+  const guardedOnExitClick = useCallback(
+    (e: MouseEvent<HTMLAnchorElement>) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      if (unsavedDraftItemIds.length === 0) {
+        onExitClick?.(e);
+        return;
+      }
+      e.preventDefault();
+      const proceedExit = () => {
+        if (onExitClick) {
+          let handled = false;
+          onExitClick({
+            preventDefault() {
+              handled = true;
+            },
+          } as MouseEvent<HTMLAnchorElement>);
+          if (handled) return;
+        }
+        router.push(resolvedExitHref);
+      };
+      runGuardedAction({intent: 'exit', scope: 'session', allowKeepDraft: false}, proceedExit);
+    },
+    [onExitClick, resolvedExitHref, router, runGuardedAction, unsavedDraftItemIds.length],
+  );
+
+  const activeDraftMessage =
+    hasUnsavedNote && hasUnsavedReport
+      ? 'Unsaved note and report drafts for this card'
+      : hasUnsavedNote
+        ? 'Unsaved note draft for this card'
+        : 'Unsaved issue report for this card';
+
+  const draftGuard: PracticeFooterDraftGuard | null = pendingAction
+    ? {
+        message:
+          pendingAction.scope === 'session'
+            ? unsavedDraftItemIds.length > 1
+              ? `Unsaved drafts on ${unsavedDraftItemIds.length} cards in this session`
+              : !(hasUnsavedNote || hasUnsavedReport)
+                ? 'Unsaved draft on 1 earlier card in this session'
+                : activeDraftMessage
+            : activeDraftMessage,
+        allowKeepDraft: pendingAction.allowKeepDraft,
+        onReview: () => {
+          setPendingAction(null);
+          if (hasUnsavedNote || hasUnsavedReport) {
+            openActiveDraftPanel();
+            return;
+          }
+          const firstDirtyItemId = unsavedDraftItemIds[0];
+          if (firstDirtyItemId && onJumpToItem) {
+            autoOpenDraftItemIdRef.current = firstDirtyItemId;
+            onJumpToItem(firstDirtyItemId);
+          }
+        },
+        onKeepAndContinue: pendingAction.allowKeepDraft
+          ? () => {
+              const action = pendingAction;
+              setPendingAction(null);
+              action.proceed();
+            }
+          : undefined,
+        onDiscardAndContinue: () => {
+          const action = pendingAction;
+          setPendingAction(null);
+          if (action.scope === 'session') {
+            onDiscardAllDrafts?.();
+          } else {
+            onDiscardCardDrafts?.();
+          }
+          action.proceed();
+        },
+        onCancel: () => {
+          setPendingAction(null);
+        },
+      }
+    : null;
 
   const revealSources = reviewSources(reveal?.sources);
   const reviewed = localDate(reviewedAt);
@@ -428,7 +605,7 @@ export function PracticeSessionShell({
           label="Personal note"
           initialDraft={activeNoteDraft}
           onDraftChange={(text) => {
-            setNoteDraft(text === null ? null : {itemId, text});
+            onChangeNoteDraft?.(text);
           }}
         />
       </LazyPanelBoundary>
@@ -455,7 +632,7 @@ export function PracticeSessionShell({
               inline
               initialDraft={activeReportDraft}
               onDraftChange={(draft) => {
-                setReportDraft(draft === null ? null : {itemId, versionId, draft});
+                onChangeReportDraft?.(draft);
               }}
             />
           </LazyPanelBoundary>
@@ -477,9 +654,10 @@ export function PracticeSessionShell({
           navigableCount={navigableCount}
           disabledIndices={disabledIndices}
           segmentStates={segmentStates}
-          onSelectQuestion={onSelectQuestion}
+          draftSegments={draftSegments}
+          onSelectQuestion={guardedOnSelectQuestion}
           exitHref={exitHref}
-          onExitClick={onExitClick}
+          onExitClick={guardedOnExitClick}
           mode={mode}
           runStatus={runStatus}
           elapsedMs={elapsedMs}
@@ -659,17 +837,19 @@ export function PracticeSessionShell({
         canBury={canBury}
         canSuspend={canSuspend}
         actionBusy={actionBusy}
-        onUndo={onUndo}
-        onBury={onBury}
-        onSuspend={onSuspend}
+        onUndo={guardedOnUndo}
+        onBury={guardedOnBury}
+        onSuspend={guardedOnSuspend}
         sourcesOpen={sourcesOpen}
         reportOpen={reportOpen}
         noteOpen={noteOpen}
         hasNote={Boolean(resolvedNote)}
         hasUnsavedNote={hasUnsavedNote}
         hasUnsavedReport={hasUnsavedReport}
-        onDiscardNoteDraft={() => setNoteDraft(null)}
-        onDiscardReportDraft={() => setReportDraft(null)}
+        onDiscardNoteDraft={onDiscardNoteDraft}
+        onDiscardReportDraft={onDiscardReportDraft}
+        draftGuard={draftGuard}
+        openMenuRequest={openMenuRequest}
         onToggleSources={onToggleSources}
         onToggleReport={onToggleReport}
         onToggleNote={onToggleNote}
@@ -679,11 +859,11 @@ export function PracticeSessionShell({
         sheetResetKey={itemId}
         preview={preview}
         canPrev={canPrev}
-        onPrev={onPrev}
+        onPrev={guardedOnPrev}
         primaryLabel={deferredLocal && !reveal ? nextLabel : reveal ? nextLabel : submitLabel}
         primaryDisabled={!deferredLocal && !reveal && !canSubmit}
         primaryLoading={deferredLocal && !reveal ? false : busy}
-        onPrimary={deferredLocal && !reveal ? onNext : reveal ? onNext : onCheck}
+        onPrimary={deferredLocal && !reveal ? guardedOnNext : reveal ? guardedOnNext : onCheck}
       />
     </>
   );
